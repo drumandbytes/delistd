@@ -102,6 +102,15 @@ func sanitizeSMTPError(err error) error {
 	if strings.Contains(s, "starttls") {
 		return fmt.Errorf("SMTP server does not support STARTTLS on this port")
 	}
+	// Provider sending caps arrive as 550/552/454 with a "limit" in the text
+	// (Gmail: "5.4.5 Daily user sending limit exceeded", "454 Too many login
+	// attempts"). That is not a config mistake, so say what actually happened
+	// instead of the catch-all "check your configuration".
+	if strings.Contains(s, "sending limit") || strings.Contains(s, "5.4.5") ||
+		strings.Contains(s, "too many messages") || strings.Contains(s, "quota exceeded") ||
+		strings.Contains(s, "rate limit") || strings.Contains(s, "too many login attempts") {
+		return fmt.Errorf("SMTP provider rate limit reached (daily sending cap or too many attempts); wait for it to reset (Gmail: ~24h) or use another sender")
+	}
 	return fmt.Errorf("SMTP error: check your configuration")
 }
 

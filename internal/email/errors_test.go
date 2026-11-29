@@ -15,11 +15,14 @@ import (
 // a short category instead.
 func TestSanitizeSMTPError(t *testing.T) {
 	for raw, want := range map[string]string{
-		"535 5.7.8 Authentication failed":             "SMTP authentication failed",
-		"x509: certificate signed by unknown":         "TLS certificate error",
-		"dial tcp 127.0.0.1:1025: connection refused": "could not connect",
-		"server does not offer STARTTLS on port 25":   "does not support STARTTLS",
-		"451 temporary local problem":                 "check your configuration",
+		"535 5.7.8 Authentication failed":              "SMTP authentication failed",
+		"x509: certificate signed by unknown":          "TLS certificate error",
+		"dial tcp 127.0.0.1:1025: connection refused":  "could not connect",
+		"server does not offer STARTTLS on port 25":    "does not support STARTTLS",
+		"451 temporary local problem":                  "check your configuration",
+		"550 5.4.5 Daily user sending limit exceeded":  "rate limit",
+		"454 4.7.0 Too many login attempts, try again": "rate limit",
+		"552 5.2.3 Message quota exceeded":             "rate limit",
 	} {
 		if got := sanitizeSMTPError(errors.New(raw)).Error(); !strings.Contains(got, want) {
 			t.Errorf("%q -> %q, want %q", raw, got, want)
