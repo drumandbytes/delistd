@@ -37,6 +37,7 @@ func TestSanitizeSMTPErrorRateLimit(t *testing.T) {
 		{"454 Throttling failure: Maximum sending rate exceeded", "email-smtp.eu-west-1.amazonaws.com", "Amazon SES (send only) says"},
 		{"554 Daily message quota exceeded", "email-smtp.us-east-1.amazonaws.com", "Amazon SES (send only) says"},
 		{"452 4.5.3 Too many emails per hour", "smtp.mail.me.com", "iCloud Mail says"},
+		{"550 Daily sending limit exceeded", "127.0.0.1", "Proton Mail (Bridge) says"},
 		{"552 5.2.3 Message quota exceeded", "mail.example.org", "The SMTP server says"},
 	} {
 		got := sanitizeSMTPError(errors.New(c.raw), c.host).Error()
