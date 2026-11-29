@@ -60,7 +60,7 @@ func (s *SMTPSender) Send(ctx context.Context, msg Message) Result {
 
 	raw := []byte(formatMessage(msg, messageID, time.Now()))
 	if err := s.transact(ctx, auth, msg.From, msg.To, raw, s.config.TLS()); err != nil {
-		return fail(sanitizeSMTPError(err))
+		return fail(sanitizeSMTPError(err, s.config.Host))
 	}
 	return Result{Success: true, MessageID: messageID}
 }
@@ -148,13 +148,41 @@ var smtpErrors = []struct {
 	{[]string{"starttls"}, "SMTP server does not support STARTTLS on this port"},
 }
 
-func sanitizeSMTPError(err error) error {
+// rateLimitFragments are how providers word a sending cap or throttle: Gmail
+// "5.4.5 Daily user sending limit exceeded", Amazon SES "Maximum sending rate
+// exceeded" / "Daily message quota exceeded", Microsoft "message rate limit
+// exceeded", 454 "Too many login attempts".
+var rateLimitFragments = []string{
+	"sending limit", "5.4.5", "limit exceeded", "exceeded the limit", "quota exceeded",
+	"sending rate", "rate limit", "throttl", "too many messages", "too many emails",
+	"too many login attempts",
+}
+
+// rateLimitError says a cap was hit, not that the settings are wrong. host is
+// the SMTP host: a known preset is named, a custom server stays generic.
+func rateLimitError(host string) error {
+	name := "The SMTP server"
+	switch {
+	case strings.EqualFold(host, config.OutlookOAuth.SMTPHost):
+		name = "Outlook.com" // not in Providers: the web forms add it
+	case host != "" && config.ProviderIDForHosts(host, "") != "custom":
+		name = config.ProviderName(host)
+	}
+	return fmt.Errorf("%s says the sending limit was reached (daily cap or too many attempts), not that the settings are wrong; daily caps usually reset within 24 hours, or send from another account", name)
+}
+
+func sanitizeSMTPError(err error, host string) error {
 	text := strings.ToLower(err.Error())
 	for _, rule := range smtpErrors {
 		for _, f := range rule.fragments {
 			if strings.Contains(text, f) {
 				return errors.New(rule.message)
 			}
+		}
+	}
+	for _, f := range rateLimitFragments {
+		if strings.Contains(text, f) {
+			return rateLimitError(host)
 		}
 	}
 	return errors.New("SMTP error: check your configuration")

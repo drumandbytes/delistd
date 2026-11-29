@@ -21,8 +21,30 @@ func TestSanitizeSMTPError(t *testing.T) {
 		"server does not offer STARTTLS on port 25":   "does not support STARTTLS",
 		"451 temporary local problem":                 "check your configuration",
 	} {
-		if got := sanitizeSMTPError(errors.New(raw)).Error(); !strings.Contains(got, want) {
+		if got := sanitizeSMTPError(errors.New(raw), "smtp.gmail.com").Error(); !strings.Contains(got, want) {
 			t.Errorf("%q -> %q, want %q", raw, got, want)
+		}
+	}
+}
+
+// A sending cap is not a settings problem, and the message names the preset
+// provider; a custom server stays generic.
+func TestSanitizeSMTPErrorRateLimit(t *testing.T) {
+	for _, c := range []struct{ raw, host, want string }{
+		{"550 5.4.5 Daily user sending limit exceeded", "smtp.gmail.com", "Gmail says"},
+		{"454 4.7.0 Too many login attempts, try again", "smtp.gmail.com", "Gmail says"},
+		{"554 5.2.0 Message rate limit exceeded", "smtp-mail.outlook.com", "Outlook.com says"},
+		{"454 Throttling failure: Maximum sending rate exceeded", "email-smtp.eu-west-1.amazonaws.com", "Amazon SES (send only) says"},
+		{"554 Daily message quota exceeded", "email-smtp.us-east-1.amazonaws.com", "Amazon SES (send only) says"},
+		{"452 4.5.3 Too many emails per hour", "smtp.mail.me.com", "iCloud Mail says"},
+		{"552 5.2.3 Message quota exceeded", "mail.example.org", "The SMTP server says"},
+	} {
+		got := sanitizeSMTPError(errors.New(c.raw), c.host).Error()
+		if !strings.Contains(got, c.want) || !strings.Contains(got, "sending limit was reached") {
+			t.Errorf("%q @ %s -> %q, want %q", c.raw, c.host, got, c.want)
+		}
+		if strings.Contains(got, "check your configuration") || strings.Contains(got, c.raw) {
+			t.Errorf("%q leaked or fell through: %q", c.raw, got)
 		}
 	}
 }
