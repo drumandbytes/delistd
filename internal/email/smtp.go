@@ -158,7 +158,8 @@ var rateLimitFragments = []string{
 	"too many login attempts",
 	// Proton's help page names its limits "Hourly external limit reached",
 	// "Daily external BCC sending limit reached" and so on; Bridge relays the
-	// API's text.
+	// API's text. UNVERIFIED: no real Bridge reply has been captured, these
+	// come from the help page only.
 	"external limit reached", "bcc sending limit reached",
 }
 
