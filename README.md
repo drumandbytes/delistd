@@ -80,7 +80,7 @@ Delistd sends from your own account over SMTP and can read replies over IMAP. Pi
 
 Ports 465 (SMTP) and 993 (IMAP) use TLS from the start; any other port must support STARTTLS. Delistd never sends your password unencrypted. Provider missing or broken? [Open a mail provider issue](https://github.com/drumandbytes/delistd/issues/new?template=mail_provider.yml) or [add it](CONTRIBUTING.md#adding-a-mail-provider).
 
-**Limits.** Delistd caps itself at 450 emails per rolling 24 hours (`options.daily_send_limit`), under Gmail's ~500. Check your provider's cap and lower it if needed. A run resumes where the last stopped, so re-running `delistd send` until nothing is left is safe.
+**Limits.** Delistd caps itself at 450 emails per rolling 24 hours (`options.daily_send_limit`), under Gmail's ~500. Check your provider's cap and lower it if needed; if the provider refuses a send because a cap was hit, Delistd says so (and names the provider) instead of blaming your settings. A run resumes where the last stopped, so re-running `delistd send` until nothing is left is safe.
 
 **Automation.** `delistd schedule install` has your OS run Delistd every 6 hours: send to brokers that are due (each re-sent 25 days after its last request, within the daily cap) and check the inbox. `delistd schedule status` shows the last run and `delistd schedule remove` undoes it. Settings → Automation in the web UI does the same, including a "run while this app is open" option for systems without launchd or systemd; `delistd auto` loops in the foreground.
 

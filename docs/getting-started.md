@@ -137,6 +137,8 @@ With the Skip option chosen, Delistd never sends anything. On the **Brokers** pa
 
 **The test email fails with "authentication failed" or "username and password not accepted".** The app password was typed wrongly or revoked. Create a new one in Step 2 and paste it again under **Settings**. Use the app password, not your Google password.
 
+**Sending stops with "says the sending limit was reached".** Your email provider capped you for now (a daily limit, or too many login attempts in a row). The settings are fine: do not recreate the app password. Caps usually reset within 24 hours, and Delistd resumes where it stopped the next time it runs. If it keeps happening, lower `daily_send_limit` under your provider's cap.
+
 **The test email never arrives.** Check spam. Then check your Gmail **Sent** folder: if it is there, the send worked.
 
 **macOS: "can't be opened because Apple cannot check it for malicious software".** The file is unsigned. Either right-click it, choose **Open**, then **Open** again, or run this once in Terminal from the folder holding the file:
