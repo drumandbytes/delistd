@@ -69,7 +69,7 @@ Delistd sends from your own account over SMTP and can read replies over IMAP. Pi
 | Provider | What you need | Notes |
 |---|---|---|
 | Gmail | [App password](https://myaccount.google.com/apppasswords) (needs 2-Step Verification) | ~500 emails/day ([step by step](docs/getting-started.md#step-2-get-an-app-password-gmail)) |
-| Proton Mail | [Proton Mail Bridge](https://proton.me/mail/bridge) on the same machine, paid plan | Use the password Bridge shows; its self-signed certificate is accepted because it only listens on localhost |
+| Proton Mail | [Proton Mail Bridge](https://proton.me/mail/bridge) on the same machine, paid plan | Use the password Bridge shows; its self-signed certificate is accepted because it only listens on localhost. Proton has hourly and daily sending limits that depend on your account ([details](https://proton.me/support/email-sending-limits)); lower `daily_send_limit` if you hit them |
 | Fastmail | App password with IMAP + SMTP | |
 | mailbox.org | Application password | |
 | Posteo | Your address and password | |

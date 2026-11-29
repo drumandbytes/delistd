@@ -156,6 +156,10 @@ var rateLimitFragments = []string{
 	"sending limit", "5.4.5", "limit exceeded", "exceeded the limit", "quota exceeded",
 	"sending rate", "rate limit", "throttl", "too many messages", "too many emails",
 	"too many login attempts",
+	// Proton's help page names its limits "Hourly external limit reached",
+	// "Daily external BCC sending limit reached" and so on; Bridge relays the
+	// API's text.
+	"external limit reached", "bcc sending limit reached",
 }
 
 // rateLimitError says a cap was hit, not that the settings are wrong. host is
@@ -168,7 +172,7 @@ func rateLimitError(host string) error {
 	case host != "" && config.ProviderIDForHosts(host, "") != "custom":
 		name = config.ProviderName(host)
 	}
-	return fmt.Errorf("%s says the sending limit was reached (daily cap or too many attempts), not that the settings are wrong; daily caps usually reset within 24 hours, or send from another account", name)
+	return fmt.Errorf("%s says the sending limit was reached (hourly or daily cap, or too many attempts), not that the settings are wrong; caps usually reset within an hour or a day, or send from another account", name)
 }
 
 func sanitizeSMTPError(err error, host string) error {
