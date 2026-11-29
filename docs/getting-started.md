@@ -48,7 +48,7 @@ Delistd does not use "Sign in with Google" (OAuth). Google requires an app revie
 
 Keep that window open or paste the password somewhere temporary until Step 5.
 
-Using another provider? The [provider table in the README](../README.md#setting-up-your-email-account) lists what each one needs (iCloud and Fastmail also use app passwords; Proton Mail needs its Bridge app).
+Using another provider? The [provider table](email-providers.md) lists what each one needs (iCloud and Fastmail also use app passwords; Proton Mail needs its Bridge app).
 
 ## Step 3: Download Delistd
 

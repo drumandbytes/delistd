@@ -64,27 +64,9 @@ Everything in the web interface has a command-line twin and the other way round 
 
 ## Email account
 
-Delistd sends from your own account over SMTP and can read replies over IMAP. Pick your provider in the wizard (or `delistd init`); it fills in the servers. You enter your address and an **app password**, a separate password your provider generates for apps. Never use your main password.
+Delistd sends from your own account over SMTP and can read replies over IMAP. Pick your provider in the wizard (or `delistd init`); you enter your address and an **app password**, a separate password your provider generates for apps. Never use your main password.
 
-| Provider | What you need | Notes |
-|---|---|---|
-| Gmail | [App password](https://myaccount.google.com/apppasswords) (needs 2-Step Verification) | ~500 emails/day ([step by step](docs/getting-started.md#step-2-get-an-app-password-gmail)) |
-| Proton Mail | [Proton Mail Bridge](https://proton.me/mail/bridge) on the same machine, paid plan | Use the password Bridge shows; its self-signed certificate is accepted because it only listens on localhost. Proton has hourly and daily sending limits that depend on your account ([details](https://proton.me/support/email-sending-limits)); lower `daily_send_limit` if you hit them |
-| Fastmail | App password with IMAP + SMTP | |
-| mailbox.org | Application password | |
-| Posteo | Your address and password | |
-| iCloud Mail | App-specific password | SMTP on port 587 (STARTTLS) |
-| Amazon SES | SES SMTP credentials, From address/domain verified in SES | Send-only: monitor replies on a separate mailbox; change the region in the host if yours isn't `eu-west-1` |
-| Outlook.com / Hotmail / Live | **Sign in with Microsoft** (OAuth) in setup, or `delistd oauth login` | Microsoft ended password sign-in for personal accounts; see [docs/outlook.md](docs/outlook.md). The approval page calls Delistd's app an "unverified" publisher (verification is pending). Microsoft 365 work accounts aren't covered. |
-| Anything else | Choose "Other" and enter the SMTP (and optionally IMAP) server | |
-
-Ports 465 (SMTP) and 993 (IMAP) use TLS from the start; any other port must support STARTTLS. Delistd never sends your password unencrypted. Provider missing or broken? [Open a mail provider issue](https://github.com/drumandbytes/delistd/issues/new?template=mail_provider.yml) or [add it](CONTRIBUTING.md#adding-a-mail-provider).
-
-**Limits.** Delistd caps itself at 450 emails per rolling 24 hours (`options.daily_send_limit`), under Gmail's ~500. Check your provider's cap and lower it if needed; if the provider refuses a send because a cap was hit, Delistd says so (and names the provider) instead of blaming your settings. A run resumes where the last stopped, so re-running `delistd send` until nothing is left is safe.
-
-**Automation.** `delistd schedule install` has your OS run Delistd every 6 hours: send to brokers that are due (each re-sent 25 days after its last request, within the daily cap) and check the inbox. `delistd schedule status` shows the last run and `delistd schedule remove` undoes it. Settings → Automation in the web UI does the same, including a "run while this app is open" option for systems without launchd or systemd; `delistd auto` loops in the foreground.
-
-**No credentials at all.** Choose "Skip — I'll send the emails myself" in the wizard (or `options.send_mode: manual`). Delistd then never sends anything: the Brokers page offers each ready-to-send email with an "Open in mail app" button and a **Mark sent** button; on the CLI, `delistd draft <broker-id>` prints one email, `delistd draft -o ./out` writes one `.eml` per broker, and `delistd send --manual` walks the list. `delistd mark-sent <broker-id>` records one so `status`, `pipeline` and `export` still account for it.
+Gmail, Proton Mail (via Bridge), Fastmail, mailbox.org, Posteo, iCloud, Amazon SES and Outlook.com (Sign in with Microsoft) are built in, and any other SMTP server works. The provider table, sending limits, the 6-hour automation and the no-credentials mode where you send by hand are in [docs/email-providers.md](docs/email-providers.md).
 
 ## Let a local AI agent handle follow-ups (experimental)
 
@@ -127,8 +109,6 @@ profiles:
     last_name: Doe
     email: jane@example.com
     country: US          # ISO 3166-1 alpha-2; the wizard and `init` accept a name
-    # address, city, state, zip_code, phone, date_of_birth, additional_emails,
-    # name_variants, previous_addresses, additional_phones help brokers find you
 
 email:
   from: jane@example.org
@@ -136,52 +116,10 @@ email:
 
 options:
   template: gdpr         # gdpr, ccpa or generic
-  rate_limit_ms: 2000    # pause between emails
   daily_send_limit: 450  # keep under your provider's cap
-  # regions: [us, global]
-  # excluded_brokers: [spokeo]
-  # excluded_categories: [requires-id]   # brokers that demand an ID document
-  # broker_list: verified                # or broker_file: /path/to/your-list.yaml
-
-# inbox:                 # replies, for `delistd monitor`
-#   enabled: true
-#   provider: fastmail   # or server + port
-#   email: jane@example.org
-#   password: your-app-password
 ```
 
-**Templates.** `gdpr` invokes Article 17 (right to erasure) under EU law, `ccpa` the California Consumer Privacy Act, and `generic` references several laws and works anywhere. EU residents should pick `gdpr`: see [EU-NOTES.md](EU-NOTES.md).
-
-### Brokers
-
-The broker database (`data/brokers.yaml`) is compiled into the binary; `delistd update-brokers` pulls a fresh copy into `~/.delistd/brokers.yaml`. Add one with `delistd add-broker` or by hand:
-
-```yaml
-- id: example-broker
-  name: Example Broker
-  email: privacy@example.com
-  opt_out_url: https://example.com/optout
-  region: us            # us, eu or global
-  countries: [DE]       # optional: only people connected to these countries
-  category: people-search   # people-search, marketing, background-check, financial-b2b, data-intermediary, device-id-only, requires-id
-```
-
-`countries` is for brokers that hold one market's data (a German or Mexican credit bureau) and ask not to be sent requests from elsewhere. They're skipped for profiles whose `country` is outside the list; `send --broker <id>` overrides that.
-
-**A smaller list.** The full list carries some noise (dead addresses, companies that turn out not to be brokers). The *verified* list holds only confirmed data brokers with a current first-party privacy contact, built from registries and privacy notices across the US, EU, Latin America, New Zealand and Kenya (US entries are also checked against California's registry). It does not promise that a broker acts on a request; `status` and `pipeline` show what each one actually does. A weekly CI audit keeps the full list from rotting, clearing dead email domains and opening a PR.
-
-```bash
-./delistd send --list verified                   # one run (or options.broker_list: verified)
-./delistd send --broker spokeo,pipl              # explicit IDs
-./delistd send --region eu --category financial-b2b
-./delistd send --exclude broker-id --status never
-```
-
-`--broker`, `--region`, `--category` and `--exclude` repeat or take commas. `--status eligible` (the default) skips brokers sent to within 25 days; `never`, `failed` and `all` select by history. The web Brokers page has the same filters.
-
-### The Pipeline
-
-The Pipeline page (or `delistd pipeline`) lists what needs attention. Select a status card to see its requests or actions. **Responses** filters by response type and searches broker names, subjects and saved email bodies; **Action Required** also searches task notes. Filters live in the URL, so refresh and back/forward keep them. Clear "no records for you" replies show as **No data held**.
+Templates, optional profile fields, the inbox section, broker filters, the verified list, how a broker entry looks and the Pipeline page: [docs/configuration.md](docs/configuration.md). EU residents should pick the `gdpr` template: see [EU-NOTES.md](EU-NOTES.md).
 
 ## Security
 
