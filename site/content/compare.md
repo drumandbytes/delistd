@@ -57,7 +57,7 @@ Incogni and DeleteMe are services that remove your data for you. Delistd is a to
 
 ## Sources and date
 
-Checked on 10 November 2026. Vendors change prices and coverage, so use these to verify the figures above before you buy.
+Checked on 29 November 2026. Vendors change prices and coverage, so use these to verify the figures above before you buy.
 
 - Incogni plans, annual and monthly prices, 420+ site coverage, custom removals, exposure scanner, live phone support (Unlimited plans) and the 30-day guarantee: [incogni.com/pricing](https://incogni.com/pricing)
 - DeleteMe plans and prices ($129 a year for one person, $209 for two years), and quarterly reports: [joindeleteme.com/pricing](https://joindeleteme.com/pricing/).
