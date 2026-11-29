@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.0.0](https://github.com/drumandbytes/delistd/compare/v2.7.9...v3.0.0) (2026-11-29)
+
+
+### Features
+
+* 3.0, drop the Eraser names and rewrite the inherited code ([#307](https://github.com/drumandbytes/delistd/issues/307)) ([3d64d38](https://github.com/drumandbytes/delistd/commit/3d64d3859f53bf7d9f053eb0036b8776a8593c7f))
+
 ## [2.7.9](https://github.com/drumandbytes/delistd/compare/v2.7.8...v2.7.9) (2026-11-28)
 
 
