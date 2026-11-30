@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.0.1](https://github.com/drumandbytes/delistd/compare/v3.0.0...v3.0.1) (2026-11-30)
+
+
+### Bug Fixes
+
+* **brokers:** RealSource uses its privacy address and holds US records only ([#352](https://github.com/drumandbytes/delistd/issues/352)) ([c51d0d9](https://github.com/drumandbytes/delistd/commit/c51d0d9d4063d67c05d2ca3341372a0fb8647eef))
+
 ## [3.0.0](https://github.com/drumandbytes/delistd/compare/v2.7.9...v3.0.0) (2026-11-29)
 
 
