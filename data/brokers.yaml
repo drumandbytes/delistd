@@ -3894,11 +3894,14 @@ brokers:
       category: marketing
     - id: realsource
       name: Realsource, Inc
-      email: karolyn@realsourcedata.com
+      email: privacy@realsourcedata.com
       website: https://www.realsourcedata.com/
       opt_out_url: https://www.realsourcedata.com/do-not-sell-my-personal-information
       region: us
       category: marketing
+      notes: RealSource asked on 2026-11-30 to use privacy@realsourcedata.com (also listed in its privacy policy) instead of a named employee's address, and says it holds United States records only.
+      countries:
+        - US
     - id: recruitbot
       name: Recruitbot, Inc.
       email: ""
