@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.0.6](https://github.com/drumandbytes/delistd/compare/v3.0.5...v3.0.6) (2026-12-02)
+
+
+### Bug Fixes
+
+* **brokers:** scope 35 national credit bureaus and directories to their country ([#373](https://github.com/drumandbytes/delistd/issues/373)) ([fe1727b](https://github.com/drumandbytes/delistd/commit/fe1727bffdc8e2485476edd4dacc6ef5e5d059dc))
+* cross-process config lock; tell same-subject replies apart ([#374](https://github.com/drumandbytes/delistd/issues/374)) ([985c96a](https://github.com/drumandbytes/delistd/commit/985c96a4644e8b9f06584f87c7f1a24c0ab97563))
+
 ## [3.0.5](https://github.com/drumandbytes/delistd/compare/v3.0.4...v3.0.5) (2026-12-02)
 
 
