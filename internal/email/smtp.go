@@ -12,6 +12,7 @@ import (
 	"net"
 	"net/mail"
 	"net/smtp"
+	"net/textproto"
 	"strconv"
 	"strings"
 	"time"
@@ -134,6 +135,18 @@ func plainEnough(text string) bool {
 	return true
 }
 
+// errAuth marks a failure of the AUTH step. Auth failures are classified by
+// step and reply code, not by text: a broker's "550 not authorized" at RCPT
+// is not a login problem, and Batch stops after MaxAuthFailures of them.
+var errAuth = errors.New("authentication failed")
+
+// isAuthFailure: the AUTH step failed, or a later step got 530 (authentication
+// required) or 535 (credentials invalid), the codes RFC 4954 reserves for it.
+func isAuthFailure(err error) bool {
+	var tp *textproto.Error
+	return errors.Is(err, errAuth) || errors.As(err, &tp) && (tp.Code == 530 || tp.Code == 535)
+}
+
 // smtpErrors turns a low-level error into a message that is safe to store and
 // show: no server banners, hostnames or credentials. The first matching
 // fragment wins.
@@ -141,7 +154,6 @@ var smtpErrors = []struct {
 	fragments []string
 	message   string
 }{
-	{[]string{"auth"}, "SMTP authentication failed"},
 	{[]string{"certificate"}, "TLS certificate error"},
 	// "actively refused" is how Windows words a refused connection.
 	{[]string{"connection refused", "actively refused"}, "could not connect to the SMTP server (wrong host/port, or a local bridge like Proton Mail Bridge isn't running)"},
@@ -177,6 +189,9 @@ func rateLimitError(host string) error {
 }
 
 func sanitizeSMTPError(err error, host string) error {
+	if isAuthFailure(err) {
+		return errors.New("SMTP authentication failed")
+	}
 	text := strings.ToLower(err.Error())
 	for _, rule := range smtpErrors {
 		for _, f := range rule.fragments {
@@ -286,7 +301,7 @@ func (s *SMTPSender) transact(ctx context.Context, auth smtp.Auth, from, to stri
 
 	if auth != nil {
 		if err := client.Auth(auth); err != nil {
-			return fmt.Errorf("authentication failed: %w", err)
+			return fmt.Errorf("%w: %w", errAuth, err)
 		}
 	}
 	steps := []struct {

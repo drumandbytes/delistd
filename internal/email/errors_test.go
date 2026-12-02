@@ -3,7 +3,9 @@ package email
 import (
 	"context"
 	"errors"
+	"fmt"
 	"net"
+	"net/textproto"
 	"strconv"
 	"strings"
 	"testing"
@@ -15,7 +17,7 @@ import (
 // a short category instead.
 func TestSanitizeSMTPError(t *testing.T) {
 	for raw, want := range map[string]string{
-		"535 5.7.8 Authentication failed":             "SMTP authentication failed",
+		"550 5.7.1 Relaying not authorized":           "check your configuration",
 		"x509: certificate signed by unknown":         "TLS certificate error",
 		"dial tcp 127.0.0.1:1025: connection refused": "could not connect",
 		"server does not offer STARTTLS on port 25":   "does not support STARTTLS",
@@ -24,6 +26,22 @@ func TestSanitizeSMTPError(t *testing.T) {
 		if got := sanitizeSMTPError(errors.New(raw), "smtp.gmail.com").Error(); !strings.Contains(got, want) {
 			t.Errorf("%q -> %q, want %q", raw, got, want)
 		}
+	}
+}
+
+// Only a failure of the AUTH step itself is an auth failure.
+func TestSanitizeSMTPErrorAuthByStep(t *testing.T) {
+	err := fmt.Errorf("%w: %w", errAuth, errors.New("535 5.7.8 Bad credentials"))
+	if got := sanitizeSMTPError(err, "smtp.gmail.com").Error(); got != "SMTP authentication failed" {
+		t.Errorf("AUTH step failure -> %q", got)
+	}
+	locked := fmt.Errorf("sender rejected: %w", &textproto.Error{Code: 535, Msg: "5.7.8 locked"})
+	if got := sanitizeSMTPError(locked, "smtp.gmail.com").Error(); got != "SMTP authentication failed" {
+		t.Errorf("535 at MAIL -> %q", got)
+	}
+	notAuthorized := fmt.Errorf("recipient rejected: %w", &textproto.Error{Code: 550, Msg: "5.7.1 not authorized"})
+	if got := sanitizeSMTPError(notAuthorized, "smtp.gmail.com").Error(); strings.Contains(got, "auth") {
+		t.Errorf("550 not authorized at RCPT -> %q, want no auth wording", got)
 	}
 }
 
