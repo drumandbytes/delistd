@@ -33,10 +33,13 @@ func runInit() error {
 	var existing config.Config
 	updating := false
 	if _, statErr := os.Stat(configPath); statErr == nil {
-		if loaded, err := config.Load(configPath); err == nil {
-			existing = *loaded
-			updating = true
+		loaded, err := config.Load(configPath)
+		if err != nil {
+			// saving a fresh config over one we can't read would wipe it
+			return fmt.Errorf("can't read the existing config %s (fix or move it before re-running init): %w", configPath, err)
 		}
+		existing = *loaded
+		updating = true
 	}
 
 	if updating {
