@@ -82,6 +82,25 @@ func TestSendRefusesWhileCycleRuns(t *testing.T) {
 	}
 }
 
+// options.regions scopes the list like the web UI: global brokers count for
+// any region.
+func TestSendRegionsIncludeGlobal(t *testing.T) {
+	rl := smtptest.Start(t)
+	e := newCLIEnv(t, relayConfig(rl, "  regions: [eu]\n"))
+	raw, err := os.ReadFile(e.brokersPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(e.brokersPath, []byte(strings.Replace(string(raw), "region: us\n    category: people-search\n  - id: noemail", "region: global\n    category: people-search\n  - id: noemail", 1)), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	out, err := e.run(t, "", "send", "--dry-run")
+	if err != nil {
+		t.Fatal(err)
+	}
+	mustContain(t, out, "Dry run complete: 2 brokers")
+}
+
 func TestSendDryRunSkipsRateLimit(t *testing.T) {
 	rl := smtptest.Start(t)
 	cfg := strings.Replace(relayConfig(rl, ""), "rate_limit_ms: 1\n", "rate_limit_ms: 60000\n", 1)

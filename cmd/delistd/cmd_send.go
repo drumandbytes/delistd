@@ -7,6 +7,7 @@ import (
 	"github.com/drumandbytes/delistd/internal/country"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"time"
 
@@ -119,12 +120,14 @@ func profileBrokers(cfg *config.Config, activeProfile config.NamedProfile) ([]br
 		return nil, fmt.Errorf("unknown broker ID(s): %s", strings.Join(unknown, ", "))
 	}
 
-	selectedRegions := cfg.Options.Regions
-	if len(regions) > 0 {
-		selectedRegions = regions
-	}
 	excluded := append(append([]string{}, cfg.Options.ExcludedBrokers...), excludedIDs...)
-	brokers := brokerDB.Select(brokerIDs, selectedRegions, categories, excluded, cfg.Options.ExcludedCategories)
+	brokers := brokerDB.Select(brokerIDs, regions, categories, excluded, cfg.Options.ExcludedCategories)
+	// --region is an exact filter; without it options.regions scopes the list
+	// the way the web UI does, so global brokers count for any region.
+	if len(regions) == 0 {
+		scope := broker.Set(cfg.Options.Regions)
+		brokers = slices.DeleteFunc(brokers, func(b broker.Broker) bool { return !b.InRegions(scope) })
+	}
 	// Naming brokers with --broker is a deliberate choice (e.g. a past
 	// address in their country), so only the default selection is scoped.
 	if inScope := broker.ForCountry(brokers, activeProfile.Country); len(brokerIDs) == 0 && len(inScope) < len(brokers) {
