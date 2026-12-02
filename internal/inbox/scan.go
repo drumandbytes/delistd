@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"log"
+	"time"
 
 	"github.com/drumandbytes/delistd/internal/history"
 )
@@ -164,7 +165,10 @@ func RecordReplyForProfile(store *history.Store, e *Email, profileID string, rec
 		if err := store.ResolveNoData(profileID, e.BrokerID, false); err != nil {
 			return classified, ReplyNew, err
 		}
-	} else {
+	} else if bs, err := store.GetBrokerStatus(profileID, e.BrokerID); err == nil &&
+		!e.ReceivedAt.Before(bs.LastSent.Truncate(time.Second)) {
+		// a reply older than the latest send answers an earlier request, not
+		// the re-sent one (mail dates have whole seconds, hence the truncate)
 		_ = store.UpdatePipelineStatus(profileID, e.BrokerID, pipelineStatusFor(classified.Type))
 	}
 	return classified, ReplyNew, nil
