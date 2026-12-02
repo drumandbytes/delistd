@@ -105,6 +105,10 @@ public. So EU expansion is per-country research. The sources worth mining:
   Post Direkt, AZ Direct. Most take requests only through a form or DSR portal
   (so they're tracked outside `brokers.yaml` per EU-NOTES.md), but the ones
   with a direct privacy address belong in the list.
+  Bureaus that only hold their own country's residents (Creditreform
+  Schweiz, CRIF Schweiz, Creditreform DE) must be added with `countries: [XX]`.
+  Unscoped, every profile sends them requests and they complain (Creditreform
+  Schweiz did, 2026-12-02).
 - **YourOnlineChoices / EDAA** (youronlinechoices.eu): the European ad
   preference programme; participating companies have a defined opt-out.
 - **noyb** and **GDPRhub** case pages, name specific controllers.
