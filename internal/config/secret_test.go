@@ -110,8 +110,20 @@ func TestPasswordFromAnotherMachineIsNotDecrypted(t *testing.T) {
 	if err != nil {
 		t.Fatalf("an undecryptable password must not fail the load: %v", err)
 	}
-	if cfg.Email.SMTP.Password != "" {
-		t.Errorf("got %q on a different machine", cfg.Email.SMTP.Password)
+	stored := cfg.Email.SMTP.Password
+	if !strings.HasPrefix(stored, secretPrefix) {
+		t.Fatalf("got %q on a different machine, want the ciphertext kept", stored)
+	}
+	if _, err := Reveal(stored); err == nil {
+		t.Error("an undecryptable password was handed out as a literal")
+	}
+	// saving here must not wipe it: back on the first machine it opens again
+	if err := Save(p, cfg); err != nil {
+		t.Fatal(err)
+	}
+	withMachineID(t, "machine-one")
+	if cfg, err = Load(p); err != nil || cfg.Email.SMTP.Password != "pw" {
+		t.Errorf("after a save elsewhere: %q, %v", cfg.Email.SMTP.Password, err)
 	}
 }
 

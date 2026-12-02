@@ -121,7 +121,7 @@ func (c *Config) applyDefaults() {
 }
 
 // decryptPasswords turns each stored password into plaintext in memory (when
-// decrypt is set) and reports whether any was stored unencrypted (a legacy
+// decrypt is set; one that can't be decrypted stays encrypted) and reports whether any was stored unencrypted (a legacy
 // file, to be re-saved encrypted). Passphrase-protected values stay as they
 // are until Reveal.
 func (c *Config) decryptPasswords(decrypt bool) (foundPlaintext bool) {
@@ -133,8 +133,11 @@ func (c *Config) decryptPasswords(decrypt bool) (foundPlaintext bool) {
 		default:
 			plain, err := decryptSecret(*p)
 			if err != nil {
+				// keep the ciphertext: blanking it would let the next Save
+				// erase the password for good (say the machine ID read failed
+				// this once). Reveal refuses it, so it is never sent as-is.
 				fmt.Fprintf(os.Stderr, "WARNING: %v; re-enter it with `delistd init` or in Settings\n", err)
-				plain = ""
+				return
 			}
 			*p = plain
 		}
