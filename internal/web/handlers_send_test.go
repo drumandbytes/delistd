@@ -84,6 +84,7 @@ func TestSendOneRecordsRejectedRecipient(t *testing.T) {
 
 func TestSendOneRefusals(t *testing.T) {
 	relay := smtptest.Start(t)
+	var sub *testing.T // the running subtest; a parent cleanup would run after its TempDir is removed
 	cases := []struct {
 		name, target string
 		mutate       func(s *Server)
@@ -129,7 +130,7 @@ func TestSendOneRefusals(t *testing.T) {
 		{"active job", "/api/send/spokeo", func(s *Server) { s.jobManager.Create(1, "default") }, http.StatusConflict, "running right now"},
 		{"cycle lock held", "/api/send/spokeo", func(s *Server) {
 			release, _, _ := schedule.TryLock(s.dataDir)
-			t.Cleanup(release)
+			sub.Cleanup(release) // before TempDir removal: Windows can't delete a locked file
 		}, http.StatusConflict, "running right now"},
 		{"bad template", "/api/send/spokeo", func(s *Server) {
 			c := *s.getConfig()
@@ -139,6 +140,7 @@ func TestSendOneRefusals(t *testing.T) {
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {
+			sub = t
 			s := sendServer(t, relay)
 			if c.mutate != nil {
 				c.mutate(s)
