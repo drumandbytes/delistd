@@ -76,7 +76,7 @@ type Email struct {
 type Engine struct {
 	mu            sync.RWMutex
 	byName        map[string]*template.Template
-	customSubject string // "" = use the default subject
+	customSubject *template.Template // nil = use the default subject
 }
 
 // NewEngine parses every embedded template.
@@ -100,20 +100,26 @@ func NewEngine() (*Engine, error) {
 }
 
 // ParseCustom splits an optional leading "Subject: ..." line off body and
-// parses the rest as a template.
-func ParseCustom(body string) (*template.Template, string, error) {
+// parses both as templates. subject is nil when there is no subject line.
+func ParseCustom(body string) (tmpl, subject *template.Template, err error) {
 	body = strings.ReplaceAll(body, "\r\n", "\n")
-	var subject string
+	if strings.Contains(body, "\r") {
+		// a lone CR would end up in the subject header or SMTP body and fail every send
+		return nil, nil, fmt.Errorf("template contains a stray carriage return (\\r)")
+	}
 	if first, rest, _ := strings.Cut(body, "\n"); strings.HasPrefix(strings.ToLower(first), "subject:") {
-		subject = strings.TrimSpace(first[len("subject:"):])
+		if s := strings.TrimSpace(first[len("subject:"):]); s != "" {
+			if subject, err = template.New(CustomName + "-subject").Option("missingkey=error").Parse(s); err != nil {
+				return nil, nil, fmt.Errorf("invalid subject: %w", err)
+			}
+		}
 		body = strings.TrimLeft(rest, "\n")
 	}
 	if strings.TrimSpace(body) == "" {
-		return nil, "", fmt.Errorf("template body is empty")
+		return nil, nil, fmt.Errorf("template body is empty")
 	}
-	tmpl, err := template.New(CustomName).Option("missingkey=error").Parse(body)
-	if err != nil {
-		return nil, "", fmt.Errorf("invalid template: %w", err)
+	if tmpl, err = template.New(CustomName).Option("missingkey=error").Parse(body); err != nil {
+		return nil, nil, fmt.Errorf("invalid template: %w", err)
 	}
 	return tmpl, subject, nil
 }
@@ -121,9 +127,14 @@ func ParseCustom(body string) (*template.Template, string, error) {
 // CheckCustom reports whether body parses and renders, so a bad field name
 // fails here and not at send time.
 func CheckCustom(body string) error {
-	tmpl, _, err := ParseCustom(body)
+	tmpl, subject, err := ParseCustom(body)
 	if err != nil {
 		return err
+	}
+	if subject != nil {
+		if err := subject.Execute(io.Discard, EmailData{}); err != nil {
+			return err
+		}
 	}
 	return tmpl.Execute(io.Discard, EmailData{})
 }
@@ -134,7 +145,7 @@ func (e *Engine) SetCustom(body string) error {
 	defer e.mu.Unlock()
 	if strings.TrimSpace(body) == "" {
 		delete(e.byName, CustomName)
-		e.customSubject = ""
+		e.customSubject = nil
 		return nil
 	}
 	tmpl, subject, err := ParseCustom(body)
@@ -163,15 +174,20 @@ func (e *Engine) Render(name string, profile config.Profile, b broker.Broker) (*
 		return nil, fmt.Errorf("unknown template: %s", name)
 	}
 
+	data := newEmailData(name, profile, b, time.Now())
 	var body bytes.Buffer
-	if err := tmpl.Execute(&body, newEmailData(name, profile, b, time.Now())); err != nil {
+	if err := tmpl.Execute(&body, data); err != nil {
 		return nil, fmt.Errorf("failed to render template: %w", err)
 	}
 
 	subject, ok := subjects[name]
 	switch {
-	case name == CustomName && custom != "":
-		subject = custom
+	case name == CustomName && custom != nil:
+		var s bytes.Buffer
+		if err := custom.Execute(&s, data); err != nil {
+			return nil, fmt.Errorf("failed to render subject: %w", err)
+		}
+		subject = s.String()
 	case !ok:
 		subject = defaultSubject
 	}
