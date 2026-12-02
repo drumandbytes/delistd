@@ -190,7 +190,7 @@ func TestMailFormOAuthRoundTrip(t *testing.T) {
 
 func TestKeepStoredOnlyForTheSameKindOfSignIn(t *testing.T) {
 	f := mailForm{Username: "a@outlook.com", OAuth: true, ClientID: "cid"}
-	f.keepStored("a@outlook.com", "tok", config.AuthOAuth2, "cid")
+	f.keepStored("a@outlook.com", "tok", config.AuthOAuth2, "cid", true)
 	if f.Password != "tok" {
 		t.Fatalf("same sign-in not kept: %q", f.Password)
 	}
@@ -200,20 +200,25 @@ func TestKeepStoredOnlyForTheSameKindOfSignIn(t *testing.T) {
 		{"someone@else.org", config.AuthOAuth2, "cid"}, // other login
 	} {
 		g := mailForm{Username: "a@outlook.com", OAuth: true, ClientID: "cid"}
-		g.keepStored(tc.user, "tok", tc.auth, tc.cid)
+		g.keepStored(tc.user, "tok", tc.auth, tc.cid, true)
 		if g.Password != "" {
 			t.Errorf("%+v kept %q", tc, g.Password)
 		}
 	}
 	pw := mailForm{Username: "a@gmail.com"}
-	pw.keepStored("a@gmail.com", "apppw", "", "")
+	pw.keepStored("a@gmail.com", "apppw", "", "", true)
 	oa := mailForm{Username: "a@gmail.com"}
-	oa.keepStored("a@gmail.com", "tok", config.AuthOAuth2, "cid")
+	oa.keepStored("a@gmail.com", "tok", config.AuthOAuth2, "cid", true)
 	if pw.Password != "apppw" || oa.Password != "" {
 		t.Fatalf("password account: %q / %q", pw.Password, oa.Password)
 	}
+	moved := mailForm{Username: "a@gmail.com"}
+	moved.keepStored("a@gmail.com", "apppw", "", "", false)
+	if moved.Password != "" {
+		t.Fatal("saved password reused for a changed server")
+	}
 	filled := mailForm{Username: "a@gmail.com", Password: "new"}
-	filled.keepStored("a@gmail.com", "old", "", "")
+	filled.keepStored("a@gmail.com", "old", "", "", true)
 	if filled.Password != "new" {
 		t.Fatal("typed password overwritten")
 	}

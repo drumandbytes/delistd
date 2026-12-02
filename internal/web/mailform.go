@@ -173,16 +173,21 @@ func newMailFormView(mode string, f mailForm, errors map[string]string) mailForm
 }
 
 // keepStored reuses the saved secret when the form left it blank for the same
-// login, and for OAuth only when it is the same kind of sign-in (a saved app
-// password is not a refresh token).
-func (f *mailForm) keepStored(user, secret, auth, clientID string) {
-	if f.Password != "" || !strings.EqualFold(f.Username, user) {
+// login on the same server(s), and for OAuth only when it is the same kind of
+// sign-in (a saved app password is not a refresh token). sameServer guards
+// against a blank-password post that points the saved secret at another host.
+func (f *mailForm) keepStored(user, secret, auth, clientID string, sameServer bool) {
+	if f.Password != "" || !sameServer || !strings.EqualFold(f.Username, user) {
 		return
 	}
 	if (auth == config.AuthOAuth2) != f.OAuth || (f.OAuth && clientID != f.ClientID) {
 		return
 	}
 	f.Password = secret
+}
+
+func sameServer(host string, port int, savedHost string, savedPort int) bool {
+	return strings.EqualFold(host, savedHost) && port == savedPort
 }
 
 // providersForForm is config.Providers with the Outlook OAuth entry before

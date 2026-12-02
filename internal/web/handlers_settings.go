@@ -148,7 +148,10 @@ func (s *Server) handleSettingsInbox(w http.ResponseWriter, r *http.Request) {
 		cfg = &config.Config{}
 	}
 	form := readMailForm(r)
-	form.keepStored(cfg.Inbox.Email, cfg.Inbox.Password, cfg.Inbox.Auth, cfg.Inbox.ClientID)
+	saved := cfg.Inbox
+	config.ApplyInboxDefaults(&saved) // provider-only blocks have no server yet
+	form.keepStored(cfg.Inbox.Email, cfg.Inbox.Password, cfg.Inbox.Auth, cfg.Inbox.ClientID,
+		sameServer(form.IMAPHost, form.IMAPPort, saved.Server, saved.Port))
 	errors := form.validate("imap", true)
 	if len(errors) > 0 {
 		s.renderSettings(w, r, map[string]interface{}{
