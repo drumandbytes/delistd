@@ -2,17 +2,21 @@ package web
 
 import (
 	"fmt"
+	"io"
 	"net/http"
 	"net/http/httptest"
 	"strings"
 	"sync"
 	"sync/atomic"
 	"testing"
+	"time"
 
 	"github.com/drumandbytes/delistd/internal/broker"
 	"github.com/drumandbytes/delistd/internal/config"
 	"github.com/drumandbytes/delistd/internal/schedule"
 	emaTemplate "github.com/drumandbytes/delistd/internal/template"
+	"github.com/go-chi/chi/v5"
+	"github.com/go-chi/chi/v5/middleware"
 )
 
 // newTestServer builds a minimal *Server suitable for unit tests that don't
@@ -428,5 +432,36 @@ func TestCountryHiddenCountsOutOfScopeBrokers(t *testing.T) {
 	s.config.Store(nil)
 	if n, _ := s.countryHidden("default"); n != 0 {
 		t.Errorf("no config should hide nothing, got %d", n)
+	}
+}
+
+// A long route answers after the server's WriteTimeout, through the
+// middleware's wrapped writers; without long the reply is dropped.
+func TestLongRouteOutlivesWriteTimeout(t *testing.T) {
+	slow := func(w http.ResponseWriter, _ *http.Request) {
+		time.Sleep(200 * time.Millisecond)
+		_, _ = w.Write([]byte("ok"))
+	}
+	for _, c := range []struct {
+		h    http.HandlerFunc
+		want bool
+	}{{long(slow), true}, {slow, false}} {
+		r := chi.NewRouter()
+		r.Use(middleware.Logger, middleware.Compress(5))
+		r.Post("/", c.h)
+		srv := httptest.NewUnstartedServer(r)
+		srv.Config.WriteTimeout = 50 * time.Millisecond
+		srv.Start()
+		resp, err := srv.Client().Post(srv.URL, "text/plain", nil)
+		got := err == nil
+		if got {
+			body, rerr := io.ReadAll(resp.Body)
+			_ = resp.Body.Close()
+			got = rerr == nil && string(body) == "ok"
+		}
+		srv.Close()
+		if got != c.want {
+			t.Errorf("answered = %v, want %v (err %v)", got, c.want, err)
+		}
 	}
 }
