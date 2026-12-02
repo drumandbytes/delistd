@@ -7,6 +7,8 @@ import (
 	"os"
 	"path/filepath"
 	"time"
+
+	"github.com/drumandbytes/delistd/internal/fsutil"
 )
 
 // State is the outcome of the last cycle, written by every mode so
@@ -25,11 +27,11 @@ func SaveState(dir string, s State) error {
 	if err != nil {
 		return err
 	}
-	tmp := statePath(dir) + ".tmp"
-	if err := os.WriteFile(tmp, data, 0600); err != nil {
+	// a unique temp file and fsync: serve, auto and the OS job can save at once
+	if err := fsutil.WriteFileAtomic(statePath(dir), data, 0o600); err != nil {
 		return fmt.Errorf("failed to write schedule state: %w", err)
 	}
-	return os.Rename(tmp, statePath(dir))
+	return nil
 }
 
 // LoadState returns nil, nil when no cycle has run yet.
