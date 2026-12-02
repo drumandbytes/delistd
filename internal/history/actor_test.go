@@ -68,4 +68,12 @@ func TestPipelineActorIsRecordedAndExported(t *testing.T) {
 	if latest[0].PipelineActor != "human" {
 		t.Fatalf("override actor=%q", latest[0].PipelineActor)
 	}
+	// an automated re-apply of the same stage keeps the human actor
+	if err := s.UpdatePipelineStatus("default", "acme", PipelineConfirmed); err != nil {
+		t.Fatal(err)
+	}
+	latest, _ = s.LatestRequests("default")
+	if latest[0].PipelineActor != "human" {
+		t.Fatalf("automated re-apply erased actor: %q", latest[0].PipelineActor)
+	}
 }

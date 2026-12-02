@@ -108,11 +108,15 @@ func (db *BrokerDatabase) MarkEmailUnreachable(email, reason string) *Broker {
 	if b == nil {
 		return nil
 	}
+	markUnreachable(b, reason, time.Now().Format("2006-01-02"))
+	return b
+}
+
+func markUnreachable(b *Broker, reason, date string) {
 	note := fmt.Sprintf("Email %s became undeliverable (%s, %s) - cleared, needs a working address.",
-		b.Email, reason, time.Now().Format("2006-01-02"))
+		b.Email, reason, date)
 	b.Email = ""
 	b.Notes = strings.TrimSpace(b.Notes + " " + note)
-	return b
 }
 
 // Save writes the list as YAML, atomically.

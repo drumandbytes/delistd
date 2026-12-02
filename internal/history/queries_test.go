@@ -280,13 +280,6 @@ func TestBrokerResponseQueries(t *testing.T) {
 	if found, err := s.FindBrokerResponseBySubject("a", "acme", "nope"); err != nil || found != nil {
 		t.Errorf("missing subject = %+v, %v; want nil, nil", found, err)
 	}
-
-	if err := s.ClearBrokerResponses(); err != nil {
-		t.Fatal(err)
-	}
-	if all, _ := s.GetAllBrokerResponses(); len(all) != 0 {
-		t.Errorf("ClearBrokerResponses left %d rows", len(all))
-	}
 }
 
 func TestGetBrokerResponseByIDMissing(t *testing.T) {
@@ -334,6 +327,15 @@ func TestFormsWithStatus(t *testing.T) {
 
 	form("done-task")
 	task("done-task", "completed")
+	form("next-cycle")
+	task("next-cycle", "completed")
+	// age the first cycle: rows written in the same clock tick (Windows) would all tie
+	for _, tbl := range []string{"broker_responses", "pending_tasks"} {
+		if _, err := s.exec(`UPDATE `+tbl+` SET created_at = ? WHERE broker_id = 'next-cycle'`, now.Add(-30*24*time.Hour)); err != nil {
+			t.Fatal(err)
+		}
+	}
+	form("next-cycle") // a newer form, after that task was done
 	form("skip-task")
 	task("skip-task", "skipped")
 	form("captcha")
@@ -367,7 +369,7 @@ func TestFormsWithStatus(t *testing.T) {
 	want := map[string]string{
 		"done-task": "filled", "skip-task": "skipped", "captcha": "captcha",
 		"filled": "filled", "confirmed": "filled", "failed": "failed",
-		"rejected": "skipped", "pending": "pending",
+		"rejected": "skipped", "pending": "pending", "next-cycle": "pending",
 	}
 	if len(got) != len(want) {
 		t.Errorf("forms = %v, want %v", got, want)
@@ -379,7 +381,7 @@ func TestFormsWithStatus(t *testing.T) {
 	}
 
 	pending, filled, captcha, failed, skipped, err := s.GetFormStats("a")
-	if err != nil || pending != 1 || filled != 3 || captcha != 1 || failed != 1 || skipped != 2 {
+	if err != nil || pending != 2 || filled != 3 || captcha != 1 || failed != 1 || skipped != 2 {
 		t.Errorf("GetFormStats = %d %d %d %d %d, %v", pending, filled, captcha, failed, skipped, err)
 	}
 	if forms, _ := s.GetFormsWithStatus("b"); len(forms) != 0 {
@@ -492,7 +494,6 @@ func TestClosedStoreReturnsErrors(t *testing.T) {
 	errs["UpdateBrokerResponseClassification"] = s.UpdateBrokerResponseClassification(1, "", "success", "", "", 1, false)
 	errs["UpdateBrokerResponseBody"] = s.UpdateBrokerResponseBody(1, "", "b")
 	errs["MarkBrokerResponseReviewed"] = s.MarkBrokerResponseReviewed(1, "")
-	errs["ClearBrokerResponses"] = s.ClearBrokerResponses()
 	_, errs["GetAllBrokerResponses"] = s.GetAllBrokerResponses()
 	_, errs["GetResponseStats"] = s.GetResponseStats("")
 	_, errs["GetFormsWithStatus"] = s.GetFormsWithStatus("")

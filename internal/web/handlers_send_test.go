@@ -12,6 +12,7 @@ import (
 	"github.com/drumandbytes/delistd/internal/config"
 	"github.com/drumandbytes/delistd/internal/email"
 	"github.com/drumandbytes/delistd/internal/history"
+	"github.com/drumandbytes/delistd/internal/schedule"
 	"github.com/drumandbytes/delistd/internal/smtptest"
 )
 
@@ -83,6 +84,7 @@ func TestSendOneRecordsRejectedRecipient(t *testing.T) {
 
 func TestSendOneRefusals(t *testing.T) {
 	relay := smtptest.Start(t)
+	var sub *testing.T // the running subtest; a parent cleanup would run after its TempDir is removed
 	cases := []struct {
 		name, target string
 		mutate       func(s *Server)
@@ -106,6 +108,30 @@ func TestSendOneRefusals(t *testing.T) {
 			s.config.Store(&c)
 		}, http.StatusBadRequest, "dry_run"},
 		{"no broker email", "/api/send/noemail", nil, http.StatusBadRequest, "No email on file"},
+		{"excluded", "/api/send/spokeo", func(s *Server) {
+			c := *s.getConfig()
+			c.Options.ExcludedBrokers = []string{"spokeo"}
+			s.config.Store(&c)
+		}, http.StatusConflict, "excluded"},
+		{"outside regions", "/api/send/spokeo", func(s *Server) {
+			c := *s.getConfig()
+			c.Options.Regions = []string{"eu"}
+			s.config.Store(&c)
+		}, http.StatusConflict, "outside your regions"},
+		{"cooldown", "/api/send/spokeo", func(s *Server) {
+			_ = s.historyStore.Add(&history.Record{ProfileID: "default", BrokerID: "spokeo", Status: history.StatusSent, SentAt: time.Now()})
+		}, http.StatusConflict, "last 25 days"},
+		{"daily limit", "/api/send/spokeo", func(s *Server) {
+			c := *s.getConfig()
+			c.Options.DailySendLimit = 1
+			s.config.Store(&c)
+			_ = s.historyStore.Add(&history.Record{ProfileID: "default", BrokerID: "acme-eu", Status: history.StatusSent, SentAt: time.Now()})
+		}, http.StatusConflict, "Daily limit of 1"},
+		{"active job", "/api/send/spokeo", func(s *Server) { s.jobManager.Create(1, "default") }, http.StatusConflict, "running right now"},
+		{"cycle lock held", "/api/send/spokeo", func(s *Server) {
+			release, _, _ := schedule.TryLock(s.dataDir)
+			sub.Cleanup(release) // before TempDir removal: Windows can't delete a locked file
+		}, http.StatusConflict, "running right now"},
 		{"bad template", "/api/send/spokeo", func(s *Server) {
 			c := *s.getConfig()
 			c.Options.Template = "nope"
@@ -114,6 +140,7 @@ func TestSendOneRefusals(t *testing.T) {
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {
+			sub = t
 			s := sendServer(t, relay)
 			if c.mutate != nil {
 				c.mutate(s)
@@ -255,9 +282,9 @@ func TestProcessSendJobStopsOnRepeatedAuthFailures(t *testing.T) {
 	}
 }
 
-// A job whose profile was deleted mid-flight falls back to the first
-// profile rather than crashing; a cancelled job sends nothing.
-func TestProcessSendJobProfileFallbackAndCancel(t *testing.T) {
+// A job whose profile was deleted mid-flight stops without sending as
+// another profile; a cancelled job sends nothing.
+func TestProcessSendJobDeletedProfileAndCancel(t *testing.T) {
 	relay := smtptest.Start(t)
 	s := sendServer(t, relay)
 	em := s.getConfig().Email
@@ -265,17 +292,17 @@ func TestProcessSendJobProfileFallbackAndCancel(t *testing.T) {
 
 	job := s.jobManager.Create(1, "deleted-profile")
 	s.processSendJob(job, brokersToSend(s, "spokeo"), sender)
-	if snap := readJob(t, job); snap.Sent != 1 {
-		t.Errorf("fallback job = %+v", snap)
+	if job.GetStatus() != JobStatusCompleted || job.ErrorType != "profile" {
+		t.Errorf("job status %s, errorType %q; want stopped for profile", job.GetStatus(), job.ErrorType)
 	}
-	if recs, _ := s.historyStore.GetRecentRequests("default", 10); len(recs) != 1 {
-		t.Errorf("send not recorded under the fallback profile: %+v", recs)
+	if got := relay.Recipients(); len(got) != 0 {
+		t.Errorf("deleted-profile job sent as another profile: %v", got)
 	}
 
 	cancelled := s.jobManager.Create(1, "default")
 	cancelled.Cancel()
 	s.processSendJob(cancelled, brokersToSend(s, "acme-eu"), sender)
-	if got := relay.Recipients(); len(got) != 1 {
+	if got := relay.Recipients(); len(got) != 0 {
 		t.Errorf("cancelled job still sent: %v", got)
 	}
 }

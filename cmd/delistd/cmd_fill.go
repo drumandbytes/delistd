@@ -92,7 +92,7 @@ func runFill(brokerID, formURL string, headless, headlessFlagSet, autoSubmit boo
 	// NavigateAndFill types personal data into whatever page it is given and
 	// form URLs can come from email (untrusted), so it only visits known
 	// broker domains.
-	brokerDB, err := broker.Load(brokerFile)
+	brokerDB, err := broker.LoadList(brokerFile, cfg.Options.BrokerFile, cfg.Options.BrokerList)
 	if err != nil {
 		return fmt.Errorf("failed to load brokers: %w", err)
 	}

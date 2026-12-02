@@ -19,6 +19,17 @@ func TestParseAndEmbeddedLoad(t *testing.T) {
 	}
 }
 
+// A user list's email that isn't one bare address is dropped, not passed on to a To: header.
+func TestParseDropsInjectedEmail(t *testing.T) {
+	db, err := Parse([]byte("brokers:\n  - id: a\n    name: A\n    email: \"a@x.com\\r\\nBcc: evil@x.com\"\n  - id: b\n    name: B\n    email: b@x.com\n"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if db.Brokers[0].Email != "" || db.Brokers[1].Email != "b@x.com" {
+		t.Fatalf("emails = %q, %q", db.Brokers[0].Email, db.Brokers[1].Email)
+	}
+}
+
 func TestLoadPrecedence(t *testing.T) {
 	// HOME override so UserBrokersPath() points into a temp dir.
 	tmp := t.TempDir()

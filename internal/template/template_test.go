@@ -82,4 +82,17 @@ func TestCustomSubjectLine(t *testing.T) {
 	if mail.Subject != "Erase me" || mail.Body != "Body for Acme" {
 		t.Errorf("got %q / %q", mail.Subject, mail.Body)
 	}
+
+	// the subject line is a template too
+	if err := e.SetCustom("Subject: Erasure for {{.BrokerName}}\n\nBody"); err != nil {
+		t.Fatal(err)
+	}
+	if mail, err = e.Render(CustomName, config.Profile{}, broker.Broker{Name: "Acme"}); err != nil || mail.Subject != "Erasure for Acme" {
+		t.Errorf("subject = %q, err %v", mail.Subject, err)
+	}
+	for _, bad := range []string{"Subject: {{.Nope}}\n\nBody", "Subject: hi\rBcc: x\n\nBody", "Body\rmore"} {
+		if err := CheckCustom(bad); err == nil {
+			t.Errorf("%q accepted", bad)
+		}
+	}
 }

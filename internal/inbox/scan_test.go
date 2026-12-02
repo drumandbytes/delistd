@@ -14,7 +14,7 @@ func TestRecordReply(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer func() { _ = store.Close() }()
-	if err := store.Add(&history.Record{ProfileID: "jane", BrokerID: "acme", BrokerName: "Acme", Email: "privacy@acme.example", Template: "gdpr", Status: history.StatusSent, SentAt: time.Now()}); err != nil {
+	if err := store.Add(&history.Record{ProfileID: "jane", BrokerID: "acme", BrokerName: "Acme", Email: "privacy@acme.example", Template: "gdpr", Status: history.StatusSent, SentAt: time.Date(2026, 8, 31, 10, 0, 0, 0, time.UTC)}); err != nil {
 		t.Fatal(err)
 	}
 
@@ -43,5 +43,25 @@ func TestRecordReply(t *testing.T) {
 	all, _ := store.GetAllBrokerResponses()
 	if len(all) != 1 || all[0].ProfileID != "jane" || all[0].EmailBody == "" {
 		t.Fatalf("want one stored reply attributed to jane with its body, got %+v", all)
+	}
+}
+
+// A reply to an earlier request doesn't advance the request sent after it.
+func TestRecordReplyIgnoresReplyOlderThanLatestSend(t *testing.T) {
+	store, err := history.NewStore(filepath.Join(t.TempDir(), "history.db"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = store.Close() }()
+	sent := time.Date(2026, 9, 1, 10, 0, 0, 0, time.UTC)
+	if err := store.Add(&history.Record{ProfileID: "jane", BrokerID: "acme", BrokerName: "Acme", Email: "privacy@acme.example", Template: "gdpr", Status: history.StatusSent, SentAt: sent}); err != nil {
+		t.Fatal(err)
+	}
+	reply := &Email{BrokerID: "acme", Subject: "Re: Erasure request", Body: "We have deleted your personal data from our systems.", ReceivedAt: sent.AddDate(0, 0, -30)}
+	if _, outcome, err := RecordReply(store, reply, false); err != nil || outcome != ReplyNew {
+		t.Fatalf("outcome %v, err %v", outcome, err)
+	}
+	if reqs, _ := store.GetAllRequests("jane"); len(reqs) != 1 || reqs[0].PipelineStatus == history.PipelineConfirmed {
+		t.Errorf("old reply advanced the re-sent request: %+v", reqs)
 	}
 }

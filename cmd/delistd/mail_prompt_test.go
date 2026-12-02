@@ -39,3 +39,18 @@ func TestPromptMailAccountSES(t *testing.T) {
 		t.Fatalf("SES must be send-only, got inbox %+v", inbox)
 	}
 }
+
+// Only the password goes through the no-echo read; ordinary answers come from the reader.
+func TestPromptSecretOnlyForPassword(t *testing.T) {
+	old := readSecret
+	t.Cleanup(func() { readSecret = old })
+	readSecret = func(string) (string, error) { return "hidden-pw", nil }
+
+	r := scripted(t, "Ada")
+	if got := promptWithDefault(r, "First name", ""); got != "Ada" {
+		t.Fatalf("promptWithDefault = %q, want the typed answer", got)
+	}
+	if got := promptSecretWithDefault(r, "App password", "old"); got != "hidden-pw" {
+		t.Fatalf("promptSecretWithDefault = %q, want the no-echo read", got)
+	}
+}

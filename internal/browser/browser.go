@@ -3,10 +3,13 @@ package browser
 import (
 	"context"
 	"fmt"
+	"log"
 	"os"
+	"time"
 
 	"github.com/chromedp/cdproto/cdp"
 	"github.com/chromedp/cdproto/emulation"
+	"github.com/chromedp/cdproto/page"
 	"github.com/chromedp/chromedp"
 	"github.com/chromedp/chromedp/remote"
 
@@ -26,6 +29,8 @@ type Browser struct {
 	allocCancel context.CancelFunc
 	ctx         context.Context
 	cancel      context.CancelFunc
+
+	dialogsHandled bool // closeDialog is listening on ctx
 }
 
 // extraAllocatorOptions is appended to every launch. Tests use it to run Chrome
@@ -93,7 +98,29 @@ func (b *Browser) start() error {
 		}
 		return err
 	}
+	if !b.dialogsHandled {
+		if err := chromedp.Listen(b.ctx, b.closeDialog); err != nil {
+			return err
+		}
+		b.dialogsHandled = true
+	}
 	return nil
+}
+
+// closeDialog accepts every alert, confirm, prompt and beforeunload. An open
+// dialog blocks every later evaluate on the page until the call times out.
+func (b *Browser) closeDialog(ev any) {
+	e, ok := ev.(*page.EventJavascriptDialogOpening)
+	if !ok {
+		return
+	}
+	log.Printf("browser: accepting a JavaScript %s dialog: %q", e.Type, e.Message)
+	// a listener must not send commands itself (chromedp.Listen)
+	go func() {
+		ctx, cancel := context.WithTimeout(b.ctx, 10*time.Second)
+		defer cancel()
+		_, _ = chromedp.Call(ctx, page.HandleJavaScriptDialog, page.HandleJavaScriptDialogParams{Accept: true})
+	}()
 }
 
 // Close shuts Chrome down.

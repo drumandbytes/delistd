@@ -99,6 +99,9 @@ func TestFetchBrokerAndBounceEmails(t *testing.T) {
 	f.Deliver(t, "INBOX", "friend@example.com", "Lunch?", "Tomorrow?")
 	f.Deliver(t, "INBOX", "Mail Delivery Subsystem <mailer-daemon@googlemail.com>", "Delivery Status Notification (Failure)",
 		"Delivery to the following recipient failed permanently: gone@deadbroker.example")
+	// a delay warning is not a dead address
+	f.Deliver(t, "INBOX", "Mail Delivery Subsystem <mailer-daemon@googlemail.com>", "Delivery Status Notification (Delay)",
+		"Delivery to the following recipient has been delayed: slow@acme.example. Gmail will retry for 46 more hours.")
 	m := f.connect(t)
 
 	emails, err := m.FetchBrokerEmails(context.Background(), 7)
@@ -206,6 +209,24 @@ func TestScanAndStoreArchives(t *testing.T) {
 				t.Errorf("rescan = %+v, %v", res, err)
 			}
 		})
+	}
+}
+
+// A reply that could not be stored stays in INBOX for the next scan.
+func TestScanAndStoreKeepsUnstoredInInbox(t *testing.T) {
+	f := newIMAPFixture(t, false)
+	f.cfg.AutoArchive = true
+	f.Deliver(t, "INBOX", "privacy@acme.example", "Re: Erasure request", "We have deleted your personal data from our systems.")
+	before := f.Count(t, "INBOX")
+	m := f.connect(t)
+	store, err := history.NewStore(filepath.Join(t.TempDir(), "history.db"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	_ = store.Close()
+	res, err := m.ScanAndStore(context.Background(), store, ScanOptions{Days: 7})
+	if err != nil || res.Archived != 0 || f.Count(t, "INBOX") != before {
+		t.Errorf("result %+v, %v; INBOX %d, was %d", res, err, f.Count(t, "INBOX"), before)
 	}
 }
 

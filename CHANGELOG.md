@@ -1,5 +1,27 @@
 # Changelog
 
+## [3.0.4](https://github.com/drumandbytes/delistd/compare/v3.0.3...v3.0.4) (2026-12-02)
+
+
+### Bug Fixes
+
+* inbox and history findings from the repo audit ([#363](https://github.com/drumandbytes/delistd/issues/363)) ([175ef11](https://github.com/drumandbytes/delistd/commit/175ef1154ec668f68e7eec062d9acd4f82432c63))
+
+## [3.0.3](https://github.com/drumandbytes/delistd/compare/v3.0.2...v3.0.3) (2026-12-02)
+
+
+### Bug Fixes
+
+* init, site, broker email and export findings from the repo audit ([#367](https://github.com/drumandbytes/delistd/issues/367)) ([1175330](https://github.com/drumandbytes/delistd/commit/11753307c71641f10b11f4a98c4c2fc75cf87115))
+* security findings from the repo audit ([#366](https://github.com/drumandbytes/delistd/issues/366)) ([e7dc961](https://github.com/drumandbytes/delistd/commit/e7dc96108789b21b56e99e6637d5458df18ea58e))
+
+## [3.0.2](https://github.com/drumandbytes/delistd/compare/v3.0.1...v3.0.2) (2026-12-02)
+
+
+### Bug Fixes
+
+* **brokers:** scope Swiss credit bureaus to Swiss residents ([#360](https://github.com/drumandbytes/delistd/issues/360)) ([aad7226](https://github.com/drumandbytes/delistd/commit/aad7226f98d0633c1b308ad4254877a6c75b1b1a))
+
 ## [3.0.1](https://github.com/drumandbytes/delistd/compare/v3.0.0...v3.0.1) (2026-11-30)
 
 

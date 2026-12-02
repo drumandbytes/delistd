@@ -13,6 +13,7 @@ import (
 	"github.com/drumandbytes/delistd/internal/broker"
 	"github.com/drumandbytes/delistd/internal/config"
 	"github.com/drumandbytes/delistd/internal/history"
+	"github.com/drumandbytes/delistd/internal/oauth"
 	"github.com/drumandbytes/delistd/internal/template"
 	"github.com/drumandbytes/delistd/internal/web"
 	"github.com/spf13/cobra"
@@ -94,6 +95,13 @@ func runServeWithHosts(port int, listen string, allowedHostsRaw string) error {
 	server, err := web.NewServer(port, cfg, configPath, brokerDB, store, tmplEngine)
 	if err != nil {
 		return fmt.Errorf("failed to create web server: %w", err)
+	}
+	// a token rotated by a send or scan in this process rewrites config.yaml;
+	// take the web UI's config lock so neither save overwrites the other
+	if hook := oauth.RotateHook; hook != nil {
+		oauth.RotateHook = func(oldRefresh, newRefresh string) error {
+			return server.WithConfigLock(func() error { return hook(oldRefresh, newRefresh) })
+		}
 	}
 	server.BrokerOverride = brokerFile
 	server.ListenHost = listen

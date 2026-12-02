@@ -113,6 +113,11 @@
                         </div>
                     </div>
                 </div>`);
+        } else if (job.error_type === 'profile') {
+            showMessage(`
+                <div class="alert alert-error px-4 py-3 rounded">${esc(job.error)}
+                    <a href="/brokers" class="underline ml-2">Refresh page</a>
+                </div>`);
         } else {
             const cancelled = job.status === 'cancelled';
             showMessage(`
@@ -214,4 +219,13 @@
     };
 
     window.addEventListener('delistd:job-update', (e) => onJobUpdate(e.detail));
+
+    // a row's Send refusal (cooldown, daily limit, a running send) is a 4xx
+    // with a message: show it in the row instead of dropping it
+    document.body.addEventListener('htmx:beforeSwap', (e) => {
+        const status = e.detail.xhr.status;
+        if (e.detail.target.id.startsWith('status-') && status >= 400 && status < 500) {
+            e.detail.shouldSwap = true;
+        }
+    });
 })();

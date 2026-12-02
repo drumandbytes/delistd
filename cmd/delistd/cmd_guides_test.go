@@ -179,3 +179,47 @@ func TestGuidesResearchedFields(t *testing.T) {
 		t.Errorf("sources = %v", g.Sources)
 	}
 }
+
+func TestGuidesLetterScope(t *testing.T) {
+	useBrokers(t, `brokers:
+  - id: ch-only
+    name: CH Bureau
+    email: info@ch.example
+    region: eu
+    category: financial-b2b
+    countries: [CH]
+  - id: de-only
+    name: DE Bureau
+    email: info@de.example
+    region: eu
+    category: financial-b2b
+    countries: [DE]
+  - id: anywhere
+    name: Anywhere Co
+    email: info@any.example
+    region: global
+    category: people-search
+`)
+	out := t.TempDir()
+	if err := runGuides(out); err != nil {
+		t.Fatalf("runGuides: %v", err)
+	}
+	g := readGuides(t, out)
+	ch := g["ch-only"]
+	if ch.GDPR != "" || ch.CCPA != "" {
+		t.Error("a Swiss-only broker must not offer GDPR or CCPA letters")
+	}
+	if !strings.Contains(ch.Scope, "living in Switzerland") || !strings.Contains(ch.LocalLaw, "revFADP") || !strings.Contains(ch.Law, "Switzerland") {
+		t.Errorf("Swiss scope not stated: scope=%q local=%q law=%q", ch.Scope, ch.LocalLaw, ch.Law)
+	}
+	if strings.Contains(ch.Description, "GDPR") {
+		t.Errorf("description cites GDPR: %q", ch.Description)
+	}
+	de := g["de-only"]
+	if de.GDPR == "" || de.CCPA != "" || de.LocalLaw != "" || !strings.Contains(de.Scope, "Germany") {
+		t.Errorf("German-only broker: gdpr=%v ccpa=%v local=%q scope=%q", de.GDPR != "", de.CCPA != "", de.LocalLaw, de.Scope)
+	}
+	if a := g["anywhere"]; a.GDPR == "" || a.CCPA == "" || a.Scope != "" {
+		t.Errorf("unscoped broker should keep both letters and no scope: %+v", a)
+	}
+}

@@ -96,7 +96,8 @@ func (s *Server) handleSetupEmail(w http.ResponseWriter, r *http.Request) {
 
 		form := readMailForm(r)
 		if form.Username != "" {
-			form.keepStored(prev.SMTP.Username, prev.SMTP.Password, prev.SMTP.Auth, prev.SMTP.ClientID)
+			form.keepStored(prev.SMTP.Username, prev.SMTP.Password, prev.SMTP.Auth, prev.SMTP.ClientID,
+				sameServer(form.SMTPHost, form.SMTPPort, prev.SMTP.Host, prev.SMTP.Port))
 		}
 		if errors := form.validate("smtp", true); len(errors) > 0 {
 			data := map[string]interface{}{
@@ -228,6 +229,7 @@ func (s *Server) handleSetupComplete(w http.ResponseWriter, r *http.Request) {
 	// Re-running the wizard (Settings -> Edit Email Settings) updates the
 	// existing config: only the primary profile, email and send mode change;
 	// other profiles, inbox, options and schedule are kept.
+	defer s.lockConfig()()
 	cfg := &config.Config{
 		Profiles: []config.NamedProfile{{ID: config.DefaultProfileID, Profile: session.Profile}},
 		Options: config.Options{

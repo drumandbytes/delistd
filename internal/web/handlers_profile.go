@@ -139,11 +139,13 @@ func buildMailOverrideFromForm(r *http.Request, existing *config.MailConfig) (*c
 		return nil, newMailFormView("both", form, errors), errors
 	}
 	if existing != nil && existing.Email != nil {
+		saved := mailFormFromConfig(*existing.Email, existing.Inbox)
 		if form.SMTPHost == "" { // no provider posted: keep the saved servers
-			saved := mailFormFromConfig(*existing.Email, existing.Inbox)
 			form.SMTPHost, form.SMTPPort, form.IMAPHost, form.IMAPPort = saved.SMTPHost, saved.SMTPPort, saved.IMAPHost, saved.IMAPPort
 		}
-		form.keepStored(existing.Email.SMTP.Username, existing.Email.SMTP.Password, existing.Email.SMTP.Auth, existing.Email.SMTP.ClientID)
+		// the one secret serves both SMTP and IMAP, so both must be unchanged
+		form.keepStored(existing.Email.SMTP.Username, existing.Email.SMTP.Password, existing.Email.SMTP.Auth, existing.Email.SMTP.ClientID,
+			sameServer(form.SMTPHost, form.SMTPPort, saved.SMTPHost, saved.SMTPPort) && sameServer(form.IMAPHost, form.IMAPPort, saved.IMAPHost, saved.IMAPPort))
 	}
 	errors := form.validate("both", true)
 	view := newMailFormView("both", form, errors)
@@ -185,6 +187,7 @@ func (s *Server) handleSettingsProfileNew(w http.ResponseWriter, r *http.Request
 			return
 		}
 
+		defer s.lockConfig()()
 		cfg := s.getConfig()
 		if cfg == nil {
 			cfg = &config.Config{}
@@ -225,6 +228,7 @@ func (s *Server) handleSettingsProfileNew(w http.ResponseWriter, r *http.Request
 func (s *Server) handleSettingsProfileEdit(w http.ResponseWriter, r *http.Request) {
 	id := chi.URLParam(r, "profileID")
 
+	defer s.lockConfig()()
 	cfg := s.getConfig()
 	if cfg == nil {
 		http.Redirect(w, r, "/settings", http.StatusSeeOther)
@@ -298,6 +302,7 @@ func (s *Server) handleSettingsProfileEdit(w http.ResponseWriter, r *http.Reques
 func (s *Server) handleSettingsProfileDelete(w http.ResponseWriter, r *http.Request) {
 	id := chi.URLParam(r, "profileID")
 
+	defer s.lockConfig()()
 	cfg := s.getConfig()
 	if cfg == nil {
 		http.Redirect(w, r, "/settings", http.StatusSeeOther)

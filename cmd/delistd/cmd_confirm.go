@@ -66,7 +66,7 @@ func runConfirm(confirmURL, brokerID string, pending, validateDomain, dryRun boo
 	if err != nil {
 		return err
 	}
-	brokerDB, err := broker.Load(brokerFile)
+	brokerDB, err := broker.LoadList(brokerFile, cfg.Options.BrokerFile, cfg.Options.BrokerList)
 	if err != nil {
 		return fmt.Errorf("failed to load brokers: %w", err)
 	}
@@ -178,6 +178,11 @@ func clickOne(handler *browser.ConfirmationHandler, store *history.Store, profil
 		stage, outcome, mark = history.PipelineFailed, clickFailed, "⚠️ "
 	}
 	fmt.Printf("       %s %s\n", mark, status)
+	if !result.Success && result.StatusCode < 300 && status == "Unknown status" {
+		// the page said neither way: leave it awaiting confirmation for a person
+		fmt.Printf("       The page didn't say whether it worked; open the link to check\n")
+		return outcome
+	}
 	if link.BrokerID != "" {
 		_ = store.UpdatePipelineStatus(profileID, link.BrokerID, stage)
 	}

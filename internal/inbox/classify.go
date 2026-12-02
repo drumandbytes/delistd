@@ -37,11 +37,36 @@ func count(list []*regexp.Regexp, texts ...string) int {
 	return n
 }
 
+// A success phrase right after a negation or a future/conditional word
+// ("not deleted", "will be removed once you verify") is not a completed
+// removal; same for one followed by "pending". Both checks stay in the sentence.
+var (
+	successNegatedBefore = regexp.MustCompile(`\b(not|never|unable|cannot|can't|couldn't|won't|will|once|pending|until|nicht|pas)\b[^.!?;\n]{0,40}$`)
+	successNegatedAfter  = regexp.MustCompile(`^[^.!?;\n]{0,20}?\b(pending|once|until)\b`)
+)
+
+// countSuccess is count for the success lists, skipping negated matches.
+func countSuccess(list []*regexp.Regexp, texts ...string) int {
+	n := 0
+	for _, re := range list {
+	found:
+		for _, t := range texts {
+			for _, m := range re.FindAllStringIndex(t, -1) {
+				if !successNegatedBefore.MatchString(t[:m[0]]) && !successNegatedAfter.MatchString(t[m[1]:]) {
+					n++
+					break found
+				}
+			}
+		}
+	}
+	return n
+}
+
 // subjectPoints scores the subject-only phrase lists.
 func (p points) addSubject(subject string) {
 	p[ResponsePending] += subjectPoints * count(subjectPendingPatterns, subject)
 	p[ResponseRejected] += subjectPoints * count(subjectRejectionPatterns, subject)
-	p[ResponseSuccess] += subjectPoints * count(subjectSuccessPatterns, subject)
+	p[ResponseSuccess] += subjectPoints * countSuccess(subjectSuccessPatterns, subject)
 	p[ResponseFormRequired] += subjectPoints * count(subjectFormPatterns, subject)
 }
 
@@ -74,7 +99,7 @@ func emailText(e *Email) (subject, content string) {
 func scoreReply(subject, content string, urls ExtractedURLs) points {
 	p := points{}
 	p.addSubject(subject)
-	p[ResponseSuccess] += count(successPatterns, content, subject)
+	p[ResponseSuccess] += countSuccess(successPatterns, content, subject)
 	p[ResponseFormRequired] += count(formRequiredPatterns, content)
 	p[ResponseConfirmationRequired] += count(confirmationPatterns, content)
 	p[ResponseRejected] += count(rejectionPatterns, content, subject)
@@ -173,7 +198,7 @@ func ClassifyBySubjectOnly(subject string) (ResponseType, float64, bool) {
 
 	p := points{}
 	p.addSubject(subject)
-	p[ResponseSuccess] += count(successPatterns, subject)
+	p[ResponseSuccess] += countSuccess(successPatterns, subject)
 	p[ResponseRejected] += count(rejectionPatterns, subject)
 	p[ResponsePending] += count(pendingPatterns, subject)
 

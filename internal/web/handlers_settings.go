@@ -69,6 +69,7 @@ func (s *Server) handleSettingsAutomation(w http.ResponseWriter, r *http.Request
 
 	switch r.FormValue("action") {
 	case "enable", "disable":
+		defer s.lockConfig()()
 		cfg := s.getConfig()
 		if cfg == nil {
 			s.renderAutomationMessage(w, r, "Finish setup before turning on automation.", false)
@@ -143,12 +144,16 @@ func (s *Server) handleSettingsInbox(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	defer s.lockConfig()()
 	cfg := s.getConfig()
 	if cfg == nil {
 		cfg = &config.Config{}
 	}
 	form := readMailForm(r)
-	form.keepStored(cfg.Inbox.Email, cfg.Inbox.Password, cfg.Inbox.Auth, cfg.Inbox.ClientID)
+	saved := cfg.Inbox
+	config.ApplyInboxDefaults(&saved) // provider-only blocks have no server yet
+	form.keepStored(cfg.Inbox.Email, cfg.Inbox.Password, cfg.Inbox.Auth, cfg.Inbox.ClientID,
+		sameServer(form.IMAPHost, form.IMAPPort, saved.Server, saved.Port))
 	errors := form.validate("imap", true)
 	if len(errors) > 0 {
 		s.renderSettings(w, r, map[string]interface{}{
@@ -207,6 +212,7 @@ func (s *Server) handleSettingsOptions(w http.ResponseWriter, r *http.Request) {
 		fail("Failed to parse form")
 		return
 	}
+	defer s.lockConfig()()
 	cfg := s.getConfig()
 	if cfg == nil {
 		fail("No configuration found - run setup first")

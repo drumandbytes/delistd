@@ -184,6 +184,23 @@ func TestBuildDeadlineAndCounts(t *testing.T) {
 }
 
 // Bounces and noise don't stop the clock; only a substantive reply does.
+// A reply to an older request doesn't answer the ones in the report's window.
+func TestBuildEarlierReplyDoesNotClearDeadline(t *testing.T) {
+	now := time.Date(2026, 9, 1, 0, 0, 0, 0, time.UTC)
+	since := time.Date(2026, 6, 1, 0, 0, 0, 0, time.UTC)
+	requests := []history.Record{
+		{BrokerID: "acme", BrokerName: "Acme Data", Template: "gdpr", Status: history.StatusSent, SentAt: time.Date(2026, 1, 5, 0, 0, 0, 0, time.UTC)},
+		{BrokerID: "acme", BrokerName: "Acme Data", Template: "gdpr", Status: history.StatusSent, SentAt: time.Date(2026, 6, 5, 0, 0, 0, 0, time.UTC)},
+	}
+	responses := []history.BrokerResponse{
+		{BrokerID: "acme", ResponseType: "success", Confidence: 0.9, ReceivedAt: time.Date(2026, 1, 20, 0, 0, 0, 0, time.UTC)},
+	}
+	rep := Build(testProfile(), requests, responses, testBrokerDB(), testEngine(t), since, now)
+	if acme := findBroker(t, rep, "acme"); !acme.PastDeadline {
+		t.Error("a January reply cleared the deadline for a June request")
+	}
+}
+
 func TestBuildNonSubstantiveReplyStaysPastDeadline(t *testing.T) {
 	now := time.Date(2026, 6, 1, 0, 0, 0, 0, time.UTC)
 	requests := []history.Record{

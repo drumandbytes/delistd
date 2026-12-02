@@ -85,7 +85,7 @@ func TestClearEditsTheMaintainedListAndKeepsABackup(t *testing.T) {
 	}
 }
 
-func TestClearWithoutAListWritesTheUsersOwnEntries(t *testing.T) {
+func TestClearWithoutAListRecordsTheDeadAddress(t *testing.T) {
 	testenv.SetHome(t, t.TempDir())
 	// A broker from the shipped list, so Clear finds it by email.
 	shipped, err := broker.Load("")
@@ -103,9 +103,18 @@ func TestClearWithoutAListWritesTheUsersOwnEntries(t *testing.T) {
 	if err != nil || len(cleared) != 1 {
 		t.Fatalf("Clear = %v, %v", cleared, err)
 	}
-	local, err := broker.LoadLocal()
-	if err != nil || local.FindByID(target.ID) == nil || local.FindByID(target.ID).Email != "" {
-		t.Errorf("the correction was not saved as the user's own entry: %v", err)
+	if local, _ := broker.LoadLocal(); len(local.Brokers) != 0 {
+		t.Errorf("Clear must not pin a copy of the entry, got %+v", local.Brokers)
+	}
+	db, err := broker.Load("")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if b := db.FindByID(target.ID); b.Email != "" || !strings.Contains(b.Notes, "undeliverable") {
+		t.Errorf("dead address not applied on load: %+v", b)
+	}
+	if again, _ := Clear("", []Item{{Kind: Dead, Email: target.Email, Subject: "bounce"}}); len(again) != 0 {
+		t.Error("an already cleared address must not be cleared twice")
 	}
 }
 

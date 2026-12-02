@@ -89,6 +89,7 @@ func (s *Server) setBrokerExcluded(w http.ResponseWriter, r *http.Request, exclu
 	// is read concurrently by other handlers and background send-job
 	// goroutines, so the pointer from getConfig() must never be mutated in
 	// place.
+	defer s.lockConfig()()
 	cfg := s.getConfig()
 	if cfg == nil {
 		cfg = &config.Config{}
@@ -223,15 +224,8 @@ func (s *Server) handleAPIInboxScan(w http.ResponseWriter, r *http.Request) {
 	s.scanInbox(w, r, inbox.ScanOptions{Days: 7, IncludeArchive: true}, 60*time.Second)
 }
 
-// handleAPIInboxRescan re-reads 30 days and reclassifies replies already
-// stored; ?clear=true drops every stored reply first.
+// handleAPIInboxRescan re-reads 30 days and reclassifies replies already stored.
 func (s *Server) handleAPIInboxRescan(w http.ResponseWriter, r *http.Request) {
-	if r.URL.Query().Get("clear") == "true" && s.historyStore != nil && s.inboxConfigured(r) {
-		if err := s.historyStore.ClearBrokerResponses(); err != nil {
-			writeScanAlert(w, "error", "Failed to clear responses:", err.Error())
-			return
-		}
-	}
 	s.scanInbox(w, r, inbox.ScanOptions{Days: 30, IncludeArchive: true, Reclassify: true}, 180*time.Second)
 }
 

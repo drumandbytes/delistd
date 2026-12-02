@@ -91,7 +91,7 @@ func runExport(opts exportOptions) error {
 		return fmt.Errorf("failed to read responses: %w", err)
 	}
 
-	brokerDB, err := broker.Load(brokerFile)
+	brokerDB, err := broker.LoadList(brokerFile, cfg.Options.BrokerFile, cfg.Options.BrokerList)
 	if err != nil {
 		return fmt.Errorf("failed to load brokers: %w", err)
 	}

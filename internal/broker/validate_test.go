@@ -32,6 +32,8 @@ func TestValidateCatchesProblems(t *testing.T) {
 		{"missing id", fillerYAML("  - name: No ID\n    region: us\n"), "missing id"},
 		{"unknown region", fillerYAML("  - id: weird\n    name: Weird\n    region: usa\n"), "unknown region"},
 		{"implausible email", fillerYAML("  - id: bade\n    name: Bad Email\n    region: us\n    email: not-an-email\n"), "implausible email"},
+		{"mailto query in email", fillerYAML("  - id: bcc\n    name: Bcc\n    region: us\n    email: \"privacy@x.com?bcc=me%40evil.com\"\n"), "implausible email"},
+		{"two addresses", fillerYAML("  - id: two\n    name: Two\n    region: us\n    email: \"a@x.com,b@evil.com\"\n"), "implausible email"},
 		{"malformed opt_out_url", fillerYAML("  - id: badurl\n    name: Bad URL\n    region: us\n    opt_out_url: \"javascript:alert(1)\"\n"), "opt_out_url"},
 	}
 

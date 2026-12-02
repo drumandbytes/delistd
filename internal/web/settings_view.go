@@ -11,9 +11,10 @@ import (
 // optField describes one control of the request-options form, drawn by
 // partials/opt.html.
 type optField struct {
-	Label, ID, Name, Kind, Type, Value, Attrs, Placeholder, Class string
-	Hint                                                          template.HTML
-	Options                                                       []selectOption
+	Label, ID, Name, Kind, Type, Value, Placeholder, Class string
+	Attrs                                                  template.HTMLAttr // other attributes, as written
+	Hint                                                   template.HTML
+	Options                                                []selectOption
 }
 
 const customFields = "{{.FullName}} {{.FirstName}} {{.LastName}} {{.Email}} {{.Address}} {{.City}} {{.State}} {{.ZipCode}} {{.Country}} {{.Phone}} {{.DateOfBirth}} {{.OtherNames}} {{.OtherEmails}} {{.OtherAddresses}} {{.OtherPhones}} {{.BrokerName}} {{.BrokerEmail}} {{.BrokerWebsite}} {{.BrokerOptOut}} {{.Date}} {{.Year}} {{.Month}}"

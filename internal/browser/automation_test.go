@@ -228,7 +228,7 @@ func TestURLPolicyAllowsOnlyCatalogHosts(t *testing.T) {
 }
 
 func TestPublicAddress(t *testing.T) {
-	for raw, want := range map[string]bool{"": true, "93.184.216.34": true, "10.0.0.1": false, "127.0.0.1": false, "169.254.1.1": false, "192.168.1.1": false, "not-an-ip": false} {
+	for raw, want := range map[string]bool{"": true, "93.184.216.34": true, "10.0.0.1": false, "127.0.0.1": false, "169.254.1.1": false, "192.168.1.1": false, "100.64.0.1": false, "198.18.0.1": false, "64:ff9b::a00:1": false, "not-an-ip": false} {
 		if got := publicAddress(raw); got != want {
 			t.Errorf("publicAddress(%q) = %v, want %v", raw, got, want)
 		}

@@ -69,4 +69,8 @@ func TestSettingsShowsOwnAccountBadgeForProfileMailOverride(t *testing.T) {
 	if strings.Count(body, "Own account") != 1 {
 		t.Errorf("expected exactly one 'Own account' badge (only spouse has a mail override), got: %s", body)
 	}
+	// the number inputs' bounds reach the page as attributes, not ZgotmplZ
+	if !strings.Contains(body, `min="0"`) || !strings.Contains(body, `min="1"`) || strings.Contains(body, "ZgotmplZ") {
+		t.Error("option fields lost their min attributes")
+	}
 }

@@ -65,10 +65,10 @@ func loadPublished() (*BrokerDatabase, error) {
 	return Parse(data.BrokersYAML)
 }
 
-// LoadList is Load for the commands that send: --brokers, then
+// LoadList is Load for the commands that work on the configured list (send,
+// draft, fill, confirm, monitor, export, and the web UI): --brokers, then
 // options.broker_file, then the embedded verified list when listName is
-// "verified", else Load. Audit, guides, update-brokers and reply processing call
-// Load, never this.
+// "verified", else Load. Audit, guides and update-brokers call Load, never this.
 func LoadList(overridePath, configPath, listName string) (*BrokerDatabase, error) {
 	switch {
 	case overridePath != "":

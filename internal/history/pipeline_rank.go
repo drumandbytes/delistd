@@ -46,12 +46,14 @@ func (s *Store) OverridePipelineStatus(profileID, brokerID string, status Pipeli
 func (s *Store) setPipelineStatus(profileID, brokerID string, status PipelineStatus, forwardOnly bool, actor string) error {
 	profileID = normalizeProfileID(profileID)
 	guard := ""
-	args := []any{status, actor, profileID, brokerID, profileID, brokerID}
+	args := []any{status, status, actor, actor, profileID, brokerID, profileID, brokerID}
 	if forwardOnly {
 		guard = fmt.Sprintf(" AND ? >= (%s)", rankCase)
 		args = append(args, pipelineRank[status])
 	}
-	query := `UPDATE removal_requests SET pipeline_status = ?, pipeline_actor = ? WHERE profile_id = ? AND broker_id = ? AND id = (
+	// an automated writer (no actor) re-applying the same stage keeps who set it
+	query := `UPDATE removal_requests SET pipeline_status = ?,
+		pipeline_actor = CASE WHEN pipeline_status = ? AND ? = '' THEN pipeline_actor ELSE ? END WHERE profile_id = ? AND broker_id = ? AND id = (
 		SELECT id FROM removal_requests WHERE profile_id = ? AND broker_id = ? ORDER BY sent_at DESC, id DESC LIMIT 1
 	)` + guard
 	if _, err := s.exec(query, args...); err != nil {

@@ -3,6 +3,7 @@ package web
 import (
 	"io/fs"
 	"net/http"
+	"time"
 
 	"github.com/go-chi/chi/v5"
 	"github.com/go-chi/chi/v5/middleware"
@@ -11,6 +12,16 @@ import (
 type route struct {
 	method, pattern string
 	handler         http.HandlerFunc
+}
+
+// long lifts the server's 15s WriteTimeout for a route that waits on IMAP,
+// SMTP or the network for longer, or its answer is dropped and the UI shows a
+// broken result; the handler's own context bounds it instead.
+func long(h http.HandlerFunc) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		_ = http.NewResponseController(w).SetWriteDeadline(time.Time{})
+		h(w, r)
+	}
 }
 
 func mount(r chi.Router, routes []route) {
@@ -71,7 +82,7 @@ func (s *Server) pageRoutes() []route {
 		{mPost, "/settings/inbox", s.handleSettingsInbox},
 		{mPost, "/settings/options", s.handleSettingsOptions},
 		{mPost, "/settings/automation", s.handleSettingsAutomation},
-		{mPost, "/settings/brokers/update", s.handleSettingsBrokersUpdate},
+		{mPost, "/settings/brokers/update", long(s.handleSettingsBrokersUpdate)},
 		{mGet, "/settings/profiles/new", s.handleSettingsProfileNew},
 		{mPost, "/settings/profiles/new", s.handleSettingsProfileNew},
 		{mGet, "/settings/profiles/{profileID}/edit", s.handleSettingsProfileEdit},
@@ -93,7 +104,7 @@ func (s *Server) pageRoutes() []route {
 		{mPost, "/forms/{brokerID}/complete", s.handleFormComplete},
 		{mPost, "/forms/{brokerID}/skip", s.handleFormSkip},
 
-		{mPost, "/oauth/start", s.handleOAuthStart},
+		{mPost, "/oauth/start", long(s.handleOAuthStart)},
 		{mGet, "/oauth/status", s.handleOAuthStatus},
 	}
 }
@@ -106,7 +117,7 @@ func (s *Server) setupRoutes() []route {
 		{mGet, "/email", s.handleSetupEmail},
 		{mPost, "/email", s.handleSetupEmail},
 		{mGet, "/test", s.handleSetupTest},
-		{mPost, "/test/send", s.handleSetupTestSend},
+		{mPost, "/test/send", long(s.handleSetupTestSend)},
 		{mGet, "/complete", s.handleSetupComplete},
 	}
 }
@@ -123,7 +134,7 @@ func (s *Server) apiRoutes() []route {
 		{mDelete, "/history/failed", s.handleAPIDeleteFailed},
 		{mDelete, "/history", s.handleAPIDeleteAllHistory},
 
-		{mPost, "/send/{brokerID}", s.handleAPISendOne},
+		{mPost, "/send/{brokerID}", long(s.handleAPISendOne)},
 		{mPost, "/send-all", s.handleAPISendAll},
 		{mGet, "/job/active", s.handleAPIJobActive},
 		{mGet, "/job/{jobID}/status", s.handleAPIJobStatus},
@@ -131,10 +142,10 @@ func (s *Server) apiRoutes() []route {
 
 		{mGet, "/pipeline/responses", s.handleAPIResponses},
 		{mPost, "/pipeline/responses/{responseID}/reviewed", s.handleAPIResponseReviewed},
-		{mPost, "/inbox/scan", s.handleAPIInboxScan},
-		{mPost, "/inbox/rescan", s.handleAPIInboxRescan},
-		{mPost, "/inbox/reclassify", s.handleAPIReclassify},
-		{mPost, "/inbox/bounces", s.handleAPIBounces},
+		{mPost, "/inbox/scan", long(s.handleAPIInboxScan)},
+		{mPost, "/inbox/rescan", long(s.handleAPIInboxRescan)},
+		{mPost, "/inbox/reclassify", long(s.handleAPIReclassify)},
+		{mPost, "/inbox/bounces", long(s.handleAPIBounces)},
 		{mPost, "/inbox/bounces/clear", s.handleAPIBouncesClear},
 		{mPost, "/profile", s.handleAPISwitchProfile},
 	}

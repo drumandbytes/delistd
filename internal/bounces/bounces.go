@@ -94,9 +94,10 @@ func Scan(ctx context.Context, inboxes []config.InboxConfig, brokerDB *broker.Br
 
 // Clear empties the dead addresses (never deleting the broker) and notes the
 // old address. With listPath set (a list being maintained, --brokers) that file
-// is edited in place with a .bak; otherwise corrections go to the user's own
-// entries, which survive list updates. Returns the cleared items.
-func Clear(listPath string, dead []Item) ([]Item, error) {
+// is edited in place with a .bak; otherwise the addresses go on the user's dead
+// list (broker.AddDeadEmails), which every load applies, so the rest of the
+// entry keeps following list updates. Returns the cleared items.
+func Clear(listPath string, items []Item) ([]Item, error) {
 	var db *broker.BrokerDatabase
 	var err error
 	if listPath != "" {
@@ -108,22 +109,21 @@ func Clear(listPath string, dead []Item) ([]Item, error) {
 		return nil, fmt.Errorf("failed to load brokers: %w", err)
 	}
 	var cleared []Item
-	for _, it := range dead {
-		b := db.MarkEmailUnreachable(it.Email, it.Subject)
-		if b == nil {
+	var dead []broker.DeadEmail
+	today := time.Now().Format("2006-01-02")
+	for _, it := range items {
+		if db.MarkEmailUnreachable(it.Email, it.Subject) == nil {
 			continue
 		}
-		if listPath == "" {
-			if err := broker.SaveLocal(*b); err != nil {
-				return cleared, fmt.Errorf("failed to save %s: %w", b.ID, err)
-			}
-		}
+		dead = append(dead, broker.DeadEmail{Email: it.Email, Reason: it.Subject, Date: today})
 		cleared = append(cleared, it)
 	}
-	if listPath != "" {
-		if err := db.SaveWithBackup(listPath); err != nil {
-			return cleared, fmt.Errorf("failed to save broker database: %w", err)
+	if listPath == "" {
+		if err := broker.AddDeadEmails(dead...); err != nil {
+			return nil, fmt.Errorf("failed to save dead addresses: %w", err)
 		}
+	} else if err := db.SaveWithBackup(listPath); err != nil {
+		return nil, fmt.Errorf("failed to save broker database: %w", err)
 	}
 	return cleared, nil
 }

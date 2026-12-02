@@ -50,6 +50,25 @@ func TestAuditOneEmailDeadWhenMXAndHostBothFail(t *testing.T) {
 	}
 }
 
+// A DNS timeout or SERVFAIL says nothing about the domain; only NXDOMAIN/no data is dead.
+func TestAuditOneEmailUnknownOnDNSFailure(t *testing.T) {
+	b := broker.Broker{ID: "slowdns", Email: "privacy@slowdns.example"}
+	checker := stubChecker(0, 0, 200, nil)
+	timeout := &net.DNSError{Err: "i/o timeout", Name: "slowdns.example", IsTimeout: true}
+	checker.lookupMX = func(string) ([]*net.MX, error) { return nil, timeout }
+	checker.lookupHost = func(string) ([]string, error) { return nil, timeout }
+	if got := auditOne(b, checker); got != verdictUnknown {
+		t.Errorf("auditOne() = %q, want %q", got, verdictUnknown)
+	}
+
+	gone := &net.DNSError{Err: "no such host", Name: "slowdns.example", IsNotFound: true}
+	checker.lookupMX = func(string) ([]*net.MX, error) { return nil, gone }
+	checker.lookupHost = func(string) ([]string, error) { return nil, gone }
+	if got := auditOne(b, checker); got != verdictEmailDead {
+		t.Errorf("auditOne() = %q, want %q", got, verdictEmailDead)
+	}
+}
+
 func TestAuditOneEmailAliveViaHostFallbackWhenNoMX(t *testing.T) {
 	b := broker.Broker{ID: "spokeo", Email: "privacy@spokeo.com"}
 	checker := stubChecker(0, 1, 200, nil)

@@ -61,6 +61,22 @@ func (s *Server) saveConfig(cfg *config.Config) error {
 	return nil
 }
 
+// lockConfig starts a config read-modify-write: it holds cfgMu until the
+// returned func runs, and first picks up outside edits so a save can't write a
+// stale copy over them. Use as `defer s.lockConfig()()` before getConfig.
+func (s *Server) lockConfig() func() {
+	s.cfgMu.Lock()
+	s.refreshConfig()
+	return s.cfgMu.Unlock
+}
+
+// WithConfigLock runs fn under the same lock, for other writers of the config
+// file in this process (the OAuth token-rotation hook).
+func (s *Server) WithConfigLock(fn func() error) error {
+	defer s.lockConfig()()
+	return fn()
+}
+
 func (s *Server) reloadConfigOnChange(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		s.refreshConfig()

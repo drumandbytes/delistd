@@ -239,8 +239,13 @@ func decryptV2(s, pass string) (string, error) {
 
 // Reveal returns the usable password for a stored value. Plain and
 // machine-bound values are already decrypted by Load; a passphrase-protected
-// one is decrypted here, asking for the passphrase the first time.
+// one is decrypted here, asking for the passphrase the first time. A
+// machine-bound value still encrypted is one Load couldn't open (or a config
+// read with LoadWithoutPasswords): an error, never a literal password.
 func Reveal(stored string) (string, error) {
+	if strings.HasPrefix(stored, secretPrefix) {
+		return decryptSecret(stored)
+	}
 	if !strings.HasPrefix(stored, secretPrefixV2) {
 		return stored, nil
 	}
@@ -265,6 +270,9 @@ func (c *Config) Unlock() error {
 	var last error
 	for range 3 {
 		last = c.secretFields(func(p *string) error {
+			if !strings.HasPrefix(*p, secretPrefixV2) {
+				return nil // only passphrase-protected values test the passphrase
+			}
 			_, err := Reveal(*p)
 			return err
 		})

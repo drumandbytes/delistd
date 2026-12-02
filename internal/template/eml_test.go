@@ -12,6 +12,9 @@ func TestFormatEML(t *testing.T) {
 			t.Errorf("missing %q in:\n%q", want, got)
 		}
 	}
+	if got := string(FormatEML("", "x@y.z\r\nBcc: evil@x.com", &Email{Body: "b\n"})); strings.Contains(got, "\r\nBcc:") {
+		t.Errorf("a CR/LF in the address injected a header:\n%q", got)
+	}
 	if strings.Contains(string(FormatEML("", "x@y.z", &Email{Subject: "s", Body: "b\n"})), "From:") {
 		t.Error("an empty sender must not produce a From header")
 	}

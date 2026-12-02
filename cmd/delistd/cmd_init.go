@@ -33,10 +33,13 @@ func runInit() error {
 	var existing config.Config
 	updating := false
 	if _, statErr := os.Stat(configPath); statErr == nil {
-		if loaded, err := config.Load(configPath); err == nil {
-			existing = *loaded
-			updating = true
+		loaded, err := config.Load(configPath)
+		if err != nil {
+			// saving a fresh config over one we can't read would wipe it
+			return fmt.Errorf("can't read the existing config %s (fix or move it before re-running init): %w", configPath, err)
 		}
+		existing = *loaded
+		updating = true
 	}
 
 	if updating {
@@ -52,7 +55,9 @@ func runInit() error {
 		fmt.Println()
 	}
 
-	cfg := &config.Config{}
+	// Start from the saved config so everything init doesn't ask about
+	// (passphrase protection, schedule, inbox, tuning options) survives.
+	cfg := existing.Clone()
 	// init edits the primary ("default") profile; others come from `delistd profile`.
 	prev := existing.PrimaryProfile()
 	me := prev.Profile // start from what's saved so fields init doesn't ask about (date_of_birth) survive
@@ -107,6 +112,7 @@ func runInit() error {
 		cfg.Options.SendMode = "manual"
 		cfg.Email = config.EmailConfig{}
 	} else {
+		cfg.Options.SendMode = ""
 		fmt.Println()
 		fmt.Println("Sending account (any provider with SMTP access):")
 		// Reply monitoring (inbox:) is carried over below, set up via Settings or config.yaml.
@@ -125,25 +131,9 @@ func runInit() error {
 	}
 	cfg.Options.Template = promptWithDefault(reader, "Default template (gdpr/ccpa/generic/custom)", defaultTemplate)
 
-	// Carry forward tuning options rather than resetting them, so a
-	// hand-edited rate_limit_ms/daily_send_limit in the YAML survives
-	// re-running init to update other fields.
-	cfg.Options.RateLimitMs = existing.Options.RateLimitMs
 	if cfg.Options.RateLimitMs == 0 {
 		cfg.Options.RateLimitMs = 2000
 	}
-	cfg.Options.DailySendLimit = existing.Options.DailySendLimit
-	cfg.Options.BrokerList = existing.Options.BrokerList
-	cfg.Options.BrokerFile = existing.Options.BrokerFile
-	cfg.Options.Regions = existing.Options.Regions
-	cfg.Options.ExcludedBrokers = existing.Options.ExcludedBrokers
-	cfg.Options.ExcludedCategories = existing.Options.ExcludedCategories
-	cfg.Options.CustomTemplate = existing.Options.CustomTemplate
-
-	// Carry forward inbox/pipeline settings too - init only manages the
-	// profile/email/template fields above.
-	cfg.Inbox = existing.Inbox
-	cfg.Pipeline = existing.Pipeline
 
 	// keep profiles added via `profile add` (and the primary one's mail
 	// override); only the primary profile's fields were just entered
@@ -188,11 +178,7 @@ func promptWithDefault(reader *bufio.Reader, label, current string) string {
 	if current != "" {
 		msg = fmt.Sprintf("%s [%s]", label, current)
 	}
-	// Never echo a password; fall back to a plain read when stdin isn't a terminal.
-	input, err := readSecret(msg + ": ")
-	if err != nil {
-		input = prompt(reader, msg+": ")
-	}
+	input := prompt(reader, msg+": ")
 	if input == "" {
 		return current
 	}
@@ -232,7 +218,12 @@ func promptSecretWithDefault(reader *bufio.Reader, label, current string) string
 	if current != "" {
 		msg = label + " (leave blank to keep current)"
 	}
-	input := prompt(reader, msg+": ")
+	// Never echo a password; fall back to a plain read when stdin isn't a terminal.
+	input, err := readSecret(msg + ": ")
+	if err != nil {
+		input = prompt(reader, msg+": ")
+	}
+	input = strings.TrimSpace(input)
 	if input == "" {
 		return current
 	}

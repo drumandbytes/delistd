@@ -45,7 +45,8 @@ type Server struct {
 	configPath   string
 	dataDir      string // the config directory: schedule lock and state live here
 	reloadMu     sync.Mutex
-	cfgStamp     string // version of config.yaml the current config came from (guarded by reloadMu)
+	cfgMu        sync.Mutex // one config read-modify-write at a time (lockConfig)
+	cfgStamp     string     // version of config.yaml the current config came from (guarded by reloadMu)
 	historyStore *history.Store
 	tmplEngine   *emailtmpl.Engine
 	templates    map[string]*template.Template

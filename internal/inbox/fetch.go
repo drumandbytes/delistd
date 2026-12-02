@@ -4,6 +4,8 @@ import (
 	"context"
 	"fmt"
 	"log"
+	"regexp"
+	"slices"
 	"strings"
 	"time"
 
@@ -177,7 +179,14 @@ func looksLikeBounce(e Email) bool {
 	return false
 }
 
-// FetchBounceEmails returns mail that looks like a delivery failure notice.
+// A delay warning ("Delivery Status Notification (Delay)", "will retry") is
+// not a dead address: the server is still trying.
+var delayNotice = regexp.MustCompile(`(?i)\(delay\)|delivery (has been |is )?delayed|delayed (mail|delivery)|will (continue to )?retry|still being retried|temporar(y|ily) (failure|error|problem|unavailable)`)
+
+// FetchBounceEmails returns mail that looks like a permanent delivery failure.
 func (m *Monitor) FetchBounceEmails(ctx context.Context, days int) ([]Email, error) {
-	return m.fetchMatching(ctx, m.config.Folder, days, looksLikeBounce)
+	emails, err := m.fetchMatching(ctx, m.config.Folder, days, looksLikeBounce)
+	return slices.DeleteFunc(emails, func(e Email) bool {
+		return delayNotice.MatchString(e.Subject) || delayNotice.MatchString(e.Body) || delayNotice.MatchString(PlainText(e.HTMLBody))
+	}), err
 }

@@ -190,7 +190,7 @@ func TestMailFormOAuthRoundTrip(t *testing.T) {
 
 func TestKeepStoredOnlyForTheSameKindOfSignIn(t *testing.T) {
 	f := mailForm{Username: "a@outlook.com", OAuth: true, ClientID: "cid"}
-	f.keepStored("a@outlook.com", "tok", config.AuthOAuth2, "cid")
+	f.keepStored("a@outlook.com", "tok", config.AuthOAuth2, "cid", true)
 	if f.Password != "tok" {
 		t.Fatalf("same sign-in not kept: %q", f.Password)
 	}
@@ -200,20 +200,25 @@ func TestKeepStoredOnlyForTheSameKindOfSignIn(t *testing.T) {
 		{"someone@else.org", config.AuthOAuth2, "cid"}, // other login
 	} {
 		g := mailForm{Username: "a@outlook.com", OAuth: true, ClientID: "cid"}
-		g.keepStored(tc.user, "tok", tc.auth, tc.cid)
+		g.keepStored(tc.user, "tok", tc.auth, tc.cid, true)
 		if g.Password != "" {
 			t.Errorf("%+v kept %q", tc, g.Password)
 		}
 	}
 	pw := mailForm{Username: "a@gmail.com"}
-	pw.keepStored("a@gmail.com", "apppw", "", "")
+	pw.keepStored("a@gmail.com", "apppw", "", "", true)
 	oa := mailForm{Username: "a@gmail.com"}
-	oa.keepStored("a@gmail.com", "tok", config.AuthOAuth2, "cid")
+	oa.keepStored("a@gmail.com", "tok", config.AuthOAuth2, "cid", true)
 	if pw.Password != "apppw" || oa.Password != "" {
 		t.Fatalf("password account: %q / %q", pw.Password, oa.Password)
 	}
+	moved := mailForm{Username: "a@gmail.com"}
+	moved.keepStored("a@gmail.com", "apppw", "", "", false)
+	if moved.Password != "" {
+		t.Fatal("saved password reused for a changed server")
+	}
 	filled := mailForm{Username: "a@gmail.com", Password: "new"}
-	filled.keepStored("a@gmail.com", "old", "", "")
+	filled.keepStored("a@gmail.com", "old", "", "", true)
 	if filled.Password != "new" {
 		t.Fatal("typed password overwritten")
 	}
@@ -240,13 +245,35 @@ func TestProvidersForFormListsOutlookBeforeOther(t *testing.T) {
 
 func TestSignInStoreExpiresOldEntries(t *testing.T) {
 	st := &signInStore{m: map[string]*signIn{}}
-	old := st.add(&signIn{started: time.Now().Add(-2 * signInTTL)})
+	old, _ := st.add(&signIn{started: time.Now().Add(-2 * signInTTL)})
 	st.add(&signIn{started: time.Now()})
 	if _, ok := st.get(old); ok {
 		t.Fatal("expired sign-in kept")
 	}
 	if _, ok := st.token("missing", "c", "a@b"); ok {
 		t.Fatal("token for unknown id")
+	}
+}
+
+// Each pending sign-in holds a polling goroutine, so only a few may wait at once.
+func TestSignInStoreCapsPendingSignIns(t *testing.T) {
+	st := &signInStore{m: map[string]*signIn{}}
+	var first string
+	for i := range maxPendingSignIns {
+		id, ok := st.add(&signIn{started: time.Now()})
+		if !ok {
+			t.Fatalf("sign-in %d refused below the cap", i+1)
+		}
+		if i == 0 {
+			first = id
+		}
+	}
+	if _, ok := st.add(&signIn{started: time.Now()}); ok {
+		t.Fatal("sign-in accepted over the cap")
+	}
+	st.finish(first, "", "expired")
+	if _, ok := st.add(&signIn{started: time.Now()}); !ok {
+		t.Fatal("a finished sign-in still counts as pending")
 	}
 }
 
@@ -392,7 +419,7 @@ func TestStartNeedsAnAddress(t *testing.T) {
 
 func TestVerifiedSignInIsBoundToItsAddress(t *testing.T) {
 	st := &signInStore{m: map[string]*signIn{}}
-	id := st.add(&signIn{clientID: "c", user: "Me@Outlook.com", started: time.Now(), token: "t", done: true})
+	id, _ := st.add(&signIn{clientID: "c", user: "Me@Outlook.com", started: time.Now(), token: "t", done: true})
 	if _, ok := st.token(id, "c", "me@outlook.com"); !ok {
 		t.Fatal("same address in another case should match")
 	}
