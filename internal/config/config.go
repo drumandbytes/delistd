@@ -8,6 +8,7 @@ import (
 	"path/filepath"
 	"runtime"
 	"strings"
+	"time"
 
 	"gopkg.in/yaml.v3"
 
@@ -192,6 +193,37 @@ func Save(path string, cfg *Config) error {
 		return fmt.Errorf("failed to serialize config: %w", err)
 	}
 	return fsutil.WriteFileAtomic(path, doc, 0o600)
+}
+
+// lockTimeout bounds the wait for another process's config write.
+const lockTimeout = 10 * time.Second
+
+// Lock takes the cross-process lock on the config at path (config.lock next to
+// config.yaml), so `serve`, a scheduled `auto` run and CLI commands don't
+// lose each other's writes. Hold it across Load, modify, Save; it is not
+// reentrant, even within one process.
+func Lock(path string) (release func(), err error) {
+	if err := os.MkdirAll(filepath.Dir(path), 0o700); err != nil {
+		return nil, fmt.Errorf("failed to create config directory: %w", err)
+	}
+	return fsutil.Lock(strings.TrimSuffix(path, filepath.Ext(path))+".lock", lockTimeout)
+}
+
+// Update re-reads the config at path under Lock, applies fn and saves it.
+func Update(path string, fn func(*Config) error) error {
+	release, err := Lock(path)
+	if err != nil {
+		return err
+	}
+	defer release()
+	cfg, err := Load(path)
+	if err != nil {
+		return err
+	}
+	if err := fn(cfg); err != nil {
+		return err
+	}
+	return Save(path, cfg)
 }
 
 // Validate checks every profile and, unless sending is manual, the shared

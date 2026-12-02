@@ -1,6 +1,6 @@
 //go:build windows
 
-package schedule
+package fsutil
 
 import (
 	"errors"

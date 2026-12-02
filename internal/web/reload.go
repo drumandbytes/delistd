@@ -61,13 +61,28 @@ func (s *Server) saveConfig(cfg *config.Config) error {
 	return nil
 }
 
-// lockConfig starts a config read-modify-write: it holds cfgMu until the
-// returned func runs, and first picks up outside edits so a save can't write a
-// stale copy over them. Use as `defer s.lockConfig()()` before getConfig.
+// lockConfig starts a config read-modify-write: it holds cfgMu and the
+// cross-process config.lock until the returned func runs, and first picks up
+// outside edits so a save can't write a stale copy over them. Use as
+// `defer s.lockConfig()()` before getConfig.
 func (s *Server) lockConfig() func() {
 	s.cfgMu.Lock()
+	release := func() {}
+	if s.configPath != "" {
+		r, err := config.Lock(s.configPath)
+		if err != nil {
+			// shortcut: a holder stuck past the timeout degrades to the in-process
+			// lock only; return the error to handlers if this ever shows in logs
+			log.Printf("config lock: %v", err)
+		} else {
+			release = r
+		}
+	}
 	s.refreshConfig()
-	return s.cfgMu.Unlock
+	return func() {
+		release()
+		s.cfgMu.Unlock()
+	}
 }
 
 // WithConfigLock runs fn under the same lock, for other writers of the config

@@ -146,9 +146,17 @@ func runProfileAdd() error {
 	np.Phone = prompt(reader, "Phone number (optional): ")
 	np.Mail = promptMailOverride(reader, nil)
 
-	cfg.Profiles = append(existingProfiles, np)
-
-	if err := config.Save(configPath, cfg); err != nil {
+	// re-read under the lock: serve or auto may have saved while we prompted
+	if err := config.Update(configPath, func(cfg *config.Config) error {
+		profiles := cfg.GetProfiles()
+		for _, p := range profiles {
+			if strings.EqualFold(p.ID, id) {
+				return fmt.Errorf("profile %q already exists", id)
+			}
+		}
+		cfg.Profiles = append(profiles, np)
+		return nil
+	}); err != nil {
 		return fmt.Errorf("failed to save config: %w", err)
 	}
 
@@ -191,15 +199,16 @@ func runProfileEdit(id string) error {
 	updated.Phone = promptWithDefault(reader, "Phone number (optional)", existing.Phone)
 	updated.Mail = promptMailOverride(reader, existing.Mail)
 
-	profiles := append([]config.NamedProfile(nil), cfg.GetProfiles()...)
-	for i, p := range profiles {
-		if strings.EqualFold(p.ID, existing.ID) {
-			profiles[i] = updated
+	if err := config.Update(configPath, func(cfg *config.Config) error {
+		profiles := append([]config.NamedProfile(nil), cfg.GetProfiles()...)
+		for i, p := range profiles {
+			if strings.EqualFold(p.ID, existing.ID) {
+				profiles[i] = updated
+			}
 		}
-	}
-	cfg.Profiles = profiles
-
-	if err := config.Save(configPath, cfg); err != nil {
+		cfg.Profiles = profiles
+		return nil
+	}); err != nil {
 		return fmt.Errorf("failed to save config: %w", err)
 	}
 
@@ -237,15 +246,20 @@ func runProfileRemove(id string) error {
 		return nil
 	}
 
-	remaining := make([]config.NamedProfile, 0, len(profiles)-1)
-	for _, p := range profiles {
-		if !strings.EqualFold(p.ID, existing.ID) {
-			remaining = append(remaining, p)
+	if err := config.Update(configPath, func(cfg *config.Config) error {
+		profiles := cfg.GetProfiles()
+		if len(profiles) <= 1 {
+			return fmt.Errorf("can't remove the only configured profile")
 		}
-	}
-	cfg.Profiles = remaining
-
-	if err := config.Save(configPath, cfg); err != nil {
+		remaining := make([]config.NamedProfile, 0, len(profiles)-1)
+		for _, p := range profiles {
+			if !strings.EqualFold(p.ID, existing.ID) {
+				remaining = append(remaining, p)
+			}
+		}
+		cfg.Profiles = remaining
+		return nil
+	}); err != nil {
 		return fmt.Errorf("failed to save config: %w", err)
 	}
 

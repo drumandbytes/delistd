@@ -144,6 +144,14 @@ func runInit() error {
 		}
 	}
 
+	// the lock stops another process's read-modify-write from reverting this
+	// save. shortcut: init rewrites the whole file from its answers, so a token
+	// rotated while the wizard was open is still overwritten, as before.
+	release, err := config.Lock(configPath)
+	if err != nil {
+		return err
+	}
+	defer release()
 	if err := config.Save(configPath, cfg); err != nil {
 		return fmt.Errorf("failed to save config: %w", err)
 	}

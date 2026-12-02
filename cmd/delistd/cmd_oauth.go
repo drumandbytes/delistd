@@ -23,15 +23,29 @@ func init() {
 		if _, err := os.Stat(path); errors.Is(err, os.ErrNotExist) {
 			return nil // first-run setup: the account isn't saved yet, so there is nothing to update
 		}
-		cfg, err := config.Load(path)
+		release, err := config.Lock(path)
 		if err != nil {
 			return err
 		}
-		if !cfg.ReplaceSecret(oldRefresh, newRefresh) {
-			return nil // config changed since; the in-memory token still works until it expires
-		}
-		return config.Save(path, cfg)
+		defer release()
+		return saveRotatedToken(path, oldRefresh, newRefresh)
 	}
+}
+
+// saveRotatedToken swaps the refresh token in the config file. The caller
+// holds the config lock (config.Lock, or the web server's inside serve).
+func saveRotatedToken(path, oldRefresh, newRefresh string) error {
+	if _, err := os.Stat(path); errors.Is(err, os.ErrNotExist) {
+		return nil
+	}
+	cfg, err := config.Load(path)
+	if err != nil {
+		return err
+	}
+	if !cfg.ReplaceSecret(oldRefresh, newRefresh) {
+		return nil // config changed since; the in-memory token still works until it expires
+	}
+	return config.Save(path, cfg)
 }
 
 func oauthCmd() *cobra.Command {
@@ -95,15 +109,18 @@ func runOAuthLogin(ctx context.Context, out io.Writer, path, clientID, email str
 	}
 
 	p := config.OutlookOAuth
-	cfg.Email.From = email
-	cfg.Email.SMTP = config.SMTPConfig{Host: p.SMTPHost, Port: p.SMTPPort, Username: email, Password: tok.Refresh, Auth: config.AuthOAuth2, ClientID: clientID}
-	cfg.Inbox = config.InboxConfig{
-		Enabled: true, Provider: p.ID, Server: p.IMAPHost, Port: p.IMAPPort, Email: email, Password: tok.Refresh,
-		Auth: config.AuthOAuth2, ClientID: clientID,
-		Folder: cfg.Inbox.Folder, AutoArchive: cfg.Inbox.AutoArchive, ArchiveFolder: cfg.Inbox.ArchiveFolder,
-	}
-	config.ApplyInboxDefaults(&cfg.Inbox)
-	if err := config.Save(path, cfg); err != nil {
+	// re-read: the sign-in wait can last minutes, time enough for serve or auto to save
+	if err := config.Update(path, func(cfg *config.Config) error {
+		cfg.Email.From = email
+		cfg.Email.SMTP = config.SMTPConfig{Host: p.SMTPHost, Port: p.SMTPPort, Username: email, Password: tok.Refresh, Auth: config.AuthOAuth2, ClientID: clientID}
+		cfg.Inbox = config.InboxConfig{
+			Enabled: true, Provider: p.ID, Server: p.IMAPHost, Port: p.IMAPPort, Email: email, Password: tok.Refresh,
+			Auth: config.AuthOAuth2, ClientID: clientID,
+			Folder: cfg.Inbox.Folder, AutoArchive: cfg.Inbox.AutoArchive, ArchiveFolder: cfg.Inbox.ArchiveFolder,
+		}
+		config.ApplyInboxDefaults(&cfg.Inbox)
+		return nil
+	}); err != nil {
 		return err
 	}
 	_, _ = fmt.Fprintf(out, "Signed in as %s. Sending and the inbox now use this sign-in.\n", email)

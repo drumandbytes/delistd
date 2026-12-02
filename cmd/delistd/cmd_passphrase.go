@@ -67,8 +67,7 @@ A passphrase adds a second gate: the passwords can't be decrypted without it, ev
 }
 
 func runPassphraseSet(yes bool) error {
-	cfg, err := config.Load(resolveConfigPath())
-	if err != nil {
+	if _, err := config.Load(resolveConfigPath()); err != nil {
 		return fmt.Errorf("failed to load config: %w", err)
 	}
 	fmt.Println(passphraseHeadsUp)
@@ -96,10 +95,9 @@ func runPassphraseSet(yes bool) error {
 		return errors.New("the passphrases don't match")
 	}
 
-	if err := cfg.SetPassphraseProtection(first); err != nil {
-		return err
-	}
-	if err := config.Save(resolveConfigPath(), cfg); err != nil {
+	if err := config.Update(resolveConfigPath(), func(cfg *config.Config) error {
+		return cfg.SetPassphraseProtection(first)
+	}); err != nil {
 		return fmt.Errorf("failed to save config: %w", err)
 	}
 	fmt.Println("✅ Mail passwords are now protected by your passphrase.")
@@ -121,10 +119,10 @@ func runPassphraseClear() error {
 	if err := cfg.Unlock(); err != nil {
 		return err
 	}
-	if err := cfg.SetPassphraseProtection(""); err != nil {
-		return err
-	}
-	if err := config.Save(resolveConfigPath(), cfg); err != nil {
+	// Unlock asked for the passphrase and cached it, so the re-read copy reveals without asking
+	if err := config.Update(resolveConfigPath(), func(cfg *config.Config) error {
+		return cfg.SetPassphraseProtection("")
+	}); err != nil {
 		return fmt.Errorf("failed to save config: %w", err)
 	}
 	fmt.Println("✅ Passphrase removed. Mail passwords are encrypted for this machine and user only.")

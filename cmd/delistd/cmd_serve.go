@@ -97,11 +97,12 @@ func runServeWithHosts(port int, listen string, allowedHostsRaw string) error {
 		return fmt.Errorf("failed to create web server: %w", err)
 	}
 	// a token rotated by a send or scan in this process rewrites config.yaml;
-	// take the web UI's config lock so neither save overwrites the other
-	if hook := oauth.RotateHook; hook != nil {
-		oauth.RotateHook = func(oldRefresh, newRefresh string) error {
-			return server.WithConfigLock(func() error { return hook(oldRefresh, newRefresh) })
-		}
+	// take the web UI's config lock so neither save overwrites the other. It
+	// already holds config.lock, which isn't reentrant, so skip the CLI hook's own.
+	prevHook := oauth.RotateHook
+	defer func() { oauth.RotateHook = prevHook }()
+	oauth.RotateHook = func(oldRefresh, newRefresh string) error {
+		return server.WithConfigLock(func() error { return saveRotatedToken(configPath, oldRefresh, newRefresh) })
 	}
 	server.BrokerOverride = brokerFile
 	server.ListenHost = listen
