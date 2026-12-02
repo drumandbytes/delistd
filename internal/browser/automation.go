@@ -133,7 +133,7 @@ func (p URLPolicy) Validate(ctx context.Context, raw string) error {
 		return fmt.Errorf("cannot verify destination address")
 	}
 	for _, ip := range ips {
-		if !ip.IP.IsGlobalUnicast() || ip.IP.IsPrivate() || ip.IP.IsLoopback() || ip.IP.IsLinkLocalUnicast() {
+		if !publicIP(ip.IP) {
 			return fmt.Errorf("private and local destinations are not allowed")
 		}
 	}
@@ -498,6 +498,5 @@ func publicAddress(raw string) bool {
 	if raw == "" {
 		return true
 	}
-	ip := net.ParseIP(raw)
-	return ip != nil && ip.IsGlobalUnicast() && !ip.IsPrivate()
+	return publicIP(net.ParseIP(raw))
 }
