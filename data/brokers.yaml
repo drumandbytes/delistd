@@ -7206,7 +7206,9 @@ brokers:
       opt_out_url: https://www.crif.ch/datenschutz/
       region: eu
       category: financial-b2b
-      notes: Swiss credit-information company (Zurich); no DPO is appointed, so the controller mailbox on the privacy page takes data-protection requests; also runs the teledata.ch person and company data platform.
+      notes: Swiss credit-information company (Zurich); no DPO is appointed, so the controller mailbox on the privacy page takes data-protection requests; also runs the teledata.ch person and company data platform. Scoped to CH (2026-12-02) after Creditreform Schweiz reported receiving requests for non-Swiss residents; Swiss records only.
+      countries:
+        - CH
       parent: CRIF AG
       sources:
         - https://www.crif.ch/datenschutz/
