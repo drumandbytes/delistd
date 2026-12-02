@@ -82,8 +82,14 @@ func (s *Server) Mailbox(t testing.TB, name string) *memory.Mailbox {
 // Deliver puts a plain-text message dated now into folder.
 func (s *Server) Deliver(t testing.TB, folder, from, subject, body string) {
 	t.Helper()
+	s.DeliverAt(t, folder, from, subject, body, time.Now())
+}
+
+// DeliverAt is Deliver with a given Date header.
+func (s *Server) DeliverAt(t testing.TB, folder, from, subject, body string, date time.Time) {
+	t.Helper()
 	msg := fmt.Sprintf("From: %s\r\nTo: username@example.com\r\nSubject: %s\r\nDate: %s\r\nMessage-ID: <%d@test>\r\nContent-Type: text/plain\r\n\r\n%s",
-		from, subject, time.Now().Format(time.RFC1123Z), time.Now().UnixNano(), body)
+		from, subject, date.Format(time.RFC1123Z), time.Now().UnixNano(), body)
 	if err := s.Mailbox(t, folder).CreateMessage(nil, time.Now(), strings.NewReader(msg)); err != nil {
 		t.Fatal(err)
 	}

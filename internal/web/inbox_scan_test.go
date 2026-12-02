@@ -4,6 +4,7 @@ import (
 	"net/http"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/drumandbytes/delistd/internal/config"
 	"github.com/drumandbytes/delistd/internal/history"
@@ -63,11 +64,13 @@ func TestInboxScanNothingFound(t *testing.T) {
 // Replies stored before bodies were kept get them back from IMAP and are
 // then classified on the full text.
 func TestReclassifyBackfillsBodies(t *testing.T) {
-	s := withInbox(t, imapServer(t,
-		[3]string{"privacy@spokeo.com", "Re: Erasure request", "We have deleted your personal data from our systems."},
-	))
+	// the stored reply is matched on subject and received time (the Date header)
+	at := time.Now().Add(-time.Hour).Truncate(time.Second)
+	srv := imaptest.StartWith(t, imaptest.Options{Move: false})
+	srv.DeliverAt(t, "INBOX", "privacy@spokeo.com", "Re: Erasure request", "We have deleted your personal data from our systems.", at)
+	s := withInbox(t, srv.Inbox)
 	resp := &history.BrokerResponse{ProfileID: "default", BrokerID: "spokeo", BrokerName: "Spokeo",
-		ResponseType: "unknown", EmailSubject: "Re: Erasure request"}
+		ResponseType: "unknown", EmailSubject: "Re: Erasure request", ReceivedAt: at}
 	if err := s.historyStore.AddBrokerResponse(resp); err != nil {
 		t.Fatal(err)
 	}

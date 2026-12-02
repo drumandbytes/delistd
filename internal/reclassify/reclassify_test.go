@@ -32,9 +32,14 @@ func TestRunWithoutStoreOrResponses(t *testing.T) {
 
 func seed(t *testing.T, store *history.Store, id, brokerID, respType, subject, body string) {
 	t.Helper()
+	seedAt(t, store, brokerID, respType, subject, body, time.Now())
+}
+
+func seedAt(t *testing.T, store *history.Store, brokerID, respType, subject, body string, at time.Time) {
+	t.Helper()
 	if err := store.AddBrokerResponse(&history.BrokerResponse{
 		ProfileID: "default", BrokerID: brokerID, BrokerName: brokerID, ResponseType: respType,
-		EmailFrom: "privacy@" + brokerID + ".example", EmailSubject: subject, EmailBody: body, ReceivedAt: time.Now(),
+		EmailFrom: "privacy@" + brokerID + ".example", EmailSubject: subject, EmailBody: body, ReceivedAt: at,
 	}); err != nil {
 		t.Fatal(err)
 	}
@@ -73,22 +78,37 @@ func TestRunBackfillsMissingBodiesFromTheInbox(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer func() { _ = store.Close() }()
-	seed(t, store, "1", "acme", "unknown", "Re: your request", "")
+	// two distinct replies share a subject; each must get its own body
+	first := time.Now().Add(-72 * time.Hour).Truncate(time.Second).UTC()
+	second := first.Add(48 * time.Hour)
+	seedAt(t, store, "acme", "unknown", "Re: your request", "", first)
+	seedAt(t, store, "acme", "unknown", "Re: your request", "", second)
 
 	srv := imaptest.StartWith(t, imaptest.Options{Move: false})
-	srv.Deliver(t, "INBOX", "privacy@acme.example", "Re: your request", "We have deleted your data and removed all records as requested.")
+	// the Date header carries another zone, as real mail does
+	srv.DeliverAt(t, "INBOX", "privacy@acme.example", "Re: your request", "We have received your request and are processing it.", first.In(time.FixedZone("EET", 2*3600)))
+	srv.DeliverAt(t, "INBOX", "privacy@acme.example", "Re: your request", "We have deleted your data and removed all records as requested.", second)
 	brokers := []broker.Broker{{ID: "acme", Name: "Acme", Email: "privacy@acme.example"}}
 
 	sum, err := Run(context.Background(), store, []config.InboxConfig{srv.Inbox}, brokers)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if sum.BodiesUpdated != 1 {
-		t.Errorf("BodiesUpdated = %d, want 1 (%+v)", sum.BodiesUpdated, sum)
+	if sum.BodiesUpdated != 2 {
+		t.Errorf("BodiesUpdated = %d, want 2 (%+v)", sum.BodiesUpdated, sum)
 	}
 	all, _ := store.GetAllBrokerResponses()
-	if len(all) != 1 || all[0].EmailBody == "" {
-		t.Errorf("body not stored: %+v", all)
+	if len(all) != 2 {
+		t.Fatalf("responses = %+v", all)
+	}
+	for _, r := range all {
+		want := "processing"
+		if r.ReceivedAt.Equal(second) {
+			want = "deleted"
+		}
+		if !strings.Contains(r.EmailBody, want) {
+			t.Errorf("reply received %v got body %q, want the one saying %q", r.ReceivedAt, r.EmailBody, want)
+		}
 	}
 
 	// An unreachable inbox is skipped, not fatal.

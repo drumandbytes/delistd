@@ -128,9 +128,9 @@ func scenario(t *testing.T, s *Store) []logEntry {
 	}
 	r, err := s.GetBrokerResponseByID(respIDs[0], "partner")
 	rec("GetBrokerResponseByID wrong profile", r, err)
-	r, err = s.FindBrokerResponseBySubject("default", "b0", "Re: ticket #100")
+	r, err = s.FindBrokerResponseBySubject("default", "b0", "Re: ticket #100", day(60))
 	rec("FindBrokerResponseBySubject", r, err)
-	r, err = s.FindBrokerResponseBySubject("default", "b0", "nope")
+	r, err = s.FindBrokerResponseBySubject("default", "b0", "nope", day(60))
 	rec("FindBrokerResponseBySubject none", r, err)
 	rec("UpdateBrokerResponseClassification", nil, s.UpdateBrokerResponseClassification(respIDs[1], "default", "rejected", "", "", 0.91, false))
 	rec("UpdateBrokerResponseBody", nil, s.UpdateBrokerResponseBody(respIDs[1], "default", "rewritten body"))

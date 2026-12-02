@@ -101,7 +101,7 @@ func Run(ctx context.Context, store *history.Store, inboxes []config.InboxConfig
 
 // backfillBodies fetches recent mail from every inbox (INBOX and the archive
 // folder) and stores the body of each response that has none, matching on
-// broker and subject. It updates responses in place and returns how many.
+// broker, subject and received time. It updates responses in place and returns how many.
 func backfillBodies(ctx context.Context, store *history.Store, inboxes []config.InboxConfig, brokers []broker.Broker, responses []history.BrokerResponse) int {
 	var all []inbox.Email
 	for _, inboxCfg := range inboxes {
@@ -129,6 +129,12 @@ func backfillBodies(ctx context.Context, store *history.Store, inboxes []config.
 	}
 	log.Printf("Fetched %d emails from IMAP", len(all))
 
+	// Subjects repeat across replies ("Re: your request"), so the received time
+	// is part of the key. Both sides come from the envelope Date (whole
+	// seconds); comparing Unix seconds sidesteps zone and storage precision.
+	key := func(brokerID, subject string, at time.Time) string {
+		return fmt.Sprintf("%s|%s|%d", brokerID, subject, at.Unix())
+	}
 	bodies := make(map[string]string)
 	for _, email := range all {
 		if email.BrokerID == "" {
@@ -139,7 +145,7 @@ func backfillBodies(ctx context.Context, store *history.Store, inboxes []config.
 			body = email.HTMLBody
 		}
 		if body != "" {
-			bodies[email.BrokerID+"|"+email.Subject] = body
+			bodies[key(email.BrokerID, email.Subject, email.ReceivedAt)] = body
 		}
 	}
 
@@ -149,7 +155,7 @@ func backfillBodies(ctx context.Context, store *history.Store, inboxes []config.
 		if resp.EmailBody != "" {
 			continue
 		}
-		if body, ok := bodies[resp.BrokerID+"|"+resp.EmailSubject]; ok {
+		if body, ok := bodies[key(resp.BrokerID, resp.EmailSubject, resp.ReceivedAt)]; ok {
 			if err := store.UpdateBrokerResponseBody(resp.ID, resp.ProfileID, body); err == nil {
 				updated++
 				resp.EmailBody = body

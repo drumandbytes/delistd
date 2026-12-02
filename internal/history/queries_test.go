@@ -273,12 +273,38 @@ func TestBrokerResponseQueries(t *testing.T) {
 		t.Errorf("stats = %v, %v", stats, err)
 	}
 
-	found, err := s.FindBrokerResponseBySubject("a", "acme", "Done")
+	found, err := s.FindBrokerResponseBySubject("a", "acme", "Done", t0.Add(2*time.Hour))
 	if err != nil || found == nil || found.ProfileID != "a" {
 		t.Errorf("FindBrokerResponseBySubject = %+v, %v", found, err)
 	}
-	if found, err := s.FindBrokerResponseBySubject("a", "acme", "nope"); err != nil || found != nil {
+	if found, err := s.FindBrokerResponseBySubject("a", "acme", "nope", t0.Add(2*time.Hour)); err != nil || found != nil {
 		t.Errorf("missing subject = %+v, %v; want nil, nil", found, err)
+	}
+}
+
+// Brokers reuse subjects, so two replies with the same one are told apart by
+// their received time, in whatever zone it arrives.
+func TestFindBrokerResponseBySubjectTellsSameSubjectRepliesApart(t *testing.T) {
+	s := newTestStore(t)
+	first := time.Date(2026, 5, 1, 9, 0, 0, 0, time.UTC)
+	second := first.Add(24 * time.Hour)
+	ids := map[time.Time]int64{}
+	for _, at := range []time.Time{first, second} {
+		r := &BrokerResponse{ProfileID: "a", BrokerID: "acme", BrokerName: "Acme", ResponseType: "pending", EmailSubject: "Re: your request", ReceivedAt: at}
+		if err := s.AddBrokerResponse(r); err != nil {
+			t.Fatal(err)
+		}
+		ids[at] = r.ID
+	}
+	eet := time.FixedZone("EET", 2*3600)
+	for _, at := range []time.Time{first, second} {
+		got, err := s.FindBrokerResponseBySubject("a", "acme", "Re: your request", at.In(eet))
+		if err != nil || got == nil || got.ID != ids[at] {
+			t.Errorf("reply received %v: got %+v, %v; want id %d", at, got, err, ids[at])
+		}
+	}
+	if got, err := s.FindBrokerResponseBySubject("a", "acme", "Re: your request", second.Add(time.Hour)); err != nil || got != nil {
+		t.Errorf("unseen reply time = %+v, %v; want nil, nil", got, err)
 	}
 }
 
@@ -490,7 +516,7 @@ func TestClosedStoreReturnsErrors(t *testing.T) {
 	errs["AddBrokerResponse"] = s.AddBrokerResponse(&BrokerResponse{})
 	_, errs["AddBrokerResponseIfNew"] = s.AddBrokerResponseIfNew(&BrokerResponse{})
 	_, errs["GetBrokerResponseByID"] = s.GetBrokerResponseByID(1, "")
-	_, errs["FindBrokerResponseBySubject"] = s.FindBrokerResponseBySubject("", "x", "s")
+	_, errs["FindBrokerResponseBySubject"] = s.FindBrokerResponseBySubject("", "x", "s", time.Time{})
 	errs["UpdateBrokerResponseClassification"] = s.UpdateBrokerResponseClassification(1, "", "success", "", "", 1, false)
 	errs["UpdateBrokerResponseBody"] = s.UpdateBrokerResponseBody(1, "", "b")
 	errs["MarkBrokerResponseReviewed"] = s.MarkBrokerResponseReviewed(1, "")

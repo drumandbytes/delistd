@@ -114,7 +114,7 @@ func RecordReplyForProfile(store *history.Store, e *Email, profileID string, rec
 	}
 
 	if reclassify {
-		existing, err := store.FindBrokerResponseBySubject(profileID, e.BrokerID, e.Subject)
+		existing, err := store.FindBrokerResponseBySubject(profileID, e.BrokerID, e.Subject, e.ReceivedAt)
 		if err != nil {
 			return classified, ReplySeen, err
 		}
