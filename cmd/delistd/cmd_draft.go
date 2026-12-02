@@ -81,7 +81,7 @@ func runDraft(args []string, output string, regions, categories []string) error 
 		tmpl = "gdpr"
 	}
 
-	from := cfg.Email.From
+	from := cfg.EmailForProfile(activeProfile).From
 	if from == "" {
 		from = activeProfile.Email
 	}
