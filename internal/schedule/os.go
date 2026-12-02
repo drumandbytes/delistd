@@ -309,9 +309,9 @@ func renderPlist(j Job) string {
 }
 
 // systemdEscape is the content of a double-quoted systemd word: \ and " are
-// escaped, and % (a specifier) is doubled.
+// escaped, and % (a specifier) and $ (variable expansion) are doubled.
 func systemdEscape(a string) string {
-	return strings.NewReplacer(`\`, `\\`, `"`, `\"`, `%`, `%%`).Replace(a)
+	return strings.NewReplacer(`\`, `\\`, `"`, `\"`, `%`, `%%`, `$`, `$$`).Replace(a)
 }
 
 func renderSystemd(j Job) (service, timer string) {
