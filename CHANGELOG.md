@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.0.5](https://github.com/drumandbytes/delistd/compare/v3.0.4...v3.0.5) (2026-12-02)
+
+
+### Bug Fixes
+
+* stop cleanup-bounces pinning broker entries; accept JS dialogs ([#368](https://github.com/drumandbytes/delistd/issues/368)) ([161fae0](https://github.com/drumandbytes/delistd/commit/161fae043abd2af7ecb5947879d0833bbf047c49))
+
 ## [3.0.4](https://github.com/drumandbytes/delistd/compare/v3.0.3...v3.0.4) (2026-12-02)
 
 
