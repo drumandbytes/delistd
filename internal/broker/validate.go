@@ -2,6 +2,7 @@ package broker
 
 import (
 	"fmt"
+	"net/mail"
 	"net/url"
 	"regexp"
 	"slices"
@@ -31,6 +32,18 @@ var (
 	plausibleEmail = regexp.MustCompile(`^[^\s@]+@[^\s@]+\.[^\s@]+$`)
 )
 
+// isValidEmail accepts one bare address: plausible, parsed whole by
+// net/mail, and free of the characters that would add recipients or
+// query parameters to a mailto: link (",;?&").
+func isValidEmail(raw string) bool {
+	s := strings.TrimSpace(raw)
+	if !plausibleEmail.MatchString(s) || strings.ContainsAny(s, ",;?&") {
+		return false
+	}
+	a, err := mail.ParseAddress(s)
+	return err == nil && a.Address == s
+}
+
 func parseURL(raw string) (*url.URL, error) { return url.Parse(strings.TrimSpace(raw)) }
 
 // isValidURL accepts an empty string and any http or https URL.
@@ -42,8 +55,12 @@ func isValidURL(raw string) bool {
 	return err == nil && (strings.EqualFold(u.Scheme, "http") || strings.EqualFold(u.Scheme, "https"))
 }
 
-// dropInvalidURLs blanks the broker's URL fields that are not http(s).
+// dropInvalidURLs blanks the broker's URL fields that are not http(s), and an
+// email that isn't one bare address (a CR/LF in it would inject .eml headers).
 func dropInvalidURLs(b *Broker) {
+	if b.Email != "" && !isValidEmail(b.Email) {
+		b.Email = ""
+	}
 	if !isValidURL(b.OptOutURL) {
 		b.OptOutURL = ""
 	}
@@ -109,7 +126,7 @@ func (b Broker) Problems() []string {
 			add("countries entry is not an upper-case ISO 3166-1 alpha-2 code: %q", c)
 		}
 	}
-	if b.Email != "" && !plausibleEmail.MatchString(strings.TrimSpace(b.Email)) {
+	if b.Email != "" && !isValidEmail(b.Email) {
 		add("implausible email %q", b.Email)
 	}
 	if !isValidURL(b.OptOutURL) {

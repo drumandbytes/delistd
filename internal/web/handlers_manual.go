@@ -46,7 +46,8 @@ func (s *Server) handleBrokerEmail(w http.ResponseWriter, r *http.Request) {
 	// mailto: query params - url.Values.Encode uses "+" for spaces, which some
 	// mail clients drop into the body literally; %20 is safe everywhere.
 	q := "subject=" + template.URLQueryEscaper(email.Subject) + "&body=" + template.URLQueryEscaper(email.Body)
-	mailto := "mailto:" + b.Email + "?" + strings.ReplaceAll(q, "+", "%20")
+	// PathEscape keeps "@" but escapes "?", "," and ";" so the address can't add recipients or params
+	mailto := "mailto:" + url.PathEscape(b.Email) + "?" + strings.ReplaceAll(q, "+", "%20")
 
 	s.renderWithCSRF(w, r, "brokers/email.html", map[string]interface{}{
 		"Title":     b.Name + " - removal email",

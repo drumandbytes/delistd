@@ -11,6 +11,9 @@ import (
 // the data subject's own address; there is no Date header so the client stamps
 // it when the user actually sends.
 func FormatEML(from, to string, email *Email) []byte {
+	// a CR/LF in an address would start a new header
+	noCRLF := strings.NewReplacer("\r", "", "\n", "")
+	from, to = noCRLF.Replace(from), noCRLF.Replace(to)
 	var b strings.Builder
 	if from != "" {
 		fmt.Fprintf(&b, "From: %s\r\n", from)
