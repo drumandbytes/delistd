@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.0.4](https://github.com/drumandbytes/delistd/compare/v3.0.3...v3.0.4) (2026-12-02)
+
+
+### Bug Fixes
+
+* inbox and history findings from the repo audit ([#363](https://github.com/drumandbytes/delistd/issues/363)) ([175ef11](https://github.com/drumandbytes/delistd/commit/175ef1154ec668f68e7eec062d9acd4f82432c63))
+
 ## [3.0.3](https://github.com/drumandbytes/delistd/compare/v3.0.2...v3.0.3) (2026-12-02)
 
 
