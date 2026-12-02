@@ -1,6 +1,7 @@
 package main
 
 import (
+	"errors"
 	"fmt"
 	"net"
 	"net/http"
@@ -243,38 +244,56 @@ func auditOne(b broker.Broker, checker *auditChecker) auditVerdict {
 		return verdictSkipped
 	}
 
-	if hasEmail && !checkEmailAlive(b.Email, checker) {
-		return verdictEmailDead
+	emailVerdict := verdictAlive
+	if hasEmail {
+		emailVerdict = checkEmailVerdict(b.Email, checker)
+		if emailVerdict == verdictEmailDead {
+			return verdictEmailDead
+		}
 	}
 
 	if hasWebsite {
 		return checkWebsiteVerdict(b.Website, checker)
 	}
 
-	// Email present and alive, no website to check.
-	return verdictAlive
+	// Email present, no website to check.
+	return emailVerdict
 }
 
-func checkEmailAlive(email string, checker *auditChecker) bool {
+// checkEmailVerdict is verdictEmailDead only when DNS says the domain has
+// neither MX nor address records; a timeout or SERVFAIL is verdictUnknown.
+func checkEmailVerdict(email string, checker *auditChecker) auditVerdict {
 	at := strings.LastIndex(email, "@")
 	if at < 0 || at == len(email)-1 {
-		return false // malformed - can't be a valid mail destination regardless of DNS
+		return verdictEmailDead // malformed - can't be a valid mail destination regardless of DNS
 	}
 	domain := email[at+1:]
 
-	if mxs, err := checker.lookupMX(domain); err == nil && len(mxs) > 0 {
+	mxs, mxErr := checker.lookupMX(domain)
+	if mxErr == nil && len(mxs) > 0 {
 		// null MX (RFC 7505, a lone ".") explicitly refuses mail: dead, not unknown
 		if len(mxs) == 1 && (mxs[0].Host == "." || mxs[0].Host == "") {
-			return false
+			return verdictEmailDead
 		}
-		return true
+		return verdictAlive
 	}
 	// Some domains route mail without a dedicated MX record (implicit MX
 	// via the A/AAAA record) - only call it dead if both lookups fail.
-	if hosts, err := checker.lookupHost(domain); err == nil && len(hosts) > 0 {
-		return true
+	hosts, hostErr := checker.lookupHost(domain)
+	if hostErr == nil && len(hosts) > 0 {
+		return verdictAlive
 	}
-	return false
+	if dnsNotFound(mxErr) && dnsNotFound(hostErr) {
+		return verdictEmailDead
+	}
+	return verdictUnknown
+}
+
+// dnsNotFound reports whether a lookup that returned nothing means "no such
+// record" (nil error, or NXDOMAIN/no data) rather than a failed lookup.
+func dnsNotFound(err error) bool {
+	var dnsErr *net.DNSError
+	return err == nil || (errors.As(err, &dnsErr) && dnsErr.IsNotFound)
 }
 
 func checkWebsiteVerdict(website string, checker *auditChecker) auditVerdict {
