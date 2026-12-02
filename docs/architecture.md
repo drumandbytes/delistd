@@ -75,7 +75,11 @@ explicitly resolved owner. See [mcp.md](mcp.md) for operational limits.
 `broker.Load(override)` resolves it from `--brokers`, then `~/.delistd/brokers.yaml`
 (written by `delistd update-brokers`, a conditional download), then the embedded
 copy; no implicit `./data` scanning. `add-broker`/`cleanup-bounces` write to a
-real path via `resolveBrokerWritePath()`.
+real path via `resolveBrokerWritePath()`. On an installed copy, `withLocal`
+(`internal/broker/local.go`) merges `~/.delistd/brokers.local.yaml` over the list
+and then clears every email listed in `~/.delistd/dead-emails.yaml`
+(`internal/broker/dead.go`, written by `bounces.Clear`); it also migrates the
+whole-entry copies older `cleanup-bounces` versions pinned into the local file.
 
 `data/brokers-verified.yaml` is a second embedded list: a smaller set built from
 public registries and authoritative privacy notices, where every entry is a

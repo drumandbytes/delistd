@@ -62,7 +62,7 @@ func runCleanupBounces(remove bool, days int) error {
 	if maintaining {
 		brokerDB, err = broker.LoadFromFile(brokerPath)
 	} else {
-		brokerDB, err = broker.Load("") // corrections go to broker.LocalPath, below
+		brokerDB, err = broker.Load("") // dead addresses go to broker.DeadEmailsPath, below
 	}
 	if err != nil {
 		return fmt.Errorf("failed to load brokers: %w", err)
@@ -141,7 +141,11 @@ func runCleanupBounces(remove bool, days int) error {
 	fmt.Println("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━")
 	fmt.Printf("✓ Cleared %d broker email address(es) - entries kept, ready for a new address\n", len(cleared))
 	fmt.Println("  Run 'delistd list-brokers --missing-email' to see them")
-	fmt.Printf("  Backup saved to: %s.bak\n", brokerPath)
+	if maintaining {
+		fmt.Printf("  Backup saved to: %s.bak\n", brokerPath)
+	} else {
+		fmt.Printf("  Recorded in: %s\n", broker.DeadEmailsPath())
+	}
 
 	return nil
 }

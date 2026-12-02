@@ -62,14 +62,42 @@ func withLocal(db *BrokerDatabase, err error) (*BrokerDatabase, error) {
 	if err != nil {
 		return nil, fmt.Errorf("your own broker entries (%s): %w", LocalPath(), err)
 	}
+	dead, err := LoadDeadEmails()
+	if err != nil {
+		return nil, fmt.Errorf("your dead broker addresses (%s): %w", DeadEmailsPath(), err)
+	}
+	var kept []Broker
+	var migrated []DeadEmail
 	for _, b := range local.Brokers {
-		if existing := db.FindByID(b.ID); existing != nil {
+		existing := db.FindByID(b.ID)
+		if existing != nil {
+			if d, ok := pinnedByClear(b, *existing); ok {
+				migrated = append(migrated, d)
+				continue
+			}
 			*existing = b
 		} else {
 			db.Brokers = append(db.Brokers, b)
 		}
+		kept = append(kept, b)
 	}
+	if len(migrated) > 0 {
+		dead = append(dead, migrated...)
+		migrateClearCopies(local, kept, migrated)
+	}
+	db.clearDead(dead)
 	return db, nil
+}
+
+// migrateClearCopies turns the whole-entry copies cleanup-bounces used to save
+// into dead-list entries, once. Best effort: the merge above already treats
+// them that way in memory, so a read-only home only means it runs again.
+func migrateClearCopies(local *BrokerDatabase, kept []Broker, migrated []DeadEmail) {
+	if AddDeadEmails(migrated...) != nil {
+		return // keep the copies until their addresses are safely recorded
+	}
+	local.Brokers = kept
+	_ = local.Save(LocalPath())
 }
 
 var slugRe = regexp.MustCompile(`[^a-z0-9]+`)
