@@ -86,6 +86,12 @@ func TestUpdate(t *testing.T) {
 	if _, err := Update(context.Background(), "://bad", false); err == nil || !strings.Contains(err.Error(), "bad URL") {
 		t.Errorf("bad URL: %v", err)
 	}
+	// the list decides recipients and allowlists: plain http only for loopback
+	for _, u := range []string{"http://example.com/brokers.yaml", "ftp://example.com/brokers.yaml"} {
+		if _, err := Update(context.Background(), u, false); err == nil || !strings.Contains(err.Error(), "must use https") {
+			t.Errorf("%s: %v", u, err)
+		}
+	}
 }
 
 // ~/.delistd exists as a file: the list can't be written there.

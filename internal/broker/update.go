@@ -3,13 +3,16 @@ package broker
 import (
 	"context"
 	"fmt"
-	"github.com/drumandbytes/delistd/internal/fsutil"
 	"io"
+	"net"
 	"net/http"
+	"net/url"
 	"os"
 	"path/filepath"
 	"strings"
 	"time"
+
+	"github.com/drumandbytes/delistd/internal/fsutil"
 )
 
 // DefaultUpdateURL is where `update-brokers` and the web UI's update button
@@ -42,6 +45,19 @@ func CurrentCount() int {
 	return len(db.Brokers)
 }
 
+// secureSource requires https: the list sets where removal emails go and which
+// domains get personal data, so a plain-http download could be swapped on the
+// way. Plain http is allowed only to a loopback address (a local test server).
+func secureSource(u *url.URL) error {
+	if u.Scheme == "https" {
+		return nil
+	}
+	if ip := net.ParseIP(u.Hostname()); u.Scheme == "http" && (ip.IsLoopback() || u.Hostname() == "localhost") {
+		return nil
+	}
+	return fmt.Errorf("broker list URL must use https: %s", u.Redacted())
+}
+
 // Update fetches url into UserBrokersPath, conditionally (If-None-Match on the
 // last ETag), and only after Validate accepts it - a truncated or malformed
 // download never replaces the working copy.
@@ -55,12 +71,21 @@ func Update(ctx context.Context, url string, checkOnly bool) (UpdateResult, erro
 	if err != nil {
 		return res, fmt.Errorf("bad URL: %w", err)
 	}
+	if err := secureSource(req.URL); err != nil {
+		return res, err
+	}
 	if saved, _ := os.ReadFile(etagPath()); len(saved) > 0 {
 		req.Header.Set("If-None-Match", strings.TrimSpace(string(saved)))
 	}
 	req.Header.Set("User-Agent", "delistd-update-brokers")
 
-	resp, err := (&http.Client{Timeout: 30 * time.Second}).Do(req)
+	client := &http.Client{Timeout: 30 * time.Second, CheckRedirect: func(next *http.Request, via []*http.Request) error {
+		if len(via) >= 10 {
+			return fmt.Errorf("too many redirects")
+		}
+		return secureSource(next.URL)
+	}}
+	resp, err := client.Do(req)
 	if err != nil {
 		return res, fmt.Errorf("request failed: %w", err)
 	}
@@ -93,7 +118,7 @@ func Update(ctx context.Context, url string, checkOnly bool) (UpdateResult, erro
 		return res, fmt.Errorf("failed to write %s: %w", res.Path, err)
 	}
 	if etag := resp.Header.Get("ETag"); etag != "" {
-		_ = os.WriteFile(etagPath(), []byte(etag), 0o644)
+		_ = fsutil.WriteFileAtomic(etagPath(), []byte(etag), 0o644)
 	}
 	res.Count = len(db.Brokers)
 	return res, nil
