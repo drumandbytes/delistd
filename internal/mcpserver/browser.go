@@ -334,9 +334,14 @@ func (s *Service) retry(_ context.Context, in retryInput) (map[string]any, error
 	return nil, fmt.Errorf("attempt not found in the approved scope")
 }
 
+// maxPendingApprovals caps the requests an agent can leave waiting for one
+// profile, so retry_action can't flood the approval queue.
+const maxPendingApprovals = 10
+
 // retryApproval puts retry_action out of band like begin_batch: the first call
-// stores a request for a person to approve, the second (with approval_id) spends
-// it. It returns nil, nil once the retry is approved.
+// stores a request for a person to approve (a repeat call gets the same one
+// back), the second (with approval_id) spends it. It returns nil, nil once the
+// retry is approved.
 func (s *Service) retryApproval(profileID, scope string, in retryInput) (map[string]any, error) {
 	want := digest(struct{ Batch, Task, Broker, Key, Reason string }{in.BatchID, in.TaskID, in.BrokerID, in.ActionKey, in.Reason})
 	if in.ApprovalID != "" {
@@ -345,13 +350,34 @@ func (s *Service) retryApproval(profileID, scope string, in retryInput) (map[str
 		}
 		return nil, nil
 	}
-	id := rand.Text()
-	note := fmt.Sprintf("Let the agent retry action %s on %s. Reason the agent gave: %s", in.ActionKey, scope, in.Reason)
-	err := s.store.CreateBatchApproval(history.BatchApproval{PlanID: id, ProfileID: profileID, Digest: want, Preview: digestPreview(map[string]any{"note": note}), ExpiresAt: time.Now().Add(15 * time.Minute)})
+	pending, err := s.store.PendingBatchApprovals()
 	if err != nil {
 		return nil, err
 	}
-	return map[string]any{"approval_required": true, "approval_id": id, "approve_with": "Approve in Delistd's web UI (Automation page) or run: delistd mcp approve " + id + ". Then call retry_action again with approval_id."}, nil
+	waiting := 0
+	for _, a := range pending {
+		if a.ProfileID != profileID {
+			continue
+		}
+		if a.Digest == want {
+			return approvalRequired(a.PlanID), nil
+		}
+		waiting++
+	}
+	if waiting >= maxPendingApprovals {
+		return nil, fmt.Errorf("%d approvals are already waiting for this profile; ask the user to approve or decline them first", waiting)
+	}
+	id := rand.Text()
+	note := fmt.Sprintf("Let the agent retry action %s on %s. Reason the agent gave: %s", in.ActionKey, scope, in.Reason)
+	err = s.store.CreateBatchApproval(history.BatchApproval{PlanID: id, ProfileID: profileID, Digest: want, Preview: digestPreview(map[string]any{"note": note}), ExpiresAt: time.Now().Add(15 * time.Minute)})
+	if err != nil {
+		return nil, err
+	}
+	return approvalRequired(id), nil
+}
+
+func approvalRequired(id string) map[string]any {
+	return map[string]any{"approval_required": true, "approval_id": id, "approve_with": "Approve in Delistd's web UI (Automation page) or run: delistd mcp approve " + id + ". Then call retry_action again with approval_id."}
 }
 
 // blockerReason marks a page that needs a person, so it appears under review.

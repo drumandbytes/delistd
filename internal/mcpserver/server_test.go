@@ -51,6 +51,9 @@ func approvedRetry(t *testing.T, s *Service, in retryInput) {
 		t.Fatalf("first retry call: %v %v", first, err)
 	}
 	id := first["approval_id"].(string)
+	if again, err := s.retry(ctx, in); err != nil || again["approval_id"] != id {
+		t.Fatalf("repeat request made a new approval: %v %v", again, err)
+	}
 	in.ApprovalID = id
 	if _, err := s.retry(ctx, in); err == nil {
 		t.Fatal("retry released before approval")
@@ -68,6 +71,22 @@ func approvedRetry(t *testing.T, s *Service, in retryInput) {
 	}
 	if _, err := s.retry(ctx, in); err == nil {
 		t.Fatal("approval spent twice")
+	}
+}
+
+// Unapproved retry requests with different reasons stop piling up at the cap.
+func TestRetryApprovalsAreCapped(t *testing.T) {
+	s := testService(t)
+	for i := range maxPendingApprovals {
+		if out, err := s.retryApproval("alice", "send:one", retryInput{ActionKey: "k", Reason: fmt.Sprint("reason ", i)}); err != nil || out["approval_required"] != true {
+			t.Fatalf("request %d: %v %v", i+1, out, err)
+		}
+	}
+	if _, err := s.retryApproval("alice", "send:one", retryInput{ActionKey: "k", Reason: "one too many"}); err == nil {
+		t.Fatal("approval created over the cap")
+	}
+	if _, err := s.retryApproval("bob", "send:one", retryInput{ActionKey: "k", Reason: "another profile"}); err != nil {
+		t.Fatalf("cap leaked across profiles: %v", err)
 	}
 }
 
