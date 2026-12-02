@@ -39,6 +39,7 @@
 - The MCP automation session's document CSP (`restrictDocument` in `automation.go`) works only because of two Chrome details: a document is paused again at the response stage only if its `ContinueRequest` sets `InterceptResponse`, and Chrome applies just the `sandbox` part of a CSP edited with `Fetch.continueResponse`. So the response is fulfilled with its own body and the new header. `TestInjectedCSPApplies` runs a real page against it.
 - Screenshots are named by their real format: Chrome returns JPEG below quality 100 and PNG at 100.
 - Chrome starts on the browser's own context (`Browser.start`), not a per-call timeout context, which would close it after one form.
+- `Browser.start` also accepts every JavaScript dialog (`closeDialog`): an open `alert()` blocks each later evaluate until it times out. The listener only spawns a goroutine for `HandleJavaScriptDialog`, since a `chromedp.Listen` callback must not send commands itself.
 
 ## Accessibility
 
