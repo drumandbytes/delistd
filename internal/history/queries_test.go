@@ -280,13 +280,6 @@ func TestBrokerResponseQueries(t *testing.T) {
 	if found, err := s.FindBrokerResponseBySubject("a", "acme", "nope"); err != nil || found != nil {
 		t.Errorf("missing subject = %+v, %v; want nil, nil", found, err)
 	}
-
-	if err := s.ClearBrokerResponses(); err != nil {
-		t.Fatal(err)
-	}
-	if all, _ := s.GetAllBrokerResponses(); len(all) != 0 {
-		t.Errorf("ClearBrokerResponses left %d rows", len(all))
-	}
 }
 
 func TestGetBrokerResponseByIDMissing(t *testing.T) {
@@ -492,7 +485,6 @@ func TestClosedStoreReturnsErrors(t *testing.T) {
 	errs["UpdateBrokerResponseClassification"] = s.UpdateBrokerResponseClassification(1, "", "success", "", "", 1, false)
 	errs["UpdateBrokerResponseBody"] = s.UpdateBrokerResponseBody(1, "", "b")
 	errs["MarkBrokerResponseReviewed"] = s.MarkBrokerResponseReviewed(1, "")
-	errs["ClearBrokerResponses"] = s.ClearBrokerResponses()
 	_, errs["GetAllBrokerResponses"] = s.GetAllBrokerResponses()
 	_, errs["GetResponseStats"] = s.GetResponseStats("")
 	_, errs["GetFormsWithStatus"] = s.GetFormsWithStatus("")

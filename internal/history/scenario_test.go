@@ -228,9 +228,6 @@ func scenario(t *testing.T, s *Store) []logEntry {
 	rec("DeleteAllHistory default", nd, err)
 	r2, err = s.GetAllRequests("default")
 	rec("GetAllRequests default after delete", r2, err)
-	rec("ClearBrokerResponses", nil, s.ClearBrokerResponses())
-	all, err = s.GetAllBrokerResponses()
-	rec("GetAllBrokerResponses after clear", all, err)
 	return log
 }
 

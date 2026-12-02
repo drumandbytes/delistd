@@ -45,7 +45,7 @@ Either field is optional: a profile can send from its own account and still shar
 
 ## History scoping
 
-Nearly every `history.Store` method takes a `profileID` and filters by it. Two are deliberately global, `ClearBrokerResponses` and `GetAllBrokerResponses`, because they act on the one shared inbox.
+Nearly every `history.Store` method takes a `profileID` and filters by it. One is deliberately global, `GetAllBrokerResponses`, because it acts on the one shared inbox.
 
 **Shared inbox.** A mailbox shared by several profiles carries all their replies together, so a reply is attributed to the profile that actually emailed that broker, not to whichever profile is active in the session doing the scan. `Store.ResolveProfileForBroker(brokerID)` finds the most recent `removal_requests` row for that broker across all profiles (falling back to `default`), and `inbox.RecordReply` calls it per email before storing the classified reply.
 

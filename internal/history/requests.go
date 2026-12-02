@@ -303,7 +303,7 @@ func (s *Store) DeleteByStatus(profileID string, status Status) (int64, error) {
 }
 
 // DeleteAllHistory deletes a profile's requests (Settings, Danger Zone);
-// replies are kept, see ClearBrokerResponses.
+// replies are kept.
 func (s *Store) DeleteAllHistory(profileID string) (int64, error) {
 	result, err := s.exec(`DELETE FROM removal_requests WHERE profile_id = ?`, normalizeProfileID(profileID))
 	if err != nil {

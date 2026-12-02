@@ -148,14 +148,6 @@ func (s *Store) MarkBrokerResponseReviewed(id int64, profileID string) error {
 	return nil
 }
 
-// ClearBrokerResponses deletes every reply of every profile, before a full re-scan.
-func (s *Store) ClearBrokerResponses() error {
-	if _, err := s.exec("DELETE FROM broker_responses"); err != nil {
-		return fmt.Errorf("failed to clear broker responses: %w", err)
-	}
-	return nil
-}
-
 // GetAllBrokerResponses returns every reply of every profile, for
 // reclassification: a full re-scan processes the whole shared inbox no matter
 // which profile the caller has open.

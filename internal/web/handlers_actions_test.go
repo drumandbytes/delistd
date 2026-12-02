@@ -268,20 +268,6 @@ func TestInboxScanEndpoints(t *testing.T) {
 			t.Errorf("%s unreachable: %s", target, rec.Body.String())
 		}
 	}
-
-	// ?clear=true wipes stored replies before rescanning.
-	s := inboxServer(t)
-	if err := s.historyStore.AddBrokerResponse(&history.BrokerResponse{ProfileID: "default", BrokerID: "spokeo", BrokerName: "Spokeo", ResponseType: "success"}); err != nil {
-		t.Fatal(err)
-	}
-	do(t, s, http.MethodPost, "/api/inbox/rescan?clear=true", true)
-	if all, _ := s.historyStore.GetAllBrokerResponses(); len(all) != 0 {
-		t.Errorf("clear=true kept %d replies", len(all))
-	}
-	_ = s.historyStore.Close()
-	if rec := do(t, s, http.MethodPost, "/api/inbox/rescan?clear=true", true); !strings.Contains(rec.Body.String(), "Failed to clear responses") {
-		t.Errorf("clear on a closed db: %s", rec.Body.String())
-	}
 }
 
 func TestWriteScanAlertEscapes(t *testing.T) {
