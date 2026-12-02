@@ -329,6 +329,12 @@ func TestFormsWithStatus(t *testing.T) {
 	task("done-task", "completed")
 	form("next-cycle")
 	task("next-cycle", "completed")
+	// age the first cycle: rows written in the same clock tick (Windows) would all tie
+	for _, tbl := range []string{"broker_responses", "pending_tasks"} {
+		if _, err := s.exec(`UPDATE `+tbl+` SET created_at = ? WHERE broker_id = 'next-cycle'`, now.Add(-30*24*time.Hour)); err != nil {
+			t.Fatal(err)
+		}
+	}
 	form("next-cycle") // a newer form, after that task was done
 	form("skip-task")
 	task("skip-task", "skipped")
