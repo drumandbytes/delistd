@@ -239,6 +239,20 @@ func TestNavigateAndFillReportsAnUnreachableSite(t *testing.T) {
 	}
 }
 
+// An allowed URL that redirects off the list must not get the profile typed in.
+func TestNavigateAndFillStopsAfterRedirectOffList(t *testing.T) {
+	b := chromeBrowser(t, chromeConfig(t))
+	evil := newOptOutSite(t, optOutForm)
+	offList := strings.Replace(evil.URL, "127.0.0.1", "localhost", 1) // not in the allowlist
+	start := httptest.NewServer(http.RedirectHandler(offList, http.StatusFound))
+	t.Cleanup(start.Close)
+
+	res, err := b.NavigateAndFill(start.URL, "acme", true)
+	if err == nil || res.Success || len(res.FieldsFilled) > 0 || evil.form() != nil {
+		t.Fatalf("filled after redirect: %+v, %v", res, err)
+	}
+}
+
 func TestShootToleratesAFailedScreenshot(t *testing.T) {
 	cfg := chromeConfig(t)
 	cfg.ScreenshotDir = filepath.Join(t.TempDir(), "file-not-dir")

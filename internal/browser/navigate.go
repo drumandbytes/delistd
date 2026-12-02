@@ -23,18 +23,10 @@ func (b *Browser) NavigateAndFill(url string, brokerID string, autoSubmit bool) 
 	result := &FormResult{URL: url, BrokerID: brokerID}
 
 	// Form URLs can come from untrusted email, so personal data only goes to
-	// known broker domains. An empty list means none is configured.
-	if len(b.allowedDomains) > 0 {
-		ok, domain, err := matchesAllowedDomain(url, b.allowedDomains)
-		if err != nil {
-			result.ErrorMessage = fmt.Sprintf("invalid URL: %v", err)
-			return result, err
-		}
-		if !ok {
-			err := fmt.Errorf("URL domain not in known broker list: %s", domain)
-			result.ErrorMessage = err.Error()
-			return result, err
-		}
+	// known broker domains.
+	if err := b.checkAllowed(url); err != nil {
+		result.ErrorMessage = err.Error()
+		return result, err
 	}
 
 	// Chrome starts on b.ctx, not on the per-call timeout context below,
@@ -73,6 +65,18 @@ func (b *Browser) NavigateAndFill(url string, brokerID string, autoSubmit bool) 
 			return result, err
 		}
 		b.settle(ctx, dynamicContentWait) // the page reacts to the solved CAPTCHA
+	}
+
+	// Redirects (3xx, meta refresh, JS) can land anywhere: re-check where the
+	// page actually is before typing personal data into it.
+	landed, err := chromedp.Run(ctx, chromedp.Location())
+	if err != nil {
+		result.ErrorMessage = fmt.Sprintf("reading page location failed: %v", err)
+		return result, err
+	}
+	if err := b.checkAllowed(landed); err != nil {
+		result.ErrorMessage = "redirected off the broker's site: " + err.Error()
+		return result, err
 	}
 
 	fill := NewFormFiller(b.profile).Fill(ctx)
@@ -116,6 +120,22 @@ func (b *Browser) NavigateAndFill(url string, brokerID string, autoSubmit bool) 
 		result.ErrorMessage = fmt.Sprintf("field fill errors: %s", strings.Join(result.FillErrors, "; "))
 	}
 	return result, nil
+}
+
+// checkAllowed applies the domain allowlist. An empty list means none is
+// configured and passes.
+func (b *Browser) checkAllowed(rawURL string) error {
+	if len(b.allowedDomains) == 0 {
+		return nil
+	}
+	ok, domain, err := matchesAllowedDomain(rawURL, b.allowedDomains)
+	if err != nil {
+		return fmt.Errorf("invalid URL: %w", err)
+	}
+	if !ok {
+		return fmt.Errorf("URL domain not in known broker list: %s", domain)
+	}
+	return nil
 }
 
 func (b *Browser) canWaitForUser() bool { return b.config.WaitForUser && b.config.WaitCallback != nil }
