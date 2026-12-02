@@ -312,5 +312,8 @@ func (s *SMTPSender) transact(ctx context.Context, auth smtp.Auth, from, to stri
 	if err := w.Close(); err != nil {
 		return fmt.Errorf("message finalization failed: %w", err)
 	}
-	return client.Quit()
+	// The server accepted the mail at Close; a failed QUIT must not turn that
+	// into a failed send, or the broker is mailed again.
+	_ = client.Quit()
+	return nil
 }

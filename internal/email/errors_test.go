@@ -71,49 +71,67 @@ func TestSendRejections(t *testing.T) {
 	}
 }
 
-// A server that rejects each step surfaces as a failed send, not a hang.
-func TestSendServerRejections(t *testing.T) {
-	for _, step := range []string{"MAIL", "RCPT", "DATA", "BODY"} {
-		ln, err := net.Listen("tcp", "127.0.0.1:0")
+// fakeSMTP serves one connection that answers 554 to the command starting with
+// step ("BODY" for the end of DATA) and 250 to the rest, and returns its port.
+func fakeSMTP(t *testing.T, step string) int {
+	t.Helper()
+	ln, err := net.Listen("tcp", "127.0.0.1:0")
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = ln.Close() })
+	go func() {
+		conn, err := ln.Accept()
 		if err != nil {
-			t.Fatal(err)
+			return
 		}
-		go func(step string) {
-			conn, err := ln.Accept()
+		defer func() { _ = conn.Close() }()
+		buf := make([]byte, 4096)
+		_, _ = conn.Write([]byte("220 hi\r\n"))
+		for {
+			n, err := conn.Read(buf)
 			if err != nil {
 				return
 			}
-			defer func() { _ = conn.Close() }()
-			buf := make([]byte, 4096)
-			_, _ = conn.Write([]byte("220 hi\r\n"))
-			for {
-				n, err := conn.Read(buf)
-				if err != nil {
-					return
-				}
-				line := strings.ToUpper(string(buf[:n]))
-				switch {
-				case strings.HasPrefix(line, "EHLO"), strings.HasPrefix(line, "HELO"):
-					_, _ = conn.Write([]byte("250 hi\r\n"))
-				case strings.HasPrefix(line, step):
-					_, _ = conn.Write([]byte("554 no\r\n"))
-				case strings.HasPrefix(line, "DATA"):
-					_, _ = conn.Write([]byte("354 go\r\n"))
-				case strings.HasSuffix(line, "\r\n.\r\n") && step == "BODY":
-					_, _ = conn.Write([]byte("554 no\r\n"))
-				default:
-					_, _ = conn.Write([]byte("250 ok\r\n"))
-				}
+			line := strings.ToUpper(string(buf[:n]))
+			switch {
+			case strings.HasPrefix(line, "EHLO"), strings.HasPrefix(line, "HELO"):
+				_, _ = conn.Write([]byte("250 hi\r\n"))
+			case strings.HasPrefix(line, step):
+				_, _ = conn.Write([]byte("554 no\r\n"))
+			case strings.HasPrefix(line, "DATA"):
+				_, _ = conn.Write([]byte("354 go\r\n"))
+			case strings.HasSuffix(line, "\r\n.\r\n") && step == "BODY":
+				_, _ = conn.Write([]byte("554 no\r\n"))
+			default:
+				_, _ = conn.Write([]byte("250 ok\r\n"))
 			}
-		}(step)
-		_, portStr, _ := net.SplitHostPort(ln.Addr().String())
-		port, _ := strconv.Atoi(portStr)
-		noTLS := false
-		s := NewSMTPSender(config.SMTPConfig{Host: "127.0.0.1", Port: port, UseTLS: &noTLS}, "jane@example.org")
-		res := s.Send(context.Background(), Message{To: "privacy@acme.example", From: "jane@example.org", Subject: "x", Body: "hi"})
-		if res.Success {
+		}
+	}()
+	_, portStr, _ := net.SplitHostPort(ln.Addr().String())
+	port, _ := strconv.Atoi(portStr)
+	return port
+}
+
+func sendVia(port int) Result {
+	noTLS := false
+	s := NewSMTPSender(config.SMTPConfig{Host: "127.0.0.1", Port: port, UseTLS: &noTLS}, "jane@example.org")
+	return s.Send(context.Background(), Message{To: "privacy@acme.example", From: "jane@example.org", Subject: "x", Body: "hi"})
+}
+
+// A server that rejects each step surfaces as a failed send, not a hang.
+func TestSendServerRejections(t *testing.T) {
+	for _, step := range []string{"MAIL", "RCPT", "DATA", "BODY"} {
+		if res := sendVia(fakeSMTP(t, step)); res.Success {
 			t.Errorf("%s rejected but send succeeded", step)
 		}
-		_ = ln.Close()
+	}
+}
+
+// Once the body is accepted the mail is out: a failed QUIT is still a send,
+// or history marks it failed and the broker is mailed twice.
+func TestSendQuitFailureIsSuccess(t *testing.T) {
+	if res := sendVia(fakeSMTP(t, "QUIT")); !res.Success {
+		t.Errorf("QUIT rejected after accepted body: %+v", res)
 	}
 }
