@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.0.3](https://github.com/drumandbytes/delistd/compare/v3.0.2...v3.0.3) (2026-12-02)
+
+
+### Bug Fixes
+
+* init, site, broker email and export findings from the repo audit ([#367](https://github.com/drumandbytes/delistd/issues/367)) ([1175330](https://github.com/drumandbytes/delistd/commit/11753307c71641f10b11f4a98c4c2fc75cf87115))
+* security findings from the repo audit ([#366](https://github.com/drumandbytes/delistd/issues/366)) ([e7dc961](https://github.com/drumandbytes/delistd/commit/e7dc96108789b21b56e99e6637d5458df18ea58e))
+
 ## [3.0.2](https://github.com/drumandbytes/delistd/compare/v3.0.1...v3.0.2) (2026-12-02)
 
 
