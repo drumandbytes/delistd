@@ -157,6 +157,10 @@ func snapshotServer(t *testing.T) (*Server, map[string]int64) {
 	}
 	st := s.historyStore
 	base := time.Date(2026, 11, 1, 9, 0, 0, 0, time.UTC)
+	// pin the report clock before the first deadline, or the snapshot drifts with the calendar
+	prev := exportNow
+	exportNow = func() time.Time { return base.Add(29 * 24 * time.Hour) }
+	t.Cleanup(func() { exportNow = prev })
 	ids := map[string]int64{}
 	for i := 0; i < 14; i++ {
 		status := history.StatusSent
