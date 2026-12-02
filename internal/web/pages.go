@@ -292,7 +292,7 @@ func (s *Server) handleExport(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Failed to read responses: "+err.Error(), http.StatusInternalServerError)
 		return
 	}
-	now := time.Now()
+	now := exportNow()
 	report := evidence.Build(profile.Profile, requests, responses, s.brokers(), s.tmplEngine, since, now)
 
 	contentType := "text/html; charset=utf-8"
@@ -311,3 +311,6 @@ func (s *Server) handleExport(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Disposition", fmt.Sprintf(`attachment; filename="delistd-evidence-%s-%s.%s"`, profile.ID, now.Format("2006-01-02"), format))
 	_, _ = w.Write(body)
 }
+
+// exportNow is the clock the evidence report's deadlines are measured against; tests pin it.
+var exportNow = time.Now
