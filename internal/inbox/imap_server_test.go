@@ -99,6 +99,9 @@ func TestFetchBrokerAndBounceEmails(t *testing.T) {
 	f.Deliver(t, "INBOX", "friend@example.com", "Lunch?", "Tomorrow?")
 	f.Deliver(t, "INBOX", "Mail Delivery Subsystem <mailer-daemon@googlemail.com>", "Delivery Status Notification (Failure)",
 		"Delivery to the following recipient failed permanently: gone@deadbroker.example")
+	// a delay warning is not a dead address
+	f.Deliver(t, "INBOX", "Mail Delivery Subsystem <mailer-daemon@googlemail.com>", "Delivery Status Notification (Delay)",
+		"Delivery to the following recipient has been delayed: slow@acme.example. Gmail will retry for 46 more hours.")
 	m := f.connect(t)
 
 	emails, err := m.FetchBrokerEmails(context.Background(), 7)
