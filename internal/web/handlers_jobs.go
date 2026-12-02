@@ -19,7 +19,7 @@ import (
 
 func (s *Server) handleAPISendOne(w http.ResponseWriter, r *http.Request) {
 	// Rate limiting - prevent abuse of email sending
-	if !s.rateLimiter.Allow("send") {
+	if !s.rateLimiter.Allow(rateKey(r, "send")) {
 		w.WriteHeader(http.StatusTooManyRequests)
 		_, _ = w.Write([]byte(`<span class="text-warning">Rate limit exceeded. Please wait a moment before sending more emails.</span>`))
 		return
@@ -104,7 +104,7 @@ func (s *Server) handleAPISendAll(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "application/json")
 
 	// Rate limiting - prevent abuse of bulk email sending
-	if !s.rateLimiter.Allow("send-all") {
+	if !s.rateLimiter.Allow(rateKey(r, "send-all")) {
 		w.WriteHeader(http.StatusTooManyRequests)
 		_ = json.NewEncoder(w).Encode(map[string]string{"error": "Rate limit exceeded. Please wait before sending another batch."})
 		return

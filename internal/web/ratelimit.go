@@ -1,13 +1,15 @@
 package web
 
 import (
+	"net"
+	"net/http"
 	"sync"
 	"time"
 )
 
-// RateLimiter allows each key at most `limit` hits per sliding window. The
-// keys are the handful of endpoint names handlers pass in, so the map stays
-// small and is never pruned.
+// RateLimiter allows each key at most `limit` hits per sliding window. Keys
+// are an endpoint name per client address (rateKey), so one client can't use
+// up another's allowance; idle keys are pruned once there are many.
 type RateLimiter struct {
 	mu     sync.Mutex
 	hits   map[string][]time.Time
@@ -39,5 +41,24 @@ func (rl *RateLimiter) Allow(key string) bool {
 		return false
 	}
 	rl.hits[key] = append(live, now)
+	if len(rl.hits) > maxRateKeys {
+		for k, ts := range rl.hits {
+			if !ts[len(ts)-1].After(cutoff) {
+				delete(rl.hits, k)
+			}
+		}
+	}
 	return true
+}
+
+const maxRateKeys = 256
+
+// rateKey is the limiter key for one endpoint and the connecting address
+// (RemoteAddr, never a forwarded header a client could set).
+func rateKey(r *http.Request, endpoint string) string {
+	host, _, err := net.SplitHostPort(r.RemoteAddr)
+	if err != nil {
+		host = r.RemoteAddr
+	}
+	return endpoint + "|" + host
 }

@@ -55,7 +55,7 @@ func (s *Server) handleUnlock(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	limitFormBody(w, r)
-	if !s.rateLimiter.Allow("unlock") {
+	if !s.rateLimiter.Allow(rateKey(r, "unlock")) {
 		w.WriteHeader(http.StatusTooManyRequests)
 		s.renderUnlock(w, r, "Too many attempts. Wait a moment and try again.")
 		return
@@ -104,7 +104,7 @@ func (s *Server) handleSettingsPassphrase(w http.ResponseWriter, r *http.Request
 		fail("No configuration found - run setup first")
 		return
 	}
-	if !s.rateLimiter.Allow("passphrase") {
+	if !s.rateLimiter.Allow(rateKey(r, "passphrase")) {
 		w.WriteHeader(http.StatusTooManyRequests)
 		fail("Too many attempts. Wait a moment and try again.")
 		return

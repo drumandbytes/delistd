@@ -157,7 +157,7 @@ type oauthView struct {
 
 func (s *Server) handleOAuthStart(w http.ResponseWriter, r *http.Request) {
 	limitFormBody(w, r)
-	if !s.rateLimiter.Allow("oauth") {
+	if !s.rateLimiter.Allow(rateKey(r, "oauth")) {
 		w.WriteHeader(http.StatusTooManyRequests)
 		s.renderPartial(w, "partials/oauth-status.html", oauthView{Error: "Too many sign-in attempts. Wait a minute and try again."})
 		return
