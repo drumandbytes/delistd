@@ -209,6 +209,24 @@ func TestScanAndStoreArchives(t *testing.T) {
 	}
 }
 
+// A reply that could not be stored stays in INBOX for the next scan.
+func TestScanAndStoreKeepsUnstoredInInbox(t *testing.T) {
+	f := newIMAPFixture(t, false)
+	f.cfg.AutoArchive = true
+	f.Deliver(t, "INBOX", "privacy@acme.example", "Re: Erasure request", "We have deleted your personal data from our systems.")
+	before := f.Count(t, "INBOX")
+	m := f.connect(t)
+	store, err := history.NewStore(filepath.Join(t.TempDir(), "history.db"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	_ = store.Close()
+	res, err := m.ScanAndStore(context.Background(), store, ScanOptions{Days: 7})
+	if err != nil || res.Archived != 0 || f.Count(t, "INBOX") != before {
+		t.Errorf("result %+v, %v; INBOX %d, was %d", res, err, f.Count(t, "INBOX"), before)
+	}
+}
+
 func TestScanAndStoreFetchError(t *testing.T) {
 	f := newIMAPFixture(t, false)
 	f.cfg.Folder = "Missing"

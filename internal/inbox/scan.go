@@ -42,12 +42,7 @@ func (m *Monitor) ScanAndStore(ctx context.Context, store *history.Store, opt Sc
 	}
 	// Only INBOX UIDs are archived: ArchiveEmails applies them to INBOX,
 	// where an archive-folder UID would name some other message.
-	var inboxUIDs []uint32
-	for _, e := range emails {
-		if e.UID > 0 {
-			inboxUIDs = append(inboxUIDs, e.UID)
-		}
-	}
+	nInbox := len(emails)
 	if opt.IncludeArchive && m.config.ArchiveFolder != "" {
 		archived, err := m.FetchBrokerEmailsFromFolder(ctx, m.config.ArchiveFolder, opt.Days)
 		if err != nil {
@@ -57,10 +52,15 @@ func (m *Monitor) ScanAndStore(ctx context.Context, store *history.Store, opt Sc
 	}
 
 	var all []ClassifiedResponse
+	var inboxUIDs []uint32
 	for i := range emails {
 		classified, outcome, err := RecordReply(store, &emails[i], opt.Reclassify)
 		if err != nil {
 			log.Printf("Warning: failed to store broker response for %s: %v", emails[i].BrokerID, err)
+		} else if i < nInbox && emails[i].UID > 0 {
+			// a reply that failed to store stays in INBOX for the next scan,
+			// which `delistd monitor` reads and the archive folder isn't
+			inboxUIDs = append(inboxUIDs, emails[i].UID)
 		}
 		all = append(all, classified)
 		switch outcome {
