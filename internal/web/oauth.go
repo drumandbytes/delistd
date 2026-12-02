@@ -36,19 +36,30 @@ type signInStore struct {
 // into a token) has no Server; Delistd runs one web server per process.
 var signIns = &signInStore{m: map[string]*signIn{}}
 
-const signInTTL = 30 * time.Minute
+const (
+	signInTTL = 30 * time.Minute
+	// each pending sign-in holds a goroutine polling Microsoft for ~15 minutes
+	maxPendingSignIns = 3
+)
 
-func (st *signInStore) add(s *signIn) string {
+// add stores s, or reports false when maxPendingSignIns are still waiting.
+func (st *signInStore) add(s *signIn) (string, bool) {
 	st.mu.Lock()
 	defer st.mu.Unlock()
+	pending := 0
 	for id, old := range st.m {
 		if time.Since(old.started) > signInTTL {
 			delete(st.m, id)
+		} else if !old.done {
+			pending++
 		}
+	}
+	if pending >= maxPendingSignIns {
+		return "", false
 	}
 	id := rand.Text()
 	st.m[id] = s
-	return id
+	return id, true
 }
 
 func (st *signInStore) get(id string) (signIn, bool) {
@@ -146,6 +157,11 @@ type oauthView struct {
 
 func (s *Server) handleOAuthStart(w http.ResponseWriter, r *http.Request) {
 	limitFormBody(w, r)
+	if !s.rateLimiter.Allow("oauth") {
+		w.WriteHeader(http.StatusTooManyRequests)
+		s.renderPartial(w, "partials/oauth-status.html", oauthView{Error: "Too many sign-in attempts. Wait a minute and try again."})
+		return
+	}
 	clientID := strings.TrimSpace(r.FormValue("oauth_client_id")) // "" = the shared default
 	if config.OAuthClientID(clientID) == "" {
 		s.renderPartial(w, "partials/oauth-status.html", oauthView{Error: "Paste your app's Application (client) ID first (step 5 above)."})
@@ -167,7 +183,11 @@ func (s *Server) handleOAuthStart(w http.ResponseWriter, r *http.Request) {
 		s.renderPartial(w, "partials/oauth-status.html", oauthView{Error: err.Error()})
 		return
 	}
-	id := signIns.add(&signIn{clientID: clientID, user: user, code: dc, started: time.Now()})
+	id, ok := signIns.add(&signIn{clientID: clientID, user: user, code: dc, started: time.Now()})
+	if !ok {
+		s.renderPartial(w, "partials/oauth-status.html", oauthView{Error: "Other sign-ins are still waiting. Finish one of them, or wait for its code to expire, then try again."})
+		return
+	}
 	go func() {
 		pctx, stop := context.WithTimeout(context.Background(), time.Duration(dc.ExpiresIn)*time.Second+30*time.Second)
 		defer stop()
