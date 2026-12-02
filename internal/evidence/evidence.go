@@ -234,7 +234,8 @@ func Build(
 				ConfirmURL:  r.ConfirmURL,
 				NeedsReview: r.NeedsReview,
 			})
-			if substantiveResponse(r.ResponseType) && (r.ResponseType != "no_data_held" || (!r.NeedsReview && r.Confidence >= 0.7)) {
+			// a reply older than the requests in scope answered an earlier request, not these
+			if !r.ReceivedAt.Before(earliestSent) && substantiveResponse(r.ResponseType) && (r.ResponseType != "no_data_held" || (!r.NeedsReview && r.Confidence >= 0.7)) {
 				gotSubstantive = true
 			}
 		}
