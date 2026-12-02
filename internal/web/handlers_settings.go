@@ -69,6 +69,7 @@ func (s *Server) handleSettingsAutomation(w http.ResponseWriter, r *http.Request
 
 	switch r.FormValue("action") {
 	case "enable", "disable":
+		defer s.lockConfig()()
 		cfg := s.getConfig()
 		if cfg == nil {
 			s.renderAutomationMessage(w, r, "Finish setup before turning on automation.", false)
@@ -143,6 +144,7 @@ func (s *Server) handleSettingsInbox(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	defer s.lockConfig()()
 	cfg := s.getConfig()
 	if cfg == nil {
 		cfg = &config.Config{}
@@ -210,6 +212,7 @@ func (s *Server) handleSettingsOptions(w http.ResponseWriter, r *http.Request) {
 		fail("Failed to parse form")
 		return
 	}
+	defer s.lockConfig()()
 	cfg := s.getConfig()
 	if cfg == nil {
 		fail("No configuration found - run setup first")

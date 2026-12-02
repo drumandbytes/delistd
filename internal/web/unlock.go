@@ -98,6 +98,7 @@ func (s *Server) handleSettingsPassphrase(w http.ResponseWriter, r *http.Request
 		fail("Failed to parse form")
 		return
 	}
+	defer s.lockConfig()()
 	cfg := s.getConfig()
 	if cfg == nil {
 		fail("No configuration found - run setup first")

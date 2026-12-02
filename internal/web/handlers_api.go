@@ -89,6 +89,7 @@ func (s *Server) setBrokerExcluded(w http.ResponseWriter, r *http.Request, exclu
 	// is read concurrently by other handlers and background send-job
 	// goroutines, so the pointer from getConfig() must never be mutated in
 	// place.
+	defer s.lockConfig()()
 	cfg := s.getConfig()
 	if cfg == nil {
 		cfg = &config.Config{}

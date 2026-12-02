@@ -187,6 +187,7 @@ func (s *Server) handleSettingsProfileNew(w http.ResponseWriter, r *http.Request
 			return
 		}
 
+		defer s.lockConfig()()
 		cfg := s.getConfig()
 		if cfg == nil {
 			cfg = &config.Config{}
@@ -227,6 +228,7 @@ func (s *Server) handleSettingsProfileNew(w http.ResponseWriter, r *http.Request
 func (s *Server) handleSettingsProfileEdit(w http.ResponseWriter, r *http.Request) {
 	id := chi.URLParam(r, "profileID")
 
+	defer s.lockConfig()()
 	cfg := s.getConfig()
 	if cfg == nil {
 		http.Redirect(w, r, "/settings", http.StatusSeeOther)
@@ -300,6 +302,7 @@ func (s *Server) handleSettingsProfileEdit(w http.ResponseWriter, r *http.Reques
 func (s *Server) handleSettingsProfileDelete(w http.ResponseWriter, r *http.Request) {
 	id := chi.URLParam(r, "profileID")
 
+	defer s.lockConfig()()
 	cfg := s.getConfig()
 	if cfg == nil {
 		http.Redirect(w, r, "/settings", http.StatusSeeOther)

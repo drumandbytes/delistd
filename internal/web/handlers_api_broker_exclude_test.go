@@ -6,6 +6,7 @@ import (
 	"net/http/httptest"
 	"path/filepath"
 	"strings"
+	"sync"
 	"testing"
 
 	"github.com/drumandbytes/delistd/internal/broker"
@@ -91,5 +92,28 @@ func TestHandleAPIExcludeBrokerUnknownID(t *testing.T) {
 
 	if w.Code != http.StatusNotFound {
 		t.Errorf("expected 404 for unknown broker ID, got %d", w.Code)
+	}
+}
+
+// Concurrent config edits each read-modify-write under lockConfig, so none is
+// lost to another request saving a copy taken before it.
+func TestConcurrentExcludesAllPersist(t *testing.T) {
+	s := newTestServer(t, testConfig())
+	s.configPath = filepath.Join(t.TempDir(), "config.yaml")
+	ids := []string{"a", "b", "c", "d", "e", "f", "g", "h"}
+	for _, id := range ids {
+		s.brokers().Brokers = append(s.brokers().Brokers, broker.Broker{ID: id, Name: id, Email: id + "@x.example"})
+	}
+	var wg sync.WaitGroup
+	for _, id := range ids {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			s.handleAPIExcludeBroker(httptest.NewRecorder(), requestWithBrokerID(http.MethodPost, "/api/brokers/"+id+"/exclude", id))
+		}()
+	}
+	wg.Wait()
+	if got := s.getConfig().Options.ExcludedBrokers; len(got) != len(ids) {
+		t.Fatalf("ExcludedBrokers = %v, want all of %v", got, ids)
 	}
 }
