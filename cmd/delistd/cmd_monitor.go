@@ -65,7 +65,7 @@ func runMonitor(days int, watch bool) error {
 		return fmt.Errorf("inbox: monitoring is not enabled in config")
 	}
 
-	brokerDB, err := broker.Load(brokerFile)
+	brokerDB, err := broker.LoadList(brokerFile, cfg.Options.BrokerFile, cfg.Options.BrokerList)
 	if err != nil {
 		return fmt.Errorf("failed to load brokers: %w", err)
 	}
@@ -214,7 +214,7 @@ func runReclassify() error {
 	if err != nil {
 		return fmt.Errorf("failed to load config: %w", err)
 	}
-	brokerDB, err := broker.Load(brokerFile)
+	brokerDB, err := broker.LoadList(brokerFile, cfg.Options.BrokerFile, cfg.Options.BrokerList)
 	if err != nil {
 		return fmt.Errorf("failed to load brokers: %w", err)
 	}
