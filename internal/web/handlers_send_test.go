@@ -12,6 +12,7 @@ import (
 	"github.com/drumandbytes/delistd/internal/config"
 	"github.com/drumandbytes/delistd/internal/email"
 	"github.com/drumandbytes/delistd/internal/history"
+	"github.com/drumandbytes/delistd/internal/schedule"
 	"github.com/drumandbytes/delistd/internal/smtptest"
 )
 
@@ -106,6 +107,30 @@ func TestSendOneRefusals(t *testing.T) {
 			s.config.Store(&c)
 		}, http.StatusBadRequest, "dry_run"},
 		{"no broker email", "/api/send/noemail", nil, http.StatusBadRequest, "No email on file"},
+		{"excluded", "/api/send/spokeo", func(s *Server) {
+			c := *s.getConfig()
+			c.Options.ExcludedBrokers = []string{"spokeo"}
+			s.config.Store(&c)
+		}, http.StatusConflict, "excluded"},
+		{"outside regions", "/api/send/spokeo", func(s *Server) {
+			c := *s.getConfig()
+			c.Options.Regions = []string{"eu"}
+			s.config.Store(&c)
+		}, http.StatusConflict, "outside your regions"},
+		{"cooldown", "/api/send/spokeo", func(s *Server) {
+			_ = s.historyStore.Add(&history.Record{ProfileID: "default", BrokerID: "spokeo", Status: history.StatusSent, SentAt: time.Now()})
+		}, http.StatusConflict, "last 25 days"},
+		{"daily limit", "/api/send/spokeo", func(s *Server) {
+			c := *s.getConfig()
+			c.Options.DailySendLimit = 1
+			s.config.Store(&c)
+			_ = s.historyStore.Add(&history.Record{ProfileID: "default", BrokerID: "acme-eu", Status: history.StatusSent, SentAt: time.Now()})
+		}, http.StatusConflict, "Daily limit of 1"},
+		{"active job", "/api/send/spokeo", func(s *Server) { s.jobManager.Create(1, "default") }, http.StatusConflict, "running right now"},
+		{"cycle lock held", "/api/send/spokeo", func(s *Server) {
+			release, _, _ := schedule.TryLock(s.dataDir)
+			t.Cleanup(release)
+		}, http.StatusConflict, "running right now"},
 		{"bad template", "/api/send/spokeo", func(s *Server) {
 			c := *s.getConfig()
 			c.Options.Template = "nope"

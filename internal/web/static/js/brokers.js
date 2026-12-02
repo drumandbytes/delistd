@@ -219,4 +219,13 @@
     };
 
     window.addEventListener('delistd:job-update', (e) => onJobUpdate(e.detail));
+
+    // a row's Send refusal (cooldown, daily limit, a running send) is a 4xx
+    // with a message: show it in the row instead of dropping it
+    document.body.addEventListener('htmx:beforeSwap', (e) => {
+        const status = e.detail.xhr.status;
+        if (e.detail.target.id.startsWith('status-') && status >= 400 && status < 500) {
+            e.detail.shouldSwap = true;
+        }
+    });
 })();
