@@ -7230,7 +7230,9 @@ brokers:
       opt_out_url: https://www.creditreform.ch/datenschutz
       region: eu
       category: financial-b2b
-      notes: Swiss Creditreform association with credit-information files; the privacy page gives this one mailbox as controller and DPO contact and links a Selbstauskunft page (the Germany entity creditreform-de is separate).
+      notes: Swiss Creditreform association with credit-information files; the privacy page gives this one mailbox as controller and DPO contact and links a Selbstauskunft page (the Germany entity creditreform-de is separate). Replied 2026-12-02 that it only holds records on people residing in Switzerland, is subject to the Swiss FADP rather than the GDPR, and asked that requests from outside Switzerland stop; scoped to CH.
+      countries:
+        - CH
       parent: Schweizerischer Verband Creditreform Genossenschaft
       sources:
         - https://www.creditreform.ch/datenschutz
