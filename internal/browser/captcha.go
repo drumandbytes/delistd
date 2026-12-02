@@ -33,14 +33,21 @@ const detectCaptchaJS = `(function() {
 	const text = document.body ? document.body.innerText.toLowerCase() : '';
 	const title = document.title.toLowerCase();
 
-	if (has('iframe[src*="recaptcha"]') || has('.g-recaptcha, [data-sitekey]') || typeof grecaptcha !== 'undefined') return 'recaptcha_v2';
-	const v3Script = Array.from(document.querySelectorAll('script[src*="recaptcha"]')).some((s) => s.src.includes('render='));
-	if (v3Script || has('script[src*="enterprise.js"]')) return 'recaptcha_v3';
+	// hCaptcha and Turnstile widgets carry data-sitekey too, so they go before the generic reCAPTCHA checks.
 	if (has('iframe[src*="hcaptcha"]') || has('.h-captcha, [data-hcaptcha-sitekey]') || typeof hcaptcha !== 'undefined') return 'hcaptcha';
 	if (has('iframe[src*="challenges.cloudflare.com"]') || has('.cf-turnstile, [data-turnstile-sitekey]')) return 'cloudflare_turnstile';
 	if (has('iframe[src*="funcaptcha"], iframe[src*="arkoselabs"]')) return 'funcaptcha';
 	const fun = document.querySelector('#FunCaptcha, [data-callback]');
 	if (fun && fun.id && fun.id.toLowerCase().includes('funcaptcha')) return 'funcaptcha';
+	if (has('.g-recaptcha')) return 'recaptcha_v2';
+	// v3 loads api.js?render=<sitekey> and defines grecaptcha plus a badge iframe, so it goes
+	// before those generic v2 signs; render=explicit/onload is v2 rendered from script.
+	const v3Script = Array.from(document.querySelectorAll('script[src*="recaptcha"]')).some((s) => {
+		const m = s.src.match(/[?&]render=([^&]*)/);
+		return m !== null && m[1] !== 'explicit' && m[1] !== 'onload';
+	});
+	if (v3Script || has('script[src*="enterprise.js"]')) return 'recaptcha_v3';
+	if (has('iframe[src*="recaptcha"]') || has('[data-sitekey]') || typeof grecaptcha !== 'undefined') return 'recaptcha_v2';
 
 	const cfTitle = title.includes('just a moment') || title.includes('checking your browser');
 	if (cfTitle || has('form#challenge-form') || has('.ray-id, [data-ray]') || (text.includes('ray id') && text.includes('cloudflare'))) return 'cloudflare_challenge';
