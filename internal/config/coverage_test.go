@@ -178,8 +178,11 @@ func TestDefaultConfigPathAndPermissions(t *testing.T) {
 		if err := checkFilePermissions(path); err == nil {
 			t.Error("0644 config not flagged")
 		}
-		if _, err := Load(path); err != nil { // a warning, not a failure
+		if _, err := Load(path); err != nil { // fixed, not a failure
 			t.Errorf("Load of a 0644 config: %v", err)
+		}
+		if err := checkFilePermissions(path); err != nil {
+			t.Errorf("Load left the config readable by others: %v", err)
 		}
 	}
 	// checkFilePermissions is a no-op on Windows, which has no mode bits.
