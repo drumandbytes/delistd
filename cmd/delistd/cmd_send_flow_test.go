@@ -8,6 +8,7 @@ import (
 	"time"
 
 	"github.com/drumandbytes/delistd/internal/history"
+	"github.com/drumandbytes/delistd/internal/schedule"
 	"github.com/drumandbytes/delistd/internal/smtptest"
 )
 
@@ -57,6 +58,28 @@ func TestSendDryRunAndReal(t *testing.T) {
 	mustContain(t, out, `Nothing to send - no brokers match status "eligible"`)
 	out, _ = e.run(t, "", "send", "--broker", "acme", "--resend")
 	mustContain(t, out, "Complete: 1 sent")
+}
+
+// A send while a cycle holds the lock refuses instead of mailing the same
+// brokers a second time.
+func TestSendRefusesWhileCycleRuns(t *testing.T) {
+	rl := smtptest.Start(t)
+	e := newCLIEnv(t, relayConfig(rl, ""))
+	release, ok, _ := schedule.TryLock(filepath.Dir(e.cfgPath))
+	if !ok {
+		t.Fatal("lock not free")
+	}
+	_, err := e.run(t, "", "send")
+	release()
+	if err == nil || !strings.Contains(err.Error(), "running right now") {
+		t.Errorf("send under a held lock: %v", err)
+	}
+	if got := rl.Recipients(); len(got) != 0 {
+		t.Errorf("relay got %v", got)
+	}
+	if _, err := e.run(t, "", "send", "--dry-run"); err != nil {
+		t.Errorf("dry run needs no lock: %v", err)
+	}
 }
 
 func TestSendDryRunSkipsRateLimit(t *testing.T) {

@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"github.com/drumandbytes/delistd/internal/country"
 	"os"
+	"path/filepath"
 	"strings"
 	"time"
 
@@ -13,6 +14,7 @@ import (
 	"github.com/drumandbytes/delistd/internal/config"
 	"github.com/drumandbytes/delistd/internal/email"
 	"github.com/drumandbytes/delistd/internal/history"
+	"github.com/drumandbytes/delistd/internal/schedule"
 	"github.com/drumandbytes/delistd/internal/template"
 	"github.com/spf13/cobra"
 )
@@ -296,6 +298,20 @@ func runSend() error {
 		return fmt.Errorf("failed to initialize history: %w", err)
 	}
 	defer func() { _ = store.Close() }()
+
+	// A send overlapping an automatic cycle (or another send) would pick the
+	// same brokers and email them twice. Taken before reading eligibility so
+	// that read can't be stale. runAutoCycle already holds it.
+	if !cfg.Options.DryRun && !manualMode && !holdingCycleLock {
+		release, ok, err := schedule.TryLock(filepath.Dir(resolveConfigPath()))
+		if err != nil {
+			return err
+		}
+		if !ok {
+			return fmt.Errorf("an automatic cycle or another send is running right now; try again once it finishes")
+		}
+		defer release()
+	}
 
 	brokers, err = eligibleBrokers(store, activeProfile, brokers)
 	if err != nil || len(brokers) == 0 {

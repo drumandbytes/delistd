@@ -105,6 +105,10 @@ var waitForNextCycle = func(every time.Duration) (stop bool) {
 	}
 }
 
+// holdingCycleLock tells runSend this process already holds the cycle lock:
+// a second flock on the same file from one process would fail.
+var holdingCycleLock bool
+
 func runAutoCycle(mode string) error {
 	cfgPath := resolveConfigPath()
 	dir := filepath.Dir(cfgPath)
@@ -121,6 +125,8 @@ func runAutoCycle(mode string) error {
 		return nil
 	}
 	defer release()
+	holdingCycleLock = true
+	defer func() { holdingCycleLock = false }()
 
 	rotateLog(filepath.Join(dir, "auto.log"))
 
