@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.0.2](https://github.com/drumandbytes/delistd/compare/v3.0.1...v3.0.2) (2026-12-02)
+
+
+### Bug Fixes
+
+* **brokers:** scope Swiss credit bureaus to Swiss residents ([#360](https://github.com/drumandbytes/delistd/issues/360)) ([aad7226](https://github.com/drumandbytes/delistd/commit/aad7226f98d0633c1b308ad4254877a6c75b1b1a))
+
 ## [3.0.1](https://github.com/drumandbytes/delistd/compare/v3.0.0...v3.0.1) (2026-11-30)
 
 
