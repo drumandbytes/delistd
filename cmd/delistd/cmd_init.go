@@ -188,11 +188,7 @@ func promptWithDefault(reader *bufio.Reader, label, current string) string {
 	if current != "" {
 		msg = fmt.Sprintf("%s [%s]", label, current)
 	}
-	// Never echo a password; fall back to a plain read when stdin isn't a terminal.
-	input, err := readSecret(msg + ": ")
-	if err != nil {
-		input = prompt(reader, msg+": ")
-	}
+	input := prompt(reader, msg+": ")
 	if input == "" {
 		return current
 	}
@@ -232,7 +228,12 @@ func promptSecretWithDefault(reader *bufio.Reader, label, current string) string
 	if current != "" {
 		msg = label + " (leave blank to keep current)"
 	}
-	input := prompt(reader, msg+": ")
+	// Never echo a password; fall back to a plain read when stdin isn't a terminal.
+	input, err := readSecret(msg + ": ")
+	if err != nil {
+		input = prompt(reader, msg+": ")
+	}
+	input = strings.TrimSpace(input)
 	if input == "" {
 		return current
 	}
