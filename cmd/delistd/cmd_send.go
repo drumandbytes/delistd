@@ -201,7 +201,9 @@ func sendLoop(cfg *config.Config, activeProfile config.NamedProfile, emailCfg co
 	batch := &email.Batch{
 		Sender: sender, Engine: tmplEngine, Template: cfg.Options.Template, Profile: activeProfile, From: emailCfg.From,
 		RateLimit: rateLimit,
-		Budget:    -1, // the daily cap already trimmed the list
+		// same bound as the web: a silent server must not hang a cycle that holds the lock
+		SendTimeout: 30 * time.Second,
+		Budget:      -1, // the daily cap already trimmed the list
 		Before: func(i int, b broker.Broker, _, _ int) {
 			fmt.Printf("[%d/%d] %s (%s)\n", i+1, len(brokers), b.Name, b.Email)
 		},
