@@ -34,7 +34,12 @@ func (b *Browser) settle(ctx context.Context, limit time.Duration) {
 		left := time.Until(deadline)
 		quiet := min(quietPeriod, left)
 		js := formatSettle(quiet, left)
-		_, err := chromedp.Run(ctx, chromedp.Evaluate[bool](js, func(p *runtime.EvaluateParams) { p.AwaitPromise = new(true) }))
+		// An open alert()/confirm() blocks Evaluate until its context ends; bound it
+		// by our own limit (plus slack for the round trip) rather than the caller's.
+		// shortcut: the dialog itself stays open; dismissing it needs a target listener in browser setup.
+		evalCtx, cancel := context.WithTimeout(ctx, left+time.Second)
+		_, err := chromedp.Run(evalCtx, chromedp.Evaluate[bool](js, func(p *runtime.EvaluateParams) { p.AwaitPromise = new(true) }))
+		cancel()
 		if err == nil || isContextErr(err) {
 			return
 		}
