@@ -2,7 +2,7 @@
 A text template rendered as Markdown with raw HTML on, so broker free text gets "<" escaped:
 notes like "11880-<trade>.com" would otherwise be swallowed as tags. Only "<", so quotes still
 get typographer curls. */ -}}
-**{{ replace .name "<" "&lt;" }}** is a {{ .category_title }} data broker{{ if eq .region "eu" }} (EU){{ else if eq .region "us" }} (US){{ end }}.
+**{{ replace .name "<" "&lt;" }}** is a {{ .category_title }} data broker{{ if .where }} ({{ .where }}){{ else if eq .region "eu" }} (EU){{ else if eq .region "us" }} (US){{ end }}.
 {{ with .notes }}
 > {{ replace . "<" "&lt;" }}
 {{ end }}
@@ -32,13 +32,16 @@ get typographer curls. */ -}}
 
 ## Opt out
 
+{{ with .scope }}> **Who this applies to:** {{ replace . "<" "&lt;" }}
+
+{{ end -}}
 {{ if .opt_out_url -}}
 1. Go to **[{{ replace .opt_out_url "<" "&lt;" }}]({{ .opt_out_url }})**.
 2. Follow their removal / suppression process. You may need to confirm by email or verify your identity.
-{{ with .email }}3. If the form fails, email **{{ replace . "<" "&lt;" }}** with the request below.
+{{ with .email }}3. If the form fails, email **{{ replace . "<" "&lt;" }}**{{ if or $.gdpr $.ccpa }} with the request below{{ end }}.
 {{ end -}}
 {{ else if .email -}}
-Email **{{ replace .email "<" "&lt;" }}** with the request below.
+Email **{{ replace .email "<" "&lt;" }}**{{ if or .gdpr .ccpa }} with the request below{{ end }}.
 {{ else -}}
 No public opt-out URL or email is on file for this broker yet. Try their website's privacy page, or contact them and cite the laws below.
 {{ end }}
@@ -60,6 +63,9 @@ No public opt-out URL or email is on file for this broker yet. Try their website
 ```
 {{ end }}
 </details>
+{{ end }}
+{{ with .local_law }}
+{{ replace . "<" "&lt;" }}
 {{ end }}
 {{ with .category_intro }}
 ## About {{ lower $.category_label }}s

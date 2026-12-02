@@ -12,6 +12,8 @@ import (
 
 	"github.com/drumandbytes/delistd/internal/broker"
 	"github.com/drumandbytes/delistd/internal/config"
+	"github.com/drumandbytes/delistd/internal/country"
+	"github.com/drumandbytes/delistd/internal/dpa"
 	emailtmpl "github.com/drumandbytes/delistd/internal/template"
 	"github.com/spf13/cobra"
 )
@@ -102,6 +104,70 @@ type guideEntry struct {
 	Related       []relatedGuide `json:"related,omitempty"`
 	GDPR          string         `json:"gdpr,omitempty"`
 	CCPA          string         `json:"ccpa,omitempty"`
+	Scope         string         `json:"scope,omitempty"`
+	Where         string         `json:"where,omitempty"` // the broker's countries, shown instead of the region
+	LocalLaw      string         `json:"local_law,omitempty"`
+}
+
+// letterScope decides which letters a country-scoped broker's page offers: the
+// GDPR one only for EU/EEA/UK countries, the CCPA one only for the US. Other
+// countries get a line naming their own law instead of a template, because a
+// GDPR letter copied to, say, a Swiss-only bureau is a request it can't act on
+// (Creditreform Schweiz asked for exactly this, 2026-12-02). scope is the
+// "who they hold data on" sentence; local names the other countries' laws, and
+// law is the "Law that applies" value when neither letter does.
+func letterScope(b broker.Broker) (gdpr, ccpa bool, scope, local, law string) {
+	if len(b.Countries) == 0 {
+		return true, true, "", "", ""
+	}
+	var laws, lawNames, localNames []string
+	for _, c := range b.Countries {
+		name := countryName(c)
+		a := dpa.ForCountry(c)
+		switch {
+		case strings.EqualFold(c, "US"):
+			ccpa = true
+		case a != nil && (a.Law == "" || strings.EqualFold(c, "GB")): // no law field = EU/EEA, i.e. GDPR
+			gdpr = true
+		case a != nil:
+			localNames = append(localNames, name)
+			laws = append(laws, fmt.Sprintf("in %s, cite the %s", name, a.Law))
+			lawNames = append(lawNames, fmt.Sprintf("%s: %s", name, a.Law))
+		default:
+			localNames = append(localNames, name)
+			laws = append(laws, fmt.Sprintf("in %s, cite your national data-protection law", name))
+			lawNames = append(lawNames, name+": national data-protection law")
+		}
+	}
+	scope = fmt.Sprintf("%s only processes personal data of people living in %s. If you live elsewhere, they hold no data on you, so don't send them a request.", b.Name, countryNames(b))
+	if len(laws) > 0 {
+		j := strings.Join(laws, "; ")
+		local = "There's no ready-made letter here for residents of " + joinNames(localNames) + ". " + strings.ToUpper(j[:1]) + j[1:] + "."
+	}
+	return gdpr, ccpa, scope, local, strings.Join(lawNames, "; ")
+}
+
+func countryName(code string) string {
+	if n := country.Name(code); n != "" {
+		return n
+	}
+	return code
+}
+
+// countryNames is b's countries as "A, B or C".
+func countryNames(b broker.Broker) string {
+	var n []string
+	for _, c := range b.Countries {
+		n = append(n, countryName(c))
+	}
+	return joinNames(n)
+}
+
+func joinNames(n []string) string {
+	if len(n) < 2 {
+		return strings.Join(n, "")
+	}
+	return strings.Join(n[:len(n)-1], ", ") + " or " + n[len(n)-1]
 }
 
 type relatedGuide struct {
@@ -195,7 +261,8 @@ func relatedGuides(b broker.Broker, curated []broker.Broker, n int) []relatedGui
 
 // guideDescription is the meta description / JSON-LD description for a
 // broker page - previously the site-wide default, verbatim, on every page.
-func guideDescription(b broker.Broker, lastChecked string, hasLetter bool) string {
+// onlyFor names the countries when neither GDPR nor the CCPA applies.
+func guideDescription(b broker.Broker, lastChecked string, hasLetter bool, onlyFor string) string {
 	var method string
 	switch {
 	case b.OptOutURL != "":
@@ -207,10 +274,12 @@ func guideDescription(b broker.Broker, lastChecked string, hasLetter bool) strin
 	}
 
 	var window string
-	switch b.Region {
-	case "eu":
+	switch {
+	case onlyFor != "":
+		window = "It only holds data on residents of " + onlyFor
+	case b.Region == "eu":
 		window = "GDPR gives them one month to respond"
-	case "us":
+	case b.Region == "us":
 		window = "CCPA gives them 45 days to respond"
 	default:
 		window = "GDPR or CCPA applies depending on your location"
@@ -275,13 +344,23 @@ func runGuides(dataDir string) error {
 		}
 		cat := strings.ToLower(b.Category)
 		g.CategoryLabel, g.CategoryIntro, g.NeedsID = categoryInfo[cat].Label, categoryInfo[cat].Intro, cat == "requires-id"
-		if gdpr, err := engine.Render("gdpr", pp, b); err == nil {
+		gdprOK, ccpaOK, scope, local, law := letterScope(b)
+		g.Scope, g.LocalLaw = scope, local
+		if len(b.Countries) > 0 {
+			g.Where = countryNames(b)
+		}
+		if gdpr, err := engine.Render("gdpr", pp, b); err == nil && gdprOK {
 			g.GDPR = gdpr.Body
 		}
-		if ccpa, err := engine.Render("ccpa", pp, b); err == nil {
+		if ccpa, err := engine.Render("ccpa", pp, b); err == nil && ccpaOK {
 			g.CCPA = ccpa.Body
 		}
-		g.Description = guideDescription(b, g.LastChecked, g.GDPR != "" || g.CCPA != "")
+		onlyFor := ""
+		if !gdprOK && !ccpaOK {
+			g.Law, onlyFor = law, countryNames(b)
+			g.Timeline = "Set by that law, not by GDPR or the CCPA."
+		}
+		g.Description = guideDescription(b, g.LastChecked, g.GDPR != "" || g.CCPA != "", onlyFor)
 		guides = append(guides, g)
 	}
 
