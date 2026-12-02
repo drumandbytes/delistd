@@ -2,6 +2,7 @@ package browser
 
 import (
 	"fmt"
+	"net"
 	"net/url"
 	"slices"
 	"strings"
@@ -33,4 +34,29 @@ func matchesAllowedDomain(rawURL string, allowedDomains []string) (bool, string,
 
 func containsAny(text string, phrases []string) bool {
 	return slices.ContainsFunc(phrases, func(p string) bool { return strings.Contains(text, p) })
+}
+
+// nonPublicPrefixes are ranges IsGlobalUnicast accepts that still aren't the
+// public internet: carrier-grade NAT, benchmarking, and NAT64 (which maps to
+// any IPv4 address, private ones included).
+var nonPublicPrefixes = []*net.IPNet{
+	mustCIDR("100.64.0.0/10"),
+	mustCIDR("198.18.0.0/15"),
+	mustCIDR("64:ff9b::/96"),
+}
+
+func mustCIDR(s string) *net.IPNet {
+	_, n, err := net.ParseCIDR(s)
+	if err != nil {
+		panic(err)
+	}
+	return n
+}
+
+// publicIP reports whether ip is a public unicast address.
+func publicIP(ip net.IP) bool {
+	if ip == nil || !ip.IsGlobalUnicast() || ip.IsPrivate() {
+		return false
+	}
+	return !slices.ContainsFunc(nonPublicPrefixes, func(n *net.IPNet) bool { return n.Contains(ip) })
 }

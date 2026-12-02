@@ -15,8 +15,8 @@ import (
 func TestClickConfirmationLink_RejectsRedirectToDisallowedDomain(t *testing.T) {
 	// evil.test doesn't resolve on purpose: CheckRedirect must reject it
 	// before any dial
-	allowed := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		http.Redirect(w, r, "http://evil.test/landing", http.StatusFound)
+	allowed := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		http.Redirect(w, r, "https://evil.test/landing", http.StatusFound)
 	}))
 	defer allowed.Close()
 
@@ -27,11 +27,12 @@ func TestClickConfirmationLink_RejectsRedirectToDisallowedDomain(t *testing.T) {
 	// validation is working, there should be exactly one dial (the initial
 	// request to the allowed server) and no second dial toward evil.test.
 	var dialCount int32
-	transport := &http.Transport{
-		DialContext: func(ctx context.Context, network, addr string) (net.Conn, error) {
-			atomic.AddInt32(&dialCount, 1)
-			return (&net.Dialer{}).DialContext(ctx, network, addr)
-		},
+	// the test server's own transport trusts its certificate and, unlike the
+	// handler's, dials loopback
+	transport := allowed.Client().Transport.(*http.Transport).Clone()
+	transport.DialContext = func(ctx context.Context, network, addr string) (net.Conn, error) {
+		atomic.AddInt32(&dialCount, 1)
+		return (&net.Dialer{}).DialContext(ctx, network, addr)
 	}
 	handler.client.Transport = transport
 
@@ -51,13 +52,13 @@ func TestClickConfirmationLink_RejectsRedirectToDisallowedDomain(t *testing.T) {
 }
 
 func TestClickConfirmationLink_AllowsRedirectToAllowedDomain(t *testing.T) {
-	final := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+	final := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusOK)
 		_, _ = w.Write([]byte("your removal request has been successfully confirmed"))
 	}))
 	defer final.Close()
 
-	first := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+	first := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path == "/confirm" {
 			http.Redirect(w, r, final.URL+"/done", http.StatusFound)
 			return
@@ -74,6 +75,7 @@ func TestClickConfirmationLink_AllowsRedirectToAllowedDomain(t *testing.T) {
 		domains = append(domains, finalHost)
 	}
 	handler := NewConfirmationHandler(domains)
+	handler.client = &http.Client{Transport: first.Client().Transport} // httptest certs share one CA
 
 	result, err := handler.ClickConfirmationLink(first.URL+"/confirm", true)
 	if err != nil {
@@ -101,7 +103,8 @@ func TestConfirmationSucceeded(t *testing.T) {
 		{"200 with success phrase", 200, "Your request has been successfully processed", true},
 		{"200 with 'confirmed'", 200, "Your email is confirmed", true},
 		{"200 with 'unsubscribed'", 200, "You have been unsubscribed", true},
-		{"200 with no recognizable phrase", 200, "<html><body>OK</body></html>", true},
+		{"200 with no recognizable phrase", 200, "<html><body>OK</body></html>", false},
+		{"200 captcha page", 200, "<html><body>Please complete the security check</body></html>", false},
 		{"200 but body says link expired", 200, "Sorry, this link expired yesterday", false},
 		{"200 but body says already confirmed", 200, "This request was already confirmed", false},
 		{"200 but body says link invalid", 200, "Sorry, link invalid or already used", false},
@@ -148,6 +151,40 @@ func TestExtractConfirmationStatus(t *testing.T) {
 				t.Errorf("ExtractConfirmationStatus(%+v) = %q, want %q", tt.result, got, tt.want)
 			}
 		})
+	}
+}
+
+// The handler's own client only opens https links to public addresses, with or
+// without domain validation.
+func TestClickConfirmationLinkRefusesPlainHTTPAndLocalAddresses(t *testing.T) {
+	var hits int32
+	srv := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		atomic.AddInt32(&hits, 1)
+		_, _ = w.Write([]byte("successfully confirmed"))
+	}))
+	defer srv.Close()
+	h := NewConfirmationHandler(nil)
+
+	if res, err := h.ClickConfirmationLink("http://broker.example/confirm", false); err == nil || res.Success || !strings.Contains(err.Error(), "https") {
+		t.Errorf("plain http: %+v, %v", res, err)
+	}
+	if res, err := h.ClickConfirmationLink(srv.URL+"/confirm", false); err == nil || res.Success || !strings.Contains(err.Error(), "private and local") {
+		t.Errorf("loopback: %+v, %v", res, err)
+	}
+	if hits != 0 {
+		t.Errorf("server was reached %d times", hits)
+	}
+}
+
+func TestPublicIP(t *testing.T) {
+	for addr, want := range map[string]bool{
+		"93.184.216.34": true, "2606:4700::1": true,
+		"127.0.0.1": false, "10.1.2.3": false, "192.168.0.1": false, "169.254.169.254": false,
+		"100.64.0.1": false, "198.18.0.1": false, "64:ff9b::a00:1": false, "::1": false, "fd00::1": false, "0.0.0.0": false,
+	} {
+		if got := publicIP(net.ParseIP(addr)); got != want {
+			t.Errorf("publicIP(%s) = %v, want %v", addr, got, want)
+		}
 	}
 }
 

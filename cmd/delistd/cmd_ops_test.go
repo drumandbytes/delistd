@@ -196,9 +196,12 @@ func TestConfirm(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	// Redirect hops are always re-checked against broker domains, even with
-	// --validate-domain=false, so a token can't be carried off-site.
-	mustContain(t, out, "redirect to disallowed domain", "Link expired", "Complete: 1 confirmed, 2 failed")
+	// Even with --validate-domain=false, only https links to public addresses
+	// are opened (redirects and verdicts are covered in internal/browser).
+	mustContain(t, out, "only https confirmation links", "Complete: 0 confirmed, 3 failed")
+	if hits != 0 {
+		t.Fatal("plain-http loopback links were fetched")
+	}
 
 	out, _ = e.run(t, "", "--profile", "default", "confirm", "--broker", "acme", "--dry-run", "--validate-domain=false")
 	mustContain(t, out, "Would click this link")

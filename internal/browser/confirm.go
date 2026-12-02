@@ -4,8 +4,11 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"net"
 	"net/http"
+	"net/url"
 	"strings"
+	"syscall"
 	"time"
 )
 
@@ -34,12 +37,37 @@ const (
 
 var errTooManyRedirects = errors.New("too many redirects")
 
-// NewConfirmationHandler trusts brokerDomains and their subdomains.
+// NewConfirmationHandler trusts brokerDomains and their subdomains. Its client
+// only connects to public addresses, whatever a name resolves to, and skips
+// any proxy (one on localhost would trip that check).
 func NewConfirmationHandler(brokerDomains []string) *ConfirmationHandler {
+	transport := http.DefaultTransport.(*http.Transport).Clone()
+	transport.Proxy = nil
+	transport.DialContext = (&net.Dialer{Timeout: 30 * time.Second, Control: dialPublicOnly}).DialContext
 	return &ConfirmationHandler{
-		client:        &http.Client{Timeout: 30 * time.Second},
+		client:        &http.Client{Timeout: 30 * time.Second, Transport: transport},
 		brokerDomains: brokerDomains,
 	}
+}
+
+// dialPublicOnly refuses a connection to a private, local or otherwise
+// non-public address, after DNS, so a broker name can't be pointed inside.
+func dialPublicOnly(_, address string, _ syscall.RawConn) error {
+	host, _, err := net.SplitHostPort(address)
+	if err != nil {
+		return err
+	}
+	if !publicIP(net.ParseIP(host)) {
+		return fmt.Errorf("private and local destinations are not allowed: %s", host)
+	}
+	return nil
+}
+
+func requireHTTPS(u *url.URL) error {
+	if u.Scheme != "https" {
+		return fmt.Errorf("only https confirmation links are opened, not %q", u.Scheme)
+	}
+	return nil
 }
 
 // ValidateDomain reports whether the URL is on a known broker domain.
@@ -72,6 +100,9 @@ func (h *ConfirmationHandler) ClickConfirmationLink(confirmURL string, validateD
 	if err != nil {
 		return fail(err, "failed to create request: %v", err)
 	}
+	if err := requireHTTPS(req.URL); err != nil {
+		return fail(err, "%v", err)
+	}
 	for k, v := range map[string]string{
 		"User-Agent":      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
 		"Accept":          "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8",
@@ -94,6 +125,9 @@ func (h *ConfirmationHandler) ClickConfirmationLink(confirmURL string, validateD
 		}
 		if !ok {
 			return fmt.Errorf("redirect to disallowed domain %s blocked", domain)
+		}
+		if err := requireHTTPS(next.URL); err != nil {
+			return err
 		}
 		hops = append(hops, next.URL.String())
 		return nil
@@ -135,8 +169,8 @@ var successPhrases = []string{
 }
 
 // confirmationSucceeded judges a response: a 2xx or 3xx status is needed; a
-// failure phrase rules it out; a success phrase confirms it; and a plain 200
-// with neither counts as success.
+// failure phrase rules it out; only a success phrase confirms it. A bare 200
+// is often a captcha, login or "link no longer valid" page, so it is not.
 func confirmationSucceeded(status int, body string) bool {
 	if status < 200 || status >= 400 {
 		return false
@@ -145,7 +179,7 @@ func confirmationSucceeded(status int, body string) bool {
 	if containsAny(text, failurePhrases) {
 		return false
 	}
-	return containsAny(text, successPhrases) || status == http.StatusOK
+	return containsAny(text, successPhrases)
 }
 
 // ExtractConfirmationStatus summarises a failed confirmation for a person.
