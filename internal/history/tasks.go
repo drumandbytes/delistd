@@ -125,12 +125,14 @@ func (s *Store) GetFormsWithStatus(profileID string) ([]FormWithStatus, error) {
 	}
 
 	// the task join is pinned to the profile, so another profile's task for
-	// the same broker never matches
+	// the same broker never matches, and to tasks made after the reply, so a
+	// task finished for an earlier form doesn't mark a newer one filled
 	rows, err := s.query(`
 		SELECT br.id, br.broker_id, br.broker_name, br.form_url, br.email_subject, br.created_at,
 			COALESCE(pt.id, 0), COALESCE(pt.status, '')
 		FROM broker_responses br
 		LEFT JOIN pending_tasks pt ON br.broker_id = pt.broker_id AND pt.profile_id = br.profile_id AND pt.task_type IN ('captcha', 'manual_form')
+			AND pt.created_at >= br.created_at
 		WHERE br.profile_id = ? AND br.form_url IS NOT NULL AND br.form_url != ''
 		ORDER BY br.created_at DESC, br.id DESC, CASE WHEN pt.status = 'pending' THEN 0 ELSE 1 END, pt.id DESC`,
 		normalizeProfileID(profileID))

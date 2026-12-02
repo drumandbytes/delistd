@@ -327,6 +327,9 @@ func TestFormsWithStatus(t *testing.T) {
 
 	form("done-task")
 	task("done-task", "completed")
+	form("next-cycle")
+	task("next-cycle", "completed")
+	form("next-cycle") // a newer form, after that task was done
 	form("skip-task")
 	task("skip-task", "skipped")
 	form("captcha")
@@ -360,7 +363,7 @@ func TestFormsWithStatus(t *testing.T) {
 	want := map[string]string{
 		"done-task": "filled", "skip-task": "skipped", "captcha": "captcha",
 		"filled": "filled", "confirmed": "filled", "failed": "failed",
-		"rejected": "skipped", "pending": "pending",
+		"rejected": "skipped", "pending": "pending", "next-cycle": "pending",
 	}
 	if len(got) != len(want) {
 		t.Errorf("forms = %v, want %v", got, want)
@@ -372,7 +375,7 @@ func TestFormsWithStatus(t *testing.T) {
 	}
 
 	pending, filled, captcha, failed, skipped, err := s.GetFormStats("a")
-	if err != nil || pending != 1 || filled != 3 || captcha != 1 || failed != 1 || skipped != 2 {
+	if err != nil || pending != 2 || filled != 3 || captcha != 1 || failed != 1 || skipped != 2 {
 		t.Errorf("GetFormStats = %d %d %d %d %d, %v", pending, filled, captcha, failed, skipped, err)
 	}
 	if forms, _ := s.GetFormsWithStatus("b"); len(forms) != 0 {
