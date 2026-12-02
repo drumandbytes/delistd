@@ -113,6 +113,11 @@
                         </div>
                     </div>
                 </div>`);
+        } else if (job.error_type === 'profile') {
+            showMessage(`
+                <div class="alert alert-error px-4 py-3 rounded">${esc(job.error)}
+                    <a href="/brokers" class="underline ml-2">Refresh page</a>
+                </div>`);
         } else {
             const cancelled = job.status === 'cancelled';
             showMessage(`

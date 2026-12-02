@@ -237,12 +237,11 @@ func (s *Server) processSendJob(job *Job, toSend []BrokerWithStatus, sender *ema
 	// user switches the web UI's active profile mid-send.
 	activeProfile, err := cfg.GetProfile(job.ProfileID)
 	if err != nil {
-		// job.ProfileID no longer exists in config (e.g. edited out between
-		// job creation and now) - fall back to whatever GetProfile("")
-		// resolves to rather than crash the whole job.
-		if profiles := cfg.GetProfiles(); len(profiles) > 0 {
-			activeProfile = profiles[0]
-		}
+		// The profile was removed after the job was created. Sending as
+		// another profile would mail brokers in someone else's name.
+		job.StopWithError("profile", fmt.Sprintf("Stopped: profile %q no longer exists. Nothing was sent.", job.ProfileID))
+		log.Printf("Job stopped: profile %q no longer exists", job.ProfileID)
+		return
 	}
 
 	// Respect the same daily_send_limit the CLI `send` command uses, so the

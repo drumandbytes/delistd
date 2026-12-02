@@ -255,9 +255,9 @@ func TestProcessSendJobStopsOnRepeatedAuthFailures(t *testing.T) {
 	}
 }
 
-// A job whose profile was deleted mid-flight falls back to the first
-// profile rather than crashing; a cancelled job sends nothing.
-func TestProcessSendJobProfileFallbackAndCancel(t *testing.T) {
+// A job whose profile was deleted mid-flight stops without sending as
+// another profile; a cancelled job sends nothing.
+func TestProcessSendJobDeletedProfileAndCancel(t *testing.T) {
 	relay := smtptest.Start(t)
 	s := sendServer(t, relay)
 	em := s.getConfig().Email
@@ -265,17 +265,17 @@ func TestProcessSendJobProfileFallbackAndCancel(t *testing.T) {
 
 	job := s.jobManager.Create(1, "deleted-profile")
 	s.processSendJob(job, brokersToSend(s, "spokeo"), sender)
-	if snap := readJob(t, job); snap.Sent != 1 {
-		t.Errorf("fallback job = %+v", snap)
+	if job.GetStatus() != JobStatusCompleted || job.ErrorType != "profile" {
+		t.Errorf("job status %s, errorType %q; want stopped for profile", job.GetStatus(), job.ErrorType)
 	}
-	if recs, _ := s.historyStore.GetRecentRequests("default", 10); len(recs) != 1 {
-		t.Errorf("send not recorded under the fallback profile: %+v", recs)
+	if got := relay.Recipients(); len(got) != 0 {
+		t.Errorf("deleted-profile job sent as another profile: %v", got)
 	}
 
 	cancelled := s.jobManager.Create(1, "default")
 	cancelled.Cancel()
 	s.processSendJob(cancelled, brokersToSend(s, "acme-eu"), sender)
-	if got := relay.Recipients(); len(got) != 1 {
+	if got := relay.Recipients(); len(got) != 0 {
 		t.Errorf("cancelled job still sent: %v", got)
 	}
 }
