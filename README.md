@@ -9,9 +9,9 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-**Ask 1,000+ data brokers to delete your data. Free, from your own email.**
+**Your data is traded. You can ask for it back.**
 
-Companies you have never heard of collect your home address, phone number and relatives' names, and sell them on. Delistd sends each of them a removal request under GDPR or CCPA, from your own mailbox, and keeps track of every reply. It is free and open source, and your details stay on your computer.
+Delistd emails 1,000+ data brokers a GDPR or CCPA removal request from your own mailbox and tracks every reply. Companies you have never heard of collect your home address, phone number and relatives' names, and sell them on; this asks them to stop. It is free and open source, and your details stay on your computer.
 
 1. **Answer a few questions** in the setup wizard (about ten minutes): your name, where you live and an email account to send from.
 2. **Press send.** Delistd emails every broker that takes email requests, with GDPR or CCPA wording, your choice of template.
