@@ -1,0 +1,6 @@
+{{- with .Params.faq }}
+<h2 id="questions">Questions</h2>
+{{ range . }}<h3>{{ .q }}</h3>
+<p>{{ .a }}</p>
+{{ end }}
+{{- end }}

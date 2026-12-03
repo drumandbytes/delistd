@@ -1,0 +1,9 @@
+{{ define "main" }}
+<div class="prose wide">
+  <p class="crumb"><a href="{{ "/" | relURL }}">Home</a> <span class="sep" aria-hidden="true">/</span> {{ .Title }}</p>
+  <h1>{{ .Title }}</h1>
+  {{ with .Params.last_checked }}<p class="meta">Vendor facts checked {{ dateFormat "2 January 2006" . }}.</p>{{ end }}
+  {{ .Content }}
+  {{ partial "faq.html" . }}
+</div>
+{{ end }}

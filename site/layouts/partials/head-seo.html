@@ -63,7 +63,7 @@
       "publisher" $org
   -}}
   {{- if not .Lastmod.IsZero -}}{{- $ld = merge $ld (dict "dateModified" (.Lastmod.Format "2006-01-02")) -}}{{- end -}}
-{{- else if or (and .IsPage (eq .Section "brokers")) (eq .RelPermalink "/compare/") -}}
+{{- else if or (and .IsPage (eq .Section "brokers")) (eq .Section "compare") -}}
   {{- /* opt-out guides per broker and the comparison page read as articles to crawlers; Ahrefs only accepts plain Article here, TechArticle did not clear the check */ -}}
   {{- $ld = dict
       "@context" "https://schema.org"
@@ -88,7 +88,7 @@
 {{- end -}}
 <script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>
 {{- /* Breadcrumbs mirror the visible Home / Section crumb on broker and guide pages. */ -}}
-{{- if and .IsPage (in (slice "brokers" "guides") .Section) }}
+{{- if and .IsPage (in (slice "brokers" "guides" "compare") .Section) }}
 {{- $sec := .CurrentSection }}
 <script type="application/ld+json">{{ dict
   "@context" "https://schema.org"
@@ -98,4 +98,9 @@
     (dict "@type" "ListItem" "position" 2 "name" $sec.Title "item" $sec.Permalink)
     (dict "@type" "ListItem" "position" 3 "name" .Title "item" .Permalink))
   | jsonify | safeJS }}</script>
+{{- end }}
+{{- with .Params.faq }}
+{{- $qs := slice }}
+{{- range . }}{{ $qs = $qs | append (dict "@type" "Question" "name" .q "acceptedAnswer" (dict "@type" "Answer" "text" .a)) }}{{ end }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "FAQPage" "mainEntity" $qs | jsonify | safeJS }}</script>
 {{- end }}
