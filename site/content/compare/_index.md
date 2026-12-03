@@ -20,7 +20,7 @@ Incogni, DeleteMe, Optery and Privacy Bee are services that remove your data for
 
 | | [Incogni](/compare/incogni/) | [DeleteMe](/compare/deleteme/) | [Optery](/compare/optery/) | [Privacy Bee](/compare/privacy-bee/) | Delistd |
 |---|---|---|---|---|---|
-| Price | Standard €71.88/year, Unlimited €143.88/year (annual billing, euro view) | $129/year for one person (read 30 Nov); $209 for two years; $229/year for two people (US prices) | Free tier; paid from $3.99/month, $14.99 or $24.99 for the higher tiers | About $8, $16 or $67 a month, billed annually | Free, MIT licence |
+| Price | Standard €71.88/year, Unlimited €143.88/year (annual billing, euro view) | $129/year for one person; $229 for two people (US prices) | Free tier; paid from $3.99/month, $14.99 or $24.99 for the higher tiers | About $8, $16 or $67 a month, billed annually | Free, MIT licence |
 | Who sends the requests | Incogni, on your behalf | DeleteMe, with a named expert on your account | Optery; a human agent on Extended and Ultimate | Privacy Bee, with human analysts on Pro and Signature | You, from your own email account |
 | Where your details are kept | With Incogni Inc. (United States); EU representative in Amsterdam | With Abine, Inc. | With Optery, Inc.; hosted in the United States | With Privacy Bee; processed in the United States | On your machine only |
 | What the coverage number counts | 420+ "data broker sites" | No count given | 375+, 550+ or 620+ sites depending on tier (fewer without "Expanded Reach") | 577 people-search sites, or 1,386 brokers plus a "185,188 sites supported" scan figure | 1,216 brokers in a public list; 1,000 have an email address Delistd sends to |
