@@ -14,7 +14,7 @@ faq:
 
 *Written by the maker of Delistd. Facts come from Privacy Bee's own pricing page and privacy policy, read on 3 December 2026. Part of the [comparison hub](/compare/).*
 
-Privacy Bee (Atlanta, Georgia) is the most feature-heavy of the paid services here, with tiers that go up to a human-managed concierge plan. Delistd is the opposite end: one tool, your mailbox, no staff.
+Privacy Bee (Atlanta, Georgia) is the most feature-heavy of the paid services here, with tiers that go up to a human-managed concierge plan. Delistd is the opposite: no staff, just your own mailbox.
 
 ## Price and plans
 

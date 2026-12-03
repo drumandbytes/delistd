@@ -61,4 +61,4 @@ Counts are vendor claims and are not the same measure. Delistd's 1,216 is a list
 - **Delistd** if you would rather keep your details on your own machine, you can do a small amount of setup, or you are in the EU/EEA and want requests under your own name with an evidence trail.
 - **Both.** Nothing stops you running Delistd for brokers a service does not cover.
 
-[Get started](https://github.com/drumandbytes/delistd#quick-start) · [Broker directory](/brokers/)
+[Get started](https://github.com/drumandbytes/delistd#quick-start) or browse the [broker directory](/brokers/).
