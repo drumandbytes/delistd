@@ -14,7 +14,7 @@ faq:
 
 *Written by the maker of Delistd. Vendor facts were read from each vendor's own pricing, terms and privacy pages on 3 December 2026 (links on each page). Prices and features change, so confirm them before you buy. If something here is wrong, [open an issue](https://github.com/drumandbytes/delistd/issues) and it will be fixed.*
 
-Incogni, DeleteMe, Optery and Privacy Bee are services that remove your data for you. [OneRep](/compare/onerep/) and [Kanary](/compare/kanary/) do the same, and [Aura](/compare/aura/) and [Cloaked](/compare/cloaked/) include removal in a wider security bundle. Delistd is a tool you run yourself that sends the same kind of requests from your own mailbox. They suit different people: the services sell you time, Delistd keeps your details with you.
+Incogni, DeleteMe, Optery and Privacy Bee are services that remove your data for you. [OneRep](/compare/onerep/), [Kanary](/compare/kanary/), [EasyOptOuts](/compare/easyoptouts/) and [PrivacyDuck](/compare/privacyduck/) do the same, and [Aura](/compare/aura/) and [Cloaked](/compare/cloaked/) include removal in a wider security bundle. Delistd is a tool you run yourself that sends the same kind of requests from your own mailbox. They suit different people: the services sell you time, Delistd keeps your details with you.
 
 ## At a glance
 
