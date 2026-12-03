@@ -7,19 +7,20 @@
 [![Go Version](https://img.shields.io/github/go-mod/go-version/drumandbytes/delistd)](go.mod)
 [![Docker image](https://img.shields.io/badge/ghcr.io-drumandbytes%2Fdelistd-2496ED?logo=docker&logoColor=white)](https://github.com/drumandbytes/delistd/pkgs/container/delistd)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![GitHub stars](https://img.shields.io/github/stars/drumandbytes/delistd?style=social)](https://github.com/drumandbytes/delistd/stargazers)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
 **Your data is traded. You can ask for it back.**
 
 Delistd emails 1,000+ data brokers a GDPR or CCPA removal request from your own mailbox and tracks every reply. Companies you have never heard of collect your home address, phone number and relatives' names, and sell them on; this asks them to stop. It is free and open source, and your details stay on your computer.
 
-1. **Answer a few questions** in the setup wizard (about ten minutes): your name, where you live and an email account to send from.
-2. **Press send.** Delistd emails every broker that takes email requests, with GDPR or CCPA wording, your choice of template.
-3. **Follow up in one place.** It reads the replies and shows only what needs you, like a confirmation link or an opt-out form. It repeats the requests every 25 days, because brokers re-list you.
+1. Answer a few questions in the setup wizard (about ten minutes): your name, where you live and an email account to send from.
+2. Press send. Delistd emails every broker that takes email requests, using the GDPR or CCPA template you pick.
+3. Follow up in one place. It reads the replies and shows only what needs you, like a confirmation link or an opt-out form, and re-sends every 25 days because brokers re-list you.
 
 If Delistd saves you time, [star the repo](https://github.com/drumandbytes/delistd): it helps other people find it.
 
-Works worldwide, with a focus on the EU/EEA, the UK and the US. Brokers that only hold one country's data are hidden for everyone else, and credit bureaus are included so you can ask for access and correction, not because they delete real credit history.
+Works worldwide, with a focus on the EU/EEA, the UK and the US. Brokers that only hold one country's data are hidden for everyone else, and credit bureaus are included for access and correction requests; they will not delete real credit history.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/images/dashboard-dark.png">

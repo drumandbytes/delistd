@@ -140,6 +140,7 @@ a:active { text-decoration-thickness: 3px; }
 .foot li { break-inside: avoid; padding: var(--space-2xs) 0; }
 .foot a { display: inline-flex; min-height: 24px; align-items: center; gap: var(--space-xs); }
 .gh-icon { flex: none; }
+.btn .gh-icon { margin-right: var(--space-sm); }
 
 /* long reading pages: the text column with an "On this page" rail */
 .doc-layout { display: grid; grid-template-columns: minmax(0, 72ch) minmax(0, 1fr); gap: var(--space-3xl); align-items: start; }
