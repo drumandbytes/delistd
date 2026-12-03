@@ -9,16 +9,22 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-**Your data is traded. You can ask for it back.** Delistd sends removal requests to 1,000+ data brokers worldwide from your own mailbox: free, open source, and your details stay on your computer.
+**Ask 1,000+ data brokers to delete your data. Free, from your own email.**
 
-Coverage is worldwide, not only the US and EU/EEA: the list now includes regional brokers, directories and people-search sites across Europe, the UK, Canada, Latin America, Africa, Asia and Oceania. Many entries only apply to people in one country (the list hides the rest for your profile), and credit bureaus are listed so you can ask for access and correction, not because they will delete real credit history.
+Companies you have never heard of collect your home address, phone number and relatives' names, and sell them on. Delistd sends each of them a removal request under GDPR or CCPA, from your own mailbox, and keeps track of every reply. It is free and open source, and your details stay on your computer.
+
+1. **Answer a few questions** in the setup wizard (about ten minutes): your name, where you live and an email account to send from.
+2. **Press send.** Delistd emails every broker that takes email requests, with GDPR or CCPA wording, your choice of template.
+3. **Follow up in one place.** It reads the replies and shows only what needs you, like a confirmation link or an opt-out form. It repeats the requests every 25 days, because brokers re-list you.
+
+Works worldwide, with a focus on the EU/EEA, the UK and the US. Brokers that only hold one country's data are hidden for everyone else, and credit bureaus are included so you can ask for access and correction, not because they delete real credit history.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/images/dashboard-dark.png">
   <img src=".github/images/dashboard-light.png" alt="Delistd dashboard" width="800">
 </picture>
 
-Brokers such as Spokeo, BeenVerified and Whitepages collect home addresses, phone numbers and relatives' names, and sell them on, usually without people knowing. There are hundreds of them. Services like Incogni and DeleteMe send the opt-out requests for $100+ a year and hold your details to do it. Delistd sends the same requests from your own email account, so nothing is held by anyone but you.
+Brokers such as Spokeo, BeenVerified and Whitepages sell this data usually without people knowing. Services like Incogni and DeleteMe send opt-outs for $100+ a year and hold your details to do it. Delistd sends the same kind of requests from your own account, so nobody else holds them. See [how it compares](https://delistd.dev/compare/?ref=delistd-readme).
 
 [delistd.dev](https://delistd.dev/?ref=delistd-readme) has the broker directory, opt-out guides and the list of EU/EEA data protection authorities. [More Drumandbytes projects](https://drumandbytes.com/projects/?ref=delistd-readme).
 
