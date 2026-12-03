@@ -9575,3 +9575,1095 @@ brokers:
       sources:
         - https://www.artemis.com.cy/en/artemis-bureau-privacy-notice/
       researched: "2026-11-23"
+    - id: "1819"
+      name: 1819 miðlar
+      email: 1819@1819.is
+      website: https://1819.is
+      region: eu
+      category: people-search
+      notes: Icelandic phone and address directory (Nýr valkostur ehf). Its privacy policy gives this address for access and erasure requests; phone numbers can also be marked "bannmerking" on the site.
+      sources:
+        - https://1819.is/um/fyrirtaekid/personuverndarstefna/
+        - https://1819.is/um/fyrirtaekid/medferd-personuupplysinga/
+        - https://1819.is/um/fyrirtaekid/bannmerking/
+      researched: "2026-12-03"
+    - id: addressvitt
+      name: Addressvitt
+      email: dpo@addressvitt.com
+      website: https://www.addressvitt.it
+      region: eu
+      category: marketing
+      notes: Milan direct-marketing agency with B2B and B2C databases (Italy plus about 20 other countries). Its notice to telephone subscribers says residential data comes from phone directories. The DPO mailbox handles rights requests; info@addressvitt.com is the controller contact.
+      parent: Addressvitt S.r.l.
+      sources:
+        - https://www.addressvitt.it/privacy-policy/
+        - https://www.addressvitt.it/avviso-agli-abbonati-al-telefono/
+      researched: "2026-12-03"
+    - id: adress-se
+      name: adress.se
+      email: offert@adress.se
+      website: https://adress.se
+      region: eu
+      category: marketing
+      notes: Swedish address-list seller (consumer addresses from the population register, about 8.5 million). The site has no working privacy page; this sales mailbox is the only contact on its pages. Lists are washed against NIX-Adresserat.
+      sources:
+        - https://adress.se/
+        - https://adress.se/om-oss
+      researched: "2026-12-03"
+    - id: adressleverantoren
+      name: Adressleverantören
+      email: lars.lofstrand@adressleverantoren.se
+      website: https://adressleverantoren.se
+      opt_out_url: https://adressleverantoren.se/gdpr/
+      region: eu
+      category: marketing
+      notes: Swedish address register seller (private persons, guardians, property owners and others). Its GDPR page names the data protection officers by email; info@adressleverantoren.se is the general mailbox. No dedicated data-subject form.
+      parent: Adressleverantören i Sverige AB
+      sources:
+        - https://adressleverantoren.se/
+        - https://adressleverantoren.se/gdpr/
+      researched: "2026-12-03"
+    - id: affilyads
+      name: AffilyAds (UK Freebies)
+      email: dpo@affilyads.com
+      website: https://affilyads.com
+      region: eu
+      category: marketing
+      notes: Amsterdam lead-generation and co-registration company that passes consumer data to marketing clients and UK data partners. The brand name UK Freebies is not on the policy page itself, which was last modified 29/06/2022.
+      parent: AffilyAds B.V.
+      sources:
+        - https://affilyads.com/privacy-policy/
+      researched: "2026-12-03"
+    - id: arnold-demmerer
+      name: Arnold, Demmerer & Partner (ADp)
+      email: buchholtz@arnold-demmerer.de
+      website: https://zielgruppenmarketing.de
+      opt_out_url: https://zielgruppenmarketing.de/portfolio/datenschutz.html
+      region: eu
+      category: data-intermediary
+      notes: Munich and Stuttgart address-list broker that rents consumer lists. Its own page says consumers should ask the address owner for access or blocking, and points to the DDV Robinson list. The only privacy contact on its pages is this managing director's mailbox (post@arnold-demmerer.de is the general Impressum address), so expect a low yield.
+      parent: Arnold, Demmerer & Partner GmbH
+      sources:
+        - https://zielgruppenmarketing.de/datenschutzerklaerung.html
+        - https://zielgruppenmarketing.de/adressen/privatadressen.html
+        - https://zielgruppenmarketing.de/impressum.html
+      researched: "2026-12-03"
+    - id: assertiva
+      name: Assertiva
+      email: privacidade@assertivasolucoes.com.br
+      website: https://assertiva.com.br
+      opt_out_url: https://assertiva.com.br/institucional/lgpd/
+      region: global
+      category: requires-id
+      notes: Brazilian data-enrichment, person-location and debtor-search provider (LGPD controller). Its privacy policy names this DPO mailbox but says it acts only after the data subject is identified with an official photo ID.
+      parent: Assertiva Tecnologia da Informacao Ltda
+      sources:
+        - https://assertiva.com.br/institucional/politica-de-privacidade/
+        - https://assertiva.com.br/institucional/lgpd/
+        - https://assertiva.com.br/plataforma/localize-dados/
+      researched: "2026-12-03"
+    - id: aura-media-group
+      name: Aura Media Group (YourOffers)
+      email: compliance@auramediagroup.co.uk
+      website: https://www.auramediagroup.co.uk
+      region: eu
+      category: marketing
+      notes: UK data marketing agency that receives consumer data from sources and supplies it to clients. Its policy gives this mailbox for access, correction and "who was my data shared with" requests. The YourOffers brand is not named on the policy page.
+      parent: Aura Media Group Limited
+      sources:
+        - https://www.auramediagroup.co.uk/privacy-policy.html
+      researched: "2026-12-03"
+    - id: batchdata
+      name: BatchData
+      email: ""
+      website: https://batchdata.io
+      opt_out_url: https://batchdata.io/your-privacy-choices
+      region: us
+      category: data-intermediary
+      notes: US property and contact enrichment data seller (Entree, LLC). Form only, no email on its pages. The form covers opt-out of sale, access, deletion and Covered Person suppression, and no identity verification is needed to opt out.
+      parent: Entree, LLC
+      sources:
+        - https://batchdata.io/your-privacy-choices
+        - https://batchdata.io/privacy-policy
+      researched: "2026-12-03"
+    - id: bedirect
+      name: beDirect
+      email: datenschutz@bedirect.de
+      website: https://www.bedirect-online.de
+      opt_out_url: https://www.bedirect-online.de/datenschutz/
+      region: eu
+      category: marketing
+      notes: Bertelsmann address-data and direct-marketing company (Gütersloh), sister of az-direct. Its privacy page lists this address as the data protection officer (Bertelsmann SE) contact; info@bedirect.de is the controller mailbox.
+      parent: beDirect GmbH & Co. KG
+      sources:
+        - https://www.bedirect-online.de/datenschutz/
+      researched: "2026-12-03"
+    - id: beleader
+      name: Beleader
+      email: dpo@beleader.com
+      website: https://beleader.com
+      opt_out_url: https://beleader.com/es/baja
+      region: eu
+      category: marketing
+      notes: Spanish database seller and renter (25 million or more consumer records with phones). Its privacy policy gives this address for rights requests (needs an ID copy) and bajas@beleader.com for withdrawing consent; there is also a web unsubscribe form.
+      parent: BELEADER INTERNET MARKETING S.L.
+      sources:
+        - https://beleader.com/es/politica-de-privacidad
+        - https://beleader.com/es/baja
+        - https://beleader.com/es/base-de-datos/particulares
+      researched: "2026-12-03"
+    - id: bigdatacorp
+      name: BigDataCorp
+      email: lgpd@bigdatacorp.com.br
+      website: https://bigdatacorp.com.br
+      opt_out_url: https://bigdatacorp.com.br/conheca-seus-direitos/
+      region: global
+      category: data-intermediary
+      notes: Brazilian person and company data platform. Its privacy policy lists lgpd@, dpo@ and dpo2@bigdatacorp.com.br for the DPO.
+      sources:
+        - https://bigdatacorp.com.br/politica-de-privacidade/
+        - https://bigdatacorp.com.br/conheca-seus-direitos/
+      researched: "2026-12-03"
+    - id: blue-volt-marketing
+      name: Blue Volt Marketing (UK Best Offers)
+      email: compliance@bluevoltmarketing.com
+      website: https://ukbestoffers.co.uk
+      opt_out_url: https://ukbestoffers.co.uk/unsubscribe.php
+      region: eu
+      category: marketing
+      notes: UK lead-generation site that shares consumer details with selected third parties for marketing. The DPO email is obfuscated by JavaScript on the privacy page and was decoded from the page source. It asks for the subject line "Information Request".
+      parent: Blue Volt Marketing Ltd
+      sources:
+        - https://ukbestoffers.co.uk/privacy.php
+      researched: "2026-12-03"
+    - id: bpost
+      name: bpost (SelectPost)
+      email: ""
+      website: https://www.bpost.be
+      opt_out_url: https://www.bpost.be/en/forms/personal_data/step1
+      region: eu
+      category: marketing
+      notes: Belgian postal operator that rents SelectPost address files (1.5 million or more Belgian addresses). Its privacy statement gives only a web form or post to the Data Protection Office, no email, and it asks for ID. The BE scope is for the SelectPost file only, per its data-supply page.
+      countries:
+        - BE
+      parent: bpost SA
+      sources:
+        - https://www.bpost.be/en/data-supply
+        - https://www.bpost.be/en/privacy
+        - https://www.bpost.be/en/forms/personal_data/step1
+      researched: "2026-12-03"
+    - id: byndle
+      name: Byndle (Opplysning)
+      email: post@byndle.no
+      website: https://byndle.no
+      opt_out_url: https://opplysning.byndle.no/er-du-oppfort
+      region: eu
+      category: people-search
+      notes: Norwegian number-lookup and people and company search (Opplysning, Personsøk). The rights channel on its pages is the web form (listing removal by SMS code, access requests); this is the company contact address.
+      parent: Byndle AS
+      sources:
+        - https://byndle.no/personvern
+        - https://opplysning.byndle.no/er-du-oppfort
+        - https://byndle.no/kontakt
+      researched: "2026-12-03"
+    - id: canada-pages
+      name: Canada Pages
+      email: ""
+      website: https://www.canadapages.com
+      opt_out_url: https://www.canadapages.com/remove-info.php
+      region: global
+      category: people-search
+      notes: Canadian white-pages and reverse-lookup site. Removal is by web form (name, address, phone, email). Its page also shows info@canadapages.com, but that domain has no mail server, so the address is left out.
+      sources:
+        - https://www.canadapages.com/remove-info.php
+      researched: "2026-12-03"
+    - id: choose-leads
+      name: Choose Leads
+      email: compliance@chooseleads.co.uk
+      website: https://www.chooseleads.co.uk
+      region: eu
+      category: marketing
+      notes: UK B2C lead and data supplier for marketing calls. Its privacy policy PDF says to email the compliance mailbox with the phone number called; it then traces the data source and has it removed.
+      parent: Choose Leads Limited
+      sources:
+        - https://www.chooseleads.co.uk/img/2025/03/privacy_policy.pdf
+      researched: "2026-12-03"
+    - id: cleanlist
+      name: Cleanlist
+      email: privacy@cleanlist.ca
+      website: https://cleanlist.ca
+      region: global
+      category: marketing
+      notes: Canadian consumer and business prospect-data seller (a division of Interact Direct, Inc.). Its consumer data is built from ResponseCanada, which it says covers all 17 million Canadian households; the privacy policy names the Privacy Officer mailbox.
+      countries:
+        - CA
+      parent: Interact Direct, Inc.
+      sources:
+        - https://cleanlist.ca/privacy-policy
+        - https://cleanlist.ca/solutions/consumer-prospecting/
+      researched: "2026-12-03"
+    - id: companydata
+      name: CompanyData.com Consumer Data
+      email: info@companydata.com
+      website: https://companydata.com
+      opt_out_url: https://companydata.com/privacy-statement/
+      region: eu
+      category: data-intermediary
+      notes: Amsterdam B2B and B2C data provider (mailing lists, consumer identity checks, address validation across 30 or more markets). Its privacy statement gives this general mailbox as the only contact.
+      parent: CompanyData.com Consumer Data B.V.
+      sources:
+        - https://companydata.com/privacy-statement/
+        - https://companydata.com/consumer-data/
+      researched: "2026-12-03"
+    - id: contatus
+      name: Contatus
+      email: dpo@contatus.net.br
+      website: https://contatus.net.br
+      opt_out_url: https://contatus.net.br/remover-dados
+      region: global
+      category: marketing
+      notes: Brazilian mailing-list seller (LGPD). Its privacy policy names this address as DPO. The rights form asks for a photo of an ID.
+      sources:
+        - https://contatus.net.br
+        - https://contatus.net.br/remover-dados
+        - https://contatus.net.br/politica-de-privacidade
+      researched: "2026-12-03"
+    - id: corpdata
+      name: Corpdata Ltd
+      email: updates@corpdata.co.uk
+      website: https://www.corpdata.co.uk
+      region: eu
+      category: marketing
+      notes: UK B2B marketing data since 1992. Its privacy statement gives this address for updating data or requesting a copy.
+      sources:
+        - https://www.corpdata.co.uk
+        - https://www.corpdata.co.uk/about-us-privacy-statement
+      researched: "2026-12-03"
+    - id: cotality-au
+      name: Cotality Australia (RP Data Pty Ltd, formerly CoreLogic)
+      email: AU-Privacy@cotality.com
+      website: https://www.cotality.com/au
+      region: global
+      category: data-intermediary
+      notes: Australian entity (property, risk and marketing data), separate from the US corelogic entry. Its AU privacy policy lists this address; NZ-Privacy@cotality.com also exists.
+      parent: Cotality
+      sources:
+        - https://www.cotality.com/au/legal/privacy-policy
+      researched: "2026-12-03"
+    - id: data-bubble
+      name: Data Bubble Consultancy Limited
+      email: info@databubble.co.uk
+      website: https://databubble.co.uk
+      region: eu
+      category: marketing
+      notes: UK B2B and B2C data broker. Its privacy policy gives this address for rights requests (the policy also has a misspelled info@databuble.co.uk for opt-out; use the correct one). It may ask for proof of identity.
+      sources:
+        - https://databubble.co.uk
+        - https://databubble.co.uk/b2c-data/
+        - https://databubble.co.uk/privacy-policy/
+      researched: "2026-12-03"
+    - id: data-hq
+      name: Data HQ Limited
+      email: compliance@datahq.co.uk
+      website: https://datahq.co.uk
+      region: eu
+      category: marketing
+      notes: UK B2B marketing database (Vista). Its privacy notice says to email with "Do not contact" in the subject, giving name, organisation and business postcode.
+      sources:
+        - https://datahq.co.uk
+        - https://datahq.co.uk/legal/privacy-notice-for-business-database
+      researched: "2026-12-03"
+    - id: data-locator-group
+      name: Data Locator Group Ltd (Consumer Lifestyles, Surveys.co.uk)
+      email: compliance@dlg.co.uk
+      website: https://www.surveys.co.uk
+      region: eu
+      category: marketing
+      notes: UK consumer survey and marketing data company (Worthi.org, Surveys.co.uk, Consumer Lifestyles, ThePrizeFinder). Its policy of 17 Sep 2026 names this address for rights requests and the DPO.
+      parent: DM Ltd
+      sources:
+        - https://www.surveys.co.uk/docs/privacypolicy_surveys.pdf
+      researched: "2026-12-03"
+    - id: data-mailing
+      name: Data Mailing (Unidata Serviços Processamento de Dados Ltda.)
+      email: privacidade@datamailing.com.br
+      website: https://www.datamailing.com.br
+      opt_out_url: https://www.datamailing.com.br/#opt-out
+      region: global
+      category: marketing
+      notes: Brazilian data and mailing provider (LGPD). Rights go through the "Consulte seus Dados" form or this address, named as its DPO channel. It confirms identity with a copy of RG and CPF.
+      sources:
+        - https://www.datamailing.com.br
+      researched: "2026-12-03"
+    - id: dml-connect
+      name: Data Mixx Limited (DML Connect)
+      email: compliance@datamixx.co.uk
+      website: https://dmlconnect.com
+      region: eu
+      category: marketing
+      notes: UK data, tracing and direct-marketing company. Its privacy policy gives this address for rights requests and datacompliance@datamixx.co.uk for the DPO.
+      sources:
+        - https://dmlconnect.com
+        - https://dmlconnect.com/privacy-policy
+      researched: "2026-12-03"
+    - id: data-on-demand
+      name: Data OD Ltd (Data on Demand)
+      email: MyInfo@DataOnDemand.co.uk
+      website: https://dataondemand.co.uk
+      region: eu
+      category: data-intermediary
+      notes: UK tracing and verification data supplier to utilities and finance; it shares data with third parties. Requests go to this address with first name, surname and postcode.
+      sources:
+        - https://dataondemand.co.uk
+        - https://dataondemand.co.uk/privacy-policy/
+      researched: "2026-12-03"
+    - id: databroker-uk
+      name: Databroker Ltd
+      email: compliance@data-broker.co.uk
+      website: https://www.data-broker.co.uk
+      region: eu
+      category: marketing
+      notes: UK B2B and consumer list broker. Its FAQ says to email this address and it will contact buyers and opt you out.
+      sources:
+        - https://www.data-broker.co.uk
+        - https://www.data-broker.co.uk/frequently-asked-questions/
+      researched: "2026-12-03"
+    - id: datacentric
+      name: Datacentric (ACCUMIN INTELLIGENCE, S.L.U.)
+      email: privacidad.datacentric@accumin.com
+      website: https://www.datacentric.es
+      region: eu
+      category: marketing
+      notes: Spanish B2B and B2C marketing database seller. Accumin's data-protection pages name this address as controller contact and dpd.datacentric@accumin.com as DPO; the datacentric.es footer shows only intelligence@accumin.com.
+      parent: Accumin
+      sources:
+        - https://www.datacentric.es
+        - https://www.datacentric.es/bases-de-datos-telefonos-particulares/
+        - https://www.accumin.com/es/intelligence/politica-de-proteccion-de-datos-bases-de-datos-empresariales
+        - https://www.accumin.com/es/intelligence/proteccion-de-datos
+      researched: "2026-12-03"
+    - id: dbs-datamarketing
+      name: DBS Datamarketing Ltd
+      email: complianceteam@dbsdata.co.uk
+      website: https://dbsdata.co.uk
+      opt_out_url: https://dbsdata.co.uk/remove-my-details/
+      region: eu
+      category: marketing
+      notes: UK business and consumer data trader with a remove-from-file form and a compliance team mailbox.
+      sources:
+        - https://dbsdata.co.uk
+        - https://dbsdata.co.uk/remove-my-details/
+        - https://dbsdata.co.uk/trading-business-and-consumer-data/
+      researched: "2026-12-03"
+    - id: direct100
+      name: Direct100
+      email: geral@direct100.mobi
+      website: https://direct100.mobi
+      region: eu
+      category: marketing
+      notes: Sells email and SMS databases of businesses and private individuals; operated by Atlas Azul S.L., Madrid. This general address is the only one on the site and no separate privacy page was found, so the channel is weak.
+      parent: Atlas Azul S.L.
+      sources:
+        - https://direct100.mobi
+        - https://direct100.mobi/base-de-dados-email
+      researched: "2026-12-03"
+    - id: directline-holdings
+      name: Directline Holdings
+      email: privacy@dlhsa.co.za
+      website: https://www.dlhsa.co.za
+      opt_out_url: https://www.dlhsa.co.za/opt-out.html
+      region: global
+      category: marketing
+      notes: South African direct-marketing data company (POPIA). The opt-out form adds you to a suppression list; the address is on its privacy page.
+      sources:
+        - https://www.dlhsa.co.za
+        - https://www.dlhsa.co.za/opt-out.html
+        - https://www.dlhsa.co.za/privacy.html
+      researched: "2026-12-03"
+    - id: dmsales
+      name: DMSales
+      email: iod@dmsales.com
+      website: https://dmsales.com
+      region: eu
+      category: marketing
+      notes: Polish B2B and B2C data platform run by DBMS Sp. z o.o. The DPO (IOD) page gives this address.
+      parent: DBMS Sp. z o.o.
+      sources:
+        - https://dmsales.com
+        - https://dmsales.com/konsumenckie-bazy-danych-b2c/
+        - https://dbms.com.pl/iod/
+      researched: "2026-12-03"
+    - id: dpit
+      name: DPIT GmbH
+      email: auskunft@dp-it.at
+      website: https://dp-it.at
+      region: eu
+      category: marketing
+      notes: Austrian address publisher and direct-marketing database company. Its privacy page gives this address and a web form for access requests.
+      sources:
+        - https://dp-it.at
+        - https://dp-it.at/datenschutz/
+      researched: "2026-12-03"
+    - id: ediscom
+      name: Ediscom S.p.A.
+      email: responsabileprivacy@ediscom.com
+      website: https://www.ediscom.it
+      region: eu
+      category: marketing
+      notes: Italian lead-generation company with a large proprietary marketing database. Its privacy notice gives this address for deletion requests and dpo@ediscom.com for the DPO.
+      sources:
+        - https://www.ediscom.it
+        - https://www.ediscom.it/privacy.htm
+      researched: "2026-12-03"
+    - id: egentic
+      name: eGENTIC GmbH
+      email: info@egentic.com
+      website: https://www.egentic.com
+      region: eu
+      category: marketing
+      notes: German B2C lead-generation company that sells leads. Its privacy notice (07.08.2026) gives this address for contact and for the DPO.
+      sources:
+        - https://www.egentic.com
+        - https://www.egentic.com/privacy-policy/
+      researched: "2026-12-03"
+    - id: elenchi-telefonici
+      name: Elenchi Telefonici S.r.l.
+      email: privacy@elenchitelefonici.it
+      website: https://www.indirizzi.it
+      region: eu
+      category: marketing
+      notes: Italian B2C and B2B list seller (indirizzi.it). Its privacy notice gives this address for the controller and dpo@elenchitelefonici.it for the DPO.
+      sources:
+        - https://www.indirizzi.it
+        - https://www.indirizzi.it/liste_b2c.asp
+        - https://www.indirizzi.it/privacy.asp
+      researched: "2026-12-03"
+    - id: esb-connect
+      name: ESB Connect Limited (Opt-Me-In)
+      email: data@esbconnect.com
+      website: https://opt-me-in.com
+      region: eu
+      category: marketing
+      notes: UK marketing lead and data-sharing business that passes quotation data to insurance brokers and advertisers. The Opt-Me-In privacy policy gives this address for questions and requests.
+      sources:
+        - https://opt-me-in.com
+        - https://opt-me-in.com/privacy-policy/
+      researched: "2026-12-03"
+    - id: optimal-kommunikation
+      name: Optimal Kommunikation
+      email: drift@optimalkommunikation.se
+      website: https://www.optimalkommunikation.se
+      region: eu
+      category: marketing
+      notes: Sells Swedish private-person address registers. Its policy (dated 2019) gives no privacy address; this is the general support mailbox listed on its contact page.
+      sources:
+        - https://www.optimalkommunikation.se/tjanster/adressregister-privatpersoner
+        - https://www.optimalkommunikation.se/integritetspolicy
+        - https://www.optimalkommunikation.se/kontakt
+      researched: "2026-12-03"
+    - id: panadress
+      name: panadress marketing intelligence GmbH
+      email: datenschutz@panadress.de
+      website: https://www.panadress.de
+      region: eu
+      category: marketing
+      sources:
+        - https://www.panadress.de/datenschutz/
+        - https://www.panadress.de
+      researched: "2026-12-03"
+    - id: panorama-firm
+      name: Panorama Firm (WeNet)
+      email: iod@wenet.pl
+      website: https://panoramadanych.pl
+      opt_out_url: https://panoramadanych.pl/obowiazek-informacyjny-2/
+      region: eu
+      category: marketing
+      notes: B2B and B2C (consumer) marketing databases; the DPO address comes from the Polish information notice. Operated by WeNet Sp. z o.o., Warsaw, a different entity from the zlate-stranky WeNet SK entry.
+      parent: WeNet
+      sources:
+        - https://panoramadanych.pl/obowiazek-informacyjny-2/
+        - https://panoramadanych.pl/udostepnianie-bazy-danych/bazy-danych-panorama-firm/
+      researched: "2026-12-03"
+    - id: people-trace-uk
+      name: People Trace UK Ltd
+      email: ""
+      website: https://www.peopletraceuk.com
+      opt_out_url: https://www.peopletraceuk.com/RequestRecordRemoval.asp
+      region: eu
+      category: people-search
+      notes: Web form only (one form per person and per address); its privacy policy says contact is by post only, with no email. Also runs searchukelectoralroll.com.
+      sources:
+        - https://www.peopletraceuk.com/Privacy_Policy.asp
+        - https://www.peopletraceuk.com/RequestRecordRemoval.asp
+      researched: "2026-12-03"
+    - id: pmdsc
+      name: PMDSC Ltd
+      email: compliance@pmdsc.co.uk
+      website: https://pmdsc.co.uk
+      region: eu
+      category: data-intermediary
+      notes: UK lead and data broker that supplies consumer data from sources to buyers. Its privacy policy PDF also lists enquiries@pmdsc.co.uk and says it keeps a suppression file.
+      sources:
+        - https://pmdsc.co.uk/PMDSCPrivacyPolicy.pdf
+      researched: "2026-12-03"
+    - id: markedsdata
+      name: Portalen Gruppen AS (Markedsdata)
+      email: slett@reply.varsel.markedsdata.no
+      website: https://markedsdata.no
+      opt_out_url: https://markedsdata.no/slett-mine-opplysninger/
+      region: eu
+      category: marketing
+      notes: Norwegian B2B prospect lists with named contacts and roles. The slett@ address (a transactional reply subdomain) is printed on its own deletion page, which also offers a form; other contacts are post@portalengruppen.no and a privacy form.
+      parent: Portalen Gruppen
+      sources:
+        - https://markedsdata.no/slett-mine-opplysninger/
+        - https://markedsdata.no/personvern/
+        - https://markedsdata.no
+      researched: "2026-12-03"
+    - id: quadress
+      name: QUADRESS GmbH
+      email: datenschutz@quadress.de
+      website: https://www.quadress.de
+      opt_out_url: https://www.quadress.de/daten-sperren.html
+      region: eu
+      category: marketing
+      notes: Rents and sells B2B and B2C addresses for DE, AT and CH. Its blocklist form opens a mail to info@quadress.de; the DPO is dsb.quadress@zb-datenschutz.de.
+      sources:
+        - https://www.quadress.de/daten-sperren.html
+        - https://www.quadress.de/leistungen/daten/zielgruppendaten.html
+        - https://www.quadress.de/datenschutz.html
+      researched: "2026-12-03"
+    - id: ramper
+      name: Ramper Desenvolvimento de Software Ltda
+      email: privacidade@ramper.com.br
+      website: https://www.ramper.com.br
+      opt_out_url: https://www.ramper.com.br/lei-geral-de-protecao-de-dados
+      region: global
+      category: marketing
+      notes: B2B decision-maker contact database (names, titles, work email and phone) built from public professional profiles; its DPO uses the same address. It says its own base is Brazilian.
+      countries:
+        - BR
+      sources:
+        - https://www.ramper.com.br/lei-geral-de-protecao-de-dados
+        - https://www.ramper.com.br/dados
+      researched: "2026-12-03"
+    - id: rb-information-services
+      name: RB Information Services
+      email: ruediger.birkenbach@rbinformationservices.de
+      website: https://rbinformationservices.de
+      region: eu
+      category: marketing
+      notes: B2B address management and rental addresses. The email is the named data protection officer's address on its Datenschutz page; the general contact is contact@rbinformationservices.de.
+      sources:
+        - https://rbinformationservices.de/Das-Unternehmen/Datenschutz
+        - https://rbinformationservices.de
+      researched: "2026-12-03"
+    - id: reverse-australia
+      name: Reverse Australia
+      email: residential@reverseaustralia.com
+      website: https://www.reverseaustralia.com
+      opt_out_url: https://www.reverseaustralia.com/contact.php
+      region: global
+      category: people-search
+      notes: Reverse phone lookup (number to name and address), within Australia. Residential removal is by email from a personal address with the full number and the same surname as the listing, no attachments; business listings are not removed.
+      countries:
+        - AU
+      sources:
+        - https://www.reverseaustralia.com/about.php
+        - https://www.reverseaustralia.com/contact.php
+      researched: "2026-12-03"
+    - id: sagacity-my-data-choices
+      name: Sagacity Solutions Limited (My Data Choices)
+      email: dpo@sagacitysolutions.co.uk
+      website: https://www.mydatachoices.co.uk
+      opt_out_url: https://www.mydatachoices.co.uk/Suppress
+      region: eu
+      category: data-intermediary
+      notes: UK data and analytics supplier that shares data with marketing and ad-tech clients (it also licenses to UKPhonebook.com). Use the suppression form or the DPO email.
+      sources:
+        - https://www.mydatachoices.co.uk/Privacy
+        - https://www.mydatachoices.co.uk/Suppress
+      researched: "2026-12-03"
+    - id: saz-services
+      name: SAZ Services AG
+      email: datenschutz.ch@saz.com
+      website: https://www.saz.com
+      opt_out_url: https://www.saz.com/de/datenschutz
+      region: global
+      category: marketing
+      notes: Swiss entity (St. Gallen) that brokers B2C and B2B addresses (DE, AT, CH). Its page says replies to data requests go by post only and it may ask for the request again in writing. The separate German SAZ Services GmbH holds no address stock and is not the controller.
+      sources:
+        - https://www.saz.com/de/datenschutz
+        - https://www.saz.com/de/direct-marketing-services/address-services
+      researched: "2026-12-03"
+    - id: scotts-directories
+      name: Scott's Directories (MacRAE'S)
+      email: privacyofficer@macraes.com
+      website: https://www.scottsdirectories.com
+      region: global
+      category: marketing
+      notes: Canadian business and contact database operated by MacRAE'S. Privacy address from its privacy policy (via Customer Service).
+      countries:
+        - CA
+      parent: MacRAE'S
+      sources:
+        - https://www.scottsdirectories.com/privacy-policy/
+        - https://www.scottsdirectories.com/
+      researched: "2026-12-03"
+    - id: seawave-media
+      name: Seawave Media Ltd
+      email: tulip@seawavemedia.com
+      website: https://seawavemedia.com
+      region: eu
+      category: marketing
+      notes: UK consumer and business data lists. Its privacy policy page still shows an old zestwebsolutions.com address for the same mailbox; the current data page states this address.
+      sources:
+        - https://seawavemedia.com/services/data/uk-consumer-data/
+        - https://seawavemedia.com/privacy-policy/
+      researched: "2026-12-03"
+    - id: selectabase
+      name: Selectabase Limited
+      email: admin@selectabase.co.uk
+      website: https://www.selectabase.co.uk
+      opt_out_url: https://www.selectabase.co.uk/data-protection/data-optout/
+      region: eu
+      category: marketing
+      notes: UK marketing list broker. Rights requests go to this address, shown (obfuscated) on its opt-out and privacy pages; the DPO is selectabasedpo@dqmgrc.com.
+      sources:
+        - https://www.selectabase.co.uk/privacy-policy/
+        - https://www.selectabase.co.uk/data-protection/data-optout/
+      researched: "2026-12-03"
+    - id: selekt-markedsdata
+      name: Selekt Markedsdata AS
+      email: kildeservice@selekt.no
+      website: https://selekt.no
+      region: eu
+      category: marketing
+      notes: Norwegian addresses of private persons (name, address, sex, birth year from Folkeregisteret via distributors) and businesses. The address comes from the privacy page.
+      sources:
+        - https://selekt.no/personvern/
+      researched: "2026-12-03"
+    - id: smrtr
+      name: smrtr
+      email: dataprivacy@smrtr.com.au
+      website: https://www.smrtr.com.au
+      opt_out_url: https://smrtr.com.au/opt-out-form/
+      region: global
+      category: data-intermediary
+      notes: Australian data and audience provider (lists for clients' direct marketing). The opt-out form adds you to a suppression file; the privacy email is from its privacy policy.
+      sources:
+        - https://smrtr.com.au/privacy-policy/
+        - https://smrtr.com.au/opt-out-form/
+      researched: "2026-12-03"
+    - id: twentyci
+      name: TwentyCi Data Ltd
+      email: dataprotection@twentyci.co.uk
+      website: https://www.twentyci.co.uk
+      region: eu
+      category: data-intermediary
+      notes: UK homemover and property-trigger data; for some clients it appends personal data (name, email) from third-party suppliers. Its policy also has a restriction-of-processing form.
+      sources:
+        - https://www.twentyci.co.uk/data-privacy-policy/
+      researched: "2026-12-03"
+    - id: dcs-amerifind
+      name: DCS Information Systems (Dallas Computer Services)
+      email: privacy@dcsinfosys.com
+      website: https://www.dcsinfosys.com
+      opt_out_url: https://privacy.dcsinfosys.com/
+      region: us
+      category: background-check
+      notes: AmeriFind locate and fraud database sold to licensed businesses and agencies only; the privacy page also offers an online request form and an appeal form.
+      sources:
+        - https://www.dcsinfosys.com
+        - https://privacy.dcsinfosys.com/
+      researched: "2026-12-03"
+    - id: analyze-corporation
+      name: Analyze Corporation
+      email: info@analyzecorp.com
+      website: https://www.analyzecorp.com
+      region: us
+      category: marketing
+      notes: Its privacy policy (v5, 17 Jun 2026) routes privacy requests to its Privacy Officer at the general info address.
+      sources:
+        - https://www.analyzecorp.com/privacy-policy/
+      researched: "2026-12-03"
+    - id: outkeep
+      name: Outkeep
+      email: ""
+      website: https://outkeep.com
+      opt_out_url: https://app.outkeep.com/dont-sell-my-info
+      region: us
+      category: marketing
+      notes: Licenses B2B contact data and calls itself a data broker. Its legal center says the form is the only way it accepts privacy requests.
+      sources:
+        - https://www.outkeep.com/legal
+        - https://outkeep.com
+      researched: "2026-12-03"
+    - id: wednesday-llc
+      name: Wednesday LLC
+      email: privacy@wednes.day
+      website: https://wednes.day
+      region: us
+      category: data-intermediary
+      notes: Skilled-trade worker database for recruiters; the Texas rights page names the email.
+      sources:
+        - https://wednes.day/privacy/texas
+        - https://wednes.day/
+      researched: "2026-12-03"
+    - id: propbot-usa
+      name: Propbot LLC (PropBot USA)
+      email: support@propbotusa.com
+      website: https://propbotusa.com
+      region: us
+      category: data-intermediary
+      notes: Sells pre-foreclosure leads with skip-traced owner contact details. Its consumer-rights page is a JavaScript app that could not be read, so the support address is the only contact in the site's own HTML.
+      sources:
+        - https://propbotusa.com/
+      researched: "2026-12-03"
+    - id: 365-datasolutions
+      name: 365 DataSolutions
+      email: support@365datasolutions.com
+      website: https://365datasolutions.com
+      region: us
+      category: data-intermediary
+      notes: Identity verification and collections data for commercial clients only. Its privacy page (updated 13 Apr 2026) says it may not be able to retrieve data for every request.
+      sources:
+        - https://365datasolutions.com/privacy
+      researched: "2026-12-03"
+    - id: gateway-data
+      name: Gateway Data (Aluum LLC)
+      email: hello@gatewaydata.io
+      website: https://www.gatewaydata.io
+      opt_out_url: https://www.gatewaydata.io/privacy/opt-out
+      region: us
+      category: marketing
+      notes: Alumni database (name, education, LinkedIn, birthdate). Its privacy policy names this address for deletion and opt-out requests, plus a form and a toll-free number.
+      sources:
+        - https://www.gatewaydata.io/privacy/privacy-policy
+      researched: "2026-12-03"
+    - id: tripwire-data
+      name: Tripwire Data (HGOnline)
+      email: info@tripwiredata.com
+      website: https://www.tripwiredata.com
+      opt_out_url: https://www.tripwiredata.com/texas-data-broker-notice
+      region: us
+      category: marketing
+      notes: Sells new-Texas-business leads (owner name, phone, address). Its opt-out page takes a form or an email with the subject "Business Opt-Out" plus business name and address; suppression applies going forward only.
+      sources:
+        - https://www.tripwiredata.com/texas-data-broker-notice
+        - https://www.tripwiredata.com/
+      researched: "2026-12-03"
+    - id: scout-data
+      name: Scout Data Inc.
+      email: privacy@scoutdata.com
+      website: https://scoutdata.com/
+      opt_out_url: https://store.scoutdata.com/privacy-rights
+      region: us
+      category: marketing
+      notes: Sells US homeowner, roof and solar lead data and skiptrace data with owner phones. Its rights page also offers an intake form and names privacy-appeals@scoutdata.com for appeals.
+      sources:
+        - https://store.scoutdata.com/privacy-rights
+        - https://scoutdata.com/
+      researched: "2026-12-03"
+    - id: countshark
+      name: Netunim, LP (CountShark / DataShark)
+      email: ""
+      website: http://www.countshark.net/
+      opt_out_url: http://www.countshark.net/form_opt_outs/index.php
+      region: us
+      category: marketing
+      notes: Use the form, not email; the Texas registry address is an employee's and its pages name none. The privacy policy says matching records are removed or flagged after the opt-out form (name, address, ZIP) is submitted. The policy names the entity Netunim, LP; the registry says Netunim, LLC dba DataShark.
+      sources:
+        - http://www.countshark.net/grid_privacy/
+        - http://www.countshark.net/form_opt_outs/index.php
+      researched: "2026-12-03"
+    - id: nyne
+      name: Nyne.ai Corp
+      email: privacy@nyne.ai
+      website: https://nyne.ai/
+      opt_out_url: https://nyne.ai/privacy-choices/
+      region: global
+      category: data-intermediary
+      notes: Identity graph of about 2.2 billion people licensed to AI labs. The email must come from the address the request covers; the form is the quickest route.
+      sources:
+        - https://nyne.ai/privacy-choices/
+        - https://nyne.ai/
+      researched: "2026-12-03"
+    - id: occulytics
+      name: Occulytics Inc.
+      email: info@occulytics.com
+      website: https://www.occulytics.com/
+      opt_out_url: https://www.occulytics.com/dnspd
+      region: us
+      category: marketing
+      notes: Senior-living lead and prospect data. Only a general info address is published (site footer and Do Not Sell page), so prefer the form.
+      sources:
+        - https://www.occulytics.com/dnspd
+        - https://www.occulytics.com/
+      researched: "2026-12-03"
+    - id: austin-tea-party
+      name: Greenstein Property Tax LLC (Austin Tea Party)
+      email: privacy@atxteaparty.com
+      website: https://atxteaparty.com/
+      opt_out_url: https://atxteaparty.com/privacy-request
+      region: us
+      category: marketing
+      notes: Texas property-tax-protest service. Its policy says it is a Texas data broker and offers an opt-out of sale; in practice it holds Texas property owners only.
+      sources:
+        - https://www.atxteaparty.com/privacy
+      researched: "2026-12-03"
+    - id: sovra
+      name: Sovra AI, Inc.
+      email: privacy@sovra.ai
+      website: https://sovrainsight.com/
+      region: us
+      category: people-search
+      notes: Runs a consumer people-search platform and says it is not directed at EEA, UK or Swiss users. Requests must give the legal basis, name, date of birth, city and state, phone, email and a screenshot of the record. The policy is hosted at app.sovra.ai.
+      sources:
+        - https://app.sovra.ai/privacy-policy
+        - https://sovrainsight.com/
+      researched: "2026-12-03"
+    - id: my-lead-hawk
+      name: My Lead Hawk, LLC (Meadley Bros.)
+      email: privacy@meadleybrothers.com
+      website: https://meadleybrothers.com/
+      region: us
+      category: marketing
+      notes: Sells homeowner mailing lists built from property data. Its policy says to email this address with the property address to be kept out of all lists; no account needed.
+      sources:
+        - https://meadleybrothers.com/privacy
+      researched: "2026-12-03"
+    - id: catchlight
+      name: Catchlight Insights LLC
+      email: privacy@catchlight.ai
+      website: https://catchlight.ai/
+      region: us
+      category: marketing
+      notes: Consumer lead-scoring and prospect data for wealth, banking and insurance firms (estimated assets, age, income, life events). Its policy offers a privacy request form and this email.
+      sources:
+        - https://catchlight.ai/privacy
+        - https://catchlight.ai/
+      researched: "2026-12-03"
+    - id: torus-voter-systems
+      name: Torus Voter Systems, Inc.
+      email: info@torusvotersystems.com
+      website: https://torusvotersystems.com/
+      opt_out_url: https://optout.torusvotersystems.com/
+      region: us
+      category: marketing
+      notes: Prepares and delivers voter files to political clients. Use the removal form first (name plus address, email or phone); the company says it tells recipients within 10 business days. Public voter registration records at the state are not changed.
+      sources:
+        - https://optout.torusvotersystems.com/
+        - https://torusvotersystems.com/
+      researched: "2026-12-03"
+    - id: adttribution
+      name: Adttribution LLC
+      email: privacy@adttribution.com
+      website: https://adttribution.com/
+      opt_out_url: https://adttribution.com/opt-out/
+      region: us
+      category: marketing
+      notes: The California registry lists hello@adttrbution.com (a misspelled domain that does not exist) and a privacy page that returns 404. Its opt-out page lists privacy@adttribution.com and has an email opt-out form.
+      sources:
+        - https://adttribution.com/privacy-policy/
+        - https://adttribution.com/opt-out/
+        - https://adttribution.com/gdpr-ccpa/
+      researched: "2026-12-03"
+    - id: collectors-datastore
+      name: Collectors Datastore LLC (Fanalytics IQ)
+      email: support@collectorsdata.com
+      website: https://fanalyticsiq.com/
+      opt_out_url: https://fanalyticsiq.com/privacy-request/
+      region: us
+      category: data-intermediary
+      notes: The Oregon registry lists privacy@collectorsdatastore.com, whose domain has no mail server, and an opt-out page that returns 404. Its privacy policy names support@collectorsdata.com for opt-out, deletion and appeals and links the request form.
+      sources:
+        - https://fanalyticsiq.com/privacy-policy/
+        - https://fanalyticsiq.com/privacy-request/
+      researched: "2026-12-03"
+    - id: livewire-us
+      name: Livewire US Inc.
+      email: enquiries@livewire.group
+      website: https://livewire.group/
+      opt_out_url: https://livewire.group/privacy-policy/
+      region: us
+      category: marketing
+      notes: Gaming-audience company that says it sells and shares data with partners. Its privacy policy gives enquiries@livewire.group for rights requests including opt-out of sale; no dedicated form. The registry filing is for the US entity.
+      sources:
+        - https://livewire.group/privacy-policy/
+      researched: "2026-12-03"
+    - id: global-group
+      name: Global Group TDA Germany GmbH
+      email: ""
+      website: https://www.global-group.de
+      opt_out_url: https://www.global-group.de/de-weitere-betroffenenrechte
+      region: eu
+      category: marketing
+      notes: Form only (Art. 15 access, Art. 21 objection, other rights). Its 2024 privacy notice names datenschutz@globalgroup.de, but that domain has no mail server, so the address is left out. The notice says it processes consumer and company data for address trading, advertising and data enrichment, manually and within 4 weeks.
+      sources:
+        - https://www.global-group.de/de-weitere-betroffenenrechte
+        - https://www.global-group.de/datenschutz
+      researched: "2026-12-03"
+    - id: idaia
+      name: IDAIA (EasyFichiers, Cartegie)
+      email: dpo@idaia.group
+      website: https://www.easyfichiers.com
+      region: eu
+      category: marketing
+      notes: Sells B2B and B2C data files from partner databases. Its policy accepts requests by email or post and asks for a copy of ID. The page does not mention Cartegie.
+      parent: IDAIA
+      sources:
+        - https://www.easyfichiers.com/fr/politique-de-donnees-personnelles
+      researched: "2026-12-03"
+    - id: company-info
+      name: Company.info
+      email: service@company.info
+      website: https://companyinfo.nl
+      region: eu
+      category: financial-b2b
+      notes: Dutch B2B company-data provider whose paid products can include names and birth dates of directors, shareholders and attorneys. Send access, objection and erasure requests to this address (subject "Inzage persoonsgegevens" for access).
+      sources:
+        - https://companyinfo.nl/privacy/privacy-dataverwerking/
+      researched: "2026-12-03"
+    - id: iper-direkte
+      name: Iper Direkte AS
+      email: kildeservice@iper.no
+      website: https://iper.no
+      region: eu
+      category: data-intermediary
+      notes: Maintains a register of Norwegian private persons (name, birth date, address, phone, status such as reserved against advertising) and supplies it to third parties for matching, updating and marketing. This is the "Privacy?" contact on its site; the Norwegian policy page gives firmapost@iper.no. It promises an answer within 30 days.
+      countries:
+        - "NO"
+      sources:
+        - https://iper.no/en/
+        - https://iper.no/gdpr-policy/
+      researched: "2026-12-03"
+    - id: itl-fr
+      name: ITL
+      email: rgpd@itl.fr
+      website: https://www.itl.fr
+      region: eu
+      category: marketing
+      notes: French data-marketing agency that rents and enriches customer and prospect files. Article 5 of its policy names this address for rights requests; the external DPO is dpo@itl.fr.
+      sources:
+        - https://www.itl.fr/politique-de-confidentialite/
+        - https://www.itl.fr/service/prospection/fichier-prospect/
+      researched: "2026-12-03"
+    - id: kbdirect
+      name: KünzlerBachmann Directmarketing AG
+      email: datenschutz@kbdirect.ch
+      website: https://kbdirect.ch
+      region: global
+      category: marketing
+      notes: Swiss address broker (private addresses, email addresses, donor lists). Its privacy notice covers the Swiss DSG and GDPR; the EU representative is gdpr.officer@mailprofiler.com.
+      sources:
+        - https://kbdirect.ch/asset/files/KBDM_Datenschutzerkl%C3%A4rung_DE.pdf
+        - https://kbdirect.ch/
+      researched: "2026-12-03"
+    - id: la-poste-mediapost
+      name: La Poste (Mediapost)
+      email: exercicedesdroits@mediaposte.fr
+      website: https://www.laposte.fr
+      opt_out_url: https://donneespersonnelles.mdpe.fr/
+      region: eu
+      category: marketing
+      notes: Its La Poste rights guide sends marketing-campaign rights to the form at donneespersonnelles.mdpe.fr and all other rights to this address (subsidiary Mediapost). La Poste's general GDPR mailbox is mesdonneespersonnelles.laposte@laposte.fr. The data-selling activity itself is not confirmed from La Poste's own page, which returned 403.
+      sources:
+        - https://aide.laposte.fr/mesdonneespersonnelles
+      researched: "2026-12-03"
+    - id: list-factory
+      name: List Factory Pty Ltd
+      email: privacy@listfactory.com.au
+      website: https://www.listfactory.com.au
+      region: global
+      category: marketing
+      notes: Australian direct-marketing data provider. Its policy says to give full name, current address and phone number when opting out, and that data may be disclosed overseas.
+      sources:
+        - https://listfactory.com.au/privacy-policy/
+      researched: "2026-12-03"
+    - id: lloyd-james
+      name: Lloyd James Media Ltd (RESIDENT)
+      email: compliance@lloydjames.com
+      website: https://www.lloydjames.com
+      region: eu
+      category: marketing
+      notes: Trades as Lloyd James Data Consultancy. Marketing-services company whose data goes to named client brands; privacy policy updated 2025-12-08.
+      sources:
+        - https://www.lloydjames.com/Dc/lloyd-james-media-privacy-policy.pdf
+      researched: "2026-12-03"
+    - id: marketing-lists-uk
+      name: Marketing Lists Limited
+      email: compliance@marketinglists.co.uk
+      website: https://marketinglists.co.uk
+      region: eu
+      category: marketing
+      notes: Its privacy page is a JavaScript app, so the address was read from the bundled text. The page says it receives data from third-party providers and gives this address for rights and opt-out.
+      sources:
+        - https://marketinglists.co.uk/privacy
+      researched: "2026-12-03"
+    - id: marketing-punch
+      name: Marketing Punch Ltd (OfferX, Active You)
+      email: datacompliance@marketingpunch.co.uk
+      website: https://www.activeyou.co.uk
+      region: eu
+      category: marketing
+      notes: Prize-draw sites whose policy (updated 2026-11-26) says it shares data with listed marketing services providers for marketing and profiling.
+      sources:
+        - https://www.activeyou.co.uk/documents/privacy
+      researched: "2026-12-03"
+    - id: mdeg
+      name: Mdeg Limited
+      email: compliance@mdeg.co.uk
+      website: https://mdeg.co.uk
+      region: eu
+      category: marketing
+      notes: Builds its database from partners (competition, comparison and offer sites) and supplies data to clients and service providers. Opt-out is by email or post, with no form.
+      sources:
+        - https://mdeg.co.uk/privacy-policy/
+      researched: "2026-12-03"
+    - id: media-information-systems-de
+      name: Media Information Systems Deutschland GmbH
+      email: datenschutz@mis-online.ch
+      website: https://www.mediainformationsystems.de
+      opt_out_url: https://www.mediainformationsystems.de/#kontakt
+      region: eu
+      category: marketing
+      notes: Marketing address database used by other firms for new-customer acquisition. The German GmbH represents its Swiss parent in the EU and says to use its contact form for objections. The mailbox is the parent's address as printed on the German page.
+      parent: Media Information Systems AG
+      sources:
+        - https://www.mediainformationsystems.de
+        - https://www.mediainformationsystems.de/datenschutz/
+      researched: "2026-12-03"
+    - id: geno-media-circle
+      name: Geno Media Circle GmbH
+      email: datenschutz@geno-media-circle.de
+      website: https://www.geno-media-circle.de
+      region: eu
+      category: marketing
+      notes: Survey and sweepstakes participant database passed to advertisers and market researchers. Its privacy page gives this address as the DPO and says rights can be exercised at info@geno-media-circle.de with the subject "AUSÜBUNG DER RECHTE".
+      sources:
+        - https://www.geno-media-circle.de/datenschutz.php
+      researched: "2026-12-03"
+    - id: north-american-direct-marketing
+      name: North American Direct Marketing Inc.
+      email: jacqueline.collymore@nadminc.com
+      website: https://northamericandirectmarketing.com
+      region: global
+      category: marketing
+      notes: Canadian list broker (consumer and B2B lists) in Etobicoke, Ontario. Its privacy page names this address as the Privacy and Data Security Officer.
+      sources:
+        - https://northamericandirectmarketing.com/privacy
+        - https://northamericandirectmarketing.com/services
+      researched: "2026-12-03"
+    - id: omnis-data
+      name: Omnis Data Limited
+      email: dataprotection@omnisdata.co.uk
+      website: https://omnisdata.co.uk
+      opt_out_url: https://omnisdata.co.uk/remove-my-details/
+      region: eu
+      category: marketing
+      notes: UK marketing database. Its data usage page names this address (Data Protection Officer) for information requests; the remove-my-details page offers a form and lists only info@omnisdata.co.uk.
+      sources:
+        - https://omnisdata.co.uk/data-usage/
+        - https://omnisdata.co.uk/remove-my-details/
+      researched: "2026-12-03"
