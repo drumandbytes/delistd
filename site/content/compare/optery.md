@@ -26,7 +26,7 @@ On 3 December, with the monthly toggle on, the page showed Core at $3.99 a month
 
 ## What the number means
 
-Optery lists 375+ sites for Core, 550+ for Extended and 620+ for Ultimate "with Expanded Reach", and 150+, 325+ and 395+ without it. The page does not define Expanded Reach. Delistd's list is public: 1,216 brokers, 1,000 with an email address it sends to and 167 more with a form. Optery does list its covered sites on the page; Delistd's are in the [broker directory](/brokers/).
+Optery lists 375+ sites for Core, 550+ for Extended and 620+ for Ultimate "with Expanded Reach", and 150+, 325+ and 395+ without it. The page does not define Expanded Reach. Delistd's list is public: 1,218 brokers, 1,002 with an email address it sends to and 167 more with a form. Optery does list its covered sites on the page; Delistd's are in the [broker directory](/brokers/).
 
 ## Where your details go
 

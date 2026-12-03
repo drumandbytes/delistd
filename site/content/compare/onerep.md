@@ -29,7 +29,7 @@ Every plan has a free 5-day trial and a 30-day money-back guarantee. The page do
 
 ## What the numbers mean
 
-Standard plans list automated removal from 318 public people-search sites. Pro plans list 877 data brokers, split on the page into those 318 people-search sites and 559 non-public data brokers, plus unlimited custom removal requests, a dedicated privacy expert for complex cases and quality checks, and priority support. Delistd's list is public: 1,216 brokers, 1,000 with an email address it sends to and 167 more with a form. The counts measure different things.
+Standard plans list automated removal from 318 public people-search sites. Pro plans list 877 data brokers, split on the page into those 318 people-search sites and 559 non-public data brokers, plus unlimited custom removal requests, a dedicated privacy expert for complex cases and quality checks, and priority support. Delistd's list is public: 1,218 brokers, 1,002 with an email address it sends to and 167 more with a form. The counts measure different things.
 
 ## Where your details go
 

@@ -32,7 +32,7 @@ Cloaked's own feature table lists spam and scam call protection, real-time sensi
 
 ## The removal feature
 
-The page claims "1000+" data removal sites and does not define the count. It does not list countries on the pricing page. Delistd's list is public: 1,216 brokers, 1,000 with an email address it sends to and 167 more with a form. The two numbers count different things.
+The page claims "1000+" data removal sites and does not define the count. It does not list countries on the pricing page. Delistd's list is public: 1,218 brokers, 1,002 with an email address it sends to and 167 more with a form. The two numbers count different things.
 
 ## Where your details go
 

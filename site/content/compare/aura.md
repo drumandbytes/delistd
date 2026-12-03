@@ -33,7 +33,7 @@ Individual, Couple and Family list identity theft protection, three-bureau credi
 
 ## The removal feature
 
-Individual, Couple and Family list "Data Removal from 525+ Data Brokers, People Search Sites, Junk-mailers, & Google Search Results", labelled new. The pricing page does not say which countries it covers or how the 525+ is counted. Delistd's list is public: 1,216 brokers, 1,000 with an email address it sends to and 167 more with a form.
+Individual, Couple and Family list "Data Removal from 525+ Data Brokers, People Search Sites, Junk-mailers, & Google Search Results", labelled new. The pricing page does not say which countries it covers or how the 525+ is counted. Delistd's list is public: 1,218 brokers, 1,002 with an email address it sends to and 167 more with a form.
 
 ## Where your details go
 

@@ -26,7 +26,7 @@ Every plan includes quarterly privacy reports, a named DeleteMe expert, new opt-
 
 ## What the coverage means
 
-DeleteMe's "Sites We Remove From" page says "We Remove Private Information from 969 Data Brokers" and lists the sites (updated 17 September 2026). The list mixes people-search and court-record sites with well-known consumer sites such as google.com and amazon.com, so 969 counts listed sites, and it is not the same measure as a list of brokers that sell data. The Standard plan does four scans and removals a year. Delistd publishes its list: 1,216 brokers, 1,000 with an email address it sends to automatically and 167 more with a form.
+DeleteMe's "Sites We Remove From" page says "We Remove Private Information from 969 Data Brokers" and lists the sites (updated 17 September 2026). The list mixes people-search and court-record sites with well-known consumer sites such as google.com and amazon.com, so 969 counts listed sites, and it is not the same measure as a list of brokers that sell data. The Standard plan does four scans and removals a year. Delistd publishes its list: 1,218 brokers, 1,002 with an email address it sends to automatically and 167 more with a form.
 
 ## Where your details go
 

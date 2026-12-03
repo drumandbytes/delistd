@@ -24,7 +24,7 @@ Every plan includes automated removal from the sites it covers, recurring remova
 
 ## What the number means
 
-Incogni says it covers "420+ data broker sites", public and private, and states that it has completed "245+ million" removal requests. It does not publish a list on the pricing page. Delistd's list is public: 1,216 brokers, of which 1,000 have an email address Delistd sends to and 167 more have a form you complete yourself. The two numbers count different things, so one is not "more" than the other in any exact sense.
+Incogni says it covers "420+ data broker sites", public and private, and states that it has completed "245+ million" removal requests. It does not publish a list on the pricing page. Delistd's list is public: 1,218 brokers, of which 1,002 have an email address Delistd sends to and 167 more have a form you complete yourself. The two numbers count different things, so one is not "more" than the other in any exact sense.
 
 ## Where your details go
 
