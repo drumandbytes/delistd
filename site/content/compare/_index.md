@@ -1,8 +1,8 @@
 ---
-title: "Delistd vs Incogni, DeleteMe, Optery and Privacy Bee"
+title: "Delistd vs paid data removal services compared"
 wide: true
 last_checked: 2026-12-03
-description: "Delistd compared with Incogni, DeleteMe, Optery and Privacy Bee: price, who sends the requests, where your details are held, what each coverage number counts."
+description: "Delistd compared with Incogni, DeleteMe, Optery, Privacy Bee and six more: price, who sends the requests, where your details are held, what each count means."
 faq:
   - q: "Is there a free alternative to Incogni or DeleteMe?"
     a: "Delistd is free and open source (MIT). It sends GDPR and CCPA removal requests to the brokers in its list from your own email account, so no third party holds your details. You do the setup and handle replies that need action, and it does not scan the web for where your data appears."
@@ -14,19 +14,25 @@ faq:
 
 *Written by the maker of Delistd. Vendor facts were read from each vendor's own pricing, terms and privacy pages on 3 December 2026 (links on each page). Prices and features change, so confirm them before you buy. If something here is wrong, [open an issue](https://github.com/drumandbytes/delistd/issues) and it will be fixed.*
 
-Incogni, DeleteMe, Optery and Privacy Bee are services that remove your data for you. [OneRep](/compare/onerep/), [Kanary](/compare/kanary/), [EasyOptOuts](/compare/easyoptouts/) and [PrivacyDuck](/compare/privacyduck/) do the same, and [Aura](/compare/aura/) and [Cloaked](/compare/cloaked/) include removal in a wider security bundle. Delistd is a tool you run yourself that sends the same kind of requests from your own mailbox. They suit different people: the services sell you time, Delistd keeps your details with you.
+[Incogni](/compare/incogni/), [DeleteMe](/compare/deleteme/), [Optery](/compare/optery/) and [Privacy Bee](/compare/privacy-bee/) are services that remove your data for you. [OneRep](/compare/onerep/), [Kanary](/compare/kanary/), [EasyOptOuts](/compare/easyoptouts/) and [PrivacyDuck](/compare/privacyduck/) do the same, and [Aura](/compare/aura/) and [Cloaked](/compare/cloaked/) include removal in a wider security bundle. Delistd is a tool you run yourself that sends the same kind of requests from your own mailbox. They suit different people: the services sell you time, Delistd keeps your details with you.
 
 ## At a glance
 
-| | [Incogni](/compare/incogni/) | [DeleteMe](/compare/deleteme/) | [Optery](/compare/optery/) | [Privacy Bee](/compare/privacy-bee/) | Delistd |
+Prices are the entry price shown on each vendor's own page on 3 December 2026, in the currency and billing period named. Open a service for the full plans and sources.
+
+| Service | Entry price | Who sends the requests | What its coverage number counts | Where your details are held | Refund |
 |---|---|---|---|---|---|
-| Price | Standard €71.88/year, Unlimited €143.88/year (annual billing, euro view) | $129/year for one person; $229 for two people (US prices) | Free tier; paid from $3.99/month, $14.99 or $24.99 for the higher tiers | About $8, $16 or $67 a month, billed annually | Free, MIT licence |
-| Who sends the requests | Incogni, on your behalf | DeleteMe, with a named expert on your account | Optery; a human agent on Extended and Ultimate | Privacy Bee, with human analysts on Pro and Signature | You, from your own email account |
-| Where your details are kept | With Incogni Inc. (United States); EU representative in Amsterdam | With Abine, Inc. | With Optery, Inc.; hosted in the United States | With Privacy Bee; processed in the United States | On your machine only |
-| What the coverage number counts | 420+ "data broker sites" | 969 "data brokers" on its sites list (includes some consumer sites) | 375+, 550+ or 620+ sites depending on tier (fewer without "Expanded Reach") | 577 people-search sites, or 1,386 brokers plus a "185,188 sites supported" scan figure | 1,216 brokers in a public list; 1,000 have an email address Delistd sends to |
-| Progress reporting | Monthly progress reports | Quarterly privacy reports | Progress and exposure reports; before-and-after screenshots on Extended and up | Monthly report emails | Local dashboard and an exportable evidence report |
-| Replies, ID checks, confirmation links | Handled by the service | Handled by the service | Handled by the service | Handled by the service | Shown to you as tasks |
-| Money-back guarantee | 30 days | Full refund before the first report, prorated after | 30 days | 30 days on Essentials and Pro | Not applicable |
+| [Incogni](/compare/incogni/) | €71.88/year, annual billing (euro view) | Incogni, on your behalf | 420+ "data broker sites" | Incogni Inc. (US); EU representative in Amsterdam | 30 days |
+| [DeleteMe](/compare/deleteme/) | $129/year, one person (US) | DeleteMe, with a named expert | 969 sites on its list, including some consumer sites | Abine, Inc. | Full before first report, then prorated |
+| [Optery](/compare/optery/) | Free tier; paid from $3.99/month | Optery; a human agent on Extended and up | 375+, 550+ or 620+ sites by tier (fewer without "Expanded Reach") | Optery, Inc.; hosted in the US | 30 days |
+| [Privacy Bee](/compare/privacy-bee/) | About $8/month, billed annually | Privacy Bee; analysts on Pro and Signature | 577 people-search sites, or 1,386 brokers plus a "185,188 sites supported" figure | Privacy Bee; processed in the US | 30 days on Essentials and Pro |
+| [OneRep](/compare/onerep/) | $8.33/month shown | OneRep; a dedicated expert on Pro | 318 public sites; 877 brokers on Pro | Not read | 30 days; 5-day trial |
+| [Aura](/compare/aura/) | $12/month, billed annually (security bundle) | Aura | 525+ brokers, as one feature of the bundle | Not read | 60 days on annual plans; 14-day trial |
+| [Cloaked](/compare/cloaked/) | $9.99/month, billed $119.99 a year (privacy bundle) | Not stated on the pricing page | 1000+ "data removal sites" | Not read | Cancel anytime; no refund shown |
+| [Kanary](/compare/kanary/) | $250/year per account | Kanary, as managed removals | A site list; no count read | Not read | Not shown |
+| [EasyOptOuts](/compare/easyoptouts/) | $19.99/year | EasyOptOuts, fully automated | 200+ brokers and people-search sites | Not read | 150 days |
+| [PrivacyDuck](/compare/privacyduck/) | $299/year per household | PrivacyDuck staff ("real people") | 400+ brokers and people-search sites | Not read | Not shown |
+| **Delistd** | Free, MIT licence | You, from your own email account | 1,216 brokers in a public list; 1,000 have an email address it sends to | On your machine only | Not applicable |
 
 Counts are vendor claims and are not the same measure. Delistd's 1,216 is a list you can read; the 1,000 with an email address are the ones it sends to automatically, 167 more have an opt-out form you complete yourself, and 49 have neither.
 
