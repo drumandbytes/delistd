@@ -10672,3 +10672,28 @@ brokers:
         - https://omnisdata.co.uk/data-usage/
         - https://omnisdata.co.uk/remove-my-details/
       researched: "2026-12-03"
+    - id: lead-lists
+      name: Lead Lists (JBCC Enterprises Pty Ltd)
+      email: suppressions@leadlists.com.au
+      website: https://www.leadlists.com.au
+      region: global
+      category: marketing
+      notes: Australian marketing-data provider. Its Privacy Requests page says to email this address with your full name, the contact details you were reached on and the business that contacted you; it aims to confirm within 7 days.
+      countries:
+        - AU
+      sources:
+        - https://leadlists.com.au/privacy-requests/
+        - https://leadlists.com.au/privacy-policy/
+      researched: "2026-12-03"
+    - id: myoffers
+      name: MyOffers 2019 Limited
+      email: compliance@myoffersltd.co.uk
+      website: https://myoffers.co.uk
+      region: eu
+      category: marketing
+      notes: UK prize-draw and offers site. Its privacy statement (effective 2026-05-13) says it shares data with group brands, marketing service providers and named clients, and gives this address for withdrawing consent and rights requests. It keeps a do-not-contact list after an erasure request.
+      countries:
+        - GB
+      sources:
+        - https://myoffers.co.uk/privacy-statement/
+      researched: "2026-12-03"
