@@ -1006,11 +1006,14 @@ brokers:
       notes: The original mailbox at cisive.com auto-replied that its employee left the company and pointed to Mkendrick@cisive.com (Corporate Compliance) as the current contact - Tjderrington@cisive.com (VP & General Counsel) is the legal-matters alternative if this one doesn't work (reply received 2026-08-20).
     - id: cardlytics
       name: CARDLYTICS Inc
-      email: legalnotices@cardlytics.com
+      email: privacy@cardlytics.com
       website: https://www.bridg.com/
       region: us
       category: marketing
-      notes: Opt-out URL https://datagrail.cardlytics.com/ returns 404 (2026-10-04) - cleared, needs a current form.
+      notes: Opt-out URL https://datagrail.cardlytics.com/ returns 404 (2026-10-04). Its privacy policy says to exercise data rights by emailing privacy@cardlytics.com (read 2026-12-03).
+      sources:
+        - https://www.cardlytics.com/privacy-policy
+      researched: "2026-12-03"
     - id: careerbuilder
       name: Careerbuilder, LLC
       email: ""
@@ -3562,13 +3565,6 @@ brokers:
       region: us
       category: marketing
       notes: Email privacyofficer@indivizio.com hard-bounced (2026-08-21) - address/domain invalid.
-    - id: peekyou-2
-      name: Peekyou LLC
-      email: info@peekyou.com
-      website: https://www.peekyou.com/
-      opt_out_url: https://www.peekyou.com/about/contact/ccpa_optout/do_not_sell/
-      region: us
-      category: marketing
     - id: pension-benefit-information
       name: Pension Benefit Information, LLC
       email: ""
@@ -4884,13 +4880,6 @@ brokers:
       opt_out_url: https://www.venntel.com/opt-out
       region: us
       category: marketing
-    - id: venpath
-      name: VENPATH Inc
-      email: accounting@venpath.net
-      website: https://www.venpath.net/
-      region: us
-      category: marketing
-      notes: Opt-out URL https://www.venpath.net/legal/opt-out domain no longer resolves (2026-10-04) - cleared, needs a current form.
     - id: ventiveiq
       name: Ventiveiq LLC
       email: privacy@ventiveiq.com
@@ -5706,10 +5695,14 @@ brokers:
       name: Connatix Native Exchange Inc.
       email: privacy@connatix.com
       website: https://www.jwx.com
-      opt_out_url: https://www.connatix.com/optout
+      opt_out_url: https://portal.connatix.com/data-rights-request
       region: us
-      category: marketing
-      notes: From the California and Oregon data-broker registries (2026); contact details as the broker filed them.
+      category: device-id-only
+      notes: Connatix answered (2026-11-30) that it holds only pseudonymous identifiers such as cookie and device IDs, not names or emails, so a letter naming a person cannot be matched. Deletion goes through its data-rights portal, which must be opened in the browser you normally use so it can read the Connatix cookie.
+      sources:
+        - https://jwx.com/legal/privacy/
+        - https://portal.connatix.com/data-rights-request
+      researched: "2026-12-03"
     - id: connection-holdings
       name: Connection Holdings
       email: amanda@connectionholdings.com
@@ -5987,12 +5980,15 @@ brokers:
       notes: From the California data-broker registry (2026); contact details as the broker filed them.
     - id: fullenrich-corp
       name: FULLENRICH CORP
-      email: ""
-      website: https://fullenrich.com/optout
+      email: support@fullenrich.com
+      website: https://fullenrich.com
       opt_out_url: https://fullenrich.com/optout
       region: us
       category: marketing
-      notes: From the Oregon data-broker registry (2026); contact details as the broker filed them.
+      notes: Its privacy policy says data subjects can exercise their rights at support@fullenrich.com or through its privacy request portal (read 2026-12-03).
+      sources:
+        - https://fullenrich.com/privacy-policy
+      researched: "2026-12-03"
     - id: gather-analytics-llc
       name: GATHER ANALYTICS LLC
       email: privacy@gatheranalytics.co
