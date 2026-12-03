@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.1.0](https://github.com/drumandbytes/delistd/compare/v3.0.6...v3.1.0) (2026-12-03)
+
+
+### Features
+
+* **brokers:** add 91 brokers, fix dead entries, sharper README and homepage ([#376](https://github.com/drumandbytes/delistd/issues/376)) ([42da5ad](https://github.com/drumandbytes/delistd/commit/42da5adb1836a00145789d671ee4e3442f88e496))
+
 ## [3.0.6](https://github.com/drumandbytes/delistd/compare/v3.0.5...v3.0.6) (2026-12-02)
 
 
