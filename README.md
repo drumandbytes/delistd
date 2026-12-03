@@ -17,6 +17,8 @@ Companies you have never heard of collect your home address, phone number and re
 2. **Press send.** Delistd emails every broker that takes email requests, with GDPR or CCPA wording, your choice of template.
 3. **Follow up in one place.** It reads the replies and shows only what needs you, like a confirmation link or an opt-out form. It repeats the requests every 25 days, because brokers re-list you.
 
+If Delistd saves you time, [star the repo](https://github.com/drumandbytes/delistd): it helps other people find it.
+
 Works worldwide, with a focus on the EU/EEA, the UK and the US. Brokers that only hold one country's data are hidden for everyone else, and credit bureaus are included so you can ask for access and correction, not because they delete real credit history.
 
 <picture>
