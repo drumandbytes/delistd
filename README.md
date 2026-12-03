@@ -18,6 +18,8 @@ Delistd emails 1,000+ data brokers a GDPR or CCPA removal request from your own 
 2. Press send. Delistd emails every broker that takes email requests, using the GDPR or CCPA template you pick.
 3. Follow up in one place. It reads the replies and shows only what needs you, like a confirmation link or an opt-out form, and re-sends every 25 days because brokers re-list you.
 
+<img src=".github/images/demo.gif" alt="Screen recording: setup wizard, test email, then sending a removal request to Spokeo" width="800">
+
 If Delistd saves you time, [star the repo](https://github.com/drumandbytes/delistd): it helps other people find it.
 
 Works worldwide, with a focus on the EU/EEA, the UK and the US. Brokers that only hold one country's data are hidden for everyone else, and credit bureaus are included for access and correction requests; they will not delete real credit history.
