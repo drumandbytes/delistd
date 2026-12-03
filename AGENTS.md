@@ -15,6 +15,7 @@ Read the doc relevant to what you're touching rather than everything up front.
 - [docs/broker-replies.md](docs/broker-replies.md): reading broker email replies and turning each response type into the right `brokers.yaml` edit.
 - [docs/auditing.md](docs/auditing.md): re-running the dead-code/security sweep and growing the broker lists.
 - [docs/multi-profile.md](docs/multi-profile.md): the `--profile` / `profiles:` feature.
+- [docs/comparison.md](docs/comparison.md): how Delistd differs from paid removal services; the sourced comparison pages live in `site/content/compare/`.
 - [docs/ui-cli-parity.md](docs/ui-cli-parity.md): what the web UI and the CLI can each do, and what is deliberately one-sided.
 - [docs/docker.md](docs/docker.md) and [docs/kubernetes.md](docs/kubernetes.md): the distroless image on `ghcr.io/drumandbytes/delistd` with a Chromium sidecar, and a single-pod manifest (keep to one replica, don't expose the UI, no NFS for `history.db`).
 - [docs/outlook.md](docs/outlook.md) and [docs/oauth-app.md](docs/oauth-app.md): Outlook.com sign-in with OAuth, and the shared Microsoft app (registration, monitoring, rotation/abuse runbook).
