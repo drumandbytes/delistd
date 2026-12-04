@@ -1,5 +1,17 @@
 # Changelog
 
+## [3.2.0](https://github.com/drumandbytes/delistd/compare/v3.1.0...v3.2.0) (2026-12-04)
+
+
+### Features
+
+* **brokers:** add Lead Lists and MyOffers, refresh compare counts ([#380](https://github.com/drumandbytes/delistd/issues/380)) ([b52890e](https://github.com/drumandbytes/delistd/commit/b52890e7317b4ae6d5216c44c7b58032b6590fa9))
+
+
+### Bug Fixes
+
+* **deps:** bump chromedp to v0.24.3 ([#382](https://github.com/drumandbytes/delistd/issues/382)) ([c6f49dc](https://github.com/drumandbytes/delistd/commit/c6f49dc22d1d1ee13cafb3fcf77403efc1b1f0bc)), closes [#315](https://github.com/drumandbytes/delistd/issues/315)
+
 ## [3.1.0](https://github.com/drumandbytes/delistd/compare/v3.0.6...v3.1.0) (2026-12-03)
 
 
