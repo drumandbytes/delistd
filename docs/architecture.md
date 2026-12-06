@@ -24,7 +24,7 @@ internal/
   schedule/        unattended cycles: shared lock, state file, launchd/systemd install
   mcpserver/       profile-scoped MCP tools, reviewed batches, persistent browser sessions
   oauth/           Outlook.com device-code sign-in
-  template/        email template rendering (templates/: gdpr, ccpa, generic, gdpr.<lang>, lgpd, lfpdppp, lpdp, popia)
+  template/        email template rendering (templates/: gdpr, ccpa, cpa, generic, gdpr.<lang>, lgpd, lfpdppp, lpdp, popia)
   web/             server.go + routes.go; handlers_*.go by resource; pages*.go build page
                    data; templates/ and static/ are embedded
   bounces, country, dpa, datadir, fsutil, reclassify   small helpers
@@ -109,9 +109,10 @@ Each broker in `data/brokers.yaml` (top-level key `brokers:`) has:
 **Brokers with `email: ""`** can't be reached by `send` at all; they only take requests through a web form/DSR portal, or the address bounced and was cleared by `cleanup-bounces`/`mark-bounced`. Use `delistd list-brokers --missing-email` to see them; they need manual follow-up outside the tool.
 
 ### Templates
-Three email templates (`internal/template/templates/`):
+Built-in email templates (`internal/template/templates/`):
 - **GDPR**: Invokes EU Article 17 "Right to Erasure", the correct default for EU users
 - **CCPA**: Invokes California Consumer Privacy Act
+- **CPA**: Invokes Colorado Privacy Act (C.R.S. § 6-1-1301 et seq.)
 - **Generic**: General privacy request referencing multiple laws
 
 **Local-law letters.** `lgpd`, `lfpdppp`, `lpdp` and `popia` are written for Brazil, Mexico, Argentina and South Africa (each its own text, not a GDPR translation). `config.RequestTemplate(country)` turns the default `gdpr` into the profile country's letter unless `options.no_local_law`; every send, draft and manual path calls it, and history records the resolved name. `complaint` finds the authority from the template a request used (`localAuthority` in complaint.go; `complaint.<template>.tmpl`). To add a country: write both letters from a verified reading of the law, add the country to `localLaw` in `internal/config/locallaw.go`, its subject to `subjects`, its authority to `localAuthority`, its deadline wording to `internal/evidence/evidence.go`, and a name to `lawNames` in `internal/web/lawnotice.go`. Unverified legal points are phrased as requests, never as law.

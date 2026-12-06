@@ -129,7 +129,7 @@ func runInit() error {
 		// use (EU-NOTES.md). An existing config's own template choice wins.
 		defaultTemplate = "gdpr"
 	}
-	cfg.Options.Template = promptWithDefault(reader, "Default template (gdpr/ccpa/generic/lgpd/lfpdppp/lpdp/popia/custom)", defaultTemplate)
+	cfg.Options.Template = promptWithDefault(reader, "Default template (gdpr/ccpa/cpa/generic/lgpd/lfpdppp/lpdp/popia/custom)", defaultTemplate)
 
 	if cfg.Options.RateLimitMs == 0 {
 		cfg.Options.RateLimitMs = 2000

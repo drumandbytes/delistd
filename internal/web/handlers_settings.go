@@ -185,7 +185,7 @@ func (s *Server) handleSettingsInbox(w http.ResponseWriter, r *http.Request) {
 }
 
 // requestTemplates are the built-in email templates (internal/template/templates).
-var requestTemplates = []string{"gdpr", "ccpa", "generic", "lgpd", "lfpdppp", "lpdp", "popia"}
+var requestTemplates = []string{"gdpr", "ccpa", "cpa", "generic", "lgpd", "lfpdppp", "lpdp", "popia"}
 
 type regionChoice struct {
 	Name    string

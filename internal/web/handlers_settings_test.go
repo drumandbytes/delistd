@@ -229,3 +229,18 @@ func TestHandleSettingsOptionsBadFormAndBrokerReloadFailure(t *testing.T) {
 		t.Error("reload failure not reported")
 	}
 }
+
+func TestHandleSettingsOptionsCPATemplate(t *testing.T) {
+	s := newTestServer(t, testConfig())
+	s.configPath = filepath.Join(t.TempDir(), "config.yaml")
+	form := validOptions()
+	form.Set("template", "cpa")
+	w := postOptions(t, s, form)
+	body := w.Body.String()
+	if !strings.Contains(body, "Request options saved.") {
+		t.Fatalf("CPA template not saved: %s", body)
+	}
+	if s.getConfig().Options.Template != "cpa" {
+		t.Errorf("Template = %q, want %q", s.getConfig().Options.Template, "cpa")
+	}
+}

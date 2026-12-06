@@ -235,6 +235,7 @@ func TestLegalBasisAndDeadline(t *testing.T) {
 	}{
 		{"gdpr", "Article 17", sent.AddDate(0, 1, 0)},
 		{"ccpa", "1798.105", sent.AddDate(0, 0, 45)},
+		{"cpa", "C.R.S. § 6-1-1306", sent.AddDate(0, 0, 45)},
 		{"generic", "30 days", sent.AddDate(0, 0, 30)},
 	}
 	for _, c := range cases {
@@ -341,6 +342,31 @@ func TestBuildJSONHasNoNullLists(t *testing.T) {
 	}
 	if strings.Contains(string(data), "null") {
 		t.Errorf("broker evidence JSON contains null: %s", data)
+	}
+}
+
+func TestBuildResolvesColoradoAuthorityForCPA(t *testing.T) {
+	now := time.Date(2026, 6, 1, 0, 0, 0, 0, time.UTC)
+	profile := config.Profile{
+		FirstName: "Alex",
+		LastName:  "Rivera",
+		Email:     "alex@example.com",
+		State:     "CO",
+		Country:   "US",
+	}
+	requests := []history.Record{
+		{BrokerID: "acme", BrokerName: "Acme Data", Template: "cpa", Status: history.StatusSent, SentAt: now.AddDate(0, 0, -50)},
+	}
+	rep := Build(profile, requests, nil, testBrokerDB(), testEngine(t), time.Time{}, now)
+	if rep.Authority == nil || rep.Authority.Code != "US-CO" {
+		t.Fatalf("Authority = %+v, want US-CO", rep.Authority)
+	}
+	if !strings.Contains(rep.Authority.Authority, "Colorado Attorney General") {
+		t.Errorf("Authority.Authority = %q, want Colorado Attorney General", rep.Authority.Authority)
+	}
+	acme := findBroker(t, rep, "acme")
+	if !acme.PastDeadline {
+		t.Error("expected broker to be past 45-day CPA deadline")
 	}
 }
 

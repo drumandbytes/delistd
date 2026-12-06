@@ -49,7 +49,7 @@ func TestPreviousAddressesRenderInAllTemplates(t *testing.T) {
 	}
 	b := broker.Broker{Name: "Example Broker"}
 
-	for _, tmplName := range []string{"gdpr", "ccpa", "generic"} {
+	for _, tmplName := range []string{"gdpr", "ccpa", "cpa", "generic"} {
 		email, err := e.Render(tmplName, profile, b)
 		if err != nil {
 			t.Fatalf("%s: %v", tmplName, err)

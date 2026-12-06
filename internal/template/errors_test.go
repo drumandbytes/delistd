@@ -17,6 +17,7 @@ func TestRenderSubjectsAndUnknownTemplate(t *testing.T) {
 	for name, want := range map[string]string{
 		"gdpr":    "GDPR Data Erasure Request - Article 17 Right to Erasure",
 		"ccpa":    "CCPA Data Deletion Request - Right to Delete Personal Information",
+		"cpa":     "Colorado Privacy Act (CPA) Request - Deletion & Opt-Out of Sale of Personal Data",
 		"generic": "Personal Data Removal Request",
 	} {
 		email, err := e.Render(name, p, b)

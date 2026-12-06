@@ -1,0 +1,54 @@
+Dear {{.BrokerName}} privacy team,
+
+I am a resident of the State of Colorado exercising my statutory rights under the Colorado Privacy Act (CPA), C.R.S. § 6-1-1301 et seq.
+
+Pursuant to C.R.S. § 6-1-1306, I formally request that you:
+1. Delete all personal data you have collected, stored, purchased, or otherwise obtained concerning me;
+2. Opt me out of the sale of my personal data and the processing of my personal data for targeted advertising or profiling; and
+3. Suppress my personal information from future collection, aggregation, sale, or republication, and instruct any processors holding my data on your behalf to delete it.
+
+Identifying information to locate my records:
+- Full Name: {{.FullName}}
+{{- if .OtherNames}}
+- Also known as: {{.OtherNames}}
+{{- end}}
+- Email Address: {{.Email}}
+{{- if .OtherEmails}}
+- Other emails I have used: {{.OtherEmails}}
+{{- end}}
+{{- if .Phone}}
+- Phone Number: {{.Phone}}
+{{- end}}
+{{- if .OtherPhones}}
+- Other phone numbers: {{.OtherPhones}}
+{{- end}}
+{{- if .Address}}
+- Address: {{.Address}}
+{{- end}}
+{{- if .City}}
+- City: {{.City}}
+{{- end}}
+{{- if .State}}
+- State: {{.State}}
+{{- end}}
+{{- if .ZipCode}}
+- ZIP Code: {{.ZipCode}}
+{{- end}}
+{{- if .Country}}
+- Country: {{.Country}}
+{{- end}}
+{{- if .OtherAddresses}}
+- Previous addresses: {{.OtherAddresses}}
+{{- end}}
+{{- if .DateOfBirth}}
+- Date of birth: {{.DateOfBirth}}
+{{- end}}
+- State of Residence: Colorado, United States
+
+Please do not use the information provided in this request for any purpose other than locating, deleting, and suppressing my records.
+
+Under C.R.S. § 6-1-1306, you are required to respond to this request without undue delay and no later than 45 days from receipt. Please reply to this email ({{.Email}}) with written confirmation once my personal data has been deleted and opted out, or provide the specific legal basis for any denial along with instructions for exercising my statutory right to appeal. If I do not receive a compliant response within 45 days, I reserve the right to submit a formal complaint and correspondence log to the Colorado Attorney General or a District Attorney pursuant to C.R.S. § 6-1-1311.
+
+Sincerely,
+{{.FullName}}
+{{.Date}}

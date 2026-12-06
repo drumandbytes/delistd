@@ -28,6 +28,7 @@ func TestForCountry(t *testing.T) {
 		"United States":            "US",
 		"United States of America": "US",
 		"US-CA":                    "US-CA",
+		"US-CO":                    "US-CO",
 		"Canada":                   "CA",
 		"Australia":                "AU",
 	}

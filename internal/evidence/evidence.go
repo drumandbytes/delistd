@@ -111,6 +111,8 @@ func legalBasisFor(templateName string) string {
 		return "Argentina Ley 25.326, art. 16 (supresión). A response within 30 days was requested."
 	case "popia":
 		return "South Africa POPIA, section 24 and section 11(3). A response within 30 days was requested; the Act sets no fixed deadline."
+	case "cpa":
+		return "Colorado Privacy Act (CPA), C.R.S. § 6-1-1306 (Right to Delete & Opt Out). The controller must respond within 45 days."
 	default:
 		return "Multiple privacy laws (GDPR, CCPA/CPRA, VCDPA, CPA). A response within 30 days was requested."
 	}
@@ -130,7 +132,7 @@ func substantiveResponse(responseType string) bool {
 // deadlineFor returns the statutory response deadline for a request.
 func deadlineFor(templateName string, sentAt time.Time) time.Time {
 	switch baseTemplate(templateName) {
-	case "ccpa":
+	case "ccpa", "cpa":
 		return sentAt.AddDate(0, 0, 45)
 	case "gdpr":
 		return sentAt.AddDate(0, 1, 0)
@@ -149,9 +151,17 @@ func Build(
 	since time.Time,
 	now time.Time,
 ) EvidenceReport {
+	authority := dpa.ForCountry(profile.Country)
+	if authority == nil || authority.Code == "US" {
+		if isColoradoProfile(profile) || hasTemplate(requests, "cpa") {
+			if co := dpa.ForCountry("US-CO"); co != nil {
+				authority = co
+			}
+		}
+	}
 	report := EvidenceReport{
 		GeneratedAt: now,
-		Authority:   dpa.ForCountry(profile.Country),
+		Authority:   authority,
 		Subject: DataSubject{
 			FullName:          profile.FullName(),
 			Email:             profile.Email,
@@ -291,6 +301,20 @@ func Build(
 		}
 	}
 	return report
+}
+
+func isColoradoProfile(p config.Profile) bool {
+	state := strings.TrimSpace(p.State)
+	return strings.EqualFold(state, "CO") || strings.EqualFold(state, "Colorado")
+}
+
+func hasTemplate(requests []history.Record, name string) bool {
+	for _, r := range requests {
+		if r.Template == name {
+			return true
+		}
+	}
+	return false
 }
 
 func joinAddress(p config.Profile) string {

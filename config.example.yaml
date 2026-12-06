@@ -44,7 +44,7 @@ email:
     # use_tls: false              # only for an unauthenticated local relay
 
 options:
-  template: gdpr                  # gdpr, ccpa, generic or custom (see custom_template)
+  template: gdpr                  # gdpr, ccpa, cpa, generic or custom (see custom_template)
 
   # How the emails leave your machine:
   #   smtp (default)  Delistd sends them from the email: account above.

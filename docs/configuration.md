@@ -19,7 +19,7 @@ email:
   smtp: { host: smtp.fastmail.com, port: 465, username: jane@example.org, password: your-app-password }
 
 options:
-  template: gdpr         # gdpr, ccpa or generic
+  template: gdpr         # gdpr, ccpa, cpa or generic
   rate_limit_ms: 2000    # pause between emails
   daily_send_limit: 450  # keep under your provider's cap
   # regions: [us, global]
@@ -34,7 +34,7 @@ options:
 #   password: your-app-password
 ```
 
-**Templates.** `gdpr` invokes Article 17 (right to erasure) under EU law, `ccpa` the California Consumer Privacy Act, and `generic` references several laws and works anywhere. EU residents should pick `gdpr`: see [EU-NOTES.md](../EU-NOTES.md).
+**Templates.** `gdpr` invokes Article 17 (right to erasure) under EU law, `ccpa` the California Consumer Privacy Act, `cpa` the Colorado Privacy Act (C.R.S. § 6-1-1301 et seq.), and `generic` references several laws and works anywhere. EU residents should pick `gdpr`: see [EU-NOTES.md](../EU-NOTES.md).
 
 ## Brokers
 

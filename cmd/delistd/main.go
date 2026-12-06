@@ -72,7 +72,7 @@ func newRootCmd() *cobra.Command {
 		Long: `Delistd is open-source software that asks data brokers to delete what they
 hold about you, by email from your own account.
 
-It has templates for GDPR, CCPA and a generic request, and works with any
+It has templates for GDPR, CCPA, Colorado Privacy Act (CPA) and a generic request, and works with any
 SMTP provider (Gmail, Proton Mail Bridge, Fastmail and others).`,
 	}
 	// One-time note when a pre-3.0 OS schedule is still installed (schedule/legacy.go).

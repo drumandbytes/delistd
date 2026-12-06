@@ -227,6 +227,17 @@ authorities:
       Runs the DELETE Act data-broker registry and (from 2026) the DROP
       one-request deletion service. Complaints also go to the California
       Attorney General: oag.ca.gov/privacy/ccpa.
+  - country: United States (Colorado)
+    code: US-CO
+    region: North America
+    law: Colorado Privacy Act (CPA), C.R.S. § 6-1-1301 et seq.
+    authority: Colorado Attorney General (Consumer Protection / Colorado Privacy Act)
+    acronym: CO AG
+    website: https://coag.gov/resources/colorado-privacy-act/
+    notes: >-
+      Enforced by the Colorado Attorney General and District Attorneys under
+      C.R.S. § 6-1-1311. Consumers can file complaints online through the
+      Colorado AG Consumer Protection portal: coag.gov/file-complaint/.
   - country: United States (other states)
     code: US-OTHER
     region: North America
