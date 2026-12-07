@@ -12,6 +12,7 @@ Read the doc relevant to what you're touching rather than everything up front.
 - [docs/architecture.md](docs/architecture.md): tech stack, project structure, broker/template/send-flow concepts, web UI static assets.
 - [docs/commands.md](docs/commands.md): CLI command reference and the `config.yaml` schema.
 - [docs/code-patterns.md](docs/code-patterns.md): conventions and per-area gotchas. Read the matching section before touching sending, the reply classifier, the history store, the web server or browser automation.
+- [docs/account-checklist.md](docs/account-checklist.md): the account deletion checklist (`data/social.yaml`, `delistd social`, the Accounts tab): choices, where marks are stored, how entries are kept honest.
 - [docs/broker-replies.md](docs/broker-replies.md): reading broker email replies and turning each response type into the right `brokers.yaml` edit.
 - [docs/auditing.md](docs/auditing.md): re-running the dead-code/security sweep and growing the broker lists.
 - [docs/multi-profile.md](docs/multi-profile.md): the `--profile` / `profiles:` feature.

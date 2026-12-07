@@ -5,6 +5,7 @@ The most helpful things:
 - **Brokers**: `data/brokers.yaml` can always use more entries, and contact details go stale. Not up for a PR? [Report a broker](https://github.com/drumandbytes/delistd/issues/new?template=broker.yml) (new, changed, dead, or an unusual reply).
 - **Mail providers**: a preset for a provider the setup wizard lacks, or a report that one doesn't work: [open a mail provider issue](https://github.com/drumandbytes/delistd/issues/new?template=mail_provider.yml) or see [Adding a mail provider](#adding-a-mail-provider).
 - **Privacy authorities**: `data/authorities.yaml` isn't exhaustive and links move.
+- **Account deletion checklist**: `data/social.yaml` (social networks, dating, shopping, transport, delivery, per country). Add a service, or fix a stale entry: [open a social service issue](https://github.com/drumandbytes/delistd/issues/new?template=social_service.yml).
 - **Templates, bug fixes, documentation.**
 
 Open an issue first for anything non-trivial (a feature, a refactor, a behaviour change) so we can agree on the approach. Small, obvious fixes (a typo, a dead link, a one-line bug) can go straight to a pull request.

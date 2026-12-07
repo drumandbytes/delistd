@@ -30,7 +30,7 @@ internal/
   bounces, country, dpa, datadir, fsutil, reclassify   small helpers
   imaptest, smtptest, testenv                          test-only servers and helpers
 data/              brokers.yaml (1,000+, embedded via embed.go), brokers-verified.yaml,
-                   authorities.yaml
+                   authorities.yaml, social.yaml (account deletion checklist)
 scripts/           covgate (CI coverage gate), docs-versions, import-registries,
                    stylesnap (CSS regression tool), a11y/ (axe scan)
 site/              the Hugo site (delistd.dev)

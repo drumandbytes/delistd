@@ -11,6 +11,8 @@ The web UI is available in 25 languages (footer picker, else the browser's langu
 | First-time setup | `init` | Setup wizard |
 | Profiles (add, edit, delete) | `profile` | Settings, Profiles |
 | Country (stored as ISO code) | prompts accept a name or code | dropdown |
+| Account deletion checklist, with "I have it" / "deleted" marks per profile | `social` (`--mark`, `--mine`) | Accounts tab |
+| Account deletion email for services that take requests by email (opt-in), with replies matched in a scan | `social <name> --email [--send]` | Accounts tab, "Write the deletion email" |
 | Browse brokers, with country scope | `list-brokers` (hides out-of-scope; `--all-countries`) | Brokers (badges, "N hidden") |
 | Send removal requests | `send` | Send, Send to All |
 | Hand-send a request | `draft`, `mark-sent` | per-broker email page, Mark sent |

@@ -134,6 +134,10 @@ options:
 
 Templates, optional profile fields, the inbox section, broker filters, the verified list, how a broker entry looks and the Pipeline page: [docs/configuration.md](docs/configuration.md). EU residents should pick the `gdpr` template: see [EU-NOTES.md](EU-NOTES.md).
 
+## Account deletion checklist
+
+Many services (social media, shopping, dating, travel) don't take a removal email. Delistd keeps a checklist of where to delete the account or ask for your data to be deleted on each one: `delistd social` on the command line, or the Accounts tab in the web UI. It shows what applies in your country first, lets you mark the accounts you have, and sends nothing anywhere. It is a list of links, not legal advice. For the few services that take a deletion request by email, there is an optional composer (off by default; you edit and click send) that also reads the replies. [docs/account-checklist.md](docs/account-checklist.md), or [browse it online](https://delistd.dev/accounts/?ref=delistd-readme).
+
 ## Security
 
 - **Your config holds personal data.** Don't commit it. It's created readable only by you.
