@@ -312,3 +312,6 @@ main:focus { outline: none; }
 [dir="rtl"] select.input, [dir="rtl"] select.form-input { background-position: left 10px center; }
 [dir="rtl"] .profile-switcher select { padding: 0 10px 0 28px; background-position: left 6px center; }
 [dir="rtl"] .lang-switcher select { padding: 0 10px 0 28px; background-position: left 6px center; }
+/* one-time question shown as a modal on the first page view */
+.prompt-dialog { max-width: 28rem; margin: auto; color: inherit; }
+.prompt-dialog::backdrop { background: rgb(0 0 0 / 0.5); }

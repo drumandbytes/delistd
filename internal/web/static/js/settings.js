@@ -31,12 +31,18 @@
 
     const clear = document.getElementById('clear-history-btn');
     if (clear) clear.addEventListener('click', async () => {
-        if (!confirm(t('Delete ALL send history (sent + failed + pending records)? This cannot be undone. Your broker database and settings are not affected.'))) return;
+        const what = [...document.querySelectorAll('input[name="clear"]:checked')].map((c) => c.value);
         const result = document.getElementById('danger-zone-result');
+        if (!what.length) {
+            result.innerHTML = '<div class="alert alert-error">' + esc(t('Select what to clear first.')) + '</div>';
+            return;
+        }
+        const names = {requests: t('ALL send history (sent + failed + pending records)'), accounts: t('ALL account checklist marks')};
+        if (!confirm(t('Delete {} for this profile? This cannot be undone. Your broker database and settings are not affected.', what.map((w) => names[w]).join(' + ')))) return;
         clear.disabled = true;
         clear.textContent = t('Clearing...');
         try {
-            const resp = await fetch('/api/history', {method: 'DELETE', headers: {'X-CSRF-Token': csrf()}});
+            const resp = await fetch('/api/history?what=' + what.join(','), {method: 'DELETE', headers: {'X-CSRF-Token': csrf()}});
             const data = await resp.json();
             if (!resp.ok) throw new Error(data.error || t('Failed to clear history'));
             result.innerHTML = `<div class="alert alert-success">${esc(data.message)}.</div>`;

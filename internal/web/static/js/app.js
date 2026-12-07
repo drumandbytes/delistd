@@ -14,6 +14,18 @@
     window.t = (key, ...args) => args.reduce((s, a) => s.replace('{}', () => a), strings[key] || key);
 
     document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('dialog[data-autoshow]').forEach((d) => d.showModal());
+        // the mail-app link follows the edited subject and message
+        document.querySelectorAll('a[data-mailto]').forEach((a) => {
+            const form = a.closest('form');
+            const sync = () => {
+                const enc = (v) => encodeURIComponent(v);
+                a.href = 'mailto:' + enc(a.dataset.mailto).replace('%40', '@') +
+                    '?subject=' + enc(form.elements.subject.value) + '&body=' + enc(form.elements.body.value);
+            };
+            form.addEventListener('input', sync);
+            sync();
+        });
         const token = document.querySelector('meta[name="csrf-token"]');
         if (token) {
             document.body.addEventListener('htmx:configRequest', (evt) => {

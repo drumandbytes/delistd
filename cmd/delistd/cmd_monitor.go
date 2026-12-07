@@ -142,6 +142,10 @@ func scanInbox(ctx context.Context, inboxCfg config.InboxConfig, brokerDB *broke
 		fmt.Printf("📁 Archived %d emails to '%s'\n", res.Archived, inboxCfg.ArchiveFolder)
 	}
 
+	if res.AccountReplies > 0 {
+		fmt.Printf("📨 %d new reply(ies) to account deletion emails; see `delistd social --mine`\n", res.AccountReplies)
+	}
+
 	summary := res.Summary
 	fmt.Println()
 	fmt.Println("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━")

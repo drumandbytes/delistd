@@ -319,6 +319,10 @@ func (s *Server) renderSettings(w http.ResponseWriter, r *http.Request, extra ma
 		"Passphrase":  s.passphraseView(cfg),
 	}
 	if cfg != nil {
+		data["SocialOn"], data["SocialCategories"] = cfg.Social.On(), socialCategoryChoices(cfg.Social)
+		data["SocialEmail"], data["AccountReplies"] = cfg.Social.Email, cfg.Inbox.AccountRepliesMode()
+	}
+	if cfg != nil {
 		data["OptionsBefore"], data["OptionsAfter"] = optionFields(cfg)
 		if l := config.LocalLawTemplate(s.activeProfile(r).Country); l != "" {
 			data["LocalLaw"] = lawNames[l]

@@ -1,0 +1,70 @@
+{{define "content"}}
+<div class="max-w-4xl mx-auto py-8">
+    <a href="/accounts?view=mine" class="btn btn-ghost mb-4 text-sm">
+        {{icon "chevron-left" "w-4 h-4"}}
+        Back to accounts
+    </a>
+
+    <h1 class="font-bold font-display mb-1 text-2xl text-primary">{{.Platform.Name}}</h1>
+    <p class="mb-6 text-secondary">Ask them to delete your account by email. You edit the message, and nothing is sent until you click.</p>
+
+    {{if .Error}}<div class="alert alert-error mb-4"><p class="text-sm">{{.Error}}</p></div>{{end}}
+
+    {{if .Request.ID}}
+    <div class="card mb-4 p-6">
+        <h2 class="emph mb-1">{{template "partials/mail-note.html" .Request}}</h2>
+        <p class="note">To {{.Request.To}}, {{.Request.SentAt.Format "2 Jan 2006"}}{{if eq .Request.Method "manual"}} (sent from your own mail app){{end}}.</p>
+        {{range .Replies}}
+        <div class="border-t mt-4 pt-4">
+            <p class="text-sm"><span class="emph">{{.From}}</span> <span class="note">{{.ReceivedAt.Format "2 Jan 2006"}}</span></p>
+            <p class="text-sm">{{.Subject}}</p>
+            <pre class="bg-elevated border mt-2 p-4 rounded-lg text-sm whitespace-pre-wrap">{{.Body}}</pre>
+            {{if .ConfirmURL}}<p class="mt-2 note">They ask you to confirm: <a href="{{.ConfirmURL}}" target="_blank" rel="noopener noreferrer" class="link">{{.ConfirmURL}}</a> (Delistd does not open links for you.)</p>{{end}}
+            {{if .FormURL}}<p class="mt-2 note">They ask for a form: <a href="{{.FormURL}}" target="_blank" rel="noopener noreferrer" class="link">{{.FormURL}}</a></p>{{end}}
+        </div>
+        {{end}}
+    </div>
+    {{end}}
+
+    {{if .Blocked}}
+    <div class="alert alert-info"><p class="text-sm">{{.Blocked}}</p></div>
+    {{else}}
+    <div class="card mb-4 p-6">
+        <form method="POST" action="/accounts/{{.Platform.ID}}/login" class="flex flex-wrap gap-2 items-center">
+            {{.CSRFField}}
+            <div class="grow">
+                <label for="login" class="label">Email or username of the account</label>
+                <input id="login" name="login" value="{{.Login}}" class="input" maxlength="200" placeholder="the one you signed up with">
+            </div>
+            <button type="submit" class="btn btn-secondary">Save and update the draft</button>
+        </form>
+        {{if .Missing}}<p class="mt-2 note text-warning">They ask for details the draft doesn't have yet. Fill in the login above, or replace the [bracketed] parts yourself.</p>{{end}}
+    </div>
+
+    <form method="POST" action="/accounts/{{.Platform.ID}}/email" class="card mb-4 p-6">
+        {{.CSRFField}}
+        <dl class="mb-4 text-sm">
+            <div class="cluster"><dt class="text-muted w-16">To</dt><dd class="text-primary">{{.To}}</dd></div>
+            <div class="cluster"><dt class="text-muted w-16">From</dt><dd class="text-primary">{{.From}}</dd></div>
+        </dl>
+        <label for="subject" class="label">Subject</label>
+        <input id="subject" name="subject" value="{{.Subject}}" class="input mb-4" maxlength="200">
+        <label for="body" class="label">Message</label>
+        <textarea id="body" name="body" rows="14" class="input mb-4">{{.Body}}</textarea>
+        <div class="flex flex-wrap gap-2">
+            {{if .Manual}}
+            <a href="{{.MailtoURL}}" data-mailto="{{.To}}" class="btn btn-primary">Open in mail app</a>
+            <button type="submit" name="action" value="mark" class="btn btn-secondary">I sent it</button>
+            {{else}}
+            <button type="submit" name="action" value="send" class="btn btn-primary">Send</button>
+            {{end}}
+        </div>
+        {{if .Manual}}<p class="mt-2 note">No sending account is set up, or you chose manual sending. The mail app link carries the text as you edit it.</p>{{end}}
+    </form>
+    {{end}}
+
+    {{if .Platform.DeleteURL}}<p class="note">They also have a page for it: <a href="{{.Platform.DeleteURL}}" target="_blank" rel="noopener noreferrer" class="link">{{.Platform.DeleteURL}}</a></p>{{end}}
+</div>
+{{end}}
+
+{{template "layout" .}}

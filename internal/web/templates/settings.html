@@ -177,6 +177,41 @@
             {{end}}
         {{endcard}}
 
+        {{section "check" "Account Checklist" "Links for deleting accounts you made yourself (the Accounts tab). Applies to the delistd social command too." "social"}}
+            {{if .Config}}
+            <form method="POST" action="/settings/social" class="space-y-4">
+                {{.CSRFField}}
+                <label class="flex gap-2 items-start text-secondary">
+                    <input type="checkbox" name="enabled" value="1" class="mt-1"{{if .SocialOn}} checked{{end}}>
+                    <span>Use the account checklist <span class="block text-muted text-xs">Off hides the Accounts tab and turns off delistd social.</span></span>
+                </label>
+                <fieldset>
+                    <legend class="note">Categories shown by default <span class="text-xs">(search, category links and --all still reach everything)</span></legend>
+                    <div class="flex flex-wrap gap-4 mt-1">
+                        {{range .SocialCategories}}<label class="flex gap-2 items-center text-secondary capitalize"><input type="checkbox" name="categories" value="{{.Name}}"{{if .Checked}} checked{{end}}> {{.Name}}</label>{{end}}
+                    </div>
+                </fieldset>
+                <label class="flex gap-2 items-start text-secondary">
+                    <input type="checkbox" name="email" value="1" class="mt-1"{{if .SocialEmail}} checked{{end}}>
+                    <span>Allow account deletion emails <span class="block text-muted text-xs">Adds an email composer to the few services that take deletion requests by email. Nothing is sent until you click Send, and only for accounts you marked as yours. Needs a sending account below.</span></span>
+                </label>
+                <div>
+                    <label for="account_replies" class="label">Replies to those emails</label>
+                    <select id="account_replies" name="account_replies" class="input">
+                        <option value="folder"{{if eq .AccountReplies "folder"}} selected{{end}}>Move to the Delistd folder</option>
+                        <option value="label"{{if eq .AccountReplies "label"}} selected{{end}}>Add a Gmail label, leave in the inbox (Gmail only; others mark as read)</option>
+                        <option value="read"{{if eq .AccountReplies "read"}} selected{{end}}>Mark as read, leave in the inbox</option>
+                        <option value="leave"{{if eq .AccountReplies "leave"}} selected{{end}}>Leave them alone</option>
+                    </select>
+                    <p class="mt-1 note">Needs inbox monitoring. Replies are read when you scan the inbox.</p>
+                </div>
+                <button type="submit" class="btn btn-secondary w-full">Save checklist settings</button>
+            </form>
+            {{else}}
+            <p class="text-muted">Nothing set here yet.</p>
+            {{end}}
+        {{endcard}}
+
         {{/* the same as `delistd update-brokers` */}}
         {{section "refresh" "Broker List" "" "broker-list"}}
             <div class="mb-4">{{template "partials/info-row.html" (dict "Label" "In use" "Value" (print .BrokerCount " brokers" (or (and .OwnBrokers (print ", including " .OwnBrokers " you added (kept across updates)")) "")))}}</div>
@@ -198,13 +233,18 @@
             </div>
             <div id="danger-zone-result" class="mb-3"></div>
             <div class="space-y-3">
-                <button id="clear-history-btn" class="btn btn-danger justify-start w-full">{{icon "trash" "w-4 h-4"}} Clear All History</button>
+                <fieldset>
+                    <legend class="note">Clear for the selected profile</legend>
+                    <label class="flex gap-2 items-center mt-1 text-secondary"><input type="checkbox" name="clear" value="requests" checked> Send history <span class="text-muted text-xs">(sent, failed and pending requests)</span></label>
+                    <label class="flex gap-2 items-center mt-1 text-secondary"><input type="checkbox" name="clear" value="accounts"> Account checklist marks <span class="text-muted text-xs">(the accounts you marked as owned or deleted)</span></label>
+                </fieldset>
+                <button id="clear-history-btn" class="btn btn-danger justify-start w-full">{{icon "trash" "w-4 h-4"}} Clear selected data</button>
             </div>
         </div>
     </div>
     <p class="mt-6 note text-center" data-t>Using Delistd? A <a href="https://github.com/drumandbytes/delistd" target="_blank" rel="noopener" class="link">star on GitHub</a> or <a href="https://github.com/drumandbytes/delistd/issues/new?template=feedback.yml" target="_blank" rel="noopener" class="link">a few words of feedback</a> helps others find it.</p>
 </div>
-<script>window.clearHistoryLabel = `{{icon "trash" "w-4 h-4"}} Clear All History`;</script>
+<script>window.clearHistoryLabel = `{{icon "trash" "w-4 h-4"}} Clear selected data`;</script>
 <script src="/static/js/settings.js"></script>
 {{end}}
 

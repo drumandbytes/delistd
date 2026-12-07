@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"html/template"
 	"net/http"
+	"slices"
 	"strings"
 	"time"
 
@@ -155,29 +156,53 @@ func (s *Server) handleAPIDeleteFailed(w http.ResponseWriter, r *http.Request) {
 	})
 }
 
-// handleAPIDeleteAllHistory backs Settings > Danger Zone > "Clear All
-// History". It only clears send history (removal_requests) - broker
-// database, config, and inbox-classified responses are untouched.
+// handleAPIDeleteAllHistory backs Settings > Danger Zone > "Clear selected
+// data". ?what= lists what to clear: "requests" (send history, the default)
+// and/or "accounts" (the account checklist marks). The broker database,
+// config and inbox-classified responses are never touched.
 func (s *Server) handleAPIDeleteAllHistory(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "application/json")
+	fail := func(code int, msg string) {
+		w.WriteHeader(code)
+		_ = json.NewEncoder(w).Encode(map[string]string{"error": msg})
+	}
 
 	if s.historyStore == nil {
-		w.WriteHeader(http.StatusInternalServerError)
-		_ = json.NewEncoder(w).Encode(map[string]string{"error": "Database not available"})
+		fail(http.StatusInternalServerError, "Database not available")
 		return
 	}
-
-	deleted, err := s.historyStore.DeleteAllHistory(s.activeProfile(r).ID)
-	if err != nil {
-		w.WriteHeader(http.StatusInternalServerError)
-		_ = json.NewEncoder(w).Encode(map[string]string{"error": err.Error()})
-		return
+	what := strings.Split(r.URL.Query().Get("what"), ",")
+	if r.URL.Query().Get("what") == "" {
+		what = []string{"requests"}
+	}
+	for _, x := range what {
+		if x != "requests" && x != "accounts" {
+			fail(http.StatusBadRequest, "unknown data: "+x)
+			return
+		}
 	}
 
-	_ = json.NewEncoder(w).Encode(map[string]interface{}{
-		"deleted": deleted,
-		"message": fmt.Sprintf("Deleted %d history record(s)", deleted),
-	})
+	id := s.activeProfile(r).ID
+	var parts []string
+	var deleted int64
+	if slices.Contains(what, "requests") {
+		n, err := s.historyStore.DeleteAllHistory(id)
+		if err != nil {
+			fail(http.StatusInternalServerError, err.Error())
+			return
+		}
+		deleted = n
+		parts = append(parts, fmt.Sprintf("%d history record(s)", n))
+	}
+	if slices.Contains(what, "accounts") {
+		n, err := s.historyStore.DeleteAccountMarks(id)
+		if err != nil {
+			fail(http.StatusInternalServerError, err.Error())
+			return
+		}
+		parts = append(parts, fmt.Sprintf("%d account mark(s)", n))
+	}
+	_ = json.NewEncoder(w).Encode(map[string]interface{}{"deleted": deleted, "message": "Deleted " + strings.Join(parts, " and ")})
 }
 
 func (s *Server) handleAPIResponses(w http.ResponseWriter, r *http.Request) {
@@ -261,6 +286,10 @@ func (s *Server) scanInbox(w http.ResponseWriter, r *http.Request, opt inbox.Sca
 	res, err := monitor.ScanAndStore(ctx, s.historyStore, opt)
 	if err != nil {
 		writeScanAlert(w, "error", "Failed to fetch emails:", err.Error())
+		return
+	}
+	if res.Summary.Total == 0 && res.AccountReplies > 0 {
+		writeScanAlert(w, "success", fmt.Sprintf("%d new reply(ies) to your account deletion emails.", res.AccountReplies), "See them under Accounts, My accounts.")
 		return
 	}
 	if res.Summary.Total == 0 {

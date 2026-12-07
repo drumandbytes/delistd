@@ -7,6 +7,7 @@ import (
 	"html/template"
 	"io/fs"
 	"net/http"
+	"slices"
 	"strings"
 	"time"
 
@@ -159,6 +160,11 @@ func (s *Server) renderWithCSRF(w http.ResponseWriter, r *http.Request, name str
 		data["Profiles"] = cfg.GetProfiles()
 		data["ActiveProfile"] = s.activeProfile(r)
 		data["LawNotice"] = lawNoticeFor(cfg, s.activeProfile(r))
+		if !cfg.Social.On() {
+			data["Nav"] = slices.DeleteFunc(slices.Clone(navItems), func(n struct{ Href, Label, Title string }) bool { return n.Href == "/accounts" })
+		}
+		// one-time question after an upgrade or setup; not on the pages that run before there is a config
+		data["SocialPrompt"] = !cfg.Social.Asked() && !strings.HasPrefix(r.URL.Path, "/setup") && r.URL.Path != "/unlock" && len(cfg.GetProfiles()) > 0
 	}
 
 	t, ok := s.templates[name]
@@ -176,5 +182,6 @@ var navItems = []struct{ Href, Label, Title string }{
 	{"/brokers", "Brokers", "Data Brokers"},
 	{"/pipeline", "Pipeline", "Pipeline"},
 	{"/history", "History", "History"},
+	{"/accounts", "Accounts", "Accounts"},
 	{"/settings", "Settings", "Settings"},
 }

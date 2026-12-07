@@ -1,0 +1,71 @@
+{{define "account-groups"}}
+    {{$next := .Next}}{{$other := .Other}}{{range .Groups}}
+    <h2 class="emph mb-2 mt-6 capitalize">{{.Category}}</h2>
+    <div class="card overflow-hidden mb-4">
+        <div class="divide-subtle divide-y">
+            {{range .Rows}}
+            <div class="p-4">
+                <div class="flex flex-wrap gap-2 items-center justify-between">
+                    <h3 class="emph">{{.Name}} {{if eq .Status "deleted"}}<span class="badge badge-success">Deleted</span>{{else if eq .Status "have"}}<span class="badge badge-neutral">I have an account</span>{{end}}</h3>{{if $other}}{{if .Countries}} <span class="note text-xs">{{range $i, $c := .Countries}}{{if $i}}, {{end}}{{$c}}{{end}}</span>{{end}}{{end}}
+                    <div class="cluster">
+                        {{range .Steps}}<a href="{{.URL}}" target="_blank" rel="noopener noreferrer" class="btn {{if eq .Kind "delete"}}btn-secondary{{else}}btn-ghost{{end}} text-sm" title="{{.Label}}">{{.Kind}}</a>{{end}}
+                    </div>
+                </div>
+                {{if .Notes}}<p class="mt-1 note">{{.Notes}}</p>{{end}}
+                {{if .Mail}}<p class="mt-2 text-sm"><a href="/accounts/{{.ID}}/email" class="link">{{template "partials/mail-note.html" .Mail}}</a></p>{{else if .CanEmail}}<p class="mt-2 text-sm"><a href="/accounts/{{.ID}}/email" class="link">Write the deletion email</a> <span class="note">(they take requests at {{.Email.Address}})</span></p>{{end}}
+                <form method="POST" action="/accounts/{{.ID}}/mark" class="cluster mt-2">
+                    <input type="hidden" name="next" value="{{$next}}">
+                    {{if ne .Status "have"}}{{if ne .Status "deleted"}}<button type="submit" name="status" value="have" class="btn btn-ghost text-sm">I have an account</button>{{end}}{{end}}
+                    {{if ne .Status "deleted"}}<button type="submit" name="status" value="deleted" class="btn btn-ghost text-sm">I deleted it</button>{{end}}
+                    {{if .Status}}<button type="submit" name="status" value="clear" class="btn btn-ghost text-sm">Clear</button>{{end}}
+                </form>
+            </div>
+            {{end}}
+        </div>
+    </div>
+    {{end}}
+
+{{end}}
+
+{{define "content"}}
+<div class="fade-in-up">
+    <div class="mb-6">
+        <h1 class="page-title">Accounts</h1>
+        <p class="lede">A checklist for deleting accounts you made yourself. Most can't be done by email, so each link opens the service's own page. Not legal advice.{{if .Country}} <span>Services that might apply in {{.Country}} come first; the rest follow.</span>{{end}}</p>
+    </div>
+
+    {{if .NeedsYou}}
+    <div class="alert alert-warning mb-4">
+        <p class="emph">Replies that need you</p>
+        <ul class="mt-1 text-sm">{{range .NeedsYou}}<li><a href="/accounts/{{.ID}}/email" class="link">{{.Name}}</a>: {{template "partials/mail-note.html" .Mail}}</li>{{end}}</ul>
+    </div>
+    {{end}}
+
+    <form method="GET" action="/accounts" class="flex gap-2 mb-4">
+        <input type="search" name="q" value="{{.Query}}" placeholder="Search all {{.TotalAll}} services" class="input" aria-label="Search services">
+        <button type="submit" class="btn btn-primary">Search</button>
+    </form>
+
+    <div class="cluster mb-6">
+        <a href="/accounts" class="btn {{if eq .Mode "popular"}}btn-primary{{else}}btn-secondary{{end}}">Popular</a>
+        <a href="/accounts?view=mine" class="btn {{if eq .Mode "mine"}}btn-primary{{else}}btn-secondary{{end}}">My accounts <span class="text-xs">{{.Mine}}</span></a>
+        {{range .Chips}}<a href="/accounts?category={{.Name}}" class="btn {{if .Active}}btn-primary{{else}}btn-secondary{{end}}">{{.Name}} <span class="text-xs">{{.Count}}</span></a>{{end}}
+    </div>
+
+    {{if not .Groups}}
+    <div class="card p-6"><p class="text-muted">{{if .OtherGroups}}Nothing here for {{.Country}}; see the other countries below.{{else if eq .Mode "search"}}Nothing matches "{{.Query}}".{{else if eq .Mode "mine"}}No accounts marked yet. Use "I have an account" on a service to keep track of it here.{{else}}Nothing to show here. Your saved categories may hide everything; change them in Settings.{{end}}</p></div>
+    {{end}}
+
+    {{template "account-groups" (dict "Groups" .Groups "Next" .Next "Other" false)}}
+
+    {{if .OtherGroups}}
+    <details class="mt-6"{{if not .Groups}} open{{end}}>
+        <summary class="cursor-pointer emph">The rest: {{.OtherCount}} for other countries</summary>
+        <p class="mb-2 mt-1 note">These are tied to a country other than yours, so they probably don't apply. The countries are listed next to each name.</p>
+        {{template "account-groups" (dict "Groups" .OtherGroups "Next" .Next "Other" true)}}
+    </details>
+    {{end}}
+
+    {{if eq .Mode "popular"}}<p class="note">Showing the popular ones{{if .HasCountry}} that might apply in {{.Country}}{{end}}. Search or pick a category to see more{{if .HasCountry}}, including services in other countries{{end}}.</p>{{end}}
+</div>
+{{end}}
