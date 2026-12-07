@@ -65,6 +65,28 @@ type InboxConfig struct {
 	Folder        string `yaml:"folder"`              // Folder to monitor (default: "INBOX")
 	AutoArchive   bool   `yaml:"auto_archive"`        // Automatically move processed emails to archive folder
 	ArchiveFolder string `yaml:"archive_folder"`      // Folder to archive emails to (default: "Delistd")
+	// AccountReplies is what a scan does with replies to account deletion
+	// emails: "folder" (default) moves them to ArchiveFolder, "read" marks
+	// them read in place, "label" adds a Gmail label and leaves them in the inbox (read
+	// in place elsewhere), "leave" does nothing.
+	AccountReplies string `yaml:"account_replies,omitempty"`
+}
+
+// Account reply handling modes.
+const (
+	AccountRepliesFolder = "folder"
+	AccountRepliesRead   = "read"
+	AccountRepliesLabel  = "label"
+	AccountRepliesLeave  = "leave"
+)
+
+// AccountRepliesMode is the configured mode, "folder" when unset or unknown.
+func (i InboxConfig) AccountRepliesMode() string {
+	switch i.AccountReplies {
+	case AccountRepliesRead, AccountRepliesLeave, AccountRepliesLabel:
+		return i.AccountReplies
+	}
+	return AccountRepliesFolder
 }
 
 type EmailConfig struct {

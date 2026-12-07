@@ -126,6 +126,12 @@ func (s *Store) migrate() error {
 	if err := s.migrateAutomation(); err != nil {
 		return err
 	}
+	if err := s.migrateAccounts(); err != nil {
+		return err
+	}
+	if err := s.migrateAccountMail(); err != nil {
+		return err
+	}
 	return s.migrateTimestamps()
 }
 

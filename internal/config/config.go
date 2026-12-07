@@ -40,6 +40,7 @@ type Config struct {
 	Inbox               InboxConfig `yaml:"inbox,omitempty"`    // shared IMAP account
 	Pipeline            Pipeline    `yaml:"pipeline,omitempty"` // browser automation
 	Schedule            Schedule    `yaml:"schedule,omitempty"` // in-app scheduler
+	Social              SocialPrefs `yaml:"social,omitempty"`   // account deletion checklist
 }
 
 // DefaultConfigPath is ~/.delistd/config.yaml (or the legacy directory), or a

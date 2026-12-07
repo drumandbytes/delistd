@@ -674,3 +674,36 @@ func TestAddBrokerResponseIfNew(t *testing.T) {
 		t.Fatalf("stored %d responses, want 2", len(all))
 	}
 }
+
+func TestAccountMarks(t *testing.T) {
+	store, err := NewStore(filepath.Join(t.TempDir(), "history.db"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = store.Close() }()
+
+	must := func(err error) {
+		t.Helper()
+		if err != nil {
+			t.Fatal(err)
+		}
+	}
+	must(store.SetAccountMark("a", "facebook", AccountHave))
+	must(store.SetAccountMark("a", "x", AccountHave))
+	must(store.SetAccountMark("a", "facebook", AccountDeleted))
+	must(store.SetAccountMark("b", "facebook", AccountHave))
+	must(store.SetAccountMark("a", "x", ""))
+	if err := store.SetAccountMark("a", "x", "bogus"); err == nil {
+		t.Error("bad status accepted")
+	}
+
+	a, err := store.AccountMarks("a")
+	must(err)
+	if len(a) != 1 || a["facebook"] != AccountDeleted {
+		t.Errorf("profile a = %v", a)
+	}
+	b, _ := store.AccountMarks("b")
+	if len(b) != 1 || b["facebook"] != AccountHave {
+		t.Errorf("profile b = %v", b)
+	}
+}
