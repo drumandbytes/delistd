@@ -7,12 +7,13 @@ go test ./...                       # test
 
 ## Commands
 
-Every command except `profile` and `add-broker` accepts a global `--profile <id>`; omit it with one profile, and it is required once there are several ([multi-profile.md](multi-profile.md)); `list-brokers` is the exception to that last part, it just hides nothing when no single profile is chosen. `--config <path>` and `--brokers <path>` are global too.
+Every command except `profile`, `config` and `add-broker` accepts a global `--profile <id>`; omit it with one profile, and it is required once there are several ([multi-profile.md](multi-profile.md)); `list-brokers` is the exception to that last part, it just hides nothing when no single profile is chosen. `--config <path>` and `--brokers <path>` are global too.
 
 | Command | What it does |
 |---|---|
 | `delistd` / `delistd serve [-p 8080] [--listen 127.0.0.1] [--allowed-hosts host1,host2]` | The web UI (what double-clicking the binary runs). `--listen` and `--allowed-hosts` (also `DELISTD_ALLOWED_HOSTS`; `*` allows any host) are for containers and LANs ([docker.md](docker.md)); the UI has no login, so leave it on loopback otherwise ([security.md](security.md)) |
 | `init` | Interactive config setup |
+| `config list\|get <key>\|set <key> <value>` | Read and change settings (`options.*`, `inbox.*`, `pipeline.*`, `schedule.enabled`, `email.*` apart from passwords) without editing `config.yaml`. Lists are comma-separated, an empty value clears a setting, and unknown keys are refused. Passwords, OAuth sign-in and profiles keep `init`, `passphrase`, `oauth` and `profile` |
 | `send [--dry-run] [--resend] [--ignore-daily-limit] [--manual] [--list full\|verified] [--broker id] [--region eu] [--category c] [--exclude id] [--status eligible\|never\|failed\|all]` | Send removal requests; `--manual` walks the list so you send each yourself |
 | `draft [<broker-id>...] [--region] [--category] [-o dir]` | Render the emails, to stdout or one `.eml` per broker |
 | `mark-sent <broker-id>... [--region] [--category] [--dry-run]` | Record a hand-sent request |
