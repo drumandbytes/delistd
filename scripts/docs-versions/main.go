@@ -24,7 +24,7 @@ import (
 )
 
 // pages are the user-facing docs. Developer notes stay out of the site.
-var pages = []string{"getting-started", "commands", "multi-profile", "mcp", "stability", "broker-replies"}
+var pages = []string{"getting-started", "commands", "multi-profile", "mcp", "stability", "broker-replies", "account-checklist"}
 
 // translations are published for these pages only, from docs/i18n/<lang>/<page>.md.
 var translatedPages = []string{"getting-started", "commands", "multi-profile", "broker-replies", "stability"}
@@ -222,12 +222,13 @@ func render(name, body string, v Version, lang string) string {
 // first paragraphs of the markdown are code blocks or callouts, so they can't
 // be lifted automatically.
 var docDescriptions = map[string]string{
-	"getting-started": "Step-by-step setup for first-time users: download Delistd, create a Gmail app password, run the setup wizard and send your first removal requests.",
-	"commands":        "Every Delistd command, flag and config.yaml key: sending removal requests, monitoring your inbox, and running the local web UI.",
-	"broker-replies":  "How to handle data broker replies to your removal requests: confirmations, ID checks, refusals, and what Delistd classifies automatically.",
-	"mcp":             "Run Delistd's local MCP server so an agent can work through broker follow-ups while you review batches and handle verification.",
-	"multi-profile":   "Send and track removal requests for more than one person from a single Delistd install, with fully separate history per profile.",
-	"stability":       "What Delistd's semantic versioning promises in 1.x: the config, CLI, data and API surface that will not break between minor releases.",
+	"getting-started":   "Step-by-step setup for first-time users: download Delistd, create a Gmail app password, run the setup wizard and send your first removal requests.",
+	"commands":          "Every Delistd command, flag and config.yaml key: sending removal requests, monitoring your inbox, and running the local web UI.",
+	"broker-replies":    "How to handle data broker replies to your removal requests: confirmations, ID checks, refusals, and what Delistd classifies automatically.",
+	"mcp":               "Run Delistd's local MCP server so an agent can work through broker follow-ups while you review batches and handle verification.",
+	"account-checklist": "Where to delete an account, or ask for your data to be deleted, on social media, shopping and other services, from the Delistd command line or web app.",
+	"multi-profile":     "Send and track removal requests for more than one person from a single Delistd install, with fully separate history per profile.",
+	"stability":         "What Delistd's semantic versioning promises in 1.x: the config, CLI, data and API surface that will not break between minor releases.",
 }
 
 func git(repo string, args ...string) ([]byte, error) {

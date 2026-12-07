@@ -13,6 +13,7 @@
 - [Terms for paid setup]({{ "/support/terms/" | absURL }}): scope, withdrawal, rescheduling and liability for the optional paid setup
 - [Broker directory]({{ "/brokers/" | absURL }}): every broker Delistd contacts, with region, category and opt-out route
 - [Docs]({{ with index (where hugo.Data.docs_versions.versions "latest" true) 0 }}{{ printf "/docs/%s/" .slug | absURL }}{{ end }}): step-by-step setup for beginners, commands, configuration, broker replies, multi-profile, MCP, stability policy
+- [Account deletion checklist]({{ "/accounts/" | absURL }}): where to delete an account on social media, shopping, dating and other services that don't take removal emails
 - [EU/EEA data protection authorities]({{ "/authorities/" | absURL }}): where to complain if a broker ignores you
 
 ## Guides

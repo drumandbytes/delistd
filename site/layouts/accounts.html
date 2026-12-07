@@ -1,0 +1,47 @@
+{{ define "main" }}
+<div class="prose wide">
+  <p class="crumb"><a href="{{ "/" | relURL }}">Home</a> <span class="sep" aria-hidden="true">/</span> {{ .Title }}</p>
+  <h1>{{ .Title }}</h1>
+  {{ .Content }}
+
+  {{ $all := hugo.Data.social.platforms }}
+  <p class="meta">{{ len $all }} services. Each category opens to its list.</p>
+  {{ range $c := slice "social" "messaging" "professional" "video" "community" "dating" "gaming" "streaming" "shopping" "travel" "finance" "tools" "other" }}
+  {{ $list := where $all "category" $c }}
+  {{ if $list }}
+  <details id="{{ $c }}">
+    <summary><h2 class="inline">{{ $c | title }} <span class="meta">({{ len $list }})</span></h2></summary>
+    <div class="table-scroll" role="region" tabindex="0" aria-label="{{ $c | title }}">
+    <table class="dir">
+      <thead><tr><th>Service</th><th>Where</th><th>Links</th></tr></thead>
+      <tbody>
+      {{ range sort $list "name" }}
+        {{ $p := . }}
+        {{ $where := slice }}
+        {{ range .countries }}{{ $where = $where | append . }}{{ end }}
+        {{ range .regions }}{{ range .countries }}{{ $where = $where | append . }}{{ end }}{{ end }}
+        <tr>
+          <td>{{ .name }}</td>
+          <td class="meta">{{ if $where }}{{ delimit ($where | uniq | sort) ", " }}{{ else }}everywhere{{ end }}</td>
+          <td>
+            {{ with .export_url }}<a href="{{ . }}" rel="noopener">export</a> {{ end }}
+            {{ with .deactivate_url }}{{ if ne . $p.delete_url }}<a href="{{ . }}" rel="noopener">deactivate</a> {{ end }}{{ end }}
+            {{ with .delete_url }}<a href="{{ . }}" rel="noopener">delete</a> {{ end }}
+            {{ with .request_url }}<a href="{{ . }}" rel="noopener">request</a> {{ end }}
+            {{ range .regions }}{{ $r := . }}
+              {{ with .delete_url }}<a href="{{ . }}" rel="noopener">delete ({{ delimit $r.countries " " }})</a> {{ end }}
+              {{ with .request_url }}<a href="{{ . }}" rel="noopener">request ({{ delimit $r.countries " " }})</a> {{ end }}
+            {{ end }}
+          </td>
+        </tr>
+      {{ end }}
+      </tbody>
+    </table>
+    </div>
+  </details>
+  {{ end }}
+  {{ end }}
+
+  <p class="meta">Missing a service or country? <a href="https://github.com/drumandbytes/delistd/issues/new?template=social_service.yml" rel="noopener">Open a social service issue</a>.</p>
+</div>
+{{ end }}

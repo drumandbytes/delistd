@@ -1,0 +1,42 @@
+name: Social media / account service
+description: Add a service to the deletion checklist, or report a stale or wrong entry
+labels: [social]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        `delistd social` lists where to delete an account or ask for your data to be deleted on services that don't take removal emails: social networks, dating, shopping, transport, delivery and more, per country where a brand runs separate sites. Entries live in [data/social.yaml](https://github.com/drumandbytes/delistd/blob/main/data/social.yaml). A pull request is welcome too; each entry needs an https delete or request URL, a source page and a researched date.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What's this about?
+      options:
+        - Add a service or a country version of one
+        - An existing entry is stale, wrong or dead
+    validations:
+      required: true
+  - type: input
+    id: service
+    attributes:
+      label: Service and country
+      placeholder: e.g. Bolt (Estonia), Lidl Plus (Poland)
+    validations:
+      required: true
+  - type: input
+    id: delete
+    attributes:
+      label: Page where the account can be deleted
+      description: The in-account page or help article. Leave blank if you only know the privacy contact.
+      placeholder: https://example.com/help/delete-account
+  - type: input
+    id: privacy
+    attributes:
+      label: Privacy policy or data request page
+      placeholder: https://example.com/privacy
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Steps, contact email, or what changed
+      description: How deletion works (app steps, an email address, a form, waiting periods). Never paste a password or personal data.

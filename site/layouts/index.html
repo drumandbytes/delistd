@@ -120,6 +120,7 @@
         {{ range (where .Site.RegularPages "Section" "guides") }}
         <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
         {{ end }}
+        <li><a href="{{ "/accounts/" | relURL }}">Account deletion checklist</a></li>
         <li><a href="{{ "/authorities/" | relURL }}">EU/EEA data protection authorities</a></li>
       </ul>
     </div>

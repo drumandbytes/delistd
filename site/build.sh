@@ -9,6 +9,7 @@ go run ./cmd/delistd guides --output site/data
 go run ./scripts/docs-versions
 mkdir -p site/data
 cp data/authorities.yaml site/data/authorities.yaml
+cp data/social.yaml site/data/social.yaml
 
 cd site
 if command -v hugo >/dev/null 2>&1; then

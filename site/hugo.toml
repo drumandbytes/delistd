@@ -43,6 +43,10 @@ enableGitInfo = true
   pageRef = "/docs"
   weight = 25
 [[menu.main]]
+  name = "Accounts"
+  pageRef = "/accounts"
+  weight = 28
+[[menu.main]]
   name = "Authorities"
   pageRef = "/authorities"
   weight = 30

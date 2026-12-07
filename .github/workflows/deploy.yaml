@@ -11,6 +11,7 @@ on:
       - "scripts/docs-versions/**"
       - "data/brokers.yaml"
       - "data/authorities.yaml"
+      - "data/social.yaml"
       - "site/**"
       - "cmd/delistd/cmd_guides.go"
       - "internal/template/templates/**"
@@ -57,6 +58,7 @@ jobs:
           go run ./scripts/docs-versions
           mkdir -p site/data
           cp data/authorities.yaml site/data/authorities.yaml
+          cp data/social.yaml site/data/social.yaml
 
       - name: Build
         run: hugo --minify --source site
