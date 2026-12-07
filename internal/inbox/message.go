@@ -1,7 +1,9 @@
 package inbox
 
 import (
+	"bufio"
 	"io"
+	"net/textproto"
 	"strings"
 
 	"github.com/emersion/go-imap"
@@ -10,6 +12,21 @@ import (
 	_ "github.com/emersion/go-message/charset"
 	"github.com/emersion/go-message/mail"
 )
+
+// referencesSection asks for the one header the envelope lacks.
+var referencesSection = &imap.BodySectionName{
+	BodyPartName: imap.BodyPartName{Specifier: imap.HeaderSpecifier, Fields: []string{"References"}},
+	Peek:         true,
+}
+
+func (m *Monitor) parseReferences(msg *imap.Message) []string {
+	raw := msg.GetBody(referencesSection)
+	if raw == nil {
+		return nil
+	}
+	hdr, _ := textproto.NewReader(bufio.NewReader(io.LimitReader(raw, 64<<10))).ReadMIMEHeader()
+	return strings.Fields(hdr.Get("References"))
+}
 
 // maxMIMEPartBytes bounds each part read: anyone can mail this inbox.
 const maxMIMEPartBytes = 10 << 20
@@ -22,7 +39,7 @@ func (m *Monitor) parseMessage(msg *imap.Message, section *imap.BodySectionName)
 	if msg == nil || msg.Envelope == nil {
 		return nil, nil
 	}
-	e := &Email{UID: msg.Uid, MessageID: msg.Envelope.MessageId, Subject: msg.Envelope.Subject, ReceivedAt: msg.Envelope.Date}
+	e := &Email{References: m.parseReferences(msg), UID: msg.Uid, MessageID: msg.Envelope.MessageId, InReplyTo: msg.Envelope.InReplyTo, Subject: msg.Envelope.Subject, ReceivedAt: msg.Envelope.Date}
 	if len(msg.Envelope.From) > 0 {
 		from := msg.Envelope.From[0]
 		e.From, e.FromName = from.Address(), from.PersonalName

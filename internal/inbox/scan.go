@@ -27,6 +27,8 @@ type ScanResult struct {
 	New      []ClassifiedResponse // replies stored for the first time
 	Updated  int                  // stored replies reclassified (Reclassify only)
 	Archived int
+	// AccountReplies counts new replies to account deletion emails.
+	AccountReplies int
 }
 
 // ScanAndStore fetches broker replies from a connected inbox, classifies
@@ -81,6 +83,11 @@ func (m *Monitor) ScanAndStore(ctx context.Context, store *history.Store, opt Sc
 		} else {
 			res.Archived = len(inboxUIDs)
 		}
+	}
+	if n, err := m.ScanAccountReplies(ctx, store, opt.Days); err != nil {
+		log.Printf("Warning: failed to scan account replies: %v", err)
+	} else {
+		res.AccountReplies = n
 	}
 	return res, nil
 }

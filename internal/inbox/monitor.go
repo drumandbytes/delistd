@@ -46,6 +46,8 @@ func (m *Monitor) brokerFor(from, domain string) (broker.Broker, bool) {
 type Email struct {
 	UID        uint32 // the IMAP UID, for moving or deleting it afterwards
 	MessageID  string
+	InReplyTo  string   // the Message-ID this mail answers
+	References []string // Message-IDs of the thread so far
 	From       string
 	FromName   string // the sender's display name, e.g. "Mail Delivery System"
 	FromDomain string

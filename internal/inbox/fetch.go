@@ -100,7 +100,7 @@ func (m *Monitor) fetchMatching(ctx context.Context, folder string, days int, ke
 
 	// pass 1 does not ask for the body section, so parseMessage finds none
 	section := &imap.BodySectionName{Peek: true}
-	envelopes, err := m.fetchBatched(ctx, uids, envelopeBatch, []imap.FetchItem{imap.FetchEnvelope, imap.FetchUid}, section)
+	envelopes, err := m.fetchBatched(ctx, uids, envelopeBatch, []imap.FetchItem{imap.FetchEnvelope, imap.FetchUid, referencesSection.FetchItem()}, section)
 	if err != nil {
 		return nil, err
 	}
@@ -110,9 +110,9 @@ func (m *Monitor) fetchMatching(ctx context.Context, folder string, days int, ke
 			wanted = append(wanted, e.UID)
 		}
 	}
-	log.Printf("%s: %d of %d emails since %s match", folder, len(wanted), len(uids), since.Format("2006-01-02"))
+	log.Printf("%s: %d broker replies found among %d emails since %s", folder, len(wanted), len(uids), since.Format("2006-01-02"))
 
-	return m.fetchBatched(ctx, wanted, bodyBatch, []imap.FetchItem{imap.FetchEnvelope, imap.FetchUid, section.FetchItem()}, section)
+	return m.fetchBatched(ctx, wanted, bodyBatch, []imap.FetchItem{imap.FetchEnvelope, imap.FetchUid, referencesSection.FetchItem(), section.FetchItem()}, section)
 }
 
 // fetchBatched fetches uids size at a time. A batch that fails is logged and
