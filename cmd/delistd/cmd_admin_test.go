@@ -109,16 +109,16 @@ func TestProfileLifecycle(t *testing.T) {
 	}
 
 	// Edit: change the city, keep the dedicated account.
-	out, err = e.run(t, lines("", "", "", "", "", "Tartu", "", "", "", "", ""), "profile", "edit", "kid-one")
+	out, err = e.run(t, lines("", "", "", "", "", "Tartu", "", "", "", "", "", "", "", "", "", ""), "profile", "edit", "kid-one")
 	if err != nil {
 		t.Fatalf("profile edit: %v\n%s", err, out)
 	}
 	kid, _ = loadCfg(t, e).GetProfile("kid-one")
 	if kid.City != "Tartu" || kid.Mail == nil {
-		t.Errorf("after edit = %+v", kid)
+		t.Errorf("after edit = %+v\n%s", kid, out)
 	}
 	// Edit again, dropping the dedicated account.
-	if _, err := e.run(t, lines("", "", "", "", "", "", "", "", "", "", "remove"), "profile", "edit", "kid-one"); err != nil {
+	if _, err := e.run(t, lines("", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "remove"), "profile", "edit", "kid-one"); err != nil {
 		t.Fatal(err)
 	}
 	if kid, _ = loadCfg(t, e).GetProfile("kid-one"); kid.Mail != nil {

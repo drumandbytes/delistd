@@ -5,8 +5,10 @@ import (
 	"fmt"
 	"os"
 	"strings"
+	"time"
 
 	"github.com/drumandbytes/delistd/internal/config"
+	"github.com/drumandbytes/delistd/internal/email"
 	"github.com/spf13/cobra"
 )
 
@@ -51,18 +53,80 @@ removal requests, check status, etc. for a second identity via --profile <id>.`,
 }
 
 func profileEditCmd() *cobra.Command {
-	return &cobra.Command{
+	var f profileEditFlags
+	cmd := &cobra.Command{
 		Use:   "edit <id>",
 		Short: "Edit an existing profile's details",
 		Long: `Interactively update a profile's name, email, and address fields. The
 profile's ID itself can't be changed here - it's stored verbatim in
 history.db, so changing it would orphan that profile's existing send
-history.`,
+history.
+
+Give any of the flags below to change just those fields without the
+questions, for scripts. An empty value clears the field.
+
+Examples:
+  delistd profile edit default --date-of-birth 1990-04-23
+  delistd profile edit default --other-emails "old@example.org, older@example.org"
+  delistd profile edit spouse --previous-addresses "1 Old St, Riga; 2 Older St, Tartu"`,
 		Args: cobra.ExactArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
-			return runProfileEdit(args[0])
+			f.set = map[string]bool{}
+			for _, name := range []string{"date-of-birth", "other-names", "other-emails", "previous-addresses", "other-phones"} {
+				f.set[name] = cmd.Flags().Changed(name)
+			}
+			return runProfileEdit(args[0], f)
 		},
 	}
+	cmd.Flags().StringVar(&f.dob, "date-of-birth", "", "date of birth, YYYY-MM-DD")
+	cmd.Flags().StringVar(&f.names, "other-names", "", "other spellings of the name, comma separated")
+	cmd.Flags().StringVar(&f.emails, "other-emails", "", "other email addresses used, comma separated")
+	cmd.Flags().StringVar(&f.addresses, "previous-addresses", "", "previous addresses, semicolon separated")
+	cmd.Flags().StringVar(&f.phones, "other-phones", "", "other phone numbers used, comma separated")
+	return cmd
+}
+
+// profileEditFlags are the non-interactive edits; set names the ones given.
+type profileEditFlags struct {
+	dob, names, emails, addresses, phones string
+	set                                   map[string]bool
+}
+
+func (f profileEditFlags) any() bool {
+	for _, v := range f.set {
+		if v {
+			return true
+		}
+	}
+	return false
+}
+
+// apply writes the flagged fields into p and checks them like the web form does.
+func (f profileEditFlags) apply(p *config.NamedProfile) error {
+	if f.set["date-of-birth"] {
+		p.DateOfBirth = strings.TrimSpace(f.dob)
+	}
+	if f.set["other-names"] {
+		p.NameVariants = splitAndTrim(f.names)
+	}
+	if f.set["other-emails"] {
+		p.AdditionalEmails = splitAndTrim(f.emails)
+	}
+	if f.set["previous-addresses"] {
+		p.PreviousAddresses = splitAndTrimBy(f.addresses, ";")
+	}
+	if f.set["other-phones"] {
+		p.AdditionalPhones = splitAndTrim(f.phones)
+	}
+	for _, msg := range config.ValidateProfileFields(p.Profile, time.Now()) {
+		return fmt.Errorf("%s", msg)
+	}
+	for _, e := range p.AdditionalEmails {
+		if email.ValidateEmail(e) != nil {
+			return fmt.Errorf("%q isn't a valid email address", e)
+		}
+	}
+	return nil
 }
 
 func profileRemoveCmd() *cobra.Command {
@@ -167,7 +231,7 @@ func runProfileAdd() error {
 	return nil
 }
 
-func runProfileEdit(id string) error {
+func runProfileEdit(id string, flags profileEditFlags) error {
 	reader := bufio.NewReader(os.Stdin)
 	configPath := resolveConfigPath()
 
@@ -179,6 +243,14 @@ func runProfileEdit(id string) error {
 	existing, err := cfg.GetProfile(id)
 	if err != nil {
 		return err
+	}
+
+	if flags.any() {
+		updated := existing
+		if err := flags.apply(&updated); err != nil {
+			return err
+		}
+		return saveEditedProfile(configPath, existing.ID, updated)
 	}
 
 	fmt.Printf("✏️  Edit Profile %q\n", existing.ID)
@@ -197,12 +269,26 @@ func runProfileEdit(id string) error {
 	updated.ZipCode = promptWithDefault(reader, "ZIP/Postal code (optional)", existing.ZipCode)
 	updated.Country = promptCountry(reader, "Country (optional)", existing.Country)
 	updated.Phone = promptWithDefault(reader, "Phone number (optional)", existing.Phone)
+	updated.DateOfBirth = promptWithDefault(reader, "Date of birth, YYYY-MM-DD (optional)", existing.DateOfBirth)
+	updated.NameVariants = splitAndTrim(promptWithDefault(reader,
+		"Other spellings of the name - comma separated (optional)", strings.Join(existing.NameVariants, ", ")))
+	updated.AdditionalEmails = splitAndTrim(promptWithDefault(reader,
+		"Other email addresses used - comma separated (optional)", strings.Join(existing.AdditionalEmails, ", ")))
+	updated.PreviousAddresses = splitAndTrimBy(promptWithDefault(reader,
+		"Previous addresses - semicolon separated (optional)", strings.Join(existing.PreviousAddresses, "; ")), ";")
+	updated.AdditionalPhones = splitAndTrim(promptWithDefault(reader,
+		"Other phone numbers used - comma separated (optional)", strings.Join(existing.AdditionalPhones, ", ")))
 	updated.Mail = promptMailOverride(reader, existing.Mail)
 
+	return saveEditedProfile(configPath, existing.ID, updated)
+}
+
+// saveEditedProfile swaps the stored profile for updated, under the config lock.
+func saveEditedProfile(configPath, id string, updated config.NamedProfile) error {
 	if err := config.Update(configPath, func(cfg *config.Config) error {
 		profiles := append([]config.NamedProfile(nil), cfg.GetProfiles()...)
 		for i, p := range profiles {
-			if strings.EqualFold(p.ID, existing.ID) {
+			if strings.EqualFold(p.ID, id) {
 				profiles[i] = updated
 			}
 		}
@@ -213,8 +299,7 @@ func runProfileEdit(id string) error {
 	}
 
 	fmt.Println()
-	fmt.Printf("✅ Updated profile %q\n", existing.ID)
-
+	fmt.Printf("✅ Updated profile %q\n", id)
 	return nil
 }
 
