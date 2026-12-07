@@ -24,3 +24,10 @@ var BrokersVerifiedYAML []byte
 //
 //go:embed authorities.yaml
 var AuthoritiesYAML []byte
+
+// SocialYAML is data/social.yaml, the checklist of social media and messaging
+// platforms where you delete the account or ask for your data to be deleted
+// yourself. Read by `delistd social`.
+//
+//go:embed social.yaml
+var SocialYAML []byte
