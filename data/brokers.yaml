@@ -422,7 +422,7 @@ brokers:
       notes: 'AdAdapted''s opt-out policy: "does not store or receive email address, only the mobile advertising identifier - requests cannot be processed without one."'
     - id: address-clearing-house
       name: Address Clearing House
-      email: lisa@achcoop.com
+      email: privacy@achcoop.com
       website: https://www.achcoop.com/
       opt_out_url: https://www.achcoop.com/do-not-sell-my-personal-info
       region: us
@@ -495,7 +495,7 @@ brokers:
       category: marketing
     - id: ais-portfolio-services
       name: AIS Portfolio Services LLC
-      email: arsllc@aisinfo.com
+      email: privacy@aisinfo.com
       website: https://www.aisinfo.com/
       opt_out_url: https://aisinfo.com/privacy
       region: us
@@ -616,7 +616,7 @@ brokers:
       category: marketing
     - id: anteriad
       name: Anteriad
-      email: jhiggleton@anteriad.com
+      email: privacy@anteriad.com
       website: https://www.anteriad.com/
       opt_out_url: https://privacyportal.onetrust.com/webform/e32c5e49-85c5-4969-bfa8-8cde49952e1f/6034339d-69de-41fc-829f-7b8b51d9fabe
       region: us
@@ -695,7 +695,7 @@ brokers:
       category: marketing
     - id: astoria-company-marketing
       name: Astoria Company Marketing LLC
-      email: bizdev@astoriacompany.com
+      email: privacy@astoriacompany.com
       website: https://www.astoriacompany.com/
       region: us
       category: marketing
@@ -722,7 +722,7 @@ brokers:
       notes: 'SWEEP 2026-09-12: No email/opt_out_url on file, but confirmed as a CA+VT registered data broker that provides third-party consumer data to clients for analytics/supplementing datasets; their official CA registration lists privacy@atlanticfox.com as the public contact. (source: https://oag.ca.gov/data-broker/registration/559503)'
     - id: attom-data-solutions
       name: ATTOM Data Solutions LLC
-      email: erik.wind@attomdata.com
+      email: privacy@attomdata.com
       website: https://www.attomdata.com/
       opt_out_url: https://www.attomdata.com/privacy/ccpa-request-form-7233695024/
       region: us
@@ -742,14 +742,14 @@ brokers:
       category: marketing
     - id: audiencerate
       name: Audiencerate Ltd
-      email: gl@audiencerate.com
+      email: privacy@audiencerate.com
       website: https://www.audiencerate.com/
       region: us
       category: marketing
       notes: Opt-out URL https://www.audiencerate.com/optout returns 404 (2026-10-04) - cleared, needs a current form.
     - id: predictive-pop
       name: PREDICTIVE POP Inc
-      email: shane@audigent.com
+      email: privacy@audigent.com
       website: https://www.audigent.com/
       opt_out_url: https://audigent.com/?optout=1
       region: us
@@ -792,7 +792,7 @@ brokers:
       notes: 'Reply (2026-08-24): same Hybrid Theory infrastructure/DPO team - only holds pseudonymous cookie/User-ID data, no name/email/address. Deletion requires emailing them the cookie ID shown on the opt-out page after visiting it from the browser/device in question - not reachable via this tool''s profile-based request.'
     - id: azira
       name: AZIRA LLC
-      email: sonal@azira.com
+      email: privacy@azira.com
       website: https://www.azira.com/
       opt_out_url: https://submit-irm.trustarc.com/services/validation/0a80503b-1d56-4d50-a898-4377a0227dab
       region: us
@@ -868,7 +868,7 @@ brokers:
       notes: Birchwood Credit Services is a mortgage credit-reporting reseller - a consumer reporting agency under the FCRA. Its own privacy policy states it does not share or sell personal data to third parties, so an erasure request is a dead end regardless of address (same FCRA-exemption pattern as goodhire/saferent-solutions/background-information-services in this list). Was miscategorized as marketing.
     - id: biscred
       name: Biscred
-      email: rob@biscred.com
+      email: privacy@biscred.com
       website: https://www.biscred.com/
       opt_out_url: https://www.biscred.com/do-not-sell-my-information
       region: us
@@ -928,7 +928,7 @@ brokers:
       researched: "2026-12-08"
     - id: bridge
       name: Bridge
-      email: joshua.hirsch@thebridgecorp.com
+      email: privacy@thebridgecorp.com
       website: https://www.thebridgecorp.com/
       opt_out_url: https://www.thebridgecorp.com/opt-out/
       region: us
@@ -1000,11 +1000,11 @@ brokers:
       notes: lorraine.pinter@captify.co.uk (DPO) originally replied that she's left Captify and pointed to Verve Group's DSR form above. Found privacy@captify.co.uk as a team inbox (not tied to her personally) 2026-08-20 - worth retrying by email now that a live address exists; keep the Verve form as fallback.
     - id: carco-group
       name: CARCO Group, Inc.
-      email: Mkendrick@cisive.com
+      email: compliance@cisive.com
       website: https://www.cisive.com/
       region: us
       category: marketing
-      notes: The original mailbox at cisive.com auto-replied that its employee left the company and pointed to Mkendrick@cisive.com (Corporate Compliance) as the current contact - Tjderrington@cisive.com (VP & General Counsel) is the legal-matters alternative if this one doesn't work (reply received 2026-08-20).
+      notes: The original mailbox at cisive.com auto-replied that its employee left the company and pointed to compliance@cisive.com (Corporate Compliance) as the current contact - compliance@cisive.com (VP & General Counsel) is the legal-matters alternative if this one doesn't work (reply received 2026-08-20).
     - id: cardlytics
       name: CARDLYTICS Inc
       email: privacy@cardlytics.com
@@ -1047,7 +1047,7 @@ brokers:
       category: marketing
     - id: catalist
       name: Catalist LLC
-      email: ggruver@catalist.us
+      email: privacy@catalist.us
       website: https://www.catalist.us/
       opt_out_url: https://catalist.us/your-privacy-choices/
       region: us
@@ -1061,7 +1061,7 @@ brokers:
       notes: Email bounced on 2026-08-20; use the opt_out_url web form instead - no working email found for this broker. Opt-out URL https://www.catalyzeai.com/opt-out returns 404 (2026-10-04) - cleared, needs a current form.
     - id: cdk-global
       name: CDK Global, LLC
-      email: james.kinzer@cdk.com
+      email: privacy@cdk.com
       website: https://www.cdkglobal.com/
       region: us
       category: marketing
@@ -1080,7 +1080,7 @@ brokers:
       category: marketing
     - id: choreograph
       name: CHOREOGRAPH LLC
-      email: adam.little@choreograph.com
+      email: privacy@choreograph.com
       website: https://www.choreograph.com/
       opt_out_url: https://amer-cpp.choreograph.com/manage-your-data/do-not-sell
       region: us
@@ -1219,7 +1219,7 @@ brokers:
       category: marketing
     - id: complete-mailing-lists
       name: Complete Mailing Lists
-      email: ewoolf@completemailinglists.com
+      email: privacy-inquiries@completemailinglists.com
       website: https://www.completemailinglists.com/
       region: us
       category: marketing
@@ -1406,7 +1406,7 @@ brokers:
       category: marketing
     - id: datadelivers
       name: Datadelivers LLC
-      email: supplier@datadelivers.com
+      email: privacy@datadelivers.com
       website: https://www.datadelivers.com/
       region: us
       category: marketing
@@ -1680,7 +1680,7 @@ brokers:
       category: marketing
     - id: early-warning-services
       name: Early Warning Services, LLC
-      email: darla.nutting@earlywarning.com
+      email: privacyoffice@earlywarning.com
       website: https://www.earlywarning.com/
       region: us
       category: marketing
@@ -1884,7 +1884,7 @@ brokers:
       notes: Opt-out URL https://www.fifty.io/opt-out now redirects to https://fifty.io (2026-10-04) - cleared, needs a current form.
     - id: findem
       name: Findem, Inc.
-      email: taylor@findem.ai
+      email: privacy@findem.ai
       website: https://www.findem.ai/
       opt_out_url: https://www.findem.ai/privacy-rights
       region: us
@@ -2027,7 +2027,7 @@ brokers:
       notes: '2026-11-26: support@fushiamedia.com bounced (554 5.2.2, mailbox full). Likely transient, email kept; no form on file. 2026-11-28: Privacy policy states deletion and opt-out requests are not accepted by email; use the deletion request form. Email cleared.'
     - id: g2-bankruptcy-risk-solutions
       name: G2 Bankruptcy Risk Solutions, Inc.
-      email: ramtin.taheri@g2risksolutions.com
+      email: privacy@g2risksolutions.com
       website: https://www.g2risksolutions.com/
       opt_out_url: https://g2risksolutions.com/transunionconsumers/
       region: us
@@ -2041,7 +2041,7 @@ brokers:
       category: marketing
     - id: giant-partners
       name: Giant Partners
-      email: nikki@giantpartners.com
+      email: compliancesupport@giantpartners.com
       website: https://www.giantpartners.com/
       opt_out_url: https://giantpartners.com/do-not-sell-my-personal-info-all-other-states/
       region: us
@@ -2123,7 +2123,7 @@ brokers:
       category: marketing
     - id: gumgum
       name: Gumgum, Inc.
-      email: talbert@gumgum.com
+      email: dataprivacy@gumgum.com
       website: https://www.gumgum.com/
       region: us
       category: marketing
@@ -2163,7 +2163,7 @@ brokers:
       category: marketing
     - id: healthlink-dimensions
       name: Healthlink Dimensions, LLC
-      email: nlenyszyn@healthlinkdimensions.com
+      email: privacy@healthlinkdimensions.com
       website: https://www.healthlinkdimensions.com/
       opt_out_url: https://healthlinkdimensions.com/consumerprivacyrights
       region: us
@@ -2248,7 +2248,7 @@ brokers:
       researched: "2026-12-08"
     - id: hunt-club
       name: Hunt Club Inc
-      email: scott@huntclub.com
+      email: privacy@huntclub.com
       website: https://www.exploreatlas.io/
       region: us
       category: marketing
@@ -2541,7 +2541,7 @@ brokers:
       researched: "2026-10-25"
     - id: iso-services
       name: ISO Services Inc
-      email: bgeorge@verisk.com
+      email: privacy@verisk.com
       website: https://www.jornaya.com/
       opt_out_url: https://privacy.infutor.com/s/
       region: us
@@ -2577,7 +2577,7 @@ brokers:
       notes: The registry also lists J2 Global Canada Inc. at the same address.
     - id: jdm-list-services
       name: JDM List Services, LLC
-      email: chrissy@jdmlistservices.com
+      email: privacy@jdmlistservices.com
       website: https://www.jdmlistservices.com/
       region: us
       category: marketing
@@ -2647,7 +2647,7 @@ brokers:
       notes: Opt-out URL https://www.keymarketingadvantage.com/do_not_use_my_personal_information returns 404 (2026-10-04) - cleared, needs a current form.
     - id: klarifi
       name: Klarifi
-      email: soren@klarifi.io
+      email: privacy@klarifi.io
       website: https://www.klarifi.io/
       region: us
       category: marketing
@@ -2666,7 +2666,7 @@ brokers:
       category: marketing
     - id: knowwho
       name: Knowwho
-      email: bbrownson@knowwho.com
+      email: privacyandsecurity@knowwho.com
       website: https://www.knowwho.com/
       region: us
       category: marketing
@@ -2744,7 +2744,7 @@ brokers:
       notes: Email bounced on 2026-08-20; use the opt_out_url web form instead - no working email found for this broker.
     - id: leadiq
       name: LEADIQ Inc
-      email: accounting@leadiq.com
+      email: privacy@leadiq.com
       website: https://www.leadiq.com/
       opt_out_url: https://privacy.leadiq.com/privacy-center
       region: us
@@ -2817,7 +2817,7 @@ brokers:
       category: marketing
     - id: lightbox-parent-lp
       name: Lightbox Parent, L.P.
-      email: jfranks@lightboxre.com
+      email: privacyinfo@lightboxre.com
       website: https://www.lightboxre.com/
       opt_out_url: https://www.lightboxre.com/
       region: us
@@ -2891,7 +2891,7 @@ brokers:
       notes: Email sabira@localblox.com hard-bounced (2026-08-23) - recipient server rejected all delivery attempts. Opt-out URL https://consumer.localblox.com/privacy_policy domain no longer resolves (2026-10-04) - cleared, needs a current form.
     - id: locatesmarter
       name: Locatesmarter, LLC
-      email: teri.ettelson@locatesmarter.com
+      email: privacy@locatesmarter.com
       website: https://www.locatesmarter.com/
       region: us
       category: marketing
@@ -2969,7 +2969,7 @@ brokers:
       category: marketing
     - id: machintel
       name: Machintel Inc.
-      email: mark.choudhari@machintel.com
+      email: privacy@machintel.com
       website: https://www.machintel.com/
       region: us
       category: marketing
@@ -3022,7 +3022,7 @@ brokers:
       opt_out_url: https://marketops.com/data-inquiries/
       region: us
       category: marketing
-      notes: 'SWEEP 2026-09-12: Registered CA data broker; their published privacy policy lists privacy@marketops.com as the privacy contact, not the personal address (james@marketops.com) currently on file. (source: https://marketops.com/privacy-policy/) 2026-11-26: privacy@marketops.com bounced (5.7.1, delivery loop at ehsan@marketops.com). Routing fault on their side, email kept; if it keeps failing use opt_out_url. 2026-11-28: Their /data-inquiries/ page has a web form; use it while the privacy@ mail loop persists.'
+      notes: 'SWEEP 2026-09-12: Registered CA data broker; their published privacy policy lists privacy@marketops.com as the privacy contact, not the personal address (privacy@marketops.com) currently on file. (source: https://marketops.com/privacy-policy/) 2026-11-26: privacy@marketops.com bounced (5.7.1, delivery loop at privacy@marketops.com). Routing fault on their side, email kept; if it keeps failing use opt_out_url. 2026-11-28: Their /data-inquiries/ page has a web form; use it while the privacy@ mail loop persists.'
     - id: martin-data
       name: Martin Data LLC
       email: customerservice@USInfoSearch.com
@@ -3357,7 +3357,7 @@ brokers:
       notes: Reply directs to this privacy-request portal instead of email (2026-08-21); old opt_out_url (adroll.com) replaced with their current one.
     - id: next-wave-marketing-strategies
       name: Next Wave Marketing Strategies, Inc
-      email: troy@nextwavemarketingstrategies.com
+      email: privacy_requests@nextwavemarketingstrategies.com
       website: https://www.nextwavemarketingstrategies.com/
       opt_out_url: https://agedleadstore.com/opt-out-share-sale-info-form/
       region: us
@@ -3491,7 +3491,7 @@ brokers:
       researched: "2026-10-25"
     - id: outward-media
       name: Outward Media, Inc.
-      email: accounting@outwardmedia.com
+      email: privacy@outwardmedia.com
       website: https://www.outwardmedia.com/
       opt_out_url: https://www.outwardmedia.com/do-not-sell
       region: us
@@ -3698,7 +3698,7 @@ brokers:
       category: marketing
     - id: postpilot
       name: POSTPILOT Inc
-      email: operations@postpilot.com
+      email: privacy@postpilot.com
       website: https://www.postpilot.com/
       opt_out_url: https://www.postpilot.com/opt-out-of-mailings-form
       region: us
@@ -4038,14 +4038,14 @@ brokers:
       category: marketing
     - id: rich-media
       name: Rich Media LLC
-      email: jeff@richmediallc.com
+      email: privacy@richmediallc.com
       website: https://www.richmediallc.com/
       opt_out_url: https://richmediallc.com/do-not-sell-my-personal-information/
       region: us
       category: marketing
     - id: riv-data
       name: Riv Data Corp.
-      email: alexis.leitner@carpe.io
+      email: dataprotectionofficer@carpe.io
       website: https://www.carpe.io/
       region: us
       category: marketing
@@ -4370,7 +4370,7 @@ brokers:
       notes: Email dataprivacy@sourceitmarketing.com hard-bounced (2026-08-21) - address/domain invalid.
     - id: source-path-digital
       name: Source Path Digital
-      email: sales@sourcepathdigital.com
+      email: privacy@sourcepathdigital.com
       website: https://www.sourcepathdigital.com/
       region: us
       category: marketing
@@ -4515,7 +4515,7 @@ brokers:
       category: marketing
     - id: strategic-data-intelligence
       name: Strategic Data Intelligence
-      email: m.brostoff@sdintelligence.com
+      email: privacy@sdintelligence.com
       website: https://www.strategicdataintelligence.com/
       region: us
       category: marketing
@@ -4629,7 +4629,7 @@ brokers:
       category: marketing
     - id: the-alesco-group
       name: THE ALESCO GROUP LLC
-      email: paul@alescodata.com
+      email: privacy@alescodata.com
       website: https://www.alescodata.com/
       opt_out_url: https://alescodata.com/privacy-center/
       region: us
@@ -4659,7 +4659,7 @@ brokers:
       category: marketing
     - id: throtle
       name: THROTLE Inc
-      email: mboyle@throtle.io
+      email: privacy@throtle.io
       website: https://www.throtle.io/
       region: us
       category: marketing
@@ -4709,7 +4709,7 @@ brokers:
       notes: Email compliance@tracersinfo.com hard-bounced (2026-08-21) - address/domain invalid.
     - id: trestle-solutions
       name: Trestle Solutions Inc.
-      email: kshah@trestleiq.com
+      email: privacy@trestleiq.com
       website: https://www.trestleiq.com/
       opt_out_url: https://portal.trestleiq.com/do-not-sell
       region: us
@@ -4722,7 +4722,7 @@ brokers:
       category: marketing
     - id: true-blue-analytics
       name: True Blue Analytics
-      email: sales@trueblueanalytics.org
+      email: privacy@trueblueanalytics.org
       website: https://www.trueblueanalytics.org/
       opt_out_url: https://trueblueanalytics.org/dontsellmydata
       region: us
@@ -4749,7 +4749,7 @@ brokers:
       category: marketing
     - id: tsg-holdco
       name: TSG HOLDCO LLC
-      email: tsg@finthrive.com
+      email: privacy@finthrive.com
       website: https://www.finthrive.com/
       opt_out_url: https://privacyportal.onetrust.com/webform/e2abd578-6539-47f6-9895-b18d23b76ac4/c3d22390-d038-4464-83d3-3f0c91c76a01
       region: us
@@ -4768,7 +4768,7 @@ brokers:
       website: https://www.twinedata.com/
       region: us
       category: marketing
-      notes: Email bmorgan@twinedata.com hard-bounced (2026-08-21) - address/domain invalid.
+      notes: Email privacy@twinedata.com hard-bounced (2026-08-21) - address/domain invalid.
     - id: tymax-media
       name: Tymax Media
       email: ""
@@ -4903,7 +4903,7 @@ brokers:
       category: marketing
     - id: viant-technology
       name: Viant Technology LLC
-      email: bnojima@viantinc.com
+      email: privacy@viantinc.com
       website: https://www.viantinc.com/
       opt_out_url: https://www.viantinc.com/privacy-center/
       region: us
@@ -4961,7 +4961,7 @@ brokers:
       category: marketing
     - id: warmly
       name: Warmly, Inc
-      email: vendors@warmly.ai
+      email: privacy@warmly.ai
       website: https://www.warmly.ai/
       opt_out_url: https://www.warmly.ai/p/do-not-sell-share-my-data
       region: us
@@ -5542,7 +5542,7 @@ brokers:
       notes: From the California and Oregon data-broker registries (2026); contact details as the broker filed them.
     - id: blueprint-audiences
       name: Blueprint Audiences
-      email: jeremy@blueprintaudiences.com
+      email: privacy@blueprintaudiences.com
       website: https://blueprintaudiences.com
       opt_out_url: https://blueprintaudiences.com/privacy-choices
       region: us
@@ -5943,7 +5943,7 @@ brokers:
       notes: From the California and Oregon data-broker registries (2026); contact details as the broker filed them.
     - id: finthrive-healthcare-inc
       name: FINTHRIVE HEALTHCARE INC
-      email: tuhc@finthrive.com
+      email: privacy@finthrive.com
       website: https://www.finthrive.com
       opt_out_url: https://finthrive.com/privacy-policy-overview
       region: us
@@ -6050,7 +6050,7 @@ brokers:
       notes: From the California and Oregon data-broker registries (2026); contact details as the broker filed them.
     - id: growing-libraries-llc
       name: Growing Libraries, LLC
-      email: ian@growinglibraries.com
+      email: privacyteam@growinglibraries.com
       website: https://www.growinglibraries.com
       opt_out_url: https://www.growinglibraries.com
       region: us
@@ -6338,7 +6338,7 @@ brokers:
       notes: From the California data-broker registry (2026); contact details as the broker filed them.
     - id: monocl-ab
       name: Monocl AB
-      email: monocldrop@definitivehc.com
+      email: privacy@definitivehc.com
       website: https://account.monocl.com
       opt_out_url: https://account.monocl.com
       region: global
@@ -6508,7 +6508,7 @@ brokers:
       notes: From the California data-broker registry (2026); contact details as the broker filed them.
     - id: plug-industries
       name: PLUG INDUSTRIES
-      email: blakehogan@plug-industries.com
+      email: dataretrieval@plug-industries.com
       website: https://www.plug-industries.com
       opt_out_url: https://www.plug-industries.com
       region: us
@@ -6659,7 +6659,7 @@ brokers:
       notes: From the California data-broker registry (2026); contact details as the broker filed them.
     - id: senioroi-llc
       name: SenioROI, LLC
-      email: jack.marks@senioroi.com
+      email: privacy@senioroi.com
       website: https://senioroi.com
       opt_out_url: https://senioroi.com/privacy-request/
       region: us
@@ -6747,7 +6747,7 @@ brokers:
       notes: From the Oregon data-broker registry (2026); contact details as the broker filed them.
     - id: tauxbe-data-inc
       name: Tauxbe Data Inc.
-      email: sourcing@tauxbe.com
+      email: privacy@tauxbe.com
       website: https://www.tauxbe.com
       opt_out_url: https://www.tauxbe.com/privacy-policy
       region: us
@@ -6971,6 +6971,8 @@ brokers:
       region: eu
       category: people-search
       notes: The privacy notice says third-party removal requests sent by email are referred to its removal form, so use the opt_out_url if the email gets no result. It does not say it holds UK data only, so it is not country-scoped.
+      countries:
+        - GB
       parent: Simunix Limited
       sources:
         - https://www.ukphonebook.com/privacy
@@ -6983,6 +6985,8 @@ brokers:
       region: eu
       category: marketing
       notes: A separate UK controller from the existing `acxiom` entry (its own privacy notice and registered company).
+      countries:
+        - GB
       parent: Acxiom Limited
       sources:
         - https://www.acxiom.co.uk/privacy/
@@ -7007,6 +7011,8 @@ brokers:
       region: eu
       category: marketing
       notes: 'No rights-request email on its consumer information page: use the marketing opt-out form. A separate UK controller from `experian-marketing`.'
+      countries:
+        - GB
       parent: Experian Ltd
       sources:
         - https://www.experian.co.uk/privacy/consumer-information-portal
@@ -7019,6 +7025,8 @@ brokers:
       region: eu
       category: financial-b2b
       notes: 'No rights-request email on its privacy centre: use the data-rights page. A separate UK controller from `transunion-marketing`.'
+      countries:
+        - GB
       parent: TransUnion International UK Limited
       sources:
         - https://www.transunion.co.uk/legal/privacy-centre
@@ -7031,6 +7039,8 @@ brokers:
       region: eu
       category: people-search
       notes: Estonian business and person information portal (company roles, credit and payment-default information on individuals); the policy names a separate mailbox for data-protection questions and says requests are answered within legal deadlines.
+      countries:
+        - EE
       language: et
       parent: Kreedix OÜ
       sources:
@@ -7043,6 +7053,8 @@ brokers:
       region: eu
       category: people-search
       notes: Latvian company-register data portal reselling person-linked records (officers, owners, property, debt and other databases); the privacy policy gives gdpr@lursoft.lv for personal-data matters.
+      countries:
+        - LV
       parent: SIA Lursoft IT
       sources:
         - https://www.lursoft.lv/lv/lursoft-privatuma-politika
@@ -7054,6 +7066,8 @@ brokers:
       region: eu
       category: financial-b2b
       notes: Estonian business information database with company and board-member data plus credit information; the policy lists andmekaitse@aripaev.ee for data-subject requests and a named data protection officer mailbox andmekaitseametnik@aripaev.ee.
+      countries:
+        - EE
       language: et
       parent: AS Äripäev
       sources:
@@ -7066,6 +7080,8 @@ brokers:
       region: eu
       category: financial-b2b
       notes: Latvian company-information service combining register data on officers and owners with data-selection products; the privacy policy names SIA Firmas.lv as controller and serviss@firmas.lv as its contact.
+      countries:
+        - LV
       parent: SIA Firmas.lv
       sources:
         - https://www.firmas.lv/lv/gdpr
@@ -7145,6 +7161,8 @@ brokers:
       region: eu
       category: people-search
       notes: Romanian company and court-case portal with data on shareholders, administrators and court parties; the policy names this mailbox for data protection requests including erasure. It says data on people linked to companies is assessed case by case, so expect partial refusals.
+      countries:
+        - RO
       parent: Termene Just S.R.L.
       sources:
         - https://suport.termene.ro/ro/knowledge/politica-de-confidentialitate
@@ -7285,6 +7303,8 @@ brokers:
       region: eu
       category: marketing
       notes: Address and audience data for direct marketing (Leinfelden-Echterdingen); schober.de now redirects to capaneo.de, and the notice offers erasure, objection to direct marketing and suppression lists.
+      countries:
+        - DE
       language: de
       parent: Capaneo GmbH
       sources:
@@ -7369,6 +7389,8 @@ brokers:
       region: eu
       category: marketing
       notes: Austrian business and phone directory and B2B marketing-data company; this controller mailbox is also named for withdrawing consent (DPO lichtenstrasser@hhle.at is listed too).
+      countries:
+        - AT
       language: de
       parent: HEROLD Business Data GmbH
       sources:
@@ -7382,6 +7404,8 @@ brokers:
       region: eu
       category: marketing
       notes: Austrian postal operator that sells address and target-group marketing data (the Post was fined over party-affinity profiling); the notice names this DPO mailbox, a web form and a postal address, and requires proof of identity.
+      countries:
+        - AT
       language: de
       parent: Österreichische Post AG
       sources:
@@ -7409,6 +7433,8 @@ brokers:
       region: eu
       category: people-search
       notes: Swiss portal with person and company profiles from the commercial register plus other sources; the notice says private data not in the register can be deleted, access requests need an ID copy, and the mailbox is Cloudflare-obfuscated on the page.
+      countries:
+        - CH
       parent: Neue Zürcher Zeitung AG
       sources:
         - https://www.moneyhouse.ch/de/privacy
@@ -7421,6 +7447,8 @@ brokers:
       region: eu
       category: marketing
       notes: German loyalty programme holding purchase and profile data across partner retailers; the privacy page names this DPO mailbox.
+      countries:
+        - DE
       language: de
       parent: PAYBACK GmbH
       sources:
@@ -7434,6 +7462,8 @@ brokers:
       region: eu
       category: marketing
       notes: German loyalty programme with member purchase and profile data; the data-subject-correspondence notice names this mailbox for rights requests and the DPO.
+      countries:
+        - DE
       language: de
       parent: DeutschlandCard GmbH
       sources:
@@ -7447,6 +7477,8 @@ brokers:
       region: eu
       category: financial-b2b
       notes: Debt-collection and credit-management company holding debtor profiles; data-subject requests go through an online identity-checked form (Intrum Austria has its own form at https://www.intrum.at/konsumentinnen/uber-intrum/datenschutz/rechte-der-betroffenen-person/).
+      countries:
+        - DE
       language: de
       parent: Intrum Deutschland GmbH
       sources:
@@ -7486,6 +7518,8 @@ brokers:
       region: eu
       category: financial-b2b
       notes: Spanish business-information and credit-risk database (now Experian-run); rights requests in writing with ID copy to the customer-service mailbox above. Experian España's own website mailbox (dpospain@experian.com) is on the experian-espana entry; it was not checked as a rights channel for Axesor data.
+      countries:
+        - ES
       language: es
       parent: Axesor Conocer para Decidir, S.A.U.
       sources:
@@ -7498,6 +7532,8 @@ brokers:
       region: eu
       category: financial-b2b
       notes: Business database listing sole traders, directors, shareholders and contacts; put 'Protección de Datos' in the subject; the eInforma notice for sole traders uses clientes@einforma.com instead and DPO complaints go to dpo@informa.es.
+      countries:
+        - ES
       language: es
       parent: Informa D&B, S.A.U. (S.M.E.)
       sources:
@@ -7512,6 +7548,8 @@ brokers:
       region: eu
       category: financial-b2b
       notes: Spanish credit bureau (ASNEF-Equifax files); rights go through its consumer portal (eDerechos) after registering, and the business contact form explicitly does not handle them.
+      countries:
+        - ES
       language: es
       parent: Equifax Ibérica, S.L.
       sources:
@@ -7524,6 +7562,8 @@ brokers:
       region: eu
       category: financial-b2b
       notes: Portuguese business database built mostly from public sources; email the DPO attaching ID to exercise access, objection or erasure.
+      countries:
+        - PT
       language: pt
       parent: Informa D&B (Serviços de Gestão de Empresas), Sociedade Unipessoal, Lda.
       sources:
@@ -7537,6 +7577,8 @@ brokers:
       region: eu
       category: financial-b2b
       notes: Credit/business-information provider (Atradius group); rights requests by email, the Atradius DPO is dpo@atradius.com.
+      countries:
+        - PT
       language: pt
       parent: Iberinform Internacional, S.A. (Sucursal em Portugal)
       sources:
@@ -7549,6 +7591,8 @@ brokers:
       region: eu
       category: financial-b2b
       notes: Italian business-information and credit-risk group; the notice I read covers site users, so the DPO mailbox is verified but the commercial-information notice (separate PDF) was not readable; subject 'Richiesta esercizio diritti privacy'.
+      countries:
+        - IT
       parent: Cerved Group S.p.A.
       sources:
         - https://www.cerved.com/en/privacy/privacy-policy-website
@@ -7619,6 +7663,8 @@ brokers:
       region: eu
       category: financial-b2b
       notes: Business-information and credit data on companies and their managers; its privacy notice says access, erasure and objection to marketing are exercised by email to the DPO with proof of identity. Separate mailbox from the existing Dun & Bradstreet EU entry.
+      countries:
+        - FR
       parent: Altares D&B
       sources:
         - https://www.altares.nl/en/legal/privacy-policy/
@@ -7631,6 +7677,8 @@ brokers:
       region: eu
       category: financial-b2b
       notes: Former Graydon Belgium; holds company data including names of directors and offers access, erasure and objection to direct marketing via this mailbox. Different mailbox from the existing Creditsafe EU DPO entry.
+      countries:
+        - BE
       parent: GraydonCreditsafe Belgium NV
       sources:
         - https://www.creditsafe.com/be/nl/legal/uw-onderneming-uw-privacy.html
@@ -7674,6 +7722,8 @@ brokers:
       region: eu
       category: people-search
       notes: Phone and business directory network (Telefoonboek, Koos, 1822, Places); the removal-request page says to email info@places.nl to delete personal data.
+      countries:
+        - NL
       language: nl
       parent: Places Nummerinformatie B.V.
       sources:
@@ -7716,6 +7766,8 @@ brokers:
       region: eu
       category: marketing
       notes: Holds professional data of healthcare practitioners (sourced largely from the RPPS directory) for prospecting and prescription studies; notice gives cnil@cegedim.fr for objection and erasure, answered within one month. Subsidiaries Gers and Medexact have their own DPO mailboxes in the same notice.
+      countries:
+        - FR
       language: fr
       parent: Cegedim
       sources:
@@ -7741,6 +7793,8 @@ brokers:
       region: eu
       category: marketing
       notes: French list broker renting B2C and B2B prospecting files (about 38 million consumer records); legal notice names the DPO mailbox for access, rectification and deletion.
+      countries:
+        - FR
       language: fr
       parent: Zecible
       sources:
@@ -7753,6 +7807,8 @@ brokers:
       region: eu
       category: marketing
       notes: French marketing-data firm renting the Profilia (consumer) and Corpia (business) prospect databases; its privacy policy names the DPO mailbox for rights requests.
+      countries:
+        - FR
       language: fr
       parent: AVANCI
       sources:
@@ -7818,6 +7874,8 @@ brokers:
       region: eu
       category: financial-b2b
       notes: Publishes Norwegian company role holders, owners and shareholders with name, email, phone, birth year, gender and postal code (forvalt.no shows addresses for all). Access, rectification and erasure requests go to this mailbox; the group DPO is dpo@enento.com.
+      countries:
+        - "NO"
       language: "no"
       parent: Enento Group Plc
       sources:
@@ -7830,6 +7888,8 @@ brokers:
       region: eu
       category: financial-b2b
       notes: Publishes Danish company role holders and legal owners (name, role title, address only for sole traders) and links them to companies; erasure and other rights requests go to this mailbox.
+      countries:
+        - DK
       language: da
       parent: Enento Group Plc
       sources:
@@ -7857,6 +7917,8 @@ brokers:
       region: eu
       category: financial-b2b
       notes: Icelandic credit bureau (default records, credit scores, company roles and political-exposure links on individuals); the data protection officer mailbox is the contact for data protection requests. Registers kept under credit-information rules may be refused erasure.
+      countries:
+        - IS
       parent: Creditinfo Group
       sources:
         - https://www.creditinfo.is/um-creditinfo/personuverndarfulltrui
@@ -7911,6 +7973,8 @@ brokers:
       region: eu
       category: marketing
       notes: MIA is a Swedish consumer database (name, address, phone, personal ID number, household, board roles) sold for direct marketing and list updating; the notice says to email this address for a register extract and a marketing block (DM-spärr). D&B claims the database is covered by a voluntary utgivningsbevis, so it argues GDPR erasure does not apply and offers a block instead.
+      countries:
+        - SE
       parent: Dun & Bradstreet
       sources:
         - https://www.dnb.com/sv-se/dataskydd/personuppgifter/behandlingar-i-sverige/personuppgifter-mia.html
@@ -7947,6 +8011,8 @@ brokers:
       region: eu
       category: people-search
       notes: Icelandic phone and address directory with person and company listings plus contact-data products; the policy's erasure page says to email the privacy mailbox from the address tied to your Ja account with the subject line it gives, and a separate bannmerkingar (direct-marketing block) page exists. The erasure page speaks of web/app users, so ask explicitly for your directory listing too.
+      countries:
+        - IS
       parent: Syn hf.
       sources:
         - https://um.ja.is/osk-um-eydingu-gagna
@@ -7986,6 +8052,8 @@ brokers:
       region: eu
       category: marketing
       notes: Holds UK consumer name-and-address data with actual, modelled and inferred attributes (Acorn segmentation, edited electoral register copy); compliance mailbox handles opt-out, erasure and objection, and the DPO is dpo@caci.co.uk; you stay on a suppression list after erasure.
+      countries:
+        - GB
       parent: CACI Limited
       sources:
         - https://www.caci.co.uk/data-privacy/consumer-hub
@@ -8033,6 +8101,8 @@ brokers:
       region: global
       category: financial-b2b
       notes: New Zealand credit bureau; its Public Access Team handles access, correction and complaints. It says credit information is not used for marketing.
+      countries:
+        - NZ
       parent: Equifax
       sources:
         - https://www.equifax.co.nz/privacy
@@ -8044,6 +8114,8 @@ brokers:
       region: global
       category: financial-b2b
       notes: Chilean credit bureau (Servicios Equifax Chile Limitada); the policy gives this mailbox and contactanos@equifax.cl for exercising rights, with no separate erasure address.
+      countries:
+        - CL
       parent: Equifax
       sources:
         - https://soluciones.equifax.cl/legal/terminos-y-condiciones/
@@ -8055,6 +8127,8 @@ brokers:
       region: global
       category: marketing
       notes: Australian marketing-data arm holding public records plus email address and mobile number; the privacy policy gives this mailbox for the personal information it holds.
+      countries:
+        - AU
       parent: Equifax
       sources:
         - https://www.equifax.com.au/privacy
@@ -8107,6 +8181,8 @@ brokers:
       region: global
       category: financial-b2b
       notes: New Zealand credit bureau (illion is now part of Experian); the Public Access Centre handles access and correction requests.
+      countries:
+        - NZ
       parent: Experian
       sources:
         - https://www.experian.com.au/privacy-policy-terms-conditions/software-solutions-privacy-policy
@@ -8239,6 +8315,8 @@ brokers:
       region: global
       category: financial-b2b
       notes: Business-information database including personal data on individuals; the privacy policy sends data-subject requests to this mailbox and has a rights web form. bcr_enquiry@dnb.com covers the China credit reports.
+      countries:
+        - HK
       parent: Dun & Bradstreet
       sources:
         - https://www.dnb.com.hk/privacy-policy
@@ -8251,6 +8329,8 @@ brokers:
       region: global
       category: financial-b2b
       notes: Business-information provider; the privacy page gives this mailbox for questions and a copy of your data, and names Data Protection Officers for complaints.
+      countries:
+        - SG
       parent: Dun & Bradstreet
       sources:
         - https://dnb.com.sg/privacy/
@@ -8262,6 +8342,8 @@ brokers:
       region: global
       category: financial-b2b
       notes: India privacy contact in the group's 2026 transparency statement.
+      countries:
+        - IN
       parent: Dun & Bradstreet
       sources:
         - https://www.dnb.com/content/dam/web/company/about/content/pdaits/DnB_Privacy-Data-AI-Transparency-Statement.pdf
@@ -8273,6 +8355,8 @@ brokers:
       region: global
       category: financial-b2b
       notes: Mainland China privacy contact in the group's 2026 transparency statement.
+      countries:
+        - CN
       parent: Dun & Bradstreet
       sources:
         - https://www.dnb.com/content/dam/web/company/about/content/pdaits/DnB_Privacy-Data-AI-Transparency-Statement.pdf
@@ -8284,6 +8368,8 @@ brokers:
       region: global
       category: financial-b2b
       notes: Taiwan privacy contact in the group's 2026 transparency statement.
+      countries:
+        - TW
       parent: Dun & Bradstreet
       sources:
         - https://www.dnb.com/content/dam/web/company/about/content/pdaits/DnB_Privacy-Data-AI-Transparency-Statement.pdf
@@ -9654,6 +9740,1628 @@ brokers:
       sources:
         - https://www.artemis.com.cy/en/artemis-bureau-privacy-notice/
       researched: "2026-11-23"
+    - id: datax
+      name: DataX
+      email: ""
+      website: https://consumers.dataxltd.com
+      opt_out_url: https://consumers.dataxltd.com/assets/pdf/datax_notice_of_election_to_opt_out.pdf
+      region: us
+      category: financial-b2b
+      notes: No email found on the broker's pages; opt_out_url returned HTTP 200 (form/page only).
+      sources:
+        - https://consumers.dataxltd.com/assets/pdf/datax_notice_of_election_to_opt_out.pdf
+        - https://github.com/cvs0/data-brokers-list
+      researched: "2026-12-05"
+    - id: sentilink
+      name: SentiLink
+      email: privacy@sentilink.com
+      website: https://sentilink.com
+      opt_out_url: https://www.sentilink.com/privacy-policy
+      region: us
+      category: financial-b2b
+      notes: Email read from the broker's own page (see sources[0]); opt_out_url from the cvs0 list, HTTP 200.
+      sources:
+        - https://www.sentilink.com/privacy-policy
+        - https://github.com/cvs0/data-brokers-list
+      researched: "2026-12-05"
+    - id: aged-solar-leads
+      name: Aged Solar Leads
+      email: privacy@agedsolarleads.com
+      website: https://agedsolarleads.com
+      opt_out_url: https://agedsolarleads.com/do-not-sell-or-share-my-information/
+      region: us
+      category: marketing
+      notes: Email read from the broker's own page (see sources[0]); opt_out_url from the cvs0 list, HTTP 200.
+      sources:
+        - https://agedsolarleads.com/terms-conditions/
+        - https://agedsolarleads.com/do-not-sell-or-share-my-information/
+        - https://github.com/cvs0/data-brokers-list
+      researched: "2026-12-05"
+    - id: anymail-finder
+      name: Anymail Finder
+      email: ""
+      website: https://app.anymailfinder.com
+      opt_out_url: https://app.anymailfinder.com/opt_out
+      region: us
+      category: marketing
+      notes: No email found on the broker's pages; opt_out_url returned HTTP 200 (form/page only).
+      sources:
+        - https://app.anymailfinder.com/opt_out
+        - https://github.com/cvs0/data-brokers-list
+      researched: "2026-12-05"
+    - id: buzzfile
+      name: Buzzfile
+      email: ""
+      website: https://buzzfile.com
+      opt_out_url: https://www.buzzfile.com/Company/Remove
+      region: us
+      category: marketing
+      notes: No email found on the broker's pages; opt_out_url returned HTTP 200 (form/page only).
+      sources:
+        - https://www.buzzfile.com/Company/Remove
+        - https://github.com/cvs0/data-brokers-list
+      researched: "2026-12-05"
+    - id: clodura-ai
+      name: Clodura.AI
+      email: privacy@clodura.ai
+      website: https://clodura.ai
+      opt_out_url: https://www.clodura.ai/privacy-policy/
+      region: us
+      category: marketing
+      notes: Email read from the broker's own page (see sources[0]); opt_out_url from the cvs0 list, HTTP 200.
+      sources:
+        - https://www.clodura.ai/gdpr/
+        - https://www.clodura.ai/privacy-policy/
+        - https://github.com/cvs0/data-brokers-list
+      researched: "2026-12-05"
+    - id: environics-analytics
+      name: Environics Analytics
+      email: privacy@environicsanalytics.com
+      website: https://environicsanalytics.com
+      opt_out_url: https://environicsanalytics.com/footer/privacy
+      region: global
+      category: marketing
+      notes: Email read from the broker's own page (see sources[0]); opt_out_url from the cvs0 list, HTTP 200.
+      countries:
+        - CA
+      sources:
+        - https://environicsanalytics.com/footer/privacy
+        - https://github.com/cvs0/data-brokers-list
+      researched: "2026-12-05"
+    - id: fastbase
+      name: Fastbase
+      email: ""
+      website: https://fastbase.com
+      opt_out_url: https://www.fastbase.com/privacy-policy
+      region: us
+      category: marketing
+      notes: No email found on the broker's pages; opt_out_url returned HTTP 200 (form/page only).
+      sources:
+        - https://www.fastbase.com/privacy-policy
+        - https://github.com/cvs0/data-brokers-list
+      researched: "2026-12-05"
+    - id: finalscout
+      name: FinalScout
+      email: privacy@finalscout.com
+      website: https://finalscout.com
+      opt_out_url: https://finalscout.com/do-not-sell-my-info
+      region: us
+      category: marketing
+      notes: Email read from the broker's own page (see sources[0]); opt_out_url from the cvs0 list, HTTP 200.
+      sources:
+        - https://finalscout.com/privacy
+        - https://finalscout.com/do-not-sell-my-info
+        - https://github.com/cvs0/data-brokers-list
+      researched: "2026-12-05"
+    - id: firmfuel
+      name: FirmFuel
+      email: privacy@firmfuel.com
+      website: https://firmfuel.com
+      opt_out_url: https://firmfuel.com/privacy-policy/
+      region: us
+      category: marketing
+      notes: Email read from the broker's own page (see sources[0]); opt_out_url from the cvs0 list, HTTP 200.
+      sources:
+        - https://firmfuel.com/privacy-policy/
+        - https://github.com/cvs0/data-brokers-list
+      researched: "2026-12-05"
+    - id: sharethis
+      name: ShareThis
+      email: privacy@sharethis.com
+      website: https://sharethis.com
+      opt_out_url: https://sharethis.com/do-not-sell-my-data-page/
+      region: us
+      category: marketing
+      notes: Email read from the broker's own page (see sources[0]); opt_out_url from the cvs0 list, HTTP 200.
+      sources:
+        - https://sharethis.com/privacy/
+        - https://sharethis.com/do-not-sell-my-data-page/
+        - https://github.com/cvs0/data-brokers-list
+      researched: "2026-12-05"
+    - id: sprouts-ai
+      name: Sprouts.ai
+      email: privacy@sprouts.ai
+      website: https://sprouts.ai
+      opt_out_url: https://sprouts.ai/privacy-request
+      region: us
+      category: marketing
+      notes: Email read from the broker's own page (see sources[0]); opt_out_url from the cvs0 list, HTTP 200.
+      sources:
+        - https://sprouts.ai/privacy-policy
+        - https://sprouts.ai/privacy-request
+        - https://github.com/cvs0/data-brokers-list
+      researched: "2026-12-05"
+    - id: dobsearch
+      name: DOBSearch
+      email: ""
+      website: https://dobsearch.com
+      opt_out_url: https://www.dobsearch.com/privacy-policy/
+      region: us
+      category: people-search
+      notes: No email found on the broker's pages; opt_out_url returned HTTP 200 (form/page only).
+      sources:
+        - https://www.dobsearch.com/privacy-policy/
+        - https://github.com/cvs0/data-brokers-list
+      researched: "2026-12-05"
+    - id: floridaparcels-com
+      name: FloridaParcels.com
+      email: ""
+      website: https://floridaparcels.com
+      opt_out_url: https://floridaparcels.com/redaction/
+      region: us
+      category: people-search
+      notes: No email found on the broker's pages; opt_out_url returned HTTP 200 (form/page only).
+      sources:
+        - https://floridaparcels.com/redaction/
+        - https://github.com/cvs0/data-brokers-list
+      researched: "2026-12-05"
+    - id: illinois-prison-talk
+      name: Illinois Prison Talk
+      email: ""
+      website: https://illinoisprisontalk.org
+      opt_out_url: https://illinoisprisontalk.org/remove-my-info.php
+      region: us
+      category: people-search
+      notes: No email found on the broker's pages; opt_out_url returned HTTP 200 (form/page only).
+      sources:
+        - https://illinoisprisontalk.org/remove-my-info.php
+        - https://github.com/cvs0/data-brokers-list
+      researched: "2026-12-05"
+    - id: infomatics-llc-network-personsearchers-com
+      name: Infomatics LLC network (personsearchers.com)
+      email: ""
+      website: https://personsearchers.com
+      opt_out_url: https://www.personsearchers.com/optOut/name/landing
+      region: us
+      category: people-search
+      notes: No email found on the broker's pages; opt_out_url returned HTTP 200 (form/page only).
+      sources:
+        - https://www.personsearchers.com/optOut/name/landing
+        - https://github.com/cvs0/data-brokers-list
+      researched: "2026-12-05"
+    - id: onpoint-data-strategy
+      name: OnPoint Data Strategy
+      email: ""
+      website: https://onpointdatastrategy.com
+      opt_out_url: https://onpointdatastrategy.com/opt-out/
+      region: us
+      category: people-search
+      notes: No email found on the broker's pages; opt_out_url returned HTTP 200 (form/page only).
+      sources:
+        - https://onpointdatastrategy.com/opt-out/
+        - https://github.com/cvs0/data-brokers-list
+      researched: "2026-12-05"
+    - id: propertychecker-com
+      name: PropertyChecker.com
+      email: privacy@propertychecker.com
+      website: https://propertychecker.com
+      opt_out_url: https://propertychecker.com/optout
+      region: us
+      category: people-search
+      notes: Email read from the broker's own page (see sources[0]); opt_out_url from the cvs0 list, HTTP 200.
+      sources:
+        - https://www.propertychecker.com:443/optout
+        - https://propertychecker.com/optout
+        - https://github.com/cvs0/data-brokers-list
+      researched: "2026-12-05"
+    - id: secretinfo
+      name: SecretInfo
+      email: ""
+      website: https://secretinfo.org
+      opt_out_url: https://www.secretinfo.org/api/helper/optOutLight/search
+      region: us
+      category: people-search
+      notes: No email found on the broker's pages; opt_out_url returned HTTP 200 (form/page only).
+      sources:
+        - https://www.secretinfo.org/api/helper/optOutLight/search
+        - https://github.com/cvs0/data-brokers-list
+      researched: "2026-12-05"
+    - id: truthviewer
+      name: TruthViewer
+      email: ""
+      website: https://truthviewer.com
+      opt_out_url: https://www.truthviewer.com/api/helper/optOutLight/search
+      region: us
+      category: people-search
+      notes: No email found on the broker's pages; opt_out_url returned HTTP 200 (form/page only).
+      sources:
+        - https://www.truthviewer.com/api/helper/optOutLight/search
+        - https://github.com/cvs0/data-brokers-list
+      researched: "2026-12-05"
+    - id: wyty
+      name: Wyty
+      email: ""
+      website: https://wyty.com
+      opt_out_url: https://www.wyty.com/remove/
+      region: us
+      category: people-search
+      notes: No email found on the broker's pages; opt_out_url returned HTTP 200 (form/page only).
+      sources:
+        - https://www.wyty.com/remove/
+        - https://github.com/cvs0/data-brokers-list
+      researched: "2026-12-05"
+    - id: zlookup
+      name: Zlookup
+      email: ""
+      website: https://zlookup.com
+      opt_out_url: https://www.zlookup.com/opt_out
+      region: us
+      category: people-search
+      notes: No email found on the broker's pages; opt_out_url returned HTTP 200 (form/page only).
+      sources:
+        - https://www.zlookup.com/opt_out
+        - https://github.com/cvs0/data-brokers-list
+      researched: "2026-12-05"
+    - id: 411-ca
+      name: 411.ca
+      email: privacy@411.ca
+      website: https://411.ca
+      opt_out_url: https://411.ca/privacy-policy
+      region: global
+      category: people-search
+      notes: Email read from the broker's own page (see sources[0]); opt_out_url from the cvs0 list, HTTP 200.
+      countries:
+        - CA
+      sources:
+        - https://411.ca/privacy-policy
+        - https://github.com/cvs0/data-brokers-list
+      researched: "2026-12-05"
+    - id: alumni-us
+      name: Alumni US
+      email: ""
+      website: https://alumnius.net
+      opt_out_url: https://alumnius.net/opt-out
+      region: us
+      category: people-search
+      notes: No email found on the broker's pages; opt_out_url returned HTTP 200 (form/page only).
+      sources:
+        - https://alumnius.net/opt-out
+        - https://github.com/cvs0/data-brokers-list
+      researched: "2026-12-05"
+    - id: ancestry
+      name: Ancestry
+      email: ""
+      website: https://ancestry.com
+      opt_out_url: https://www.ancestry.com/c/legal/privacy-statement/privacystatement-2023-1-26
+      region: us
+      category: people-search
+      notes: No email found on the broker's pages; opt_out_url returned HTTP 200 (form/page only).
+      sources:
+        - https://www.ancestry.com/c/legal/privacy-statement/privacystatement-2023-1-26
+        - https://github.com/cvs0/data-brokers-list
+      researched: "2026-12-05"
+    - id: classmates-com
+      name: Classmates.com
+      email: ""
+      website: https://classmates.com
+      opt_out_url: https://www.classmates.com/about/privacy#p-8
+      region: us
+      category: people-search
+      notes: No email found on the broker's pages; opt_out_url returned HTTP 200 (form/page only).
+      sources:
+        - https://www.classmates.com/about/privacy#p-8
+        - https://github.com/cvs0/data-brokers-list
+      researched: "2026-12-05"
+    - id: emailsherlock
+      name: EmailSherlock
+      email: ""
+      website: https://emailsherlock.com
+      opt_out_url: https://www.emailsherlock.com/optout
+      region: us
+      category: people-search
+      notes: No email found on the broker's pages; opt_out_url returned HTTP 200 (form/page only).
+      sources:
+        - https://www.emailsherlock.com/optout
+        - https://github.com/cvs0/data-brokers-list
+      researched: "2026-12-05"
+    - id: facecheck
+      name: FaceCheck
+      email: ""
+      website: https://facecheck.id
+      opt_out_url: https://facecheck.id/Face-Search/Privacy
+      region: us
+      category: people-search
+      notes: No email found on the broker's pages; opt_out_url returned HTTP 200 (form/page only).
+      sources:
+        - https://facecheck.id/Face-Search/Privacy
+        - https://github.com/cvs0/data-brokers-list
+      researched: "2026-12-05"
+    - id: hiya
+      name: Hiya
+      email: dpo@hiya.com
+      website: https://hiya.com
+      opt_out_url: https://www.hiya.com/legal/privacy
+      region: us
+      category: people-search
+      notes: Email read from the broker's own page (see sources[0]); opt_out_url from the cvs0 list, HTTP 200.
+      sources:
+        - https://www.hiya.com/legal/privacy
+        - https://github.com/cvs0/data-brokers-list
+      researched: "2026-12-05"
+    - id: myheritage
+      name: MyHeritage
+      email: dpo@myheritage.com
+      website: https://myheritage.com
+      opt_out_url: https://www.myheritage.com/FP/Company/popup-privacy-policy.php
+      region: us
+      category: people-search
+      notes: Email read from the broker's own page (see sources[0]); opt_out_url from the cvs0 list, HTTP 200.
+      sources:
+        - https://www.myheritage.ee/FP/Company/popup-privacy-policy.php
+        - https://www.myheritage.com/FP/Company/popup-privacy-policy.php
+        - https://github.com/cvs0/data-brokers-list
+      researched: "2026-12-05"
+    - id: national-cellular-directory
+      name: National Cellular Directory
+      email: privacy@nationalcellulardirectory.com
+      website: https://nationalcellulardirectory.com
+      opt_out_url: https://www.nationalcellulardirectory.com/optout/
+      region: us
+      category: people-search
+      notes: Email read from the broker's own page (see sources[0]); opt_out_url from the cvs0 list, HTTP 200.
+      sources:
+        - https://www.nationalcellulardirectory.com/optout/
+        - https://github.com/cvs0/data-brokers-list
+      researched: "2026-12-05"
+    - id: persopo
+      name: Persopo
+      email: ""
+      website: https://persopo.com
+      opt_out_url: https://persopo.com/opt-out.html
+      region: us
+      category: people-search
+      notes: No email found on the broker's pages; opt_out_url returned HTTP 200 (form/page only).
+      sources:
+        - https://persopo.com/opt-out.html
+        - https://github.com/cvs0/data-brokers-list
+      researched: "2026-12-05"
+    - id: phone-validator
+      name: Phone Validator
+      email: ""
+      website: https://phonevalidator.com
+      opt_out_url: https://www.phonevalidator.com/privacy-request
+      region: us
+      category: people-search
+      notes: No email found on the broker's pages; opt_out_url returned HTTP 200 (form/page only).
+      sources:
+        - https://www.phonevalidator.com/privacy-request
+        - https://github.com/cvs0/data-brokers-list
+      researched: "2026-12-05"
+    - id: pimeyes
+      name: PimEyes
+      email: dpo@pimeyes.com
+      website: https://pimeyes.com
+      opt_out_url: https://pimeyes.com/en/opt-out
+      region: us
+      category: people-search
+      notes: Email read from the broker's own page (see sources[0]); opt_out_url from the cvs0 list, HTTP 200.
+      sources:
+        - https://pimeyes.com/en/privacy-policy
+        - https://pimeyes.com/en/opt-out
+        - https://github.com/cvs0/data-brokers-list
+      researched: "2026-12-05"
+    - id: privateeye-confi-chek
+      name: PrivateEye (Confi-Chek)
+      email: ""
+      website: https://privateeye.com
+      opt_out_url: https://privateeye.com/removal
+      region: us
+      category: people-search
+      notes: No email found on the broker's pages; opt_out_url returned HTTP 200 (form/page only).
+      sources:
+        - https://privateeye.com/removal
+        - https://github.com/cvs0/data-brokers-list
+      researched: "2026-12-05"
+    - id: search-ch-telefonbuch
+      name: search.ch Telefonbuch
+      email: dataprivacy@localsearch.ch
+      website: https://search.ch
+      opt_out_url: https://search.ch/privacy
+      region: us
+      category: people-search
+      notes: Email read from the broker's own page (see sources[0]); opt_out_url from the cvs0 list, HTTP 200.
+      sources:
+        - https://search.ch/privacy
+        - https://github.com/cvs0/data-brokers-list
+      researched: "2026-12-05"
+    - id: searchquarry
+      name: SearchQuarry
+      email: privacy@searchquarry.com
+      website: https://members.searchquarry.com
+      opt_out_url: https://members.searchquarry.com/opt-out
+      region: us
+      category: people-search
+      notes: Email read from the broker's own page (see sources[0]); opt_out_url from the cvs0 list, HTTP 200.
+      sources:
+        - https://www.searchquarry.com:443/privacy-choices/
+        - https://members.searchquarry.com/opt-out
+        - https://github.com/cvs0/data-brokers-list
+      researched: "2026-12-05"
+    - id: skopenow
+      name: Skopenow
+      email: privacy@skopenow.com
+      website: https://skopenow.com
+      opt_out_url: https://www.skopenow.com/skopenow-privacy-preferences
+      region: us
+      category: people-search
+      notes: Email read from the broker's own page (see sources[0]); opt_out_url from the cvs0 list, HTTP 200.
+      sources:
+        - https://www.skopenow.com/privacy-policy
+        - https://www.skopenow.com/skopenow-privacy-preferences
+        - https://github.com/cvs0/data-brokers-list
+      researched: "2026-12-05"
+    - id: thepublicindex
+      name: ThePublicIndex
+      email: privacy_@thepublicindex.org
+      website: https://thepublicindex.org
+      opt_out_url: https://thepublicindex.org/optout
+      region: us
+      category: people-search
+      notes: Email read from the broker's own page (see sources[0]); opt_out_url from the cvs0 list, HTTP 200.
+      sources:
+        - https://thepublicindex.org/privacy
+        - https://thepublicindex.org/optout
+        - https://github.com/cvs0/data-brokers-list
+      researched: "2026-12-05"
+    - id: thisnumber
+      name: ThisNumber
+      email: ""
+      website: https://thisnumber.com
+      opt_out_url: https://www.thisnumber.com/opt-out
+      region: us
+      category: people-search
+      notes: No email found on the broker's pages; opt_out_url returned HTTP 200 (form/page only).
+      sources:
+        - https://www.thisnumber.com/opt-out
+        - https://github.com/cvs0/data-brokers-list
+      researched: "2026-12-05"
+    - id: white-pages-canada
+      name: White Pages Canada
+      email: ""
+      website: https://whitepagescanada.ca
+      opt_out_url: https://whitepagescanada.ca/remove-info.php
+      region: global
+      category: people-search
+      notes: No email found on the broker's pages; opt_out_url returned HTTP 200 (form/page only).
+      countries:
+        - CA
+      sources:
+        - https://whitepagescanada.ca/remove-info.php
+        - https://github.com/cvs0/data-brokers-list
+      researched: "2026-12-05"
+    - id: courtcasefinder
+      name: CourtCaseFinder
+      email: privacy@courtcasefinder.com
+      website: https://courtcasefinder.com
+      opt_out_url: https://courtcasefinder.com
+      region: us
+      category: people-search
+      notes: Email read from the broker's own page (see sources[0]); opt_out_url from the cvs0 list, HTTP 200.
+      sources:
+        - https://courtcasefinder.com/privacy
+        - https://courtcasefinder.com
+        - https://github.com/cvs0/data-brokers-list
+      researched: "2026-12-05"
+    - id: property-ca
+      name: Property.ca
+      email: ""
+      website: https://property.ca
+      opt_out_url: https://property.ca/privacy
+      region: global
+      category: people-search
+      notes: No email found on the broker's pages; opt_out_url returned HTTP 200 (form/page only).
+      countries:
+        - CA
+      sources:
+        - https://property.ca/privacy
+        - https://github.com/cvs0/data-brokers-list
+      researched: "2026-12-05"
+    - id: publicsalaries-com
+      name: PublicSalaries.com
+      email: ""
+      website: https://publicsalaries.com
+      opt_out_url: https://publicsalaries.com/privacy/
+      region: us
+      category: people-search
+      notes: No email found on the broker's pages; opt_out_url returned HTTP 200 (form/page only).
+      sources:
+        - https://publicsalaries.com/privacy/
+        - https://github.com/cvs0/data-brokers-list
+      researched: "2026-12-05"
+    - id: transparent-nevada
+      name: Transparent Nevada
+      email: ""
+      website: https://transparentnevada.com
+      opt_out_url: https://transparentnevada.com/privacy
+      region: us
+      category: people-search
+      notes: No email found on the broker's pages; opt_out_url returned HTTP 200 (form/page only).
+      sources:
+        - https://transparentnevada.com/privacy
+        - https://github.com/cvs0/data-brokers-list
+      researched: "2026-12-05"
+    - id: backgroundcheckers
+      name: BackgroundCheckers
+      email: ""
+      website: https://backgroundcheckers.net
+      opt_out_url: https://www.backgroundcheckers.net/optOut/name/landing
+      region: us
+      category: background-check
+      notes: No email found on the broker's pages; opt_out_url returned HTTP 200 (form/page only).
+      sources:
+        - https://www.backgroundcheckers.net/optOut/name/landing
+        - https://github.com/cvs0/data-brokers-list
+      researched: "2026-12-05"
+    - id: criminalregistry-org
+      name: CriminalRegistry.org
+      email: ""
+      website: https://criminalregistry.org
+      opt_out_url: https://criminalregistry.org/remove.php
+      region: us
+      category: background-check
+      notes: No email found on the broker's pages; opt_out_url returned HTTP 200 (form/page only).
+      sources:
+        - https://criminalregistry.org/remove.php
+        - https://github.com/cvs0/data-brokers-list
+      researched: "2026-12-05"
+    - id: delvepoint
+      name: Delvepoint
+      email: optout@delvepoint.com
+      website: https://delvepoint.com
+      opt_out_url: https://www.delvepoint.com/resources-privacy.html
+      region: us
+      category: background-check
+      notes: Email read from the broker's own page (see sources[0]); opt_out_url from the cvs0 list, HTTP 200.
+      sources:
+        - https://www.delvepoint.com/resources-privacy.html
+        - https://github.com/cvs0/data-brokers-list
+      researched: "2026-12-05"
+    - id: freebackgroundcheck-org
+      name: FreeBackgroundCheck.org
+      email: privacy@freebackgroundcheck.org
+      website: https://freebackgroundcheck.org
+      opt_out_url: https://www.freebackgroundcheck.org/
+      region: us
+      category: background-check
+      notes: Email read from the broker's own page (see sources[0]); opt_out_url from the cvs0 list, HTTP 200.
+      sources:
+        - https://freebackgroundcheck.org/privacy-policy.html?tab=privacy
+        - https://www.freebackgroundcheck.org/
+        - https://github.com/cvs0/data-brokers-list
+      researched: "2026-12-05"
+    - id: inmatessearcher
+      name: InmatesSearcher
+      email: ""
+      website: https://inmatessearcher.com
+      opt_out_url: https://www.inmatessearcher.com/optOut/name/landing
+      region: us
+      category: background-check
+      notes: No email found on the broker's pages; opt_out_url returned HTTP 200 (form/page only).
+      sources:
+        - https://www.inmatessearcher.com/optOut/name/landing
+        - https://github.com/cvs0/data-brokers-list
+      researched: "2026-12-05"
+    - id: irbsearch
+      name: IRBsearch
+      email: ""
+      website: https://app.irbsearch.com
+      opt_out_url: https://app.irbsearch.com/Rosa/personaldata/optout
+      region: us
+      category: background-check
+      notes: No email found on the broker's pages; opt_out_url returned HTTP 200 (form/page only).
+      sources:
+        - https://app.irbsearch.com/Rosa/personaldata/optout
+        - https://github.com/cvs0/data-brokers-list
+      researched: "2026-12-05"
+    - id: openroom
+      name: Openroom
+      email: privacy@openroom.ca
+      website: https://openroom.ca
+      opt_out_url: https://openroom.ca/privacy/
+      region: global
+      category: background-check
+      notes: Email read from the broker's own page (see sources[0]); opt_out_url from the cvs0 list, HTTP 200.
+      countries:
+        - CA
+      sources:
+        - https://openroom.ca/privacy/
+        - https://github.com/cvs0/data-brokers-list
+      researched: "2026-12-05"
+    - id: recentlybooked
+      name: RecentlyBooked
+      email: ""
+      website: https://recentlybooked.com
+      opt_out_url: https://recentlybooked.com/mugshot-removal-policy
+      region: us
+      category: background-check
+      notes: No email found on the broker's pages; opt_out_url returned HTTP 200 (form/page only).
+      sources:
+        - https://recentlybooked.com/mugshot-removal-policy
+        - https://github.com/cvs0/data-brokers-list
+      researched: "2026-12-05"
+    - id: tracers
+      name: Tracers
+      email: ""
+      website: https://tracers.com
+      opt_out_url: https://www.tracers.com/do-not-sell/
+      region: us
+      category: background-check
+      notes: No email found on the broker's pages; opt_out_url returned HTTP 200 (form/page only).
+      sources:
+        - https://www.tracers.com/do-not-sell/
+        - https://github.com/cvs0/data-brokers-list
+      researched: "2026-12-05"
+    - id: oracle-data-cloud
+      name: Oracle Data Cloud (BlueKai / Datalogix)
+      email: ""
+      website: https://www.oracle.com
+      opt_out_url: https://www.oracle.com/legal/privacy/privacy-choices/
+      region: global
+      category: marketing
+      notes: Oracle advertising data cloud; the privacy-choices page is reachable (HTTP 200) but states no email in the fetch. Persprotect lists privacy_ww@oracle.com (unconfirmed).
+      sources:
+        - https://github.com/cvs0/data-brokers-list
+        - https://www.oracle.com/legal/privacy/privacy-choices/
+      researched: "2026-12-05"
+    - id: neustar-transunion
+      name: Neustar (TransUnion)
+      email: ""
+      website: https://www.home.neustar
+      opt_out_url: https://privacychoices.home.neustar/
+      region: us
+      category: marketing
+      notes: Persprotect lists privacy@team.neustar (unconfirmed); privacy-choices portal reachable (HTTP 200).
+      sources:
+        - https://github.com/cvs0/data-brokers-list
+        - https://privacychoices.home.neustar/
+      researched: "2026-12-05"
+    - id: towerdata
+      name: TowerData / AtData consumer opt-out
+      email: ""
+      website: https://www.towerdata.com
+      opt_out_url: https://www.towerdata.com/ccpa-form
+      region: us
+      category: marketing
+      notes: Email-intelligence broker; CCPA form HTTP 200. Contact on its page is emailexperts@atdata.com (sales address, not used here).
+      sources:
+        - https://github.com/cvs0/data-brokers-list
+        - https://www.towerdata.com/ccpa-form
+      researched: "2026-12-05"
+    - id: gravy-analytics-unacast
+      name: Gravy Analytics (Unacast)
+      email: privacy@unacast.com
+      website: https://gravyanalytics.com
+      opt_out_url: https://www.unacast.com/opt-out
+      region: us
+      category: device-id-only
+      notes: Location-data broker; address read on gravyanalytics.com/unacast.com pages. Mobile-ad-ID based.
+      sources:
+        - https://gravyanalytics.com/opt-out-do-not-sell
+        - https://www.unacast.com/opt-out
+      researched: "2026-12-05"
+    - id: first-advantage
+      name: First Advantage
+      email: gdpr@fadv.com
+      website: https://fadv.com
+      opt_out_url: https://fadv.com/privacy-center/non-us-residents/your-rights/
+      region: global
+      category: background-check
+      notes: Background screening. Same page also lists usdataprivacy@fadv.com (US), privacy.canada@, privacy.latam@, privacy.sapac@, privacy.napac@fadv.com; webprivacy@fadv.com on the privacy guarantee page.
+      sources:
+        - https://fadv.com/privacy-center/non-us-residents/your-rights/
+        - https://fadv.com/legal-privacy-guarantee/
+      researched: "2026-12-05"
+    - id: tlo-transunion
+      name: TLO (TransUnion)
+      email: privacy@transunion.com
+      website: https://www.tloxp.com
+      opt_out_url: https://service.transunion.com/dss/ccpa_optout.page
+      region: us
+      category: people-search
+      notes: Investigative data (TLOxp) owned by TransUnion; address and opt-out read from tloxp.com / transunion.com privacy pages.
+      sources:
+        - https://www.transunion.com/privacy/transunion
+        - https://service.transunion.com/dss/ccpa_optout.page
+      researched: "2026-12-05"
+    - id: amedisys
+      name: Amedisys, Inc.
+      email: privacy@amedisys.com
+      website: https://www.amedisys.com
+      opt_out_url: https://www.amedisys.com/privacy-policy/
+      region: us
+      category: marketing
+      notes: Home-health company that appears in state data-broker registries (per Persprotect dataset).
+      sources:
+        - https://www.amedisys.com/privacy-policy/
+        - https://github.com/Persprotect/data-broker-opt-out-list
+      researched: "2026-12-05"
+    - id: genius-media
+      name: Genius Media Group, Inc.
+      email: privacy@genius.com
+      website: https://genius.com
+      region: global
+      category: marketing
+      notes: Lyrics/media site on state data-broker registries (Persprotect); gdpr@genius.com also on the privacy policy.
+      sources:
+        - https://genius.com/static/privacy_policy
+      researched: "2026-12-05"
+    - id: salary-com
+      name: Salary.com, LLC
+      email: privacy@salary.com
+      website: https://www.salary.com
+      opt_out_url: https://www.salary.com/legal/privacy-controls/
+      region: us
+      category: marketing
+      notes: Compensation-data company on state data-broker registries (Persprotect).
+      sources:
+        - https://www.salary.com/legal/privacy-controls/
+      researched: "2026-12-05"
+    - id: subsplash
+      name: Subsplash
+      email: privacy@subsplash.com
+      website: https://www.subsplash.com
+      opt_out_url: https://www.subsplash.com/legal/privacy
+      region: us
+      category: marketing
+      notes: On state data-broker registries (Persprotect).
+      sources:
+        - https://www.subsplash.com/legal/privacy
+      researched: "2026-12-05"
+    - id: redfin
+      name: Redfin Corporation
+      email: privacy@redfin.com
+      website: https://www.redfin.com
+      opt_out_url: https://support.redfin.com/hc/en-us/articles/38493151019419
+      region: us
+      category: marketing
+      notes: Real-estate portal on state data-broker registries (Persprotect).
+      sources:
+        - https://www.redfin.com/about/privacy-policy
+      researched: "2026-12-05"
+    - id: zumper
+      name: Zumper, Inc.
+      email: privacy@zumper.com
+      website: https://www.zumper.com
+      region: us
+      category: marketing
+      notes: Rental portal on state data-broker registries (Persprotect).
+      sources:
+        - https://www.zumper.com/privacy-policy
+      researched: "2026-12-05"
+    - id: scribd
+      name: Scribd, Inc.
+      email: privacy@scribd.com
+      website: https://www.scribd.com
+      region: global
+      category: marketing
+      notes: On state data-broker registries (Persprotect).
+      sources:
+        - https://support.scribd.com/hc/en-us/articles/210129366-Global-Privacy-Policy
+      researched: "2026-12-05"
+    - id: realtyhop
+      name: Realtyhop.com
+      email: privacy@realtyhop.com
+      website: https://www.realtyhop.com
+      opt_out_url: https://www.realtyhop.com/resources/realtyhop-redaction-request-system/
+      region: us
+      category: people-search
+      notes: Property portal with redaction request system.
+      sources:
+        - https://privacy.realtyhop.com/privacy-policy
+      researched: "2026-12-05"
+    - id: crif-high-mark
+      name: CRIF High Mark Credit Information Services
+      email: dpo@crifhighmark.com
+      website: https://www.crifhighmark.com
+      region: global
+      category: financial-b2b
+      notes: One of India's four credit bureaus. Address read on crifscore.com privacy policy.
+      countries:
+        - IN
+      sources:
+        - https://www.crifscore.com/privacy-policy
+      researched: "2026-12-05"
+    - id: creditinfo-uganda
+      name: Creditinfo Uganda
+      email: ug.dpo@creditinfo.com
+      website: https://creditinfo.co.ug
+      region: global
+      category: financial-b2b
+      notes: Credit bureau; the repo has other Creditinfo entities (Iceland, Malta, Lithuania, Estonia) but not Uganda.
+      countries:
+        - UG
+      sources:
+        - https://creditinfo.co.ug/privacy-notice/
+      researched: "2026-12-05"
+    - id: crib-sri-lanka
+      name: Credit Information Bureau of Sri Lanka (CRIB)
+      email: privacy@crib.lk
+      website: https://www.crib.lk
+      region: global
+      category: financial-b2b
+      countries:
+        - LK
+      sources:
+        - https://www.crib.lk/en/privacy-policy
+      researched: "2026-12-05"
+    - id: korea-credit-bureau
+      name: Korea Credit Bureau (KCB)
+      email: privacy@koreacb.com
+      website: https://koreacb.com
+      region: global
+      category: financial-b2b
+      countries:
+        - KR
+      sources:
+        - https://koreacb.com/kr/etc/policy_privacy
+      researched: "2026-12-05"
+    - id: cribis
+      name: CRIBIS (CRIF Group, Italy)
+      email: dirprivacy@cribis.com
+      website: https://www.cribis.com
+      region: eu
+      category: financial-b2b
+      notes: Italian business-information firm of the CRIF group.
+      countries:
+        - IT
+      sources:
+        - https://www.cribis.com/it/privacy-policy/
+      researched: "2026-12-05"
+    - id: atoka
+      name: Atoka (Spaziodati)
+      email: privacy@atoka.io
+      website: https://atoka.io
+      region: eu
+      category: financial-b2b
+      notes: Italian B2B company and decision-maker database.
+      countries:
+        - IT
+      sources:
+        - https://atoka.io/pages/en/data-privacy/
+      researched: "2026-12-05"
+    - id: societe-com
+      name: Societe.com
+      email: dpo@societe.com
+      website: https://www.societe.com
+      region: eu
+      category: financial-b2b
+      notes: French company register aggregator listing directors; DPO address from its data-protection policy.
+      countries:
+        - FR
+      sources:
+        - https://www.societe.com/pages/politique-de-protection-des-donnees-personnelles.html
+      researched: "2026-12-05"
+    - id: thomson-local
+      name: Thomson Local
+      email: dpo@thomsonlocal.com
+      website: https://www.thomsonlocal.com
+      region: eu
+      category: people-search
+      notes: UK business/phone directory.
+      countries:
+        - GB
+      sources:
+        - https://www.thomsonlocal.com/privacypolicy
+      researched: "2026-12-05"
+    - id: cifas
+      name: Cifas
+      email: ""
+      website: https://www.cifas.org.uk
+      opt_out_url: https://www.cifas.org.uk/dsar
+      region: eu
+      category: financial-b2b
+      notes: UK fraud-prevention database; subject access page only, no email on the pages read.
+      countries:
+        - GB
+      sources:
+        - https://www.cifas.org.uk/dsar
+      researched: "2026-12-05"
+    - id: lseg-world-check
+      name: LSEG Data & Analytics (World-Check)
+      email: dataprotectionofficer@lseg.com
+      website: https://www.lseg.com
+      region: global
+      category: financial-b2b
+      notes: Risk-screening database; privacy.enquiries@lseg.com also on the privacy statement.
+      sources:
+        - https://www.lseg.com/en/policies/privacy-statement
+      researched: "2026-12-05"
+    - id: dow-jones-risk
+      name: Dow Jones Risk & Compliance
+      email: privacypolicy@dowjones.com
+      website: https://www.dowjones.com
+      region: global
+      category: financial-b2b
+      notes: Factiva/Risk Center profiles.
+      sources:
+        - https://www.dowjones.com/privacy-notice/
+      researched: "2026-12-05"
+    - id: complyadvantage
+      name: ComplyAdvantage
+      email: ""
+      website: https://complyadvantage.com
+      opt_out_url: https://complyadvantage.com/do-not-sell-my-data/
+      region: global
+      category: financial-b2b
+      notes: Sanctions/PEP data provider; do-not-sell form linked on its site.
+      sources:
+        - https://complyadvantage.com/do-not-sell-my-data/
+      researched: "2026-12-05"
+    - id: synectics-solutions
+      name: Synectics Solutions
+      email: compliance@synectics-solutions.com
+      website: https://www.synectics-solutions.com
+      region: eu
+      category: financial-b2b
+      notes: UK fraud and identity data consortium operator (SIRA).
+      countries:
+        - GB
+      sources:
+        - https://www.synectics-solutions.com/privacy-policy
+      researched: "2026-12-05"
+    - id: fivecast
+      name: Fivecast
+      email: privacy@fivecast.com
+      website: https://www.fivecast.com
+      region: global
+      category: background-check
+      notes: Open-source intelligence tooling.
+      sources:
+        - https://www.fivecast.com/privacy-policy/
+      researched: "2026-12-05"
+    - id: cortera
+      name: Cortera (Moody's)
+      email: privacy@moodys.com
+      website: https://www.cortera.com
+      opt_out_url: https://survey.alchemer.com/s3/8249180/Do-Not-Sell-Request
+      region: us
+      category: financial-b2b
+      notes: US business credit data; Moody's group address from the Moody's privacy pages.
+      sources:
+        - https://www.moodys.com/web/en/us/legal/terms-of-use.html
+        - https://survey.alchemer.com/s3/8249180/Do-Not-Sell-Request
+      researched: "2026-12-05"
+    - id: merchantcircle
+      name: MerchantCircle
+      email: ""
+      website: https://www.merchantcircle.com
+      opt_out_url: https://privacyportal.onetrust.com/webform/27aa5d67-8136-4a08-ae4b-9860992e2375/a419e1e1-4937-4e26-8573-
+      region: us
+      category: marketing
+      notes: Business directory; OneTrust privacy-request form linked from its site (URL truncated in the fetch; re-open from the site footer).
+      sources:
+        - https://www.merchantcircle.com
+      researched: "2026-12-05"
+    - id: leadgenius
+      name: LeadGenius
+      email: privacy@leadgenius.com
+      website: https://www.leadgenius.com
+      opt_out_url: https://www.leadgenius.com/legal/ccpa#opt-out
+      region: us
+      category: marketing
+      notes: B2B contact data; optout@leadgenius.com also on the policy.
+      sources:
+        - https://www.leadgenius.com/legal/privacy
+      researched: "2026-12-05"
+    - id: kickfire
+      name: KickFire
+      email: privacy@kickfire.com
+      website: https://www.kickfire.com
+      region: us
+      category: marketing
+      notes: IP-to-company B2B data.
+      sources:
+        - https://www.kickfire.com/gdpr
+      researched: "2026-12-05"
+    - id: weborama
+      name: Weborama
+      email: privacy@weborama.com
+      website: https://www.weborama.com
+      region: eu
+      category: marketing
+      notes: French ad-targeting data company.
+      sources:
+        - https://www.weborama.com/privacy
+      researched: "2026-12-05"
+    - id: dunnhumby
+      name: dunnhumby
+      email: individualrights@dunnhumby.com
+      website: https://www.dunnhumby.com
+      region: eu
+      category: marketing
+      notes: Retail loyalty-card analytics (Tesco Clubcard data). Privacy notice is UK-focused; also operates in other countries.
+      countries:
+        - GB
+      sources:
+        - https://www.dunnhumby.com/privacy-notice/
+      researched: "2026-12-05"
+    - id: numeracle
+      name: Numeracle
+      email: privacy@numeracle.com
+      website: https://www.numeracle.com
+      region: us
+      category: device-id-only
+      notes: Caller-ID / call-reputation registry.
+      sources:
+        - https://www.numeracle.com/privacy-policy
+      researched: "2026-12-05"
+    - id: nomorobo
+      name: Nomorobo
+      email: privacy@nomorobo.com
+      website: https://www.nomorobo.com
+      region: us
+      category: device-id-only
+      notes: Caller-ID / robocall-blocking service.
+      sources:
+        - https://www.nomorobo.com/business/privacy/
+      researched: "2026-12-05"
+    - id: callerid-com
+      name: CallerID.com
+      email: privacy@callerid.com
+      website: https://www.callerid.com
+      region: us
+      category: people-search
+      notes: Reverse phone lookup.
+      sources:
+        - https://www.callerid.com/privacy
+      researched: "2026-12-05"
+    - id: search4faces
+      name: Search4faces
+      email: ""
+      website: https://search4faces.com
+      opt_out_url: https://search4faces.com/optout.html
+      region: global
+      category: requires-id
+      notes: Face search over social-network photos; opt-out form only.
+      sources:
+        - https://search4faces.com/optout.html
+      researched: "2026-12-05"
+    - id: creditorwatch
+      name: CreditorWatch
+      email: privacy@creditorwatch.com.au
+      website: https://creditorwatch.com.au
+      region: global
+      category: financial-b2b
+      notes: Australian commercial credit bureau (also holds individual directors/guarantors).
+      countries:
+        - AU
+      sources:
+        - https://creditorwatch.com.au/privacy/
+      researched: "2026-12-05"
+    - id: experian-malaysia
+      name: Experian Information Services Malaysia
+      email: dpomalaysia@experian.com
+      website: https://www.experian.com.my
+      region: global
+      category: financial-b2b
+      countries:
+        - MY
+      sources:
+        - https://www.experian.com.my/privacy-statement/
+      researched: "2026-12-05"
+    - id: experian-singapore
+      name: Experian Singapore
+      email: dposingapore@experian.com
+      website: https://www.experian.com.sg
+      region: global
+      category: financial-b2b
+      countries:
+        - SG
+      sources:
+        - https://www.experian.com.sg/privacy-policy/
+      researched: "2026-12-05"
+    - id: creditinfo-kenya
+      name: Creditinfo Kenya
+      email: dpocigroup@creditinfo.com
+      website: https://creditinfo.co.ke
+      region: global
+      category: financial-b2b
+      notes: Group DPO address from the Kenyan privacy policy.
+      countries:
+        - KE
+      sources:
+        - https://creditinfo.co.ke/privacy-policy/
+      researched: "2026-12-05"
+    - id: frontlobby
+      name: FrontLobby
+      email: support@frontlobby.com
+      website: https://frontlobby.com
+      opt_out_url: https://frontlobby.com/privacy-policy-canada/
+      region: global
+      category: financial-b2b
+      notes: Canadian privacy policy read. Deletion and consent withdrawal requests go to support at frontlobby.com or the Privacy Officer, 408-55 Water Street Office 8234, Vancouver BC V6B 1A1. No deletion process or deadline described; credit bureau data must be disputed with the bureaus or FrontLobby Dispute Process.
+      countries:
+        - CA
+      verification: May ask for specific information to confirm identity
+      sources:
+        - https://frontlobby.com/privacy-policy-canada/
+      researched: "2026-12-05"
+    - id: adapt-io
+      name: Adapt.io
+      email: support@adapt.io
+      website: https://www.adapt.io
+      opt_out_url: https://www.adapt.io/check-my-email
+      region: us
+      category: marketing
+      notes: Page offers a lookup where you enter your email to check whether your contact data is held; Adapt then emails you. No explicit deletion process, deadline or privacy address on the page; support at adapt.io is listed under Contact Us but not stated to handle privacy requests.
+      sources:
+        - https://www.adapt.io/check-my-email
+      researched: "2026-12-05"
+    - id: aeroleads
+      name: AeroLeads
+      email: hello@aeroleads.com
+      website: https://aeroleads.com
+      opt_out_url: https://aeroleads.com/gdpr
+      region: us
+      category: marketing
+      notes: GDPR page read. Deletion via the Request Data Removal button or Remove my data footer link; other rights (access, rectification, restriction, objection) via the contact page aeroleads.com/contact; hello at aeroleads.com listed for privacy questions. No verification detail or deadline. Says removed data may reappear if collected again.
+      sources:
+        - https://aeroleads.com/gdpr
+      researched: "2026-12-05"
+    - id: arounddeal
+      name: AroundDeal
+      email: ""
+      website: https://www.arounddeal.com
+      opt_out_url: https://www.arounddeal.com/remove-profile
+      region: us
+      category: marketing
+      notes: Web form only, no email shown. Form requires name, company, email, AroundDeal profile URL, public LinkedIn link and country; used only for verification. No deadline stated.
+      verification: Name, company, email, profile URL, LinkedIn link, country
+      sources:
+        - https://www.arounddeal.com/remove-profile
+      researched: "2026-12-05"
+    - id: voilanorbert
+      name: VoilaNorbert
+      email: support@voilanorbert.com
+      website: https://www.voilanorbert.com
+      opt_out_url: https://www.voilanorbert.com/privacy-policy/
+      region: us
+      category: marketing
+      notes: Privacy policy read. Opt-out and deletion/CCPA requests by email to support at voilanorbert.com or mail to VoilaNorbert LLC, 1920 E. Riverside Drive Suite A120-116, Austin TX 78741. No verification or deadline stated; data may be kept as needed for stated purposes.
+      sources:
+        - https://www.voilanorbert.com/privacy-policy/
+      researched: "2026-12-05"
+    - id: mineralholders
+      name: MineralHolders
+      email: support@mineralholders.com
+      website: https://www.mineralholders.com
+      opt_out_url: https://www.mineralholders.com/opt-out
+      region: us
+      category: people-search
+      notes: 'Opt-out form read: name, email, names or links to remove, and confirm the full address(es) on file. Email support at mineralholders.com listed. Says it will respond as soon as possible; no fixed deadline.'
+      verification: Confirm full address(es) on file
+      sources:
+        - https://www.mineralholders.com/opt-out
+      researched: "2026-12-05"
+    - id: verifyrecords
+      name: VerifyRecords (InfoPay)
+      email: support@verifyrecords.com
+      website: https://verifyrecords.com
+      opt_out_url: https://verifyrecords.com/optout.html
+      region: us
+      category: background-check
+      notes: Opt-out page read. Email support at verifyrecords.com recommended; also fax (617) 507-0410 or mail to Data Management Department, Verifyrecords.com, PO Box 990142, Boston MA 02199. No verification or removal deadline stated.
+      sources:
+        - https://verifyrecords.com/optout.html
+      researched: "2026-12-05"
+    - id: absolute-people-search
+      name: Absolute People Search
+      email: ""
+      website: https://absolutepeoplesearch.com
+      opt_out_url: https://absolutepeoplesearch.com/public.php?funct=optout
+      region: us
+      category: people-search
+      notes: Opt-out page URL given in the list but the fetch returned HTTP 403, so it could not be read. No email found; use the web opt-out page. Requirements and deadline unknown.
+      sources:
+        - https://absolutepeoplesearch.com/public.php?funct=optout
+      researched: "2026-12-05"
+    - id: address-scoop
+      name: Address Scoop
+      email: support@addressscoop.com
+      website: https://www.addressscoop.com
+      opt_out_url: https://www.addressscoop.com/opt-out/
+      region: us
+      category: people-search
+      notes: 'Opt-out page read: form (has a CAPTCHA, enter as much info as possible), phone (888) 217-4468, or email support at addressscoop.com. Must be 16 or older, no account needed. Removal approximately 7-14 days after receipt.'
+      response_time: approximately 7-14 days
+      sources:
+        - https://www.addressscoop.com/opt-out/
+      researched: "2026-12-05"
+    - id: gedmatch
+      name: GEDmatch
+      email: support@gedmatch.com
+      website: https://www.gedmatch.com
+      opt_out_url: https://www.gedmatch.com/privacy-security/
+      region: us
+      category: people-search
+      notes: 'Privacy page read. Deletion is self-service: log in, click the pencil icon by the kit, Kit Removal tab, DELETE; repeat per kit. Only a general address support at gedmatch.com is listed, no privacy email, verification or deadline stated. Genetic genealogy database.'
+      sources:
+        - https://www.gedmatch.com/privacy-security/
+      researched: "2026-12-05"
+    - id: personpages
+      name: Personpages
+      email: removals@personpages.com
+      website: https://personpages.com
+      opt_out_url: https://personpages.com/data-removal
+      region: us
+      category: people-search
+      notes: Data removal page read. Form or email removals at personpages.com with profile URL and verification; appeals to appeals at personpages.com. Acknowledgment within 24 hours; delisting within 7 business days of successful verification, search-engine cache follows in 2-14 days more. Agents, guardians and next of kin may file.
+      verification: 'One of: dated selfie with note, redacted government photo ID, agent letterhead letter, or matching public email address'
+      response_time: 7 business days after verification
+      sources:
+        - https://personpages.com/data-removal
+      researched: "2026-12-05"
+    - id: phonenumbers-org
+      name: PhoneNumbers.org
+      email: ""
+      website: https://phonenumbers.org
+      opt_out_url: https://infotracer.com/optout/
+      region: us
+      category: people-search
+      notes: Privacy policy read. Removal and state privacy requests are submitted through the InfoTracer opt-out form at infotracer.com/optout (affiliated service). No email address, verification or deadline stated.
+      sources:
+        - https://phonenumbers.org/privacy/
+      researched: "2026-12-05"
+    - id: allpeople
+      name: AllPeople
+      email: ""
+      website: https://allpeople.com
+      opt_out_url: https://allpeople.com/removal
+      region: us
+      category: people-search
+      notes: 'Read the removal page after a short security interstitial cleared on its own. Process: tick the agreement and human-check boxes, click Begin Removal Process, search for your record, click Remove, then confirm via an emailed link. Page says removal may take up to 72 hours. Web form only; no privacy email seen on this page. The form has a robot check so it must be completed by the person.'
+      sources:
+        - https://allpeople.com/removal
+      researched: "2026-12-05"
+    - id: data-axle-canada
+      name: Data Axle Canada
+      email: privacyteam@data-axle.com
+      website: https://www.dataaxlecanada.ca
+      opt_out_url: https://www.data-axle.com/privacy-rights-request/
+      region: global
+      category: marketing
+      notes: 'Read the Data Axle Canada privacy policy (Cloudflare interstitial cleared on its own). It says opt-out of the database is explained in the section Additional Choices About Your Personal Information and links the parent company Consumer Privacy Rights Request form (data-axle.com/privacy-rights-request) and an Authorized Agent form. Addresses printed on the page: privacyteam at data-axle.com and CustomerService.CA at data-axle.com (Mississauga office, 800.565.7224). The opt-out section text and any reply deadline were not fully read. Marketing data broker.'
+      countries:
+        - CA
+      sources:
+        - https://www.dataaxlecanada.ca/privacy-policy/
+      researched: "2026-12-05"
+    - id: privatenumberchecker
+      name: PrivateNumberChecker
+      email: ""
+      website: https://www.privatenumberchecker.com
+      opt_out_url: https://www.privatenumberchecker.com/removalrequest/
+      region: us
+      category: people-search
+      notes: 'Removal request page could not be read: Cloudflare returned error 526 (invalid origin SSL certificate) on 2026-12-05 after a security interstitial. Route is the web removal-request URL only; no privacy email found. Re-check later.'
+      sources:
+        - https://www.privatenumberchecker.com/removalrequest/
+      researched: "2026-12-05"
+    - id: propertyiq
+      name: PropertyIQ
+      email: ""
+      website: https://www.propertyiq.com
+      opt_out_url: https://www.propertyiq.com/opt-out/address-search
+      region: us
+      category: people-search
+      notes: 'Opt-out URL (address search based) could not be read: the CDN returned an error page (request could not be satisfied) on 2026-12-05. Route is the web opt-out URL only; no email found. Re-check later.'
+      sources:
+        - https://www.propertyiq.com/opt-out/address-search
+      researched: "2026-12-05"
+    - id: idcrawl
+      name: IDCrawl
+      email: support@idcrawl.com
+      website: https://www.idcrawl.com
+      opt_out_url: https://www.idcrawl.com/remove-my-information
+      region: us
+      category: people-search
+      notes: Read the removal page. Form asks for the URL of your IDCrawl profile page and an email address; IDCrawl then emails a verification link to complete removal. For help finding the profile URL it lists support at idcrawl.com (support@idcrawl.com). No deadline stated. Form must not be pre-submitted by us.
+      sources:
+        - https://www.idcrawl.com/remove-my-information
+      researched: "2026-12-05"
+    - id: nocallername
+      name: NoCallerName
+      email: ""
+      website: https://nocallername.com
+      opt_out_url: https://nocallername.com/privacy
+      region: us
+      category: people-search
+      notes: 'Read the privacy policy (updated Nov 19 2026). US and Canada phone-number spam lookup site; says it holds no names or addresses of people, only carrier, FTC/FCC complaints, businesses from open map data and visitor reports. Removal requests go through an on-site removal request form (linked from the policy, form itself not opened); asks for phone number, country and state, relation to the number, name as signature and an email; control of the number can be proven by one-time code, agents upload an authorisation. It does not take a number page down on request alone but removes any business or name shown and removes whole pages where law requires. Stated deadlines: California 15 business days to hide a business or name, other requests 45 days; Canada 30 days; elsewhere 45 days; NJ Daniels Law protected persons 10 business days. No privacy email printed. Site first showed a Cloudflare check which cleared by itself.'
+      verification: Phone number, relation to it, email; optional one-time code or authorisation upload
+      response_time: 15 business days (CA name/business) to 45 days
+      sources:
+        - https://nocallername.com/privacy
+      researched: "2026-12-05"
+    - id: reversephone
+      name: ReversePhone
+      email: privacy@reversephone.com
+      website: https://www.reversephone.com
+      opt_out_url: https://www.reversephone.com/svc/optout/search/optouts
+      region: us
+      category: people-search
+      notes: 'Read the opt-out page. Web flow: search for your record, select it, confirm by emailing link sent to you; only one record can be removed through the online flow, extra records and reappearances via privacy at reversephone.com. Free, no membership needed. Removal reflected in about 24 hours. Daniels Law covered persons and international (non-US) data subject requests are handled by email to privacy at reversephone.com; international requests should include phone number(s) and full name. Covered persons give a screenshot or link to the record, or full name, date of birth, city and state, and email. Opt-out covers people search results only; other search services on the site may still show the name.'
+      sources:
+        - https://www.reversephone.com/svc/optout/search/optouts
+      researched: "2026-12-05"
+    - id: ufind-name
+      name: uFind.name
+      email: ""
+      website: https://ufind.name
+      opt_out_url: https://ufind.name/opt-out
+      region: us
+      category: people-search
+      notes: 'Read the opt-out page: a single web form asking for the URL of the profile page to remove (format https://ufind.name/FirstName+LastName). No email, verification or deadline stated on the page. Form not submitted. Site first showed a Cloudflare check which cleared by itself.'
+      sources:
+        - https://ufind.name/opt-out
+      researched: "2026-12-05"
+    - id: blockshopper
+      name: BlockShopper
+      email: contact@blockshopper.com
+      website: https://blockshopper.com
+      opt_out_url: https://blockshopper.com/privacy-policy
+      region: us
+      category: people-search
+      notes: Read the privacy policy (last updated Jan 14 2021). BlockShopper LLC, Chicago; property sales site. CCPA rights (know, delete, opt out of sale) are exercised by email to contact at blockshopper.com (info at blockshopper.com also listed) or by mail to 2045 W Grand Ave Ste B PMB 70012 Chicago IL 60612. Request must give enough information to verify identity and describe the request; response free within 45 days, extendable once by 45 days. Policy says it may have sold identifiers; a Do Not Sell My Personal Information link is in the footer (not opened). No dedicated opt-out form read. Site first showed a Cloudflare check which cleared by itself.
+      verification: Enough information to verify identity
+      response_time: 45 days (extendable by 45)
+      sources:
+        - https://blockshopper.com/privacy-policy
+      researched: "2026-12-05"
+    - id: njpropertyrecords
+      name: NJPropertyRecords
+      email: ""
+      website: https://njpropertyrecords.com
+      opt_out_url: https://njpropertyrecords.com/redaction
+      region: us
+      category: people-search
+      notes: Read the redaction page. Web redaction form asking for category, address or property URL, name, email, comments and a certification; not submitted. Daniels Law requests are processed automatically on submission; all other requests need confirmation by an email link sent to the address given. Redaction lasts one year or until a new sale or transfer is recorded, and does not carry to new addresses (new request per address). Search engines may take 5 to 7 days to drop the data. Property records for New Jersey only. No email address printed on the page. Site first showed a Cloudflare check which cleared by itself.
+      response_time: search engine removal 5-7 days
+      sources:
+        - https://njpropertyrecords.com/redaction
+      researched: "2026-12-05"
+    - id: propertyrecs
+      name: PropertyRecs
+      email: ""
+      website: https://propertyrecs.com
+      opt_out_url: https://dashboard.propertyrecs.com/opt-out
+      region: us
+      category: people-search
+      notes: 'Opt-out page is https://dashboard.propertyrecs.com/opt-out but it could not be read: the CloudFront distribution returned a 403 blocking the requesting country (Estonia). Process, verification and any email address unknown; try from a US connection.'
+      sources:
+        - https://dashboard.propertyrecs.com/opt-out
+      researched: "2026-12-05"
+    - id: quickpublicrecords
+      name: QuickPublicRecords
+      email: ""
+      website: https://www.quickpublicrecords.com
+      opt_out_url: https://www.quickpublicrecords.com/help-center/privacy-requests
+      region: us
+      category: people-search
+      notes: 'Privacy requests page is https://www.quickpublicrecords.com/help-center/privacy-requests but it could not be read: Cloudflare error 1009 says the site owner bans the requesting country (Estonia). Process, verification and any email address unknown; try from a US connection.'
+      sources:
+        - https://www.quickpublicrecords.com/help-center/privacy-requests
+      researched: "2026-12-05"
+    - id: reverse-canada
+      name: Reverse Canada
+      email: residential@reversecanada.com
+      website: https://www.reversecanada.com
+      opt_out_url: https://www.reversecanada.com/contact.php
+      region: global
+      category: people-search
+      notes: 'Contact page read. Residential listings: email residential at reversecanada.com with the full phone number including area code and whether to remove name and address or address only. Must be sent from a personal email account (anonymous requests not accepted); the site says only people with the same surname as the listing can submit. No screenshots or attachments. Processing can take over a week; repeat emails do not speed it up. Business listings go to corporate at reversecanada.com but the site says it will not remove business listings. Do not use the support address for listing changes. Deadline not stated beyond over a week.'
+      countries:
+        - CA
+      verification: Same surname as the listing, sent from a personal email
+      response_time: over a week
+      sources:
+        - https://www.reversecanada.com/contact.php
+      researched: "2026-12-05"
+    - id: revealphoneowner
+      name: RevealPhoneOwner
+      email: support@revealphoneowner.com
+      website: https://www.revealphoneowner.com
+      opt_out_url: https://www.revealphoneowner.com/data-removal/
+      region: us
+      category: people-search
+      notes: Home page lists Data Removal and Do Not Sell My Information links. The data-removal page rendered empty with a headless browser, so its steps were not read. Contact page prints support at revealphoneowner.com (support hours 8am-6pm PST). No verification or deadline stated on pages read.
+      sources:
+        - https://www.revealphoneowner.com
+        - https://www.revealphoneowner.com/contact-us/
+      researched: "2026-12-05"
+    - id: judyrecords
+      name: judyrecords
+      email: removal@judyrecords.com
+      website: https://www.judyrecords.com
+      opt_out_url: https://www.judyrecords.com/info
+      region: us
+      category: background-check
+      notes: 'Info page read. Removal: email removal at judyrecords.com with the links and supporting documentation; accepted only if the record was sealed or expunged by court order. To suppress a page from search engines email suppression at judyrecords.com with the links and a one or two sentence reason. Takes 5 to 7 business days. No identity verification described beyond the court-order proof.'
+      verification: Proof of sealing or expungement order
+      response_time: 5-7 business days
+      sources:
+        - https://www.judyrecords.com/info
+      researched: "2026-12-05"
+    - id: equifax-portugal
+      name: Equifax Portugal (Credinformacoes)
+      email: sac@equifax.pt
+      website: https://www.equifax.pt
+      opt_out_url: https://www.equifax.pt/legal/politica-de-privacidade/
+      region: eu
+      category: financial-b2b
+      notes: Portuguese privacy policy read. Controller is Credinformacoes - Informacoes de Credito, Lda, Rua Domingos Sequeira 27 3J, 1350-119 Lisboa. Rights requests (including objection and unsubscribing) go to sac at equifax.pt per the policy. No ID requirement or reply deadline located in the parts read.
+      countries:
+        - PT
+      sources:
+        - https://www.equifax.pt/legal/politica-de-privacidade/
+      researched: "2026-12-05"
+    - id: dropcontact
+      name: Dropcontact
+      email: support@dropcontact.io
+      website: https://www.dropcontact.com
+      opt_out_url: https://www.dropcontact.com/email-opt-out
+      region: eu
+      category: marketing
+      notes: Opt-out page read. Web form takes first name, last name and individual work email (personal, disposable and generic addresses not accepted), optionally the sender email; a confirmation link is emailed and the opt-out is only active once clicked. Dropcontact keeps a hash of the address and the confirmation timestamp. Questions go to support at dropcontact.io. No deadline stated. The email is for questions; the form is the real route.
+      countries:
+        - FR
+      verification: Email confirmation link to the work address
+      sources:
+        - https://www.dropcontact.com/email-opt-out
+      researched: "2026-12-05"
+    - id: lenso-ai
+      name: Lenso.ai
+      email: ""
+      website: https://lenso.ai
+      opt_out_url: https://lenso.ai/en/opt-out
+      region: global
+      category: people-search
+      notes: Opt-out page is titled Request to remove your images from lenso.ai search results (image opt-out request). The page is behind a Cloudflare bot check and could not be read, so the form fields, any email and verification are unknown.
+      sources:
+        - https://lenso.ai/en/opt-out
+      researched: "2026-12-05"
+    - id: radaris
+      name: Radaris
+      email: ""
+      website: https://radaris.com
+      opt_out_url: https://radaris.com/control/privacy
+      region: us
+      category: people-search
+      notes: Privacy page is behind a Cloudflare bot check and could not be read, so the opt-out steps, any email and verification are unknown. Route is the privacy page URL only.
+      sources:
+        - https://radaris.com/control/privacy
+      researched: "2026-12-05"
+    - id: manta
+      name: Manta
+      email: ""
+      website: https://www.manta.com
+      opt_out_url: https://www.manta.com
+      region: us
+      category: marketing
+      notes: Site is behind a Cloudflare bot check and could not be read, so no removal route or email was confirmed. Entry lists only the home page.
+      sources:
+        - https://www.manta.com
+      researched: "2026-12-05"
+    - id: biluppgifter-se
+      name: Biluppgifter.se
+      email: info@biluppgifter.se
+      website: https://biluppgifter.se
+      opt_out_url: https://biluppgifter.se/integritetspolicy/
+      region: eu
+      category: people-search
+      notes: 'Swedish vehicle-owner database run by Biluppgifter Sverige AB (org nr 556965-0798, Olofdalsvagen 40A, 302 41 Halmstad). Privacy policy last updated 2026-01-30, read in full in Swedish. The policy says the site is a database protected by the Swedish fundamental law on freedom of expression (YGL), with a named responsible publisher, so the Swedish personal data act does not apply where it would conflict, and the policy''s rights text mainly concerns registered members. For access, rectification, erasure, restriction or withdrawal of consent it says to send a written, signed request to the Halmstad address (an access extract is posted to your registered address within one month, free once a year) or to report errors to customer service at info at biluppgifter.se (replace ''at'' with @). Complaints: the Swedish data protection authority (the page says Datainspektionen). Gaps: there is no opt-out form; whether the public vehicle-owner pages are covered by erasure is not stated, and the constitutional protection may let them refuse.'
+      countries:
+        - SE
+      verification: Written request must be signed
+      response_time: Access extract posted within one month
+      sources:
+        - https://biluppgifter.se/integritetspolicy/
+      researched: "2026-12-05"
+    - id: names-and-facts
+      name: Names and Facts
+      email: ""
+      website: https://namesandfacts.com
+      opt_out_url: https://namesandfacts.com/do-not-sell-my-info
+      region: us
+      category: people-search
+      notes: 'US people-search site. Its opt-out page (read in a browser) accepts a do-not-sell opt-out only through a form that needs the URL of one specific profile page (not a search or results page) plus a short math question as a CAPTCHA, so a person or authorized agent must find their own profile first. No email address is shown on the page. Gaps: no reply deadline, verification step, retention or complaint route was stated on this page; the form was not submitted.'
+      sources:
+        - https://namesandfacts.com/do-not-sell-my-info
+      researched: "2026-12-05"
+    - id: 411-reverse-lookup-canada
+      name: 411 Reverse Lookup Canada
+      email: ""
+      website: https://www.411reverselookup.ca
+      opt_out_url: https://www.411reverselookup.ca/remove-info.php
+      region: global
+      category: people-search
+      notes: 'Web form titled Remove your Phone Number and Profile (screenshot supplied by the user). Required fields: full name, address, phone number and email address, then Submit. A separate link on the same page leads to a form to update the phone number and profile. No privacy email, reply time or verification step is stated on the page. Not submitted.'
+      countries:
+        - CA
+      sources:
+        - https://www.411reverselookup.ca/remove-info.php
+      researched: "2026-12-05"
+    - id: findmugshots
+      name: FindMugshots
+      email: ""
+      website: https://www.findmugshots.com
+      opt_out_url: https://www.findmugshots.com/optout
+      region: us
+      category: requires-id
+      notes: 'Opt-out policy text pasted by the user. Download and complete the Data Removal Request form linked on the opt-out page, then email it to the Data Management Department with proof of identity (state ID or driver''s license, with your photo and ID number redacted) and any court orders. The contact page https://www.findmugshots.com/contact-us (screenshot supplied by the user) is a web form with no email address: full name, email, subject, message and a verification code. It says removal is free, asks you to give the URL of the mugshot to speed things up, and says they may ask for evidence that the record was expunged, dismissed or sealed. Include a reason if one applies: law enforcement or public official at risk, identity theft victim, risk of physical harm, or a record that is incorrect or expunged; a URL of the record helps. Allow upwards of 30 days. Phone requests and incomplete requests are not processed. Removal is not guaranteed permanent, the original court or arrest record stays at its source, and search engine results can linger until re-indexed. States it is not a consumer reporting agency under the FCRA. Its privacy policy (effective July 14, 2015, pasted by the user, URL not captured) points to the same opt-out form and to a contact form, gives no email address, and says personal information may be sold, rented or leased to marketing partners, so asking them not to share it goes through the contact form.'
+      verification: State ID or driver's license, photo and ID number redacted
+      response_time: up to 30 days
+      sources:
+        - https://www.findmugshots.com/contact-us
+        - https://www.findmugshots.com/optout
+      researched: "2026-12-05"
+    - id: voteref
+      name: VoteRef (Voter Reference Foundation)
+      email: privacy@voterreferencefoundation.com
+      website: https://voteref.com
+      opt_out_url: https://voteref.com/Content/PrivacyPolicy
+      region: us
+      category: people-search
+      notes: 'Privacy policy read from text pasted by the user. VoteRef.com publishes voter registration rolls exactly as supplied by state and local election officials, and the policy says it does not apply to information provided by public bodies, so it offers no removal route for your voter record: that has to be changed with your election authority, and VoteRef then reflects the official data. What the policy does cover is data you gave VoteRef (newsletter, alerts, accounts): email privacy at voterreferencefoundation.com (replace ''at'' with @) to update or access that data or to be taken off email lists, and the same address for a child under 13. Operator: Voter Reference Foundation LLC, a subsidiary of Restoration Action, Inc. Not stated: reply time, retention period, deletion of voter-roll entries. The email is recorded for completeness; expect a reply that points you to the election office.'
+      sources:
+        - https://voteref.com/Content/PrivacyPolicy
+      researched: "2026-12-05"
+    - id: usa-people-search
+      name: USA People Search
+      email: ""
+      website: https://www.usa-people-search.com
+      opt_out_url: https://www.usa-people-search.com/removal
+      region: us
+      category: people-search
+      notes: 'Opt-out form page (screenshot supplied by the user). Steps: enter first name, last name and email and complete the Cloudflare human check; they email a link to the real opt-out form; click it within 24 hours (after that you need a new link); fill in the form so it matches the record you want removed; you get a confirmation page and a confirmation email. Allow 3 days for processing. You choose whether you are the subject of the request or an agent acting for them, and certify that. States the information is used only to process the request. Not submitted.'
+      verification: Email link sent to the address you provide, valid 24 hours
+      response_time: 3 days
+      sources:
+        - https://www.usa-people-search.com/removal
+      researched: "2026-12-05"
+    - id: peoplesearchnow
+      name: PeopleSearchNow
+      email: ""
+      website: https://www.peoplesearchnow.com
+      opt_out_url: https://www.peoplesearchnow.com/opt-out
+      region: us
+      category: people-search
+      notes: 'Opt-out form page (screenshot supplied by the user), the same process and wording as USA People Search, so likely the same operator (not stated on the page). Steps: enter first name, last name and email and pass the human check; they email a link to the real opt-out form; click it within 24 hours (after that you need a new link); fill in the form so it matches the record you want removed; you get a confirmation page and a confirmation email. Allow 3 days for processing. You choose whether you are the subject of the request or an agent acting for them. States the information is used only to process the request. Not submitted.'
+      verification: Email link sent to the address you provide, valid 24 hours
+      response_time: 3 days
+      sources:
+        - https://www.peoplesearchnow.com/opt-out
+      researched: "2026-12-05"
+    - id: national-public-data
+      name: National Public Data
+      email: ""
+      website: https://nationalpublicdata.com
+      opt_out_url: https://nationalpublicdata.com/optout.html
+      region: us
+      category: people-search
+      notes: 'Opt-out page (screenshot supplied by the user), titled Delete Your Profile. Steps: find your profile on nationalpublicdata.com and copy its unique URL, paste it into the box and click Request Removal, then enter your email on the next page and follow the final steps shown there. The page has a FAQ about the 2024 data breach and the 2024 SSN incident; those answers were not read. No email address, reply time or ID requirement is stated in what was seen. Not submitted.'
+      sources:
+        - https://nationalpublicdata.com/optout.html
+      researched: "2026-12-05"
     - id: "1819"
       name: 1819 miðlar
       email: 1819@1819.is
@@ -9686,6 +11394,8 @@ brokers:
       region: eu
       category: marketing
       notes: Swedish address-list seller (consumer addresses from the population register, about 8.5 million). The site has no working privacy page; this sales mailbox is the only contact on its pages. Lists are washed against NIX-Adresserat.
+      countries:
+        - SE
       language: sv
       sources:
         - https://adress.se/
@@ -9699,6 +11409,8 @@ brokers:
       region: eu
       category: marketing
       notes: Swedish address register seller (private persons, guardians, property owners and others). Its GDPR page names the data protection officers by email; info@adressleverantoren.se is the general mailbox. No dedicated data-subject form.
+      countries:
+        - SE
       language: sv
       parent: Adressleverantören i Sverige AB
       sources:
@@ -9752,6 +11464,8 @@ brokers:
       region: eu
       category: marketing
       notes: UK data marketing agency that receives consumer data from sources and supplies it to clients. Its policy gives this mailbox for access, correction and "who was my data shared with" requests. The YourOffers brand is not named on the policy page.
+      countries:
+        - GB
       parent: Aura Media Group Limited
       sources:
         - https://www.auramediagroup.co.uk/privacy-policy.html
@@ -9844,6 +11558,8 @@ brokers:
       region: eu
       category: people-search
       notes: Norwegian number-lookup and people and company search (Opplysning, Personsøk). The rights channel on its pages is the web form (listing removal by SMS code, access requests); this is the company contact address.
+      countries:
+        - "NO"
       language: "no"
       parent: Byndle AS
       sources:
@@ -9920,6 +11636,8 @@ brokers:
       region: eu
       category: marketing
       notes: UK B2B marketing data since 1992. Its privacy statement gives this address for updating data or requesting a copy.
+      countries:
+        - GB
       sources:
         - https://www.corpdata.co.uk
         - https://www.corpdata.co.uk/about-us-privacy-statement
@@ -9954,6 +11672,8 @@ brokers:
       region: eu
       category: marketing
       notes: UK B2B marketing database (Vista). Its privacy notice says to email with "Do not contact" in the subject, giving name, organisation and business postcode.
+      countries:
+        - GB
       sources:
         - https://datahq.co.uk
         - https://datahq.co.uk/legal/privacy-notice-for-business-database
@@ -9977,6 +11697,8 @@ brokers:
       region: global
       category: marketing
       notes: Brazilian data and mailing provider (LGPD). Rights go through the "Consulte seus Dados" form or this address, named as its DPO channel. It confirms identity with a copy of RG and CPF.
+      countries:
+        - BR
       sources:
         - https://www.datamailing.com.br
       researched: "2026-12-03"
@@ -9998,6 +11720,8 @@ brokers:
       region: eu
       category: data-intermediary
       notes: UK tracing and verification data supplier to utilities and finance; it shares data with third parties. Requests go to this address with first name, surname and postcode.
+      countries:
+        - GB
       sources:
         - https://dataondemand.co.uk
         - https://dataondemand.co.uk/privacy-policy/
@@ -10061,6 +11785,8 @@ brokers:
       region: global
       category: marketing
       notes: South African direct-marketing data company (POPIA). The opt-out form adds you to a suppression list; the address is on its privacy page.
+      countries:
+        - ZA
       sources:
         - https://www.dlhsa.co.za
         - https://www.dlhsa.co.za/opt-out.html
@@ -10327,6 +12053,8 @@ brokers:
       region: eu
       category: marketing
       notes: UK marketing list broker. On 2026-12-08 Selectabase asked us to route requests to its web opt-out form, because it needs a UK postal address to check its suppression list. It holds UK residential postal addresses only, no personal email or phone numbers. The DPO is selectabasedpo@dqmgrc.com.
+      countries:
+        - GB
       sources:
         - https://www.selectabase.co.uk/privacy-policy/
         - https://www.selectabase.co.uk/data-protection/data-optout/
@@ -10361,6 +12089,8 @@ brokers:
       region: eu
       category: data-intermediary
       notes: UK homemover and property-trigger data; for some clients it appends personal data (name, email) from third-party suppliers. Its policy also has a restriction-of-processing form.
+      countries:
+        - GB
       sources:
         - https://www.twentyci.co.uk/data-privacy-policy/
       researched: "2026-12-03"
@@ -10682,6 +12412,8 @@ brokers:
       region: global
       category: marketing
       notes: Australian direct-marketing data provider. Its policy says to give full name, current address and phone number when opting out, and that data may be disclosed overseas.
+      countries:
+        - AU
       sources:
         - https://listfactory.com.au/privacy-policy/
       researched: "2026-12-03"
@@ -10733,6 +12465,8 @@ brokers:
       region: eu
       category: marketing
       notes: Marketing address database used by other firms for new-customer acquisition. The German GmbH represents its Swiss parent in the EU and says to use its contact form for objections. The mailbox is the parent's address as printed on the German page.
+      countries:
+        - DE
       language: de
       parent: Media Information Systems AG
       sources:

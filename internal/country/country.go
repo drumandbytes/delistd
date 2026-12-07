@@ -23,7 +23,7 @@ var aliases = map[string]string{
 	"england": "GB", "scotland": "GB", "wales": "GB", "northern ireland": "GB",
 	"czech republic": "CZ", "the netherlands": "NL", "holland": "NL",
 	"usa": "US", "u.s.": "US", "u.s.a.": "US", "united states of america": "US", "america": "US",
-	"deutschland": "DE", "österreich": "AT", "españa": "ES", "italia": "IT",
+	"hong kong": "HK", "macau": "MO", "macao": "MO", "deutschland": "DE", "österreich": "AT", "españa": "ES", "italia": "IT",
 }
 
 // notCountries are x/text regions that aren't ISO 3166-1 countries: ISO's
