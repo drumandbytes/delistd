@@ -1,0 +1,51 @@
+GDPR artikli 77 kohane kaebus: {{.ControllerName}}
+Adressaat: {{.Authority}}
+
+Esitan GDPR artikli 77 alusel kaebuse allpool nimetatud vastutava töötleja peale, kes ei ole minu kustutamistaotlust täitnud.
+
+KAEBAJA
+- Nimi: {{.FullName}}
+- E-post: {{.Email}}
+{{- if .Address}}
+- Aadress: {{.Address}}
+{{- end}}
+{{- if .DateOfBirth}}
+- Sünniaeg: {{.DateOfBirth}}
+{{- end}}
+
+VASTUTAV TÖÖTLEJA
+- Nimi: {{.ControllerName}}
+{{- if .ControllerEmail}}
+- E-post: {{.ControllerEmail}}
+{{- end}}
+{{- if .ControllerWebsite}}
+- Veebileht: {{.ControllerWebsite}}
+{{- end}}
+
+ASJAOLUD
+{{- range .Requests}}
+- {{.Date}}: GDPR artikli 17 alusel esitatud kustutamistaotlus saadetud aadressile {{.Recipient}}{{if .MessageID}} (sõnumi ID {{.MessageID}}){{end}}
+{{- end}}
+- GDPR artikli 12 lõike 3 kohaselt pidi vastutav töötleja vastama ühe kuu jooksul, see tähendab hiljemalt {{.Deadline}}. See tähtaeg on möödunud.
+{{- if .Replies}}
+- Saadud vastused, millest ükski ei kustutanud minu andmeid:
+{{- range .Replies}}
+  - {{.Date}}: {{.Subject}} ({{.From}})
+{{- end}}
+{{- else}}
+- Ma ei ole saanud sisulist vastust.
+{{- end}}
+
+ALUSED
+Vastutav töötleja ei ole minu isikuandmeid põhjendamatu viivituseta kustutanud (artikli 17 lõige 1) ega pidanud kinni artikli 12 lõike 3 tähtajast. Samuti ei ole ta teatanud mulle tegevusetuse põhjuseid ega minu õigusest esitada kaebus, nagu nõuab artikli 12 lõige 4.
+
+MIDA MA PALUN
+1. Kaebus läbi vaadata.
+2. Kohustada vastutavat töötlejat minu isikuandmeid kustutama, kasutades artikli 58 lõike 2 kohaseid parandusvolitusi.
+3. Teavitada mind kaebuse käigust ja tulemusest artikli 77 lõike 2 kohaselt.
+
+Lisan Delistdi koostatud tõendusaruande: saadetud taotluse, kättetoimetamise andmed ja kõik saadud vastused.
+
+Lugupidamisega,
+{{.FullName}}
+{{.Today}}

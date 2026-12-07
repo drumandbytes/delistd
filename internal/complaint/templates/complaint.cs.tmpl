@@ -1,0 +1,51 @@
+Stížnost podle čl. 77 GDPR na {{.ControllerName}}
+Komu: {{.Authority}}
+
+Podávám stížnost podle čl. 77 obecného nařízení o ochraně osobních údajů (GDPR) na níže uvedeného správce, který nevyřídil mou žádost o výmaz.
+
+STĚŽOVATEL
+- Jméno: {{.FullName}}
+- E-mail: {{.Email}}
+{{- if .Address}}
+- Adresa: {{.Address}}
+{{- end}}
+{{- if .DateOfBirth}}
+- Datum narození: {{.DateOfBirth}}
+{{- end}}
+
+SPRÁVCE
+- Jméno: {{.ControllerName}}
+{{- if .ControllerEmail}}
+- E-mail: {{.ControllerEmail}}
+{{- end}}
+{{- if .ControllerWebsite}}
+- Web: {{.ControllerWebsite}}
+{{- end}}
+
+SKUTKOVÝ STAV
+{{- range .Requests}}
+- {{.Date}}: žádost o výmaz podle čl. 17 GDPR odeslaná na {{.Recipient}}{{if .MessageID}} (ID zprávy {{.MessageID}}){{end}}
+{{- end}}
+- Podle čl. 12 odst. 3 GDPR měl správce odpovědět do jednoho měsíce, tedy do {{.Deadline}}. Tato lhůta uplynula.
+{{- if .Replies}}
+- Obdržené odpovědi, z nichž žádná neprovedla výmaz mých údajů:
+{{- range .Replies}}
+  - {{.Date}}: {{.Subject}} ({{.From}})
+{{- end}}
+{{- else}}
+- Neobdržel(a) jsem žádnou věcnou odpověď.
+{{- end}}
+
+DŮVODY
+Správce neprovedl výmaz mých osobních údajů bez zbytečného odkladu (čl. 17 odst. 1) a nedodržel lhůtu podle čl. 12 odst. 3. Neinformoval mě ani o důvodech své nečinnosti, ani o mém právu podat stížnost, jak vyžaduje čl. 12 odst. 4.
+
+ČEHO SE DOMÁHÁM
+1. Aby tuto stížnost prošetřil.
+2. Aby správci nařídil výmaz mých osobních údajů v rámci nápravných pravomocí podle čl. 58 odst. 2.
+3. Aby mě informoval o postupu a výsledku stížnosti podle čl. 77 odst. 2.
+
+Přikládám důkazní zprávu vytvořenou nástrojem Delistd: žádost tak, jak byla odeslána, údaje o doručení a všechny obdržené odpovědi.
+
+S pozdravem,
+{{.FullName}}
+{{.Today}}

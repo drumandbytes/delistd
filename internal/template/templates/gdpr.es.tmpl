@@ -1,0 +1,60 @@
+Estimado equipo de privacidad de {{.BrokerName}}:
+
+Al amparo del artículo 17 del Reglamento General de Protección de Datos (RGPD), el derecho de supresión, les solicito que eliminen todos los datos personales que conservan sobre mí.
+
+DATOS PARA LOCALIZAR MIS REGISTROS
+- Nombre: {{.FullName}}
+{{- if .OtherNames}}
+- También conocido como: {{.OtherNames}}
+{{- end}}
+- Correo electrónico: {{.Email}}
+{{- if .OtherEmails}}
+- Otros correos electrónicos que he utilizado: {{.OtherEmails}}
+{{- end}}
+{{- if .Phone}}
+- Teléfono: {{.Phone}}
+{{- end}}
+{{- if .OtherPhones}}
+- Otros números de teléfono: {{.OtherPhones}}
+{{- end}}
+{{- if .Address}}
+- Dirección: {{.Address}}
+{{- end}}
+{{- if .City}}
+- Ciudad: {{.City}}
+{{- end}}
+{{- if .State}}
+- Provincia o región: {{.State}}
+{{- end}}
+{{- if .ZipCode}}
+- Código postal: {{.ZipCode}}
+{{- end}}
+{{- if .Country}}
+- País: {{.Country}}
+{{- end}}
+{{- if .OtherAddresses}}
+- Direcciones anteriores: {{.OtherAddresses}}
+{{- end}}
+{{- if .DateOfBirth}}
+- Fecha de nacimiento: {{.DateOfBirth}}
+{{- end}}
+
+MOTIVOS
+El artículo 17.1 me otorga el derecho a la supresión sin dilación indebida cuando, entre otros supuestos:
+- los datos ya no son necesarios para los fines para los que fueron recogidos;
+- retiro mi consentimiento y no existe otra base jurídica para el tratamiento;
+- me opongo al tratamiento y no prevalecen otros motivos legítimos; o
+- los datos han sido tratados ilícitamente.
+
+LO QUE LES SOLICITO
+1. Eliminar de sus bases de datos todos los datos personales sobre mí.
+2. Retirarlos de cualquier red de intermediarios de datos y acuerdo de intercambio con socios, e indicar a los destinatarios que hagan lo mismo.
+3. Confirmarme la eliminación por escrito.
+
+El artículo 12.3 les obliga a responder sin dilación indebida y, en cualquier caso, en el plazo de un mes desde la recepción de esta solicitud. De no hacerlo, podré presentar una reclamación ante la autoridad de control competente.
+
+Si necesitan algo más para verificar mi identidad o localizar mis registros, respondan a {{.Email}}. Pueden responder en español o en inglés.
+
+Atentamente,
+{{.FullName}}
+{{.Date}}

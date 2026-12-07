@@ -76,10 +76,8 @@ func runDraft(args []string, output string, regions, categories []string) error 
 	if err := engine.UseConfig(cfg); err != nil {
 		return fmt.Errorf("custom template: %w", err)
 	}
-	tmpl := cfg.Options.Template
-	if tmpl == "" {
-		tmpl = "gdpr"
-	}
+	tmpl := cfg.RequestTemplate(activeProfile.Country)
+	printLawNotice(cfg, activeProfile)
 
 	from := cfg.EmailForProfile(activeProfile).From
 	if from == "" {

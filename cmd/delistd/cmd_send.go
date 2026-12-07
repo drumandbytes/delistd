@@ -196,13 +196,14 @@ func applyDailyCap(store *history.Store, cfg *config.Config, activeProfile confi
 // email) and prints what happened.
 func sendLoop(cfg *config.Config, activeProfile config.NamedProfile, emailCfg config.EmailConfig, brokers []broker.Broker, tmplEngine *template.Engine, sender *email.SMTPSender, store *history.Store) error {
 	dry := cfg.Options.DryRun
+	printLawNotice(cfg, activeProfile)
 	var subject string          // of the email a dry run just rendered
 	var rateLimit time.Duration // nothing is sent in a dry run, so nothing to pace
 	if !dry {
 		rateLimit = time.Duration(cfg.Options.RateLimitMs) * time.Millisecond
 	}
 	batch := &email.Batch{
-		Sender: sender, Engine: tmplEngine, Template: cfg.Options.Template, Profile: activeProfile, From: emailCfg.From,
+		Sender: sender, Engine: tmplEngine, Template: cfg.RequestTemplate(activeProfile.Country), Profile: activeProfile, From: emailCfg.From,
 		RateLimit: rateLimit,
 		// same bound as the web: a silent server must not hang a cycle that holds the lock
 		SendTimeout: 30 * time.Second,
@@ -239,7 +240,7 @@ func sendLoop(cfg *config.Config, activeProfile config.NamedProfile, emailCfg co
 	}
 	if dry {
 		batch.Attempt = func(_ context.Context, b broker.Broker) (*history.Record, error) {
-			msg, err := tmplEngine.Render(cfg.Options.Template, activeProfile.Profile, b)
+			msg, err := tmplEngine.Render(cfg.RequestTemplate(activeProfile.Country), activeProfile.Profile, b)
 			if err != nil {
 				return nil, err
 			}
@@ -378,10 +379,8 @@ func runSendManual(cfg *config.Config, activeProfile config.NamedProfile, broker
 	if err := tmplEngine.UseConfig(cfg); err != nil {
 		return fmt.Errorf("custom template: %w", err)
 	}
-	tmplName := cfg.Options.Template
-	if tmplName == "" {
-		tmplName = "gdpr"
-	}
+	tmplName := cfg.RequestTemplate(activeProfile.Country)
+	printLawNotice(cfg, activeProfile)
 	from := cfg.EmailForProfile(activeProfile).From
 	if from == "" {
 		from = activeProfile.Email

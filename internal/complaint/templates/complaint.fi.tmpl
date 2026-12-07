@@ -1,0 +1,51 @@
+GDPR:n 77 artiklan mukainen valitus: {{.ControllerName}}
+Vastaanottaja: {{.Authority}}
+
+Teen GDPR:n 77 artiklan nojalla valituksen jäljempänä mainitusta rekisterinpitäjästä, joka ei ole toiminut poistopyyntöni mukaisesti.
+
+VALITTAJA
+- Nimi: {{.FullName}}
+- Sähköposti: {{.Email}}
+{{- if .Address}}
+- Osoite: {{.Address}}
+{{- end}}
+{{- if .DateOfBirth}}
+- Syntymäaika: {{.DateOfBirth}}
+{{- end}}
+
+REKISTERINPITÄJÄ
+- Nimi: {{.ControllerName}}
+{{- if .ControllerEmail}}
+- Sähköposti: {{.ControllerEmail}}
+{{- end}}
+{{- if .ControllerWebsite}}
+- Verkkosivusto: {{.ControllerWebsite}}
+{{- end}}
+
+TAUSTA
+{{- range .Requests}}
+- {{.Date}}: GDPR:n 17 artiklan mukainen poistopyyntö lähetetty osoitteeseen {{.Recipient}}{{if .MessageID}} (viestin tunniste {{.MessageID}}){{end}}
+{{- end}}
+- GDPR:n 12 artiklan 3 kohdan mukaan rekisterinpitäjän oli vastattava kuukauden kuluessa, eli viimeistään {{.Deadline}}. Määräaika on päättynyt.
+{{- if .Replies}}
+- Saadut vastaukset, joista mikään ei poistanut tietojani:
+{{- range .Replies}}
+  - {{.Date}}: {{.Subject}} ({{.From}})
+{{- end}}
+{{- else}}
+- En ole saanut asiasisältöistä vastausta.
+{{- end}}
+
+PERUSTEET
+Rekisterinpitäjä ei ole poistanut henkilötietojani viipymättä (17 artiklan 1 kohta) eikä noudattanut 12 artiklan 3 kohdan määräaikaa. Se ei myöskään ole ilmoittanut minulle toimimattomuutensa syitä eikä oikeudestani tehdä valitus, kuten 12 artiklan 4 kohta edellyttää.
+
+MITÄ PYYDÄN
+1. Tutkimaan tämän valituksen.
+2. Määräämään rekisterinpitäjän poistamaan henkilötietoni 58 artiklan 2 kohdan mukaisilla korjaavilla valtuuksillanne.
+3. Ilmoittamaan minulle valituksen etenemisestä ja lopputuloksesta 77 artiklan 2 kohdan mukaisesti.
+
+Liitän mukaan Delistdin tuottaman todisteraportin: lähetetyn pyynnön, toimitustiedot ja kaikki saadut vastaukset.
+
+Ystävällisin terveisin,
+{{.FullName}}
+{{.Today}}

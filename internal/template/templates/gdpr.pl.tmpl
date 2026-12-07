@@ -1,0 +1,60 @@
+Szanowny zespół ds. ochrony danych {{.BrokerName}},
+
+Na podstawie art. 17 Ogólnego rozporządzenia o ochronie danych (RODO), prawa do usunięcia danych, proszę o usunięcie wszystkich danych osobowych, które Państwo o mnie przetwarzają.
+
+DANE POZWALAJĄCE ZNALEŹĆ MOJE REKORDY
+- Imię i nazwisko: {{.FullName}}
+{{- if .OtherNames}}
+- Występuję także jako: {{.OtherNames}}
+{{- end}}
+- E-mail: {{.Email}}
+{{- if .OtherEmails}}
+- Inne używane przeze mnie adresy e-mail: {{.OtherEmails}}
+{{- end}}
+{{- if .Phone}}
+- Telefon: {{.Phone}}
+{{- end}}
+{{- if .OtherPhones}}
+- Inne numery telefonu: {{.OtherPhones}}
+{{- end}}
+{{- if .Address}}
+- Adres: {{.Address}}
+{{- end}}
+{{- if .City}}
+- Miejscowość: {{.City}}
+{{- end}}
+{{- if .State}}
+- Województwo lub region: {{.State}}
+{{- end}}
+{{- if .ZipCode}}
+- Kod pocztowy: {{.ZipCode}}
+{{- end}}
+{{- if .Country}}
+- Kraj: {{.Country}}
+{{- end}}
+{{- if .OtherAddresses}}
+- Poprzednie adresy: {{.OtherAddresses}}
+{{- end}}
+{{- if .DateOfBirth}}
+- Data urodzenia: {{.DateOfBirth}}
+{{- end}}
+
+PODSTAWY
+Art. 17 ust. 1 przyznaje mi prawo do niezwłocznego usunięcia danych, między innymi gdy:
+- dane nie są już niezbędne do celów, w których zostały zebrane;
+- cofam zgodę i nie istnieje inna podstawa prawna przetwarzania;
+- wnoszę sprzeciw wobec przetwarzania i nie występują nadrzędne prawnie uzasadnione podstawy przetwarzania; lub
+- dane były przetwarzane niezgodnie z prawem.
+
+O CO PROSZĘ
+1. O usunięcie wszystkich moich danych osobowych z Państwa baz danych.
+2. O usunięcie ich ze wszystkich sieci pośredników danych i ustaleń o udostępnianiu partnerom oraz o poinformowanie odbiorców, aby zrobili to samo.
+3. O pisemne potwierdzenie usunięcia danych.
+
+Art. 12 ust. 3 zobowiązuje Państwa do udzielenia odpowiedzi bez zbędnej zwłoki, najpóźniej w terminie miesiąca od otrzymania tego wniosku. W przeciwnym razie mogę złożyć skargę do właściwego organu nadzorczego.
+
+Jeśli potrzebują Państwo dodatkowych informacji, aby zweryfikować moją tożsamość lub odnaleźć moje dane, proszę odpowiedzieć na adres {{.Email}}. Mogą Państwo odpowiedzieć po polsku lub po angielsku.
+
+Z poważaniem,
+{{.FullName}}
+{{.Date}}

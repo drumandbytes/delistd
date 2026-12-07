@@ -27,7 +27,7 @@ func SendRemoval(ctx context.Context, s *SMTPSender, eng *template.Engine, tmpl 
 		BrokerID:   b.ID,
 		BrokerName: b.Name,
 		Email:      b.Email,
-		Template:   tmpl,
+		Template:   rendered.Template,
 		SentAt:     time.Now(),
 		Status:     history.StatusSent,
 		MessageID:  result.MessageID,

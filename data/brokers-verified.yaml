@@ -65,6 +65,7 @@ brokers:
       notes: Replied "no data stored about you" (2026-08-21) - no further action taken. EU credit-reference / data-intelligence bureau with a direct privacy contact.
       countries:
         - DE
+      language: de
     - id: creditsafe
       name: Creditsafe
       email: eudpo@creditsafe.com
@@ -341,6 +342,7 @@ brokers:
       region: eu
       category: marketing
       notes: Added 2026-08-20 from their privacy policy contact section. Not previously in the campaign.
+      language: sk
     - id: schufa
       name: SCHUFA Holding AG
       email: datenschutz@schufa.de
@@ -350,6 +352,7 @@ brokers:
       notes: Added 2026-09-12 from their GDPR/data-protection contact page - the major German consumer credit bureau. Their own materials note they steer requesters toward a paid "Bonitatsauskunft" product first; the free Art. 15 GDPR access/erasure request is a separate legal right.
       countries:
         - DE
+      language: de
     - id: crif
       name: CRIF S.p.A.
       email: dirprivacy@crif.com
@@ -373,6 +376,7 @@ brokers:
       notes: Added 2026-09-12 from their data-protection contact page - German address/geo-marketing data broker (Deutsche Post subsidiary).
       countries:
         - DE
+      language: de
     - id: adform
       name: Adform A/S
       email: dpo@adform.com

@@ -1,0 +1,51 @@
+Petição de titular à ANPD contra {{.ControllerName}} (LGPD, art. 18, § 1º)
+À atenção de: {{.Authority}}
+
+Apresento petição, nos termos do art. 18, § 1º, e do art. 55-J, V, da Lei nº 13.709/2018 (LGPD), contra o controlador abaixo, que não solucionou meu requerimento de eliminação de dados pessoais apresentado a ele previamente.
+
+TITULAR
+- Nome: {{.FullName}}
+- E-mail: {{.Email}}
+{{- if .Address}}
+- Endereço: {{.Address}}
+{{- end}}
+{{- if .DateOfBirth}}
+- Data de nascimento: {{.DateOfBirth}}
+{{- end}}
+
+CONTROLADOR
+- Nome: {{.ControllerName}}
+{{- if .ControllerEmail}}
+- E-mail: {{.ControllerEmail}}
+{{- end}}
+{{- if .ControllerWebsite}}
+- Site: {{.ControllerWebsite}}
+{{- end}}
+
+FATOS
+{{- range .Requests}}
+- {{.Date}}: requerimento de eliminação de dados (LGPD, art. 18, IV, VI e § 2º) enviado ao controlador em {{.Recipient}}{{if .MessageID}} (ID da mensagem {{.MessageID}}){{end}}
+{{- end}}
+- Neste requerimento pedi resposta até {{.Deadline}}. Esse prazo terminou sem resposta substantiva.
+{{- if .Replies}}
+- Respostas recebidas, nenhuma das quais eliminou meus dados:
+{{- range .Replies}}
+  - {{.Date}}: {{.Subject}} ({{.From}})
+{{- end}}
+{{- else}}
+- Não recebi nenhuma resposta quanto ao mérito.
+{{- end}}
+
+FUNDAMENTOS
+O controlador não eliminou meus dados pessoais nem informou, como exige o art. 18, § 4º, que não é o agente de tratamento ou as razões de fato ou de direito que impedem a providência imediata. A LGPD se aplica ao tratamento de dados de indivíduos localizados no território nacional (art. 3º, II e III). Até onde sei, o tratamento não se enquadra em nenhuma hipótese de conservação do art. 16.
+
+O QUE REQUEIRO
+1. Que a ANPD receba e analise esta petição.
+2. Que determine ao controlador que atenda meu requerimento e elimine meus dados pessoais, ou que me informe as providências adotadas.
+3. Que me informe o andamento e o resultado da análise.
+
+Anexo o relatório de provas gerado pelo Delistd: o requerimento como foi enviado, os dados de entrega e todas as respostas recebidas.
+
+Atenciosamente,
+{{.FullName}}
+{{.Today}}

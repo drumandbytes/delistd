@@ -90,13 +90,27 @@ type EvidenceSummary struct {
 	PastDeadline     []string `json:"past_deadline_no_reply"`
 }
 
+// baseTemplate drops a language suffix: "gdpr.de" is the German gdpr letter.
+func baseTemplate(name string) string {
+	base, _, _ := strings.Cut(name, ".")
+	return base
+}
+
 // legalBasisFor returns the citation and statutory deadline for a template name.
 func legalBasisFor(templateName string) string {
-	switch templateName {
+	switch baseTemplate(templateName) {
 	case "gdpr":
 		return "GDPR Article 17 (Right to Erasure). The controller must respond within one month (Article 12(3))."
 	case "ccpa":
 		return "CCPA / California Civil Code § 1798.105 (Right to Delete). The business must respond within 45 days (§ 1798.130)."
+	case "lgpd":
+		return "Brazil LGPD (Lei 13.709/2018), art. 18. The law sets no deadline for erasure; a response within 15 days was requested."
+	case "lfpdppp":
+		return "Mexico LFPDPPP, ARCO rights (cancelación, arts. 24 and 26). The controller must respond within 20 business days (art. 31)."
+	case "lpdp":
+		return "Argentina Ley 25.326, art. 16 (supresión). A response within 30 days was requested."
+	case "popia":
+		return "South Africa POPIA, section 24 and section 11(3). A response within 30 days was requested; the Act sets no fixed deadline."
 	default:
 		return "Multiple privacy laws (GDPR, CCPA/CPRA, VCDPA, CPA). A response within 30 days was requested."
 	}
@@ -115,7 +129,7 @@ func substantiveResponse(responseType string) bool {
 
 // deadlineFor returns the statutory response deadline for a request.
 func deadlineFor(templateName string, sentAt time.Time) time.Time {
-	switch templateName {
+	switch baseTemplate(templateName) {
 	case "ccpa":
 		return sentAt.AddDate(0, 0, 45)
 	case "gdpr":
@@ -200,7 +214,10 @@ func Build(
 				Error:      req.Error,
 			}
 			if b != nil {
-				if email, err := engine.Render(req.Template, profile, *b); err == nil {
+				// A plain "gdpr" record predates localized letters: it was sent in English.
+				eb := *b
+				eb.Language = ""
+				if email, err := engine.Render(req.Template, profile, eb); err == nil {
 					re.RenderedSubject = email.Subject
 					re.RenderedBody = email.Body
 				}

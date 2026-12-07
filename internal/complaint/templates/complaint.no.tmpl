@@ -1,0 +1,51 @@
+Klage etter artikkel 77 i GDPR mot {{.ControllerName}}
+Til: {{.Authority}}
+
+Jeg inngir en klage etter artikkel 77 i GDPR mot den behandlingsansvarlige nedenfor, som ikke har fulgt opp min forespørsel om sletting.
+
+KLAGER
+- Navn: {{.FullName}}
+- E-post: {{.Email}}
+{{- if .Address}}
+- Adresse: {{.Address}}
+{{- end}}
+{{- if .DateOfBirth}}
+- Fødselsdato: {{.DateOfBirth}}
+{{- end}}
+
+BEHANDLINGSANSVARLIG
+- Navn: {{.ControllerName}}
+{{- if .ControllerEmail}}
+- E-post: {{.ControllerEmail}}
+{{- end}}
+{{- if .ControllerWebsite}}
+- Nettsted: {{.ControllerWebsite}}
+{{- end}}
+
+FAKTA
+{{- range .Requests}}
+- {{.Date}}: forespørsel om sletting etter artikkel 17 i GDPR sendt til {{.Recipient}}{{if .MessageID}} (melding-ID {{.MessageID}}){{end}}
+{{- end}}
+- Etter artikkel 12 nr. 3 i GDPR skulle den behandlingsansvarlige svare innen én måned, altså senest {{.Deadline}}. Fristen er utløpt.
+{{- if .Replies}}
+- Mottatte svar, hvorav ingen har slettet opplysningene mine:
+{{- range .Replies}}
+  - {{.Date}}: {{.Subject}} ({{.From}})
+{{- end}}
+{{- else}}
+- Jeg har ikke fått noe svar i sak.
+{{- end}}
+
+GRUNNLAG
+Den behandlingsansvarlige har ikke slettet personopplysningene mine uten ugrunnet opphold (artikkel 17 nr. 1) og har ikke overholdt fristen i artikkel 12 nr. 3. Den har heller ikke opplyst meg om grunnene til passiviteten eller om retten til å klage, slik artikkel 12 nr. 4 krever.
+
+HVA JEG BER OM
+1. At dere behandler denne klagen.
+2. At dere pålegger den behandlingsansvarlige å slette personopplysningene mine, med hjemmel i korrigerende myndighet etter artikkel 58 nr. 2.
+3. At dere holder meg orientert om fremdriften og utfallet av klagen, jf. artikkel 77 nr. 2.
+
+Jeg legger ved bevisrapporten som Delistd har laget: forespørselen slik den ble sendt, leveringsdata og alle mottatte svar.
+
+Med vennlig hilsen,
+{{.FullName}}
+{{.Today}}

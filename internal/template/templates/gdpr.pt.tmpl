@@ -1,0 +1,60 @@
+Caros Senhores da equipa de privacidade da {{.BrokerName}},
+
+Ao abrigo do artigo 17.º do Regulamento Geral sobre a Proteção de Dados (RGPD), o direito ao apagamento, solicito que apaguem todos os dados pessoais que detêm sobre mim.
+
+DADOS PARA LOCALIZAR OS MEUS REGISTOS
+- Nome: {{.FullName}}
+{{- if .OtherNames}}
+- Também conhecido como: {{.OtherNames}}
+{{- end}}
+- E-mail: {{.Email}}
+{{- if .OtherEmails}}
+- Outros endereços de e-mail que utilizei: {{.OtherEmails}}
+{{- end}}
+{{- if .Phone}}
+- Telefone: {{.Phone}}
+{{- end}}
+{{- if .OtherPhones}}
+- Outros números de telefone: {{.OtherPhones}}
+{{- end}}
+{{- if .Address}}
+- Morada: {{.Address}}
+{{- end}}
+{{- if .City}}
+- Cidade: {{.City}}
+{{- end}}
+{{- if .State}}
+- Distrito ou região: {{.State}}
+{{- end}}
+{{- if .ZipCode}}
+- Código postal: {{.ZipCode}}
+{{- end}}
+{{- if .Country}}
+- País: {{.Country}}
+{{- end}}
+{{- if .OtherAddresses}}
+- Moradas anteriores: {{.OtherAddresses}}
+{{- end}}
+{{- if .DateOfBirth}}
+- Data de nascimento: {{.DateOfBirth}}
+{{- end}}
+
+FUNDAMENTOS
+O artigo 17.º, n.º 1, confere-me o direito ao apagamento sem demora injustificada quando, entre outros casos:
+- os dados deixaram de ser necessários para as finalidades que motivaram a sua recolha;
+- retiro o meu consentimento e não existe outro fundamento jurídico para o tratamento;
+- me oponho ao tratamento e não existem interesses legítimos prevalecentes; ou
+- os dados foram objeto de tratamento ilícito.
+
+O QUE SOLICITO
+1. Apagar dos vossos sistemas todos os dados pessoais que me dizem respeito.
+2. Retirá-los de quaisquer redes de corretores de dados e acordos de partilha com parceiros, e instruir os destinatários a fazer o mesmo.
+3. Confirmar-me o apagamento por escrito.
+
+O artigo 12.º, n.º 3, obriga-os a responder sem demora injustificada e, em qualquer caso, no prazo de um mês a contar da receção deste pedido. Caso contrário, poderei apresentar reclamação à autoridade de controlo competente.
+
+Se precisarem de mais alguma informação para verificar a minha identidade ou localizar os meus registos, respondam para {{.Email}}. Podem responder em português ou em inglês.
+
+Com os melhores cumprimentos,
+{{.FullName}}
+{{.Date}}

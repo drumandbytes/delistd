@@ -1,0 +1,51 @@
+Pritužba prema članku 77. GDPR-a protiv {{.ControllerName}}
+Prima: {{.Authority}}
+
+Podnosim pritužbu prema članku 77. Opće uredbe o zaštiti podataka (GDPR) protiv voditelja obrade navedenog u nastavku, koji nije postupio po mom zahtjevu za brisanje.
+
+PODNOSITELJ PRITUŽBE
+- Ime i prezime: {{.FullName}}
+- E-pošta: {{.Email}}
+{{- if .Address}}
+- Adresa: {{.Address}}
+{{- end}}
+{{- if .DateOfBirth}}
+- Datum rođenja: {{.DateOfBirth}}
+{{- end}}
+
+VODITELJ OBRADE
+- Ime i prezime: {{.ControllerName}}
+{{- if .ControllerEmail}}
+- E-pošta: {{.ControllerEmail}}
+{{- end}}
+{{- if .ControllerWebsite}}
+- Web-stranica: {{.ControllerWebsite}}
+{{- end}}
+
+ČINJENICE
+{{- range .Requests}}
+- {{.Date}}: zahtjev za brisanje prema članku 17. GDPR-a poslan na {{.Recipient}}{{if .MessageID}} (ID poruke {{.MessageID}}){{end}}
+{{- end}}
+- Prema članku 12. stavku 3. GDPR-a voditelj obrade morao je odgovoriti u roku od mjesec dana, tj. do {{.Deadline}}. Taj je rok istekao.
+{{- if .Replies}}
+- Primljeni odgovori, nijedan od kojih nije izbrisao moje podatke:
+{{- range .Replies}}
+  - {{.Date}}: {{.Subject}} ({{.From}})
+{{- end}}
+{{- else}}
+- Nisam primio/la sadržajan odgovor.
+{{- end}}
+
+RAZLOZI
+Voditelj obrade nije bez nepotrebnog odgađanja izbrisao moje osobne podatke (članak 17. stavak 1.) niti je poštovao rok iz članka 12. stavka 3. Nije me obavijestio ni o razlozima nepostupanja ni o mojem pravu na podnošenje pritužbe, kako zahtijeva članak 12. stavak 4.
+
+ŠTO TRAŽIM
+1. Da razmotrite ovu pritužbu.
+2. Da naložite voditelju obrade brisanje mojih osobnih podataka, u okviru korektivnih ovlasti iz članka 58. stavka 2.
+3. Da me obavijestite o tijeku i ishodu pritužbe u skladu s člankom 77. stavkom 2.
+
+Prilažem izvješće o dokazima koje je izradio Delistd: zahtjev kako je poslan, podatke o isporuci i sve primljene odgovore.
+
+S poštovanjem,
+{{.FullName}}
+{{.Today}}

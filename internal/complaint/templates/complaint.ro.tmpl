@@ -1,0 +1,51 @@
+Plângere în temeiul articolului 77 din RGPD împotriva {{.ControllerName}}
+Către: {{.Authority}}
+
+Depun o plângere în temeiul articolului 77 din RGPD împotriva operatorului indicat mai jos, care nu a dat curs cererii mele de ștergere a datelor.
+
+RECLAMANT
+- Nume: {{.FullName}}
+- E-mail: {{.Email}}
+{{- if .Address}}
+- Adresă: {{.Address}}
+{{- end}}
+{{- if .DateOfBirth}}
+- Data nașterii: {{.DateOfBirth}}
+{{- end}}
+
+OPERATOR
+- Nume: {{.ControllerName}}
+{{- if .ControllerEmail}}
+- E-mail: {{.ControllerEmail}}
+{{- end}}
+{{- if .ControllerWebsite}}
+- Site web: {{.ControllerWebsite}}
+{{- end}}
+
+SITUAȚIA DE FAPT
+{{- range .Requests}}
+- {{.Date}}: cerere de ștergere în temeiul articolului 17 din RGPD trimisă către {{.Recipient}}{{if .MessageID}} (ID mesaj {{.MessageID}}){{end}}
+{{- end}}
+- Articolul 12 alineatul (3) din RGPD obliga operatorul să răspundă în termen de o lună, adică până la {{.Deadline}}. Acest termen a expirat.
+{{- if .Replies}}
+- Răspunsuri primite, niciunul dintre ele nu mi-a șters datele:
+{{- range .Replies}}
+  - {{.Date}}: {{.Subject}} ({{.From}})
+{{- end}}
+{{- else}}
+- Nu am primit niciun răspuns pe fond.
+{{- end}}
+
+MOTIVE
+Operatorul nu mi-a șters datele cu caracter personal fără întârzieri nejustificate (articolul 17 alineatul (1)) și nu a respectat termenul de la articolul 12 alineatul (3). De asemenea, nu mi-a comunicat motivele inacțiunii și nici posibilitatea de a depune o plângere, astfel cum impune articolul 12 alineatul (4).
+
+CE SOLICIT
+1. Să examinați această plângere.
+2. Să dispuneți operatorului să îmi șteargă datele cu caracter personal, în exercitarea competențelor corective prevăzute la articolul 58 alineatul (2).
+3. Să mă informați cu privire la desfășurarea și rezultatul plângerii, conform articolului 77 alineatul (2).
+
+Anexez raportul de dovezi generat de Delistd: cererea așa cum a fost trimisă, datele de livrare și toate răspunsurile primite.
+
+Cu stimă,
+{{.FullName}}
+{{.Today}}

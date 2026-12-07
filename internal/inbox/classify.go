@@ -157,10 +157,14 @@ func ClassifyResponse(email *Email) ClassifiedResponse {
 		}
 		// two types on equal points is a coin toss the next reader should see
 		res.NeedsReview = top == runnerUp
-	case len(res.URLs.ConfirmationURLs) > 0:
-		res.Type, res.Confidence = ResponseConfirmationRequired, 0.5
-	case len(res.URLs.FormURLs) > 0:
-		res.Type, res.Confidence = ResponseFormRequired, 0.5
+	default:
+		if t, ok := lexiconVerdict(subject, content); ok {
+			res.Type, res.Confidence = t, lexiconConfidence
+		} else if len(res.URLs.ConfirmationURLs) > 0 {
+			res.Type, res.Confidence = ResponseConfirmationRequired, 0.5
+		} else if len(res.URLs.FormURLs) > 0 {
+			res.Type, res.Confidence = ResponseFormRequired, 0.5
+		}
 	}
 
 	res.FormURL = GetPrimaryFormURL(res.URLs, email.FromDomain)
@@ -169,7 +173,7 @@ func ClassifyResponse(email *Email) ClassifiedResponse {
 
 	// `rejected` and `success` take a broker off the overdue list that feeds
 	// an export or a DPA complaint, so they need more certainty than the rest.
-	terminal := res.Type == ResponseRejected || res.Type == ResponseSuccess
+	terminal := res.Type == ResponseRejected || res.Type == ResponseSuccess || res.Type == ResponseNoData
 	res.NeedsReview = res.NeedsReview || res.Type == ResponseUnknown ||
 		res.Confidence < 0.4 || (terminal && res.Confidence < 0.7)
 	return res

@@ -1,0 +1,51 @@
+Klagomål enligt artikel 77 i GDPR mot {{.ControllerName}}
+Till: {{.Authority}}
+
+Jag lämnar in ett klagomål enligt artikel 77 i GDPR mot den personuppgiftsansvarige nedan, som inte har agerat på min begäran om radering.
+
+KLAGANDE
+- Namn: {{.FullName}}
+- E-post: {{.Email}}
+{{- if .Address}}
+- Adress: {{.Address}}
+{{- end}}
+{{- if .DateOfBirth}}
+- Födelsedatum: {{.DateOfBirth}}
+{{- end}}
+
+PERSONUPPGIFTSANSVARIG
+- Namn: {{.ControllerName}}
+{{- if .ControllerEmail}}
+- E-post: {{.ControllerEmail}}
+{{- end}}
+{{- if .ControllerWebsite}}
+- Webbplats: {{.ControllerWebsite}}
+{{- end}}
+
+FAKTA
+{{- range .Requests}}
+- {{.Date}}: begäran om radering enligt artikel 17 i GDPR skickad till {{.Recipient}}{{if .MessageID}} (meddelande-ID {{.MessageID}}){{end}}
+{{- end}}
+- Enligt artikel 12.3 i GDPR skulle den personuppgiftsansvarige svara inom en månad, alltså senast {{.Deadline}}. Den tiden har gått ut.
+{{- if .Replies}}
+- Mottagna svar, varav inget har raderat mina uppgifter:
+{{- range .Replies}}
+  - {{.Date}}: {{.Subject}} ({{.From}})
+{{- end}}
+{{- else}}
+- Jag har inte fått något svar i sak.
+{{- end}}
+
+GRUNDER
+Den personuppgiftsansvarige har inte raderat mina personuppgifter utan onödigt dröjsmål (artikel 17.1) och har inte svarat inom tidsfristen i artikel 12.3. Den har heller inte meddelat skälen till att den inte agerat eller min rätt att klaga, vilket artikel 12.4 kräver.
+
+VAD JAG BER ER GÖRA
+1. Utreda klagomålet.
+2. Förelägga den personuppgiftsansvarige att radera mina personuppgifter, med stöd av era korrigerande befogenheter enligt artikel 58.2.
+3. Hålla mig underrättad om hur klagomålet fortskrider och utgången, enligt artikel 77.2.
+
+Jag bifogar bevisrapporten som Delistd har skapat: begäran som den skickades, leveransuppgifter och alla mottagna svar.
+
+Med vänliga hälsningar,
+{{.FullName}}
+{{.Today}}

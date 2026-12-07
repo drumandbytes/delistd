@@ -1,0 +1,51 @@
+Reclamación conforme al artículo 77 del RGPD contra {{.ControllerName}}
+A la atención de: {{.Authority}}
+
+Presento una reclamación conforme al artículo 77 del RGPD contra el responsable del tratamiento indicado a continuación, que no ha atendido mi solicitud de supresión.
+
+RECLAMANTE
+- Nombre: {{.FullName}}
+- Correo electrónico: {{.Email}}
+{{- if .Address}}
+- Dirección: {{.Address}}
+{{- end}}
+{{- if .DateOfBirth}}
+- Fecha de nacimiento: {{.DateOfBirth}}
+{{- end}}
+
+RESPONSABLE DEL TRATAMIENTO
+- Nombre: {{.ControllerName}}
+{{- if .ControllerEmail}}
+- Correo electrónico: {{.ControllerEmail}}
+{{- end}}
+{{- if .ControllerWebsite}}
+- Sitio web: {{.ControllerWebsite}}
+{{- end}}
+
+HECHOS
+{{- range .Requests}}
+- {{.Date}}: solicitud de supresión conforme al artículo 17 del RGPD enviada a {{.Recipient}}{{if .MessageID}} (ID del mensaje {{.MessageID}}){{end}}
+{{- end}}
+- El artículo 12.3 del RGPD obligaba al responsable a responder en el plazo de un mes, es decir, antes del {{.Deadline}}. Ese plazo ha vencido.
+{{- if .Replies}}
+- Respuestas recibidas, ninguna de las cuales suprimió mis datos:
+{{- range .Replies}}
+  - {{.Date}}: {{.Subject}} ({{.From}})
+{{- end}}
+{{- else}}
+- No he recibido ninguna respuesta de fondo.
+{{- end}}
+
+FUNDAMENTOS
+El responsable no ha suprimido mis datos personales sin dilación indebida (artículo 17.1) ni ha respondido en el plazo del artículo 12.3. Tampoco me ha comunicado los motivos de su inacción ni la posibilidad de presentar una reclamación, como exige el artículo 12.4.
+
+LO QUE SOLICITO
+1. Que investigue esta reclamación.
+2. Que ordene al responsable suprimir mis datos personales, en ejercicio de sus poderes correctivos del artículo 58.2.
+3. Que me informe del curso y del resultado de la reclamación, conforme al artículo 77.2.
+
+Adjunto el informe de pruebas generado por Delistd: la solicitud tal como se envió, los datos de entrega y todas las respuestas recibidas.
+
+Atentamente,
+{{.FullName}}
+{{.Today}}

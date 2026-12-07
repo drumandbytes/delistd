@@ -1,0 +1,51 @@
+Klage efter artikel 77 i GDPR over {{.ControllerName}}
+Til: {{.Authority}}
+
+Jeg indgiver en klage efter artikel 77 i GDPR over den dataansvarlige nedenfor, som ikke har handlet på min anmodning om sletning.
+
+KLAGER
+- Navn: {{.FullName}}
+- E-mail: {{.Email}}
+{{- if .Address}}
+- Adresse: {{.Address}}
+{{- end}}
+{{- if .DateOfBirth}}
+- Fødselsdato: {{.DateOfBirth}}
+{{- end}}
+
+DATAANSVARLIG
+- Navn: {{.ControllerName}}
+{{- if .ControllerEmail}}
+- E-mail: {{.ControllerEmail}}
+{{- end}}
+{{- if .ControllerWebsite}}
+- Hjemmeside: {{.ControllerWebsite}}
+{{- end}}
+
+FAKTA
+{{- range .Requests}}
+- {{.Date}}: anmodning om sletning efter artikel 17 i GDPR sendt til {{.Recipient}}{{if .MessageID}} (besked-ID {{.MessageID}}){{end}}
+{{- end}}
+- Efter artikel 12, stk. 3, i GDPR skulle den dataansvarlige svare inden for en måned, altså senest {{.Deadline}}. Fristen er udløbet.
+{{- if .Replies}}
+- Modtagne svar, hvoraf intet har slettet mine oplysninger:
+{{- range .Replies}}
+  - {{.Date}}: {{.Subject}} ({{.From}})
+{{- end}}
+{{- else}}
+- Jeg har ikke modtaget noget indholdsmæssigt svar.
+{{- end}}
+
+GRUNDLAG
+Den dataansvarlige har ikke slettet mine personoplysninger uden unødig forsinkelse (artikel 17, stk. 1) og har ikke overholdt fristen i artikel 12, stk. 3. Den har heller ikke oplyst mig om årsagerne til passiviteten eller om min ret til at klage, som artikel 12, stk. 4, kræver.
+
+HVAD JEG ANMODER OM
+1. At I undersøger denne klage.
+2. At I pålægger den dataansvarlige at slette mine personoplysninger, i medfør af jeres korrigerende beføjelser efter artikel 58, stk. 2.
+3. At I holder mig orienteret om klagens fremdrift og udfald, jf. artikel 77, stk. 2.
+
+Jeg vedlægger den bevisrapport, Delistd har genereret: anmodningen som sendt, leveringsdata og alle modtagne svar.
+
+Med venlig hilsen,
+{{.FullName}}
+{{.Today}}

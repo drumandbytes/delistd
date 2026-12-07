@@ -1,0 +1,60 @@
+Geacht privacyteam van {{.BrokerName}},
+
+Op grond van artikel 17 van de Algemene verordening gegevensbescherming (AVG), het recht op gegevenswissing, verzoek ik u alle persoonsgegevens die u over mij bewaart te wissen.
+
+GEGEVENS OM MIJN RECORDS TE VINDEN
+- Naam: {{.FullName}}
+{{- if .OtherNames}}
+- Ook bekend als: {{.OtherNames}}
+{{- end}}
+- E-mail: {{.Email}}
+{{- if .OtherEmails}}
+- Andere e-mailadressen die ik heb gebruikt: {{.OtherEmails}}
+{{- end}}
+{{- if .Phone}}
+- Telefoon: {{.Phone}}
+{{- end}}
+{{- if .OtherPhones}}
+- Andere telefoonnummers: {{.OtherPhones}}
+{{- end}}
+{{- if .Address}}
+- Adres: {{.Address}}
+{{- end}}
+{{- if .City}}
+- Plaats: {{.City}}
+{{- end}}
+{{- if .State}}
+- Provincie of regio: {{.State}}
+{{- end}}
+{{- if .ZipCode}}
+- Postcode: {{.ZipCode}}
+{{- end}}
+{{- if .Country}}
+- Land: {{.Country}}
+{{- end}}
+{{- if .OtherAddresses}}
+- Eerdere adressen: {{.OtherAddresses}}
+{{- end}}
+{{- if .DateOfBirth}}
+- Geboortedatum: {{.DateOfBirth}}
+{{- end}}
+
+GRONDEN
+Op grond van artikel 17, lid 1, heb ik recht op wissing zonder onredelijke vertraging, onder meer wanneer:
+- de gegevens niet langer nodig zijn voor de doeleinden waarvoor ze zijn verzameld;
+- ik mijn toestemming intrek en er geen andere rechtsgrond voor de verwerking is;
+- ik bezwaar maak tegen de verwerking en er geen zwaarwegende gerechtvaardigde gronden voor de verwerking zijn; of
+- de gegevens onrechtmatig zijn verwerkt.
+
+WAT IK VAN U VRAAG
+1. Wis alle persoonsgegevens over mij uit uw databases.
+2. Verwijder ze uit alle datahandelaarsnetwerken en uitwisselingsafspraken met partners, en laat de ontvangers hetzelfde doen.
+3. Bevestig de wissing schriftelijk aan mij.
+
+Artikel 12, lid 3, verplicht u zonder onredelijke vertraging en in ieder geval binnen een maand na ontvangst van dit verzoek te antwoorden. Doet u dat niet, dan kan ik een klacht indienen bij de bevoegde toezichthoudende autoriteit.
+
+Als u nog iets nodig hebt om mijn identiteit te verifiëren of mijn gegevens te vinden, antwoord dan naar {{.Email}}. U mag in het Nederlands of in het Engels antwoorden.
+
+Met vriendelijke groet,
+{{.FullName}}
+{{.Date}}

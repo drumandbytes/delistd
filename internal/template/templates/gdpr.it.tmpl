@@ -1,0 +1,60 @@
+Gentile team privacy di {{.BrokerName}},
+
+Ai sensi dell'articolo 17 del Regolamento generale sulla protezione dei dati (GDPR), il diritto alla cancellazione, vi chiedo di cancellare tutti i dati personali che detenete su di me.
+
+DATI PER INDIVIDUARE I MIEI RECORD
+- Nome: {{.FullName}}
+{{- if .OtherNames}}
+- Noto anche come: {{.OtherNames}}
+{{- end}}
+- E-mail: {{.Email}}
+{{- if .OtherEmails}}
+- Altri indirizzi e-mail che ho utilizzato: {{.OtherEmails}}
+{{- end}}
+{{- if .Phone}}
+- Telefono: {{.Phone}}
+{{- end}}
+{{- if .OtherPhones}}
+- Altri numeri di telefono: {{.OtherPhones}}
+{{- end}}
+{{- if .Address}}
+- Indirizzo: {{.Address}}
+{{- end}}
+{{- if .City}}
+- Città: {{.City}}
+{{- end}}
+{{- if .State}}
+- Provincia o regione: {{.State}}
+{{- end}}
+{{- if .ZipCode}}
+- CAP: {{.ZipCode}}
+{{- end}}
+{{- if .Country}}
+- Paese: {{.Country}}
+{{- end}}
+{{- if .OtherAddresses}}
+- Indirizzi precedenti: {{.OtherAddresses}}
+{{- end}}
+{{- if .DateOfBirth}}
+- Data di nascita: {{.DateOfBirth}}
+{{- end}}
+
+MOTIVI
+L'articolo 17, paragrafo 1, mi riconosce il diritto alla cancellazione senza ingiustificato ritardo quando, tra l'altro:
+- i dati non sono più necessari rispetto alle finalità per le quali sono stati raccolti;
+- revoco il consenso e non sussiste altro fondamento giuridico per il trattamento;
+- mi oppongo al trattamento e non esiste alcun motivo legittimo prevalente; oppure
+- i dati sono stati trattati illecitamente.
+
+COSA VI CHIEDO
+1. Cancellare dai vostri database tutti i dati personali che mi riguardano.
+2. Rimuoverli da tutte le reti di data broker e dagli accordi di condivisione con partner, e comunicare ai destinatari di fare altrettanto.
+3. Confermarmi per iscritto la cancellazione.
+
+L'articolo 12, paragrafo 3, vi impone di rispondere senza ingiustificato ritardo e comunque entro un mese dal ricevimento della presente richiesta. In caso contrario, potrò presentare reclamo all'autorità di controllo competente.
+
+Se vi serve altro per verificare la mia identità o individuare i miei record, rispondete a {{.Email}}. Potete rispondere in italiano o in inglese.
+
+Cordiali saluti,
+{{.FullName}}
+{{.Date}}

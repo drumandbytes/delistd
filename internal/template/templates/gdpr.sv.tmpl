@@ -1,0 +1,60 @@
+Till dataskyddsteamet på {{.BrokerName}},
+
+Med stöd av artikel 17 i dataskyddsförordningen (GDPR), rätten till radering, ber jag er radera alla personuppgifter ni har om mig.
+
+UPPGIFTER FÖR ATT HITTA MINA POSTER
+- Namn: {{.FullName}}
+{{- if .OtherNames}}
+- Även känd som: {{.OtherNames}}
+{{- end}}
+- E-post: {{.Email}}
+{{- if .OtherEmails}}
+- Andra e-postadresser jag har använt: {{.OtherEmails}}
+{{- end}}
+{{- if .Phone}}
+- Telefon: {{.Phone}}
+{{- end}}
+{{- if .OtherPhones}}
+- Andra telefonnummer: {{.OtherPhones}}
+{{- end}}
+{{- if .Address}}
+- Gatuadress: {{.Address}}
+{{- end}}
+{{- if .City}}
+- Ort: {{.City}}
+{{- end}}
+{{- if .State}}
+- Län eller region: {{.State}}
+{{- end}}
+{{- if .ZipCode}}
+- Postnummer: {{.ZipCode}}
+{{- end}}
+{{- if .Country}}
+- Land: {{.Country}}
+{{- end}}
+{{- if .OtherAddresses}}
+- Tidigare adresser: {{.OtherAddresses}}
+{{- end}}
+{{- if .DateOfBirth}}
+- Födelsedatum: {{.DateOfBirth}}
+{{- end}}
+
+GRUNDER
+Enligt artikel 17.1 har jag rätt till radering utan onödigt dröjsmål när bland annat något av följande gäller:
+- uppgifterna behövs inte längre för de ändamål för vilka de samlades in;
+- jag återkallar mitt samtycke och det saknas annan rättslig grund för behandlingen;
+- jag invänder mot behandlingen och det saknas övervägande berättigade skäl; eller
+- uppgifterna har behandlats olagligt.
+
+VAD JAG BER ER GÖRA
+1. Radera alla personuppgifter om mig ur era databaser.
+2. Ta bort dem från alla datamäklarnätverk och partneröverenskommelser om delning, och be mottagarna göra detsamma.
+3. Bekräfta raderingen skriftligen till mig.
+
+Enligt artikel 12.3 ska ni svara utan onödigt dröjsmål och senast en månad efter att ni mottagit denna begäran. Om ni inte gör det kan jag lämna in ett klagomål till den behöriga tillsynsmyndigheten.
+
+Om ni behöver något mer för att verifiera min identitet eller hitta mina poster, svara till {{.Email}}. Ni får gärna svara på svenska eller engelska.
+
+Med vänliga hälsningar,
+{{.FullName}}
+{{.Date}}

@@ -25,8 +25,9 @@ const MinVerifiedBrokerCount = 20
 var KnownRegions = []string{"us", "eu", "global"}
 
 var (
-	countryCode = regexp.MustCompile(`^[A-Z]{2}$`)
-	isoDate     = regexp.MustCompile(`^\d{4}-\d{2}-\d{2}$`)
+	countryCode  = regexp.MustCompile(`^[A-Z]{2}$`)
+	languageCode = regexp.MustCompile(`^[a-z]{2}$`)
+	isoDate      = regexp.MustCompile(`^\d{4}-\d{2}-\d{2}$`)
 	// plausibleEmail only catches obvious breakage (no @, no dot in the
 	// domain, whitespace), not RFC compliance.
 	plausibleEmail = regexp.MustCompile(`^[^\s@]+@[^\s@]+\.[^\s@]+$`)
@@ -125,6 +126,9 @@ func (b Broker) Problems() []string {
 		if !countryCode.MatchString(c) {
 			add("countries entry is not an upper-case ISO 3166-1 alpha-2 code: %q", c)
 		}
+	}
+	if b.Language != "" && !languageCode.MatchString(b.Language) {
+		add("language is not a lower-case ISO 639-1 code: %q", b.Language)
 	}
 	if b.Email != "" && !isValidEmail(b.Email) {
 		add("implausible email %q", b.Email)

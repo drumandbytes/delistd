@@ -1,8 +1,12 @@
 package template
 
 import (
+	"strings"
 	"testing"
 
+	"gopkg.in/yaml.v3"
+
+	"github.com/drumandbytes/delistd/data"
 	"github.com/drumandbytes/delistd/internal/broker"
 	"github.com/drumandbytes/delistd/internal/config"
 )
@@ -93,6 +97,146 @@ func TestCustomSubjectLine(t *testing.T) {
 	for _, bad := range []string{"Subject: {{.Nope}}\n\nBody", "Subject: hi\rBcc: x\n\nBody", "Body\rmore"} {
 		if err := CheckCustom(bad); err == nil {
 			t.Errorf("%q accepted", bad)
+		}
+	}
+}
+
+func TestLocalizedGDPR(t *testing.T) {
+	e, err := NewEngine()
+	if err != nil {
+		t.Fatal(err)
+	}
+	p := config.Profile{
+		FirstName: "Māris", LastName: "Popens", Email: "m@example.org", Phone: "+371 20000000",
+		Address: "Brīvības iela 1", City: "Rīga", State: "Vidzeme", ZipCode: "LV-1010", Country: "DE",
+		DateOfBirth: "1990-01-02", AdditionalEmails: []string{"x@example.org"}, AdditionalPhones: []string{"+371 21111111"},
+		NameVariants: []string{"M. Popens"}, PreviousAddresses: []string{"Tartu mnt 15"},
+	}
+	english, err := e.Render("gdpr", p, broker.Broker{Name: "Acme"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	var langs []string
+	for name := range e.byName {
+		if l, ok := strings.CutPrefix(name, "gdpr."); ok {
+			langs = append(langs, l)
+		}
+	}
+	if len(langs) < 10 {
+		t.Fatalf("only %d localized templates: %v", len(langs), langs)
+	}
+	for _, lang := range langs {
+		got, err := e.Render("gdpr", p, broker.Broker{Name: "Acme", Language: lang})
+		if err != nil {
+			t.Fatalf("%s: %v", lang, err)
+		}
+		if got.Subject == english.Subject || got.Subject == defaultSubject {
+			t.Errorf("%s: subject not localized: %q", lang, got.Subject)
+		}
+		// every profile field the English letter shows must appear here too
+		for _, v := range []string{"Acme", "Māris Popens", "m@example.org", "+371 20000000", "Brīvības iela 1", "Rīga", "Vidzeme",
+			"LV-1010", "1990-01-02", "x@example.org", "+371 21111111", "M. Popens", "Tartu mnt 15"} {
+			if !strings.Contains(got.Body, v) {
+				t.Errorf("%s: body missing %q", lang, v)
+			}
+		}
+		if strings.Contains(got.Body, "Germany") || strings.Contains(got.Body, "<no value>") {
+			t.Errorf("%s: country not localized or unset field leaked:\n%s", lang, got.Body)
+		}
+		if !strings.Contains(got.Body, "17") || !strings.Contains(got.Body, "12") {
+			t.Errorf("%s: missing article references", lang)
+		}
+	}
+}
+
+func TestLocalizationFallsBackToEnglish(t *testing.T) {
+	e, err := NewEngine()
+	if err != nil {
+		t.Fatal(err)
+	}
+	p := config.Profile{FirstName: "A", LastName: "B", Email: "a@example.org"}
+	en, _ := e.Render("gdpr", p, broker.Broker{Name: "X"})
+	for _, b := range []broker.Broker{{Name: "X", Language: "xx"}, {Name: "X", Language: " EN "}} {
+		got, err := e.Render("gdpr", p, b)
+		if err != nil || got.Body != en.Body || got.Subject != en.Subject {
+			t.Errorf("language %q did not fall back to English (%v)", b.Language, err)
+		}
+	}
+	// only gdpr is localized
+	for _, name := range []string{"ccpa", "generic"} {
+		a, _ := e.Render(name, p, broker.Broker{Name: "X"})
+		b, _ := e.Render(name, p, broker.Broker{Name: "X", Language: "de"})
+		if a.Body != b.Body {
+			t.Errorf("%s changed with broker language", name)
+		}
+	}
+}
+
+// Every language tagged in the shipped broker lists must have a template.
+func TestBrokerLanguagesHaveTemplates(t *testing.T) {
+	e, err := NewEngine()
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, src := range [][]byte{data.BrokersYAML, data.BrokersVerifiedYAML} {
+		var f struct {
+			Brokers []broker.Broker `yaml:"brokers"`
+		}
+		if err := yaml.Unmarshal(src, &f); err != nil {
+			t.Fatal(err)
+		}
+		for _, b := range f.Brokers {
+			if _, ok := e.byName["gdpr."+b.Language]; b.Language != "" && !ok {
+				t.Errorf("%s: language %q has no gdpr.%s template", b.ID, b.Language, b.Language)
+			}
+		}
+	}
+}
+
+func TestResolveNameAndEmailTemplate(t *testing.T) {
+	e, err := NewEngine()
+	if err != nil {
+		t.Fatal(err)
+	}
+	p := config.Profile{FirstName: "A", LastName: "B", Email: "a@example.org"}
+	for _, c := range []struct {
+		name string
+		b    broker.Broker
+		want string
+	}{
+		{"gdpr", broker.Broker{Language: "de"}, "gdpr.de"},
+		{"gdpr", broker.Broker{Language: " FR "}, "gdpr.fr"},
+		{"gdpr", broker.Broker{Language: "xx"}, "gdpr"},
+		{"gdpr", broker.Broker{}, "gdpr"},
+		{"ccpa", broker.Broker{Language: "de"}, "ccpa"},
+		{"gdpr.de", broker.Broker{Language: "fr"}, "gdpr.de"},
+	} {
+		if got := ResolveName(c.name, c.b); got != c.want {
+			t.Errorf("ResolveName(%q, %q) = %q, want %q", c.name, c.b.Language, got, c.want)
+		}
+		m, err := e.Render(c.name, p, c.b)
+		if err != nil || m.Template != c.want {
+			t.Errorf("Render(%q, %q).Template = %q (%v), want %q", c.name, c.b.Language, m.Template, err, c.want)
+		}
+	}
+}
+
+func TestLocalLawTemplatesRender(t *testing.T) {
+	e, err := NewEngine()
+	if err != nil {
+		t.Fatal(err)
+	}
+	p := config.Profile{FirstName: "Jane", LastName: "Roe", Email: "jane@example.com", Country: "BR"}
+	for name, cite := range map[string]string{"lgpd": "13.709", "lfpdppp": "LFPDPPP", "lpdp": "25.326", "popia": "POPIA"} {
+		m, err := e.Render(name, p, broker.Broker{Name: "Acme"})
+		if err != nil {
+			t.Fatalf("%s: %v", name, err)
+		}
+		if !strings.Contains(m.Body, cite) || !strings.Contains(m.Body, "Acme") || strings.Contains(m.Body, "<no value>") {
+			t.Errorf("%s: body missing citation or broker:\n%s", name, m.Body)
+		}
+		if m.Subject == defaultSubject || m.Template != name {
+			t.Errorf("%s: subject %q template %q", name, m.Subject, m.Template)
 		}
 	}
 }

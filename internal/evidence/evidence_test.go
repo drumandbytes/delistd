@@ -343,3 +343,31 @@ func TestBuildJSONHasNoNullLists(t *testing.T) {
 		t.Errorf("broker evidence JSON contains null: %s", data)
 	}
 }
+
+// A plain "gdpr" record was sent in English even if the broker has since been
+// tagged with a language; "gdpr.de" records the German letter that went out.
+func TestReconstructionFollowsRecordedLanguage(t *testing.T) {
+	now := time.Date(2026, 6, 1, 12, 0, 0, 0, time.UTC)
+	db := &broker.BrokerDatabase{Brokers: []broker.Broker{{ID: "de1", Name: "Deutsche Daten", Email: "dpo@de1.example", Region: "eu", Language: "de"}}}
+	sent := now.AddDate(0, -2, 0)
+	rep := Build(testProfile(), []history.Record{
+		{BrokerID: "de1", BrokerName: "Deutsche Daten", Template: "gdpr", Status: history.StatusSent, SentAt: sent},
+		{BrokerID: "de1", BrokerName: "Deutsche Daten", Template: "gdpr.de", Status: history.StatusSent, SentAt: sent},
+	}, nil, db, testEngine(t), time.Time{}, now)
+	reqs := findBroker(t, rep, "de1").Requests
+	if len(reqs) != 2 {
+		t.Fatalf("got %d requests", len(reqs))
+	}
+	if !strings.Contains(reqs[0].RenderedBody, "General Data Protection Regulation") || strings.Contains(reqs[0].RenderedBody, "DSGVO") {
+		t.Errorf("legacy gdpr record not reconstructed in English:\n%s", reqs[0].RenderedBody)
+	}
+	if !strings.Contains(reqs[1].RenderedBody, "DSGVO") {
+		t.Errorf("gdpr.de record not reconstructed in German:\n%s", reqs[1].RenderedBody)
+	}
+	if !strings.Contains(reqs[1].LegalBasis, "GDPR Article 17") {
+		t.Errorf("legal basis lost for gdpr.de: %q", reqs[1].LegalBasis)
+	}
+	if got := deadlineFor("gdpr.de", sent); !got.Equal(sent.AddDate(0, 1, 0)) {
+		t.Errorf("gdpr.de deadline = %v", got)
+	}
+}

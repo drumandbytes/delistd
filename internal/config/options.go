@@ -4,7 +4,12 @@ import "strings"
 
 // Options are the sending and broker-selection settings.
 type Options struct {
-	Template string `yaml:"template"` // gdpr, ccpa, generic or custom
+	Template string `yaml:"template"` // gdpr, ccpa, generic, a local-law template or custom
+	// NoLocalLaw keeps the GDPR letter for profiles in a country that has its
+	// own law template (see LocalLawTemplate).
+	NoLocalLaw bool `yaml:"no_local_law,omitempty"`
+	// NoticesSeen lists the one-off notices the user has dismissed.
+	NoticesSeen []string `yaml:"notices_seen,omitempty"`
 	// CustomTemplate is the body of the user-written "custom" template (Go
 	// text/template with the built-in fields); an optional first line
 	// "Subject: ..." sets the subject. Used when Template is "custom".

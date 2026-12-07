@@ -1,0 +1,60 @@
+Kære databeskyttelsesteam hos {{.BrokerName}},
+
+I medfør af artikel 17 i databeskyttelsesforordningen (GDPR), retten til sletning, anmoder jeg jer om at slette alle personoplysninger, I har om mig.
+
+OPLYSNINGER TIL AT FINDE MINE DATA
+- Navn: {{.FullName}}
+{{- if .OtherNames}}
+- Også kendt som: {{.OtherNames}}
+{{- end}}
+- E-mail: {{.Email}}
+{{- if .OtherEmails}}
+- Andre e-mailadresser, jeg har brugt: {{.OtherEmails}}
+{{- end}}
+{{- if .Phone}}
+- Telefon: {{.Phone}}
+{{- end}}
+{{- if .OtherPhones}}
+- Andre telefonnumre: {{.OtherPhones}}
+{{- end}}
+{{- if .Address}}
+- Adresse: {{.Address}}
+{{- end}}
+{{- if .City}}
+- By: {{.City}}
+{{- end}}
+{{- if .State}}
+- Region: {{.State}}
+{{- end}}
+{{- if .ZipCode}}
+- Postnummer: {{.ZipCode}}
+{{- end}}
+{{- if .Country}}
+- Land: {{.Country}}
+{{- end}}
+{{- if .OtherAddresses}}
+- Tidligere adresser: {{.OtherAddresses}}
+{{- end}}
+{{- if .DateOfBirth}}
+- Fødselsdato: {{.DateOfBirth}}
+{{- end}}
+
+GRUNDLAG
+Efter artikel 17, stk. 1, har jeg ret til sletning uden unødig forsinkelse, blandt andet når:
+- oplysningerne ikke længere er nødvendige til de formål, hvortil de blev indsamlet;
+- jeg trækker mit samtykke tilbage, og der ikke er et andet retsgrundlag for behandlingen;
+- jeg gør indsigelse mod behandlingen, og der ikke er legitime grunde, der går forud; eller
+- oplysningerne er blevet behandlet ulovligt.
+
+HVAD JEG ANMODER JER OM
+1. Slet alle personoplysninger om mig fra jeres databaser.
+2. Fjern dem fra alle datamæglernetværk og aftaler om videregivelse til partnere, og bed modtagerne gøre det samme.
+3. Bekræft sletningen skriftligt over for mig.
+
+Efter artikel 12, stk. 3, skal I svare uden unødig forsinkelse og senest en måned efter modtagelsen af denne anmodning. Gør I ikke det, kan jeg indgive en klage til den kompetente tilsynsmyndighed.
+
+Hvis I har brug for yderligere oplysninger for at bekræfte min identitet eller finde mine data, så svar til {{.Email}}. I må gerne svare på dansk eller engelsk.
+
+Med venlig hilsen,
+{{.FullName}}
+{{.Date}}

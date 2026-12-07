@@ -1,0 +1,51 @@
+Klacht op grond van artikel 77 AVG tegen {{.ControllerName}}
+Aan: {{.Authority}}
+
+Ik dien een klacht in op grond van artikel 77 AVG tegen de hieronder genoemde verwerkingsverantwoordelijke, die niet heeft gereageerd op mijn verzoek tot gegevenswissing.
+
+KLAGER
+- Naam: {{.FullName}}
+- E-mail: {{.Email}}
+{{- if .Address}}
+- Adres: {{.Address}}
+{{- end}}
+{{- if .DateOfBirth}}
+- Geboortedatum: {{.DateOfBirth}}
+{{- end}}
+
+VERWERKINGSVERANTWOORDELIJKE
+- Naam: {{.ControllerName}}
+{{- if .ControllerEmail}}
+- E-mail: {{.ControllerEmail}}
+{{- end}}
+{{- if .ControllerWebsite}}
+- Website: {{.ControllerWebsite}}
+{{- end}}
+
+FEITEN
+{{- range .Requests}}
+- {{.Date}}: verzoek tot wissing op grond van artikel 17 AVG verzonden naar {{.Recipient}}{{if .MessageID}} (bericht-ID {{.MessageID}}){{end}}
+{{- end}}
+- Op grond van artikel 12, lid 3, AVG moest de verwerkingsverantwoordelijke binnen een maand reageren, dat wil zeggen vóór {{.Deadline}}. Die termijn is verstreken.
+{{- if .Replies}}
+- Ontvangen antwoorden, waarvan geen enkele mijn gegevens heeft gewist:
+{{- range .Replies}}
+  - {{.Date}}: {{.Subject}} ({{.From}})
+{{- end}}
+{{- else}}
+- Ik heb geen inhoudelijk antwoord ontvangen.
+{{- end}}
+
+GRONDEN
+De verwerkingsverantwoordelijke heeft mijn persoonsgegevens niet zonder onredelijke vertraging gewist (artikel 17, lid 1) en heeft de termijn van artikel 12, lid 3, niet gehaald. Hij heeft mij ook geen redenen voor zijn nalatigheid en niets over mijn recht om een klacht in te dienen meegedeeld, zoals artikel 12, lid 4, vereist.
+
+WAT IK VERZOEK
+1. Onderzoek deze klacht.
+2. Gelast de verwerkingsverantwoordelijke mijn persoonsgegevens te wissen, met gebruikmaking van uw corrigerende bevoegdheden op grond van artikel 58, lid 2.
+3. Houd mij op de hoogte van de voortgang en het resultaat van de klacht, zoals artikel 77, lid 2, bepaalt.
+
+Ik voeg het door Delistd gegenereerde bewijsrapport bij: het verzonden verzoek, de afleveringsgegevens en alle ontvangen antwoorden.
+
+Met vriendelijke groet,
+{{.FullName}}
+{{.Today}}

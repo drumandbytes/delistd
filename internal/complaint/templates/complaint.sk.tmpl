@@ -1,0 +1,51 @@
+Sťažnosť podľa článku 77 GDPR proti {{.ControllerName}}
+Komu: {{.Authority}}
+
+Podávam sťažnosť podľa článku 77 GDPR proti nižšie uvedenému prevádzkovateľovi, ktorý nevybavil moju žiadosť o vymazanie.
+
+SŤAŽOVATEĽ
+- Meno: {{.FullName}}
+- E-mail: {{.Email}}
+{{- if .Address}}
+- Adresa: {{.Address}}
+{{- end}}
+{{- if .DateOfBirth}}
+- Dátum narodenia: {{.DateOfBirth}}
+{{- end}}
+
+PREVÁDZKOVATEĽ
+- Meno: {{.ControllerName}}
+{{- if .ControllerEmail}}
+- E-mail: {{.ControllerEmail}}
+{{- end}}
+{{- if .ControllerWebsite}}
+- Webové sídlo: {{.ControllerWebsite}}
+{{- end}}
+
+SKUTKOVÝ STAV
+{{- range .Requests}}
+- {{.Date}}: žiadosť o vymazanie podľa článku 17 GDPR odoslaná na {{.Recipient}}{{if .MessageID}} (ID správy {{.MessageID}}){{end}}
+{{- end}}
+- Podľa článku 12 ods. 3 GDPR mal prevádzkovateľ odpovedať do jedného mesiaca, teda do {{.Deadline}}. Táto lehota uplynula.
+{{- if .Replies}}
+- Prijaté odpovede, z ktorých žiadna nevymazala moje údaje:
+{{- range .Replies}}
+  - {{.Date}}: {{.Subject}} ({{.From}})
+{{- end}}
+{{- else}}
+- Neobdržal(a) som žiadnu vecnú odpoveď.
+{{- end}}
+
+DÔVODY
+Prevádzkovateľ nevymazal moje osobné údaje bez zbytočného odkladu (článok 17 ods. 1) a nedodržal lehotu podľa článku 12 ods. 3. Neoznámil mi ani dôvody svojej nečinnosti, ani moje právo podať sťažnosť, ako vyžaduje článok 12 ods. 4.
+
+ČOHO SA DOMÁHAM
+1. Preskúmať túto sťažnosť.
+2. Nariadiť prevádzkovateľovi vymazať moje osobné údaje v rámci nápravných právomocí podľa článku 58 ods. 2.
+3. Informovať ma o postupe a výsledku sťažnosti podľa článku 77 ods. 2.
+
+Prikladám dôkaznú správu vygenerovanú nástrojom Delistd: žiadosť tak, ako bola odoslaná, údaje o doručení a všetky prijaté odpovede.
+
+S pozdravom,
+{{.FullName}}
+{{.Today}}

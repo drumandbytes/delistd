@@ -1,0 +1,51 @@
+Panasz a GDPR 77. cikke alapján: {{.ControllerName}}
+Címzett: {{.Authority}}
+
+A GDPR 77. cikke alapján panaszt nyújtok be az alább megjelölt adatkezelő ellen, amely nem teljesítette a törlési kérelmemet.
+
+PANASZTEVŐ
+- Név: {{.FullName}}
+- E-mail: {{.Email}}
+{{- if .Address}}
+- Cím: {{.Address}}
+{{- end}}
+{{- if .DateOfBirth}}
+- Születési idő: {{.DateOfBirth}}
+{{- end}}
+
+ADATKEZELŐ
+- Név: {{.ControllerName}}
+{{- if .ControllerEmail}}
+- E-mail: {{.ControllerEmail}}
+{{- end}}
+{{- if .ControllerWebsite}}
+- Weboldal: {{.ControllerWebsite}}
+{{- end}}
+
+TÉNYÁLLÁS
+{{- range .Requests}}
+- {{.Date}}: a GDPR 17. cikke szerinti törlési kérelem elküldve ide: {{.Recipient}}{{if .MessageID}} (üzenetazonosító {{.MessageID}}){{end}}
+{{- end}}
+- A GDPR 12. cikkének (3) bekezdése szerint az adatkezelőnek egy hónapon belül, vagyis {{.Deadline}}-ig kellett válaszolnia. Ez a határidő lejárt.
+{{- if .Replies}}
+- Kapott válaszok, amelyek egyike sem törölte az adataimat:
+{{- range .Replies}}
+  - {{.Date}}: {{.Subject}} ({{.From}})
+{{- end}}
+{{- else}}
+- Érdemi választ nem kaptam.
+{{- end}}
+
+INDOKOLÁS
+Az adatkezelő indokolatlan késedelem nélkül nem törölte a személyes adataimat (17. cikk (1) bekezdés), és nem tartotta be a 12. cikk (3) bekezdésében előírt határidőt. Nem tájékoztatott továbbá a mulasztás okairól és a panasztételi jogomról sem, ahogy azt a 12. cikk (4) bekezdése megköveteli.
+
+MIT KÉREK
+1. A panasz kivizsgálását.
+2. Az adatkezelő utasítását személyes adataim törlésére, az 58. cikk (2) bekezdése szerinti korrekciós hatásköreik alapján.
+3. Hogy tájékoztassanak a panasz előrehaladásáról és eredményéről a 77. cikk (2) bekezdése szerint.
+
+Mellékelem a Delistd által készített bizonyítéki jelentést: az elküldött kérelmet, a kézbesítési adatokat és az összes kapott választ.
+
+Üdvözlettel,
+{{.FullName}}
+{{.Today}}

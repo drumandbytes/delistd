@@ -69,10 +69,7 @@ func runMarkSent(args, regions, categories []string, dryRun bool) error {
 		return nil
 	}
 
-	tmpl := cfg.Options.Template
-	if tmpl == "" {
-		tmpl = "gdpr"
-	}
+	tmpl := cfg.RequestTemplate(activeProfile.Country)
 
 	if dryRun {
 		fmt.Printf("🔍 Would record %d broker(s) as sent manually (template %q):\n", len(brokers), tmpl)

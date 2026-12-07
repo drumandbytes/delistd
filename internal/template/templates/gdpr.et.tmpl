@@ -1,0 +1,60 @@
+Lugupeetud {{.BrokerName}} andmekaitsemeeskond,
+
+Isikuandmete kaitse üldmääruse (GDPR) artikli 17 alusel, õigus andmete kustutamisele, palun teil kustutada kõik isikuandmed, mida te minu kohta hoiate.
+
+ANDMED MINU KIRJETE LEIDMISEKS
+- Nimi: {{.FullName}}
+{{- if .OtherNames}}
+- Tuntud ka kui: {{.OtherNames}}
+{{- end}}
+- E-post: {{.Email}}
+{{- if .OtherEmails}}
+- Muud e-posti aadressid, mida olen kasutanud: {{.OtherEmails}}
+{{- end}}
+{{- if .Phone}}
+- Telefon: {{.Phone}}
+{{- end}}
+{{- if .OtherPhones}}
+- Muud telefoninumbrid: {{.OtherPhones}}
+{{- end}}
+{{- if .Address}}
+- Aadress: {{.Address}}
+{{- end}}
+{{- if .City}}
+- Linn: {{.City}}
+{{- end}}
+{{- if .State}}
+- Maakond või piirkond: {{.State}}
+{{- end}}
+{{- if .ZipCode}}
+- Sihtnumber: {{.ZipCode}}
+{{- end}}
+{{- if .Country}}
+- Riik: {{.Country}}
+{{- end}}
+{{- if .OtherAddresses}}
+- Varasemad aadressid: {{.OtherAddresses}}
+{{- end}}
+{{- if .DateOfBirth}}
+- Sünniaeg: {{.DateOfBirth}}
+{{- end}}
+
+ALUSED
+Artikli 17 lõike 1 kohaselt on mul õigus nõuda andmete põhjendamatu viivituseta kustutamist muu hulgas siis, kui:
+- andmeid ei ole enam vaja eesmärkidel, milleks need koguti;
+- võtan oma nõusoleku tagasi ja töötlemiseks puudub muu õiguslik alus;
+- esitan töötlemisele vastuväite ja puuduvad ülekaalukad õigustatud põhjused; või
+- andmeid on töödeldud ebaseaduslikult.
+
+MIDA MA TEILT PALUN
+1. Kustutage kõik minu isikuandmed oma andmebaasidest.
+2. Eemaldage need kõigist andmevahendajate võrgustikest ja partneritega andmete jagamise kokkulepetest ning paluge saajatel teha sama.
+3. Kinnitage mulle kustutamine kirjalikult.
+
+Artikli 12 lõike 3 kohaselt peate vastama põhjendamatu viivituseta ja igal juhul ühe kuu jooksul pärast käesoleva taotluse kättesaamist. Kui te seda ei tee, võin esitada kaebuse pädevale järelevalveasutusele.
+
+Kui vajate minu isiku tuvastamiseks või kirjete leidmiseks veel midagi, vastake aadressil {{.Email}}. Võite vastata eesti või inglise keeles.
+
+Lugupidamisega,
+{{.FullName}}
+{{.Date}}

@@ -1,0 +1,60 @@
+Til personvernteamet i {{.BrokerName}},
+
+Med hjemmel i artikkel 17 i personvernforordningen (GDPR), retten til sletting, ber jeg dere slette alle personopplysninger dere har om meg.
+
+OPPLYSNINGER FOR Å FINNE MINE DATA
+- Navn: {{.FullName}}
+{{- if .OtherNames}}
+- Også kjent som: {{.OtherNames}}
+{{- end}}
+- E-post: {{.Email}}
+{{- if .OtherEmails}}
+- Andre e-postadresser jeg har brukt: {{.OtherEmails}}
+{{- end}}
+{{- if .Phone}}
+- Telefon: {{.Phone}}
+{{- end}}
+{{- if .OtherPhones}}
+- Andre telefonnumre: {{.OtherPhones}}
+{{- end}}
+{{- if .Address}}
+- Adresse: {{.Address}}
+{{- end}}
+{{- if .City}}
+- Sted: {{.City}}
+{{- end}}
+{{- if .State}}
+- Fylke eller region: {{.State}}
+{{- end}}
+{{- if .ZipCode}}
+- Postnummer: {{.ZipCode}}
+{{- end}}
+{{- if .Country}}
+- Land: {{.Country}}
+{{- end}}
+{{- if .OtherAddresses}}
+- Tidligere adresser: {{.OtherAddresses}}
+{{- end}}
+{{- if .DateOfBirth}}
+- Fødselsdato: {{.DateOfBirth}}
+{{- end}}
+
+GRUNNLAG
+Etter artikkel 17 nr. 1 har jeg rett til sletting uten ugrunnet opphold når blant annet:
+- opplysningene ikke lenger er nødvendige for formålet de ble samlet inn for;
+- jeg trekker tilbake samtykket mitt og det ikke finnes noe annet behandlingsgrunnlag;
+- jeg protesterer mot behandlingen og det ikke finnes tungtveiende berettigede grunner; eller
+- opplysningene er behandlet ulovlig.
+
+HVA JEG BER DERE GJØRE
+1. Slett alle personopplysninger om meg fra databasene deres.
+2. Fjern dem fra alle datameglernettverk og avtaler om deling med partnere, og be mottakerne gjøre det samme.
+3. Bekreft slettingen skriftlig til meg.
+
+Etter artikkel 12 nr. 3 skal dere svare uten ugrunnet opphold og senest innen én måned etter at dere mottok denne henvendelsen. Gjør dere ikke det, kan jeg klage til den kompetente tilsynsmyndigheten.
+
+Hvis dere trenger mer for å bekrefte identiteten min eller finne dataene mine, svar til {{.Email}}. Dere kan gjerne svare på norsk eller engelsk.
+
+Med vennlig hilsen,
+{{.FullName}}
+{{.Date}}

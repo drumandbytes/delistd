@@ -1,0 +1,142 @@
+package complaint
+
+import (
+	"slices"
+	"strings"
+	"testing"
+	"time"
+
+	"github.com/drumandbytes/delistd/internal/dpa"
+	"github.com/drumandbytes/delistd/internal/evidence"
+)
+
+func sample() Data {
+	return Data{
+		Law: "GDPR", Authority: "Test DPA", FullName: "Jane Roe", Email: "jane@example.com",
+		Address: "1 Road", DateOfBirth: "1990-01-02",
+		ControllerName: "Acme Data", ControllerEmail: "dpo@acme.example", ControllerWebsite: "https://acme.example",
+		Requests: []request{{"2026-01-05", "dpo@acme.example", "<abc@x>"}},
+		Replies:  []reply{{"2026-01-09", "Re: erasure", "dpo@acme.example"}},
+		Deadline: "2026-02-05", Today: time.Date(2026, 3, 1, 0, 0, 0, 0, time.UTC).Format(isoDay),
+	}
+}
+
+func TestEveryLanguageRenders(t *testing.T) {
+	langs := Languages()
+	if len(langs) < 24 {
+		t.Fatalf("expected at least 24 languages, got %v", langs)
+	}
+	for _, l := range langs {
+		for _, withReplies := range []bool{true, false} {
+			d := sample()
+			if !withReplies {
+				d.Replies = nil
+			}
+			out, err := Render(l, d)
+			if err != nil {
+				t.Fatalf("%s: %v", l, err)
+			}
+			for _, want := range []string{"Jane Roe", "Acme Data", "Test DPA", "2026-02-05", "2026-01-05", "<abc@x>", "1 Road", "1990-01-02", "https://acme.example"} {
+				if !strings.Contains(out, want) {
+					t.Errorf("%s: missing %q", l, want)
+				}
+			}
+			if strings.Contains(out, "<no value>") || strings.Contains(out, "{{") {
+				t.Errorf("%s: unrendered placeholder", l)
+			}
+			if got := strings.Contains(out, "Re: erasure"); got != withReplies {
+				t.Errorf("%s: replies listed=%v want %v", l, got, withReplies)
+			}
+		}
+	}
+}
+
+func TestOptionalFieldsOmitted(t *testing.T) {
+	d := sample()
+	d.Address, d.DateOfBirth, d.ControllerEmail, d.ControllerWebsite = "", "", "", ""
+	out, err := Render("en", d)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, bad := range []string{"Address:", "Date of birth:", "Website:", "- Email: \n"} {
+		if strings.Contains(out, bad) {
+			t.Errorf("empty field left a %q line", bad)
+		}
+	}
+}
+
+func TestEveryEUAuthorityHasALanguage(t *testing.T) {
+	langs := Languages()
+	for _, a := range dpa.All() {
+		a := a
+		if !Supported(&a) {
+			continue
+		}
+		l := LangFor(&a)
+		if !slices.Contains(langs, l) {
+			t.Errorf("%s (%s): language %q has no template", a.Country, a.Code, l)
+		}
+		if _, ok := authorityLang[a.Code]; !ok && a.Code != "BE" && a.Code != "CH" {
+			t.Errorf("%s (%s) has no entry in authorityLang", a.Country, a.Code)
+		}
+	}
+}
+
+func TestSupportedAndFallback(t *testing.T) {
+	if Supported(dpa.ForCountry("US-CA")) || Supported(nil) {
+		t.Error("non-GDPR authority must not be supported")
+	}
+	if !Supported(dpa.ForCountry("GB")) || !Supported(dpa.ForCountry("DE")) {
+		t.Error("GB and DE must be supported")
+	}
+	if LangFor(dpa.ForCountry("DE")) != "de" || LangFor(dpa.ForCountry("BE")) != "en" || LangFor(nil) != "en" {
+		t.Error("LangFor mapping")
+	}
+	out, err := Render("xx", sample())
+	if err != nil || !strings.HasPrefix(out, "GDPR complaint") {
+		t.Errorf("unknown language should render English, got %q, %v", out, err)
+	}
+}
+
+func TestLocalLawComplaint(t *testing.T) {
+	for law, authority := range localAuthority {
+		d := sample()
+		d.Authority = authority
+		out, err := Render(law, d)
+		if err != nil {
+			t.Fatalf("%s: %v", law, err)
+		}
+		for _, want := range []string{"Jane Roe", "Acme Data", authority, "2026-02-05", "<abc@x>"} {
+			if !strings.Contains(out, want) {
+				t.Errorf("%s: missing %q", law, want)
+			}
+		}
+		if strings.Contains(out, "<no value>") {
+			t.Errorf("%s: unrendered field", law)
+		}
+	}
+	if slices.Contains(Languages(), "lgpd") {
+		t.Error("local-law letters must not be offered as languages")
+	}
+}
+
+func TestGenerateUsesTheLawOfTheRequest(t *testing.T) {
+	sent := time.Date(2026, 1, 5, 0, 0, 0, 0, time.UTC)
+	due := sent.AddDate(0, 0, 30)
+	r := &evidence.EvidenceReport{
+		Subject: evidence.DataSubject{FullName: "Jane Roe", Email: "jane@example.com"},
+		Brokers: []evidence.BrokerEvidence{{
+			BrokerID: "acme", BrokerName: "Acme Data", PastDeadline: true, DeadlineDate: &due,
+			Requests: []evidence.RequestEvidence{{SentAt: sent, Recipient: "dpo@acme.example", Template: "lgpd", Status: "sent"}},
+		}},
+	}
+	files, key, err := Generate(r, nil, "", time.Date(2026, 3, 1, 0, 0, 0, 0, time.UTC))
+	if err != nil || len(files) != 1 || key != "lgpd" || files[0].Authority != localAuthority["lgpd"] || !strings.Contains(files[0].Text, "ANPD") {
+		t.Fatalf("got %v %q %v", files, key, err)
+	}
+	// a plain gdpr request without a GDPR authority is still unsupported
+	r.Brokers[0].Requests[0].Template = "gdpr"
+	if _, _, err := Generate(r, nil, "", time.Now()); err != ErrUnsupported {
+		t.Errorf("err = %v, want ErrUnsupported", err)
+	}
+}

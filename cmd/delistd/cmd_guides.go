@@ -349,7 +349,9 @@ func runGuides(dataDir string) error {
 		if len(b.Countries) > 0 {
 			g.Where = countryNames(b)
 		}
-		if gdpr, err := engine.Render("gdpr", pp, b); err == nil && gdprOK {
+		en := b
+		en.Language = "" // the guide pages are English
+		if gdpr, err := engine.Render("gdpr", pp, en); err == nil && gdprOK {
 			g.GDPR = gdpr.Body
 		}
 		if ccpa, err := engine.Render("ccpa", pp, b); err == nil && ccpaOK {

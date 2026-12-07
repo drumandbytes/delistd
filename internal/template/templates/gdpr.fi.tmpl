@@ -1,0 +1,60 @@
+Hyvä {{.BrokerName}}-yhtiön tietosuojatiimi,
+
+Tietosuoja-asetuksen (GDPR) 17 artiklan nojalla, oikeus tietojen poistamiseen, pyydän teitä poistamaan kaikki minusta säilyttämänne henkilötiedot.
+
+TIEDOT REKISTERIMERKINTÖJENI LÖYTÄMISEKSI
+- Nimi: {{.FullName}}
+{{- if .OtherNames}}
+- Tunnetaan myös nimellä: {{.OtherNames}}
+{{- end}}
+- Sähköposti: {{.Email}}
+{{- if .OtherEmails}}
+- Muut käyttämäni sähköpostiosoitteet: {{.OtherEmails}}
+{{- end}}
+{{- if .Phone}}
+- Puhelin: {{.Phone}}
+{{- end}}
+{{- if .OtherPhones}}
+- Muut puhelinnumerot: {{.OtherPhones}}
+{{- end}}
+{{- if .Address}}
+- Katuosoite: {{.Address}}
+{{- end}}
+{{- if .City}}
+- Kaupunki: {{.City}}
+{{- end}}
+{{- if .State}}
+- Maakunta tai alue: {{.State}}
+{{- end}}
+{{- if .ZipCode}}
+- Postinumero: {{.ZipCode}}
+{{- end}}
+{{- if .Country}}
+- Maa: {{.Country}}
+{{- end}}
+{{- if .OtherAddresses}}
+- Aiemmat osoitteet: {{.OtherAddresses}}
+{{- end}}
+{{- if .DateOfBirth}}
+- Syntymäaika: {{.DateOfBirth}}
+{{- end}}
+
+PERUSTEET
+17 artiklan 1 kohdan mukaan minulla on oikeus tietojen poistamiseen viipymättä muun muassa, kun:
+- tietoja ei enää tarvita niihin tarkoituksiin, joita varten ne kerättiin;
+- peruutan suostumukseni eikä käsittelylle ole muuta oikeusperustetta;
+- vastustan käsittelyä eikä käsittelylle ole hyväksyttävää, painavaa perustetta; tai
+- tietoja on käsitelty lainvastaisesti.
+
+MITÄ PYYDÄN TEITÄ TEKEMÄÄN
+1. Poistakaa kaikki minua koskevat henkilötiedot tietokannoistanne.
+2. Poistakaa ne kaikista tietovälittäjäverkostoista ja kumppanien kanssa tehdyistä tietojenjakojärjestelyistä ja pyytäkää vastaanottajia tekemään samoin.
+3. Vahvistakaa poistaminen minulle kirjallisesti.
+
+GDPR:n 12 artiklan 3 kohdan mukaan teidän on vastattava viipymättä ja viimeistään kuukauden kuluessa tämän pyynnön vastaanottamisesta. Jos ette vastaa, voin tehdä valituksen toimivaltaiselle valvontaviranomaiselle.
+
+Jos tarvitsette lisätietoja henkilöllisyyteni vahvistamiseen tai tietojeni löytämiseen, vastatkaa osoitteeseen {{.Email}}. Voitte vastata suomeksi tai englanniksi.
+
+Ystävällisin terveisin,
+{{.FullName}}
+{{.Date}}

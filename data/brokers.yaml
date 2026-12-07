@@ -5142,6 +5142,7 @@ brokers:
       notes: 'Replied "no data stored about you" (2026-08-21) - no further action taken. Re-read 2026-11-22 on the Creditreform data-protection page (creditreform.com/en/navigations/footer/data-protection): the controller is Verband der Vereine Creditreform e.V., Hammfelddamm 13, 41460 Neuss, tel +49 2131 109-0, creditreform@verband.creditreform.de, and the data protection officer is Datenschutz@verband.creditreform.de. It lists access, rectification, erasure, restriction and consent withdrawal; objection only for a special situation that you must prove, except for advertising, where it is unconditional. Credit data is kept three years and then reviewed, debtor-register entries are deleted three years after the order (ZPO section 882e), so early erasure is limited to wrong entries. Complaints about deletion periods go to the Tigges DCO arbitration board (beschwerde-auskunfteien@tigges-dco.de).'
       countries:
         - DE
+      language: de
       sources:
         - https://www.creditreform.com/en/navigations/footer/data-protection
       researched: "2026-11-22"
@@ -5184,6 +5185,7 @@ brokers:
       region: eu
       category: marketing
       notes: Added 2026-08-20 from their privacy policy contact section. Not previously in the campaign.
+      language: sk
     - id: creditsafe
       name: Creditsafe
       email: eudpo@creditsafe.com
@@ -5200,6 +5202,7 @@ brokers:
       notes: Added 2026-09-12 from their GDPR/data-protection contact page - the major German consumer credit bureau. Their own materials note they steer requesters toward a paid "Bonitatsauskunft" product first; the free Art. 15 GDPR access/erasure request is a separate legal right.
       countries:
         - DE
+      language: de
     - id: crif
       name: CRIF S.p.A.
       email: dirprivacy@crif.com
@@ -5228,6 +5231,7 @@ brokers:
       notes: Added 2026-09-12 from their data-protection contact page - German address/geo-marketing data broker (Deutsche Post subsidiary).
       countries:
         - DE
+      language: de
     - id: adform
       name: Adform A/S
       email: dpo@adform.com
@@ -7027,6 +7031,7 @@ brokers:
       region: eu
       category: people-search
       notes: Estonian business and person information portal (company roles, credit and payment-default information on individuals); the policy names a separate mailbox for data-protection questions and says requests are answered within legal deadlines.
+      language: et
       parent: Kreedix OÜ
       sources:
         - https://group.kreedix.ee/en/privacy-policy/
@@ -7049,6 +7054,7 @@ brokers:
       region: eu
       category: financial-b2b
       notes: Estonian business information database with company and board-member data plus credit information; the policy lists andmekaitse@aripaev.ee for data-subject requests and a named data protection officer mailbox andmekaitseametnik@aripaev.ee.
+      language: et
       parent: AS Äripäev
       sources:
         - https://firma.aripaev.ee/privaatsustingimused
@@ -7073,6 +7079,7 @@ brokers:
       notes: Polish economic information bureau holding debtor and payment-default records on individuals and firms; the RODO page names the data protection officer mailbox for all rights requests.
       countries:
         - PL
+      language: pl
       parent: BIG InfoMonitor S.A.
       sources:
         - https://www.big.pl/rodo
@@ -7086,6 +7093,7 @@ brokers:
       notes: Polish credit bureau with consumer credit histories and scoring; the RODO page names the data protection officer mailbox. Credit data is largely retained under statutory duties, so expect partial refusals of erasure.
       countries:
         - PL
+      language: pl
       parent: Biuro Informacji Kredytowej S.A.
       sources:
         - https://www.bik.pl/rodo
@@ -7099,6 +7107,7 @@ brokers:
       notes: Slovak credit bureau and business-information provider; the privacy notice lists the data protection officer mailbox for rights requests.
       countries:
         - SK
+      language: sk
       parent: CRIF
       sources:
         - https://www.crif.sk/ochrana-osobnych-udajov/
@@ -7149,6 +7158,7 @@ brokers:
       notes: Polish debtor register; the RODO page gives the data protection officer mailbox for questions about processing and says erasure does not apply to data processed under statute.
       countries:
         - PL
+      language: pl
       parent: Krajowy Rejestr Długów Biuro Informacji Gospodarczej S.A.
       sources:
         - https://en.krd.pl/rodo
@@ -7176,6 +7186,7 @@ brokers:
       notes: German consumer credit bureau (Baden-Baden) holding credit and payment-history profiles; boniversum.de redirects to experian.de, and the Art. 14 notice lists this DPO mailbox for access/erasure.
       countries:
         - DE
+      language: de
       parent: infoscore Consumer Data GmbH
       sources:
         - https://de-preview.experian.com/icd-infoblatt
@@ -7190,6 +7201,7 @@ brokers:
       notes: German credit bureau (Karlsruhe) with consumer and business credit data; the same page also carries an older mailto to datenschutz@crifbuergel.de, objections under Art. 21 also go by post to Victor-Gollancz-Strasse 5, 76137 Karlsruhe.
       countries:
         - DE
+      language: de
       parent: CRIF GmbH
       sources:
         - https://www.crif.de/datenschutz/
@@ -7204,6 +7216,7 @@ brokers:
       notes: Austrian credit bureau with person and business credit profiles; the page also lists auskunft@crif.com for self-disclosure requests.
       countries:
         - AT
+      language: de
       parent: CRIF GmbH (Austria)
       sources:
         - https://www.crif.at/datenschutz/
@@ -7232,6 +7245,7 @@ brokers:
       notes: Austrian credit agency holding credit-standing data on people and companies; the privacy notice names this DPO mailbox (external DPO Putz & Rischka) and ksv.onlineservice@ksv.at for online services.
       countries:
         - AT
+      language: de
       parent: KSV1870 Holding AG
       sources:
         - https://www.ksv.at/datenschutzerklaerung
@@ -7271,6 +7285,7 @@ brokers:
       region: eu
       category: marketing
       notes: Address and audience data for direct marketing (Leinfelden-Echterdingen); schober.de now redirects to capaneo.de, and the notice offers erasure, objection to direct marketing and suppression lists.
+      language: de
       parent: Capaneo GmbH
       sources:
         - https://capaneo.de/datenschutz/
@@ -7285,6 +7300,7 @@ brokers:
       notes: German phone directory with name, address and number listings and reverse search; the notice sends directory-entry requests to this mailbox (shared with Gelbe Seiten) and general GDPR rights to datenschutzbeauftragter@dastelefonbuch-marketing.de; eintragsservice@dtme.de handles listing deletion or objection to reverse search.
       countries:
         - DE
+      language: de
       parent: DTM Deutsche Tele Medien GmbH
       sources:
         - https://www.dastelefonbuch.de/Datenschutz
@@ -7299,6 +7315,7 @@ brokers:
       notes: German phone directory with public name, address and number listings; the notice names this DPO mailbox for access and erasure, and eintragsservice@dtme.de for listing changes.
       countries:
         - DE
+      language: de
       parent: Das Örtliche Service- und Marketing GmbH
       sources:
         - https://www.dasoertliche.de/datenschutz
@@ -7313,6 +7330,7 @@ brokers:
       notes: German business and private directory; the notice gives this mailbox for GDPR rights and datenschutz@dtme.de for requests about published directory entries (the same mailbox Das Telefonbuch uses).
       countries:
         - DE
+      language: de
       parent: pdm solutions GmbH
       sources:
         - https://www.gelbeseiten.de/gsservice/datenschutzhinweis
@@ -7325,6 +7343,7 @@ brokers:
       region: eu
       category: people-search
       notes: German people-search engine that aggregates public web results per name; the notice says data subjects can demand deletion or blocking and names this DPO mailbox.
+      language: de
       parent: yasni GmbH
       sources:
         - https://www.yasni.de/datenschutz
@@ -7337,6 +7356,7 @@ brokers:
       region: eu
       category: financial-b2b
       notes: Hamburg company-register aggregator that profiles managers and owners across companies; the privacy page says this mailbox reaches the data protection officer and that requests are not taken by phone.
+      language: de
       parent: North Data GmbH
       sources:
         - https://www.northdata.de/_privacy
@@ -7349,6 +7369,7 @@ brokers:
       region: eu
       category: marketing
       notes: Austrian business and phone directory and B2B marketing-data company; this controller mailbox is also named for withdrawing consent (DPO lichtenstrasser@hhle.at is listed too).
+      language: de
       parent: HEROLD Business Data GmbH
       sources:
         - https://www.herold.at/datenschutzerklaerung/
@@ -7361,6 +7382,7 @@ brokers:
       region: eu
       category: marketing
       notes: Austrian postal operator that sells address and target-group marketing data (the Post was fined over party-affinity profiling); the notice names this DPO mailbox, a web form and a postal address, and requires proof of identity.
+      language: de
       parent: Österreichische Post AG
       sources:
         - https://www.post.at/datenschutz
@@ -7399,6 +7421,7 @@ brokers:
       region: eu
       category: marketing
       notes: German loyalty programme holding purchase and profile data across partner retailers; the privacy page names this DPO mailbox.
+      language: de
       parent: PAYBACK GmbH
       sources:
         - https://www.payback.de/info/datenschutz
@@ -7411,6 +7434,7 @@ brokers:
       region: eu
       category: marketing
       notes: German loyalty programme with member purchase and profile data; the data-subject-correspondence notice names this mailbox for rights requests and the DPO.
+      language: de
       parent: DeutschlandCard GmbH
       sources:
         - https://www.deutschlandcard.de/datenschutz/datenschutz-hinweise-datenschutzkorrespondenz
@@ -7423,6 +7447,7 @@ brokers:
       region: eu
       category: financial-b2b
       notes: Debt-collection and credit-management company holding debtor profiles; data-subject requests go through an online identity-checked form (Intrum Austria has its own form at https://www.intrum.at/konsumentinnen/uber-intrum/datenschutz/rechte-der-betroffenen-person/).
+      language: de
       parent: Intrum Deutschland GmbH
       sources:
         - https://www.intrum.de/datenschutz/
@@ -7449,6 +7474,7 @@ brokers:
       notes: Spanish arm of Experian (Experian España S.L.U. and Experian Bureau de Crédito S.A.U., C/ Príncipe de Vergara 132, Madrid). The website and marketing privacy policy (effective 22 May 2018, updated June 2026) says to write to dpospain@experian.com, or by post to the registered address, to withdraw consent or ask for access, correction, restriction, objection or erasure. That mailbox is for the website and marketing data only; the BADEXCUG credit-default registers say it is not the channel for their rights (see the badexcug entries). The marketing-preferences page only covers business marketing email.
       countries:
         - ES
+      language: es
       parent: Experian Bureau de Crédito, S.A.U.
       sources:
         - https://www.experian.es/legal/politica-privacidad
@@ -7460,6 +7486,7 @@ brokers:
       region: eu
       category: financial-b2b
       notes: Spanish business-information and credit-risk database (now Experian-run); rights requests in writing with ID copy to the customer-service mailbox above. Experian España's own website mailbox (dpospain@experian.com) is on the experian-espana entry; it was not checked as a rights channel for Axesor data.
+      language: es
       parent: Axesor Conocer para Decidir, S.A.U.
       sources:
         - https://www.axesor.es/politica-privacidad.aspx
@@ -7471,6 +7498,7 @@ brokers:
       region: eu
       category: financial-b2b
       notes: Business database listing sole traders, directors, shareholders and contacts; put 'Protección de Datos' in the subject; the eInforma notice for sole traders uses clientes@einforma.com instead and DPO complaints go to dpo@informa.es.
+      language: es
       parent: Informa D&B, S.A.U. (S.M.E.)
       sources:
         - https://www.informa.es/politica-privacidad
@@ -7484,6 +7512,7 @@ brokers:
       region: eu
       category: financial-b2b
       notes: Spanish credit bureau (ASNEF-Equifax files); rights go through its consumer portal (eDerechos) after registering, and the business contact form explicitly does not handle them.
+      language: es
       parent: Equifax Ibérica, S.L.
       sources:
         - https://soluciones.equifax.es/consumidores/
@@ -7495,6 +7524,7 @@ brokers:
       region: eu
       category: financial-b2b
       notes: Portuguese business database built mostly from public sources; email the DPO attaching ID to exercise access, objection or erasure.
+      language: pt
       parent: Informa D&B (Serviços de Gestão de Empresas), Sociedade Unipessoal, Lda.
       sources:
         - https://www.einforma.pt/politica-privacidade
@@ -7507,6 +7537,7 @@ brokers:
       region: eu
       category: financial-b2b
       notes: Credit/business-information provider (Atradius group); rights requests by email, the Atradius DPO is dpo@atradius.com.
+      language: pt
       parent: Iberinform Internacional, S.A. (Sucursal em Portugal)
       sources:
         - https://www.iberinform.pt/declara--o-de-privacidade-rgpd
@@ -7532,6 +7563,7 @@ brokers:
       notes: Italian credit bureau (SIC); the notice names the DPO mailbox for GDPR questions and sends access requests through the Servizio Consumatori area.
       countries:
         - IT
+      language: it
       parent: Experian Italia S.p.A.
       sources:
         - https://www.experian.it/consumatori/Informativa-SIC
@@ -7560,6 +7592,7 @@ brokers:
       notes: 'Operator of the Italian phone and business directories (PagineGialle, PagineBianche business section, Virgilio Aziende, reverse phone search), Italiaonline S.p.A., Via del Bosco Rinnovato 8, 20057 Assago (MI). Its directory privacy notice (updated July 2026, re-read 2026-11-22) says rights under GDPR arts. 15-21 go to info@italiaonline.it or the DPO contact form; PEC italiaonline@pec-italiaonline.it. Important limit: listings that come from the single national telephone database (DBU) can only be changed or deleted by your telephone operator, which is the controller there; Italiaonline acts only after the operator updates the DBU, and the change then flows into the directory automatically. So send DBU-sourced removals to your operator, and use Italiaonline for listings it published from other sources (list providers, company website, social pages) or collected itself. Deletion follows revocation or objection within the legal time limits; no deadline is stated.'
       countries:
         - IT
+      language: it
       parent: Italiaonline S.p.A.
       sources:
         - https://www.italiaonline.it/archivio/wp-content/uploads/sites/3/2026/05/Informativa-privacy-corporate-Italiaonline_05.2026.pdf
@@ -7613,6 +7646,7 @@ brokers:
       notes: Dutch credit-information bureau; its privacy statement says rights requests go to info@focum.nl (DPO dpo@focum.nl, access requests inzage@focum.nl). Credit registrations may be kept for legal or creditor-protection reasons.
       countries:
         - NL
+      language: nl
       parent: Focum Commerciele Informatie B.V.
       sources:
         - https://www.focum.nl/privacyverklaring-focum-uitgebreid/
@@ -7640,6 +7674,7 @@ brokers:
       region: eu
       category: people-search
       notes: Phone and business directory network (Telefoonboek, Koos, 1822, Places); the removal-request page says to email info@places.nl to delete personal data.
+      language: nl
       parent: Places Nummerinformatie B.V.
       sources:
         - https://www.places.nl/verwijderverzoek/
@@ -7655,6 +7690,7 @@ brokers:
       notes: Dutch phone directory and business directory run by Youvia B.V. (Herikerbergweg 88, Amsterdam, KvK 27198207) under the De Telefoongids and Gouden Gids brands, plus the 1819 subscriber information service. The DPO mailbox handles removal requests, but private numbers are removed only through mijnnummervermelding.nl (the central number-listing database). The Gouden Gids privacy statement (version 1.6.5, 7 October 2026) says business listings are edited or removed through the removal page on goudengids.nl (privacy-avg/zakelijke-bedrijfsvermelding-verwijderen), and anything else goes to the DPO at privacy@youvia.nl; its data comes from the Chamber of Commerce, other public sources and telecom operators (via COIN), and it states it only processes business data there. No response deadline is stated.
       countries:
         - NL
+      language: nl
       parent: Youvia
       sources:
         - https://www.detelefoongids.nl/privacy/
@@ -7680,6 +7716,7 @@ brokers:
       region: eu
       category: marketing
       notes: Holds professional data of healthcare practitioners (sourced largely from the RPPS directory) for prospecting and prescription studies; notice gives cnil@cegedim.fr for objection and erasure, answered within one month. Subsidiaries Gers and Medexact have their own DPO mailboxes in the same notice.
+      language: fr
       parent: Cegedim
       sources:
         - https://www.cegedim.fr/RGPD/Notice_information_CEGDB.pdf
@@ -7704,6 +7741,7 @@ brokers:
       region: eu
       category: marketing
       notes: French list broker renting B2C and B2B prospecting files (about 38 million consumer records); legal notice names the DPO mailbox for access, rectification and deletion.
+      language: fr
       parent: Zecible
       sources:
         - https://www.zecible.fr/mentions-legales/
@@ -7715,6 +7753,7 @@ brokers:
       region: eu
       category: marketing
       notes: French marketing-data firm renting the Profilia (consumer) and Corpia (business) prospect databases; its privacy policy names the DPO mailbox for rights requests.
+      language: fr
       parent: AVANCI
       sources:
         - https://www.avanci.fr/politique-de-confidentialite/
@@ -7742,6 +7781,7 @@ brokers:
       notes: 'Finnish directory and decision-maker database: subscriber name, address, phone and operator, plus company decision-makers'' business contact data used for direct marketing; the data protection officer mailbox takes access, erasure and objection requests. A direct-marketing refusal is kept on file so it can be honoured.'
       countries:
         - FI
+      language: fi
       parent: Fonecta Oy
       sources:
         - https://tuki.fonecta.com/tietosuojaseloste
@@ -7755,6 +7795,7 @@ brokers:
       notes: Finnish credit bureau holding credit data and company role/ownership data on individuals; the policy lists this mailbox for information and rectification requests (consumer advice line 010 270 7300). Credit-information registers have statutory retention, so erasure may be refused for lawfully held entries.
       countries:
         - FI
+      language: fi
       parent: Enento Group Plc
       sources:
         - https://www.asiakastieto.fi/web/fi/asiakastieto-yrityksena/tietosuoja/tutustu-tietosuojakaytantoomme.html
@@ -7777,6 +7818,7 @@ brokers:
       region: eu
       category: financial-b2b
       notes: Publishes Norwegian company role holders, owners and shareholders with name, email, phone, birth year, gender and postal code (forvalt.no shows addresses for all). Access, rectification and erasure requests go to this mailbox; the group DPO is dpo@enento.com.
+      language: "no"
       parent: Enento Group Plc
       sources:
         - https://www.proff.no/info/privacy-notice-business/
@@ -7788,6 +7830,7 @@ brokers:
       region: eu
       category: financial-b2b
       notes: Publishes Danish company role holders and legal owners (name, role title, address only for sole traders) and links them to companies; erasure and other rights requests go to this mailbox.
+      language: da
       parent: Enento Group Plc
       sources:
         - https://www.proff.dk/info/privacy-notice-business/
@@ -7801,6 +7844,7 @@ brokers:
       notes: Swedish credit bureau whose register covers every person registered in Sweden over 15 plus companies; the policy names this mailbox for access, rectification and erasure requests and the DPO at dpo@enento.com. UC says objection does not apply to data processed under the Credit Information Act, so erasure is only granted where no statutory basis remains.
       countries:
         - SE
+      language: sv
       parent: Enento Group Plc
       sources:
         - https://www.uc.se/integritetspolicy
@@ -7826,6 +7870,7 @@ brokers:
       notes: Danish credit bureau and marketing data provider (RKI debt register, business data, target-group data); the DPO mailbox takes data protection queries, and access can also be requested through dininfo.dk. As a credit bureau Experian says an objection does not necessarily lead to deletion.
       countries:
         - DK
+      language: da
       parent: Experian plc
       sources:
         - https://www.experian.dk/gyldige/forretningsvilkaar/brug-af-personlige-oplysninger
@@ -7839,6 +7884,7 @@ brokers:
       notes: Norwegian credit information company (debt, credit scores, company roles); the DPO mailbox handles questions on data subject rights including erasure and restriction, but processing under the credit-information licence may continue.
       countries:
         - "NO"
+      language: "no"
       parent: Experian plc
       sources:
         - https://www.experian.no/lovlig/vilkaar-og-rettigheter/bruk-av-personopplysninger
@@ -7853,6 +7899,7 @@ brokers:
       notes: Norwegian number-information directory fed by telecom operators and checked against Folkeregisteret and postal data; the policy says to request access, rectification or erasure at the privacy mailbox, and that hiding a listing in practice means reserving it with your telecom provider as well.
       countries:
         - "NO"
+      language: "no"
       parent: 1881 Group
       sources:
         - https://min.1881.no/vilkaar-personvern/personvernerklaring
@@ -7926,6 +7973,7 @@ brokers:
       notes: Danish credit bureau that runs the Debitor Registret debtor register and also sells marketing data on private individuals; the privacy page names this mailbox for access, objection, rectification and erasure, with an access form on the page. Payment remarks stay for up to five years, so erasure of those is usually refused.
       countries:
         - DK
+      language: da
       parent: Dun & Bradstreet
       sources:
         - https://www.dnb.com/da-dk/hvorfor-dnb/data-gennemsigtighed/privatpersoner.html
@@ -8178,6 +8226,7 @@ brokers:
       region: global
       category: device-id-only
       notes: French data-management platform holding pseudonymous browsing, hashed email and modelled audience segments; requests need a cookie ID or email plus a statement that you control the device, via its rights form.
+      language: fr
       parent: Sirdata SAS
       sources:
         - https://www.sirdata.com/en/Privacy
@@ -8260,6 +8309,7 @@ brokers:
       notes: No removal email. Removal is a BankID web flow (takes up to 24 hours), so it needs a Swedish BankID; without one, the only route is the customer service form at https://www.ratsit.se/kontakt. Holds name, address, age and income and also sells credit information.
       countries:
         - SE
+      language: sv
       sources:
         - https://www.ratsit.se/tabort
         - https://www.ratsit.se/kontakt
@@ -8274,6 +8324,7 @@ brokers:
       notes: Swedish people-search site run by Merinfo Sverige AB (org. no. 556825-8601). The privacy policy (section 9) recognises the right to have data deleted, restricted or kept out of direct marketing, section 3 says to email info@merinfo.se to withdraw consent (or use the logged-in pages in the service to object to marketing), and section 13 gives the same address as the only contact for questions about personal data processing. No dedicated removal mailbox or form found, and no publishing-exemption (utgivningsbevis) claim seen on the policy page.
       countries:
         - SE
+      language: sv
       sources:
         - https://www.merinfo.se/privacy-policy
       researched: "2026-11-18"
@@ -8287,6 +8338,7 @@ brokers:
       notes: Swedish directory. Erasure goes through a signed Article 17 request form (RTBF_SE.pdf) sent by email to privacy.se@eniro.com or by post to Eniro Sverige AB, Box 4085, SE-169 04 Solna, Att. Dataskyddsansvarig. You can only request removal of your own data. Data tied to a past or current Eniro customer relationship is not deleted, as other rules apply.
       countries:
         - SE
+      language: sv
       parent: Eniro Sverige AB
       verification: The form must be signed and sent with a copy of a photo ID (driving licence or passport); an unsigned email request without ID will probably be held back
       response_time: Says requests are handled within 3-4 days, with a new date if that is not possible
@@ -8304,6 +8356,7 @@ brokers:
       notes: Danish directory; eniro.dk is the same service as Krak. Erasure goes through a signed Article 17 request form (RTBF_DK.pdf) sent by email to Privacy@krak.dk or by post to Krak A/S, Vesterbrogade 149, 1620 København V, Att. Dataansvarlig. You can only request removal of your own data. Data tied to a past or current advertiser relationship is not covered, as other rules apply. Same Eniro group and same form process as Eniro Sverige. De Gule Sider (degulesider.dk) serves the same Krak A/S privacy policy, so it is covered by this entry. The policy also names the group data protection advisor at dataprotectionoffice@krak.dk (Eniro Sweden AB, Box 4085, 169 04 Solna) and offers separate access and deletion forms.
       countries:
         - DK
+      language: da
       parent: Krak A/S
       verification: The form must be signed and sent with a copy of a photo ID (driving licence or passport); an unsigned email request without ID will probably be held back
       response_time: Says deletion is done within 3-5 working days of receipt, with a new deadline if that is not possible
@@ -8321,6 +8374,7 @@ brokers:
       notes: Swedish people-search site. Section 8 of the privacy policy says to email hej@nusvar.se to exercise any of your rights, and points to IMY (imy@imy.se, 08-657 61 00) for complaints. The site blocks non-Swedish IPs with a Cloudflare page, so the policy was read through a Swedish connection. A noyb complaint says Mrkoll claims GDPR does not apply to it (publishing exemption); the policy page itself was not checked for that claim, so expect a refusal and see docs/broker-replies.md if one arrives.
       countries:
         - SE
+      language: sv
       sources:
         - https://mrkoll.se/om/integritetspolicy/
       researched: "2026-11-18"
@@ -8334,6 +8388,7 @@ brokers:
       notes: Swedish birthday and people-search site. The privacy page ("Deletion and correction") says to email info@birthday.se to have your data removed from both the public search and internal systems. For corrections it says it updates or deletes "in line with our publishing rights", so it may hold a publishing exemption; treat a refusal citing that as a broker-replies.md case.
       countries:
         - SE
+      language: sv
       sources:
         - https://www.birthday.se/integritet
       researched: "2026-11-18"
@@ -8347,6 +8402,7 @@ brokers:
       notes: Swedish company-information site. No email published; the privacy page says to use the web form at /contact for access or removal requests (it also lets account holders edit or delete their own profile, which does not cover listings about you). Swedish company data usually names owners and board members, so this is where your name would appear.
       countries:
         - SE
+      language: sv
       sources:
         - https://www.bolagsfakta.se/contact
       researched: "2026-11-18"
@@ -8360,6 +8416,7 @@ brokers:
       notes: Norwegian directory in the Eniro group. Erasure goes through a signed Article 17 request form (RTBF_NO.pdf) sent by email to privacy@gulesider.no or by post to Gule Sider AS, Langkaia 1, 0150 Oslo, Att. Dataansvarlig. You can only request removal of your own data. Data tied to a past or current advertiser relationship is not covered, as other rules apply. Same form process as Eniro Sverige and Krak.
       countries:
         - "NO"
+      language: "no"
       parent: Gule Sider AS
       verification: The form must be signed and sent with a copy of a photo ID (driving licence or passport); an unsigned email request without ID will probably be held back
       response_time: Says deletion is done within 3-5 working days of receipt, with a new deadline if that is not possible
@@ -8376,6 +8433,7 @@ brokers:
       notes: 'Swedish phone and people directory (also branded finda.se) run by Hittapunktse AB, org. no. 556663-0348. It claims a certificate of publication (utgivningsbevis) under the Freedom of Expression Act, so it says GDPR erasure does not apply and offers to hide your listing instead ("Hide all my information from Hitta.se"). Hide routes: search for yourself and choose remove, logged in with Mobile BankID (needs a Swedish BankID); or post a copy of valid ID with a description of what to remove to Hittapunktse AB, Customer Service, Sankt Eriksgatan 119, 113 43 Stockholm; or email customer service with the ID copy (no address published on the pages read). It tells you to fix the underlying subscriber record with your telecom operator to make the removal permanent. Data comes from SPAR, Dun & Bradstreet AB, Bolagsverket, Valu8, Valueguard and Bildätter Sverige AB. Treat a hide as the best outcome; a refusal of erasure is expected.'
       countries:
         - SE
+      language: sv
       parent: Hittapunktse AB
       verification: Removal needs Mobile BankID or a copy of valid photo ID; without either it says it cannot help
       sources:
@@ -8393,6 +8451,7 @@ brokers:
       notes: Swedish person and company lookup service run by AB Syna. The privacy policy (section 8.1) gives the data protection officer's mailbox dso@syna.se, or post to Syna Data Protection Officer, Box 244, 201 22 Malmö, for questions about personal data. No dedicated removal form exists (confirmed on the policy page), so email is the route. No publishing-exemption claim read yet, so check the reply for one.
       countries:
         - SE
+      language: sv
       parent: AB Syna
       sources:
         - https://upplysningar.syna.se/publicarticle/integritetspolicy
@@ -8407,6 +8466,7 @@ brokers:
       notes: Finnish number directory run by Suomen Numeropalvelu Oy (Finlands Nummertjänst Ab). The privacy notice says to contact the data protection officer at tietosuoja@fonecta.com or by post to PL 6, 00521 Helsinki to exercise rights, including access and deletion. The "Right to delete data" section confirms you can request deletion when the data is no longer needed for its purpose or was processed unlawfully. The fonecta.com mailbox suggests a link to the Fonecta group, but the notice read does not say so.
       countries:
         - FI
+      language: fi
       parent: Suomen Numeropalvelu Oy
       verification: A copy of an identity document (passport, driving licence or identity card) must accompany the request so the controller can confirm who you are
       sources:
@@ -8422,6 +8482,7 @@ brokers:
       notes: Swedish change-of-address service (Svensk Adressändring AB, org. no. 556476-3562) and its sister company AddressPoint AB (org. no. 556587-5597), which passes address and contact data to partner companies and sends marketing. The policy (May 2026, section 20) says to email dpo@adressandring.se or write to Svensk Adressändring AB / AddressPoint AB, Landsvägen 37, 172 63 Sundbyberg, or call 0771-97 98 99. It lists the right to erasure (when data is no longer needed or has no legal basis), objection to legitimate-interest processing and to direct marketing, and consent withdrawal; no publishing-exemption claim. Section 3 says people registered as residents of Sweden are kept in the register on a legitimate-interest basis, using SPAR data, so it will likely refuse erasure for a Swedish resident. Section 7.2 says AddressPoint shares data with partners whether or not you ask, so name both companies in the request.
       countries:
         - SE
+      language: sv
       parent: Svensk Adressändring AB
       sources:
         - https://www.adressandring.se/publicfiles/integritetspolicy.pdf
@@ -8436,6 +8497,7 @@ brokers:
       notes: Estonian credit-information company, Creditreform Eesti OÜ (registry code 10887820), holding name, ID code and debt data. Section 7.2 of its data protection notice says rights requests, including deletion, go to the general mailbox info@creditreform.ee as a digitally signed application, answered within one month (extendable). Deletion is refused where the data is needed for a legal obligation, a contract or legal claims, which credit data often is, so expect a refusal or partial reply.
       countries:
         - EE
+      language: et
       parent: Creditreform Eesti OÜ
       verification: The application must be digitally signed (for example with an Estonian eID or other qualified e-signature); an unsigned email will probably be held back
       response_time: Answers within one month of receipt, with an extension possible for complex requests
@@ -8483,6 +8545,7 @@ brokers:
       notes: Estonian credit bureau in the Creditinfo Group. No Estonia-specific privacy contact was found, so this is the group data protection mailbox from the group privacy policy (creditinfo.com/legal/privacy-policy, "Your Rights"), which says rights requests go there and that data is erased when the purpose ceases or consent is withdrawn. The group policy may cover only the group's own website, so confirm in the reply that it handles the Estonian register; if it redirects, send the request to the local entity. Credit data is held under statutory duties, so expect a refusal or partial reply.
       countries:
         - EE
+      language: et
       parent: Creditinfo Group
       sources:
         - https://www.creditinfo.com/legal/privacy-policy
@@ -8538,6 +8601,7 @@ brokers:
       notes: Slovak company-data service. Controller is FinStat, s. r. o. (written "p. r. o." in the machine translation), company ID 47 165 367, registered at the City Court of Bratislava III, section Sro, insert 89268/B, Bratislava-Rosinov; the notice names its designated data protection person as DataWitch s. r. o.. Its "FinStat and GDPR" page says it works mainly with corporate data but also processes personal data of natural persons from public registers (partners, members of statutory and supervisory bodies, liquidators, end-users of benefits). Its rights page lists access, rectification, erasure, restriction and objection, and says to contact the responsible person at dpo@finstat.sk, by phone on +421 903 531 533, at podnety@finstat.sk, or through the electronic form linked as opt_out_url. On objection it stops unless it can show the need after a proportionality test. Data comes from public registers, so expect a refusal or a partial reply for register entries.
       countries:
         - SK
+      language: sk
       sources:
         - https://finstat.sk/ochrana-osobnych-udajov/pre-dotknute-osoby
       researched: "2026-11-19"
@@ -8551,6 +8615,7 @@ brokers:
       notes: Slovak web portal and company directory run by Zoznam, s.r.o. (the translated page writes "List, s.r.o."), Bratislava-Ružinov; the street address came through garbled, so the email is the route. Its data-subject page lists objection, consent withdrawal, access, correction, erasure, restriction, portability and the right to complain to the Slovak data protection office, and says to write to ochrana.udajov@firma.zoznam.sk (orally, in writing or electronically); it replies within 30 days, extendable, and may charge for or refuse unfounded or repeated requests. It may ask for more proof of identity. Erasure does not apply where processing is needed for freedom of expression, a legal duty, archiving or legal claims, and the same page covers its news sites, where journalism exceptions apply. The directory lists businesses and the people behind them, so a refusal is possible for register-sourced entries.
       countries:
         - SK
+      language: sk
       sources:
         - https://media.zoznam.sk/pravne-informacie/ochrana-sukromia/podmienky-ochrany-sukromia-a-spracuvania-udajov
       researched: "2026-11-19"
@@ -8564,6 +8629,7 @@ brokers:
       notes: Slovak Golden Pages phone directory (print catalog and zlatestranky.sk); zlatestranky.sk redirects to the privacy policy of WeNet SK, s.r.o., Miletičova 21, 821 08 Bratislava, company ID 35 859 415, Commercial Register of the City Court of Bratislava III, section Sro, insert 28991/B (parent WeNet Group S.A., Warsaw). It lists sole traders, contact persons of companies, and subscriber name, address and number received from telephone operators under the subscriber's consent. The policy says to exercise access, correction, erasure, restriction, objection and portability in writing to the contact person, Ladislav Varga, at gdpr@wenetonline.sk (same address by post). Erasure applies where the data is no longer needed, consent is withdrawn, you object, or processing is unlawful. Where its data comes from a telephone operator's subscriber list, withdraw your directory consent with your operator too.
       countries:
         - SK
+      language: sk
       parent: WeNet Group
       sources:
         - https://wenetonline.sk/zasady-ochrany-osobnych-udajov/
@@ -8578,6 +8644,7 @@ brokers:
       notes: 'German phone book and business directory (11880.com, telefonbuch24.de, werkenntdenBESTEN.de, postleitzahlen.de and many 11880-<trade>.com sites; also the 11880/11890 phone directory services). The policy names two controllers at Baumstraße 23, 45128 Essen: 11880 Solutions AG (datenschutz.solutions@11880.com) and 11880 Internet Services AG (datenschutz.internet-services@11880.com); the group data protection officer is bdsb@11880.com, used here because it covers both. Listings come from Deutsche Telekom (§ 47 TKG) for people who had themselves entered in subscriber directories (§ 104 TKG), plus public sources and credit-agency data, and 11880 says it markets and sells data, for example on its CD/DVD phone books. The policy lists access, rectification, erasure, restriction, portability and objection (Art. 21, informal, by email), with the limits of §§ 34 and 35 BDSG; complaints go to the NRW data protection authority. Because the entry rests on a Telekom feed, ask your telephone provider to remove you from subscriber directories as well, or it can reappear.'
       countries:
         - DE
+      language: de
       sources:
         - https://unternehmen.11880.com/datenschutz
       researched: "2026-11-19"
@@ -9016,6 +9083,7 @@ brokers:
       notes: Austrian business-directory publisher and credit agency (trade licences under sections 151 and 152 of the Austrian Trade Code), Compass-Verlag GmbH, Schönbrunner Strasse 231, 1120 Vienna, tel +43 1 981 16-0, office@compass.at. It builds paid databases of Austrian businesses from public registers (Firmenbuch, trade register, chambers, sanctions lists) and keeps entries for natural persons such as owners, managing directors and sole traders (name, title, sex, date of birth, contact details, official ID). The privacy statement (revised September 2026) names data protection officer Dr. Georg Hittmair at datenschutz@compass.at for access, rectification, erasure, restriction and objection under the GDPR. It relies on legitimate interest and says almost all data comes from public databases, and it stores data permanently because historical data is part of its products, so expect erasure to be refused or limited for register-sourced data; objection to direct marketing is unconditional. No response deadline is stated.
       countries:
         - AT
+      language: de
       sources:
         - https://compass.at/en/data-privacy-statement
       researched: "2026-11-22"
@@ -9029,6 +9097,7 @@ brokers:
       notes: 'Austrian credit-information company, Creditreform Wirtschaftsauskunftei Kubicki KG, Muthgasse 36-40 (Bauteil 4), 1190 Vienna, tel +43 1 218 62 20-0, info@wien.creditreform.at; not the German association (creditreform-de). Its GDPR page names its data protection officer as dp dataprotect gmbh (Dr. Thomas Schweiger, Linz) at creditreform@dataprotect.at. It stores company-related data about names, address, economic activity, assets and payment behaviour, from public registers (Firmenbuch, GISA, ZMR, Ediktsdatei), the internet, the press and data from business partners, and also uses part of it for direct marketing and for supplying other company databases. Rights: access, rectification or erasure of wrong data, blocking while accuracy is unclear, completion, consent withdrawal; objection only for a special situation you must prove, except for advertising, where it is unconditional. Data is kept three years, then reviewed; settled matters are deleted three years after settlement, Ediktsdatei entries three years after the proceedings end. Complaints go to the Austrian Datenschutzbehörde, Barichgasse 40-42, 1030 Vienna. It publishes separate notices for data subjects (PDF, Art. 14) that were not read.'
       countries:
         - AT
+      language: de
       parent: Creditreform
       sources:
         - https://www.creditreform.at/wien/eu-dsgvo
@@ -9043,6 +9112,7 @@ brokers:
       notes: German marketing-data company, Acxiom Deutschland GmbH, Speicherstraße 57-59, 60327 Frankfurt am Main, a separate controller from the US and UK Acxiom entries (it passes data to Acxiom LLC in the US and Acxiom Ltd in the UK). Its website privacy notice names its data protection officer, Dr. Sachiko Scheuing, at datenschutz@acxiom.com, and a general contact info-germany@acxiom.com; it says rights requests (objection, consent withdrawal, access) go by post to Acxiom Deutschland GmbH, Datenschutz, Speicherstraße 59, 60327 Frankfurt, or through its online form at /datenschutzanfragen/. It gives access information by post only, to be sure only the right person gets it, so do not expect a reply by email. The notice covers website visitors; it does not describe its marketing database or give retention periods for it, so say in the request that you want your data deleted from any marketing data it holds. Complaints go to the Hessian data protection commissioner in Wiesbaden.
       countries:
         - DE
+      language: de
       parent: Acxiom
       sources:
         - https://www.acxiom.de/datenschutz/datenschutzrichtlinie/
@@ -9074,6 +9144,7 @@ brokers:
       notes: Hamburg B2B supplier marketplace and company directory, Visable GmbH, ABC-Straße 21, 20354 Hamburg, tel +49 40 2 54 40-0. Its privacy policy names Visable as controller and its data protection officer, Christoph Curvers, at datenschutz@visable.com for access, correction, deletion, restriction, portability and objection (including to direct marketing); no response deadline is stated. The policy covers website visitors, registered users and customers; it also says it hires a scraping contractor (data-hands, Hamburg) to update and enrich customer profiles, and uses OpenAI to process supplier profile texts, so contact and supplier records of people at companies may be held beyond the account data. Ask in the request for any supplier or contact profile naming you to be deleted. Complaints go to a German supervisory authority.
       countries:
         - DE
+      language: de
       parent: Visable GmbH
       sources:
         - https://www.wlw.de/de/unternehmen/rechtliche-hinweise/datenschutz-20230720
@@ -9088,6 +9159,7 @@ brokers:
       notes: German job platform, The Stepstone Group Deutschland GmbH, Völklinger Straße 1, 40219 Düsseldorf, tel +49 211 93493-0 (general info@stepstone.de). Its privacy policy (as of 21 July 2026) names its data protection contact at datenschutz@stepstone.de, also by post to "Datenschutz" at that address, for access, rectification, restriction, erasure, portability, objection and consent withdrawal; the supervisory authority is the North Rhine-Westphalia data protection commissioner. It holds job-seeker profiles and CVs (kept while the account exists), application history (up to 2 years), and business contact data of recruiters and customer employees (kept until the purpose ends or deletion is requested). Candidate profiles can be shown to its customers, so ask for the profile, CV data and any recruiter contact record naming you to be deleted. No response deadline is stated.
       countries:
         - DE
+      language: de
       parent: The Stepstone Group
       sources:
         - https://www.stepstone.de/e-recruiting/rechtliches/datenschutzerklarung/
@@ -9102,6 +9174,7 @@ brokers:
       notes: German business-information company of Dun & Bradstreet (successor of Bisnode Deutschland and the Hoppenstedt group). Its rights page publishes no email; per the user, deleting information requires filling in the TrustArc privacy request form at this address, the same EU form the Hungarian D&B site uses (see dun-bradstreet-hungary). The group EU data protection mailbox in the dun-bradstreet-eu entry is a fallback if the form fails. The form fields and the German notice behind the rights page (dnb.com/de-de/warum-dnb/datenschutz/ihre-rechte-als-betroffener/selbstauskunft-widerspruch.html) were not read.
       countries:
         - DE
+      language: de
       parent: Dun & Bradstreet
       sources:
         - https://submit-irm.trustarc.eu/services/validation/ba81b98f-997d-4216-b4cc-d64cf261b082
@@ -9116,6 +9189,7 @@ brokers:
       notes: Spanish job portal run by Adevinta Jobs S.L.U., C/ Hernani 59, 1a planta, 28020 Madrid (NIF B-70813365). Its privacy policy (updated September 2024) names privacidad@infojobs.net, also its data protection officer, and the help-centre contact form for access, rectification, erasure, restriction, objection, portability and consent withdrawal; you can also use your account profile or write to "Atención al Usuario, Protección de Datos" at the Madrid address. It asks for your name and the email address of the account. Rights are free of charge. Candidate CVs are shown to companies (applications and, if you allow it, a searchable CV database), and those companies are separate controllers, so also ask them directly. Accounts inactive for 7 years may be deleted. No response deadline is stated; complaints go to the Spanish AEPD.
       countries:
         - ES
+      language: es
       parent: Adevinta
       sources:
         - https://www.infojobs.net/privacy-policy/extended.xhtml
@@ -9130,6 +9204,7 @@ brokers:
       notes: 'Spanish business and professional directory run by Beedigital AI, S.A.U. (NIF A84619485), Avda. Isla Graciosa 7, planta 2, 28703 San Sebastián de los Reyes, Madrid. Its privacy policy says it publishes the personal data of traders, businesses and professionals in its directories on a legitimate-interest basis. Rights (access, rectification, erasure, restriction, objection, portability) go by written request to protecciondatos@beedigital.es or to Apartado Postal no. 9, 28700 San Sebastián de los Reyes, with a copy of your DNI or another valid ID. The data protection officer is dpd@beedigital.es and general contact is clientes@beedigital.es. Marketing objection: write to protecciondatos@beedigital.es with BAJA in the subject. It keeps data while the processing continues and until you ask for erasure, and states no response deadline; complaints go to the Spanish AEPD.'
       countries:
         - ES
+      language: es
       parent: Beedigital AI
       verification: Copy of DNI or another valid identity document
       sources:
@@ -9259,6 +9334,7 @@ brokers:
       notes: Spanish property portal run by Idealista, S.A.U., Plaza de las Cortes 2, 5º, 28014 Madrid (NIF A-82505660), also the controller for yaencontre.com, rentalia.com, certicalia.com and rentger.com. Its privacy policy (updated 12 November 2026) names privacidad@idealista.com for access, rectification, erasure, restriction, objection, portability and consent withdrawal (free of charge), and a data protection officer at dpo@idealista.com. Registered users can also manage marketing preferences and phone/email in their private area. Name the right and include your identifying details. Advertisers you contacted receive your contact details and are separate controllers. Erasure of free-listing advertiser data may leave contact details blocked for up to 2 years (professionals up to 4 years) for fraud prevention, and call recordings are kept up to 1 year. No response deadline is stated; complaints go to the Spanish AEPD.
       countries:
         - ES
+      language: es
       sources:
         - https://www.idealista.com/ayuda/articulos/politica-de-privacidad/
       researched: "2026-11-23"
@@ -9296,6 +9372,7 @@ brokers:
       notes: Portuguese business directory and digital marketing company, Páginas Amarelas, S.A., Rua Conde Arnoso 5, 2.º Piso, 1700-112 Lisboa (phone 808 210 210, contact form at agencia.paginasamarelas.pt/contactos). Its privacy policy names a data protection officer at dpo@paginasamarelas.pt (or by letter to the Lisbon address) and says rights of access, rectification, updating, restriction, erasure, objection to marketing, consent withdrawal and portability are exercised through those contacts. The policy only covers customers and website users and does not describe the directory listings themselves, so mention that you want a listing or personal data about you in the directory removed. No form or response deadline is stated; complaints go to the CNPD.
       countries:
         - PT
+      language: pt
       sources:
         - https://www.pai.pt/info/privacy-policy
       researched: "2026-11-23"
@@ -9309,6 +9386,7 @@ brokers:
       notes: Spanish credit-default register run by Experian Bureau de Crédito, S.A.U. (NIF A-82120601), which handles data subject rights for the participating creditors. Access, rectification, erasure, restriction and objection go through the Experian Consumer Portal (registration required), or by post with proof of identity to Experian Bureau de Crédito, Apartado de Correos 1188, 28108 Alcobendas (Madrid). The DPO mailbox dpospain@experian.com is explicitly not the channel for exercising rights. Entries are debts reported by banks, telecoms, utilities and similar creditors, kept up to 5 years from the due date, then blocked 5 more years, listed for access and correction; a debt that is real is unlikely to be erased, but incorrect or time-expired entries should be. Complaints go to the Spanish AEPD.
       countries:
         - ES
+      language: es
       parent: Experian Bureau de Crédito, S.A.U.
       sources:
         - https://www.experian.es/legal/salir-fichero/tratamiento-datos
@@ -9323,6 +9401,7 @@ brokers:
       notes: Experian Bureau de Crédito, S.A.U.'s register of debts owed to homeowners' associations, fed by property administrators. The notice names BCP_SPC@experian.com (Fichero Bureau de Comunidades) as the file contact, and rights can also go through the Experian Consumer Portal (registration required) or by post to Apartado de Correos 1191, 28108 Alcobendas (Madrid) with proof of identity. The DPO mailbox dpospain@experian.com is explicitly not the channel for exercising rights. Data is kept up to 5 years from the due date, then blocked 5 more years. Complaints go to the Spanish AEPD.
       countries:
         - ES
+      language: es
       parent: Experian Bureau de Crédito, S.A.U.
       sources:
         - https://www.experian.es/legal/salir-fichero/tratamiento-datos
@@ -9371,6 +9450,7 @@ brokers:
       notes: French local-business marketing group behind Pages Jaunes, Solocal Group, 204 rond-point du Pont de Sèvres, 92649 Boulogne-Billancourt Cedex. Its privacy page (updated 9 July 2026) names the data protection officer at dpo@solocal.com, or by post to Solocal Group, DPO at that address, for access, erasure, rectification, restriction, objection, portability and post-mortem directives; it may ask for proof of identity. It collects and shares professionals' data (name, role, company, email, phone) with partners and advertisers who use it as separate controllers for prospecting, on a legitimate-interest basis with an opposition link in the notification email, so also object to those partners. It is also co-controller with LBC France (leboncoin) for prospecting professional advertisers and handles those rights requests. Marketing data is kept 3 years. No response deadline is stated; complaints go to the CNIL.
       countries:
         - FR
+      language: fr
       sources:
         - https://www.solocal.com/protection-de-la-vie-privee
       researched: "2026-11-23"
@@ -9430,6 +9510,7 @@ brokers:
       notes: French direct-marketing and data-rental subsidiary of La Poste, MEDIAPOSTE SAS, 111 boulevard Brune, 75014 Paris (RCS Paris 331 648 014). Its privacy policy (version of 5 November 2026) says rights of access, rectification, objection, erasure, restriction, portability, consent withdrawal and post-mortem directives are exercised by emailing exercicedesdroits@mediaposte.fr with name, first name and address (ID only if there is doubt); it answers within one month, extendable to three. A data protection officer is at dpo-delegue@mediaposte.fr or by post to MEDIAPOSTE, Monsieur le DPO Délégué, 111 boulevard Brune, Case postale D432, 75618 Paris Cedex 14. For its data-rental business MEDIAPOSTE acts as a processor for advertisers (see its information charter, mediaposte.fr/charte-dinformation), so also object to the advertiser or list owner named in the mailing. Prospecting data is kept 3 years from the last contact. Complaints go to the CNIL.
       countries:
         - FR
+      language: fr
       sources:
         - https://www.mediaposte.fr/donnees-personnelles/
       researched: "2026-11-23"
@@ -9442,6 +9523,7 @@ brokers:
       notes: French B2B and B2C marketing-file broker and email/SMS campaign sender, EDICTALYS (SIREN 534 368 899, CNIL n°1536578), 3 avenue des Platanes, 94340 Joinville-le-Pont; also runs fichier-entreprises.com, OptinPlay and travaux-comparateur.com. Its privacy policy (updated 21 July 2026) names the data referent at contact@edictalys.fr, or by post to the Joinville-le-Pont address, for access, rectification, erasure, objection (including to prospecting), restriction, portability and consent withdrawal; it answers within one month (up to two for complex requests) and may ask for ID. B2B contact files rest on legitimate interest and are kept 3 years from the last contact unless you object. It sells or rents files to professional buyers, who become separate controllers, so also ask them. Complaints go to the CNIL.
       countries:
         - FR
+      language: fr
       sources:
         - https://www.edictalys.com/confidentialite.html
       researched: "2026-11-23"
@@ -9454,6 +9536,7 @@ brokers:
       notes: French B2C data broker that rents and sells prospecting files (email, SMS, postal, phone), DBC, head office 29 rue Benjamin Raspail, 92240 Malakoff, with a northern office at 130 rue de la Vallée, 62170 Inxent. Its short RGPD page names an in-house data protection officer at dpo@directbusiness.fr (it also lists relationclient@dbcfrance.com as the general customer mailbox, which is not listed here). The page does not list data subject rights or a response deadline, so state the right you are using (access, erasure, objection) and ask for the source file owner. DBC says it brokers files owned by partners (file owners, routers), who are the controllers, so also ask them once you know who. It mentions the Robinson list for postal and Bloctel for phone prospecting. Complaints go to the CNIL.
       countries:
         - FR
+      language: fr
       sources:
         - https://dbcfrance.com/rgpd/
       researched: "2026-11-23"
@@ -9466,6 +9549,7 @@ brokers:
       notes: French lead-generation and online marketing company, TAGADAMEDIA SAS, 55 rue Legendre, 75017 Paris (RCS Paris 809 062 607). The legal notice on its site names itself as controller and says access, correction, completion, updating, blocking, objection and erasure requests go by email to contact@tagadamedia.com, a general contact address that is the only channel named (no data protection officer). It keeps data for the relationship plus three years and shares it with its subsidiaries. It does not describe its lead-generation data or its partners in that notice, and the cookie and privacy page it links (bo.tagadamedia.com/about/privacy) was not read, so ask for the partners that received your data. No response deadline is stated; complaints go to the CNIL.
       countries:
         - FR
+      language: fr
       sources:
         - https://www.tagadamedia.com/en/privacy-policy/
       researched: "2026-11-23"
@@ -9479,6 +9563,7 @@ brokers:
       notes: French B2B data-enrichment company (professional emails, phones and job data from public sources) with a Chrome extension, Datagma, 3 boulevard de Sébastopol, 75001 Paris. Its privacy policy (updated 10 March 2025) offers an unsubscribe form (the opt_out_url) and the controller mailbox privacy@datagma.com for access, rectification, erasure, restriction, objection, portability, consent withdrawal and post-mortem directives, answered within 30 days, with identity checks if in doubt. It acts as controller for its own prospects and website visitors but as processor for customers' enrichment, in which case the customer is the controller, so also ask the customers who used your data. Opt-out requests are kept at least 3 years so they stay effective. Complaints go to the CNIL.
       countries:
         - FR
+      language: fr
       sources:
         - https://datagma.com/fr/privacy-policy
       researched: "2026-11-23"
@@ -9492,6 +9577,7 @@ brokers:
       notes: Dutch business credit-information provider, Creditsafe Nederland BV (formerly Graydon), Jan Pietersz. Coenstraat 10, 2595 WP The Hague. Its "your company, your privacy" page says data from the Chamber of Commerce trade register, including sole proprietors' and directors' names and addresses, is in its database and sends access requests to avg@graydoncreditsafe.nl, which also handles worries about misuse; it has a data protection officer. The page lists inspection, change, erasure and objection rights but gives no response deadline, and the detailed privacy statement sections were collapsed in what was read. Sole proprietors get an information letter when their data is added; the page notes it does not process BSN numbers and suggests having your address protected at the Chamber of Commerce (KvK) so it stops receiving it. Erasure of register-sourced data is unlikely to succeed, so list this for access and correction. Complaints go to the Dutch Autoriteit Persoonsgegevens. See also the creditsafe and graydoncreditsafe-belgium entries.
       countries:
         - NL
+      language: nl
       parent: Creditsafe Nederland BV
       sources:
         - https://www.creditsafe.com/nl/nl/meer/support/uw-onderneming-uw-privacy.html
@@ -9587,6 +9673,7 @@ brokers:
       region: eu
       category: marketing
       notes: Milan direct-marketing agency with B2B and B2C databases (Italy plus about 20 other countries). Its notice to telephone subscribers says residential data comes from phone directories. The DPO mailbox handles rights requests; info@addressvitt.com is the controller contact.
+      language: it
       parent: Addressvitt S.r.l.
       sources:
         - https://www.addressvitt.it/privacy-policy/
@@ -9599,6 +9686,7 @@ brokers:
       region: eu
       category: marketing
       notes: Swedish address-list seller (consumer addresses from the population register, about 8.5 million). The site has no working privacy page; this sales mailbox is the only contact on its pages. Lists are washed against NIX-Adresserat.
+      language: sv
       sources:
         - https://adress.se/
         - https://adress.se/om-oss
@@ -9611,6 +9699,7 @@ brokers:
       region: eu
       category: marketing
       notes: Swedish address register seller (private persons, guardians, property owners and others). Its GDPR page names the data protection officers by email; info@adressleverantoren.se is the general mailbox. No dedicated data-subject form.
+      language: sv
       parent: Adressleverantören i Sverige AB
       sources:
         - https://adressleverantoren.se/
@@ -9635,6 +9724,7 @@ brokers:
       region: eu
       category: data-intermediary
       notes: Munich and Stuttgart address-list broker that rents consumer lists. Its own page says consumers should ask the address owner for access or blocking, and points to the DDV Robinson list. The only privacy contact on its pages is this managing director's mailbox (post@arnold-demmerer.de is the general Impressum address), so expect a low yield.
+      language: de
       parent: Arnold, Demmerer & Partner GmbH
       sources:
         - https://zielgruppenmarketing.de/datenschutzerklaerung.html
@@ -9687,6 +9777,7 @@ brokers:
       region: eu
       category: marketing
       notes: Bertelsmann address-data and direct-marketing company (Gütersloh), sister of az-direct. Its privacy page lists this address as the data protection officer (Bertelsmann SE) contact; info@bedirect.de is the controller mailbox.
+      language: de
       parent: beDirect GmbH & Co. KG
       sources:
         - https://www.bedirect-online.de/datenschutz/
@@ -9753,6 +9844,7 @@ brokers:
       region: eu
       category: people-search
       notes: Norwegian number-lookup and people and company search (Opplysning, Personsøk). The rights channel on its pages is the web form (listing removal by SMS code, access requests); this is the company contact address.
+      language: "no"
       parent: Byndle AS
       sources:
         - https://byndle.no/personvern
@@ -9928,6 +10020,7 @@ brokers:
       region: eu
       category: marketing
       notes: Spanish B2B and B2C marketing database seller. Accumin's data-protection pages name this address as controller contact and dpd.datacentric@accumin.com as DPO; the datacentric.es footer shows only intelligence@accumin.com.
+      language: es
       parent: Accumin
       sources:
         - https://www.datacentric.es
@@ -9993,6 +10086,7 @@ brokers:
       region: eu
       category: marketing
       notes: Austrian address publisher and direct-marketing database company. Its privacy page gives this address and a web form for access requests.
+      language: de
       sources:
         - https://dp-it.at
         - https://dp-it.at/datenschutz/
@@ -10004,6 +10098,7 @@ brokers:
       region: eu
       category: marketing
       notes: Italian lead-generation company with a large proprietary marketing database. Its privacy notice gives this address for deletion requests and dpo@ediscom.com for the DPO.
+      language: it
       sources:
         - https://www.ediscom.it
         - https://www.ediscom.it/privacy.htm
@@ -10026,6 +10121,7 @@ brokers:
       region: eu
       category: marketing
       notes: Italian B2C and B2B list seller (indirizzi.it). Its privacy notice gives this address for the controller and dpo@elenchitelefonici.it for the DPO.
+      language: it
       sources:
         - https://www.indirizzi.it
         - https://www.indirizzi.it/liste_b2c.asp
@@ -10051,6 +10147,7 @@ brokers:
       notes: Sells Swedish private-person address registers. Its policy (dated 2019) gives no privacy address; this is the general support mailbox listed on its contact page.
       countries:
         - SE
+      language: sv
       sources:
         - https://www.optimalkommunikation.se/tjanster/adressregister-privatpersoner
         - https://www.optimalkommunikation.se/integritetspolicy
@@ -10062,6 +10159,7 @@ brokers:
       website: https://www.panadress.de
       region: eu
       category: marketing
+      language: de
       sources:
         - https://www.panadress.de/datenschutz/
         - https://www.panadress.de
@@ -10074,6 +10172,7 @@ brokers:
       region: eu
       category: marketing
       notes: B2B and B2C (consumer) marketing databases; the DPO address comes from the Polish information notice. Operated by WeNet Sp. z o.o., Warsaw, a different entity from the zlate-stranky WeNet SK entry.
+      language: pl
       parent: WeNet
       sources:
         - https://panoramadanych.pl/obowiazek-informacyjny-2/
@@ -10109,6 +10208,7 @@ brokers:
       region: eu
       category: marketing
       notes: Norwegian B2B prospect lists with named contacts and roles. The slett@ address (a transactional reply subdomain) is printed on its own deletion page, which also offers a form; other contacts are post@portalengruppen.no and a privacy form.
+      language: "no"
       parent: Portalen Gruppen
       sources:
         - https://markedsdata.no/slett-mine-opplysninger/
@@ -10123,6 +10223,7 @@ brokers:
       region: eu
       category: marketing
       notes: Rents and sells B2B and B2C addresses for DE, AT and CH. Its blocklist form opens a mail to info@quadress.de; the DPO is dsb.quadress@zb-datenschutz.de.
+      language: de
       sources:
         - https://www.quadress.de/daten-sperren.html
         - https://www.quadress.de/leistungen/daten/zielgruppendaten.html
@@ -10149,6 +10250,7 @@ brokers:
       region: eu
       category: marketing
       notes: B2B address management and rental addresses. The email is the named data protection officer's address on its Datenschutz page; the general contact is contact@rbinformationservices.de.
+      language: de
       sources:
         - https://rbinformationservices.de/Das-Unternehmen/Datenschutz
         - https://rbinformationservices.de
@@ -10236,6 +10338,7 @@ brokers:
       region: eu
       category: marketing
       notes: Norwegian addresses of private persons (name, address, sex, birth year from Folkeregisteret via distributors) and businesses. The address comes from the privacy page.
+      language: "no"
       sources:
         - https://selekt.no/personvern/
       researched: "2026-12-03"
@@ -10496,6 +10599,7 @@ brokers:
       region: eu
       category: marketing
       notes: Form only (Art. 15 access, Art. 21 objection, other rights). Its 2024 privacy notice names datenschutz@globalgroup.de, but that domain has no mail server, so the address is left out. The notice says it processes consumer and company data for address trading, advertising and data enrichment, manually and within 4 weeks.
+      language: de
       sources:
         - https://www.global-group.de/de-weitere-betroffenenrechte
         - https://www.global-group.de/datenschutz
@@ -10518,6 +10622,7 @@ brokers:
       region: eu
       category: financial-b2b
       notes: Dutch B2B company-data provider whose paid products can include names and birth dates of directors, shareholders and attorneys. Send access, objection and erasure requests to this address (subject "Inzage persoonsgegevens" for access).
+      language: nl
       sources:
         - https://companyinfo.nl/privacy/privacy-dataverwerking/
       researched: "2026-12-03"
@@ -10530,6 +10635,7 @@ brokers:
       notes: Maintains a register of Norwegian private persons (name, birth date, address, phone, status such as reserved against advertising) and supplies it to third parties for matching, updating and marketing. This is the "Privacy?" contact on its site; the Norwegian policy page gives firmapost@iper.no. It promises an answer within 30 days.
       countries:
         - "NO"
+      language: "no"
       sources:
         - https://iper.no/en/
         - https://iper.no/gdpr-policy/
@@ -10541,6 +10647,7 @@ brokers:
       region: eu
       category: marketing
       notes: French data-marketing agency that rents and enriches customer and prospect files. Article 5 of its policy names this address for rights requests; the external DPO is dpo@itl.fr.
+      language: fr
       sources:
         - https://www.itl.fr/politique-de-confidentialite/
         - https://www.itl.fr/service/prospection/fichier-prospect/
@@ -10564,6 +10671,7 @@ brokers:
       region: eu
       category: marketing
       notes: Its La Poste rights guide sends marketing-campaign rights to the form at donneespersonnelles.mdpe.fr and all other rights to this address (subsidiary Mediapost). La Poste's general GDPR mailbox is mesdonneespersonnelles.laposte@laposte.fr. The data-selling activity itself is not confirmed from La Poste's own page, which returned 403.
+      language: fr
       sources:
         - https://aide.laposte.fr/mesdonneespersonnelles
       researched: "2026-12-03"
@@ -10625,6 +10733,7 @@ brokers:
       region: eu
       category: marketing
       notes: Marketing address database used by other firms for new-customer acquisition. The German GmbH represents its Swiss parent in the EU and says to use its contact form for objections. The mailbox is the parent's address as printed on the German page.
+      language: de
       parent: Media Information Systems AG
       sources:
         - https://www.mediainformationsystems.de
@@ -10637,6 +10746,7 @@ brokers:
       region: eu
       category: marketing
       notes: Survey and sweepstakes participant database passed to advertisers and market researchers. Its privacy page gives this address as the DPO and says rights can be exercised at info@geno-media-circle.de with the subject "AUSÜBUNG DER RECHTE".
+      language: de
       sources:
         - https://www.geno-media-circle.de/datenschutz.php
       researched: "2026-12-03"

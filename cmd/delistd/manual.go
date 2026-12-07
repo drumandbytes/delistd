@@ -6,6 +6,7 @@ import (
 
 	"github.com/drumandbytes/delistd/internal/broker"
 	"github.com/drumandbytes/delistd/internal/history"
+	emailtmpl "github.com/drumandbytes/delistd/internal/template"
 )
 
 // selectBrokers returns the brokers named in args (unknown IDs error), else all
@@ -33,7 +34,7 @@ func manualSentRecord(profileID string, b broker.Broker, templateName string) *h
 		BrokerID:   b.ID,
 		BrokerName: b.Name,
 		Email:      b.Email,
-		Template:   templateName,
+		Template:   emailtmpl.ResolveName(templateName, b),
 		Status:     history.StatusSent,
 		SentAt:     time.Now(),
 		SentMethod: "manual",

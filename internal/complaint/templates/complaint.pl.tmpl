@@ -1,0 +1,51 @@
+Skarga na podstawie art. 77 RODO na {{.ControllerName}}
+Do: {{.Authority}}
+
+Wnoszę skargę na podstawie art. 77 RODO na wskazanego poniżej administratora, który nie zrealizował mojego wniosku o usunięcie danych.
+
+SKARŻĄCY
+- Imię i nazwisko: {{.FullName}}
+- E-mail: {{.Email}}
+{{- if .Address}}
+- Adres: {{.Address}}
+{{- end}}
+{{- if .DateOfBirth}}
+- Data urodzenia: {{.DateOfBirth}}
+{{- end}}
+
+ADMINISTRATOR
+- Imię i nazwisko: {{.ControllerName}}
+{{- if .ControllerEmail}}
+- E-mail: {{.ControllerEmail}}
+{{- end}}
+{{- if .ControllerWebsite}}
+- Strona internetowa: {{.ControllerWebsite}}
+{{- end}}
+
+STAN FAKTYCZNY
+{{- range .Requests}}
+- {{.Date}}: wniosek o usunięcie danych na podstawie art. 17 RODO wysłany do {{.Recipient}}{{if .MessageID}} (identyfikator wiadomości {{.MessageID}}){{end}}
+{{- end}}
+- Art. 12 ust. 3 RODO zobowiązywał administratora do udzielenia odpowiedzi w terminie miesiąca, czyli do {{.Deadline}}. Termin ten upłynął.
+{{- if .Replies}}
+- Otrzymane odpowiedzi, z których żadna nie usunęła moich danych:
+{{- range .Replies}}
+  - {{.Date}}: {{.Subject}} ({{.From}})
+{{- end}}
+{{- else}}
+- Nie otrzymałem(-am) żadnej odpowiedzi co do istoty.
+{{- end}}
+
+UZASADNIENIE
+Administrator nie usunął moich danych osobowych bez zbędnej zwłoki (art. 17 ust. 1) i nie dochował terminu z art. 12 ust. 3. Nie poinformował mnie też o przyczynach braku działania ani o możliwości wniesienia skargi, czego wymaga art. 12 ust. 4.
+
+O CO WNOSZĘ
+1. O rozpatrzenie niniejszej skargi.
+2. O nakazanie administratorowi usunięcia moich danych osobowych w ramach uprawnień naprawczych z art. 58 ust. 2.
+3. O informowanie mnie o postępie i wyniku skargi, zgodnie z art. 77 ust. 2.
+
+Załączam raport dowodowy wygenerowany przez Delistd: wniosek w wersji wysłanej, dane o doręczeniu i wszystkie otrzymane odpowiedzi.
+
+Z poważaniem,
+{{.FullName}}
+{{.Today}}

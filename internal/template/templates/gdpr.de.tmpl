@@ -1,0 +1,60 @@
+Sehr geehrtes Datenschutzteam von {{.BrokerName}},
+
+gestützt auf Artikel 17 der Datenschutz-Grundverordnung (DSGVO), das Recht auf Löschung, bitte ich Sie, alle personenbezogenen Daten zu löschen, die Sie über mich gespeichert haben.
+
+ANGABEN ZUM AUFFINDEN MEINER DATEN
+- Name: {{.FullName}}
+{{- if .OtherNames}}
+- Auch bekannt als: {{.OtherNames}}
+{{- end}}
+- E-Mail: {{.Email}}
+{{- if .OtherEmails}}
+- Weitere von mir genutzte E-Mail-Adressen: {{.OtherEmails}}
+{{- end}}
+{{- if .Phone}}
+- Telefon: {{.Phone}}
+{{- end}}
+{{- if .OtherPhones}}
+- Weitere Telefonnummern: {{.OtherPhones}}
+{{- end}}
+{{- if .Address}}
+- Straße und Hausnummer: {{.Address}}
+{{- end}}
+{{- if .City}}
+- Ort: {{.City}}
+{{- end}}
+{{- if .State}}
+- Bundesland oder Region: {{.State}}
+{{- end}}
+{{- if .ZipCode}}
+- Postleitzahl: {{.ZipCode}}
+{{- end}}
+{{- if .Country}}
+- Land: {{.Country}}
+{{- end}}
+{{- if .OtherAddresses}}
+- Frühere Adressen: {{.OtherAddresses}}
+{{- end}}
+{{- if .DateOfBirth}}
+- Geburtsdatum: {{.DateOfBirth}}
+{{- end}}
+
+GRUNDLAGE
+Nach Artikel 17 Absatz 1 DSGVO habe ich Anspruch auf unverzügliche Löschung, unter anderem wenn:
+- die Daten für die Zwecke, für die sie erhoben wurden, nicht mehr notwendig sind;
+- ich meine Einwilligung widerrufe und es keine andere Rechtsgrundlage für die Verarbeitung gibt;
+- ich der Verarbeitung widerspreche und keine vorrangigen berechtigten Gründe vorliegen; oder
+- die Daten unrechtmäßig verarbeitet wurden.
+
+WAS ICH VON IHNEN ERBITTE
+1. Löschen Sie alle personenbezogenen Daten über mich aus Ihren Datenbanken.
+2. Entfernen Sie sie aus allen Datenhändler-Netzwerken und Weitergabevereinbarungen mit Partnern und weisen Sie die Empfänger an, dasselbe zu tun.
+3. Bestätigen Sie mir die Löschung schriftlich.
+
+Nach Artikel 12 Absatz 3 DSGVO müssen Sie unverzüglich, spätestens innerhalb eines Monats nach Eingang dieses Antrags antworten. Andernfalls kann ich mich bei der zuständigen Aufsichtsbehörde beschweren.
+
+Falls Sie weitere Angaben zur Identitätsprüfung oder zum Auffinden meiner Daten benötigen, antworten Sie bitte an {{.Email}}. Sie können gerne auf Deutsch oder Englisch antworten.
+
+Mit freundlichen Grüßen,
+{{.FullName}}
+{{.Date}}

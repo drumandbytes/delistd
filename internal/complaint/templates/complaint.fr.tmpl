@@ -1,0 +1,51 @@
+Plainte au titre de l'article 77 du RGPD contre {{.ControllerName}}
+À l'attention de: {{.Authority}}
+
+Je dépose une plainte au titre de l'article 77 du RGPD contre le responsable de traitement ci-dessous, qui n'a pas donné suite à ma demande d'effacement.
+
+PLAIGNANT(E)
+- Nom: {{.FullName}}
+- E-mail: {{.Email}}
+{{- if .Address}}
+- Adresse: {{.Address}}
+{{- end}}
+{{- if .DateOfBirth}}
+- Date de naissance: {{.DateOfBirth}}
+{{- end}}
+
+RESPONSABLE DE TRAITEMENT
+- Nom: {{.ControllerName}}
+{{- if .ControllerEmail}}
+- E-mail: {{.ControllerEmail}}
+{{- end}}
+{{- if .ControllerWebsite}}
+- Site web: {{.ControllerWebsite}}
+{{- end}}
+
+FAITS
+{{- range .Requests}}
+- {{.Date}}: demande d'effacement au titre de l'article 17 du RGPD envoyée à {{.Recipient}}{{if .MessageID}} (identifiant du message {{.MessageID}}){{end}}
+{{- end}}
+- L'article 12, paragraphe 3, du RGPD imposait au responsable de traitement de répondre dans un délai d'un mois, soit avant le {{.Deadline}}. Ce délai est expiré.
+{{- if .Replies}}
+- Réponses reçues, dont aucune n'a effacé mes données :
+{{- range .Replies}}
+  - {{.Date}}: {{.Subject}} ({{.From}})
+{{- end}}
+{{- else}}
+- Je n'ai reçu aucune réponse sur le fond.
+{{- end}}
+
+MOTIFS
+Le responsable de traitement n'a pas effacé mes données personnelles dans les meilleurs délais (article 17, paragraphe 1) et n'a pas respecté le délai de l'article 12, paragraphe 3. Il ne m'a en outre communiqué ni les motifs de son inaction ni la possibilité d'introduire une réclamation, comme l'exige l'article 12, paragraphe 4.
+
+CE QUE JE DEMANDE
+1. D'instruire la présente plainte.
+2. D'enjoindre au responsable de traitement d'effacer mes données personnelles, en vertu de vos pouvoirs correctifs prévus à l'article 58, paragraphe 2.
+3. De me tenir informé(e) de l'état d'avancement et de l'issue de la plainte, conformément à l'article 77, paragraphe 2.
+
+Je joins le rapport de preuves généré par Delistd : la demande telle qu'envoyée, les données de remise et toutes les réponses reçues.
+
+Cordialement,
+{{.FullName}}
+{{.Today}}

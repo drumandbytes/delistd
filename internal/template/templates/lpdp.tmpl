@@ -1,0 +1,59 @@
+Estimados señores del equipo de privacidad de {{.BrokerName}}:
+
+En ejercicio del derecho de supresión previsto en el artículo 16 de la Ley 25.326 de Protección de los Datos Personales de la República Argentina, y en la medida en que dicha ley les resulte aplicable, les solicito que supriman todos los datos personales de los que soy titular y que figuren en sus archivos, registros, bases o bancos de datos.
+
+DATOS PARA LOCALIZAR MIS REGISTROS
+- Nombre: {{.FullName}}
+{{- if .OtherNames}}
+- También conocido como: {{.OtherNames}}
+{{- end}}
+- Correo electrónico: {{.Email}}
+{{- if .OtherEmails}}
+- Otras direcciones de correo que he utilizado: {{.OtherEmails}}
+{{- end}}
+{{- if .Phone}}
+- Teléfono: {{.Phone}}
+{{- end}}
+{{- if .OtherPhones}}
+- Otros números de teléfono: {{.OtherPhones}}
+{{- end}}
+{{- if .Address}}
+- Domicilio: {{.Address}}
+{{- end}}
+{{- if .City}}
+- Ciudad: {{.City}}
+{{- end}}
+{{- if .State}}
+- Provincia o región: {{.State}}
+{{- end}}
+{{- if .ZipCode}}
+- Código postal: {{.ZipCode}}
+{{- end}}
+{{- if .Country}}
+- País: {{.Country}}
+{{- end}}
+{{- if .OtherAddresses}}
+- Domicilios anteriores: {{.OtherAddresses}}
+{{- end}}
+{{- if .DateOfBirth}}
+- Fecha de nacimiento: {{.DateOfBirth}}
+{{- end}}
+
+FUNDAMENTOS
+El artículo 16, inciso 1, de la Ley 25.326 reconoce a toda persona el derecho a que sus datos personales incluidos en un banco de datos sean suprimidos cuando corresponda. En lo pertinente, entiendo que corresponde la supresión porque:
+- los datos ya no son necesarios o pertinentes para los fines para los cuales fueron obtenidos (artículo 4); y
+- no he prestado mi consentimiento para este tratamiento o lo revoco, en la medida en que el artículo 5 lo exija.
+Entiendo que la supresión no procede si pudiera causar perjuicios a derechos o intereses legítimos de terceros o si existe una obligación legal de conservar los datos (artículo 16). Si invocan alguna de estas excepciones, les pido que me lo comuniquen por escrito, indicando cuál y respecto de qué datos.
+
+LO QUE SOLICITO
+1. Suprimir de sus sistemas todos los datos personales que me conciernen.
+2. Retirarlos de cualquier red de intermediarios de datos y de acuerdos de intercambio con terceros, y comunicar la supresión a los cesionarios a quienes hayan cedido mis datos.
+3. Confirmarme la supresión por escrito.
+
+El artículo 16, inciso 2, prevé que el responsable o usuario del archivo debe proceder a la supresión dentro de los cinco días hábiles de recibido el reclamo, y el artículo 19 establece que el ejercicio de este derecho es gratuito. Les pido que me respondan a la brevedad y, en todo caso, dentro de los 30 días. De no recibir una respuesta satisfactoria, podré denunciar el caso ante la Agencia de Acceso a la Información Pública o promover la acción de hábeas data (artículo 33).
+
+Si necesitan más información para verificar mi identidad o ubicar mis registros, respondan a {{.Email}}. Pueden responder en español o en inglés.
+
+Atentamente,
+{{.FullName}}
+{{.Date}}

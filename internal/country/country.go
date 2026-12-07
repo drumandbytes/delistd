@@ -104,6 +104,24 @@ func Name(code string) string {
 	return ""
 }
 
+// DisplayIn is Display with the country named in the given ISO 639-1 language;
+// it falls back to the English name when the language has no data.
+func DisplayIn(s, lang string) string {
+	c, ok := Code(s)
+	if !ok {
+		return strings.TrimSpace(s)
+	}
+	tag, err := language.Parse(lang)
+	r, err2 := language.ParseRegion(c)
+	if err != nil || err2 != nil {
+		return Name(c)
+	}
+	if n := display.Regions(tag).Name(r); n != "" {
+		return n
+	}
+	return Name(c)
+}
+
 // Display is what to show or type into a form for a stored profile country: the
 // English name when it resolves, otherwise the raw value (a legacy free-text
 // entry that never resolved).

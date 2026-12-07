@@ -1,0 +1,51 @@
+Reclamo ai sensi dell'articolo 77 del GDPR contro {{.ControllerName}}
+All'attenzione di: {{.Authority}}
+
+Presento un reclamo ai sensi dell'articolo 77 del GDPR nei confronti del titolare del trattamento indicato di seguito, che non ha dato seguito alla mia richiesta di cancellazione.
+
+RECLAMANTE
+- Nome: {{.FullName}}
+- E-mail: {{.Email}}
+{{- if .Address}}
+- Indirizzo: {{.Address}}
+{{- end}}
+{{- if .DateOfBirth}}
+- Data di nascita: {{.DateOfBirth}}
+{{- end}}
+
+TITOLARE DEL TRATTAMENTO
+- Nome: {{.ControllerName}}
+{{- if .ControllerEmail}}
+- E-mail: {{.ControllerEmail}}
+{{- end}}
+{{- if .ControllerWebsite}}
+- Sito web: {{.ControllerWebsite}}
+{{- end}}
+
+FATTI
+{{- range .Requests}}
+- {{.Date}}: richiesta di cancellazione ai sensi dell'articolo 17 del GDPR inviata a {{.Recipient}}{{if .MessageID}} (ID del messaggio {{.MessageID}}){{end}}
+{{- end}}
+- L'articolo 12, paragrafo 3, del GDPR imponeva al titolare di rispondere entro un mese, cioè entro il {{.Deadline}}. Tale termine è scaduto.
+{{- if .Replies}}
+- Risposte ricevute, nessuna delle quali ha cancellato i miei dati:
+{{- range .Replies}}
+  - {{.Date}}: {{.Subject}} ({{.From}})
+{{- end}}
+{{- else}}
+- Non ho ricevuto alcuna risposta nel merito.
+{{- end}}
+
+MOTIVI
+Il titolare non ha cancellato i miei dati personali senza ingiustificato ritardo (articolo 17, paragrafo 1) e non ha rispettato il termine dell'articolo 12, paragrafo 3. Non mi ha inoltre comunicato i motivi della sua inerzia né la possibilità di proporre reclamo, come richiede l'articolo 12, paragrafo 4.
+
+COSA CHIEDO
+1. Di esaminare il presente reclamo.
+2. Di ordinare al titolare di cancellare i miei dati personali, avvalendosi dei poteri correttivi di cui all'articolo 58, paragrafo 2.
+3. Di informarmi sullo stato e sull'esito del reclamo, ai sensi dell'articolo 77, paragrafo 2.
+
+Allego il rapporto di prove generato da Delistd: la richiesta come inviata, i dati di consegna e tutte le risposte ricevute.
+
+Cordiali saluti,
+{{.FullName}}
+{{.Today}}

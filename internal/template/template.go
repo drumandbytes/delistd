@@ -6,6 +6,7 @@ import (
 	"embed"
 	"fmt"
 	"io"
+	"io/fs"
 	"path"
 	"strings"
 	"sync"
@@ -27,7 +28,31 @@ const CustomName = "custom"
 var subjects = map[string]string{
 	"gdpr": "GDPR Data Erasure Request - Article 17 Right to Erasure",
 	"ccpa": "CCPA Data Deletion Request - Right to Delete Personal Information",
+
+	"lgpd":    "Solicitação de eliminação de dados pessoais - LGPD art. 18",
+	"lfpdppp": "Solicitud de cancelación de datos personales (derechos ARCO) - LFPDPPP",
+	"lpdp":    "Solicitud de supresión de datos personales - Ley 25.326 art. 16",
+	"popia":   "Request for deletion of personal information - POPIA section 24 and objection under section 11(3)",
+
+	"gdpr.da": "Anmodning om sletning af personoplysninger - artikel 17 GDPR",
+	"gdpr.de": "Antrag auf Löschung personenbezogener Daten - Art. 17 DSGVO",
+	"gdpr.es": "Solicitud de supresión de datos personales - artículo 17 RGPD",
+	"gdpr.et": "Isikuandmete kustutamise taotlus - GDPR artikkel 17",
+	"gdpr.fi": "Pyyntö henkilötietojen poistamisesta - GDPR 17 artikla",
+	"gdpr.fr": "Demande d'effacement de données personnelles - article 17 du RGPD",
+	"gdpr.it": "Richiesta di cancellazione dei dati personali - articolo 17 GDPR",
+	"gdpr.nl": "Verzoek tot wissing van persoonsgegevens - artikel 17 AVG",
+	"gdpr.no": "Krav om sletting av personopplysninger - artikkel 17 GDPR",
+	"gdpr.pl": "Wniosek o usunięcie danych osobowych - art. 17 RODO",
+	"gdpr.pt": "Pedido de apagamento de dados pessoais - artigo 17.º do RGPD",
+	"gdpr.sk": "Žiadosť o vymazanie osobných údajov - článok 17 GDPR",
+	"gdpr.sv": "Begäran om radering av personuppgifter - artikel 17 GDPR",
 }
+
+// localizable is the template that has per-language variants, named
+// "<name>.<lang>" (gdpr.de). A broker's Language picks one; without a match the
+// English original is used.
+const localizable = "gdpr"
 
 const defaultSubject = "Personal Data Removal Request"
 
@@ -68,8 +93,22 @@ type EmailData struct {
 
 // Email is a rendered message.
 type Email struct {
-	Subject string
-	Body    string
+	Subject  string
+	Body     string
+	Template string // the template used: name, or name.lang for a localized variant
+}
+
+// ResolveName is the template Render uses for b: name.lang (gdpr.de) when name
+// is localizable and b's language has a variant, else name. Record this, not
+// name, in history, so a later reconstruction shows the language that was sent.
+func ResolveName(name string, b broker.Broker) string {
+	lang := strings.ToLower(strings.TrimSpace(b.Language))
+	if name == localizable && lang != "" {
+		if _, err := fs.Stat(embeddedTemplates, "templates/"+name+"."+lang+".tmpl"); err == nil {
+			return name + "." + lang
+		}
+	}
+	return name
 }
 
 // Engine renders the built-in templates plus an optional custom one.
@@ -169,18 +208,27 @@ func (e *Engine) Render(name string, profile config.Profile, b broker.Broker) (*
 	e.mu.RLock()
 	tmpl, ok := e.byName[name]
 	custom := e.customSubject
+	localName := ResolveName(name, b)
+	if lt, found := e.byName[localName]; found && localName != name {
+		tmpl = lt
+	}
 	e.mu.RUnlock()
 	if !ok {
 		return nil, fmt.Errorf("unknown template: %s", name)
 	}
 
 	data := newEmailData(name, profile, b, time.Now())
+	if localName != name {
+		// English month names and country names would be wrong in a localized letter
+		data.Date = time.Now().Format("2006-01-02")
+		data.Country = country.DisplayIn(profile.Country, strings.TrimPrefix(localName, localizable+"."))
+	}
 	var body bytes.Buffer
 	if err := tmpl.Execute(&body, data); err != nil {
 		return nil, fmt.Errorf("failed to render template: %w", err)
 	}
 
-	subject, ok := subjects[name]
+	subject, ok := subjects[localName]
 	switch {
 	case name == CustomName && custom != nil:
 		var s bytes.Buffer
@@ -191,7 +239,7 @@ func (e *Engine) Render(name string, profile config.Profile, b broker.Broker) (*
 	case !ok:
 		subject = defaultSubject
 	}
-	return &Email{Subject: subject, Body: body.String()}, nil
+	return &Email{Subject: subject, Body: body.String(), Template: localName}, nil
 }
 
 func newEmailData(name string, p config.Profile, b broker.Broker, now time.Time) EmailData {

@@ -1,0 +1,60 @@
+À l'attention de l'équipe protection des données de {{.BrokerName}},
+
+En application de l'article 17 du Règlement général sur la protection des données (RGPD), le droit à l'effacement, je vous demande de supprimer toutes les données personnelles que vous détenez à mon sujet.
+
+ÉLÉMENTS POUR RETROUVER MES DONNÉES
+- Nom: {{.FullName}}
+{{- if .OtherNames}}
+- Également connu sous le nom de: {{.OtherNames}}
+{{- end}}
+- E-mail: {{.Email}}
+{{- if .OtherEmails}}
+- Autres adresses e-mail que j'ai utilisées: {{.OtherEmails}}
+{{- end}}
+{{- if .Phone}}
+- Téléphone: {{.Phone}}
+{{- end}}
+{{- if .OtherPhones}}
+- Autres numéros de téléphone: {{.OtherPhones}}
+{{- end}}
+{{- if .Address}}
+- Adresse: {{.Address}}
+{{- end}}
+{{- if .City}}
+- Ville: {{.City}}
+{{- end}}
+{{- if .State}}
+- Région ou département: {{.State}}
+{{- end}}
+{{- if .ZipCode}}
+- Code postal: {{.ZipCode}}
+{{- end}}
+{{- if .Country}}
+- Pays: {{.Country}}
+{{- end}}
+{{- if .OtherAddresses}}
+- Adresses précédentes: {{.OtherAddresses}}
+{{- end}}
+{{- if .DateOfBirth}}
+- Date de naissance: {{.DateOfBirth}}
+{{- end}}
+
+MOTIFS
+L'article 17, paragraphe 1, m'ouvre droit à l'effacement dans les meilleurs délais, notamment lorsque :
+- les données ne sont plus nécessaires au regard des finalités pour lesquelles elles ont été collectées ;
+- je retire mon consentement et il n'existe aucun autre fondement juridique au traitement ;
+- je m'oppose au traitement et il n'existe pas de motif légitime impérieux ; ou
+- les données ont fait l'objet d'un traitement illicite.
+
+CE QUE JE VOUS DEMANDE
+1. Supprimer toutes les données personnelles me concernant de vos bases de données.
+2. Les retirer de tous les réseaux de courtiers en données et accords de partage avec des partenaires, et demander aux destinataires d'en faire autant.
+3. Me confirmer la suppression par écrit.
+
+L'article 12, paragraphe 3, vous impose de répondre dans les meilleurs délais et en tout état de cause dans un délai d'un mois à compter de la réception de la présente demande. À défaut, je pourrai saisir l'autorité de contrôle compétente.
+
+Si vous avez besoin d'autres éléments pour vérifier mon identité ou retrouver mes données, répondez à {{.Email}}. Vous pouvez répondre en français ou en anglais.
+
+Cordialement,
+{{.FullName}}
+{{.Date}}

@@ -28,6 +28,9 @@ type Broker struct {
 	// 3166-1 alpha-2, e.g. ["DE"]): it holds one market's data and asks not to
 	// be sent requests from elsewhere. Empty means everyone.
 	Countries []string `yaml:"countries,omitempty"`
+	// Language is the ISO 639-1 code (e.g. "de") of the language the broker works
+	// in. The gdpr template is sent in it when a gdpr.<code> template exists.
+	Language string `yaml:"language,omitempty"`
 
 	// Optional research shown on the site's guide page. Only what the broker's
 	// own pages state; Sources are those pages and Researched the day they were read.

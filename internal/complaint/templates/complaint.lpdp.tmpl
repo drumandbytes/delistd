@@ -1,0 +1,51 @@
+Denuncia por incumplimiento de la Ley 25.326 contra {{.ControllerName}}
+A la atención de: {{.Authority}}
+
+Presento esta denuncia contra el responsable del archivo, registro, base o banco de datos indicado abajo, que no dio curso a mi solicitud de supresión de datos personales.
+
+DENUNCIANTE
+- Nombre: {{.FullName}}
+- Correo electrónico: {{.Email}}
+{{- if .Address}}
+- Domicilio: {{.Address}}
+{{- end}}
+{{- if .DateOfBirth}}
+- Fecha de nacimiento: {{.DateOfBirth}}
+{{- end}}
+
+RESPONSABLE DEL TRATAMIENTO
+- Nombre: {{.ControllerName}}
+{{- if .ControllerEmail}}
+- Correo electrónico: {{.ControllerEmail}}
+{{- end}}
+{{- if .ControllerWebsite}}
+- Sitio web: {{.ControllerWebsite}}
+{{- end}}
+
+HECHOS
+{{- range .Requests}}
+- {{.Date}}: solicitud de supresión conforme al artículo 16 de la Ley 25.326, enviada a {{.Recipient}}{{if .MessageID}} (ID del mensaje {{.MessageID}}){{end}}
+{{- end}}
+- En esa solicitud pedí respuesta a más tardar el {{.Deadline}}. Ese plazo venció sin una respuesta de fondo. El artículo 16, inciso 2, de la Ley 25.326 establece además un plazo de cinco días hábiles desde el reclamo, que también transcurrió.
+{{- if .Replies}}
+- Respuestas recibidas, ninguna de las cuales suprimió mis datos:
+{{- range .Replies}}
+  - {{.Date}}: {{.Subject}} ({{.From}})
+{{- end}}
+{{- else}}
+- No recibí ninguna respuesta de fondo.
+{{- end}}
+
+FUNDAMENTOS
+El responsable no suprimió mis datos personales ni respondió dentro del plazo del artículo 16, inciso 2, y, hasta donde sé, no acreditó ninguna de las excepciones del artículo 16. Dado que la solicitud fue gratuita (artículo 19) y quedó sin respuesta, acudo a esa Agencia, en la medida en que la ley resulte aplicable al responsable.
+
+LO QUE SOLICITO
+1. Que den trámite a esta denuncia.
+2. Que requieran al responsable que suprima mis datos personales y me lo confirme.
+3. Que me informen sobre el curso y el resultado de la denuncia.
+
+Adjunto el informe de pruebas generado por Delistd: la solicitud tal como fue enviada, los datos de entrega y todas las respuestas recibidas.
+
+Atentamente,
+{{.FullName}}
+{{.Today}}

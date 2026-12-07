@@ -1,0 +1,51 @@
+Beschwerde nach Art. 77 DSGVO gegen {{.ControllerName}}
+An: {{.Authority}}
+
+Ich erhebe nach Artikel 77 DSGVO Beschwerde gegen den unten genannten Verantwortlichen, der meinen Antrag auf Löschung nicht bearbeitet hat.
+
+BESCHWERDEFÜHRER/IN
+- Name: {{.FullName}}
+- E-Mail: {{.Email}}
+{{- if .Address}}
+- Anschrift: {{.Address}}
+{{- end}}
+{{- if .DateOfBirth}}
+- Geburtsdatum: {{.DateOfBirth}}
+{{- end}}
+
+VERANTWORTLICHER
+- Name: {{.ControllerName}}
+{{- if .ControllerEmail}}
+- E-Mail: {{.ControllerEmail}}
+{{- end}}
+{{- if .ControllerWebsite}}
+- Website: {{.ControllerWebsite}}
+{{- end}}
+
+SACHVERHALT
+{{- range .Requests}}
+- {{.Date}}: Antrag auf Löschung nach Artikel 17 DSGVO gesendet an {{.Recipient}}{{if .MessageID}} (Nachrichten-ID {{.MessageID}}){{end}}
+{{- end}}
+- Nach Artikel 12 Absatz 3 DSGVO musste der Verantwortliche innerhalb eines Monats antworten, das heißt bis {{.Deadline}}. Diese Frist ist abgelaufen.
+{{- if .Replies}}
+- Erhaltene Antworten, keine davon hat meine Daten gelöscht:
+{{- range .Replies}}
+  - {{.Date}}: {{.Subject}} ({{.From}})
+{{- end}}
+{{- else}}
+- Ich habe keine inhaltliche Antwort erhalten.
+{{- end}}
+
+BEGRÜNDUNG
+Der Verantwortliche hat meine personenbezogenen Daten nicht unverzüglich gelöscht (Artikel 17 Absatz 1) und die Frist nach Artikel 12 Absatz 3 nicht eingehalten. Er hat mir auch weder Gründe für sein Untätigbleiben noch mein Beschwerderecht mitgeteilt, wie es Artikel 12 Absatz 4 verlangt.
+
+MEIN ANTRAG AN SIE
+1. Prüfen Sie diese Beschwerde.
+2. Weisen Sie den Verantwortlichen im Rahmen Ihrer Abhilfebefugnisse nach Artikel 58 Absatz 2 an, meine personenbezogenen Daten zu löschen.
+3. Unterrichten Sie mich nach Artikel 77 Absatz 2 über den Stand und das Ergebnis der Beschwerde.
+
+Ich füge den von Delistd erstellten Nachweisbericht bei: den versandten Antrag, die Zustelldaten und alle erhaltenen Antworten.
+
+Mit freundlichen Grüßen,
+{{.FullName}}
+{{.Today}}

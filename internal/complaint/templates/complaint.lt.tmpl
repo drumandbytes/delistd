@@ -1,0 +1,51 @@
+Skundas pagal BDAR 77 straipsnį dėl {{.ControllerName}}
+Kam: {{.Authority}}
+
+Teikiu skundą pagal Bendrojo duomenų apsaugos reglamento (BDAR) 77 straipsnį dėl toliau nurodyto duomenų valdytojo, kuris neįvykdė mano prašymo ištrinti duomenis.
+
+SKUNDŽIANTIS ASMUO
+- Vardas, pavardė: {{.FullName}}
+- El. paštas: {{.Email}}
+{{- if .Address}}
+- Adresas: {{.Address}}
+{{- end}}
+{{- if .DateOfBirth}}
+- Gimimo data: {{.DateOfBirth}}
+{{- end}}
+
+DUOMENŲ VALDYTOJAS
+- Vardas, pavardė: {{.ControllerName}}
+{{- if .ControllerEmail}}
+- El. paštas: {{.ControllerEmail}}
+{{- end}}
+{{- if .ControllerWebsite}}
+- Svetainė: {{.ControllerWebsite}}
+{{- end}}
+
+FAKTAI
+{{- range .Requests}}
+- {{.Date}}: prašymas ištrinti duomenis pagal BDAR 17 straipsnį išsiųstas {{.Recipient}}{{if .MessageID}} (pranešimo ID {{.MessageID}}){{end}}
+{{- end}}
+- Pagal BDAR 12 straipsnio 3 dalį duomenų valdytojas turėjo atsakyti per vieną mėnesį, t. y. iki {{.Deadline}}. Šis terminas pasibaigė.
+{{- if .Replies}}
+- Gauti atsakymai, nė vienas iš jų neištrynė mano duomenų:
+{{- range .Replies}}
+  - {{.Date}}: {{.Subject}} ({{.From}})
+{{- end}}
+{{- else}}
+- Esminio atsakymo negavau.
+{{- end}}
+
+PAGRINDAI
+Duomenų valdytojas be nepagrįsto delsimo neištrynė mano asmens duomenų (17 straipsnio 1 dalis) ir nesilaikė 12 straipsnio 3 dalyje nustatyto termino. Jis taip pat nepranešė man apie neveikimo priežastis ir apie mano teisę pateikti skundą, kaip reikalauja 12 straipsnio 4 dalis.
+
+KO PRAŠAU
+1. Išnagrinėti šį skundą.
+2. Nurodyti duomenų valdytojui ištrinti mano asmens duomenis, pasinaudojant 58 straipsnio 2 dalyje numatytais taisomaisiais įgaliojimais.
+3. Informuoti mane apie skundo nagrinėjimo eigą ir rezultatą pagal 77 straipsnio 2 dalį.
+
+Pridedu „Delistd“ sukurtą įrodymų ataskaitą: išsiųstą prašymą, pristatymo duomenis ir visus gautus atsakymus.
+
+Pagarbiai,
+{{.FullName}}
+{{.Today}}

@@ -1,0 +1,59 @@
+Estimada Persona o Departamento de Datos Personales de {{.BrokerName}}:
+
+Con fundamento en los artículos 21, 24, 26, 27 y 28 de la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP, DOF 20-03-2025), y en la medida en que dicha Ley les resulte aplicable, ejerzo mi derecho de cancelación y solicito que cancelen y supriman todos los datos personales que poseen sobre mí.
+
+DATOS PARA LOCALIZAR MIS REGISTROS
+- Nombre: {{.FullName}}
+{{- if .OtherNames}}
+- También conocido como: {{.OtherNames}}
+{{- end}}
+- Correo electrónico: {{.Email}}
+{{- if .OtherEmails}}
+- Otras direcciones de correo que he utilizado: {{.OtherEmails}}
+{{- end}}
+{{- if .Phone}}
+- Teléfono: {{.Phone}}
+{{- end}}
+{{- if .OtherPhones}}
+- Otros números de teléfono: {{.OtherPhones}}
+{{- end}}
+{{- if .Address}}
+- Domicilio: {{.Address}}
+{{- end}}
+{{- if .City}}
+- Ciudad: {{.City}}
+{{- end}}
+{{- if .State}}
+- Estado o región: {{.State}}
+{{- end}}
+{{- if .ZipCode}}
+- Código postal: {{.ZipCode}}
+{{- end}}
+{{- if .Country}}
+- País: {{.Country}}
+{{- end}}
+{{- if .OtherAddresses}}
+- Domicilios anteriores: {{.OtherAddresses}}
+{{- end}}
+{{- if .DateOfBirth}}
+- Fecha de nacimiento: {{.DateOfBirth}}
+{{- end}}
+
+Los datos descritos arriba son los datos personales a los que se refiere esta solicitud (artículo 28, fracciones III y V). Para notificaciones, utilicen el correo electrónico indicado. Pondré a su disposición copia de mi identificación oficial; indíquenme por qué medio seguro enviarla (artículo 28, fracción II).
+
+FUNDAMENTOS
+El artículo 24 me otorga en todo momento el derecho a solicitar la cancelación de mis datos de sus archivos, registros, expedientes y sistemas, para que dejen de estar en su posesión. Entiendo que, conforme al mismo artículo, la cancelación puede dar lugar a un periodo de bloqueo antes de la supresión, y que no procede en los supuestos del artículo 25. No tengo ninguna relación jurídica con ustedes que justifique conservar mis datos. Subsidiariamente, y en la medida en que proceda, me opongo al tratamiento de mis datos y solicito que cesen en él, conforme al artículo 26.
+
+QUÉ SOLICITO
+1. Cancelar y suprimir todos los datos personales que me conciernen.
+2. Si aplican un periodo de bloqueo, indicarme su duración y su fundamento legal, y avisarme cuando se concluya la supresión (artículo 24).
+3. Informar de la cancelación a los terceros a quienes hayan transferido mis datos y que aún los traten, para que también los cancelen (artículo 24), incluidas redes de intermediarios de datos y socios.
+4. Confirmarme por escrito su respuesta, por el mismo medio de esta solicitud, sin costo alguno (artículos 33 y 34).
+
+El artículo 31 les obliga a comunicar su determinación en un plazo máximo de veinte días hábiles contados desde la recepción de esta solicitud. De lo contrario, podré presentar una solicitud de protección de derechos ante la Secretaría Anticorrupción y Buen Gobierno.
+
+Si requieren más información para acreditar mi identidad o localizar mis registros, respondan a {{.Email}}. Pueden responder en español o en inglés.
+
+Atentamente,
+{{.FullName}}
+{{.Date}}

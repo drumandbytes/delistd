@@ -1,0 +1,51 @@
+Pritožba po 77. členu GDPR zoper {{.ControllerName}}
+Za: {{.Authority}}
+
+Vlagam pritožbo po 77. členu Splošne uredbe o varstvu podatkov (GDPR) zoper spodaj navedenega upravljavca, ki ni ugodil moji zahtevi za izbris.
+
+PRITOŽNIK
+- Ime in priimek: {{.FullName}}
+- E-pošta: {{.Email}}
+{{- if .Address}}
+- Naslov: {{.Address}}
+{{- end}}
+{{- if .DateOfBirth}}
+- Datum rojstva: {{.DateOfBirth}}
+{{- end}}
+
+UPRAVLJAVEC
+- Ime in priimek: {{.ControllerName}}
+{{- if .ControllerEmail}}
+- E-pošta: {{.ControllerEmail}}
+{{- end}}
+{{- if .ControllerWebsite}}
+- Spletna stran: {{.ControllerWebsite}}
+{{- end}}
+
+DEJSTVA
+{{- range .Requests}}
+- {{.Date}}: zahteva za izbris po 17. členu GDPR, poslana na {{.Recipient}}{{if .MessageID}} (ID sporočila {{.MessageID}}){{end}}
+{{- end}}
+- Po 3. odstavku 12. člena GDPR bi moral upravljavec odgovoriti v enem mesecu, torej do {{.Deadline}}. Ta rok je potekel.
+{{- if .Replies}}
+- Prejeti odgovori, nobeden od njih ni izbrisal mojih podatkov:
+{{- range .Replies}}
+  - {{.Date}}: {{.Subject}} ({{.From}})
+{{- end}}
+{{- else}}
+- Nisem prejel/-a vsebinskega odgovora.
+{{- end}}
+
+RAZLOGI
+Upravljavec ni brez nepotrebnega odlašanja izbrisal mojih osebnih podatkov (1. odstavek 17. člena) in ni upošteval roka iz 3. odstavka 12. člena. Prav tako mi ni sporočil razlogov za svoje nedelovanje ali moje pravice do pritožbe, kot zahteva 4. odstavek 12. člena.
+
+KAJ ZAHTEVAM
+1. Da pritožbo obravnavate.
+2. Da upravljavcu odredite izbris mojih osebnih podatkov v okviru korektivnih pooblastil iz 2. odstavka 58. člena.
+3. Da me obveščate o poteku in izidu pritožbe v skladu z 2. odstavkom 77. člena.
+
+Prilagam poročilo z dokazi, ki ga je ustvaril Delistd: zahtevo, kakor je bila poslana, podatke o dostavi in vse prejete odgovore.
+
+Lep pozdrav,
+{{.FullName}}
+{{.Today}}

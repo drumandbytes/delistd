@@ -1,0 +1,51 @@
+Sūdzība saskaņā ar VDAR 77. pantu par {{.ControllerName}}
+Kam: {{.Authority}}
+
+Iesniedzu sūdzību saskaņā ar Vispārīgās datu aizsardzības regulas (VDAR) 77. pantu par turpmāk minēto pārzini, kas nav izpildījis manu dzēšanas pieprasījumu.
+
+SŪDZĪBAS IESNIEDZĒJS
+- Vārds, uzvārds: {{.FullName}}
+- E-pasts: {{.Email}}
+{{- if .Address}}
+- Adrese: {{.Address}}
+{{- end}}
+{{- if .DateOfBirth}}
+- Dzimšanas datums: {{.DateOfBirth}}
+{{- end}}
+
+PĀRZINIS
+- Vārds, uzvārds: {{.ControllerName}}
+{{- if .ControllerEmail}}
+- E-pasts: {{.ControllerEmail}}
+{{- end}}
+{{- if .ControllerWebsite}}
+- Tīmekļvietne: {{.ControllerWebsite}}
+{{- end}}
+
+FAKTI
+{{- range .Requests}}
+- {{.Date}}: dzēšanas pieprasījums saskaņā ar VDAR 17. pantu nosūtīts uz {{.Recipient}}{{if .MessageID}} (ziņojuma ID {{.MessageID}}){{end}}
+{{- end}}
+- Saskaņā ar VDAR 12. panta 3. punktu pārzinim bija jāatbild viena mēneša laikā, proti, līdz {{.Deadline}}. Šis termiņš ir beidzies.
+{{- if .Replies}}
+- Saņemtās atbildes, no kurām neviena nav dzēsusi manus datus:
+{{- range .Replies}}
+  - {{.Date}}: {{.Subject}} ({{.From}})
+{{- end}}
+{{- else}}
+- Neesmu saņēmis(-usi) atbildi pēc būtības.
+{{- end}}
+
+PAMATOJUMS
+Pārzinis nav dzēsis manus personas datus bez nepamatotas kavēšanās (17. panta 1. punkts) un nav ievērojis 12. panta 3. punktā noteikto termiņu. Tas arī nav paziņojis man bezdarbības iemeslus vai manas tiesības iesniegt sūdzību, kā to prasa 12. panta 4. punkts.
+
+KO LŪDZU
+1. Izskatīt šo sūdzību.
+2. Uzdot pārzinim dzēst manus personas datus, izmantojot 58. panta 2. punktā paredzētās korektīvās pilnvaras.
+3. Informēt mani par sūdzības virzību un rezultātu saskaņā ar 77. panta 2. punktu.
+
+Pievienoju Delistd izveidoto pierādījumu pārskatu: nosūtīto pieprasījumu, piegādes datus un visas saņemtās atbildes.
+
+Ar cieņu,
+{{.FullName}}
+{{.Today}}

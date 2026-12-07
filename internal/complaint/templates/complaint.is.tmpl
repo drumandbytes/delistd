@@ -1,0 +1,51 @@
+Kvörtun skv. 77. gr. persónuverndarreglugerðarinnar (GDPR) á hendur {{.ControllerName}}
+Til: {{.Authority}}
+
+Ég legg fram kvörtun skv. 77. gr. persónuverndarreglugerðarinnar (GDPR) á hendur ábyrgðaraðilanum hér að neðan, sem hefur ekki orðið við beiðni minni um eyðingu.
+
+KVARTANDI
+- Nafn: {{.FullName}}
+- Netfang: {{.Email}}
+{{- if .Address}}
+- Heimilisfang: {{.Address}}
+{{- end}}
+{{- if .DateOfBirth}}
+- Fæðingardagur: {{.DateOfBirth}}
+{{- end}}
+
+ÁBYRGÐARAÐILI
+- Nafn: {{.ControllerName}}
+{{- if .ControllerEmail}}
+- Netfang: {{.ControllerEmail}}
+{{- end}}
+{{- if .ControllerWebsite}}
+- Vefsvæði: {{.ControllerWebsite}}
+{{- end}}
+
+MÁLAVEXTIR
+{{- range .Requests}}
+- {{.Date}}: beiðni um eyðingu skv. 17. gr. GDPR send til {{.Recipient}}{{if .MessageID}} (auðkenni skeytis {{.MessageID}}){{end}}
+{{- end}}
+- Samkvæmt 3. mgr. 12. gr. GDPR bar ábyrgðaraðila að svara innan eins mánaðar, þ.e. fyrir {{.Deadline}}. Sá frestur er liðinn.
+{{- if .Replies}}
+- Svör sem borist hafa, ekkert þeirra eyddi gögnum mínum:
+{{- range .Replies}}
+  - {{.Date}}: {{.Subject}} ({{.From}})
+{{- end}}
+{{- else}}
+- Ég hef ekki fengið efnislegt svar.
+{{- end}}
+
+FORSENDUR
+Ábyrgðaraðilinn hefur ekki eytt persónuupplýsingum mínum án ótilhlýðilegra tafa (1. mgr. 17. gr.) og ekki virt frestinn skv. 3. mgr. 12. gr. Hann hefur heldur ekki upplýst mig um ástæður aðgerðaleysisins eða um rétt minn til að leggja fram kvörtun, eins og 4. mgr. 12. gr. krefst.
+
+HVAÐ ÉG ÓSKA EFTIR
+1. Að kvörtunin verði tekin til athugunar.
+2. Að ábyrgðaraðila verði fyrirskipað að eyða persónuupplýsingum mínum, á grundvelli úrbótaheimilda skv. 2. mgr. 58. gr.
+3. Að ég verði upplýst(ur) um framvindu og niðurstöðu kvörtunarinnar skv. 2. mgr. 77. gr.
+
+Ég læt fylgja sönnunargagnaskýrslu sem Delistd bjó til: beiðnina eins og hún var send, afhendingargögn og öll svör sem bárust.
+
+Virðingarfyllst,
+{{.FullName}}
+{{.Today}}

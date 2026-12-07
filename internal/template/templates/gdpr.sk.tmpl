@@ -1,0 +1,60 @@
+Vážený tím pre ochranu osobných údajov spoločnosti {{.BrokerName}},
+
+Na základe článku 17 Všeobecného nariadenia o ochrane údajov (GDPR), práva na vymazanie, vás žiadam o vymazanie všetkých osobných údajov, ktoré o mne uchovávate.
+
+ÚDAJE NA VYHĽADANIE MOJICH ZÁZNAMOV
+- Meno: {{.FullName}}
+{{- if .OtherNames}}
+- Používam aj meno: {{.OtherNames}}
+{{- end}}
+- E-mail: {{.Email}}
+{{- if .OtherEmails}}
+- Ďalšie e-mailové adresy, ktoré som používal(a): {{.OtherEmails}}
+{{- end}}
+{{- if .Phone}}
+- Telefón: {{.Phone}}
+{{- end}}
+{{- if .OtherPhones}}
+- Ďalšie telefónne čísla: {{.OtherPhones}}
+{{- end}}
+{{- if .Address}}
+- Adresa: {{.Address}}
+{{- end}}
+{{- if .City}}
+- Mesto: {{.City}}
+{{- end}}
+{{- if .State}}
+- Kraj alebo región: {{.State}}
+{{- end}}
+{{- if .ZipCode}}
+- PSČ: {{.ZipCode}}
+{{- end}}
+{{- if .Country}}
+- Krajina: {{.Country}}
+{{- end}}
+{{- if .OtherAddresses}}
+- Predchádzajúce adresy: {{.OtherAddresses}}
+{{- end}}
+{{- if .DateOfBirth}}
+- Dátum narodenia: {{.DateOfBirth}}
+{{- end}}
+
+DÔVODY
+Podľa článku 17 ods. 1 mám právo na vymazanie bez zbytočného odkladu, okrem iného, ak:
+- osobné údaje už nie sú potrebné na účely, na ktoré sa získali;
+- odvolávam súhlas a neexistuje iný právny základ spracúvania;
+- namietam proti spracúvaniu a neexistujú žiadne prevažujúce oprávnené dôvody; alebo
+- osobné údaje sa spracúvali nezákonne.
+
+O ČO VÁS ŽIADAM
+1. Vymažte zo svojich databáz všetky osobné údaje o mne.
+2. Odstráňte ich zo všetkých sietí sprostredkovateľov údajov a dohôd o zdieľaní s partnermi a požiadajte príjemcov, aby urobili to isté.
+3. Vymazanie mi písomne potvrďte.
+
+Článok 12 ods. 3 vám ukladá odpovedať bez zbytočného odkladu a najneskôr do jedného mesiaca od doručenia tejto žiadosti. Ak tak neurobíte, môžem podať sťažnosť príslušnému dozornému orgánu.
+
+Ak potrebujete ďalšie informácie na overenie mojej totožnosti alebo vyhľadanie mojich záznamov, odpovedzte na {{.Email}}. Odpovedať môžete po slovensky alebo po anglicky.
+
+S pozdravom,
+{{.FullName}}
+{{.Date}}

@@ -1,0 +1,51 @@
+Solicitud de protección de derechos (LFPDPPP, artículos 40 y 41) contra {{.ControllerName}}
+Atención: {{.Authority}}
+
+Presento una solicitud de protección de derechos contra el responsable que se indica, que no atendió mi solicitud de cancelación de datos personales.
+
+PERSONA TITULAR
+- Nombre: {{.FullName}}
+- Correo electrónico (para notificaciones): {{.Email}}
+{{- if .Address}}
+- Domicilio: {{.Address}}
+{{- end}}
+{{- if .DateOfBirth}}
+- Fecha de nacimiento: {{.DateOfBirth}}
+{{- end}}
+
+RESPONSABLE
+- Nombre: {{.ControllerName}}
+{{- if .ControllerEmail}}
+- Correo electrónico: {{.ControllerEmail}}
+{{- end}}
+{{- if .ControllerWebsite}}
+- Sitio web: {{.ControllerWebsite}}
+{{- end}}
+
+HECHOS
+{{- range .Requests}}
+- {{.Date}}: solicitud de cancelación de datos personales (derecho ARCO, artículo 24 de la LFPDPPP) enviada a {{.Recipient}}{{if .MessageID}} (ID del mensaje {{.MessageID}}){{end}}
+{{- end}}
+- En esa solicitud pedí una respuesta a más tardar el {{.Deadline}}. Ese plazo ha vencido. El artículo 31 de la Ley obliga al responsable a comunicar su determinación en un máximo de veinte días hábiles desde la recepción.
+{{- if .Replies}}
+- Respuestas recibidas, ninguna de las cuales canceló mis datos:
+{{- range .Replies}}
+  - {{.Date}}: {{.Subject}} ({{.From}})
+{{- end}}
+{{- else}}
+- No recibí respuesta alguna sobre el fondo.
+{{- end}}
+
+FUNDAMENTOS
+El responsable no canceló mis datos personales conforme al artículo 24 ni comunicó su determinación en el plazo del artículo 31. Conforme al artículo 40, párrafo segundo, puedo acudir a la Secretaría una vez transcurrido ese plazo; acompaño la prueba de la fecha de mi solicitud (artículo 41).
+
+QUÉ SOLICITO
+1. Que admitan y tramiten esta solicitud.
+2. Que requieran al responsable para que acredite haber respondido o, en su defecto, atienda mi solicitud (artículo 50) y ordenen la cancelación de mis datos (artículo 46).
+3. Que me informen del avance y del resultado del procedimiento.
+
+Anexo el informe de pruebas generado por Delistd: la solicitud tal como se envió, los datos de entrega y todas las respuestas recibidas. Pondré a su disposición mi identificación oficial por el medio seguro que indiquen.
+
+Atentamente,
+{{.FullName}}
+{{.Today}}

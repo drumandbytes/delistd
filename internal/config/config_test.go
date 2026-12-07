@@ -389,3 +389,27 @@ func TestValidateInboxNamesUnknownProvider(t *testing.T) {
 		t.Fatalf("got %v", err)
 	}
 }
+
+func TestRequestTemplate(t *testing.T) {
+	cases := []struct {
+		tmpl, country string
+		off           bool
+		want          string
+	}{
+		{"gdpr", "BR", false, "lgpd"},
+		{"", "Mexico", false, "lfpdppp"},
+		{"gdpr", "AR", false, "lpdp"},
+		{"gdpr", "ZA", false, "popia"},
+		{"gdpr", "BR", true, "gdpr"},
+		{"gdpr", "DE", false, "gdpr"},
+		{"gdpr", "", false, "gdpr"},
+		{"ccpa", "BR", false, "ccpa"},
+		{"custom", "BR", false, "custom"},
+	}
+	for _, c := range cases {
+		cfg := &Config{Options: Options{Template: c.tmpl, NoLocalLaw: c.off}}
+		if got := cfg.RequestTemplate(c.country); got != c.want {
+			t.Errorf("%+v: got %q, want %q", c, got, c.want)
+		}
+	}
+}
