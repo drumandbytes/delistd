@@ -52,3 +52,19 @@ func optionFields(cfg *config.Config) (before []optField, after []optField) {
 	}
 	return before, after
 }
+
+// inboxFolderFields are the inbox form's folder settings: the folder to scan
+// and the one processed replies move to, plus whether they move at all.
+func inboxFolderFields(cfg *config.Config) (fields []formField, autoArchive bool) {
+	in := config.InboxConfig{}
+	if cfg != nil {
+		in = cfg.Inbox
+	}
+	config.ApplyInboxDefaults(&in)
+	return []formField{
+		{Name: "folder", Label: "Folder to scan", Type: "text", Value: in.Folder, Placeholder: "INBOX",
+			Hint: "The mailbox folder Delistd reads for broker replies. Use another folder if a mail filter moves them out of the inbox.", HintClass: hintSmall},
+		{Name: "archive_folder", Label: "Archive folder", Type: "text", Value: in.ArchiveFolder, Placeholder: "Delistd",
+			Hint: "Where processed replies move to when archiving is on. It is created if it doesn't exist.", HintClass: hintSmall},
+	}, in.AutoArchive
+}

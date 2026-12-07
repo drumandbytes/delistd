@@ -169,8 +169,21 @@ func (s *Server) handleSettingsInbox(w http.ResponseWriter, r *http.Request) {
 	// background send-job goroutine) may be holding that exact pointer.
 	newCfg := *cfg
 	inbox := *form.inboxConfig()
-	// keep hand-tuned folder settings; this form only sets the account
+	// A post without the folder fields (an older page) keeps the saved ones.
 	inbox.Folder, inbox.AutoArchive, inbox.ArchiveFolder = cfg.Inbox.Folder, cfg.Inbox.AutoArchive, cfg.Inbox.ArchiveFolder
+	if r.Form.Has("folder") {
+		inbox.Folder = strings.TrimSpace(r.FormValue("folder"))
+		inbox.ArchiveFolder = strings.TrimSpace(r.FormValue("archive_folder"))
+		inbox.AutoArchive = r.FormValue("auto_archive") == "1"
+		if strings.ContainsAny(inbox.Folder+inbox.ArchiveFolder, "\r\n\x00") {
+			s.renderSettings(w, r, map[string]interface{}{
+				"InboxMessage": "Folder names can't contain line breaks",
+				"InboxSuccess": false,
+				"InboxForm":    newMailFormView("imap", form, nil),
+			})
+			return
+		}
+	}
 	config.ApplyInboxDefaults(&inbox)
 	newCfg.Inbox = inbox
 
@@ -318,6 +331,7 @@ func (s *Server) renderSettings(w http.ResponseWriter, r *http.Request, extra ma
 		"Regions":     regionChoices(cfg),
 		"Passphrase":  s.passphraseView(cfg),
 	}
+	data["InboxFolders"], data["InboxAutoArchive"] = inboxFolderFields(cfg)
 	if cfg != nil {
 		data["SocialOn"], data["SocialCategories"] = cfg.Social.On(), socialCategoryChoices(cfg.Social)
 		data["SocialEmail"], data["AccountReplies"] = cfg.Social.Email, cfg.Inbox.AccountRepliesMode()

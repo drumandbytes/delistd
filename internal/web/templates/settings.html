@@ -62,6 +62,14 @@
             <form id="inbox-form" method="POST" action="/settings/inbox" class="{{if $inboxOn}}hidden {{end}}space-y-4 mt-4">
                 {{.CSRFField}}
                 {{template "partials/mail-account.html" .InboxForm}}
+                <div class="border-t border-subtle pt-4 space-y-4">
+                    {{range .InboxFolders}}{{if eq .Name "archive_folder"}}
+                    <label class="flex gap-2 items-start text-secondary">
+                        <input type="checkbox" name="auto_archive" value="1" class="mt-1"{{if $.InboxAutoArchive}} checked{{end}}>
+                        <span>Move processed replies to the archive folder <span class="block text-muted text-xs">Keeps the inbox tidy after a scan. Turn it off to leave every message where it is.</span></span>
+                    </label>
+                    {{end}}{{template "partials/field.html" .}}{{end}}
+                </div>
                 <div class="flex gap-3 items-center pt-2">
                     <button type="submit" class="btn btn-primary flex-1">{{icon "check" "w-4 h-4"}} Enable Inbox Monitoring</button>
                     {{if $inboxOn}}<button type="button" data-hide="#inbox-form" class="btn btn-ghost">Cancel</button>{{end}}

@@ -50,6 +50,61 @@ func TestHandleSettingsInboxFillsServerFromPreset(t *testing.T) {
 	}
 }
 
+func postInbox(t *testing.T, s *Server, form url.Values) *httptest.ResponseRecorder {
+	t.Helper()
+	req := httptest.NewRequest(http.MethodPost, "/settings/inbox", strings.NewReader(form.Encode()))
+	req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+	w := httptest.NewRecorder()
+	s.handleSettingsInbox(w, req)
+	return w
+}
+
+// The inbox form edits the scan folder and the archive settings; a post from
+// a page without those fields keeps the saved ones.
+func TestHandleSettingsInboxFolders(t *testing.T) {
+	s := newTestServer(t, testConfig())
+	s.configPath = filepath.Join(t.TempDir(), "config.yaml")
+	account := url.Values{"mail_provider": {"gmail"}, "mail_address": {"user@example.org"}, "mail_password": {"pw"}}
+
+	form := url.Values{"folder": {" Brokers "}, "archive_folder": {"Done"}, "auto_archive": {"1"}}
+	for k, v := range account {
+		form[k] = v
+	}
+	if w := postInbox(t, s, form); w.Code != http.StatusOK {
+		t.Fatalf("got %d: %s", w.Code, w.Body.String())
+	}
+	in := s.getConfig().Inbox
+	if in.Folder != "Brokers" || in.ArchiveFolder != "Done" || !in.AutoArchive {
+		t.Fatalf("folders not saved: %+v", in)
+	}
+
+	// Unchecked box with the fields present turns archiving off.
+	form.Del("auto_archive")
+	postInbox(t, s, form)
+	if s.getConfig().Inbox.AutoArchive {
+		t.Error("an unchecked auto_archive stayed on")
+	}
+
+	// No folder fields at all (an older page): saved values survive.
+	form.Set("auto_archive", "1")
+	postInbox(t, s, form)
+	postInbox(t, s, account)
+	in = s.getConfig().Inbox
+	if in.Folder != "Brokers" || in.ArchiveFolder != "Done" || !in.AutoArchive {
+		t.Errorf("a post without folder fields changed them: %+v", in)
+	}
+
+	// Line breaks in a folder name are refused.
+	bad := url.Values{"folder": {"INBOX\r\nA1 DELETE"}}
+	for k, v := range account {
+		bad[k] = v
+	}
+	w := postInbox(t, s, bad)
+	if !strings.Contains(w.Body.String(), "can&#39;t contain line breaks") || s.getConfig().Inbox.Folder != "Brokers" {
+		t.Errorf("line break accepted: folder=%q", s.getConfig().Inbox.Folder)
+	}
+}
+
 // A send-only preset (SES) has no IMAP: the form must refuse, not save :0.
 func TestHandleSettingsInboxRejectsSendOnlyPreset(t *testing.T) {
 	s := newTestServer(t, testConfig())
