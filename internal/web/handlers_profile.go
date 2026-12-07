@@ -153,6 +153,9 @@ func buildMailOverrideFromForm(r *http.Request, existing *config.MailConfig) (*c
 		return nil, view, errors
 	}
 	e := form.emailConfig()
+	if existing != nil && existing.Email != nil {
+		e.SMTP.UseTLS = existing.Email.SMTP.UseTLS // the dedicated-account form has no TLS switch
+	}
 	return &config.MailConfig{Email: &e, Inbox: form.inboxConfig()}, view, errors
 }
 

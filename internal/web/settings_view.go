@@ -49,6 +49,8 @@ func optionFields(cfg *config.Config) (before []optField, after []optField) {
 			Hint: "Counted over a rolling 24 hours across every profile that sends from the same mailbox. Delistd stops there and the rest wait for the next run."},
 		{Label: "Broker list", ID: "opt-list", Name: "broker_list", Kind: "select", Options: list},
 		{Label: "Excluded categories (comma-separated, e.g. requires-id)", ID: "opt-cats", Name: "excluded_categories", Kind: "input", Type: "text", Value: strings.Join(o.ExcludedCategories, ", ")},
+		{Label: "Excluded brokers (comma-separated ids or names)", ID: "opt-excluded", Name: "excluded_brokers", Kind: "input", Type: "text", Value: strings.Join(o.ExcludedBrokers, ", ")},
+		{Label: "Your own broker list (file path, optional)", ID: "opt-file", Name: "broker_file", Kind: "input", Type: "text", Value: o.BrokerFile, Placeholder: "/path/to/brokers.yaml"},
 	}
 	return before, after
 }
@@ -67,4 +69,21 @@ func inboxFolderFields(cfg *config.Config) (fields []formField, autoArchive bool
 		{Name: "archive_folder", Label: "Archive folder", Type: "text", Value: in.ArchiveFolder, Placeholder: "Delistd",
 			Hint: "Where processed replies move to when archiving is on. It is created if it doesn't exist.", HintClass: hintSmall},
 	}, in.AutoArchive
+}
+
+// browserSettings is the browser-automation form's data.
+type browserSettings struct {
+	Headless bool
+	Timeout  int
+}
+
+func browserSettingsView(cfg *config.Config) browserSettings {
+	if cfg == nil {
+		return browserSettings{Headless: true, Timeout: 30}
+	}
+	t := cfg.Pipeline.BrowserTimeoutSec
+	if t == 0 {
+		t = 30
+	}
+	return browserSettings{Headless: cfg.Pipeline.Headless(), Timeout: t}
 }

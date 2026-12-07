@@ -64,7 +64,7 @@
         <p class="field-hint">Use an app password from your provider, not your main account password.</p>
     </div>
 
-    <details id="mail_server" {{if or (eq .Provider "custom") (eq .Provider "ses") .Errors.smtp_host .Errors.imap_host}}open{{end}}>
+    <details id="mail_server" {{if or (eq .Provider "custom") (eq .Provider "ses") .Errors.smtp_host .Errors.imap_host .NoTLS}}open{{end}}>
         <summary class="cursor-pointer text-muted text-sm">Server settings</summary>
         <div class="mt-3 space-y-4">
             <div>
@@ -85,6 +85,16 @@
                 </div>
             </div>
             {{if .Errors.smtp_host}}<p id="smtp_host-err" class="text-error text-sm">{{.Errors.smtp_host}}</p>{{end}}
+            {{if eq .Mode "smtp"}}
+            <div>
+                <input type="hidden" name="smtp_tls_seen" value="1">
+                <label class="flex gap-2 items-start text-secondary">
+                    <input type="checkbox" name="smtp_tls" value="1" class="mt-1"{{if not .NoTLS}} checked{{end}}>
+                    <span>Encrypt the connection (TLS) <span class="block text-muted text-xs">Leave this on for any provider. Turn it off only for a relay on your own machine that needs no login; the username and password are then left out.</span></span>
+                </label>
+                {{if .Errors.smtp_tls}}<p class="field-error">{{.Errors.smtp_tls}}</p>{{end}}
+            </div>
+            {{end}}
             {{end}}
             {{if ne .Mode "smtp"}}
             <div class="flex gap-3">

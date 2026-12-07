@@ -299,3 +299,78 @@ func TestHandleSettingsOptionsCPATemplate(t *testing.T) {
 		t.Errorf("Template = %q, want %q", s.getConfig().Options.Template, "cpa")
 	}
 }
+
+func TestHandleSettingsOptionsDryRunBrokerFileExcluded(t *testing.T) {
+	s := newTestServer(t, testConfig())
+	s.configPath = filepath.Join(t.TempDir(), "config.yaml")
+	own := filepath.Join(t.TempDir(), "mine.yaml")
+	if err := os.WriteFile(own, []byte("brokers:\n  - id: mine\n    name: Mine\n    email: a@b.example\n    region: eu\n    category: marketing\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	form := validOptions()
+	form.Set("dry_run", "1")
+	form.Set("broker_file", own)
+	form.Set("excluded_brokers", " acme, Globex ,")
+	postOptions(t, s, form)
+	o := s.getConfig().Options
+	if !o.DryRun || o.BrokerFile != own || strings.Join(o.ExcludedBrokers, "|") != "acme|Globex" {
+		t.Errorf("options not applied: %+v", o)
+	}
+
+	// an older page posts none of the new text fields: they are kept
+	postOptions(t, s, validOptions())
+	o = s.getConfig().Options
+	if o.BrokerFile != own || len(o.ExcludedBrokers) != 2 || o.DryRun {
+		t.Errorf("a post without the new fields changed them (dry run is a checkbox, so off): %+v", o)
+	}
+
+	form.Set("broker_file", filepath.Join(t.TempDir(), "missing.yaml"))
+	rec := httptest.NewRecorder()
+	req := httptest.NewRequest(http.MethodPost, "/settings/options", strings.NewReader(form.Encode()))
+	req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+	s.handleSettingsOptions(rec, req)
+	if !strings.Contains(rec.Body.String(), "Can&#39;t read the broker list file") || s.getConfig().Options.BrokerFile != own {
+		t.Error("a missing broker file was accepted")
+	}
+}
+
+func TestHandleSettingsPipeline(t *testing.T) {
+	s := newTestServer(t, testConfig())
+	s.configPath = filepath.Join(t.TempDir(), "config.yaml")
+	post := func(form url.Values) string {
+		req := httptest.NewRequest(http.MethodPost, "/settings/pipeline", strings.NewReader(form.Encode()))
+		req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+		w := httptest.NewRecorder()
+		s.handleSettingsPipeline(w, req)
+		return w.Body.String()
+	}
+	if body := post(url.Values{"browser_headless": {"false"}, "browser_timeout_sec": {"45"}}); !strings.Contains(body, "Browser settings saved.") {
+		t.Fatalf("not saved: %s", body)
+	}
+	p := s.getConfig().Pipeline
+	if p.Headless() || p.BrowserTimeoutSec != 45 {
+		t.Errorf("pipeline = %+v", p)
+	}
+	for _, bad := range []string{"0", "abc", "99999"} {
+		if body := post(url.Values{"browser_headless": {"true"}, "browser_timeout_sec": {bad}}); !strings.Contains(body, "Browser timeout must be") {
+			t.Errorf("timeout %q accepted", bad)
+		}
+	}
+	if s.getConfig().Pipeline.BrowserTimeoutSec != 45 {
+		t.Error("a rejected post changed the timeout")
+	}
+}
+
+func TestHandleSettingsInboxCanBeTurnedOff(t *testing.T) {
+	s := newTestServer(t, testConfig())
+	s.configPath = filepath.Join(t.TempDir(), "config.yaml")
+	postInbox(t, s, url.Values{"mail_provider": {"gmail"}, "mail_address": {"user@example.org"}, "mail_password": {"pw"}})
+	if !s.getConfig().Inbox.Enabled {
+		t.Fatal("inbox not enabled")
+	}
+	postInbox(t, s, url.Values{"disable": {"1"}})
+	in := s.getConfig().Inbox
+	if in.Enabled || in.Email != "user@example.org" || in.Password != "pw" {
+		t.Errorf("turning off should keep the account: %+v", in)
+	}
+}

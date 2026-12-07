@@ -28,6 +28,7 @@ The web UI is available in 35 languages (footer picker, else the browser's langu
 | Re-run the reply classifier | `monitor --reclassify` | Pipeline, Reclassify |
 | Clear dead broker addresses (bounces) | `cleanup-bounces [--remove]` | Pipeline, Check bounces, Clear |
 | Drafts to send by hand, in bulk | `draft -o dir` | Brokers, Download drafts (.zip) |
+| Settings (`options.*`, `inbox.*`, `pipeline.*`, `schedule.enabled`, `email.*` apart from passwords) | `config list\|get\|set` | Settings (Request Options, Browser Automation, Inbox Monitoring, Automation, Edit Email Settings) |
 | Config edited elsewhere | read on each run | reloaded automatically while serving |
 
 ## Web UI pages
