@@ -1,0 +1,40 @@
+<!-- description: Wat semantische versiebeheer van Delistd belooft in 1.x: het configuratie-, CLI-, gegevens- en API-oppervlak dat tussen minor releases niet breekt. -->
+
+# Stabiliteit en versiebeheer
+
+Delistd volgt [semantische versies](https://semver.org/). Een wijziging die een werkende installatie kan breken, vraagt een nieuwe major versie; nieuwe functies komen in minor versies, en fixes en updates van de brokerlijst in patchversies.
+
+Deze pagina definieert wat telt als "een werkende installatie".
+
+## Stabiel: breekt niet binnen een major versie
+
+- **`config.yaml`**: elke sleutel in het schema in [commands.md](commands.md#configuration). Een configuratie die op 3.0 werkt, blijft op elke 3.x laden en zich hetzelfde gedragen. Nieuwe sleutels zijn optioneel en vallen standaard terug op het oude gedrag. Oudere formaten worden nog steeds geladen en bij de volgende keer opslaan in de huidige vorm herschreven:
+  - 1.x-formaten worden bij het eerste laden gemigreerd (het origineel wordt bewaard als `config.yaml.1x.bak`): het `profile:`-blok op het bovenste niveau van vóór 0.11 wordt `profiles: [{id: default}]`, en een `country` als vrije tekst wordt een ISO-code
+  - `email.provider` wordt niet meer gelezen; het verdwijnt bij de volgende keer opslaan
+  - `smtp.use_tls` kan expliciet worden ingesteld
+  - verwijderde sleutels zoals `pipeline.auto_confirm` worden genegeerd
+- **CLI-opdrachten en -vlaggen** zoals getoond door `delistd --help` en `delistd <command> --help`:
+  - Namen, argumenten en betekenis blijven hetzelfde.
+  - Afsluitcodes: 0 betekent succes en niet-nul betekent mislukking. Twee vlaggen gebruiken ze bewust: `update-brokers --check` sluit af met 1 als er een update beschikbaar is, en `audit-brokers --fail-on-dead` sluit af met niet-nul als een broker dood is.
+  - Een vlag die buiten gebruik wordt gesteld, blijft werken, met een waarschuwing over het verouderen, tot de volgende major versie. (`monitor --once` is in 1.x buiten gebruik gesteld en in 2.0 verwijderd; `auto --once` is een andere, actuele vlag.)
+- **`history.db`**: upgrades migreren automatisch bij de eerste run zonder handmatige stap. Terug naar een oudere versie na een upgrade wordt niet ondersteund.
+- **Formaat van `brokers.yaml`** (`id`, `name`, `email`, `website`, `opt_out_url`, `region`, `category`, `notes` en het optionele `countries`): `update-brokers` haalt op elke 3.x-release de huidige lijst op van `main`, dus het formaat mag alleen optionele velden erbij krijgen. Uw eigen `options.broker_file`-lijsten blijven geldig.
+- **Veldnamen van `delistd export --format json`**: er mogen velden worden toegevoegd, nooit hernoemd of verwijderd. Tools die het bewijsrapport verwerken kunnen erop vertrouwen. 1.3 voegde `pipeline_set_by` en de reactie- en pipelinewaarde `no_data_held` toe; consumenten moeten waarden negeren die ze niet kennen.
+
+## Niet gedekt: kan in elke release veranderen
+
+- De webinterface: haar pagina's, routes, HTMX-eindpunten en opmaak. Het is een lokale interface, geen API.
+- Voor mensen leesbare CLI-uitvoer: tabellen, emoji en formuleringen. Gebruik `export --format json` voor alles wat door machines wordt gelezen.
+- De formulering van de sjablonen voor verwijderverzoeken. Die wordt verbeterd naarmate brokerreacties ons leren wat werkt.
+- `delistd mcp` (de MCP-server, zijn toolnamen en argumenten, en zijn subopdrachten `approve`/`pending`). Het is experimenteel en valt buiten het stabiliteitscontract tot het hier wordt opgenomen.
+- De inhoud van de brokerlijsten en van de presets voor mailproviders in de installatie. Presets vullen alleen velden vooraf in, dus een gewijzigde preset verandert nooit een opgeslagen configuratie.
+- Verborgen opdrachten, zoals `guides`, de paginagenerator van de projectwebsite.
+- Go-pakketten onder `internal/`. Delistd is een programma, geen bibliotheek.
+
+## De hernoeming van Eraser naar Delistd
+
+Het project is in 2.3 van Eraser naar Delistd hernoemd. Elke oude naam bleef werken gedurende 2.x. 3.0 verwijderde de opdracht `eraser`, de omgevingsvariabelen `ERASER_*` en de imagetag `ghcr.io/drumandbytes/eraser`; [upgrading-to-3.0.md](upgrading-to-3.0.md) noemt wat u moet wijzigen. Twee doorverwijzingen blijven: `eraser.drumandbytes.dev` naar `delistd.dev` (pad behouden) en de Homebrew-cask `eraser`, die de tap hernoemt naar `delistd`.
+
+Het oude Go-modulepad `github.com/drumandbytes/eraser/cmd/eraser@latest` werkte voor 2.x nooit (Go negeert v2+-tags zonder het modulesuffix `/v2`) en installeerde onder het oude pad stilletjes v1.8.0. Gebruik `@main`, Homebrew, Docker of een release-download. Er is geen doorverwijzing voor Go-modulepaden.
+
+Wat van naam is veranderd en hoe bestaande installaties meegaan staat in [upgrading-to-3.0.md](upgrading-to-3.0.md#renamed-data-and-schedule-names).

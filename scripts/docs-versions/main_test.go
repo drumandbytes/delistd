@@ -63,7 +63,7 @@ func TestCompare(t *testing.T) {
 
 func TestRender(t *testing.T) {
 	body := "# Commands\n\nSee [multi-profile](multi-profile.md#setup), [architecture](architecture.md) and [the README](../README.md#top) and [an example](../examples/codex-mcp.toml).\n"
-	out := render("commands", body, Version{Slug: "1.2", Latest: true, ref: "v1.2.9"})
+	out := render("commands", body, Version{Slug: "1.2", Latest: true, ref: "v1.2.9"}, "")
 	for _, want := range []string{
 		`title: "Commands"`, `description: "Every Delistd command`, `docs_version: "1.2"`, `docs_page: "commands"`,
 		"](../multi-profile/#setup)",
@@ -79,11 +79,11 @@ func TestRender(t *testing.T) {
 		t.Errorf("heading kept or latest page hidden:\n%s", out)
 	}
 	// a file name with a dot in it (upgrading-to-2.0.md) is a doc link too, not a path under the page
-	out = render("stability", "# S\n\nsee [guide](upgrading-to-2.0.md)", Version{Slug: "2.3", Latest: true, ref: "v2.3.2"})
+	out = render("stability", "# S\n\nsee [guide](upgrading-to-2.0.md)", Version{Slug: "2.3", Latest: true, ref: "v2.3.2"}, "")
 	if !strings.Contains(out, "](https://github.com/drumandbytes/delistd/blob/v2.3.2/docs/upgrading-to-2.0.md)") {
 		t.Errorf("dotted doc link not rewritten:\n%s", out)
 	}
-	out = render("commands", "no heading, see [x](architecture.md)", Version{Slug: "next"})
+	out = render("commands", "no heading, see [x](architecture.md)", Version{Slug: "next"}, "")
 	if !strings.Contains(out, `title: "commands"`) || !strings.Contains(out, "robots: noindex") || !strings.Contains(out, "disable: true") || !strings.Contains(out, "/blob/main/") {
 		t.Errorf("fallback title, noindex or main ref wrong:\n%s", out)
 	}
@@ -167,5 +167,18 @@ func TestRunBuildsSnapshotsFromTags(t *testing.T) {
 	}
 	if !reflect.DeepEqual(data.Versions[1].Pages, []string{"commands", "mcp"}) || !data.Versions[2].Latest {
 		t.Fatalf("pages/latest wrong: %+v", data.Versions)
+	}
+}
+
+func TestRenderTranslation(t *testing.T) {
+	body := "<!-- description: Schritt für Schritt -->\n# Erste Schritte\n\nSiehe [Befehle](../commands/) und [mehr](commands.md) und [mcp](mcp.md).\n"
+	out := render("getting-started", body, Version{Slug: "3.0", Latest: true}, "de")
+	for _, want := range []string{`title: "Erste Schritte"`, `description: "Schritt für Schritt"`, "](/de/docs/3.0/commands/)", "](/docs/3.0/mcp/)"} {
+		if !strings.Contains(out, want) {
+			t.Errorf("missing %q in:\n%s", want, out)
+		}
+	}
+	if strings.Contains(out, "<!--") {
+		t.Error("description comment left in the page")
 	}
 }

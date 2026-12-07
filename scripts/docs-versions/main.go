@@ -26,6 +26,11 @@ import (
 // pages are the user-facing docs. Developer notes stay out of the site.
 var pages = []string{"getting-started", "commands", "multi-profile", "mcp", "stability", "broker-replies"}
 
+// translations are published for these pages only, from docs/i18n/<lang>/<page>.md.
+var translatedPages = []string{"getting-started", "commands", "multi-profile", "broker-replies", "stability"}
+
+var siteLangs = strings.Fields("bg cs da de el es et fi fr hr hu is it lt lv nl no pl pt ro ru sk sl sv ar es-419 id ja ko ms pt-br tr vi zh")
+
 const repoURL = "https://github.com/drumandbytes/delistd"
 
 type Version struct {
@@ -144,6 +149,8 @@ func selectVersions(tags []string) []Version {
 	return out
 }
 
+var descRe = regexp.MustCompile(`<!--\s*description:\s*(.*?)\s*-->\n*`)
+
 var (
 	docLink    = regexp.MustCompile(`\]\(([A-Za-z0-9_.-]+)\.md(#[^)]*)?\)`) // dots allowed: upgrading-to-2.0.md
 	parentLink = regexp.MustCompile(`\]\(\.\./([A-Za-z0-9_./-]+)(#[^)]*)?\)`)
@@ -151,7 +158,7 @@ var (
 
 // render turns one markdown doc into a Hugo page. The first heading becomes the
 // page title, and relative links are pointed at the site or at GitHub.
-func render(name, body string, v Version) string {
+func render(name, body string, v Version, lang string) string {
 	lines := strings.Split(body, "\n")
 	title := name
 	for i, l := range lines {
@@ -180,11 +187,28 @@ func render(name, body string, v Version) string {
 		return "](" + repoURL + "/blob/" + ref + "/docs/" + sub[1] + ".md" + sub[2] + ")"
 	})
 
+	description := docDescriptions[name]
+	if lang != "" {
+		// a translation carries its own description in a leading <!-- description: ... --> line
+		if m := descRe.FindStringSubmatch(text); m != nil {
+			description = strings.TrimSpace(m[1])
+			text = strings.Replace(text, m[0], "", 1)
+		}
+		// pages that are translated link to their translation, the rest to English
+		for _, p := range pages {
+			prefix := "/docs/"
+			if slices.Contains(translatedPages, p) {
+				prefix = "/" + lang + "/docs/"
+			}
+			text = strings.ReplaceAll(text, "](../"+p+"/", "]("+prefix+v.Slug+"/"+p+"/")
+		}
+	}
+
 	var fm strings.Builder
 	fm.WriteString("---\n")
 	fmt.Fprintf(&fm, "title: %s\n", strconv.Quote(title))
-	if d := docDescriptions[name]; d != "" {
-		fmt.Fprintf(&fm, "description: %s\n", strconv.Quote(d))
+	if description != "" {
+		fmt.Fprintf(&fm, "description: %s\n", strconv.Quote(description))
 	}
 	fmt.Fprintf(&fm, "docs_version: %s\ndocs_page: %s\n", strconv.Quote(v.Slug), strconv.Quote(name))
 	if !v.Latest {
@@ -250,10 +274,21 @@ func run(repo, siteDir string) error {
 			if !ok {
 				continue
 			}
-			if err := os.WriteFile(filepath.Join(dir, page+".md"), []byte(render(page, string(body), *v)), 0o644); err != nil {
+			if err := os.WriteFile(filepath.Join(dir, page+".md"), []byte(render(page, string(body), *v, "")), 0o644); err != nil {
 				return err
 			}
 			v.Pages = append(v.Pages, page)
+		}
+		for _, page := range translatedPages {
+			for _, lang := range siteLangs {
+				body, ok := readDoc(repo, *v, "i18n/"+lang+"/"+page)
+				if !ok {
+					continue
+				}
+				if err := os.WriteFile(filepath.Join(dir, page+"."+lang+".md"), []byte(render(page, string(body), *v, lang)), 0o644); err != nil {
+					return err
+				}
+			}
 		}
 		index := fmt.Sprintf("---\ntitle: %s\ndescription: %s\ndocs_version: %s\ndocs_status: %s\n", strconv.Quote("Delistd "+v.Label+" documentation"), strconv.Quote("Documentation for Delistd "+v.Label+": commands and configuration, broker replies, multi-profile setup, MCP automation and the stability policy."), strconv.Quote(v.Slug), strconv.Quote(v.Status))
 		if !v.Latest {

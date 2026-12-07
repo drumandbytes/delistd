@@ -1,0 +1,40 @@
+<!-- description: Vad Delistds semantiska versionshantering lovar i 1.x: den konfigurations-, CLI-, data- och API-yta som inte går sönder mellan mindre utgåvor. -->
+
+# Stabilitet och versionshantering
+
+Delistd följer [semantisk versionshantering](https://semver.org/). En ändring som kan förstöra en fungerande uppsättning kräver en ny huvudversion; nya funktioner kommer i mindre versioner, och rättelser och uppdateringar av broker-listan i patchversioner.
+
+Den här sidan definierar vad som räknas som "en fungerande uppsättning".
+
+## Stabilt: går inte sönder inom en huvudversion
+
+- **`config.yaml`**: varje nyckel i schemat i [commands.md](commands.md#configuration). En konfiguration som fungerar på 3.0 fortsätter att läsas in och bete sig likadant på varje 3.x. Nya nycklar är valfria och får som standard det gamla beteendet. Äldre format läses fortfarande in och skrivs om i den aktuella formen vid nästa sparning:
+  - 1.x-format migreras vid första inläsningen (originalet behålls som `config.yaml.1x.bak`): `profile:`-blocket på högsta nivån från före 0.11 blir `profiles: [{id: default}]`, och ett `country` i fri text blir en ISO-kod
+  - `email.provider` läses inte längre; det försvinner vid nästa sparning
+  - `smtp.use_tls` kan anges uttryckligen
+  - borttagna nycklar som `pipeline.auto_confirm` ignoreras
+- **CLI-kommandon och flaggor** som visas av `delistd --help` och `delistd <command> --help`:
+  - Namn, argument och innebörd förblir desamma.
+  - Slutkoder: 0 betyder lyckat och nollskild betyder misslyckat. Två flaggor använder dem avsiktligt: `update-brokers --check` avslutas med 1 när en uppdatering finns, och `audit-brokers --fail-on-dead` avslutas med nollskild kod när en broker är död.
+  - En flagga som dras tillbaka fortsätter fungera, med en varning om utfasning, till nästa huvudversion. (`monitor --once` drogs tillbaka i 1.x och togs bort i 2.0; `auto --once` är en annan, aktuell flagga.)
+- **`history.db`**: uppgraderingar migrerar automatiskt vid första körningen utan manuellt steg. Att nedgradera till en äldre version efter en uppgradering stöds inte.
+- **Formatet för `brokers.yaml`** (`id`, `name`, `email`, `website`, `opt_out_url`, `region`, `category`, `notes` och det valfria `countries`): `update-brokers` på vilken 3.x-utgåva som helst hämtar den aktuella listan från `main`, så formatet får bara få valfria fält. Dina egna listor i `options.broker_file` förblir giltiga.
+- **Fältnamnen i `delistd export --format json`**: fält kan läggas till, aldrig döpas om eller tas bort. Verktyg som bearbetar underlagsrapporten kan lita på dem. 1.3 lade till `pipeline_set_by` samt svaret och pipeline-värdet `no_data_held`; konsumenter bör ignorera värden de inte känner till.
+
+## Omfattas inte: kan ändras i vilken utgåva som helst
+
+- Webbgränssnittet: dess sidor, rutter, HTMX-slutpunkter och layout. Det är ett lokalt gränssnitt, inte ett API.
+- Läsbar CLI-utdata: tabeller, emoji och formuleringar. Använd `export --format json` för allt som läses maskinellt.
+- Formuleringarna i mallarna för raderingsbegäranden. De förbättras allteftersom brokersvar lär oss vad som fungerar.
+- `delistd mcp` (MCP-servern, dess verktygsnamn och argument, och dess underkommandon `approve`/`pending`). Den är experimentell och ligger utanför stabilitetsavtalet tills den flyttas hit.
+- Innehållet i broker-listorna och i förvalen för e-postleverantörer i installationen. Förvalen fyller bara i fält i förväg, så ett ändrat förval ändrar aldrig en sparad konfiguration.
+- Dolda kommandon, som `guides`, projektwebbplatsens sidgenerator.
+- Go-paket under `internal/`. Delistd är ett program, inte ett bibliotek.
+
+## Namnbytet från Eraser till Delistd
+
+Projektet bytte namn från Eraser till Delistd i 2.3. Varje gammalt namn fortsatte fungera under hela 2.x. 3.0 tog bort kommandot `eraser`, miljövariablerna `ERASER_*` och bildtaggen `ghcr.io/drumandbytes/eraser`; [upgrading-to-3.0.md](upgrading-to-3.0.md) listar vad som ska ändras. Två omdirigeringar finns kvar: `eraser.drumandbytes.dev` till `delistd.dev` (sökvägen bevaras) och Homebrew-caskens `eraser`, som tappen byter namn till `delistd`.
+
+Den gamla Go-modulsökvägen `github.com/drumandbytes/eraser/cmd/eraser@latest` fungerade aldrig för 2.x (Go ignorerar v2+-taggar utan modulsuffixet `/v2`) och under den gamla sökvägen installerade den i tysthet v1.8.0. Använd `@main`, Homebrew, Docker eller en nedladdning av utgåvan. Det finns ingen omdirigering för Go-modulsökvägar.
+
+Vad som bytte namn och hur befintliga uppsättningar följer med finns i [upgrading-to-3.0.md](upgrading-to-3.0.md#renamed-data-and-schedule-names).

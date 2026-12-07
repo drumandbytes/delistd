@@ -1,0 +1,79 @@
+---
+title: "Pitanja i odgovori"
+description: "Jasni odgovori o Delistdu: što radi, što traži od vas, kamo idu vaši podaci, što očekivati od posrednika i što pripremiti za plaćenu sesiju postavljanja."
+---
+
+## Osnove
+
+### Što Delistd radi?
+
+Šalje zahtjeve za uklanjanje podataka posrednicima s popisa, s vašeg vlastitog računa e-pošte, formulirane prema mjestu u kojem živite (članak 17. GDPR-a za EU, UK i EGP; CCPA za Kaliforniju). Čita odgovore, razvrstava ih i kaže vam koji od vas nešto traže. Vodi evidenciju o tome što je i kada poslano.
+
+### Je li doista besplatan?
+
+Da. Alat, popis posrednika i dokumentacija licencirani su licencijom MIT. [Plaćena pomoć pri postavljanju](/hr/support/) postoji za one koji to radije ne bi radili sami, a ništa u alatu nije zadržano za kupce.
+
+### Kamo idu moji podaci?
+
+Vaši podaci ostaju na vašem računalu. Zahtjevi idu s vašeg poštanskog računa posrednicima, što je svrha alata. Ništa ne odlazi projektu Delistd: nema računa, sinkronizacije ni telemetrije. Pojedinosti su na [stranici o privatnosti](/hr/privacy/).
+
+### Moram li biti tehnički potkovan?
+
+Ne. [Vodič korak po korak](/docs/) napisan je za ljude koji nikad nisu koristili naredbeni redak i traje oko 15 minuta. Ako biste radije da je netko s vama, pogledajte [plaćeno postavljanje](/hr/support/).
+
+## Što je potrebno
+
+### Što mi je potrebno?
+
+Računalo s macOS-om, Windowsima ili Linuxom (nije aplikacija za telefon), e-adresa s koje ćete slati te vaše ime i, idealno, poštanska adresa, jer posrednici pomoću njih povezuju zahtjeve sa zapisima.
+
+### Zašto lozinka za aplikaciju, a ne moja uobičajena lozinka?
+
+Lozinka za aplikaciju zasebna je lozinka od 16 znakova koju vaš pružatelj usluge izrađuje za jednu aplikaciju. Može samo slati i čitati poštu, a možete je izbrisati u bilo kojem trenutku. Vaša prava lozinka nikada se ne daje Delistdu. Gmail, iCloud i Fastmail rade na taj način; Outlook.com, Hotmail i Live koriste Microsoftovu prijavu; Proton Mail zahtijeva svoju aplikaciju Bridge.
+
+### Trebam li upotrijebiti svoju glavnu e-adresu?
+
+Možete, ali zasebna adresa za zahtjeve za uklanjanje drži odgovore i eventualni novi spam podalje od glavnog sandučića. Preporučujemo je i, ako želite, izrađujemo je zajedno s vama na sesiji postavljanja.
+
+### Ne želim nijednom alatu dati pristup svojoj e-pošti.
+
+Onda upotrijebite opciju "pošaljite ih sami". Delistd priprema svaku poruku, a vi je šaljete iz vlastite aplikacije za poštu i zatim je označite kao poslanu. Sporije je, zbog čega mnogi ljudi nekoliko poruka pošalju ručno, a ostalo prepuste Delistdu.
+
+## Što očekivati
+
+### Hoće li posrednici izbrisati sve?
+
+Ne svi i nitko ne može obećati da hoće. Neki djeluju brzo, neki traže obrazac ili osobnu iskaznicu, neki nikad ne odgovore. Delistd bilježi što je svaki odgovorio i ponovno šalje prema rasporedu jer posrednici ljude ponovno unose u baze. Ako posrednik ignorira rok, izvješće o izvozu vaš je dokaz za pritužbu tijelu za zaštitu podataka. Pogledajte [kada vas posrednik ignorira](/hr/guides/when-a-broker-ignores-you/).
+
+### Koliko dugo traje?
+
+Prema GDPR-u posrednik mora odgovoriti u roku od mjesec dana, što se u složenim slučajevima može produljiti. Kalifornijski zakon dopušta 45 dana. Odgovori stižu tijekom tjedana, pa je prvo slanje početak, a ne kraj.
+
+### Pronalazi li Delistd gdje se nalaze moji podaci?
+
+Ne. Šalje zahtjeve posrednicima s popisa. Ne pretražuje web u potrazi za vašim podacima i ne može provjeriti je li posrednik doista nešto izbrisao, može samo zabilježiti što su rekli.
+
+## Plaćene sesije postavljanja
+
+### Što trebam pripremiti za sesiju?
+
+- Računalo na koje možete instalirati softver (macOS, Linux ili Windows).
+- Račun e-pošte koji ste voljni posvetiti zahtjevima za uklanjanje ili ga izradimo zajedno.
+- Telefon, ako vaš pružatelj e-pošte pri prijavi šalje kôd.
+- Vaše ime i poštansku adresu koju želite da posrednici koriste.
+
+Ne trebaju vam osobna isprava ni tehničko znanje.
+
+### Što vidite i što zadržavate?
+
+Tijekom sesije možemo vidjeti vaš zaslon. Ništa se ne snima. Lozinku sandučića upisujete sami na svom računalu, mi je nikada ne primamo niti poslije zadržavamo bilo kakav pristup.
+
+### Kako rezervirati, platiti i promijeniti rezervaciju?
+
+Dobivate ponudu s konačnom cijenom, zatim se e-poštom dogovorimo o terminu, a vi plaćate karticom. Termini se nude najmanje 24 sata unaprijed. Sve ranije moguće je samo uz dogovor, uz dodatnih 10 €. Sesiju možete besplatno premjestiti uz najavu 24 sata ranije. Cijeli tekst nalazi se u [uvjetima](/support/terms/).
+
+### Nudite li hostiranu verziju?
+
+Ne, i to je namjerno. Hostirana kopija značila bi čuvanje vaših vjerodajnica za sandučić i vaših osobnih podataka. Rad na vlastitom računalu drži oboje kod vas.
+
+Nedostaje li nešto na ovoj stranici ili želite reći koju riječ o tome kako vam je Delistd poslužio? Upotrijebite [obrazac za povratne informacije na GitHubu](https://github.com/drumandbytes/delistd/issues/new?template=feedback.yml) ili samo pišite na [{{< param supportEmail >}}](mailto:{{< param supportEmail >}}) ako ne koristite GitHub. Ako vam je Delistd bio koristan, zvjezdica na [GitHubu](https://github.com/drumandbytes/delistd) ili dijeljenje pomaže mu da stigne do više ljudi.

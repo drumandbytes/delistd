@@ -39,6 +39,10 @@ See [docs/commands.md](docs/commands.md) for the full CLI reference.
 - **Branches & PRs**: work on a branch, open a PR, squash-merge. `main` stays releasable; patch-level release PRs auto-merge.
 - **Go code**: conventions and the gotchas per area (sending, the reply classifier, the history store and profile scoping, the web server, browser automation) are in [docs/code-patterns.md](docs/code-patterns.md); read the matching section before touching one. The web UI's CSS rules (no inline styles, no toolchain, class tests) are in [docs/architecture.md](docs/architecture.md#web-ui-static-assets).
 
+## Translations
+
+The web UI ([architecture.md](docs/architecture.md#web-ui-languages)), the GDPR/complaint letters, the site (`site/content/*.<lang>.md`, `site/i18n/`) and five docs (`docs/i18n/<lang>/`) exist in many languages. They are AI-drafted without native review. English is the source: when you change user-facing UI text, a letter, or one of those pages, update the translations too (UI: regenerate `catalogs/keys.json`, `TestCatalogsComplete` lists what is missing), or say in the PR that they lag. Wording is not covered by [docs/stability.md](docs/stability.md).
+
 ## Recurring work
 
 - **Acting on broker email replies** (the frequent one): classify the reply, make the matching `data/brokers.yaml` edit. [docs/broker-replies.md](docs/broker-replies.md).

@@ -128,7 +128,7 @@ email:
   smtp: { host: smtp.fastmail.com, port: 465, username: jane@example.org, password: your-app-password }
 
 options:
-  template: gdpr         # gdpr, ccpa or generic
+  template: gdpr         # gdpr, ccpa or generic (BR/MX/AR/ZA profiles get their own law's letter)
   daily_send_limit: 450  # keep under your provider's cap
 ```
 

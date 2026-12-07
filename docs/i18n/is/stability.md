@@ -1,0 +1,40 @@
+<!-- description: Hvað útgáfustýring Delistd (semantic versioning) lofar í 1.x: stillingar, skipanalína, gögn og API-yfirborð sem brotnar ekki milli minniháttar útgáfa. -->
+
+# Stöðugleiki og útgáfustýring
+
+Delistd fylgir [semantic versioning](https://semver.org/). Breyting sem gæti brotið virka uppsetningu krefst nýrrar höfuðútgáfu; nýir eiginleikar koma í minniháttar útgáfum, og lagfæringar og uppfærslur á lista gagnamiðlara í plástraútgáfum.
+
+Þessi síða skilgreinir hvað telst „virk uppsetning“.
+
+## Stöðugt: brotnar ekki innan höfuðútgáfu
+
+- **`config.yaml`**: sérhver lykill í skemanu í [commands.md](commands.md#stillingar). Stillingar sem virka á 3.0 halda áfram að hlaðast og hegða sér eins á hverri 3.x. Nýir lyklar eru valfrjálsir og sjálfgefin hegðun er sú gamla. Eldri snið hlaðast enn og eru endurskrifuð á núverandi formi við næstu vistun:
+  - 1.x-snið eru flutt við fyrstu hleðslu (upprunalega skráin er geymd sem `config.yaml.1x.bak`): `profile:`-blokkin á efsta stigi frá því fyrir 0.11 verður `profiles: [{id: default}]`, og `country` sem frjáls texti verður ISO-kóði
+  - `email.provider` er ekki lengur lesið; það dettur út við næstu vistun
+  - `smtp.use_tls` má stilla beint
+  - fjarlægðir lyklar eins og `pipeline.auto_confirm` eru hunsaðir
+- **Skipanir og fánar í skipanalínu** sem `delistd --help` og `delistd <command> --help` sýna:
+  - Nöfn, færibreytur og merking haldast óbreytt.
+  - Skilakóðar: 0 þýðir að tókst og ekki-núll þýðir mistök. Tveir fánar nota þá vísvitandi: `update-brokers --check` skilar 1 þegar uppfærsla er í boði, og `audit-brokers --fail-on-dead` skilar ekki-núlli þegar gagnamiðlari er dauður.
+  - Fáni sem er lagður niður heldur áfram að virka, með viðvörun um úreldingu, fram að næstu höfuðútgáfu. (`monitor --once` var lagður niður í 1.x og fjarlægður í 2.0; `auto --once` er annar, núverandi fáni.)
+- **`history.db`**: uppfærslur flytja gögnin sjálfkrafa við fyrstu keyrslu án handvirks skrefs. Að fara aftur í eldri útgáfu eftir uppfærslu er ekki stutt.
+- **Snið `brokers.yaml`** (`id`, `name`, `email`, `website`, `opt_out_url`, `region`, `category`, `notes`, og valfrjálsa `countries`): `update-brokers` á hvaða 3.x-útgáfu sem er sækir núverandi lista úr `main`, svo sniðið má aðeins fá valfrjálsa reiti. Þínir eigin `options.broker_file`-listar haldast gildir.
+- **Reitaheiti `delistd export --format json`**: reiti má bæta við, aldrei endurnefna eða fjarlægja. Verkfæri sem vinna úr sönnunarskýrslunni geta treyst á þau. 1.3 bætti við `pipeline_set_by` og `no_data_held`-svarinu og pipeline-gildinu; notendur gagnanna ættu að hunsa gildi sem þeir þekkja ekki.
+
+## Ekki tryggt: getur breyst í hvaða útgáfu sem er
+
+- Vefviðmótið: síður þess, slóðir, HTMX-endapunktar og útlit. Það er staðbundið viðmót, ekki API.
+- Læsilegt úttak skipanalínu: töflur, emoji og orðalag. Notaðu `export --format json` fyrir allt sem vélar lesa.
+- Orðalag sniðmáta eyðingarbeiðna. Það er bætt eftir því sem svör gagnamiðlara kenna okkur hvað virkar.
+- `delistd mcp` (MCP-þjónninn, heiti verkfæra hans og færibreytur, og undirskipanirnar `approve`/`pending`). Hann er á tilraunastigi og utan stöðugleikasamningsins þar til honum er lyft upp hingað.
+- Efni lista gagnamiðlara og forstillinga póstþjónustuaðila í uppsetningunni. Forstillingar fylla aðeins út reiti fyrirfram, svo breytt forstilling breytir aldrei vistuðum stillingum.
+- Faldar skipanir, svo sem `guides`, síðugerðarforrit vefs verkefnisins.
+- Go-pakkar undir `internal/`. Delistd er forrit, ekki safn.
+
+## Endurnefningin Eraser → Delistd
+
+Verkefnið var endurnefnt úr Eraser í Delistd í 2.3. Öll gömlu nöfnin héldu áfram að virka út 2.x. 3.0 fjarlægði `eraser`-skipunina, `ERASER_*`-umhverfisbreyturnar og `ghcr.io/drumandbytes/eraser`-myndmerkið; [upgrading-to-3.0.md](upgrading-to-3.0.md) telur upp hvað þarf að breyta. Tvær tilvísanir eru eftir: `eraser.drumandbytes.dev` á `delistd.dev` (slóð varðveitt) og `eraser` Homebrew-cask, sem tap-ið endurnefnir í `delistd`.
+
+Gamla Go-einingaslóðin `github.com/drumandbytes/eraser/cmd/eraser@latest` virkaði aldrei fyrir 2.x (Go hunsar v2+ merki án `/v2` viðskeytis á einingunni) og undir gömlu slóðinni setti hún hljóðlega upp v1.8.0. Notaðu `@main`, Homebrew, Docker eða niðurhal á útgáfu. Engin tilvísun er til fyrir Go-einingaslóðir.
+
+Hvað breytti um nafn og hvernig núverandi uppsetningar flytjast yfir er í [upgrading-to-3.0.md](upgrading-to-3.0.md#renamed-data-and-schedule-names).

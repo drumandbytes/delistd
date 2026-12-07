@@ -1,0 +1,40 @@
+<!-- description: Apa yang dijanjikan semantic versioning Delistd di 1.x: konfigurasi, CLI, data, dan permukaan API yang tidak akan rusak di antara rilis minor. -->
+
+# Stabilitas dan pemberian versi
+
+Delistd mengikuti [semantic versioning](https://semver.org/). Perubahan yang dapat merusak penyiapan yang berfungsi memerlukan versi mayor baru; fitur baru hadir di versi minor, dan perbaikan serta pembaruan daftar broker di versi patch.
+
+Halaman ini mendefinisikan apa yang dimaksud dengan “penyiapan yang berfungsi”.
+
+## Stabil: tidak akan rusak dalam satu versi mayor
+
+- **`config.yaml`**: setiap kunci dalam skema di [commands.md](commands.md#configuration). Konfigurasi yang berfungsi di 3.0 tetap dimuat dan berperilaku sama di setiap 3.x. Kunci baru bersifat opsional dan default-nya mengikuti perilaku lama. Format lama tetap dimuat dan ditulis ulang dalam bentuk saat ini pada penyimpanan berikutnya:
+  - Format 1.x dimigrasikan saat pertama kali dimuat (aslinya disimpan sebagai `config.yaml.1x.bak`): blok `profile:` tingkat atas sebelum 0.11 menjadi `profiles: [{id: default}]`, dan `country` teks bebas menjadi kode ISO
+  - `email.provider` tidak lagi dibaca; ia hilang pada penyimpanan berikutnya
+  - `smtp.use_tls` dapat diatur secara eksplisit
+  - kunci yang dihapus seperti `pipeline.auto_confirm` diabaikan
+- **Perintah dan flag CLI** yang ditampilkan oleh `delistd --help` dan `delistd <command> --help`:
+  - Nama, argumen, dan maknanya tetap sama.
+  - Kode keluar: 0 berarti berhasil dan bukan nol berarti gagal. Dua flag memakainya dengan sengaja: `update-brokers --check` keluar dengan 1 ketika ada pembaruan, dan `audit-brokers --fail-on-dead` keluar dengan nilai bukan nol ketika ada broker yang mati.
+  - Flag yang dipensiunkan tetap berfungsi, dengan peringatan deprekasi, sampai versi mayor berikutnya. (`monitor --once` dipensiunkan di 1.x dan dihapus di 2.0; `auto --once` adalah flag lain yang masih berlaku.)
+- **`history.db`**: peningkatan versi bermigrasi otomatis saat pertama kali dijalankan tanpa langkah manual. Menurunkan ke versi lama setelah peningkatan tidak didukung.
+- **Format `brokers.yaml`** (`id`, `name`, `email`, `website`, `opt_out_url`, `region`, `category`, `notes`, dan `countries` yang opsional): `update-brokers` pada rilis 3.x mana pun mengambil daftar terkini dari `main`, jadi formatnya hanya boleh bertambah kolom opsional. Daftar `options.broker_file` milik Anda sendiri tetap valid.
+- **Nama kolom `delistd export --format json`**: kolom dapat ditambahkan, tidak pernah diganti nama atau dihapus. Alat yang memproses laporan bukti dapat mengandalkannya. Versi 1.3 menambahkan `pipeline_set_by` serta respons dan nilai alur `no_data_held`; konsumen sebaiknya mengabaikan nilai yang tidak mereka kenal.
+
+## Tidak tercakup: dapat berubah di rilis mana pun
+
+- Antarmuka web: halaman, rute, endpoint HTMX, dan tata letaknya. Ini antarmuka lokal, bukan API.
+- Keluaran CLI yang dapat dibaca manusia: tabel, emoji, dan redaksi. Gunakan `export --format json` untuk apa pun yang dibaca mesin.
+- Redaksi templat permintaan penghapusan. Redaksi ini terus diperbaiki seiring balasan broker menunjukkan apa yang berhasil.
+- `delistd mcp` (server MCP, nama dan argumen alatnya, serta subperintah `approve`/`pending`). Fitur ini eksperimental dan di luar kontrak stabilitas sampai dipromosikan ke sini.
+- Isi daftar broker dan preset penyedia email pada penyiapan. Preset hanya mengisi kolom di awal, jadi preset yang berubah tidak pernah mengubah konfigurasi yang tersimpan.
+- Perintah tersembunyi, seperti `guides`, generator halaman situs web proyek.
+- Paket Go di bawah `internal/`. Delistd adalah program, bukan pustaka.
+
+## Perubahan nama Eraser → Delistd
+
+Proyek ini diganti namanya dari Eraser menjadi Delistd di 2.3. Setiap nama lama tetap berfungsi sepanjang 2.x. Versi 3.0 menghapus perintah `eraser`, variabel lingkungan `ERASER_*`, dan tag image `ghcr.io/drumandbytes/eraser`; [upgrading-to-3.0.md](upgrading-to-3.0.md) mencantumkan apa yang perlu diubah. Dua pengalihan tetap ada: `eraser.drumandbytes.dev` ke `delistd.dev` (path dipertahankan) dan cask Homebrew `eraser`, yang diganti namanya oleh tap menjadi `delistd`.
+
+Path modul Go lama `github.com/drumandbytes/eraser/cmd/eraser@latest` tidak pernah berfungsi untuk 2.x (Go mengabaikan tag v2+ tanpa akhiran modul `/v2`) dan di bawah path lama itu ia diam-diam memasang v1.8.0. Gunakan `@main`, Homebrew, Docker, atau unduhan rilis. Tidak ada pengalihan untuk path modul Go.
+
+Apa yang berubah namanya dan bagaimana penyiapan yang ada beralih ada di [upgrading-to-3.0.md](upgrading-to-3.0.md#renamed-data-and-schedule-names).

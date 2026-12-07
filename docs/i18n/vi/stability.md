@@ -1,0 +1,40 @@
+<!-- description: Điều mà việc đánh số phiên bản ngữ nghĩa của Delistd cam kết trong 1.x: cấu hình, CLI, dữ liệu và bề mặt API sẽ không bị phá vỡ giữa các bản phát hành phụ. -->
+
+# Tính ổn định và phiên bản
+
+Delistd tuân theo [semantic versioning](https://semver.org/). Một thay đổi có thể làm hỏng một thiết lập đang hoạt động cần một phiên bản chính mới; tính năng mới đến trong các phiên bản phụ, còn bản sửa lỗi và cập nhật danh sách nhà môi giới đến trong các phiên bản vá.
+
+Trang này định nghĩa thế nào được tính là “một thiết lập đang hoạt động”.
+
+## Ổn định: không bị phá vỡ trong cùng một phiên bản chính
+
+- **`config.yaml`**: mọi khóa trong lược đồ ở [commands.md](commands.md#cấu-hình). Một cấu hình hoạt động trên 3.0 tiếp tục tải và hoạt động như cũ trên mọi bản 3.x. Các khóa mới là tùy chọn và mặc định giữ hành vi cũ. Các định dạng cũ hơn vẫn tải được và được ghi lại theo dạng hiện tại ở lần lưu tiếp theo:
+  - Các định dạng 1.x được di chuyển ở lần tải đầu tiên (bản gốc được giữ là `config.yaml.1x.bak`): khối `profile:` cấp cao nhất từ trước 0.11 trở thành `profiles: [{id: default}]`, và `country` ở dạng văn bản tự do trở thành mã ISO
+  - `email.provider` không còn được đọc; nó biến mất ở lần lưu tiếp theo
+  - `smtp.use_tls` có thể được đặt tường minh
+  - các khóa đã bị gỡ như `pipeline.auto_confirm` bị bỏ qua
+- **Các lệnh và cờ CLI** hiển thị bởi `delistd --help` và `delistd <command> --help`:
+  - Tên, đối số và ý nghĩa giữ nguyên.
+  - Mã thoát: 0 nghĩa là thành công và khác 0 nghĩa là thất bại. Hai cờ dùng chúng một cách có chủ đích: `update-brokers --check` thoát với mã 1 khi có bản cập nhật, và `audit-brokers --fail-on-dead` thoát với mã khác 0 khi một nhà môi giới không còn hoạt động.
+  - Một cờ đã ngừng dùng vẫn hoạt động, kèm cảnh báo ngừng hỗ trợ, cho đến phiên bản chính tiếp theo. (`monitor --once` đã ngừng dùng ở 1.x và bị gỡ ở 2.0; `auto --once` là một cờ khác, hiện hành.)
+- **`history.db`**: các bản nâng cấp tự động di chuyển dữ liệu ở lần chạy đầu tiên mà không cần bước thủ công. Hạ cấp xuống phiên bản cũ hơn sau khi nâng cấp không được hỗ trợ.
+- **Định dạng `brokers.yaml`** (`id`, `name`, `email`, `website`, `opt_out_url`, `region`, `category`, `notes`, và `countries` tùy chọn): `update-brokers` trên mọi bản 3.x tải danh sách hiện tại từ `main`, nên định dạng chỉ có thể được thêm các trường tùy chọn. Các danh sách `options.broker_file` của riêng bạn vẫn hợp lệ.
+- Tên trường của **`delistd export --format json`**: các trường có thể được thêm, không bao giờ bị đổi tên hay gỡ bỏ. Các công cụ xử lý báo cáo bằng chứng có thể dựa vào chúng. 1.3 đã thêm `pipeline_set_by` cùng phản hồi và giá trị quy trình `no_data_held`; bên tiêu thụ nên bỏ qua các giá trị mà họ không biết.
+
+## Không được bảo đảm: có thể thay đổi ở bất kỳ bản phát hành nào
+
+- Giao diện web: các trang, tuyến đường, endpoint HTMX và bố cục của nó. Đó là giao diện cục bộ, không phải API.
+- Đầu ra CLI dành cho người đọc: bảng, emoji và cách diễn đạt. Hãy dùng `export --format json` cho bất cứ thứ gì máy đọc.
+- Cách diễn đạt của các mẫu yêu cầu xóa. Nó được cải thiện khi các phản hồi của nhà môi giới cho chúng tôi biết điều gì hiệu quả.
+- `delistd mcp` (máy chủ MCP, tên công cụ và đối số của nó, cùng các lệnh con `approve`/`pending`). Nó đang ở giai đoạn thử nghiệm và nằm ngoài cam kết về tính ổn định cho đến khi được nâng cấp vào trang này.
+- Nội dung của các danh sách nhà môi giới và của các cấu hình sẵn cho nhà cung cấp thư trong phần thiết lập. Cấu hình sẵn chỉ điền trước các trường, nên một cấu hình sẵn thay đổi không bao giờ làm thay đổi cấu hình đã lưu.
+- Các lệnh ẩn, chẳng hạn `guides`, trình tạo trang của trang web dự án.
+- Các gói Go dưới `internal/`. Delistd là một chương trình, không phải một thư viện.
+
+## Việc đổi tên Eraser → Delistd
+
+Dự án được đổi tên từ Eraser thành Delistd ở bản 2.3. Mọi tên cũ vẫn hoạt động suốt 2.x. Bản 3.0 đã gỡ lệnh `eraser`, các biến môi trường `ERASER_*` và thẻ image `ghcr.io/drumandbytes/eraser`; [upgrading-to-3.0.md](upgrading-to-3.0.md) liệt kê những gì cần thay đổi. Còn lại hai chuyển hướng: `eraser.drumandbytes.dev` đến `delistd.dev` (giữ nguyên đường dẫn) và cask Homebrew `eraser`, mà tap đã đổi tên thành `delistd`.
+
+Đường dẫn module Go cũ `github.com/drumandbytes/eraser/cmd/eraser@latest` chưa bao giờ hoạt động với 2.x (Go bỏ qua các thẻ v2+ nếu không có hậu tố module `/v2`) và dưới đường dẫn cũ nó âm thầm cài v1.8.0. Hãy dùng `@main`, Homebrew, Docker hoặc tải bản phát hành. Không có chuyển hướng cho các đường dẫn module Go.
+
+Những gì đã đổi tên và cách các thiết lập hiện có được chuyển tiếp nằm ở [upgrading-to-3.0.md](upgrading-to-3.0.md#renamed-data-and-schedule-names).

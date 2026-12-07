@@ -1,0 +1,40 @@
+<!-- description: Qué promete el versionado semántico de Delistd en 1.x: la configuración, la CLI, los datos y la superficie de API que no se romperán entre versiones menores. -->
+
+# Estabilidad y versionado
+
+Delistd sigue el [versionado semántico](https://semver.org/). Un cambio que pueda romper una instalación que funciona requiere una nueva versión mayor; las nuevas funciones llegan en versiones menores, y las correcciones y actualizaciones de la lista de corredores en versiones de parche.
+
+Esta página define qué cuenta como «una instalación que funciona».
+
+## Estable: no se romperá dentro de una versión mayor
+
+- **`config.yaml`**: cada clave del esquema de [commands.md](commands.md#configuración). Una configuración que funciona en 3.0 sigue cargándose y comportándose igual en todas las 3.x. Las claves nuevas son opcionales y por defecto mantienen el comportamiento anterior. Los formatos antiguos se siguen cargando y se reescriben en la forma actual al guardar de nuevo:
+  - los formatos 1.x se migran en la primera carga (el original se conserva como `config.yaml.1x.bak`): el bloque `profile:` de nivel superior anterior a 0.11 pasa a ser `profiles: [{id: default}]`, y un `country` en texto libre pasa a ser un código ISO
+  - `email.provider` ya no se lee; desaparece al guardar de nuevo
+  - `smtp.use_tls` puede establecerse de forma explícita
+  - las claves eliminadas, como `pipeline.auto_confirm`, se ignoran
+- **Comandos y opciones de la CLI** mostrados por `delistd --help` y `delistd <command> --help`:
+  - Los nombres, los argumentos y el significado se mantienen.
+  - Códigos de salida: 0 significa éxito y distinto de cero significa fallo. Dos opciones los usan deliberadamente: `update-brokers --check` sale con 1 cuando hay una actualización disponible, y `audit-brokers --fail-on-dead` sale con un valor distinto de cero cuando un corredor está inactivo.
+  - Una opción retirada sigue funcionando, con una advertencia de obsolescencia, hasta la siguiente versión mayor. (`monitor --once` se retiró en 1.x y se eliminó en 2.0; `auto --once` es otra opción, vigente.)
+- **`history.db`**: las actualizaciones migran automáticamente en la primera ejecución sin ningún paso manual. No se admite volver a una versión anterior tras una actualización.
+- **Formato de `brokers.yaml`** (`id`, `name`, `email`, `website`, `opt_out_url`, `region`, `category`, `notes` y el opcional `countries`): `update-brokers` en cualquier versión 3.x descarga la lista actual de `main`, así que el formato solo puede ganar campos opcionales. Sus propias listas de `options.broker_file` siguen siendo válidas.
+- **Nombres de campo de `delistd export --format json`**: pueden añadirse campos, nunca renombrarse ni eliminarse. Las herramientas que procesan el informe de pruebas pueden confiar en ellos. 1.3 añadió `pipeline_set_by` y la respuesta y el valor de proceso `no_data_held`; los consumidores deben ignorar los valores que no conozcan.
+
+## No cubierto: puede cambiar en cualquier versión
+
+- La interfaz web: sus páginas, rutas, endpoints HTMX y diseño. Es una interfaz local, no una API.
+- La salida de la CLI legible por personas: tablas, emojis y redacción. Use `export --format json` para cualquier cosa que lea una máquina.
+- La redacción de las plantillas de solicitudes de supresión. Se mejora a medida que las respuestas de los corredores nos enseñan qué funciona.
+- `delistd mcp` (el servidor MCP, los nombres y argumentos de sus herramientas y sus subcomandos `approve`/`pending`). Es experimental y queda fuera del contrato de estabilidad hasta que se promueva aquí.
+- El contenido de las listas de corredores y de los ajustes preestablecidos de proveedores de correo en la configuración. Los ajustes preestablecidos solo rellenan campos, así que uno modificado nunca altera una configuración guardada.
+- Los comandos ocultos, como `guides`, el generador de páginas del sitio web del proyecto.
+- Los paquetes de Go bajo `internal/`. Delistd es un programa, no una biblioteca.
+
+## El cambio de nombre Eraser → Delistd
+
+El proyecto cambió su nombre de Eraser a Delistd en 2.3. Todos los nombres antiguos siguieron funcionando durante 2.x. 3.0 eliminó el comando `eraser`, las variables de entorno `ERASER_*` y la etiqueta de imagen `ghcr.io/drumandbytes/eraser`; [upgrading-to-3.0.md](upgrading-to-3.0.md) enumera lo que hay que cambiar. Quedan dos redirecciones: `eraser.drumandbytes.dev` a `delistd.dev` (conservando la ruta) y el cask de Homebrew `eraser`, que el tap renombra a `delistd`.
+
+La antigua ruta de módulo de Go `github.com/drumandbytes/eraser/cmd/eraser@latest` nunca funcionó para 2.x (Go ignora las etiquetas v2+ sin un sufijo de módulo `/v2`) y con la ruta antigua instalaba silenciosamente la v1.8.0. Use `@main`, Homebrew, Docker o una descarga de release. No hay redirección para las rutas de módulo de Go.
+
+Qué cambió de nombre y cómo se trasladan las configuraciones existentes está en [upgrading-to-3.0.md](upgrading-to-3.0.md#renamed-data-and-schedule-names).

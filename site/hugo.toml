@@ -1,6 +1,8 @@
 baseURL = "https://delistd.dev/"
 # locale is derived from the default language; no explicit setting needed
 title = "Delistd"
+defaultContentLanguage = "en"
+defaultContentLanguageInSubdir = false
 enableRobotsTXT = true
 disableKinds = ["taxonomy", "term", "RSS"]
 enableGitInfo = true
@@ -66,3 +68,179 @@ enableGitInfo = true
 
 [outputs]
   home = ["HTML", "REDIRECTS", "LLMS"]
+
+# Interface languages. English is the root; the others live under /<code>/ and
+# carry only the translated pages (home, FAQ, guides, getting-started).
+[languages.en]
+  languageName = "English"
+  weight = 1
+[languages.bg]
+  languageName = "Български"
+  weight = 2
+  [languages.bg.outputs]
+    home = ["HTML"]
+[languages.cs]
+  languageName = "Čeština"
+  weight = 3
+  [languages.cs.outputs]
+    home = ["HTML"]
+[languages.da]
+  languageName = "Dansk"
+  weight = 4
+  [languages.da.outputs]
+    home = ["HTML"]
+[languages.de]
+  languageName = "Deutsch"
+  weight = 5
+  [languages.de.outputs]
+    home = ["HTML"]
+[languages.el]
+  languageName = "Ελληνικά"
+  weight = 6
+  [languages.el.outputs]
+    home = ["HTML"]
+[languages.es]
+  languageName = "Español"
+  weight = 7
+  [languages.es.outputs]
+    home = ["HTML"]
+[languages.et]
+  languageName = "Eesti"
+  weight = 8
+  [languages.et.outputs]
+    home = ["HTML"]
+[languages.fi]
+  languageName = "Suomi"
+  weight = 9
+  [languages.fi.outputs]
+    home = ["HTML"]
+[languages.fr]
+  languageName = "Français"
+  weight = 10
+  [languages.fr.outputs]
+    home = ["HTML"]
+[languages.hr]
+  languageName = "Hrvatski"
+  weight = 11
+  [languages.hr.outputs]
+    home = ["HTML"]
+[languages.hu]
+  languageName = "Magyar"
+  weight = 12
+  [languages.hu.outputs]
+    home = ["HTML"]
+[languages.is]
+  languageName = "Íslenska"
+  weight = 13
+  [languages.is.outputs]
+    home = ["HTML"]
+[languages.it]
+  languageName = "Italiano"
+  weight = 14
+  [languages.it.outputs]
+    home = ["HTML"]
+[languages.lt]
+  languageName = "Lietuvių"
+  weight = 15
+  [languages.lt.outputs]
+    home = ["HTML"]
+[languages.lv]
+  languageName = "Latviešu"
+  weight = 16
+  [languages.lv.outputs]
+    home = ["HTML"]
+[languages.nl]
+  languageName = "Nederlands"
+  weight = 17
+  [languages.nl.outputs]
+    home = ["HTML"]
+[languages.no]
+  languageName = "Norsk"
+  weight = 18
+  [languages.no.outputs]
+    home = ["HTML"]
+[languages.pl]
+  languageName = "Polski"
+  weight = 19
+  [languages.pl.outputs]
+    home = ["HTML"]
+[languages.pt]
+  languageName = "Português"
+  weight = 20
+  [languages.pt.outputs]
+    home = ["HTML"]
+[languages.ro]
+  languageName = "Română"
+  weight = 21
+  [languages.ro.outputs]
+    home = ["HTML"]
+[languages.sk]
+  languageName = "Slovenčina"
+  weight = 22
+  [languages.sk.outputs]
+    home = ["HTML"]
+[languages.sl]
+  languageName = "Slovenščina"
+  weight = 23
+  [languages.sl.outputs]
+    home = ["HTML"]
+[languages.sv]
+  languageName = "Svenska"
+  weight = 24
+  [languages.sv.outputs]
+    home = ["HTML"]
+[languages.ru]
+  languageName = "Русский"
+  weight = 25
+  [languages.ru.outputs]
+    home = ["HTML"]
+[languages.ar]
+  languageName = "العربية"
+  weight = 26
+  [languages.ar.outputs]
+    home = ["HTML"]
+[languages.es-419]
+  languageName = "Español (Latinoamérica)"
+  weight = 27
+  [languages.es-419.outputs]
+    home = ["HTML"]
+[languages.id]
+  languageName = "Bahasa Indonesia"
+  weight = 28
+  [languages.id.outputs]
+    home = ["HTML"]
+[languages.ja]
+  languageName = "日本語"
+  weight = 29
+  [languages.ja.outputs]
+    home = ["HTML"]
+[languages.ko]
+  languageName = "한국어"
+  weight = 30
+  [languages.ko.outputs]
+    home = ["HTML"]
+[languages.ms]
+  languageName = "Bahasa Melayu"
+  weight = 31
+  [languages.ms.outputs]
+    home = ["HTML"]
+[languages.pt-br]
+  languageName = "Português (Brasil)"
+  weight = 32
+  [languages.pt-br.outputs]
+    home = ["HTML"]
+[languages.tr]
+  languageName = "Türkçe"
+  weight = 33
+  [languages.tr.outputs]
+    home = ["HTML"]
+[languages.vi]
+  languageName = "Tiếng Việt"
+  weight = 34
+  [languages.vi.outputs]
+    home = ["HTML"]
+[languages.zh]
+  languageName = "中文"
+  weight = 35
+  [languages.zh.outputs]
+    home = ["HTML"]

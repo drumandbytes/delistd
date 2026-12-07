@@ -1,0 +1,40 @@
+---
+title: "Từ chối các nhà môi giới dữ liệu quảng cáo"
+description: "Đuôi dài các nhà môi giới adtech và bổ sung dữ liệu chuyên mua bán ID thiết bị và thông tin liên hệ của bạn, và lý do một email được viết tốt có thể bao phủ phần lớn trong số họ."
+---
+
+Phần lớn các công ty trong [danh bạ nhà môi giới](/brokers/) không phải là trang
+tìm kiếm người; họ là **nhà môi giới quảng cáo và bổ sung dữ liệu**: họ mua, làm
+giàu và bán lại hồ sơ tiếp thị (sở thích, ý định mua hàng, vị trí gần đúng, đặc
+điểm hộ gia đình) cho nhà quảng cáo và các công ty dữ liệu khác.
+
+Họ hiếm khi có trang “xóa tôi” bắt mắt. Nhưng cùng một bộ luật vẫn áp dụng, và
+cùng một email dùng được cho gần như tất cả.
+
+## Cách tiếp cận
+
+Hãy gửi cho từng nhà môi giới một yêu cầu xóa theo GDPR (EU/EEA) hoặc một yêu cầu
+xóa theo CCPA (California). Delistd làm việc này hàng loạt: đó là mục đích của
+`delistd send`, hoặc bạn có thể gửi thủ công bằng `delistd draft` / `delistd send --manual`.
+
+Với nhà môi giới mà Delistd không có email hoạt động, hãy xem trên trang web của
+công ty có trang về quyền riêng tư hoặc “lựa chọn về quyền riêng tư của bạn”
+hay không; các công ty adtech thuộc phạm vi luật các bang của Mỹ ngày càng hay có
+trang này.
+
+## Điều cần mong đợi
+
+- Nhiều bên sẽ không phản hồi gì, nhưng vẫn có nghĩa vụ xử lý.
+- Một số sẽ nói rằng họ “không nhận ra” bạn vì họ dựa vào cookie hoặc ID thiết
+  bị, không dựa vào tên của bạn. Nếu bạn không mang mã định danh theo dõi của họ
+  (ví dụ bạn chặn cookie của bên thứ ba), có thể thật sự không có gì gắn với tên
+  bạn, nhưng yêu cầu vẫn buộc họ phải kiểm tra.
+- Một vài bên sẽ yêu cầu bạn dùng một biểu mẫu cụ thể. Hãy làm theo.
+
+## ID thiết bị / ID quảng cáo
+
+Với các nhà môi giới được gắn thẻ **device-id-only**, việc hữu ích không phải là
+gửi email; mà là đặt lại mã định danh quảng cáo trên điện thoại của bạn (iOS: Cài
+đặt → Quyền riêng tư → Theo dõi / Quảng cáo của Apple; Android: Cài đặt → Quyền
+riêng tư → Quảng cáo) và từ chối cá nhân hóa quảng cáo. Các trang đó có hướng dẫn
+chi tiết.

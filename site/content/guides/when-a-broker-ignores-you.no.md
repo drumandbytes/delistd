@@ -1,0 +1,113 @@
+---
+title: "Når en megler ignorerer deg"
+description: "Når en datamegler ignorerer forespørselen din: frister, bevis du bør ta vare på, og hvordan du klager til en tilsynsmyndighet, med hva du kan vente."
+---
+
+De fleste meglere etterkommer forespørselen når den først er mottatt: selve forespørselen, og ansvaret den medfører, gjør jobben. Noen gjør det ikke, og dette er opptrappingsveien.
+
+## 1. Kjenn fristen
+
+- GDPR (EU/EØS): én måned fra dagen den behandlingsansvarlige mottok
+  forespørselen. Kan forlenges med inntil to måneder til, bare hvis de har sagt
+  fra om det, med begrunnelse, i løpet av den første måneden.
+- UK GDPR: det samme, én måned, med mulighet for to måneders forlengelse.
+- CCPA (California): 45 dager, kan forlenges én gang til til sammen 90 med
+  varsel.
+- Andre amerikanske delstatslover: vanligvis 45 dager (noen 30), ofte med én
+  forlengelse.
+
+En automatisk «vi har mottatt e-posten din» er ikke et svar. Fristen er oversittet
+når perioden går ut uten et reelt svar, uten bekreftelse på sletting og uten et
+begrunnet avslag.
+
+## 2. Ta vare på bevisene
+
+Kjør `delistd export`. Det lager ett enkelt dokument per megler: hva som ble sendt
+og når, en kopi av forespørselen, hvert svar og datoen for det, nåværende trinn i
+løpet, og en uttrykkelig liste over de behandlingsansvarlige som er **forbi fristen
+uten reelt svar. `--format html` skrives ut pent til PDF som vedlegg til en
+klage.
+
+En klage står sterkere hvis du kan vise:
+
+- den opprinnelige forespørselen (dato, mottaker, full tekst);
+- bevis for at den ble levert (ingen avvisning, eller et svar som siterer den);
+- eventuelle kvitteringer eller delvise svar, med datoer;
+- datoen fristen gikk ut;
+- for et avslag: den oppgitte grunnen, slik at du kan si hvorfor den ikke holder.
+
+`delistd export` setter sammen alt dette bortsett fra selve leveringskvitteringen
+fra e-postleverandøren din; ta vare på den også.
+
+## 3. Velg riktig tilsynsmyndighet
+
+Etter artikkel 77 i GDPR kan du sende en klage til personvernmyndigheten i
+EU/EØS-landet der du bor, der du arbeider, eller der overtredelsen skjedde, du
+velger. [Siden over myndigheter](/no/authorities/) viser dem alle; `delistd export`
+nevner også den som gjelder for landet ditt.
+
+- Meglere på tvers av landegrenser: du klager likevel til din *lokale* myndighet.
+  For et selskap som opererer i flere EU-land samarbeider denne myndigheten med
+  meglerens «ledende» myndighet etter ordningen med ett kontaktpunkt; du trenger
+  ikke finne ut hvilken det er eller klage i utlandet.
+- Tyskland: for en klage mot et privat selskap går du til tilsynsmyndigheten i din
+  egen delstat (Land), ikke til den føderale BfDI. BfDIs nettsted lenker til
+  listen over de 16 delstatsmyndighetene.
+- Storbritannia: klag til ICO på
+  [ico.org.uk/make-a-complaint](https://ico.org.uk/make-a-complaint/).
+
+## 4. Send inn klagen
+
+Alle myndigheter tar imot klager gratis, de fleste gjennom et nettskjema. Ta med:
+
+- identifikasjons- og kontaktopplysningene dine;
+- meglerens navn og (hvis kjent) adresse;
+- hva du ba om og når, og at du støttet deg på artikkel 17;
+- hva de gjorde eller ikke gjorde, med datoer;
+- PDF-en fra `delistd export` og e-postloggene dine som vedlegg;
+- hva du vil ha: et pålegg om at de sletter dataene dine og bekrefter det.
+
+Du trenger ikke advokat, og du trenger ikke ha lidd noen bestemt skade.
+
+## 5. Hva du kan vente
+
+- Myndigheten må underrette deg om fremdriften innen tre måneder, og du kan
+  bringe saken inn for domstolene (artikkel 78) hvis den blir stille eller
+  avviser saken uten god grunn.
+- Utfallet spenner fra et brev til megleren (ofte nok i seg selv), via et
+  bindende pålegg om sletting, til et gebyr.
+- De fleste myndigheter er trege; saker kan ta fra ett til flere år. Men en åpen
+  klage er i seg selv et press på selskapet, og mange meglere ordner den enkelte
+  forespørselen så snart myndigheten tar kontakt.
+
+## 6. Erstatning
+
+Artikkel 82 i GDPR gir rett til erstatning for materiell *eller* immateriell
+skade (også ubehag) forårsaket av en overtredelse. Krav går gjennom de vanlige
+sivile domstolene i landet ditt, ofte via en forenklet prosedyre for småkrav.
+Beløpene som tilkjennes for én enkelt ignorert forespørsel om sletting er
+beskjedne, men muligheten finnes.
+
+## 7. noyb og kollektive veier
+
+[noyb.eu](https://noyb.eu) publiserer ferdige klagemaler, og tar noen ganger opp
+prinsipielle saker direkte. Noen land lar også forbruker- eller
+personvernorganisasjoner reise gruppesøksmål etter artikkel 80.
+
+## 8. USA
+
+- California: meld fra om et foretak som ikke svarer til California Privacy
+  Protection Agency (CPPA) eller delstatens riksadvokat (Attorney General).
+- Andre delstater: klager går til delstatens Attorney General; det finnes
+  vanligvis ingen privat søksmålsrett ved manglende sletting.
+- Californias DELETE Act: innbyggere kan sende én enkelt slettingsforespørsel til
+  alle registrerte datameglere gjennom delstatens DROP-plattform
+  ([privacy.ca.gov/drop](https://privacy.ca.gov/drop/)). Meglerne har måttet
+  behandle forespørsler siden 1. august 2026 og har 90 dager på seg til å slette
+  etter treff. Bruk den først, og følg deretter opp enkeltmeglere som ignorerer
+  deg.
+
+---
+
+*Ingenting av dette er juridisk rådgivning. Du er selv ansvarlig for det du sender
+til en myndighet.*

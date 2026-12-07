@@ -1,0 +1,40 @@
+<!-- description: Mida Delistdi semantiline versioonimine 1.x-s lubab: seadistuse, CLI, andmete ja API pind, mis ei lähe väiksemate väljalasete vahel katki. -->
+
+# Stabiilsus ja versioonimine
+
+Delistd järgib [semantilist versioonimist](https://semver.org/). Muudatus, mis võib toimiva seadistuse katki teha, vajab uut põhiversiooni; uued funktsioonid tulevad väiksemates versioonides ning parandused ja vahendajate nimekirja uuendused paikade versioonides.
+
+See leht defineerib, mida loetakse "toimivaks seadistuseks".
+
+## Stabiilne: ei lähe põhiversiooni sees katki
+
+- **`config.yaml`**: iga võti skeemis lehel [commands.md](commands.md#seadistus). Seadistus, mis töötab 3.0-s, laadib ja käitub samamoodi igas 3.x-s. Uued võtmed on valikulised ja vaikimisi vana käitumisega. Vanemad vormingud laaditakse endiselt ja kirjutatakse järgmisel salvestamisel ümber praegusesse kujusse:
+  - 1.x vormingud migreeritakse esimesel laadimisel (originaal säilitatakse nime all `config.yaml.1x.bak`): enne 0.11 olnud ülemise taseme `profile:` plokist saab `profiles: [{id: default}]` ja vabatekstilisest `country` väärtusest ISO kood
+  - `email.provider` ei loeta enam; see langeb järgmisel salvestamisel välja
+  - `smtp.use_tls` saab määrata selgesõnaliselt
+  - eemaldatud võtmed, nagu `pipeline.auto_confirm`, ignoreeritakse
+- **CLI käsud ja lipud**, mida näitavad `delistd --help` ja `delistd <command> --help`:
+  - Nimed, argumendid ja tähendus jäävad samaks.
+  - Väljumiskoodid: 0 tähendab edu ja nullist erinev tähendab ebaõnnestumist. Kaks lippu kasutavad neid tahtlikult: `update-brokers --check` väljub koodiga 1, kui uuendus on saadaval, ja `audit-brokers --fail-on-dead` väljub nullist erineva koodiga, kui vahendaja on surnud.
+  - Pensionile saadetud lipp töötab edasi, deprekeerimishoiatusega, kuni järgmise põhiversioonini. (`monitor --once` saadeti pensionile 1.x-s ja eemaldati 2.0-s; `auto --once` on teine, praegune lipp.)
+- **`history.db`**: uuendused migreeruvad esimesel käivitusel automaatselt ilma käsitsi sammuta. Vanemale versioonile tagasipöördumine pärast uuendust ei ole toetatud.
+- **`brokers.yaml` formaat** (`id`, `name`, `email`, `website`, `opt_out_url`, `region`, `category`, `notes` ja valikuline `countries`): `update-brokers` mis tahes 3.x väljalaskel toob praeguse nimekirja harust `main`, seega võib formaat ainult lisada valikulisi välju. Teie enda `options.broker_file` nimekirjad jäävad kehtima.
+- **`delistd export --format json`** väljanimed: välju võib lisada, kunagi ei nimetata ümber ega eemaldata. Tööriistad, mis tõenditearuannet töötlevad, võivad neile loota. 1.3 lisas `pipeline_set_by` ning vastuse ja töövoo väärtuse `no_data_held`; tarbijad peaksid ignoreerima väärtusi, mida nad ei tunne.
+
+## Ei kuulu katte alla: võib muutuda igas väljalaskes
+
+- Veebiliides: selle lehed, marsruudid, HTMX lõpp-punktid ja paigutus. See on kohalik liides, mitte API.
+- Inimloetav CLI väljund: tabelid, emoji ja sõnastus. Kõige jaoks, mida masin loeb, kasutage `export --format json`.
+- Kustutamistaotluse mallide sõnastus. Seda parandatakse, kui vahendajate vastused õpetavad, mis toimib.
+- `delistd mcp` (MCP server, selle tööriistade nimed ja argumendid ning alamkäsud `approve`/`pending`). See on eksperimentaalne ja jääb stabiilsuslepingust välja, kuni see siia üle viiakse.
+- Vahendajate nimekirjade ja seadistuses olevate e-posti pakkujate eelseadete sisu. Eelseaded ainult eeltäidavad välju, seega muudetud eelseade ei muuda kunagi salvestatud seadistust.
+- Peidetud käsud, nagu `guides`, projekti veebisaidi lehtede generaator.
+- Go paketid kataloogi `internal/` all. Delistd on programm, mitte teek.
+
+## Ümbernimetamine Eraser → Delistd
+
+Projekt nimetati 2.3-s Eraserist ümber Delistdiks. Iga vana nimi töötas edasi kogu 2.x vältel. 3.0 eemaldas käsu `eraser`, keskkonnamuutujad `ERASER_*` ja pildi sildi `ghcr.io/drumandbytes/eraser`; [upgrading-to-3.0.md](upgrading-to-3.0.md) loetleb, mida muuta. Alles on kaks ümbersuunamist: `eraser.drumandbytes.dev` aadressile `delistd.dev` (tee säilitatud) ja Homebrew cask `eraser`, mille tap nimetab ümber `delistd`-iks.
+
+Vana Go mooduli tee `github.com/drumandbytes/eraser/cmd/eraser@latest` ei töötanud 2.x puhul kunagi (Go ignoreerib v2+ silte ilma `/v2` mooduli sufiksita) ja vana tee all installis see vaikselt v1.8.0. Kasutage `@main`, Homebrew'd, Dockerit või väljalaske allalaadimist. Go mooduli teede jaoks ümbersuunamist ei ole.
+
+Mis nimed muutusid ja kuidas olemasolevad seadistused üle kanduvad, on lehel [upgrading-to-3.0.md](upgrading-to-3.0.md#renamed-data-and-schedule-names).

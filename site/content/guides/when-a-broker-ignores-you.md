@@ -23,7 +23,7 @@ reasoned refusal.
 Run `delistd export`. It produces a single document per broker: what was sent
 and when, a copy of the request, every reply and its date, the current pipeline
 stage, and an explicit list of the controllers that are **past the deadline with
-no substantive response. `--format html` prints cleanly to PDF for attaching
+no substantive response**. `--format html` prints cleanly to PDF for attaching
 to a complaint.
 
 A complaint is stronger if you can show:

@@ -1,0 +1,62 @@
+<!-- description: Κάθε εντολή, σημαία και κλειδί config.yaml του Delistd: αποστολή αιτημάτων διαγραφής, παρακολούθηση των εισερχομένων σας και εκτέλεση του τοπικού web UI. -->
+
+# Εντολές και ρυθμίσεις
+
+```bash
+go build -o delistd ./cmd/delistd   # build
+go test ./...                       # test
+```
+
+## Εντολές
+
+Κάθε εντολή εκτός από τις `profile`, `add-broker` και `list-brokers` δέχεται τη γενική σημαία `--profile <id>`· παραλείψτε την όταν υπάρχει ένα προφίλ, και είναι υποχρεωτική όταν υπάρχουν περισσότερα ([multi-profile.md](multi-profile.md)). Γενικές είναι επίσης οι `--config <path>` και `--brokers <path>`.
+
+| Εντολή | Τι κάνει |
+|---|---|
+| `delistd` / `delistd serve [-p 3000] [--listen 0.0.0.0] [--allowed-hosts lan,local]` | Το web UI (αυτό που εκτελεί το διπλό κλικ στο εκτελέσιμο). Οι `--listen` και `--allowed-hosts` προορίζονται για containers και τοπικά δίκτυα ([docker.md](docker.md)) |
+| `init` | Διαδραστική ρύθμιση του config |
+| `send [--dry-run] [--resend] [--ignore-daily-limit] [--manual] [--list full\|verified] [--broker id] [--region eu] [--category c] [--exclude id] [--status eligible\|never\|failed\|all]` | Αποστολή αιτημάτων διαγραφής· το `--manual` σας οδηγεί στη λίστα ώστε να στείλετε εσείς το καθένα |
+| `draft [<broker-id>...] [--region] [--category] [-o dir]` | Δημιουργία των email, στο stdout ή ένα `.eml` ανά μεσίτη |
+| `mark-sent <broker-id>... [--region] [--category] [--dry-run]` | Καταγραφή ενός αιτήματος που στάλθηκε με το χέρι |
+| `monitor [--days 7] [--watch] [--reclassify]` | Σάρωση των εισερχομένων για απαντήσεις· το `--reclassify` εκτελεί ξανά τον ταξινομητή σε κάθε αποθηκευμένη απάντηση |
+| `status [--limit 50]` / `pipeline` | Ιστορικό και στατιστικά· ποιοι μεσίτες χρειάζονται παρακολούθηση |
+| `confirm` / `fill` | Πάτημα συνδέσμων επιβεβαίωσης από email μεσιτών· συμπλήρωση φορμών εξαίρεσης με πρόγραμμα περιήγησης. Το `DELISTD_CHROME_URL=http://host:9222` συνδέεται σε υπάρχον Chrome ([docker.md](docker.md)) |
+| `export [-o file] [--format html\|json] [--since 2026-01-01]` | Αναφορά αποδεικτικών για καταγγελία σε DPA ή στο noyb |
+| `complaint [broker-id...] [-o dir] [--lang xx]` | Σύνταξη μίας καταγγελίας βάσει του άρθρου 77 του GDPR ανά υπεύθυνο επεξεργασίας που έχει υπερβεί την προθεσμία του (ή για όσους κατονομάζονται), στη γλώσσα της αρχής (24 γλώσσες· το `--lang en` επιβάλλει αγγλικά). Αρχεία κειμένου, λειτουργία 0600· μόνο για αρχές GDPR/UK GDPR |
+| `list-brokers [--region] [--category] [--search text] [--missing-email] [--all-countries]` | Η λίστα μεσιτών, χωρίς τους μεσίτες που χειρίζονται μόνο άλλες χώρες από τη χώρα του προφίλ σας |
+| `add-broker` | Προσθήκη δικού σας μεσίτη |
+| `mark-bounced <broker-id>...` / `cleanup-bounces` | Διόρθωση του αρχείου όταν ένα email επέστρεψε (bounce)· εντοπισμός και καθαρισμός διευθύνσεων που επιστρέφουν |
+| `audit-brokers [--region] [--category] [--timeout 10] [--fail-on-dead] [--fix]` | Έλεγχος ζωντάνιας MX και ιστότοπου· το `--fix` καθαρίζει τα ανενεργά domain email |
+| `validate-brokers [file]` | Δομικός έλεγχος (ids, ονόματα, περιοχές, email, URL· μη μηδενικός κωδικός εξόδου σε πρόβλημα)· χωρίς όρισμα ελέγχει και τις δύο ενσωματωμένες λίστες |
+| `update-brokers [--check]` | Λήψη της τελευταίας λίστας (υπό συνθήκη· γράφει το `~/.delistd/brokers.yaml`) |
+| `auto [--once] [--every 6h]` | Κύκλος χωρίς επίβλεψη: αποστολή όσων οφείλονται για κάθε προφίλ και μετά σάρωση των εισερχομένων |
+| `schedule install\|remove\|status` | Ώστε το launchd ή το systemd να εκτελεί το `auto --once` κάθε 6 ώρες |
+| `passphrase set\|clear` | Επιπλέον φραγμός στους αποθηκευμένους κωδικούς αλληλογραφίας ([README](../README.md#security)) |
+| `profile list\|add\|edit\|remove` | Ονομασμένα προφίλ |
+| `oauth login [--client-id ID] [--email ADDRESS]` | Σύνδεση στο Outlook.com με κωδικό συσκευής και αποθήκευσή της ως λογαριασμού αποστολής και εισερχομένων ([outlook.md](outlook.md))· απαιτεί υπάρχον config. Χρησιμοποιεί την κοινή εφαρμογή Microsoft του Delistd, εκτός αν ορίζεται διαφορετικά από το `--client-id`, ένα `client_id` του config ή το `DELISTD_OAUTH_CLIENT_ID` |
+| `mcp [--demo] [--headless] [--chrome-path p]`, `mcp approve <id>`, `mcp pending` | Τοπικός διακομιστής MCP μέσω stdio (πειραματικό)· έγκριση ή απαρίθμηση δεσμών ενεργειών του πράκτορα ([mcp.md](mcp.md)) |
+| `guides [-o site/data]` | Για συντηρητές: εγγραφή των δεδομένων από τα οποία ο ιστότοπος χτίζει τις σελίδες οδηγών του |
+
+**Λίστα μεσιτών.** Είναι ενσωματωμένη στο εκτελέσιμο. Για τις `send`, `draft`, `mark-sent`, `fill`, `confirm`, `monitor`, `export`, `complaint` και `serve` η σειρά είναι: `--brokers <path>`, μετά `options.broker_file`, μετά `options.broker_list: verified` (η μικρότερη λίστα που προέρχεται από μητρώα, `data/brokers-verified.yaml`), μετά `~/.delistd/brokers.yaml` (από το `update-brokers`), μετά η ενσωματωμένη πλήρης λίστα. Το `send --list full|verified` παρακάμπτει το `options.broker_list` για μία εκτέλεση. Οι άλλες εντολές (`audit-brokers`, `guides`, `list-brokers`) χρησιμοποιούν πάντα την πλήρη λίστα. Οι `add-broker` και `cleanup-bounces` επεξεργάζονται το `./data/brokers.yaml` σε checkout πηγαίου κώδικα (ή το αρχείο `--brokers`)· ένα εγκατεστημένο αντίγραφο γράφει τις δικές σας καταχωρίσεις στο `~/.delistd/brokers.local.yaml`, που συγχωνεύεται πάνω από όποια λίστα χρησιμοποιείται (ίδιο id: υπερισχύει το δικό σας) και δεν το αγγίζει ποτέ το `update-brokers`. Ένα εγκατεστημένο `cleanup-bounces --remove` (και το Clear του web UI) καταγράφει μόνο τη διεύθυνση που επέστρεψε, στο `~/.delistd/dead-emails.yaml`: κάθε μεσίτης του οποίου το τρέχον email βρίσκεται σε αυτό φορτώνεται με το email καθαρισμένο και μια χρονολογημένη σημείωση, και η υπόλοιπη καταχώριση συνεχίζει να ακολουθεί τις ενημερώσεις της λίστας· αν μια μεταγενέστερη λίστα δώσει σε αυτόν τον μεσίτη νέα διεύθυνση, χρησιμοποιείται η νέα. Παλαιότερες εκδόσεις αντέγραφαν ολόκληρη την καθαρισμένη καταχώριση στο `brokers.local.yaml`· η φόρτωση της λίστας μετατρέπει τέτοια αμετάβλητα αντίγραφα σε καταχωρίσεις του `dead-emails.yaml` και αφήνει ανέγγιχτο ό,τι έχετε επεξεργαστεί.
+
+**Σημαίες επιλογής.** Οι `--region` και `--category` επαναλαμβάνονται ή δέχονται κόμματα στις `send`, `draft`, `mark-sent`, `list-brokers` και `audit-brokers` (οι τιμές συνδέονται με OR μέσα σε μια σημαία, με AND μεταξύ σημαιών)· η `send` δέχεται επίσης τις `--broker` και `--exclude`. Το `--status eligible` (η προεπιλογή) σημαίνει ότι δεν έχει σταλεί ποτέ, απέτυχε, ή η τελευταία επιτυχής αποστολή έγινε πριν από τουλάχιστον 25 ημέρες.
+
+**Αυτοματοποίηση.** Το `auto --once` εκτελεί έναν κύκλο· χωρίς αυτό, το `auto` επαναλαμβάνεται κάθε `--every` (ελάχιστο 1h) στο προσκήνιο και αρνείται να ξεκινήσει όσο είναι εγκατεστημένη η εργασία του λειτουργικού. Το `schedule install` γράφει έναν πράκτορα launchd (`~/Library/LaunchAgents/com.drumandbytes.delistd.auto.plist`, έξοδος στο `auto.log` δίπλα στο config) ή έναν χρονοδιακόπτη χρήστη systemd (`delistd-auto.timer`, έξοδος στο journal) που εκτελεί το `auto --once --config <abs path>` στις 00:07, 06:07, 12:07 και 18:07· οι χαμένες χρονικές θυρίδες εκτελούνται κατά την αφύπνιση. Είναι κάθε 6 ώρες, όχι ημερησίως, επειδή το `daily_send_limit` είναι κυλιόμενο παράθυρο 24 ωρών: μια εκτέλεση ακριβώς 24 ώρες αργότερα θα έβρισκε το όριο ακόμη εξαντλημένο. Όλοι οι τρόποι μοιράζονται το `auto.lock` στον φάκελο του config, ώστε οι κύκλοι να μην επικαλύπτονται ποτέ, και γράφουν το τελευταίο αποτέλεσμα στο `auto-state.json` (το εμφανίζει το `schedule status`).
+
+Η κάρτα Settings → Automation του web UI κάνει το ίδιο χωρίς τερματικό: εγκαθιστά ή αφαιρεί την εργασία του λειτουργικού, ενεργοποιεί τον χρονοπρογραμματιστή της εφαρμογής (`schedule.enabled`: όσο το `serve` είναι ανοιχτό εκτελεί το `auto --once` ως θυγατρική διεργασία κάθε 6 ώρες), ή εκτελεί έναν κύκλο αμέσως. Καλύπτει κάθε προφίλ. Το «Send all» αρνείται όσο ένας κύκλος κρατά το lock, και μια εργασία που διακόπηκε από το ημερήσιο όριο και ξαναρχίζει κατά την εκκίνηση παραλείπει τους μεσίτες στους οποίους στάλθηκε αίτημα από τότε που διακόπηκε.
+
+**Ισοδύναμα του web UI.** Το `export` είναι History → Export evidence· το `complaint` είναι History → Complaint letters (ένα .zip, ίδιοι κανόνες γλώσσας)· το `mark-bounced` είναι ο σύνδεσμος «bounced?» δίπλα σε μια κατάσταση Sent στη σελίδα Brokers· το `update-brokers` είναι Settings → Broker List (φορτώνει επίσης ξανά τη λίστα του εκτελούμενου διακομιστή)· το `add-broker` είναι Brokers → + Add broker. Η συντήρηση της κοινής λίστας (`audit-brokers`, `validate-brokers`, `cleanup-bounces`, `guides`) και η αυτοματοποίηση προγράμματος περιήγησης (`fill`, `confirm`) παραμένουν μόνο στη γραμμή εντολών. Η πλήρης αντιστοίχιση: [ui-cli-parity.md](ui-cli-parity.md).
+
+## Ρυθμίσεις {#configuration}
+
+Το `delistd mcp` μοιράζεται τις ρυθμίσεις, τη λίστα μεσιτών, τα προφίλ και το ιστορικό του web UI· οι δέσμες ενεργειών ξεκινούν μόνο αφού τις εγκρίνετε ([mcp.md](mcp.md)). Είναι πειραματικό και βρίσκεται εκτός του συμβολαίου σταθερότητας ([stability.md](stability.md)).
+
+Το config χρήστη αποθηκεύεται στο `~/.delistd/config.yaml` (δείτε το `config.example.yaml` για το πλήρες σχήμα). Βασικές ενότητες:
+
+- `profiles`: μία καταχώριση ανά άτομο: `id` (σταθερό, αποθηκεύεται στο ιστορικό, `default` για αυτό που δημιουργεί το `delistd init`) + όνομα/διεύθυνση/email + `additional_emails`/`name_variants`/`previous_addresses`/`additional_phones` για τον εντοπισμό εγγραφών που έχουν ευρετηριαστεί με παλαιότερες ταυτότητες (επεξεργάσιμα στα `delistd init` / `delistd profile edit` και στη φόρμα προφίλ του web, ένα ανά γραμμή). Κάθε καταχώριση μπορεί να ορίσει τα δικά της `mail.email`/`mail.inbox` ώστε να στέλνει/παρακολουθεί μέσω ειδικού λογαριασμού αντί των κοινών ενοτήτων παρακάτω· δείτε [multi-profile.md](multi-profile.md). Το `passphrase_protected` (ανώτατο επίπεδο) ορίζεται από το `delistd passphrase set` και επισημαίνει τους κωδικούς αλληλογραφίας ως προστατευμένους με φράση πρόσβασης. Το `country` είναι κωδικός ISO 3166-1 alpha-2 (τα `init` και η φόρμα web δέχονται όνομα και αποθηκεύουν τον κωδικό). Ένα config 1.x (ενότητα `profile:` ανώτατου επιπέδου, ελεύθερο κείμενο χώρας, `email.provider`) μετεγκαθίσταται στην πρώτη φόρτωση και το πρωτότυπο αποθηκεύεται με κενούς κωδικούς
+- `email`: `from` + `smtp` (`host`, `port`, `username`, `password`). Το TLS είναι ενεργό από προεπιλογή: θύρα 465 = άμεσο TLS, οποιαδήποτε άλλη θύρα = υποχρεωτικό STARTTLS· το `use_tls: false` γίνεται δεκτό μόνο χωρίς όνομα χρήστη (τοπικός αναμεταδότης). Οι διευθύνσεις loopback (Proton Mail Bridge) παραλείπουν την επαλήθευση πιστοποιητικού. Το `provider:` είναι προαιρετικό (γίνεται δεκτό μόνο το `smtp`). Οι προεπιλογές ρύθμισης βρίσκονται στο `internal/config/providers.go`
+- `options`: `template` (`gdpr`/`ccpa`/`generic`, ή `custom` για χρήση του δικού σας κειμένου `custom_template`: πρότυπο Go με τα ενσωματωμένα πεδία, προαιρετική πρώτη γραμμή `Subject: ...`), `rate_limit_ms`, `daily_send_limit`, `broker_list` (`full`/`verified`), `broker_file` (διαδρομή προς τη δική σας λίστα), `regions`, `excluded_brokers`, `excluded_categories` (παράλειψη κάθε μεσίτη μιας κατηγορίας, π.χ. `requires-id`), `send_mode` (`manual` = το Delistd δεν στέλνει ποτέ· δημιουργήστε με `draft` / `send --manual`, καταγράψτε με `mark-sent`· δεν χρειάζεται ενότητα `email:`)
+- Τα `email.smtp` / `inbox` δέχονται επίσης `auth: oauth2` και `client_id` για το Outlook.com, που γράφονται από το `delistd oauth login` (το refresh token διατηρείται, κρυπτογραφημένο, στο `password`). Δείτε [outlook.md](outlook.md)
+- `inbox`: ρυθμίσεις IMAP (`provider` = id προεπιλογής που συμπληρώνει τα `server`/`port`, ή ορίστε τα απευθείας· 993 = TLS, άλλες θύρες = STARTTLS), για το `monitor`/`pipeline`/τη σάρωση εισερχομένων του web UI. Κοινό από προεπιλογή σε κάθε προφίλ που δεν ορίζει δική του παράκαμψη `mail.inbox` (δείτε [multi-profile.md](multi-profile.md#shared-inbox))· το `monitor` σαρώνει κάθε ξεχωριστό inbox σε μία εκτέλεση, ενώ η σάρωση/επανασάρωση του web UI μόνο το δικό του inbox του ενεργού προφίλ
+- `pipeline`: ρυθμίσεις αυτοματοποίησης προγράμματος περιήγησης για το `fill`
+- `schedule`: το `enabled: true` κάνει ένα εκτελούμενο `delistd serve` να εκτελεί αυτοματοποιημένο κύκλο κάθε 6 ώρες (η εφεδρική λύση της εφαρμογής όταν δεν έχει ρυθμιστεί η εργασία του λειτουργικού από το `schedule install`· αγνοείται όσο αυτή υπάρχει). Ορίζεται και από την κάρτα Settings → Automation του web UI

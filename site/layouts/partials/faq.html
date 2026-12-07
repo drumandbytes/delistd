@@ -1,5 +1,5 @@
 {{- with .Params.faq }}
-<h2 id="questions">Questions</h2>
+<h2 id="questions">{{ i18n "faq_questions" }}</h2>
 {{ range . }}<h3>{{ .q }}</h3>
 <p>{{ .a }}</p>
 {{ end }}

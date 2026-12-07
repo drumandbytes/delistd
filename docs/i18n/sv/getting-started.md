@@ -1,0 +1,165 @@
+<!-- description: Steg-för-steg-installation för förstagångsanvändare: ladda ned Delistd, skapa ett Gmail-applösenord, kör installationsguiden och skicka dina första raderingsbegäranden. -->
+
+# Kom igång, steg för steg
+
+Den här guiden är till för dig som aldrig använt en kommandorad eller ett självdrivet verktyg. Den tar ungefär 15 minuter. Kör du fast, hoppa till [Felsökning](#felsökning).
+
+Delistd körs på din egen dator och har ingen server från oss. Så här tar dina uppgifter vägen:
+
+- **Din e-postleverantör** (Gmail m.fl.): tar emot de mejl som Delistd skickar och låter det läsa svar, med hjälp av ditt applösenord.
+- **Databrokerna**: tar emot dina raderingsbegäranden, som innehåller ditt namn och alla uppgifter du angett. Det är poängen med verktyget. Formulär för opt-out och bekräftelselänkar öppnar också brokernas webbplatser.
+- **GitHub**: bara om du klickar på "update broker list" (eller kör `delistd update-brokers`), och då laddar Delistd ned en offentlig fil. Inga av dina uppgifter skickas.
+- **Din AI-agent**: bara om du slår på den experimentella [MCP-funktionen](mcp.md).
+
+Ingenting går till Delistd-projektet, och det finns ingen spårning eller telemetri.
+
+## Innan du börjar
+
+Du behöver:
+
+- En dator med macOS, Windows eller Linux. Delistd är ingen mobilapp.
+- En e-postadress som du gärna skickar från (Gmail, iCloud, Fastmail och andra fungerar). Delistd skickar varje raderingsbegäran därifrån, så brokernas svar hamnar i din inkorg.
+- Ditt namn och, om du vill att brokerna ska hitta dig pålitligt, din postadress.
+
+Du behöver **inte** kunna programmera.
+
+## Steg 1: Bestäm hur mejlen skickas
+
+Delistd kan skicka mejlen åt dig eller lämna över dem till dig så att du skickar dem själv. Välj nu, eftersom det avgör vad du anger senare.
+
+| | Delistd skickar dem | Du skickar dem själv |
+|---|---|---|
+| Installation | Ett extra steg: skapa ett applösenord (se nedan) | Inget att ställa in |
+| Lösenord som ges till Delistd | Ett applösenord, inte ditt riktiga | Inget |
+| Arbete per broker | Inget, helt automatiskt | Öppna, granska och skicka varje mejl för hand |
+| Passar | De flesta | Den som inte vill ge något verktyg åtkomst till e-posten |
+
+Väljer du "skicka själv", hoppa vidare till [Steg 5](#steg-5-kör-installationsguiden) och välj alternativet **Skip** på e-postsidan. Se [Skicka för hand](#skicka-för-hand) för hur det fungerar.
+
+## Steg 2: Skaffa ett applösenord (Gmail)
+
+Många frågar: "Måste jag ange mitt Google-lösenord?" Nej. Delistd ber om ett **applösenord**, ett separat lösenord på 16 tecken som Google skapar för en enda app. Det kan bara skicka och läsa e-post, du kan ta bort det när som helst och ditt riktiga Google-lösenord förblir privat.
+
+Delistd använder inte "Logga in med Google" (OAuth). Google kräver en appgranskning för det, vilket ett självdrivet verktyg med öppen källkod rimligen inte kan klara. Ett applösenord är det stödda alternativet.
+
+1. Gå till [myaccount.google.com/security](https://myaccount.google.com/security) och logga in.
+2. Hitta **2-Step Verification**. Om det står **Off**, slå på det och följ anvisningarna (ett telefonnummer eller en autentiseringsapp går bra). Applösenord är inte tillgängliga utan det.
+3. Öppna [myaccount.google.com/apppasswords](https://myaccount.google.com/apppasswords). Om sidan säger att inställningen "isn't available for your account", se [Felsökning](#felsökning).
+4. Skriv ett namn som `Delistd` och klicka på **Create**.
+5. Google visar ett lösenord på 16 tecken i en gul ruta, som `abcd efgh ijkl mnop`. Kopiera det nu. Google visar det inte igen. Mellanslag spelar ingen roll när du klistrar in det i Delistd.
+
+Behåll fönstret öppet eller klistra in lösenordet någonstans tillfälligt till Steg 5.
+
+Använder du en annan leverantör? [Leverantörstabellen](email-providers.md) listar vad var och en kräver (iCloud och Fastmail använder också applösenord; Proton Mail kräver sin Bridge-app).
+
+## Steg 3: Ladda ned Delistd
+
+Välj raden som passar din dator.
+
+**macOS eller Linux med Homebrew** (öppna appen Terminal och klistra in de här två raderna):
+
+```bash
+brew tap drumandbytes/tap
+brew install --cask drumandbytes/tap/delistd
+```
+
+**Windows, eller macOS/Linux utan Homebrew:**
+
+1. Öppna [sidan Releases](https://github.com/drumandbytes/delistd/releases/latest).
+2. Under **Assets**, ladda ned filen för ditt system:
+   - Windows: filen som slutar på `_windows_amd64.exe` (till exempel `delistd_<version>_windows_amd64.exe`)
+   - Mac med Apple-chip (M1 eller nyare): `_darwin_arm64.tar.gz`
+   - Mac med Intel-chip: `_darwin_amd64.tar.gz`
+   - Linux: `_linux_amd64.tar.gz` (eller `_arm64` på ARM)
+3. Lägg den någonstans lättillgängligt, till exempel i mappen Hämtade filer. På Mac eller Linux, dubbelklicka på `.tar.gz` för att packa upp den.
+
+Osäker på vilken Mac du har? Äppelmenyn > **Om den här datorn**: "Chip: Apple M…" betyder Apple-chip, "Processor: Intel" betyder Intel.
+
+Windows kan visa en blå skärm med "Windows protected your PC" första gången eftersom filen inte är kodsignerad. Klicka på **More info** och sedan **Run anyway**. Om det på en Mac står att appen inte kan öppnas, se [Felsökning](#felsökning).
+
+## Steg 4: Starta Delistd
+
+**Windows:** dubbelklicka på den `.exe` du laddade ned. Ett svart fönster öppnas och din webbläsare öppnar Delistd. Låt det svarta fönstret vara öppet: stänger du det stoppas Delistd.
+
+**macOS (nedladdad fil):** dubbelklicka på den uppackade filen `delistd`. Terminal öppnas och din webbläsare öppnar Delistd. Om macOS vägrar, se [Felsökning](#felsökning).
+
+**macOS eller Linux med Homebrew:** öppna appen **Terminal** (tryck Cmd+Mellanslag, skriv `Terminal`, tryck Enter), skriv `delistd` och tryck Enter.
+
+**Linux (nedladdad fil):** öppna en terminal i mappen med filen och kör `./delistd`.
+
+Om webbläsaren inte öppnas av sig själv, öppna **<http://localhost:8080>**. Den adressen fungerar bara på din egen dator. Vill du använda en annan port, kör `delistd serve -p 3000` i stället.
+
+## Steg 5: Kör installationsguiden
+
+Sidan leder dig genom tre skärmar.
+
+**1. Welcome.** Klicka på **Get Started**.
+
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-dark.png">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-light.png" alt="Skärmen Your Information" width="420">
+</picture>
+
+**2. Your Information.** Ange ditt namn, din e-postadress och helst din adress och ditt land. Brokerna använder dem för att koppla begäranden till poster, så ju mer korrekta de är, desto fler poster hittas. Det stannar på din dator. Valfria fält (telefon, födelsedatum, tidigare namn) hjälper men krävs inte.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-dark.png">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-light.png" alt="Skärmen Connect Your Email med Gmail valt" width="420">
+</picture>
+
+**3. Connect Your Email.**
+
+- **Email provider:** välj **Gmail** (eller din). Serverinställningarna fylls i automatiskt. Ignorera rullgardinsmenyn **Server settings**.
+- **Email address:** din Gmail-adress.
+- **App password:** klistra in koden på 16 tecken från Steg 2.
+- Klicka på **Continue**.
+
+Vill du i stället skicka för hand, klicka på **Skip — I'll send the emails myself** under knappen Continue och lämna fälten tomma.
+
+Delistd erbjuder sedan att skicka ett **testmejl** till dig själv. Klicka på det, kontrollera din inkorg (och skräpposten) och fortsätt. Om testet misslyckas, se [Felsökning](#felsökning).
+
+## Steg 6: Skicka dina första begäranden
+
+1. Öppna **Brokers** i toppmenyn.
+2. Klicka på **Send to All**. Delistd skickar upp till 450 mejl per dag (strax under Gmails gräns) och fortsätter vid nästa körning tills varje broker har kontaktats.
+3. Låt det vara i några dagar. **Dashboard** visar vem som svarat och vad som kräver dig.
+
+Vissa brokers svarar med en länk att klicka på eller ett formulär att fylla i. Delistd listar dessa på sidan **Pipeline**, så att du ser vad som kräver dig. [Brokersvar](broker-replies.md) förklarar vad varje svarstyp betyder.
+
+Brokers lägger upp människor igen med tiden, så upprepa med några veckors mellanrum. För att Delistd ska göra det automatiskt, öppna **Settings > Automation** och installera schemat.
+
+## Skicka för hand
+
+Med alternativet Skip valt skickar Delistd aldrig något. På sidan **Brokers** har varje broker en länk **Email** som visar det färdiga meddelandet med en knapp **Open in mail app**. Skicka det från din vanliga e-postapp och tryck sedan på **Mark sent** så att Delistd håller reda på det. Det går långsammare för över 1 000 brokers, så många använder det för en handfull viktiga och låter Delistd skicka resten.
+
+## Felsökning
+
+**Sidan "App passwords" säger att den inte är tillgänglig.** Google döljer den när 2-Step Verification är avstängd, för konton i Advanced Protection och för många arbets- eller skolkonton (Google Workspace) där administratören stängt av den. Lösning: slå på 2-Step Verification, eller använd en personlig Gmail-adress, eller använd alternativet Skip och skicka för hand.
+
+**Testmejlet misslyckas med "authentication failed" eller "username and password not accepted".** Applösenordet har skrivits fel eller återkallats. Skapa ett nytt i Steg 2 och klistra in det igen under **Settings**. Använd applösenordet, inte ditt Google-lösenord.
+
+**Utskicket stoppas med "says the sending limit was reached".** Din e-postleverantör har satt tak för tillfället (en daglig gräns, eller för många inloggningsförsök i rad). Inställningarna är rätt: skapa inte om applösenordet. Taken återställs oftast inom 24 timmar, och Delistd fortsätter där det slutade nästa gång det körs. Om det fortsätter, sänk `daily_send_limit` under din leverantörs tak.
+
+**Testmejlet kommer aldrig fram.** Kontrollera skräpposten. Kontrollera sedan mappen **Sent** i Gmail: finns det där fungerade utskicket.
+
+**macOS: "can't be opened because Apple cannot check it for malicious software".** Filen är osignerad. Antingen högerklickar du på den, väljer **Open** och sedan **Open** igen, eller kör detta en gång i Terminal från mappen som innehåller filen:
+
+```bash
+xattr -dr com.apple.quarantine ./delistd
+```
+
+**`localhost:8080` laddas inte.** Se till att det svarta fönstret eller Terminal-fönstret från Steg 4 fortfarande är öppet. Om ett annat program använder port 8080, kör `delistd serve -p 3000` och besök `http://localhost:3000`.
+
+**Jag stängde fönstret och Delistd stoppades.** Starta det igen som i Steg 4. Dina inställningar och din historik är sparade och kommer tillbaka.
+
+**Jag vill helst inte ha ett fönster öppet.** Använd **Settings > Automation** så att din dator kör Delistd enligt schema i bakgrunden.
+
+Kör du fortfarande fast? [Öppna ett ärende](https://github.com/drumandbytes/delistd/issues/new) och berätta vilket steg som misslyckades och vad skärmen visade. Klistra aldrig in ditt applösenord i ett ärende.
+
+## Vad nu
+
+- Om det här sparade tid för dig hjälper en stjärna på [GitHub](https://github.com/drumandbytes/delistd) eller några ord i [feedback](https://github.com/drumandbytes/delistd/issues/new?template=feedback.yml) andra att hitta det.
+- [broker-replies.md](broker-replies.md): vad du ska göra med varje sorts svar
+- [multi-profile.md](multi-profile.md): skicka för en partner eller släkting också
+- [commands.md](commands.md): den fullständiga kommando- och inställningsreferensen när du vill ha mer kontroll

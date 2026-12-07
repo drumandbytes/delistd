@@ -1,0 +1,40 @@
+<!-- description: Co obiecuje wersjonowanie semantyczne Delistd w 1.x: konfiguracja, CLI, dane i API, które nie zmienią się w sposób łamiący zgodność między wydaniami minor. -->
+
+# Stabilność i wersjonowanie
+
+Delistd stosuje [wersjonowanie semantyczne](https://semver.org/). Zmiana, która mogłaby zepsuć działającą konfigurację, wymaga nowej wersji major; nowe funkcje trafiają do wersji minor, a poprawki i aktualizacje listy brokerów do wersji patch.
+
+Ta strona definiuje, co oznacza „działająca konfiguracja”.
+
+## Stabilne: nie zmieni się w ramach wersji major
+
+- **`config.yaml`**: każdy klucz ze schematu w [commands.md](commands.md#configuration). Konfiguracja, która działa w 3.0, nadal się wczytuje i zachowuje tak samo w każdej wersji 3.x. Nowe klucze są opcjonalne i domyślnie zachowują dawne działanie. Starsze formaty nadal się wczytują i są przepisywane w bieżącym kształcie przy następnym zapisie:
+  - formaty 1.x są migrowane przy pierwszym wczytaniu (oryginał jest zachowywany jako `config.yaml.1x.bak`): blok `profile:` z najwyższego poziomu sprzed 0.11 staje się `profiles: [{id: default}]`, a dowolny tekst w `country` staje się kodem ISO
+  - `email.provider` nie jest już odczytywane; znika przy następnym zapisie
+  - `smtp.use_tls` można ustawić jawnie
+  - usunięte klucze, takie jak `pipeline.auto_confirm`, są ignorowane
+- **Polecenia i flagi CLI** pokazywane przez `delistd --help` i `delistd <command> --help`:
+  - Nazwy, argumenty i znaczenie pozostają takie same.
+  - Kody wyjścia: 0 oznacza sukces, a niezerowy oznacza niepowodzenie. Dwie flagi używają ich celowo: `update-brokers --check` kończy z kodem 1, gdy dostępna jest aktualizacja, a `audit-brokers --fail-on-dead` kończy z kodem niezerowym, gdy broker jest martwy.
+  - Wycofana flaga nadal działa, z ostrzeżeniem o wycofaniu, do następnej wersji major. (`monitor --once` wycofano w 1.x i usunięto w 2.0; `auto --once` to inna, aktualna flaga.)
+- **`history.db`**: aktualizacje migrują automatycznie przy pierwszym uruchomieniu bez ręcznego kroku. Powrót do starszej wersji po aktualizacji nie jest obsługiwany.
+- **Format `brokers.yaml`** (`id`, `name`, `email`, `website`, `opt_out_url`, `region`, `category`, `notes` oraz opcjonalne `countries`): `update-brokers` w dowolnym wydaniu 3.x pobiera bieżącą listę z `main`, więc format może jedynie zyskiwać opcjonalne pola. Twoje własne listy `options.broker_file` pozostają ważne.
+- **Nazwy pól w `delistd export --format json`**: pola można dodawać, ale nigdy zmieniać ich nazw ani usuwać. Narzędzia przetwarzające raport z dowodami mogą na nich polegać. W 1.3 dodano `pipeline_set_by` oraz odpowiedź i wartość pipeline `no_data_held`; konsumenci powinni ignorować wartości, których nie znają.
+
+## Nieobjęte: może się zmienić w dowolnym wydaniu
+
+- Interfejs webowy: jego strony, trasy, endpointy HTMX i układ. To interfejs lokalny, a nie API.
+- Czytelne dla człowieka wyjście CLI: tabele, emoji i sformułowania. Do wszystkiego, co czytają maszyny, używaj `export --format json`.
+- Sformułowania szablonów wniosków o usunięcie danych. Są ulepszane, w miarę jak odpowiedzi brokerów uczą nas, co działa.
+- `delistd mcp` (serwer MCP, nazwy jego narzędzi i argumenty oraz podpolecenia `approve`/`pending`). Jest eksperymentalny i poza kontraktem stabilności, dopóki nie zostanie tu uwzględniony.
+- Zawartość list brokerów i presetów dostawców poczty w konfiguracji. Presety jedynie wstępnie wypełniają pola, więc zmieniony preset nigdy nie zmienia zapisanej konfiguracji.
+- Ukryte polecenia, takie jak `guides`, generator stron witryny projektu.
+- Pakiety Go w `internal/`. Delistd jest programem, a nie biblioteką.
+
+## Zmiana nazwy Eraser → Delistd
+
+Projekt zmienił nazwę z Eraser na Delistd w 2.3. Wszystkie stare nazwy działały przez całe 2.x. W 3.0 usunięto polecenie `eraser`, zmienne środowiskowe `ERASER_*` oraz tag obrazu `ghcr.io/drumandbytes/eraser`; [upgrading-to-3.0.md](upgrading-to-3.0.md) wymienia, co zmienić. Pozostają dwa przekierowania: `eraser.drumandbytes.dev` do `delistd.dev` (ze ścieżką zachowaną) oraz cask Homebrew `eraser`, który tap przemianowuje na `delistd`.
+
+Dawna ścieżka modułu Go `github.com/drumandbytes/eraser/cmd/eraser@latest` nigdy nie działała dla 2.x (Go ignoruje tagi v2+ bez sufiksu modułu `/v2`), a pod starą ścieżką po cichu instalowała v1.8.0. Użyj `@main`, Homebrew, Dockera lub pobrania wydania. Dla ścieżek modułów Go nie ma przekierowania.
+
+Jakie nazwy się zmieniły i jak istniejące konfiguracje je przenoszą, opisano w [upgrading-to-3.0.md](upgrading-to-3.0.md#renamed-data-and-schedule-names).

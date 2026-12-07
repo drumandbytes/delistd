@@ -1,0 +1,165 @@
+<!-- description: Žingsnis po žingsnio diegimas pirmą kartą naudojantiems: atsisiųskite Delistd, sukurkite Gmail programos slaptažodį, paleiskite sąrankos vedlį ir išsiųskite pirmuosius pašalinimo prašymus. -->
+
+# Darbo pradžia žingsnis po žingsnio
+
+Šis vadovas skirtas žmonėms, kurie niekada nenaudojo komandų eilutės ar savarankiškai talpinamų įrankių. Jis užtrunka apie 15 minučių. Jei kur nors strigsite, pereikite prie [Problemų sprendimo](#problemų-sprendimas).
+
+Delistd veikia jūsų pačių kompiuteryje ir neturi mūsų serverio. Kur keliauja jūsų duomenys:
+
+- **Jūsų el. pašto paslaugų teikėjas** (Gmail ir kt.): gauna Delistd siunčiamus laiškus ir leidžia jam skaityti atsakymus, naudojant jūsų programos slaptažodį.
+- **Duomenų brokeriai**: gauna jūsų pašalinimo prašymus, kuriuose yra jūsų vardas ir bet kokie jūsų įvesti duomenys. Tokia ir yra įrankio paskirtis. Atsisakymo formos ir patvirtinimo nuorodos taip pat atveria brokerių svetaines.
+- **GitHub**: tik jei spustelėsite „update broker list“ (arba paleisite `delistd update-brokers`), ir tada Delistd atsisiunčia viešą failą. Jokie jūsų duomenys nesiunčiami.
+- **Jūsų DI agentas**: tik jei įjungsite eksperimentinę [MCP funkciją](mcp.md).
+
+Delistd projektui nekeliauja nieko, nėra jokio sekimo ar telemetrijos.
+
+## Prieš pradedant
+
+Jums reikia:
+
+- Kompiuterio su macOS, Windows ar Linux. Delistd nėra telefono programėlė.
+- El. pašto adreso, iš kurio norite siųsti (tinka Gmail, iCloud, Fastmail ir kiti). Delistd siunčia kiekvieną pašalinimo prašymą iš jo, todėl brokerių atsakymai patenka į jūsų gautuosius.
+- Jūsų vardo ir, jei norite, kad brokeriai jus patikimai rastų, pašto adreso.
+
+Programuoti mokėti **nereikia**.
+
+## 1 žingsnis: nuspręskite, kaip bus siunčiami laiškai
+
+Delistd gali siųsti laiškus už jus arba perduoti juos jums, kad išsiųstumėte patys. Pasirinkite dabar, nes nuo to priklauso, ką įvesite vėliau.
+
+| | Delistd siunčia juos | Jūs siunčiate patys |
+|---|---|---|
+| Sąranka | Vienas papildomas žingsnis: sukurti programos slaptažodį (žemiau) | Nieko nereikia nustatyti |
+| Delistd perduodamas slaptažodis | Programos slaptažodis, ne tikrasis | Jokio |
+| Pastangos vienam brokeriui | Jokių, visiškai automatiškai | Kiekvieną laišką atidaryti, peržiūrėti ir išsiųsti rankomis |
+| Tinka | Daugumai žmonių | Žmonėms, kurie nenori jokiam įrankiui suteikti prieigos prie pašto |
+
+Jei pasirinksite „siųsti patys“, pereikite prie [5 žingsnio](#5-žingsnis-paleiskite-sąrankos-vedlį) ir el. pašto puslapyje pasirinkite parinktį **Skip**. Kaip tai veikia, žr. [Siuntimas rankiniu būdu](#siuntimas-rankiniu-būdu).
+
+## 2 žingsnis: gaukite programos slaptažodį (Gmail)
+
+Daugelis klausia: „Ar turiu įvesti savo Google slaptažodį?“ Ne. Delistd prašo **programos slaptažodžio** – atskiro 16 simbolių slaptažodžio, kurį Google sugeneruoja vienai programai. Jis leidžia tik siųsti ir skaityti laiškus, jį galite ištrinti bet kada, o tikrasis jūsų Google slaptažodis lieka privatus.
+
+Delistd nenaudoja „Sign in with Google“ (OAuth). Google tam reikalauja programos peržiūros, kurios savarankiškai talpinamas atviro kodo įrankis pagrįstai pereiti negali. Programos slaptažodis yra palaikoma alternatyva.
+
+1. Eikite į [myaccount.google.com/security](https://myaccount.google.com/security) ir prisijunkite.
+2. Raskite **2-Step Verification**. Jei rašoma **Off**, įjunkite ir vykdykite nurodymus (tinka telefono numeris ar autentifikavimo programa). Be to programos slaptažodžių nėra.
+3. Atidarykite [myaccount.google.com/apppasswords](https://myaccount.google.com/apppasswords). Jei puslapyje rašoma, kad nustatymas „jūsų paskyrai nepasiekiamas“, žr. [Problemų sprendimas](#problemų-sprendimas).
+4. Įveskite pavadinimą, pvz., `Delistd`, ir spustelėkite **Create**.
+5. Google geltoname langelyje parodo 16 simbolių slaptažodį, pvz., `abcd efgh ijkl mnop`. Nukopijuokite jį dabar. Google jo daugiau nerodys. Tarpai nesvarbūs, kai įklijuojate jį į Delistd.
+
+Laikykite tą langą atidarytą arba laikinai kur nors įklijuokite slaptažodį iki 5 žingsnio.
+
+Naudojate kitą paslaugų teikėją? [Teikėjų lentelėje](email-providers.md) nurodyta, ko reikia kiekvienam (iCloud ir Fastmail taip pat naudoja programos slaptažodžius; Proton Mail reikia jos programos Bridge).
+
+## 3 žingsnis: atsisiųskite Delistd
+
+Pasirinkite eilutę, atitinkančią jūsų kompiuterį.
+
+**macOS arba Linux su Homebrew** (atidarykite programą Terminal ir įklijuokite šias dvi eilutes):
+
+```bash
+brew tap drumandbytes/tap
+brew install --cask drumandbytes/tap/delistd
+```
+
+**Windows arba macOS/Linux be Homebrew:**
+
+1. Atidarykite [Releases puslapį](https://github.com/drumandbytes/delistd/releases/latest).
+2. Skiltyje **Assets** atsisiųskite savo sistemai skirtą failą:
+   - Windows: failas, besibaigiantis `_windows_amd64.exe` (pavyzdžiui, `delistd_<version>_windows_amd64.exe`)
+   - Mac su Apple lustu (M1 ar naujesnis): `_darwin_arm64.tar.gz`
+   - Mac su Intel lustu: `_darwin_amd64.tar.gz`
+   - Linux: `_linux_amd64.tar.gz` (arba `_arm64` ARM architektūrai)
+3. Padėkite jį lengvai randamoje vietoje, pavyzdžiui, aplanke Downloads. Mac ar Linux sistemoje dukart spustelėkite `.tar.gz`, kad išpakuotumėte.
+
+Nežinote, kokį Mac turite? Apple meniu > **About This Mac**: „Chip: Apple M…“ reiškia Apple lustą, „Processor: Intel“ reiškia Intel.
+
+Windows pirmą kartą gali parodyti mėlyną langą „Windows protected your PC“, nes failas nėra pasirašytas kodo parašu. Spustelėkite **More info**, tada **Run anyway**. Mac sistemoje, jei rašoma, kad programos neįmanoma atidaryti, žr. [Problemų sprendimas](#problemų-sprendimas).
+
+## 4 žingsnis: paleiskite Delistd
+
+**Windows:** dukart spustelėkite atsisiųstą `.exe`. Atsidaro juodas langas, o naršyklė atveria Delistd. Juodą langą palikite atidarytą: jį uždarius Delistd sustoja.
+
+**macOS (atsisiųstas failas):** dukart spustelėkite išpakuotą `delistd` failą. Atsidaro Terminal, o naršyklė atveria Delistd. Jei macOS atsisako, žr. [Problemų sprendimas](#problemų-sprendimas).
+
+**macOS arba Linux su Homebrew:** atidarykite programą **Terminal** (paspauskite Cmd+Space, įveskite `Terminal`, paspauskite Enter), įveskite `delistd` ir paspauskite Enter.
+
+**Linux (atsisiųstas failas):** atidarykite terminalą aplanke su failu ir paleiskite `./delistd`.
+
+Jei naršyklė neatsidaro pati, atidarykite **<http://localhost:8080>**. Šis adresas veikia tik jūsų pačių kompiuteryje. Norėdami naudoti kitą prievadą, vietoj to paleiskite `delistd serve -p 3000`.
+
+## 5 žingsnis: paleiskite sąrankos vedlį
+
+Puslapis veda jus per tris ekranus.
+
+**1. Welcome.** Spustelėkite **Get Started**.
+
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-dark.png">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-light.png" alt="Ekranas „Your Information“" width="420">
+</picture>
+
+**2. Your Information.** Įveskite savo vardą, el. pašto adresą ir, geriausia, adresą bei šalį. Brokeriai pagal juos suderina prašymus su įrašais, todėl kuo tikslesni duomenys, tuo daugiau įrašų randama. Tai lieka jūsų kompiuteryje. Neprivalomi laukai (telefonas, gimimo data, buvę vardai) padeda, bet nėra būtini.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-dark.png">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-light.png" alt="Ekranas „Connect Your Email“ su pasirinktu Gmail" width="420">
+</picture>
+
+**3. Connect Your Email.**
+
+- **Email provider:** pasirinkite **Gmail** (arba savo). Serverio nustatymai užsipildo automatiškai. Ignoruokite išskleidžiamąjį sąrašą **Server settings**.
+- **Email address:** jūsų Gmail adresas.
+- **App password:** įklijuokite 16 simbolių kodą iš 2 žingsnio.
+- Spustelėkite **Continue**.
+
+Jei vietoj to norite siųsti patys, po mygtuku Continue spustelėkite **Skip — I'll send the emails myself** ir laukus palikite tuščius.
+
+Tada Delistd pasiūlo išsiųsti **bandomąjį laišką** jums pačiam. Spustelėkite jį, patikrinkite gautuosius (ir šlamšto aplanką) ir tęskite. Jei bandymas nepavyksta, žr. [Problemų sprendimas](#problemų-sprendimas).
+
+## 6 žingsnis: išsiųskite pirmuosius prašymus
+
+1. Viršutiniame meniu atidarykite **Brokers**.
+2. Spustelėkite **Send to All**. Delistd per dieną išsiunčia iki 450 laiškų (kiek mažiau nei Gmail riba) ir kitą kartą paleistas tęsia, kol bus susisiekta su kiekvienu brokeriu.
+3. Kelias dienas palikite ramybėje. **Dashboard** parodo, kas atsakė ir kam reikia jūsų.
+
+Kai kurie brokeriai atsako nuoroda, kurią reikia spustelėti, arba forma, kurią reikia užpildyti. Delistd išvardija juos puslapyje **Pipeline**, kad matytumėte, ko reikia iš jūsų. [Brokerių atsakymai](broker-replies.md) paaiškina, ką reiškia kiekvienas atsakymo tipas.
+
+Brokeriai laikui bėgant vėl įtraukia žmones į sąrašus, todėl kartokite kas kelias savaites. Kad Delistd tai darytų automatiškai, atidarykite **Settings > Automation** ir įdiekite tvarkaraštį.
+
+## Siuntimas rankiniu būdu
+
+Pasirinkus parinktį Skip, Delistd niekada nieko nesiunčia. Puslapyje **Brokers** prie kiekvieno brokerio yra nuoroda **Email**, rodanti paruoštą išsiųsti žinutę su mygtuku **Open in mail app**. Išsiųskite ją iš savo įprastos pašto programos, tada paspauskite **Mark sent**, kad Delistd tai sektų. Tai lėčiau, kai brokerių yra 1 000+, todėl daugelis žmonių taip siunčia kelis svarbius, o likusius palieka Delistd.
+
+## Problemų sprendimas
+
+**Puslapyje „App passwords“ rašoma, kad jis nepasiekiamas.** Google jį paslepia, kai 2-Step Verification išjungtas, Advanced Protection paskyroms ir daugeliui darbo ar mokyklos (Google Workspace) paskyrų, kuriose administratorius jį išjungė. Sprendimas: įjunkite 2-Step Verification, arba naudokite asmeninį Gmail adresą, arba pasirinkite parinktį Skip ir siųskite rankiniu būdu.
+
+**Bandomasis laiškas nepavyksta su „authentication failed“ arba „username and password not accepted“.** Programos slaptažodis įvestas neteisingai arba atšauktas. Sukurkite naują 2 žingsnyje ir įklijuokite dar kartą skiltyje **Settings**. Naudokite programos slaptažodį, ne savo Google slaptažodį.
+
+**Siuntimas sustoja su „says the sending limit was reached“.** Jūsų el. pašto paslaugų teikėjas laikinai jus apribojo (dienos riba arba per daug iš eilės bandytų prisijungimų). Nustatymai tinkami: nekurkite programos slaptažodžio iš naujo. Apribojimai paprastai atsistato per 24 valandas, o Delistd kitą kartą paleistas tęsia nuo vietos, kur sustojo. Jei tai kartojasi, sumažinkite `daily_send_limit` žemiau savo teikėjo ribos.
+
+**Bandomasis laiškas niekada neatkeliauja.** Patikrinkite šlamštą. Tada patikrinkite savo Gmail aplanką **Sent**: jei jis ten, siuntimas pavyko.
+
+**macOS: „can't be opened because Apple cannot check it for malicious software“.** Failas nepasirašytas. Arba dešiniuoju pelės mygtuku spustelėkite jį, pasirinkite **Open**, tada dar kartą **Open**, arba vieną kartą Terminal aplanke su failu paleiskite:
+
+```bash
+xattr -dr com.apple.quarantine ./delistd
+```
+
+**`localhost:8080` neįsikelia.** Įsitikinkite, kad juodas arba Terminal langas iš 4 žingsnio vis dar atidarytas. Jei prievadą 8080 naudoja kita programa, paleiskite `delistd serve -p 3000` ir apsilankykite `http://localhost:3000`.
+
+**Uždariau langą ir Delistd sustojo.** Paleiskite jį iš naujo, kaip 4 žingsnyje. Jūsų nustatymai ir istorija išsaugoti ir sugrįžta.
+
+**Nenoriu palikti atidaryto lango.** Naudokite **Settings > Automation**, kad jūsų kompiuteris paleistų Delistd pagal tvarkaraštį fone.
+
+Vis dar strigote? [Atidarykite issue](https://github.com/drumandbytes/delistd/issues/new) ir nurodykite, kuris žingsnis nepavyko ir ką rodė ekranas. Niekada neįklijuokite savo programos slaptažodžio į issue.
+
+## Kas toliau
+
+- Jei tai sutaupė jūsų laiko, žvaigždutė [GitHub](https://github.com/drumandbytes/delistd) arba keli žodžiai [atsiliepimo](https://github.com/drumandbytes/delistd/issues/new?template=feedback.yml) padeda kitiems jį rasti.
+- [broker-replies.md](broker-replies.md): ką daryti su kiekvienos rūšies atsakymu
+- [multi-profile.md](multi-profile.md): siuntimas ir už partnerį ar giminaitį
+- [commands.md](commands.md): visa komandų ir nustatymų nuoroda, kai norite daugiau kontrolės

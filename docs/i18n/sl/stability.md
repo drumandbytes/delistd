@@ -1,0 +1,40 @@
+<!-- description: Kaj Delistdovo semantično različicenje obljublja v 1.x: konfiguracija, CLI, podatki in površina API, ki se med manjšimi izdajami ne bodo pokvarili. -->
+
+# Stabilnost in različicenje
+
+Delistd sledi [semantičnemu različicenju](https://semver.org/). Sprememba, ki bi lahko pokvarila delujočo nastavitev, zahteva novo glavno različico; nove funkcije prihajajo v manjših različicah, popravki in posodobitve seznama posrednikov pa v popravkih.
+
+Ta stran opredeljuje, kaj šteje za »delujočo nastavitev«.
+
+## Stabilno: se ne pokvari znotraj glavne različice
+
+- **`config.yaml`**: vsak ključ v shemi v [commands.md](commands.md#konfiguracija). Konfiguracija, ki deluje na 3.0, se na vsaki 3.x še naprej nalaga in obnaša enako. Novi ključi so neobvezni in privzeto ohranijo staro vedenje. Starejše oblike se še vedno naložijo in se ob naslednjem shranjevanju prepišejo v trenutno obliko:
+  - oblike 1.x se preselijo ob prvem nalaganju (original se ohrani kot `config.yaml.1x.bak`): blok `profile:` na najvišji ravni iz pred 0.11 postane `profiles: [{id: default}]`, `country` v prostem besedilu pa koda ISO
+  - `email.provider` se ne bere več; ob naslednjem shranjevanju izgine
+  - `smtp.use_tls` je mogoče nastaviti izrecno
+  - odstranjeni ključi, kot je `pipeline.auto_confirm`, se ignorirajo
+- **Ukazi in zastavice CLI**, ki jih prikažeta `delistd --help` in `delistd <command> --help`:
+  - Imena, argumenti in pomen ostanejo enaki.
+  - Izhodne kode: 0 pomeni uspeh, neničelna neuspeh. Dve zastavici ju uporabljata namenoma: `update-brokers --check` konča z 1, ko je na voljo posodobitev, `audit-brokers --fail-on-dead` pa konča z neničelno kodo, ko je posrednik mrtev.
+  - Umaknjena zastavica še naprej deluje, z opozorilom o opuščanju, do naslednje glavne različice. (`monitor --once` je bila umaknjena v 1.x in odstranjena v 2.0; `auto --once` je drugačna, trenutna zastavica.)
+- **`history.db`**: nadgradnje se ob prvem zagonu preselijo samodejno, brez ročnega koraka. Vrnitev na starejšo različico po nadgradnji ni podprta.
+- **Oblika `brokers.yaml`** (`id`, `name`, `email`, `website`, `opt_out_url`, `region`, `category`, `notes` in neobvezni `countries`): `update-brokers` na kateri koli izdaji 3.x prenese trenutni seznam iz `main`, zato sme oblika pridobiti le neobvezna polja. Vaši lastni seznami `options.broker_file` ostanejo veljavni.
+- **Imena polj `delistd export --format json`**: polja se lahko dodajo, nikoli preimenujejo ali odstranijo. Orodja, ki obdelujejo poročilo o dokazih, se lahko zanesejo nanje. 1.3 je dodal `pipeline_set_by` ter odgovor in vrednost cevovoda `no_data_held`; uporabniki naj ignorirajo vrednosti, ki jih ne poznajo.
+
+## Ni zajeto: se lahko spremeni v kateri koli izdaji
+
+- Spletni vmesnik: njegove strani, poti, končne točke HTMX in postavitev. Je lokalni vmesnik, ne API.
+- Človeku berljiv izpis CLI: tabele, emoji in besedilo. Za vse, kar bere stroj, uporabite `export --format json`.
+- Besedilo predlog zahtev za izbris. Izboljšuje se, ko nas odgovori posrednikov naučijo, kaj deluje.
+- `delistd mcp` (strežnik MCP, imena njegovih orodij in argumenti ter podukaza `approve`/`pending`). Je eksperimentalen in zunaj pogodbe o stabilnosti, dokler ni povišan sem.
+- Vsebina seznamov posrednikov in prednastavitev ponudnikov pošte v nastavitvi. Prednastavitve samo vnaprej izpolnijo polja, zato spremenjena prednastavitev nikoli ne spremeni shranjene konfiguracije.
+- Skriti ukazi, kot je `guides`, generator strani projektne spletne strani.
+- Paketi Go pod `internal/`. Delistd je program, ne knjižnica.
+
+## Preimenovanje Eraser → Delistd
+
+Projekt je bil v 2.3 preimenovan iz Eraser v Delistd. Vsako staro ime je delovalo skozi 2.x. 3.0 je odstranil ukaz `eraser`, spremenljivke okolja `ERASER_*` in oznako slike `ghcr.io/drumandbytes/eraser`; [upgrading-to-3.0.md](upgrading-to-3.0.md) navaja, kaj spremeniti. Ostaneta dve preusmeritvi: `eraser.drumandbytes.dev` na `delistd.dev` (pot ohranjena) in cask Homebrew `eraser`, ki ga tap preimenuje v `delistd`.
+
+Staro pot modula Go `github.com/drumandbytes/eraser/cmd/eraser@latest` za 2.x ni nikoli delovala (Go ignorira oznake v2+ brez pripone modula `/v2`) in pod staro potjo je tiho namestila v1.8.0. Uporabite `@main`, Homebrew, Docker ali prenos izdaje. Za poti modulov Go preusmeritve ni.
+
+Kaj je spremenilo imena in kako se obstoječe nastavitve prenesejo, je v [upgrading-to-3.0.md](upgrading-to-3.0.md#renamed-data-and-schedule-names).

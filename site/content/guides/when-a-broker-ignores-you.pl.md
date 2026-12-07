@@ -1,0 +1,118 @@
+---
+title: "Gdy broker Cię ignoruje"
+description: "Gdy broker danych ignoruje Twój wniosek: terminy, dowody do zachowania i jak złożyć skargę do organu nadzorczego, wraz z tym, czego się spodziewać."
+---
+
+Większość brokerów stosuje się do wniosku, gdy tylko do nich dotrze: robi to sam wniosek i odpowiedzialność, którą tworzy. Niektórzy tego nie robią i oto ścieżka eskalacji.
+
+## 1. Poznaj termin
+
+- RODO (UE/EOG): miesiąc od dnia otrzymania wniosku przez administratora.
+  Można go przedłużyć o maksymalnie dwa kolejne miesiące, tylko jeśli
+  administrator poinformował Cię o tym, wraz z uzasadnieniem, w ciągu
+  pierwszego miesiąca.
+- UK GDPR: tak samo, miesiąc, z możliwością przedłużenia o dwa.
+- CCPA (Kalifornia): 45 dni, z możliwością jednokrotnego przedłużenia do
+  łącznie 90 po powiadomieniu.
+- Inne przepisy stanowe USA: zazwyczaj 45 dni (czasem 30), często z jednym
+  przedłużeniem.
+
+Automatyczne „otrzymaliśmy Twój e-mail” nie jest odpowiedzią. Termin zostaje
+przekroczony, gdy okres upłynie bez merytorycznej odpowiedzi, bez potwierdzenia
+usunięcia i bez uzasadnionej odmowy.
+
+## 2. Zachowaj dowody
+
+Uruchom `delistd export`. Tworzy on jeden dokument na brokera: co i kiedy
+wysłano, kopię wniosku, każdą odpowiedź wraz z datą, bieżący etap procesu oraz
+jawną listę administratorów, którzy **przekroczyli termin i nie udzielili
+merytorycznej odpowiedzi**. `--format html` drukuje się czysto do PDF, który
+można dołączyć do skargi.
+
+Skarga jest mocniejsza, jeśli możesz wykazać:
+
+- pierwotny wniosek (data, adresat, pełna treść);
+- dowód doręczenia (brak zwrotu lub odpowiedź cytująca wniosek);
+- każde potwierdzenie lub częściową odpowiedź, z datami;
+- datę, w której upłynął termin;
+- w przypadku odmowy: podany przez nich powód, abyś mógł wskazać, dlaczego jest
+  nieuzasadniony.
+
+`delistd export` zbiera to wszystko poza surowym potwierdzeniem doręczenia od
+Twojego dostawcy poczty; zachowaj również je.
+
+## 3. Wybierz właściwy organ nadzorczy
+
+Na podstawie art. 77 RODO możesz złożyć skargę do organu ochrony danych kraju
+UE/EOG, w którym mieszkasz, pracujesz lub w którym doszło do naruszenia, według
+własnego wyboru. [Strona o organach](/pl/authorities/) wymienia je wszystkie;
+`delistd export` wskazuje też organ dla Twojego kraju.
+
+- Brokerzy transgraniczni: nadal składasz skargę do swojego *lokalnego* organu.
+  W przypadku firmy działającej w kilku krajach UE ten organ współpracuje
+  z „wiodącym” organem brokera w ramach mechanizmu one-stop-shop; nie musisz
+  ustalać, który to jest, ani składać skargi za granicą.
+- Niemcy: w przypadku skargi na prywatną firmę zwróć się do organu
+  nadzorczego własnego kraju związkowego (Land), a nie do federalnego BfDI.
+  Strona BfDI zawiera odnośnik do listy 16 organów krajów związkowych.
+- Wielka Brytania: złóż skargę do ICO pod adresem
+  [ico.org.uk/make-a-complaint](https://ico.org.uk/make-a-complaint/).
+
+## 4. Złóż skargę
+
+Każdy organ przyjmuje skargi bezpłatnie, większość przez formularz online.
+Podaj:
+
+- swoje dane identyfikacyjne i kontaktowe;
+- nazwę brokera i (jeśli znany) adres;
+- o co prosiłeś i kiedy oraz że powołałeś się na art. 17;
+- co zrobili lub czego nie zrobili, wraz z datami;
+- plik PDF z `delistd export` i Twoje zapisy pocztowe jako załączniki;
+- czego żądasz: nakazu usunięcia Twoich danych i potwierdzenia tego.
+
+Nie potrzebujesz prawnika ani nie musisz wykazywać konkretnej szkody.
+
+## 5. Czego się spodziewać
+
+- Organ musi poinformować Cię o postępach w ciągu trzech miesięcy, a jeśli
+  zamilknie lub oddali sprawę bez dobrego powodu, możesz zaskarżyć to do sądu
+  (art. 78).
+- Skutki sięgają od pisma do brokera (często samo w sobie wystarcza), przez
+  wiążący nakaz usunięcia, po karę finansową.
+- Większość organów działa wolno; sprawy mogą trwać od roku do kilku lat. Ale
+  otwarta skarga sama w sobie wywiera presję na firmę, a wielu brokerów
+  załatwia indywidualny wniosek, gdy tylko organ się z nimi skontaktuje.
+
+## 6. Odszkodowanie
+
+Art. 82 RODO daje prawo do odszkodowania za szkodę majątkową *lub*
+niemajątkową (w tym cierpienie) wyrządzoną naruszeniem. Roszczenia dochodzi się
+przed zwykłymi sądami cywilnymi Twojego kraju, często w uproszczonym
+postępowaniu. Kwoty przyznawane za pojedynczy zignorowany wniosek o usunięcie
+danych są skromne, ale taka możliwość istnieje.
+
+## 7. noyb i drogi zbiorowe
+
+[noyb.eu](https://noyb.eu) publikuje gotowe do użycia wzory skarg, a czasem
+bezpośrednio podejmuje sprawy strategiczne. Niektóre kraje pozwalają też
+organizacjom konsumenckim lub zajmującym się prywatnością wnosić powództwa
+przedstawicielskie na podstawie art. 80.
+
+## 8. Stany Zjednoczone
+
+- Kalifornia: zgłoś niereagującą firmę do California Privacy Protection Agency
+  (CPPA) lub prokuratora generalnego stanu.
+- Inne stany: skargi trafiają do biura prokuratora generalnego stanu; zazwyczaj
+  nie istnieje prywatne prawo do dochodzenia roszczeń z tytułu niewykonania
+  usunięcia danych.
+- Kalifornijska ustawa DELETE Act: mieszkańcy mogą wysłać jeden wniosek
+  o usunięcie danych do każdego zarejestrowanego brokera danych za pośrednictwem
+  stanowej platformy DROP ([privacy.ca.gov/drop](https://privacy.ca.gov/drop/)).
+  Brokerzy muszą przetwarzać wnioski od 1 sierpnia 2026 r. i mają 90 dni na
+  usunięcie danych po ich dopasowaniu. Skorzystaj z niej najpierw, a potem
+  ścigaj pojedynczych brokerów, którzy Cię ignorują.
+
+---
+
+*Nic z powyższego nie jest poradą prawną. Za to, co składasz do jakiegokolwiek
+organu, odpowiadasz Ty.*

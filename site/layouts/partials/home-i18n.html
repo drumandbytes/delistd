@@ -1,0 +1,24 @@
+{{- /* Home page for the translated languages: the hero text comes from the page's
+       front matter (hero) and body (_index.<lang>.md), links point at what exists in this language. */ -}}
+{{ $docs := "" }}{{ with index (where hugo.Data.docs_versions.versions "latest" true) 0 }}{{ $docs = printf "/%s/docs/%s/getting-started/" $.Language.Lang .slug | relURL }}{{ end }}
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <h1>{{ .Params.hero }}</h1>
+        <p class="lead">{{ .Description }}</p>
+        <p class="actions">
+          <a class="btn btn--primary" href="https://github.com/drumandbytes/delistd/releases">{{ i18n "download" }}</a>
+          {{ if $docs }}<a class="btn" href="{{ $docs }}">{{ i18n "home_setup_guide" }}</a>{{ end }}
+          <a class="textlink" href="{{ "/brokers/" | relURL }}">{{ i18n "home_brokers" }}</a>
+          <a class="btn" href="https://github.com/drumandbytes/delistd">{{ i18n "home_source" }}</a>
+        </p>
+        <p class="after-steps">{{ i18n "home_privacy_line" }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="container prose">
+{{ .Content }}
+<p><a href="{{ "/guides/" | relLangURL }}">{{ i18n "nav_guides" }}</a> · <a href="{{ "/faq/" | relLangURL }}">{{ i18n "footer_faq" }}</a></p>
+</section>

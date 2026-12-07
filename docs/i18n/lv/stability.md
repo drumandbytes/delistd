@@ -1,0 +1,40 @@
+<!-- description: Ko Delistd semantiskā versiju numerācija sola 1.x: konfigurācijas, CLI, datu un API virsma, kas nesabojāsies starp mazajām izlaidēm. -->
+
+# Stabilitāte un versiju numerācija
+
+Delistd ievēro [semantisko versiju numerāciju](https://semver.org/). Izmaiņai, kas varētu sabojāt strādājošu iestatījumu, vajadzīga jauna galvenā versija; jaunas funkcijas nāk mazajās versijās, bet labojumi un brokeru saraksta atjauninājumi ielāpu versijās.
+
+Šī lapa definē, kas skaitās “strādājošs iestatījums”.
+
+## Stabils: nesabojāsies galvenās versijas ietvaros
+
+- **`config.yaml`**: katra atslēga shēmā [commands.md](commands.md#configuration). Konfigurācija, kas darbojas 3.0, turpina ielādēties un darboties tāpat katrā 3.x. Jaunas atslēgas ir neobligātas un pēc noklusējuma uzvedas kā iepriekš. Vecāki formāti joprojām ielādējas un nākamajā saglabāšanā tiek pārrakstīti pašreizējā formā:
+  - 1.x formāti tiek migrēti pirmajā ielādē (oriģināls tiek saglabāts kā `config.yaml.1x.bak`): augšējā līmeņa bloks `profile:` pirms 0.11 kļūst par `profiles: [{id: default}]`, un brīvā teksta `country` kļūst par ISO kodu
+  - `email.provider` vairs netiek lasīts; tas izkrīt nākamajā saglabāšanā
+  - `smtp.use_tls` var iestatīt tieši
+  - noņemtās atslēgas, piemēram, `pipeline.auto_confirm`, tiek ignorētas
+- **CLI komandas un karodziņi**, ko rāda `delistd --help` un `delistd <command> --help`:
+  - Nosaukumi, argumenti un nozīme paliek nemainīgi.
+  - Izejas kodi: 0 nozīmē sekmes, nenulles nozīmē kļūmi. Divi karodziņi tos izmanto apzināti: `update-brokers --check` beidzas ar 1, kad pieejams atjauninājums, un `audit-brokers --fail-on-dead` beidzas ar nenulles kodu, kad brokeris nedarbojas.
+  - Atcelts karodziņš turpina darboties, ar brīdinājumu par novecošanu, līdz nākamajai galvenajai versijai. (`monitor --once` tika atcelts 1.x un noņemts 2.0; `auto --once` ir cits, pašreizējs karodziņš.)
+- **`history.db`**: jauninājumi migrē automātiski pirmajā palaišanā bez manuāla soļa. Atgriešanās pie vecākas versijas pēc jauninājuma netiek atbalstīta.
+- **`brokers.yaml` formāts** (`id`, `name`, `email`, `website`, `opt_out_url`, `region`, `category`, `notes` un neobligātais `countries`): `update-brokers` jebkurā 3.x izlaidē ielādē pašreizējo sarakstu no `main`, tāpēc formāts var iegūt tikai neobligātus laukus. Jūsu pašu `options.broker_file` saraksti paliek derīgi.
+- **`delistd export --format json`** lauku nosaukumi: laukus var pievienot, nekad pārdēvēt vai noņemt. Rīki, kas apstrādā pierādījumu pārskatu, var uz tiem paļauties. 1.3 pievienoja `pipeline_set_by` un atbildi un procesa vērtību `no_data_held`; patērētājiem jāignorē vērtības, kuras tie nezina.
+
+## Nav aptverts: var mainīties jebkurā izlaidē
+
+- Tīmekļa saskarne: tās lapas, maršruti, HTMX galapunkti un izkārtojums. Tā ir lokāla saskarne, nevis API.
+- Cilvēkam lasāma CLI izvade: tabulas, emocijzīmes un formulējumi. Visam, ko lasa mašīna, izmantojiet `export --format json`.
+- Dzēšanas pieprasījumu veidņu formulējumi. Tie tiek uzlaboti, kad brokeru atbildes iemāca, kas darbojas.
+- `delistd mcp` (MCP serveris, tā rīku nosaukumi un argumenti un tā apakškomandas `approve`/`pending`). Tas ir eksperimentāls un ārpus stabilitātes līguma, kamēr nav šeit pārcelts.
+- Brokeru sarakstu saturs un pasta pakalpojumu sniedzēju sagataves iestatīšanā. Sagataves tikai iepriekš aizpilda laukus, tāpēc mainīta sagatave nekad nemaina saglabātu konfigurāciju.
+- Slēptās komandas, piemēram, `guides`, projekta vietnes lapu ģenerators.
+- Go pakotnes zem `internal/`. Delistd ir programma, nevis bibliotēka.
+
+## Pārdēvēšana no Eraser uz Delistd
+
+Projekts tika pārdēvēts no Eraser uz Delistd versijā 2.3. Visi vecie nosaukumi turpināja darboties visā 2.x. 3.0 noņēma komandu `eraser`, vides mainīgos `ERASER_*` un `ghcr.io/drumandbytes/eraser` attēla birku; [upgrading-to-3.0.md](upgrading-to-3.0.md) uzskaita, ko mainīt. Palikuši divi novirzījumi: `eraser.drumandbytes.dev` uz `delistd.dev` (ceļš saglabāts) un Homebrew cask `eraser`, ko tap pārdēvē par `delistd`.
+
+Vecais Go moduļa ceļš `github.com/drumandbytes/eraser/cmd/eraser@latest` 2.x versijām nekad nedarbojās (Go ignorē v2+ birkas bez `/v2` moduļa sufiksa), un zem vecā ceļa tas klusi instalēja v1.8.0. Izmantojiet `@main`, Homebrew, Docker vai izlaides lejupielādi. Go moduļu ceļiem novirzīšanas nav.
+
+Kas mainīja nosaukumus un kā esošie iestatījumi pāriet, ir aprakstīts [upgrading-to-3.0.md](upgrading-to-3.0.md#renamed-data-and-schedule-names).
