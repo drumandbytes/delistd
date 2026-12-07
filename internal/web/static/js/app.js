@@ -4,6 +4,15 @@
 (function () {
     'use strict';
 
+    // t(key, ...args): the page's translation of an English UI string; {} is
+    // filled from args. The strings sit in <template id="js-strings"> in the
+    // layout, which the server translates along with the rest of the page.
+    const strings = {};
+    document.querySelectorAll('#js-strings')[0]?.content.querySelectorAll('[data-k]').forEach((el) => {
+        strings[el.dataset.k] = el.textContent;
+    });
+    window.t = (key, ...args) => args.reduce((s, a) => s.replace('{}', () => a), strings[key] || key);
+
     document.addEventListener('DOMContentLoaded', () => {
         const token = document.querySelector('meta[name="csrf-token"]');
         if (token) {
@@ -38,7 +47,7 @@
         const text = document.getElementById('global-job-indicator-text');
         if (!el || !text) return;
         const running = job && job.status === 'running';
-        if (running) text.textContent = `Sending ${job.sent + job.failed}/${job.total}`;
+        if (running) text.textContent = t('Sending {}/{}', job.sent + job.failed, job.total);
         el.classList.toggle('hidden', !running);
         el.classList.toggle('flex', running);
     }

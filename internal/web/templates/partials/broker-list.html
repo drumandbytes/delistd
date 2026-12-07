@@ -1,6 +1,6 @@
 <!-- Count header -->
 <div class="bg-elevated border-b px-4 py-3">
-    <p class="note-secondary">{{if gt .Filtered (len .Brokers)}}Showing the first <span class="emph">{{len .Brokers}}</span> of <span class="emph">{{.Filtered}}</span> matching, out of{{else}}Showing <span class="emph">{{.Filtered}}</span> of{{end}} <span class="emph">{{.Total}}</span> brokers{{if .CountryHidden}} <span class="text-muted">&middot; {{.CountryHidden}} hidden - they only handle countries other than {{.Country}}</span>{{end}}</p>
+    <p class="note-secondary">{{if gt .Filtered (len .Brokers)}}<span data-t>Showing the first <span class="emph">{{len .Brokers}}</span> of <span class="emph">{{.Filtered}}</span> matching, out of <span class="emph">{{.Total}}</span> brokers</span>{{else}}<span data-t>Showing <span class="emph">{{.Filtered}}</span> of <span class="emph">{{.Total}}</span> brokers</span>{{end}}{{if .CountryHidden}} <span class="text-muted" data-t>&middot; {{.CountryHidden}} hidden - they only handle countries other than <span translate="no">{{.Country}}</span></span>{{end}}</p>
 </div>
 
 <!-- Desktop Table -->
@@ -26,7 +26,7 @@
                         {{else}}
                         <span class="text-sm text-warning" title="Needs manual follow-up - no email on file">No email on file</span>
                         {{end}}
-                        {{if .Countries}}<span class="badge badge-neutral" title="Only handles requests from these countries">Only {{range $i, $c := .Countries}}{{if $i}}, {{end}}{{$c}}{{end}}</span>{{end}}
+                        {{if .Countries}}<span class="badge badge-neutral" title="Only handles requests from these countries" data-t>Only <span translate="no">{{range $i, $c := .Countries}}{{if $i}}, {{end}}{{$c}}{{end}}</span></span>{{end}}
                     </div>
                 </td>
                 <td>
@@ -79,7 +79,7 @@
             {{if .Region}}
             <span class="text-muted uppercase" title="Region">{{.Region}}</span>
             {{end}}
-            {{if .Countries}}<span class="badge badge-neutral" title="Only handles requests from these countries">Only {{range $i, $c := .Countries}}{{if $i}}, {{end}}{{$c}}{{end}}</span>{{end}}
+            {{if .Countries}}<span class="badge badge-neutral" title="Only handles requests from these countries" data-t>Only <span translate="no">{{range $i, $c := .Countries}}{{if $i}}, {{end}}{{$c}}{{end}}</span></span>{{end}}
         </div>
         <div id="actions-mobile-{{.ID}}" class="cluster">{{template "partials/broker-actions-mobile.html" .}}</div>
     </div>

@@ -7,7 +7,8 @@
     <input type="hidden" name="oauth_id" value="{{.ID}}">
     <p class="text-sm text-success" role="status">Signed in and checked: {{.User}} can log in. Save to keep it.</p>
     {{else if .Pending}}
-    <p class="text-sm">Open <a href="{{.URL}}" target="_blank" rel="noopener" class="link">{{.URL}}</a> and enter the code <strong class="font-mono">{{.Code}}</strong>. Waiting for you to finish...</p>
+    <p class="text-sm"><span data-t>Open <a href="{{.URL}}" target="_blank" rel="noopener" class="link">{{.URL}}</a> and enter the code shown here:</span> <strong class="font-mono">{{.Code}}</strong></p>
+    <p class="note-xs">Waiting for you to finish...</p>
     <p class="note-xs">Only enter a code you started here yourself. A code someone else sends you would give them access to your mailbox.</p>
     {{end}}
 </div>

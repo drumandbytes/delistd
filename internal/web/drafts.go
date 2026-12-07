@@ -35,7 +35,7 @@ func (s *Server) handleDraftsZip(w http.ResponseWriter, r *http.Request) {
 		if strings.TrimSpace(b.Email) == "" {
 			continue
 		}
-		email, err := s.tmplEngine.Render(s.configuredTemplate(), active.Profile, b)
+		email, err := s.tmplEngine.Render(s.configuredTemplate(active.Country), active.Profile, b)
 		if err != nil {
 			continue
 		}

@@ -101,7 +101,7 @@ func (s *Server) handleAPISendOne(w http.ResponseWriter, r *http.Request) {
 
 	ctx, cancel := context.WithTimeout(r.Context(), 30*time.Second)
 	defer cancel()
-	record, err := email.SendRemoval(ctx, sender, s.tmplEngine, cfg.Options.Template, activeProfile, emailCfg.From, *br)
+	record, err := email.SendRemoval(ctx, sender, s.tmplEngine, cfg.RequestTemplate(activeProfile.Country), activeProfile, emailCfg.From, *br)
 	if err != nil {
 		_, _ = fmt.Fprintf(w, `<span class="text-error">Template error: %s</span>`, template.HTMLEscapeString(err.Error()))
 		return
@@ -300,7 +300,7 @@ func (s *Server) processSendJob(job *Job, toSend []BrokerWithStatus, sender *ema
 		rateLimitMs = config.DefaultRateLimitMs
 	}
 	batch := &email.Batch{
-		Sender: sender, Engine: s.tmplEngine, Template: cfg.Options.Template, Profile: activeProfile,
+		Sender: sender, Engine: s.tmplEngine, Template: cfg.RequestTemplate(activeProfile.Country), Profile: activeProfile,
 		From:        cfg.EmailForProfile(activeProfile).From,
 		RateLimit:   time.Duration(rateLimitMs) * time.Millisecond,
 		SendTimeout: 30 * time.Second,

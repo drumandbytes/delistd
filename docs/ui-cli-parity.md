@@ -4,6 +4,8 @@ Everything a person needs should be doable from either surface. What each surfac
 
 ## Both
 
+The web UI is available in 25 languages (footer picker, else the browser's language). The CLI's own output is English only; that is deliberate, not a gap. Removal letters and complaint letters follow the broker's and the authority's language on both surfaces, and a Brazil, Mexico, Argentina or South Africa profile gets its own law's letter on both (the CLI prints a notice, the web UI shows a dismissible banner).
+
 | Task | CLI | Web UI |
 |---|---|---|
 | First-time setup | `init` | Setup wizard |
@@ -17,6 +19,7 @@ Everything a person needs should be doable from either surface. What each surfac
 | Read replies | `monitor` | Inbox scan, rescan |
 | Pipeline and form tasks | `pipeline`, `fill` | Pipeline, Tasks, Forms |
 | Evidence report | `export` | Export |
+| Complaint letters to the authority | `complaint` | History, Complaint letters (.zip) |
 | Automation | `auto`, `schedule` | Settings, Automation |
 | Passphrase for mail passwords | `passphrase set\|clear` | Settings, Passphrase; `/unlock` page |
 | Agent batch approvals | `mcp approve` | Automation approvals |

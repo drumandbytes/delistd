@@ -99,7 +99,7 @@ func TestSetupWizardManualPath(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if b := readBody(t, resp); resp.StatusCode != http.StatusOK || strings.Contains(b, "Error") {
+	if b := readBody(t, resp); resp.StatusCode != http.StatusOK || strings.Contains(b, "alert-error") {
 		t.Fatalf("complete: got %d\n%s", resp.StatusCode, b)
 	}
 

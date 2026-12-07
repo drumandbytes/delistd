@@ -15,15 +15,15 @@
     };
 
     btn.addEventListener('click', async () => {
-        if (!confirm('Delete all failed records? This cannot be undone.')) return;
+        if (!confirm(t('Delete all failed records? This cannot be undone.'))) return;
         btn.disabled = true;
-        btn.textContent = 'Clearing...';
+        btn.textContent = t('Clearing...');
         const csrf = document.querySelector('meta[name="csrf-token"]')?.content || '';
         try {
             const resp = await fetch('/api/history/failed', {method: 'DELETE', headers: {'X-CSRF-Token': csrf}});
             const data = await resp.json();
-            if (!resp.ok) throw new Error(data.error || 'Failed to clear records');
-            show('success', `${esc(data.message)}. <a href="/history" class="underline">Refresh page</a>`);
+            if (!resp.ok) throw new Error(data.error || t('Failed to clear records'));
+            show('success', `${esc(data.message)}. <a href="/history" class="underline">${esc(t('Refresh page'))}</a>`);
         } catch (err) {
             show('error', `Error: ${esc(err.message)}`);
         }

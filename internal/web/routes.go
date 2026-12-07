@@ -44,6 +44,7 @@ func (s *Server) setupRouter() *chi.Mux {
 	r.Use(s.reloadConfigOnChange)
 	r.Use(s.requireUnlock)
 	r.Use(middleware.Compress(5))
+	r.Use(translate)
 	r.Use(s.requireAllowedHost)
 	r.Use(securityHeaders)
 	// CrossOriginProtection checks Sec-Fetch-Site (Origin as the fallback)
@@ -73,6 +74,7 @@ func (s *Server) pageRoutes() []route {
 		{mGet, "/history", s.handleHistory},
 		{mGet, "/export", s.handleExport},
 		{mGet, "/export/drafts.zip", s.handleDraftsZip},
+		{mGet, "/export/complaints.zip", s.handleComplaintsZip},
 
 		{mGet, "/unlock", s.handleUnlock},
 		{mPost, "/unlock", s.handleUnlock},
@@ -148,5 +150,7 @@ func (s *Server) apiRoutes() []route {
 		{mPost, "/inbox/bounces", long(s.handleAPIBounces)},
 		{mPost, "/inbox/bounces/clear", s.handleAPIBouncesClear},
 		{mPost, "/profile", s.handleAPISwitchProfile},
+		{mPost, "/lang", s.handleAPISetLang},
+		{mPost, "/notices/ack", s.handleAPIAckNotice},
 	}
 }

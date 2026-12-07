@@ -185,7 +185,7 @@ func (s *Server) handleSettingsInbox(w http.ResponseWriter, r *http.Request) {
 }
 
 // requestTemplates are the built-in email templates (internal/template/templates).
-var requestTemplates = []string{"gdpr", "ccpa", "generic"}
+var requestTemplates = []string{"gdpr", "ccpa", "generic", "lgpd", "lfpdppp", "lpdp", "popia"}
 
 type regionChoice struct {
 	Name    string
@@ -277,6 +277,9 @@ func (s *Server) handleSettingsOptions(w http.ResponseWriter, r *http.Request) {
 	newCfg := *cfg
 	o := &newCfg.Options
 	o.SendMode = sendMode
+	if config.LocalLawTemplate(s.activeProfile(r).Country) != "" {
+		o.NoLocalLaw = r.FormValue("local_law") == ""
+	}
 	o.Template, o.CustomTemplate, o.RateLimitMs, o.DailySendLimit = tmpl, custom, rate, daily
 	o.Regions, o.BrokerList, o.ExcludedCategories = regions, list, cats
 	if err := s.saveConfig(&newCfg); err != nil {
@@ -317,6 +320,9 @@ func (s *Server) renderSettings(w http.ResponseWriter, r *http.Request, extra ma
 	}
 	if cfg != nil {
 		data["OptionsBefore"], data["OptionsAfter"] = optionFields(cfg)
+		if l := config.LocalLawTemplate(s.activeProfile(r).Country); l != "" {
+			data["LocalLaw"] = lawNames[l]
+		}
 	}
 	for k, v := range extra {
 		data[k] = v

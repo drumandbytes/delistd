@@ -1,0 +1,168 @@
+package web
+
+import (
+	"encoding/json"
+	"flag"
+	"fmt"
+	"io/fs"
+	"net/http"
+	"net/http/httptest"
+	"os"
+	"regexp"
+	"sort"
+	"strings"
+	"testing"
+
+	"github.com/drumandbytes/delistd/internal/country"
+	"github.com/drumandbytes/delistd/internal/i18n"
+)
+
+var updateI18nKeys = flag.Bool("update-i18n-keys", false, "rewrite internal/i18n/catalogs/keys.json from the rendered pages")
+
+// pageStrings renders every snapshot page in English and collects the visible
+// strings: the source list the catalogs translate.
+func pageStrings(t *testing.T) []string {
+	s, ids := snapshotServer(t)
+	router := s.setupRouter()
+	seen := map[string]bool{}
+	for _, key := range snapshotPaths() {
+		path := key
+		for name, id := range ids {
+			path = strings.ReplaceAll(path, "{"+name+"}", fmt.Sprint(id))
+		}
+		rec := httptest.NewRecorder()
+		router.ServeHTTP(rec, loopbackRequest(http.MethodGet, path, nil))
+		if !strings.HasPrefix(rec.Header().Get("Content-Type"), "text/html") {
+			continue
+		}
+		for _, str := range i18n.Strings(rec.Body.Bytes()) {
+			// seeded test data, not interface text
+			if skipKey(str) || strings.Contains(str, "Broker {}") || strings.Contains(str, "unknown reply body") || !regexp.MustCompile(`\p{L}{2}`).MatchString(str) {
+				continue
+			}
+			seen[str] = true
+		}
+	}
+	// text the templates build around a name or title, which normalize cannot see
+	for _, k := range []string{"Welcome back, {}", "Data removal evidence report - {}",
+		// the local-law banner and its settings checkbox only render for BR/MX/AR/ZA profiles
+		"Your requests now use a template written for your country's law",
+		"Your profile country has its own data-protection law, so Delistd now sends a letter that cites it, in the local language, instead of the GDPR one. It has not been reviewed by a local lawyer. Your history and past requests are unchanged.",
+		"Template:", "Got it", "Keep the GDPR letter",
+		"Use my country's own law letter",
+		"When the template above is gdpr, profiles in Brazil, Mexico, Argentina and South Africa send the letter written for their own law. Untick to keep the GDPR letter."} {
+		seen[k] = true
+	}
+	var out []string
+	for k := range seen {
+		out = append(out, k)
+	}
+	sort.Strings(out)
+	return out
+}
+
+var (
+	tmplComment = regexp.MustCompile(`(?s)<!--.*?-->|\{\{-?\s*/\*.*?\*/\s*-?\}\}`)
+	tmplControl = regexp.MustCompile(`(?s)\{\{-?\s*(if|else|end|range|with|template|define|block|icon|break|continue)\b.*?\}\}`)
+	tmplAction  = regexp.MustCompile(`(?s)\{\{.*?\}\}`)
+)
+
+// templateStrings reads the text out of the template sources, so strings in
+// states the page fixtures never reach (the daily-limit banner, empty states,
+// error branches) are keyed and translated too.
+func templateStrings(t *testing.T) []string {
+	seen := map[string]bool{}
+	err := fs.WalkDir(os.DirFS("templates"), ".", func(path string, d fs.DirEntry, err error) error {
+		if err != nil || d.IsDir() || !strings.HasSuffix(path, ".html") {
+			return err
+		}
+		b, err := os.ReadFile("templates/" + path)
+		if err != nil {
+			return err
+		}
+		src := tmplComment.ReplaceAllString(string(b), "")
+		src = tmplControl.ReplaceAllString(src, "\x03")
+		src = tmplAction.ReplaceAllString(src, "\x02")
+		for _, str := range i18n.Strings([]byte(src)) {
+			for _, part := range strings.Split(str, "\x03") {
+				part = strings.TrimSpace(strings.ReplaceAll(part, "\x02", "{}"))
+				if skipKey(part) || !regexp.MustCompile(`\p{L}{3}`).MatchString(strings.ReplaceAll(part, "{}", "")) || strings.ContainsAny(regexp.MustCompile(`</?[a-z]/?>`).ReplaceAllString(part, ""), "<>=\"") {
+					continue
+				}
+				seen[part] = true
+			}
+		}
+		return nil
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	var out []string
+	for k := range seen {
+		out = append(out, k)
+	}
+	sort.Strings(out)
+	return out
+}
+
+func TestUpdateI18nKeys(t *testing.T) {
+	if !*updateI18nKeys {
+		t.Skip("run with -update-i18n-keys to regenerate")
+	}
+	seen := map[string]bool{}
+	for _, k := range append(pageStrings(t), templateStrings(t)...) {
+		seen[k] = true
+	}
+	var all []string
+	for k := range seen {
+		all = append(all, k)
+	}
+	sort.Strings(all)
+	b, _ := json.MarshalIndent(all, "", " ")
+	if err := os.WriteFile("../i18n/catalogs/keys.json", b, 0o644); err != nil {
+		t.Fatal(err)
+	}
+}
+
+var (
+	identRe   = regexp.MustCompile(`^[a-z0-9_./@, -]+$`)
+	keepWords = map[string]bool{"from": true, "of": true, "and": true, "or": true, "under": true, "brokers": true}
+	// seeded data and values that are not interface text
+	testData = map[string]bool{"Jane": true, "Doe": true, "NY": true, "New York": true, "Acme Data GmbH": true, "Welcome back, Test": true,
+		"Test default": true, "Test default (default)": true, "Test spouse": true, "Test spouse (spouse)": true, "Data removal evidence report - Test default": true,
+		"{} Main St": true, "Main": true, "US": true, "EU": true, "Only DE, FR": true}
+)
+
+// skipKey drops strings that are data, identifiers or country names (those
+// come from the CLDR display names, not the catalogs).
+func skipKey(s string) bool {
+	if testData[s] || strings.HasPrefix(s, "Re: Personal Data Removal Request") || strings.HasPrefix(s, "GDPR ") {
+		return true
+	}
+	if _, ok := country.Code(s); ok {
+		return true
+	}
+	return identRe.MatchString(s) && !keepWords[s]
+}
+
+// Text added to a template must reach keys.json (and so the catalogs);
+// regenerate with -update-i18n-keys.
+func TestKeysCoverTemplateText(t *testing.T) {
+	raw, err := os.ReadFile("../i18n/catalogs/keys.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var keys []string
+	if err := json.Unmarshal(raw, &keys); err != nil {
+		t.Fatal(err)
+	}
+	have := map[string]bool{}
+	for _, k := range keys {
+		have[k] = true
+	}
+	for _, s := range templateStrings(t) {
+		if !have[s] {
+			t.Errorf("template text %q is not in keys.json", s)
+		}
+	}
+}

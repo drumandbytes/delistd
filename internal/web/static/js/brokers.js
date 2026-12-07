@@ -34,7 +34,7 @@
     function resetButtons() {
         setDisabled(false);
         for (const b of Object.values(buttons)) {
-            if ($(b.text)) $(b.text).textContent = b.label;
+            if ($(b.text)) $(b.text).textContent = t(b.label);
             if ($(b.spinner)) $(b.spinner).classList.add('hidden');
         }
     }
@@ -55,17 +55,17 @@
     }
 
     function showProgress(job) {
-        if ($('current-broker')) $('current-broker').textContent = job.current_broker ? `Sending to: ${job.current_broker}` : '';
+        if ($('current-broker')) $('current-broker').textContent = job.current_broker ? t('Sending to: {}', job.current_broker) : '';
         if ($('progress-bar')) $('progress-bar').style.width = job.progress + '%';
         if ($('progress-text')) {
-            $('progress-text').textContent = `${job.sent + job.failed} of ${job.total} complete (${job.sent} sent, ${job.failed} failed)`;
+            $('progress-text').textContent = t('{} of {} complete ({} sent, {} failed)', job.sent + job.failed, job.total, job.sent, job.failed);
         }
     }
 
     function showMessage(html) { progressArea().innerHTML = html; }
 
     function showError(message) {
-        showMessage(`<div class="alert alert-error"><strong>Error:</strong> ${esc(message)}</div>`);
+        showMessage(`<div class="alert alert-error"><strong>${esc(t('Error:'))}</strong> ${esc(message)}</div>`);
     }
 
     function showLost() {
@@ -175,7 +175,7 @@
         $(b.spinner).classList.remove('hidden');
 
         const status = statusOverride || $('send-status').value;
-        if (status === 'all' && !confirm('Send to all matching brokers regardless of send history?')) {
+        if (status === 'all' && !confirm(t('Send to all matching brokers regardless of send history?'))) {
             resetButtons();
             return;
         }
@@ -196,14 +196,14 @@
             });
             const data = await resp.json();
             if (!resp.ok) {
-                showError(data.error || 'Failed to start sending');
+                showError(data.error || t('Failed to start sending'));
                 resetButtons();
                 return;
             }
             showProgressCard();
             window.delistdJobPoll.start(data.job_id);
         } catch (err) {
-            showError('Network error: ' + err.message);
+            showError(t('Network error: {}', err.message));
             resetButtons();
         }
     };

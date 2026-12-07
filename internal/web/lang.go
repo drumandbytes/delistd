@@ -1,0 +1,152 @@
+package web
+
+import (
+	"bytes"
+	"net/http"
+	"sort"
+	"strconv"
+	"strings"
+
+	"github.com/drumandbytes/delistd/internal/i18n"
+)
+
+// langCookie holds the web UI's language choice. Without it the browser's
+// Accept-Language decides; English when nothing matches.
+const langCookie = "delistd_lang"
+
+type langOption struct{ Code, Name string }
+
+var langOptions = func() []langOption {
+	var o []langOption
+	for c, n := range i18n.Names {
+		o = append(o, langOption{c, n})
+	}
+	sort.Slice(o, func(i, j int) bool { return o[i].Name < o[j].Name })
+	return o
+}()
+
+var latinAmerica = map[string]bool{"419": true, "mx": true, "ar": true, "co": true, "cl": true, "pe": true,
+	"ve": true, "ec": true, "uy": true, "py": true, "bo": true, "cr": true, "pa": true, "gt": true, "do": true,
+	"sv": true, "hn": true, "ni": true, "cu": true, "pr": true, "us": true}
+
+func requestLang(r *http.Request) string {
+	if c, err := r.Cookie(langCookie); err == nil && i18n.Supported(c.Value) {
+		return c.Value
+	}
+	type cand struct {
+		lang string
+		q    float64
+	}
+	var cands []cand
+	for _, part := range strings.Split(r.Header.Get("Accept-Language"), ",") {
+		tag, params, _ := strings.Cut(strings.TrimSpace(part), ";")
+		q := 1.0
+		if v, ok := strings.CutPrefix(strings.TrimSpace(params), "q="); ok {
+			q, _ = strconv.ParseFloat(v, 64)
+		}
+		base, region, _ := strings.Cut(strings.ToLower(tag), "-")
+		switch {
+		case base == "nb" || base == "nn":
+			base = "no"
+		case base == "pt" && region == "br":
+			base += "-" + region
+		case base == "es" && latinAmerica[region]:
+			base = "es-419"
+		}
+		if i18n.Supported(base) && q > 0 {
+			cands = append(cands, cand{base, q})
+		}
+	}
+	sort.SliceStable(cands, func(i, j int) bool { return cands[i].q > cands[j].q })
+	if len(cands) > 0 {
+		return cands[0].lang
+	}
+	return "en"
+}
+
+// handleAPISetLang stores the language choice and returns to the page it came from.
+func (s *Server) handleAPISetLang(w http.ResponseWriter, r *http.Request) {
+	limitFormBody(w, r)
+	if err := r.ParseForm(); err != nil {
+		http.Error(w, "invalid form", http.StatusBadRequest)
+		return
+	}
+	if l := r.FormValue("lang"); i18n.Supported(l) {
+		http.SetCookie(w, &http.Cookie{Name: langCookie, Value: l, Path: "/", SameSite: http.SameSiteLaxMode, MaxAge: 365 * 24 * 60 * 60})
+	}
+	redirect := r.FormValue("redirect")
+	if redirect == "" || !strings.HasPrefix(redirect, "/") || strings.HasPrefix(redirect, "//") {
+		redirect = "/"
+	}
+	http.Redirect(w, r, redirect, http.StatusSeeOther)
+}
+
+// translate renders HTML responses in the request's language. Other
+// responses (JSON, downloads, event streams) pass through untouched.
+func translate(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		lang := requestLang(r)
+		if lang == "en" {
+			next.ServeHTTP(w, r)
+			return
+		}
+		tw := &translatingWriter{ResponseWriter: w, lang: lang}
+		next.ServeHTTP(tw, r)
+		tw.finish()
+	})
+}
+
+type translatingWriter struct {
+	http.ResponseWriter
+	lang   string
+	status int
+	buf    bytes.Buffer
+	mode   int // 0 undecided, 1 buffering HTML, 2 pass through
+}
+
+func (t *translatingWriter) decide() {
+	if t.mode != 0 {
+		return
+	}
+	t.mode = 2
+	if strings.HasPrefix(t.Header().Get("Content-Type"), "text/html") && t.Header().Get("Content-Encoding") == "" {
+		t.mode = 1
+	}
+}
+
+func (t *translatingWriter) WriteHeader(code int) {
+	t.decide()
+	if t.mode == 1 {
+		t.status = code
+		return
+	}
+	t.ResponseWriter.WriteHeader(code)
+}
+
+func (t *translatingWriter) Write(p []byte) (int, error) {
+	t.decide()
+	if t.mode == 1 {
+		return t.buf.Write(p)
+	}
+	return t.ResponseWriter.Write(p)
+}
+
+func (t *translatingWriter) Flush() {
+	if f, ok := t.ResponseWriter.(http.Flusher); ok && t.mode != 1 {
+		f.Flush()
+	}
+}
+
+func (t *translatingWriter) Unwrap() http.ResponseWriter { return t.ResponseWriter }
+
+func (t *translatingWriter) finish() {
+	if t.mode != 1 {
+		return
+	}
+	out := i18n.Translate(t.lang, t.buf.Bytes())
+	t.Header().Del("Content-Length")
+	if t.status != 0 {
+		t.ResponseWriter.WriteHeader(t.status)
+	}
+	_, _ = t.ResponseWriter.Write(out)
+}

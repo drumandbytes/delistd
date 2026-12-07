@@ -43,7 +43,7 @@
     <div class="alert alert-info mb-6">
         <div class="row-top">
             {{icon "info" "w-5 h-5 flex-shrink-0 mt-0.5"}}
-            <p class="text-sm">
+            <p class="text-sm" data-t>
                 <strong>Manual mode.</strong> Delistd won't send anything. For each broker,
                 open <em>Email</em>, send it from your own mail client, then click
                 <em>Mark sent</em>.
@@ -58,7 +58,7 @@
         <div class="row-top">
             {{icon "info" "w-5 h-5 flex-shrink-0 mt-0.5"}}
             <div>
-                <p class="text-sm">
+                <p class="text-sm" data-t>
                     <strong>Sending {{.Filtered}} emails will take several days.</strong>
                     To avoid email provider rate limits, Delistd sends up to {{.DailyLimit}} emails per day.
                     The rest go out with the next automatic run (<a href="/settings#automation" class="underline">Settings &rarr; Automation</a>), or click Send all again the next day.

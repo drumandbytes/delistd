@@ -9,12 +9,13 @@ import (
 
 	"github.com/drumandbytes/delistd/internal/broker"
 	"github.com/drumandbytes/delistd/internal/history"
+	emailtmpl "github.com/drumandbytes/delistd/internal/template"
 	"github.com/go-chi/chi/v5"
 )
 
-func (s *Server) configuredTemplate() string {
-	if cfg := s.getConfig(); cfg != nil && cfg.Options.Template != "" {
-		return cfg.Options.Template
+func (s *Server) configuredTemplate(country string) string {
+	if cfg := s.getConfig(); cfg != nil {
+		return cfg.RequestTemplate(country)
 	}
 	return "gdpr"
 }
@@ -30,7 +31,7 @@ func (s *Server) handleBrokerEmail(w http.ResponseWriter, r *http.Request) {
 	}
 
 	active := s.activeProfile(r)
-	email, err := s.tmplEngine.Render(s.configuredTemplate(), active.Profile, *b)
+	email, err := s.tmplEngine.Render(s.configuredTemplate(active.Country), active.Profile, *b)
 	if err != nil {
 		http.Error(w, "Failed to render email: "+err.Error(), http.StatusInternalServerError)
 		return
@@ -78,7 +79,7 @@ func (s *Server) handleAPIMarkSent(w http.ResponseWriter, r *http.Request) {
 		BrokerID:   b.ID,
 		BrokerName: b.Name,
 		Email:      b.Email,
-		Template:   s.configuredTemplate(),
+		Template:   emailtmpl.ResolveName(s.configuredTemplate(s.activeProfile(r).Country), *b),
 		Status:     history.StatusSent,
 		SentAt:     time.Now(),
 		SentMethod: "manual",

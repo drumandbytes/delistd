@@ -1,12 +1,15 @@
 package web
 
 import (
+	"archive/zip"
 	"encoding/json"
 	"fmt"
 	"net/http"
 	"strconv"
 	"time"
 
+	"github.com/drumandbytes/delistd/internal/complaint"
+	"github.com/drumandbytes/delistd/internal/config"
 	"github.com/drumandbytes/delistd/internal/evidence"
 	"github.com/drumandbytes/delistd/internal/history"
 	"github.com/go-chi/chi/v5"
@@ -276,24 +279,13 @@ func (s *Server) handleExport(w http.ResponseWriter, r *http.Request) {
 		}
 		since = t
 	}
-	store := s.store(w, "History database not available")
-	if store == nil {
-		return
-	}
-
 	profile := s.activeProfile(r)
-	requests, err := store.GetAllRequests(profile.ID)
-	if err != nil {
-		http.Error(w, "Failed to read requests: "+err.Error(), http.StatusInternalServerError)
-		return
-	}
-	responses, err := store.GetBrokerResponsesForExport(profile.ID)
-	if err != nil {
-		http.Error(w, "Failed to read responses: "+err.Error(), http.StatusInternalServerError)
-		return
-	}
 	now := exportNow()
-	report := evidence.Build(profile.Profile, requests, responses, s.brokers(), s.tmplEngine, since, now)
+	report, ok := s.evidenceReport(w, profile, since, now)
+	if !ok {
+		return
+	}
+	var err error
 
 	contentType := "text/html; charset=utf-8"
 	var body []byte
@@ -314,3 +306,53 @@ func (s *Server) handleExport(w http.ResponseWriter, r *http.Request) {
 
 // exportNow is the clock the evidence report's deadlines are measured against; tests pin it.
 var exportNow = time.Now
+
+// evidenceReport builds the profile's evidence report, writing the HTTP error itself on failure.
+func (s *Server) evidenceReport(w http.ResponseWriter, profile config.NamedProfile, since, now time.Time) (evidence.EvidenceReport, bool) {
+	store := s.store(w, "History database not available")
+	if store == nil {
+		return evidence.EvidenceReport{}, false
+	}
+	requests, err := store.GetAllRequests(profile.ID)
+	if err != nil {
+		http.Error(w, "Failed to read requests: "+err.Error(), http.StatusInternalServerError)
+		return evidence.EvidenceReport{}, false
+	}
+	responses, err := store.GetBrokerResponsesForExport(profile.ID)
+	if err != nil {
+		http.Error(w, "Failed to read responses: "+err.Error(), http.StatusInternalServerError)
+		return evidence.EvidenceReport{}, false
+	}
+	return evidence.Build(profile.Profile, requests, responses, s.brokers(), s.tmplEngine, since, now), true
+}
+
+// handleComplaintsZip is `delistd complaint` as a download: one letter per
+// broker past its deadline, or those named with repeated ?broker=, in the
+// authority's language unless ?lang= says otherwise.
+func (s *Server) handleComplaintsZip(w http.ResponseWriter, r *http.Request) {
+	now := exportNow()
+	report, ok := s.evidenceReport(w, s.activeProfile(r), time.Time{}, now)
+	if !ok {
+		return
+	}
+	files, _, err := complaint.Generate(&report, r.URL.Query()["broker"], r.URL.Query().Get("lang"), now)
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusBadRequest)
+		return
+	}
+	if len(files) == 0 {
+		http.Error(w, "No broker is past the response deadline without a substantive reply.", http.StatusNotFound)
+		return
+	}
+	w.Header().Set("Content-Type", "application/zip")
+	w.Header().Set("Content-Disposition", `attachment; filename="delistd-complaints.zip"`)
+	zw := zip.NewWriter(w)
+	defer func() { _ = zw.Close() }()
+	for _, f := range files {
+		fw, err := zw.Create(f.Name)
+		if err != nil {
+			return
+		}
+		_, _ = fw.Write([]byte(f.Text))
+	}
+}

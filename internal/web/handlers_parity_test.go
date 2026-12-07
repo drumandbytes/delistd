@@ -1,6 +1,8 @@
 package web
 
 import (
+	"archive/zip"
+	"bytes"
 	"encoding/json"
 	"fmt"
 	"net/http"
@@ -155,5 +157,121 @@ func TestHandleBrokerNew(t *testing.T) {
 	local, err := broker.LoadLocal()
 	if err != nil || local.FindByID("corner-shop") == nil {
 		t.Fatalf("not saved to %s (%v)", broker.LocalPath(), err)
+	}
+}
+
+func TestHandleComplaintsZip(t *testing.T) {
+	s := parityServer(t)
+	s.getConfig().Profiles[0].Country = "DE"
+	rec := httptest.NewRecorder()
+	s.handleComplaintsZip(rec, httptest.NewRequest(http.MethodGet, "/export/complaints.zip?lang=en", nil))
+	if rec.Code != http.StatusOK {
+		t.Fatalf("got %d: %s", rec.Code, rec.Body.String())
+	}
+	zr, err := zip.NewReader(bytes.NewReader(rec.Body.Bytes()), int64(rec.Body.Len()))
+	if err != nil || len(zr.File) != 1 || !strings.Contains(zr.File[0].Name, "acme") {
+		t.Fatalf("zip = %v, %v", zr, err)
+	}
+}
+
+func TestHandleComplaintsZipNeedsGDPRAuthority(t *testing.T) {
+	s := parityServer(t)
+	s.getConfig().Profiles[0].Country = "US"
+	rec := httptest.NewRecorder()
+	s.handleComplaintsZip(rec, httptest.NewRequest(http.MethodGet, "/export/complaints.zip", nil))
+	if rec.Code != http.StatusBadRequest {
+		t.Fatalf("got %d", rec.Code)
+	}
+}
+
+func TestUILanguage(t *testing.T) {
+	s := parityServer(t)
+	router := s.setupRouter()
+	get := func(accept, cookie string) string {
+		req := loopbackRequest(http.MethodGet, "/history", nil)
+		if accept != "" {
+			req.Header.Set("Accept-Language", accept)
+		}
+		if cookie != "" {
+			req.AddCookie(&http.Cookie{Name: langCookie, Value: cookie})
+		}
+		rec := httptest.NewRecorder()
+		router.ServeHTTP(rec, req)
+		return rec.Body.String()
+	}
+	en := get("", "")
+	if !strings.Contains(en, "Request History") || !strings.Contains(en, `<html lang="en">`) {
+		t.Fatal("default page is not English")
+	}
+	de := get("de-DE,de;q=0.9,en;q=0.5", "")
+	if !strings.Contains(de, "Anfrageverlauf") && strings.Contains(de, "Request History") {
+		t.Error("Accept-Language de did not translate")
+	}
+	if !strings.Contains(de, `<html lang="de">`) {
+		t.Error("html lang not set")
+	}
+	// the cookie beats the header; an unsupported language falls back to English
+	if fr := get("de", "fr"); !strings.Contains(fr, `<html lang="fr">`) {
+		t.Error("cookie should win")
+	}
+	if x := get("xx-YY", ""); !strings.Contains(x, "Request History") {
+		t.Error("unsupported language should stay English")
+	}
+
+	rec := httptest.NewRecorder()
+	form := url.Values{"lang": {"es"}, "redirect": {"/history"}}
+	req := loopbackRequest(http.MethodPost, "/api/lang", strings.NewReader(form.Encode()))
+	req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+	router.ServeHTTP(rec, req)
+	if rec.Code != http.StatusSeeOther || !strings.Contains(rec.Header().Get("Set-Cookie"), langCookie+"=es") {
+		t.Fatalf("set lang: %d %v", rec.Code, rec.Header())
+	}
+	// JSON and downloads are never rewritten
+	jreq := loopbackRequest(http.MethodGet, "/api/job/active", nil)
+	jreq.Header.Set("Accept-Language", "de")
+	jrec := httptest.NewRecorder()
+	router.ServeHTTP(jrec, jreq)
+	if strings.Contains(jrec.Header().Get("Content-Type"), "html") {
+		t.Error("expected a non-HTML response")
+	}
+}
+
+func TestLawNoticeBanner(t *testing.T) {
+	s := parityServer(t)
+	s.configPath = filepath.Join(t.TempDir(), "config.yaml")
+	s.getConfig().Profiles[0].Country = "BR"
+	router := s.setupRouter()
+	page := func() string {
+		rec := httptest.NewRecorder()
+		router.ServeHTTP(rec, loopbackRequest(http.MethodGet, "/history", nil))
+		return rec.Body.String()
+	}
+	ack := func(extra url.Values) {
+		form := url.Values{"id": {"law-lgpd"}, "redirect": {"/history"}}
+		for k, v := range extra {
+			form[k] = v
+		}
+		req := loopbackRequest(http.MethodPost, "/api/notices/ack", strings.NewReader(form.Encode()))
+		req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+		rec := httptest.NewRecorder()
+		router.ServeHTTP(rec, req)
+		if rec.Code != http.StatusSeeOther {
+			t.Fatalf("ack: %d %s", rec.Code, rec.Body.String())
+		}
+	}
+	if !strings.Contains(page(), "instead of the GDPR one") {
+		t.Fatal("banner missing for a Brazilian profile")
+	}
+	ack(url.Values{"keep_gdpr": {"1"}})
+	if strings.Contains(page(), "instead of the GDPR one") {
+		t.Error("banner still shown after dismissing")
+	}
+	if cfg := s.getConfig(); !cfg.Options.NoLocalLaw || cfg.RequestTemplate("BR") != "gdpr" {
+		t.Errorf("keep_gdpr not applied: %+v", cfg.Options)
+	}
+
+	s.getConfig().Profiles[0].Country = "DE"
+	if strings.Contains(page(), "instead of the GDPR one") {
+		t.Error("banner shown outside a local-law country")
 	}
 }

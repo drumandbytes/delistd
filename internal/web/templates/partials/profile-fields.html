@@ -17,7 +17,7 @@
 {{if .Mail}}
 <div class="border-t pt-6">
     <p class="mb-1 text-muted text-sm">Optional: dedicated email account</p>
-    <p class="mb-4 text-muted text-xs">By default this profile sends and gets its replies monitored through the account configured in <a href="/settings" class="link">Settings</a>. Give it its own account instead if you'd rather each profile send from (and get replies to) a different address - leave the address blank to use the shared account.</p>
+    <p class="mb-4 text-muted text-xs" data-t>By default this profile sends and gets its replies monitored through the account configured in <a href="/settings" class="link">Settings</a>. Give it its own account instead if you'd rather each profile send from (and get replies to) a different address - leave the address blank to use the shared account.</p>
 
     {{template "partials/mail-account.html" .Mail}}
 </div>

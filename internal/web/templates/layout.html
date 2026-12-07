@@ -1,6 +1,6 @@
 {{define "layout"}}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{.Lang}}"{{if eq .Lang "ar"}} dir="rtl"{{end}}>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -53,6 +53,20 @@
     </nav>
 
     <main id="main" tabindex="-1" class="max-w-6xl mx-auto pb-12 pt-8 px-4">
+        {{with .LawNotice}}
+        <form method="POST" action="/api/notices/ack" class="alert alert-warning mb-6" role="note">
+            <input type="hidden" name="id" value="{{.ID}}">
+            <input type="hidden" name="redirect" value="{{$.CurrentPath}}">
+            <strong class="block">Your requests now use a template written for your country's law</strong>
+            <p class="mt-1">Your profile country has its own data-protection law, so Delistd now sends a letter that cites it, in the local language, instead of the GDPR one. It has not been reviewed by a local lawyer. Your history and past requests are unchanged.</p>
+            <p class="mt-1" data-t>Template: <code>{{.Template}}</code> (<span translate="no">{{.Law}}</span>)</p>
+            <div class="flex gap-2 mt-3">
+                <button type="submit" class="btn btn-secondary">Got it</button>
+                <button type="submit" name="keep_gdpr" value="1" class="btn btn-secondary">Keep the GDPR letter</button>
+                <a href="/settings" class="btn btn-ghost">Settings</a>
+            </div>
+        </form>
+        {{end}}
         {{template "content" .}}
     </main>
 
@@ -65,12 +79,19 @@
                 </div>
                 <div class="flex gap-4 items-center text-muted text-sm">
                     <a href="https://github.com/drumandbytes/delistd" target="_blank" rel="noopener" class="gap-1.5 hover:text-primary inline-flex items-center transition-colors">{{icon "github" "w-4 h-4"}}Source code</a>
+                    <form method="POST" action="/api/lang" class="lang-switcher" translate="no">
+                        <input type="hidden" name="redirect" value="{{.CurrentPath}}">
+                        <select name="lang" data-autosubmit aria-label="Language">
+                            {{range .LangOptions}}<option value="{{.Code}}"{{if eq .Code $.Lang}} selected{{end}}>{{.Name}}</option>{{end}}
+                        </select>
+                    </form>
                     <span>{{.Version}}</span>
                 </div>
             </div>
         </div>
     </footer>
 
+    <template id="js-strings"><span data-k="Delete all failed records? This cannot be undone.">Delete all failed records? This cannot be undone.</span><span data-k="Failed to clear records">Failed to clear records</span><span data-k="Clearing...">Clearing...</span><span data-k="Sending {}/{}">Sending {}/{}</span><span data-k="Retry Failed">Retry Failed</span><span data-k="Send to All">Send to All</span><span data-k="Sending to: {}">Sending to: {}</span><span data-k="{} of {} complete ({} sent, {} failed)">{} of {} complete ({} sent, {} failed)</span><span data-k="Error:">Error:</span><span data-k="Send to all matching brokers regardless of send history?">Send to all matching brokers regardless of send history?</span><span data-k="Failed to start sending">Failed to start sending</span><span data-k="Network error: {}">Network error: {}</span><span data-k="Remove profile &quot;{}&quot;? This does not delete its existing send history - just the profile itself.">Remove profile "{}"? This does not delete its existing send history - just the profile itself.</span><span data-k="Failed to delete profile: {}">Failed to delete profile: {}</span><span data-k="Delete ALL send history (sent + failed + pending records)? This cannot be undone. Your broker database and settings are not affected.">Delete ALL send history (sent + failed + pending records)? This cannot be undone. Your broker database and settings are not affected.</span><span data-k="Failed to clear history">Failed to clear history</span><span data-k="Error: {}">Error: {}</span><span data-k="Refresh page">Refresh page</span></template>
     <script src="/static/js/app.js"></script>
 </body>
 </html>

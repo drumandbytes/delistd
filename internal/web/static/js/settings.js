@@ -16,32 +16,32 @@
 
     document.querySelectorAll('[data-delete-profile]').forEach((btn) => btn.addEventListener('click', async () => {
         const id = btn.dataset.deleteProfile;
-        if (!confirm(`Remove profile "${id}"? This does not delete its existing send history - just the profile itself.`)) return;
+        if (!confirm(t('Remove profile "{}"? This does not delete its existing send history - just the profile itself.', id))) return;
         try {
             const resp = await fetch('/settings/profiles/' + encodeURIComponent(id) + '/delete', {method: 'POST', headers: {'X-CSRF-Token': csrf()}});
             if (resp.ok) {
                 window.location.href = '/settings';
             } else {
-                alert('Failed to delete profile: ' + await resp.text());
+                alert(t('Failed to delete profile: {}', await resp.text()));
             }
         } catch (err) {
-            alert('Network error: ' + err.message);
+            alert(t('Network error: {}', err.message));
         }
     }));
 
     const clear = document.getElementById('clear-history-btn');
     if (clear) clear.addEventListener('click', async () => {
-        if (!confirm('Delete ALL send history (sent + failed + pending records)? This cannot be undone. Your broker database and settings are not affected.')) return;
+        if (!confirm(t('Delete ALL send history (sent + failed + pending records)? This cannot be undone. Your broker database and settings are not affected.'))) return;
         const result = document.getElementById('danger-zone-result');
         clear.disabled = true;
-        clear.textContent = 'Clearing...';
+        clear.textContent = t('Clearing...');
         try {
             const resp = await fetch('/api/history', {method: 'DELETE', headers: {'X-CSRF-Token': csrf()}});
             const data = await resp.json();
-            if (!resp.ok) throw new Error(data.error || 'Failed to clear history');
+            if (!resp.ok) throw new Error(data.error || t('Failed to clear history'));
             result.innerHTML = `<div class="alert alert-success">${esc(data.message)}.</div>`;
         } catch (err) {
-            result.innerHTML = `<div class="alert alert-error">Error: ${esc(err.message)}</div>`;
+            result.innerHTML = `<div class="alert alert-error">${esc(t('Error: {}', err.message))}</div>`;
         }
         clear.disabled = false;
         clear.innerHTML = window.clearHistoryLabel;
