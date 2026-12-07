@@ -25,6 +25,10 @@ type mailForm struct {
 	OAuth    bool
 	ClientID string
 	hasToken bool // a sign-in is already saved (mailFormFromConfig)
+	// NoTLS is a relay on this machine without login or encryption
+	// (use_tls: false). tlsSeen says the posted form had the checkbox, so a
+	// post without it leaves the saved setting alone.
+	NoTLS, tlsSeen bool
 }
 
 func readMailForm(r *http.Request) mailForm {
@@ -51,6 +55,12 @@ func readMailForm(r *http.Request) mailForm {
 		}
 	}
 	f.fillServers()
+	if r.FormValue("smtp_tls_seen") != "" {
+		f.tlsSeen, f.NoTLS = true, r.FormValue("smtp_tls") == ""
+	}
+	if f.NoTLS {
+		f.Username, f.Password = "", "" // config.yaml refuses a login without encryption
+	}
 	return f
 }
 
@@ -76,6 +86,7 @@ func (f *mailForm) fillServers() {
 func mailFormFromConfig(e config.EmailConfig, in *config.InboxConfig) mailForm {
 	f := mailForm{Address: e.From, Username: e.SMTP.Username, SMTPHost: e.SMTP.Host, SMTPPort: e.SMTP.Port}
 	f.hasToken = e.SMTP.Auth == config.AuthOAuth2 && e.SMTP.Password != ""
+	f.NoTLS = !e.SMTP.TLS()
 	if in != nil {
 		inbox := *in
 		config.ApplyInboxDefaults(&inbox) // provider-only blocks have no server yet
@@ -109,6 +120,10 @@ func (f mailForm) emailConfig() config.EmailConfig {
 	}
 	if f.OAuth {
 		e.SMTP.Auth, e.SMTP.ClientID = config.AuthOAuth2, f.ClientID
+	}
+	if f.NoTLS {
+		off := false
+		e.SMTP.UseTLS = &off
 	}
 	return e
 }
@@ -150,6 +165,7 @@ type mailFormView struct {
 	ClientID            string // saved OAuth app id
 	SignedIn            bool   // an OAuth sign-in is already stored for this account
 	SharedApp           bool   // Delistd's own Microsoft app is available: the guide is only for bringing your own
+	NoTLS               bool   // sending through a local relay without login or encryption
 }
 
 func newMailFormView(mode string, f mailForm, errors map[string]string) mailFormView {
@@ -169,6 +185,7 @@ func newMailFormView(mode string, f mailForm, errors map[string]string) mailForm
 		SMTPHost: f.SMTPHost, SMTPPort: f.SMTPPort, IMAPHost: f.IMAPHost, IMAPPort: f.IMAPPort,
 		Errors: errors, Providers: providersForForm(),
 		OAuth: f.OAuth, ClientID: f.ClientID, SignedIn: f.OAuth && (f.Password != "" || f.hasToken), SharedApp: config.DefaultOAuthClientID != "",
+		NoTLS: f.NoTLS,
 	}
 }
 
@@ -202,6 +219,12 @@ func providersForForm() []config.Provider {
 // validate checks the fields Mode needs; keys match the partial's inputs.
 func (f mailForm) validate(mode string, requirePassword bool) map[string]string {
 	errors := make(map[string]string)
+	if f.NoTLS && mode == "smtp" {
+		requirePassword = false // a relay without encryption takes no login
+		if f.OAuth {
+			errors["smtp_tls"] = "Microsoft sign-in needs an encrypted connection"
+		}
+	}
 	if f.Address == "" {
 		errors["mail_address"] = "Email address is required"
 	} else if email.ValidateEmail(f.Address) != nil {

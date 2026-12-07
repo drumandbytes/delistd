@@ -89,6 +89,7 @@ func (s *Server) pageRoutes() []route {
 		{mPost, "/settings/passphrase", s.handleSettingsPassphrase},
 		{mPost, "/settings/inbox", s.handleSettingsInbox},
 		{mPost, "/settings/options", s.handleSettingsOptions},
+		{mPost, "/settings/pipeline", s.handleSettingsPipeline},
 		{mPost, "/settings/automation", s.handleSettingsAutomation},
 		{mPost, "/settings/brokers/update", long(s.handleSettingsBrokersUpdate)},
 		{mGet, "/settings/profiles/new", s.handleSettingsProfileNew},

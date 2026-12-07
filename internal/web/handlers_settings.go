@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"net/http"
+	"os"
 	"slices"
 	"strconv"
 	"strings"
@@ -149,6 +150,17 @@ func (s *Server) handleSettingsInbox(w http.ResponseWriter, r *http.Request) {
 	if cfg == nil {
 		cfg = &config.Config{}
 	}
+	if r.FormValue("disable") == "1" { // the account stays saved, only the monitoring stops
+		newCfg := *cfg
+		newCfg.Inbox.Enabled = false
+		if err := s.saveConfig(&newCfg); err != nil {
+			s.renderSettingsWithMessage(w, r, "Failed to save configuration: "+err.Error(), false)
+			return
+		}
+		s.config.Store(&newCfg)
+		s.renderSettingsWithMessage(w, r, "Inbox monitoring turned off.", true)
+		return
+	}
 	form := readMailForm(r)
 	saved := cfg.Inbox
 	config.ApplyInboxDefaults(&saved) // provider-only blocks have no server yet
@@ -280,6 +292,19 @@ func (s *Server) handleSettingsOptions(w http.ResponseWriter, r *http.Request) {
 			cats = append(cats, c)
 		}
 	}
+	var excluded []string
+	for _, b := range strings.Split(r.FormValue("excluded_brokers"), ",") {
+		if b = strings.TrimSpace(b); b != "" {
+			excluded = append(excluded, b)
+		}
+	}
+	brokerFile := strings.TrimSpace(r.FormValue("broker_file"))
+	if brokerFile != "" {
+		if _, err := os.Stat(brokerFile); err != nil {
+			fail("Can't read the broker list file: " + brokerFile)
+			return
+		}
+	}
 	sendMode := ""
 	if r.FormValue("manual_send") != "" {
 		sendMode = "manual"
@@ -295,19 +320,55 @@ func (s *Server) handleSettingsOptions(w http.ResponseWriter, r *http.Request) {
 	}
 	o.Template, o.CustomTemplate, o.RateLimitMs, o.DailySendLimit = tmpl, custom, rate, daily
 	o.Regions, o.BrokerList, o.ExcludedCategories = regions, list, cats
+	o.DryRun = r.FormValue("dry_run") != ""
+	if r.Form.Has("broker_file") { // a post from an older page leaves these alone
+		o.BrokerFile, o.ExcludedBrokers = brokerFile, excluded
+	}
 	if err := s.saveConfig(&newCfg); err != nil {
 		fail("Failed to save configuration: " + err.Error())
 		return
 	}
 	s.config.Store(&newCfg)
 	_ = s.tmplEngine.SetCustom(custom) // already validated by CheckCustom
-	if list != cfg.Options.BrokerList {
+	if list != cfg.Options.BrokerList || newCfg.Options.BrokerFile != cfg.Options.BrokerFile {
 		if err := s.reloadBrokers(); err != nil {
 			fail("Saved, but reloading the broker list failed: " + err.Error())
 			return
 		}
 	}
 	s.renderSettings(w, r, map[string]interface{}{"OptionsMessage": "Request options saved.", "OptionsSuccess": true})
+}
+
+// handleSettingsPipeline saves the browser-automation settings.
+func (s *Server) handleSettingsPipeline(w http.ResponseWriter, r *http.Request) {
+	limitFormBody(w, r)
+	fail := func(msg string) {
+		s.renderSettings(w, r, map[string]interface{}{"PipelineMessage": msg, "PipelineSuccess": false})
+	}
+	if err := r.ParseForm(); err != nil {
+		fail("Failed to parse form")
+		return
+	}
+	timeout, err := strconv.Atoi(strings.TrimSpace(r.FormValue("browser_timeout_sec")))
+	if err != nil || timeout < 1 || timeout > 3600 {
+		fail("Browser timeout must be between 1 and 3600 seconds")
+		return
+	}
+	headless := r.FormValue("browser_headless") != "false"
+	defer s.lockConfig()()
+	cfg := s.getConfig()
+	if cfg == nil {
+		fail("No configuration found - run setup first")
+		return
+	}
+	newCfg := *cfg
+	newCfg.Pipeline.BrowserHeadless, newCfg.Pipeline.BrowserTimeoutSec = &headless, timeout
+	if err := s.saveConfig(&newCfg); err != nil {
+		fail("Failed to save configuration: " + err.Error())
+		return
+	}
+	s.config.Store(&newCfg)
+	s.renderSettings(w, r, map[string]interface{}{"PipelineMessage": "Browser settings saved.", "PipelineSuccess": true})
 }
 
 func (s *Server) renderSettingsWithMessage(w http.ResponseWriter, r *http.Request, message string, success bool) {
@@ -330,6 +391,7 @@ func (s *Server) renderSettings(w http.ResponseWriter, r *http.Request, extra ma
 		"Templates":   requestTemplates,
 		"Regions":     regionChoices(cfg),
 		"Passphrase":  s.passphraseView(cfg),
+		"Browser":     browserSettingsView(cfg),
 	}
 	data["InboxFolders"], data["InboxAutoArchive"] = inboxFolderFields(cfg)
 	if cfg != nil {

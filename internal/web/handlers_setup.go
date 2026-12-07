@@ -120,6 +120,9 @@ func (s *Server) handleSetupEmail(w http.ResponseWriter, r *http.Request) {
 		// Store email config in secure server-side session
 		s.updateSession(r, func(sess *Session) {
 			sess.Email = form.emailConfig()
+			if !form.tlsSeen {
+				sess.Email.SMTP.UseTLS = prev.SMTP.UseTLS
+			}
 			sess.Step = "test"
 		})
 		http.Redirect(w, r, "/setup/test", http.StatusFound)

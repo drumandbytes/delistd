@@ -52,6 +52,11 @@
                 {{template "partials/info-row.html" (dict "Label" "IMAP Server" "Value" (print .Config.Inbox.Server ":" .Config.Inbox.Port) "Last" true)}}
             </div>
             <button type="button" data-toggle="#inbox-form" class="btn btn-secondary w-full">{{icon "pencil" "w-4 h-4"}} Edit Settings</button>
+            <form method="POST" action="/settings/inbox" class="mt-2">
+                {{.CSRFField}}
+                <input type="hidden" name="disable" value="1">
+                <button type="submit" class="btn btn-ghost w-full">Turn off inbox monitoring</button>
+            </form>
             {{else}}
             <div class="bg-elevated mb-6 p-4 rounded-xl">
                 <p class="text-secondary text-sm">Enable inbox monitoring to automatically detect broker responses like confirmation links and form requirements.</p>
@@ -170,6 +175,10 @@
                         <input type="checkbox" name="manual_send" value="1" class="mt-1"{{if .Config.IsManualSend}} checked{{end}}>
                         <span>I send the emails myself <span class="block text-muted text-xs">Delistd renders each email for you to send from your own mail client and you mark it sent. No email account needed; any saved one is kept.</span></span>
                     </label>
+                    <label class="flex gap-2 items-start text-secondary">
+                        <input type="checkbox" name="dry_run" value="1" class="mt-1"{{if .Config.Options.DryRun}} checked{{end}}>
+                        <span>Dry run <span class="block text-muted text-xs">Render every email but send nothing, so you can check the wording and the list before a real send.</span></span>
+                    </label>
                     {{range .OptionsAfter}}{{template "partials/opt.html" .}}{{end}}
                     <fieldset>
                         <legend class="note">Target Regions <span class="text-xs">(none checked = all brokers)</span></legend>
@@ -181,6 +190,29 @@
                     {{if .OptionsMessage}}<p class="text-sm {{if .OptionsSuccess}}text-success{{else}}text-error{{end}}">{{.OptionsMessage}}</p>{{end}}
                 </form>
             </div>
+            {{else}}
+            <p class="text-muted">Nothing set here yet.</p>
+            {{end}}
+        {{endcard}}
+
+        {{section "sliders" "Browser Automation" "How the opt-out forms are filled in"}}
+            {{if .Config}}
+            <form method="POST" action="/settings/pipeline" class="space-y-4">
+                {{.CSRFField}}
+                <div>
+                    <label for="browser_headless" class="label">Browser window</label>
+                    <select name="browser_headless" id="browser_headless" class="input">
+                        <option value="true"{{if .Browser.Headless}} selected{{end}}>Hidden (headless)</option>
+                        <option value="false"{{if not .Browser.Headless}} selected{{end}}>Visible, so you can watch it</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="browser_timeout_sec" class="label">Timeout per browser step (seconds)</label>
+                    <input type="number" name="browser_timeout_sec" id="browser_timeout_sec" min="1" max="3600" value="{{.Browser.Timeout}}" class="input">
+                </div>
+                <button type="submit" class="btn btn-secondary w-full">Save browser settings</button>
+                {{template "partials/flash.html" (dict "Text" .PipelineMessage "OK" .PipelineSuccess)}}
+            </form>
             {{else}}
             <p class="text-muted">Nothing set here yet.</p>
             {{end}}
