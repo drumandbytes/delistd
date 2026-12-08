@@ -10074,6 +10074,8 @@ brokers:
       region: eu
       category: marketing
       notes: Sells Swedish private-person address registers. Its policy (dated 2019) gives no privacy address; this is the general support mailbox listed on its contact page.
+      countries:
+        - SE
       sources:
         - https://www.optimalkommunikation.se/tjanster/adressregister-privatpersoner
         - https://www.optimalkommunikation.se/integritetspolicy
