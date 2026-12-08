@@ -556,3 +556,59 @@ func TestClosedStoreReturnsErrors(t *testing.T) {
 		}
 	}
 }
+
+func TestSetBrokerResponseTypeStageGuards(t *testing.T) {
+	s := newTestStore(t)
+	sent := time.Now().Add(-time.Hour).Truncate(time.Second)
+	if err := s.Add(&Record{ProfileID: "default", BrokerID: "acme", BrokerName: "Acme", Email: "p@acme.example", Status: StatusSent, SentAt: sent}); err != nil {
+		t.Fatal(err)
+	}
+	add := func(at time.Time) int64 {
+		r := &BrokerResponse{ProfileID: "default", BrokerID: "acme", BrokerName: "Acme", ResponseType: "unknown", NeedsReview: true, ReceivedAt: at}
+		if err := s.AddBrokerResponse(r); err != nil {
+			t.Fatal(err)
+		}
+		return r.ID
+	}
+	stage := func() PipelineStatus {
+		stats, err := s.GetPipelineStats("default")
+		if err != nil {
+			t.Fatal(err)
+		}
+		for st, n := range stats {
+			if n == 1 {
+				return st
+			}
+		}
+		return ""
+	}
+	before := stage()
+
+	// a reply from before the latest send answers an earlier request
+	old := add(sent.Add(-time.Minute))
+	if err := s.SetBrokerResponseType(old, "default", "rejected"); err != nil {
+		t.Fatal(err)
+	}
+	if got := stage(); got != before {
+		t.Errorf("stage after an old reply = %q, want %q", got, before)
+	}
+
+	// a reply with a newer one behind it must not pull the stage back
+	first, second := add(sent.Add(10*time.Minute)), add(sent.Add(20*time.Minute))
+	if err := s.SetBrokerResponseType(second, "default", "success"); err != nil {
+		t.Fatal(err)
+	}
+	if err := s.SetBrokerResponseType(first, "default", "form_required"); err != nil {
+		t.Fatal(err)
+	}
+	if got := stage(); got != PipelineConfirmed {
+		t.Errorf("stage after setting the older of two replies = %q, want confirmed", got)
+	}
+
+	if err := s.SetBrokerResponseType(second, "nobody", "success"); err != sql.ErrNoRows {
+		t.Errorf("another profile's reply: %v, want sql.ErrNoRows", err)
+	}
+	if err := s.SetBrokerResponseType(second, "default", "bounced"); err != ErrBadReplyType {
+		t.Errorf("unassignable type: %v, want ErrBadReplyType", err)
+	}
+}
