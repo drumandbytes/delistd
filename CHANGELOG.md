@@ -1,5 +1,66 @@
 # Changelog
 
+## [3.2.0](https://github.com/drumandbytes/delistd/compare/v3.1.0...v3.2.0) (2026-12-08)
+
+
+### Features
+
+* **brokers:** add Lead Lists and MyOffers, refresh compare counts ([#380](https://github.com/drumandbytes/delistd/issues/380)) ([b52890e](https://github.com/drumandbytes/delistd/commit/b52890e7317b4ae6d5216c44c7b58032b6590fa9))
+* **history:** store account marks, logins, emailed requests and replies ([1b3da6d](https://github.com/drumandbytes/delistd/commit/1b3da6d0a5fc4f464b545b324fc3510078736bb2))
+* **i18n:** localized GDPR letters, complaint letters and reply classification ([5be3575](https://github.com/drumandbytes/delistd/commit/5be35751ac46680a6a4079e5145efaeb67d073d6))
+* **i18n:** translate the account checklist UI (72 strings) into every catalog ([07e3ae4](https://github.com/drumandbytes/delistd/commit/07e3ae4a92a4e9158bbb0dad64295cb3f90c5044))
+* **i18n:** translate the reply-type placeholder into every catalog ([71d3740](https://github.com/drumandbytes/delistd/commit/71d374072d0b56df54a29d845bfb40f88a3a0bad))
+* **i18n:** translate the set-reply-type strings into every catalog ([245cdbd](https://github.com/drumandbytes/delistd/commit/245cdbd789283b04e28cdb1b5a82a5cf04260410))
+* **i18n:** translate the web UI into 24 languages plus Russian ([95b440a](https://github.com/drumandbytes/delistd/commit/95b440a43446d0a918f11c4fda0c1aeadcf3c367))
+* **inbox:** send account deletion emails and match their replies ([0e600bd](https://github.com/drumandbytes/delistd/commit/0e600bdd70fd39e298974c1864b7375667773c1e))
+* **site:** publish the account checklist page, in the nav of every language ([14724e8](https://github.com/drumandbytes/delistd/commit/14724e82e58d4393010ad9818ead4b31fa00f558))
+* **site:** translated site pages and docs in 34 languages ([d537af3](https://github.com/drumandbytes/delistd/commit/d537af3e7c9c75cbff3d54f5b96243825f840416))
+* **social:** an account deletion checklist with country scoping and verified email routes ([ce0e9a9](https://github.com/drumandbytes/delistd/commit/ce0e9a95ee7dbd73490a99e64efd15882a1412be))
+* **template:** add Colorado Privacy Act (CPA) template and regulator support ([95ddb80](https://github.com/drumandbytes/delistd/commit/95ddb80fc8d71042a3620d917220551671c3b15d))
+* **web:** Accounts tab, marks, settings and the optional deletion email composer ([20dbd0e](https://github.com/drumandbytes/delistd/commit/20dbd0e440cd570215959c8eefc81e1657250c18))
+* **web:** set a reply's type by hand from the review page ([#392](https://github.com/drumandbytes/delistd/issues/392)) ([4f9a532](https://github.com/drumandbytes/delistd/commit/4f9a532b74a9d96051da5798f0abed2ce05e7c25))
+
+
+### Bug Fixes
+
+* **accountmail:** hold the cooldown across failed retries and serialize sends ([2f8b19f](https://github.com/drumandbytes/delistd/commit/2f8b19fac4935af0c3e94c58dfe5c37fa22569dc))
+* **audit:** make two tests independent of fsync speed and the local time zone ([085304b](https://github.com/drumandbytes/delistd/commit/085304b356e356137d07c0dc95dbb5268ff335f8))
+* **audit:** second pre-ship pass over the new code ([a79ec2f](https://github.com/drumandbytes/delistd/commit/a79ec2ff7b725fcc75835169b14fc28c9e2419ed))
+* **audit:** whole-codebase pre-ship pass ([bbb229f](https://github.com/drumandbytes/delistd/commit/bbb229f2c43d440c30ba25721a189a35138d0ff1))
+* **brokers:** drop Drobu Media and United One Resources, send Connection Holdings to its form ([486cce6](https://github.com/drumandbytes/delistd/commit/486cce689c486391f1056f94e9f9e2cc51d007df))
+* **brokers:** remove Advantage Sales & Marketing, whose Take 5 business shut down ([f39a8ed](https://github.com/drumandbytes/delistd/commit/f39a8ede65e9580c9354becd21b08c50bffacac1))
+* **brokers:** replace named-person addresses with published ones, drop five closed brokers ([e145432](https://github.com/drumandbytes/delistd/commit/e145432a320c024084b229c78df003f118219440))
+* **brokers:** route Selectabase to its web opt-out form ([2ab409d](https://github.com/drumandbytes/delistd/commit/2ab409dc043626971584357da6f3c7fbf888baa4))
+* **brokers:** scope Optimal Kommunikation to Sweden ([cec27bf](https://github.com/drumandbytes/delistd/commit/cec27bf33d01daa17654fa6a76000012dd25c30a))
+* **brokers:** scope single-country brokers to their country ([97f9ebc](https://github.com/drumandbytes/delistd/commit/97f9ebc764abee17a2ff55457cbc7b15bd941993))
+* **brokers:** use 4LegalLeads' published privacy address ([c3ad87d](https://github.com/drumandbytes/delistd/commit/c3ad87d5c0bc9c016c0f68c8e41c713a2e83b2a8))
+* **brokers:** use Advantage Credit's compliance address ([016a836](https://github.com/drumandbytes/delistd/commit/016a836de0ea46a38572566c4a05635b28af13f8))
+* **brokers:** use Bookyourdata's published privacy address and opt-out page ([f505785](https://github.com/drumandbytes/delistd/commit/f505785d360bcab09cd43e9e05e44da5f9b216dc))
+* **brokers:** use CTAM's compliance address for SmartMove requests ([97af6f2](https://github.com/drumandbytes/delistd/commit/97af6f2e5409c41b2a02bbeea8119450b432b528))
+* **brokers:** use Open Dealer Exchange's own privacy contact ([c7eb7e0](https://github.com/drumandbytes/delistd/commit/c7eb7e0fe4bfcecff599ca6ff9eb05cf5d0b29fb))
+* **browser:** type with our own SendKeys to dodge a data race inside chromedp ([76264e0](https://github.com/drumandbytes/delistd/commit/76264e076ddc1ee1a473b090f8d048231d167d55))
+* **deps:** bump chromedp to v0.24.3 ([#382](https://github.com/drumandbytes/delistd/issues/382)) ([c6f49dc](https://github.com/drumandbytes/delistd/commit/c6f49dc22d1d1ee13cafb3fcf77403efc1b1f0bc)), closes [#315](https://github.com/drumandbytes/delistd/issues/315)
+* **i18n:** correct wording found by back-translating the new strings ([11519c2](https://github.com/drumandbytes/delistd/commit/11519c2be61b040f2e0b76fd2e1e5821312210b3))
+* **i18n:** use local GDPR terms and consistent register and bounce wording ([73bbf39](https://github.com/drumandbytes/delistd/commit/73bbf397b5f4715c16ba9e19e3099442dc682d38))
+* **inbox:** drop the unsourced Fastmail authserv-id ([81016fe](https://github.com/drumandbytes/delistd/commit/81016fe61ef8d7a8497984710dbd0d0fb074dbcf))
+* **inbox:** stop guessing account reply matches ([4f0f10c](https://github.com/drumandbytes/delistd/commit/4f0f10c67babdb03dc0d6db0df7c35b2c000b97d))
+* **inbox:** trust only Authentication-Results ids with a public source ([8e4bfde](https://github.com/drumandbytes/delistd/commit/8e4bfdeaa1ce9a39b0871af8e3ae6547704347f7))
+* **mcp:** drop a redundant embedded field selector flagged by staticcheck ([f0bcc82](https://github.com/drumandbytes/delistd/commit/f0bcc829a2d3e3a1ed56fe006f3b072cbb4eb659))
+* **social:** confirm five email routes and drop Lemon8's ([be5dd11](https://github.com/drumandbytes/delistd/commit/be5dd11c5a534fe037a3ec0eac024dbd52e30770))
+* **template:** align the CPA letter and evidence wording with C.R.S. 6-1-1306 ([7842566](https://github.com/drumandbytes/delistd/commit/7842566d4ed845c9137aec4264d8e19d57a03188))
+* **template:** cite Rule 4.06(D)(i) for the suppression record ([84e44a6](https://github.com/drumandbytes/delistd/commit/84e44a68c2db48989a60983affa544add1e4de3d))
+* **template:** cite the CPA rules for suppression, processors, authentication and withheld data ([af40481](https://github.com/drumandbytes/delistd/commit/af40481214ebcce0e0e1f8b61db89d5cdabaf6ae))
+* **template:** tighten the CPA letter after legal review ([f7db798](https://github.com/drumandbytes/delistd/commit/f7db798c3a39fb1d256862f5e71db40417c2a330))
+* **web:** give the language selector its own surface so it passes contrast in dark mode ([9e3278d](https://github.com/drumandbytes/delistd/commit/9e3278d8d9c373b41c972ffd29bfa191549dafd5))
+* **web:** require a reply type, and keep an older reply from moving the stage back ([cf6f35c](https://github.com/drumandbytes/delistd/commit/cf6f35cb571857f231023cf31c1d68479209b4f3))
+* **web:** show a failed account email as failed on the composer ([4679816](https://github.com/drumandbytes/delistd/commit/467981687d285fe4461324ffd6cfb064fc0c3c8f))
+* **web:** wrap the category chips on the Accounts page instead of widening it ([c576743](https://github.com/drumandbytes/delistd/commit/c5767434a276f289fed4d1ded08e07d019dae025))
+
+
+### Performance Improvements
+
+* **inbox:** fetch the mailbox once per scan for broker and account replies ([89bb2d4](https://github.com/drumandbytes/delistd/commit/89bb2d4d3c730d6f9e329d01c5e4b44368b1801f))
+
 ## [3.1.0](https://github.com/drumandbytes/delistd/compare/v3.0.6...v3.1.0) (2026-12-03)
 
 
