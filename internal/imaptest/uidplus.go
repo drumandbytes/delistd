@@ -5,6 +5,7 @@ import (
 
 	"github.com/emersion/go-imap"
 	"github.com/emersion/go-imap-uidplus"
+	"github.com/emersion/go-imap/backend"
 	"github.com/emersion/go-imap/backend/memory"
 	"github.com/emersion/go-imap/responses"
 	"github.com/emersion/go-imap/server"
@@ -47,7 +48,15 @@ func (e *expunge) UidHandle(conn server.Conn) error { return e.expunge(conn) }
 // one) and reports each removed sequence number, highest first.
 func (e *expunge) expunge(conn server.Conn) error {
 	ctx := conn.Context()
-	mb, ok := ctx.Mailbox.(*memory.Mailbox)
+	mbx := ctx.Mailbox
+	for {
+		u, ok := mbx.(interface{ Unwrap() backend.Mailbox })
+		if !ok {
+			break
+		}
+		mbx = u.Unwrap()
+	}
+	mb, ok := mbx.(*memory.Mailbox)
 	if !ok {
 		return errors.New("no mailbox selected")
 	}

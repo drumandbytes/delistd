@@ -11,6 +11,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"strings"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -24,8 +25,9 @@ import (
 
 type Server struct {
 	// Inbox connects to this server's INBOX, archiving to "Delistd".
-	Inbox   config.InboxConfig
-	backend *memory.Backend
+	Inbox    config.InboxConfig
+	backend  *memory.Backend
+	searches atomic.Int32
 }
 
 // Options picks the extensions the test server offers.
@@ -42,7 +44,7 @@ func StartWith(t testing.TB, o Options) *Server {
 	ts := httptest.NewTLSServer(http.NotFoundHandler())
 	t.Cleanup(ts.Close)
 
-	srv := server.New(&wrapper{Backend: s.backend, move: move})
+	srv := server.New(&wrapper{Backend: s.backend, move: move, searches: &s.searches})
 	if o.UIDPlus {
 		srv.Enable(uidplusExt{})
 	}
@@ -118,32 +120,59 @@ func (s *Server) Count(t testing.TB, folder string) int {
 	return len(s.Mailbox(t, folder).Messages)
 }
 
-// wrapper lets any login name in (so two profiles' inboxes can differ) and
-// optionally adds MOVE.
+// Searches is how many UID SEARCH commands the server has served: one per
+// fetch pass over a folder, so a test can count mailbox scans.
+func (s *Server) Searches() int { return int(s.searches.Load()) }
+
+// wrapper lets any login name in (so two profiles' inboxes can differ),
+// counts searches and optionally adds MOVE.
 type wrapper struct {
 	*memory.Backend
-	move bool
+	move     bool
+	searches *atomic.Int32
 }
 
 func (b *wrapper) Login(ci *imap.ConnInfo, _, pass string) (backend.User, error) {
 	u, err := b.Backend.Login(ci, "username", pass)
-	if err != nil || !b.move {
+	if err != nil {
 		return u, err
 	}
-	return moveUser{u}, nil
+	return countUser{u, b.move, b.searches}, nil
 }
 
-type moveUser struct{ backend.User }
+type countUser struct {
+	backend.User
+	move     bool
+	searches *atomic.Int32
+}
 
-func (u moveUser) GetMailbox(name string) (backend.Mailbox, error) {
+func (u countUser) GetMailbox(name string) (backend.Mailbox, error) {
 	mb, err := u.User.GetMailbox(name)
 	if err != nil {
 		return nil, err
 	}
-	return moveMailbox{mb}, nil
+	c := countMailbox{mb, u.searches}
+	if u.move {
+		return moveMailbox{c}, nil
+	}
+	return c, nil
 }
 
+type countMailbox struct {
+	backend.Mailbox
+	searches *atomic.Int32
+}
+
+func (m countMailbox) SearchMessages(uid bool, c *imap.SearchCriteria) ([]uint32, error) {
+	m.searches.Add(1)
+	return m.Mailbox.SearchMessages(uid, c)
+}
+
+func (m countMailbox) Unwrap() backend.Mailbox { return m.Mailbox }
+
 type moveMailbox struct{ backend.Mailbox }
+
+func (m moveMailbox) Unwrap() backend.Mailbox { return m.Mailbox }
 
 func (m moveMailbox) MoveMessages(uid bool, seq *imap.SeqSet, dest string) error {
 	if err := m.CopyMessages(uid, seq, dest); err != nil {
