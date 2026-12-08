@@ -99,15 +99,15 @@ Install Delistd and finish the normal setup (`delistd serve`) first; MCP reuses 
 claude mcp add delistd -- /absolute/path/to/delistd mcp
 ```
 
-Add `--scope project` to keep it in the repo's `.mcp.json`, or leave the default to keep it local to you. Put the tools that act on a prompt in your Claude Code permissions (`ask` rules for `mcp__delistd__begin_batch`, `mcp__delistd__retry_action`, `mcp__delistd__send_request` and `mcp__delistd__browser_action`) and do not allow the Bash tool for `delistd` commands.
+`--` separates Claude's own options from the server command. The default scope is `local` (you, this project); `--scope project` writes the repo's `.mcp.json` for everyone, `--scope user` covers all your projects ([Claude Code MCP docs](https://code.claude.com/docs/en/mcp)). Put the tools that act on a prompt in your Claude Code permissions (`permissions.ask` entries in `settings.json` for `mcp__delistd__begin_batch`, `mcp__delistd__retry_action`, `mcp__delistd__send_request` and `mcp__delistd__browser_action`) and do not allow the Bash tool for `delistd` commands.
 
 ### Codex
 
-Merge [examples/codex-mcp.toml](../examples/codex-mcp.toml) into `~/.codex/config.toml` or the project's `.codex/config.toml`, replace the path, then check with `codex mcp get delistd`.
+Merge [examples/codex-mcp.toml](../examples/codex-mcp.toml) into `~/.codex/config.toml` or the project's `.codex/config.toml`, replace the path, then check with `codex mcp list`. Codex reads project-level `.codex/config.toml` only for trusted projects ([Codex MCP documentation](https://developers.openai.com/codex/mcp)).
 
 ### Any other MCP client
 
-Delistd is a local stdio server. In clients that take a JSON config the entry usually looks like this; the file name and top-level key differ by client, so check yours:
+Delistd is a local stdio server. In clients that take a JSON config the entry usually looks like this; the file name and top-level key differ by client, so check yours. Claude Desktop (`claude_desktop_config.json`) uses `mcpServers`, as above; VS Code's editor-managed `.vscode/mcp.json` uses `servers` instead ([VS Code reference](https://code.visualstudio.com/docs/agents/reference/mcp-configuration)). Cursor: not verified.
 
 ```json
 {
