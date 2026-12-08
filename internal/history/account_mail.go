@@ -1,8 +1,9 @@
 package history
 
 import (
-	"database/sql"
+	"errors"
 	"fmt"
+	"strings"
 	"time"
 )
 
@@ -22,7 +23,6 @@ type AccountRequest struct {
 	Error      string
 	SentAt     time.Time
 	ReplyType  string // type of the latest reply, empty while waiting
-	ReplyAt    time.Time
 }
 
 // AccountReply is one answer to an AccountRequest.
@@ -67,10 +67,17 @@ func (s *Store) migrateAccountMail() error {
 	return nil
 }
 
+// ErrBadAccountLogin is returned for a login that is too long or spans lines.
+var ErrBadAccountLogin = errors.New("that login is too long or has a line break")
+
 // SetAccountLogin remembers the address or username the account was
 // registered under; an empty login forgets it.
 func (s *Store) SetAccountLogin(profileID, platformID, login string) error {
 	profileID = normalizeProfileID(profileID)
+	login = strings.TrimSpace(login)
+	if len(login) > 200 || strings.ContainsAny(login, "\r\n") {
+		return ErrBadAccountLogin
+	}
 	if login == "" {
 		_, err := s.exec(`DELETE FROM account_logins WHERE profile_id = ? AND platform_id = ?`, profileID, platformID)
 		return err
@@ -112,8 +119,7 @@ func (s *Store) AddAccountRequest(r *AccountRequest) error {
 }
 
 const accountRequestCols = `r.id, r.profile_id, r.platform_id, r.to_addr, r.subject, r.body, r.message_id, r.method, r.status, r.error, r.sent_at,
-	COALESCE((SELECT type FROM account_replies WHERE request_id = r.id ORDER BY received_at DESC, id DESC LIMIT 1), ''),
-	(SELECT MAX(received_at) FROM account_replies WHERE request_id = r.id)`
+	COALESCE((SELECT type FROM account_replies WHERE request_id = r.id ORDER BY received_at DESC, id DESC LIMIT 1), '')`
 
 func scanAccountRequests(s *Store, where string, args ...any) ([]AccountRequest, error) {
 	rows, err := s.query(`SELECT `+accountRequestCols+` FROM account_requests r WHERE `+where+` ORDER BY r.sent_at, r.id`, args...)
@@ -124,20 +130,29 @@ func scanAccountRequests(s *Store, where string, args ...any) ([]AccountRequest,
 	var out []AccountRequest
 	for rows.Next() {
 		var r AccountRequest
-		var replyAt sql.NullString
 		if err := rows.Scan(&r.ID, &r.ProfileID, &r.PlatformID, &r.To, &r.Subject, &r.Body, &r.MessageID, &r.Method,
-			&r.Status, &r.Error, &r.SentAt, &r.ReplyType, &replyAt); err != nil {
+			&r.Status, &r.Error, &r.SentAt, &r.ReplyType); err != nil {
 			return nil, err
 		}
-		r.ReplyAt = parseFlexibleTimeString(replyAt)
 		out = append(out, r)
 	}
 	return out, rows.Err()
 }
 
-// AccountRequests maps platform id to the latest request of one profile.
+// AccountRequests maps platform id to the latest request of one profile,
+// failed or not.
 func (s *Store) AccountRequests(profileID string) (map[string]AccountRequest, error) {
-	list, err := scanAccountRequests(s, `r.profile_id = ?`, normalizeProfileID(profileID))
+	return s.accountRequestsWhere(profileID, `r.profile_id = ?`)
+}
+
+// SentAccountRequests is AccountRequests limited to requests that went out,
+// so a failed retry doesn't hide the cooldown or the replies.
+func (s *Store) SentAccountRequests(profileID string) (map[string]AccountRequest, error) {
+	return s.accountRequestsWhere(profileID, `r.profile_id = ? AND r.status = 'sent'`)
+}
+
+func (s *Store) accountRequestsWhere(profileID, where string) (map[string]AccountRequest, error) {
+	list, err := scanAccountRequests(s, where, normalizeProfileID(profileID))
 	if err != nil {
 		return nil, err
 	}
@@ -154,10 +169,10 @@ func (s *Store) SentAccountRequestsSince(since time.Time) ([]AccountRequest, err
 	return scanAccountRequests(s, `r.status = 'sent' AND r.sent_at >= ?`, since.UTC())
 }
 
-// AccountReplies lists the replies to one profile's latest request for a platform.
+// AccountReplies lists the replies to one profile's latest sent request for a platform.
 func (s *Store) AccountReplies(profileID, platformID string) ([]AccountReply, error) {
 	rows, err := s.query(`SELECT p.id, p.request_id, p.message_id, p.from_addr, p.subject, p.body, p.type, p.confirm_url, p.form_url, p.received_at
-		FROM account_replies p WHERE p.request_id = (SELECT MAX(id) FROM account_requests WHERE profile_id = ? AND platform_id = ?)
+		FROM account_replies p WHERE p.request_id = (SELECT MAX(id) FROM account_requests WHERE profile_id = ? AND platform_id = ? AND status = 'sent')
 		ORDER BY p.received_at, p.id`, normalizeProfileID(profileID), platformID)
 	if err != nil {
 		return nil, err
@@ -185,21 +200,6 @@ func (s *Store) AddAccountReplyIfNew(p *AccountReply) (bool, error) {
 	}
 	n, err := res.RowsAffected()
 	return n > 0, err
-}
-
-// DeleteAccountMail clears one profile's logins, requests and replies.
-func (s *Store) DeleteAccountMail(profileID string) error {
-	profileID = normalizeProfileID(profileID)
-	for _, q := range []string{
-		`DELETE FROM account_replies WHERE request_id IN (SELECT id FROM account_requests WHERE profile_id = ?)`,
-		`DELETE FROM account_requests WHERE profile_id = ?`,
-		`DELETE FROM account_logins WHERE profile_id = ?`,
-	} {
-		if _, err := s.exec(q, profileID); err != nil {
-			return fmt.Errorf("failed to clear account emails: %w", err)
-		}
-	}
-	return nil
 }
 
 func (s *Store) countAccountRequestsSince(profileID string, since time.Time) (int, error) {

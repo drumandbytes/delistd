@@ -67,8 +67,8 @@ type InboxConfig struct {
 	ArchiveFolder string `yaml:"archive_folder"`      // Folder to archive emails to (default: "Delistd")
 	// AccountReplies is what a scan does with replies to account deletion
 	// emails: "folder" (default) moves them to ArchiveFolder, "read" marks
-	// them read in place, "label" adds a Gmail label and leaves them in the inbox (read
-	// in place elsewhere), "leave" does nothing.
+	// them read in place, "label" adds a Gmail label and leaves them in the
+	// inbox (on non-Gmail it marks them read), "leave" does nothing.
 	AccountReplies string `yaml:"account_replies,omitempty"`
 }
 

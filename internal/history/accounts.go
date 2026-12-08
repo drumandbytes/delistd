@@ -56,14 +56,12 @@ func (s *Store) AccountMarks(profileID string) (map[string]string, error) {
 	return marks, rows.Err()
 }
 
-// DeleteAccountMarks clears every mark of one profile.
+// DeleteAccountMarks clears every mark of one profile. Requests, replies and
+// logins stay, so the send cooldown survives.
 func (s *Store) DeleteAccountMarks(profileID string) (int64, error) {
 	r, err := s.exec(`DELETE FROM account_marks WHERE profile_id = ?`, normalizeProfileID(profileID))
 	if err != nil {
 		return 0, fmt.Errorf("failed to clear account marks: %w", err)
-	}
-	if err := s.DeleteAccountMail(profileID); err != nil {
-		return 0, err
 	}
 	return r.RowsAffected()
 }

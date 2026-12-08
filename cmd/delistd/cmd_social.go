@@ -79,9 +79,8 @@ func socialCmd() *cobra.Command {
 	return cmd
 }
 
-// socialSettings are the active profile's country ("" when there is no
-// config, no single profile to pick, or no country on it) and the saved
-// checklist preferences (all categories when there is no config).
+// socialSettings returns the active profile's country ("" if none can be picked) and the saved
+// checklist prefs (all categories without a config).
 func socialSettings() (string, config.SocialPrefs) {
 	cfg, err := config.LoadWithoutPasswords(resolveConfigPath())
 	if err != nil {
@@ -316,7 +315,7 @@ func runSocialMarks(args []string, mark string, mine bool) error {
 	if err != nil {
 		return err
 	}
-	reqs, _ := store.AccountRequests(p.ID)
+	reqs, _ := store.SentAccountRequests(p.ID)
 	var n int
 	for _, pl := range social.All() {
 		if st := marks[pl.ID]; st != "" {
@@ -325,8 +324,12 @@ func runSocialMarks(args []string, mark string, mine bool) error {
 			}
 			n++
 			line := fmt.Sprintf("  %-32s %-8s %s", pl.ID, st, pl.Name)
-			if r, ok := reqs[pl.ID]; ok && r.Status == "sent" {
-				line += "  (" + accountmail.Note(r) + ")"
+			if r, ok := reqs[pl.ID]; ok {
+				if r.ReplyType == "" {
+					line += "  (emailed " + r.SentAt.Format("2 Jan") + ", waiting for a reply)"
+				} else {
+					line += "  (reply: " + r.ReplyType + ")"
+				}
 			}
 			fmt.Println(line)
 		}
@@ -387,7 +390,7 @@ func runSocialEmail(cmd *cobra.Command, id, login string, send, sent bool) error
 	manual := cfg.IsManualSend() || !from.Configured()
 	switch {
 	case sent:
-		if _, err := accountmail.MarkSent(store, np, p, draft.Subject, draft.Body); err != nil {
+		if _, err := accountmail.MarkSent(cfg, store, np, p, draft.Subject, draft.Body); err != nil {
 			return err
 		}
 		fmt.Println("Recorded as sent.")

@@ -40,8 +40,7 @@ type categoryChip struct {
 
 // handleAccounts is the web view of `delistd social`: the platforms popular
 // where the profile lives (limited to the saved categories) by default,
-// everything by search or category. It is rendered by this server; nothing
-// leaves the machine.
+// everything by search or category.
 func (s *Server) handleAccounts(w http.ResponseWriter, r *http.Request) {
 	var prefs config.SocialPrefs
 	if cfg := s.getConfig(); cfg != nil {
@@ -103,7 +102,7 @@ func (s *Server) handleAccounts(w http.ResponseWriter, r *http.Request) {
 	var mv mailView
 	if prefs.Email && s.historyStore != nil {
 		mv.On = true
-		mv.Reqs, _ = s.historyStore.AccountRequests(profileID)
+		mv.Reqs, _ = s.historyStore.SentAccountRequests(profileID)
 	}
 	var needsYou []accountRow
 	for id, req := range mv.Reqs {
