@@ -518,6 +518,7 @@
  "The OS schedule keeps working with this app closed; the in-app option only runs while it's open.": "Operētājsistēmas grafiks darbojas arī ar aizvērtu šo lietotni; lietotnes iekšējā opcija darbojas tikai tad, kad tā ir atvērta.",
  "The email bounced": "E-pasts atlēca",
  "The email bounced: record it as failed so it's retried": "E-pasts atlēca: ierakstiet to kā neizdevušos, lai tiktu mēģināts vēlreiz",
+ "The email could not be sent": "E-pastu neizdevās nosūtīt",
  "The list ships with Delistd and is updated in the public repository as brokers appear, move or shut down. Fetching it only downloads the list - nothing about you is sent.": "Saraksts tiek piegādāts kopā ar Delistd un tiek atjaunināts publiskajā repozitorijā, kad brokeri parādās, pārceļas vai aizveras. Tā ielāde tikai lejupielādē sarakstu - nekas par jums netiek nosūtīts.",
  "The rest: {} for other countries": "Pārējie: {} citām valstīm",
  "The same report as JSON": "Tas pats pārskats kā JSON",

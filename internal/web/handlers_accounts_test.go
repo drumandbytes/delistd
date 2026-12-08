@@ -7,6 +7,9 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+	"time"
+
+	"github.com/drumandbytes/delistd/internal/history"
 )
 
 func accountsGet(s *Server, target string) *httptest.ResponseRecorder {
@@ -123,8 +126,13 @@ func TestClearHistoryChoosesWhatToDelete(t *testing.T) {
 	if rec := del("?what=requests"); rec.Code != http.StatusOK || requests() != 0 || marks() != 1 {
 		t.Fatalf("requests only: %d, %d requests, %d marks", rec.Code, requests(), marks())
 	}
-	if rec := del("?what=accounts"); rec.Code != http.StatusOK || marks() != 0 {
-		t.Fatalf("accounts: %d, %d marks", rec.Code, marks())
+	_ = s.historyStore.AddAccountRequest(&history.AccountRequest{ProfileID: "default", PlatformID: "kick", To: "support@kick.com", Subject: "s", Body: "b",
+		Method: history.AccountMailSMTP, Status: "sent", SentAt: time.Now()})
+	if rec := del("?what=accounts"); rec.Code != http.StatusOK || marks() != 0 || !strings.Contains(rec.Body.String(), "1 account mark(s)") {
+		t.Fatalf("accounts: %d, %d marks, %s", rec.Code, marks(), rec.Body.String())
+	}
+	if reqs, _ := s.historyStore.AccountRequests("default"); len(reqs) != 1 {
+		t.Error("clearing marks dropped the sent request and its cooldown")
 	}
 	if rec := del(""); rec.Code != http.StatusOK || !strings.Contains(rec.Body.String(), "history record") {
 		t.Errorf("default should clear requests: %s", rec.Body.String())

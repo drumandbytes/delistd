@@ -13,6 +13,7 @@
     {{if .Request.ID}}
     <div class="card mb-4 p-6">
         <h2 class="emph mb-1">{{template "partials/mail-note.html" .Request}}</h2>
+        {{if .Request.Error}}<p class="note text-warning">{{.Request.Error}}</p>{{end}}
         <p class="note">To {{.Request.To}}, {{.Request.SentAt.Format "2 Jan 2006"}}{{if eq .Request.Method "manual"}} (sent from your own mail app){{end}}.</p>
         {{range .Replies}}
         <div class="border-t mt-4 pt-4">

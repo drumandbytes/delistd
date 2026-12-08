@@ -518,6 +518,7 @@
  "The OS schedule keeps working with this app closed; the in-app option only runs while it's open.": "Az operációs rendszer ütemezése az alkalmazás bezárása után is működik; az alkalmazáson belüli lehetőség csak nyitott alkalmazás mellett fut.",
  "The email bounced": "Az e-mail visszapattant",
  "The email bounced: record it as failed so it's retried": "Az e-mail visszapattant: rögzítse sikertelenként, hogy újra megpróbálják",
+ "The email could not be sent": "Az e-mailt nem sikerült elküldeni",
  "The list ships with Delistd and is updated in the public repository as brokers appear, move or shut down. Fetching it only downloads the list - nothing about you is sent.": "A lista a Delistd része, és a nyilvános tárolóban frissül, ahogy adatkereskedők jelennek meg, költöznek vagy szűnnek meg. A letöltés csak a listát tölti le - Önről semmi sem kerül elküldésre.",
  "The rest: {} for other countries": "A többi: {} más országokhoz",
  "The same report as JSON": "Ugyanez a jelentés JSON-ként",

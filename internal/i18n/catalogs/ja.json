@@ -518,6 +518,7 @@
  "The OS schedule keeps working with this app closed; the in-app option only runs while it's open.": "OS のスケジュールはアプリを閉じていても動作します。アプリ内のオプションは、アプリを開いている間だけ動作します。",
  "The email bounced": "メールが返送されました",
  "The email bounced: record it as failed so it's retried": "メールが配信エラーになりました。失敗として記録し、再試行されるようにします",
+ "The email could not be sent": "メールを送信できませんでした",
  "The list ships with Delistd and is updated in the public repository as brokers appear, move or shut down. Fetching it only downloads the list - nothing about you is sent.": "この一覧は Delistd に同梱されており、ブローカーの登場、移転、閉鎖に合わせて公開リポジトリで更新されます。取得するのは一覧のダウンロードのみで、お客様に関する情報は送信されません。",
  "The rest: {} for other countries": "その他: 他の国向けが {} 件",
  "The same report as JSON": "同じレポートを JSON で",

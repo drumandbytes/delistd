@@ -518,6 +518,7 @@
  "The OS schedule keeps working with this app closed; the in-app option only runs while it's open.": "Razpored OS deluje tudi, ko je aplikacija zaprta; možnost v aplikaciji teče le, dokler je odprta.",
  "The email bounced": "E-poštno sporočilo se je vrnilo",
  "The email bounced: record it as failed so it's retried": "E-pošta se je vrnila: zabeležite jo kot neuspelo, da bo ponovno poskušena",
+ "The email could not be sent": "E-poštnega sporočila ni bilo mogoče poslati",
  "The list ships with Delistd and is updated in the public repository as brokers appear, move or shut down. Fetching it only downloads the list - nothing about you is sent.": "Seznam je priložen Delistd in se posodablja v javnem repozitoriju, ko se posredniki pojavijo, preselijo ali prenehajo delovati. Pridobivanje samo prenese seznam - o vas se ne pošlje nič.",
  "The rest: {} for other countries": "Ostalo: {} za druge države",
  "The same report as JSON": "Isto poročilo kot JSON",

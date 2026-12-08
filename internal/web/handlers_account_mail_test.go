@@ -66,6 +66,20 @@ func TestAccountEmailComposeAndSend(t *testing.T) {
 	}
 }
 
+func TestAccountEmailShowsFailedSend(t *testing.T) {
+	s := parityServer(t)
+	cfg := *s.getConfig()
+	cfg.Social.Email = true
+	s.config.Store(&cfg)
+	_ = s.historyStore.SetAccountMark("default", "kick", "have")
+	_ = s.historyStore.AddAccountRequest(&history.AccountRequest{ProfileID: "default", PlatformID: "kick", To: "support@kick.com", Subject: "s", Body: "b",
+		Method: history.AccountMailSMTP, Status: "failed", Error: "550 relay denied", SentAt: time.Now()})
+	body := accountMailReq(s, s.handleAccountEmail, http.MethodGet, "kick", nil).Body.String()
+	if !strings.Contains(body, "could not be sent") || !strings.Contains(body, "550 relay denied") || strings.Contains(body, "waiting for a reply") {
+		t.Errorf("failed send not shown as failed:\n%s", body)
+	}
+}
+
 func TestAccountEmailOffByDefault(t *testing.T) {
 	s := parityServer(t)
 	_ = s.historyStore.SetAccountMark("default", "kick", "have")

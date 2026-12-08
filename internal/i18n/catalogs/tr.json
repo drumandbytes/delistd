@@ -518,6 +518,7 @@
  "The OS schedule keeps working with this app closed; the in-app option only runs while it's open.": "İşletim sistemi zamanlaması uygulama kapalıyken de çalışmaya devam eder; uygulama içi seçenek yalnızca uygulama açıkken çalışır.",
  "The email bounced": "E-posta geri döndü",
  "The email bounced: record it as failed so it's retried": "E-posta geri döndü: yeniden denenmesi için başarısız olarak kaydedin",
+ "The email could not be sent": "E-posta gönderilemedi",
  "The list ships with Delistd and is updated in the public repository as brokers appear, move or shut down. Fetching it only downloads the list - nothing about you is sent.": "Liste Delistd ile birlikte gelir ve aracılar ortaya çıktıkça, taşındıkça veya kapandıkça herkese açık depoda güncellenir. Listeyi almak yalnızca listeyi indirir; hakkınızda hiçbir şey gönderilmez.",
  "The rest: {} for other countries": "Geri kalanlar: diğer ülkeler için {}",
  "The same report as JSON": "Aynı rapor JSON olarak",
