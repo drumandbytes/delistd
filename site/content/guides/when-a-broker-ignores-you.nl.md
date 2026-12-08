@@ -7,7 +7,7 @@ De meeste brokers voldoen zodra een verzoek binnen is: het verzoek zelf, en de a
 
 ## 1. Ken de termijn
 
-- GDPR (EU/EER): een maand na de dag waarop de verwerkingsverantwoordelijke het verzoek ontving. Te verlengen met maximaal twee maanden, alleen als hij u dat binnen de eerste maand met redenen heeft meegedeeld.
+- AVG (EU/EER): een maand na de dag waarop de verwerkingsverantwoordelijke het verzoek ontving. Te verlengen met maximaal twee maanden, alleen als hij u dat binnen de eerste maand met redenen heeft meegedeeld.
 - UK GDPR: hetzelfde, een maand, te verlengen met twee.
 - CCPA (Californië): 45 dagen, eenmaal te verlengen tot in totaal 90 met kennisgeving.
 - Andere Amerikaanse staatswetten: doorgaans 45 dagen (sommige 30), vaak met één verlenging.
@@ -30,7 +30,7 @@ Een klacht staat sterker als u kunt aantonen:
 
 ## 3. Kies de juiste toezichthoudende autoriteit
 
-Op grond van artikel 77 GDPR kunt u een klacht indienen bij de gegevensbeschermingsautoriteit van het EU/EER-land waar u woont, waar u werkt of waar de inbreuk plaatsvond, naar keuze. De [pagina met toezichthouders](/nl/authorities/) vermeldt ze allemaal; `delistd export` noemt ook die van uw land.
+Op grond van artikel 77 AVG kunt u een klacht indienen bij de gegevensbeschermingsautoriteit van het EU/EER-land waar u woont, waar u werkt of waar de inbreuk plaatsvond, naar keuze. De [pagina met toezichthouders](/nl/authorities/) vermeldt ze allemaal; `delistd export` noemt ook die van uw land.
 
 - Grensoverschrijdende brokers: u dient de klacht nog steeds in bij uw *eigen* autoriteit. Bij een bedrijf dat in meerdere EU-landen actief is, stemt die autoriteit af met de "leidende" autoriteit van de broker volgens het one-stop-shop-mechanisme; u hoeft niet uit te zoeken welke dat is of in het buitenland te klagen.
 - Duitsland: voor een klacht tegen een particulier bedrijf gaat u naar de toezichthouder van uw eigen deelstaat (Land), niet naar de federale BfDI. De site van de BfDI verwijst naar de lijst van de 16 deelstaatautoriteiten.
@@ -57,7 +57,7 @@ U hebt geen advocaat nodig en u hoeft geen specifieke schade te hebben geleden.
 
 ## 6. Schadevergoeding
 
-Artikel 82 GDPR geeft recht op schadevergoeding voor materiële *of* immateriële schade (waaronder leed) veroorzaakt door een inbreuk. Vorderingen lopen via de gewone burgerlijke rechter van uw land, vaak via een eenvoudige procedure voor kleine vorderingen. De bedragen die voor één genegeerd wissingsverzoek worden toegekend zijn bescheiden, maar de mogelijkheid bestaat.
+Artikel 82 AVG geeft recht op schadevergoeding voor materiële *of* immateriële schade (waaronder leed) veroorzaakt door een inbreuk. Vorderingen lopen via de gewone burgerlijke rechter van uw land, vaak via een eenvoudige procedure voor kleine vorderingen. De bedragen die voor één genegeerd wissingsverzoek worden toegekend zijn bescheiden, maar de mogelijkheid bestaat.
 
 ## 7. noyb en collectieve routes
 

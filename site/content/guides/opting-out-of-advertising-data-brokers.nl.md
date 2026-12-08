@@ -9,7 +9,7 @@ Ze hebben zelden een nette "verwijder mij"-pagina. Maar dezelfde wetten gelden, 
 
 ## De aanpak
 
-Stuur elk van hen een GDPR-wissingsverzoek (EU/EER) of een CCPA-verwijderverzoek (Californië). Delistd doet dit in bulk: daar dient `delistd send` voor, of u verstuurt ze met de hand met `delistd draft` / `delistd send --manual`.
+Stuur elk van hen een AVG-wissingsverzoek (EU/EER) of een CCPA-verwijderverzoek (Californië). Delistd doet dit in bulk: daar dient `delistd send` voor, of u verstuurt ze met de hand met `delistd draft` / `delistd send --manual`.
 
 Heeft Delistd voor een broker geen werkend e-mailadres, kijk dan op de website van het bedrijf naar een privacypagina of een pagina met "uw privacykeuzes"; adtechbedrijven die onder de Amerikaanse staatswetten vallen hebben die steeds vaker.
 

@@ -129,7 +129,7 @@ O **Send to All** envia e-mail aos brokers que aceitam pedidos por e-mail (mais 
 
 Alguns brokers respondem com um link para clicar ou um formulário para preencher. O Delistd os lista na página **Pipeline**, para você ver o que precisa de você. As [respostas dos brokers](broker-replies.md) explicam o que significa cada tipo de resposta.
 
-Seu país determina a carta. Perfis da UE, do EEE e do Reino Unido enviam a carta do RGPD, e no idioma do broker quando existe tradução. Brasil, México, Argentina e África do Sul recebem uma carta escrita para a própria lei, e moradores do Colorado podem escolher a carta do Colorado Privacy Act em **Settings**. O [templates.md](templates.md) traz a lista.
+Seu país determina a carta. Perfis da UE, do EEE e do Reino Unido enviam a carta do GDPR, e no idioma do broker quando existe tradução. Brasil, México, Argentina e África do Sul recebem uma carta escrita para a própria lei, e moradores do Colorado podem escolher a carta do Colorado Privacy Act em **Settings**. O [templates.md](templates.md) traz a lista.
 
 Os brokers voltam a listar as pessoas com o tempo, por isso repita a cada poucas semanas. Para que o Delistd faça isso automaticamente, abra **Settings > Automation** e instale o agendamento.
 
