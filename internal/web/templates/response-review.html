@@ -2,7 +2,7 @@
 <div class="fade-in-up space-y-6">
     <div class="page-head">
         <div class="flex gap-4 items-center">
-            <a href="/tasks" class="btn btn-ghost p-2">
+            <a href="/tasks" class="btn btn-ghost p-2" aria-label="Back to tasks">
                 {{icon "arrow-left" "w-5 h-5"}}
             </a>
             <div>
@@ -57,6 +57,9 @@
                         <dd class="text-primary text-sm">{{percent .Response.Confidence}}</dd>
                     </div>
                 </dl>
+                {{if .Response.NeedsReview}}
+                <p class="mt-4 note">Flagged because the classifier was not sure, or the sender could not be verified (no DMARC or DKIM pass, and no reply to a message Delistd sent). Mark Reviewed only clears the flag; it does not change the broker's status.</p>
+                {{end}}
                 {{if or .Response.FormURL .Response.ConfirmURL}}
                 <div class="mt-4 space-y-2">
                     {{if .Response.FormURL}}

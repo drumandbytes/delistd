@@ -35,3 +35,19 @@ func TestScreenshotFilesAreNamedByTheirFormat(t *testing.T) {
 		}
 	}
 }
+
+func TestScreenshotsInTheSameSecondKeepDistinctNames(t *testing.T) {
+	b := requireChrome(t)
+	b.config.ScreenshotDir = t.TempDir()
+	a, err := b.takeScreenshotQuality(b.ctx, "acme", "shot", 90)
+	if err != nil {
+		t.Fatal(err)
+	}
+	c, err := b.takeScreenshotQuality(b.ctx, "acme", "shot", 90)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if a == c {
+		t.Fatalf("two screenshots share the name %q", a)
+	}
+}

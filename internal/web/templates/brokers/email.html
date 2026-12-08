@@ -7,11 +7,12 @@
 
     <h1 class="font-bold font-display mb-1 text-2xl text-primary">{{.Broker.Name}}</h1>
     <p class="mb-6 text-secondary">Send this removal request from your own mail client, then mark it sent.</p>
+    <p class="mb-6 note">Delistd sends nothing from this page. Mark sent records the request as sent by hand today: the broker is then skipped for 25 days, and the response deadline in the evidence report counts from today. Click it only after you have really sent the email.</p>
 
     <div class="card mb-4 p-6">
         <div class="flex flex-wrap gap-2 mb-4">
             <a href="{{.MailtoURL}}" class="btn btn-primary">Open in mail app</a>
-            <button type="button" class="btn btn-secondary" onclick="copyEmail(this)">Copy email text</button>
+            <button type="button" class="btn btn-secondary" data-copy-email data-to="{{.Broker.Email}}" data-subject="{{.Subject}}">Copy email text</button>
             <button
                 class="btn btn-ghost"
                 hx-post="/api/brokers/{{.Broker.ID}}/mark-sent"
@@ -37,16 +38,7 @@
     {{end}}
 </div>
 
-<script>
-function copyEmail(btn) {
-    var text = "To: {{.Broker.Email}}\nSubject: {{.Subject}}\n\n" + document.getElementById('email-body').textContent;
-    navigator.clipboard.writeText(text).then(function () {
-        var orig = btn.textContent;
-        btn.textContent = 'Copied';
-        setTimeout(function () { btn.textContent = orig; }, 1500);
-    });
-}
-</script>
+
 {{end}}
 
 {{template "layout" .}}

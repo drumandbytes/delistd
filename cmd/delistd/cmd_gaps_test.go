@@ -147,6 +147,7 @@ func TestUpdateBrokersCheckAndOwnEntries(t *testing.T) {
 type stubBrowser struct {
 	results map[string]*browser.FormResult
 	err     error
+	domains [][]string
 }
 
 func (s *stubBrowser) NavigateAndFill(url, brokerID string, _ bool) (*browser.FormResult, error) {
@@ -155,7 +156,8 @@ func (s *stubBrowser) NavigateAndFill(url, brokerID string, _ bool) (*browser.Fo
 	}
 	return s.results[url], nil
 }
-func (s *stubBrowser) Close() {}
+func (s *stubBrowser) SetAllowedDomains(d []string) { s.domains = append(s.domains, d) }
+func (s *stubBrowser) Close()                       {}
 
 func TestFillResults(t *testing.T) {
 	stub := &stubBrowser{results: map[string]*browser.FormResult{
@@ -165,11 +167,10 @@ func TestFillResults(t *testing.T) {
 		"https://acme.example/partial": {ErrorMessage: "submit failed: no button"},
 	}}
 	var gotCfg browser.BrowserConfig
-	var gotDomains []string
 	orig := newFormBrowser
 	t.Cleanup(func() { newFormBrowser = orig })
-	newFormBrowser = func(cfg browser.BrowserConfig, _ *config.Profile, domains []string) (formBrowser, error) {
-		gotCfg, gotDomains = cfg, domains
+	newFormBrowser = func(cfg browser.BrowserConfig, _ *config.Profile, _ []string) (formBrowser, error) {
+		gotCfg = cfg
 		return stub, nil
 	}
 
@@ -193,8 +194,14 @@ func TestFillResults(t *testing.T) {
 	if gotCfg.Headless || gotCfg.Timeout != 12*time.Second || !strings.HasSuffix(gotCfg.ScreenshotDir, filepath.Join(".delistd", "screenshots")) {
 		t.Errorf("browser config = %+v", gotCfg)
 	}
-	if !strings.Contains(strings.Join(gotDomains, ","), "wwwco.example") {
-		t.Errorf("www. website not allowlisted bare: %v", gotDomains)
+	// each form is limited to its own broker's domains
+	for _, d := range stub.domains {
+		if j := strings.Join(d, ","); !strings.Contains(j, "acme.example") || strings.Contains(j, "wwwco.example") {
+			t.Errorf("allowlist for an acme form = %v", d)
+		}
+	}
+	if len(stub.domains) != 4 {
+		t.Errorf("allowlist set %d times, want once per form", len(stub.domains))
 	}
 	store, _ = history.NewStore(history.DBPathFor(e.cfgPath))
 	tasks, _ := store.GetPendingTasks("default", history.TaskCaptcha, "pending")
@@ -218,6 +225,18 @@ func TestFillResults(t *testing.T) {
 	}
 	if _, err := e.run(t, "", "--profile", "default", "fill", "--url", "https://acme.example/filled"); err == nil || !strings.Contains(err.Error(), "failed to create browser") {
 		t.Errorf("browser failure: %v", err)
+	}
+}
+
+func TestFillExitsNonZeroWhenEveryFormFails(t *testing.T) {
+	orig := newFormBrowser
+	t.Cleanup(func() { newFormBrowser = orig })
+	newFormBrowser = func(browser.BrowserConfig, *config.Profile, []string) (formBrowser, error) {
+		return &stubBrowser{err: errors.New("boom")}, nil
+	}
+	e := newCLIEnv(t, manualConfig)
+	if _, err := e.run(t, "", "--profile", "default", "fill", "--url", "https://acme.example/x"); err == nil || !strings.Contains(err.Error(), "failed") {
+		t.Errorf("all forms failed but err = %v", err)
 	}
 }
 

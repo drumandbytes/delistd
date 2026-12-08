@@ -169,11 +169,11 @@ func TestBuildDeadlineAndCounts(t *testing.T) {
 		t.Errorf("summary = %+v", rep.Summary)
 	}
 	acme := findBroker(t, rep, "acme")
-	if want := first.AddDate(0, 0, 45); acme.DeadlineDate == nil || !acme.DeadlineDate.Equal(want) {
-		t.Errorf("acme deadline = %v, want %v (45 days from the earliest send)", acme.DeadlineDate, want)
+	if want := now.AddDate(0, 0, -10+45); acme.DeadlineDate == nil || !acme.DeadlineDate.Equal(want) {
+		t.Errorf("acme deadline = %v, want %v (45 days from the latest send)", acme.DeadlineDate, want)
 	}
-	if !acme.PastDeadline {
-		t.Error("acme is 50 days past a 45-day deadline")
+	if acme.PastDeadline {
+		t.Error("acme was re-sent 10 days ago, well inside the 45-day deadline")
 	}
 	if acme.Requests[0].Error != "smtp 550" {
 		t.Errorf("failed request error = %q", acme.Requests[0].Error)
@@ -233,7 +233,7 @@ func TestLegalBasisAndDeadline(t *testing.T) {
 		tmpl, basis string
 		deadline    time.Time
 	}{
-		{"gdpr", "Article 17", sent.AddDate(0, 1, 0)},
+		{"gdpr", "Article 17", time.Date(2026, 2, 28, 0, 0, 0, 0, time.UTC)},
 		{"ccpa", "1798.105", sent.AddDate(0, 0, 45)},
 		{"cpa", "C.R.S. § 6-1-1306", sent.AddDate(0, 0, 45)},
 		{"generic", "30 days", sent.AddDate(0, 0, 30)},
@@ -390,10 +390,49 @@ func TestReconstructionFollowsRecordedLanguage(t *testing.T) {
 	if !strings.Contains(reqs[1].RenderedBody, "DSGVO") {
 		t.Errorf("gdpr.de record not reconstructed in German:\n%s", reqs[1].RenderedBody)
 	}
+	if !strings.Contains(reqs[1].RenderedBody, sent.Format("2006-01-02")) {
+		t.Errorf("gdpr.de record not dated with its send date %s:\n%s", sent.Format("2006-01-02"), reqs[1].RenderedBody)
+	}
+	if strings.Contains(reqs[1].RenderedBody, now.Format("2006-01-02")) {
+		t.Errorf("gdpr.de record shows today's date:\n%s", reqs[1].RenderedBody)
+	}
 	if !strings.Contains(reqs[1].LegalBasis, "GDPR Article 17") {
 		t.Errorf("legal basis lost for gdpr.de: %q", reqs[1].LegalBasis)
 	}
 	if got := deadlineFor("gdpr.de", sent); !got.Equal(sent.AddDate(0, 1, 0)) {
 		t.Errorf("gdpr.de deadline = %v", got)
+	}
+}
+
+// A resend restarts the clock, and a reply to the first send does not answer it.
+func TestBuildResendAfterEarlierReplyIsFlagged(t *testing.T) {
+	now := time.Date(2026, 9, 1, 0, 0, 0, 0, time.UTC)
+	requests := []history.Record{
+		{BrokerID: "acme", BrokerName: "Acme Data", Template: "ccpa", Status: history.StatusSent, SentAt: time.Date(2026, 1, 5, 0, 0, 0, 0, time.UTC)},
+		{BrokerID: "acme", BrokerName: "Acme Data", Template: "gdpr", Status: history.StatusSent, SentAt: time.Date(2026, 6, 5, 0, 0, 0, 0, time.UTC)},
+	}
+	responses := []history.BrokerResponse{
+		{BrokerID: "acme", ResponseType: "success", Confidence: 0.9, ReceivedAt: time.Date(2026, 1, 20, 0, 0, 0, 0, time.UTC)},
+	}
+	rep := Build(testProfile(), requests, responses, testBrokerDB(), testEngine(t), time.Time{}, now)
+	acme := findBroker(t, rep, "acme")
+	if !acme.PastDeadline {
+		t.Error("a reply to the January send cleared the deadline of the June resend")
+	}
+	if want := time.Date(2026, 7, 5, 0, 0, 0, 0, time.UTC); acme.DeadlineDate == nil || !acme.DeadlineDate.Equal(want) {
+		t.Errorf("deadline = %v, want %v (one month from the latest send, its template)", acme.DeadlineDate, want)
+	}
+}
+
+func TestGDPRDeadlineClampsToMonthEnd(t *testing.T) {
+	for _, c := range []struct{ sent, want time.Time }{
+		{time.Date(2026, 1, 31, 9, 0, 0, 0, time.UTC), time.Date(2026, 2, 28, 9, 0, 0, 0, time.UTC)},
+		{time.Date(2028, 1, 31, 9, 0, 0, 0, time.UTC), time.Date(2028, 2, 29, 9, 0, 0, 0, time.UTC)},
+		{time.Date(2026, 3, 31, 9, 0, 0, 0, time.UTC), time.Date(2026, 4, 30, 9, 0, 0, 0, time.UTC)},
+		{time.Date(2026, 1, 15, 9, 0, 0, 0, time.UTC), time.Date(2026, 2, 15, 9, 0, 0, 0, time.UTC)},
+	} {
+		if got := deadlineFor("gdpr", c.sent); !got.Equal(c.want) {
+			t.Errorf("deadline for %v = %v, want %v", c.sent, got, c.want)
+		}
 	}
 }

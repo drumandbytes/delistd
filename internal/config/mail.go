@@ -23,6 +23,28 @@ func (c *Config) EmailForProfile(p NamedProfile) EmailConfig {
 	return c.Email
 }
 
+// MailboxProfileIDs lists the profiles that send through the same SMTP account
+// as p (host and username, case-insensitive), p included. The provider's daily
+// limit is per account, so the send cap counts all of them. A profile without
+// a configured account only counts itself.
+func (c *Config) MailboxProfileIDs(p NamedProfile) []string {
+	mine := c.EmailForProfile(p).SMTP
+	ids := []string{p.ID}
+	if mine.Host == "" {
+		return ids
+	}
+	for _, o := range c.GetProfiles() {
+		if o.ID == p.ID {
+			continue
+		}
+		theirs := c.EmailForProfile(o).SMTP
+		if strings.EqualFold(theirs.Host, mine.Host) && strings.EqualFold(theirs.Username, mine.Username) {
+			ids = append(ids, o.ID)
+		}
+	}
+	return ids
+}
+
 // InboxForProfile returns the IMAP config to use when monitoring replies for
 // this profile: its Mail.Inbox override if set, otherwise the shared
 // top-level Inbox block.
@@ -165,7 +187,7 @@ func validateEmailConfig(e EmailConfig) error {
 	return nil
 }
 
-// ValidateInbox validates inbox configuration (only called when inbox monitoring is used)
+// ValidateInbox checks the inbox settings; only called when inbox monitoring is on.
 func (c *Config) ValidateInbox() error {
 	return validateInboxConfig(c.Inbox)
 }

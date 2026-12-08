@@ -178,8 +178,8 @@ func (s *Server) handleAccountMark(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Failed to save: "+err.Error(), http.StatusInternalServerError)
 		return
 	}
-	next := r.FormValue("next")
-	if !strings.HasPrefix(next, "/accounts") || strings.HasPrefix(next, "//") {
+	next := localPath(r.FormValue("next"))
+	if !strings.HasPrefix(next, "/accounts") {
 		next = "/accounts"
 	}
 	http.Redirect(w, r, next, http.StatusSeeOther)

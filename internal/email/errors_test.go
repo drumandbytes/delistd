@@ -153,3 +153,21 @@ func TestSendQuitFailureIsSuccess(t *testing.T) {
 		t.Errorf("QUIT rejected after accepted body: %+v", res)
 	}
 }
+
+// A broker refusing the recipient keeps its code; the server's words and any
+// other failure stay sanitized.
+func TestSanitizeSMTPErrorRecipientRejected(t *testing.T) {
+	rcpt := &stepError{what: "recipient rejected", recipient: true, err: &textproto.Error{Code: 550, Msg: "5.1.1 no such user mail.secret-host.example"}}
+	got := sanitizeSMTPError(fmt.Errorf("wrapped: %w", rcpt), "smtp.gmail.com").Error()
+	if got != "recipient rejected by server (550)" {
+		t.Errorf("got %q", got)
+	}
+	sender := &stepError{what: "sender rejected", err: &textproto.Error{Code: 550, Msg: "5.7.1 nope"}}
+	if got := sanitizeSMTPError(sender, "smtp.gmail.com").Error(); got != "SMTP error: check your configuration" {
+		t.Errorf("sender step -> %q", got)
+	}
+	transient := &stepError{what: "recipient rejected", recipient: true, err: &textproto.Error{Code: 451, Msg: "try later"}}
+	if got := sanitizeSMTPError(transient, "smtp.gmail.com").Error(); strings.Contains(got, "451") {
+		t.Errorf("4xx should not be reported as a rejection: %q", got)
+	}
+}

@@ -9,8 +9,8 @@ import (
 
 // The Host-header guard against DNS rebinding, and the bind address.
 
-// requireAllowedHost rejects Host headers that are not loopback, private IPs (when listening non-loopback),
-// or explicitly allowed (DNS rebinding guard).
+// requireAllowedHost rejects Host headers that are not loopback or allowed by
+// --allowed-hosts (DNS rebinding guard).
 func (s *Server) requireAllowedHost(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if !s.hostAllowed(r.Host) {
@@ -38,7 +38,7 @@ func IsLoopbackListen(host string) bool {
 	return ip != nil && ip.IsLoopback()
 }
 
-// hostAllowed reports whether host is permitted by this server.
+// hostAllowed reports whether host is loopback or in the server's allowed hosts.
 func (s *Server) hostAllowed(host string) bool {
 	return isHostAllowed(host, s.AllowedHosts)
 }

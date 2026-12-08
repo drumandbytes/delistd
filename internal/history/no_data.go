@@ -75,7 +75,8 @@ func (s *Store) MigrateNoData(classify NoDataClassifier) error {
 		if !matched {
 			continue
 		}
-		if _, err := tx.Exec(`UPDATE broker_responses SET response_type = 'no_data_held', confidence = ?, needs_review = ? WHERE id = ? AND profile_id = ?`, confidence, review, r.ID, r.ProfileID); err != nil {
+		if _, err := tx.Exec(`UPDATE broker_responses SET response_type = 'no_data_held', confidence = CASE WHEN unverified = 1 THEN min(?, 0.5) ELSE ? END,
+			needs_review = CASE WHEN unverified = 1 THEN 1 ELSE ? END WHERE id = ? AND profile_id = ?`, confidence, confidence, review, r.ID, r.ProfileID); err != nil {
 			return err
 		}
 	}

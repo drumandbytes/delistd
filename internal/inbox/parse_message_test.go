@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/emersion/go-imap"
 
@@ -93,5 +94,23 @@ func TestParseMessageDecodesLegacyCharsets(t *testing.T) {
 				t.Errorf("body = %q, want it to contain %q", got, c.want)
 			}
 		})
+	}
+}
+
+func TestParseMessageDatelessFallsBackToArrivalAndReadsAuthResults(t *testing.T) {
+	m := &Monitor{brokers: map[string]broker.Broker{"broker.example": {ID: "acme", Name: "Acme"}}}
+	arrived := time.Date(2026, 9, 1, 10, 0, 0, 0, time.UTC)
+	msg, section := messageWith("From: privacy@broker.example\r\n\r\nhi\r\n")
+	msg.InternalDate = arrived
+	msg.Body[&imap.BodySectionName{BodyPartName: referencesSection.BodyPartName}] = bytes.NewReader([]byte("References: <a@x> <b@x>\r\nAuthentication-Results: mx.example; dmarc=pass\r\nAuthentication-Results: forged; dmarc=fail\r\n\r\n"))
+	e, err := m.parseMessage(msg, section)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !e.ReceivedAt.Equal(arrived) {
+		t.Errorf("ReceivedAt = %v, want the arrival time", e.ReceivedAt)
+	}
+	if e.AuthResults != "mx.example; dmarc=pass" || len(e.References) != 2 || !e.Authenticated() {
+		t.Errorf("auth=%q refs=%v", e.AuthResults, e.References)
 	}
 }

@@ -37,7 +37,7 @@ func (s *Service) scan(ctx context.Context, _ emptyInput) (map[string]any, error
 	}
 	added := 0
 	for i := range emails {
-		owner, err := s.store.ResolveProfileForBroker(emails[i].BrokerID)
+		owner, err := s.store.ResolveProfileForReply(emails[i].BrokerID, append([]string{emails[i].InReplyTo}, emails[i].References...))
 		if err != nil {
 			return nil, err
 		}
@@ -86,10 +86,10 @@ func (s *Service) send(ctx context.Context, in sendInput) (map[string]any, error
 	if err != nil {
 		return nil, err
 	}
-	if !last[b.ID].IsZero() && time.Since(last[b.ID]) < history.ResendCooldown {
+	if _, lost := s.store.UnrecordedSendSince("broker", p.Profile.ID, b.ID); lost || (!last[b.ID].IsZero() && time.Since(last[b.ID]) < history.ResendCooldown) {
 		return map[string]any{"sent": false, "skipped": "cooldown"}, nil
 	}
-	count, err := s.store.CountSentSince(p.Profile.ID, time.Now().Add(-24*time.Hour))
+	count, err := s.store.CountSentSinceProfiles(p.Config.MailboxProfileIDs(p.Profile), time.Now().Add(-24*time.Hour))
 	if err != nil {
 		return nil, err
 	}
@@ -134,6 +134,9 @@ func (s *Service) send(ctx context.Context, in sendInput) (map[string]any, error
 		return nil, err
 	}
 	if err := s.store.Add(record); err != nil {
+		if record.Status == history.StatusSent {
+			_ = s.store.JournalUnrecordedSend(record) // keeps the cooldown across a restart
+		}
 		return nil, fmt.Errorf("email may have been sent but history could not be saved; review before retrying: %w", err)
 	}
 	state, note := "submitted", "SMTP accepted the removal request; awaiting the broker's reply."

@@ -156,9 +156,7 @@ func TestTemplatesHaveNoInlineStyles(t *testing.T) {
 		}
 		b, _ := os.ReadFile(path)
 		for _, m := range regexp.MustCompile(`style="[^"]*"`).FindAllString(string(b), -1) {
-			if !strings.HasPrefix(m, `style="stroke-dashoffset:`) {
-				t.Errorf("%s: inline %s - add a class to app.css instead", path, m)
-			}
+			t.Errorf("%s: inline %s - add a class to app.css instead", path, m)
 		}
 		if strings.Contains(string(b), "<style") {
 			t.Errorf("%s: a <style> block - move it to app.css", path)

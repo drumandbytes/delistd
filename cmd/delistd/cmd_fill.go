@@ -22,6 +22,7 @@ import (
 // the CLI's result handling runs without Chrome.
 type formBrowser interface {
 	NavigateAndFill(url, brokerID string, autoSubmit bool) (*browser.FormResult, error)
+	SetAllowedDomains([]string)
 	Close()
 }
 
@@ -90,15 +91,11 @@ func runFill(brokerID, formURL string, headless, headlessFlagSet, autoSubmit boo
 		return err
 	}
 	// NavigateAndFill types personal data into whatever page it is given and
-	// form URLs can come from email (untrusted), so it only visits known
-	// broker domains.
+	// form URLs can come from email (untrusted), so it only visits https pages
+	// on the domains of the broker the link came from (set per form below).
 	brokerDB, err := broker.LoadList(brokerFile, cfg.Options.BrokerFile, cfg.Options.BrokerList)
 	if err != nil {
 		return fmt.Errorf("failed to load brokers: %w", err)
-	}
-	var brokerDomains []string
-	for _, b := range brokerDB.Brokers {
-		brokerDomains = append(brokerDomains, b.Domains()...)
 	}
 
 	// --headless wins when given; otherwise the config's pipeline.browser_headless
@@ -130,7 +127,7 @@ func runFill(brokerID, formURL string, headless, headlessFlagSet, autoSubmit boo
 		browserCfg.WaitCallback = waitForEnter
 	}
 
-	b, err := newFormBrowser(browserCfg, &activeProfile.Profile, brokerDomains)
+	b, err := newFormBrowser(browserCfg, &activeProfile.Profile, nil)
 	if err != nil {
 		return fmt.Errorf("failed to create browser: %w", err)
 	}
@@ -140,7 +137,7 @@ func runFill(brokerID, formURL string, headless, headlessFlagSet, autoSubmit boo
 	fmt.Println("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━")
 	fmt.Println()
 
-	forms, err := storedLinksFor(store, activeProfile.ID, "form_required", formURL, brokerID, pending,
+	forms, err := storedLinksFor(store, activeProfile.ID, "form_required", formURL, brokerID, pending, history.PipelineFormFilled,
 		func(r history.BrokerResponse) string { return r.FormURL }, "no form URL found for broker")
 	if err != nil {
 		return err
@@ -152,14 +149,17 @@ func runFill(brokerID, formURL string, headless, headlessFlagSet, autoSubmit boo
 
 	fmt.Printf("📋 Forms to process: %d\n", len(forms))
 	fmt.Println()
+	failed := 0
 	for i, form := range forms {
 		fmt.Printf("[%d/%d] Processing %s\n", i+1, len(forms), form.URL)
 		if form.BrokerID != "" {
 			fmt.Printf("       Broker: %s\n", form.BrokerID)
 		}
+		b.SetAllowedDomains(domainsFor(brokerDB, form.BrokerID))
 		result, err := b.NavigateAndFill(form.URL, form.BrokerID, autoSubmit)
 		if err != nil {
 			fmt.Printf("       ❌ Error: %v\n", err)
+			failed++
 			continue
 		}
 		reportFill(store, brokerDB, activeProfile, form, result)
@@ -170,7 +170,10 @@ func runFill(brokerID, formURL string, headless, headlessFlagSet, autoSubmit boo
 	}
 
 	fmt.Println("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━")
-	fmt.Printf("✅ Processed %d forms\n", len(forms))
+	fmt.Printf("✅ Processed %d forms (%d failed)\n", len(forms), failed)
+	if failed == len(forms) {
+		return fmt.Errorf("all %d forms failed", failed)
+	}
 	return nil
 }
 

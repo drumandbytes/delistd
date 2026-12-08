@@ -4,7 +4,9 @@ package dpa
 
 import (
 	"fmt"
+	"slices"
 	"strings"
+	"sync"
 
 	"github.com/drumandbytes/delistd/data"
 	"github.com/drumandbytes/delistd/internal/country"
@@ -28,13 +30,16 @@ type file struct {
 	Authorities []Authority `yaml:"authorities"`
 }
 
-func All() []Authority {
+// All is parsed once; the slice returned is the caller's own copy.
+func All() []Authority { return slices.Clone(builtin()) }
+
+var builtin = sync.OnceValue(func() []Authority {
 	var f file
 	if err := yaml.Unmarshal(data.AuthoritiesYAML, &f); err != nil {
 		return nil
 	}
 	return f.Authorities
-}
+})
 
 // ForCountry looks an authority up by the ISO code or country name a profile
 // holds (see package country for the accepted spellings), or by an entry's own

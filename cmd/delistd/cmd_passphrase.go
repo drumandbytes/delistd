@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"os"
 	"strings"
+	"unicode/utf8"
 
 	"github.com/spf13/cobra"
 	"golang.org/x/term"
@@ -14,6 +15,7 @@ import (
 	"github.com/drumandbytes/delistd/internal/schedule"
 )
 
+// minPassphraseLen counts characters, not bytes.
 const minPassphraseLen = 8
 
 // scheduleInstalled reports whether the OS scheduler job exists. Replaceable in tests.
@@ -84,7 +86,7 @@ func runPassphraseSet(yes bool) error {
 	if err != nil {
 		return fmt.Errorf("can't read the passphrase: %w", err)
 	}
-	if len(first) < minPassphraseLen {
+	if utf8.RuneCountInString(first) < minPassphraseLen {
 		return fmt.Errorf("use at least %d characters", minPassphraseLen)
 	}
 	again, err := readSecret("Repeat passphrase: ")

@@ -13,10 +13,13 @@
         </div>
     </div>
 
+    <!-- a row action fires tasks-changed (HX-Trigger); this region refetches itself so the
+         counts, pills and empty state follow. tasks.js keeps the chosen filter across it. -->
+    <div id="tasks-live" class="space-y-6" hx-get="/tasks" hx-trigger="tasks-changed from:body" hx-select="#tasks-live" hx-target="this" hx-swap="outerHTML" hx-disinherit="hx-select hx-target hx-swap">
     <div class="figures">
         {{range .Figures}}
         {{if .Filter}}
-        <div class="cursor-pointer figure-link" role="button" tabindex="0" onclick="filterItems('{{.Filter}}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();filterItems('{{.Filter}}')}">
+        <div class="cursor-pointer figure-link" role="button" tabindex="0" data-filter-set="{{.Filter}}">
         {{else}}
         <div class="figure-link">
         {{end}}
@@ -34,7 +37,7 @@
         <div class="flex flex-wrap gap-3 items-center">
             <span class="note">Filter:</span>
             {{range .Filters}}
-            <button class="filter-btn{{if eq .Key "all"}} active{{end}}" data-filter="{{.Key}}" onclick="filterItems('{{.Key}}')">
+            <button class="filter-btn{{if eq .Key "all"}} active{{end}}" data-filter="{{.Key}}" data-filter-set="{{.Key}}">
                 {{if .Icon}}{{icon .Icon "w-4 h-4"}}{{end}}
                 {{.Label}}
                 {{if ge .Count 0}}<span class="{{.Pill}}">{{.Count}}</span>{{end}}
@@ -67,7 +70,7 @@
                         {{if .Href}}
                         <a href="{{.Href}}" class="{{.Class}}"{{if .External}} target="_blank" rel="noopener noreferrer"{{end}}>{{icon .Icon "w-4 h-4"}} {{.Label}}</a>
                         {{else}}
-                        <button class="{{.Class}}" hx-post="{{.Post}}" hx-target="closest .action-item" hx-swap="outerHTML" hx-confirm="{{.Confirm}}">{{icon .Icon "w-4 h-4"}} {{.Label}}</button>
+                        <button class="{{.Class}}"{{if .Aria}} aria-label="{{.Aria}}"{{end}} hx-post="{{.Post}}" hx-target="closest .action-item" hx-swap="outerHTML" hx-confirm="{{.Confirm}}">{{icon .Icon "w-4 h-4"}} {{.Label}}</button>
                         {{end}}
                         {{end}}
                     </div>
@@ -88,6 +91,7 @@
             {{end}}
         </div>
     </div>
+    </div>
 
     {{card "How to Complete Tasks"}}
         <div class="gap-4 grid grid-cols-1 md:grid-cols-3">
@@ -98,19 +102,9 @@
             </div>
             {{end}}
         </div>
+        <p class="mt-4 note">Done and Skip only update this task list. They do not change the broker's request status; that follows the broker's reply, found when you scan your inbox. A form you have submitted does not by itself confirm that your data was removed.</p>
     {{endcard}}
 </div>
 
-<script>
-// a row shows when its type matches the filter; finished rows only under
-// "completed", and "all" means every row that is not finished
-function filterItems(type) {
-    document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.filter === type));
-    for (const item of document.querySelectorAll('.action-item')) {
-        const finished = item.dataset.status === 'completed';
-        const show = type === 'completed' ? finished : !finished && (type === 'all' || item.dataset.type === type);
-        item.classList.toggle('hidden', !show);
-    }
-}
-</script>
+<script src="/static/js/tasks.js"></script>
 {{end}}

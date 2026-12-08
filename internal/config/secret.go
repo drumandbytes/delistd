@@ -39,6 +39,28 @@ const (
 // Replaceable in tests.
 var machineID = sync.OnceValues(readMachineID)
 
+// errNoMachineID marks platforms that have no machine ID at all.
+var errNoMachineID = errors.New("no machine id on this platform")
+
+// checkMachineID gates writing a new password. The hostname fallback below is
+// only stable when the machine ID is consistently absent (a platform without
+// one, or no /etc/machine-id). A lookup that failed this once (ioreg, the
+// registry) would encrypt under the hostname and the password would not
+// decrypt once the lookup works again, so refuse to save instead.
+func checkMachineID() error {
+	id, err := machineID()
+	if err == nil && id != "" {
+		return nil
+	}
+	if err != nil && (errors.Is(err, errNoMachineID) || errors.Is(err, os.ErrNotExist)) {
+		return nil
+	}
+	if err == nil {
+		err = errors.New("empty machine id")
+	}
+	return fmt.Errorf("can't read this machine's ID, so a password saved now would not decrypt later (%w); try again", err)
+}
+
 // machineSecret is the machine-and-user binding both key schemes start from.
 // It always yields something: the machine ID, else the hostname.
 func machineSecret() []byte {
@@ -288,12 +310,19 @@ func (c *Config) Unlock() error {
 // goes back to machine-bound encryption). Decrypting the current ones may ask
 // for the existing passphrase. Call Save afterwards.
 func (c *Config) SetPassphraseProtection(pass string) error {
+	// All or nothing: reveal everything first, assign only if every one opened.
+	var ptrs []*string
+	var plains []string
 	if err := c.secretFields(func(p *string) error {
 		plain, err := Reveal(*p)
-		*p = plain
+		ptrs = append(ptrs, p)
+		plains = append(plains, plain)
 		return err
 	}); err != nil {
 		return err
+	}
+	for i, p := range ptrs {
+		*p = plains[i]
 	}
 	c.PassphraseProtected = pass != ""
 	SetPassphrase(pass)

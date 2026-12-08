@@ -13,19 +13,22 @@ import (
 	"github.com/emersion/go-message/mail"
 )
 
-// referencesSection asks for the one header the envelope lacks.
+// referencesSection asks for the headers the envelope lacks: the thread, and
+// the receiving server's verdict on the sender.
 var referencesSection = &imap.BodySectionName{
-	BodyPartName: imap.BodyPartName{Specifier: imap.HeaderSpecifier, Fields: []string{"References"}},
+	BodyPartName: imap.BodyPartName{Specifier: imap.HeaderSpecifier, Fields: []string{"References", "Authentication-Results"}},
 	Peek:         true,
 }
 
-func (m *Monitor) parseReferences(msg *imap.Message) []string {
+func (m *Monitor) parseHeaders(msg *imap.Message) (refs []string, authResults string) {
 	raw := msg.GetBody(referencesSection)
 	if raw == nil {
-		return nil
+		return nil, ""
 	}
 	hdr, _ := textproto.NewReader(bufio.NewReader(io.LimitReader(raw, 64<<10))).ReadMIMEHeader()
-	return strings.Fields(hdr.Get("References"))
+	// The receiving server prepends its own result, so the first one is the
+	// trustworthy one; later ones may have come with the message.
+	return strings.Fields(hdr.Get("References")), hdr.Get("Authentication-Results")
 }
 
 // maxMIMEPartBytes bounds each part read: anyone can mail this inbox.
@@ -39,7 +42,11 @@ func (m *Monitor) parseMessage(msg *imap.Message, section *imap.BodySectionName)
 	if msg == nil || msg.Envelope == nil {
 		return nil, nil
 	}
-	e := &Email{References: m.parseReferences(msg), UID: msg.Uid, MessageID: msg.Envelope.MessageId, InReplyTo: msg.Envelope.InReplyTo, Subject: msg.Envelope.Subject, ReceivedAt: msg.Envelope.Date, Arrived: msg.InternalDate}
+	refs, authResults := m.parseHeaders(msg)
+	e := &Email{References: refs, AuthResults: authResults, UID: msg.Uid, MessageID: msg.Envelope.MessageId, InReplyTo: msg.Envelope.InReplyTo, Subject: msg.Envelope.Subject, ReceivedAt: msg.Envelope.Date, Arrived: msg.InternalDate}
+	if e.ReceivedAt.IsZero() {
+		e.ReceivedAt = e.Arrived // no Date header: the server's arrival time keeps status and dedupe working
+	}
 	if len(msg.Envelope.From) > 0 {
 		from := msg.Envelope.From[0]
 		e.From, e.FromName = from.Address(), from.PersonalName

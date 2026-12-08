@@ -22,8 +22,8 @@
     <div>
         <label for="mail_address" class="label">Email address</label>
         <input type="email" name="mail_address" id="mail_address" autocomplete="email" value="{{.Address}}"
-            class="input {{if .Errors.mail_address}}border-error{{end}}" placeholder="you@example.org">
-        {{if .Errors.mail_address}}<p class="field-error">{{.Errors.mail_address}}</p>{{end}}
+            class="input {{if .Errors.mail_address}}border-error{{end}}"{{if .Errors.mail_address}} aria-invalid="true" aria-describedby="mail_address-err"{{end}} placeholder="you@example.org">
+        {{if .Errors.mail_address}}<p id="mail_address-err" class="field-error">{{.Errors.mail_address}}</p>{{end}}
     </div>
 
     <div id="oauth_block" class="space-y-3" {{if not .OAuth}}hidden{{end}}>
@@ -34,7 +34,7 @@
             <span id="oauth_other_address" hidden class="ml-2 text-muted text-sm">This is a different address from the saved sign-in: sign in again for it.</span>
         </div>
         <div id="oauth_status"></div>
-        {{if .Errors.oauth}}<p class="text-error text-sm">{{.Errors.oauth}}</p>{{end}}
+        {{if .Errors.oauth}}<p id="oauth-err" class="text-error text-sm">{{.Errors.oauth}}</p>{{end}}
         <details {{if or (not .SharedApp) .ClientID}}open{{end}}>
             <summary class="cursor-pointer text-muted text-sm">{{if .SharedApp}}Use my own Microsoft app instead (advanced){{else}}Register a Microsoft app first (required){{end}}</summary>
             <div class="border mt-2 p-3 rounded space-y-2 text-sm">
@@ -57,10 +57,10 @@
 
     <div id="password_block" {{if .OAuth}}hidden{{end}}>
         <label for="mail_password" class="label">App password</label>
-        <input type="password" name="mail_password" id="mail_password"
-            class="input {{if .Errors.mail_password}}border-error{{end}}"
+        <input type="password" name="mail_password" id="mail_password" autocomplete="new-password"
+            class="input {{if .Errors.mail_password}}border-error{{end}}"{{if .Errors.mail_password}} aria-invalid="true" aria-describedby="mail_password-err"{{end}}
             placeholder="{{if .PasswordPlaceholder}}{{.PasswordPlaceholder}}{{else}}App, Bridge or SMTP password{{end}}">
-        {{if .Errors.mail_password}}<p class="field-error">{{.Errors.mail_password}}</p>{{end}}
+        {{if .Errors.mail_password}}<p id="mail_password-err" class="field-error">{{.Errors.mail_password}}</p>{{end}}
         <p class="field-hint">Use an app password from your provider, not your main account password.</p>
     </div>
 
@@ -77,56 +77,30 @@
             <div class="flex gap-3">
                 <div class="flex-1">
                     <label for="smtp_host" class="label">SMTP server</label>
-                    <input type="text" name="smtp_host" id="smtp_host" value="{{.SMTPHost}}" class="input {{if .Errors.smtp_host}}border-error{{end}}" placeholder="smtp.example.org">
+                    <input type="text" name="smtp_host" id="smtp_host" value="{{.SMTPHost}}" class="input {{if .Errors.smtp_host}}border-error{{end}}"{{if .Errors.smtp_host}} aria-invalid="true" aria-describedby="smtp_host-err"{{end}} placeholder="smtp.example.org">
                 </div>
                 <div class="w-24">
                     <label for="smtp_port" class="label">Port</label>
                     <input type="number" name="smtp_port" id="smtp_port" value="{{if .SMTPPort}}{{.SMTPPort}}{{end}}" class="input" placeholder="465">
                 </div>
             </div>
-            {{if .Errors.smtp_host}}<p class="text-error text-sm">{{.Errors.smtp_host}}</p>{{end}}
+            {{if .Errors.smtp_host}}<p id="smtp_host-err" class="text-error text-sm">{{.Errors.smtp_host}}</p>{{end}}
             {{end}}
             {{if ne .Mode "smtp"}}
             <div class="flex gap-3">
                 <div class="flex-1">
                     <label for="imap_host" class="label">IMAP server</label>
-                    <input type="text" name="imap_host" id="imap_host" value="{{.IMAPHost}}" class="input {{if .Errors.imap_host}}border-error{{end}}" placeholder="imap.example.org">
+                    <input type="text" name="imap_host" id="imap_host" value="{{.IMAPHost}}" class="input {{if .Errors.imap_host}}border-error{{end}}"{{if .Errors.imap_host}} aria-invalid="true" aria-describedby="imap_host-err"{{end}} placeholder="imap.example.org">
                 </div>
                 <div class="w-24">
                     <label for="imap_port" class="label">Port</label>
                     <input type="number" name="imap_port" id="imap_port" value="{{if .IMAPPort}}{{.IMAPPort}}{{end}}" class="input" placeholder="993">
                 </div>
             </div>
-            {{if .Errors.imap_host}}<p class="text-error text-sm">{{.Errors.imap_host}}</p>{{end}}
+            {{if .Errors.imap_host}}<p id="imap_host-err" class="text-error text-sm">{{.Errors.imap_host}}</p>{{end}}
             {{end}}
             <p class="note-xs">Ports 465 (SMTP) and 993 (IMAP) use TLS directly; any other port must support STARTTLS. Delistd never logs in without encryption.</p>
         </div>
     </details>
 </div>
-<script>
-(() => {
-    const sel = document.getElementById('mail_provider');
-    const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };
-    sel.addEventListener('change', () => {
-        const o = sel.selectedOptions[0].dataset;
-        set('smtp_host', o.smtpHost); set('smtp_port', o.smtpPort);
-        set('imap_host', o.imapHost); set('imap_port', o.imapPort);
-        document.getElementById('mail_provider_note').textContent = o.note;
-        const oauth = o.oauth === '1';
-        document.getElementById('oauth_block').hidden = !oauth;
-        document.getElementById('password_block').hidden = oauth;
-        const help = document.getElementById('mail_provider_help');
-        help.href = o.help; help.hidden = !o.help;
-        if (sel.value === 'custom' || sel.value === 'ses') document.getElementById('mail_server').open = true;
-    });
-    const addr = document.getElementById('mail_address'), saved = document.getElementById('oauth_signed_in');
-    if (addr && saved) {
-        const same = () => addr.value.trim().toLowerCase() === saved.dataset.address.trim().toLowerCase();
-        addr.addEventListener('input', () => {
-            saved.hidden = !same();
-            document.getElementById('oauth_other_address').hidden = same();
-        });
-    }
-    document.getElementById('mail_provider_help').hidden = !document.getElementById('mail_provider_help').getAttribute('href');
-})();
-</script>
+<script src="/static/js/mail-account.js"></script>

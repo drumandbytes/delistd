@@ -5,6 +5,7 @@ import (
 	"embed"
 	"fmt"
 	"html/template"
+	"io"
 	"io/fs"
 	"net/http"
 	"slices"
@@ -132,6 +133,19 @@ func writeHTML(w http.ResponseWriter, t *template.Template, entry string, data a
 	_, _ = buf.WriteTo(w)
 }
 
+// htmlStatus sets the status after the Content-Type: the translating writer
+// decides on the first WriteHeader, so a type set later is lost and the page
+// goes out untranslated.
+func htmlStatus(w http.ResponseWriter, code int) {
+	w.Header().Set("Content-Type", "text/html; charset=utf-8")
+	w.WriteHeader(code)
+}
+
+func writeFragment(w http.ResponseWriter, code int, html string) {
+	htmlStatus(w, code)
+	_, _ = io.WriteString(w, html)
+}
+
 func (s *Server) renderPartial(w http.ResponseWriter, name string, data any) {
 	t, ok := s.templates[name]
 	if !ok {
@@ -145,14 +159,18 @@ func (s *Server) renderWithCSRF(w http.ResponseWriter, r *http.Request, name str
 	// the CSRF check is Sec-Fetch-Site based and uses no tokens; the keys stay
 	// so a template mentioning {{.CSRFField}} still renders
 	data["Nav"] = navItems
-	data["CSRFToken"] = ""
 	data["CSRFField"] = template.HTML("")
 
 	// always set, even before any config exists (the first /setup visit):
 	// the layout takes len .Profiles
 	data["Profiles"] = []config.NamedProfile{}
 	data["ActiveProfile"] = config.NamedProfile{}
-	data["CurrentPath"] = r.URL.Path
+	// where the layout forms (language, profile, notices) return to: a POST-only
+	// path has no GET route, so a re-rendered failed POST goes home
+	data["CurrentPath"] = "/"
+	if r.Method == http.MethodGet {
+		data["CurrentPath"] = r.URL.RequestURI()
+	}
 	data["Version"] = Version
 	data["Lang"] = requestLang(r)
 	data["LangOptions"] = langOptions

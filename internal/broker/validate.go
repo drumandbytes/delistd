@@ -27,7 +27,9 @@ var KnownRegions = []string{"us", "eu", "global"}
 var (
 	countryCode  = regexp.MustCompile(`^[A-Z]{2}$`)
 	languageCode = regexp.MustCompile(`^[a-z]{2}$`)
-	isoDate      = regexp.MustCompile(`^\d{4}-\d{2}-\d{2}$`)
+	// ids become file names (<id>.eml drafts, <id>_... screenshots)
+	brokerID = regexp.MustCompile(`^[a-z0-9][a-z0-9._-]*$`)
+	isoDate  = regexp.MustCompile(`^\d{4}-\d{2}-\d{2}$`)
 	// plausibleEmail only catches obvious breakage (no @, no dot in the
 	// domain, whitespace), not RFC compliance.
 	plausibleEmail = regexp.MustCompile(`^[^\s@]+@[^\s@]+\.[^\s@]+$`)
@@ -116,6 +118,9 @@ func (b Broker) Problems() []string {
 	var out []string
 	add := func(format string, args ...any) { out = append(out, fmt.Sprintf(format, args...)) }
 
+	if b.ID != "" && !brokerID.MatchString(b.ID) {
+		add("id must match [a-z0-9][a-z0-9._-]*: %q", b.ID)
+	}
 	if strings.TrimSpace(b.Name) == "" {
 		add("missing name")
 	}

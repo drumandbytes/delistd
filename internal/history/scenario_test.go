@@ -212,8 +212,8 @@ func scenario(t *testing.T, s *Store) []logEntry {
 	pa, err := s.PendingBatchApprovals()
 	rec("PendingBatchApprovals", pa, err)
 	rec("ApproveBatch", nil, s.ApproveBatch("p1", "me"))
-	rec("ConsumeBatchApproval", nil, s.ConsumeBatchApproval("p1", "d"))
-	rec("ConsumeBatchApproval again", nil, s.ConsumeBatchApproval("p1", "d"))
+	rec("ConsumeBatchApproval", nil, s.ConsumeBatchApproval("default", "p1", "d"))
+	rec("ConsumeBatchApproval again", nil, s.ConsumeBatchApproval("default", "p1", "d"))
 
 	// destructive operations last
 	nf, err := s.MarkFailed("default", "b3", "bounced back")

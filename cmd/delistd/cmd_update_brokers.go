@@ -13,6 +13,7 @@ func updateBrokersCmd() *cobra.Command {
 	var (
 		url   string
 		check bool
+		force bool
 	)
 
 	cmd := &cobra.Command{
@@ -25,12 +26,13 @@ changed it costs a few hundred bytes and writes nothing.
 
 The app itself is not updated - only the broker list. Never runs automatically.`,
 		RunE: func(cmd *cobra.Command, args []string) error {
-			return runUpdateBrokers(url, check)
+			return runUpdateBrokers(url, check, force)
 		},
 	}
 
 	cmd.Flags().StringVar(&url, "url", broker.DefaultUpdateURL, "source URL for brokers.yaml")
 	cmd.Flags().BoolVar(&check, "check", false, "only report whether an update is available (exit 1 if so); write nothing")
+	cmd.Flags().BoolVar(&force, "force", false, "apply the list even when more than 20% of the entries changed their email address")
 
 	return cmd
 }
@@ -38,8 +40,8 @@ The app itself is not updated - only the broker list. Never runs automatically.`
 // errUpdateAvailable is --check's "update available" result: exit 1.
 var errUpdateAvailable = errors.New("broker list update available")
 
-func runUpdateBrokers(url string, check bool) error {
-	res, err := broker.Update(context.Background(), url, check)
+func runUpdateBrokers(url string, check, force bool) error {
+	res, err := broker.Update(context.Background(), url, check, force)
 	if err != nil {
 		return err
 	}
@@ -54,7 +56,7 @@ func runUpdateBrokers(url string, check bool) error {
 	fmt.Println("⬇️  Broker list updated")
 	fmt.Println("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━")
 	fmt.Printf("   %s\n", res.Path)
-	fmt.Printf("   %d entries (was %d)\n", res.Count, res.Before)
+	fmt.Printf("   %d entries (was %d), %d changed their email address\n", res.Count, res.Before, res.EmailsChanged)
 	if res.Own > 0 {
 		fmt.Printf("   + %d of your own, kept (%s)\n", res.Own, broker.LocalPath())
 	}

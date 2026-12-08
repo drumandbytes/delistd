@@ -1,9 +1,11 @@
 package broker
 
 import (
+	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
+	"sync"
 	"testing"
 
 	"github.com/drumandbytes/delistd/internal/testenv"
@@ -222,5 +224,26 @@ func TestEveryShippedEntryMigrates(t *testing.T) {
 	dead, _ := LoadDeadEmails()
 	if len(local.Brokers) != 0 || len(dead) != len(addresses) {
 		t.Errorf("%d copies left, %d of %d addresses recorded", len(local.Brokers), len(dead), len(addresses))
+	}
+}
+
+// Concurrent adds (cleanup-bounces and serve) must not lose entries.
+func TestAddDeadEmailsConcurrent(t *testing.T) {
+	testenv.SetHome(t, t.TempDir())
+	const n = 20
+	var wg sync.WaitGroup
+	for i := 0; i < n; i++ {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			if err := AddDeadEmails(DeadEmail{Email: fmt.Sprintf("a%d@x.example", i)}); err != nil {
+				t.Error(err)
+			}
+		}()
+	}
+	wg.Wait()
+	got, err := LoadDeadEmails()
+	if err != nil || len(got) != n {
+		t.Fatalf("got %d entries, err %v; want %d", len(got), err, n)
 	}
 }

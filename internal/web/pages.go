@@ -92,7 +92,7 @@ func (s *Server) handleDashboard(w http.ResponseWriter, r *http.Request) {
 	})
 }
 
-// brokerPageSize is how many broker rows the list renders at a time. All 1,000+
+// brokerPageSize is how many broker rows the list renders at a time. All 1,300+
 // rendered twice (table and phone cards) made a 2 MB page that phones took
 // seconds to lay out; "Show more" asks for another page.
 const brokerPageSize = 50
@@ -344,15 +344,16 @@ func (s *Server) handleComplaintsZip(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "No broker is past the response deadline without a substantive reply.", http.StatusNotFound)
 		return
 	}
-	w.Header().Set("Content-Type", "application/zip")
-	w.Header().Set("Content-Disposition", `attachment; filename="delistd-complaints.zip"`)
-	zw := zip.NewWriter(w)
-	defer func() { _ = zw.Close() }()
-	for _, f := range files {
-		fw, err := zw.Create(f.Name)
-		if err != nil {
-			return
+	serveZip(w, "delistd-complaints.zip", func(zw *zip.Writer) error {
+		for _, f := range files {
+			fw, err := zw.Create(f.Name)
+			if err != nil {
+				return err
+			}
+			if _, err := fw.Write([]byte(f.Text)); err != nil {
+				return err
+			}
 		}
-		_, _ = fw.Write([]byte(f.Text))
-	}
+		return nil
+	})
 }

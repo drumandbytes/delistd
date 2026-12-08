@@ -1,6 +1,7 @@
 package config
 
 import (
+	"bytes"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -9,6 +10,7 @@ import (
 	"gopkg.in/yaml.v3"
 
 	"github.com/drumandbytes/delistd/internal/country"
+	"github.com/drumandbytes/delistd/internal/fsutil"
 )
 
 // maskPasswords blanks every non-empty password: value in a config document, so
@@ -52,7 +54,13 @@ func maskPasswords(doc []byte) []byte {
 // original file is kept as <path>.1x.bak. A country that doesn't resolve is
 // left alone and warned about. email.provider needs no step: it is no longer
 // read and drops out on the next save.
-func migrateFrom1x(path string, orig []byte, cfg *Config, plaintextSecrets bool) {
+//
+// The file is only rewritten when persist is set (LoadWithoutPasswords stays
+// read-only) and the config lock is free. Load is also called by code that
+// holds the lock, and the lock is not reentrant, so a busy lock means "skip
+// the write, the next Load retries", never a wait. Under the lock the file is
+// re-read: if another process changed it since, this copy is stale.
+func migrateFrom1x(path string, orig []byte, cfg *Config, plaintextSecrets, persist bool) {
 	changed := plaintextSecrets
 	var legacy struct {
 		Profile Profile `yaml:"profile"`
@@ -74,7 +82,15 @@ func migrateFrom1x(path string, orig []byte, cfg *Config, plaintextSecrets bool)
 			p.Country, changed = code, true
 		}
 	}
-	if !changed {
+	if !changed || !persist {
+		return
+	}
+	release, ok, err := fsutil.TryLock(lockPath(path))
+	if err != nil || !ok {
+		return
+	}
+	defer release()
+	if cur, err := os.ReadFile(path); err != nil || !bytes.Equal(cur, orig) {
 		return
 	}
 	bak := path + ".1x.bak"

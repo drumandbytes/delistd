@@ -43,7 +43,7 @@ func TestUpdate(t *testing.T) {
 	}
 
 	// checkOnly reports an update without writing it.
-	res, err := Update(context.Background(), srv.URL, true)
+	res, err := Update(context.Background(), srv.URL, true, false)
 	if err != nil || !res.Changed || res.Count != 0 {
 		t.Fatalf("checkOnly = %+v, %v", res, err)
 	}
@@ -51,7 +51,7 @@ func TestUpdate(t *testing.T) {
 		t.Fatal("checkOnly wrote the list")
 	}
 
-	res, err = Update(context.Background(), srv.URL, false)
+	res, err = Update(context.Background(), srv.URL, false, false)
 	if err != nil || !res.Changed || res.Count != MinSaneBrokerCount || res.Before != embedded {
 		t.Fatalf("update = %+v, %v", res, err)
 	}
@@ -63,13 +63,13 @@ func TestUpdate(t *testing.T) {
 	}
 
 	// Same ETag: 304, nothing changes.
-	if res, err := Update(context.Background(), srv.URL, false); err != nil || res.Changed {
+	if res, err := Update(context.Background(), srv.URL, false, false); err != nil || res.Changed {
 		t.Errorf("unchanged = %+v, %v", res, err)
 	}
 
 	// A truncated download never replaces the working copy.
 	body, etag = saneList(5, ""), `"v2"`
-	if _, err := Update(context.Background(), srv.URL, false); err == nil || !strings.Contains(err.Error(), "refusing to replace") {
+	if _, err := Update(context.Background(), srv.URL, false, false); err == nil || !strings.Contains(err.Error(), "refusing to replace") {
 		t.Errorf("truncated list: %v", err)
 	}
 	if CurrentCount() != MinSaneBrokerCount {
@@ -77,18 +77,18 @@ func TestUpdate(t *testing.T) {
 	}
 
 	status = http.StatusInternalServerError
-	if _, err := Update(context.Background(), srv.URL, false); err == nil || !strings.Contains(err.Error(), "unexpected response") {
+	if _, err := Update(context.Background(), srv.URL, false, false); err == nil || !strings.Contains(err.Error(), "unexpected response") {
 		t.Errorf("server error: %v", err)
 	}
-	if _, err := Update(context.Background(), "http://127.0.0.1:1/brokers.yaml", false); err == nil {
+	if _, err := Update(context.Background(), "http://127.0.0.1:1/brokers.yaml", false, false); err == nil {
 		t.Error("unreachable server: no error")
 	}
-	if _, err := Update(context.Background(), "://bad", false); err == nil || !strings.Contains(err.Error(), "bad URL") {
+	if _, err := Update(context.Background(), "://bad", false, false); err == nil || !strings.Contains(err.Error(), "bad URL") {
 		t.Errorf("bad URL: %v", err)
 	}
 	// the list decides recipients and allowlists: plain http only for loopback
 	for _, u := range []string{"http://example.com/brokers.yaml", "ftp://example.com/brokers.yaml"} {
-		if _, err := Update(context.Background(), u, false); err == nil || !strings.Contains(err.Error(), "must use https") {
+		if _, err := Update(context.Background(), u, false, false); err == nil || !strings.Contains(err.Error(), "must use https") {
 			t.Errorf("%s: %v", u, err)
 		}
 	}
@@ -105,7 +105,7 @@ func TestUpdateUnwritableHome(t *testing.T) {
 		_, _ = w.Write([]byte(saneList(MinSaneBrokerCount, "")))
 	}))
 	defer srv.Close()
-	if _, err := Update(context.Background(), srv.URL, false); err == nil {
+	if _, err := Update(context.Background(), srv.URL, false, false); err == nil {
 		t.Error("expected an error when ~/.delistd is a file")
 	}
 }
@@ -241,5 +241,84 @@ func TestCurrentCountBrokenUserList(t *testing.T) {
 	}
 	if got := CurrentCount(); got != 0 {
 		t.Errorf("CurrentCount over a corrupt list = %d, want 0", got)
+	}
+}
+
+func TestUpdateRefusesMassEmailChange(t *testing.T) {
+	testenv.SetHome(t, t.TempDir())
+	body := saneList(MinSaneBrokerCount, "")
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { _, _ = w.Write([]byte(body)) }))
+	defer srv.Close()
+	if _, err := Update(context.Background(), srv.URL, false, false); err != nil {
+		t.Fatal(err)
+	}
+	// 30% of the entries now point at another address
+	hijacked := strings.Builder{}
+	hijacked.WriteString("brokers:\n")
+	for i := 0; i < MinSaneBrokerCount; i++ {
+		email := fmt.Sprintf("b%d@example.com", i)
+		if i%10 < 3 {
+			email = fmt.Sprintf("b%d@evil.example", i)
+		}
+		fmt.Fprintf(&hijacked, "  - {id: b%d, name: B%d, email: %s, region: eu}\n", i, i, email)
+	}
+	body = hijacked.String()
+	res, err := Update(context.Background(), srv.URL, false, false)
+	if err == nil || !strings.Contains(err.Error(), "changed their email") || res.EmailsChanged != 60 {
+		t.Fatalf("mass change: %+v, %v", res, err)
+	}
+	if db, _ := loadPublished(); db.Brokers[0].Email != "b0@example.com" {
+		t.Error("a refused update replaced the list")
+	}
+	if res, err := Update(context.Background(), srv.URL, false, true); err != nil || res.EmailsChanged != 60 {
+		t.Fatalf("forced: %+v, %v", res, err)
+	}
+	if db, _ := loadPublished(); db.Brokers[0].Email != "b0@evil.example" {
+		t.Error("force did not apply the list")
+	}
+}
+
+func TestUpdateRestoresDeletedFileAndIgnoresStaleDownload(t *testing.T) {
+	testenv.SetHome(t, t.TempDir())
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.Header.Get("If-None-Match") == `"v1"` {
+			w.WriteHeader(http.StatusNotModified)
+			return
+		}
+		w.Header().Set("ETag", `"v1"`)
+		_, _ = w.Write([]byte(saneList(MinSaneBrokerCount, "")))
+	}))
+	defer srv.Close()
+	if _, err := Update(context.Background(), srv.URL, false, false); err != nil {
+		t.Fatal(err)
+	}
+	if CurrentCount() != MinSaneBrokerCount {
+		t.Fatal("download not in use")
+	}
+
+	// deleted file: the stored ETag must not turn the refetch into a 304
+	if err := os.Remove(UserBrokersPath()); err != nil {
+		t.Fatal(err)
+	}
+	if res, err := Update(context.Background(), srv.URL, false, false); err != nil || !res.Changed {
+		t.Fatalf("after deleting the file: %+v, %v", res, err)
+	}
+	if CurrentCount() != MinSaneBrokerCount {
+		t.Fatal("file not restored")
+	}
+
+	// a binary upgrade changes the embedded list: the old download no longer wins
+	if err := os.WriteFile(stampPath(), []byte("from-an-older-binary"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if CurrentCount() == MinSaneBrokerCount {
+		t.Error("stale download still overrides the embedded list")
+	}
+	// ...and the next update fetches again despite the ETag
+	if res, err := Update(context.Background(), srv.URL, false, false); err != nil || !res.Changed {
+		t.Fatalf("after upgrade: %+v, %v", res, err)
+	}
+	if CurrentCount() != MinSaneBrokerCount {
+		t.Error("update after upgrade not applied")
 	}
 }

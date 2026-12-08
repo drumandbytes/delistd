@@ -51,7 +51,7 @@ Safeguards:
 	cmd.Flags().StringVar(&confirmURL, "url", "", "The confirmation link to open")
 	cmd.Flags().StringVar(&brokerID, "broker", "", "Open the link a broker's reply carried (by broker ID)")
 	cmd.Flags().BoolVar(&pending, "pending", false, "Open every confirmation link still waiting")
-	cmd.Flags().BoolVar(&validateDomain, "validate-domain", true, "Validate URL domain against known brokers (private/localhost addresses are always blocked regardless of this flag)")
+	cmd.Flags().BoolVar(&validateDomain, "validate-domain", true, "Check the link itself is on its broker's domain (redirect hops and private/localhost addresses are always checked regardless of this flag)")
 	cmd.Flags().BoolVar(&dryRun, "dry-run", false, "List the links without opening them")
 
 	return cmd
@@ -76,17 +76,11 @@ func runConfirm(confirmURL, brokerID string, pending, validateDomain, dryRun boo
 	}
 	defer func() { _ = store.Close() }()
 
-	var brokerDomains []string
-	for _, b := range brokerDB.Brokers {
-		brokerDomains = append(brokerDomains, b.Domains()...)
-	}
-	handler := browser.NewConfirmationHandler(brokerDomains)
-
 	fmt.Println("🔗 Confirmation Link Handler")
 	fmt.Println("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━")
 	fmt.Println()
 
-	links, err := storedLinksFor(store, activeProfile.ID, "confirmation_required", confirmURL, brokerID, pending,
+	links, err := storedLinksFor(store, activeProfile.ID, "confirmation_required", confirmURL, brokerID, pending, history.PipelineConfirmed,
 		func(r history.BrokerResponse) string { return r.ConfirmURL }, "no confirmation URL found for broker")
 	if err != nil {
 		return err
@@ -110,6 +104,8 @@ func runConfirm(confirmURL, brokerID string, pending, validateDomain, dryRun boo
 		}
 		fmt.Printf("       URL: %s\n", truncate(link.URL, 60))
 
+		// the link may only go to its own broker; every redirect hop too
+		handler := browser.NewConfirmationHandler(domainsFor(brokerDB, link.BrokerID))
 		switch clickOne(handler, store, activeProfile.ID, link, validateDomain, dryRun) {
 		case clickOK:
 			confirmed++
@@ -127,6 +123,9 @@ func runConfirm(confirmURL, brokerID string, pending, validateDomain, dryRun boo
 		fmt.Printf("📊 Dry run complete: %d links would be clicked\n", len(links))
 	} else {
 		fmt.Printf("📊 Complete: %d confirmed, %d failed\n", confirmed, failed)
+		if confirmed == 0 && failed > 0 {
+			return fmt.Errorf("all %d confirmation links failed", failed)
+		}
 	}
 	return nil
 }

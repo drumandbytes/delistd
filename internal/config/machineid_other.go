@@ -2,6 +2,4 @@
 
 package config
 
-import "errors"
-
-func readMachineID() (string, error) { return "", errors.New("no machine id on this platform") }
+func readMachineID() (string, error) { return "", errNoMachineID }

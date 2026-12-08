@@ -26,6 +26,10 @@ const (
 	NotInList
 	// NeverSent: a bounce for an address we never emailed, so likely spoofed or misfiled.
 	NeverSent
+	// Unverified: a bounce for a real broker address that no receiving server
+	// vouched for (no passing DMARC/DKIM), so it could be forged to get a
+	// working address dead-listed. Never cleared automatically.
+	Unverified
 )
 
 // Item is one bounce mail, in the order it was found.
@@ -56,6 +60,9 @@ func (r *Report) Dead() []Item {
 	return out
 }
 
+// scanTimeout bounds one inbox, so a hung server cannot stall the caller.
+const scanTimeout = 5 * time.Minute
+
 // Scan reads bounce mails from every inbox and sorts them. everSent holds the
 // broker IDs that were ever really emailed: a bounce for any other address is
 // not trusted.
@@ -63,11 +70,14 @@ func Scan(ctx context.Context, inboxes []config.InboxConfig, brokerDB *broker.Br
 	rep := &Report{}
 	for _, inboxCfg := range inboxes {
 		monitor := inbox.NewMonitor(inboxCfg, brokerDB.Brokers)
-		if err := monitor.Connect(ctx); err != nil {
+		inboxCtx, cancel := context.WithTimeout(ctx, scanTimeout)
+		if err := monitor.Connect(inboxCtx); err != nil {
+			cancel()
 			return nil, fmt.Errorf("failed to connect to inbox: %w", err)
 		}
-		emails, err := monitor.FetchBounceEmails(ctx, days)
+		emails, err := monitor.FetchBounceEmails(inboxCtx, days)
 		_ = monitor.Disconnect()
+		cancel()
 		if err != nil {
 			return nil, fmt.Errorf("failed to fetch bounce emails: %w", err)
 		}
@@ -83,6 +93,8 @@ func Scan(ctx context.Context, inboxes []config.InboxConfig, brokerDB *broker.Br
 				it.Kind = NotInList
 			case !everSent[b.ID]:
 				it.Kind, it.Broker = NeverSent, *b
+			case !email.Authenticated():
+				it.Kind, it.Broker = Unverified, *b
 			default:
 				it.Kind, it.Broker = Dead, *b
 			}

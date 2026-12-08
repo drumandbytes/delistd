@@ -3,10 +3,12 @@ package email
 import (
 	"context"
 	"errors"
+	"path/filepath"
 	"testing"
 	"time"
 
 	"github.com/drumandbytes/delistd/internal/broker"
+	"github.com/drumandbytes/delistd/internal/config"
 	"github.com/drumandbytes/delistd/internal/history"
 )
 
@@ -57,7 +59,7 @@ func TestBatchStopsAfterThreeAuthFailuresInARow(t *testing.T) {
 	b := &Batch{
 		Budget: -1,
 		Attempt: func(_ context.Context, br broker.Broker) (*history.Record, error) {
-			return recFor(br, history.StatusFailed, "535 Authentication failed"), nil
+			return recFor(br, history.StatusFailed, authFailedText), nil
 		},
 		After: func(a Attempt) { after = append(after, a) },
 	}
@@ -76,7 +78,7 @@ func TestBatchAuthCounterResetsOnASuccess(t *testing.T) {
 			if n%3 == 0 {
 				return recFor(br, history.StatusSent, ""), nil
 			}
-			return recFor(br, history.StatusFailed, "auth error"), nil
+			return recFor(br, history.StatusFailed, authFailedText), nil
 		},
 	}
 	if res := b.Run(context.Background(), brokersN(9)); res.Stop != StopNone || res.Sent != 3 || res.Failed != 6 {
@@ -139,5 +141,87 @@ func TestBatchPacingAndTimeout(t *testing.T) {
 		}
 	case <-time.After(2 * time.Second):
 		t.Fatal("the rate-limit pause ignored cancellation")
+	}
+}
+
+// A broker's "not authorized to relay" is not a login problem and must not
+// stop the batch; the stored text of a real login failure does.
+func TestBatchOnlyStopsOnRealAuthFailures(t *testing.T) {
+	b := &Batch{Budget: -1, Attempt: func(_ context.Context, br broker.Broker) (*history.Record, error) {
+		return recFor(br, history.StatusFailed, "recipient rejected by server (550) not authorized to relay"), nil
+	}}
+	if res := b.Run(context.Background(), brokersN(6)); res.Stop != StopNone || res.Failed != 6 {
+		t.Errorf("result = %+v", res)
+	}
+}
+
+func TestBatchRetriesRecordAndRemembersUnrecordedSend(t *testing.T) {
+	old := recordRetryDelay
+	recordRetryDelay = time.Millisecond
+	defer func() { recordRetryDelay = old }()
+
+	calls := 0
+	b := &Batch{Budget: -1, Profile: config.NamedProfile{ID: "p-retry"},
+		Attempt: func(_ context.Context, br broker.Broker) (*history.Record, error) {
+			return recFor(br, history.StatusSent, ""), nil
+		},
+		Record: func(*history.Record) error {
+			if calls++; calls < 3 {
+				return errors.New("database is locked")
+			}
+			return nil
+		}}
+	var got []Attempt
+	b.After = func(a Attempt) { got = append(got, a) }
+	if res := b.Run(context.Background(), brokersN(1)); res.Sent != 1 || calls != 3 || got[0].RecordErr != nil {
+		t.Fatalf("a transient write failure should be retried: calls=%d res=%+v err=%v", calls, res, got[0].RecordErr)
+	}
+
+	// permanent failure: reported as sent-but-not-recorded, and not sent again
+	sends := 0
+	b = &Batch{Budget: -1, Profile: config.NamedProfile{ID: "p-lost"},
+		Attempt: func(_ context.Context, br broker.Broker) (*history.Record, error) {
+			sends++
+			return recFor(br, history.StatusSent, ""), nil
+		},
+		Record: func(*history.Record) error { return errors.New("disk full") },
+		After:  func(a Attempt) { got = append(got[:0], a) }}
+	res := b.Run(context.Background(), brokersN(1))
+	if res.Sent != 1 || !errors.Is(got[0].RecordErr, ErrSentNotRecorded) || !SentButUnrecorded("p-lost", "a") {
+		t.Fatalf("res=%+v err=%v", res, got[0].RecordErr)
+	}
+	if res := b.Run(context.Background(), brokersN(1)); sends != 1 || res.Sent != 0 || res.Skipped != 1 {
+		t.Errorf("second run mailed again: sends=%d res=%+v", sends, res)
+	}
+}
+
+// The journal in the store, not just process memory, stops a resend.
+func TestJournaledSendIsSkippedAfterARestart(t *testing.T) {
+	store, err := history.NewStore(filepath.Join(t.TempDir(), "history.db"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	_ = store.Close() // writes fail, the journal file still works
+	old := recordRetryDelay
+	recordRetryDelay = time.Millisecond
+	defer func() { recordRetryDelay = old }()
+
+	sends := 0
+	mk := func() *Batch {
+		return &Batch{Budget: -1, Profile: config.NamedProfile{ID: "p-journal"}, Store: store,
+			Attempt: func(_ context.Context, br broker.Broker) (*history.Record, error) {
+				sends++
+				return recFor(br, history.StatusSent, ""), nil
+			},
+			Record: func(*history.Record) error { return errors.New("disk full") }}
+	}
+	if res := mk().Run(context.Background(), brokersN(1)); res.Sent != 1 {
+		t.Fatalf("res=%+v", res)
+	}
+	unrecordedMu.Lock() // the "restart": process memory is gone
+	clear(unrecordedSent)
+	unrecordedMu.Unlock()
+	if res := mk().Run(context.Background(), brokersN(1)); sends != 1 || res.Skipped != 1 {
+		t.Errorf("mailed again after a restart: sends=%d res=%+v", sends, res)
 	}
 }

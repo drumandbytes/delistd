@@ -326,13 +326,13 @@ func (s *Server) handlePipeline(w http.ResponseWriter, r *http.Request) {
 	if r.Header.Get("HX-Request") == "true" && r.Header.Get("HX-History-Restore-Request") != "true" {
 		w.Header().Set("HX-Push-Url", v.Filter.URL())
 		if err != nil {
-			w.WriteHeader(http.StatusInternalServerError)
+			htmlStatus(w, http.StatusInternalServerError)
 		}
 		s.renderPartial(w, "partials/pipeline-content.html", v)
 		return
 	}
 	if err != nil {
-		w.WriteHeader(http.StatusInternalServerError)
+		htmlStatus(w, http.StatusInternalServerError)
 	}
 	s.renderWithCSRF(w, r, "pipeline.html", map[string]interface{}{
 		"Title": "Pipeline", "Pipeline": v, "InboxConfigured": cfg.InboxForProfile(active).Enabled,
@@ -349,11 +349,11 @@ type inboxAction struct {
 
 var inboxActions = []inboxAction{
 	{ID: "scan-inbox-btn", Class: "btn btn-primary", Post: "/api/inbox/scan", Label: "Scan Inbox", Icon: "mail", Spinner: "scan-spinner", TipWidth: "w-72",
-		Tip: `Fetches new emails from data brokers and extracts opt-out form links. Processed emails are automatically moved to a "Delistd" folder in your inbox.`},
+		Tip: `Fetches the last 7 days of broker emails and extracts opt-out form links. Processed emails are automatically moved to a "Delistd" folder in your inbox. Replies from unverified senders are flagged for review and do not change a broker's status.`},
 	{ID: "reclassify-btn", Class: "btn btn-secondary", Post: "/api/inbox/reclassify", Label: "Reclassify", Icon: "refresh", Spinner: "reclassify-spinner", TipWidth: "w-64",
 		Tip: "Re-analyzes previously scanned emails to extract form URLs that may have been missed. Use if forms aren't showing up."},
 	{ID: "bounces-btn", Class: "btn btn-secondary", Post: "/api/inbox/bounces", Label: "Check bounces", TipWidth: "w-64",
-		Tip: "Looks for undeliverable-mail notices for brokers you emailed, and lets you clear their dead addresses."},
+		Tip: "Looks for undeliverable-mail notices for brokers you emailed, and lets you clear their dead addresses. Bounces from unverified senders are listed but never cleared automatically."},
 }
 
 // pipelineSteps are the numbered instructions under "How to track broker responses";

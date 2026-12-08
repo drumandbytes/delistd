@@ -129,13 +129,23 @@ func substantiveResponse(responseType string) bool {
 	}
 }
 
+// addMonthClamped is t plus one calendar month, stopping at the last day of
+// that month (AddDate would roll 31 Jan over to 3 Mar).
+func addMonthClamped(t time.Time) time.Time {
+	d := t.AddDate(0, 1, 0)
+	if d.Day() != t.Day() {
+		return d.AddDate(0, 0, -d.Day())
+	}
+	return d
+}
+
 // deadlineFor returns the statutory response deadline for a request.
 func deadlineFor(templateName string, sentAt time.Time) time.Time {
 	switch baseTemplate(templateName) {
 	case "ccpa", "cpa":
 		return sentAt.AddDate(0, 0, 45)
 	case "gdpr":
-		return sentAt.AddDate(0, 1, 0)
+		return addMonthClamped(sentAt)
 	default:
 		return sentAt.AddDate(0, 0, 30)
 	}
@@ -210,7 +220,8 @@ func Build(
 
 		var latestPipeline history.PipelineStatus
 		var latestActor string
-		var earliestSent time.Time
+		var latestSent time.Time // the deadline runs from the newest send, with its template
+		var latestSentTemplate string
 		var anySent bool
 		for _, req := range reqs {
 			re := RequestEvidence{
@@ -227,7 +238,11 @@ func Build(
 				// A plain "gdpr" record predates localized letters: it was sent in English.
 				eb := *b
 				eb.Language = ""
-				if email, err := engine.Render(req.Template, profile, eb); err == nil {
+				at := req.SentAt
+				if at.IsZero() {
+					at = now
+				}
+				if email, err := engine.RenderAt(req.Template, profile, eb, at); err == nil {
 					re.RenderedSubject = email.Subject
 					re.RenderedBody = email.Body
 				}
@@ -237,8 +252,8 @@ func Build(
 				latestPipeline, latestActor = req.PipelineStatus, req.PipelineActor
 			}
 			if req.Status == history.StatusSent && !req.SentAt.IsZero() {
-				if !anySent || req.SentAt.Before(earliestSent) {
-					earliestSent = req.SentAt
+				if !anySent || !req.SentAt.Before(latestSent) {
+					latestSent, latestSentTemplate = req.SentAt, req.Template
 					anySent = true
 				}
 			}
@@ -261,14 +276,14 @@ func Build(
 				ConfirmURL:  r.ConfirmURL,
 				NeedsReview: r.NeedsReview,
 			})
-			// a reply older than the requests in scope answered an earlier request, not these
-			if !r.ReceivedAt.Before(earliestSent) && substantiveResponse(r.ResponseType) && (r.ResponseType != "no_data_held" || (!r.NeedsReview && r.Confidence >= 0.7)) {
+			// a reply older than the latest send answered an earlier request, not this one
+			if !r.ReceivedAt.Before(latestSent) && substantiveResponse(r.ResponseType) && (r.ResponseType != "no_data_held" || (!r.NeedsReview && r.Confidence >= 0.7)) {
 				gotSubstantive = true
 			}
 		}
 
 		if anySent {
-			deadline := deadlineFor(reqs[0].Template, earliestSent)
+			deadline := deadlineFor(latestSentTemplate, latestSent)
 			be.DeadlineDate = &deadline
 			if !gotSubstantive && now.After(deadline) {
 				be.PastDeadline = true
@@ -396,6 +411,7 @@ const evidenceHTMLTemplate = `<!DOCTYPE html>
   <tr><td>Brokers that replied</td><td><strong>{{.Summary.BrokersResponded}}</strong></td></tr>
   <tr><td>Past deadline, no substantive reply</td><td><strong>{{len .Summary.PastDeadline}}</strong></td></tr>
 </table>
+<p class="disclaimer">The response deadline runs from the latest send to each broker: one month for GDPR requests (Article 12(3)), 45 days for CCPA and Colorado requests, 30 days for the rest. A broker is past its deadline when no substantive reply arrived after that send by then. A substantive reply is an answer, a refusal, a request for a form or confirmation, or a clear "no data held"; bounces and unclassified mail do not count. This is not legal advice.</p>
 {{if .Summary.PastDeadline}}
 <p>The following controllers have not substantively responded within the statutory
 period and are candidates for a complaint to a supervisory authority

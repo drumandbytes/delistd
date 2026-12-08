@@ -161,8 +161,7 @@ func (s *Server) handleSetupTestSend(w http.ResponseWriter, r *http.Request) {
 	session := s.getSession(r)
 
 	if session == nil || !session.Email.Configured() {
-		w.WriteHeader(http.StatusBadRequest)
-		_, _ = w.Write([]byte(`<div class="text-error">Email not configured. Please go back to the email step.</div>`))
+		writeFragment(w, http.StatusBadRequest, `<div class="text-error">Email not configured. Please go back to the email step.</div>`)
 		return
 	}
 

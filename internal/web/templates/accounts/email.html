@@ -23,6 +23,8 @@
             {{if .ConfirmURL}}<p class="mt-2 note">They ask you to confirm: <a href="{{.ConfirmURL}}" target="_blank" rel="noopener noreferrer" class="link">{{.ConfirmURL}}</a> (Delistd does not open links for you.)</p>{{end}}
             {{if .FormURL}}<p class="mt-2 note">They ask for a form: <a href="{{.FormURL}}" target="_blank" rel="noopener noreferrer" class="link">{{.FormURL}}</a></p>{{end}}
         </div>
+        {{else}}
+        <p class="mt-3 note">No reply yet. Replies appear here after you scan your inbox, if inbox monitoring is on in Settings.</p>
         {{end}}
     </div>
     {{end}}
@@ -63,6 +65,8 @@
         {{if .Manual}}<p class="mt-2 note">No sending account is set up, or you chose manual sending. The mail app link carries the text as you edit it.</p>{{end}}
     </form>
     {{end}}
+
+    <p class="mb-4 note">This email is off until you allow account deletion emails in Settings. Delistd never sends it on its own, not even from Automation. It is only sent when you click Send, and a second email to the same service waits 25 days. It counts toward the daily send limit with your broker requests. A reply is matched to it by the message it answers, then by the address you wrote to.</p>
 
     {{if .Platform.DeleteURL}}<p class="note">They also have a page for it: <a href="{{.Platform.DeleteURL}}" target="_blank" rel="noopener noreferrer" class="link">{{.Platform.DeleteURL}}</a></p>{{end}}
 </div>

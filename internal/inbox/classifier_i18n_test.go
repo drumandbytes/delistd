@@ -1,6 +1,9 @@
 package inbox
 
-import "testing"
+import (
+	"regexp"
+	"testing"
+)
 
 type i18nCase struct {
 	lang, subject, body string
@@ -203,5 +206,25 @@ func TestMultilingualBounceAndQuotes(t *testing.T) {
 	body := "Wir melden uns.\n\nAm 3. Dezember 2026 schrieb Max Mustermann:\n> Bitte bestätigen Sie, dass Sie keine personenbezogenen Daten zu mir gespeichert haben."
 	if matched, _ := noDataVerdict("Re: Löschantrag", body); matched {
 		t.Error("quoted German original counted as a no-data reply")
+	}
+}
+
+// Go's \b is ASCII-only: hedge words that start or end in a non-ASCII letter
+// ("será", "żadnych") used to be dead.
+func TestHedgeWordsWithNonASCIIEdgesWork(t *testing.T) {
+	if !successNegatedBefore.MatchString("su solicitud será ") {
+		t.Error(`"será" does not negate a following success phrase`)
+	}
+	if successNegatedBefore.MatchString("su solicitud seráfico ") {
+		t.Error("matched inside a longer word")
+	}
+	re := regexp.MustCompile(wordAlt([]string{"żadnych", "éventuellement", "ännu inte"}))
+	for _, text := range []string{"brak żadnych danych", "éventuellement oui", "det finns ännu inte"} {
+		if !re.MatchString(text) {
+			t.Errorf("%q: non-ASCII word edge never matches", text)
+		}
+	}
+	if re.MatchString("żadnychx") {
+		t.Error("matched a prefix of a longer word")
 	}
 }

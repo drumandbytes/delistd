@@ -272,7 +272,7 @@ func TestProcessSendJobStopsOnRepeatedAuthFailures(t *testing.T) {
 	sender := email.NewSMTPSender(em.SMTP, em.From)
 
 	job := s.jobManager.Create(4, "default")
-	s.processSendJob(job, brokersToSend(s, "spokeo", "spokeo", "spokeo", "spokeo"), sender)
+	s.processSendJob(job, brokersToSend(s, "spokeo", "spokeo", "spokeo", "spokeo"), sender, func() {})
 
 	if job.GetStatus() != JobStatusCompleted || job.ErrorType != "auth" {
 		t.Errorf("job status %s, errorType %q; want stopped for auth", job.GetStatus(), job.ErrorType)
@@ -291,7 +291,7 @@ func TestProcessSendJobDeletedProfileAndCancel(t *testing.T) {
 	sender := email.NewSMTPSender(em.SMTP, em.From)
 
 	job := s.jobManager.Create(1, "deleted-profile")
-	s.processSendJob(job, brokersToSend(s, "spokeo"), sender)
+	s.processSendJob(job, brokersToSend(s, "spokeo"), sender, func() {})
 	if job.GetStatus() != JobStatusCompleted || job.ErrorType != "profile" {
 		t.Errorf("job status %s, errorType %q; want stopped for profile", job.GetStatus(), job.ErrorType)
 	}
@@ -301,7 +301,7 @@ func TestProcessSendJobDeletedProfileAndCancel(t *testing.T) {
 
 	cancelled := s.jobManager.Create(1, "default")
 	cancelled.Cancel()
-	s.processSendJob(cancelled, brokersToSend(s, "acme-eu"), sender)
+	s.processSendJob(cancelled, brokersToSend(s, "acme-eu"), sender, func() {})
 	if got := relay.Recipients(); len(got) != 0 {
 		t.Errorf("cancelled job still sent: %v", got)
 	}
@@ -316,7 +316,7 @@ func TestProcessSendJobTemplateError(t *testing.T) {
 	sender := email.NewSMTPSender(c.Email.SMTP, c.Email.From)
 
 	job := s.jobManager.Create(1, "default")
-	s.processSendJob(job, brokersToSend(s, "spokeo"), sender)
+	s.processSendJob(job, brokersToSend(s, "spokeo"), sender, func() {})
 	if snap := readJob(t, job); snap.Failed != 1 || snap.Sent != 0 {
 		t.Errorf("job = %+v", snap)
 	}
@@ -327,11 +327,13 @@ func TestProcessSendJobTemplateError(t *testing.T) {
 
 func TestRecordSendWithoutOrBrokenStore(t *testing.T) {
 	s := newTestServer(t, testConfig())
-	s.recordSend(&history.Record{BrokerID: "x"}) // nil store: no panic
+	_ = s.recordSend(&history.Record{BrokerID: "x"}) // nil store: no panic
 
 	s = smokeServer(t)
 	_ = s.historyStore.Close()
-	s.recordSend(&history.Record{BrokerID: "x"}) // write error is logged, not fatal
+	if s.recordSend(&history.Record{BrokerID: "x"}) == nil {
+		t.Fatal("a failed history write must be an error")
+	}
 }
 
 func TestJobLifecycleHelpers(t *testing.T) {

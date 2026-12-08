@@ -35,9 +35,8 @@ type auditChecker struct {
 }
 
 // A browser User-Agent, because plenty of brokers' WAFs reject Go's default
-// "Go-http-client/2.0" outright. This is about not looking like a broken bot,
-// not about defeating bot protection -- anything that still blocks us is
-// reported as "unknown", never as evidence the broker is gone.
+// "Go-http-client/2.0" outright. Anything that still blocks us is reported as
+// "unknown", never as evidence the broker is gone.
 const auditUserAgent = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) " +
 	"AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"
 

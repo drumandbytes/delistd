@@ -23,6 +23,7 @@ type itemLine struct {
 // itemAction is a button or link at the end of a row.
 type itemAction struct {
 	Label, Class, Icon string
+	Aria               string // accessible name for an icon-only control
 	Href               string // a link when set,
 	Post, Confirm      string // else a button that POSTs here after confirming
 	External           bool   // opens in a new tab
@@ -55,7 +56,7 @@ const (
 	stampClass = "text-xs text-muted mt-2"
 )
 
-// taskType is the name the filter buttons use for a task type.
+// taskFilterType is the name the filter buttons use for a task type.
 func taskFilterType(t history.TaskType) string {
 	switch t {
 	case history.TaskManualForm:
@@ -92,7 +93,7 @@ func formItem(f history.FormWithStatus) actionItem {
 		Actions: []itemAction{
 			{Label: "Open Form", Class: btnSmall + " btn-secondary", Icon: "external-link", Href: f.FormURL, External: true},
 			{Label: "Done", Class: btnSmall + " btn-primary", Icon: "check", Post: "/forms/" + f.BrokerID + "/complete", Confirm: "Mark this form as complete?"},
-			{Class: "btn btn-ghost text-xs px-2 py-1.5", Icon: "chevron-double-right", Post: "/forms/" + f.BrokerID + "/skip", Confirm: "Skip this item?"},
+			{Aria: "Skip", Class: "btn btn-ghost text-xs px-2 py-1.5", Icon: "chevron-double-right", Post: "/forms/" + f.BrokerID + "/skip", Confirm: "Skip this item?"},
 		},
 	}
 }

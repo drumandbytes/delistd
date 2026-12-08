@@ -4,6 +4,8 @@ import (
 	"regexp"
 	"slices"
 	"strings"
+	"unicode"
+	"unicode/utf8"
 )
 
 // langRules are one language's reply phrases, in the DSL of phrases() (a space
@@ -568,6 +570,28 @@ func uniPhrases(list []string) []*regexp.Regexp {
 	return phrases(out...)
 }
 
+// wordAlt is an alternation of whole words. Go's \b only knows ASCII letters,
+// so \bsará\b or \bżadnych\b never match; a word that starts or ends in a
+// non-ASCII letter gets an explicit Unicode edge instead.
+func wordAlt(words []string) string {
+	const left, right = `(?:^|[^\p{L}\p{N}_])`, `(?:[^\p{L}\p{N}_]|$)`
+	alts := make([]string, 0, len(words))
+	for _, w := range words {
+		if w == "" {
+			continue
+		}
+		l, r := `\b`, `\b`
+		if first, _ := utf8.DecodeRuneInString(w); first > unicode.MaxASCII {
+			l = left
+		}
+		if last, _ := utf8.DecodeLastRuneInString(w); last > unicode.MaxASCII {
+			r = right
+		}
+		alts = append(alts, l+`(?:`+w+`)`+r)
+	}
+	return strings.Join(alts, "|")
+}
+
 func init() {
 	var negation, conditional, negative, quote []string
 	for _, r := range append(slices.Clone(i18nRules), i18nMore...) {
@@ -582,18 +606,22 @@ func init() {
 		bouncePatterns = append(bouncePatterns, uniPhrases(r.bounce)...)
 		for dst, v := range map[*[]string]string{&negation: r.negation, &conditional: r.conditional, &negative: r.negative, &quote: r.quoteHeader} {
 			if v != "" {
-				*dst = append(*dst, v)
+				if dst == &quote {
+					*dst = append(*dst, v)
+				} else {
+					*dst = append(*dst, strings.Split(v, "|")...)
+				}
 			}
 		}
 	}
 	join := func(parts []string) string { return strings.Join(parts, "|") }
 
 	// a success phrase after one of these words is not a completed removal
-	successNegatedBefore = regexp.MustCompile(`\b(not|never|unable|cannot|can't|couldn't|won't|will|once|pending|until|` +
-		join(negation) + `)\b[^.!?;\n]{0,40}$`)
+	successNegatedBefore = regexp.MustCompile(`(?:` + wordAlt(slices.Concat([]string{"not", "never", "unable", "cannot", "can't", "couldn't", "won't", "will", "once", "pending", "until"}, negation)) +
+		`)[^.!?;\n]{0,40}$`)
 	// "if/may ... no/none" is a hedge, not a finding
 	uncertainNoDataPattern = regexp.MustCompile(uncertainNoDataPattern.String() +
-		`|(?i)\b(` + join(conditional) + `)\b.{0,80}\b(` + join(negative) + `)\b`)
+		`|(?i)(?:` + wordAlt(conditional) + `).{0,80}(?:` + wordAlt(negative) + `)`)
 	quotedReplyPattern = regexp.MustCompile(`(?im)^\s*(on .+ wrote:|from:|sent:|de :|von:|le .+écrit\s*:|` + join(quote) +
 		`|-{2,}\s*(original message|forwarded message))`)
 }

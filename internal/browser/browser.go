@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"log"
 	"os"
+	"sync"
 	"time"
 
 	"github.com/chromedp/cdproto/cdp"
@@ -30,6 +31,8 @@ type Browser struct {
 	ctx         context.Context
 	cancel      context.CancelFunc
 
+	closeOnce sync.Once
+
 	dialogsHandled bool // closeDialog is listening on ctx
 }
 
@@ -39,7 +42,7 @@ var extraAllocatorOptions []chromedp.ExecAllocatorOption
 
 // New prepares a Browser; Chrome itself starts on the first page. A non-empty
 // allowedDomains limits the hosts NavigateAndFill visits and fills with personal
-// data (matchesAllowedDomain); empty means no check.
+// data (matchesAllowedDomain); empty refuses every URL.
 func New(cfg BrowserConfig, profile *config.Profile, allowedDomains []string) (*Browser, error) {
 	// an explicit Chrome path means "launch that one", whatever the environment says
 	if cfg.RemoteURL == "" && cfg.ExecutablePath == "" {
@@ -123,12 +126,30 @@ func (b *Browser) closeDialog(ev any) {
 	}()
 }
 
-// Close shuts Chrome down.
+// SetAllowedDomains replaces the allowlist, for a caller that narrows it to
+// the broker behind each URL.
+func (b *Browser) SetAllowedDomains(domains []string) { b.allowedDomains = domains }
+
+// closeWait bounds how long Close waits for Chrome to exit.
+const closeWait = 5 * time.Second
+
+// Close shuts Chrome down and waits (bounded) for it to exit, so its temp
+// user-data-dir, with cookies and form state, is gone before we return.
+// chromedp.Cancel does the waiting; the context's own cancel func is not called
+// after it, because that waits on the same one-shot signal and would hang.
 func (b *Browser) Close() {
-	if b.cancel != nil {
-		b.cancel()
-	}
-	if b.allocCancel != nil {
-		b.allocCancel()
-	}
+	b.closeOnce.Do(func() {
+		done := make(chan struct{})
+		go func() {
+			_ = chromedp.Cancel(b.ctx)
+			close(done)
+		}()
+		select {
+		case <-done:
+		case <-time.After(closeWait):
+		}
+		if b.allocCancel != nil {
+			b.allocCancel() // kills a Chrome that did not exit in time
+		}
+	})
 }

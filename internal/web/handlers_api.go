@@ -44,7 +44,7 @@ func (s *Server) handleAPIBrokers(w http.ResponseWriter, r *http.Request) {
 }
 
 // handleAPIBrokerStatus returns one broker's status badge (plus the mobile OOB
-// swap), so an active send refreshes one row instead of the 1,000+ row table.
+// swap), so an active send refreshes one row instead of the 1,300+ row table.
 func (s *Server) handleAPIBrokerStatus(w http.ResponseWriter, r *http.Request) {
 	brokerID := chi.URLParam(r, "brokerID")
 	if s.brokers().FindByID(brokerID) == nil {
@@ -239,7 +239,7 @@ func (s *Server) handleAPIResponseReviewed(w http.ResponseWriter, r *http.Reques
 		return
 	}
 	if r.Header.Get("HX-Request") == "true" {
-		w.WriteHeader(http.StatusOK)
+		tasksChanged(w)
 		return
 	}
 	http.Redirect(w, r, "/tasks", http.StatusFound)
@@ -263,6 +263,7 @@ func (s *Server) inboxConfigured(r *http.Request) bool {
 // or the shared inbox: block) - `delistd monitor` and automated cycles cover
 // every configured inbox.
 func (s *Server) scanInbox(w http.ResponseWriter, r *http.Request, opt inbox.ScanOptions, timeout time.Duration) {
+	w.Header().Set("Content-Type", "text/html; charset=utf-8")
 	if !s.inboxConfigured(r) {
 		_, _ = w.Write([]byte(`<div class="alert alert-warning"><strong>Inbox monitoring not configured.</strong>
 			Go to <a href="/settings" class="underline">Settings</a> to configure IMAP access.</div>`))
@@ -320,7 +321,7 @@ func (s *Server) scanInbox(w http.ResponseWriter, r *http.Request, opt inbox.Sca
 			</div>
 			<p class="mt-2 text-sm">
 				<a href="/tasks" class="underline font-medium">View action items</a> |
-				<a href="/pipeline" class="underline" onclick="window.location.reload()">Refresh page</a>
+				<a href="/pipeline" class="underline">Refresh page</a>
 			</p>
 		</div>
 	`, sum.Total, len(res.New), updated, sum.Success, sum.FormRequired, sum.ConfirmRequired, sum.Pending, sum.Rejected, sum.NoData, sum.Unknown)
@@ -328,6 +329,7 @@ func (s *Server) scanInbox(w http.ResponseWriter, r *http.Request, opt inbox.Sca
 
 // writeScanAlert writes an .alert-<kind> banner (layout.html); detail is escaped.
 func writeScanAlert(w http.ResponseWriter, kind, title, detail string) {
+	w.Header().Set("Content-Type", "text/html; charset=utf-8")
 	_, _ = fmt.Fprintf(w, `<div class="alert alert-%s"><strong>%s</strong> %s</div>`, kind, title, template.HTMLEscapeString(detail))
 }
 
@@ -374,7 +376,7 @@ func (s *Server) handleAPIReclassify(w http.ResponseWriter, r *http.Request) {
 			</div>
 			<p class="mt-2 text-sm">
 				<a href="/tasks" class="underline font-medium">View action items</a> |
-				<a href="/pipeline" class="underline" onclick="window.location.reload()">Refresh page</a>
+				<a href="/pipeline" class="underline">Refresh page</a>
 			</p>
 		</div>
 	`, sum.Total, sum.Updated, sum.Unchanged, sum.Pending, sum.Rejected, sum.NoData, sum.Success, sum.FormRequired, sum.ConfirmRequired, sum.Unknown)

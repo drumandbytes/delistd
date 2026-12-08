@@ -59,7 +59,7 @@ func (s *Server) automationView() automationView {
 }
 
 // handleSettingsAutomation handles the Automation card's buttons. These act
-// on every profile, not just the active one: a cycle sends for all of them.
+// on every profile: a cycle sends for all of them.
 func (s *Server) handleSettingsAutomation(w http.ResponseWriter, r *http.Request) {
 	limitFormBody(w, r)
 	if err := r.ParseForm(); err != nil {
@@ -359,7 +359,7 @@ func inboxFormView(cfg *config.Config) mailFormView {
 func (s *Server) handleSettingsBrokersUpdate(w http.ResponseWriter, r *http.Request) {
 	ctx, cancel := context.WithTimeout(r.Context(), 45*time.Second)
 	defer cancel()
-	res, err := broker.Update(ctx, s.brokerUpdateURL, false)
+	res, err := broker.Update(ctx, s.brokerUpdateURL, false, false)
 	if err != nil {
 		s.renderBrokersMessage(w, r, "Update failed: "+err.Error(), false)
 		return
@@ -378,7 +378,7 @@ func (s *Server) handleSettingsBrokersUpdate(w http.ResponseWriter, r *http.Requ
 		opts = cfg.Options
 	}
 
-	msg := fmt.Sprintf("Broker list updated: %d entries (was %d).", res.Count, res.Before)
+	msg := fmt.Sprintf("Broker list updated: %d entries (was %d), %d changed their email address.", res.Count, res.Before, res.EmailsChanged)
 	if res.Own > 0 {
 		msg += fmt.Sprintf(" Your %d own broker(s) are kept.", res.Own)
 	}

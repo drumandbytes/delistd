@@ -103,7 +103,7 @@ func TestRefreshAndSource(t *testing.T) {
 		return 200, map[string]any{"access_token": "at" + r.Form.Get("refresh_token"), "refresh_token": "new", "expires_in": 3600}
 	})
 	var rotated []string
-	s := NewSource(c, "old", func(n string) error { rotated = append(rotated, n); return nil })
+	s := NewSource(c, "old", func(_, n string) error { rotated = append(rotated, n); return nil })
 	for i := 0; i < 2; i++ {
 		got, err := s.Access(context.Background())
 		if err != nil || got != "atold" {
@@ -127,7 +127,7 @@ func TestSourceKeepsWorkingWhenTheRotatedTokenCannotBeSaved(t *testing.T) {
 	c, _ := fake(t, func(*http.Request) (int, any) {
 		return 200, map[string]any{"access_token": "a", "refresh_token": "n", "expires_in": 3600}
 	})
-	s := NewSource(c, "o", func(string) error { return errors.New("disk full") })
+	s := NewSource(c, "o", func(_, _ string) error { return errors.New("disk full") })
 	if got, err := s.Access(context.Background()); err != nil || got != "a" {
 		t.Fatalf("a failed save must not fail the sign-in: %q %v", got, err)
 	}
@@ -334,5 +334,39 @@ func TestVerificationLinkMustBeMicrosoft(t *testing.T) {
 	_ = srv
 	if _, err := c.StartDeviceCode(context.Background()); err == nil || !strings.Contains(err.Error(), "not on an expected Microsoft domain") {
 		t.Fatalf("got %v", err)
+	}
+}
+
+func TestTwoRotationsChainOldToNew(t *testing.T) {
+	n := 0
+	c, _ := fake(t, func(*http.Request) (int, any) {
+		n++
+		return 200, map[string]any{"access_token": "a", "refresh_token": "r" + string(rune('0'+n)), "expires_in": 3600}
+	})
+	var pairs [][2]string
+	s := NewSource(c, "r0", func(o, nw string) error { pairs = append(pairs, [2]string{o, nw}); return nil })
+	for i := 0; i < 2; i++ {
+		s.token = Token{}
+		if _, err := s.Access(context.Background()); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if len(pairs) != 2 || pairs[0] != [2]string{"r0", "r1"} || pairs[1] != [2]string{"r1", "r2"} {
+		t.Fatalf("pairs=%v", pairs)
+	}
+}
+
+func TestPollToleratesTransientErrorsAndMissingExpiry(t *testing.T) {
+	calls := 0
+	c, _ := fake(t, func(*http.Request) (int, any) {
+		calls++
+		if calls <= 2 {
+			return 500, "<html>" // decodes as JSON string into struct: error
+		}
+		return 200, map[string]any{"access_token": "a", "refresh_token": "r", "expires_in": 3600}
+	})
+	tok, err := c.PollDeviceCode(context.Background(), DeviceCode{DeviceCode: "d", Interval: 1})
+	if err != nil || tok.Access != "a" {
+		t.Fatalf("%v %v", tok, err)
 	}
 }

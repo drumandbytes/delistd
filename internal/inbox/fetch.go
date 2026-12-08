@@ -68,7 +68,7 @@ func (m *Monitor) fetchMessagesCtx(ctx context.Context, set *imap.SeqSet, items 
 
 const (
 	envelopeBatch = 500 // envelopes are a few hundred bytes each
-	bodyBatch     = 50
+	bodyBatch     = 10  // full messages, up to MBs each
 )
 
 // fetchMatching returns the mail of the last `days` days in folder that keep

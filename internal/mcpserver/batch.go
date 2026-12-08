@@ -38,10 +38,7 @@ func (s *Service) prepare(_ context.Context, in prepareInput) (map[string]any, e
 	if err != nil {
 		return nil, err
 	}
-	plan := &batchPlan{ID: rand.Text(), Profile: p, Config: cfg, ConfigDigest: digest(struct {
-		C *config.Config
-		B *broker.BrokerDatabase
-	}{cfg, db}), Tasks: map[string]Task{}, Brokers: map[string]broker.Broker{}, Created: time.Now()}
+	plan := &batchPlan{ID: rand.Text(), Profile: p, Config: cfg, ConfigDigest: configDigest(cfg, p, db), Tasks: map[string]Task{}, Brokers: map[string]broker.Broker{}, Created: time.Now()}
 	tasks := []Task{}
 	for _, id := range in.TaskIDs {
 		t, err := s.resolveTask(p, db, id)
@@ -115,7 +112,7 @@ func (s *Service) begin(_ context.Context, in beginInput) (map[string]any, error
 	if _, err := s.checkConfig(p); err != nil {
 		return nil, err
 	}
-	if err := s.store.ConsumeBatchApproval(p.ID, p.PreviewDigest); err != nil {
+	if err := s.store.ConsumeBatchApproval(p.Profile.ID, p.ID, p.PreviewDigest); err != nil {
 		return nil, fmt.Errorf("batch is not approved: approve it in Delistd's web UI or run delistd mcp approve %s", p.ID)
 	}
 	s.active = p
@@ -123,16 +120,26 @@ func (s *Service) begin(_ context.Context, in beginInput) (map[string]any, error
 	return map[string]any{"batch_id": p.ID, "profile_id": p.Profile.ID, "task_count": len(p.Tasks), "email_count": len(p.Brokers)}, nil
 }
 
+// configDigest covers what decides where mail goes and what it says. Secrets
+// and bookkeeping that change on their own (a rotated OAuth token, notices_seen)
+// stay out, or an approved batch would die for nothing.
+func configDigest(cfg *config.Config, p config.NamedProfile, db *broker.BrokerDatabase) string {
+	opts := cfg.Options
+	opts.NoticesSeen = nil
+	return digest(struct {
+		O config.Options
+		P config.NamedProfile
+		B *broker.BrokerDatabase
+	}{opts, p, db})
+}
+
 // checkConfig also returns the broker list it loaded, so callers don't parse it again.
 func (s *Service) checkConfig(p *batchPlan) (*broker.BrokerDatabase, error) {
-	cfg, _, db, err := s.load()
+	cfg, prof, db, err := s.load()
 	if err != nil {
 		return nil, err
 	}
-	if digest(struct {
-		C *config.Config
-		B *broker.BrokerDatabase
-	}{cfg, db}) != p.ConfigDigest {
+	if configDigest(cfg, prof, db) != p.ConfigDigest {
 		return nil, fmt.Errorf("settings or broker destinations changed; end this batch and review a new preview")
 	}
 	return db, nil

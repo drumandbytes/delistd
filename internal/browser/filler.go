@@ -133,31 +133,34 @@ type candidate struct {
 // now, so a field a previous fill revealed (a state list after the country) is
 // found.
 const findCandidatesJS = `(function(spec) {
-	function visible(sel) {
-		try {
-			var el = document.querySelector(sel);
-			return el !== null && el.offsetParent !== null ? {tag: el.tagName.toLowerCase(), type: (el.type || '').toLowerCase()} : null;
-		} catch (e) { return null; }
+	var found = [], seen = [];
+	function add(el) {
+		if (seen.indexOf(el) >= 0) return;
+		seen.push(el);
+		if (!el.hasAttribute('data-delistd-c')) el.setAttribute('data-delistd-c', String(window.__delistdN = (window.__delistdN || 0) + 1));
+		// a unique selector: the first match of a loose one may be a field an earlier fill took
+		found.push({selector: '[data-delistd-c="' + el.getAttribute('data-delistd-c') + '"]', tag: el.tagName.toLowerCase(), type: (el.type || '').toLowerCase()});
 	}
-	var found = [];
+	function free(el) { return el.offsetParent !== null && !el.hasAttribute('data-delistd-filled'); }
 	spec.selectors.forEach(function(sel) {
-		var v = visible(sel);
-		if (v) found.push({selector: sel, tag: v.tag, type: v.type});
+		try {
+			var els = document.querySelectorAll(sel);
+			for (var i = 0; i < els.length; i++) if (free(els[i])) { add(els[i]); break; }
+		} catch (e) {}
 	});
 	var inputs = document.querySelectorAll('input, select, textarea');
 	for (var i = 0; i < inputs.length; i++) {
 		var el = inputs[i];
+		if (!free(el)) continue;
 		var text = [el.name, el.id, el.placeholder].map(function(s) { return (s || '').toLowerCase(); });
 		if (el.id) {
 			var label = document.querySelector('label[for="' + el.id + '"]');
 			if (label) text.push(label.textContent.toLowerCase());
 		}
-		var hit = spec.patterns.some(function(p) { return text.some(function(t) { return t.includes(p); }); });
-		if (!hit || el.offsetParent === null) continue;
-		var sel = el.tagName.toLowerCase() + (el.id ? '#' + el.id : (el.name ? '[name="' + el.name + '"]' : ''));
-		var v = visible(sel);
-		if (v) found.push({selector: sel, tag: v.tag, type: v.type});
-		break;
+		if (spec.patterns.some(function(p) { return text.some(function(t) { return t.includes(p); }); })) {
+			add(el);
+			break;
+		}
 	}
 	return found;
 })(`
@@ -201,6 +204,8 @@ func (f *FormFiller) fillField(ctx context.Context, m FieldMapping) (bool, error
 			return false, err
 		}
 		if ok {
+			// later fields skip it: "address" must not overwrite an email_address
+			_, _ = f.evalOnElement(ctx, c.Selector, "", `el.setAttribute('data-delistd-filled', '1'); return true;`)
 			return true, nil
 		}
 	}
@@ -230,7 +235,6 @@ func sendKeys(selector, value string) chromedp.Action[chromedp.Void] {
 	}, chromedp.NodeVisible)
 }
 
-// typeInto clears the input and types the value.
 func (f *FormFiller) typeInto(ctx context.Context, selector, value string) (bool, error) {
 	if err := chromedp.Do(ctx, chromedp.Clear(selector), sendKeys(selector, value)); err != nil {
 		if isContextErr(err) {

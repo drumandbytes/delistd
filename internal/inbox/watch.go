@@ -35,6 +35,7 @@ func (m *Monitor) WatchForNewEmails(ctx context.Context, callback func(Email)) e
 		}
 	}()
 	m.client.Updates = updates
+	m.client.Timeout = 0 // IDLE legitimately waits for minutes
 
 	// idle runs IDLE until stop is closed; the result arrives on idleDone
 	idleDone := make(chan error, 1)

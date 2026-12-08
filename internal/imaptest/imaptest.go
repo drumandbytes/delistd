@@ -4,6 +4,7 @@
 package imaptest
 
 import (
+	"errors"
 	"fmt"
 	"io"
 	"log"
@@ -90,7 +91,18 @@ func (s *Server) Deliver(t testing.TB, folder, from, subject, body string) {
 // DeliverAt is Deliver with a given Date header.
 func (s *Server) DeliverAt(t testing.TB, folder, from, subject, body string, date time.Time) {
 	t.Helper()
-	msg := fmt.Sprintf("From: %s\r\nTo: username@example.com\r\nSubject: %s\r\nDate: %s\r\nMessage-ID: <%d@test>\r\nContent-Type: text/plain\r\n\r\n%s",
+	s.DeliverWithHeaders(t, folder, from, subject, body, date)
+}
+
+// DeliverWithHeaders is DeliverAt plus extra raw header lines, e.g.
+// "Authentication-Results: mx.example; dmarc=pass".
+func (s *Server) DeliverWithHeaders(t testing.TB, folder, from, subject, body string, date time.Time, headers ...string) {
+	t.Helper()
+	extra := ""
+	for _, h := range headers {
+		extra += h + "\r\n"
+	}
+	msg := extra + fmt.Sprintf("From: %s\r\nTo: username@example.com\r\nSubject: %s\r\nDate: %s\r\nMessage-ID: <%d@test>\r\nContent-Type: text/plain\r\n\r\n%s",
 		from, subject, date.Format(time.RFC1123Z), time.Now().UnixNano(), body)
 	if err := s.Mailbox(t, folder).CreateMessage(nil, time.Now(), strings.NewReader(msg)); err != nil {
 		t.Fatal(err)
@@ -174,12 +186,34 @@ type moveMailbox struct{ backend.Mailbox }
 
 func (m moveMailbox) Unwrap() backend.Mailbox { return m.Mailbox }
 
+// MoveMessages copies and then removes only the named messages; Expunge would
+// also drop every other \Deleted message in the folder, which real MOVE leaves.
 func (m moveMailbox) MoveMessages(uid bool, seq *imap.SeqSet, dest string) error {
 	if err := m.CopyMessages(uid, seq, dest); err != nil {
 		return err
 	}
-	if err := m.UpdateMessagesFlags(uid, seq, imap.AddFlags, []string{imap.DeletedFlag}); err != nil {
-		return err
+	var mbx backend.Mailbox = m
+	for {
+		u, ok := mbx.(interface{ Unwrap() backend.Mailbox })
+		if !ok {
+			break
+		}
+		mbx = u.Unwrap()
 	}
-	return m.Expunge()
+	mb, ok := mbx.(*memory.Mailbox)
+	if !ok {
+		return errors.New("moveMailbox: not a memory mailbox")
+	}
+	var kept []*memory.Message
+	for i, msg := range mb.Messages {
+		n := uint32(i + 1)
+		if uid {
+			n = msg.Uid
+		}
+		if !seq.Contains(n) {
+			kept = append(kept, msg)
+		}
+	}
+	mb.Messages = kept
+	return nil
 }

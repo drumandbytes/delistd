@@ -33,7 +33,6 @@ func ValidateEmail(address string) error {
 	return nil
 }
 
-// validateMessage checks both addresses of msg.
 func validateMessage(msg Message) error {
 	for _, check := range []struct{ role, address string }{{"sender", msg.From}, {"recipient", msg.To}} {
 		if err := ValidateEmail(check.address); err != nil {

@@ -3,6 +3,7 @@ package web
 import (
 	"bytes"
 	"net/http"
+	"net/url"
 	"sort"
 	"strconv"
 	"strings"
@@ -74,8 +75,8 @@ func (s *Server) handleAPISetLang(w http.ResponseWriter, r *http.Request) {
 	if l := r.FormValue("lang"); i18n.Supported(l) {
 		http.SetCookie(w, &http.Cookie{Name: langCookie, Value: l, Path: "/", SameSite: http.SameSiteLaxMode, MaxAge: 365 * 24 * 60 * 60})
 	}
-	redirect := r.FormValue("redirect")
-	if redirect == "" || !strings.HasPrefix(redirect, "/") || strings.HasPrefix(redirect, "//") {
+	redirect := localPath(r.FormValue("redirect"))
+	if redirect == "" {
 		redirect = "/"
 	}
 	http.Redirect(w, r, redirect, http.StatusSeeOther)
@@ -149,4 +150,16 @@ func (t *translatingWriter) finish() {
 		t.ResponseWriter.WriteHeader(t.status)
 	}
 	_, _ = t.ResponseWriter.Write(out)
+}
+
+// localPath returns s when it is a same-site path safe to redirect to, else "".
+// Browsers treat a backslash like a slash, so "/\\host" would leave the site.
+func localPath(s string) string {
+	if !strings.HasPrefix(s, "/") || strings.HasPrefix(s, "//") || strings.Contains(s, "\\") {
+		return ""
+	}
+	if u, err := url.Parse(s); err != nil || u.Host != "" || u.Scheme != "" {
+		return ""
+	}
+	return s
 }

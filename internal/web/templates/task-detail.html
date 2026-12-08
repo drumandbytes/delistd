@@ -2,7 +2,7 @@
 <div class="fade-in-up space-y-6">
     <div class="page-head">
         <div class="flex gap-4 items-center">
-            <a href="/tasks" class="btn btn-ghost p-2">{{icon "arrow-left" "w-5 h-5"}}</a>
+            <a href="/tasks" class="btn btn-ghost p-2" aria-label="Back to tasks">{{icon "arrow-left" "w-5 h-5"}}</a>
             <div>
                 <h1 class="font-bold font-display text-2xl text-primary">Task Details</h1>
                 <p class="lede">{{.Task.BrokerName}}</p>
@@ -14,7 +14,7 @@
             {{end}}
             {{if eq .Task.Status "pending"}}
             <form action="/tasks/{{.Task.ID}}/complete" method="POST">
-                {{if .CSRFToken}}<input type="hidden" name="gorilla.csrf.Token" value="{{.CSRFToken}}">{{end}}
+                {{.CSRFField}}
                 <button type="submit" class="btn btn-primary">{{icon "check" "w-4 h-4"}} Mark Complete</button>
             </form>
             {{end}}
@@ -81,6 +81,7 @@
         <div class="space-y-6">
             {{card "Instructions"}}
                 {{if .Steps}}{{template "partials/steps.html" .Steps}}{{else}}<p class="note-secondary">{{.Note}}</p>{{end}}
+                {{if eq .Task.Status "pending"}}<p class="mt-3 note">Mark Complete only closes this task. It does not change the broker's request status.</p>{{end}}
             {{endcard}}
 
             {{card "Quick Actions"}}

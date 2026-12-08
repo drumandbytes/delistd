@@ -343,9 +343,9 @@ const maxPendingApprovals = 10
 // back), the second (with approval_id) spends it. It returns nil, nil once the
 // retry is approved.
 func (s *Service) retryApproval(profileID, scope string, in retryInput) (map[string]any, error) {
-	want := digest(struct{ Batch, Task, Broker, Key, Reason string }{in.BatchID, in.TaskID, in.BrokerID, in.ActionKey, in.Reason})
+	want := digest(struct{ Batch, Task, Broker, Key, Reason, Profile string }{in.BatchID, in.TaskID, in.BrokerID, in.ActionKey, in.Reason, profileID})
 	if in.ApprovalID != "" {
-		if err := s.store.ConsumeBatchApproval(in.ApprovalID, want); err != nil {
+		if err := s.store.ConsumeBatchApproval(profileID, in.ApprovalID, want); err != nil {
 			return nil, fmt.Errorf("retry is not approved: approve it in Delistd's web UI or run delistd mcp approve %s", in.ApprovalID)
 		}
 		return nil, nil

@@ -4,30 +4,25 @@
     const btn = document.getElementById('clear-failed-btn');
     const result = document.getElementById('clear-result');
     if (!btn) return;
+    const label = btn.innerHTML;
 
     function show(kind, html) {
         result.innerHTML = `<div class="alert alert-${kind}">${html}</div>`;
     }
-    const esc = (text) => {
-        const el = document.createElement('div');
-        el.textContent = text;
-        return el.innerHTML;
-    };
 
     btn.addEventListener('click', async () => {
         if (!confirm(t('Delete all failed records? This cannot be undone.'))) return;
         btn.disabled = true;
         btn.textContent = t('Clearing...');
-        const csrf = document.querySelector('meta[name="csrf-token"]')?.content || '';
         try {
-            const resp = await fetch('/api/history/failed', {method: 'DELETE', headers: {'X-CSRF-Token': csrf}});
+            const resp = await fetch('/api/history/failed', {method: 'DELETE'});
             const data = await resp.json();
             if (!resp.ok) throw new Error(data.error || t('Failed to clear records'));
             show('success', `${esc(data.message)}. <a href="/history" class="underline">${esc(t('Refresh page'))}</a>`);
         } catch (err) {
-            show('error', `Error: ${esc(err.message)}`);
+            show('error', esc(t('Error: {}', err.message)));
         }
         btn.disabled = false;
-        btn.innerHTML = window.clearFailedLabel;
+        btn.innerHTML = label;
     });
 })();

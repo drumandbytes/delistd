@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"net/http"
 	"net/http/httptest"
+	"net/url"
 	"path/filepath"
 	"testing"
 	"time"
@@ -191,7 +192,7 @@ func TestProcessSendJobRespectsRollingDailyLimit(t *testing.T) {
 	// so a regression here fails loudly instead of silently passing.
 	sender := email.NewSMTPSender(config.SMTPConfig{Host: "127.0.0.1", Port: 1}, "test@example.com")
 
-	s.processSendJob(job, toSend, sender)
+	s.processSendJob(job, toSend, sender, func() {})
 
 	if status := job.GetStatus(); status != JobStatusPaused {
 		t.Fatalf("job status = %q, want %q (daily limit already met before this run)", status, JobStatusPaused)
@@ -202,5 +203,13 @@ func TestProcessSendJobRespectsRollingDailyLimit(t *testing.T) {
 	}
 	if got, err := store.CountSentSince("a", time.Now().Add(-24*time.Hour)); err != nil || got != 2 {
 		t.Fatalf("CountSentSince after run = %d, %v, want 2 (unchanged - nothing new sent)", got, err)
+	}
+}
+
+func TestTaskCompleteRejectsUnknownStatus(t *testing.T) {
+	s := smokeServer(t)
+	rec := post(t, s, "/tasks/1/complete", url.Values{"status": {"bogus"}})
+	if rec.Code != http.StatusBadRequest {
+		t.Fatalf("status %d, want 400", rec.Code)
 	}
 }

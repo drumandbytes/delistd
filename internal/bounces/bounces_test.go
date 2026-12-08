@@ -25,8 +25,19 @@ func testBrokers() *broker.BrokerDatabase {
 
 func deliverNDR(t *testing.T, srv *imaptest.Server, addr string) {
 	t.Helper()
+	srv.DeliverWithHeaders(t, "INBOX", "Mail Delivery Subsystem <mailer-daemon@mx.example>", "Delivery Status Notification (Failure)",
+		"Delivery to the following recipient failed permanently: "+addr, time.Now(), "Authentication-Results: mx.example; dmarc=pass header.from=mx.example")
+}
+
+// A bounce nobody vouched for must never get a working address dead-listed.
+func TestScanDoesNotTrustUnauthenticatedBounces(t *testing.T) {
+	srv := imaptest.StartWith(t, imaptest.Options{})
 	srv.Deliver(t, "INBOX", "Mail Delivery Subsystem <mailer-daemon@mx.example>", "Delivery Status Notification (Failure)",
-		"Delivery to the following recipient failed permanently: "+addr)
+		"Delivery to the following recipient failed permanently: privacy@acme.example")
+	rep, err := Scan(context.Background(), []config.InboxConfig{srv.Inbox}, testBrokers(), map[string]bool{"acme": true}, 30)
+	if err != nil || len(rep.Items) != 1 || rep.Items[0].Kind != Unverified || len(rep.Dead()) != 0 {
+		t.Fatalf("%+v %v", rep, err)
+	}
 }
 
 func TestScanSortsBounces(t *testing.T) {

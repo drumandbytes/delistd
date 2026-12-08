@@ -11,6 +11,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
 	"log"
 	"net/http"
 	"net/url"
@@ -134,7 +135,7 @@ func (c *Client) post(ctx context.Context, endpoint string, form url.Values, out
 		return 0, err
 	}
 	defer func() { _ = resp.Body.Close() }()
-	if err := json.NewDecoder(resp.Body).Decode(out); err != nil {
+	if err := json.NewDecoder(io.LimitReader(resp.Body, 1<<20)).Decode(out); err != nil {
 		return resp.StatusCode, fmt.Errorf("unexpected response from %s (HTTP %d)", req.URL.Host, resp.StatusCode)
 	}
 	return resp.StatusCode, nil
@@ -167,12 +168,16 @@ func (c *Client) StartDeviceCode(ctx context.Context) (DeviceCode, error) {
 // PollDeviceCode waits for the user to finish signing in.
 func (c *Client) PollDeviceCode(ctx context.Context, dc DeviceCode) (Token, error) {
 	interval := time.Duration(dc.Interval) * time.Second
+	if dc.ExpiresIn <= 0 {
+		dc.ExpiresIn = 900
+	}
 	deadline := c.clock().Add(time.Duration(dc.ExpiresIn) * time.Second)
+	failures := 0
 	for {
 		if err := c.wait(ctx, interval); err != nil {
 			return Token{}, err
 		}
-		if dc.ExpiresIn > 0 && c.clock().After(deadline) {
+		if c.clock().After(deadline) {
 			return Token{}, errors.New("the sign-in code expired: start again")
 		}
 		var tr tokenResponse
@@ -182,8 +187,13 @@ func (c *Client) PollDeviceCode(ctx context.Context, dc DeviceCode) (Token, erro
 			"device_code": {dc.DeviceCode},
 		}
 		if _, err := c.post(ctx, c.Endpoints.Token, form, &tr); err != nil {
-			return Token{}, err
+			// a flaky network mid-sign-in should not throw the code away
+			if failures++; failures >= 3 || ctx.Err() != nil {
+				return Token{}, err
+			}
+			continue
 		}
+		failures = 0
 		switch tr.Error {
 		case "":
 			return c.token(tr), nil
@@ -244,18 +254,18 @@ func firstLine(code, desc string) string {
 }
 
 // Source hands out access tokens for one account, refreshing when they are
-// close to expiry. OnRotate is called with a refresh token that differs from
-// the stored one so the caller can persist it.
+// close to expiry. OnRotate is called with the replaced and the new refresh
+// token when the provider hands out a different one, so the caller can persist it.
 type Source struct {
 	Client   *Client
-	OnRotate func(newRefresh string) error
+	OnRotate func(oldRefresh, newRefresh string) error
 
 	mu      sync.Mutex
 	refresh string
 	token   Token
 }
 
-func NewSource(c *Client, refresh string, onRotate func(string) error) *Source {
+func NewSource(c *Client, refresh string, onRotate func(oldRefresh, newRefresh string) error) *Source {
 	return &Source{Client: c, refresh: refresh, OnRotate: onRotate}
 }
 
@@ -271,11 +281,12 @@ func (s *Source) Access(ctx context.Context) (string, error) {
 		return "", err
 	}
 	if t.Refresh != s.refresh {
+		old := s.refresh
 		s.refresh = t.Refresh
 		if s.OnRotate != nil {
 			// The previous refresh token stays valid for a while, so a failed
 			// save must not fail a working sign-in.
-			if err := s.OnRotate(t.Refresh); err != nil {
+			if err := s.OnRotate(old, t.Refresh); err != nil {
 				log.Printf("WARNING: could not save the renewed Microsoft sign-in (%v); the previous one keeps working until it expires", err)
 			}
 		}

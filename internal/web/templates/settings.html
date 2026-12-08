@@ -57,6 +57,7 @@
                 <p class="text-secondary text-sm">Enable inbox monitoring to automatically detect broker responses like confirmation links and form requirements.</p>
             </div>
             {{end}}
+            <p class="mb-4 note">A reply that says your data is deleted, or that the broker holds none, only updates that broker's status if the sender passes DMARC or DKIM, or the message answers a request Delistd sent. Any other reply is still saved, marked Needs review, and leaves the status as it was. Bounces from senders that pass neither check are listed but never cleared automatically.</p>
 
             <form id="inbox-form" method="POST" action="/settings/inbox" class="{{if $inboxOn}}hidden {{end}}space-y-4 mt-4">
                 {{.CSRFField}}
@@ -215,7 +216,7 @@
         {{/* the same as `delistd update-brokers` */}}
         {{section "refresh" "Broker List" "" "broker-list"}}
             <div class="mb-4">{{template "partials/info-row.html" (dict "Label" "In use" "Value" (print .BrokerCount " brokers" (or (and .OwnBrokers (print ", including " .OwnBrokers " you added (kept across updates)")) "")))}}</div>
-            <p class="mb-4 text-secondary text-sm">The list ships with Delistd and is updated in the public repository as brokers appear, move or shut down. Fetching it only downloads the list - nothing about you is sent.</p>
+            <p class="mb-4 text-secondary text-sm" data-t>The list ships with Delistd and is updated in the public repository as brokers appear, move or shut down. Fetching it only downloads the list - nothing about you is sent. If more than 20% of the entries changed their email address, the update is refused as a safety check; run <code>delistd update-brokers --force</code> if that is expected.</p>
             <form method="POST" action="/settings/brokers/update">
                 {{.CSRFField}}
                 <button type="submit" class="btn btn-secondary w-full">Check for broker list updates</button>
@@ -244,7 +245,7 @@
     </div>
     <p class="mt-6 note text-center" data-t>Using Delistd? A <a href="https://github.com/drumandbytes/delistd" target="_blank" rel="noopener" class="link">star on GitHub</a> or <a href="https://github.com/drumandbytes/delistd/issues/new?template=feedback.yml" target="_blank" rel="noopener" class="link">a few words of feedback</a> helps others find it.</p>
 </div>
-<script>window.clearHistoryLabel = `{{icon "trash" "w-4 h-4"}} Clear selected data`;</script>
+
 <script src="/static/js/settings.js"></script>
 {{end}}
 

@@ -2,6 +2,7 @@ package web
 
 import (
 	"archive/zip"
+	"bytes"
 	"fmt"
 	"net/http"
 	"strings"
@@ -25,24 +26,44 @@ func (s *Server) handleDraftsZip(w http.ResponseWriter, r *http.Request) {
 		from = active.Email
 	}
 
-	w.Header().Set("Content-Type", "application/zip")
-	w.Header().Set("Content-Disposition", `attachment; filename="delistd-drafts.zip"`)
-	zw := zip.NewWriter(w)
-	defer func() { _ = zw.Close() }()
-
 	brokers := broker.ForCountry(s.brokers().Filter(cfg.Options.Regions, cfg.Options.ExcludedBrokers, cfg.Options.ExcludedCategories), active.Country)
-	for _, b := range brokers {
-		if strings.TrimSpace(b.Email) == "" {
-			continue
+	// A broker that fails to render fails the download: a silently short zip
+	// would read as "all drafted".
+	serveZip(w, "delistd-drafts.zip", func(zw *zip.Writer) error {
+		for _, b := range brokers {
+			if strings.TrimSpace(b.Email) == "" {
+				continue
+			}
+			email, err := s.tmplEngine.Render(s.configuredTemplate(active.Country), active.Profile, b)
+			if err != nil {
+				return fmt.Errorf("render %s: %w", b.ID, err)
+			}
+			f, err := zw.Create(b.ID + ".eml")
+			if err != nil {
+				return err
+			}
+			if _, err := f.Write(emaTemplate.FormatEML(from, b.Email, email)); err != nil {
+				return err
+			}
 		}
-		email, err := s.tmplEngine.Render(s.configuredTemplate(active.Country), active.Profile, b)
-		if err != nil {
-			continue
-		}
-		f, err := zw.Create(b.ID + ".eml")
-		if err != nil {
-			return
-		}
-		_, _ = fmt.Fprint(f, string(emaTemplate.FormatEML(from, b.Email, email)))
+		return nil
+	})
+}
+
+// serveZip builds the archive in memory first, so a failure gives a 500
+// instead of a truncated download.
+func serveZip(w http.ResponseWriter, filename string, fill func(*zip.Writer) error) {
+	var buf bytes.Buffer
+	zw := zip.NewWriter(&buf)
+	err := fill(zw)
+	if err == nil {
+		err = zw.Close()
 	}
+	if err != nil {
+		http.Error(w, "Could not build the download: "+err.Error(), http.StatusInternalServerError)
+		return
+	}
+	w.Header().Set("Content-Type", "application/zip")
+	w.Header().Set("Content-Disposition", `attachment; filename="`+filename+`"`)
+	_, _ = w.Write(buf.Bytes())
 }

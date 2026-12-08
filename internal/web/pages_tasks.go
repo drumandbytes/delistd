@@ -34,11 +34,18 @@ func (s *Server) settleForm(w http.ResponseWriter, r *http.Request, stage histor
 		return
 	}
 	if r.Header.Get("HX-Request") == "true" {
-		w.Header().Set("HX-Redirect", "/tasks")
-		w.WriteHeader(http.StatusOK)
+		tasksChanged(w)
 		return
 	}
 	http.Redirect(w, r, "/tasks", http.StatusFound)
+}
+
+// tasksChanged answers a row action from the Action Needed page: the row is
+// dropped (empty swap) and the HX-Trigger makes #tasks-live refetch its counts,
+// filter pills and empty state (tasks.html).
+func tasksChanged(w http.ResponseWriter) {
+	w.Header().Set("HX-Trigger", "tasks-changed")
+	w.WriteHeader(http.StatusOK)
 }
 
 // taskFigure is one headline number; a Filter makes it a button for that filter.
@@ -170,8 +177,13 @@ func (s *Server) handleTaskDetail(w http.ResponseWriter, r *http.Request) {
 func (s *Server) handleTaskComplete(w http.ResponseWriter, r *http.Request) {
 	limitFormBody(w, r)
 	status := r.FormValue("status")
-	if status == "" {
+	switch status {
+	case "":
 		status = "completed"
+	case "completed", "skipped":
+	default:
+		http.Error(w, "unknown status", http.StatusBadRequest)
+		return
 	}
 	s.finishTask(w, r, status)
 }
@@ -180,9 +192,10 @@ func (s *Server) handleTaskSkip(w http.ResponseWriter, r *http.Request) {
 	s.finishTask(w, r, "skipped")
 }
 
-// finishTask records the outcome and sends the browser back to the helper
-// page. Failures answer with a small HTML fragment, since HTMX swaps the
-// response into the page.
+// finishTask records the outcome. A row on the Action Needed page (HTMX) gets
+// tasksChanged; the detail and helper forms are sent on to the helper page.
+// Failures answer with a small HTML fragment, since HTMX swaps the response
+// into the page.
 func (s *Server) finishTask(w http.ResponseWriter, r *http.Request, status string) {
 	id, ok := urlID(r, "taskID")
 	if !ok {
@@ -190,13 +203,15 @@ func (s *Server) finishTask(w http.ResponseWriter, r *http.Request, status strin
 		return
 	}
 	if s.historyStore == nil {
-		w.WriteHeader(http.StatusInternalServerError)
-		_, _ = w.Write([]byte(`<span class="text-error">Database not available</span>`))
+		writeFragment(w, http.StatusInternalServerError, `<span class="text-error">Database not available</span>`)
 		return
 	}
 	if err := s.historyStore.CompletePendingTask(id, s.activeProfile(r).ID, status); err != nil {
-		w.WriteHeader(http.StatusInternalServerError)
-		_, _ = fmt.Fprintf(w, `<span class="text-error">Error: %s</span>`, template.HTMLEscapeString(err.Error()))
+		writeFragment(w, http.StatusInternalServerError, fmt.Sprintf(`<span class="text-error">Error: %s</span>`, template.HTMLEscapeString(err.Error())))
+		return
+	}
+	if r.Header.Get("HX-Request") == "true" {
+		tasksChanged(w)
 		return
 	}
 	http.Redirect(w, r, fmt.Sprintf("/tasks/%d/helper", id), http.StatusFound)

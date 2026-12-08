@@ -283,3 +283,32 @@ func TestShootToleratesAFailedScreenshot(t *testing.T) {
 		t.Fatalf("a screenshot that cannot be saved must not fail the fill: %+v, %v", res, err)
 	}
 }
+
+func TestFillDoesNotOverwriteClaimedField(t *testing.T) {
+	b := chromeBrowser(t, chromeConfig(t))
+	b.profile.Address, b.profile.ZipCode = "1 Main St", "95814"
+	site := newOptOutSite(t, `<html><body><form method="post" action="/">
+<input name="email_address"><input name="street_address"><input name="zip_code">
+<button type="submit">Submit</button></form></body></html>`)
+	if _, err := b.NavigateAndFill(site.URL, "acme", true); err != nil {
+		t.Fatal(err)
+	}
+	got := site.form()
+	if got["email_address"] != "test@example.com" || got["street_address"] != "1 Main St" {
+		t.Errorf("submitted %v, want email in email_address and the street in street_address", got)
+	}
+}
+
+func TestNavigateAndFillRefusesPlainHTTPAndEmptyAllowlist(t *testing.T) {
+	plainHTTPOK = false
+	t.Cleanup(func() { plainHTTPOK = true })
+	b, _ := New(DefaultConfig(), testProfile(), []string{"broker.example.com"})
+	defer b.Close()
+	if _, err := b.NavigateAndFill("http://broker.example.com/optout", "x", false); err == nil || !strings.Contains(err.Error(), "https") {
+		t.Errorf("http URL: err = %v", err)
+	}
+	b.SetAllowedDomains(nil)
+	if _, err := b.NavigateAndFill("https://broker.example.com/optout", "x", false); err == nil || !strings.Contains(err.Error(), "no broker domains") {
+		t.Errorf("empty allowlist: err = %v", err)
+	}
+}
