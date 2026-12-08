@@ -107,18 +107,34 @@ var uncertainTypes = map[ResponseType]bool{
 
 // ScanAccountReplies stores replies to account deletion emails and handles them per inbox.account_replies (archive folder by default, mark read, label or leave).
 // It does nothing, and sends no IMAP command, when no request is waiting.
-// It returns the number of new replies.
+// It returns the number of new replies. ScanAndStore does the same work off its
+// own fetch; this one fetches for itself.
 func (m *Monitor) ScanAccountReplies(ctx context.Context, store *history.Store, days int) (int, error) {
-	reqs, err := store.SentAccountRequestsSince(time.Now().AddDate(0, 0, -max(days, 1)))
-	if err != nil || len(reqs) == 0 {
+	matcher, err := loadAccountMatcher(store, days)
+	if err != nil || matcher == nil {
 		return 0, err
 	}
-	matcher := newAccountMatcher(reqs)
-	emails, err := m.fetchMatching(ctx, m.config.Folder, days, func(e Email) bool { _, _, ok := matcher.matchHow(e); return ok })
+	emails, err := m.fetchMatching(ctx, m.config.Folder, days, matcher.matches)
 	if err != nil {
 		return 0, err
 	}
+	return m.recordAccountReplies(store, matcher, emails), nil
+}
 
+// loadAccountMatcher is nil when no account request is waiting.
+func loadAccountMatcher(store *history.Store, days int) (*accountMatcher, error) {
+	reqs, err := store.SentAccountRequestsSince(time.Now().AddDate(0, 0, -max(days, 1)))
+	if err != nil || len(reqs) == 0 {
+		return nil, err
+	}
+	return newAccountMatcher(reqs), nil
+}
+
+func (m *accountMatcher) matches(e Email) bool { _, _, ok := m.matchHow(e); return ok }
+
+// recordAccountReplies stores the replies among emails (mail of the configured
+// folder) and tidies the certain ones. It returns the number of new replies.
+func (m *Monitor) recordAccountReplies(store *history.Store, matcher *accountMatcher, emails []Email) int {
 	fresh := 0
 	var uids []uint32
 	for i := range emails {
@@ -155,7 +171,7 @@ func (m *Monitor) ScanAccountReplies(ctx context.Context, store *history.Store, 
 			log.Printf("Warning: could not tidy account replies: %v", err)
 		}
 	}
-	return fresh, nil
+	return fresh
 }
 
 // replyKey identifies a reply for the dedupe: its Message-ID, or a hash when

@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"log"
+	"slices"
 	"time"
 
 	"github.com/drumandbytes/delistd/internal/history"
@@ -39,9 +40,28 @@ type ScanResult struct {
 // INBOX replies are moved to the archive folder afterwards.
 func (m *Monitor) ScanAndStore(ctx context.Context, store *history.Store, opt ScanOptions) (ScanResult, error) {
 	var res ScanResult
-	emails, err := m.FetchBrokerEmails(ctx, opt.Days)
+	// One fetch of the configured folder serves both scans: it keeps mail from
+	// a broker or matching an account request, then each scan takes its share.
+	matcher, err := loadAccountMatcher(store, opt.Days)
+	if err != nil {
+		log.Printf("Warning: failed to scan account replies: %v", err)
+	}
+	keep := fromBroker
+	if matcher != nil {
+		keep = func(e Email) bool { return fromBroker(e) || matcher.matches(e) }
+	}
+	fetched, err := m.fetchMatching(ctx, m.config.Folder, opt.Days, keep)
 	if err != nil {
 		return res, fmt.Errorf("failed to fetch emails from %s: %w", m.config.Email, err)
+	}
+	var emails, accountMail []Email
+	for _, e := range fetched {
+		if fromBroker(e) {
+			emails = append(emails, e)
+		}
+		if matcher != nil && matcher.matches(e) {
+			accountMail = append(accountMail, e)
+		}
 	}
 	// Only INBOX UIDs are archived: ArchiveEmails applies them to INBOX,
 	// where an archive-folder UID would name some other message.
@@ -82,12 +102,18 @@ func (m *Monitor) ScanAndStore(ctx context.Context, store *history.Store, opt Sc
 			log.Printf("Warning: could not archive emails: %v", err)
 		} else {
 			res.Archived = len(inboxUIDs)
+			// archived mail has left the folder; the account scan used to
+			// fetch afterwards and never saw it, and still must not tidy a
+			// message that now lives elsewhere (UIDs of the rest stay valid)
+			moved := make(map[uint32]bool, len(inboxUIDs))
+			for _, u := range inboxUIDs {
+				moved[u] = true
+			}
+			accountMail = slices.DeleteFunc(accountMail, func(e Email) bool { return moved[e.UID] })
 		}
 	}
-	if n, err := m.ScanAccountReplies(ctx, store, opt.Days); err != nil {
-		log.Printf("Warning: failed to scan account replies: %v", err)
-	} else {
-		res.AccountReplies = n
+	if matcher != nil {
+		res.AccountReplies = m.recordAccountReplies(store, matcher, accountMail)
 	}
 	return res, nil
 }
