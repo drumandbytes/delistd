@@ -114,6 +114,7 @@
  "Check your email account for security alerts": "이메일 계정에 보안 알림이 있는지 확인하세요",
  "Check your email for confirmation links from brokers. Click the link to verify your removal request.": "브로커가 보낸 확인 링크가 있는지 이메일을 확인하세요. 링크를 클릭하면 삭제 요청이 인증됩니다.",
  "Check your {} - some providers cap how many emails an app password can send per day": "{}을(를) 확인하세요 - 일부 제공업체는 앱 비밀번호로 하루에 보낼 수 있는 이메일 수를 제한합니다",
+ "Choose a type": "유형 선택",
  "City": "시/도",
  "Classification": "분류",
  "Clear": "지우기",
