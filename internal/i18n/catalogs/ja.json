@@ -114,6 +114,7 @@
  "Check your email account for security alerts": "メールアカウントにセキュリティ通知が届いていないか確認してください",
  "Check your email for confirmation links from brokers. Click the link to verify your removal request.": "ブローカーからの確認リンクがメールに届いていないか確認してください。リンクをクリックして削除リクエストを認証します。",
  "Check your {} - some providers cap how many emails an app password can send per day": "{}を確認してください。アプリパスワードで1日に送信できるメール数に上限を設けているプロバイダーもあります",
+ "Choose a type": "種類を選択",
  "City": "市区町村",
  "Classification": "分類",
  "Clear": "クリア",
