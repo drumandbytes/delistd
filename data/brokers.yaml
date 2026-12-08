@@ -357,12 +357,16 @@ brokers:
       category: marketing
     - id: open-dealer-exchange
       name: Open Dealer Exchange, LLC
-      email: mshannon@opendealerexchange.com
+      email: GRC@opendealerexchange.com
       website: https://www.700credit.com/
-      opt_out_url: https://www.700credit.com/privacy-policy/
+      opt_out_url: https://opendealerexchange.com/privacy-policy/
       region: us
       category: marketing
-      notes: 'SWEEP 2026-09-12: Confirmed as a Privacy Rights Clearinghouse-listed, Vermont-registered data broker (700Credit brand: credit reports/prescreen data for auto dealers). On-file opt_out_url is empty and the email is one employee''s personal address; the company''s own privacy policy page is the better general contact point. (source: https://privacyrights.org/data-brokers/open-dealer-exchange-llc-dba-700-credit-llc)'
+      notes: Privacy Rights Clearinghouse-listed, Vermont-registered data broker (700Credit brand, credit reports and prescreen data for auto dealers). Its own privacy policy names GRC@opendealerexchange.com for questions and has a Privacy Request Manager form for CCPA deletion and do-not-sell.
+      sources:
+        - https://opendealerexchange.com/privacy-policy/
+        - https://privacyrights.org/data-brokers/open-dealer-exchange-llc-dba-700-credit-llc
+      researched: "2026-12-08"
     - id: above-data
       name: Above Data, Inc.
       email: privacy@abovedata.io
