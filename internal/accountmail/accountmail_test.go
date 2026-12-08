@@ -4,7 +4,9 @@ import (
 	"context"
 	"errors"
 	"path/filepath"
+	"sync"
 	"testing"
+	"time"
 
 	"github.com/drumandbytes/delistd/internal/config"
 	"github.com/drumandbytes/delistd/internal/email"
@@ -83,5 +85,58 @@ func TestSendFailureIsStoredAndReturned(t *testing.T) {
 	}
 	if _, err := Check(cfg, store, np, "kick"); err != nil {
 		t.Errorf("a failed send must not start the cooldown: %v", err)
+	}
+}
+
+func TestCooldownSurvivesFailedRetry(t *testing.T) {
+	cfg, store, np := setup(t)
+	_ = store.SetAccountMark(np.ID, "kick", history.AccountHave)
+	p, _ := Check(cfg, store, np, "kick")
+	if _, err := Send(context.Background(), cfg, store, &fakeSender{}, np, p, "S", "B"); err != nil {
+		t.Fatal(err)
+	}
+	// a later failed row must not lift the cooldown
+	if err := store.AddAccountRequest(&history.AccountRequest{ProfileID: np.ID, PlatformID: "kick", To: p.Email.Address, Subject: "S", Body: "B",
+		Method: history.AccountMailSMTP, Status: "failed", Error: "boom", SentAt: time.Now()}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := Check(cfg, store, np, "kick"); err == nil {
+		t.Error("cooldown lifted by a failed retry")
+	}
+	if _, err := Send(context.Background(), cfg, store, &fakeSender{}, np, p, "S", "B"); err == nil {
+		t.Error("Send went through inside the cooldown")
+	}
+}
+
+type slowSender struct {
+	mu sync.Mutex
+	n  int
+}
+
+func (s *slowSender) Send(_ context.Context, _ email.Message) email.Result {
+	time.Sleep(50 * time.Millisecond)
+	s.mu.Lock()
+	s.n++
+	s.mu.Unlock()
+	return email.Result{Success: true, MessageID: "<m@delistd>"}
+}
+
+func TestConcurrentSendSendsOnce(t *testing.T) {
+	cfg, store, np := setup(t)
+	_ = store.SetAccountMark(np.ID, "kick", history.AccountHave)
+	p, _ := Check(cfg, store, np, "kick")
+	fs := &slowSender{}
+	var wg sync.WaitGroup
+	errs := make([]error, 2)
+	for i := range errs {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			_, errs[i] = Send(context.Background(), cfg, store, fs, np, p, "S", "B")
+		}()
+	}
+	wg.Wait()
+	if fs.n != 1 || (errs[0] == nil) == (errs[1] == nil) {
+		t.Errorf("sent %d times, errors %v", fs.n, errs)
 	}
 }

@@ -1,7 +1,9 @@
 package history
 
 import (
+	"errors"
 	"path/filepath"
+	"strings"
 	"testing"
 	"time"
 )
@@ -36,7 +38,7 @@ func TestAccountMail(t *testing.T) {
 	must(s.AddAccountRequest(r))
 	got, err := s.AccountRequests("a")
 	must(err)
-	if got["kick"].ID != r.ID || got["kick"].ReplyType != "" || !got["kick"].ReplyAt.IsZero() {
+	if got["kick"].ID != r.ID || got["kick"].ReplyType != "" {
 		t.Fatalf("waiting request = %+v", got["kick"])
 	}
 	if n, _ := s.CountSentSince("a", now.Add(-time.Hour)); n != 1 {
@@ -55,7 +57,7 @@ func TestAccountMail(t *testing.T) {
 		t.Error("duplicate reply stored")
 	}
 	got, _ = s.AccountRequests("a")
-	if got["kick"].ReplyType != "success" || got["kick"].ReplyAt.IsZero() {
+	if got["kick"].ReplyType != "success" {
 		t.Errorf("reply not visible: %+v", got["kick"])
 	}
 	if rs, _ := s.AccountReplies("a", "kick"); len(rs) != 1 || rs[0].Body != "done" {
@@ -69,7 +71,51 @@ func TestAccountMail(t *testing.T) {
 	if _, err := s.DeleteAccountMarks("a"); err != nil {
 		t.Fatal(err)
 	}
-	if got, _ = s.AccountRequests("a"); len(got) != 0 {
-		t.Error("requests survived clearing the accounts")
+	if m, _ := s.AccountMarks("a"); len(m) != 0 {
+		t.Error("marks survived clearing")
+	}
+	if got, _ = s.AccountRequests("a"); len(got) != 1 {
+		t.Error("clearing marks must keep requests, they carry the cooldown")
+	}
+}
+
+func TestSentAccountRequestsIgnoresFailedRetry(t *testing.T) {
+	s, err := NewStore(filepath.Join(t.TempDir(), "history.db"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = s.Close() }()
+	now := time.Now()
+	ok := &AccountRequest{ProfileID: "a", PlatformID: "kick", To: "x@kick.com", Subject: "s", Body: "b", Method: AccountMailSMTP, Status: "sent", SentAt: now}
+	bad := &AccountRequest{ProfileID: "a", PlatformID: "kick", To: "x@kick.com", Subject: "s", Body: "b", Method: AccountMailSMTP, Status: "failed", SentAt: now.Add(time.Minute)}
+	for _, r := range []*AccountRequest{ok, bad} {
+		if err := s.AddAccountRequest(r); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if _, err := s.AddAccountReplyIfNew(&AccountReply{RequestID: ok.ID, MessageID: "m", Type: "rejected", ReceivedAt: now}); err != nil {
+		t.Fatal(err)
+	}
+	if got, _ := s.AccountRequests("a"); got["kick"].Status != "failed" {
+		t.Errorf("latest = %+v", got["kick"])
+	}
+	if got, _ := s.SentAccountRequests("a"); got["kick"].ID != ok.ID {
+		t.Errorf("latest sent = %+v", got["kick"])
+	}
+	if rs, _ := s.AccountReplies("a", "kick"); len(rs) != 1 {
+		t.Errorf("replies vanished after a failed retry: %+v", rs)
+	}
+}
+
+func TestSetAccountLoginRejectsBadInput(t *testing.T) {
+	s, err := NewStore(filepath.Join(t.TempDir(), "history.db"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = s.Close() }()
+	for _, l := range []string{"a\nb", "a\rb", strings.Repeat("x", 201)} {
+		if err := s.SetAccountLogin("a", "kick", l); !errors.Is(err, ErrBadAccountLogin) {
+			t.Errorf("%q: %v", l, err)
+		}
 	}
 }

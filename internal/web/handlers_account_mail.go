@@ -2,6 +2,7 @@ package web
 
 import (
 	"context"
+	"errors"
 	"html/template"
 	"net/http"
 	"net/url"
@@ -10,6 +11,7 @@ import (
 
 	"github.com/drumandbytes/delistd/internal/accountmail"
 	"github.com/drumandbytes/delistd/internal/email"
+	"github.com/drumandbytes/delistd/internal/history"
 	"github.com/drumandbytes/delistd/internal/social"
 	"github.com/go-chi/chi/v5"
 )
@@ -66,8 +68,8 @@ func (s *Server) handleAccountEmail(w http.ResponseWriter, r *http.Request) {
 }
 
 // handleAccountEmailSend sends the edited email (action=send) or records one
-// the person sent from their own mail app (action=mark). It only runs from
-// this click: nothing automated reaches it.
+// the person sent from their own mail app (action=mark). Click only; never
+// called from automation.
 func (s *Server) handleAccountEmailSend(w http.ResponseWriter, r *http.Request) {
 	limitFormBody(w, r)
 	if err := r.ParseForm(); err != nil {
@@ -91,7 +93,7 @@ func (s *Server) handleAccountEmailSend(w http.ResponseWriter, r *http.Request) 
 		return
 	}
 	if r.FormValue("action") == "mark" {
-		_, err = accountmail.MarkSent(store, np, p, subject, body)
+		_, err = accountmail.MarkSent(cfg, store, np, p, subject, body)
 	} else {
 		// held like the broker send, so a running send can't share the mailbox limit mid-count
 		s.cycleMu.Lock()
@@ -130,11 +132,11 @@ func (s *Server) handleAccountLogin(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	login := strings.TrimSpace(r.FormValue("login"))
-	if len(login) > 200 || strings.ContainsAny(login, "\r\n") {
-		http.Error(w, "That login is too long or has a line break", http.StatusBadRequest)
-		return
-	}
 	if err := store.SetAccountLogin(s.activeProfile(r).ID, id, login); err != nil {
+		if errors.Is(err, history.ErrBadAccountLogin) {
+			http.Error(w, "That login is too long or has a line break", http.StatusBadRequest)
+			return
+		}
 		http.Error(w, "Failed to save: "+err.Error(), http.StatusInternalServerError)
 		return
 	}
