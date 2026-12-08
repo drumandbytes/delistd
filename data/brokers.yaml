@@ -920,10 +920,15 @@ brokers:
       category: marketing
     - id: a-direct-marketing
       name: A DIRECT MARKETING Inc
-      email: mark@bookyourdata.com
+      email: data@bookyourdata.com
       website: https://www.bookyourdata.com/
+      opt_out_url: https://optout.bookyourdata.com
       region: us
       category: marketing
+      notes: Trades as Bookyourdata. B2B contact data (name, business email, phone, office address). Its privacy policy takes GDPR erasure and CCPA deletion by email to data@bookyourdata.com or at optout.bookyourdata.com. Promises opt-outs in 15 business days and deletions in 45 days, but its own 2025 report shows a median of 345 days. California Data Broker Registry
+      sources:
+        - https://www.bookyourdata.com/privacy-policy
+      researched: "2026-12-08"
     - id: bridge
       name: Bridge
       email: joshua.hirsch@thebridgecorp.com
