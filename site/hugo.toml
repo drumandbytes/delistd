@@ -70,8 +70,38 @@ enableGitInfo = true
   isPlainText = true
   notAlternative = true
 
+[outputFormats.LLMSFULL]
+  mediaType = "text/plain"
+  baseName = "llms-full"
+  isPlainText = true
+  notAlternative = true
+
 [outputs]
-  home = ["HTML", "REDIRECTS", "LLMS"]
+  home = ["HTML", "REDIRECTS", "LLMS", "LLMSFULL"]
+
+# llms-full.txt is built from the repository's docs/*.md. Mounting them as
+# assets lets the template read them, so the file cannot drift from the docs.
+# Declaring any mount replaces Hugo's defaults, so they are listed again.
+[module]
+  [[module.mounts]]
+    source = "content"
+    target = "content"
+  [[module.mounts]]
+    source = "layouts"
+    target = "layouts"
+  [[module.mounts]]
+    source = "static"
+    target = "static"
+  [[module.mounts]]
+    source = "data"
+    target = "data"
+  [[module.mounts]]
+    source = "i18n"
+    target = "i18n"
+  [[module.mounts]]
+    source = "../docs"
+    target = "assets/docs"
+    includeFiles = ["/*.md"]
 
 # Interface languages. English is the root; the others live under /<code>/ and
 # carry only the translated pages (home, FAQ, guides, getting-started).

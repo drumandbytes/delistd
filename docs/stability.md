@@ -6,17 +6,17 @@ This page defines what counts as "a working setup".
 
 ## Stable: won't break within a major version
 
-- **`config.yaml`**: every key in the schema in [configuration.md](configuration.md#every-key) and [commands.md](commands.md#configuration), including `social.*`, `inbox.account_replies` and `options.no_local_law`. A config that works on 3.0 keeps loading and behaving the same on every 3.x. New keys are optional and default to the old behaviour. Older formats still load and are rewritten in the current shape on the next save:
+- **`config.yaml`**: every key in the schema in [configuration.md](configuration.md#every-key) and [commands.md](commands.md#configuration), including `social.*`, `inbox.account_replies` and `options.no_local_law`. A config that works on 3.0 keeps loading and behaving the same on every 3.x. New keys are optional and default to the old behaviour; `inbox.auth_server_id` is one such additive key. Older formats still load and are rewritten in the current shape on the next save:
   - 1.x formats are migrated on first load (the original is kept as `config.yaml.1x.bak`): the pre-0.11 top-level `profile:` block becomes `profiles: [{id: default}]`, and a free-text `country` becomes an ISO code
   - `email.provider` is no longer read; it drops out on the next save
   - `smtp.use_tls` can be set explicitly
   - removed keys such as `pipeline.auto_confirm` are ignored
 - **CLI commands and flags** shown by `delistd --help` and `delistd <command> --help`:
   - Names, arguments and meaning stay the same.
-  - Exit codes: 0 means success and non-zero means failure. Two flags use them deliberately: `update-brokers --check` exits 1 when an update is available, and `audit-brokers --fail-on-dead` exits non-zero when a broker is dead. `fill` and `confirm` exit non-zero when every item in a run failed, and `update-brokers` exits non-zero when it refuses a list that changes more than 20% of the email addresses (`--force` applies it).
+  - Exit codes: 0 means success and non-zero means failure. Two flags use them deliberately: `update-brokers --check` exits 1 when an update is available, and `audit-brokers --fail-on-dead` exits non-zero when a broker is dead. `fill` and `confirm` exit non-zero when every item in a run failed, and `update-brokers` exits non-zero when it refuses a list in which more than 20% of the entries changed their email, `opt_out_url`, website domains or id (`--force` applies it).
   - A flag that's retired keeps working, with a deprecation warning, until the next major version. (`monitor --once` was retired in 1.x and removed in 2.0; `auto --once` is a different, current flag.)
-- **`history.db`**: upgrades migrate automatically on first run with no manual step. Downgrading to an older version after an upgrade isn't supported.
-- **`brokers.yaml` format** (`id`, `name`, `email`, `website`, `opt_out_url`, `region`, `category`, `notes`, and the optional `countries` and `language`): `update-brokers` on any 3.x release fetches the current list from `main`, so the format may only gain optional fields. Your own `options.broker_file` lists stay valid.
+- **`history.db`**: upgrades migrate automatically on first run with no manual step. Columns are only added; `broker_responses.reviewed` and `broker_responses.unverified` are such additions. Downgrading to an older version after an upgrade isn't supported.
+- **`brokers.yaml` format** (`id`, `name`, `email`, `website`, `opt_out_url`, `region`, `category`, `notes`, and the optional `countries` and `language`): `update-brokers` on any 3.x release fetches the current list from `main`, so the format may only gain optional fields. An `id` matches `[A-Za-z0-9][A-Za-z0-9._-]*` (the shipped ones are lowercase); the draft and screenshot file name for an id with capitals is the lower-cased id plus a short hash. Your own `options.broker_file` lists stay valid.
 - **`delistd export --format json`** field names: fields may be added, never renamed or removed. Tools that process the evidence report can rely on them. 1.3 added `pipeline_set_by` and the `no_data_held` response and pipeline value; consumers should ignore values they don't know.
 
 ## Not covered: may change in any release

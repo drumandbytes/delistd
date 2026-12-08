@@ -27,7 +27,7 @@ import (
 var pages = []string{"getting-started", "commands", "multi-profile", "mcp", "stability", "broker-replies", "account-checklist", "configuration", "ui-cli-parity"}
 
 // sitePages are docs that live as top-level site pages instead of versioned doc pages.
-var sitePages = map[string]string{"languages": "/languages/", "templates": "/templates/", "security": "/security/"}
+var sitePages = map[string]string{"languages": "/languages/", "templates": "/templates/", "security": "/security/", "ai-assistants": "/ai-assistants/"}
 
 // translations are published for these pages only, from docs/i18n/<lang>/<page>.md.
 var translatedPages = []string{"getting-started", "commands", "multi-profile", "broker-replies", "stability"}

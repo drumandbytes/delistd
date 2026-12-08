@@ -81,7 +81,7 @@ Yes. 450 per rolling 24 hours by default, counted for the whole mailbox, so two 
 
 ### Why did a list update get refused?
 
-A broker list update that changes more than 20% of the email addresses is refused, because the list decides where your personal data is mailed. If you expect it, run `delistd update-brokers --force`.
+A broker list update in which more than 20% of the entries changed their email address, opt-out link or website, or were added or removed, is refused, because the list decides where your personal data is mailed. If you expect it (a large legitimate update counts), run `delistd update-brokers --force`; the web button never forces.
 
 ## Accounts you delete yourself
 

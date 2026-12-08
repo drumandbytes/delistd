@@ -4,10 +4,22 @@
 > tool names and arguments may change in a future minor release without a major
 > version bump. See [stability](stability.md).
 
-Delistd's MCP server lets a local Codex agent work through removal follow-ups
-while you review batches and handle verification. It reuses your profiles,
-SMTP/IMAP settings, broker list, SQLite history, and web UI. There is no separate
-AI provider or API key to configure in Delistd.
+> **Risks.** This lets an AI agent work with a tool that sends real legal
+> emails containing your personal data. Sent mail cannot be recalled, the agent
+> can misread a reply or pick the wrong broker, profile or letter, and a reply or
+> web page can carry text written to mislead it. What the tools return, including
+> your profile details and broker reply text, goes to the model provider if the
+> model is hosted. It sends from your mailbox under your name, and you are
+> responsible for it. Don't run it unattended, review every batch, and read the
+> limit on approval below. The full list and safeguards are in
+> [ai-assistants.md](ai-assistants.md#risks).
+
+Delistd's MCP server lets a local agent (Codex, Claude Code or another MCP
+client) work through removal follow-ups while you review batches and handle
+verification. It reuses your profiles, SMTP/IMAP settings, broker list, SQLite
+history, and web UI. There is no separate AI provider or API key to configure in
+Delistd. Setup for other clients, a safe workflow and prompts are in
+[ai-assistants.md](ai-assistants.md).
 
 ## Connect Codex
 
@@ -103,8 +115,7 @@ Ask **“Handle my pending removal tasks.”** The agent should:
 6. End the batch after reporting completed tasks and those needing your help.
 
 A batch can contain up to 100 explicit items
-and have at most five browser sessions open. Settings or broker-list changes
-require a new preview. Ending the batch, disconnecting STDIO, or restarting the
+and have at most five browser sessions open. The approval digest covers the options, the profile, the sending account (from address, SMTP host, port, username, auth method, client id and TLS; never a password or token) and the broker entries, so a change to any of them requires a new preview. Ending the batch, disconnecting STDIO, or restarting the
 process closes its browsers and revokes authorization. Cookies and intermediate
 form state live only for the current browser session.
 

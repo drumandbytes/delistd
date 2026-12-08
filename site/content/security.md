@@ -30,7 +30,7 @@ It listens on localhost only and has no login. It rejects requests for other hos
 
 ## The broker list
 
-The list decides where your data is mailed. An update is validated before it replaces anything, and Delistd refuses an update in which more than 20% of the existing brokers changed their email address unless you pass `--force`. After you upgrade Delistd, the list built into the new version wins over an older download until you update again.
+The list decides where your data is mailed. An update is validated before it replaces anything, and Delistd refuses an update in which more than 20% of the existing brokers changed their email address, opt-out link or website (or were added or removed) unless you pass `--force`. After you upgrade Delistd, the list built into the new version wins over an older download until you update again.
 
 ## Sending limits
 
