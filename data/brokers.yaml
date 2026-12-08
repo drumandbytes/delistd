@@ -10228,12 +10228,12 @@ brokers:
       researched: "2026-12-03"
     - id: selectabase
       name: Selectabase Limited
-      email: admin@selectabase.co.uk
+      email: ""
       website: https://www.selectabase.co.uk
       opt_out_url: https://www.selectabase.co.uk/data-protection/data-optout/
       region: eu
       category: marketing
-      notes: UK marketing list broker. Rights requests go to this address, shown (obfuscated) on its opt-out and privacy pages; the DPO is selectabasedpo@dqmgrc.com.
+      notes: UK marketing list broker. On 2026-12-08 Selectabase asked us to route requests to its web opt-out form, because it needs a UK postal address to check its suppression list. It holds UK residential postal addresses only, no personal email or phone numbers. The DPO is selectabasedpo@dqmgrc.com.
       sources:
         - https://www.selectabase.co.uk/privacy-policy/
         - https://www.selectabase.co.uk/data-protection/data-optout/
