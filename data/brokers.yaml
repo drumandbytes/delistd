@@ -1644,12 +1644,6 @@ brokers:
       website: https://www.driveniq.com/
       region: us
       category: marketing
-    - id: drobu-media
-      name: Drobu Media LLC
-      email: dblackman@drobu.com
-      website: https://www.drobu.com/
-      region: us
-      category: marketing
     - id: dspolitical
       name: Dspolitical, LLC
       email: info@dspolitical.com
@@ -4806,12 +4800,6 @@ brokers:
       region: us
       category: marketing
       notes: Auto-reply says "no longer able to process privacy requests submitted by email" (2026-08-21) - use the opt_out_url form instead. Opt-out URL https://www.unearthcampaigns.com/opt-out/ returns 404 (2026-10-04) - cleared, needs a current form.
-    - id: united-one-resources
-      name: United One Resources, Inc.
-      email: lbrady@unitedone.com
-      website: https://www.unitedone.com/
-      region: us
-      category: marketing
     - id: unity-technologies-sf
       name: Unity Technologies SF
       email: dpo@unity3d.com
@@ -5706,12 +5694,13 @@ brokers:
       researched: "2026-12-03"
     - id: connection-holdings
       name: Connection Holdings
-      email: amanda@connectionholdings.com
+      email: ""
       website: https://connectionholdings.com
-      opt_out_url: https://Connectionholdings.com
+      opt_out_url: https://connectionholdings.com/contact-us/
       region: us
       category: marketing
       notes: From the California data-broker registry (2026); contact details as the broker filed them.
+      researched: "2026-12-08"
     - id: cox-automotive-inc
       name: Cox Automotive, Inc.
       email: consumer-privacy-ops@coxautoinc.com
