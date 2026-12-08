@@ -35,7 +35,7 @@ Sending needs SMTP. Everything after that needs inbox monitoring (IMAP) on the m
 
 `inbox.account_replies` picks one of `folder`, `read`, `label` or `leave`.
 
-Entries get an `email:` block only when the address, and what the service asks for in the message, are on the service's own page. A service that also wants ID or a form is not an email route. See [Keeping it honest](#keeping-it-honest).
+Only entries whose own page names the address get an `email:` block; a service that also wants ID or a form is not an email route. Details in [Keeping it honest](#keeping-it-honest).
 
 ## Choices
 
@@ -49,4 +49,4 @@ In Settings, Account Checklist (or `social:` in `config.yaml`): turn the checkli
 
 ## Keeping it honest
 
-Entries record only what was actually seen on the service's own pages. A step that could not be read is left out, not guessed. An entry with no `countries:` applies everywhere; one with `countries:` is shown first to people in those countries and after the rest to everyone else; `regions:` hold routes that differ by country. An `email:` block (`address`, `needs`, `verified`) is added only where the service's own page names the address; `needs` is any of `account_email`, `username`, `phone`, `name`, and a service that asks for ID or a form gets no block. `popular` and `popular_in` decide what the default view shows. To add or fix a service, [open a social service issue](https://github.com/drumandbytes/delistd/issues/new?template=social_service.yml) or edit `data/social.yaml` and run `go test ./internal/social`.
+Entries record only what was actually seen on the service's own pages. A step that could not be read is left out. An entry with no `countries:` applies everywhere; one with `countries:` is shown first to people in those countries and after the rest to everyone else; `regions:` hold routes that differ by country. An `email:` block (`address`, `needs`, `verified`) is added only where the service's own page names the address; `needs` is any of `account_email`, `username`, `phone` or `name`. `popular` and `popular_in` decide what the default view shows. To add or fix a service, [open a social service issue](https://github.com/drumandbytes/delistd/issues/new?template=social_service.yml) or edit `data/social.yaml` and run `go test ./internal/social`.
