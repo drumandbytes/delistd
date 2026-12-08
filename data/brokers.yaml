@@ -447,10 +447,12 @@ brokers:
       notes: Opt-out URL https://adsquare.com/privacy/us_privacy_supplement/#goto-contact-us returns 404 (2026-10-04) - cleared, needs a current form.
     - id: advantage-credit
       name: Advantage Credit, Inc.
-      email: evon@advcredit.com
+      email: compliance@advcredit.com
       website: https://www.advcredit.com/
       region: us
       category: marketing
+      notes: Credit reporting agency. Its compliance and privacy contact is compliance@advcredit.com (info@advcredit.com is the general address), per its data controller notice, confirmed by the user on 2026-12-08.
+      researched: "2026-12-08"
     - id: advantage-sales-marketing
       name: Advantage Sales & Marketing LLC
       email: alex@take5mg.com
