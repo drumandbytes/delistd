@@ -30,11 +30,11 @@ Delistd. Setup for other clients, a safe workflow and prompts are in
 3. Merge [examples/codex-mcp.toml](../examples/codex-mcp.toml) into your Codex
    user config or this project's `.codex/config.toml`. Replace the executable
    path with an absolute path. Keep machine-specific configuration out of Git.
-4. Check `codex mcp get delistd`. Start a new local Codex session if Delistd is not
+4. Check `codex mcp list`. Start a new local Codex session if Delistd is not
    in the current session's tool list.
 
 Codex supports local STDIO servers and per-tool approval settings
-([MCP documentation](https://modelcontextprotocol.io/)). Other clients work the
+([Codex MCP documentation](https://developers.openai.com/codex/mcp)). Other clients work the
 same way: the server rejects form actions and sends until a batch is approved,
 and enforces that batch's scope afterward.
 

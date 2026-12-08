@@ -105,7 +105,7 @@ Releases are automated; a person only merges.
 
 1. Merge work to `main` with Conventional Commits that carry a scope. `release-please.yml` reads them and keeps one open release PR with the version bump and `CHANGELOG.md`. An unscoped or non-conventional subject doesn't appear in the changelog, and the `commit-lint` job fails the PR on any commit that isn't `type(scope): subject`.
 2. Merge PRs by rebase, not squash, so each commit lands as written and the changelog sees every one. The PR-title check (`pr-title.yml`) is advisory.
-3. A pull request from a fork doesn't run CI until a maintainer approves the workflow run on the PR. Wait for "Required checks passed" before merging.
+3. GitHub's default for public repositories is that a first-time contributor's fork PR doesn't run CI until a maintainer approves the workflow run ([docs](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository)); check the repository's Actions settings if it seems not to. Wait for "Required checks passed" before merging.
 4. Merging the release PR tags `vX.Y.Z` and starts `release.yml` (GoReleaser archives, the Docker image on `ghcr.io/drumandbytes/delistd`). Patch-level release PRs from the release bot auto-merge once CI passes; minor and major ones need a person.
 5. A new tag triggers the site deploy, which adds that release's docs snapshot ([site/README.md](../site/README.md#versioned-docs)).
 6. Before a minor or major release read [stability.md](stability.md): config keys, CLI flags, `history.db`, the `brokers.yaml` format and the export JSON can't break inside a major version.
