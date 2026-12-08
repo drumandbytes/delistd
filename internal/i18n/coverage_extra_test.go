@@ -1,0 +1,98 @@
+package i18n
+
+import (
+	"strings"
+	"testing"
+)
+
+func withCatalog(t *testing.T, exact map[string]string) {
+	t.Helper()
+	Names["zz"] = "test"
+	cache["zz"] = &catalog{exact: exact}
+	t.Cleanup(func() { delete(Names, "zz"); delete(cache, "zz") })
+}
+
+func TestTranslateBlockKeepsOpaqueElementsVerbatim(t *testing.T) {
+	withCatalog(t, map[string]string{
+		"Run <a/> now, then <b>wait</b>.": "Dann <b>warten</b>: <a/> ausfuehren.",
+	})
+	doc := `<p data-t>Run <code>delistd <kbd>send</kbd> --all</code> now, then <em>wait</em>.</p>`
+	if k := Strings([]byte(doc)); len(k) != 1 || k[0] != "Run <a/> now, then <b>wait</b>." {
+		t.Fatalf("keys = %q", k)
+	}
+	want := `<p data-t>Dann <em>warten</em>: <code>delistd <kbd>send</kbd> --all</code> ausfuehren.</p>`
+	if got := string(Translate("zz", []byte(doc))); got != want {
+		t.Errorf("got  %s\nwant %s", got, want)
+	}
+}
+
+func TestTranslateBlockNoTranslateSpanAndNestedSameTag(t *testing.T) {
+	withCatalog(t, map[string]string{
+		"Mail <a/> today": "Heute <a/> mailen",
+	})
+	doc := `<p data-t>Mail <span translate="no">Acme <span>Corp</span></span> today</p>`
+	want := `<p data-t>Heute <span translate="no">Acme <span>Corp</span></span> mailen</p>`
+	if got := string(Translate("zz", []byte(doc))); got != want {
+		t.Errorf("got  %s\nwant %s", got, want)
+	}
+}
+
+func TestStringsCollectsTextAttributesAndButtons(t *testing.T) {
+	doc := `<div><a title="Open settings" href="/x">Go</a><input type="submit" value="Save Changes"><input type="text" value="Not a label">` +
+		`<img alt="Logo mark" src="/l.png"><p>Plain text</p><script>var x = "Skip me";</script><span translate="no">Skip too</span></div>`
+	got := strings.Join(Strings([]byte(doc)), "|")
+	for _, want := range []string{"Open settings", "Save Changes", "Logo mark", "Plain text", "Go"} {
+		if !strings.Contains(got, want) {
+			t.Errorf("missing %q in %q", want, got)
+		}
+	}
+	for _, not := range []string{"Not a label", "Skip me", "Skip too"} {
+		if strings.Contains(got, not) {
+			t.Errorf("%q should not be collected: %q", not, got)
+		}
+	}
+}
+
+func TestTranslateButtonValueOnly(t *testing.T) {
+	withCatalog(t, map[string]string{"Save Changes": "Speichern"})
+	doc := `<input type="submit" value="Save Changes"><input type="text" value="Save Changes"><p title="Save Changes">Hi</p>`
+	out := string(Translate("zz", []byte(doc)))
+	if !strings.Contains(out, `type="submit" value="Speichern"`) {
+		t.Errorf("button value not translated: %s", out)
+	}
+	if !strings.Contains(out, `type="text" value="Save Changes"`) {
+		t.Errorf("text input value translated: %s", out)
+	}
+}
+
+func TestLoadCatalogCachesAndToleratesMissing(t *testing.T) {
+	c := load("de")
+	if len(c.exact) == 0 || len(c.patterns) == 0 {
+		t.Fatalf("de catalog empty: %d exact, %d patterns", len(c.exact), len(c.patterns))
+	}
+	if load("de") != c {
+		t.Error("catalog not cached")
+	}
+	if got := load("nonexistent"); len(got.exact) != 0 || len(got.patterns) != 0 {
+		t.Errorf("missing catalog should be empty: %+v", got)
+	}
+}
+
+func TestNormalizeDates(t *testing.T) {
+	for in, want := range map[string]string{
+		"Dec 4, 2026 12:05 AM": "4. Dezember 2026 00:05",
+		"Dec 4, 2026 12:30 PM": "4. Dezember 2026 12:30",
+		"Dec 4, 2026 1:00 PM":  "4. Dezember 2026 13:00",
+		"Dec 4, 2026":          "4. Dezember 2026",
+		"4 December 2026":      "4. Dezember 2026",
+	} {
+		key, vals := normalize("de", in)
+		if key != "{}" || len(vals) != 1 || vals[0] != want {
+			t.Errorf("normalize(%q) = %q %v, want {} [%s]", in, key, vals, want)
+		}
+	}
+	// a language without date data leaves the date text alone
+	if out, vals := findDates("xx", "Dec 4, 2026"); out != "Dec 4, 2026" || vals != nil {
+		t.Errorf("unsupported language rewrote the date: %q %v", out, vals)
+	}
+}
