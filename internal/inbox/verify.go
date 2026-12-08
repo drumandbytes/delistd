@@ -53,12 +53,11 @@ func (e *Email) Authenticated() bool {
 // registrable domain, so a forged header naming mx.google.com does nothing on
 // a self-hosted inbox.
 var providerAuthIDs = []struct{ hosts, ids []string }{
-	// No vendor doc publishes these ids; both are from real headers quoted by
-	// third parties (mx.google.com, mx5.messagingengine.com).
+	// No vendor doc publishes these ids; google.com is from real headers quoted by
+	// third parties (mx.google.com). Fastmail: no first-party source, so no entry.
 	{[]string{"gmail.com", "googlemail.com", "google.com"}, []string{"google.com"}},
-	{[]string{"fastmail.com", "messagingengine.com"}, []string{"messagingengine.com"}},
 	// mtaNNNN.mail.<dc>.yahoo.com from public mailing-list archives. AOL, iCloud,
-	// Proton and consumer Outlook: no verifiable id, so no entry; set
+	// Fastmail, Proton and consumer Outlook: no verifiable id, so no entry; set
 	// inbox.auth_server_id. (aol.com/me.com hosts still match their own domain.)
 	{[]string{"yahoo.com", "ymail.com"}, []string{"yahoo.com"}},
 }
@@ -82,7 +81,9 @@ func trustedAuthResults(cfg config.InboxConfig, value string) string {
 	// docs show only the spf=/dkim=/dmarc= parts
 	// (learn.microsoft.com/defender-office-365/message-headers-eop-mdo).
 	// The topmost header is taken (RFC 8601 4.1: prepended), so Exchange's own
-	// sits above any the sender supplied.
+	// sits above any the sender supplied. Microsoft's docs are silent on whether
+	// EOP strips or renames an incoming header; this is inferred from that
+	// prepending.
 	if len(fields) == 0 || strings.Contains(fields[0], "=") {
 		for _, s := range []string{"outlook.com", "office365.com", "office.com"} {
 			if hostIs(host, s) {
