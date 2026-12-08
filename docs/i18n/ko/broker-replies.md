@@ -16,6 +16,12 @@
 SQLite 기록에 있습니다. *브로커 자체*에 관한 사실만 `data/brokers.yaml`에 들어갑니다.
 여기에 검토 상태 파일이 없는 이유는 [EU-NOTES.md](../EU-NOTES.md)를 참고하세요.
 
+**미검증 발신자.** `From` 헤더는 위조할 수 있으므로, 성공이나 "보유 데이터 없음"으로 읽히는 답장은 수신 서버가 발신자를 보증했거나(`dmarc=pass`, 또는 발신자 도메인에 대한 `dkim=pass`) 답장이 Delistd가 해당 브로커에게 보낸 이메일의 `Message-ID`를 인용할 때만 신뢰합니다. 그렇지 않으면 저장하되 "needs review"로 표시하고 신뢰도를 0.5로 제한하며 파이프라인 단계를 진행시키지 않습니다. 파이프라인 페이지에 표시되므로 직접 읽어 보세요. `Authentication-Results` 헤더가 없는 메일은 위조가 아니라 미검증으로 취급합니다. 반송 알림도 같은 검사를 받습니다. 실제 브로커 주소에 대한 반송인데 DMARC나 DKIM 통과 결과가 없으면 미검증으로 보고되며 자동으로 지워지지 않습니다.
+
+**어느 프로필이 답장을 받는가.** 여러 프로필이 메일함을 공유할 때, 답장은 인용한 `Message-ID`(`In-Reply-To` 또는 `References`)가 담긴 이메일을 보낸 프로필 아래에 기록됩니다. 아무것도 인용하지 않는 답장은 해당 브로커에게 가장 최근에 이메일을 보낸 프로필로 갑니다.
+
+**연결 제한.** `monitor`는 받은편지함마다 연결에 30초, IMAP 명령당 60초, 전체 5분을 주므로 멈춘 서버가 검색을 막을 수 없습니다.
+
 답장을 처리했다면 받은편지함에서 옮기세요(휴지통도 괜찮습니다. 되돌릴 수 있으며
 여기서는 어떤 것도 휴지통을 비우지 않습니다).
 
@@ -31,7 +37,7 @@ SQLite 기록에 있습니다. *브로커 자체*에 관한 사실만 `data/brok
 | "이메일로는 처리하지 않습니다 - 웹 양식 / 포털을 이용하세요" | `form_required` | `email: ""`로 설정하고, `opt_out_url`을 그들이 지정한 양식으로 설정/갱신하고, 날짜가 있는 `notes:` 줄을 추가 |
 | "X 국가의 데이터만 보유합니다. 다른 곳에서의 요청은 보내지 마세요" | - | `countries: [XX]`(ISO 코드)를 설정하고 날짜가 있는 `notes:` 줄을 추가. 삭제를 요청하면 대신 항목을 제거 |
 | 정부 발급 신분증 없이는 처리하지 않음 | - | `category: requires-id`로 설정하고 날짜가 있는 `notes:` 줄을 추가(사용자는 이 카테고리를 일괄 제외함) |
-| 클릭할 확인 / 신원 링크 | `confirmation_required` | 클릭(또는 `delistd confirm` 실행): 데이터 변경 없음 |
+| 클릭할 확인 / 신원 링크 | `confirmation_required` | 클릭(또는 `delistd confirm` 실행): 데이터 변경 없음. `confirm`은 브로커 자체 도메인의 `https` 링크만 엽니다 |
 | 반송 / 죽은 주소 | `bounced` | `delistd mark-bounced <id>`, 또는 직접 `email: ""` + 날짜가 있는 메모. 반송 때문에 실제 브로커를 삭제하지 마세요. `internal/broker/broker.go`의 `MarkEmailUnreachable`은 나중에 유효한 주소가 생길 때를 위해 기록을 남기려고 존재합니다 |
 | 실제 법적 예외(FCRA / GLBA / DPPA)를 근거로 거부, 진짜 막다른 길 | `rejected` | `email: ""`로 설정하고 근거를 인용한 날짜가 있는 `notes:` 줄을 추가. 행은 유지(`goodhire` 항목 참고) |
 
@@ -48,4 +54,4 @@ SQLite 기록에 있습니다. *브로커 자체*에 관한 사실만 `data/brok
 - **날짜가 있는 메모**: `notes: '<summary> (YYYY-MM-DD): <detail, quoting the reply where useful>'`. 기존 메모는 이력을 대체하지 말고 이어서 덧붙이세요.
 - **커밋**: 가능하면 커밋 하나에 항목 하나의 변경, 범위는 `fix(brokers):` 또는 `chore(brokers):`. Conventional Commits이며 release-please가 읽습니다.
 - **생성 파일**: `site/data/brokers.json`과 `site/data/guides.json`은 `delistd guides`가 만들며 git에서 무시됩니다. Hugo가 이를 바탕으로 가이드 페이지를 만듭니다(`site/content/brokers/_content.gotmpl`). 데이터 편집 때문에 다시 생성하지 마세요.
-- **최소 개수 기준**: 추가/제거 후에는 `grep -c '^    - id:' data/brokers.yaml`을 실행하세요. `README.md`, `docs/architecture.md`, `EU-NOTES.md`는 모두 "1,000+"를 내세웁니다. 실제 개수를 1,000 이상으로 유지하거나 해당 문서를 수정하세요. `internal/broker` CI도 `MinSaneBrokerCount`(200) 아래로 내려가면 실패합니다.
+- **최소 개수 기준**: 추가/제거 후에는 `grep -c '^    - id:' data/brokers.yaml`을 실행하세요. `README.md`, `docs/architecture.md`, `EU-NOTES.md`, 웹사이트, 웹 설정 페이지는 모두 "1,300+"를 내세웁니다. 실제 개수를 1,300 이상으로 유지하거나 모두 수정하세요([auditing.md](auditing.md#the-public-count-claim)). `internal/broker` CI도 `MinSaneBrokerCount`(200) 아래로 내려가면 실패합니다.

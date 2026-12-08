@@ -43,13 +43,15 @@ profiles:
 
 两个字段都是可选的：档案可以用自己的账户发送，同时仍共用默认收件箱，反之亦然。仅发送的服务商（Amazon SES）只设置 `email`，因此它们的回复会回退到共享收件箱。
 
-`EmailForProfile(p)` 和 `InboxForProfile(p)` 返回实际生效的账户（有覆盖项则用覆盖项，否则用共享块）；每条发送路径都经过 `EmailForProfile`。`ConfiguredInboxes()` 列出各档案中每一个不同的已启用收件箱，按地址去重：`delistd monitor` 逐个扫描（仅在 `--watch` 下并发），而网页界面的扫描、重新扫描和重新分类只涵盖当前档案的收件箱，因此要对所有收件箱执行，请运行 `monitor`。`delistd profile add|edit` 和网页档案表单（`partials/mail-account.html`、`mailform.go`）使用与设置时相同的预设来设置覆盖项。
+`EmailForProfile(p)` 和 `InboxForProfile(p)` 返回实际生效的账户（有覆盖项则用覆盖项，否则用共享块）；每条发送路径都经过 `EmailForProfile`。`ConfiguredInboxes()` 列出各档案中每一个不同的已启用收件箱，按地址去重：`delistd monitor` 逐个扫描（仅在 `--watch` 下并发；每个收件箱受 5 分钟扫描超时限制），而网页界面的扫描、重新扫描和重新分类只涵盖当前档案的收件箱，因此要对所有收件箱执行，请运行 `monitor`。`delistd profile add|edit` 和网页档案表单（`partials/mail-account.html`、`mailform.go`）使用与设置时相同的预设来设置覆盖项。
 
 ## 历史记录的范围划分
 
 几乎每个 `history.Store` 方法都接受 `profileID` 并据此筛选。有一个是刻意设为全局的，即 `GetAllBrokerResponses`，因为它作用于那个唯一的共享收件箱。
 
-**共享收件箱。**由多个档案共用的邮箱会把它们所有的回复放在一起，因此回复会归属于真正给该经纪商发过邮件的档案，而不是执行扫描的会话中当前活动的档案。`Store.ResolveProfileForBroker(brokerID)` 会在所有档案中找出该经纪商最近的一条 `removal_requests` 记录（找不到则回退到 `default`），`inbox.RecordReply` 在存储分类后的回复前，会针对每封邮件调用它。
+**共享收件箱。**由多个档案共用的邮箱会把它们所有的回复放在一起，因此回复会归属于真正给该经纪商发过邮件的档案，而不是执行扫描的会话中当前活动的档案。`Store.ResolveProfileForReply(brokerID, refs)` 首先查找其 `Message-ID` 被回复引用的那条 `removal_requests` 记录（`In-Reply-To`，然后是 `References`，不区分大小写，忽略尖括号）。只有都不匹配时，才回退到 `ResolveProfileForBroker`，即在所有档案中对该经纪商最近的一次请求（然后是 `default`）。`inbox.RecordReply` 在存储分类后的回复前，会针对每封邮件调用它。因此给同一经纪商写过信的两个档案，在回复引用各自的邮件时，各自收到自己的回复。
+
+**共享每日上限。** 服务商的发送上限属于账户，所以 `options.daily_send_limit` 按邮箱计数：`Config.MailboxProfileIDs` 列出通过同一 SMTP 主机和用户名发送的每个档案（不区分大小写），`send` 会统计所有这些档案过去 24 小时的发送量。拥有自己 `mail.email` 账户的档案只统计自己。账户删除邮件计入同一总数。因此共用一个账户的档案共用一个上限，而不是各有一个。
 
 ## 命令行
 

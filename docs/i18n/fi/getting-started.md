@@ -93,7 +93,7 @@ Jos selaimesi ei avaudu itsestään, avaa **<http://localhost:8080>**. Tämä os
 
 Sivu opastaa sinut kolmen näytön läpi.
 
-**1. Welcome.** Napsauta **Get Started**.
+**1. Welcome.** Napsauta **Get Started**. Jos haluat käyttää jotakin toista kieltä, sivun alatunnisteen valitsin vaihtaa koko käyttöliittymän kielen (35 kieltä, katso [languages.md](languages.md)); valinta muistetaan selaimessasi.
 
 
 <picture>
@@ -125,13 +125,17 @@ Delistd tarjoaa sitten **testisähköpostin** lähettämistä itsellesi. Napsaut
 2. Napsauta **Send to All**. Delistd lähettää enintään 450 sähköpostia päivässä (hieman Gmailin rajan alle) ja jatkaa seuraavalla ajokerralla, kunnes kaikkiin välittäjiin on otettu yhteyttä.
 3. Anna sen olla muutama päivä. **Dashboard** näyttää, ketkä ovat vastanneet ja mikä vaatii sinua.
 
+Send to All lähettää sähköpostia välittäjille, jotka ottavat pyyntöjä vastaan sähköpostitse (yli 1 000 listan yli 1 300 välittäjästä). Loput hyväksyvät vain opt-out-lomakkeen omalla sivustollaan; **Brokers**-sivu merkitsee ne ja linkittää lomakkeen, ja täytät ne itse.
+
 Jotkut välittäjät vastaavat napsautettavalla linkillä tai täytettävällä lomakkeella. Delistd listaa nämä **Pipeline**-sivulle, jotta näet, mikä vaatii sinua. [Välittäjien vastaukset](broker-replies.md) selittää, mitä kukin vastaustyyppi tarkoittaa.
+
+Maasi ratkaisee, mikä kirje lähetetään. EU-, ETA- ja Iso-Britannian profiilit lähettävät GDPR-kirjeen, ja välittäjän kielellä, jos käännös on olemassa. Brasilia, Meksiko, Argentiina ja Etelä-Afrikka saavat oman lakinsa mukaan laaditun kirjeen, ja Coloradon asukkaat voivat valita Colorado Privacy Act -kirjeen kohdasta **Settings**. [templates.md](templates.md) sisältää luettelon.
 
 Välittäjät listaavat ihmisiä uudelleen ajan myötä, joten toista muutaman viikon välein. Jos haluat Delistdin tekevän sen automaattisesti, avaa **Settings > Automation** ja asenna ajastus.
 
 ## Käsin lähettäminen
 
-Kun Skip-vaihtoehto on valittu, Delistd ei koskaan lähetä mitään. **Brokers**-sivulla jokaisella välittäjällä on **Email**-linkki, joka näyttää lähetysvalmiin viestin ja **Open in mail app** -painikkeen. Lähetä se tavallisesta sähköpostisovelluksestasi ja paina sitten **Mark sent**, jotta Delistd seuraa sitä. Se on hitaampaa yli 1 000 välittäjälle, joten moni käyttää sitä muutamalle tärkeälle ja antaa Delistdin lähettää loput.
+Kun Skip-vaihtoehto on valittu, Delistd ei koskaan lähetä mitään. **Brokers**-sivulla jokaisella välittäjällä on **Email**-linkki, joka näyttää lähetysvalmiin viestin ja **Open in mail app** -painikkeen. Lähetä se tavallisesta sähköpostisovelluksestasi ja paina sitten **Mark sent**, jotta Delistd seuraa sitä. Se on hitaampaa yli 1 300 välittäjälle, joten moni käyttää sitä muutamalle tärkeälle ja antaa Delistdin lähettää loput.
 
 ## Vianmääritys
 
@@ -159,7 +163,8 @@ Edelleen jumissa? [Avaa issue](https://github.com/drumandbytes/delistd/issues/ne
 
 ## Mitä seuraavaksi
 
-- Jos tämä säästi aikaasi, tähti [GitHubissa](https://github.com/drumandbytes/delistd) tai muutama sana [palautetta](https://github.com/drumandbytes/delistd/issues/new?template=feedback.yml) auttaa muita löytämään sen.
+- **Accounts**-välilehti listaa, mistä voit poistaa tilisi sosiaalisesta mediasta, verkkokaupoista, treffipalveluista ja muista palveluista, jotka eivät ota vastaan poistosähköposteja: [account-checklist.md](account-checklist.md)
+- [security.md](security.md): missä tietosi ja salasanasi säilytetään ja mitä Delistd tekee tai ei tee niillä
 - [broker-replies.md](broker-replies.md): mitä tehdä kunkin vastaustyypin kanssa
 - [multi-profile.md](multi-profile.md): lähettäminen myös puolisolle tai sukulaiselle
 - [commands.md](commands.md): täydellinen komento- ja asetusviite, kun haluat enemmän hallintaa

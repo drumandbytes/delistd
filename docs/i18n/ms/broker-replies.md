@@ -17,6 +17,12 @@ sejarah SQLite; bukan dalam repo ini. Hanya fakta tentang *broker itu sendiri* m
 `data/brokers.yaml`. Lihat [EU-NOTES.md](../EU-NOTES.md) tentang sebab tiada
 fail status semakan di sini.
 
+**Penghantar tidak disahkan.** Pengepala `From` boleh dipalsukan, jadi balasan yang berbunyi seperti berjaya atau "tiada data disimpan" hanya dipercayai apabila pelayan penerima menjamin penghantar (`dmarc=pass`, atau `dkim=pass` untuk domain penghantar) atau balasan itu memetik `Message-ID` e-mel yang Delistd hantar kepada broker itu. Jika tidak, ia disimpan, ditandakan "perlu semakan" dengan keyakinannya dihadkan pada 0.5, dan tidak memajukan peringkat saluran; halaman **Saluran Paip** menunjukkannya untuk anda baca. Mel tanpa pengepala `Authentication-Results` dikira tidak disahkan, bukan dipalsukan. Notis lantun menjalani semakan yang sama: notis untuk alamat broker sebenar tanpa keputusan DMARC atau DKIM yang lulus dilaporkan sebagai tidak disahkan dan tidak sekali-kali dikosongkan secara automatik.
+
+**Profil mana yang menerima balasan.** Apabila beberapa profil berkongsi peti mel, balasan difailkan di bawah profil yang e-melnya membawa `Message-ID` yang dipetik (`In-Reply-To` atau `References`). Balasan yang tidak memetik apa-apa pergi kepada profil yang paling baru menghantar e-mel kepada broker itu.
+
+**Had sambungan.** `monitor` memberi setiap peti masuk 30 saat untuk bersambung, 60 saat bagi setiap perintah IMAP dan 5 minit keseluruhannya, jadi pelayan yang tergantung tidak dapat menghentikan imbasan.
+
 Setelah anda bertindak ke atas balasan, alihkannya keluar daripada peti masuk (Trash tidak mengapa: ia
 boleh dipulihkan, dan tiada apa-apa di sini yang mengosongkan tong sampah).
 
@@ -32,7 +38,7 @@ Pengelasan sepadan dengan `ResponseType` dalam `internal/inbox/response.go`.
 | "Kami tidak akan memproses ini melalui e-mel - gunakan borang / portal web kami" | `form_required` | tetapkan `email: ""`, tetapkan/segarkan `opt_out_url` kepada borang yang mereka namakan, tambah baris `notes:` bertarikh |
 | "Kami hanya menyimpan data untuk negara X; berhenti menghantar permintaan dari tempat lain kepada kami" | - | tetapkan `countries: [XX]` (kod ISO) dan tambah baris `notes:` bertarikh; alih keluar entri sebaliknya jika mereka meminta penyingkiran |
 | Tidak akan bertindak tanpa dokumen ID kerajaan | - | tetapkan `category: requires-id`, tambah baris `notes:` bertarikh (pengguna mengecualikan kategori ini secara pukal) |
-| Pautan pengesahan / identiti untuk diklik | `confirmation_required` | klik padanya (atau jalankan `delistd confirm`): tiada perubahan data |
+| Pautan pengesahan / identiti untuk diklik | `confirmation_required` | klik padanya (atau jalankan `delistd confirm`): tiada perubahan data. `confirm` hanya membuka pautan `https` pada domain broker itu sendiri |
 | Lantunan balik / alamat mati | `bounced` | `delistd mark-bounced <id>`, atau tetapkan `email: ""` + nota bertarikh secara manual. Jangan sekali-kali memadam broker sebenar kerana lantunan balik: `MarkEmailUnreachable` dalam `internal/broker/broker.go` wujud supaya rekod itu kekal untuk alamat yang berfungsi kemudian |
 | Menolak berdasarkan pengecualian berkanun yang sebenar (FCRA / GLBA / DPPA), jalan buntu yang tulen | `rejected` | tetapkan `email: ""`, tambah baris `notes:` bertarikh yang memetik asasnya; kekalkan baris itu (lihat entri `goodhire`) |
 
@@ -49,4 +55,4 @@ apabila mereka broker yang anda tidak dapat hubungi melalui e-mel, atau jalan bu
 - **Nota bertarikh**: `notes: '<summary> (YYYY-MM-DD): <detail, quoting the reply where useful>'`. Tambah pada nota sedia ada dan jangan gantikan sejarahnya.
 - **Commit**: perubahan sebanyak satu entri bagi setiap commit jika praktikal, berskop `fix(brokers):` atau `chore(brokers):`. Conventional Commits; release-please membacanya.
 - **Fail yang dijana**: `site/data/brokers.json` dan `site/data/guides.json` dihasilkan oleh `delistd guides` dan diabaikan git; Hugo membina halaman panduan daripadanya (`site/content/brokers/_content.gotmpl`). Jangan jana semula untuk suntingan data.
-- **Had minimum bilangan**: selepas sebarang penambahan/pengalihan keluar, jalankan `grep -c '^    - id:' data/brokers.yaml`. `README.md`, `docs/architecture.md`, dan `EU-NOTES.md` semuanya menyatakan "1,000+": pastikan bilangan sebenar pada atau melebihi 1,000 atau betulkan dokumen tersebut. CI `internal/broker` juga gagal di bawah `MinSaneBrokerCount` (200).
+- **Had minimum bilangan**: selepas sebarang penambahan/pengalihan keluar, jalankan `grep -c '^    - id:' data/brokers.yaml`. `README.md`, `docs/architecture.md`, dan `EU-NOTES.md` semuanya menyatakan "1,300+": pastikan bilangan sebenar pada atau melebihi 1,300 atau betulkan dokumen tersebut. CI `internal/broker` juga gagal di bawah `MinSaneBrokerCount` (200).

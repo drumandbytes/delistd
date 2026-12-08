@@ -18,6 +18,12 @@ historii SQLite; nie w tym repozytorium. Do `data/brokers.yaml` trafiają tylko 
 Zobacz [EU-NOTES.md](../EU-NOTES.md), dlaczego nie ma tu pliku ze statusem
 przeglądu.
 
+**Niezweryfikowani nadawcy.** Nagłówek `From` można sfałszować, więc odpowiedzi brzmiącej jak sukces lub „brak danych” ufa się tylko wtedy, gdy serwer odbierający poręczył za nadawcę (`dmarc=pass` albo `dkim=pass` dla domeny nadawcy) albo odpowiedź cytuje `Message-ID` wiadomości, którą Delistd wysłał temu brokerowi. W przeciwnym razie jest zapisywana, oznaczana jako „needs review” z pewnością ograniczoną do 0,5 i nie przesuwa etapu procesu; strona Pipeline pokazuje ją do przeczytania. Poczta bez nagłówka `Authentication-Results` liczy się jako niezweryfikowana, a nie sfałszowana. Powiadomienia o odrzuceniu przechodzą tę samą kontrolę: powiadomienie dla prawdziwego adresu brokera bez pozytywnego wyniku DMARC lub DKIM jest zgłaszane jako niezweryfikowane i nigdy nie jest czyszczone automatycznie.
+
+**Który profil dostaje odpowiedź.** Gdy kilka profili współdzieli skrzynkę, odpowiedź trafia do profilu, którego wiadomość miała cytowany `Message-ID` (`In-Reply-To` lub `References`). Odpowiedź, która niczego nie cytuje, trafia do profilu, który jako ostatni pisał do tego brokera.
+
+**Limity połączeń.** `monitor` daje każdej skrzynce 30 sekund na połączenie, 60 sekund na każde polecenie IMAP i łącznie 5 minut, więc zawieszony serwer nie może zablokować skanowania.
+
 Gdy już zajmiesz się odpowiedzią, przenieś ją ze skrzynki odbiorczej (Kosz jest w porządku: to
 odwracalne i nic tutaj nie opróżnia kosza).
 
@@ -33,7 +39,7 @@ Klasyfikacje odpowiadają `ResponseType` w `internal/inbox/response.go`.
 | „Nie przetwarzamy tego e-mailem - użyj naszego formularza / portalu” | `form_required` | ustaw `email: ""`, ustaw/odśwież `opt_out_url` na wskazany formularz, dodaj datowaną linię `notes:` |
 | „Przechowujemy dane tylko dla kraju X; przestańcie wysyłać nam wnioski z innych miejsc” | - | ustaw `countries: [XX]` (kod ISO) i dodaj datowaną linię `notes:`; zamiast tego usuń wpis, jeśli proszą o usunięcie |
 | Nie podejmie działań bez dokumentu tożsamości wydanego przez państwo | - | ustaw `category: requires-id`, dodaj datowaną linię `notes:` (użytkownicy wykluczają tę kategorię zbiorczo) |
-| Link potwierdzający / tożsamości do kliknięcia | `confirmation_required` | kliknij go (lub uruchom `delistd confirm`): bez zmian w danych |
+| Link potwierdzający / tożsamości do kliknięcia | `confirmation_required` | kliknij go (lub uruchom `delistd confirm`): bez zmian w danych. `confirm` otwiera tylko linki `https` w domenie samego brokera |
 | Zwrot / martwy adres | `bounced` | `delistd mark-bounced <id>` albo ręcznie ustaw `email: ""` + datowana notatka. Nigdy nie usuwaj prawdziwego brokera z powodu zwrotu: `MarkEmailUnreachable` w `internal/broker/broker.go` istnieje po to, aby rekord przetrwał do czasu późniejszego działającego adresu |
 | Odmawia na podstawie realnego wyłączenia ustawowego (FCRA / GLBA / DPPA), prawdziwa ślepa uliczka | `rejected` | ustaw `email: ""`, dodaj datowaną linię `notes:` z powołaniem się na podstawę; zachowaj wiersz (zobacz wpis `goodhire`) |
 
@@ -51,4 +57,4 @@ zapamiętania.
 - **Datowane notatki**: `notes: '<summary> (YYYY-MM-DD): <detail, quoting the reply where useful>'`. Dopisuj do istniejącej notatki zamiast zastępować jej historię.
 - **Commity**: tam, gdzie to praktyczne, zmiana jednego wpisu na commit, z zakresem `fix(brokers):` lub `chore(brokers):`. Conventional Commits; release-please je odczytuje.
 - **Pliki generowane**: `site/data/brokers.json` i `site/data/guides.json` są tworzone przez `delistd guides` i ignorowane przez git; Hugo buduje z nich strony poradników (`site/content/brokers/_content.gotmpl`). Nie generuj ich ponownie przy edycji danych.
-- **Dolny próg liczby**: po każdym dodaniu/usunięciu uruchom `grep -c '^    - id:' data/brokers.yaml`. `README.md`, `docs/architecture.md` i `EU-NOTES.md` twierdzą „1,000+”: utrzymuj rzeczywistą liczbę na poziomie co najmniej 1000 albo popraw te dokumenty. `internal/broker` CI także kończy się błędem poniżej `MinSaneBrokerCount` (200).
+- **Dolny próg liczby**: po każdym dodaniu/usunięciu uruchom `grep -c '^    - id:' data/brokers.yaml`. `README.md`, `docs/architecture.md` i `EU-NOTES.md` twierdzą „1,300+”: utrzymuj rzeczywistą liczbę na poziomie co najmniej 1300 albo popraw te dokumenty. `internal/broker` CI także kończy się błędem poniżej `MinSaneBrokerCount` (200).

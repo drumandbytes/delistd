@@ -93,7 +93,7 @@ Windows ob prvem zagonu morda prikaže modri zaslon »Windows protected your PC�
 
 Stran vas vodi skozi tri zaslone.
 
-**1. Welcome.** Kliknite **Get Started**.
+**1. Welcome.** Kliknite **Get Started**. Če želite drug jezik, izbirnik v nogi strani zamenja ves vmesnik (35 jezikov, glejte [languages.md](languages.md)); izbira se zapomni v vašem brskalniku.
 
 
 <picture>
@@ -125,13 +125,17 @@ Delistd vam nato ponudi, da sebi pošlje **testno e-pošto**. Kliknite jo, preve
 2. Kliknite **Send to All**. Delistd pošlje do 450 e-poštnih sporočil na dan (tik pod Gmailovo omejitvijo) in ob naslednjem zagonu nadaljuje, dokler ni kontaktiran vsak posrednik.
 3. Pustite ga nekaj dni pri miru. **Dashboard** prikaže, kdo je odgovoril in kaj potrebuje vas.
 
+**Send to All** piše posrednikom, ki sprejemajo zahteve po e-pošti (več kot 1000 od več kot 1300 na seznamu). Drugi sprejemajo le obrazec za odjavo na svojem spletnem mestu; stran **Brokers** jih označi in poveže na obrazec, ki ga izpolnite sami.
+
 Nekateri posredniki odgovorijo s povezavo, na katero morate klikniti, ali obrazcem, ki ga morate izpolniti. Delistd jih našteje na strani **Pipeline**, tako da vidite, kaj potrebuje vas. [Odgovori posrednikov](broker-replies.md) razloži, kaj pomeni posamezna vrsta odgovora.
+
+Pismo določa vaša država. Profili iz EU, EGP in Združenega kraljestva pošljejo pismo po GDPR, in sicer v jeziku posrednika, kjer prevod obstaja. Brazilija, Mehika, Argentina in Južna Afrika dobijo pismo, napisano za njihovo lastno zakonodajo, prebivalci Colorada pa lahko v **Settings** izberejo pismo po Colorado Privacy Act. Seznam je v [templates.md](templates.md).
 
 Posredniki ljudi sčasoma znova uvrstijo, zato ponavljajte vsakih nekaj tednov. Če želite, da to počne Delistd samodejno, odprite **Settings > Automation** in namestite urnik.
 
 ## Ročno pošiljanje
 
-Z izbrano možnostjo Skip Delistd nikoli ničesar ne pošlje. Na strani **Brokers** ima vsak posrednik povezavo **Email**, ki prikaže pripravljeno sporočilo z gumbom **Open in mail app**. Pošljite ga iz svoje običajne poštne aplikacije, nato pritisnite **Mark sent**, da ga Delistd spremlja. Pri več kot 1000 posrednikih je počasneje, zato jo mnogi uporabijo za peščico pomembnih in ostale prepustijo Delistdu.
+Z izbrano možnostjo Skip Delistd nikoli ničesar ne pošlje. Na strani **Brokers** ima vsak posrednik povezavo **Email**, ki prikaže pripravljeno sporočilo z gumbom **Open in mail app**. Pošljite ga iz svoje običajne poštne aplikacije, nato pritisnite **Mark sent**, da ga Delistd spremlja. Pri več kot 1300 posrednikih je počasneje, zato jo mnogi uporabijo za peščico pomembnih in ostale prepustijo Delistdu.
 
 ## Odpravljanje težav
 
@@ -159,7 +163,8 @@ xattr -dr com.apple.quarantine ./delistd
 
 ## Kaj sledi
 
-- Če vam je to prihranilo čas, zvezdica na [GitHubu](https://github.com/drumandbytes/delistd) ali nekaj besed [povratnih informacij](https://github.com/drumandbytes/delistd/issues/new?template=feedback.yml) pomaga drugim, da ga najdejo.
+- Zavihek **Accounts** našteje, kje izbrisati račun na družbenih omrežjih, v spletnih trgovinah, zmenkarskih in drugih storitvah, ki ne sprejemajo e-pošte za odstranitev: [account-checklist.md](account-checklist.md)
+- [security.md](security.md): kje so shranjeni vaši podatki in gesla ter kaj bo in česa ne bo Delistd storil z njimi
 - [broker-replies.md](broker-replies.md): kaj storiti z vsako vrsto odgovora
 - [multi-profile.md](multi-profile.md): pošiljanje tudi za partnerja ali sorodnika
 - [commands.md](commands.md): celoten pregled ukazov in nastavitev, kadar želite več nadzora

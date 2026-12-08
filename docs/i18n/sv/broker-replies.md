@@ -17,6 +17,12 @@ SQLite-historiken; inte i det här repot. Bara fakta om *själva brokern* hamnar
 `data/brokers.yaml`. Se [EU-NOTES.md](../EU-NOTES.md) för varför det inte finns någon
 fil för granskningsstatus här.
 
+**Overifierade avsändare.** Headern `From` kan förfalskas, så ett svar som läses som lyckat eller "inga data lagras" litas på bara när den mottagande servern intygat avsändaren (`dmarc=pass`, eller `dkim=pass` för avsändarens domän) eller svaret citerar `Message-ID` från ett mejl som Delistd skickat till den brokern. Annars lagras det, markeras "needs review" med säkerhet begränsad till 0,5, och flyttar inte fram pipeline-steget; sidan Pipeline visar det så att du kan läsa det. Post utan headern `Authentication-Results` räknas som overifierad, inte som förfalskad. Studsmeddelanden får samma kontroll: ett för en riktig brokeradress utan godkänt DMARC- eller DKIM-resultat rapporteras som overifierat och rensas aldrig automatiskt.
+
+**Vilken profil får ett svar.** När flera profiler delar en brevlåda läggs ett svar under den profil vars mejl bar den `Message-ID` som svaret citerar (`In-Reply-To` eller `References`). Ett svar som inte citerar någon går till den profil som senast mejlade den brokern.
+
+**Anslutningsgränser.** `monitor` ger varje inkorg 30 sekunder att ansluta, 60 sekunder per IMAP-kommando och 5 minuter totalt, så att en hängd server inte kan stoppa en skanning.
+
 När du har åtgärdat ett svar, flytta det ut ur inkorgen (Papperskorgen går bra: det är
 reversibelt, och inget här tömmer papperskorgen).
 
@@ -32,7 +38,7 @@ Klassificeringarna motsvarar `ResponseType` i `internal/inbox/response.go`.
 | "Vi behandlar inte detta via e-post - använd vårt webbformulär / vår portal" | `form_required` | sätt `email: ""`, sätt/uppdatera `opt_out_url` till formuläret de anger, lägg till en daterad `notes:`-rad |
 | "Vi har bara uppgifter om land X; sluta skicka begäranden till oss från andra håll" | - | sätt `countries: [XX]` (ISO-kod) och lägg till en daterad `notes:`-rad; ta i stället bort posten om de ber om borttagning |
 | Agerar inte utan en statlig ID-handling | - | sätt `category: requires-id`, lägg till en daterad `notes:`-rad (användare utesluter den kategorin i bulk) |
-| Bekräftelse- / identitetslänk att klicka på | `confirmation_required` | klicka på den (eller kör `delistd confirm`): ingen dataändring |
+| Bekräftelse- / identitetslänk att klicka på | `confirmation_required` | klicka på den (eller kör `delistd confirm`): ingen dataändring. `confirm` öppnar bara `https`-länkar på brokerns egen domän |
 | Studs / död adress | `bounced` | `delistd mark-bounced <id>`, eller sätt `email: ""` + daterad anteckning för hand. Ta aldrig bort en riktig broker på grund av en studs: `MarkEmailUnreachable` i `internal/broker/broker.go` finns så att posten överlever till en senare fungerande adress |
 | Vägrar med hänvisning till ett verkligt lagstadgat undantag (FCRA / GLBA / DPPA), genuin återvändsgränd | `rejected` | sätt `email: ""`, lägg till en daterad `notes:`-rad som anger grunden; behåll raden (se posten `goodhire`) |
 
@@ -49,4 +55,4 @@ när de är en broker som du bara inte når via e-post, eller en återvändsgrä
 - **Daterade anteckningar**: `notes: '<summary> (YYYY-MM-DD): <detail, quoting the reply where useful>'`. Lägg till i en befintlig anteckning i stället för att ersätta dess historik.
 - **Commits**: en posts förändring per commit där det är praktiskt, med omfattningen `fix(brokers):` eller `chore(brokers):`. Conventional Commits; release-please läser dem.
 - **Genererade filer**: `site/data/brokers.json` och `site/data/guides.json` skapas av `delistd guides` och är git-ignorerade; Hugo bygger guidesidorna av dem (`site/content/brokers/_content.gotmpl`). Generera inte om dem för en dataändring.
-- **Antalsgolv**: efter varje tillägg/borttagning, kör `grep -c '^    - id:' data/brokers.yaml`. `README.md`, `docs/architecture.md` och `EU-NOTES.md` påstår alla "1,000+": håll det verkliga antalet vid eller över 1 000 eller rätta de dokumenten. `internal/broker`-CI misslyckas också under `MinSaneBrokerCount` (200).
+- **Antalsgolv**: efter varje tillägg/borttagning, kör `grep -c '^    - id:' data/brokers.yaml`. `README.md`, `docs/architecture.md`, `EU-NOTES.md`, webbplatsen och webbens installationssida påstår alla "1,300+": håll det verkliga antalet vid eller över 1 300 eller rätta alla ([auditing.md](auditing.md#the-public-count-claim)). `internal/broker`-CI misslyckas också under `MinSaneBrokerCount` (200).

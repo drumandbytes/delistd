@@ -43,13 +43,15 @@ profiles:
 
 Hvorugur reiturinn er skylda: snið getur sent úr eigin reikningi og samt deilt sjálfgefna pósthólfinu, eða öfugt. Þjónustuaðilar sem aðeins senda (Amazon SES) fá aðeins `email`, svo svör þeirra falla aftur á sameiginlega pósthólfið.
 
-`EmailForProfile(p)` og `InboxForProfile(p)` skila virka reikningnum (yfirskriftinni, annars sameiginlegu blokkinni); allar sendileiðir fara í gegnum `EmailForProfile`. `ConfiguredInboxes()` telur upp hvert aðgreint virkt pósthólf yfir öll snið, afritalaust eftir netfangi: `delistd monitor` skannar hvert (samhliða aðeins með `--watch`), en skönnun, endurskönnun og endurflokkun vefviðmótsins ná aðeins yfir pósthólf virka sniðsins, svo keyrðu `monitor` fyrir þau öll. `delistd profile add|edit` og sniðeyðublöð vefsins (`partials/mail-account.html`, `mailform.go`) setja yfirskriftina með sömu forstillingum og uppsetningin.
+`EmailForProfile(p)` og `InboxForProfile(p)` skila virka reikningnum (yfirskriftinni, annars sameiginlegu blokkinni); allar sendileiðir fara í gegnum `EmailForProfile`. `ConfiguredInboxes()` telur upp hvert aðgreint virkt pósthólf yfir öll snið, afritalaust eftir netfangi: `delistd monitor` skannar hvert (samhliða aðeins með `--watch`; hvert pósthólf lýtur 5 mínútna skönnunartímamörkum), en skönnun, endurskönnun og endurflokkun vefviðmótsins ná aðeins yfir pósthólf virka sniðsins, svo keyrðu `monitor` fyrir þau öll. `delistd profile add|edit` og sniðeyðublöð vefsins (`partials/mail-account.html`, `mailform.go`) setja yfirskriftina með sömu forstillingum og uppsetningin.
 
 ## Afmörkun ferils
 
 Nánast hver `history.Store`-aðferð tekur `profileID` og síar eftir því. Ein er vísvitandi altæk, `GetAllBrokerResponses`, því hún verkar á eina sameiginlega pósthólfið.
 
-**Sameiginlegt pósthólf.** Pósthólf sem fleiri snið deila geymir öll svör þeirra saman, svo svar er eignað því sniði sem sendi þeim gagnamiðlara í raun tölvupóst, ekki því sniði sem er virkt í lotunni sem framkvæmir skönnunina. `Store.ResolveProfileForBroker(brokerID)` finnur nýjustu `removal_requests`-röðina fyrir þann gagnamiðlara yfir öll snið (með `default` sem varaleið), og `inbox.RecordReply` kallar á hana fyrir hvern tölvupóst áður en flokkaða svarið er vistað.
+**Sameiginlegt pósthólf.** Pósthólf sem margir prófílar deila ber öll svör þeirra saman, svo svar er eignað þeim prófíl sem sendi gagnamiðlaranum í raun tölvupóst, ekki þeim sem er virkur í lotunni sem skannar. `Store.ResolveProfileForReply(brokerID, refs)` leitar fyrst að `removal_requests` línunni þar sem `Message-ID` er vitnað í af svarinu (`In-Reply-To`, síðan `References`, án tillits til há- og lágstafa, hornklofum sleppt). Aðeins þegar engin passar fellur það aftur á `ResolveProfileForBroker`, nýjustu beiðnina til þess gagnamiðlara úr öllum prófílum (síðan `default`). `inbox.RecordReply` kallar á það fyrir hvern tölvupóst áður en flokkaða svarið er vistað. Tveir prófílar sem skrifuðu til sama gagnamiðlara fá því hvor sitt svar þegar það vitnar í skilaboð þeirra.
+
+**Sameiginlegt daglegt hámark.** Sendingarmörk þjónustuveitunnar tilheyra reikningnum, svo `options.daily_send_limit` er talið per pósthólf: `Config.MailboxProfileIDs` telur upp hvern prófíl sem sendir í gegnum sama SMTP-hýsil og notandanafn (án tillits til há- og lágstafa), og `send` telur síðustu 24 klukkustundir af sendingum þeirra allra. Prófíll með eigin `mail.email` reikning telur aðeins sjálfan sig. Tölvupóstar um eyðingu reikninga teljast í sömu heild. Prófílar sem deila einum reikningi deila því einu hámarki, ekki einu hvor.
 
 ## Skipanalína
 

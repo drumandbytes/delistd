@@ -19,6 +19,12 @@ SQLite-előzményekben él; nem ebben a repóban. Csak az *adatkereskedőre mag�
 `data/brokers.yaml` fájlba. Az [EU-NOTES.md](../EU-NOTES.md) elmagyarázza, miért nincs itt
 felülvizsgálati állapotfájl.
 
+**Ellenőrizetlen feladók.** A `From` fejléc hamisítható, ezért a sikert vagy a „nincs birtokolt adat” állapotot kifejező választ csak akkor tekintjük megbízhatónak, ha a fogadó szerver kezeskedett a feladóért (`dmarc=pass`, vagy `dkim=pass` a feladó tartományára), vagy a válasz idézi egy olyan e-mail `Message-ID` értékét, amelyet a Delistd küldött annak az adatkereskedőnek. Ellenkező esetben eltárolja, „needs review” jelzéssel látja el, a megbízhatóságát 0,5-ben maximalizálja, és nem léptet a folyamat szakaszán; a Pipeline oldal megmutatja, hogy elolvashassa. Az `Authentication-Results` fejléc nélküli levél ellenőrizetlennek számít, nem hamisítottnak. A visszapattanási értesítők ugyanezt az ellenőrzést kapják: egy valódi adatkereskedői címre vonatkozó, sikeres DMARC- vagy DKIM-eredmény nélküli értesítést ellenőrizetlenként jelent, és sosem töröl automatikusan.
+
+**Melyik profil kapja a választ.** Ha több profil osztozik egy postaládán, a választ ahhoz a profilhoz iktatja, amelynek az e-mailje hordozta az idézett `Message-ID` értéket (`In-Reply-To` vagy `References`). Az a válasz, amely egyiket sem idézi, ahhoz a profilhoz kerül, amelyik legutóbb e-mailt küldött az adott adatkereskedőnek.
+
+**Kapcsolati korlátok.** A `monitor` postaládánként 30 másodpercet ad a csatlakozásra, IMAP-parancsonként 60 másodpercet, összesen pedig 5 percet, így egy lefagyott szerver nem akaszthat meg egy vizsgálatot.
+
 Miután intézkedett egy válasz ügyében, vigye ki a postaládából (a Kuka megfelel: ez
 visszafordítható, és itt semmi nem üríti ki a kukát).
 
@@ -34,7 +40,7 @@ Az osztályozások az `internal/inbox/response.go` fájlban lévő `ResponseType
 | „Ezt nem dolgozzuk fel e-mailben – használja a webes űrlapunkat / portálunkat” | `form_required` | állítsa az `email: ""` értéket, állítsa be/frissítse az `opt_out_url` értékét az általuk megnevezett űrlapra, és adjon hozzá egy dátumozott `notes:` sort |
 | „Csak X ország adatait tároljuk; ne küldjenek nekünk kérelmeket máshonnan” | - | állítsa be a `countries: [XX]` értéket (ISO-kód), és adjon hozzá egy dátumozott `notes:` sort; ha eltávolítást kérnek, inkább távolítsa el a bejegyzést |
 | Hivatalos személyazonosító okmány nélkül nem intézkedik | - | állítsa be a `category: requires-id` értéket, és adjon hozzá egy dátumozott `notes:` sort (a felhasználók ezt a kategóriát tömegesen kizárják) |
-| Megerősítő / azonosító hivatkozás, amelyre kattintani kell | `confirmation_required` | kattintson rá (vagy futtassa a `delistd confirm` parancsot): adatváltozás nincs |
+| Megerősítő / azonosító hivatkozás, amelyre kattintani kell | `confirmation_required` | kattintson rá (vagy futtassa a `delistd confirm` parancsot): adatváltozás nincs. A `confirm` csak `https` hivatkozásokat nyit meg, az adatkereskedő saját tartományán |
 | Visszapattanás / megszűnt cím | `bounced` | `delistd mark-bounced <id>`, vagy állítsa be kézzel az `email: ""` értéket dátumozott megjegyzéssel. Soha ne töröljön valódi adatkereskedőt visszapattanás miatt: az `internal/broker/broker.go` fájlban lévő `MarkEmailUnreachable` azért létezik, hogy a rekord megmaradjon egy későbbi működő címhez |
 | Valódi törvényi kivételre (FCRA / GLBA / DPPA) hivatkozva elutasít, valódi zsákutca | `rejected` | állítsa be az `email: ""` értéket, és adjon hozzá egy dátumozott `notes:` sort, amely megjelöli a jogalapot; tartsa meg a sort (lásd a `goodhire` bejegyzést) |
 
@@ -51,4 +57,4 @@ ha adatkereskedő, csak e-mailben nem érhető el, vagy ha olyan zsákutca, amel
 - **Dátumozott megjegyzések**: `notes: '<summary> (YYYY-MM-DD): <detail, quoting the reply where useful>'`. Fűzze hozzá egy meglévő megjegyzéshez ahelyett, hogy a történetét lecserélné.
 - **Commitok**: ahol lehet, egy bejegyzésnyi változás commitonként, `fix(brokers):` vagy `chore(brokers):` hatókörrel. Conventional Commits; a release-please ezeket olvassa.
 - **Generált fájlok**: a `site/data/brokers.json` és a `site/data/guides.json` a `delistd guides` terméke, és git által figyelmen kívül hagyott; a Hugo ezekből építi az útmutatóoldalakat (`site/content/brokers/_content.gotmpl`). Adatszerkesztés miatt ne generálja újra őket.
-- **Darabszám-alsó határ**: bármely hozzáadás/eltávolítás után futtassa: `grep -c '^    - id:' data/brokers.yaml`. A `README.md`, a `docs/architecture.md` és az `EU-NOTES.md` is „1,000+” értéket állít: tartsa a valós darabszámot 1000 vagy afölött, vagy javítsa ezeket a dokumentumokat. Az `internal/broker` CI is megbukik a `MinSaneBrokerCount` (200) alatt.
+- **Darabszám-alsó határ**: bármely hozzáadás/eltávolítás után futtassa: `grep -c '^    - id:' data/brokers.yaml`. A `README.md`, a `docs/architecture.md`, az `EU-NOTES.md`, a weboldal és a webes beállítóoldal is „1,300+” értéket állít: tartsa a valós darabszámot 1300 vagy afölött, vagy javítsa mindet ([auditing.md](auditing.md#the-public-count-claim)). Az `internal/broker` CI is megbukik a `MinSaneBrokerCount` (200) alatt.

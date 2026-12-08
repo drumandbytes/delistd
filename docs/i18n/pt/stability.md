@@ -8,26 +8,26 @@ Esta página define o que conta como "uma configuração em funcionamento".
 
 ## Estável: não se quebra dentro de uma versão principal
 
-- **`config.yaml`**: todas as chaves do esquema em [commands.md](commands.md#configuração). Uma configuração que funcione na 3.0 continua a carregar-se e a comportar-se da mesma forma em todas as 3.x. As novas chaves são opcionais e assumem por predefinição o comportamento anterior. Os formatos mais antigos continuam a carregar-se e são reescritos na forma atual na gravação seguinte:
+- **`config.yaml`**: todas as chaves do esquema em [configuration.md](configuration.md#every-key) e [commands.md](commands.md#configuração), incluindo `social.*`, `inbox.account_replies` e `options.no_local_law`. Uma configuração que funcione na 3.0 continua a carregar-se e a comportar-se da mesma forma em todas as 3.x. As novas chaves são opcionais e assumem por predefinição o comportamento anterior. Os formatos mais antigos continuam a carregar-se e são reescritos na forma atual na gravação seguinte:
   - os formatos 1.x são migrados no primeiro carregamento (o original é guardado como `config.yaml.1x.bak`): o bloco `profile:` de nível superior anterior à 0.11 passa a `profiles: [{id: default}]`, e um `country` em texto livre passa a um código ISO
   - `email.provider` já não é lido; desaparece na gravação seguinte
   - `smtp.use_tls` pode ser definido explicitamente
   - as chaves removidas, como `pipeline.auto_confirm`, são ignoradas
 - **Comandos e opções da CLI** apresentados por `delistd --help` e `delistd <command> --help`:
   - Os nomes, os argumentos e o significado mantêm-se.
-  - Códigos de saída: 0 significa sucesso e diferente de zero significa falha. Duas opções usam-nos deliberadamente: `update-brokers --check` sai com 1 quando há uma atualização disponível, e `audit-brokers --fail-on-dead` sai com um valor diferente de zero quando um broker está inativo.
+  - Códigos de saída: 0 significa sucesso e diferente de zero significa falha. Duas opções usam-nos deliberadamente: `update-brokers --check` sai com 1 quando há uma atualização disponível, e `audit-brokers --fail-on-dead` sai com um valor diferente de zero quando um broker está inativo. `fill` e `confirm` saem com valor diferente de zero quando todos os itens de uma execução falharam, e `update-brokers` sai com valor diferente de zero quando recusa uma lista que altera mais de 20% dos endereços de email (`--force` aplica-a).
   - Uma opção descontinuada continua a funcionar, com um aviso de obsolescência, até à versão principal seguinte. (`monitor --once` foi descontinuada na 1.x e removida na 2.0; `auto --once` é uma opção diferente e atual.)
 - **`history.db`**: as atualizações migram automaticamente na primeira execução, sem qualquer passo manual. Reverter para uma versão mais antiga após uma atualização não é suportado.
-- **Formato do `brokers.yaml`** (`id`, `name`, `email`, `website`, `opt_out_url`, `region`, `category`, `notes` e o opcional `countries`): o `update-brokers` em qualquer versão 3.x obtém a lista atual a partir de `main`, pelo que o formato só pode ganhar campos opcionais. As suas próprias listas em `options.broker_file` continuam válidas.
+- **Formato do `brokers.yaml`** (`id`, `name`, `email`, `website`, `opt_out_url`, `region`, `category`, `notes` e os opcionais `countries` e `language`): o `update-brokers` em qualquer versão 3.x obtém a lista atual a partir de `main`, pelo que o formato só pode ganhar campos opcionais. As suas próprias listas em `options.broker_file` continuam válidas.
 - **Nomes dos campos de `delistd export --format json`**: podem ser acrescentados campos, nunca renomeados nem removidos. As ferramentas que processam o relatório de provas podem contar com eles. A 1.3 acrescentou `pipeline_set_by` e a resposta e o valor de pipeline `no_data_held`; os consumidores devem ignorar valores que não conheçam.
 
 ## Não abrangido: pode mudar em qualquer versão
 
 - A interface web: as suas páginas, rotas, endpoints HTMX e disposição. É uma interface local, não uma API.
 - A saída da CLI legível por humanos: tabelas, emojis e formulações. Use `export --format json` para tudo o que seja lido por máquinas.
-- A formulação dos modelos de pedido de remoção. É melhorada à medida que as respostas dos brokers nos ensinam o que funciona.
+- A formulação dos modelos de pedido de remoção e de queixa e das suas traduções, e o texto traduzido da interface web. É melhorada à medida que as respostas dos brokers nos ensinam o que funciona.
 - `delistd mcp` (o servidor MCP, os nomes e argumentos das suas ferramentas e os seus subcomandos `approve`/`pending`). É experimental e está fora do contrato de estabilidade até ser promovido para aqui.
-- O conteúdo das listas de brokers e das predefinições de fornecedores de correio na configuração. As predefinições apenas preenchem campos, pelo que uma predefinição alterada nunca modifica uma configuração guardada.
+- O conteúdo das listas de brokers, de `data/social.yaml` (a lista de verificação de eliminação de contas), de `data/authorities.yaml` e das predefinições de fornecedores de correio na configuração. As predefinições apenas preenchem campos, pelo que uma predefinição alterada nunca modifica uma configuração guardada.
 - Os comandos ocultos, como `guides`, o gerador de páginas do website do projeto.
 - Os pacotes Go em `internal/`. O Delistd é um programa, não uma biblioteca.
 

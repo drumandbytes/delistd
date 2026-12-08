@@ -93,7 +93,7 @@ Si su navegador no se abre solo, abra **<http://localhost:8080>**. Esta direcci�
 
 La página le guía por tres pantallas.
 
-**1. Welcome.** Pulse **Get Started**.
+**1. Welcome.** Pulse **Get Started**. Si prefiere otro idioma, el selector del pie de página cambia toda la interfaz (35 idiomas, véase [languages.md](languages.md)); la elección se recuerda en su navegador.
 
 
 <picture>
@@ -125,13 +125,17 @@ Delistd le ofrece entonces enviarse un **correo de prueba**. Púlselo, revise su
 2. Pulse **Send to All**. Delistd envía hasta 450 correos al día (justo por debajo del límite de Gmail) y continúa en la siguiente ejecución hasta que se haya contactado con todos los corredores.
 3. Déjelo así unos días. El **Dashboard** muestra quién ha respondido y qué requiere su atención.
 
+Send to All envía correo a los corredores que aceptan solicitudes por correo electrónico (más de 1.000 de los más de 1.300 de la lista). El resto solo acepta un formulario de exclusión en su propio sitio; la página Brokers los marca y enlaza el formulario, y usted lo completa a mano.
+
 Algunos corredores responden con un enlace en el que pulsar o un formulario que rellenar. Delistd los enumera en la página **Pipeline**, para que vea qué requiere su atención. [Respuestas de los corredores](broker-replies.md) explica qué significa cada tipo de respuesta.
+
+Su país decide la carta. Los perfiles de la UE, el EEE y el Reino Unido envían la carta del RGPD, y en el idioma del corredor cuando existe traducción. Brasil, México, Argentina y Sudáfrica reciben una carta redactada para su propia ley, y los residentes de Colorado pueden elegir la carta de la Colorado Privacy Act en **Settings**. [templates.md](templates.md) tiene la lista.
 
 Los corredores vuelven a incluir a las personas con el tiempo, así que repita cada pocas semanas. Para que Delistd lo haga automáticamente, abra **Settings > Automation** e instale la programación.
 
 ## Envío manual
 
-Con la opción Skip elegida, Delistd nunca envía nada. En la página **Brokers**, cada corredor tiene un enlace **Email** que muestra el mensaje listo para enviar con un botón **Open in mail app**. Envíelo desde su aplicación de correo habitual y después pulse **Mark sent** para que Delistd lo registre. Es más lento con más de 1.000 corredores, por lo que mucha gente lo usa para unos pocos importantes y deja que Delistd envíe el resto.
+Con la opción Skip elegida, Delistd nunca envía nada. En la página **Brokers**, cada corredor tiene un enlace **Email** que muestra el mensaje listo para enviar con un botón **Open in mail app**. Envíelo desde su aplicación de correo habitual y después pulse **Mark sent** para que Delistd lo registre. Es más lento con más de 1.300 corredores, por lo que mucha gente lo usa para unos pocos importantes y deja que Delistd envíe el resto.
 
 ## Solución de problemas
 
@@ -159,7 +163,8 @@ xattr -dr com.apple.quarantine ./delistd
 
 ## Qué sigue
 
-- Si esto le ha ahorrado tiempo, una estrella en [GitHub](https://github.com/drumandbytes/delistd) o unas palabras de [opinión](https://github.com/drumandbytes/delistd/issues/new?template=feedback.yml) ayudan a que otros lo encuentren.
+- La pestaña **Accounts** enumera dónde eliminar su cuenta en redes sociales, tiendas, citas y otros servicios que no aceptan correos de supresión: [account-checklist.md](account-checklist.md)
+- [security.md](security.md): dónde se guardan sus datos y contraseñas, y qué hará y qué no hará Delistd con ellos
 - [broker-replies.md](broker-replies.md): qué hacer con cada tipo de respuesta
 - [multi-profile.md](multi-profile.md): enviar también para una pareja o un familiar
 - [commands.md](commands.md): la referencia completa de comandos y ajustes para cuando quiera más control

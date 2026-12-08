@@ -43,13 +43,15 @@ profiles:
 
 두 필드는 모두 선택 사항입니다. 프로필이 자체 계정으로 보내면서 기본 받은편지함을 그대로 공유할 수도 있고 그 반대도 가능합니다. 전송 전용 제공업체(Amazon SES)에는 `email`만 지정하며, 그 답장은 공용 받은편지함으로 돌아갑니다.
 
-`EmailForProfile(p)`와 `InboxForProfile(p)`는 실제로 적용되는 계정(재정의가 있으면 그것, 없으면 공용 블록)을 반환하며, 모든 전송 경로는 `EmailForProfile`을 거칩니다. `ConfiguredInboxes()`는 프로필 전체에서 활성화된 서로 다른 받은편지함을 주소로 중복 제거해 나열합니다. `delistd monitor`는 각각을 검색하고(동시 검색은 `--watch`일 때만), 웹 UI의 검색, 재검색, 재분류는 활성 프로필의 받은편지함만 다루므로 전체에 대해서는 `monitor`를 실행하세요. `delistd profile add|edit`와 웹 프로필 양식(`partials/mail-account.html`, `mailform.go`)은 설정 때와 같은 프리셋으로 재정의를 지정합니다.
+`EmailForProfile(p)`와 `InboxForProfile(p)`는 실제로 적용되는 계정(재정의가 있으면 그것, 없으면 공용 블록)을 반환하며, 모든 전송 경로는 `EmailForProfile`을 거칩니다. `ConfiguredInboxes()`는 프로필 전체에서 활성화된 서로 다른 받은편지함을 주소로 중복 제거해 나열합니다. `delistd monitor`는 각각을 검색하고(동시 검색은 `--watch`일 때만, 각 받은편지함의 검색에는 5분 제한 시간이 있음), 웹 UI의 검색, 재검색, 재분류는 활성 프로필의 받은편지함만 다루므로 전체에 대해서는 `monitor`를 실행하세요. `delistd profile add|edit`와 웹 프로필 양식(`partials/mail-account.html`, `mailform.go`)은 설정 때와 같은 프리셋으로 재정의를 지정합니다.
 
 ## 기록 범위 지정
 
 거의 모든 `history.Store` 메서드는 `profileID`를 받아 그것으로 필터링합니다. `GetAllBrokerResponses` 하나는 공용 받은편지함 하나를 대상으로 하므로 의도적으로 전역입니다.
 
-**공용 받은편지함.** 여러 프로필이 공유하는 메일함에는 모든 프로필의 답장이 함께 들어오므로, 답장은 검색을 수행하는 세션에서 활성화된 프로필이 아니라 실제로 해당 브로커에 이메일을 보낸 프로필에 귀속됩니다. `Store.ResolveProfileForBroker(brokerID)`는 모든 프로필에 걸쳐 해당 브로커의 가장 최근 `removal_requests` 행을 찾고(없으면 `default`로 대체), `inbox.RecordReply`는 분류된 답장을 저장하기 전에 이메일마다 이를 호출합니다.
+**공용 받은편지함.** 여러 프로필이 공유하는 메일함에는 모든 프로필의 답장이 함께 들어오므로, 답장은 검색을 수행하는 세션에서 활성화된 프로필이 아니라 실제로 해당 브로커에 이메일을 보낸 프로필에 귀속됩니다. `Store.ResolveProfileForReply(brokerID, refs)`는 먼저 답장이 인용하는 `Message-ID`를 가진 `removal_requests` 행을 찾습니다(`In-Reply-To`, 그다음 `References`, 대소문자 구분 없음, 꺾쇠괄호 무시). 일치하는 것이 없을 때만 `ResolveProfileForBroker`로 대체하는데, 이는 모든 프로필에 걸쳐 해당 브로커에 보낸 가장 최근 요청입니다(없으면 `default`). `inbox.RecordReply`는 분류된 답장을 저장하기 전에 이메일마다 이를 호출합니다. 따라서 같은 브로커에 쓴 두 프로필은 답장이 각자의 메시지를 인용하면 각자 자기 답장을 받습니다.
+
+**공용 일일 한도.** 제공업체의 발송 한도는 계정에 속하므로 `options.daily_send_limit`은 메일함 단위로 집계됩니다. `Config.MailboxProfileIDs`는 같은 SMTP 호스트와 사용자 이름(대소문자 구분 없음)으로 보내는 모든 프로필을 나열하며, `send`는 그 모두의 최근 24시간 발송을 합산합니다. 자체 `mail.email` 계정을 가진 프로필은 자기 것만 셉니다. 계정 삭제 이메일도 같은 합계에 포함됩니다. 따라서 한 계정을 쓰는 프로필은 각자 하나씩이 아니라 하나의 한도를 공유합니다.
 
 ## CLI
 

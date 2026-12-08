@@ -93,7 +93,7 @@ Om webbläsaren inte öppnas av sig själv, öppna **<http://localhost:8080>**. 
 
 Sidan leder dig genom tre skärmar.
 
-**1. Welcome.** Klicka på **Get Started**.
+**1. Welcome.** Klicka på **Get Started**. Vill du hellre använda ett annat språk byter språkväljaren i sidfoten hela gränssnittet (35 språk, se [languages.md](languages.md)); valet kommer ihåg i din webbläsare.
 
 
 <picture>
@@ -125,13 +125,17 @@ Delistd erbjuder sedan att skicka ett **testmejl** till dig själv. Klicka på d
 2. Klicka på **Send to All**. Delistd skickar upp till 450 mejl per dag (strax under Gmails gräns) och fortsätter vid nästa körning tills varje broker har kontaktats.
 3. Låt det vara i några dagar. **Dashboard** visar vem som svarat och vad som kräver dig.
 
+Send to All mejlar de brokers som tar emot begäranden via e-post (över 1 000 av de 1 300+ i listan). Resten tar bara emot ett opt-out-formulär på sin egen webbplats; sidan Brokers markerar dem och länkar formuläret, och dem fyller du i själv.
+
 Vissa brokers svarar med en länk att klicka på eller ett formulär att fylla i. Delistd listar dessa på sidan **Pipeline**, så att du ser vad som kräver dig. [Brokersvar](broker-replies.md) förklarar vad varje svarstyp betyder.
+
+Ditt land avgör brevet. Profiler i EU, EES och Storbritannien skickar GDPR-brevet, på brokerns språk där en översättning finns. Brasilien, Mexiko, Argentina och Sydafrika får ett brev skrivet för sin egen lag, och invånare i Colorado kan välja brevet enligt Colorado Privacy Act under **Settings**. [templates.md](templates.md) har listan.
 
 Brokers lägger upp människor igen med tiden, så upprepa med några veckors mellanrum. För att Delistd ska göra det automatiskt, öppna **Settings > Automation** och installera schemat.
 
 ## Skicka för hand
 
-Med alternativet Skip valt skickar Delistd aldrig något. På sidan **Brokers** har varje broker en länk **Email** som visar det färdiga meddelandet med en knapp **Open in mail app**. Skicka det från din vanliga e-postapp och tryck sedan på **Mark sent** så att Delistd håller reda på det. Det går långsammare för över 1 000 brokers, så många använder det för en handfull viktiga och låter Delistd skicka resten.
+Med alternativet Skip valt skickar Delistd aldrig något. På sidan **Brokers** har varje broker en länk **Email** som visar det färdiga meddelandet med en knapp **Open in mail app**. Skicka det från din vanliga e-postapp och tryck sedan på **Mark sent** så att Delistd håller reda på det. Det går långsammare för över 1 300 brokers, så många använder det för en handfull viktiga och låter Delistd skicka resten.
 
 ## Felsökning
 
@@ -159,7 +163,9 @@ Kör du fortfarande fast? [Öppna ett ärende](https://github.com/drumandbytes/d
 
 ## Vad nu
 
-- Om det här sparade tid för dig hjälper en stjärna på [GitHub](https://github.com/drumandbytes/delistd) eller några ord i [feedback](https://github.com/drumandbytes/delistd/issues/new?template=feedback.yml) andra att hitta det.
+- Fliken **Accounts** listar var du raderar ditt konto på sociala medier, i butiker, på dejtingtjänster och andra tjänster som inte tar emot raderingsmejl: [account-checklist.md](account-checklist.md)
+- [security.md](security.md): var dina data och lösenord lagras, och vad Delistd gör och inte gör med dem
+
 - [broker-replies.md](broker-replies.md): vad du ska göra med varje sorts svar
 - [multi-profile.md](multi-profile.md): skicka för en partner eller släkting också
 - [commands.md](commands.md): den fullständiga kommando- och inställningsreferensen när du vill ha mer kontroll

@@ -10,6 +10,12 @@
 
 每个请求的状态（已发送、已确认收到、已确认、已逾期）保存在您的邮箱和 SQLite 历史记录中，而不在这个仓库里。只有关于*经纪商本身*的事实才写入 `data/brokers.yaml`。为什么这里没有审核状态文件，请参阅 [EU-NOTES.md](../EU-NOTES.md)。
 
+**未验证的发件人。** `From` 头可以伪造，所以看起来是成功或“未持有数据”的回复，只有在接收服务器为发件人担保（`dmarc=pass`，或发件人域名的 `dkim=pass`），或回复引用了 Delistd 发给该经纪商的某封邮件的 `Message-ID` 时才会被信任。否则它会被保存并标记为 "needs review"，置信度上限为 0.5，且不会推进 pipeline 阶段；Pipeline 页面会显示它供您阅读。没有 `Authentication-Results` 头的邮件算作未验证，而不是伪造。退信通知也要通过同样的检查：针对真实经纪商地址、但没有通过 DMARC 或 DKIM 结果的退信，会被报告为未验证，且绝不会被自动清除。
+
+**回复归哪个档案。** 当多个档案共用一个邮箱时，回复会归入其邮件携带了它所引用的 `Message-ID`（`In-Reply-To` 或 `References`）的那个档案。没有引用任何内容的回复会归入最近给该经纪商发过邮件的档案。
+
+**连接限制。** `monitor` 给每个收件箱 30 秒用于连接、每条 IMAP 命令 60 秒、总共 5 分钟，因此挂起的服务器无法使扫描停滞。
+
 处理完一封回复后，请把它移出收件箱（放进废纸篓/垃圾箱即可：这是可恢复的，这里没有任何东西会清空废纸篓）。
 
 ## 回复 → 操作
@@ -24,7 +30,7 @@
 | “我们不通过邮件处理此事 - 请使用我们的网页表单 / 门户” | `form_required` | 设置 `email: ""`，将 `opt_out_url` 设置/更新为对方指定的表单，并添加一行带日期的 `notes:` |
 | “我们只持有 X 国的数据；请停止向我们发送来自其他地方的请求” | - | 设置 `countries: [XX]`（ISO 代码）并添加一行带日期的 `notes:`；如果对方要求移除，则改为移除该条目 |
 | 没有政府身份证件就不处理 | - | 设置 `category: requires-id`，添加一行带日期的 `notes:`（用户会批量排除该类别） |
-| 需要点击的确认 / 身份链接 | `confirmation_required` | 点击它（或运行 `delistd confirm`）：不涉及数据更改 |
+| 需要点击的确认 / 身份链接 | `confirmation_required` | 点击它（或运行 `delistd confirm`）：不涉及数据更改。`confirm` 只打开经纪商自己域名上的 `https` 链接 |
 | 退信 / 地址失效 | `bounced` | `delistd mark-bounced <id>`，或手动设置 `email: ""` 并附带日期备注。切勿因退信而删除真正的经纪商：`internal/broker/broker.go` 中的 `MarkEmailUnreachable` 的作用就是保留该记录，以便日后补充可用地址 |
 | 依据真正的法定豁免（FCRA / GLBA / DPPA）拒绝，确属死路 | `rejected` | 设置 `email: ""`，添加一行带日期并引用依据的 `notes:`；保留该行（见 `goodhire` 条目） |
 
@@ -39,4 +45,4 @@
 - **带日期的备注**：`notes: '<summary> (YYYY-MM-DD): <detail, quoting the reply where useful>'`。请追加到现有备注之后，而不是替换其历史。
 - **提交**：尽量每次提交只包含一个条目的更改，范围标注为 `fix(brokers):` 或 `chore(brokers):`。遵循 Conventional Commits；release-please 会读取它们。
 - **生成的文件**：`site/data/brokers.json` 和 `site/data/guides.json` 由 `delistd guides` 生成，并被 git 忽略；Hugo 据此构建指南页面（`site/content/brokers/_content.gotmpl`）。不要因为数据编辑而重新生成它们。
-- **数量下限**：任何增删之后，请运行 `grep -c '^    - id:' data/brokers.yaml`。`README.md`、`docs/architecture.md` 和 `EU-NOTES.md` 都声称“1,000+”：请让实际数量保持在 1,000 以上，否则就修改这些文档。`internal/broker` 的 CI 在低于 `MinSaneBrokerCount`（200）时也会失败。
+- **数量下限**：任何增删之后，请运行 `grep -c '^    - id:' data/brokers.yaml`。`README.md`、`docs/architecture.md`、`EU-NOTES.md`、网站和网页设置页面都声称“1,300+”：请让实际数量保持在 1,300 以上，否则就全部修改（[auditing.md](auditing.md#the-public-count-claim)）。`internal/broker` 的 CI 在低于 `MinSaneBrokerCount`（200）时也会失败。

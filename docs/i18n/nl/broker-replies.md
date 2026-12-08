@@ -10,6 +10,12 @@ Reacties komen terecht in de mailbox waarvandaan u hebt verstuurd. `delistd moni
 
 De status per verzoek (verstuurd, ontvangstbevestigd, bevestigd, te laat) leeft in uw mailbox en de SQLite-geschiedenis; niet in deze repo. Alleen feiten over de *broker zelf* gaan in `data/brokers.yaml`. Zie [EU-NOTES.md](../EU-NOTES.md) voor waarom hier geen bestand met beoordelingsstatus is.
 
+**Niet-geverifieerde afzenders.** De header `From` kan vervalst zijn, dus een reactie die klinkt als succes of "geen gegevens in bezit" wordt alleen vertrouwd als de ontvangende server voor de afzender instond (`dmarc=pass`, of `dkim=pass` voor het domein van de afzender) of de reactie het `Message-ID` citeert van een e-mail die Delistd naar die broker stuurde. Anders wordt ze opgeslagen, gemarkeerd als "needs review" met een betrouwbaarheid begrensd op 0,5, en schuift ze de pipelinefase niet op; de pagina **Pipeline** toont haar zodat u haar kunt lezen. Mail zonder `Authentication-Results`-header telt als niet-geverifieerd, niet als vervalst. Bounce-meldingen krijgen dezelfde controle: een melding voor een echt brokeradres zonder geslaagd DMARC- of DKIM-resultaat wordt als niet-geverifieerd gemeld en nooit automatisch gewist.
+
+**Welk profiel een reactie krijgt.** Als meerdere profielen een mailbox delen, wordt een reactie ingedeeld bij het profiel waarvan de e-mail het geciteerde `Message-ID` droeg (`In-Reply-To` of `References`). Een reactie die niets citeert, gaat naar het profiel dat die broker het laatst heeft gemaild.
+
+**Verbindingslimieten.** `monitor` geeft elke inbox 30 seconden om te verbinden, 60 seconden per IMAP-opdracht en in totaal 5 minuten, zodat een vastgelopen server een scan niet kan blokkeren.
+
 Zodra u een reactie hebt afgehandeld, verplaats hem dan uit de inbox (de prullenbak is prima: dat is omkeerbaar, en niets hier leegt de prullenbak).
 
 ## Reactie → actie
@@ -24,7 +30,7 @@ De classificaties komen overeen met `ResponseType` in `internal/inbox/response.g
 | "Wij verwerken dit niet per e-mail - gebruik ons webformulier / portaal" | `form_required` | zet `email: ""`, stel `opt_out_url` in of ververs het naar het formulier dat ze noemen en voeg een gedateerde `notes:`-regel toe |
 | "Wij bewaren alleen gegevens voor land X; stop met het sturen van verzoeken van elders" | - | zet `countries: [XX]` (ISO-code) en voeg een gedateerde `notes:`-regel toe; verwijder de vermelding in plaats daarvan als ze om verwijdering vragen |
 | Handelt niet zonder een overheidsidentiteitsbewijs | - | zet `category: requires-id`, voeg een gedateerde `notes:`-regel toe (gebruikers sluiten deze categorie in bulk uit) |
-| Bevestigings- / identiteitslink om op te klikken | `confirmation_required` | klik erop (of voer `delistd confirm` uit): geen wijziging in de gegevens |
+| Bevestigings- / identiteitslink om op te klikken | `confirmation_required` | klik erop (of voer `delistd confirm` uit): geen wijziging in de gegevens. `confirm` opent alleen `https`-links op het eigen domein van de broker |
 | Bounce / dood adres | `bounced` | `delistd mark-bounced <id>`, of zet met de hand `email: ""` + gedateerde notitie. Verwijder nooit een echte broker vanwege een bounce: `MarkEmailUnreachable` in `internal/broker/broker.go` bestaat zodat het dossier behouden blijft voor een later werkend adres |
 | Weigert op grond van een echte wettelijke uitzondering (FCRA / GLBA / DPPA), echte doodlopende weg | `rejected` | zet `email: ""`, voeg een gedateerde `notes:`-regel toe met de grondslag; behoud de rij (zie de vermelding `goodhire`) |
 
@@ -39,4 +45,4 @@ Herclassificeren werkt vanuit de opgeslagen tekst, zonder e-mail op te halen. He
 - **Gedateerde notities**: `notes: '<summary> (YYYY-MM-DD): <detail, quoting the reply where useful>'`. Voeg toe aan een bestaande notitie in plaats van de geschiedenis ervan te vervangen.
 - **Commits**: waar praktisch de wijziging van één vermelding per commit, met scope `fix(brokers):` of `chore(brokers):`. Conventional Commits; release-please leest ze.
 - **Gegenereerde bestanden**: `site/data/brokers.json` en `site/data/guides.json` worden geproduceerd door `delistd guides` en staan in .gitignore; Hugo bouwt de handleidingspagina's ervan (`site/content/brokers/_content.gotmpl`). Regenereer ze niet voor een gegevenswijziging.
-- **Ondergrens van het aantal**: voer na elke toevoeging of verwijdering `grep -c '^    - id:' data/brokers.yaml` uit. `README.md`, `docs/architecture.md` en `EU-NOTES.md` beweren allemaal "1.000+": houd het werkelijke aantal op of boven 1.000 of corrigeer die documenten. `internal/broker` CI faalt ook onder `MinSaneBrokerCount` (200).
+- **Ondergrens van het aantal**: voer na elke toevoeging of verwijdering `grep -c '^    - id:' data/brokers.yaml` uit. `README.md`, `docs/architecture.md` en `EU-NOTES.md` beweren allemaal "1.300+": houd het werkelijke aantal op of boven 1.300 of corrigeer die documenten. `internal/broker` CI faalt ook onder `MinSaneBrokerCount` (200).

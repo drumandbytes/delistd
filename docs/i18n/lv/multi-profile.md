@@ -43,13 +43,15 @@ profiles:
 
 Abi lauki nav obligāti: profils var sūtīt no sava konta un tomēr koplietot noklusējuma iesūtni vai otrādi. Pakalpojumu sniedzējiem, kas tikai sūta (Amazon SES), norāda tikai `email`, tāpēc to atbildes nonāk koplietotajā iesūtnē.
 
-`EmailForProfile(p)` un `InboxForProfile(p)` atgriež spēkā esošo kontu (pārrakstu, citādi koplietoto bloku); katrs sūtīšanas ceļš iet caur `EmailForProfile`. `ConfiguredInboxes()` uzskaita katru atšķirīgu iespējoto iesūtni visos profilos, atkārtojumus izslēdzot pēc adreses: `delistd monitor` skenē katru (vienlaikus tikai ar `--watch`), savukārt tīmekļa saskarnes skenēšana, atkārtota skenēšana un reklasificēšana aptver tikai aktīvā profila iesūtni, tāpēc palaidiet `monitor`, lai aptvertu visas. `delistd profile add|edit` un tīmekļa profila veidlapas (`partials/mail-account.html`, `mailform.go`) iestata pārrakstu ar tām pašām sagatavēm kā iestatīšana.
+`EmailForProfile(p)` un `InboxForProfile(p)` atgriež spēkā esošo kontu (pārrakstu, citādi koplietoto bloku); katrs sūtīšanas ceļš iet caur `EmailForProfile`. `ConfiguredInboxes()` uzskaita katru atšķirīgu iespējoto iesūtni visos profilos, atkārtojumus izslēdzot pēc adreses: `delistd monitor` skenē katru (vienlaikus tikai ar `--watch`; katrai iesūtnei ir 5 minūšu skenēšanas taimauts), savukārt tīmekļa saskarnes skenēšana, atkārtota skenēšana un reklasificēšana aptver tikai aktīvā profila iesūtni, tāpēc palaidiet `monitor`, lai aptvertu visas. `delistd profile add|edit` un tīmekļa profila veidlapas (`partials/mail-account.html`, `mailform.go`) iestata pārrakstu ar tām pašām sagatavēm kā iestatīšana.
 
 ## Vēstures norobežošana
 
 Gandrīz katra `history.Store` metode pieņem `profileID` un pēc tā filtrē. Viena ir apzināti globāla, `GetAllBrokerResponses`, jo tā darbojas ar vienu koplietoto iesūtni.
 
-**Koplietota iesūtne.** Pastkaste, ko koplieto vairāki profili, satur visu viņu atbildes kopā, tāpēc atbilde tiek piesaistīta profilam, kas patiešām rakstīja šim brokerim, nevis tam, kas ir aktīvs skenēšanu veicošajā sesijā. `Store.ResolveProfileForBroker(brokerID)` atrod jaunāko `removal_requests` rindu šim brokerim visos profilos (ja nav, tad `default`), un `inbox.RecordReply` to izsauc par katru e-pastu, pirms saglabā klasificēto atbildi.
+**Koplietota iesūtne.** Pastkaste, ko koplieto vairāki profili, satur visu viņu atbildes kopā, tāpēc atbilde tiek piesaistīta profilam, kas patiešām rakstīja šim brokerim, nevis tam, kas ir aktīvs skenēšanu veicošajā sesijā. `Store.ResolveProfileForReply(brokerID, refs)` vispirms meklē `removal_requests` rindu, kuras `Message-ID` atbilde citē (`In-Reply-To`, tad `References`, bez reģistrjutības, leņķiekavas tiek ignorētas). Tikai tad, ja neviena neatbilst, tiek izmantots `ResolveProfileForBroker`, jaunākais pieprasījums šim brokerim visos profilos (tad `default`). `inbox.RecordReply` to izsauc par katru e-pastu, pirms saglabā klasificēto atbildi. Tāpēc divi profili, kas rakstīja vienam brokerim, katrs saņem savu atbildi, kad tā citē viņu ziņojumu.
+
+**Koplietots dienas limits.** Pakalpojuma sniedzēja sūtīšanas limits pieder kontam, tāpēc `options.daily_send_limit` tiek skaitīts uz pastkasti: `Config.MailboxProfileIDs` uzskaita katru profilu, kas sūta caur to pašu SMTP hostu un lietotājvārdu (bez reģistrjutības), un `send` skaita pēdējo 24 stundu sūtījumus no visiem tiem. Profils ar savu `mail.email` kontu skaita tikai sevi. Konta dzēšanas e-pasti tiek ieskaitīti tajā pašā kopsummā. Tāpēc profili, kas koplieto vienu kontu, koplieto vienu limitu, nevis katram savu.
 
 ## CLI
 

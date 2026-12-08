@@ -14,6 +14,12 @@ vahendajate domeenidelt tuleva posti, klassifitseerib iga kirja
 `delistd pipeline` näitab, mis vajab veel inimest. Sisendkausta käsitsi
 lugemine on sama töö ilma andmebaasi kirjutamiseta.
 
+**Kontrollimata saatjad.** Päis `From` on võltsitav, seega usaldatakse vastust, mis näib edu või "andmeid ei hoita" kinnitusena, ainult siis, kui vastuvõttev server kinnitas saatja eest (`dmarc=pass` või `dkim=pass` saatja domeenile) või vastus tsiteerib `Message-ID`-d e-kirjast, mille Delistd sellele vahendajale saatis. Vastasel juhul salvestatakse see, märgitakse "needs review" ja selle usaldusväärsus piiratakse väärtusega 0,5, ning see ei edenda töövoo etappi; leht Pipeline näitab seda, et saaksite selle läbi lugeda. Post ilma päiseta `Authentication-Results` loetakse kontrollimata, mitte võltsituks. Tagasipõrketeated läbivad sama kontrolli: teade tõelise vahendaja aadressi kohta ilma läbiva DMARC- või DKIM-tulemuseta märgitakse kontrollimata ja seda ei tühjendata kunagi automaatselt.
+
+**Millise profiili vastus on.** Kui mitu profiili jagab postkasti, paigutatakse vastus profiili alla, mille e-kiri kandis tsiteeritud `Message-ID`-d (`In-Reply-To` või `References`). Vastus, mis ei tsiteeri ühtegi, läheb profiilile, mis viimati sellele vahendajale kirjutas.
+
+**Ühenduse piirangud.** `monitor` annab igale sisendkaustale 30 sekundit ühendumiseks, 60 sekundit IMAP-käsu kohta ja kokku 5 minutit, et rippuv server ei saaks skaneerimist seisma jätta.
+
 Taotluspõhine staatus (saadetud, kättesaamine kinnitatud, kinnitatud, tähtajast
 möödas) elab teie postkastis ja SQLite ajaloos; mitte selles repos. Faili
 `data/brokers.yaml` lähevad ainult faktid *vahendaja enda* kohta. Vaadake
@@ -34,7 +40,7 @@ Klassifikatsioonid vastavad `ResponseType` failis `internal/inbox/response.go`.
 | "Me ei töötle seda e-posti teel - kasutage meie veebivormi / portaali" | `form_required` | määrake `email: ""`, määrake/värskendage `opt_out_url` nende nimetatud vormile, lisage kuupäevastatud rida `notes:` |
 | "Me hoiame andmeid ainult riigi X kohta; lõpetage mujalt taotluste saatmine" | - | määrake `countries: [XX]` (ISO kood) ja lisage kuupäevastatud rida `notes:`; kui nad paluvad eemaldamist, eemaldage kirje hoopis |
 | Ei tegutse ilma valitsuse isikut tõendava dokumendita | - | määrake `category: requires-id`, lisage kuupäevastatud rida `notes:` (kasutajad jätavad selle kategooria hulgi välja) |
-| Kinnitus- / identiteedilink, mida klõpsata | `confirmation_required` | klõpsake seda (või käivitage `delistd confirm`): andmemuudatust pole |
+| Kinnitus- / identiteedilink, mida klõpsata | `confirmation_required` | klõpsake seda (või käivitage `delistd confirm`): andmemuudatust pole. `confirm` avab ainult `https`-linke vahendaja enda domeenil |
 | Tagasipõrge / surnud aadress | `bounced` | `delistd mark-bounced <id>`, või määrake käsitsi `email: ""` + kuupäevastatud märkus. Ärge kunagi kustutage tõelist vahendajat tagasipõrke pärast: `MarkEmailUnreachable` failis `internal/broker/broker.go` on olemas selleks, et kirje säiliks hilisema töötava aadressi jaoks |
 | Keeldub tõelise seadusliku erandi alusel (FCRA / GLBA / DPPA), tõeline ummiktee | `rejected` | määrake `email: ""`, lisage kuupäevastatud rida `notes:`, viidates alusele; hoidke rida alles (vaadake kirjet `goodhire`) |
 
@@ -52,4 +58,4 @@ meeldejätmist väärt ummiktee.
 - **Kuupäevastatud märkused**: `notes: '<summary> (YYYY-MM-DD): <detail, quoting the reply where useful>'`. Lisage olemasolevale märkusele juurde, mitte ei asendage selle ajalugu.
 - **Commit'id**: võimalusel ühe kirje jagu muudatust commit'i kohta, skoobiga `fix(brokers):` või `chore(brokers):`. Conventional Commits; release-please loeb neid.
 - **Genereeritud failid**: `site/data/brokers.json` ja `site/data/guides.json` toodab `delistd guides` ja need on git-ignoreeritud; Hugo ehitab neist juhendilehed (`site/content/brokers/_content.gotmpl`). Ärge genereerige neid andmemuudatuse pärast uuesti.
-- **Arvu alampiir**: pärast mis tahes lisamist/eemaldamist käivitage `grep -c '^    - id:' data/brokers.yaml`. `README.md`, `docs/architecture.md` ja `EU-NOTES.md` väidavad kõik "1,000+": hoidke tegelik arv vähemalt 1000 juures või parandage need dokumendid. `internal/broker` CI ebaõnnestub samuti alla `MinSaneBrokerCount` (200).
+- **Arvu alampiir**: pärast mis tahes lisamist/eemaldamist käivitage `grep -c '^    - id:' data/brokers.yaml`. `README.md`, `docs/architecture.md`, `EU-NOTES.md`, veebisait ja veebi seadistusleht väidavad kõik "1,300+": hoidke tegelik arv vähemalt 1300 juures või parandage need kõik ([auditing.md](auditing.md#the-public-count-claim)). `internal/broker` CI ebaõnnestub samuti alla `MinSaneBrokerCount` (200).

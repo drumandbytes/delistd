@@ -93,7 +93,7 @@ Windows zeigt beim ersten Mal womöglich einen blauen Bildschirm „Der Computer
 
 Die Seite führt Sie durch drei Bildschirme.
 
-**1. Welcome.** Klicken Sie auf **Get Started**.
+**1. Welcome.** Klicken Sie auf **Get Started**. Wenn Sie lieber eine andere Sprache nutzen, schaltet die Auswahl im Seitenfuß die ganze Oberfläche um (35 Sprachen, siehe [languages.md](languages.md)); die Wahl wird in Ihrem Browser gespeichert.
 
 
 <picture>
@@ -125,13 +125,17 @@ Delistd bietet Ihnen dann an, eine **Test-E-Mail** an Sie selbst zu senden. Klic
 2. Klicken Sie auf **Send to All**. Delistd sendet bis zu 450 E-Mails pro Tag (knapp unter dem Limit von Gmail) und macht beim nächsten Lauf weiter, bis jeder Broker kontaktiert wurde.
 3. Lassen Sie es einige Tage in Ruhe. Das **Dashboard** zeigt, wer geantwortet hat und was Sie erledigen müssen.
 
+Send to All sendet E-Mails an die Broker, die Anfragen per E-Mail annehmen (über 1.000 der 1.300+ in der Liste). Die übrigen nehmen nur ein Opt-out-Formular auf ihrer eigenen Website an; die Seite Brokers markiert sie und verlinkt das Formular, und Sie füllen sie selbst aus.
+
 Manche Broker antworten mit einem Link zum Anklicken oder einem Formular zum Ausfüllen. Delistd listet diese auf der Seite **Pipeline** auf, sodass Sie sehen, wo etwas von Ihnen verlangt wird. [Broker-Antworten](broker-replies.md) erklärt, was jede Antwortart bedeutet.
+
+Ihr Land bestimmt das Schreiben. Profile aus der EU, dem EWR und dem Vereinigten Königreich senden das DSGVO-Schreiben, und wo eine Übersetzung existiert, in der Sprache des Brokers. Brasilien, Mexiko, Argentinien und Südafrika erhalten ein Schreiben nach ihrem eigenen Recht, und Einwohner von Colorado können unter **Settings** das Schreiben nach dem Colorado Privacy Act wählen. [templates.md](templates.md) hat die Liste.
 
 Broker führen Personen mit der Zeit erneut auf, wiederholen Sie den Versand also alle paar Wochen. Damit Delistd das automatisch erledigt, öffnen Sie **Settings > Automation** und installieren den Zeitplan.
 
 ## Manuell senden
 
-Wenn die Option Skip gewählt ist, sendet Delistd nie etwas. Auf der Seite **Brokers** hat jeder Broker einen Link **Email**, der die versandfertige Nachricht mit einer Schaltfläche **Open in mail app** zeigt. Senden Sie sie aus Ihrer gewohnten Mail-App und klicken Sie dann auf **Mark sent**, damit Delistd sie nachverfolgt. Bei mehr als 1.000 Brokern ist das langsamer, weshalb viele es für eine Handvoll wichtiger Broker nutzen und den Rest von Delistd senden lassen.
+Wenn die Option Skip gewählt ist, sendet Delistd nie etwas. Auf der Seite **Brokers** hat jeder Broker einen Link **Email**, der die versandfertige Nachricht mit einer Schaltfläche **Open in mail app** zeigt. Senden Sie sie aus Ihrer gewohnten Mail-App und klicken Sie dann auf **Mark sent**, damit Delistd sie nachverfolgt. Bei mehr als 1.300 Brokern ist das langsamer, weshalb viele es für eine Handvoll wichtiger Broker nutzen und den Rest von Delistd senden lassen.
 
 ## Fehlerbehebung
 
@@ -159,7 +163,8 @@ Immer noch festgefahren? [Eröffnen Sie ein Issue](https://github.com/drumandbyt
 
 ## Wie es weitergeht
 
-- Wenn Ihnen das Zeit gespart hat, hilft ein Stern auf [GitHub](https://github.com/drumandbytes/delistd) oder ein paar Worte [Feedback](https://github.com/drumandbytes/delistd/issues/new?template=feedback.yml) dabei, dass andere es finden.
+- Der Tab **Accounts** listet auf, wo Sie Ihr Konto bei sozialen Medien, Shops, Dating-Diensten und anderen Anbietern löschen, die keine Löschanfragen per E-Mail annehmen: [account-checklist.md](account-checklist.md)
+- [security.md](security.md): wo Ihre Daten und Passwörter gespeichert werden und was Delistd damit tut und nicht tut
 - [broker-replies.md](broker-replies.md): was Sie mit jeder Art von Antwort tun
 - [multi-profile.md](multi-profile.md): auch für einen Partner oder Verwandten senden
 - [commands.md](commands.md): die vollständige Befehls- und Einstellungsreferenz, wenn Sie mehr Kontrolle wünschen

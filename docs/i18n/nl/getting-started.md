@@ -93,7 +93,7 @@ Opent uw browser niet vanzelf, open dan **<http://localhost:8080>**. Dit adres w
 
 De pagina leidt u door drie schermen.
 
-**1. Welkom.** Klik op **Aan de slag**.
+**1. Welkom.** Klik op **Aan de slag**. Wilt u liever een andere taal, dan schakelt de keuzelijst in de voettekst van de pagina de hele interface om (35 talen, zie [languages.md](languages.md)); de keuze wordt onthouden in uw browser.
 
 
 <picture>
@@ -125,13 +125,17 @@ Delistd biedt dan aan een **testmail** naar uzelf te sturen. Klik erop, controle
 2. Klik op **Naar alle verzenden**. Delistd verstuurt tot 450 e-mails per dag (net onder de limiet van Gmail) en gaat bij de volgende run verder tot elke broker is aangeschreven.
 3. Laat het een paar dagen met rust. Het **Dashboard** toont wie heeft gereageerd en wat uw aandacht nodig heeft.
 
+Naar alle verzenden mailt de brokers die verzoeken per e-mail accepteren (meer dan 1.000 van de 1.300+ in de lijst). De rest accepteert alleen een opt-outformulier op de eigen site; de pagina **Databrokers** markeert ze en linkt het formulier, en die vult u zelf in.
+
 Sommige brokers antwoorden met een link om op te klikken of een formulier om in te vullen. Delistd toont die op de pagina **Pipeline**, zodat u kunt zien wat iets van u vraagt. [Brokerreacties](broker-replies.md) legt uit wat elk type reactie betekent.
+
+Uw land bepaalt de brief. Profielen in de EU, de EER en het VK sturen de AVG-brief, en in de taal van de broker als er een vertaling is. Brazilië, Mexico, Argentinië en Zuid-Afrika krijgen een brief die voor hun eigen wetgeving is geschreven, en inwoners van Colorado kunnen onder **Instellingen** de Colorado Privacy Act-brief kiezen. [templates.md](templates.md) heeft de lijst.
 
 Brokers nemen mensen na verloop van tijd opnieuw op, dus herhaal dit om de paar weken. Wilt u dat Delistd dat automatisch doet, open dan **Instellingen > Automatisering** en installeer het schema.
 
 ## Met de hand versturen
 
-Met de optie Overslaan verstuurt Delistd nooit iets. Op de pagina **Databrokers** heeft elke broker een link **E-mail** die het verzendklare bericht toont met een knop **Openen in mail-app**. Verstuur het vanuit uw gewone mailprogramma en druk dan op **Markeren als verzonden**, zodat Delistd het bijhoudt. Bij 1.000+ brokers gaat dat trager, daarom gebruiken veel mensen het voor een handvol belangrijke en laten ze Delistd de rest versturen.
+Met de optie Overslaan verstuurt Delistd nooit iets. Op de pagina **Databrokers** heeft elke broker een link **E-mail** die het verzendklare bericht toont met een knop **Openen in mail-app**. Verstuur het vanuit uw gewone mailprogramma en druk dan op **Markeren als verzonden**, zodat Delistd het bijhoudt. Bij 1.300+ brokers gaat dat trager, daarom gebruiken veel mensen het voor een handvol belangrijke en laten ze Delistd de rest versturen.
 
 ## Problemen oplossen
 
@@ -159,7 +163,8 @@ Komt u er nog niet uit? [Open een issue](https://github.com/drumandbytes/delistd
 
 ## Wat nu
 
-- Heeft dit u tijd bespaard, dan helpt een ster op [GitHub](https://github.com/drumandbytes/delistd) of een paar woorden [feedback](https://github.com/drumandbytes/delistd/issues/new?template=feedback.yml) anderen om het te vinden.
+- Het tabblad **Accounts** toont waar u uw account verwijdert bij sociale media, webwinkels, datingdiensten en andere diensten die geen verwijdermails accepteren: [account-checklist.md](account-checklist.md)
+- [security.md](security.md): waar uw gegevens en wachtwoorden worden bewaard en wat Delistd er wel en niet mee doet
 - [broker-replies.md](broker-replies.md): wat u met elk soort reactie doet
 - [multi-profile.md](multi-profile.md): ook versturen voor een partner of familielid
 - [commands.md](commands.md): de volledige referentie van opdrachten en instellingen voor als u meer controle wilt
