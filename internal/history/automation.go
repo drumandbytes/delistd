@@ -28,6 +28,12 @@ func (s *Store) migrateAutomation() error {
 // ClaimAutomationAction is atomic across MCP processes. A crash leaves the attempt
 // unknown, so a possible submission is never retried automatically.
 func (s *Store) ClaimAutomationAction(profileID, key, subject string) error {
+	// settled attempts older than half a year no longer guard anything; an
+	// 'unknown' one stays until a person reviews it
+	if _, err := s.exec(`DELETE FROM automation_attempts WHERE state IN ('submitted', 'progress') AND updated_at < ?`,
+		time.Now().AddDate(0, 0, -180)); err != nil {
+		return fmt.Errorf("prune automation attempts: %w", err)
+	}
 	r, err := s.exec(`INSERT INTO automation_attempts
 		(profile_id, action_key, subject, state, updated_at)
 		SELECT ?, ?, ?, 'unknown', ? WHERE NOT EXISTS

@@ -76,6 +76,7 @@ type BrokerResponse struct {
 	ConfirmURL   string // the confirmation link in the reply, if any
 	Confidence   float64
 	NeedsReview  bool
+	Unverified   bool // arrived with no passing DMARC/DKIM and outside our thread; stays under review
 	ReceivedAt   time.Time
 	ProcessedAt  time.Time
 	CreatedAt    time.Time

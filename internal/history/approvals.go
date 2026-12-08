@@ -29,6 +29,10 @@ func (s *Store) migrateApprovals() error {
 }
 
 func (s *Store) CreateBatchApproval(a BatchApproval) error {
+	// expired approvals are dead rows; drop them as new ones arrive
+	if _, err := s.exec(`DELETE FROM batch_approvals WHERE expires_at < ?`, time.Now().Add(-24*time.Hour)); err != nil {
+		return err
+	}
 	_, err := s.exec(`INSERT INTO batch_approvals (plan_id, profile_id, digest, preview, created_at, expires_at)
 		VALUES (?, ?, ?, ?, ?, ?)`, a.PlanID, normalizeProfileID(a.ProfileID), a.Digest, a.Preview, time.Now().UTC(), a.ExpiresAt.UTC())
 	return err
@@ -48,11 +52,13 @@ func (s *Store) ApproveBatch(planID, approver string) error {
 	return nil
 }
 
-// ConsumeBatchApproval spends an approval for the exact digest. Atomic: one approval, one batch.
-func (s *Store) ConsumeBatchApproval(planID, digest string) error {
+// ConsumeBatchApproval spends an approval for the exact digest, and only for
+// the profile that asked for it. Atomic: one approval, one batch. ApproveBatch
+// is not profile-scoped: the person approving sees every profile's batches.
+func (s *Store) ConsumeBatchApproval(profileID, planID, digest string) error {
 	r, err := s.exec(`UPDATE batch_approvals SET consumed_at = ?
-		WHERE plan_id = ? AND digest = ? AND approved_at IS NOT NULL AND consumed_at IS NULL AND expires_at > ?`,
-		time.Now().UTC(), planID, digest, time.Now().UTC())
+		WHERE profile_id = ? AND plan_id = ? AND digest = ? AND approved_at IS NOT NULL AND consumed_at IS NULL AND expires_at > ?`,
+		time.Now().UTC(), normalizeProfileID(profileID), planID, digest, time.Now().UTC())
 	if err != nil {
 		return fmt.Errorf("consume batch approval: %w", err)
 	}

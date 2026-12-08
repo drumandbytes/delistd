@@ -140,12 +140,10 @@ func StableExecutable() (string, error) {
 	if strings.HasPrefix(selfReal, filepath.Clean(tmp)+string(filepath.Separator)) || strings.Contains(selfReal, "go-build") {
 		return "", fmt.Errorf("this is a temporary 'go run' build (%s) - build or install delistd first, then set up the schedule from that binary", selfReal)
 	}
-	for _, name := range []string{"delistd"} {
-		if onPath, err := exec.LookPath(name); err == nil {
-			if abs, err := filepath.Abs(onPath); err == nil {
-				if real, err := filepath.EvalSymlinks(abs); err == nil && real == selfReal {
-					return abs, nil
-				}
+	if onPath, err := exec.LookPath("delistd"); err == nil {
+		if abs, err := filepath.Abs(onPath); err == nil {
+			if real, err := filepath.EvalSymlinks(abs); err == nil && real == selfReal {
+				return abs, nil
 			}
 		}
 	}

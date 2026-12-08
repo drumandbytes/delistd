@@ -107,7 +107,7 @@ func load(path string, decrypt bool) (*Config, error) {
 
 	cfg.applyDefaults()
 	plaintext := cfg.decryptPasswords(decrypt)
-	migrateFrom1x(path, raw, &cfg, plaintext)
+	migrateFrom1x(path, raw, &cfg, plaintext, decrypt)
 	cfg.applyInboxDefaults()
 	return &cfg, nil
 }
@@ -175,6 +175,11 @@ func Save(path string, cfg *Config) error {
 
 	out := cfg.Clone() // cfg may be the live config others are reading
 	protect := func(p *string) error {
+		if *p != "" && !isEncrypted(*p) {
+			if err := checkMachineID(); err != nil {
+				return err
+			}
+		}
 		if out.PassphraseProtected && *p != "" && !isEncrypted(*p) {
 			pass, err := passphrase()
 			if err != nil {
@@ -207,8 +212,10 @@ func Lock(path string) (release func(), err error) {
 	if err := os.MkdirAll(filepath.Dir(path), 0o700); err != nil {
 		return nil, fmt.Errorf("failed to create config directory: %w", err)
 	}
-	return fsutil.Lock(strings.TrimSuffix(path, filepath.Ext(path))+".lock", lockTimeout)
+	return fsutil.Lock(lockPath(path), lockTimeout)
 }
+
+func lockPath(path string) string { return strings.TrimSuffix(path, filepath.Ext(path)) + ".lock" }
 
 // Update re-reads the config at path under Lock, applies fn and saves it.
 func Update(path string, fn func(*Config) error) error {

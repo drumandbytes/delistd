@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"log"
 	"sort"
+	"strings"
 	"time"
 )
 
@@ -172,6 +173,20 @@ func (s *Store) CountSentSince(profileID string, since time.Time) (int, error) {
 	return n + m, nil
 }
 
+// CountSentSinceProfiles is CountSentSince summed over profiles: the daily cap
+// of a mailbox shared by several of them.
+func (s *Store) CountSentSinceProfiles(profileIDs []string, since time.Time) (int, error) {
+	total := 0
+	for _, id := range profileIDs {
+		n, err := s.CountSentSince(id, since)
+		if err != nil {
+			return 0, err
+		}
+		total += n
+	}
+	return total, nil
+}
+
 // LastSuccessfulSendTimes returns each broker's latest successful send.
 func (s *Store) LastSuccessfulSendTimes(profileID string) (map[string]time.Time, error) {
 	rows, err := s.query(`SELECT broker_id, MAX(sent_at) FROM removal_requests WHERE profile_id = ? AND status = ? GROUP BY broker_id`,
@@ -218,17 +233,51 @@ func (s *Store) MarkFailed(profileID, brokerID, note string) (int64, error) {
 
 // ResolveProfileForBroker names the profile that emailed brokerID most
 // recently, so a reply in a shared inbox goes to the right profile and not
-// merely the active one. It is the default profile when none did.
+// merely the active one. After DeleteAllHistory no request is left, so it
+// falls back to the profile that last got a reply from this broker, then to
+// the default profile.
 func (s *Store) ResolveProfileForBroker(brokerID string) (string, error) {
-	var id sql.NullString
-	err := s.queryRow(`SELECT profile_id FROM removal_requests WHERE broker_id = ? ORDER BY sent_at DESC, id DESC LIMIT 1`, brokerID).Scan(&id)
-	if err == sql.ErrNoRows {
-		return DefaultProfileID, nil
+	for _, q := range []string{
+		`SELECT profile_id FROM removal_requests WHERE broker_id = ? ORDER BY sent_at DESC, id DESC LIMIT 1`,
+		`SELECT profile_id FROM broker_responses WHERE broker_id = ? ORDER BY id DESC LIMIT 1`,
+	} {
+		var id sql.NullString
+		err := s.queryRow(q, brokerID).Scan(&id)
+		if err == sql.ErrNoRows {
+			continue
+		}
+		if err != nil {
+			return "", fmt.Errorf("failed to resolve profile for broker %q: %w", brokerID, err)
+		}
+		return normalizeProfileID(id.String), nil
 	}
-	if err != nil {
-		return "", fmt.Errorf("failed to resolve profile for broker %q: %w", brokerID, err)
+	return DefaultProfileID, nil
+}
+
+// ResolveProfileForReply is ResolveProfileForBroker for a reply that quotes
+// message ids (In-Reply-To plus References): the profile whose request to
+// brokerID carries one of them owns the reply, however many profiles mailed
+// that broker since. Without a match it falls back to the most recent sender.
+func (s *Store) ResolveProfileForReply(brokerID string, refs []string) (string, error) {
+	var keys []any
+	for _, r := range refs {
+		if r = strings.ToLower(strings.Trim(strings.TrimSpace(r), "<>")); r != "" {
+			keys = append(keys, r)
+		}
 	}
-	return normalizeProfileID(id.String), nil
+	if len(keys) > 0 {
+		var id sql.NullString
+		err := s.queryRow(`SELECT profile_id FROM removal_requests WHERE broker_id = ?
+			AND lower(trim(message_id, '<>')) IN (?`+strings.Repeat(",?", len(keys)-1)+`)
+			ORDER BY sent_at DESC, id DESC LIMIT 1`, append([]any{brokerID}, keys...)...).Scan(&id)
+		switch {
+		case err == nil:
+			return normalizeProfileID(id.String), nil
+		case err != sql.ErrNoRows:
+			return "", fmt.Errorf("failed to resolve profile for reply from %q: %w", brokerID, err)
+		}
+	}
+	return s.ResolveProfileForBroker(brokerID)
 }
 
 // ResendCooldown is long enough that resuming a backlog across the daily cap

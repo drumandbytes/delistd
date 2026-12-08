@@ -2,12 +2,17 @@ package email
 
 import (
 	"context"
+	"errors"
+	"fmt"
+	"log"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/drumandbytes/delistd/internal/broker"
 	"github.com/drumandbytes/delistd/internal/config"
 	"github.com/drumandbytes/delistd/internal/history"
+	"github.com/drumandbytes/delistd/internal/oauth"
 	"github.com/drumandbytes/delistd/internal/template"
 )
 
@@ -35,6 +40,9 @@ type Batch struct {
 	Profile  config.NamedProfile
 	From     string
 
+	// Store, when set, keeps a durable journal of sends that went out but
+	// could not be recorded, and skips brokers it lists, across restarts.
+	Store *history.Store
 	// Record stores each attempt that produced a history record; nil stores nothing.
 	Record func(*history.Record) error
 	// RateLimit is the pause between attempts that sent or failed at the server.
@@ -87,6 +95,13 @@ func (b *Batch) Run(ctx context.Context, brokers []broker.Broker) BatchResult {
 			}
 			continue
 		}
+		// sent earlier in this process but never recorded: the history would
+		// let it go out again
+		if SentButUnrecorded(b.Profile.ID, br.ID) || b.journaled(br.ID) {
+			log.Printf("Skipping %s: already emailed, but the record could not be saved", br.Name)
+			res.Skipped++
+			continue
+		}
 		if b.Budget >= 0 && res.Sent >= b.Budget {
 			res.Stop, res.Left = StopDailyLimit, len(brokers)-i
 			return res
@@ -104,14 +119,14 @@ func (b *Batch) Run(ctx context.Context, brokers []broker.Broker) BatchResult {
 			continue
 		}
 		if b.Record != nil {
-			at.RecordErr = b.Record(rec)
+			at.RecordErr = recordWithRetry(b.Profile.ID, rec, b.Record, b.Store)
 		}
 		if rec.Status == history.StatusSent {
 			res.Sent++
 			authFails = 0
 		} else {
 			res.Failed++
-			if strings.Contains(strings.ToLower(rec.Error), "auth") {
+			if isAuthFailureText(rec.Error) {
 				authFails++
 			}
 		}
@@ -129,6 +144,73 @@ func (b *Batch) Run(ctx context.Context, brokers []broker.Broker) BatchResult {
 		}
 	}
 	return res
+}
+
+// isAuthFailureText is true for the stored error of a failed login (see
+// sanitizeSMTPError), not for any text that happens to contain "auth": a
+// broker's "not authorized to relay" says nothing about our account.
+func isAuthFailureText(text string) bool {
+	return text == authFailedText || text == authNeedsTLSText || text == oauth.ErrReauth.Error()
+}
+
+// ErrSentNotRecorded means the email went out but saving its history record
+// failed, so it must not be treated as a failed send or be retried.
+var ErrSentNotRecorded = errors.New("sent but not recorded")
+
+var (
+	unrecordedMu   sync.Mutex
+	unrecordedSent = map[string]time.Time{}
+	// recordRetryDelay is a var so tests need not wait.
+	recordRetryDelay = 200 * time.Millisecond
+)
+
+// SentButUnrecorded reports whether this process sent profileID's request to
+// brokerID within the resend cooldown without managing to record it. In
+// memory only; Batch.Store adds the journal that survives a restart.
+func SentButUnrecorded(profileID, brokerID string) bool {
+	unrecordedMu.Lock()
+	defer unrecordedMu.Unlock()
+	at, ok := unrecordedSent[profileID+"\x00"+brokerID]
+	return ok && time.Since(at) < history.ResendCooldown
+}
+
+// recordWithRetry saves rec, trying a few times (a locked database usually
+// clears in moments). A sent email that still cannot be saved is remembered
+// in memory and reported as ErrSentNotRecorded.
+func recordWithRetry(profileID string, rec *history.Record, record func(*history.Record) error, store *history.Store) error {
+	var err error
+	for i := range 3 {
+		if i > 0 {
+			time.Sleep(recordRetryDelay * time.Duration(i))
+		}
+		if err = record(rec); err == nil {
+			return nil
+		}
+	}
+	if rec.Status != history.StatusSent {
+		return err
+	}
+	unrecordedMu.Lock()
+	unrecordedSent[profileID+"\x00"+rec.BrokerID] = time.Now()
+	unrecordedMu.Unlock()
+	if store != nil {
+		if rec.ProfileID == "" {
+			rec.ProfileID = profileID
+		}
+		// durable: a restart must not mail this broker again
+		if jerr := store.JournalUnrecordedSend(rec); jerr != nil {
+			log.Printf("could not journal the unrecorded send to %s: %v", rec.BrokerID, jerr)
+		}
+	}
+	return fmt.Errorf("%w: %w", ErrSentNotRecorded, err)
+}
+
+func (b *Batch) journaled(brokerID string) bool {
+	if b.Store == nil {
+		return false
+	}
+	_, ok := b.Store.UnrecordedSendSince("broker", b.Profile.ID, brokerID)
+	return ok
 }
 
 func (b *Batch) after(a Attempt) {

@@ -61,7 +61,7 @@ func TestNoDataNewReplyResolvesOnlyConfidentCurrentOutcome(t *testing.T) {
 			if review {
 				body += " Please verify your identity."
 			}
-			_, _, err = RecordReply(store, &Email{BrokerID: "acme", BrokerName: "Acme", Subject: "Our response", Body: body, ReceivedAt: time.Now()}, false)
+			_, _, err = RecordReply(store, &Email{BrokerID: "acme", BrokerName: "Acme", Subject: "Our response", Body: body, ReceivedAt: time.Now(), AuthResults: "mx; dmarc=pass"}, false)
 			if err != nil {
 				t.Fatal(err)
 			}

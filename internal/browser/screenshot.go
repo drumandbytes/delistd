@@ -30,7 +30,7 @@ func (b *Browser) takeScreenshotQuality(ctx context.Context, brokerID, suffix st
 	if quality >= 100 {
 		ext = "png"
 	}
-	name := fmt.Sprintf("%s_%s_%d.%s", brokerID, suffix, time.Now().Unix(), ext)
+	name := fmt.Sprintf("%s_%s_%d.%s", brokerID, suffix, time.Now().UnixNano(), ext)
 	if err := os.WriteFile(filepath.Join(b.config.ScreenshotDir, name), img, 0o600); err != nil {
 		return "", err
 	}

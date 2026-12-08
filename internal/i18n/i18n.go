@@ -117,11 +117,21 @@ func normalize(lang, s string) (string, []string) {
 	return key, vals
 }
 
+// fill puts vals into the {} slots of tr in one pass, so a {} inside a value
+// (a URL, say) is never expanded again.
 func fill(tr string, vals []string) string {
+	var b strings.Builder
 	for _, v := range vals {
-		tr = strings.Replace(tr, "{}", v, 1)
+		before, after, ok := strings.Cut(tr, "{}")
+		if !ok {
+			break
+		}
+		b.WriteString(before)
+		b.WriteString(v)
+		tr = after
 	}
-	return tr
+	b.WriteString(tr)
+	return b.String()
 }
 
 func (c *catalog) lookup(lang, text string) (string, bool) {

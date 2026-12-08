@@ -13,10 +13,10 @@ func (s *Store) AddBrokerResponse(resp *BrokerResponse) error {
 	now := time.Now()
 	result, err := s.exec(`
 		INSERT INTO broker_responses (profile_id, broker_id, broker_name, response_type, email_from, email_subject, email_body,
-			form_url, confirm_url, confidence, needs_review, received_at, processed_at, created_at)
-		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+			form_url, confirm_url, confidence, needs_review, unverified, received_at, processed_at, created_at)
+		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
 		resp.ProfileID, resp.BrokerID, resp.BrokerName, resp.ResponseType, resp.EmailFrom, resp.EmailSubject, resp.EmailBody,
-		resp.FormURL, resp.ConfirmURL, resp.Confidence, boolInt(resp.NeedsReview), resp.ReceivedAt, now, now)
+		resp.FormURL, resp.ConfirmURL, resp.Confidence, boolInt(resp.NeedsReview), boolInt(resp.Unverified), resp.ReceivedAt, now, now)
 	if err != nil {
 		return fmt.Errorf("failed to insert broker response: %w", err)
 	}
@@ -31,39 +31,55 @@ func (s *Store) AddBrokerResponse(resp *BrokerResponse) error {
 // inbox scans do not pile up duplicates. inserted is false for a reply seen
 // before, and resp.ID is then the existing row's.
 func (s *Store) AddBrokerResponseIfNew(resp *BrokerResponse) (inserted bool, err error) {
+	resp.ProfileID = normalizeProfileID(resp.ProfileID)
+	now := time.Now()
+	// one statement, so two scans racing cannot both pass the existence check
+	result, err := s.exec(`
+		INSERT INTO broker_responses (profile_id, broker_id, broker_name, response_type, email_from, email_subject, email_body,
+			form_url, confirm_url, confidence, needs_review, unverified, received_at, processed_at, created_at)
+		SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
+		WHERE NOT EXISTS (SELECT 1 FROM broker_responses
+			WHERE profile_id = ? AND broker_id = ? AND email_subject = ? AND received_at = ?)`,
+		resp.ProfileID, resp.BrokerID, resp.BrokerName, resp.ResponseType, resp.EmailFrom, resp.EmailSubject, resp.EmailBody,
+		resp.FormURL, resp.ConfirmURL, resp.Confidence, boolInt(resp.NeedsReview), boolInt(resp.Unverified), resp.ReceivedAt, now, now,
+		resp.ProfileID, resp.BrokerID, resp.EmailSubject, resp.ReceivedAt)
+	if err != nil {
+		return false, fmt.Errorf("failed to insert broker response: %w", err)
+	}
+	if n, _ := result.RowsAffected(); n == 1 {
+		resp.ID, err = result.LastInsertId()
+		return true, err
+	}
 	var id int64
 	err = s.queryRow(`SELECT id FROM broker_responses
 		WHERE profile_id = ? AND broker_id = ? AND email_subject = ? AND received_at = ? LIMIT 1`,
-		normalizeProfileID(resp.ProfileID), resp.BrokerID, resp.EmailSubject, resp.ReceivedAt).Scan(&id)
-	switch {
-	case err == nil:
-		resp.ID = id
-		return false, nil
-	case !errors.Is(err, sql.ErrNoRows):
+		resp.ProfileID, resp.BrokerID, resp.EmailSubject, resp.ReceivedAt).Scan(&id)
+	if err != nil {
 		return false, fmt.Errorf("failed to check for existing broker response: %w", err)
 	}
-	return true, s.AddBrokerResponse(resp)
+	resp.ID = id
+	return false, nil
 }
 
 // Listing pages do not show bodies and can hold hundreds of rows, so they use
 // the variant of the column list that leaves the body out.
 const (
 	brokerResponseCols = `id, profile_id, broker_id, broker_name, response_type, email_from, email_subject, email_body,
-		form_url, confirm_url, confidence, needs_review, received_at, processed_at, created_at`
+		form_url, confirm_url, confidence, needs_review, unverified, received_at, processed_at, created_at`
 	brokerResponseColsNoBody = `id, profile_id, broker_id, broker_name, response_type, email_from, email_subject, '' AS email_body,
-		form_url, confirm_url, confidence, needs_review, received_at, processed_at, created_at`
+		form_url, confirm_url, confidence, needs_review, unverified, received_at, processed_at, created_at`
 )
 
 func scanBrokerResponse(row scanner) (*BrokerResponse, error) {
 	var r BrokerResponse
-	var review int
+	var review, unverified int
 	var received, processed, created, body, formURL, confirmURL sql.NullString
 	if err := row.Scan(&r.ID, &r.ProfileID, &r.BrokerID, &r.BrokerName, &r.ResponseType, &r.EmailFrom, &r.EmailSubject, &body,
-		&formURL, &confirmURL, &r.Confidence, &review, &received, &processed, &created); err != nil {
+		&formURL, &confirmURL, &r.Confidence, &review, &unverified, &received, &processed, &created); err != nil {
 		return nil, err
 	}
 	r.EmailBody, r.FormURL, r.ConfirmURL = body.String, formURL.String, confirmURL.String
-	r.NeedsReview = review == 1
+	r.NeedsReview, r.Unverified = review == 1, unverified == 1
 	r.ReceivedAt, r.ProcessedAt, r.CreatedAt = parseFlexibleTimeString(received), parseFlexibleTimeString(processed), parseFlexibleTimeString(created)
 	return &r, nil
 }
@@ -128,6 +144,15 @@ func (s *Store) UpdateBrokerResponseClassification(id int64, profileID string, r
 	return nil
 }
 
+// SetBrokerResponseUnverified records whether the reply's sender was
+// unverified when it was classified. Another profile's reply is left alone.
+func (s *Store) SetBrokerResponseUnverified(id int64, profileID string, unverified bool) error {
+	if _, err := s.exec(`UPDATE broker_responses SET unverified = ? WHERE id = ? AND profile_id = ?`, boolInt(unverified), id, normalizeProfileID(profileID)); err != nil {
+		return fmt.Errorf("failed to update broker response: %w", err)
+	}
+	return nil
+}
+
 // UpdateBrokerResponseBody replaces a stored body; another profile's reply is
 // left alone.
 func (s *Store) UpdateBrokerResponseBody(id int64, profileID string, body string) error {
@@ -140,7 +165,7 @@ func (s *Store) UpdateBrokerResponseBody(id int64, profileID string, body string
 // MarkBrokerResponseReviewed clears the review flag; sql.ErrNoRows when no
 // such reply exists for the profile.
 func (s *Store) MarkBrokerResponseReviewed(id int64, profileID string) error {
-	result, err := s.exec(`UPDATE broker_responses SET needs_review = 0 WHERE id = ? AND profile_id = ?`, id, normalizeProfileID(profileID))
+	result, err := s.exec(`UPDATE broker_responses SET needs_review = 0, unverified = 0 WHERE id = ? AND profile_id = ?`, id, normalizeProfileID(profileID))
 	if err != nil {
 		return fmt.Errorf("failed to mark broker response reviewed: %w", err)
 	}

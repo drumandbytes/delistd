@@ -62,8 +62,6 @@ body {
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 button:active, .btn:active { transform: translateY(1px); }
 
-/* ---- Notices ---- */
-
 /* ---- Surfaces ---- */
 .card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-card); box-shadow: var(--shadow); }
 
@@ -225,6 +223,7 @@ main:focus { outline: none; }
 
 /* ---- Progress ---- */
 .spinner { display: inline-block; width: 16px; height: 16px; border: 2px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.6s linear infinite; }
+.progress-fill { width: 0; background: var(--accent); }
 .progress-ring { transform: rotate(-90deg); }
 .progress-ring-bg { stroke: var(--border); }
 .progress-ring-fill { stroke: var(--accent); stroke-linecap: round; transition: stroke-dashoffset 0.5s ease; }
@@ -253,7 +252,6 @@ main:focus { outline: none; }
 
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
-    
 }
 
 /* ---- Text and layout shorthands used across the pages ---- */

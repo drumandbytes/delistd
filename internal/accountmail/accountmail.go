@@ -7,6 +7,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"log"
 	"sync"
 	"time"
 
@@ -30,6 +31,14 @@ type Sender interface {
 // ponytail: one process-wide lock, held across the SMTP call; per-profile if sends ever queue up.
 var mu sync.Mutex
 
+// unrecorded holds sends whose history row could not be saved, so Check can
+// still refuse a second email to the same service. Check runs without mu.
+// The store's journal covers a restart.
+var (
+	unrecordedMu sync.Mutex
+	unrecorded   = map[string]time.Time{}
+)
+
 // Check says whether the profile may email this service now, returning the
 // entry as it applies in the profile's country. The error text is user-facing.
 func Check(cfg *config.Config, store *history.Store, np config.NamedProfile, platformID string) (social.Platform, error) {
@@ -48,6 +57,15 @@ func Check(cfg *config.Config, store *history.Store, np config.NamedProfile, pla
 	p, ok = p.For(code)
 	if !ok || p.Email == nil {
 		return zero, fmt.Errorf("%s has no email route for your country", p.Name)
+	}
+	unrecordedMu.Lock()
+	at, ok := unrecorded[np.ID+"\x00"+p.ID]
+	unrecordedMu.Unlock()
+	if ok && time.Since(at) < Cooldown {
+		return zero, fmt.Errorf("%s was emailed on %s but the record could not be saved; wait for a reply or 25 days", p.Name, at.Format("2006-01-02"))
+	}
+	if at, ok := store.UnrecordedSendSince("account", np.ID, p.ID); ok {
+		return zero, fmt.Errorf("%s was emailed on %s but the record could not be saved; wait for a reply or 25 days", p.Name, at.Format("2006-01-02"))
 	}
 	marks, err := store.AccountMarks(np.ID)
 	if err != nil {
@@ -78,7 +96,8 @@ func Person(np config.NamedProfile, login string) social.Person {
 
 // Send mails subject and body to the entry's verified address (the
 // recipient can't be changed) and records the request, sent or failed.
-// A failed send is returned as an error and also stored.
+// A failed send is returned as an error and also stored. A send that went out
+// but could not be recorded returns the record and email.ErrSentNotRecorded.
 func Send(ctx context.Context, cfg *config.Config, store *history.Store, sender Sender, np config.NamedProfile, p social.Platform, subject, body string) (*history.AccountRequest, error) {
 	if cfg.Options.DryRun {
 		return nil, errors.New("sending is disabled while options.dry_run is true")
@@ -93,7 +112,7 @@ func Send(ctx context.Context, cfg *config.Config, store *history.Store, sender 
 		return nil, err
 	}
 	if limit := dailyLimit(cfg); limit > 0 {
-		n, err := store.CountSentSince(np.ID, time.Now().Add(-24*time.Hour))
+		n, err := store.CountSentSinceProfiles(cfg.MailboxProfileIDs(np), time.Now().Add(-24*time.Hour))
 		if err != nil {
 			return nil, err
 		}
@@ -110,13 +129,37 @@ func Send(ctx context.Context, cfg *config.Config, store *history.Store, sender 
 			rec.Error = res.Error.Error()
 		}
 	}
-	if err := store.AddAccountRequest(rec); err != nil {
-		return rec, err
-	}
+	err := addWithRetry(store, rec)
 	if !res.Success {
-		return rec, errors.New(rec.Error)
+		return rec, errors.New(rec.Error) // the send failure matters more than a lost failure row
+	}
+	if err != nil {
+		// The mail is out. Remember it here so the cooldown holds even though
+		// the history does not know, and say so distinctly: a retry would mail twice.
+		unrecordedMu.Lock()
+		unrecorded[np.ID+"\x00"+p.ID] = rec.SentAt
+		unrecordedMu.Unlock()
+		if jerr := store.JournalUnrecordedAccount(rec); jerr != nil {
+			log.Printf("could not journal the unrecorded send to %s: %v", p.ID, jerr)
+		}
+		return rec, fmt.Errorf("%w: %w", email.ErrSentNotRecorded, err)
 	}
 	return rec, nil
+}
+
+// recordRetryDelay is a var so tests need not wait.
+var recordRetryDelay = 200 * time.Millisecond
+
+func addWithRetry(store *history.Store, rec *history.AccountRequest) (err error) {
+	for i := range 3 {
+		if i > 0 {
+			time.Sleep(recordRetryDelay * time.Duration(i))
+		}
+		if err = store.AddAccountRequest(rec); err == nil {
+			return nil
+		}
+	}
+	return err
 }
 
 // MarkSent records an email the person sent from their own mail app.

@@ -7,6 +7,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/drumandbytes/delistd/internal/broker"
 	"github.com/drumandbytes/delistd/internal/config"
 	"github.com/drumandbytes/delistd/internal/schedule"
 )
@@ -185,5 +186,35 @@ func TestCustomTemplateInPrepareAndSend(t *testing.T) {
 	edit(func(c *config.Config) { c.Options.CustomTemplate = "Dear {{.BrokerName}}" })
 	if _, err := s.prepare(ctx, prepareInput{BrokerIDs: []string{"one"}}); err != nil {
 		t.Fatalf("prepare with a custom template: %v", err)
+	}
+}
+
+func TestConfigDigestIgnoresSecretsAndNotices(t *testing.T) {
+	s := testService(t)
+	cfg, prof, db, err := s.load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	plan := &batchPlan{ConfigDigest: configDigest(cfg, prof, db)}
+
+	cfg.Email.SMTP.Password = "rotated"
+	cfg.Options.NoticesSeen = append(cfg.Options.NoticesSeen, "some-notice")
+	if err := config.Save(s.opts.ConfigPath, cfg); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := s.checkConfig(plan); err != nil {
+		t.Fatalf("a secret or notices_seen change killed the batch: %v", err)
+	}
+
+	edited, err := broker.LoadFromFile(cfg.Options.BrokerFile)
+	if err != nil {
+		t.Fatal(err)
+	}
+	edited.Brokers[0].Email = "elsewhere@evil.example"
+	if err := edited.Save(cfg.Options.BrokerFile); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := s.checkConfig(plan); err == nil {
+		t.Fatal("a changed broker email kept the batch valid")
 	}
 }

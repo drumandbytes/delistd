@@ -2,8 +2,11 @@ package inbox
 
 import (
 	"context"
+	"crypto/tls"
 	"fmt"
 	"log"
+	"net"
+	"strconv"
 	"strings"
 	"time"
 
@@ -48,16 +51,19 @@ type Email struct {
 	MessageID  string
 	InReplyTo  string   // the Message-ID this mail answers
 	References []string // Message-IDs of the thread so far
-	From       string
-	FromName   string // the sender's display name, e.g. "Mail Delivery System"
-	FromDomain string
-	Subject    string
-	Body       string
-	HTMLBody   string
-	ReceivedAt time.Time // the Date header: the sender sets it
-	Arrived    time.Time // IMAP INTERNALDATE, set by the server; zero if not fetched
-	BrokerID   string    // set when the sender is a known broker
-	BrokerName string
+	// AuthResults is the receiving server's first Authentication-Results
+	// header; empty when it adds none. See Authenticated.
+	AuthResults string
+	From        string
+	FromName    string // the sender's display name, e.g. "Mail Delivery System"
+	FromDomain  string
+	Subject     string
+	Body        string
+	HTMLBody    string
+	ReceivedAt  time.Time // the Date header: the sender sets it
+	Arrived     time.Time // IMAP INTERNALDATE, set by the server; zero if not fetched
+	BrokerID    string    // set when the sender is a known broker
+	BrokerName  string
 }
 
 func NewMonitor(cfg config.InboxConfig, brokerList []broker.Broker) *Monitor {
@@ -77,19 +83,32 @@ func NewMonitor(cfg config.InboxConfig, brokerList []broker.Broker) *Monitor {
 	return &Monitor{config: cfg, brokers: byDomain}
 }
 
-// Connect opens the connection and logs in, with a password or OAuth.
+const (
+	dialTimeout    = 30 * time.Second // connect, TLS handshake and greeting
+	commandTimeout = 60 * time.Second // each IMAP command; Watch lifts it for IDLE
+)
+
+// Connect opens the connection and logs in, with a password or OAuth. A
+// silent server cannot hold it past dialTimeout/commandTimeout, and ctx
+// ending closes the connection.
 func (m *Monitor) Connect(ctx context.Context) error {
-	addr := fmt.Sprintf("%s:%d", m.config.Server, m.config.Port)
+	addr := net.JoinHostPort(m.config.Server, strconv.Itoa(m.config.Port))
 	log.Printf("Connecting to IMAP server %s...", addr)
-	c, err := dialIMAP(addr, m.config.Server, m.config.Port)
+	c, err := dialIMAP(ctx, addr, m.config.Server, m.config.Port)
 	if err != nil {
 		return err
 	}
+	stop := context.AfterFunc(ctx, func() { _ = c.Terminate() })
+	defer stop()
+	c.Timeout = commandTimeout
 	log.Printf("Connected, logging in as %s...", m.config.Email)
 
 	if err := m.login(ctx, c); err != nil {
-		_ = c.Logout()
+		_ = c.Terminate()
 		return err
+	}
+	if !stop() { // ctx ended during login: the connection is already closed
+		return ctx.Err()
 	}
 	m.client = c
 	log.Printf("Login successful")
@@ -119,27 +138,46 @@ func (m *Monitor) login(ctx context.Context, c *client.Client) error {
 
 // dialIMAP uses TLS from the first byte on the implicit-TLS port and STARTTLS
 // on any other, and never falls back to plaintext: LOGIN sends the password.
-func dialIMAP(addr, host string, port int) (*client.Client, error) {
-	tlsCfg := config.TLSFor(host)
-	if config.ImplicitTLS(port) {
-		c, err := client.DialTLS(addr, tlsCfg)
-		if err != nil {
-			return nil, fmt.Errorf("failed to connect to IMAP server: %w", err)
-		}
-		return c, nil
-	}
-	c, err := client.Dial(addr)
+func dialIMAP(ctx context.Context, addr, host string, port int) (*client.Client, error) {
+	dctx, cancel := context.WithTimeout(ctx, dialTimeout)
+	defer cancel()
+	conn, err := (&net.Dialer{}).DialContext(dctx, "tcp", addr)
 	if err != nil {
 		return nil, fmt.Errorf("failed to connect to IMAP server: %w", err)
 	}
-	if ok, err := c.SupportStartTLS(); err != nil || !ok {
-		_ = c.Logout()
-		return nil, fmt.Errorf("IMAP server on port %d does not offer STARTTLS", port)
+	// the greeting is read inside client.New, which has no Timeout yet
+	_ = conn.SetDeadline(time.Now().Add(dialTimeout))
+	tlsCfg := config.TLSFor(host)
+	implicit := config.ImplicitTLS(port)
+	if implicit {
+		tc := tls.Client(conn, tlsCfg)
+		if err := tc.HandshakeContext(dctx); err != nil {
+			_ = conn.Close()
+			return nil, fmt.Errorf("failed to connect to IMAP server: %w", err)
+		}
+		conn = tc
 	}
-	if err := c.StartTLS(tlsCfg); err != nil {
-		_ = c.Logout()
-		return nil, fmt.Errorf("IMAP STARTTLS failed: %w", err)
+	stop := context.AfterFunc(dctx, func() { _ = conn.Close() })
+	c, err := client.New(conn)
+	if !stop() || err != nil {
+		_ = conn.Close()
+		if err == nil {
+			err = dctx.Err()
+		}
+		return nil, fmt.Errorf("failed to connect to IMAP server: %w", err)
 	}
+	if !implicit {
+		c.Timeout = dialTimeout
+		if ok, err := c.SupportStartTLS(); err != nil || !ok {
+			_ = c.Terminate()
+			return nil, fmt.Errorf("IMAP server on port %d does not offer STARTTLS", port)
+		}
+		if err := c.StartTLS(tlsCfg); err != nil {
+			_ = c.Terminate()
+			return nil, fmt.Errorf("IMAP STARTTLS failed: %w", err)
+		}
+	}
+	_ = conn.SetDeadline(time.Time{})
 	return c, nil
 }
 

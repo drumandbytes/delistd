@@ -129,7 +129,7 @@ const (
 
 // RecordReply classifies one broker reply and stores it (see ScanAndStore).
 func RecordReply(store *history.Store, e *Email, reclassify bool) (ClassifiedResponse, ReplyOutcome, error) {
-	profileID, err := store.ResolveProfileForBroker(e.BrokerID)
+	profileID, err := store.ResolveProfileForReply(e.BrokerID, append([]string{e.InReplyTo}, e.References...))
 	if err != nil {
 		profileID = history.DefaultProfileID
 	}
@@ -141,6 +141,7 @@ func RecordReply(store *history.Store, e *Email, reclassify bool) (ClassifiedRes
 // after a concurrent send by another profile.
 func RecordReplyForProfile(store *history.Store, e *Email, profileID string, reclassify bool) (ClassifiedResponse, ReplyOutcome, error) {
 	classified := ClassifyResponse(e)
+	unverified := markUnverified(store, profileID, e, &classified)
 	body := e.Body
 	if body == "" {
 		body = e.HTMLBody
@@ -154,6 +155,9 @@ func RecordReplyForProfile(store *history.Store, e *Email, profileID string, rec
 		if existing != nil {
 			if err := store.UpdateBrokerResponseClassification(existing.ID, existing.ProfileID, string(classified.Type),
 				classified.FormURL, classified.ConfirmURL, classified.Confidence, classified.NeedsReview); err != nil {
+				return classified, ReplySeen, err
+			}
+			if err := store.SetBrokerResponseUnverified(existing.ID, existing.ProfileID, unverified); err != nil {
 				return classified, ReplySeen, err
 			}
 			if existing.EmailBody == "" && body != "" {
@@ -182,6 +186,7 @@ func RecordReplyForProfile(store *history.Store, e *Email, profileID string, rec
 		ConfirmURL:   classified.ConfirmURL,
 		Confidence:   classified.Confidence,
 		NeedsReview:  classified.NeedsReview,
+		Unverified:   unverified,
 		ReceivedAt:   e.ReceivedAt,
 	})
 	if err != nil {
@@ -198,7 +203,7 @@ func RecordReplyForProfile(store *history.Store, e *Email, profileID string, rec
 		if err := store.ResolveNoData(profileID, e.BrokerID, false); err != nil {
 			return classified, ReplyNew, err
 		}
-	} else if bs, err := store.GetBrokerStatus(profileID, e.BrokerID); err == nil &&
+	} else if bs, err := store.GetBrokerStatus(profileID, e.BrokerID); err == nil && !unverified &&
 		!e.ReceivedAt.Before(bs.LastSent.Truncate(time.Second)) {
 		// a reply older than the latest send answers an earlier request, not
 		// the re-sent one (mail dates have whole seconds, hence the truncate)

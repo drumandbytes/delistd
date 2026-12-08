@@ -19,10 +19,10 @@ import (
 )
 
 func (s *Server) handleAPISendOne(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Content-Type", "text/html; charset=utf-8")
 	// Rate limiting - prevent abuse of email sending
 	if !s.rateLimiter.Allow(rateKey(r, "send")) {
-		w.WriteHeader(http.StatusTooManyRequests)
-		_, _ = w.Write([]byte(`<span class="text-warning">Rate limit exceeded. Please wait a moment before sending more emails.</span>`))
+		writeFragment(w, http.StatusTooManyRequests, `<span class="text-warning">Rate limit exceeded. Please wait a moment before sending more emails.</span>`)
 		return
 	}
 
@@ -30,40 +30,34 @@ func (s *Server) handleAPISendOne(w http.ResponseWriter, r *http.Request) {
 
 	br := s.brokers().FindByID(brokerID)
 	if br == nil {
-		w.WriteHeader(http.StatusNotFound)
-		_, _ = w.Write([]byte(`<span class="text-error">Broker not found</span>`))
+		writeFragment(w, http.StatusNotFound, `<span class="text-error">Broker not found</span>`)
 		return
 	}
 
 	if !br.AppliesTo(s.activeProfile(r).Country) {
-		w.WriteHeader(http.StatusNotFound)
-		_, _ = w.Write([]byte(`<span class="text-error">This broker only handles other countries</span>`))
+		writeFragment(w, http.StatusNotFound, `<span class="text-error">This broker only handles other countries</span>`)
 		return
 	}
 
 	cfg := s.getConfig()
 	if cfg == nil {
-		w.WriteHeader(http.StatusBadRequest)
-		_, _ = w.Write([]byte(`<span class="text-error">Email not configured. <a href="/setup" class="underline">Configure now</a></span>`))
+		writeFragment(w, http.StatusBadRequest, `<span class="text-error">Email not configured. <a href="/setup" class="underline">Configure now</a></span>`)
 		return
 	}
 
 	activeProfile := s.activeProfile(r)
 	emailCfg := cfg.EmailForProfile(activeProfile)
 	if !emailCfg.Configured() {
-		w.WriteHeader(http.StatusBadRequest)
-		_, _ = w.Write([]byte(`<span class="text-error">Email not configured. <a href="/setup" class="underline">Configure now</a></span>`))
+		writeFragment(w, http.StatusBadRequest, `<span class="text-error">Email not configured. <a href="/setup" class="underline">Configure now</a></span>`)
 		return
 	}
 
 	if cfg.Options.DryRun {
-		w.WriteHeader(http.StatusBadRequest)
-		_, _ = w.Write([]byte(`<span class="text-warning">Web sending is disabled while options.dry_run is true.</span>`))
+		writeFragment(w, http.StatusBadRequest, `<span class="text-warning">Web sending is disabled while options.dry_run is true.</span>`)
 		return
 	}
 	if br.Email == "" {
-		w.WriteHeader(http.StatusBadRequest)
-		_, _ = w.Write([]byte(`<span class="text-warning">No email on file - needs manual follow-up (check for an opt-out form/portal)</span>`))
+		writeFragment(w, http.StatusBadRequest, `<span class="text-warning">No email on file - needs manual follow-up (check for an opt-out form/portal)</span>`)
 		return
 	}
 
@@ -76,23 +70,20 @@ func (s *Server) handleAPISendOne(w http.ResponseWriter, r *http.Request) {
 		if locked {
 			release()
 		}
-		w.WriteHeader(http.StatusConflict)
-		_, _ = w.Write([]byte(`<span class="text-warning">A send is running right now. Try again once it finishes.</span>`))
+		writeFragment(w, http.StatusConflict, `<span class="text-warning">A send is running right now. Try again once it finishes.</span>`)
 		return
 	}
 	defer release()
 
 	// Same rules as Send all: exclusions, regions and the resend cooldown.
 	if len(s.listBrokers(activeProfile.ID, brokerQuery{Status: "eligible", Only: []string{br.ID}})) == 0 {
-		w.WriteHeader(http.StatusConflict)
-		_, _ = w.Write([]byte(`<span class="text-warning">Not sent: excluded, outside your regions, or already emailed in the last 25 days.</span>`))
+		writeFragment(w, http.StatusConflict, `<span class="text-warning">Not sent: excluded, outside your regions, or already emailed in the last 25 days.</span>`)
 		return
 	}
 	if s.historyStore != nil {
 		limit := effectiveDailyLimit(cfg)
-		if n, err := s.historyStore.CountSentSince(activeProfile.ID, time.Now().Add(-24*time.Hour)); err == nil && n >= limit {
-			w.WriteHeader(http.StatusConflict)
-			_, _ = fmt.Fprintf(w, `<span class="text-warning">Daily limit of %d emails reached. Try again later.</span>`, limit)
+		if n, err := s.historyStore.CountSentSinceProfiles(cfg.MailboxProfileIDs(activeProfile), time.Now().Add(-24*time.Hour)); err == nil && n >= limit {
+			writeFragment(w, http.StatusConflict, fmt.Sprintf(`<span class="text-warning">Daily limit of %d emails reached. Try again later.</span>`, limit))
 			return
 		}
 	}
@@ -106,7 +97,10 @@ func (s *Server) handleAPISendOne(w http.ResponseWriter, r *http.Request) {
 		_, _ = fmt.Fprintf(w, `<span class="text-error">Template error: %s</span>`, template.HTMLEscapeString(err.Error()))
 		return
 	}
-	s.recordSend(record)
+	if err := s.recordSend(record); err != nil {
+		writeFragment(w, http.StatusInternalServerError, `<span class="text-error">The email was attempted but saving it to the history failed. Check History before sending again.</span>`)
+		return
+	}
 
 	if record.Status == history.StatusSent {
 		_, _ = w.Write([]byte(`<span class="badge badge-success">Sent</span>`))
@@ -115,14 +109,21 @@ func (s *Server) handleAPISendOne(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
-// recordSend stores a send attempt, logging (not failing on) a write error.
-func (s *Server) recordSend(record *history.Record) {
+// recordSend stores a send attempt, retrying a few times. A lost record means
+// the broker is emailed again, so the caller must stop on the error.
+func (s *Server) recordSend(record *history.Record) error {
 	if s.historyStore == nil {
-		return
+		return nil
 	}
-	if err := s.historyStore.Add(record); err != nil {
-		log.Printf("Warning: failed to record send to %s in history: %v", record.BrokerID, err)
+	var err error
+	for i := range 3 {
+		if err = s.historyStore.Add(record); err == nil {
+			return nil
+		}
+		time.Sleep(time.Duration(i+1) * 100 * time.Millisecond)
 	}
+	log.Printf("Error: failed to record send to %s in history: %v", record.BrokerID, err)
+	return err
 }
 
 func splitBrokerIDs(value string) []string {
@@ -224,8 +225,12 @@ func (s *Server) handleAPISendAll(w http.ResponseWriter, r *http.Request) {
 	// so the in-app scheduler can't start one between this check and the
 	// job existing.
 	s.cycleMu.Lock()
-	if s.cycleRunning || s.cycleInProgress() {
+	release, locked, lockErr := schedule.TryLock(s.dataDir)
+	if lockErr != nil || !locked || s.cycleRunning {
 		s.cycleMu.Unlock()
+		if locked {
+			release()
+		}
 		w.WriteHeader(http.StatusConflict)
 		_ = json.NewEncoder(w).Encode(map[string]string{"error": "An automatic run is sending right now. Try again once it finishes."})
 		return
@@ -233,6 +238,7 @@ func (s *Server) handleAPISendAll(w http.ResponseWriter, r *http.Request) {
 	job, created := s.jobManager.CreateIfNoActive(len(toSend), activeProfile.ID)
 	s.cycleMu.Unlock()
 	if !created {
+		release()
 		w.WriteHeader(http.StatusConflict)
 		_ = json.NewEncoder(w).Encode(map[string]interface{}{
 			"error":  "A send job is already in progress",
@@ -241,7 +247,7 @@ func (s *Server) handleAPISendAll(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	go s.processSendJob(job, toSend, sender)
+	go s.processSendJob(job, toSend, sender, release)
 
 	_ = json.NewEncoder(w).Encode(map[string]interface{}{
 		"job_id": job.ID,
@@ -258,8 +264,11 @@ func effectiveDailyLimit(cfg *config.Config) int {
 	return config.DefaultDailySendLimit
 }
 
-// processSendJob runs in a background goroutine to send emails
-func (s *Server) processSendJob(job *Job, toSend []BrokerWithStatus, sender *email.SMTPSender) {
+// processSendJob runs in a background goroutine to send emails. It owns the
+// cycle lock until it returns, even after Cancel marks the job cancelled, so
+// a second Send all or a cycle can't overlap a send still in flight.
+func (s *Server) processSendJob(job *Job, toSend []BrokerWithStatus, sender *email.SMTPSender, release func()) {
+	defer release()
 	cfg := s.getConfig()
 
 	// This runs in a background goroutine with no *http.Request to read the
@@ -284,7 +293,7 @@ func (s *Server) processSendJob(job *Job, toSend []BrokerWithStatus, sender *ema
 	// resets on every resume or second "Send all" the same day
 	alreadySentToday := 0
 	if s.historyStore != nil {
-		if n, err := s.historyStore.CountSentSince(activeProfile.ID, time.Now().Add(-24*time.Hour)); err == nil {
+		if n, err := s.historyStore.CountSentSinceProfiles(cfg.MailboxProfileIDs(activeProfile), time.Now().Add(-24*time.Hour)); err == nil {
 			alreadySentToday = n
 		} else {
 			log.Printf("Warning: failed to check daily send count, limit will only cover this run: %v", err)
@@ -299,17 +308,26 @@ func (s *Server) processSendJob(job *Job, toSend []BrokerWithStatus, sender *ema
 	if rateLimitMs == 0 {
 		rateLimitMs = config.DefaultRateLimitMs
 	}
+	ctx, stop := context.WithCancel(job.Context())
+	defer stop()
 	batch := &email.Batch{
-		Sender: sender, Engine: s.tmplEngine, Template: cfg.RequestTemplate(activeProfile.Country), Profile: activeProfile,
+		Sender: sender, Engine: s.tmplEngine, Template: cfg.RequestTemplate(activeProfile.Country), Profile: activeProfile, Store: s.historyStore,
 		From:        cfg.EmailForProfile(activeProfile).From,
 		RateLimit:   time.Duration(rateLimitMs) * time.Millisecond,
 		SendTimeout: 30 * time.Second,
 		Budget:      max(dailyLimit-alreadySentToday, 0),
-		Record:      func(r *history.Record) error { s.recordSend(r); return nil },
+		Record:      s.recordSend,
 		Before:      func(_ int, b broker.Broker, sent, failed int) { job.Update(sent, failed, b.Name, b.ID) },
-		After:       func(a email.Attempt) { job.Update(a.Sent, a.Failed, a.Broker.Name, a.Broker.ID) },
+		After: func(a email.Attempt) {
+			job.Update(a.Sent, a.Failed, a.Broker.Name, a.Broker.ID)
+			if a.RecordErr != nil {
+				// Unrecorded sends would be repeated next run: stop now.
+				job.StopWithError("history", fmt.Sprintf("Stopped: could not save the send to %s in the history (%v). It was sent, so don't resend it.", a.Broker.Name, a.RecordErr))
+				stop()
+			}
+		},
 	}
-	res := batch.Run(job.Context(), brokers)
+	res := batch.Run(ctx, brokers)
 
 	switch res.Stop {
 	case email.StopDailyLimit:

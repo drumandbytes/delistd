@@ -3,6 +3,7 @@ package web
 import (
 	"net/http"
 	"strings"
+	"unicode/utf8"
 
 	"github.com/drumandbytes/delistd/internal/config"
 )
@@ -55,8 +56,8 @@ func (s *Server) handleUnlock(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	limitFormBody(w, r)
-	if !s.rateLimiter.Allow(rateKey(r, "unlock")) {
-		w.WriteHeader(http.StatusTooManyRequests)
+	if !s.rateLimiter.Allow(rateKey(r, "unlock")) || !s.unlockLimit.Allow("unlock") {
+		htmlStatus(w, http.StatusTooManyRequests)
 		s.renderUnlock(w, r, "Too many attempts. Wait a moment and try again.")
 		return
 	}
@@ -66,7 +67,7 @@ func (s *Server) handleUnlock(w http.ResponseWriter, r *http.Request) {
 	}
 	pass := r.FormValue("passphrase")
 	if err := s.verifyPassphrase(pass); err != nil {
-		w.WriteHeader(http.StatusUnauthorized)
+		htmlStatus(w, http.StatusUnauthorized)
 		s.renderUnlock(w, r, "Wrong passphrase.")
 		return
 	}
@@ -105,7 +106,7 @@ func (s *Server) handleSettingsPassphrase(w http.ResponseWriter, r *http.Request
 		return
 	}
 	if !s.rateLimiter.Allow(rateKey(r, "passphrase")) {
-		w.WriteHeader(http.StatusTooManyRequests)
+		htmlStatus(w, http.StatusTooManyRequests)
 		fail("Too many attempts. Wait a moment and try again.")
 		return
 	}
@@ -119,7 +120,7 @@ func (s *Server) handleSettingsPassphrase(w http.ResponseWriter, r *http.Request
 	next := ""
 	if r.FormValue("action") != "clear" {
 		next = r.FormValue("new")
-		if len(next) < minPassphraseLen {
+		if utf8.RuneCountInString(next) < minPassphraseLen {
 			fail("Use at least 8 characters")
 			return
 		}

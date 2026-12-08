@@ -17,5 +17,5 @@ const ChromeURLEnv = "DELISTD_CHROME_URL"
 // by the web UI (e.g. "192.168.1.100,unraid.local" or "*" to allow any).
 const AllowedHostsEnv = "DELISTD_ALLOWED_HOSTS"
 
-// InContainer reports whether ContainerEnv is "1".
+// InContainer reports whether we run in the container image.
 func InContainer() bool { return os.Getenv(ContainerEnv) == "1" }

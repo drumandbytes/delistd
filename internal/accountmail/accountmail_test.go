@@ -140,3 +140,78 @@ func TestConcurrentSendSendsOnce(t *testing.T) {
 		t.Errorf("sent %d times, errors %v", fs.n, errs)
 	}
 }
+
+// closingSender sends fine, then loses the history store before Send can record it.
+type closingSender struct{ store *history.Store }
+
+func (c closingSender) Send(context.Context, email.Message) email.Result {
+	_ = c.store.Close()
+	return email.Result{Success: true, MessageID: "<sent@delistd>"}
+}
+
+func TestSentButNotRecordedIsDistinctAndStillBlocksASecondEmail(t *testing.T) {
+	old := recordRetryDelay
+	recordRetryDelay = time.Millisecond
+	defer func() {
+		recordRetryDelay = old
+		unrecordedMu.Lock()
+		clear(unrecorded)
+		unrecordedMu.Unlock()
+	}()
+
+	cfg, store, np := setup(t)
+	_ = store.SetAccountMark(np.ID, "kick", history.AccountHave)
+	p, _ := Check(cfg, store, np, "kick")
+	_, err := Send(context.Background(), cfg, store, closingSender{store}, np, p, "S", "B")
+	if !errors.Is(err, email.ErrSentNotRecorded) {
+		t.Fatalf("want ErrSentNotRecorded, got %v", err)
+	}
+
+	// a fresh store knows nothing of the send; the in-process record must stop a retry
+	fresh, err := history.NewStore(filepath.Join(t.TempDir(), "history.db"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = fresh.Close() }()
+	_ = fresh.SetAccountMark(np.ID, "kick", history.AccountHave)
+	fs := &fakeSender{}
+	if _, err := Send(context.Background(), cfg, fresh, fs, np, p, "S", "B"); err == nil || len(fs.got) != 0 {
+		t.Fatalf("second email went out: err=%v sent=%d", err, len(fs.got))
+	}
+}
+
+// A restart forgets process memory; the journal must still refuse the second
+// email, and reopening the store replays the send into the history.
+func TestUnrecordedAccountSendSurvivesRestart(t *testing.T) {
+	old := recordRetryDelay
+	recordRetryDelay = time.Millisecond
+	defer func() { recordRetryDelay = old }()
+	path := filepath.Join(t.TempDir(), "history.db")
+	store, err := history.NewStore(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	cfg, _, np := setup(t)
+	_ = store.SetAccountMark(np.ID, "kick", history.AccountHave)
+	p, _ := Check(cfg, store, np, "kick")
+	if _, err := Send(context.Background(), cfg, store, closingSender{store}, np, p, "S", "B"); !errors.Is(err, email.ErrSentNotRecorded) {
+		t.Fatalf("want ErrSentNotRecorded, got %v", err)
+	}
+	unrecordedMu.Lock()
+	clear(unrecorded)
+	unrecordedMu.Unlock()
+	if _, err := Check(cfg, store, np, "kick"); err == nil {
+		t.Error("journal ignored by Check")
+	}
+
+	reopened, err := history.NewStore(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = reopened.Close() }()
+	_ = reopened.SetAccountMark(np.ID, "kick", history.AccountHave)
+	fs := &fakeSender{}
+	if _, err := Send(context.Background(), cfg, reopened, fs, np, p, "S", "B"); err == nil || len(fs.got) != 0 {
+		t.Fatalf("second email went out after a restart: err=%v sent=%d", err, len(fs.got))
+	}
+}

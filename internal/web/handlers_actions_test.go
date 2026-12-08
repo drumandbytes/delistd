@@ -78,8 +78,8 @@ func TestFormCompleteAndSkip(t *testing.T) {
 				t.Fatal(err)
 			}
 			rec := do(t, s, http.MethodPost, "/forms/spokeo/"+c.action, hx)
-			if hx && (rec.Code != http.StatusOK || rec.Header().Get("HX-Redirect") != "/tasks") {
-				t.Errorf("%s hx: %d %q", c.action, rec.Code, rec.Header().Get("HX-Redirect"))
+			if hx && (rec.Code != http.StatusOK || rec.Header().Get("HX-Trigger") != "tasks-changed") {
+				t.Errorf("%s hx: %d %q", c.action, rec.Code, rec.Header().Get("HX-Trigger"))
 			}
 			if !hx && (rec.Code != http.StatusFound || rec.Header().Get("Location") != "/tasks") {
 				t.Errorf("%s: %d %q", c.action, rec.Code, rec.Header().Get("Location"))

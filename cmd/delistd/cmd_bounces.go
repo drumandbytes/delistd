@@ -100,6 +100,8 @@ func runCleanupBounces(remove bool, days int) error {
 			fmt.Printf("⚠️  %s - not found in broker database\n", it.Email)
 		case bounces.NeverSent:
 			fmt.Printf("⚠️  %s - looks like a bounce for %s (%s), but there's no record of ever emailing them - skipping as a likely misclassified or spoofed message\n", it.Email, it.Broker.Name, it.Broker.ID)
+		case bounces.Unverified:
+			fmt.Printf("⚠️  %s - bounce for %s (%s) was not verified by your mail server (no passing DMARC/DKIM) - not clearing it\n", it.Email, it.Broker.Name, it.Broker.ID)
 		case bounces.Dead:
 			fmt.Printf("❌ %s\n", it.Email)
 			fmt.Printf("   Broker: %s (%s)\n", it.Broker.Name, it.Broker.ID)

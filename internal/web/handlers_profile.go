@@ -39,8 +39,8 @@ func (s *Server) handleAPISwitchProfile(w http.ResponseWriter, r *http.Request) 
 		}
 	}
 
-	redirect := r.FormValue("redirect")
-	if redirect == "" || !strings.HasPrefix(redirect, "/") || strings.HasPrefix(redirect, "//") {
+	redirect := localPath(r.FormValue("redirect"))
+	if redirect == "" {
 		redirect = "/"
 	}
 	http.Redirect(w, r, redirect, http.StatusSeeOther)

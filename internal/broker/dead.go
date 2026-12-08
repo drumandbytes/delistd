@@ -7,6 +7,7 @@ import (
 	"reflect"
 	"regexp"
 	"strings"
+	"time"
 
 	"gopkg.in/yaml.v3"
 
@@ -56,6 +57,18 @@ func LoadDeadEmails() ([]DeadEmail, error) {
 
 // AddDeadEmails records addresses as dead, skipping ones already recorded.
 func AddDeadEmails(add ...DeadEmail) error {
+	if DeadEmailsPath() == "" {
+		return nil
+	}
+	if err := os.MkdirAll(filepath.Dir(DeadEmailsPath()), 0o700); err != nil {
+		return err
+	}
+	// cross-process: cleanup-bounces and serve can both add
+	release, err := fsutil.Lock(DeadEmailsPath()+".lock", 10*time.Second)
+	if err != nil {
+		return err
+	}
+	defer release()
 	have, err := LoadDeadEmails()
 	if err != nil {
 		return err
@@ -68,9 +81,6 @@ func AddDeadEmails(add ...DeadEmail) error {
 	}
 	if len(have) == n {
 		return nil
-	}
-	if err := os.MkdirAll(filepath.Dir(DeadEmailsPath()), 0o700); err != nil {
-		return err
 	}
 	out, err := yaml.Marshal(deadFile{Emails: have})
 	if err != nil {

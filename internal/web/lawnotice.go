@@ -57,8 +57,8 @@ func (s *Server) handleAPIAckNotice(w http.ResponseWriter, r *http.Request) {
 		}
 		s.config.Store(&newCfg)
 	}
-	redirect := r.FormValue("redirect")
-	if redirect == "" || !strings.HasPrefix(redirect, "/") || strings.HasPrefix(redirect, "//") {
+	redirect := localPath(r.FormValue("redirect"))
+	if redirect == "" {
 		redirect = "/"
 	}
 	http.Redirect(w, r, redirect, http.StatusSeeOther)

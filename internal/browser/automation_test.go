@@ -264,3 +264,13 @@ func TestObserveRefusesPrivateAddressPage(t *testing.T) {
 		t.Fatalf("Observe on a blocked session: %v", err)
 	}
 }
+
+func TestPathPinAppliesToWWWHost(t *testing.T) {
+	p := NewURLPolicy("https://www.stirista.com/optout/abc", "")
+	if p.pathAllowed("www.stirista.com", "/other") {
+		t.Error("www. host skipped the path pin")
+	}
+	if !p.pathAllowed("www.stirista.com", "/optout/abc") {
+		t.Error("pinned path refused on the www. host")
+	}
+}

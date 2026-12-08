@@ -3,6 +3,7 @@ package inbox
 import (
 	"encoding/json"
 	"os"
+	"strings"
 	"testing"
 )
 
@@ -53,5 +54,27 @@ func TestNegatedSuccessIsNotSuccess(t *testing.T) {
 	// a success that also asks for a form goes to review
 	if got := ClassifyResponse(&Email{Body: "We have removed your profile. Please complete the form to finish."}); got.Type == ResponseSuccess && !got.NeedsReview {
 		t.Error("success with a form request not sent to review")
+	}
+}
+
+// An acknowledgment that quotes our own letter ("Confirm the deletion to me in
+// writing", "tell the recipients to do the same") must stay pending: the
+// quoted request is not the broker's answer.
+func TestAcknowledgmentQuotingOurLetterStaysPending(t *testing.T) {
+	letter := "Under Article 17 of the GDPR I ask you to delete all personal data you hold about me.\n" +
+		"1. Delete all personal data about me from your databases.\n" +
+		"2. Remove it from any data broker networks and partner sharing arrangements, and tell the recipients to do the same.\n" +
+		"3. Confirm the deletion to me in writing.\n" +
+		"If you need anything more to verify my identity or find my records, reply to m@x.com."
+	quoted := "> " + strings.ReplaceAll(letter, "\n", "\n> ")
+	for name, body := range map[string]string{
+		"on-wrote":  "We received your request and will respond within 30 days.\n\nOn Mon, 7 Dec 2026, M <m@x.com> wrote:\n" + quoted,
+		"original":  "We received your request.\n\n-----Original Message-----\nFrom: m@x.com\n" + letter,
+		"no-header": "We received your request and will respond within 30 days.\n\n" + quoted,
+	} {
+		got := ClassifyResponse(&Email{Subject: "Re: Erasure request", Body: body})
+		if got.Type != ResponsePending {
+			t.Errorf("%s: got %s (review=%v), want pending", name, got.Type, got.NeedsReview)
+		}
 	}
 }

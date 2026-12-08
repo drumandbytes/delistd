@@ -109,8 +109,9 @@ func runInit() error {
 	manual := strings.HasPrefix(strings.TrimSpace(choice), "2")
 
 	if manual {
+		// keep the saved sending account: wiping it would force re-entering
+		// an app password to switch back, and send mode alone gates sending
 		cfg.Options.SendMode = "manual"
-		cfg.Email = config.EmailConfig{}
 	} else {
 		cfg.Options.SendMode = ""
 		fmt.Println()

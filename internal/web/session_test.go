@@ -139,3 +139,15 @@ func TestGetReturnsASnapshot(t *testing.T) {
 		t.Error("the update was lost")
 	}
 }
+
+func TestSessionStoreIsCapped(t *testing.T) {
+	store := NewSessionStore(time.Hour)
+	for range maxSessions + 50 {
+		if _, err := store.Create(); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if n := len(store.byID); n != maxSessions {
+		t.Fatalf("%d sessions, want %d", n, maxSessions)
+	}
+}

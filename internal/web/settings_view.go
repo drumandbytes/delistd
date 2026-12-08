@@ -35,15 +35,18 @@ func optionFields(cfg *config.Config) (before []optField, after []optField) {
 		{"verified", "verified (hand-checked subset)", o.BrokerList == "verified"},
 	}
 	before = []optField{
-		{Label: "Default Template", ID: "opt-template", Name: "template", Kind: "select", Options: templates},
+		{Label: "Default Template", ID: "opt-template", Name: "template", Kind: "select", Options: templates,
+			Hint: "gdpr goes out in the broker's own language when a translation exists, otherwise in English. ccpa, cpa (Colorado), generic and custom are always English."},
 		{Label: "Custom template text", ID: "opt-custom", Name: "custom_template", Kind: "textarea", Value: o.CustomTemplate, Class: "font-mono text-xs",
 			Placeholder: "Subject: Data erasure request\n\nTo {{.BrokerName}},\n...\n{{.FullName}}",
 			Hint: template.HTML(`Used when the template above is "custom". An optional first line <code>Subject: ...</code> sets the subject. Fields: ` +
 				template.HTMLEscapeString(customFields))},
-		{Label: "Rate Limit (ms between emails)", ID: "opt-rate", Name: "rate_limit_ms", Kind: "input", Type: "number", Attrs: `min="0"`, Value: strconv.Itoa(o.RateLimitMs)},
+		{Label: "Rate Limit (ms between emails)", ID: "opt-rate", Name: "rate_limit_ms", Kind: "input", Type: "number", Attrs: `min="0"`, Value: strconv.Itoa(o.RateLimitMs),
+			Hint: "Pause between sends, to stay under your provider's rate limits."},
 	}
 	after = []optField{
-		{Label: "Daily send limit", ID: "opt-daily", Name: "daily_send_limit", Kind: "input", Type: "number", Attrs: `min="1"`, Value: strconv.Itoa(o.DailySendLimit)},
+		{Label: "Daily send limit", ID: "opt-daily", Name: "daily_send_limit", Kind: "input", Type: "number", Attrs: `min="1"`, Value: strconv.Itoa(o.DailySendLimit),
+			Hint: "Counted over a rolling 24 hours across every profile that sends from the same mailbox. Delistd stops there and the rest wait for the next run."},
 		{Label: "Broker list", ID: "opt-list", Name: "broker_list", Kind: "select", Options: list},
 		{Label: "Excluded categories (comma-separated, e.g. requires-id)", ID: "opt-cats", Name: "excluded_categories", Kind: "input", Type: "text", Value: strings.Join(o.ExcludedCategories, ", ")},
 	}

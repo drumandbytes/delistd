@@ -64,8 +64,14 @@ func Run(ctx context.Context, store *history.Store, inboxes []config.InboxConfig
 			formURL, confirmURL = resp.FormURL, resp.ConfirmURL
 		}
 
+		// The auth header is not stored, so the unverified-sender hold set at
+		// scan time is carried by the row's flag: keep it under review.
+		if resp.Unverified && (newType == inbox.ResponseSuccess || newType == inbox.ResponseNoData) {
+			needsReview, confidence = true, min(confidence, 0.5)
+		}
+
 		// Also refresh confidence/review flags for existing no-data outcomes.
-		if string(newType) != resp.ResponseType || (newType == inbox.ResponseNoData && (confidence != resp.Confidence || needsReview != resp.NeedsReview)) {
+		if string(newType) != resp.ResponseType || ((newType == inbox.ResponseNoData || resp.Unverified) && (confidence != resp.Confidence || needsReview != resp.NeedsReview)) {
 			if err := store.UpdateBrokerResponseClassification(resp.ID, resp.ProfileID, string(newType), formURL, confirmURL, confidence, needsReview); err != nil {
 				return nil, fmt.Errorf("failed to update response: %w", err)
 			}

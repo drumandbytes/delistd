@@ -53,7 +53,7 @@ func pathPrefix(path string) string {
 }
 
 func (p URLPolicy) pathAllowed(host, path string) bool {
-	prefixes, pinned := p.ExactPaths[host]
+	prefixes, pinned := p.ExactPaths[strings.TrimPrefix(host, "www.")] // keys are stored without www.
 	if !pinned {
 		return true
 	}

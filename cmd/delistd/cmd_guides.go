@@ -295,7 +295,7 @@ func guideDescription(b broker.Broker, lastChecked string, hasLetter bool, onlyF
 	return truncateRunes(desc, 160)
 }
 
-// truncateRunes cuts by rune, not byte, count -- broker names carry accented
+// truncateRunes cuts by rune, not byte: broker names carry accented
 // characters (Buró, Crédito, Investigación), and byte-slicing a UTF-8 string
 // can split one in half.
 func truncateRunes(s string, max int) string {

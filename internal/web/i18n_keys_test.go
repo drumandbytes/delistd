@@ -53,11 +53,53 @@ func pageStrings(t *testing.T) []string {
 		"When the template above is gdpr, profiles in Brazil, Mexico, Argentina and South Africa send the letter written for their own law. Untick to keep the GDPR letter."} {
 		seen[k] = true
 	}
+	for _, frag := range goFragments() {
+		for _, str := range i18n.Strings([]byte(frag)) {
+			if !skipKey(str) && regexp.MustCompile(`\p{L}{3}`).MatchString(strings.ReplaceAll(str, "{}", "")) {
+				seen[str] = true
+			}
+		}
+	}
 	var out []string
 	for k := range seen {
 		out = append(out, k)
 	}
 	sort.Strings(out)
+	return out
+}
+
+// goFragments is the HTML the handlers build in Go (answers swapped in by htmx,
+// the inbox buttons and the steps under them): no snapshot page reaches it,
+// but the translate middleware reads it like any page. Keep the literals in
+// step with writeFragment / writeScanAlert calls.
+func goFragments() []string {
+	out := []string{
+		`<div class="text-error">Email not configured. Please go back to the email step.</div>`,
+		`<span>Rate limit exceeded. Please wait a moment before sending more emails.</span>`,
+		`<span>Broker not found</span>`, `<span>This broker only handles other countries</span>`,
+		`<span>Email not configured. <a href="/setup">Configure now</a></span>`,
+		`<span>Web sending is disabled while options.dry_run is true.</span>`,
+		`<span>No email on file - needs manual follow-up (check for an opt-out form/portal)</span>`,
+		`<span>A send is running right now. Try again once it finishes.</span>`,
+		`<span>Not sent: excluded, outside your regions, or already emailed in the last 25 days.</span>`,
+		`<span>Daily limit of 450 emails reached. Try again later.</span>`,
+		`<span>The email was attempted but saving it to the history failed. Check History before sending again.</span>`,
+		`<span>Database not available</span>`,
+		`<strong>No bounced emails found.</strong>`, `<strong>No broker email addresses need to be cleared.</strong>`,
+		`<strong>Couldn't clear the addresses:</strong>`, `<strong>Cleared, but reloading the broker list failed:</strong>`,
+		`<strong>Inbox monitoring is not configured.</strong> Set it up in Settings first.`,
+		`<strong>Database not available.</strong>`, `<strong>Bounce check failed:</strong>`,
+		`<strong>Failed to connect to inbox:</strong>`, `<strong>Failed to fetch emails:</strong>`,
+		`<strong>3 new reply(ies) to your account deletion emails.</strong> See them under Accounts, My accounts.`,
+		`<strong>No broker emails found.</strong> No emails from known data brokers in the last 7 days.`,
+		`<strong>Reclassification failed:</strong>`, `<strong>No responses to reclassify.</strong>`,
+	}
+	for _, a := range inboxActions {
+		out = append(out, "<p>"+a.Label+"</p><p>"+a.Tip+"</p>")
+	}
+	for _, st := range pipelineSteps {
+		out = append(out, "<span data-t><strong>"+string(st.Lead)+"</strong>"+string(st.Rest)+"</span>")
+	}
 	return out
 }
 
@@ -86,7 +128,7 @@ func templateStrings(t *testing.T) []string {
 		for _, str := range i18n.Strings([]byte(src)) {
 			for _, part := range strings.Split(str, "\x03") {
 				part = strings.TrimSpace(strings.ReplaceAll(part, "\x02", "{}"))
-				if skipKey(part) || !regexp.MustCompile(`\p{L}{3}`).MatchString(strings.ReplaceAll(part, "{}", "")) || strings.ContainsAny(regexp.MustCompile(`</?[a-z]/?>`).ReplaceAllString(part, ""), "<>=\"") {
+				if skipKey(part) || !regexp.MustCompile(`\p{L}{3}`).MatchString(strings.ReplaceAll(part, "{}", "")) || strings.ContainsAny(regexp.MustCompile(`</?[a-z]/?>`).ReplaceAllString(part, ""), "<>=") {
 					continue
 				}
 				seen[part] = true

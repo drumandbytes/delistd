@@ -25,7 +25,7 @@ func imapInbox(t *testing.T, mails ...[3]string) string {
 	t.Helper()
 	srv := imaptest.StartWith(t, imaptest.Options{Move: false})
 	for _, m := range mails {
-		srv.Deliver(t, "INBOX", m[0], m[1], m[2])
+		srv.DeliverWithHeaders(t, "INBOX", m[0], m[1], m[2], time.Now(), "Authentication-Results: mx.example; dmarc=pass") // vouched for, so replies and bounces are trusted
 	}
 	return "inbox:\n  enabled: true\n  server: 127.0.0.1\n  port: " + strconv.Itoa(srv.Inbox.Port) + "\n  email: username\n  password: password\n"
 }
@@ -193,8 +193,8 @@ func TestConfirm(t *testing.T) {
 	}
 
 	out, err = e.run(t, "", "--profile", "default", "confirm", "--pending", "--validate-domain=false")
-	if err != nil {
-		t.Fatal(err)
+	if err == nil {
+		t.Fatal("every link failed but confirm exited 0")
 	}
 	// Even with --validate-domain=false, only https links to public addresses
 	// are opened (redirects and verdicts are covered in internal/browser).
@@ -232,8 +232,8 @@ func TestFillSelectionWithoutBrowser(t *testing.T) {
 
 	// A URL outside the broker allowlist is refused before Chrome starts.
 	out, err := e.run(t, "", "--profile", "default", "fill", "--url", "https://evil.example/optout", "--wait", "--screenshots", t.TempDir())
-	if err != nil {
-		t.Fatal(err)
+	if err == nil {
+		t.Fatal("every form failed but fill exited 0")
 	}
 	mustContain(t, out, "--wait requires --headless=false", "not in known broker list", "Processed 1 forms")
 

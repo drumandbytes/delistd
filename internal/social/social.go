@@ -10,6 +10,7 @@ import (
 	"regexp"
 	"slices"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/drumandbytes/delistd/data"
@@ -100,13 +101,18 @@ func Parse(raw []byte) ([]Platform, error) {
 
 // All returns the checklist built into this binary, or nil if it is invalid
 // (the tests make sure it never is).
-func All() []Platform {
+//
+// Parsed once; the slice is a copy, but entries share their inner slices, so
+// treat those as read-only.
+func All() []Platform { return slices.Clone(builtin()) }
+
+var builtin = sync.OnceValue(func() []Platform {
 	list, err := Parse(data.SocialYAML)
 	if err != nil {
 		return nil
 	}
 	return list
-}
+})
 
 // ByID finds a platform by its id or name, ignoring case.
 func ByID(q string) (Platform, bool) {

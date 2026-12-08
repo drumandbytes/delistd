@@ -539,7 +539,7 @@ func TestClosedStoreReturnsErrors(t *testing.T) {
 	errs["OverridePipelineStatus"] = s.OverridePipelineStatus("", "x", PipelineConfirmed)
 	errs["CreateBatchApproval"] = s.CreateBatchApproval(BatchApproval{PlanID: "p", ExpiresAt: now})
 	errs["ApproveBatch"] = s.ApproveBatch("p", "web")
-	errs["ConsumeBatchApproval"] = s.ConsumeBatchApproval("p", "d")
+	errs["ConsumeBatchApproval"] = s.ConsumeBatchApproval("default", "p", "d")
 	_, errs["PendingBatchApprovals"] = s.PendingBatchApprovals()
 	errs["ClaimAutomationAction"] = s.ClaimAutomationAction("", "k", "s")
 	errs["FinishAutomationAction"] = s.FinishAutomationAction("", "k", "progress", "")

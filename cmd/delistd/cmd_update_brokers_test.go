@@ -34,7 +34,7 @@ func TestRunUpdateBrokers(t *testing.T) {
 	defer srv.Close()
 
 	// First run downloads.
-	if err := runUpdateBrokers(srv.URL, false); err != nil {
+	if err := runUpdateBrokers(srv.URL, false, false); err != nil {
 		t.Fatalf("first run: %v", err)
 	}
 	if served != 1 {
@@ -49,7 +49,7 @@ func TestRunUpdateBrokers(t *testing.T) {
 	}
 
 	// Second run: conditional request -> 304, no re-download.
-	if err := runUpdateBrokers(srv.URL, false); err != nil {
+	if err := runUpdateBrokers(srv.URL, false, false); err != nil {
 		t.Fatalf("second run: %v", err)
 	}
 	if served != 1 {
@@ -64,7 +64,7 @@ func TestRunUpdateBrokersRejectsTinyList(t *testing.T) {
 	}))
 	defer srv.Close()
 
-	if err := runUpdateBrokers(srv.URL, false); err == nil {
+	if err := runUpdateBrokers(srv.URL, false, false); err == nil {
 		t.Fatal("expected refusal for a too-small list")
 	}
 }

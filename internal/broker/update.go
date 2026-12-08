@@ -28,11 +28,34 @@ type UpdateResult struct {
 	Before  int // entries in the published list before the update
 	Count   int // entries in the downloaded list (0 unless written)
 	Own     int // the user's own entries (LocalPath), kept across updates
-	Path    string
+	// EmailsChanged counts entries of the current list whose address differs
+	// in the download (0 when nothing was downloaded).
+	EmailsChanged int
+	Path          string
 }
 
 func etagPath() string {
 	return filepath.Join(filepath.Dir(UserBrokersPath()), "brokers.etag")
+}
+
+// MaxEmailChangeShare is the share of entries whose address may change in one
+// update before it is refused without force: the list decides where personal
+// data is mailed, and an honest update moves a few addresses, not a fifth.
+const MaxEmailChangeShare = 0.2
+
+// emailsChanged counts entries of old that have another address in updated.
+func emailsChanged(old, updated *BrokerDatabase) int {
+	was := make(map[string]string, len(old.Brokers))
+	for _, b := range old.Brokers {
+		was[strings.ToLower(b.ID)] = strings.ToLower(strings.TrimSpace(b.Email))
+	}
+	n := 0
+	for _, b := range updated.Brokers {
+		if prev, ok := was[strings.ToLower(b.ID)]; ok && prev != strings.ToLower(strings.TrimSpace(b.Email)) {
+			n++
+		}
+	}
+	return n
 }
 
 // CurrentCount is the size of the published list (without the user's own
@@ -60,8 +83,10 @@ func secureSource(u *url.URL) error {
 
 // Update fetches url into UserBrokersPath, conditionally (If-None-Match on the
 // last ETag), and only after Validate accepts it - a truncated or malformed
-// download never replaces the working copy.
-func Update(ctx context.Context, url string, checkOnly bool) (UpdateResult, error) {
+// download never replaces the working copy. A download that changes the email
+// of more than MaxEmailChangeShare of the current entries is refused unless
+// force is set; the result says how many changed.
+func Update(ctx context.Context, url string, checkOnly, force bool) (UpdateResult, error) {
 	res := UpdateResult{Before: CurrentCount(), Path: UserBrokersPath()}
 	if local, err := LoadLocal(); err == nil {
 		res.Own = len(local.Brokers)
@@ -73,6 +98,10 @@ func Update(ctx context.Context, url string, checkOnly bool) (UpdateResult, erro
 	}
 	if err := secureSource(req.URL); err != nil {
 		return res, err
+	}
+	// the ETag only vouches for a file that is still here and still current
+	if _, err := os.Stat(res.Path); err != nil || downloadedIsStale() {
+		_ = os.Remove(etagPath())
 	}
 	if saved, _ := os.ReadFile(etagPath()); len(saved) > 0 {
 		req.Header.Set("If-None-Match", strings.TrimSpace(string(saved)))
@@ -111,12 +140,20 @@ func Update(ctx context.Context, url string, checkOnly bool) (UpdateResult, erro
 	if err != nil {
 		return res, fmt.Errorf("refusing to replace the local copy - %w", err)
 	}
+	if cur, err := loadPublished(); err == nil && len(cur.Brokers) > 0 {
+		res.EmailsChanged = emailsChanged(cur, db)
+		if !force && float64(res.EmailsChanged) > MaxEmailChangeShare*float64(len(cur.Brokers)) {
+			return res, fmt.Errorf("refusing to replace the local copy - %d of %d entries changed their email address (more than %.0f%%); if that is expected, run `delistd update-brokers --force`",
+				res.EmailsChanged, len(cur.Brokers), MaxEmailChangeShare*100)
+		}
+	}
 	if err := os.MkdirAll(filepath.Dir(res.Path), 0o700); err != nil {
 		return res, fmt.Errorf("failed to create %s: %w", filepath.Dir(res.Path), err)
 	}
 	if err := fsutil.WriteFileAtomic(res.Path, body, 0o644); err != nil {
 		return res, fmt.Errorf("failed to write %s: %w", res.Path, err)
 	}
+	_ = fsutil.WriteFileAtomic(stampPath(), []byte(embeddedStamp()), 0o644)
 	if etag := resp.Header.Get("ETag"); etag != "" {
 		_ = fsutil.WriteFileAtomic(etagPath(), []byte(etag), 0o644)
 	}

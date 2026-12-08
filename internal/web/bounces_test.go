@@ -23,7 +23,7 @@ func bounceServer(t *testing.T) *Server {
 	srv := imaptest.StartWith(t, imaptest.Options{Move: false})
 	for _, addr := range []string{"privacy@spokeo.com", "dpo@acme.example", "nobody@unknown.example"} {
 		from, subject, body := ndr(addr)
-		srv.Deliver(t, "INBOX", from, subject, body)
+		srv.DeliverWithHeaders(t, "INBOX", from, subject, body, time.Now(), "Authentication-Results: mx.example; dmarc=pass")
 	}
 	srv.Deliver(t, "INBOX", "postmaster@mx.example", "Undeliverable", "sorry")
 
@@ -103,7 +103,7 @@ func TestBounceCheckWithNothingToClearAndClearFailures(t *testing.T) {
 	// Only an unknown-address bounce: reported, but nothing to clear.
 	srv := imaptest.StartWith(t, imaptest.Options{Move: false})
 	from, subject, body := ndr("nobody@unknown.example")
-	srv.Deliver(t, "INBOX", from, subject, body)
+	srv.DeliverWithHeaders(t, "INBOX", from, subject, body, time.Now(), "Authentication-Results: mx.example; dmarc=pass")
 	s := inboxServer(t)
 	cfg := *s.getConfig()
 	cfg.Inbox = srv.Inbox

@@ -35,7 +35,7 @@ func TestAutomationApprovalPageAndApprove(t *testing.T) {
 	if rec.Code != http.StatusSeeOther {
 		t.Fatalf("approve: status %d body %s", rec.Code, rec.Body.String())
 	}
-	if err := s.historyStore.ConsumeBatchApproval("plan-1", "d"); err != nil {
+	if err := s.historyStore.ConsumeBatchApproval("default", "plan-1", "d"); err != nil {
 		t.Fatalf("approval not recorded: %v", err)
 	}
 
@@ -67,7 +67,7 @@ func TestAutomationApproveRequiresSameOriginBrowserRequest(t *testing.T) {
 			t.Errorf("%s: status %d, want 403", name, rec.Code)
 		}
 	}
-	if err := s.historyStore.ConsumeBatchApproval("p", "d"); err == nil {
+	if err := s.historyStore.ConsumeBatchApproval("default", "p", "d"); err == nil {
 		t.Fatal("a blocked request approved the batch")
 	}
 }

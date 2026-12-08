@@ -61,3 +61,16 @@ func TestInitKeepsUnaskedSettings(t *testing.T) {
 		t.Fatalf("init dropped settings: %+v", got)
 	}
 }
+
+// Choosing manual mode must not wipe the saved sending account.
+func TestInitManualKeepsSavedSMTP(t *testing.T) {
+	e := newCLIEnv(t, passphraseTestConfig)
+	out, err := e.run(t, lines("", "", "", "", "", "", "", "", "", "", "", "", "", "", "2", ""), "init")
+	if err != nil {
+		t.Fatalf("init: %v\n%s", err, out)
+	}
+	cfg := loadCfg(t, e)
+	if !cfg.IsManualSend() || cfg.Email.SMTP.Host != "smtp.example.com" || cfg.Email.SMTP.Password != "smtp-secret" {
+		t.Errorf("manual switch dropped the SMTP account: %+v", cfg.Email)
+	}
+}

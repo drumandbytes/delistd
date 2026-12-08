@@ -37,6 +37,9 @@ func NewSessionStore(ttl time.Duration) *SessionStore {
 	return &SessionStore{byID: make(map[string]*Session), idleTime: ttl}
 }
 
+// maxSessions bounds the map: /setup/profile makes one per request.
+const maxSessions = 1000
+
 // Create starts an empty session and returns its id (256 random bits).
 func (s *SessionStore) Create() (string, error) {
 	raw := make([]byte, 32)
@@ -49,6 +52,16 @@ func (s *SessionStore) Create() (string, error) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	maps.DeleteFunc(s.byID, func(_ string, sess *Session) bool { return sess.expired(now) })
+	if len(s.byID) >= maxSessions {
+		// ponytail: O(n) scan for the oldest, fine at this size
+		var oldest string
+		for k, v := range s.byID {
+			if oldest == "" || v.ExpiresAt.Before(s.byID[oldest].ExpiresAt) {
+				oldest = k
+			}
+		}
+		delete(s.byID, oldest)
+	}
 	s.byID[id] = &Session{ID: id, CreatedAt: now, ExpiresAt: now.Add(s.idleTime)}
 	return id, nil
 }

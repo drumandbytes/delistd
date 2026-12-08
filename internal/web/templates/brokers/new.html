@@ -15,25 +15,25 @@
                 {{.CSRFField}}
                 <div>
                     <label for="name" class="label">Company name <span class="text-error">*</span></label>
-                    <input type="text" name="name" id="name" required value="{{.Broker.Name}}" class="input {{if .Errors.name}}border-error{{end}}" placeholder="Acme Data GmbH">
-                    {{if .Errors.name}}<p class="field-error">{{.Errors.name}}</p>{{end}}
+                    <input type="text" name="name" id="name" required value="{{.Broker.Name}}" class="input {{if .Errors.name}}border-error{{end}}"{{if .Errors.name}} aria-invalid="true" aria-describedby="name-err"{{end}} placeholder="Acme Data GmbH">
+                    {{if .Errors.name}}<p id="name-err" class="field-error">{{.Errors.name}}</p>{{end}}
                 </div>
                 <div>
                     <label for="email" class="label">Privacy / data-protection email</label>
-                    <input type="email" name="email" id="email" value="{{.Broker.Email}}" class="input {{if .Errors.email}}border-error{{end}}" placeholder="privacy@example.com">
-                    {{if .Errors.email}}<p class="field-error">{{.Errors.email}}</p>{{end}}
+                    <input type="email" name="email" id="email" value="{{.Broker.Email}}" class="input {{if .Errors.email}}border-error{{end}}"{{if .Errors.email}} aria-invalid="true" aria-describedby="email-err"{{end}} placeholder="privacy@example.com">
+                    {{if .Errors.email}}<p id="email-err" class="field-error">{{.Errors.email}}</p>{{end}}
                     <p class="field-hint">Usually in the company's privacy policy, often labelled "Data Protection Officer".</p>
                 </div>
                 <div>
                     <label for="opt_out_url" class="label">Opt-out form URL</label>
-                    <input type="url" name="opt_out_url" id="opt_out_url" value="{{.Broker.OptOutURL}}" class="input {{if .Errors.opt_out_url}}border-error{{end}}" placeholder="https://example.com/privacy/request">
-                    {{if .Errors.opt_out_url}}<p class="field-error">{{.Errors.opt_out_url}}</p>{{end}}
+                    <input type="url" name="opt_out_url" id="opt_out_url" value="{{.Broker.OptOutURL}}" class="input {{if .Errors.opt_out_url}}border-error{{end}}"{{if .Errors.opt_out_url}} aria-invalid="true" aria-describedby="opt_out_url-err"{{end}} placeholder="https://example.com/privacy/request">
+                    {{if .Errors.opt_out_url}}<p id="opt_out_url-err" class="field-error">{{.Errors.opt_out_url}}</p>{{end}}
                     <p class="field-hint">At least one of the email and the opt-out form is needed.</p>
                 </div>
                 <div>
                     <label for="website" class="label">Website</label>
-                    <input type="url" name="website" id="website" value="{{.Broker.Website}}" class="input {{if .Errors.website}}border-error{{end}}" placeholder="https://example.com">
-                    {{if .Errors.website}}<p class="field-error">{{.Errors.website}}</p>{{end}}
+                    <input type="url" name="website" id="website" value="{{.Broker.Website}}" class="input {{if .Errors.website}}border-error{{end}}"{{if .Errors.website}} aria-invalid="true" aria-describedby="website-err"{{end}} placeholder="https://example.com">
+                    {{if .Errors.website}}<p id="website-err" class="field-error">{{.Errors.website}}</p>{{end}}
                 </div>
                 <div class="gap-4 grid grid-cols-2">
                     <div>

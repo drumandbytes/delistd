@@ -86,6 +86,7 @@
     {{else}}
     <div class="p-8 text-center">{{template "partials/broker-empty.html" .}}</div>
     {{end}}
+</div>
 {{if gt .Filtered (len .Brokers)}}
 <div class="border-t p-4 text-center">
     <button type="button" class="btn btn-secondary"
@@ -96,4 +97,3 @@
     </button>
 </div>
 {{end}}
-</div>

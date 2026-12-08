@@ -65,3 +65,21 @@ func TestIsTracker(t *testing.T) {
 		}
 	}
 }
+
+func TestPrimaryURLsCompareTheHostNotTheWholeURL(t *testing.T) {
+	evil := "https://evil.example/optout?ref=spokeo.com"
+	real := "https://www.spokeo.com/optout"
+	urls := ExtractedURLs{FormURLs: []string{evil, real}, ConfirmationURLs: []string{evil, "https://WWW.Spokeo.com/confirm?t=1"}}
+	if got := GetPrimaryFormURL(urls, "spokeo.com"); got != real {
+		t.Errorf("form: %q", got)
+	}
+	if got := GetPrimaryConfirmationURL(urls, "spokeo.com"); got != "https://WWW.Spokeo.com/confirm?t=1" {
+		t.Errorf("confirm: %q", got)
+	}
+	if got := GetPrimaryConfirmationURL(urls, ""); got != evil {
+		t.Errorf("empty domain must match nothing and fall back to the first: %q", got)
+	}
+	if onDomain("https://notspokeo.com/x", "spokeo.com") || onDomain(real, "") {
+		t.Error("suffix without a dot, or empty domain, matched")
+	}
+}

@@ -24,9 +24,9 @@ func AccessFor(ctx context.Context, clientID, refresh string) (string, error) {
 	sourcesMu.Lock()
 	s, ok := sources[key]
 	if !ok {
-		s = NewSource(NewClient(MicrosoftConsumers, clientID), refresh, func(n string) error {
+		s = NewSource(NewClient(MicrosoftConsumers, clientID), refresh, func(old, n string) error {
 			if RotateHook != nil {
-				return RotateHook(refresh, n)
+				return RotateHook(old, n)
 			}
 			return nil
 		})

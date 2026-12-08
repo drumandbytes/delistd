@@ -14,6 +14,7 @@ import (
 	"time"
 
 	"github.com/drumandbytes/delistd/internal/config"
+	"github.com/drumandbytes/delistd/internal/smtptest"
 )
 
 // hangingSMTPServer accepts one connection and then never writes anything -
@@ -229,5 +230,38 @@ func TestSendRecordsTheMessageIDItSends(t *testing.T) {
 	}
 	if got := <-data; !strings.Contains(got, "Message-ID: "+res.MessageID+"\r\n") {
 		t.Fatalf("sent message lacks header Message-ID: %s:\n%s", res.MessageID, got)
+	}
+}
+
+func TestSendNormalizesFromAndKeepsEnvelopeBare(t *testing.T) {
+	relay := smtptest.Start(t)
+	em := relay.Email("")
+	s := NewSMTPSender(em.SMTP, "")
+	res := s.Send(context.Background(), Message{To: "Privacy <privacy@acme.example>", From: "Mari\u0161 Popens <m@example.org>", Subject: "x", Body: "hi"})
+	if !res.Success {
+		t.Fatalf("send failed: %v", res.Error)
+	}
+	if got := relay.Senders(); len(got) != 1 || got[0] != "m@example.org" {
+		t.Errorf("MAIL FROM = %v, want the bare address", got)
+	}
+	if got := relay.Recipients(); len(got) != 1 || got[0] != "privacy@acme.example" {
+		t.Errorf("RCPT TO = %v", got)
+	}
+	data := relay.Data()[0]
+	if !strings.Contains(data, "@example.org>") || !strings.Contains(data, "From: =?utf-8?q?Mari") {
+		t.Errorf("From header not Q-encoded:\n%s", data)
+	}
+	if strings.Contains(strings.SplitN(data, "\r\n\r\n", 2)[0], "\u0161") {
+		t.Errorf("raw non-ASCII in headers:\n%s", data)
+	}
+}
+
+func TestSendReportsRejectedRecipientWithItsCode(t *testing.T) {
+	relay := smtptest.Start(t)
+	relay.Reject("gone@acme.example", true)
+	em := relay.Email("")
+	res := NewSMTPSender(em.SMTP, "").Send(context.Background(), Message{To: "gone@acme.example", From: "m@example.org", Subject: "x", Body: "hi"})
+	if res.Success || res.Error == nil || res.Error.Error() != "recipient rejected by server (550)" {
+		t.Errorf("got %v", res.Error)
 	}
 }

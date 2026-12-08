@@ -206,6 +206,13 @@ func (e *Engine) UseConfig(cfg *config.Config) error {
 
 // Render fills the named template with the profile and broker.
 func (e *Engine) Render(name string, profile config.Profile, b broker.Broker) (*Email, error) {
+	return e.RenderAt(name, profile, b, time.Now())
+}
+
+// RenderAt is Render with the letter dated at, for rebuilding one that was
+// sent earlier. A name with a "." (gdpr.de, as history records it) is already
+// the localized variant and gets the localized date and country.
+func (e *Engine) RenderAt(name string, profile config.Profile, b broker.Broker, at time.Time) (*Email, error) {
 	e.mu.RLock()
 	tmpl, ok := e.byName[name]
 	custom := e.customSubject
@@ -218,10 +225,10 @@ func (e *Engine) Render(name string, profile config.Profile, b broker.Broker) (*
 		return nil, fmt.Errorf("unknown template: %s", name)
 	}
 
-	data := newEmailData(name, profile, b, time.Now())
-	if localName != name {
+	data := newEmailData(name, profile, b, at)
+	if localName != name || strings.Contains(localName, ".") {
 		// English month names and country names would be wrong in a localized letter
-		data.Date = time.Now().Format("2006-01-02")
+		data.Date = at.Format("2006-01-02")
 		data.Country = country.DisplayIn(profile.Country, strings.TrimPrefix(localName, localizable+"."))
 	}
 	var body bytes.Buffer

@@ -16,7 +16,8 @@ import (
 // Store is the history database: requests sent, replies received, tasks for
 // a person, and the bookkeeping for the agent server.
 type Store struct {
-	db *sql.DB
+	db          *sql.DB
+	journalPath string // sends that went out but could not be stored, see unrecorded.go
 }
 
 // NewStore opens (and migrates) the database at dbPath, creating it with
@@ -41,11 +42,12 @@ func NewStore(dbPath string) (*Store, error) {
 	if err != nil {
 		return nil, fmt.Errorf("failed to open database: %w", err)
 	}
-	s := &Store{db: db}
+	s := &Store{db: db, journalPath: filepath.Join(filepath.Dir(dbPath), unrecordedFile)}
 	if err := s.migrate(); err != nil {
 		_ = db.Close()
 		return nil, err
 	}
+	s.replayUnrecorded()
 	return s, nil
 }
 

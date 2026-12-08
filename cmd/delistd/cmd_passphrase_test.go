@@ -218,3 +218,17 @@ func TestPassphraseSetWarnsWhenTheOSScheduleIsInstalled(t *testing.T) {
 	}
 	mustContain(t, out, "The OS scheduler is installed and can no longer send", "delistd auto")
 }
+
+// Eight bytes but four characters: too short. Eight characters of multibyte
+// text is fine.
+func TestPassphraseLengthCountsCharacters(t *testing.T) {
+	e := newCLIEnv(t, passphraseTestConfig)
+	scriptedSecrets(t, "ääää")
+	if _, err := e.run(t, "", "passphrase", "set", "--yes"); err == nil || !strings.Contains(err.Error(), "at least") {
+		t.Errorf("4 characters (8 bytes) accepted: %v", err)
+	}
+	scriptedSecrets(t, "äääääääa", "äääääääa")
+	if out, err := e.run(t, "", "passphrase", "set", "--yes"); err != nil {
+		t.Errorf("8 multibyte characters rejected: %v\n%s", err, out)
+	}
+}

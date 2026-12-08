@@ -55,15 +55,22 @@ func TestDraftsZipNeedsConfig(t *testing.T) {
 
 func keysOf(m map[string]string) []string { return slices.Collect(maps.Keys(m)) }
 
-func TestDraftsZipSkipsBrokersWhoseTemplateFails(t *testing.T) {
+func TestDraftsZipFailsWhenATemplateFails(t *testing.T) {
 	s := smokeServer(t)
 	cfg := *s.getConfig()
 	cfg.Options.Template = "no-such-template"
 	s.config.Store(&cfg)
 	rec := httptest.NewRecorder()
 	s.setupRouter().ServeHTTP(rec, loopbackRequest(http.MethodGet, "/export/drafts.zip", nil))
-	zr, err := zip.NewReader(bytes.NewReader(rec.Body.Bytes()), int64(rec.Body.Len()))
-	if err != nil || len(zr.File) != 0 {
-		t.Errorf("a failing template should yield an empty zip, got %d files (err %v)", len(zr.File), err)
+	if rec.Code != http.StatusInternalServerError {
+		t.Errorf("a failing template should fail the download, got %d", rec.Code)
+	}
+}
+
+func TestServeZipFailureIs500NotTruncated(t *testing.T) {
+	rec := httptest.NewRecorder()
+	serveZip(rec, "x.zip", func(*zip.Writer) error { return io.ErrUnexpectedEOF })
+	if rec.Code != http.StatusInternalServerError || rec.Header().Get("Content-Type") == "application/zip" {
+		t.Fatalf("got %d %q", rec.Code, rec.Header().Get("Content-Type"))
 	}
 }

@@ -1,4 +1,4 @@
-<div id="pipeline-content" aria-live="polite">
+<div id="pipeline-content" aria-live="polite" data-swap-errors>
     {{if .LoadError}}
     <div class="alert alert-error" role="alert">{{.LoadError}} <a href="{{.Filter.URL}}" class="underline">Try again</a></div>
     {{else}}

@@ -50,7 +50,7 @@
                 <div class="relative">
                     <svg class="h-32 progress-ring w-32" viewBox="0 0 100 100" role="img" aria-label="{{.Percent}}% of brokers contacted">
                         <circle class="progress-ring-bg" cx="50" cy="50" r="45" fill="none" stroke-width="8"/>
-                        <circle class="progress-ring-fill" cx="50" cy="50" r="45" fill="none" stroke-width="8" stroke-dasharray="283" style="stroke-dashoffset: {{.Offset}}"/>
+                        <circle class="progress-ring-fill" cx="50" cy="50" r="45" fill="none" stroke-width="8" stroke-dasharray="283" stroke-dashoffset="{{.Offset}}"/>
                     </svg>
                     <div class="absolute flex flex-col inset-0 items-center justify-center">
                         <span class="font-medium num text-2xl text-primary">{{.Percent}}%</span>

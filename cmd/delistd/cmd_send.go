@@ -174,7 +174,7 @@ func applyDailyCap(store *history.Store, cfg *config.Config, activeProfile confi
 	// Enforce the rolling daily send cap so a large broker list can't blow
 	// past the provider's per-day sending limit or read as bulk-spam
 	// behavior. Skipped entirely for --dry-run and --ignore-daily-limit.
-	sentLast24h, err := store.CountSentSince(activeProfile.ID, time.Now().Add(-24*time.Hour))
+	sentLast24h, err := store.CountSentSinceProfiles(cfg.MailboxProfileIDs(activeProfile), time.Now().Add(-24*time.Hour))
 	if err != nil {
 		return nil, fmt.Errorf("failed to check daily send count: %w", err)
 	}
@@ -202,7 +202,11 @@ func sendLoop(cfg *config.Config, activeProfile config.NamedProfile, emailCfg co
 	if !dry {
 		rateLimit = time.Duration(cfg.Options.RateLimitMs) * time.Millisecond
 	}
+	ctx, stop := context.WithCancel(context.Background())
+	defer stop()
+	var unrecorded []string
 	batch := &email.Batch{
+		Store:  store,
 		Sender: sender, Engine: tmplEngine, Template: cfg.RequestTemplate(activeProfile.Country), Profile: activeProfile, From: emailCfg.From,
 		RateLimit: rateLimit,
 		// same bound as the web: a silent server must not hang a cycle that holds the lock
@@ -248,10 +252,31 @@ func sendLoop(cfg *config.Config, activeProfile config.NamedProfile, emailCfg co
 			return &history.Record{BrokerID: b.ID, Status: history.StatusSent}, nil
 		}
 	} else {
-		batch.Record = store.Add
+		// A mail that went out but was not recorded has no cooldown, so the
+		// next run would mail that broker again: retry, then stop the run.
+		batch.Record = func(r *history.Record) error {
+			var err error
+			for try := range 4 {
+				if try > 0 {
+					time.Sleep(time.Duration(try) * 250 * time.Millisecond)
+				}
+				if err = store.Add(r); err == nil {
+					return nil
+				}
+			}
+			if r.Status == history.StatusSent {
+				unrecorded = append(unrecorded, r.BrokerID)
+				stop()
+			}
+			return err
+		}
 	}
 
-	res := batch.Run(context.Background(), brokers)
+	res := batch.Run(ctx, brokers)
+	if len(unrecorded) > 0 {
+		return fmt.Errorf("STOPPED: mail to %s was sent but could not be saved to history, so it has no cooldown and a re-run would mail it again; fix the history database (%s) and do not re-send to it for 25 days",
+			strings.Join(unrecorded, ", "), history.DBPathFor(resolveConfigPath()))
+	}
 	if res.Stop == email.StopAuth {
 		return fmt.Errorf("stopped after %d consecutive authentication failures (%d sent, %d failed) - check your email settings", email.MaxAuthFailures, res.Sent, res.Failed)
 	}

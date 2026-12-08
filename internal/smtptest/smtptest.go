@@ -19,6 +19,8 @@ type Relay struct {
 	rejected map[string]bool
 	authFail bool
 	got      []string
+	senders  []string
+	data     []string
 }
 
 // Start accepts any number of connections until the test ends.
@@ -63,6 +65,20 @@ func (r *Relay) Recipients() []string {
 	return append([]string(nil), r.got...)
 }
 
+// Senders lists every accepted MAIL FROM address, in order.
+func (r *Relay) Senders() []string {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	return append([]string(nil), r.senders...)
+}
+
+// Data lists every message body received (headers included), in order.
+func (r *Relay) Data() []string {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	return append([]string(nil), r.data...)
+}
+
 // Email is a sending config for this relay (no TLS, no auth).
 func (r *Relay) Email(from string) config.EmailConfig {
 	noTLS := false
@@ -87,6 +103,18 @@ func (r *Relay) serve(conn net.Conn) {
 		switch {
 		case strings.HasPrefix(up, "MAIL") && authFail:
 			reply("535 5.7.8 authentication failed")
+		case strings.HasPrefix(up, "MAIL"):
+			// a real server refuses "Name <addr>" inside the brackets
+			from := strings.TrimSpace(cmd[strings.Index(cmd, ":")+1:])
+			from = strings.TrimSuffix(strings.TrimPrefix(from, "<"), ">")
+			if strings.ContainsAny(from, "<> \"") {
+				reply("501 5.1.7 bad sender address syntax")
+				continue
+			}
+			r.mu.Lock()
+			r.senders = append(r.senders, from)
+			r.mu.Unlock()
+			reply("250 ok")
 		case strings.HasPrefix(up, "RCPT"):
 			to := strings.Trim(cmd[strings.Index(cmd, ":")+1:], "<> ")
 			r.mu.Lock()
@@ -102,12 +130,17 @@ func (r *Relay) serve(conn net.Conn) {
 			}
 		case strings.HasPrefix(up, "DATA"):
 			reply("354 go ahead")
+			var msg strings.Builder
 			for {
 				l, err := br.ReadString('\n')
 				if err != nil || l == ".\r\n" {
 					break
 				}
+				msg.WriteString(l)
 			}
+			r.mu.Lock()
+			r.data = append(r.data, msg.String())
+			r.mu.Unlock()
 			reply("250 queued")
 		case strings.HasPrefix(up, "QUIT"):
 			reply("221 bye")

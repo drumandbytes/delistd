@@ -118,9 +118,9 @@
   "Submitted": {
    "a1": "J\u0026#257;nis",
    "a2": "O'Brien-Smith",
-   "a3": "janis@example.com12 \"Main\" St\\n Apt 4",
+   "a3": "janis@example.com",
    "a4": "+371 20000000",
-   "a5": "",
+   "a5": "12 \"Main\" St\\n Apt 4",
    "a6": "R\u0026#299;ga",
    "a7": "CA",
    "a8": "LV-1010",
@@ -309,9 +309,9 @@
   "Submitted": {
    "a1": "A",
    "a2": "B",
-   "a3": "a@b.exampleline1 line2",
+   "a3": "a@b.example",
    "a4": "",
-   "a5": "",
+   "a5": "line1 line2",
    "a6": "",
    "a7": "Nevada",
    "a8": "",

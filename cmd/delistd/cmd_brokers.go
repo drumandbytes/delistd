@@ -46,7 +46,13 @@ func addBrokerCmd() *cobra.Command {
 }
 
 func runListBrokers(regions, categories []string, search string, missingEmail, allCountries bool) error {
-	brokerDB, err := broker.Load(brokerFile)
+	// the list send would mail (options.broker_list / broker_file); no config is fine
+	cfg, cfgErr := config.LoadWithoutPasswords(resolveConfigPath())
+	var opts config.Options
+	if cfgErr == nil {
+		opts = cfg.Options
+	}
+	brokerDB, err := broker.LoadList(brokerFile, opts.BrokerFile, opts.BrokerList)
 	if err != nil {
 		return fmt.Errorf("failed to load brokers: %w", err)
 	}
@@ -57,7 +63,7 @@ func runListBrokers(regions, categories []string, search string, missingEmail, a
 	// the active profile's (when there is a config and it names a country).
 	profileCountry := ""
 	if !allCountries {
-		if cfg, err := config.LoadWithoutPasswords(resolveConfigPath()); err == nil {
+		if cfgErr == nil {
 			if p, err := resolveProfile(cfg); err == nil {
 				profileCountry = p.Country
 			}

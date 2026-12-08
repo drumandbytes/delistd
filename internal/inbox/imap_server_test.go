@@ -10,6 +10,7 @@ import (
 	"net"
 	"os"
 	"path/filepath"
+	"slices"
 	"strconv"
 	"strings"
 	"testing"
@@ -252,11 +253,10 @@ func TestArchiveEmailsNothingToDo(t *testing.T) {
 	}
 }
 
-// Without UID EXPUNGE (go-imap v1.2.1), archiving by COPY then EXPUNGE removes
-// every \Deleted message in the mailbox, not just the ones being archived.
-// Mail another client already flagged would go too, so the code warns before
-// and after instead of doing it silently.
-func TestArchiveEmailsWarnsWhenOtherMailIsAlreadyFlaggedDeleted(t *testing.T) {
+// Without UID EXPUNGE (go-imap v1.2.1) a plain EXPUNGE removes every \Deleted
+// message in the mailbox. Mail another client already flagged must survive:
+// the archive step refuses to expunge, unflags our message and reports it.
+func TestArchiveEmailsKeepsOtherFlaggedMailWithoutUIDPlus(t *testing.T) {
 	f := newIMAPFixture(t, false) // no MOVE: COPY + \Deleted + EXPUNGE
 	f.Deliver(t, "INBOX", "privacy@acme.example", "Re: first", "first")
 	f.Deliver(t, "INBOX", "privacy@acme.example", "Re: second", "second")
@@ -268,26 +268,19 @@ func TestArchiveEmailsWarnsWhenOtherMailIsAlreadyFlaggedDeleted(t *testing.T) {
 	stray.Flags = append(stray.Flags, imap.DeletedFlag)
 	before := f.Count(t, "INBOX")
 
-	var logs bytes.Buffer
-	log.SetOutput(&logs)
-	t.Cleanup(func() { log.SetOutput(os.Stderr) })
-
 	m := f.connect(t)
-	if err := m.ArchiveEmails([]uint32{ours.Uid}, "Delistd"); err != nil {
-		t.Fatal(err)
+	err := m.ArchiveEmails([]uint32{ours.Uid}, "Delistd")
+	if err == nil || !strings.Contains(err.Error(), "not expunging") {
+		t.Fatalf("want a not-expunging error, got %v", err)
 	}
-	out := logs.String()
-	for _, want := range []string{
-		"1 message(s) besides the 1 just archived are already flagged \\Deleted",
-		"expunge removed 2 message(s) but this operation only intended to remove 1",
-	} {
-		if !strings.Contains(out, want) {
-			t.Errorf("log is missing %q:\n%s", want, out)
-		}
+	if got := f.Count(t, "INBOX"); got != before {
+		t.Errorf("INBOX has %d messages, want %d: nothing may be expunged", got, before)
 	}
-	// This is the behaviour the warnings exist for: the stray message is gone too.
-	if got := f.Count(t, "INBOX"); got != before-2 {
-		t.Errorf("INBOX has %d messages, want %d", got, before-2)
+	if slices.Contains(ours.Flags, imap.DeletedFlag) {
+		t.Error("our message was left flagged \\Deleted")
+	}
+	if !slices.Contains(stray.Flags, imap.DeletedFlag) {
+		t.Error("the other client's flag was touched")
 	}
 }
 

@@ -230,3 +230,37 @@ func TestSettingsPassphraseWarnsWhenTheOSScheduleIsInstalled(t *testing.T) {
 		t.Errorf("missing the scheduler warning: %.300s", rec.Body.String())
 	}
 }
+
+func TestErrorStatusPagesAndFragmentsStayHTMLAndTranslated(t *testing.T) {
+	s := protectedServer(t)
+	s.rateLimiter = NewRateLimiter(0, time.Minute)
+	req := loopbackRequest(http.MethodPost, "/unlock", strings.NewReader("passphrase=x"))
+	req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+	req.AddCookie(&http.Cookie{Name: langCookie, Value: "de"})
+	rec := httptest.NewRecorder()
+	s.setupRouter().ServeHTTP(rec, req)
+	if rec.Code != http.StatusTooManyRequests || !strings.Contains(rec.Body.String(), "Delistd entsperren") {
+		t.Errorf("429 page not translated: %d %.200s", rec.Code, rec.Body.String())
+	}
+
+	open := newTestServer(t, testConfig("default"))
+	open.rateLimiter = NewRateLimiter(0, time.Minute)
+	frag := post(t, open, "/api/send/spokeo", nil)
+	if frag.Code != http.StatusTooManyRequests || !strings.HasPrefix(frag.Header().Get("Content-Type"), "text/html") {
+		t.Errorf("429 fragment = %d %q", frag.Code, frag.Header().Get("Content-Type"))
+	}
+}
+
+func TestUnlockGlobalLimitAcrossAddresses(t *testing.T) {
+	s := protectedServer(t)
+	for i := range 6 {
+		req := loopbackRequest(http.MethodPost, "/unlock", strings.NewReader("passphrase=wrong"))
+		req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+		req.RemoteAddr = "10.0.0." + string(rune('1'+i)) + ":1234"
+		rec := httptest.NewRecorder()
+		s.setupRouter().ServeHTTP(rec, req)
+		if want := map[bool]int{true: http.StatusTooManyRequests, false: http.StatusUnauthorized}[i == 5]; rec.Code != want {
+			t.Fatalf("attempt %d = %d, want %d", i, rec.Code, want)
+		}
+	}
+}

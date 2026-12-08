@@ -1,12 +1,6 @@
 // Settings page: the buttons that act without leaving the page.
 (function () {
     'use strict';
-    const csrf = () => document.querySelector('meta[name="csrf-token"]')?.content || '';
-    const esc = (text) => {
-        const el = document.createElement('div');
-        el.textContent = text;
-        return el.innerHTML;
-    };
 
     // show or hide a form (the inbox editor)
     document.querySelectorAll('[data-toggle]').forEach((btn) =>
@@ -18,7 +12,7 @@
         const id = btn.dataset.deleteProfile;
         if (!confirm(t('Remove profile "{}"? This does not delete its existing send history - just the profile itself.', id))) return;
         try {
-            const resp = await fetch('/settings/profiles/' + encodeURIComponent(id) + '/delete', {method: 'POST', headers: {'X-CSRF-Token': csrf()}});
+            const resp = await fetch('/settings/profiles/' + encodeURIComponent(id) + '/delete', {method: 'POST'});
             if (resp.ok) {
                 window.location.href = '/settings';
             } else {
@@ -31,6 +25,7 @@
 
     const clear = document.getElementById('clear-history-btn');
     if (clear) clear.addEventListener('click', async () => {
+        const label = clear.innerHTML;
         const what = [...document.querySelectorAll('input[name="clear"]:checked')].map((c) => c.value);
         const result = document.getElementById('danger-zone-result');
         if (!what.length) {
@@ -42,7 +37,7 @@
         clear.disabled = true;
         clear.textContent = t('Clearing...');
         try {
-            const resp = await fetch('/api/history?what=' + what.join(','), {method: 'DELETE', headers: {'X-CSRF-Token': csrf()}});
+            const resp = await fetch('/api/history?what=' + what.join(','), {method: 'DELETE'});
             const data = await resp.json();
             if (!resp.ok) throw new Error(data.error || t('Failed to clear history'));
             result.innerHTML = `<div class="alert alert-success">${esc(data.message)}.</div>`;
@@ -50,6 +45,6 @@
             result.innerHTML = `<div class="alert alert-error">${esc(t('Error: {}', err.message))}</div>`;
         }
         clear.disabled = false;
-        clear.innerHTML = window.clearHistoryLabel;
+        clear.innerHTML = label;
     });
 })();

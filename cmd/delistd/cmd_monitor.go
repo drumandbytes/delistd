@@ -2,10 +2,12 @@ package main
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"os/signal"
 	"sync"
 	"syscall"
+	"time"
 
 	"github.com/drumandbytes/delistd/internal/broker"
 	"github.com/drumandbytes/delistd/internal/config"
@@ -89,12 +91,14 @@ func runMonitor(days int, watch bool) error {
 		// Plain scans run sequentially - simpler, and avoids concurrent
 		// writes to the shared SQLite history store (see the --watch note
 		// below).
+		// A broken inbox must not hide the others.
+		var errs []error
 		for _, inboxCfg := range inboxes {
 			if err := scanInbox(ctx, inboxCfg, brokerDB, store, days, watch); err != nil {
-				return err
+				errs = append(errs, err)
 			}
 		}
-		return nil
+		return errors.Join(errs...)
 	}
 
 	// --watch blocks per inbox, so several inboxes need goroutines. NewStore's
@@ -110,18 +114,22 @@ func runMonitor(days int, watch bool) error {
 	}
 	wg.Wait()
 
-	for _, err := range errs {
-		if err != nil {
-			return err
-		}
-	}
-	return nil
+	return errors.Join(errs...)
 }
+
+// scanTimeout bounds one inbox's connect and scan, so a hung server cannot
+// hold the `delistd auto` cycle lock.
+const scanTimeout = 5 * time.Minute
 
 // scanInbox classifies and stores one inbox's broker replies, and with --watch
 // keeps watching until ctx ends.
 func scanInbox(ctx context.Context, inboxCfg config.InboxConfig, brokerDB *broker.BrokerDatabase, store *history.Store, days int, watch bool) error {
 	monitor := inbox.NewMonitor(inboxCfg, brokerDB.Brokers)
+	if !watch {
+		var cancel context.CancelFunc
+		ctx, cancel = context.WithTimeout(ctx, scanTimeout)
+		defer cancel()
+	}
 
 	if err := monitor.Connect(ctx); err != nil {
 		return fmt.Errorf("failed to connect to inbox %s: %w", inboxCfg.Email, err)

@@ -1,13 +1,17 @@
 package web
 
 import (
+	"bytes"
 	"fmt"
 	"html/template"
 	"net/http"
 	"net/http/httptest"
+	"slices"
 	"strings"
 	"testing"
 	"time"
+
+	"golang.org/x/net/html"
 )
 
 func TestPagesAreServedAsHTML(t *testing.T) {
@@ -87,4 +91,67 @@ func TestRateLimiterIsPerClient(t *testing.T) {
 	if n := len(rl.hits); n != 1 {
 		t.Errorf("%d keys kept, idle ones were not pruned", n)
 	}
+}
+
+func TestCurrentPathKeepsQueryOnGetAndFallsHomeOnPost(t *testing.T) {
+	s := smokeServer(t)
+	rec := httptest.NewRecorder()
+	s.setupRouter().ServeHTTP(rec, loopbackRequest(http.MethodGet, "/pipeline?view=x", nil))
+	if !strings.Contains(rec.Body.String(), `name="redirect" value="/pipeline?view=x"`) {
+		t.Error("GET page should carry its query string in the redirect field")
+	}
+	rec = httptest.NewRecorder()
+	req := httptest.NewRequest(http.MethodPost, "/x", nil)
+	s.renderWithCSRF(rec, req, "settings.html", map[string]interface{}{"Title": "Settings"})
+	if strings.Contains(rec.Body.String(), `value="/x"`) {
+		t.Error("a POST re-render must not redirect back to its POST-only path")
+	}
+}
+
+func TestBrokerShowMoreIsNotInsideMobileOnlyContainer(t *testing.T) {
+	s := smokeServer(t)
+	var buf bytes.Buffer
+	data := map[string]any{"Brokers": []BrokerWithStatus{{}}, "Filtered": 5, "Total": 5, "Limit": 1}
+	if err := s.templates["partials/broker-list.html"].Execute(&buf, data); err != nil {
+		t.Fatal(err)
+	}
+	doc, err := html.Parse(&buf)
+	if err != nil {
+		t.Fatal(err)
+	}
+	found := false
+	var walk func(n *html.Node, hidden bool)
+	walk = func(n *html.Node, hidden bool) {
+		if n.Type == html.ElementNode {
+			for _, a := range n.Attr {
+				if a.Key == "class" && slices.Contains(strings.Fields(a.Val), "md:hidden") {
+					hidden = true
+				}
+			}
+			if n.Data == "button" && strings.Contains(renderText(n), "more") {
+				found = true
+				if hidden {
+					t.Error("Show more is inside an md:hidden ancestor: desktop can't load more")
+				}
+			}
+		}
+		for c := n.FirstChild; c != nil; c = c.NextSibling {
+			walk(c, hidden)
+		}
+	}
+	walk(doc, false)
+	if !found {
+		t.Fatal("no Show more button rendered")
+	}
+}
+
+func renderText(n *html.Node) string {
+	if n.Type == html.TextNode {
+		return n.Data
+	}
+	var b strings.Builder
+	for c := n.FirstChild; c != nil; c = c.NextSibling {
+		b.WriteString(renderText(c))
+	}
+	return b.String()
 }

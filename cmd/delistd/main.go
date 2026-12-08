@@ -69,6 +69,9 @@ func newRootCmd() *cobra.Command {
 		Use:     "delistd",
 		Version: version,
 		Short:   "Delistd - Automated data broker removal requests",
+		// main prints the error once; cobra's copy and usage dump would land in auto.log
+		SilenceUsage:  true,
+		SilenceErrors: true,
 		Long: `Delistd is open-source software that asks data brokers to delete what they
 hold about you, by email from your own account.
 
@@ -97,7 +100,7 @@ SMTP provider (Gmail, Proton Mail Bridge, Fastmail and others).`,
 
 	// Global flags
 	rootCmd.PersistentFlags().StringVar(&cfgFile, "config", "", "config file (default is $HOME/.delistd/config.yaml)")
-	rootCmd.PersistentFlags().StringVar(&brokerFile, "brokers", "", "broker list file (default: ~/.delistd/brokers.yaml if `update-brokers` has written one, else the list built into the binary)")
+	rootCmd.PersistentFlags().StringVar(&brokerFile, "brokers", "", "broker list file (default: ~/.delistd/brokers.yaml if 'delistd update-brokers' has written one, else the list built into the binary)")
 	rootCmd.PersistentFlags().StringVar(&profileFlag, "profile", "", "Profile ID to operate as (default: the only configured profile; required if you've configured more than one via 'delistd profile add')")
 
 	for _, build := range []func() *cobra.Command{

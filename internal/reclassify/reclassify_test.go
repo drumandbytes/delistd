@@ -184,3 +184,34 @@ func TestRunStopsWhenAnUpdateFails(t *testing.T) {
 		t.Errorf("err = %v", err)
 	}
 }
+
+// Reclassify cannot see the auth header, so an unverified-sender hold must
+// survive it: still under review, confidence capped, and stable on re-run.
+func TestRunKeepsTheUnverifiedSenderHold(t *testing.T) {
+	store, err := history.NewStore(filepath.Join(t.TempDir(), "history.db"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = store.Close() }()
+	if err := store.AddBrokerResponse(&history.BrokerResponse{
+		ProfileID: "default", BrokerID: "acme", BrokerName: "acme", ResponseType: "unknown",
+		EmailFrom: "privacy@acme.example", EmailSubject: "Your request",
+		EmailBody: "We have deleted your data and removed all records as requested.", ReceivedAt: time.Now(),
+		NeedsReview: true, Confidence: 0.5, Unverified: true,
+	}); err != nil {
+		t.Fatal(err)
+	}
+	for range 2 {
+		if _, err := Run(context.Background(), store, nil, nil); err != nil {
+			t.Fatal(err)
+		}
+		all, err := store.GetAllBrokerResponses()
+		if err != nil || len(all) != 1 {
+			t.Fatalf("%v %v", all, err)
+		}
+		r := all[0]
+		if r.ResponseType != "success" || !r.NeedsReview || r.Confidence > 0.5 || !r.Unverified {
+			t.Fatalf("hold lost: %+v", r)
+		}
+	}
+}

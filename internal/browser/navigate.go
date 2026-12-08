@@ -3,6 +3,7 @@ package browser
 import (
 	"context"
 	"fmt"
+	"net/url"
 	"strings"
 	"time"
 
@@ -19,12 +20,12 @@ const (
 // autoSubmit, submits it. It stops for a CAPTCHA: a blocking one before the
 // form, or one on the form itself, which is handled by waiting for a person
 // when WaitForUser is set and otherwise reported in the result.
-func (b *Browser) NavigateAndFill(url string, brokerID string, autoSubmit bool) (*FormResult, error) {
-	result := &FormResult{URL: url, BrokerID: brokerID}
+func (b *Browser) NavigateAndFill(pageURL string, brokerID string, autoSubmit bool) (*FormResult, error) {
+	result := &FormResult{URL: pageURL, BrokerID: brokerID}
 
 	// Form URLs can come from untrusted email, so personal data only goes to
 	// known broker domains.
-	if err := b.checkAllowed(url); err != nil {
+	if err := b.checkAllowed(pageURL); err != nil {
 		result.ErrorMessage = err.Error()
 		return result, err
 	}
@@ -38,7 +39,7 @@ func (b *Browser) NavigateAndFill(url string, brokerID string, autoSubmit bool) 
 	ctx, cancel := context.WithTimeout(b.ctx, b.config.Timeout)
 	defer cancel()
 
-	if err := chromedp.Do(ctx, chromedp.Navigate(url)); err != nil {
+	if err := chromedp.Do(ctx, chromedp.Navigate(pageURL)); err != nil {
 		result.ErrorMessage = fmt.Sprintf("navigation failed: %v", err)
 		return result, err
 	}
@@ -122,11 +123,23 @@ func (b *Browser) NavigateAndFill(url string, brokerID string, autoSubmit bool) 
 	return result, nil
 }
 
-// checkAllowed applies the domain allowlist. An empty list means none is
-// configured and passes.
+// plainHTTPOK lets tests drive httptest servers; production only fills https pages.
+var plainHTTPOK bool
+
+// checkAllowed demands https and a host on the allowlist. An empty list
+// refuses everything: personal data never goes to an unvetted page.
 func (b *Browser) checkAllowed(rawURL string) error {
+	u, err := url.Parse(rawURL)
+	if err != nil {
+		return fmt.Errorf("invalid URL: %w", err)
+	}
+	if !plainHTTPOK {
+		if err := requireHTTPS(u); err != nil {
+			return err
+		}
+	}
 	if len(b.allowedDomains) == 0 {
-		return nil
+		return fmt.Errorf("no broker domains allowed for %s", rawURL)
 	}
 	ok, domain, err := matchesAllowedDomain(rawURL, b.allowedDomains)
 	if err != nil {

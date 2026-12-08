@@ -5,6 +5,7 @@
         <div>
             <h1 class="page-title">Request History</h1>
             <p class="lede">Track your data removal requests</p>
+            <p class="mt-1 note">A broker is not emailed again for 25 days after a request is sent. A failed request does not start that wait, so it is retried on the next send. Clear Failed deletes only the failed entries.</p>
         </div>
         <!-- Same report as `delistd export`: for a complaint to a data protection authority -->
         <div class="row-tight">
@@ -85,9 +86,7 @@
     </div>
     {{end}}
 </div>
-<script>
-window.clearFailedLabel = `{{icon "trash" "w-4 h-4"}} Clear Failed`;
-</script>
+
 <script src="/static/js/history.js"></script>
 {{end}}
 

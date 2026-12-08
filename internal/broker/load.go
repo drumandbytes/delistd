@@ -1,6 +1,8 @@
 package broker
 
 import (
+	"crypto/sha256"
+	"encoding/hex"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -58,11 +60,30 @@ func Load(overridePath string) (*BrokerDatabase, error) {
 // loadPublished is the shared list without the user's own entries.
 func loadPublished() (*BrokerDatabase, error) {
 	if p := UserBrokersPath(); p != "" {
-		if _, err := os.Stat(p); err == nil {
+		if _, err := os.Stat(p); err == nil && !downloadedIsStale() {
 			return LoadFromFile(p)
 		}
 	}
 	return Parse(data.BrokersYAML)
+}
+
+func stampPath() string {
+	return filepath.Join(filepath.Dir(UserBrokersPath()), "brokers.stamp")
+}
+
+// embeddedStamp identifies the list built into this binary.
+func embeddedStamp() string {
+	sum := sha256.Sum256(data.BrokersYAML)
+	return hex.EncodeToString(sum[:8])
+}
+
+// downloadedIsStale is true when brokers.yaml was fetched next to a different
+// embedded list, i.e. the binary was upgraded since: the new embedded list
+// wins until the next update-brokers, so an old download cannot pin the list
+// forever. A file without a stamp (fetched by an older version) is kept.
+func downloadedIsStale() bool {
+	saved, err := os.ReadFile(stampPath())
+	return err == nil && strings.TrimSpace(string(saved)) != embeddedStamp()
 }
 
 // LoadList is Load for the commands that work on the configured list (send,

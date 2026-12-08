@@ -18,6 +18,9 @@ var pipelineRank = map[PipelineStatus]int{
 	PipelineConfirmed:            9,
 }
 
+// PipelineRank is a stage's order; unknown stages rank 0.
+func PipelineRank(s PipelineStatus) int { return pipelineRank[s] }
+
 // rankCase is the SQL form of pipelineRank for the status already stored.
 var rankCase = func() string {
 	s := "CASE pipeline_status"

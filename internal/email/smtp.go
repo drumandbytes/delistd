@@ -39,6 +39,11 @@ func (s *SMTPSender) Send(ctx context.Context, msg Message) Result {
 	if err := validateMessage(msg); err != nil {
 		return fail(err)
 	}
+	// "Name <addr>" is a fine From but not a valid MAIL FROM path: the
+	// envelope gets the bare address, the From header the encoded name.
+	from, _ := mail.ParseAddress(msg.From)
+	to, _ := mail.ParseAddress(msg.To)
+	msg.From, msg.To = from.String(), to.String()
 	if strings.ContainsAny(msg.Subject, "\r\n") { // header injection
 		return fail(fmt.Errorf("subject contains invalid characters"))
 	}
@@ -48,19 +53,16 @@ func (s *SMTPSender) Send(ctx context.Context, msg Message) Result {
 		return fail(err)
 	}
 	if auth == nil && s.config.Username != "" {
-		return fail(fmt.Errorf("SMTP auth requires TLS"))
+		return fail(errors.New(authNeedsTLSText))
 	}
 
 	// our own Message-ID, so the one recorded in history is the one the
 	// broker receives and quotes back in In-Reply-To
-	domain := "localhost"
-	if from, err := mail.ParseAddress(msg.From); err == nil {
-		domain = from.Address[strings.LastIndex(from.Address, "@")+1:]
-	}
+	domain := from.Address[strings.LastIndex(from.Address, "@")+1:]
 	messageID := "<" + rand.Text() + "@" + domain + ">"
 
 	raw := []byte(formatMessage(msg, messageID, time.Now()))
-	if err := s.transact(ctx, auth, msg.From, msg.To, raw, s.config.TLS()); err != nil {
+	if err := s.transact(ctx, auth, from.Address, to.Address, raw, s.config.TLS()); err != nil {
 		return fail(sanitizeSMTPError(err, s.config.Host))
 	}
 	return Result{Success: true, MessageID: messageID}
@@ -135,6 +137,12 @@ func plainEnough(text string) bool {
 	return true
 }
 
+// Texts the stored error of an auth problem is reduced to; Batch counts them.
+const (
+	authFailedText   = "SMTP authentication failed"
+	authNeedsTLSText = "SMTP auth requires TLS"
+)
+
 // errAuth marks a failure of the AUTH step. Auth failures are classified by
 // step and reply code, not by text: a broker's "550 not authorized" at RCPT
 // is not a login problem, and Batch stops after MaxAuthFailures of them.
@@ -146,6 +154,16 @@ func isAuthFailure(err error) bool {
 	var tp *textproto.Error
 	return errors.Is(err, errAuth) || errors.As(err, &tp) && (tp.Code == 530 || tp.Code == 535)
 }
+
+// stepError is a failure of one SMTP command, remembering which.
+type stepError struct {
+	what      string
+	err       error
+	recipient bool // the RCPT TO step
+}
+
+func (e *stepError) Error() string { return e.what + ": " + e.err.Error() }
+func (e *stepError) Unwrap() error { return e.err }
 
 // smtpErrors turns a low-level error into a message that is safe to store and
 // show: no server banners, hostnames or credentials. The first matching
@@ -190,7 +208,7 @@ func rateLimitError(host string) error {
 
 func sanitizeSMTPError(err error, host string) error {
 	if isAuthFailure(err) {
-		return errors.New("SMTP authentication failed")
+		return errors.New(authFailedText)
 	}
 	text := strings.ToLower(err.Error())
 	for _, rule := range smtpErrors {
@@ -204,6 +222,13 @@ func sanitizeSMTPError(err error, host string) error {
 		if strings.Contains(text, f) {
 			return rateLimitError(host)
 		}
+	}
+	// the server's own refusal of the recipient is the broker's answer, not a
+	// settings problem; the code is safe to keep, the text may not be
+	var se *stepError
+	var tp *textproto.Error
+	if errors.As(err, &se) && se.recipient && errors.As(err, &tp) && tp.Code >= 500 {
+		return fmt.Errorf("recipient rejected by server (%d)", tp.Code)
 	}
 	return errors.New("SMTP error: check your configuration")
 }
@@ -304,17 +329,11 @@ func (s *SMTPSender) transact(ctx context.Context, auth smtp.Auth, from, to stri
 			return fmt.Errorf("%w: %w", errAuth, err)
 		}
 	}
-	steps := []struct {
-		what string
-		run  func() error
-	}{
-		{"sender rejected", func() error { return client.Mail(from) }},
-		{"recipient rejected", func() error { return client.Rcpt(to) }},
+	if err := client.Mail(from); err != nil {
+		return &stepError{what: "sender rejected", err: err}
 	}
-	for _, step := range steps {
-		if err := step.run(); err != nil {
-			return fmt.Errorf("%s: %w", step.what, err)
-		}
+	if err := client.Rcpt(to); err != nil {
+		return &stepError{what: "recipient rejected", err: err, recipient: true}
 	}
 
 	w, err := client.Data()

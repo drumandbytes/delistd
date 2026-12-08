@@ -29,6 +29,8 @@ func TestValidateCatchesProblems(t *testing.T) {
 		{"truncated", "brokers:\n  - id: a\n    name: A\n    region: us\n", "truncated"},
 		{"duplicate id", fillerYAML("  - id: filler-0\n    name: Dup\n    region: us\n"), "duplicate id"},
 		{"missing name", fillerYAML("  - id: lonely\n    region: us\n"), "missing name"},
+		{"path traversal id", fillerYAML("  - id: \"../evil\"\n    name: Evil\n    region: us\n"), "id must match"},
+		{"upper-case id", fillerYAML("  - id: Upper\n    name: Upper\n    region: us\n"), "id must match"},
 		{"missing id", fillerYAML("  - name: No ID\n    region: us\n"), "missing id"},
 		{"unknown region", fillerYAML("  - id: weird\n    name: Weird\n    region: usa\n"), "unknown region"},
 		{"implausible email", fillerYAML("  - id: bade\n    name: Bad Email\n    region: us\n    email: not-an-email\n"), "implausible email"},

@@ -5,19 +5,14 @@
     'use strict';
 
     const $ = (id) => document.getElementById(id);
-    const csrf = () => document.querySelector('meta[name="csrf-token"]')?.content || '';
+    // the two icons drawn into the progress card come from <template id="broker-icons">
+    const icon = (k) => $('broker-icons').content.querySelector(`[data-k="${k}"]`).innerHTML;
     const progressArea = () => $('send-all-progress');
     let lastSeenBrokerId = null;
 
     // the filter bar is a form, so a refresh sends its current values and the
     // search and filters survive it
     const refreshList = () => htmx.ajax('GET', '/api/brokers', {target: '#broker-list', swap: 'innerHTML', source: '#broker-filters'});
-
-    function esc(text) {
-        const el = document.createElement('div');
-        el.textContent = text;
-        return el.innerHTML;
-    }
 
     const buttons = {
         retry: {btn: 'retry-failed-btn', text: 'retry-failed-text', spinner: 'retry-failed-spinner', label: 'Retry Failed'},
@@ -43,14 +38,14 @@
         progressArea().innerHTML = `
             <div class="card p-4">
                 <div class="flex items-center justify-between mb-2">
-                    <span class="font-medium text-primary">Sending emails...</span>
-                    <button onclick="cancelJob()" class="btn btn-ghost text-sm py-1 px-3 text-error">Cancel</button>
+                    <span class="font-medium text-primary">${esc(t('Sending emails...'))}</span>
+                    <button data-cancel-job class="btn btn-ghost text-sm py-1 px-3 text-error">${esc(t('Cancel'))}</button>
                 </div>
                 <div id="current-broker" class="text-sm text-secondary mb-2"></div>
-                <div class="w-full rounded-full h-2 mb-2" style="background: var(--bg-elevated);">
-                    <div id="progress-bar" class="h-2 rounded-full transition-all" style="width: 0%; background: var(--accent);"></div>
+                <div class="w-full rounded-full h-2 mb-2 bg-elevated">
+                    <div id="progress-bar" class="h-2 rounded-full transition-all progress-fill"></div>
                 </div>
-                <div id="progress-text" class="text-xs text-muted">0 of 0 complete (0 sent, 0 failed)</div>
+                <div id="progress-text" class="text-xs text-muted">${esc(t('{} of {} complete ({} sent, {} failed)', 0, 0, 0, 0))}</div>
             </div>`;
     }
 
@@ -68,11 +63,13 @@
         showMessage(`<div class="alert alert-error"><strong>${esc(t('Error:'))}</strong> ${esc(message)}</div>`);
     }
 
+    const refreshLink = () => `<a href="/brokers" class="underline">${esc(t('Refresh page'))}</a>`;
+    const settingsLink = (href, text) => `<a href="${href}" class="text-accent hover:underline">${esc(text)}</a>`;
+
     function showLost() {
         showMessage(`
             <div class="alert alert-warning px-4 py-3 rounded">
-                <strong>Lost track of this send.</strong> It may have finished, or you switched profiles mid-send.
-                <a href="/brokers" class="underline ml-2">Refresh page</a> to check the latest status.
+                <strong>${esc(t('Lost track of this send.'))}</strong> ${esc(t('It may have finished, or you switched profiles mid-send. {} to check the latest status.', '\u0001')).replace('\u0001', refreshLink())}
             </div>`);
     }
 
@@ -82,21 +79,21 @@
             showMessage(`
                 <div class="alert alert-error">
                     <div class="flex items-start gap-3">
-                        ${window.brokerIcons.warning}
+                        ${icon("warning")}
                         <div>
-                            <h3 class="font-semibold" style="color: var(--text-primary);">Email Authentication Failed</h3>
-                            <p class="text-sm mt-1">Sent ${job.sent} emails before stopping. Your email provider blocked further sends.</p>
-                            <div class="mt-3 p-3 rounded" style="background: var(--bg-surface); border: 1px solid var(--border);">
-                                <p class="font-medium mb-2" style="color: var(--text-primary);">What to do:</p>
-                                <ol class="text-sm space-y-1 list-decimal list-inside" style="color: var(--text-secondary);">
-                                    <li>Check your email account for security alerts</li>
-                                    <li>Generate a new app password with your provider and update it in <a href="/settings" class="text-accent hover:underline">Settings</a></li>
-                                    <li>Wait 24 hours before trying again (rate limits reset daily)</li>
-                                    <li>Check your <a href="/settings" class="text-accent hover:underline">SMTP settings</a> - some providers cap how many emails an app password can send per day</li>
+                            <h3 class="font-semibold text-primary">${esc(t('Email Authentication Failed'))}</h3>
+                            <p class="text-sm mt-1">${esc(t('Sent {} emails before stopping. Your email provider blocked further sends.', job.sent))}</p>
+                            <div class="mt-3 p-3 rounded bg-surface border">
+                                <p class="font-medium mb-2 text-primary">${esc(t('What to do:'))}</p>
+                                <ol class="text-sm space-y-1 list-decimal list-inside text-secondary">
+                                    <li>${esc(t('Check your email account for security alerts'))}</li>
+                                    <li>${esc(t('Generate a new app password with your provider and update it in {}', '\u0001')).replace('\u0001', settingsLink('/settings', t('Settings')))}</li>
+                                    <li>${esc(t('Wait 24 hours before trying again (rate limits reset daily)'))}</li>
+                                    <li>${esc(t('Check your {} - some providers cap how many emails an app password can send per day', '\u0001')).replace('\u0001', settingsLink('/settings', t('SMTP settings')))}</li>
                                 </ol>
                             </div>
-                            <p class="text-sm mt-3" style="color: var(--text-secondary);">
-                                <strong>${left} brokers remaining.</strong> Filter by "Pending" status to send to them later.
+                            <p class="text-sm mt-3 text-secondary">
+                                <strong>${esc(t('{} brokers remaining.', left))}</strong> ${esc(t('Filter by "Pending" status to send to them later.'))}
                             </p>
                         </div>
                     </div>
@@ -105,25 +102,25 @@
             showMessage(`
                 <div class="alert alert-info">
                     <div class="flex items-start gap-3">
-                        ${window.brokerIcons.clock}
+                        ${icon("clock")}
                         <div>
-                            <h3 class="font-semibold" style="color: var(--text-primary);">Daily Limit Reached</h3>
-                            <p class="text-sm mt-1">Sent ${job.sent} emails today.</p>
-                            <p class="text-sm mt-2" style="color: var(--text-secondary);">${left} brokers left. They go out with the next automatic run (<a href="/settings#automation" class="underline">Settings &rarr; Automation</a>), or click Send all again tomorrow.</p>
+                            <h3 class="font-semibold text-primary">${esc(t('Daily Limit Reached'))}</h3>
+                            <p class="text-sm mt-1">${esc(t('Sent {} emails today.', job.sent))}</p>
+                            <p class="text-sm mt-2 text-secondary">${esc(t('{} brokers left. They go out with the next automatic run ({}), or click Send all again tomorrow.', left, '\u0001')).replace('\u0001', `<a href="/settings#automation" class="underline">${esc(t('Settings → Automation'))}</a>`)}</p>
                         </div>
                     </div>
                 </div>`);
         } else if (job.error_type === 'profile') {
             showMessage(`
                 <div class="alert alert-error px-4 py-3 rounded">${esc(job.error)}
-                    <a href="/brokers" class="underline ml-2">Refresh page</a>
+                    <a href="/brokers" class="underline ml-2">${esc(t('Refresh page'))}</a>
                 </div>`);
         } else {
             const cancelled = job.status === 'cancelled';
             showMessage(`
                 <div class="alert ${cancelled ? 'alert-warning' : 'alert-success'} px-4 py-3 rounded">
-                    <strong>${cancelled ? 'Cancelled' : 'Complete'}!</strong> Sent ${job.sent} emails (${job.failed} failed).
-                    <a href="/brokers" class="underline ml-2">Refresh page</a>
+                    <strong>${esc(cancelled ? t('Cancelled!') : t('Complete!'))}</strong> ${esc(t('Sent {} emails ({} failed).', job.sent, job.failed))}
+                    <a href="/brokers" class="underline ml-2">${esc(t('Refresh page'))}</a>
                 </div>`);
         }
     }
@@ -168,10 +165,10 @@
 
     // "failed" is the Retry Failed button: only brokers whose last attempt
     // failed. With no argument the "Advanced send filters" status applies.
-    window.startSendAll = async function (statusOverride) {
+    async function startSendAll(statusOverride) {
         const b = statusOverride === 'failed' ? buttons.retry : buttons.all;
         setDisabled(true);
-        $(b.text).textContent = 'Starting...';
+        $(b.text).textContent = t('Starting...');
         $(b.spinner).classList.remove('hidden');
 
         const status = statusOverride || $('send-status').value;
@@ -191,7 +188,7 @@
         try {
             const resp = await fetch('/api/send-all', {
                 method: 'POST',
-                headers: {'Content-Type': 'application/x-www-form-urlencoded', 'X-CSRF-Token': csrf()},
+                headers: {'Content-Type': 'application/x-www-form-urlencoded'},
                 body: new URLSearchParams(params),
             });
             const data = await resp.json();
@@ -206,17 +203,24 @@
             showError(t('Network error: {}', err.message));
             resetButtons();
         }
-    };
+    }
 
-    window.cancelJob = async function () {
+    async function cancelJob() {
         const jobId = window.delistdJobPoll.jobId;
         if (!jobId) return;
         try {
-            await fetch(`/api/job/${jobId}/cancel`, {method: 'POST', headers: {'X-CSRF-Token': csrf()}});
+            await fetch(`/api/job/${jobId}/cancel`, {method: 'POST'});
         } catch (err) {
             console.error('Error cancelling job:', err);
         }
-    };
+    }
+
+    // delegated: the cancel button is drawn into the progress card
+    document.addEventListener('click', (e) => {
+        const send = e.target.closest('[data-send-all]');
+        if (send) startSendAll(send.dataset.sendAll || undefined);
+        else if (e.target.closest('[data-cancel-job]')) cancelJob();
+    });
 
     window.addEventListener('delistd:job-update', (e) => onJobUpdate(e.detail));
 

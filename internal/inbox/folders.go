@@ -91,8 +91,8 @@ func (m *Monitor) ArchiveEmails(uids []uint32, folder string) error {
 // With UIDPLUS (RFC 4315) the expunge is UID EXPUNGE, which removes only these
 // messages. Without it a plain EXPUNGE removes every \Deleted message in the
 // mailbox, so a flag another client left on other mail would lose that mail;
-// that cannot be closed from here, so it warns when other messages are already
-// flagged and when the number expunged is not ours.
+// that cannot be closed from here, so it refuses to expunge when other messages
+// are already flagged.
 func (m *Monitor) copyAndDelete(set *imap.SeqSet, uids []uint32, folder string) error {
 	if err := m.client.UidCopy(set, folder); err != nil {
 		return fmt.Errorf("failed to copy emails to '%s': %w", folder, err)
@@ -109,10 +109,18 @@ func (m *Monitor) copyAndDelete(set *imap.SeqSet, uids []uint32, folder string) 
 		return nil
 	}
 
-	if others, err := m.deletedUIDsBesides(uids); err != nil {
-		log.Printf("Warning: could not verify \\Deleted flag scope before expunge: %v", err)
-	} else if len(others) > 0 {
-		log.Printf("WARNING: %d message(s) besides the %d just archived are already flagged \\Deleted and will ALSO be removed by this expunge (UIDs: %v) - this server has no UID EXPUNGE to scope the call", len(others), len(uids), others)
+	// A plain EXPUNGE would also destroy mail another client flagged \Deleted.
+	// Leave ours unexpunged (unflagged); the copy exists and the next scan's
+	// dedupe copes with the original still sitting in the inbox.
+	others, err := m.deletedUIDsBesides(uids)
+	if err != nil || len(others) > 0 {
+		if uerr := m.client.UidStore(set, imap.FormatFlagsOp(imap.RemoveFlags, true), []interface{}{imap.DeletedFlag}, nil); uerr != nil {
+			log.Printf("Warning: could not clear \\Deleted on the archived emails: %v", uerr)
+		}
+		if err != nil {
+			return fmt.Errorf("not expunging: could not check for other \\Deleted mail: %w", err)
+		}
+		return fmt.Errorf("not expunging: %d other message(s) are flagged \\Deleted and this server has no UID EXPUNGE to spare them (UIDs: %v)", len(others), others)
 	}
 
 	gone := make(chan uint32, len(uids)+8)

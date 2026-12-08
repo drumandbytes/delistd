@@ -1,4 +1,4 @@
-// Behaviour every page shares: CSRF on HTMX requests, the phone menu, the
+// Behaviour every page shares: t() and esc(), the phone menu, the
 // profile switcher, and polling of a running send job so it stays visible
 // wherever you navigate.
 (function () {
@@ -11,6 +11,12 @@
     document.querySelectorAll('#js-strings')[0]?.content.querySelectorAll('[data-k]').forEach((el) => {
         strings[el.dataset.k] = el.textContent;
     });
+    // HTML-escape text for innerHTML; page scripts call it from handlers.
+    window.esc = (text) => {
+        const el = document.createElement('div');
+        el.textContent = text;
+        return el.innerHTML;
+    };
     window.t = (key, ...args) => args.reduce((s, a) => s.replace('{}', () => a), strings[key] || key);
 
     document.addEventListener('DOMContentLoaded', () => {
@@ -26,12 +32,6 @@
             form.addEventListener('input', sync);
             sync();
         });
-        const token = document.querySelector('meta[name="csrf-token"]');
-        if (token) {
-            document.body.addEventListener('htmx:configRequest', (evt) => {
-                evt.detail.headers['X-CSRF-Token'] = token.content;
-            });
-        }
 
         const menu = document.querySelector('.mobile-menu');
         if (menu) {
@@ -45,6 +45,41 @@
 
         document.querySelectorAll('select[data-autosubmit]').forEach((sel) =>
             sel.addEventListener('change', () => sel.form.submit()));
+    });
+
+    // Clicking a .copy-field copies its data-value and flashes it green for half a second.
+    document.addEventListener('click', async (e) => {
+        const field = e.target.closest('.copy-field');
+        if (!field) return;
+        try {
+            await navigator.clipboard.writeText(field.dataset.value);
+            field.classList.add('tint-success');
+            setTimeout(() => field.classList.remove('tint-success'), 500);
+        } catch (err) {
+            console.error('Failed to copy:', err);
+        }
+    });
+
+    // The manual-send page's "Copy email text" button.
+    document.addEventListener('click', async (e) => {
+        const btn = e.target.closest('[data-copy-email]');
+        if (!btn) return;
+        const text = 'To: ' + btn.dataset.to + '\nSubject: ' + btn.dataset.subject + '\n\n' +
+            document.getElementById('email-body').textContent;
+        try {
+            await navigator.clipboard.writeText(text);
+        } catch (err) {
+            console.error('Failed to copy:', err);
+            return;
+        }
+        const orig = btn.textContent;
+        btn.textContent = t('Copied');
+        setTimeout(() => { btn.textContent = orig; }, 1500);
+    });
+
+    // An HTMX target marked data-swap-errors shows a 500 fragment instead of keeping the old content.
+    document.body.addEventListener('htmx:beforeSwap', (e) => {
+        if (e.detail.xhr.status === 500 && e.detail.target.hasAttribute('data-swap-errors')) e.detail.shouldSwap = true;
     });
 
     // Job polling. The job runs on the server whatever is watching it. A page

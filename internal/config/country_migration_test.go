@@ -128,3 +128,42 @@ func TestLoadIgnoresLegacyProfileWhenProfilesExist(t *testing.T) {
 		t.Fatalf("load = %+v, %v", cfg, err)
 	}
 }
+
+// Load is called under config.Lock (Update, token rotation): it must not wait
+// for that lock, and must leave the file for a later Load to migrate.
+func TestLoadMigrationSkipsWriteWhileLockHeld(t *testing.T) {
+	orig := "profiles:\n  - id: default\n    first_name: A\n    last_name: B\n    email: a@b.co\n    country: Germany\n"
+	p := writeCfg(t, orig)
+	release, err := Lock(p)
+	if err != nil {
+		t.Fatal(err)
+	}
+	cfg, err := Load(p) // would deadlock for lockTimeout if it took the lock
+	release()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if cfg.Profiles[0].Country != "DE" {
+		t.Errorf("in-memory config not migrated: %q", cfg.Profiles[0].Country)
+	}
+	if now, _ := os.ReadFile(p); string(now) != orig {
+		t.Errorf("file rewritten while the lock was held:\n%s", now)
+	}
+	if _, err := Load(p); err != nil {
+		t.Fatal(err)
+	}
+	if now, _ := os.ReadFile(p); !strings.Contains(string(now), "country: DE") {
+		t.Errorf("the next Load did not migrate:\n%s", now)
+	}
+}
+
+func TestLoadWithoutPasswordsDoesNotRewrite(t *testing.T) {
+	orig := "profiles:\n  - id: default\n    first_name: A\n    last_name: B\n    email: a@b.co\n    country: Germany\n"
+	p := writeCfg(t, orig)
+	if _, err := LoadWithoutPasswords(p); err != nil {
+		t.Fatal(err)
+	}
+	if now, _ := os.ReadFile(p); string(now) != orig {
+		t.Errorf("read-only load rewrote the file:\n%s", now)
+	}
+}

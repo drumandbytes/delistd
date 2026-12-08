@@ -189,6 +189,21 @@ func isTracker(lower string) bool {
 		strings.HasSuffix(lower, ".png") && strings.Contains(lower, "pixel")
 }
 
+// onDomain reports whether rawURL's host is domain or a subdomain of it. The
+// host is compared, not the whole URL, so "?ref=spokeo.com" earns nothing.
+func onDomain(rawURL, domain string) bool {
+	domain = strings.ToLower(strings.TrimSpace(domain))
+	if domain == "" {
+		return false
+	}
+	u, err := url.Parse(rawURL)
+	if err != nil {
+		return false
+	}
+	host := strings.ToLower(u.Hostname())
+	return host == domain || strings.HasSuffix(host, "."+domain)
+}
+
 // GetPrimaryFormURL picks the likeliest opt-out form: the best-scoring form
 // link, with a bonus for one on the broker's own domain. Ties go to the link
 // that came first.
@@ -201,7 +216,7 @@ func GetPrimaryFormURL(urls ExtractedURLs, brokerDomain string) string {
 		if score < 0 {
 			continue
 		}
-		if domain != "" && strings.Contains(lower, domain) {
+		if onDomain(u, domain) {
 			score += sameSiteBonus
 		}
 		if best == "" || score > bestScore {
@@ -215,7 +230,7 @@ func GetPrimaryFormURL(urls ExtractedURLs, brokerDomain string) string {
 // and otherwise takes the first one.
 func GetPrimaryConfirmationURL(urls ExtractedURLs, brokerDomain string) string {
 	for _, u := range urls.ConfirmationURLs {
-		if strings.Contains(strings.ToLower(u), brokerDomain) {
+		if onDomain(u, brokerDomain) {
 			return u
 		}
 	}

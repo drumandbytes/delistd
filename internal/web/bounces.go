@@ -47,6 +47,7 @@ func (s *Server) handleAPIBounces(w http.ResponseWriter, r *http.Request) {
 		fmt.Fprintf(&b, `<p class="mt-2 text-xs text-muted">%d other bounce(s) were ignored: no address could be read, the address isn't in the broker list, or Delistd never emailed it.</p>`, skipped)
 	}
 	b.WriteString(`</div>`)
+	w.Header().Set("Content-Type", "text/html; charset=utf-8")
 	_, _ = fmt.Fprint(w, b.String())
 }
 
@@ -71,6 +72,7 @@ func (s *Server) handleAPIBouncesClear(w http.ResponseWriter, r *http.Request) {
 		writeScanAlert(w, "error", "Cleared, but reloading the broker list failed:", err.Error())
 		return
 	}
+	w.Header().Set("Content-Type", "text/html; charset=utf-8")
 	_, _ = fmt.Fprintf(w, `<div class="alert alert-success"><strong>Cleared %d broker email address(es).</strong> The brokers are kept and ready for a new address.</div>`, len(cleared))
 }
 

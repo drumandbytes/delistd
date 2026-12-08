@@ -17,7 +17,6 @@ const (
 	JobStatusCompleted JobStatus = "completed"
 	JobStatusCancelled JobStatus = "cancelled"
 	JobStatusPaused    JobStatus = "paused" // the daily limit was reached
-	JobStatusError     JobStatus = "error"  // stopped on an auth or config error
 )
 
 // jobRetention is how long a finished job stays in memory. Jobs are kept
@@ -97,7 +96,10 @@ func (j *Job) StopWithError(errorType, message string) {
 
 // Pause marks the job as stopped by the daily limit.
 func (j *Job) Pause(daySent int, message string) {
-	j.locked(func() { j.DaySent, j.Status, j.Error = daySent, JobStatusPaused, message })
+	j.locked(func() {
+		j.finish(JobStatusPaused)
+		j.DaySent, j.Error = daySent, message
+	})
 }
 
 // SetDailyLimit records the limit the job runs under.
@@ -117,7 +119,7 @@ func (j *Job) Cancel() {
 	})
 }
 
-// GetStatus is the job's current status.
+// GetStatus returns the status, taking the job lock.
 func (j *Job) GetStatus() JobStatus {
 	j.mu.Lock()
 	defer j.mu.Unlock()

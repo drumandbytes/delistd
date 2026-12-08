@@ -313,10 +313,13 @@ func TestMachineIDFallsBackToHostname(t *testing.T) {
 	old := machineID
 	t.Cleanup(func() { machineID = old })
 	for name, fn := range map[string]func() (string, error){
-		"error":    func() (string, error) { return "", errors.New("no id") },
-		"empty id": func() (string, error) { return "", nil },
+		"absent":  func() (string, error) { return "", errNoMachineID },
+		"no file": func() (string, error) { return "", os.ErrNotExist },
 	} {
 		machineID = fn
+		if err := checkMachineID(); err != nil {
+			t.Errorf("%s: %v", name, err)
+		}
 		enc := encryptSecret("pw")
 		if got, err := decryptSecret(enc); err != nil || got != "pw" {
 			t.Errorf("%s: round trip = %q, %v", name, got, err)
@@ -488,5 +491,48 @@ func TestLoadWithoutPasswordsSkipsMachineID(t *testing.T) {
 	}
 	if again.Email.SMTP.Password != "shared-smtp-secret" || again.Inbox.Password != "shared-imap-secret" {
 		t.Fatal("Save after LoadWithoutPasswords lost or double-encrypted a password")
+	}
+}
+
+// A lookup that fails once must not let Save encrypt under the hostname: the
+// password would not decrypt after the lookup works again.
+func TestSaveRefusesNewPasswordWhenMachineIDLookupFails(t *testing.T) {
+	old := machineID
+	t.Cleanup(func() { machineID = old })
+	for name, fn := range map[string]func() (string, error){
+		"error": func() (string, error) { return "", errors.New("ioreg failed") },
+		"empty": func() (string, error) { return "", nil },
+	} {
+		machineID = fn
+		path := t.TempDir() + "/config.yaml"
+		cfg := &Config{}
+		cfg.Email.SMTP.Password = "pw"
+		if err := Save(path, cfg); err == nil {
+			t.Errorf("%s: Save with a new password succeeded", name)
+		}
+		if _, err := os.Stat(path); err == nil {
+			t.Errorf("%s: file written", name)
+		}
+		// nothing to encrypt: still fine
+		if err := Save(path, &Config{}); err != nil {
+			t.Errorf("%s: Save without passwords: %v", name, err)
+		}
+	}
+}
+
+func TestSetPassphraseProtectionIsAllOrNothing(t *testing.T) {
+	withMachineID(t, "m")
+	t.Cleanup(func() { SetPassphrase("") })
+	cfg := &Config{}
+	cfg.Email.SMTP.Password = "plain-smtp"
+	cfg.Inbox.Password = "enc:v1:AAAA" // undecryptable
+	if err := cfg.SetPassphraseProtection("new-pass-1"); err == nil {
+		t.Fatal("want an error for the undecryptable password")
+	}
+	if cfg.Email.SMTP.Password != "plain-smtp" || cfg.Inbox.Password != "enc:v1:AAAA" || cfg.PassphraseProtected {
+		t.Errorf("config changed despite the failure: %+v", cfg)
+	}
+	if PassphraseUnlocked() {
+		t.Error("passphrase set despite the failure")
 	}
 }

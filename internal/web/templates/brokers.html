@@ -7,14 +7,14 @@
             <p class="lede">{{.Total}} brokers in database</p>
         </div>
         <div class="flex flex-wrap gap-2 items-center sm:ml-auto">
-        <a href="/export/drafts.zip" class="btn btn-secondary" title="Download every in-scope removal email as a .eml file to send by hand, then use Mark sent">Download drafts (.zip)</a>
+        <a href="/export/drafts.zip" class="btn btn-secondary" title="One .eml file per in-scope broker that has an email address. Open each in your mail app and send it yourself, then use Mark sent. Nothing is sent from here.">Download drafts (.zip)</a>
         <a href="/brokers/new" class="btn btn-secondary" title="Add a broker that's missing from the list - kept on your machine, safe from list updates">+ Add broker</a>
         {{if not .ManualMode}}
         <div class="flex flex-wrap gap-2">
             <button
                 id="retry-failed-btn"
                 class="btn btn-danger"
-                onclick="startSendAll('failed')"
+                data-send-all="failed"
                 title="Re-send to brokers whose last attempt failed"
             >
                 {{icon "refresh" "w-5 h-5"}}
@@ -26,7 +26,7 @@
             <button
                 id="send-all-btn"
                 class="btn btn-primary"
-                onclick="startSendAll()"
+                data-send-all=""
             >
                 {{icon "send" "w-5 h-5"}}
                 <span id="send-all-text">Send to All</span>
@@ -76,7 +76,7 @@
             <div class="flex flex-col gap-4 md:flex-row">
                 <div class="flex-1 relative">
                     {{icon "search" "absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted pointer-events-none"}}
-                    <input type="text" id="broker-search" name="search" placeholder="Search by ID, name, or email..." value="{{.Search}}" class="input pl-10">
+                    <input type="text" id="broker-search" name="search" aria-label="Search brokers" placeholder="Search by ID, name, or email..." value="{{.Search}}" class="input pl-10">
                 </div>
                 <div class="flex flex-wrap gap-3 items-center">
                     {{range .Filters}}
@@ -134,10 +134,10 @@
     </p>
 </div>
 
-<script>
-// the two icons the script draws into the progress card
-window.brokerIcons = {warning: `{{icon "warning" "w-6 h-6 flex-shrink-0 mt-0.5"}}`, clock: `{{icon "clock" "w-6 h-6 flex-shrink-0 mt-0.5"}}`};
-</script>
+<template id="broker-icons">
+    <span data-k="warning">{{icon "warning" "w-6 h-6 flex-shrink-0 mt-0.5"}}</span>
+    <span data-k="clock">{{icon "clock" "w-6 h-6 flex-shrink-0 mt-0.5"}}</span>
+</template>
 <script src="/static/js/brokers.js"></script>
 {{end}}
 
