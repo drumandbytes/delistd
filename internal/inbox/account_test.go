@@ -29,13 +29,75 @@ func TestAccountMatcher(t *testing.T) {
 		{"free-mail address", Email{From: "privacy@gmail.com", FromDomain: "gmail.com", ReceivedAt: now}, 2},
 		{"free-mail neighbour", Email{From: "someone@gmail.com", FromDomain: "gmail.com", ReceivedAt: now}, 0},
 		{"older than the request", Email{From: "support@kick.com", FromDomain: "kick.com", ReceivedAt: sent.Add(-time.Hour)}, 0},
+		{"zero date is unknown, not before", Email{From: "support@kick.com", FromDomain: "kick.com"}, 1},
+		{"server date wins over a forged Date header", Email{From: "support@kick.com", FromDomain: "kick.com", ReceivedAt: now, Arrived: sent.Add(-time.Hour)}, 0},
+		{"thread skips the date check", Email{InReplyTo: "<abc@delistd>", From: "t@zendesk.example", FromDomain: "zendesk.example", ReceivedAt: sent.Add(-time.Hour)}, 1},
 		{"stranger", Email{From: "x@other.example", FromDomain: "other.example", ReceivedAt: now}, 0},
 	}
 	for _, c := range cases {
-		r, ok := m.match(c.e)
+		r, _, ok := m.matchHow(c.e)
 		if (c.want != 0) != ok || (ok && r.ID != c.want) {
 			t.Errorf("%s: got %d %v, want %d", c.name, r.ID, ok, c.want)
 		}
+	}
+}
+
+func TestAccountMatcherSharedAddressAcrossProfiles(t *testing.T) {
+	sent := time.Now().Add(-time.Hour)
+	m := newAccountMatcher([]history.AccountRequest{
+		{ID: 1, ProfileID: "jane", PlatformID: "kick", To: "support@kick.com", MessageID: "<a@delistd>", SentAt: sent},
+		{ID: 2, ProfileID: "joe", PlatformID: "kick", To: "support@kick.com", MessageID: "<b@delistd>", SentAt: sent},
+	})
+	e := Email{From: "support@kick.com", FromDomain: "kick.com", ReceivedAt: time.Now()}
+	if r, _, ok := m.matchHow(e); ok {
+		t.Errorf("guessed profile %s for an unthreaded reply", r.ProfileID)
+	}
+	e.InReplyTo = "<b@delistd>"
+	if r, kind, ok := m.matchHow(e); !ok || r.ID != 2 || kind != matchThread {
+		t.Errorf("thread match: %+v %v %v", r, kind, ok)
+	}
+}
+
+// An unthreaded mail from the very address we wrote to that does not read as
+// a reply (a newsletter, a forged sender) is neither stored nor moved.
+func TestScanAccountRepliesLeavesAddressOnlyNewsletterInPlace(t *testing.T) {
+	f := newIMAPFixture(t, true)
+	f.Deliver(t, "INBOX", "support@kick.com", "Our weekly update", "Big news this week")
+	before := f.Count(t, "INBOX")
+	m := f.connect(t)
+	store, err := history.NewStore(filepath.Join(t.TempDir(), "history.db"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = store.Close() }()
+	_ = store.AddAccountRequest(&history.AccountRequest{ProfileID: "jane", PlatformID: "kick", To: "support@kick.com", Subject: "s", Body: "b",
+		Method: history.AccountMailSMTP, Status: "sent", SentAt: time.Now().Add(-time.Hour)})
+	if n, err := m.ScanAccountReplies(context.Background(), store, 7); err != nil || n != 0 {
+		t.Fatalf("scan: %d, %v", n, err)
+	}
+	if f.Count(t, "INBOX") != before || f.Count(t, "Delistd") != 0 {
+		t.Errorf("moved an address-only newsletter: INBOX %d (was %d), Delistd %d", f.Count(t, "INBOX"), before, f.Count(t, "Delistd"))
+	}
+}
+
+// A guessed match never stores "success": the page would claim a deletion.
+func TestScanAccountRepliesGuessNeverStoresSuccess(t *testing.T) {
+	f := newIMAPFixture(t, true)
+	f.Deliver(t, "INBOX", "legal@kick.com", "Account deletion", "We have deleted your account and all data.")
+	before := f.Count(t, "INBOX")
+	m := f.connect(t)
+	store, err := history.NewStore(filepath.Join(t.TempDir(), "history.db"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = store.Close() }()
+	_ = store.AddAccountRequest(&history.AccountRequest{ProfileID: "jane", PlatformID: "kick", To: "support@kick.com", Subject: "s", Body: "b",
+		Method: history.AccountMailSMTP, Status: "sent", SentAt: time.Now().Add(-time.Hour)})
+	if n, _ := m.ScanAccountReplies(context.Background(), store, 7); n != 0 {
+		t.Errorf("stored %d guessed replies", n)
+	}
+	if f.Count(t, "INBOX") != before {
+		t.Error("moved a guessed match")
 	}
 }
 
@@ -66,7 +128,7 @@ func TestScanAccountReplies(t *testing.T) {
 		t.Run("mode="+mode, func(t *testing.T) {
 			f := newIMAPFixture(t, true)
 			f.cfg.AccountReplies = mode
-			f.Deliver(t, "INBOX", "support@kick.com", "Re: Account deletion request", "Your account has been deleted.")
+			f.Deliver(t, "INBOX", "support@kick.com", "Re: Account deletion request", "We have deleted your account and all data.")
 			f.Deliver(t, "INBOX", "friend@other.example", "Lunch?", "Noon?")
 			before := f.Count(t, "INBOX")
 			m := f.connect(t)
