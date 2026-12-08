@@ -112,7 +112,7 @@ func legalBasisFor(templateName string) string {
 	case "popia":
 		return "South Africa POPIA, section 24 and section 11(3). A response within 30 days was requested; the Act sets no fixed deadline."
 	case "cpa":
-		return "Colorado Privacy Act (CPA), C.R.S. § 6-1-1306 (Right to Delete & Opt Out). The controller must respond within 45 days."
+		return "Colorado Privacy Act (CPA), C.R.S. § 6-1-1306(1)(d) (Right to Delete). The controller must respond within 45 days, extendable once by 45 days with notice (§ 6-1-1306(2))."
 	default:
 		return "Multiple privacy laws (GDPR, CCPA/CPRA, VCDPA, CPA). A response within 30 days was requested."
 	}

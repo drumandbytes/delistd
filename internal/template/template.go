@@ -29,7 +29,7 @@ var subjects = map[string]string{
 	"gdpr": "GDPR Data Erasure Request - Article 17 Right to Erasure",
 	"ccpa": "CCPA Data Deletion Request - Right to Delete Personal Information",
 
-	"cpa":  "Colorado Privacy Act (CPA) Request - Deletion & Opt-Out of Sale of Personal Data",
+	"cpa":     "Colorado Privacy Act (CPA) Request - Deletion & Opt-Out of Sale of Personal Data",
 	"lgpd":    "Solicitação de eliminação de dados pessoais - LGPD art. 18",
 	"lfpdppp": "Solicitud de cancelación de datos personales (derechos ARCO) - LFPDPPP",
 	"lpdp":    "Solicitud de supresión de datos personales - Ley 25.326 art. 16",
