@@ -453,12 +453,6 @@ brokers:
       category: marketing
       notes: Credit reporting agency. Its compliance and privacy contact is compliance@advcredit.com (info@advcredit.com is the general address), per its data controller notice, confirmed by the user on 2026-12-08.
       researched: "2026-12-08"
-    - id: advantage-sales-marketing
-      name: Advantage Sales & Marketing LLC
-      email: alex@take5mg.com
-      website: https://www.take5mg.com/
-      region: us
-      category: marketing
     - id: advisortarget
       name: Advisortarget, LLC
       email: ""
