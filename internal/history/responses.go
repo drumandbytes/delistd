@@ -180,17 +180,62 @@ func (s *Store) MarkBrokerResponseReviewed(id int64, profileID string) error {
 		confidence = CASE WHEN response_type = 'no_data_held' THEN 1.0 ELSE confidence END WHERE id = ? AND profile_id = ?`, id, profileID); err != nil {
 		return fmt.Errorf("failed to mark broker response reviewed: %w", err)
 	}
-	switch r.ResponseType {
-	case "no_data_held":
-		return s.ResolveNoData(profileID, r.BrokerID, false)
-	case "success":
-		// a reply older than the latest send answers an earlier request
-		bs, err := s.GetBrokerStatus(profileID, r.BrokerID)
-		if err == nil && !r.ReceivedAt.Before(bs.LastSent.Truncate(time.Second)) {
-			return s.OverridePipelineStatus(profileID, r.BrokerID, PipelineConfirmed)
-		}
+	if r.ResponseType == "success" || r.ResponseType == "no_data_held" {
+		return s.applyReplyStatus(r, r.ResponseType)
 	}
 	return nil
+}
+
+// ManualReplyStatus maps the reply types a person may assign by hand to the
+// stage the broker's latest request moves to.
+var ManualReplyStatus = map[string]PipelineStatus{
+	"success":               PipelineConfirmed,
+	"no_data_held":          PipelineNoData,
+	"form_required":         PipelineFormRequired,
+	"confirmation_required": PipelineAwaitingConfirmation,
+	"rejected":              PipelineRejected,
+}
+
+// ErrBadReplyType is returned by SetBrokerResponseType for a type a person
+// cannot assign.
+var ErrBadReplyType = errors.New("unknown reply type")
+
+// SetBrokerResponseType is a person classifying a reply the classifier could
+// not (or got wrong): the type is stored with full confidence, the review
+// flags clear, a rescan leaves it alone, and the broker's request moves to the
+// matching stage as if the reply had arrived classified that way. sql.ErrNoRows
+// when no such reply exists for the profile.
+func (s *Store) SetBrokerResponseType(id int64, profileID, responseType string) error {
+	if _, ok := ManualReplyStatus[responseType]; !ok {
+		return ErrBadReplyType
+	}
+	profileID = normalizeProfileID(profileID)
+	r, err := s.GetBrokerResponseByID(id, profileID)
+	if err != nil {
+		return err
+	}
+	if r == nil {
+		return sql.ErrNoRows
+	}
+	if _, err := s.exec(`UPDATE broker_responses SET response_type = ?, confidence = 1.0, needs_review = 0,
+		unverified = 0, reviewed = 1, processed_at = ? WHERE id = ? AND profile_id = ?`, responseType, time.Now(), id, profileID); err != nil {
+		return fmt.Errorf("failed to set broker response type: %w", err)
+	}
+	return s.applyReplyStatus(r, responseType)
+}
+
+// applyReplyStatus moves the broker's latest request for a person-accepted
+// reply. A reply older than the latest send answers an earlier request, so it
+// leaves the stage alone (a no-data reply resolves its tasks regardless).
+func (s *Store) applyReplyStatus(r *BrokerResponse, responseType string) error {
+	if responseType == "no_data_held" {
+		return s.ResolveNoData(r.ProfileID, r.BrokerID, false)
+	}
+	bs, err := s.GetBrokerStatus(r.ProfileID, r.BrokerID)
+	if err != nil || r.ReceivedAt.Before(bs.LastSent.Truncate(time.Second)) {
+		return nil
+	}
+	return s.OverridePipelineStatus(r.ProfileID, r.BrokerID, ManualReplyStatus[responseType])
 }
 
 // GetAllBrokerResponses returns every reply of every profile, for

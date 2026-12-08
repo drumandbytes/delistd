@@ -215,3 +215,24 @@ func TestRunKeepsTheUnverifiedSenderHold(t *testing.T) {
 		}
 	}
 }
+
+// A reply a person typed by hand keeps that type through a rescan.
+func TestRunLeavesReviewedRepliesAlone(t *testing.T) {
+	store, err := history.NewStore(filepath.Join(t.TempDir(), "history.db"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = store.Close() }()
+	seed(t, store, "1", "acme", "unknown", "Your request", "We have deleted your data and removed all records as requested.")
+	rs, _ := store.GetBrokerResponses("default", "", false, 10)
+	if err := store.SetBrokerResponseType(rs[0].ID, "default", "rejected"); err != nil {
+		t.Fatal(err)
+	}
+	sum, err := Run(context.Background(), store, nil, nil)
+	if err != nil || sum.Updated != 0 || sum.Rejected != 1 {
+		t.Fatalf("summary = %+v, %v", sum, err)
+	}
+	if got, _ := store.GetBrokerResponseByID(rs[0].ID, "default"); got.ResponseType != "rejected" {
+		t.Errorf("type after rescan = %q, want rejected", got.ResponseType)
+	}
+}

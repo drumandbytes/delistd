@@ -214,3 +214,64 @@ func TestMarkReviewedAppliesSuccessReply(t *testing.T) {
 		t.Error("review page missing")
 	}
 }
+
+// A person can set any reply's type from the review page: the type sticks,
+// the flags clear, and the broker's request moves to the matching stage.
+func TestSetReplyTypeFromReviewPage(t *testing.T) {
+	for _, c := range []struct {
+		typ   string
+		stage history.PipelineStatus
+	}{
+		{"success", history.PipelineConfirmed},
+		{"no_data_held", history.PipelineNoData},
+		{"form_required", history.PipelineFormRequired},
+		{"confirmation_required", history.PipelineAwaitingConfirmation},
+		{"rejected", history.PipelineRejected},
+	} {
+		t.Run(c.typ, func(t *testing.T) {
+			s := smokeServer(t)
+			if err := s.historyStore.Add(&history.Record{ProfileID: "default", BrokerID: "spokeo", BrokerName: "Spokeo", Email: "privacy@spokeo.com",
+				Status: history.StatusSent, SentAt: time.Now().Add(-time.Hour)}); err != nil {
+				t.Fatal(err)
+			}
+			resp := &history.BrokerResponse{ProfileID: "default", BrokerID: "spokeo", BrokerName: "Spokeo", ResponseType: "unknown",
+				EmailFrom: "privacy@spokeo.com", EmailSubject: "Re: request", EmailBody: "We hold nothing.", Confidence: 0.2,
+				NeedsReview: true, ReceivedAt: time.Now()}
+			if err := s.historyStore.AddBrokerResponse(resp); err != nil {
+				t.Fatal(err)
+			}
+			rec := post(t, s, fmt.Sprintf("/api/pipeline/responses/%d/type", resp.ID), url.Values{"type": {c.typ}})
+			if rec.Code != http.StatusFound {
+				t.Fatalf("set type: %d %s", rec.Code, rec.Body.String())
+			}
+			got, err := s.historyStore.GetBrokerResponseByID(resp.ID, "default")
+			if err != nil || got == nil || got.ResponseType != c.typ || got.NeedsReview || !got.Reviewed || got.Confidence != 1 {
+				t.Errorf("stored reply = %+v, %v", got, err)
+			}
+			if stats, _ := s.historyStore.GetPipelineStats("default"); stats[c.stage] != 1 {
+				t.Errorf("pipeline after %s = %v, want one %s", c.typ, stats, c.stage)
+			}
+		})
+	}
+}
+
+func TestSetReplyTypeRejectsBadInput(t *testing.T) {
+	s := smokeServer(t)
+	resp := &history.BrokerResponse{ProfileID: "default", BrokerID: "spokeo", BrokerName: "Spokeo", ResponseType: "unknown",
+		EmailFrom: "privacy@spokeo.com", EmailSubject: "Hi", NeedsReview: true, ReceivedAt: time.Now()}
+	if err := s.historyStore.AddBrokerResponse(resp); err != nil {
+		t.Fatal(err)
+	}
+	path := fmt.Sprintf("/api/pipeline/responses/%d/type", resp.ID)
+	for _, typ := range []string{"", "bounced", "pending", "nonsense"} {
+		if rec := post(t, s, path, url.Values{"type": {typ}}); rec.Code != http.StatusBadRequest {
+			t.Errorf("type %q: %d, want 400", typ, rec.Code)
+		}
+	}
+	if rec := post(t, s, "/api/pipeline/responses/999/type", url.Values{"type": {"success"}}); rec.Code != http.StatusNotFound {
+		t.Errorf("missing reply: %d, want 404", rec.Code)
+	}
+	if got, _ := s.historyStore.GetBrokerResponseByID(resp.ID, "default"); got.ResponseType != "unknown" || got.Reviewed {
+		t.Errorf("a rejected request changed the reply: %+v", got)
+	}
+}

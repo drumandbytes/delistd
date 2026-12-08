@@ -49,7 +49,31 @@ func Run(ctx context.Context, store *history.Store, inboxes []config.InboxConfig
 		log.Printf("Updated %d records with email bodies from IMAP", sum.BodiesUpdated)
 	}
 
+	count := func(t inbox.ResponseType) {
+		switch t {
+		case inbox.ResponseSuccess:
+			sum.Success++
+		case inbox.ResponseFormRequired:
+			sum.FormRequired++
+		case inbox.ResponseConfirmationRequired:
+			sum.ConfirmRequired++
+		case inbox.ResponseNoData:
+			sum.NoData++
+		case inbox.ResponseRejected:
+			sum.Rejected++
+		case inbox.ResponsePending:
+			sum.Pending++
+		default:
+			sum.Unknown++
+		}
+	}
+
 	for _, resp := range responses {
+		if resp.Reviewed { // a person decided: a rescan must not undo it
+			sum.Unchanged++
+			count(inbox.ResponseType(resp.ResponseType))
+			continue
+		}
 		var newType inbox.ResponseType
 		var confidence float64
 		var needsReview bool
@@ -85,22 +109,7 @@ func Run(ctx context.Context, store *history.Store, inboxes []config.InboxConfig
 			}
 		}
 
-		switch newType {
-		case inbox.ResponseSuccess:
-			sum.Success++
-		case inbox.ResponseFormRequired:
-			sum.FormRequired++
-		case inbox.ResponseConfirmationRequired:
-			sum.ConfirmRequired++
-		case inbox.ResponseNoData:
-			sum.NoData++
-		case inbox.ResponseRejected:
-			sum.Rejected++
-		case inbox.ResponsePending:
-			sum.Pending++
-		default:
-			sum.Unknown++
-		}
+		count(newType)
 	}
 	return sum, nil
 }
