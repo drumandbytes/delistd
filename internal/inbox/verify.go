@@ -53,18 +53,14 @@ func (e *Email) Authenticated() bool {
 // registrable domain, so a forged header naming mx.google.com does nothing on
 // a self-hosted inbox.
 var providerAuthIDs = []struct{ hosts, ids []string }{
-	// mx.google.com: certain
+	// No vendor doc publishes these ids; both are from real headers quoted by
+	// third parties (mx.google.com, mx5.messagingengine.com).
 	{[]string{"gmail.com", "googlemail.com", "google.com"}, []string{"google.com"}},
-	// mx5.messagingengine.com: certain
 	{[]string{"fastmail.com", "messagingengine.com"}, []string{"messagingengine.com"}},
-	// consumer Outlook uses hotmail.com/outlook.com; *.protection.outlook.com is Exchange Online: fairly sure
-	{[]string{"outlook.com", "office365.com", "hotmail.com", "live.com"}, []string{"outlook.com", "office365.com", "hotmail.com", "live.com"}},
-	// not checked against a real header
-	{[]string{"me.com", "icloud.com"}, []string{"icloud.com", "me.com"}},
-	// mta*.mail.yahoo.com: fairly sure
-	{[]string{"yahoo.com", "ymail.com", "aol.com"}, []string{"yahoo.com", "aol.com"}},
-	// mailin*.protonmail.ch: fairly sure; Proton Bridge serves IMAP from loopback
-	{[]string{"protonmail.ch", "proton.me", "protonmail.com", "localhost", "127.0.0.1", "::1"}, []string{"protonmail.ch", "proton.me"}},
+	// mtaNNNN.mail.<dc>.yahoo.com from public mailing-list archives. AOL, iCloud,
+	// Proton and consumer Outlook: no verifiable id, so no entry; set
+	// inbox.auth_server_id. (aol.com/me.com hosts still match their own domain.)
+	{[]string{"yahoo.com", "ymail.com"}, []string{"yahoo.com"}},
 }
 
 func hostIs(host, suffix string) bool { return host == suffix || strings.HasSuffix(host, "."+suffix) }
@@ -82,7 +78,11 @@ func trustedAuthResults(cfg config.InboxConfig, value string) string {
 	if value == "" || host == "" {
 		return ""
 	}
-	// Exchange Online writes the results with no authserv-id at all
+	// Exchange Online writes the results with no authserv-id; Microsoft's header
+	// docs show only the spf=/dkim=/dmarc= parts
+	// (learn.microsoft.com/defender-office-365/message-headers-eop-mdo).
+	// The topmost header is taken (RFC 8601 4.1: prepended), so Exchange's own
+	// sits above any the sender supplied.
 	if len(fields) == 0 || strings.Contains(fields[0], "=") {
 		for _, s := range []string{"outlook.com", "office365.com", "office.com"} {
 			if hostIs(host, s) {
