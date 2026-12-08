@@ -62,7 +62,8 @@
                 {{end}}
                 <form action="/api/pipeline/responses/{{.Response.ID}}/type" method="POST" class="mt-4 space-y-2">
                     <label for="reply-type" class="note-xs">Set the type yourself</label>
-                    <select id="reply-type" name="type" class="input w-full">
+                    <select id="reply-type" name="type" class="input w-full" required>
+                        <option value="" selected disabled>Choose a type</option>
                         <option value="success">Completed (data removed)</option>
                         <option value="no_data_held">No data held</option>
                         <option value="form_required">Form required</option>

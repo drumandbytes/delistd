@@ -262,6 +262,11 @@ func TestSetReplyTypeRejectsBadInput(t *testing.T) {
 	if err := s.historyStore.AddBrokerResponse(resp); err != nil {
 		t.Fatal(err)
 	}
+	// no type is preselected: a stray click must not record an outcome
+	page := do(t, s, http.MethodGet, fmt.Sprintf("/pipeline/responses/%d", resp.ID), false).Body.String()
+	if !strings.Contains(page, `name="type" class="input w-full" required>`) || !strings.Contains(page, `<option value="" selected disabled>Choose a type</option>`) {
+		t.Error("the type select has no required placeholder")
+	}
 	path := fmt.Sprintf("/api/pipeline/responses/%d/type", resp.ID)
 	for _, typ := range []string{"", "bounced", "pending", "nonsense"} {
 		if rec := post(t, s, path, url.Values{"type": {typ}}); rec.Code != http.StatusBadRequest {

@@ -186,9 +186,9 @@ func (s *Store) MarkBrokerResponseReviewed(id int64, profileID string) error {
 	return nil
 }
 
-// ManualReplyStatus maps the reply types a person may assign by hand to the
+// manualReplyStatus maps the reply types a person may assign by hand to the
 // stage the broker's latest request moves to.
-var ManualReplyStatus = map[string]PipelineStatus{
+var manualReplyStatus = map[string]PipelineStatus{
 	"success":               PipelineConfirmed,
 	"no_data_held":          PipelineNoData,
 	"form_required":         PipelineFormRequired,
@@ -206,7 +206,7 @@ var ErrBadReplyType = errors.New("unknown reply type")
 // matching stage as if the reply had arrived classified that way. sql.ErrNoRows
 // when no such reply exists for the profile.
 func (s *Store) SetBrokerResponseType(id int64, profileID, responseType string) error {
-	if _, ok := ManualReplyStatus[responseType]; !ok {
+	if _, ok := manualReplyStatus[responseType]; !ok {
 		return ErrBadReplyType
 	}
 	profileID = normalizeProfileID(profileID)
@@ -225,8 +225,9 @@ func (s *Store) SetBrokerResponseType(id int64, profileID, responseType string) 
 }
 
 // applyReplyStatus moves the broker's latest request for a person-accepted
-// reply. A reply older than the latest send answers an earlier request, so it
-// leaves the stage alone (a no-data reply resolves its tasks regardless).
+// reply. A reply older than the latest send answers an earlier request, and a
+// reply with a newer one behind it is out of date, so both leave the stage
+// alone (a no-data reply resolves its tasks regardless).
 func (s *Store) applyReplyStatus(r *BrokerResponse, responseType string) error {
 	if responseType == "no_data_held" {
 		return s.ResolveNoData(r.ProfileID, r.BrokerID, false)
@@ -235,7 +236,12 @@ func (s *Store) applyReplyStatus(r *BrokerResponse, responseType string) error {
 	if err != nil || r.ReceivedAt.Before(bs.LastSent.Truncate(time.Second)) {
 		return nil
 	}
-	return s.OverridePipelineStatus(r.ProfileID, r.BrokerID, ManualReplyStatus[responseType])
+	var newer int
+	if err := s.queryRow(`SELECT COUNT(*) FROM broker_responses WHERE profile_id = ? AND broker_id = ? AND id != ? AND received_at > ?`,
+		r.ProfileID, r.BrokerID, r.ID, r.ReceivedAt).Scan(&newer); err != nil || newer > 0 {
+		return err
+	}
+	return s.OverridePipelineStatus(r.ProfileID, r.BrokerID, manualReplyStatus[responseType])
 }
 
 // GetAllBrokerResponses returns every reply of every profile, for
