@@ -5,6 +5,7 @@ import (
 	"bytes"
 	"encoding/json"
 	"fmt"
+	"github.com/drumandbytes/delistd/data"
 	"net/http"
 	"net/http/httptest"
 	"net/url"
@@ -99,12 +100,17 @@ func TestHandleSettingsBrokersUpdateReloadsList(t *testing.T) {
 	testenv.SetHome(t, t.TempDir())
 	s := parityServer(t)
 
-	var yaml strings.Builder
-	yaml.WriteString("brokers:\n")
-	n := broker.MinSaneBrokerCount + 3
-	for i := 0; i < n; i++ {
-		fmt.Fprintf(&yaml, "  - {id: b%d, name: B%d, email: b%d@example.com, region: eu}\n", i, i, i)
+	// Close to the embedded list, so the bulk-change safety check passes.
+	embedded, err := broker.Validate(data.BrokersYAML, broker.MinSaneBrokerCount)
+	if err != nil {
+		t.Fatalf("embedded list: %v", err)
 	}
+	var yaml strings.Builder
+	yaml.Write(data.BrokersYAML)
+	for i := 0; i < 3; i++ {
+		fmt.Fprintf(&yaml, "    - {id: extra%d, name: Extra %d, email: extra%d@example.com, region: eu}\n", i, i, i)
+	}
+	n := len(embedded.Brokers) + 3
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		_, _ = w.Write([]byte(yaml.String()))
 	}))

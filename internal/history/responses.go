@@ -65,21 +65,21 @@ func (s *Store) AddBrokerResponseIfNew(resp *BrokerResponse) (inserted bool, err
 // the variant of the column list that leaves the body out.
 const (
 	brokerResponseCols = `id, profile_id, broker_id, broker_name, response_type, email_from, email_subject, email_body,
-		form_url, confirm_url, confidence, needs_review, unverified, received_at, processed_at, created_at`
+		form_url, confirm_url, confidence, needs_review, unverified, received_at, processed_at, created_at, reviewed`
 	brokerResponseColsNoBody = `id, profile_id, broker_id, broker_name, response_type, email_from, email_subject, '' AS email_body,
-		form_url, confirm_url, confidence, needs_review, unverified, received_at, processed_at, created_at`
+		form_url, confirm_url, confidence, needs_review, unverified, received_at, processed_at, created_at, reviewed`
 )
 
 func scanBrokerResponse(row scanner) (*BrokerResponse, error) {
 	var r BrokerResponse
-	var review, unverified int
+	var review, unverified, reviewed int
 	var received, processed, created, body, formURL, confirmURL sql.NullString
 	if err := row.Scan(&r.ID, &r.ProfileID, &r.BrokerID, &r.BrokerName, &r.ResponseType, &r.EmailFrom, &r.EmailSubject, &body,
-		&formURL, &confirmURL, &r.Confidence, &review, &unverified, &received, &processed, &created); err != nil {
+		&formURL, &confirmURL, &r.Confidence, &review, &unverified, &received, &processed, &created, &reviewed); err != nil {
 		return nil, err
 	}
 	r.EmailBody, r.FormURL, r.ConfirmURL = body.String, formURL.String, confirmURL.String
-	r.NeedsReview, r.Unverified = review == 1, unverified == 1
+	r.NeedsReview, r.Unverified, r.Reviewed = review == 1, unverified == 1, reviewed == 1
 	r.ReceivedAt, r.ProcessedAt, r.CreatedAt = parseFlexibleTimeString(received), parseFlexibleTimeString(processed), parseFlexibleTimeString(created)
 	return &r, nil
 }
@@ -162,19 +162,33 @@ func (s *Store) UpdateBrokerResponseBody(id int64, profileID string, body string
 	return nil
 }
 
-// MarkBrokerResponseReviewed clears the review flag; sql.ErrNoRows when no
-// such reply exists for the profile.
+// MarkBrokerResponseReviewed is a person accepting a reply: the review flags
+// clear, a rescan will not set them again, and a success or no-data verdict
+// takes effect the way it would have had the sender been verified (the
+// request moves to confirmed / no data held, and a no-data reply resolves its
+// tasks). sql.ErrNoRows when no such reply exists for the profile.
 func (s *Store) MarkBrokerResponseReviewed(id int64, profileID string) error {
-	result, err := s.exec(`UPDATE broker_responses SET needs_review = 0, unverified = 0 WHERE id = ? AND profile_id = ?`, id, normalizeProfileID(profileID))
+	profileID = normalizeProfileID(profileID)
+	r, err := s.GetBrokerResponseByID(id, profileID)
 	if err != nil {
+		return err
+	}
+	if r == nil {
+		return sql.ErrNoRows
+	}
+	if _, err := s.exec(`UPDATE broker_responses SET needs_review = 0, unverified = 0, reviewed = 1,
+		confidence = CASE WHEN response_type = 'no_data_held' THEN 1.0 ELSE confidence END WHERE id = ? AND profile_id = ?`, id, profileID); err != nil {
 		return fmt.Errorf("failed to mark broker response reviewed: %w", err)
 	}
-	n, err := result.RowsAffected()
-	if err != nil {
-		return fmt.Errorf("failed to check broker response update: %w", err)
-	}
-	if n == 0 {
-		return sql.ErrNoRows
+	switch r.ResponseType {
+	case "no_data_held":
+		return s.ResolveNoData(profileID, r.BrokerID, false)
+	case "success":
+		// a reply older than the latest send answers an earlier request
+		bs, err := s.GetBrokerStatus(profileID, r.BrokerID)
+		if err == nil && !r.ReceivedAt.Before(bs.LastSent.Truncate(time.Second)) {
+			return s.OverridePipelineStatus(profileID, r.BrokerID, PipelineConfirmed)
+		}
 	}
 	return nil
 }

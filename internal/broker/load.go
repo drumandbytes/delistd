@@ -7,6 +7,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"sync"
 
 	"gopkg.in/yaml.v3"
 
@@ -60,8 +61,11 @@ func Load(overridePath string) (*BrokerDatabase, error) {
 // loadPublished is the shared list without the user's own entries.
 func loadPublished() (*BrokerDatabase, error) {
 	if p := UserBrokersPath(); p != "" {
-		if _, err := os.Stat(p); err == nil && !downloadedIsStale() {
-			return LoadFromFile(p)
+		if _, err := os.Stat(p); err == nil {
+			if !downloadedIsStale() {
+				return LoadFromFile(p)
+			}
+			warnStaleDownload(p)
 		}
 	}
 	return Parse(data.BrokersYAML)
@@ -80,10 +84,46 @@ func embeddedStamp() string {
 // downloadedIsStale is true when brokers.yaml was fetched next to a different
 // embedded list, i.e. the binary was upgraded since: the new embedded list
 // wins until the next update-brokers, so an old download cannot pin the list
-// forever. A file without a stamp (fetched by an older version) is kept.
+// forever. A file without a stamp (fetched by an older version) is stale when
+// it is older than the newest entry of the embedded list, else kept.
 func downloadedIsStale() bool {
 	saved, err := os.ReadFile(stampPath())
-	return err == nil && strings.TrimSpace(string(saved)) != embeddedStamp()
+	if err == nil {
+		return strings.TrimSpace(string(saved)) != embeddedStamp()
+	}
+	st, err := os.Stat(UserBrokersPath())
+	if err != nil {
+		return false
+	}
+	return st.ModTime().Format("2006-01-02") < embeddedListDate()
+}
+
+// embeddedListDate is the newest `researched` date in the embedded list, the
+// closest thing to a build date for it ("" when none).
+func embeddedListDate() string {
+	newest := ""
+	if db, err := Parse(data.BrokersYAML); err == nil {
+		for _, b := range db.Brokers {
+			if b.Researched > newest {
+				newest = b.Researched
+			}
+		}
+	}
+	return newest
+}
+
+var staleHint sync.Once
+
+// warnStaleDownload tells the user, once per run, that the downloaded list lost
+// to the embedded one.
+func warnStaleDownload(path string) {
+	staleHint.Do(func() {
+		date := "an older release"
+		if st, err := os.Stat(path); err == nil {
+			date = st.ModTime().Format("2006-01-02")
+		}
+		fmt.Fprintf(os.Stderr, "ignoring the downloaded broker list from %s: this version ships a newer one; run `delistd update-brokers` to fetch again\n", date)
+	})
 }
 
 // LoadList is Load for the commands that work on the configured list (send,

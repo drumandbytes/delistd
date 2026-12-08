@@ -9,6 +9,7 @@ import (
 	"github.com/emersion/go-imap"
 
 	"github.com/drumandbytes/delistd/internal/broker"
+	"github.com/drumandbytes/delistd/internal/config"
 )
 
 func messageWith(raw string) (*imap.Message, *imap.BodySectionName) {
@@ -98,7 +99,7 @@ func TestParseMessageDecodesLegacyCharsets(t *testing.T) {
 }
 
 func TestParseMessageDatelessFallsBackToArrivalAndReadsAuthResults(t *testing.T) {
-	m := &Monitor{brokers: map[string]broker.Broker{"broker.example": {ID: "acme", Name: "Acme"}}}
+	m := &Monitor{config: config.InboxConfig{Server: "imap.mx.example"}, brokers: map[string]broker.Broker{"broker.example": {ID: "acme", Name: "Acme"}}}
 	arrived := time.Date(2026, 9, 1, 10, 0, 0, 0, time.UTC)
 	msg, section := messageWith("From: privacy@broker.example\r\n\r\nhi\r\n")
 	msg.InternalDate = arrived
@@ -112,5 +113,67 @@ func TestParseMessageDatelessFallsBackToArrivalAndReadsAuthResults(t *testing.T)
 	}
 	if e.AuthResults != "mx.example; dmarc=pass" || len(e.References) != 2 || !e.Authenticated() {
 		t.Errorf("auth=%q refs=%v", e.AuthResults, e.References)
+	}
+}
+
+func TestTrustedAuthResults(t *testing.T) {
+	forged := "mx.google.com; dmarc=pass header.from=acme.example"
+	for _, tc := range []struct {
+		name, server, authID, value string
+		want                        bool
+	}{
+		{"own domain", "imap.host.example", "", "mx.host.example; dmarc=pass", true},
+		{"own domain exact", "host.example", "", "host.example; dmarc=pass", true},
+		{"forged foreign id on a self-hosted inbox", "imap.host.example", "", forged, false},
+		{"forged id that only ends like ours", "imap.host.example", "", "evilhost.example; dmarc=pass", false},
+		{"no authserv-id", "imap.host.example", "", "dmarc=pass header.from=acme.example", false},
+		{"gmail", "imap.gmail.com", "", forged, true},
+		{"gmail id on a non-gmail host", "mail.host.example", "", forged, false},
+		{"fastmail", "imap.fastmail.com", "", "mx5.messagingengine.com; dkim=pass", true},
+		{"outlook with id", "outlook.office365.com", "", "spf.protection.outlook.com; dmarc=pass", true},
+		{"outlook without id", "outlook.office365.com", "", "spf=pass smtp.mailfrom=x; dmarc=pass", true},
+		{"override", "imap.host.example", "relay.other.example", "relay.other.example; dmarc=pass", true},
+		{"override replaces the defaults", "imap.host.example", "relay.other.example", "mx.host.example; dmarc=pass", false},
+		{"empty", "imap.host.example", "", "", false},
+	} {
+		got := trustedAuthResults(config.InboxConfig{Server: tc.server, AuthServerID: tc.authID}, tc.value) != ""
+		if got != tc.want {
+			t.Errorf("%s: trusted = %v, want %v", tc.name, got, tc.want)
+		}
+	}
+}
+
+func TestParseMessageIgnoresForgedAuthResults(t *testing.T) {
+	arrive := func(server, hdr string) *Email {
+		m := &Monitor{config: config.InboxConfig{Server: server}, brokers: map[string]broker.Broker{"broker.example": {ID: "acme"}}}
+		msg, section := messageWith("From: privacy@broker.example\r\n\r\nhi\r\n")
+		msg.Body[&imap.BodySectionName{BodyPartName: referencesSection.BodyPartName}] = bytes.NewReader([]byte(hdr + "\r\n\r\n"))
+		e, err := m.parseMessage(msg, section)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return e
+	}
+	if e := arrive("imap.host.example", "Authentication-Results: x; dmarc=pass"); e.AuthResults != "" || e.Authenticated() {
+		t.Errorf("forged header believed: %q", e.AuthResults)
+	}
+	if e := arrive("imap.host.example", "Authentication-Results: mx.host.example; dmarc=pass"); !e.Authenticated() {
+		t.Errorf("own server's header ignored: %q", e.AuthResults)
+	}
+}
+
+func TestParseMessageReadsQuotedIDFromBounceAttachment(t *testing.T) {
+	m := &Monitor{brokers: map[string]broker.Broker{}}
+	raw := "From: Mail Delivery Subsystem <mailer-daemon@mx.example>\r\nSubject: Undeliverable\r\nContent-Type: multipart/report; report-type=delivery-status; boundary=B\r\n\r\n" +
+		"--B\r\nContent-Type: text/plain\r\n\r\nfailed\r\n" +
+		"--B\r\nContent-Type: message/delivery-status\r\n\r\nFinal-Recipient: rfc822; privacy@acme.example\r\n" +
+		"--B\r\nContent-Type: text/rfc822-headers\r\n\r\nFrom: us@x\r\nMessage-ID: <Ours-9@delistd.example>\r\n\r\n--B--\r\n"
+	msg, section := messageWith(raw)
+	e, err := m.parseMessage(msg, section)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if ids := e.QuotedMessageIDs(); len(ids) != 1 || ids[0] != "<Ours-9@delistd.example>" {
+		t.Errorf("ids = %v", ids)
 	}
 }

@@ -34,7 +34,7 @@ func TestRunUpdateBrokers(t *testing.T) {
 	defer srv.Close()
 
 	// First run downloads.
-	if err := runUpdateBrokers(srv.URL, false, false); err != nil {
+	if err := runUpdateBrokers(srv.URL, false, true); err != nil { // force: shares no ids with the embedded list
 		t.Fatalf("first run: %v", err)
 	}
 	if served != 1 {

@@ -1,6 +1,3 @@
-// Behaviour every page shares: t() and esc(), the phone menu, the
-// profile switcher, and polling of a running send job so it stays visible
-// wherever you navigate.
 (function () {
     'use strict';
 

@@ -13,9 +13,9 @@ import (
 )
 
 // go-imap v1.2.1 has no context support, so a command runs in a goroutine and
-// the caller stops waiting when its context ends. The command itself keeps
-// going on the shared connection until the server answers, the same caveat as
-// WatchForNewEmails.
+// the caller stops waiting when its context ends, by closing the connection
+// (the command cannot be cancelled any other way); the Monitor is unusable
+// afterwards.
 func (m *Monitor) uidSearchCtx(ctx context.Context, criteria *imap.SearchCriteria) ([]uint32, error) {
 	type outcome struct {
 		uids []uint32
@@ -28,6 +28,8 @@ func (m *Monitor) uidSearchCtx(ctx context.Context, criteria *imap.SearchCriteri
 	}()
 	select {
 	case <-ctx.Done():
+		_ = m.client.Terminate() // the command is still reading the connection
+		<-ch
 		return nil, ctx.Err()
 	case o := <-ch:
 		return o.uids, o.err
@@ -40,12 +42,19 @@ func (m *Monitor) uidSearchCtx(ctx context.Context, criteria *imap.SearchCriteri
 func (m *Monitor) fetchMessagesCtx(ctx context.Context, set *imap.SeqSet, items []imap.FetchItem, section *imap.BodySectionName, batch int) ([]Email, error) {
 	stream := make(chan *imap.Message, batch)
 	done := make(chan error, 1)
+	// the command's deadline is fixed when it starts, so a big batch on a slow
+	// link needs more than the usual command timeout
+	prev := m.client.Timeout
+	m.client.Timeout = fetchTimeout
+	defer func() { m.client.Timeout = prev }()
 	go func() { done <- m.client.UidFetch(set, items, stream) }()
 
 	var out []Email
 	for {
 		select {
 		case <-ctx.Done():
+			_ = m.client.Terminate() // UidFetch is still reading the connection
+			<-done                   //nolint:errcheck // the context error wins
 			return nil, ctx.Err()
 		case msg, open := <-stream:
 			if !open {

@@ -1,6 +1,7 @@
 package web
 
 import (
+	"fmt"
 	"net/http"
 	"net/http/httptest"
 	"net/url"
@@ -253,13 +254,13 @@ func TestErrorStatusPagesAndFragmentsStayHTMLAndTranslated(t *testing.T) {
 
 func TestUnlockGlobalLimitAcrossAddresses(t *testing.T) {
 	s := protectedServer(t)
-	for i := range 6 {
+	for i := range 21 {
 		req := loopbackRequest(http.MethodPost, "/unlock", strings.NewReader("passphrase=wrong"))
 		req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
-		req.RemoteAddr = "10.0.0." + string(rune('1'+i)) + ":1234"
+		req.RemoteAddr = fmt.Sprintf("10.0.%d.%d:1234", i/200, i%200+1)
 		rec := httptest.NewRecorder()
 		s.setupRouter().ServeHTTP(rec, req)
-		if want := map[bool]int{true: http.StatusTooManyRequests, false: http.StatusUnauthorized}[i == 5]; rec.Code != want {
+		if want := map[bool]int{true: http.StatusTooManyRequests, false: http.StatusUnauthorized}[i == 20]; rec.Code != want {
 			t.Fatalf("attempt %d = %d, want %d", i, rec.Code, want)
 		}
 	}

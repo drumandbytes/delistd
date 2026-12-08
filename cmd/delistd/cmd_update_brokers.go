@@ -32,7 +32,7 @@ The app itself is not updated - only the broker list. Never runs automatically.`
 
 	cmd.Flags().StringVar(&url, "url", broker.DefaultUpdateURL, "source URL for brokers.yaml")
 	cmd.Flags().BoolVar(&check, "check", false, "only report whether an update is available (exit 1 if so); write nothing")
-	cmd.Flags().BoolVar(&force, "force", false, "apply the list even when more than 20% of the entries changed their email address")
+	cmd.Flags().BoolVar(&force, "force", false, "apply the list even when more than 20% of the entries changed their email, links or id")
 
 	return cmd
 }

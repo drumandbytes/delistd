@@ -169,11 +169,11 @@ func TestBuildDeadlineAndCounts(t *testing.T) {
 		t.Errorf("summary = %+v", rep.Summary)
 	}
 	acme := findBroker(t, rep, "acme")
-	if want := now.AddDate(0, 0, -10+45); acme.DeadlineDate == nil || !acme.DeadlineDate.Equal(want) {
-		t.Errorf("acme deadline = %v, want %v (45 days from the latest send)", acme.DeadlineDate, want)
+	if want := first.AddDate(0, 0, 45); acme.DeadlineDate == nil || !acme.DeadlineDate.Equal(want) {
+		t.Errorf("acme deadline = %v, want %v (45 days from the first send)", acme.DeadlineDate, want)
 	}
-	if acme.PastDeadline {
-		t.Error("acme was re-sent 10 days ago, well inside the 45-day deadline")
+	if !acme.PastDeadline {
+		t.Error("a silent broker re-sent 10 days ago is still past the deadline that ran from the first send")
 	}
 	if acme.Requests[0].Error != "smtp 550" {
 		t.Errorf("failed request error = %q", acme.Requests[0].Error)
@@ -404,7 +404,7 @@ func TestReconstructionFollowsRecordedLanguage(t *testing.T) {
 	}
 }
 
-// A resend restarts the clock, and a reply to the first send does not answer it.
+// A resend after a substantive reply starts a new clock; the reply does not answer it.
 func TestBuildResendAfterEarlierReplyIsFlagged(t *testing.T) {
 	now := time.Date(2026, 9, 1, 0, 0, 0, 0, time.UTC)
 	requests := []history.Record{
@@ -421,6 +421,46 @@ func TestBuildResendAfterEarlierReplyIsFlagged(t *testing.T) {
 	}
 	if want := time.Date(2026, 7, 5, 0, 0, 0, 0, time.UTC); acme.DeadlineDate == nil || !acme.DeadlineDate.Equal(want) {
 		t.Errorf("deadline = %v, want %v (one month from the latest send, its template)", acme.DeadlineDate, want)
+	}
+}
+
+// `auto` resends after the cooldown; each resend must not restart the clock.
+func TestBuildAutoResendChainSilentBrokerIsPastDeadline(t *testing.T) {
+	now := time.Date(2026, 9, 1, 0, 0, 0, 0, time.UTC)
+	first := time.Date(2026, 7, 1, 0, 0, 0, 0, time.UTC)
+	requests := []history.Record{
+		{BrokerID: "acme", BrokerName: "Acme Data", Template: "gdpr", Status: history.StatusSent, SentAt: first},
+		{BrokerID: "acme", BrokerName: "Acme Data", Template: "gdpr", Status: history.StatusSent, SentAt: first.AddDate(0, 0, 26)},
+		{BrokerID: "acme", BrokerName: "Acme Data", Template: "gdpr", Status: history.StatusSent, SentAt: first.AddDate(0, 0, 52)},
+	}
+	rep := Build(testProfile(), requests, nil, testBrokerDB(), testEngine(t), time.Time{}, now)
+	acme := findBroker(t, rep, "acme")
+	if !acme.PastDeadline {
+		t.Error("resends moved the deadline of a silent broker")
+	}
+	if want := time.Date(2026, 8, 1, 0, 0, 0, 0, time.UTC); !acme.DeadlineDate.Equal(want) {
+		t.Errorf("deadline = %v, want %v", acme.DeadlineDate, want)
+	}
+}
+
+// A reply to the first send keeps the broker answered when a resend follows.
+func TestBuildReplyThenResendStaysAnswered(t *testing.T) {
+	first := time.Date(2026, 7, 1, 0, 0, 0, 0, time.UTC)
+	requests := []history.Record{
+		{BrokerID: "acme", BrokerName: "Acme Data", Template: "gdpr", Status: history.StatusSent, SentAt: first},
+		{BrokerID: "acme", BrokerName: "Acme Data", Template: "gdpr", Status: history.StatusSent, SentAt: first.AddDate(0, 0, 30)},
+	}
+	responses := []history.BrokerResponse{
+		{BrokerID: "acme", ResponseType: "success", Confidence: 0.9, ReceivedAt: first.AddDate(0, 0, 10)},
+	}
+	now := first.AddDate(0, 0, 40) // past the first send's deadline, inside the resend's
+	rep := Build(testProfile(), requests, responses, testBrokerDB(), testEngine(t), time.Time{}, now)
+	acme := findBroker(t, rep, "acme")
+	if acme.PastDeadline {
+		t.Error("a day-10 reply plus a day-30 resend flipped the broker to past deadline")
+	}
+	if want := addMonthClamped(first.AddDate(0, 0, 30)); !acme.DeadlineDate.Equal(want) {
+		t.Errorf("deadline = %v, want %v (from the resend after the reply)", acme.DeadlineDate, want)
 	}
 }
 

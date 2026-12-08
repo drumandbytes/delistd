@@ -36,7 +36,7 @@ func (s *Server) handleDraftsZip(w http.ResponseWriter, r *http.Request) {
 			}
 			email, err := s.tmplEngine.Render(s.configuredTemplate(active.Country), active.Profile, b)
 			if err != nil {
-				return fmt.Errorf("render %s: %w", b.ID, err)
+				return fmt.Errorf("the template failed for %s (%s): %w. Exclude that broker on the Brokers page, or fix the template in Settings, then download again", b.Name, b.ID, err)
 			}
 			f, err := zw.Create(b.ID + ".eml")
 			if err != nil {

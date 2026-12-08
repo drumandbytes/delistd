@@ -123,7 +123,7 @@ func runDraft(args []string, output string, regions, categories []string) error 
 		if err != nil {
 			return fmt.Errorf("failed to render email for %s: %w", b.ID, err)
 		}
-		path := filepath.Join(output, b.ID+".eml")
+		path := filepath.Join(output, broker.FileName(b.ID)+".eml")
 		if err := os.WriteFile(path, emailtmpl.FormatEML(from, b.Email, email), 0o600); err != nil {
 			return fmt.Errorf("failed to write %s: %w", path, err)
 		}

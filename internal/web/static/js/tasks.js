@@ -1,6 +1,5 @@
-// Action Needed page: the filter buttons and figures. A row shows when its
-// type matches the filter; finished rows only under "completed", and "all"
-// means every row that is not finished.
+// A row shows when its type matches the filter; finished rows only under
+// "completed", and "all" means every row that is not finished.
 (function () {
     'use strict';
     let current = 'all';

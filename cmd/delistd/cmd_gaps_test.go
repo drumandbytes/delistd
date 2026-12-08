@@ -133,7 +133,7 @@ func TestUpdateBrokersCheckAndOwnEntries(t *testing.T) {
 	if err := broker.SaveLocal(broker.Broker{ID: "mine", Name: "Mine", Email: "a@mine.example", Region: "eu"}); err != nil {
 		t.Fatal(err)
 	}
-	out, err = runCLI(t, "", "update-brokers", "--url", srv.URL)
+	out, err = runCLI(t, "", "update-brokers", "--url", srv.URL, "--force")
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -220,9 +220,7 @@ func Build(
 
 		var latestPipeline history.PipelineStatus
 		var latestActor string
-		var latestSent time.Time // the deadline runs from the newest send, with its template
-		var latestSentTemplate string
-		var anySent bool
+		var sends []history.Record
 		for _, req := range reqs {
 			re := RequestEvidence{
 				SentAt:     req.SentAt,
@@ -252,10 +250,7 @@ func Build(
 				latestPipeline, latestActor = req.PipelineStatus, req.PipelineActor
 			}
 			if req.Status == history.StatusSent && !req.SentAt.IsZero() {
-				if !anySent || !req.SentAt.Before(latestSent) {
-					latestSent, latestSentTemplate = req.SentAt, req.Template
-					anySent = true
-				}
+				sends = append(sends, req)
 			}
 		}
 		be.PipelineStatus = string(latestPipeline)
@@ -263,7 +258,7 @@ func Build(
 
 		resp := responsesByBroker[brokerID]
 		sort.SliceStable(resp, func(i, j int) bool { return resp[i].ReceivedAt.Before(resp[j].ReceivedAt) })
-		gotSubstantive := false
+		var lastAnswer time.Time // newest substantive reply
 		for _, r := range resp {
 			be.Responses = append(be.Responses, ResponseEvidence{
 				ReceivedAt:  r.ReceivedAt,
@@ -276,16 +271,29 @@ func Build(
 				ConfirmURL:  r.ConfirmURL,
 				NeedsReview: r.NeedsReview,
 			})
-			// a reply older than the latest send answered an earlier request, not this one
-			if !r.ReceivedAt.Before(latestSent) && substantiveResponse(r.ResponseType) && (r.ResponseType != "no_data_held" || (!r.NeedsReview && r.Confidence >= 0.7)) {
-				gotSubstantive = true
+			if substantiveResponse(r.ResponseType) && (r.ResponseType != "no_data_held" || (!r.NeedsReview && r.Confidence >= 0.7)) && r.ReceivedAt.After(lastAnswer) {
+				lastAnswer = r.ReceivedAt
 			}
 		}
 
-		if anySent {
-			deadline := deadlineFor(latestSentTemplate, latestSent)
+		if len(sends) > 0 {
+			// The clock runs from the first send after the last substantive reply
+			// (the first send overall if none): an automatic resend after the
+			// cooldown repeats the request, it does not grant a fresh deadline.
+			sort.SliceStable(sends, func(i, j int) bool { return sends[i].SentAt.Before(sends[j].SentAt) })
+			anchor, answered := sends[0], false
+			if !lastAnswer.IsZero() {
+				answered = true
+				for _, sd := range sends {
+					if sd.SentAt.After(lastAnswer) {
+						anchor, answered = sd, false
+						break
+					}
+				}
+			}
+			deadline := deadlineFor(anchor.Template, anchor.SentAt)
 			be.DeadlineDate = &deadline
-			if !gotSubstantive && now.After(deadline) {
+			if !answered && now.After(deadline) {
 				be.PastDeadline = true
 				if !pastDeadlineSet[be.BrokerName] {
 					pastDeadlineSet[be.BrokerName] = true
@@ -411,7 +419,7 @@ const evidenceHTMLTemplate = `<!DOCTYPE html>
   <tr><td>Brokers that replied</td><td><strong>{{.Summary.BrokersResponded}}</strong></td></tr>
   <tr><td>Past deadline, no substantive reply</td><td><strong>{{len .Summary.PastDeadline}}</strong></td></tr>
 </table>
-<p class="disclaimer">The response deadline runs from the latest send to each broker: one month for GDPR requests (Article 12(3)), 45 days for CCPA and Colorado requests, 30 days for the rest. A broker is past its deadline when no substantive reply arrived after that send by then. A substantive reply is an answer, a refusal, a request for a form or confirmation, or a clear "no data held"; bounces and unclassified mail do not count. This is not legal advice.</p>
+<p class="disclaimer">The response deadline runs from the first send to each broker after its last substantive reply (a later automatic resend does not restart it): one month for GDPR requests (Article 12(3)), 45 days for CCPA and Colorado requests, 30 days for the rest. A broker is past its deadline when no substantive reply arrived by then. A substantive reply is an answer, a refusal, a request for a form or confirmation, or a clear "no data held"; bounces and unclassified mail do not count. This is not legal advice.</p>
 {{if .Summary.PastDeadline}}
 <p>The following controllers have not substantively responded within the statutory
 period and are candidates for a complaint to a supervisory authority

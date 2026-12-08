@@ -27,7 +27,7 @@ func imapInbox(t *testing.T, mails ...[3]string) string {
 	for _, m := range mails {
 		srv.DeliverWithHeaders(t, "INBOX", m[0], m[1], m[2], time.Now(), "Authentication-Results: mx.example; dmarc=pass") // vouched for, so replies and bounces are trusted
 	}
-	return "inbox:\n  enabled: true\n  server: 127.0.0.1\n  port: " + strconv.Itoa(srv.Inbox.Port) + "\n  email: username\n  password: password\n"
+	return "inbox:\n  enabled: true\n  server: 127.0.0.1\n  port: " + strconv.Itoa(srv.Inbox.Port) + "\n  email: username\n  password: password\n  auth_server_id: mx.example\n"
 }
 
 func addSent(t *testing.T, e *cliEnv, profile, brokerID, email string) {
@@ -520,5 +520,27 @@ func TestDraftReportsAnUnwritableOutputFolder(t *testing.T) {
 	t.Cleanup(func() { _ = os.Chmod(out, 0o700) })
 	if _, err := e.run(t, "", "draft", "acme", "--profile", "default", "-o", out); err == nil || !strings.Contains(err.Error(), "failed to write") {
 		t.Errorf("err = %v", err)
+	}
+}
+
+// The state file's per-cycle count covers every profile once, even when they share a mailbox.
+func TestSentSinceCountsEachSendOnce(t *testing.T) {
+	e := newCLIEnv(t, `profiles:
+  - id: alice
+    first_name: A
+    last_name: B
+    email: a@b.example
+  - id: bob
+    first_name: C
+    last_name: D
+    email: c@d.example
+email:
+  from: a@b.example
+  smtp: {host: smtp.example, port: 587, username: u, password: p}
+`)
+	addSent(t, e, "alice", "acme", "p@acme.example")
+	addSent(t, e, "bob", "acme", "p@acme.example")
+	if n := sentSince(e.cfgPath, time.Now().Add(-time.Hour)); n != 2 {
+		t.Errorf("sentSince = %d, want 2", n)
 	}
 }

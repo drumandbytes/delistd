@@ -17,7 +17,8 @@ var addedColumns = []string{
 	`ALTER TABLE pending_tasks ADD COLUMN actor TEXT NOT NULL DEFAULT 'human'`,
 	`ALTER TABLE pending_tasks ADD COLUMN review_reason TEXT NOT NULL DEFAULT ''`,
 	`ALTER TABLE pending_tasks ADD COLUMN opened_at DATETIME`,
-	`ALTER TABLE broker_responses ADD COLUMN unverified INTEGER NOT NULL DEFAULT 0`, // sender not vouched for when stored; reclassify keeps it under review
+	`ALTER TABLE broker_responses ADD COLUMN unverified INTEGER NOT NULL DEFAULT 0`, // sender not vouched for when stored; reclassify keeps it under review. Rows stored before this column read as verified and cannot be backfilled
+	`ALTER TABLE broker_responses ADD COLUMN reviewed INTEGER NOT NULL DEFAULT 0`,   // a person confirmed it; reclassify must not re-flag it
 	`ALTER TABLE broker_responses ADD COLUMN email_body TEXT`,                       // queried everywhere but missing from the first schema
 	// rows from before profiles existed become the default profile's
 	`ALTER TABLE removal_requests ADD COLUMN profile_id TEXT NOT NULL DEFAULT '` + DefaultProfileID + `'`,
@@ -81,6 +82,7 @@ CREATE TABLE IF NOT EXISTS broker_responses (
 	confidence REAL,
 	needs_review INTEGER DEFAULT 0,
 	unverified INTEGER NOT NULL DEFAULT 0,
+	reviewed INTEGER NOT NULL DEFAULT 0,
 	received_at DATETIME,
 	processed_at DATETIME,
 	created_at DATETIME DEFAULT CURRENT_TIMESTAMP

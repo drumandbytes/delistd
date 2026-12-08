@@ -2,7 +2,7 @@ package web
 
 import (
 	"errors"
-	"fmt"
+	"github.com/drumandbytes/delistd/data"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -11,7 +11,6 @@ import (
 	"testing"
 	"time"
 
-	"github.com/drumandbytes/delistd/internal/broker"
 	"github.com/drumandbytes/delistd/internal/config"
 	"github.com/drumandbytes/delistd/internal/history"
 	"github.com/drumandbytes/delistd/internal/schedule"
@@ -186,11 +185,9 @@ func TestAutomationView(t *testing.T) {
 
 func TestSettingsBrokersUpdateOutcomes(t *testing.T) {
 	testenv.SetHome(t, t.TempDir())
+	// Close to the embedded list, so the bulk-change safety check passes.
 	var list strings.Builder
-	list.WriteString("brokers:\n")
-	for i := 0; i < broker.MinSaneBrokerCount+1; i++ {
-		fmt.Fprintf(&list, "  - {id: b%d, name: B%d, email: b%d@example.com, region: eu}\n", i, i, i)
-	}
+	list.Write(data.BrokersYAML)
 	status, etag := http.StatusOK, `"v1"`
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if status == http.StatusOK && r.Header.Get("If-None-Match") == etag {
@@ -228,7 +225,7 @@ func TestSettingsBrokersUpdateOutcomes(t *testing.T) {
 
 	// A fresh list, but the --brokers override it reloads from is gone.
 	status, etag = http.StatusOK, `"v2"`
-	list.WriteString("  - {id: extra, name: Extra, email: extra@example.com, region: eu}\n")
+	list.WriteString("    - {id: extra, name: Extra, email: extra@example.com, region: eu}\n")
 	s.BrokerOverride = filepath.Join(t.TempDir(), "gone.yaml")
 	if body := update(s); !strings.Contains(body, "reloading failed") {
 		t.Errorf("reload failure: %s", body)

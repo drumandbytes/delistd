@@ -16,6 +16,8 @@ import (
 	"github.com/go-chi/chi/v5"
 )
 
+const sentNotRecordedMsg = "Sent. The history could not be saved; do not send it again."
+
 // accountMailPage renders the composer. A refusal from accountmail.Check is
 // shown on the page instead of the form; the latest request and its replies
 // show either way.
@@ -32,6 +34,12 @@ func (s *Server) accountMailPage(w http.ResponseWriter, r *http.Request, platfor
 		return
 	}
 	data := map[string]interface{}{"Title": plat.Name + " - deletion email", "Platform": plat, "Error": sendErr}
+	if sendErr == sentNotRecordedMsg {
+		data["Error"] = ""
+		data["Blocked"] = sendErr
+		s.renderWithCSRF(w, r, "accounts/email.html", data)
+		return
+	}
 	logins, _ := store.AccountLogins(np.ID)
 	data["Login"] = logins[platformID]
 	if reqs, _ := store.AccountRequests(np.ID); reqs[platformID].ID != 0 {
@@ -106,6 +114,11 @@ func (s *Server) handleAccountEmailSend(w http.ResponseWriter, r *http.Request) 
 		ctx, cancel := context.WithTimeout(r.Context(), 30*time.Second)
 		defer cancel()
 		_, err = accountmail.Send(ctx, cfg, store, email.NewSMTPSender(cfg.EmailForProfile(np).SMTP, cfg.EmailForProfile(np).From), np, p, subject, body)
+	}
+	if errors.Is(err, email.ErrSentNotRecorded) {
+		// it went out: show the notice in place of the form so it can't be sent twice
+		s.accountMailPage(w, r, id, "", "", sentNotRecordedMsg)
+		return
 	}
 	if err != nil {
 		s.accountMailPage(w, r, id, subject, body, err.Error())

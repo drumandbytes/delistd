@@ -92,6 +92,10 @@ type InboxConfig struct {
 	// them read in place, "label" adds a Gmail label and leaves them in the
 	// inbox (on non-Gmail it marks them read), "leave" does nothing.
 	AccountReplies string `yaml:"account_replies,omitempty"`
+	// AuthServerID is the authserv-id the inbox server puts in its
+	// Authentication-Results header, for a host Delistd does not recognise.
+	// Empty = the inbox host's own domain or a known provider.
+	AuthServerID string `yaml:"auth_server_id,omitempty"`
 }
 
 // Account reply handling modes.

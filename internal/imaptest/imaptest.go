@@ -25,7 +25,8 @@ import (
 )
 
 type Server struct {
-	// Inbox connects to this server's INBOX, archiving to "Delistd".
+	// Inbox connects to this server's INBOX, archiving to "Delistd". Its
+	// AuthServerID is mx.example: DeliverWithHeaders callers use that id.
 	Inbox    config.InboxConfig
 	backend  *memory.Backend
 	searches atomic.Int32
@@ -59,7 +60,8 @@ func StartWith(t testing.TB, o Options) *Server {
 	t.Cleanup(func() { _ = srv.Close() })
 
 	s.Inbox = config.InboxConfig{Enabled: true, Server: "127.0.0.1", Port: ln.Addr().(*net.TCPAddr).Port,
-		Email: "username", Password: "password", Folder: "INBOX", ArchiveFolder: "Delistd"}
+		Email: "username", Password: "password", Folder: "INBOX", ArchiveFolder: "Delistd",
+		AuthServerID: "mx.example"} // loopback has no domain of its own; tests stamp their Authentication-Results with this id
 	return s
 }
 

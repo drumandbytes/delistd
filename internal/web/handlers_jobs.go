@@ -98,7 +98,8 @@ func (s *Server) handleAPISendOne(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if err := s.recordSend(record); err != nil {
-		writeFragment(w, http.StatusInternalServerError, `<span class="text-error">The email was attempted but saving it to the history failed. Check History before sending again.</span>`)
+		// 409, not 5xx: htmx only swaps 4xx here, and an unseen message invites a second click
+		writeFragment(w, http.StatusConflict, `<span class="text-error">The email was sent but could not be saved to history. Do not send it again.</span>`)
 		return
 	}
 
@@ -110,20 +111,25 @@ func (s *Server) handleAPISendOne(w http.ResponseWriter, r *http.Request) {
 }
 
 // recordSend stores a send attempt, retrying a few times. A lost record means
-// the broker is emailed again, so the caller must stop on the error.
+// the broker is emailed again, so the caller must stop on the error. Only for
+// callers that do not retry themselves (Batch does: it gets recordOnce).
 func (s *Server) recordSend(record *history.Record) error {
-	if s.historyStore == nil {
-		return nil
-	}
 	var err error
 	for i := range 3 {
-		if err = s.historyStore.Add(record); err == nil {
+		if err = s.recordOnce(record); err == nil {
 			return nil
 		}
 		time.Sleep(time.Duration(i+1) * 100 * time.Millisecond)
 	}
 	log.Printf("Error: failed to record send to %s in history: %v", record.BrokerID, err)
 	return err
+}
+
+func (s *Server) recordOnce(record *history.Record) error {
+	if s.historyStore == nil {
+		return nil
+	}
+	return s.historyStore.Add(record)
 }
 
 func splitBrokerIDs(value string) []string {
@@ -226,13 +232,19 @@ func (s *Server) handleAPISendAll(w http.ResponseWriter, r *http.Request) {
 	// job existing.
 	s.cycleMu.Lock()
 	release, locked, lockErr := schedule.TryLock(s.dataDir)
-	if lockErr != nil || !locked || s.cycleRunning {
+	cycleRunning := s.cycleRunning
+	if lockErr != nil || !locked || cycleRunning {
 		s.cycleMu.Unlock()
 		if locked {
 			release()
 		}
+		msg := "An automatic run is sending right now. Try again once it finishes."
+		if lockErr == nil && !locked && !cycleRunning {
+			// Cancel frees the job slot at once, but the cancelled job keeps the lock until its in-flight send ends.
+			msg = "The previous send is still finishing, try again in a few seconds."
+		}
 		w.WriteHeader(http.StatusConflict)
-		_ = json.NewEncoder(w).Encode(map[string]string{"error": "An automatic run is sending right now. Try again once it finishes."})
+		_ = json.NewEncoder(w).Encode(map[string]string{"error": msg})
 		return
 	}
 	job, created := s.jobManager.CreateIfNoActive(len(toSend), activeProfile.ID)
@@ -316,7 +328,7 @@ func (s *Server) processSendJob(job *Job, toSend []BrokerWithStatus, sender *ema
 		RateLimit:   time.Duration(rateLimitMs) * time.Millisecond,
 		SendTimeout: 30 * time.Second,
 		Budget:      max(dailyLimit-alreadySentToday, 0),
-		Record:      s.recordSend,
+		Record:      s.recordOnce, // Batch retries and journals a lost record itself
 		Before:      func(_ int, b broker.Broker, sent, failed int) { job.Update(sent, failed, b.Name, b.ID) },
 		After: func(a email.Attempt) {
 			job.Update(a.Sent, a.Failed, a.Broker.Name, a.Broker.ID)

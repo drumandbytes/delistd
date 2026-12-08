@@ -52,7 +52,7 @@ type Server struct {
 	templates    map[string]*template.Template
 	sessions     *SessionStore
 	rateLimiter  *RateLimiter
-	unlockLimit  *RateLimiter // all unlock attempts together: behind a proxy every client shares one address
+	unlockLimit  *RateLimiter // wrong passphrases from all clients together: behind a proxy every client shares one address
 	jobManager   *JobManager
 	port         int
 
@@ -89,7 +89,7 @@ func NewServer(port int, cfg *config.Config, configPath string, brokerDB *broker
 		templates:       pages,
 		sessions:        NewSessionStore(defaultSessionTTL),
 		rateLimiter:     NewRateLimiter(defaultRateLimit, defaultRateWindow),
-		unlockLimit:     NewRateLimiter(5, time.Minute),
+		unlockLimit:     NewRateLimiter(20, time.Minute),
 		jobManager:      NewJobManager(),
 		port:            port,
 		brokerUpdateURL: broker.DefaultUpdateURL,

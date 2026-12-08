@@ -56,7 +56,7 @@ func (s *Server) handleUnlock(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	limitFormBody(w, r)
-	if !s.rateLimiter.Allow(rateKey(r, "unlock")) || !s.unlockLimit.Allow("unlock") {
+	if !s.rateLimiter.Allow(rateKey(r, "unlock")) || s.unlockLimit.Full("unlock") {
 		htmlStatus(w, http.StatusTooManyRequests)
 		s.renderUnlock(w, r, "Too many attempts. Wait a moment and try again.")
 		return
@@ -67,6 +67,7 @@ func (s *Server) handleUnlock(w http.ResponseWriter, r *http.Request) {
 	}
 	pass := r.FormValue("passphrase")
 	if err := s.verifyPassphrase(pass); err != nil {
+		s.unlockLimit.Allow("unlock") // only wrong guesses fill the shared bucket
 		htmlStatus(w, http.StatusUnauthorized)
 		s.renderUnlock(w, r, "Wrong passphrase.")
 		return

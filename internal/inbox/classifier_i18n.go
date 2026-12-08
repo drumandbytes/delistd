@@ -573,7 +573,13 @@ func uniPhrases(list []string) []*regexp.Regexp {
 // wordAlt is an alternation of whole words. Go's \b only knows ASCII letters,
 // so \bsará\b or \bżadnych\b never match; a word that starts or ends in a
 // non-ASCII letter gets an explicit Unicode edge instead.
-func wordAlt(words []string) string {
+func wordAlt(words []string) string { return wordAltEdges(words, false, false) }
+
+// wordAltEdges is wordAlt that can leave out the explicit Unicode edge on the
+// left or right. A pair of words joined by a gap needs this: the right edge of
+// the first consumes the space the left edge of the second needs, so
+// "ако няма" with one space never matched.
+func wordAltEdges(words []string, noLeft, noRight bool) string {
 	const left, right = `(?:^|[^\p{L}\p{N}_])`, `(?:[^\p{L}\p{N}_]|$)`
 	alts := make([]string, 0, len(words))
 	for _, w := range words {
@@ -582,14 +588,25 @@ func wordAlt(words []string) string {
 		}
 		l, r := `\b`, `\b`
 		if first, _ := utf8.DecodeRuneInString(w); first > unicode.MaxASCII {
-			l = left
+			if l = left; noLeft {
+				l = ""
+			}
 		}
 		if last, _ := utf8.DecodeLastRuneInString(w); last > unicode.MaxASCII {
-			r = right
+			if r = right; noRight {
+				r = ""
+			}
 		}
 		alts = append(alts, l+`(?:`+w+`)`+r)
 	}
 	return strings.Join(alts, "|")
+}
+
+// hedgedPair matches a hedge word followed within ~80 characters by a negative
+// word, the two sharing one boundary character (see wordAltEdges).
+func hedgedPair(conditional, negative []string) string {
+	const non = `[^\p{L}\p{N}_]`
+	return `(?i)(?:` + wordAltEdges(conditional, false, true) + `)` + non + `(?:.{0,79}` + non + `)?(?:` + wordAltEdges(negative, true, false) + `)`
 }
 
 func init() {
@@ -621,7 +638,7 @@ func init() {
 		`)[^.!?;\n]{0,40}$`)
 	// "if/may ... no/none" is a hedge, not a finding
 	uncertainNoDataPattern = regexp.MustCompile(uncertainNoDataPattern.String() +
-		`|(?i)(?:` + wordAlt(conditional) + `).{0,80}(?:` + wordAlt(negative) + `)`)
+		`|` + hedgedPair(conditional, negative))
 	quotedReplyPattern = regexp.MustCompile(`(?im)^\s*(on .+ wrote:|from:|sent:|de :|von:|le .+écrit\s*:|` + join(quote) +
 		`|-{2,}\s*(original message|forwarded message))`)
 }

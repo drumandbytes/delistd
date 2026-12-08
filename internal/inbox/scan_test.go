@@ -147,7 +147,14 @@ func TestAuthenticated(t *testing.T) {
 		{"mx; spf=pass", "acme.example", false},
 		{"mx; dmarc=pass header.from=acme.example", "acme.example", true},
 		{"mx; dkim=pass header.d=acme.example", "acme.example", true},
-		{"mx; dkim=pass header.i=@mail.acme.example", "acme.example", true},
+		{"mx; dkim=pass header.i=@mail.acme.example", "acme.example", false},
+		{"mx; dkim=pass header.d=acme.example", "mail.acme.example", true},
+		{"mx; dkim=pass header.d=evil.example header.i=@acme.example", "acme.example", false},
+		{"mx; dkim=pass header.d=tenant.acme.example", "acme.example", false},
+		{"mx; dkim=pass header.i=@evil.example", "acme.example", false},
+		{"mx; dkim=pass header.i=@acme.example", "acme.example", true},
+		{"mx; dkim=none (dmarc=pass)", "acme.example", false},
+		{"mx; x-dmarc=pass", "acme.example", false},
 		{"mx; dkim=pass header.i=bounce@acme.example", "mail.acme.example", true},
 		{"mx; dkim=pass header.d=evil.example", "acme.example", false},
 		{"mx; dkim=fail header.d=acme.example", "acme.example", false},
@@ -155,6 +162,59 @@ func TestAuthenticated(t *testing.T) {
 	} {
 		if got := (&Email{AuthResults: tc.auth, FromDomain: tc.from}).Authenticated(); got != tc.want {
 			t.Errorf("%q from %q: got %v want %v", tc.auth, tc.from, got, tc.want)
+		}
+	}
+}
+
+func TestReviewingAHeldReplyReleasesIt(t *testing.T) {
+	store, err := history.NewStore(filepath.Join(t.TempDir(), "history.db"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = store.Close() }()
+	sent := time.Date(2026, 8, 31, 10, 0, 0, 0, time.UTC)
+	for _, id := range []string{"acme", "globex"} {
+		if err := store.Add(&history.Record{ProfileID: "jane", BrokerID: id, BrokerName: id, Email: "privacy@" + id + ".example", Template: "gdpr", Status: history.StatusSent, SentAt: sent}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	for _, tc := range []struct {
+		broker, subject, body string
+		want                  history.PipelineStatus
+	}{
+		{"acme", "Re: Erasure request", "We have deleted your personal data from our systems.", history.PipelineConfirmed},
+		{"globex", "Our response", "We searched our records and hold no personal data about you.", history.PipelineNoData},
+	} {
+		status := func() history.PipelineStatus {
+			reqs, _ := store.GetAllRequests("jane")
+			for _, r := range reqs {
+				if r.BrokerID == tc.broker {
+					return r.PipelineStatus
+				}
+			}
+			return ""
+		}
+		e := &Email{From: "privacy@" + tc.broker + ".example", FromDomain: tc.broker + ".example", BrokerID: tc.broker, BrokerName: tc.broker, Subject: tc.subject, Body: tc.body, ReceivedAt: sent.Add(48 * time.Hour)}
+		if _, _, err := RecordReplyForProfile(store, e, "jane", false); err != nil {
+			t.Fatal(err)
+		}
+		held, _ := store.FindBrokerResponseBySubject("jane", tc.broker, tc.subject, e.ReceivedAt)
+		if held == nil || !held.NeedsReview || status() == tc.want {
+			t.Fatalf("%s: reply not held: %+v status %s", tc.subject, held, status())
+		}
+		if err := store.MarkBrokerResponseReviewed(held.ID, "jane"); err != nil {
+			t.Fatal(err)
+		}
+		if status() != tc.want {
+			t.Errorf("%s: status after review = %s, want %s", tc.subject, status(), tc.want)
+		}
+		// a rescan with reclassify must not flag it again
+		if _, outcome, err := RecordReplyForProfile(store, e, "jane", true); err != nil || outcome != ReplySeen {
+			t.Fatalf("reclassify: %v %v", outcome, err)
+		}
+		again, _ := store.GetBrokerResponseByID(held.ID, "jane")
+		if again.NeedsReview || again.Unverified || !again.Reviewed || status() != tc.want {
+			t.Errorf("%s: rescan re-flagged it: %+v status %s", tc.subject, again, status())
 		}
 	}
 }

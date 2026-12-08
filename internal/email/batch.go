@@ -81,6 +81,12 @@ type BatchResult struct {
 func (b *Batch) Run(ctx context.Context, brokers []broker.Broker) BatchResult {
 	var res BatchResult
 	authFails := 0
+	// Sends that fail to record during this run are caught by
+	// SentButUnrecorded, so the journal needs reading only once.
+	var journaled map[string]time.Time
+	if b.Store != nil {
+		journaled = b.Store.UnrecordedSendsSince("broker", b.Profile.ID)
+	}
 	for i, br := range brokers {
 		if ctx.Err() != nil {
 			res.Stop, res.Left = StopCancelled, len(brokers)-i
@@ -97,7 +103,7 @@ func (b *Batch) Run(ctx context.Context, brokers []broker.Broker) BatchResult {
 		}
 		// sent earlier in this process but never recorded: the history would
 		// let it go out again
-		if SentButUnrecorded(b.Profile.ID, br.ID) || b.journaled(br.ID) {
+		if SentButUnrecorded(b.Profile.ID, br.ID) || !journaled[br.ID].IsZero() {
 			log.Printf("Skipping %s: already emailed, but the record could not be saved", br.Name)
 			res.Skipped++
 			continue
@@ -203,14 +209,6 @@ func recordWithRetry(profileID string, rec *history.Record, record func(*history
 		}
 	}
 	return fmt.Errorf("%w: %w", ErrSentNotRecorded, err)
-}
-
-func (b *Batch) journaled(brokerID string) bool {
-	if b.Store == nil {
-		return false
-	}
-	_, ok := b.Store.UnrecordedSendSince("broker", b.Profile.ID, brokerID)
-	return ok
 }
 
 func (b *Batch) after(a Attempt) {

@@ -218,3 +218,29 @@ func TestConfigDigestIgnoresSecretsAndNotices(t *testing.T) {
 		t.Fatal("a changed broker email kept the batch valid")
 	}
 }
+
+func TestConfigDigestCoversSendingAccount(t *testing.T) {
+	s := testService(t)
+	cfg, prof, db, err := s.load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	base := configDigest(cfg, prof, db)
+	for name, edit := range map[string]func(*config.Config){
+		"host":     func(c *config.Config) { c.Email.SMTP.Host = "smtp.evil.example" },
+		"port":     func(c *config.Config) { c.Email.SMTP.Port = 2525 },
+		"username": func(c *config.Config) { c.Email.SMTP.Username = "someone-else" },
+		"from":     func(c *config.Config) { c.Email.From = "other@evil.example" },
+	} {
+		c := *cfg
+		edit(&c)
+		if configDigest(&c, prof, db) == base {
+			t.Errorf("a changed %s kept the digest", name)
+		}
+	}
+	c := *cfg
+	c.Email.SMTP.Password = "rotated"
+	if configDigest(&c, prof, db) != base {
+		t.Error("a rotated password changed the digest")
+	}
+}
