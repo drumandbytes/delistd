@@ -152,6 +152,10 @@ func RecordReplyForProfile(store *history.Store, e *Email, profileID string, rec
 		if err != nil {
 			return classified, ReplySeen, err
 		}
+		if existing != nil && existing.Reviewed {
+			// a person already accepted this one: don't flag it again
+			return classified, ReplySeen, nil
+		}
 		if existing != nil {
 			if err := store.UpdateBrokerResponseClassification(existing.ID, existing.ProfileID, string(classified.Type),
 				classified.FormURL, classified.ConfirmURL, classified.Confidence, classified.NeedsReview); err != nil {

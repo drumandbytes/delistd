@@ -40,8 +40,40 @@ func TestScanDoesNotTrustUnauthenticatedBounces(t *testing.T) {
 	}
 }
 
+// An ordinary MTA's NDR has no Authentication-Results, but it quotes the
+// Message-ID of the mail we sent; --include-unverified accepts the rest.
+func TestScanVerifiesBounceByQuotedMessageID(t *testing.T) {
+	srv := imaptest.StartWith(t, imaptest.Options{})
+	ndr := func(id string) {
+		srv.Deliver(t, "INBOX", "Mail Delivery Subsystem <mailer-daemon@mx.example>", "Delivery Status Notification (Failure)",
+			"Delivery to the following recipient failed permanently: privacy@acme.example\r\n\r\nMessage-ID: "+id+"\r\nSubject: Erasure request")
+	}
+	ndr("<ours-1@delistd.example>")
+	ours := func(brokerID string, ids []string) bool {
+		return brokerID == "acme" && len(ids) == 1 && ids[0] == "<ours-1@delistd.example>"
+	}
+	sent := map[string]bool{"acme": true}
+	rep, err := Scan(context.Background(), []config.InboxConfig{srv.Inbox}, testBrokers(), sent, 30, WithSentLookup(ours))
+	if err != nil || len(rep.Dead()) != 1 {
+		t.Fatalf("quoted id of our mail should verify: %+v %v", rep, err)
+	}
+	// a forger who has not seen our mail cannot quote its id
+	forged := imaptest.StartWith(t, imaptest.Options{})
+	forged.Deliver(t, "INBOX", "Mail Delivery Subsystem <mailer-daemon@mx.example>", "Delivery Status Notification (Failure)",
+		"Delivery to the following recipient failed permanently: privacy@acme.example\r\n\r\nMessage-ID: <guess@evil.example>")
+	rep, err = Scan(context.Background(), []config.InboxConfig{forged.Inbox}, testBrokers(), sent, 30, WithSentLookup(ours))
+	if err != nil || len(rep.Dead()) != 0 || rep.Items[0].Kind != Unverified {
+		t.Fatalf("unknown id verified: %+v %v", rep, err)
+	}
+	rep, err = Scan(context.Background(), []config.InboxConfig{forged.Inbox}, testBrokers(), sent, 30, IncludeUnverified())
+	if err != nil || len(rep.Dead()) != 1 {
+		t.Fatalf("--include-unverified: %+v %v", rep, err)
+	}
+}
+
 func TestScanSortsBounces(t *testing.T) {
 	srv := imaptest.StartWith(t, imaptest.Options{Move: false})
+	srv.Inbox.AuthServerID = "mx.example" // 127.0.0.1 has no domain of its own
 	deliverNDR(t, srv, "privacy@acme.example")
 	deliverNDR(t, srv, "privacy@acme.example") // the same address twice
 	deliverNDR(t, srv, "dpo@globex.example")   // never emailed

@@ -49,6 +49,8 @@ func pageStrings(t *testing.T) []string {
 		"Your requests now use a template written for your country's law",
 		"Your profile country has its own data-protection law, so Delistd now sends a letter that cites it, in the local language, instead of the GDPR one. It has not been reviewed by a local lawyer. Your history and past requests are unchanged.",
 		"Template:", "Got it", "Keep the GDPR letter",
+		// shown on the account composer after a send whose history row was lost
+		"Sent. The history could not be saved; do not send it again.",
 		"Use my country's own law letter",
 		"When the template above is gdpr, profiles in Brazil, Mexico, Argentina and South Africa send the letter written for their own law. Untick to keep the GDPR letter."} {
 		seen[k] = true
@@ -83,7 +85,7 @@ func goFragments() []string {
 		`<span>A send is running right now. Try again once it finishes.</span>`,
 		`<span>Not sent: excluded, outside your regions, or already emailed in the last 25 days.</span>`,
 		`<span>Daily limit of 450 emails reached. Try again later.</span>`,
-		`<span>The email was attempted but saving it to the history failed. Check History before sending again.</span>`,
+		`<span>The email was sent but could not be saved to history. Do not send it again.</span>`,
 		`<span>Database not available</span>`,
 		`<strong>No bounced emails found.</strong>`, `<strong>No broker email addresses need to be cleared.</strong>`,
 		`<strong>Couldn't clear the addresses:</strong>`, `<strong>Cleared, but reloading the broker list failed:</strong>`,

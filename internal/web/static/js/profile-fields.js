@@ -1,4 +1,3 @@
-// Profile form: the date-of-birth field.
 (() => {
     const dob = document.getElementById('date_of_birth');
     if (!dob) return;

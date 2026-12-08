@@ -100,8 +100,8 @@ func TestTasksPageRefreshesAfterRowAction(t *testing.T) {
 	}
 }
 
-// profile-fields.js was once appended after the template's closing action, so
-// it never rendered and the date-of-birth checks silently did nothing.
+// Regression: the script sat after the template's closing action and never
+// rendered.
 func TestProfileFormLoadsItsScripts(t *testing.T) {
 	body := do(t, smokeServer(t), http.MethodGet, "/settings/profiles/new", false).Body.String()
 	for _, js := range []string{"profile-fields.js", "mail-account.js"} {

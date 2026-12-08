@@ -27,7 +27,8 @@ const (
 	// NeverSent: a bounce for an address we never emailed, so likely spoofed or misfiled.
 	NeverSent
 	// Unverified: a bounce for a real broker address that no receiving server
-	// vouched for (no passing DMARC/DKIM), so it could be forged to get a
+	// vouched for (no passing DMARC/DKIM) and whose quoted original is not a
+	// message we sent, so it could be forged to get a
 	// working address dead-listed. Never cleared automatically.
 	Unverified
 )
@@ -63,10 +64,45 @@ func (r *Report) Dead() []Item {
 // scanTimeout bounds one inbox, so a hung server cannot stall the caller.
 const scanTimeout = 5 * time.Minute
 
+// Option tunes Scan.
+type Option func(*scanOpts)
+
+type scanOpts struct {
+	sent              func(brokerID string, ids []string) bool
+	includeUnverified bool
+}
+
+// WithSentLookup lets a bounce count as verified when the original it quotes
+// carries a Message-ID we recorded for that broker: only the receiving MTA
+// that saw our mail can quote it. Needed for ordinary MTAs, whose NDRs carry no
+// passing DMARC/DKIM.
+func WithSentLookup(f func(brokerID string, ids []string) bool) Option {
+	return func(o *scanOpts) { o.sent = f }
+}
+
+// IncludeUnverified treats an unverified bounce as dead too (the user vouches).
+func IncludeUnverified() Option { return func(o *scanOpts) { o.includeUnverified = true } }
+
+// SentLookup answers WithSentLookup from the history of every profile.
+func SentLookup(cfg *config.Config, store *history.Store) func(string, []string) bool {
+	return func(brokerID string, ids []string) bool {
+		for _, p := range cfg.GetProfiles() {
+			if store.HasMessageID(p.ID, brokerID, ids) {
+				return true
+			}
+		}
+		return false
+	}
+}
+
 // Scan reads bounce mails from every inbox and sorts them. everSent holds the
 // broker IDs that were ever really emailed: a bounce for any other address is
 // not trusted.
-func Scan(ctx context.Context, inboxes []config.InboxConfig, brokerDB *broker.BrokerDatabase, everSent map[string]bool, days int) (*Report, error) {
+func Scan(ctx context.Context, inboxes []config.InboxConfig, brokerDB *broker.BrokerDatabase, everSent map[string]bool, days int, opts ...Option) (*Report, error) {
+	var o scanOpts
+	for _, f := range opts {
+		f(&o)
+	}
 	rep := &Report{}
 	for _, inboxCfg := range inboxes {
 		monitor := inbox.NewMonitor(inboxCfg, brokerDB.Brokers)
@@ -93,7 +129,7 @@ func Scan(ctx context.Context, inboxes []config.InboxConfig, brokerDB *broker.Br
 				it.Kind = NotInList
 			case !everSent[b.ID]:
 				it.Kind, it.Broker = NeverSent, *b
-			case !email.Authenticated():
+			case !email.Authenticated() && !o.includeUnverified && (o.sent == nil || !o.sent(b.ID, email.QuotedMessageIDs())):
 				it.Kind, it.Broker = Unverified, *b
 			default:
 				it.Kind, it.Broker = Dead, *b

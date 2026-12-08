@@ -1,4 +1,3 @@
-// Mail account form: provider presets and the signed-in OAuth address.
 (() => {
     const sel = document.getElementById('mail_provider');
     const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };

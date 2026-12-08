@@ -210,7 +210,7 @@ func TestMultilingualBounceAndQuotes(t *testing.T) {
 }
 
 // Go's \b is ASCII-only: hedge words that start or end in a non-ASCII letter
-// ("será", "żadnych") used to be dead.
+// ("será", "żadnych") must still match.
 func TestHedgeWordsWithNonASCIIEdgesWork(t *testing.T) {
 	if !successNegatedBefore.MatchString("su solicitud será ") {
 		t.Error(`"será" does not negate a following success phrase`)
@@ -226,5 +226,23 @@ func TestHedgeWordsWithNonASCIIEdgesWork(t *testing.T) {
 	}
 	if re.MatchString("żadnychx") {
 		t.Error("matched a prefix of a longer word")
+	}
+}
+
+func TestHedgedPairSingleSpace(t *testing.T) {
+	re := regexp.MustCompile(hedgedPair([]string{"ако", "εάν", "jeśli"}, []string{"няма", "δεν", "żadnych"}))
+	for _, text := range []string{"ако няма", "ако  няма", "ако не знам, няма", "εάν δεν", "Jeśli żadnych", "jeśli, żadnych", "x ако - няма"} {
+		if !re.MatchString(text) {
+			t.Errorf("%q: should match", text)
+		}
+	}
+	for _, text := range []string{"каконяма", "ако ханяма", "ако xняма", "нако няма", "ако"} {
+		if re.MatchString(text) {
+			t.Errorf("%q: should not match", text)
+		}
+	}
+	ascii := regexp.MustCompile(hedgedPair([]string{"if"}, []string{"no"}))
+	if !ascii.MatchString("if there is no data") || ascii.MatchString("if there is nothing") {
+		t.Error("ASCII words broke")
 	}
 }

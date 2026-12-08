@@ -13,8 +13,9 @@ import (
 
 func cleanupBouncesCmd() *cobra.Command {
 	var (
-		remove bool
-		days   int
+		remove            bool
+		days              int
+		includeUnverified bool
 	)
 
 	cmd := &cobra.Command{
@@ -34,19 +35,24 @@ would be cleared.
 Examples:
   delistd cleanup-bounces                 # Show bounced emails (dry run)
   delistd cleanup-bounces --remove        # Clear bounced addresses
-  delistd cleanup-bounces --days 30       # Look back 30 days`,
+  delistd cleanup-bounces --days 30       # Look back 30 days
+
+A bounce counts only when your mail server vouched for it (passing DMARC/DKIM)
+or it quotes a message Delistd sent. --include-unverified also accepts the
+rest, for a mail host that does neither.`,
 		RunE: func(cmd *cobra.Command, args []string) error {
-			return runCleanupBounces(remove, days)
+			return runCleanupBounces(remove, days, includeUnverified)
 		},
 	}
 
 	cmd.Flags().BoolVar(&remove, "remove", false, "Clear the dead addresses (without it this only lists them)")
 	cmd.Flags().IntVar(&days, "days", 30, "How many days back to look")
+	cmd.Flags().BoolVar(&includeUnverified, "include-unverified", false, "Also clear bounces nobody vouched for (no passing DMARC/DKIM, no quote of a message we sent)")
 
 	return cmd
 }
 
-func runCleanupBounces(remove bool, days int) error {
+func runCleanupBounces(remove bool, days int, includeUnverified bool) error {
 	cfg, err := config.Load(resolveConfigPath())
 	if err != nil {
 		return fmt.Errorf("failed to load config: %w", err)
@@ -82,7 +88,11 @@ func runCleanupBounces(remove bool, days int) error {
 	// broker address is public, so anyone could forge an NDR and have --remove
 	// clear a real contact. Limiting to brokers we've actually emailed shrinks
 	// that to the user's own contacts.
-	rep, err := bounces.Scan(context.Background(), inboxes, brokerDB, bounces.EverSent(cfg, store), days)
+	opts := []bounces.Option{bounces.WithSentLookup(bounces.SentLookup(cfg, store))}
+	if includeUnverified {
+		opts = append(opts, bounces.IncludeUnverified())
+	}
+	rep, err := bounces.Scan(context.Background(), inboxes, brokerDB, bounces.EverSent(cfg, store), days, opts...)
 	if err != nil {
 		return err
 	}
@@ -101,7 +111,7 @@ func runCleanupBounces(remove bool, days int) error {
 		case bounces.NeverSent:
 			fmt.Printf("⚠️  %s - looks like a bounce for %s (%s), but there's no record of ever emailing them - skipping as a likely misclassified or spoofed message\n", it.Email, it.Broker.Name, it.Broker.ID)
 		case bounces.Unverified:
-			fmt.Printf("⚠️  %s - bounce for %s (%s) was not verified by your mail server (no passing DMARC/DKIM) - not clearing it\n", it.Email, it.Broker.Name, it.Broker.ID)
+			fmt.Printf("⚠️  %s - bounce for %s (%s) was not verified (no passing DMARC/DKIM, no quote of our message) - not clearing it; --include-unverified overrides\n", it.Email, it.Broker.Name, it.Broker.ID)
 		case bounces.Dead:
 			fmt.Printf("❌ %s\n", it.Email)
 			fmt.Printf("   Broker: %s (%s)\n", it.Broker.Name, it.Broker.ID)

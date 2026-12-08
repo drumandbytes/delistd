@@ -4,6 +4,8 @@ import (
 	"bufio"
 	"io"
 	"net/textproto"
+	"regexp"
+	"slices"
 	"strings"
 
 	"github.com/emersion/go-imap"
@@ -27,8 +29,23 @@ func (m *Monitor) parseHeaders(msg *imap.Message) (refs []string, authResults st
 	}
 	hdr, _ := textproto.NewReader(bufio.NewReader(io.LimitReader(raw, 64<<10))).ReadMIMEHeader()
 	// The receiving server prepends its own result, so the first one is the
-	// trustworthy one; later ones may have come with the message.
-	return strings.Fields(hdr.Get("References")), hdr.Get("Authentication-Results")
+	// one to read; later ones may have come with the message. A server that
+	// adds none leaves only the sender's, which trustedAuthResults rejects.
+	return strings.Fields(hdr.Get("References")), trustedAuthResults(m.config, hdr.Get("Authentication-Results"))
+}
+
+var messageIDHeader = regexp.MustCompile(`(?im)^message-id:[ \t]*<[^<>\s]+>`)
+
+// QuotedMessageIDs lists the Message-IDs of the original message a bounce
+// quotes: from its rfc822 part, or from the text when the MTA pasted the
+// headers in.
+func (e *Email) QuotedMessageIDs() []string {
+	var out []string
+	for _, h := range append(slices.Clone(e.QuotedIDs), messageIDHeader.FindAllString(e.Body+"\n"+PlainText(e.HTMLBody), -1)...) {
+		_, id, _ := strings.Cut(h, ":")
+		out = append(out, strings.TrimSpace(id))
+	}
+	return out
 }
 
 // maxMIMEPartBytes bounds each part read: anyone can mail this inbox.
@@ -76,6 +93,8 @@ func (m *Monitor) parseMessage(msg *imap.Message, section *imap.BodySectionName)
 		kind, _, _ := header.ContentType()
 		text, _ := io.ReadAll(io.LimitReader(part.Body, maxMIMEPartBytes))
 		switch {
+		case kind == "message/rfc822" || kind == "text/rfc822-headers": // a bounce's copy of what we sent
+			e.QuotedIDs = append(e.QuotedIDs, messageIDHeader.FindAllString(string(text), -1)...)
 		case strings.HasPrefix(kind, "text/plain") && e.Body == "":
 			e.Body = string(text)
 		case strings.HasPrefix(kind, "text/html") && e.HTMLBody == "":

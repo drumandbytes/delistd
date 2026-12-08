@@ -30,7 +30,9 @@ func TestValidateCatchesProblems(t *testing.T) {
 		{"duplicate id", fillerYAML("  - id: filler-0\n    name: Dup\n    region: us\n"), "duplicate id"},
 		{"missing name", fillerYAML("  - id: lonely\n    region: us\n"), "missing name"},
 		{"path traversal id", fillerYAML("  - id: \"../evil\"\n    name: Evil\n    region: us\n"), "id must match"},
-		{"upper-case id", fillerYAML("  - id: Upper\n    name: Upper\n    region: us\n"), "id must match"},
+		{"space in id", fillerYAML("  - id: \"a b\"\n    name: Space\n    region: us\n"), "id must match"},
+		{"slash in id", fillerYAML("  - id: \"a/b\"\n    name: Slash\n    region: us\n"), "id must match"},
+		{"leading dot id", fillerYAML("  - id: \".hidden\"\n    name: Dot\n    region: us\n"), "id must match"},
 		{"missing id", fillerYAML("  - name: No ID\n    region: us\n"), "missing id"},
 		{"unknown region", fillerYAML("  - id: weird\n    name: Weird\n    region: usa\n"), "unknown region"},
 		{"implausible email", fillerYAML("  - id: bade\n    name: Bad Email\n    region: us\n    email: not-an-email\n"), "implausible email"},
@@ -49,6 +51,22 @@ func TestValidateCatchesProblems(t *testing.T) {
 				t.Fatalf("error %q does not mention %q", err.Error(), tc.want)
 			}
 		})
+	}
+}
+
+func TestValidateAllowsUpperCaseIDAndFileNameIsCaseSafe(t *testing.T) {
+	if _, err := Validate([]byte(fillerYAML("  - id: Upper\n    name: Upper\n    region: us\n")), MinSaneBrokerCount); err != nil {
+		t.Fatalf("upper-case id rejected: %v", err)
+	}
+	if got := FileName("acme"); got != "acme" {
+		t.Errorf("lower-case id changed: %q", got)
+	}
+	a, b := FileName("Acme"), FileName("ACME")
+	if a == b || strings.EqualFold(a, b) || a == FileName("acme") || !strings.HasPrefix(a, "acme-") {
+		t.Errorf("FileName collides or is not lower-cased: %q %q", a, b)
+	}
+	if a != strings.ToLower(a) {
+		t.Errorf("FileName not lower case: %q", a)
 	}
 }
 

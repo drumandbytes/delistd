@@ -51,6 +51,20 @@ func (rl *RateLimiter) Allow(key string) bool {
 	return true
 }
 
+// Full reports whether key is at its limit, without recording a hit.
+func (rl *RateLimiter) Full(key string) bool {
+	rl.mu.Lock()
+	defer rl.mu.Unlock()
+	n := 0
+	cutoff := time.Now().Add(-rl.window)
+	for _, t := range rl.hits[key] {
+		if t.After(cutoff) {
+			n++
+		}
+	}
+	return n >= rl.limit
+}
+
 const maxRateKeys = 256
 
 // rateKey is the limiter key for one endpoint and the connecting address

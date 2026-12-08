@@ -2,8 +2,10 @@ package inbox
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"log"
+	"time"
 
 	"github.com/emersion/go-imap/client"
 )
@@ -35,21 +37,35 @@ func (m *Monitor) WatchForNewEmails(ctx context.Context, callback func(Email)) e
 		}
 	}()
 	m.client.Updates = updates
-	m.client.Timeout = 0 // IDLE legitimately waits for minutes
 
-	// idle runs IDLE until stop is closed; the result arrives on idleDone
+	// idle runs IDLE until stop is closed; the result arrives on idleDone.
+	// IDLE legitimately waits for minutes, so it runs without a timeout; every
+	// other command gets commandTimeout back.
 	idleDone := make(chan error, 1)
 	idle := func() chan struct{} {
 		stop := make(chan struct{})
+		m.client.Timeout = 0
 		go func() { idleDone <- m.client.Idle(stop, nil) }()
 		return stop
 	}
-	// halt ends IDLE and waits for it, so the connection is free to use
-	halt := func(stop chan struct{}) {
+	// halt ends IDLE and waits for it, so the connection is free to use. The
+	// wait has no deadline of its own (IDLE started without one), so a server
+	// that never answers DONE gets the connection closed.
+	halt := func(stop chan struct{}) error {
 		close(stop)
-		if err := <-idleDone; err != nil {
+		var err error
+		select {
+		case err = <-idleDone:
+		case <-time.After(commandTimeout):
+			_ = m.client.Terminate()
+			<-idleDone //nolint:errcheck // reporting the timeout instead
+			err = errors.New("server did not end IDLE")
+		}
+		m.client.Timeout = commandTimeout
+		if err != nil {
 			log.Printf("IDLE ended with: %v", err)
 		}
+		return err
 	}
 	stop := idle()
 	log.Printf("Watching for new emails (press Ctrl+C to stop)...")
@@ -57,11 +73,13 @@ func (m *Monitor) WatchForNewEmails(ctx context.Context, callback func(Email)) e
 	for {
 		select {
 		case <-ctx.Done():
-			halt(stop) // the caller must not use the connection while IDLE still holds it
+			_ = halt(stop) // the caller must not use the connection while IDLE still holds it
 			return ctx.Err()
 		case <-newMail:
 			log.Printf("New mail detected")
-			halt(stop)
+			if err := halt(stop); err != nil && ctx.Err() == nil {
+				return fmt.Errorf("IDLE error: %w", err)
+			}
 
 			emails, err := m.FetchBrokerEmails(ctx, 1)
 			if err != nil {
@@ -76,6 +94,9 @@ func (m *Monitor) WatchForNewEmails(ctx context.Context, callback func(Email)) e
 			}
 			stop = idle()
 		case err := <-idleDone:
+			if ctx.Err() != nil { // the watcher closed the connection under IDLE
+				return ctx.Err()
+			}
 			if err != nil {
 				return fmt.Errorf("IDLE error: %w", err)
 			}

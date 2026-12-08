@@ -1,6 +1,8 @@
 package broker
 
 import (
+	"crypto/sha256"
+	"encoding/hex"
 	"fmt"
 	"net/mail"
 	"net/url"
@@ -27,8 +29,8 @@ var KnownRegions = []string{"us", "eu", "global"}
 var (
 	countryCode  = regexp.MustCompile(`^[A-Z]{2}$`)
 	languageCode = regexp.MustCompile(`^[a-z]{2}$`)
-	// ids become file names (<id>.eml drafts, <id>_... screenshots)
-	brokerID = regexp.MustCompile(`^[a-z0-9][a-z0-9._-]*$`)
+	// ids become file names (<id>.eml drafts, <id>_... screenshots), through FileName
+	brokerID = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9._-]*$`)
 	isoDate  = regexp.MustCompile(`^\d{4}-\d{2}-\d{2}$`)
 	// plausibleEmail only catches obvious breakage (no @, no dot in the
 	// domain, whitespace), not RFC compliance.
@@ -45,6 +47,19 @@ func isValidEmail(raw string) bool {
 	}
 	a, err := mail.ParseAddress(s)
 	return err == nil && a.Address == s
+}
+
+// FileName is the id as a file name stem: lower case, so ids that differ only
+// by case do not overwrite each other on a case-insensitive file system. An id
+// that had upper-case letters gets a short hash of the original; all-lower-case
+// ids (every id in the shipped lists) are unchanged.
+func FileName(id string) string {
+	lower := strings.ToLower(id)
+	if lower == id {
+		return id
+	}
+	sum := sha256.Sum256([]byte(id))
+	return lower + "-" + hex.EncodeToString(sum[:3])
 }
 
 func parseURL(raw string) (*url.URL, error) { return url.Parse(strings.TrimSpace(raw)) }
@@ -119,7 +134,7 @@ func (b Broker) Problems() []string {
 	add := func(format string, args ...any) { out = append(out, fmt.Sprintf(format, args...)) }
 
 	if b.ID != "" && !brokerID.MatchString(b.ID) {
-		add("id must match [a-z0-9][a-z0-9._-]*: %q", b.ID)
+		add("id must match [A-Za-z0-9][A-Za-z0-9._-]*: %q", b.ID)
 	}
 	if strings.TrimSpace(b.Name) == "" {
 		add("missing name")

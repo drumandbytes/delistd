@@ -184,7 +184,8 @@ func (s *Store) CountSentSinceProfiles(profileIDs []string, since time.Time) (in
 		}
 		total += n
 	}
-	return total, nil
+	// sends that went out but could not be stored still used the mailbox's quota
+	return total + s.unrecordedSentSince(profileIDs, since), nil
 }
 
 // LastSuccessfulSendTimes returns each broker's latest successful send.
@@ -278,6 +279,25 @@ func (s *Store) ResolveProfileForReply(brokerID string, refs []string) (string, 
 		}
 	}
 	return s.ResolveProfileForBroker(brokerID)
+}
+
+// HasMessageID reports whether one of the profile's requests to brokerID
+// carries one of ids (compared without angle brackets, case-insensitively).
+func (s *Store) HasMessageID(profileID, brokerID string, ids []string) bool {
+	var keys []any
+	for _, id := range ids {
+		if id = strings.ToLower(strings.Trim(strings.TrimSpace(id), "<>")); id != "" {
+			keys = append(keys, id)
+		}
+	}
+	if len(keys) == 0 || brokerID == "" {
+		return false
+	}
+	var one int
+	err := s.queryRow(`SELECT 1 FROM removal_requests WHERE profile_id = ? AND broker_id = ?
+		AND lower(trim(message_id, '<>')) IN (?`+strings.Repeat(",?", len(keys)-1)+`) LIMIT 1`,
+		append([]any{normalizeProfileID(profileID), brokerID}, keys...)...).Scan(&one)
+	return err == nil
 }
 
 // ResendCooldown is long enough that resuming a backlog across the daily cap

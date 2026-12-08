@@ -2,7 +2,9 @@ package web
 
 import (
 	"context"
+	"database/sql"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"html/template"
 	"net/http"
@@ -235,7 +237,11 @@ func (s *Server) handleAPIResponseReviewed(w http.ResponseWriter, r *http.Reques
 		return
 	}
 	if err := s.historyStore.MarkBrokerResponseReviewed(responseID, s.activeProfile(r).ID); err != nil {
-		http.Error(w, "Response not found", http.StatusNotFound)
+		if errors.Is(err, sql.ErrNoRows) {
+			http.Error(w, "Response not found", http.StatusNotFound)
+		} else {
+			http.Error(w, "Could not mark the reply reviewed: "+err.Error(), http.StatusInternalServerError)
+		}
 		return
 	}
 	if r.Header.Get("HX-Request") == "true" {

@@ -174,7 +174,8 @@ func autoCycle(cfgPath string, start time.Time) error {
 	return errors.Join(errs...)
 }
 
-// sentSince counts sends across all profiles since start, for the state file.
+// sentSince counts this cycle's sends (since start) across all profiles, for
+// the state file. Not the per-mailbox daily cap: that is checked in send.
 func sentSince(cfgPath string, start time.Time) int {
 	cfg, err := config.Load(cfgPath)
 	if err != nil {
@@ -185,13 +186,16 @@ func sentSince(cfgPath string, start time.Time) int {
 		return 0
 	}
 	defer func() { _ = store.Close() }()
-	total := 0
+	var ids []string
 	for _, p := range cfg.GetProfiles() {
-		if n, err := store.CountSentSince(p.ID, start); err == nil {
-			total += n
-		}
+		ids = append(ids, p.ID)
 	}
-	return total
+	// one pass over every profile, so nothing counts twice; includes sends only the journal holds
+	n, err := store.CountSentSinceProfiles(ids, start)
+	if err != nil {
+		return 0
+	}
+	return n
 }
 
 // rotateLog moves an oversized auto.log aside. launchd reopens the file for

@@ -28,8 +28,9 @@ type UpdateResult struct {
 	Before  int // entries in the published list before the update
 	Count   int // entries in the downloaded list (0 unless written)
 	Own     int // the user's own entries (LocalPath), kept across updates
-	// EmailsChanged counts entries of the current list whose address differs
-	// in the download (0 when nothing was downloaded).
+	// EmailsChanged counts entries of the current list whose email, opt-out
+	// URL or website domain differs in the download, plus ids added or
+	// removed (0 when nothing was downloaded).
 	EmailsChanged int
 	Path          string
 }
@@ -38,20 +39,34 @@ func etagPath() string {
 	return filepath.Join(filepath.Dir(UserBrokersPath()), "brokers.etag")
 }
 
-// MaxEmailChangeShare is the share of entries whose address may change in one
-// update before it is refused without force: the list decides where personal
-// data is mailed, and an honest update moves a few addresses, not a fifth.
+// MaxEmailChangeShare is the share of entries whose address, links or id may
+// change in one update before it is refused without force: the list decides
+// where personal data is mailed, and an honest update moves a few, not a fifth.
 const MaxEmailChangeShare = 0.2
 
-// emailsChanged counts entries of old that have another address in updated.
+// emailsChanged counts the entries whose mailing address or link targets
+// moved: a different email, opt_out_url or website host (the fill/confirm
+// allowlist, Domains), plus every id removed from or added to the list, so a
+// renamed id cannot slip a new address past the check.
 func emailsChanged(old, updated *BrokerDatabase) int {
+	norm := func(b Broker) string {
+		return strings.ToLower(strings.TrimSpace(b.Email)) + "|" + strings.ToLower(strings.TrimSpace(b.OptOutURL)) + "|" + strings.Join(b.Domains(), ",")
+	}
 	was := make(map[string]string, len(old.Brokers))
 	for _, b := range old.Brokers {
-		was[strings.ToLower(b.ID)] = strings.ToLower(strings.TrimSpace(b.Email))
+		was[strings.ToLower(b.ID)] = norm(b)
 	}
 	n := 0
+	now := make(map[string]bool, len(updated.Brokers))
 	for _, b := range updated.Brokers {
-		if prev, ok := was[strings.ToLower(b.ID)]; ok && prev != strings.ToLower(strings.TrimSpace(b.Email)) {
+		id := strings.ToLower(b.ID)
+		now[id] = true
+		if prev, ok := was[id]; !ok || prev != norm(b) {
+			n++
+		}
+	}
+	for id := range was {
+		if !now[id] {
 			n++
 		}
 	}
@@ -83,8 +98,8 @@ func secureSource(u *url.URL) error {
 
 // Update fetches url into UserBrokersPath, conditionally (If-None-Match on the
 // last ETag), and only after Validate accepts it - a truncated or malformed
-// download never replaces the working copy. A download that changes the email
-// of more than MaxEmailChangeShare of the current entries is refused unless
+// download never replaces the working copy. A download that changes the email,
+// links or ids of more than MaxEmailChangeShare of the current entries is refused unless
 // force is set; the result says how many changed.
 func Update(ctx context.Context, url string, checkOnly, force bool) (UpdateResult, error) {
 	res := UpdateResult{Before: CurrentCount(), Path: UserBrokersPath()}
@@ -153,7 +168,11 @@ func Update(ctx context.Context, url string, checkOnly, force bool) (UpdateResul
 	if err := fsutil.WriteFileAtomic(res.Path, body, 0o644); err != nil {
 		return res, fmt.Errorf("failed to write %s: %w", res.Path, err)
 	}
-	_ = fsutil.WriteFileAtomic(stampPath(), []byte(embeddedStamp()), 0o644)
+	if err := fsutil.WriteFileAtomic(stampPath(), []byte(embeddedStamp()), 0o644); err != nil {
+		// an old stamp would mark the fresh file stale; without one it is judged by its age
+		_ = os.Remove(stampPath())
+		return res, fmt.Errorf("saved the list but could not record its version stamp: %w", err)
+	}
 	if etag := resp.Header.Get("ETag"); etag != "" {
 		_ = fsutil.WriteFileAtomic(etagPath(), []byte(etag), 0o644)
 	}

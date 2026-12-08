@@ -3,6 +3,7 @@ package main
 import (
 	"bufio"
 	"context"
+	"errors"
 	"fmt"
 	"os"
 	"slices"
@@ -413,7 +414,10 @@ func runSocialEmail(cmd *cobra.Command, id, login string, send, sent bool) error
 		}
 		ctx, cancel := context.WithTimeout(cmd.Context(), 30*time.Second)
 		defer cancel()
-		if _, err := accountmail.Send(ctx, cfg, store, email.NewSMTPSender(from.SMTP, from.From), np, p, draft.Subject, draft.Body); err != nil {
+		if _, err := accountmail.Send(ctx, cfg, store, email.NewSMTPSender(from.SMTP, from.From), np, p, draft.Subject, draft.Body); errors.Is(err, email.ErrSentNotRecorded) {
+			fmt.Fprintln(os.Stderr, "Warning: sent. The history could not be saved; do not send it again.")
+			return nil
+		} else if err != nil {
 			return err
 		}
 		fmt.Println("Sent. Replies are picked up by `delistd monitor` (or a scan in the web UI).")

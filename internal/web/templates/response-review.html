@@ -58,7 +58,7 @@
                     </div>
                 </dl>
                 {{if .Response.NeedsReview}}
-                <p class="mt-4 note">Flagged because the classifier was not sure, or the sender could not be verified (no DMARC or DKIM pass, and no reply to a message Delistd sent). Mark Reviewed only clears the flag; it does not change the broker's status.</p>
+                <p class="mt-4 note">Flagged because the classifier was not sure, or the sender could not be verified (no DMARC or DKIM pass, and no reply to a message Delistd sent). Mark Reviewed clears the flag. For a success or no-data reply it also applies that status to the broker's request; for any other reply it changes nothing else.</p>
                 {{end}}
                 {{if or .Response.FormURL .Response.ConfirmURL}}
                 <div class="mt-4 space-y-2">

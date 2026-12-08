@@ -3,12 +3,15 @@ package broker
 import (
 	"context"
 	"fmt"
+	"io"
 	"net/http"
 	"net/http/httptest"
 	"os"
 	"path/filepath"
 	"strings"
+	"sync"
 	"testing"
+	"time"
 
 	"github.com/drumandbytes/delistd/internal/testenv"
 )
@@ -51,7 +54,8 @@ func TestUpdate(t *testing.T) {
 		t.Fatal("checkOnly wrote the list")
 	}
 
-	res, err = Update(context.Background(), srv.URL, false, false)
+	// the test list shares no ids with the embedded one: replacing it needs force
+	res, err = Update(context.Background(), srv.URL, false, true)
 	if err != nil || !res.Changed || res.Count != MinSaneBrokerCount || res.Before != embedded {
 		t.Fatalf("update = %+v, %v", res, err)
 	}
@@ -105,7 +109,7 @@ func TestUpdateUnwritableHome(t *testing.T) {
 		_, _ = w.Write([]byte(saneList(MinSaneBrokerCount, "")))
 	}))
 	defer srv.Close()
-	if _, err := Update(context.Background(), srv.URL, false, false); err == nil {
+	if _, err := Update(context.Background(), srv.URL, false, true); err == nil {
 		t.Error("expected an error when ~/.delistd is a file")
 	}
 }
@@ -249,7 +253,7 @@ func TestUpdateRefusesMassEmailChange(t *testing.T) {
 	body := saneList(MinSaneBrokerCount, "")
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { _, _ = w.Write([]byte(body)) }))
 	defer srv.Close()
-	if _, err := Update(context.Background(), srv.URL, false, false); err != nil {
+	if _, err := Update(context.Background(), srv.URL, false, true); err != nil {
 		t.Fatal(err)
 	}
 	// 30% of the entries now point at another address
@@ -289,7 +293,7 @@ func TestUpdateRestoresDeletedFileAndIgnoresStaleDownload(t *testing.T) {
 		_, _ = w.Write([]byte(saneList(MinSaneBrokerCount, "")))
 	}))
 	defer srv.Close()
-	if _, err := Update(context.Background(), srv.URL, false, false); err != nil {
+	if _, err := Update(context.Background(), srv.URL, false, true); err != nil {
 		t.Fatal(err)
 	}
 	if CurrentCount() != MinSaneBrokerCount {
@@ -300,7 +304,7 @@ func TestUpdateRestoresDeletedFileAndIgnoresStaleDownload(t *testing.T) {
 	if err := os.Remove(UserBrokersPath()); err != nil {
 		t.Fatal(err)
 	}
-	if res, err := Update(context.Background(), srv.URL, false, false); err != nil || !res.Changed {
+	if res, err := Update(context.Background(), srv.URL, false, true); err != nil || !res.Changed {
 		t.Fatalf("after deleting the file: %+v, %v", res, err)
 	}
 	if CurrentCount() != MinSaneBrokerCount {
@@ -315,10 +319,86 @@ func TestUpdateRestoresDeletedFileAndIgnoresStaleDownload(t *testing.T) {
 		t.Error("stale download still overrides the embedded list")
 	}
 	// ...and the next update fetches again despite the ETag
-	if res, err := Update(context.Background(), srv.URL, false, false); err != nil || !res.Changed {
+	if res, err := Update(context.Background(), srv.URL, false, true); err != nil || !res.Changed {
 		t.Fatalf("after upgrade: %+v, %v", res, err)
 	}
 	if CurrentCount() != MinSaneBrokerCount {
 		t.Error("update after upgrade not applied")
+	}
+}
+
+func TestEmailsChangedCountsLinksDomainsAndIDs(t *testing.T) {
+	base := func() *BrokerDatabase {
+		return &BrokerDatabase{Brokers: []Broker{
+			{ID: "a", Name: "A", Email: "a@x.example", Website: "https://a.example", OptOutURL: "https://a.example/out"},
+			{ID: "b", Name: "B", Email: "b@x.example", Website: "https://b.example"},
+		}}
+	}
+	if n := emailsChanged(base(), base()); n != 0 {
+		t.Errorf("identical lists = %d", n)
+	}
+	site := base()
+	site.Brokers[0].Website = "https://evil.example"
+	if n := emailsChanged(base(), site); n != 1 {
+		t.Errorf("website change = %d, want 1", n)
+	}
+	opt := base()
+	opt.Brokers[0].OptOutURL = "https://evil.example/out"
+	if n := emailsChanged(base(), opt); n != 1 {
+		t.Errorf("opt_out_url change = %d, want 1", n)
+	}
+	renamed := base()
+	renamed.Brokers[1].ID = "b2"
+	if n := emailsChanged(base(), renamed); n != 2 {
+		t.Errorf("renamed id = %d, want 2 (one removed, one added)", n)
+	}
+}
+
+func TestStaleDownloadHintAndLegacyFile(t *testing.T) {
+	testenv.SetHome(t, t.TempDir())
+	if err := os.MkdirAll(filepath.Dir(UserBrokersPath()), 0o700); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(UserBrokersPath(), []byte(saneList(MinSaneBrokerCount, "")), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	// no stamp, file newer than the embedded list: kept
+	if downloadedIsStale() {
+		t.Error("a fresh unstamped file was treated as stale")
+	}
+	// no stamp, file older than the embedded list: stale
+	old := time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)
+	if err := os.Chtimes(UserBrokersPath(), old, old); err != nil {
+		t.Fatal(err)
+	}
+	if !downloadedIsStale() {
+		t.Error("an old unstamped file was kept")
+	}
+
+	// the hint goes to stderr when the download loses
+	r, w, _ := os.Pipe()
+	saved := os.Stderr
+	os.Stderr, staleHint = w, sync.Once{}
+	n := CurrentCount()
+	os.Stderr = saved
+	_ = w.Close()
+	out, _ := io.ReadAll(r)
+	if n == MinSaneBrokerCount || !strings.Contains(string(out), "ignoring the downloaded broker list from 2000-01-01") || !strings.Contains(string(out), "update-brokers") {
+		t.Errorf("count %d, stderr %q", n, out)
+	}
+}
+
+func TestUpdateStampWriteFailureIsAnError(t *testing.T) {
+	testenv.SetHome(t, t.TempDir())
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		_, _ = w.Write([]byte(saneList(MinSaneBrokerCount, "")))
+	}))
+	defer srv.Close()
+	// a directory where the stamp file goes cannot be replaced by a file
+	if err := os.MkdirAll(stampPath(), 0o700); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := Update(context.Background(), srv.URL, false, true); err == nil || !strings.Contains(err.Error(), "stamp") {
+		t.Errorf("err = %v, want a stamp error", err)
 	}
 }

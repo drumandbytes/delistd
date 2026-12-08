@@ -37,6 +37,13 @@ func (s *Server) handleSetupProfile(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 
+		// each request without a live session makes one; capped per client so a
+		// flood can't evict a real user's session from the store
+		if s.getSession(r) == nil && !s.rateLimiter.Allow(rateKey(r, "session")) {
+			http.Error(w, "Too many setup attempts. Wait a moment and try again.", http.StatusTooManyRequests)
+			return
+		}
+
 		// Store profile in secure server-side session (not cookie)
 		session := s.getOrCreateSession(w, r)
 		if session == nil {

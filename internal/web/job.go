@@ -119,7 +119,7 @@ func (j *Job) Cancel() {
 	})
 }
 
-// GetStatus returns the status, taking the job lock.
+// GetStatus is safe to call while the job runs (takes the lock).
 func (j *Job) GetStatus() JobStatus {
 	j.mu.Lock()
 	defer j.mu.Unlock()

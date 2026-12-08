@@ -88,7 +88,7 @@ func (s *Server) scanBounces(w http.ResponseWriter, r *http.Request) (*bounces.R
 	}
 	ctx, cancel := context.WithTimeout(r.Context(), 60*time.Second)
 	defer cancel()
-	rep, err := bounces.Scan(ctx, cfg.ConfiguredInboxes(), s.brokers(), bounces.EverSent(cfg, s.historyStore), 30)
+	rep, err := bounces.Scan(ctx, cfg.ConfiguredInboxes(), s.brokers(), bounces.EverSent(cfg, s.historyStore), 30, bounces.WithSentLookup(bounces.SentLookup(cfg, s.historyStore)))
 	if err != nil {
 		writeScanAlert(w, "error", "Bounce check failed:", err.Error())
 		return nil, false

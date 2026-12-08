@@ -77,6 +77,7 @@ type BrokerResponse struct {
 	Confidence   float64
 	NeedsReview  bool
 	Unverified   bool // arrived with no passing DMARC/DKIM and outside our thread; stays under review
+	Reviewed     bool // a person marked it reviewed: its status was applied, and a rescan leaves it alone
 	ReceivedAt   time.Time
 	ProcessedAt  time.Time
 	CreatedAt    time.Time

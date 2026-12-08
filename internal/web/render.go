@@ -8,6 +8,7 @@ import (
 	"io"
 	"io/fs"
 	"net/http"
+	"net/url"
 	"slices"
 	"strings"
 	"time"
@@ -169,7 +170,7 @@ func (s *Server) renderWithCSRF(w http.ResponseWriter, r *http.Request, name str
 	// path has no GET route, so a re-rendered failed POST goes home
 	data["CurrentPath"] = "/"
 	if r.Method == http.MethodGet {
-		data["CurrentPath"] = r.URL.RequestURI()
+		data["CurrentPath"] = returnPath(r.URL)
 	}
 	data["Version"] = Version
 	data["Lang"] = requestLang(r)
@@ -191,6 +192,24 @@ func (s *Server) renderWithCSRF(w http.ResponseWriter, r *http.Request, name str
 		return
 	}
 	writeHTML(w, t, "layout", data)
+}
+
+// returnQueryKeys are the query parameters that are page state (filters,
+// paging). Anything else, such as an OAuth ?code=, must not be copied into the
+// hidden redirect fields of rendered pages.
+var returnQueryKeys = []string{"search", "q", "category", "region", "status", "view", "filter", "type", "needs_review", "missing_email", "show_excluded", "page", "limit"}
+
+func returnPath(u *url.URL) string {
+	keep := url.Values{}
+	for _, k := range returnQueryKeys {
+		if v, ok := u.Query()[k]; ok {
+			keep[k] = v
+		}
+	}
+	if len(keep) == 0 {
+		return u.EscapedPath()
+	}
+	return u.EscapedPath() + "?" + keep.Encode()
 }
 
 // navItems are the main navigation links. Title is the page title that marks

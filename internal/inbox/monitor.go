@@ -21,6 +21,7 @@ type Monitor struct {
 	config  config.InboxConfig
 	client  *client.Client
 	brokers map[string]broker.Broker // by the domain mail comes from; by full address for a free-mail broker
+	stop    func() bool              // cancels the ctx watcher that closes the connection; see Connect
 }
 
 // freeMail domains host unrelated senders, so a broker on one (a gmail.com
@@ -51,19 +52,22 @@ type Email struct {
 	MessageID  string
 	InReplyTo  string   // the Message-ID this mail answers
 	References []string // Message-IDs of the thread so far
-	// AuthResults is the receiving server's first Authentication-Results
-	// header; empty when it adds none. See Authenticated.
+	// AuthResults is the inbox server's own Authentication-Results header;
+	// empty when it adds none or its authserv-id is not trusted (a sender can
+	// write one too). See trustedAuthResults and Authenticated.
 	AuthResults string
-	From        string
-	FromName    string // the sender's display name, e.g. "Mail Delivery System"
-	FromDomain  string
-	Subject     string
-	Body        string
-	HTMLBody    string
-	ReceivedAt  time.Time // the Date header: the sender sets it
-	Arrived     time.Time // IMAP INTERNALDATE, set by the server; zero if not fetched
-	BrokerID    string    // set when the sender is a known broker
-	BrokerName  string
+	// QuotedIDs are Message-ID headers found in an attached original (bounces).
+	QuotedIDs  []string
+	From       string
+	FromName   string // the sender's display name, e.g. "Mail Delivery System"
+	FromDomain string
+	Subject    string
+	Body       string
+	HTMLBody   string
+	ReceivedAt time.Time // the Date header: the sender sets it
+	Arrived    time.Time // IMAP INTERNALDATE, set by the server; zero if not fetched
+	BrokerID   string    // set when the sender is a known broker
+	BrokerName string
 }
 
 func NewMonitor(cfg config.InboxConfig, brokerList []broker.Broker) *Monitor {
@@ -83,14 +87,19 @@ func NewMonitor(cfg config.InboxConfig, brokerList []broker.Broker) *Monitor {
 	return &Monitor{config: cfg, brokers: byDomain}
 }
 
-const (
+// Variables so tests can shrink them. go-imap v1 turns Timeout into one
+// absolute deadline when a command starts, so it bounds the whole command, a
+// streaming FETCH included.
+var (
 	dialTimeout    = 30 * time.Second // connect, TLS handshake and greeting
 	commandTimeout = 60 * time.Second // each IMAP command; Watch lifts it for IDLE
+	fetchTimeout   = 5 * time.Minute  // one FETCH batch: bodies of up to 10 messages
 )
 
 // Connect opens the connection and logs in, with a password or OAuth. A
 // silent server cannot hold it past dialTimeout/commandTimeout, and ctx
-// ending closes the connection.
+// ending closes the connection, for as long as the Monitor is connected
+// (Disconnect stops the watcher).
 func (m *Monitor) Connect(ctx context.Context) error {
 	addr := net.JoinHostPort(m.config.Server, strconv.Itoa(m.config.Port))
 	log.Printf("Connecting to IMAP server %s...", addr)
@@ -99,18 +108,20 @@ func (m *Monitor) Connect(ctx context.Context) error {
 		return err
 	}
 	stop := context.AfterFunc(ctx, func() { _ = c.Terminate() })
-	defer stop()
 	c.Timeout = commandTimeout
 	log.Printf("Connected, logging in as %s...", m.config.Email)
 
 	if err := m.login(ctx, c); err != nil {
+		stop()
 		_ = c.Terminate()
 		return err
 	}
-	if !stop() { // ctx ended during login: the connection is already closed
+	if ctx.Err() != nil { // ctx ended during login: the connection is already closed
+		stop()
+		_ = c.Terminate()
 		return ctx.Err()
 	}
-	m.client = c
+	m.client, m.stop = c, stop
 	log.Printf("Login successful")
 	return nil
 }
@@ -184,6 +195,9 @@ func dialIMAP(ctx context.Context, addr, host string, port int) (*client.Client,
 func (m *Monitor) Disconnect() error {
 	if m.client == nil {
 		return nil
+	}
+	if m.stop != nil {
+		m.stop()
 	}
 	return m.client.Logout()
 }
