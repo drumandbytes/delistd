@@ -110,7 +110,8 @@ func TestTidyAccountRepliesModesWithoutServer(t *testing.T) {
 	if err := leave.tidyAccountReplies([]uint32{1}); err != nil {
 		t.Errorf("leave: %v", err)
 	}
-	for _, mode := range []string{""} {
+	// never connected: an error, not a nil dereference, in every mode
+	for _, mode := range []string{"", config.AccountRepliesRead, config.AccountRepliesLabel} {
 		m := NewMonitor(config.InboxConfig{AccountReplies: mode, ArchiveFolder: "Delistd"}, nil)
 		if err := m.tidyAccountReplies([]uint32{1}); err == nil {
 			t.Errorf("mode %q without a connection: want error", mode)
