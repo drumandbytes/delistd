@@ -251,6 +251,35 @@ func (s *Server) handleAPIResponseReviewed(w http.ResponseWriter, r *http.Reques
 	http.Redirect(w, r, "/tasks", http.StatusFound)
 }
 
+// handleAPIResponseType is a person setting a reply's type from the review page.
+func (s *Server) handleAPIResponseType(w http.ResponseWriter, r *http.Request) {
+	var responseID int64
+	if _, err := fmt.Sscanf(chi.URLParam(r, "responseID"), "%d", &responseID); err != nil {
+		http.Error(w, "Response not found", http.StatusNotFound)
+		return
+	}
+	if s.historyStore == nil {
+		http.Error(w, "Database not available", http.StatusInternalServerError)
+		return
+	}
+	switch err := s.historyStore.SetBrokerResponseType(responseID, s.activeProfile(r).ID, r.FormValue("type")); {
+	case errors.Is(err, sql.ErrNoRows):
+		http.Error(w, "Response not found", http.StatusNotFound)
+		return
+	case errors.Is(err, history.ErrBadReplyType):
+		http.Error(w, "Choose one of the listed reply types", http.StatusBadRequest)
+		return
+	case err != nil:
+		http.Error(w, "Could not set the reply type: "+err.Error(), http.StatusInternalServerError)
+		return
+	}
+	if r.Header.Get("HX-Request") == "true" {
+		tasksChanged(w)
+		return
+	}
+	http.Redirect(w, r, "/tasks", http.StatusFound)
+}
+
 func (s *Server) handleAPIInboxScan(w http.ResponseWriter, r *http.Request) {
 	s.scanInbox(w, r, inbox.ScanOptions{Days: 7, IncludeArchive: true}, 60*time.Second)
 }

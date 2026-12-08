@@ -150,6 +150,7 @@ func (s *Server) apiRoutes() []route {
 
 		{mGet, "/pipeline/responses", s.handleAPIResponses},
 		{mPost, "/pipeline/responses/{responseID}/reviewed", s.handleAPIResponseReviewed},
+		{mPost, "/pipeline/responses/{responseID}/type", s.handleAPIResponseType},
 		{mPost, "/inbox/scan", long(s.handleAPIInboxScan)},
 		{mPost, "/inbox/rescan", long(s.handleAPIInboxRescan)},
 		{mPost, "/inbox/reclassify", long(s.handleAPIReclassify)},

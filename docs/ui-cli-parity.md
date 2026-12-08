@@ -36,7 +36,7 @@ The web UI is available in 35 languages (footer picker, else the browser's langu
 |---|---|---|
 | Dashboard (`/`) | Welcome, response pipeline, coverage progress, recent activity | `status`, `pipeline` |
 | Brokers (`/brokers`) | List with filters, per-broker send, exclude, mark sent or bounced, Send to All, the email page (`/brokers/<id>/email`), drafts download, "+ Add broker" (`/brokers/new`) | `list-brokers`, `send`, `draft`, `mark-sent`, `mark-bounced`, `add-broker` |
-| Pipeline (`/pipeline`) | Status cards, response filters and search, response review (`/pipeline/responses/<id>`), inbox scan, rescan, reclassify, bounce check | `pipeline`, `monitor`, `cleanup-bounces` |
+| Pipeline (`/pipeline`) | Status cards, response filters and search, response review and setting a reply's type by hand (`/pipeline/responses/<id>`), inbox scan, rescan, reclassify, bounce check | `pipeline`, `monitor`, `cleanup-bounces` |
 | Tasks (`/tasks`) and Forms (`/forms`) | What needs you: forms, confirmation links, notes, screenshots, a helper per task; complete or skip | `fill`, `pipeline` |
 | History (`/history`) | Every request; Export evidence (`/export`), Complaint letters (`/export/complaints.zip`) | `status`, `export`, `complaint` |
 | Accounts (`/accounts`) | The account deletion checklist, marks, the optional deletion email (`/accounts/<id>/email`) | `social` |
@@ -56,4 +56,5 @@ The language picker is in the footer on every page. There is also `/healthz` for
 | `serve`, `mcp` server | CLI only | They start the other surfaces |
 | `fill` (web side) | Web: Tasks and Forms pages guide you, but the browser automation is CLI or MCP | The server does not drive Chrome |
 | `update-brokers --force`, `--check`, `--url` | CLI only | The Settings button never forces: if over 20% of entries changed (emails, links, ids) it shows "Update failed" with the reason, and you run `update-brokers --force` yourself |
+| Mark a reply reviewed, or set its type by hand | Web only (review page) | The CLI has no review queue; `monitor` prints what it found and the Pipeline page is where a held or unclear reply is settled |
 | `cleanup-bounces --include-unverified` | CLI only | Clearing a bounce nobody vouched for is your call. The web bounce check accepts a bounce that quotes a `Message-ID` Delistd sent, but cannot be told to include unverified ones |

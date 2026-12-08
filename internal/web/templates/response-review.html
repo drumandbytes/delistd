@@ -60,6 +60,18 @@
                 {{if .Response.NeedsReview}}
                 <p class="mt-4 note">Flagged because the classifier was not sure, or the sender could not be verified (no DMARC or DKIM pass, and no reply to a message Delistd sent). Mark Reviewed clears the flag. For a success or no-data reply it also applies that status to the broker's request; for any other reply it changes nothing else.</p>
                 {{end}}
+                <form action="/api/pipeline/responses/{{.Response.ID}}/type" method="POST" class="mt-4 space-y-2">
+                    <label for="reply-type" class="note-xs">Set the type yourself</label>
+                    <select id="reply-type" name="type" class="input w-full">
+                        <option value="success">Completed (data removed)</option>
+                        <option value="no_data_held">No data held</option>
+                        <option value="form_required">Form required</option>
+                        <option value="confirmation_required">Confirmation required</option>
+                        <option value="rejected">Rejected</option>
+                    </select>
+                    <button type="submit" class="btn btn-secondary w-full">Set type</button>
+                    <p class="note">Marks the reply reviewed and moves the broker's request to the matching stage.</p>
+                </form>
                 {{if or .Response.FormURL .Response.ConfirmURL}}
                 <div class="mt-4 space-y-2">
                     {{if .Response.FormURL}}
