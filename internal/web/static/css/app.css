@@ -206,6 +206,7 @@ summary { min-height: 24px; }
 .theme-toggle svg { width: 17px; height: 17px; }
 .profile-switcher select { height: 36px; padding: 0 28px 0 10px; border-radius: var(--radius-control); background-color: var(--bg-surface); border: 1px solid var(--border); color: var(--text-primary); font-size: var(--fs-sm); cursor: pointer; appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 6px center; background-size: 16px; }
 .profile-switcher select:hover { background-color: var(--bg-elevated); }
+.lang-switcher select { height: 32px; padding: 0 28px 0 10px; border-radius: var(--radius-control); background-color: var(--bg-surface); border: 1px solid var(--border); color: var(--text-primary); font-size: var(--fs-sm); cursor: pointer; appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 6px center; background-size: 16px; }
 .mobile-menu { display: none; }
 @media (max-width: 640px) { .desktop-nav { display: none; } .mobile-menu { display: block; } }
 .skip-link { position: absolute; inset-inline-start: 0.5rem; top: -4rem; z-index: 100; padding: 0.5rem 1rem; border-radius: var(--radius-control); background: var(--accent-solid); color: var(--accent-ink); font-weight: 600; }
@@ -310,3 +311,4 @@ main:focus { outline: none; }
 /* right-to-left: the select arrows and the profile switcher's padding sit on the other side */
 [dir="rtl"] select.input, [dir="rtl"] select.form-input { background-position: left 10px center; }
 [dir="rtl"] .profile-switcher select { padding: 0 10px 0 28px; background-position: left 6px center; }
+[dir="rtl"] .lang-switcher select { padding: 0 10px 0 28px; background-position: left 6px center; }
