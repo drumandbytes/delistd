@@ -693,13 +693,6 @@ brokers:
       opt_out_url: https://www.issgovernance.com/privacy-legal/ccpa/
       region: us
       category: marketing
-    - id: assurance-iq
-      name: Assurance Iq, Inc.
-      email: swenson@assurance.com
-      website: https://www.assurance.com/
-      opt_out_url: https://assurance.com/assurance-privacy-practices.html#CRPDYourConsumerRightsRightToOptOut
-      region: us
-      category: marketing
     - id: astoria-company-marketing
       name: Astoria Company Marketing LLC
       email: bizdev@astoriacompany.com
@@ -938,12 +931,6 @@ brokers:
       email: joshua.hirsch@thebridgecorp.com
       website: https://www.thebridgecorp.com/
       opt_out_url: https://www.thebridgecorp.com/opt-out/
-      region: us
-      category: marketing
-    - id: bridgevine
-      name: Bridgevine Inc.
-      email: dwayne.landry@bridgevine.com
-      website: https://www.bridgevine.com/
       region: us
       category: marketing
     - id: brooks-integrated-marketing
@@ -1284,12 +1271,6 @@ brokers:
       website: https://www.consider.com/
       region: us
       category: marketing
-    - id: consolidated-information-services-solutions
-      name: Consolidated Information Services Solutions LLC
-      email: ccasey@universalcredit.com
-      website: https://www.universalcis.com/
-      region: us
-      category: marketing
     - id: consumer-canvas
       name: CONSUMER CANVAS LLC
       email: privacy@consumercanvas.net
@@ -1310,10 +1291,12 @@ brokers:
       category: marketing
     - id: contentgine
       name: Contentgine Inc.
-      email: paul@contentgine.com
+      email: privacy@contentgine.com
       website: https://www.contentgine.com/
       region: us
       category: marketing
+      notes: Rebranded to pharosIQ; the do-not-sell request goes through the pharosIQ privacy portal.
+      researched: "2026-12-08"
     - id: converge-direct
       name: Converge Direct, LLC.
       email: contracts@convergedirect.com
@@ -2034,10 +2017,12 @@ brokers:
       notes: Reply says identity must be verified via their Privacy Choices portal before they'll act on the request (2026-08-21).
     - id: fused-leads
       name: Fused Leads, LLC
-      email: greg@fusedleads.com
+      email: info@fusedleads.com
       website: https://www.fusedleads.com/
       region: us
       category: marketing
+      notes: No privacy policy page; the footer gives info@fusedleads.com.
+      researched: "2026-12-08"
     - id: fushia-media
       name: Fushia Media, LLC.
       email: ""
@@ -2261,11 +2246,12 @@ brokers:
       category: marketing
     - id: homeowners-marketing-services
       name: Homeowners Marketing Services Inc
-      email: dnm@homeownersmarketingservices.com
+      email: DoNotMail@HomeownersMarketingServices.com
       website: https://www.homeownersmarketingservices.com/
       opt_out_url: https://homeownersmarketingservices.com/list-removal-request-new/
       region: us
       category: marketing
+      researched: "2026-12-08"
     - id: hunt-club
       name: Hunt Club Inc
       email: scott@huntclub.com
@@ -2526,12 +2512,13 @@ brokers:
       category: marketing
     - id: ihs-markit
       name: IHS Markit
-      email: bruce.noll@ihsmarkit.com
+      email: Privacy@ihsmarkit.com
       website: https://www.ipreo.com/
       opt_out_url: https://www.spglobal.com/en/privacy/california-consumer-privacy-act
       region: us
       category: marketing
       notes: 'SWEEP 2026-09-12: IHS Markit no longer exists as a standalone company - it completed its merger into S&P Global in March 2022 - so the legacy bruce.noll@ihsmarkit.com/ipreo.com contact is likely stale; S&P Global now centrally handles CCPA opt-out and DSAR requests. (source: https://www.spglobal.com/en/privacy/california-consumer-privacy-act)'
+      researched: "2026-12-08"
     - id: iq-data-systems
       name: IQ Data Systems, Inc.
       email: nate.waymire@backgroundsonline.com
@@ -3044,10 +3031,11 @@ brokers:
       notes: 'SWEEP 2026-09-12: Registered CA data broker; their published privacy policy lists privacy@marketops.com as the privacy contact, not the personal address (james@marketops.com) currently on file. (source: https://marketops.com/privacy-policy/) 2026-11-26: privacy@marketops.com bounced (5.7.1, delivery loop at ehsan@marketops.com). Routing fault on their side, email kept; if it keeps failing use opt_out_url. 2026-11-28: Their /data-inquiries/ page has a web form; use it while the privacy@ mail loop persists.'
     - id: martin-data
       name: Martin Data LLC
-      email: aj@usinfosearch.com
+      email: customerservice@USInfoSearch.com
       website: https://www.usinfosearch.com/
       region: us
       category: marketing
+      researched: "2026-12-08"
     - id: matchandappendcom
       name: Matchandappend.Com LLC
       email: ""
@@ -3082,12 +3070,6 @@ brokers:
       email: privacy@mchdata.com
       website: https://www.mchdata.com/
       opt_out_url: https://www.mchdata.com/about/ccpaemail
-      region: us
-      category: marketing
-    - id: media-direct
-      name: Media Direct, Inc.
-      email: slubin@digdev.com
-      website: https://www.digdevdirect.com/
       region: us
       category: marketing
     - id: mediamath
@@ -3284,12 +3266,13 @@ brokers:
       notes: 'SWEEP 2026-09-12: Confirmed data broker (donor/political data compiled and compared across clients, treated as a ''sale'' under some state laws); on-file opt-out is a generic Google Form while M+R''s own site now hosts a dedicated privacy opt-out page. (source: https://www.mrss.com/my-personal-information/)'
     - id: multimedia-lists
       name: MULTIMEDIA Lists, Inc.
-      email: daniel@multimedialists.com
+      email: sales@multimedialists.com
       website: https://www.multimedialists.com/
       opt_out_url: https://privacyportal.privacypillar.com/dsar/form?orgid=3b24c635-e1a9-4e8c-8e61-9f5fa0024f9c&propid=d3da91fd-2750-4534-9436-f29b3e513fe5&formid=4106bc86-1ddf-461b-b7f6-a5f53b0977b3&status=publish
       region: us
       category: marketing
       notes: Replied (via a compliance vendor, forgetmenaut.com) that no matching data was found; request marked resolved (2026-08-21).
+      researched: "2026-12-08"
     - id: national-consumer-telecom-utilities-exchange
       name: National Consumer Telecom & Utilities Exchange, Inc.
       email: abby@nacmsw.com
@@ -3938,11 +3921,12 @@ brokers:
       category: marketing
     - id: redi-data
       name: Redi-Data Inc.
-      email: jlauda@redidirect.com
+      email: privacy@redidata.com
       website: https://www.redidata.com/
-      opt_out_url: https://www.redidata.com/join-our-mailing-list/
+      opt_out_url: https://www.redidata.com/opt-out-form/
       region: us
       category: marketing
+      researched: "2026-12-08"
     - id: redmob-limited-liability
       name: Redmob Limited Liability Company
       email: privacy@redmob.io
@@ -3989,10 +3973,11 @@ brokers:
       category: marketing
     - id: rent-risk
       name: Rent Risk LLC
-      email: rich@rentrisk.com
+      email: info@rentrisk.com
       website: https://www.rentrisk.com/
       region: us
       category: marketing
+      researched: "2026-12-08"
     - id: researchusa
       name: Researchusa LLC
       email: ""
@@ -4498,10 +4483,12 @@ brokers:
       category: marketing
     - id: step2success-marketing
       name: STEP2SUCCESS Marketing
-      email: mary@step2successmarketing.com
+      email: info@step2successmarketing.com
       website: https://www.step2successmarketing.com/
       region: us
       category: marketing
+      notes: Do Not Sell goes through the My Data Privacy / Statlistics opt-out portal.
+      researched: "2026-12-08"
     - id: steppingblocks
       name: STEPPINGBLOCKS Inc
       email: ""
@@ -4615,9 +4602,10 @@ brokers:
       category: marketing
     - id: task-genie
       name: TASK GENIE Inc
-      email: david@datalane.com
+      email: admin@datalane.com
       region: us
       category: marketing
+      researched: "2026-12-08"
     - id: techtarget
       name: TECHTARGET Inc
       email: privacy@techtarget.com
@@ -5019,12 +5007,6 @@ brokers:
       region: us
       category: marketing
       notes: Email clear.pm-compliance@thomsonreuters.com hard-bounced (2026-08-21) - address/domain invalid.
-    - id: wholesale-mail
-      name: Wholesale Mail
-      email: jenny@helmerprinting.com
-      website: https://www.domymail.com/
-      region: us
-      category: marketing
     - id: whoodle
       name: Whoodle, LLC
       email: ""
@@ -5584,11 +5566,12 @@ brokers:
       notes: From the California data-broker registry (2026); contact details as the broker filed them.
     - id: brightquery-inc
       name: Brightquery Inc
-      email: dnguyen@brightquery.com
+      email: support@brightquery.com
       website: https://www.brightquery.com
       region: us
       category: marketing
       notes: From the California data-broker registry (2026); contact details as the broker filed them.
+      researched: "2026-12-08"
     - id: businessentitysearch-com-llc
       name: BUSINESSENTITYSEARCH.COM LLC
       email: optout@businessregistry.com
@@ -5878,12 +5861,13 @@ brokers:
       notes: From the California data-broker registry (2026); contact details as the broker filed them.
     - id: enlyft-inc
       name: Enlyft Inc.
-      email: chirag@enlyft.com
+      email: privacy@enlyft.com
       website: https://enlyft.com
       opt_out_url: https://enlyft.com/tech/check-email
       region: us
       category: marketing
       notes: From the California data-broker registry (2026); contact details as the broker filed them.
+      researched: "2026-12-08"
     - id: equifax-information-services-llc
       name: EQUIFAX INFORMATION SERVICES LLC
       email: usprivacy@equifax.com
@@ -6794,12 +6778,13 @@ brokers:
       notes: From the Oregon data-broker registry (2026); contact details as the broker filed them.
     - id: truthed-inc
       name: Truthed, Inc
-      email: anita@truthed.com
+      email: privacy@truthed.com
       website: https://www.truthed.com
       opt_out_url: https://www.truthed.com/optout
       region: us
       category: marketing
       notes: From the California data-broker registry (2026); contact details as the broker filed them.
+      researched: "2026-12-08"
     - id: unify-ai-business-corporation
       name: UNIFY AI BUSINESS CORPORATION
       email: privacy@unifygtm.com
@@ -6912,6 +6897,7 @@ brokers:
       region: us
       category: marketing
       notes: From the California data-broker registry (2026); contact details as the broker filed them.
+      researched: "2026-12-08"
     - id: walla-media-llc
       name: WALLA MEDIA LLC
       email: privacyofficer@consumerdataprotect.com
@@ -10232,15 +10218,16 @@ brokers:
       researched: "2026-12-03"
     - id: seawave-media
       name: Seawave Media Ltd
-      email: tulip@seawavemedia.com
+      email: manager@seawavemedia.com
       website: https://seawavemedia.com
+      opt_out_url: https://seawavemedia.com/data-removal/
       region: eu
       category: marketing
       notes: UK consumer and business data lists. Its privacy policy page still shows an old zestwebsolutions.com address for the same mailbox; the current data page states this address.
       sources:
         - https://seawavemedia.com/services/data/uk-consumer-data/
         - https://seawavemedia.com/privacy-policy/
-      researched: "2026-12-03"
+      researched: "2026-12-08"
     - id: selectabase
       name: Selectabase Limited
       email: ""
