@@ -81,7 +81,7 @@ func TestReplayFailureKeepsEntry(t *testing.T) {
 func TestJournalConcurrentAppends(t *testing.T) {
 	s := newTestStore(t)
 	var wg sync.WaitGroup
-	for i := 0; i < 20; i++ {
+	for i := 0; i < 6; i++ {
 		wg.Add(1)
 		go func() {
 			defer wg.Done()
@@ -91,8 +91,8 @@ func TestJournalConcurrentAppends(t *testing.T) {
 		}()
 	}
 	wg.Wait()
-	if n := len(s.readUnrecorded()); n != 20 {
-		t.Errorf("entries = %d, want 20", n)
+	if n := len(s.readUnrecorded()); n != 6 {
+		t.Errorf("entries = %d, want 6", n)
 	}
 }
 

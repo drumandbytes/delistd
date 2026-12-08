@@ -367,7 +367,7 @@ func TestStaleDownloadHintAndLegacyFile(t *testing.T) {
 		t.Error("a fresh unstamped file was treated as stale")
 	}
 	// no stamp, file older than the embedded list: stale
-	old := time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)
+	old := time.Date(2000, 1, 1, 12, 0, 0, 0, time.UTC) // midday: the hint prints the local date
 	if err := os.Chtimes(UserBrokersPath(), old, old); err != nil {
 		t.Fatal(err)
 	}
