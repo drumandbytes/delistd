@@ -321,6 +321,26 @@ func TestRecordResultSubmittedNeedsReceipt(t *testing.T) {
 	}
 }
 
+// A negative receipt must never pass for a success, however it is worded.
+func TestFailureRECatchesNegatedReceipts(t *testing.T) {
+	for _, text := range []string{
+		"Your request was not received.",
+		"Your request has not been received.",
+		"Your request has not yet been submitted.",
+		"Your request was never confirmed.",
+	} {
+		if !receiptRE.MatchString(text) {
+			t.Fatalf("%q no longer reads as a receipt: the test is not testing the guard", text)
+		}
+		if !failureRE.MatchString(text) {
+			t.Errorf("%q reads as a receipt and is not caught as a failure", text)
+		}
+	}
+	if failureRE.MatchString("Your request has been received. Thank you.") {
+		t.Error("a plain receipt was read as a failure")
+	}
+}
+
 func TestNewFailsWhenStoreCannotBeCreated(t *testing.T) {
 	dir := t.TempDir()
 	file := filepath.Join(dir, "afile")

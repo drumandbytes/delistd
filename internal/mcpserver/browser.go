@@ -232,7 +232,7 @@ func (s *Service) act(ctx context.Context, in actionInput) (map[string]any, erro
 }
 
 var receiptRE = regexp.MustCompile(`(?i)(request.{0,80}(received|submitted|accepted|confirmed|processing)|confirmation (successful|complete)|successfully (submitted|confirmed)|verification (complete|successful)|opt.out (complete|confirmed)|has been (removed|deleted))`)
-var failureRE = regexp.MustCompile(`(?i)(not (submitted|received|confirmed)|unable|failed|expired|invalid|error)`)
+var failureRE = regexp.MustCompile(`(?i)((not|never) (yet )?(been )?(submitted|received|confirmed|accepted|processed)|unable|failed|expired|invalid|error)`)
 
 func (s *Service) recordResult(_ context.Context, in resultInput) (map[string]any, error) {
 	p, tp, err := s.livePage(openInput{in.BatchID, in.TaskID})
