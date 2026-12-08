@@ -17,6 +17,8 @@ Delistd sends one of these letters from your own mailbox. The `gdpr` letter is t
 | POPIA | South Africa, sections 11 and 24 | 30 days requested |
 | Custom | text you write yourself | 30 days requested |
 
+The deadline runs from the first send after a broker's last substantive reply. Automatic resends repeat the request and do not restart it, and a month that runs past the end of a shorter month stops at its last day.
+
 EU, EEA and UK residents use the GDPR letter. A profile in Brazil, Mexico, Argentina or South Africa sends its own country's letter automatically, unless you choose to keep the GDPR one. The Colorado letter is picked in Settings. None of the letters has been reviewed by a local lawyer, and none is legal advice.
 
 ## Authorities

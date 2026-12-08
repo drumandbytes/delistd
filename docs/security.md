@@ -40,8 +40,8 @@ Settings, Danger Zone, "Clear selected data" deletes history and checklist data.
 
 A reply is mail from the internet and the `From` header is free to forge.
 
-- **Unverified senders.** A reply that reads as "success" or "no data held" is stored but flagged for review, with its confidence capped at 0.5, unless the receiving server vouched for the sender (`dmarc=pass`, or `dkim=pass` for the sender's domain, from `Authentication-Results`) or the reply quotes the `Message-ID` of an email you sent that broker. A flagged success reply does not advance the pipeline stage, and a flagged no-data reply is too unsure to move a request to "No data held" ([broker-replies.md](broker-replies.md)).
-- **Bounces.** A bounce for a real broker address with no DMARC or DKIM pass is reported as unverified and is never cleared automatically, so a forged bounce cannot dead-list a working address.
+- **Unverified senders.** A reply that reads as "success" or "no data held" is held: stored with Needs review, confidence capped at 0.5, and no change to the request's status, unless the receiving server vouched for the sender or the reply quotes the `Message-ID` of an email you sent that broker. The vouching is `dmarc=pass`, or `dkim=pass` signed by the sender's domain (`header.d`, relaxed alignment), from an `Authentication-Results` header that is believed only when its authserv-id matches the inbox host's domain, a known provider or `inbox.auth_server_id`; otherwise a sender could have written the header. "Mark Reviewed" is your decision: it applies the status and the reply is not flagged again ([broker-replies.md](broker-replies.md)).
+- **Bounces.** A bounce for a real broker address counts only with a DMARC or DKIM pass or when it quotes a `Message-ID` Delistd sent. Any other is reported as unverified and not cleared unless you run `cleanup-bounces --include-unverified`, so a forged bounce cannot dead-list a working address.
 - **Profile attribution.** With several profiles on one mailbox, a reply is assigned to the profile whose email carried the `Message-ID` it quotes, and only otherwise to the profile that last emailed that broker.
 - **Links.** `confirm` opens only `https` links, only on the sending broker's own domain, follows at most 10 redirects, checks every hop, refuses private and localhost addresses and never counts a page that reports a failure. `fill` visits only `https` pages on that broker's domains. `confirm --pending` and `fill --pending` skip brokers already past that stage, and both exit non-zero when every item failed.
 - **Account emails.** The recipient is always the address in the checklist, never typed or taken from a reply. Delistd shows confirmation links from those replies and never opens them. Automation never sends them.
@@ -51,13 +51,13 @@ A reply is mail from the internet and the `From` header is free to forge.
 The list decides where your personal data is mailed, so updates are guarded:
 
 - A downloaded list is validated (structure, ids, a minimum entry count, plausible addresses and URLs) before it replaces anything, and is capped at 8 MiB.
-- `update-brokers` refuses an update in which more than 20% of the existing entries changed their email address, and says to run `update-brokers --force` if that is expected.
-- A downloaded `brokers.yaml` is stamped with the embedded list it was fetched next to. After you upgrade the binary, a stamp that no longer matches means the newer embedded list wins until the next `update-brokers`, so an old download cannot pin the list.
+- `update-brokers` refuses an update in which more than 20% of the existing entries changed their email, `opt_out_url` or website domains, counting every id added or removed, and says to run `update-brokers --force` if that is expected. An update that adds over 20% new brokers needs `--force` too. The web UI has no force button; it shows the refusal.
+- A downloaded `brokers.yaml` is stamped with the embedded list it was fetched next to. After you upgrade the binary, a stamp that no longer matches means the newer embedded list wins (with a one-line hint on stderr) until the next `update-brokers`, so an old download cannot pin the list. A file with no stamp loses when it is older than the newest `researched` date in the embedded list. A stamp that cannot be written is an error.
 - `cleanup-bounces` and `audit-brokers --fix` clear dead addresses only; they never add one.
 
 ## Sending limits
 
-`daily_send_limit` is a rolling 24 hours counted per mailbox: profiles that send through the same SMTP host and username share it, and account deletion emails count too. Brokers already emailed within 25 days are skipped. `send` stops after three authentication failures in a row so a wrong password does not lock the account.
+`daily_send_limit` is a rolling 24 hours counted per mailbox: profiles that send through the same SMTP host and username share it, and account deletion emails and sends that went out but could not be recorded (kept in `unrecorded-sends.jsonl` next to `history.db`, which also blocks a second send to that broker for the cooldown) count too. Brokers already emailed within 25 days are skipped. `send` stops after three authentication failures in a row so a wrong password does not lock the account.
 
 ## Agent access
 

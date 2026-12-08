@@ -17,6 +17,8 @@
 - [Languages]({{ "/languages/" | absURL }}): which languages the web interface, removal letters and complaint letters come in
 - [Request letters and authorities]({{ "/templates/" | absURL }}): the GDPR, CCPA, Colorado, generic and local-law letters, their deadlines, and the authorities to complain to
 - [Security and privacy model]({{ "/security/" | absURL }}): what Delistd stores, what leaves your computer and how untrusted input is handled
+- [Using Delistd with AI assistants]({{ "/ai-assistants/" | absURL }}): what an assistant can and cannot do through the MCP server or the CLI, the risks, setup and safe workflow
+- [Full documentation as plain text]({{ "/llms-full.txt" | absURL }}): commands, configuration, letters, broker model, replies, MCP and safety rules in one file
 - [EU/EEA data protection authorities]({{ "/authorities/" | absURL }}): where to complain if a broker ignores you
 
 ## Guides

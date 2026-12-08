@@ -55,4 +55,5 @@ The language picker is in the footer on every page. There is also `/healthz` for
 | `audit-brokers`, `validate-brokers`, `guides` | CLI only | List maintenance and site generation, not end-user tasks |
 | `serve`, `mcp` server | CLI only | They start the other surfaces |
 | `fill` (web side) | Web: Tasks and Forms pages guide you, but the browser automation is CLI or MCP | The server does not drive Chrome |
-| `update-brokers --force`, `--check`, `--url` | CLI only | The Settings button never forces: if over 20% of emails changed it shows "Update failed" with the reason, and you run `update-brokers --force` yourself |
+| `update-brokers --force`, `--check`, `--url` | CLI only | The Settings button never forces: if over 20% of entries changed (emails, links, ids) it shows "Update failed" with the reason, and you run `update-brokers --force` yourself |
+| `cleanup-bounces --include-unverified` | CLI only | Clearing a bounce nobody vouched for is your call. The web bounce check accepts a bounce that quotes a `Message-ID` Delistd sent, but cannot be told to include unverified ones |

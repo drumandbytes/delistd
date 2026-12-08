@@ -145,7 +145,7 @@ Many services (social media, shopping, dating, travel) don't take a removal emai
 - Your config holds personal data. Don't commit it. It's created readable only by you.
 - Mail passwords are never stored in plain text. `smtp.password` and `inbox.password` are saved as `enc:v1:...` (AES-256-GCM, key from this machine's ID and your user). A copied config or synced dotfile can't be decrypted elsewhere, so after moving machines re-enter the passwords (`delistd init` or Settings). Anyone logged in as you can still use Delistd, and so the password, unless you add a passphrase: `delistd passphrase set` makes the passwords undecryptable without it. With one set, unattended runs can't unlock them: `delistd schedule install` is refused, and `delistd auto` and `delistd serve` ask once at startup. There is no recovery; if you forget it, re-enter the passwords.
 - Use app passwords, and consider a dedicated mailbox to keep removal traffic out of your main inbox.
-- Replies are untrusted. A reply that reads as success or "no data held" but comes from a sender no receiving server vouched for (no DMARC/DKIM pass) and doesn't quote your email is stored for review and does not advance the status. `update-brokers` refuses a list that changes more than 20% of the email addresses unless you pass `--force`, and `fill` and `confirm` only open `https` pages on the broker's own domain.
+- Replies are untrusted. A reply that reads as success or "no data held" but comes from a sender no receiving server vouched for (no DMARC/DKIM pass) and doesn't quote your email is held for review and changes no status until you mark it reviewed. `update-brokers` refuses a list that changes more than 20% of the entries (email, links or ids) unless you pass `--force`, and `fill` and `confirm` only open `https` pages on the broker's own domain.
 - The web UI binds to localhost and has no login. The full model is in [docs/security.md](docs/security.md).
 
 ## How it compares
@@ -164,7 +164,7 @@ A paid service saves you time and handles replies and ID checks for you; Delistd
 - **EU / GDPR:** read [EU-NOTES.md](EU-NOTES.md) first: which template, safe send volume, and what to do if a broker ignores you.
 - **Contributing:** brokers, fixes, templates and docs are welcome: [CONTRIBUTING.md](CONTRIBUTING.md).
 - **Code layout and CI:** [docs/architecture.md](docs/architecture.md).
-- **Reference:** [commands](docs/commands.md), [templates and authorities](docs/templates.md), [languages](docs/languages.md), [security model](docs/security.md), [stability promise](docs/stability.md).
+- **Reference:** [commands](docs/commands.md), [templates and authorities](docs/templates.md), [languages](docs/languages.md), [security model](docs/security.md), [using AI assistants (risks first)](docs/ai-assistants.md), [stability promise](docs/stability.md).
 
 Stuck on setup? [We can help](https://delistd.dev/support/?ref=delistd-readme). Found Delistd useful? Please **star the repo**, share it, or leave [a few words of feedback](https://github.com/drumandbytes/delistd/issues/new?template=feedback.yml) (or email support@drumandbytes.com if you don't use GitHub).
 

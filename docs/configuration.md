@@ -59,6 +59,7 @@ The file is YAML. Unknown keys are ignored, so a newer config still loads on an 
 | `options.broker_file` | Path to your own broker list |
 | `options.regions`, `excluded_brokers`, `excluded_categories` | Selection filters; `excluded_brokers` takes ids or names |
 | `inbox.enabled`, `provider`, `server`, `port`, `email`, `password` | IMAP account for replies. Port 993 is implicit TLS, any other port is STARTTLS. `auth: oauth2` and `client_id` for Outlook.com |
+| `inbox.auth_server_id` | Optional. The authserv-id your inbox server writes in `Authentication-Results`, for a host Delistd does not recognise. Without it, replies on such an inbox are held for review ([commands.md](commands.md#configuration)) |
 | `inbox.folder` | Folder to scan (default `INBOX`) |
 | `inbox.auto_archive`, `archive_folder` | Move processed replies to a folder (default name `Delistd`) |
 | `inbox.account_replies` | What a scan does with replies to account deletion emails: `folder` (default), `read`, `label` or `leave` |
@@ -90,6 +91,8 @@ The broker database (`data/brokers.yaml`) is compiled into the binary; `delistd 
   countries: [DE]       # optional: only people connected to these countries
   category: people-search   # people-search, marketing, background-check, financial-b2b, data-intermediary, device-id-only, requires-id
 ```
+
+`id` matches `[A-Za-z0-9][A-Za-z0-9._-]*`; the shipped ids are lowercase and hyphenated. Draft and screenshot files are named from the id lower-cased, with a short hash added when it has capitals.
 
 `countries` is for brokers that hold one market's data (a German or Mexican credit bureau) and ask not to be sent requests from elsewhere. They're skipped for profiles whose `country` is outside the list; `send --broker <id>` overrides that.
 
