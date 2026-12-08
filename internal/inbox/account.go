@@ -20,69 +20,101 @@ import (
 // catch the replies that lost the thread.
 type accountMatcher struct {
 	byID     map[string]history.AccountRequest
-	byAddr   map[string]history.AccountRequest
-	byDomain map[string]history.AccountRequest
+	byAddr   map[string][]history.AccountRequest
+	byDomain map[string][]history.AccountRequest
 }
+
+type matchKind int
+
+const (
+	matchThread matchKind = iota // In-Reply-To/References names our message
+	matchAddr                    // from the address we wrote to
+	matchDomain                  // from that address's domain
+)
 
 func messageKey(id string) string { return strings.ToLower(strings.Trim(strings.TrimSpace(id), "<>")) }
 
 func newAccountMatcher(reqs []history.AccountRequest) *accountMatcher {
-	m := &accountMatcher{map[string]history.AccountRequest{}, map[string]history.AccountRequest{}, map[string]history.AccountRequest{}}
+	m := &accountMatcher{map[string]history.AccountRequest{}, map[string][]history.AccountRequest{}, map[string][]history.AccountRequest{}}
 	for _, r := range reqs { // oldest first, so the newest request wins a shared address
 		if r.MessageID != "" {
 			m.byID[messageKey(r.MessageID)] = r
 		}
 		to := strings.ToLower(r.To)
-		m.byAddr[to] = r
+		m.byAddr[to] = append(m.byAddr[to], r)
 		if _, host, ok := strings.Cut(to, "@"); ok && !freeMail[host] {
-			m.byDomain[host] = r
+			m.byDomain[host] = append(m.byDomain[host], r)
 		}
 	}
 	return m
 }
 
-func (m *accountMatcher) match(e Email) (history.AccountRequest, bool) {
-	r, _, ok := m.matchHow(e)
-	return r, ok
+// newest picks the latest request, but gives up when the candidates belong to
+// different profiles: with no thread to go on, the reply could be anyone's.
+func newest(c []history.AccountRequest) (history.AccountRequest, bool) {
+	if len(c) == 0 {
+		return history.AccountRequest{}, false
+	}
+	for _, r := range c {
+		if r.ProfileID != c[0].ProfileID {
+			return history.AccountRequest{}, false
+		}
+	}
+	return c[len(c)-1], true
 }
 
-// matchHow also says whether the match is certain (the thread, or the very
-// address we wrote to). A domain match is a guess: the service's newsletters
-// come from the same domain, so those are stored but never moved or marked.
-func (m *accountMatcher) matchHow(e Email) (r history.AccountRequest, certain, ok bool) {
+// arrival is when the mail reached the inbox. The server's INTERNALDATE is
+// trusted over the Date header, which the sender writes; zero means unknown.
+func (e Email) arrival() time.Time {
+	if !e.Arrived.IsZero() {
+		return e.Arrived
+	}
+	return e.ReceivedAt
+}
+
+// matchHow says how the reply was matched. Only the thread is proof: the
+// address and domain are guesses (newsletters, forged senders), so the caller
+// decides what a guess may do.
+func (m *accountMatcher) matchHow(e Email) (r history.AccountRequest, kind matchKind, ok bool) {
 	for _, id := range append([]string{e.InReplyTo}, e.References...) {
 		if id == "" {
 			continue
 		}
 		if r, ok = m.byID[messageKey(id)]; ok {
-			break
+			return r, matchThread, true
 		}
 	}
-	if !ok {
-		r, ok = m.byAddr[strings.ToLower(e.From)]
-	}
-	certain = ok
+	kind = matchAddr
+	r, ok = newest(m.byAddr[strings.ToLower(e.From)])
 	if !ok && !freeMail[e.FromDomain] {
-		r, ok = m.byDomain[e.FromDomain]
+		kind = matchDomain
+		r, ok = newest(m.byDomain[e.FromDomain])
 	}
-	// mail dated before the request answers something else
-	if ok && e.ReceivedAt.Before(r.SentAt.Truncate(time.Second)) {
-		return r, false, false
+	// mail that arrived before the request answers something else
+	if ok {
+		if at := e.arrival(); !at.IsZero() && at.Before(r.SentAt.Truncate(time.Second)) {
+			return r, kind, false
+		}
 	}
-	return r, certain, ok
+	return r, kind, ok
 }
 
-// ScanAccountReplies stores replies to account deletion emails and tidies
-// them as inbox.account_replies says: move to the archive folder (default),
-// mark read, or leave. It does nothing, and sends no IMAP command, when no
-// request is waiting. It returns the number of new replies.
+// uncertainTypes are the only outcomes a guessed match may store: each asks
+// the person to look, none claims the account is gone.
+var uncertainTypes = map[ResponseType]bool{
+	ResponseConfirmationRequired: true, ResponseFormRequired: true, ResponseRejected: true, ResponseBounced: true,
+}
+
+// ScanAccountReplies stores replies to account deletion emails and handles them per inbox.account_replies (archive folder by default, mark read, label or leave).
+// It does nothing, and sends no IMAP command, when no request is waiting.
+// It returns the number of new replies.
 func (m *Monitor) ScanAccountReplies(ctx context.Context, store *history.Store, days int) (int, error) {
 	reqs, err := store.SentAccountRequestsSince(time.Now().AddDate(0, 0, -max(days, 1)))
 	if err != nil || len(reqs) == 0 {
 		return 0, err
 	}
 	matcher := newAccountMatcher(reqs)
-	emails, err := m.fetchMatching(ctx, m.config.Folder, days, func(e Email) bool { _, ok := matcher.match(e); return ok })
+	emails, err := m.fetchMatching(ctx, m.config.Folder, days, func(e Email) bool { _, _, ok := matcher.matchHow(e); return ok })
 	if err != nil {
 		return 0, err
 	}
@@ -91,13 +123,15 @@ func (m *Monitor) ScanAccountReplies(ctx context.Context, store *history.Store, 
 	var uids []uint32
 	for i := range emails {
 		e := &emails[i]
-		req, certain, ok := matcher.matchHow(*e)
+		req, kind, ok := matcher.matchHow(*e)
 		if !ok {
 			continue
 		}
 		c := ClassifyResponse(e)
-		if !certain && c.Type == ResponseUnknown {
-			continue // a domain guess that says nothing about a request: a newsletter
+		// the thread proves it; an address alone does once the text reads as a reply
+		certain := kind == matchThread || (kind == matchAddr && c.Type != ResponseUnknown)
+		if !certain && !uncertainTypes[c.Type] {
+			continue // a newsletter, or a guess claiming success
 		}
 		body := e.Body
 		if body == "" {

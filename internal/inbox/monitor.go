@@ -54,8 +54,9 @@ type Email struct {
 	Subject    string
 	Body       string
 	HTMLBody   string
-	ReceivedAt time.Time
-	BrokerID   string // set when the sender is a known broker
+	ReceivedAt time.Time // the Date header: the sender sets it
+	Arrived    time.Time // IMAP INTERNALDATE, set by the server; zero if not fetched
+	BrokerID   string    // set when the sender is a known broker
 	BrokerName string
 }
 

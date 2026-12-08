@@ -39,7 +39,7 @@ func (m *Monitor) parseMessage(msg *imap.Message, section *imap.BodySectionName)
 	if msg == nil || msg.Envelope == nil {
 		return nil, nil
 	}
-	e := &Email{References: m.parseReferences(msg), UID: msg.Uid, MessageID: msg.Envelope.MessageId, InReplyTo: msg.Envelope.InReplyTo, Subject: msg.Envelope.Subject, ReceivedAt: msg.Envelope.Date}
+	e := &Email{References: m.parseReferences(msg), UID: msg.Uid, MessageID: msg.Envelope.MessageId, InReplyTo: msg.Envelope.InReplyTo, Subject: msg.Envelope.Subject, ReceivedAt: msg.Envelope.Date, Arrived: msg.InternalDate}
 	if len(msg.Envelope.From) > 0 {
 		from := msg.Envelope.From[0]
 		e.From, e.FromName = from.Address(), from.PersonalName
