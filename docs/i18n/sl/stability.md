@@ -8,26 +8,26 @@ Ta stran opredeljuje, kaj šteje za »delujočo nastavitev«.
 
 ## Stabilno: se ne pokvari znotraj glavne različice
 
-- **`config.yaml`**: vsak ključ v shemi v [commands.md](commands.md#konfiguracija). Konfiguracija, ki deluje na 3.0, se na vsaki 3.x še naprej nalaga in obnaša enako. Novi ključi so neobvezni in privzeto ohranijo staro vedenje. Starejše oblike se še vedno naložijo in se ob naslednjem shranjevanju prepišejo v trenutno obliko:
+- **`config.yaml`**: vsak ključ v shemi v [configuration.md](configuration.md#every-key) in [commands.md](commands.md#konfiguracija), vključno z `social.*`, `inbox.account_replies` in `options.no_local_law`. Konfiguracija, ki deluje na 3.0, se na vsaki 3.x še naprej nalaga in obnaša enako. Novi ključi so neobvezni in privzeto ohranijo staro vedenje. Starejše oblike se še vedno naložijo in se ob naslednjem shranjevanju prepišejo v trenutno obliko:
   - oblike 1.x se preselijo ob prvem nalaganju (original se ohrani kot `config.yaml.1x.bak`): blok `profile:` na najvišji ravni iz pred 0.11 postane `profiles: [{id: default}]`, `country` v prostem besedilu pa koda ISO
   - `email.provider` se ne bere več; ob naslednjem shranjevanju izgine
   - `smtp.use_tls` je mogoče nastaviti izrecno
   - odstranjeni ključi, kot je `pipeline.auto_confirm`, se ignorirajo
 - **Ukazi in zastavice CLI**, ki jih prikažeta `delistd --help` in `delistd <command> --help`:
   - Imena, argumenti in pomen ostanejo enaki.
-  - Izhodne kode: 0 pomeni uspeh, neničelna neuspeh. Dve zastavici ju uporabljata namenoma: `update-brokers --check` konča z 1, ko je na voljo posodobitev, `audit-brokers --fail-on-dead` pa konča z neničelno kodo, ko je posrednik mrtev.
+  - Izhodne kode: 0 pomeni uspeh, neničelna neuspeh. Dve zastavici ju uporabljata namenoma: `update-brokers --check` konča z 1, ko je na voljo posodobitev, `audit-brokers --fail-on-dead` pa konča z neničelno kodo, ko je posrednik mrtev. `fill` in `confirm` se končata z neničelno kodo, ko je spodletel vsak element zagona, `update-brokers` pa se konča z neničelno kodo, ko zavrne seznam, ki spremeni več kot 20 % e-poštnih naslovov (`--force` ga uveljavi).
   - Umaknjena zastavica še naprej deluje, z opozorilom o opuščanju, do naslednje glavne različice. (`monitor --once` je bila umaknjena v 1.x in odstranjena v 2.0; `auto --once` je drugačna, trenutna zastavica.)
 - **`history.db`**: nadgradnje se ob prvem zagonu preselijo samodejno, brez ročnega koraka. Vrnitev na starejšo različico po nadgradnji ni podprta.
-- **Oblika `brokers.yaml`** (`id`, `name`, `email`, `website`, `opt_out_url`, `region`, `category`, `notes` in neobvezni `countries`): `update-brokers` na kateri koli izdaji 3.x prenese trenutni seznam iz `main`, zato sme oblika pridobiti le neobvezna polja. Vaši lastni seznami `options.broker_file` ostanejo veljavni.
+- **Oblika `brokers.yaml`** (`id`, `name`, `email`, `website`, `opt_out_url`, `region`, `category`, `notes` ter neobvezna `countries` in `language`): `update-brokers` na kateri koli izdaji 3.x prenese trenutni seznam iz `main`, zato sme oblika pridobiti le neobvezna polja. Vaši lastni seznami `options.broker_file` ostanejo veljavni.
 - **Imena polj `delistd export --format json`**: polja se lahko dodajo, nikoli preimenujejo ali odstranijo. Orodja, ki obdelujejo poročilo o dokazih, se lahko zanesejo nanje. 1.3 je dodal `pipeline_set_by` ter odgovor in vrednost cevovoda `no_data_held`; uporabniki naj ignorirajo vrednosti, ki jih ne poznajo.
 
 ## Ni zajeto: se lahko spremeni v kateri koli izdaji
 
 - Spletni vmesnik: njegove strani, poti, končne točke HTMX in postavitev. Je lokalni vmesnik, ne API.
 - Človeku berljiv izpis CLI: tabele, emoji in besedilo. Za vse, kar bere stroj, uporabite `export --format json`.
-- Besedilo predlog zahtev za izbris. Izboljšuje se, ko nas odgovori posrednikov naučijo, kaj deluje.
+- Besedilo predlog zahtev za izbris in pritožb, njihovi prevodi in prevedeno besedilo spletnega vmesnika. Izboljšuje se, ko nas odgovori posrednikov naučijo, kaj deluje.
 - `delistd mcp` (strežnik MCP, imena njegovih orodij in argumenti ter podukaza `approve`/`pending`). Je eksperimentalen in zunaj pogodbe o stabilnosti, dokler ni povišan sem.
-- Vsebina seznamov posrednikov in prednastavitev ponudnikov pošte v nastavitvi. Prednastavitve samo vnaprej izpolnijo polja, zato spremenjena prednastavitev nikoli ne spremeni shranjene konfiguracije.
+- Vsebina seznamov posrednikov, `data/social.yaml` (kontrolni seznam za izbris računov), `data/authorities.yaml` in prednastavitev ponudnikov pošte v nastavitvi. Prednastavitve samo vnaprej izpolnijo polja, zato spremenjena prednastavitev nikoli ne spremeni shranjene konfiguracije.
 - Skriti ukazi, kot je `guides`, generator strani projektne spletne strani.
 - Paketi Go pod `internal/`. Delistd je program, ne knjižnica.
 

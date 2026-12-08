@@ -8,26 +8,26 @@ Den här sidan definierar vad som räknas som "en fungerande uppsättning".
 
 ## Stabilt: går inte sönder inom en huvudversion
 
-- **`config.yaml`**: varje nyckel i schemat i [commands.md](commands.md#configuration). En konfiguration som fungerar på 3.0 fortsätter att läsas in och bete sig likadant på varje 3.x. Nya nycklar är valfria och får som standard det gamla beteendet. Äldre format läses fortfarande in och skrivs om i den aktuella formen vid nästa sparning:
+- **`config.yaml`**: varje nyckel i schemat i [configuration.md](configuration.md#every-key) och [commands.md](commands.md#configuration), inklusive `social.*`, `inbox.account_replies` och `options.no_local_law`. En konfiguration som fungerar på 3.0 fortsätter att läsas in och bete sig likadant på varje 3.x. Nya nycklar är valfria och får som standard det gamla beteendet. Äldre format läses fortfarande in och skrivs om i den aktuella formen vid nästa sparning:
   - 1.x-format migreras vid första inläsningen (originalet behålls som `config.yaml.1x.bak`): `profile:`-blocket på högsta nivån från före 0.11 blir `profiles: [{id: default}]`, och ett `country` i fri text blir en ISO-kod
   - `email.provider` läses inte längre; det försvinner vid nästa sparning
   - `smtp.use_tls` kan anges uttryckligen
   - borttagna nycklar som `pipeline.auto_confirm` ignoreras
 - **CLI-kommandon och flaggor** som visas av `delistd --help` och `delistd <command> --help`:
   - Namn, argument och innebörd förblir desamma.
-  - Slutkoder: 0 betyder lyckat och nollskild betyder misslyckat. Två flaggor använder dem avsiktligt: `update-brokers --check` avslutas med 1 när en uppdatering finns, och `audit-brokers --fail-on-dead` avslutas med nollskild kod när en broker är död.
+  - Slutkoder: 0 betyder lyckat och nollskild betyder misslyckat. Två flaggor använder dem avsiktligt: `update-brokers --check` avslutas med 1 när en uppdatering finns, och `audit-brokers --fail-on-dead` avslutas med nollskild kod när en broker är död. `fill` och `confirm` avslutas med nollskild kod när varje objekt i en körning misslyckades, och `update-brokers` avslutas med nollskild kod när den vägrar en lista som ändrar mer än 20 % av e-postadresserna (`--force` tillämpar den).
   - En flagga som dras tillbaka fortsätter fungera, med en varning om utfasning, till nästa huvudversion. (`monitor --once` drogs tillbaka i 1.x och togs bort i 2.0; `auto --once` är en annan, aktuell flagga.)
 - **`history.db`**: uppgraderingar migrerar automatiskt vid första körningen utan manuellt steg. Att nedgradera till en äldre version efter en uppgradering stöds inte.
-- **Formatet för `brokers.yaml`** (`id`, `name`, `email`, `website`, `opt_out_url`, `region`, `category`, `notes` och det valfria `countries`): `update-brokers` på vilken 3.x-utgåva som helst hämtar den aktuella listan från `main`, så formatet får bara få valfria fält. Dina egna listor i `options.broker_file` förblir giltiga.
+- **Formatet för `brokers.yaml`** (`id`, `name`, `email`, `website`, `opt_out_url`, `region`, `category`, `notes` och de valfria `countries` och `language`): `update-brokers` på vilken 3.x-utgåva som helst hämtar den aktuella listan från `main`, så formatet får bara få valfria fält. Dina egna listor i `options.broker_file` förblir giltiga.
 - **Fältnamnen i `delistd export --format json`**: fält kan läggas till, aldrig döpas om eller tas bort. Verktyg som bearbetar underlagsrapporten kan lita på dem. 1.3 lade till `pipeline_set_by` samt svaret och pipeline-värdet `no_data_held`; konsumenter bör ignorera värden de inte känner till.
 
 ## Omfattas inte: kan ändras i vilken utgåva som helst
 
 - Webbgränssnittet: dess sidor, rutter, HTMX-slutpunkter och layout. Det är ett lokalt gränssnitt, inte ett API.
 - Läsbar CLI-utdata: tabeller, emoji och formuleringar. Använd `export --format json` för allt som läses maskinellt.
-- Formuleringarna i mallarna för raderingsbegäranden. De förbättras allteftersom brokersvar lär oss vad som fungerar.
+- Formuleringarna i raderings- och klagomålsbreven och deras översättningar samt webbgränssnittets översatta text. De förbättras allteftersom brokersvar lär oss vad som fungerar.
 - `delistd mcp` (MCP-servern, dess verktygsnamn och argument, och dess underkommandon `approve`/`pending`). Den är experimentell och ligger utanför stabilitetsavtalet tills den flyttas hit.
-- Innehållet i broker-listorna och i förvalen för e-postleverantörer i installationen. Förvalen fyller bara i fält i förväg, så ett ändrat förval ändrar aldrig en sparad konfiguration.
+- Innehållet i broker-listorna, i `data/social.yaml` (checklistan för kontoradering), i `data/authorities.yaml` och i förvalen för e-postleverantörer i installationen. Förvalen fyller bara i fält i förväg, så ett ändrat förval ändrar aldrig en sparad konfiguration.
 - Dolda kommandon, som `guides`, projektwebbplatsens sidgenerator.
 - Go-paket under `internal/`. Delistd är ett program, inte ett bibliotek.
 

@@ -93,7 +93,7 @@ Ja pārlūkprogramma neatveras pati, atveriet **<http://localhost:8080>**. Šī 
 
 Lapa jūs ved cauri trim ekrāniem.
 
-**1. Welcome.** Noklikšķiniet uz **Get Started**.
+**1. Welcome.** Noklikšķiniet uz **Get Started**. Ja vēlaties izmantot citu valodu, lapas kājenē esošā izvēle pārslēdz visu saskarni (35 valodas, skatiet [languages.md](languages.md)); izvēle tiek atcerēta jūsu pārlūkā.
 
 
 <picture>
@@ -125,13 +125,17 @@ Pēc tam Delistd piedāvā nosūtīt **testa e-pastu** jums pašam. Noklikšķin
 2. Noklikšķiniet uz **Send to All**. Delistd nosūta līdz 450 e-pastiem dienā (nedaudz zem Gmail limita) un nākamajā palaišanas reizē turpina, līdz sazinājies ar katru brokeri.
 3. Atstājiet to uz dažām dienām. **Dashboard** rāda, kas atbildējis un kam vajadzīga jūsu rīcība.
 
+Send to All sūta e-pastus brokeriem, kas pieņem pieprasījumus pa e-pastu (vairāk nekā 1 000 no sarakstā esošajiem 1 300+). Pārējie pieņem tikai atteikšanās veidlapu savā vietnē; lapa Brokers tos atzīmē un norāda veidlapas saiti, un šīs veidlapas aizpildāt jūs paši.
+
 Daži brokeri atbild ar saiti, uz kuras jānoklikšķina, vai veidlapu, kas jāaizpilda. Delistd uzskaita tos lapā **Pipeline**, lai redzētu, kam vajadzīga jūsu uzmanība. [Brokeru atbildes](broker-replies.md) izskaidro, ko nozīmē katrs atbildes veids.
+
+Vēstules veidu nosaka jūsu valsts. ES, EEZ un AK profili sūta VDAR vēstuli, un brokera valodā, ja ir tulkojums. Brazīlija, Meksika, Argentīna un Dienvidāfrika saņem vēstuli, kas rakstīta pēc to pašu valstu likumiem, un Kolorādo iedzīvotāji sadaļā **Settings** var izvēlēties Colorado Privacy Act vēstuli. Saraksts ir [templates.md](templates.md).
 
 Brokeri laika gaitā cilvēkus ieraksta atkal, tāpēc atkārtojiet ik pēc dažām nedēļām. Lai Delistd to dara automātiski, atveriet **Settings > Automation** un instalējiet grafiku.
 
 ## Sūtīšana ar roku {#sending-by-hand}
 
-Ja izvēlēta opcija Skip, Delistd nekad neko nesūta. Lapā **Brokers** katram brokerim ir saite **Email**, kas rāda gatavo ziņojumu ar pogu **Open in mail app**. Nosūtiet to no savas parastās pasta lietotnes, pēc tam nospiediet **Mark sent**, lai Delistd to izsekotu. Ar 1000+ brokeriem tas ir lēnāk, tāpēc daudzi cilvēki izmanto to dažiem svarīgiem un pārējos uztic Delistd.
+Ja izvēlēta opcija Skip, Delistd nekad neko nesūta. Lapā **Brokers** katram brokerim ir saite **Email**, kas rāda gatavo ziņojumu ar pogu **Open in mail app**. Nosūtiet to no savas parastās pasta lietotnes, pēc tam nospiediet **Mark sent**, lai Delistd to izsekotu. Ar 1300+ brokeriem tas ir lēnāk, tāpēc daudzi cilvēki izmanto to dažiem svarīgiem un pārējos uztic Delistd.
 
 ## Problēmu novēršana {#troubleshooting}
 
@@ -159,7 +163,8 @@ Joprojām iestrēdzis? [Atveriet problēmu](https://github.com/drumandbytes/deli
 
 ## Kas tālāk
 
-- Ja tas ietaupīja jūsu laiku, zvaigznīte [GitHub](https://github.com/drumandbytes/delistd) vai daži vārdi [atsauksmē](https://github.com/drumandbytes/delistd/issues/new?template=feedback.yml) palīdz citiem to atrast.
+- Cilne **Accounts** uzskaita, kur dzēst savu kontu sociālajos tīklos, veikalos, iepazīšanās un citos pakalpojumos, kas nepieņem dzēšanas e-pastus: [account-checklist.md](account-checklist.md)
+- [security.md](security.md): kur tiek glabāti jūsu dati un paroles un ko Delistd ar tiem darīs un nedarīs
 - [broker-replies.md](broker-replies.md): ko darīt ar katru atbildes veidu
 - [multi-profile.md](multi-profile.md): sūtīšana arī partnerim vai radiniekam
 - [commands.md](commands.md): pilna komandu un iestatījumu atsauce, ja vēlaties lielāku kontroli

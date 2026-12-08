@@ -93,7 +93,7 @@ Ak sa prehliadač neotvorí sám, otvorte **<http://localhost:8080>**. Táto adr
 
 Stránka vás prevedie tromi obrazovkami.
 
-**1. Uvítanie.** Kliknite na **Get Started**.
+**1. Uvítanie.** Kliknite na **Get Started**. Ak chcete iný jazyk, výber v pätičke stránky prepne celé rozhranie (35 jazykov, pozri [languages.md](languages.md)); voľba sa zapamätá vo vašom prehliadači.
 
 
 <picture>
@@ -125,13 +125,17 @@ Delistd vám potom ponúkne odoslanie **testovacieho e-mailu** sebe. Kliknite na
 2. Kliknite na **Send to All**. Delistd odošle až 450 e-mailov denne (tesne pod limitom Gmailu) a pri ďalšom spustení pokračuje, kým nie je oslovený každý sprostredkovateľ.
 3. Niekoľko dní to nechajte tak. **Dashboard** zobrazuje, kto odpovedal a čo vyžaduje vás.
 
+**Send to All** píše sprostredkovateľom, ktorí prijímajú žiadosti e-mailom (viac ako 1 000 z viac ako 1 300 v zozname). Ostatní prijímajú len formulár na odhlásenie na vlastnom webe; stránka **Brokers** ich označí a odkáže na formulár, ktorý vyplníte sami.
+
 Niektorí sprostredkovatelia odpovedajú odkazom na kliknutie alebo formulárom na vyplnenie. Delistd ich uvádza na stránke **Pipeline**, takže vidíte, čo vyžaduje vás. [Odpovede sprostredkovateľov](broker-replies.md) vysvetľujú, čo jednotlivé typy odpovedí znamenajú.
+
+O liste rozhoduje vaša krajina. Profily z EÚ, EHP a Spojeného kráľovstva posielajú list podľa GDPR, a to v jazyku sprostredkovateľa, ak existuje preklad. Brazília, Mexiko, Argentína a Južná Afrika dostanú list napísaný pre ich vlastný zákon a obyvatelia Colorada si môžu v **Settings** zvoliť list podľa Colorado Privacy Act. Zoznam je v [templates.md](templates.md).
 
 Sprostredkovatelia ľudí časom zaraďujú späť, preto postup opakujte každých pár týždňov. Ak chcete, aby to Delistd robil automaticky, otvorte **Settings > Automation** a nainštalujte plán.
 
 ## Ručné odosielanie
 
-Pri zvolenej možnosti Skip Delistd nikdy nič neodosiela. Na stránke **Brokers** má každý sprostredkovateľ odkaz **Email**, ktorý zobrazí hotovú správu s tlačidlom **Open in mail app**. Odošlite ju zo svojej bežnej poštovej aplikácie a potom stlačte **Mark sent**, aby to Delistd sledoval. Pri viac ako 1 000 sprostredkovateľoch je to pomalšie, preto to mnohí ľudia používajú pri hŕstke dôležitých a zvyšok nechajú na Delistd.
+Pri zvolenej možnosti Skip Delistd nikdy nič neodosiela. Na stránke **Brokers** má každý sprostredkovateľ odkaz **Email**, ktorý zobrazí hotovú správu s tlačidlom **Open in mail app**. Odošlite ju zo svojej bežnej poštovej aplikácie a potom stlačte **Mark sent**, aby to Delistd sledoval. Pri viac ako 1 300 sprostredkovateľoch je to pomalšie, preto to mnohí ľudia používajú pri hŕstke dôležitých a zvyšok nechajú na Delistd.
 
 ## Riešenie problémov
 
@@ -159,7 +163,8 @@ Stále ste zaseknutí? [Otvorte issue](https://github.com/drumandbytes/delistd/i
 
 ## Čo ďalej
 
-- Ak vám to ušetrilo čas, hviezdička na [GitHube](https://github.com/drumandbytes/delistd) alebo pár slov [spätnej väzby](https://github.com/drumandbytes/delistd/issues/new?template=feedback.yml) pomôže ďalším ľuďom ho nájsť.
+- Karta **Accounts** uvádza, kde zrušiť účet na sociálnych sieťach, v obchodoch, zoznamkách a ďalších službách, ktoré neprijímajú e-maily o odstránení: [account-checklist.md](account-checklist.md)
+- [security.md](security.md): kde sa ukladajú vaše údaje a heslá a čo s nimi Delistd urobí a neurobí
 - [broker-replies.md](broker-replies.md): čo robiť pri jednotlivých druhoch odpovedí
 - [multi-profile.md](multi-profile.md): odosielanie aj za partnera alebo príbuzného
 - [commands.md](commands.md): úplný prehľad príkazov a nastavení, keď chcete väčšiu kontrolu

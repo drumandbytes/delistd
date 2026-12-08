@@ -93,7 +93,7 @@ brew install --cask drumandbytes/tap/delistd
 
 页面会带您完成三个界面。
 
-**1. 欢迎。**点击 **Get Started**。
+**1. 欢迎。**点击 **Get Started**。如果您想使用其他语言，页脚的语言选择器可切换整个界面（35 种语言，见 [languages.md](languages.md)）；您的选择会保存在浏览器中。
 
 
 <picture>
@@ -125,13 +125,17 @@ brew install --cask drumandbytes/tap/delistd
 2. 点击 **Send to All**。Delistd 每天最多发送 450 封邮件（略低于 Gmail 的上限），并在下次运行时继续，直到联系完每一家经纪商。
 3. 放着不管几天。**Dashboard** 会显示谁回复了，以及哪些需要您处理。
 
+Send to All 会给接受邮件请求的经纪商发送邮件（列表中 1,300 多家里的 1,000 多家）。其余的只接受其自己网站上的退出表单；**Brokers** 页面会标出它们并附上表单链接，这些需要您自己完成。
+
 有些经纪商会回复一个需要点击的链接或需要填写的表单。Delistd 把这些列在 **Pipeline** 页面，方便您看到哪些需要处理。[经纪商回复](broker-replies.md)解释了每种回复类型的含义。
+
+信件取决于您所在的国家。欧盟、EEA 和英国的档案发送 GDPR 信件，在有译文时使用经纪商的语言。巴西、墨西哥、阿根廷和南非使用为其本国法律撰写的信件，科罗拉多州居民可在 **Settings** 中选择《科罗拉多州隐私法》（Colorado Privacy Act）信件。完整列表见 [templates.md](templates.md)。
 
 经纪商会随着时间重新收录个人信息，所以请每隔几周重复一次。若想让 Delistd 自动完成，请打开 **Settings > Automation** 并安装计划任务。
 
 ## 手动发送
 
-选择 Skip 选项后，Delistd 不会发送任何内容。在 **Brokers** 页面上，每个经纪商都有一个 **Email** 链接，显示可直接发送的邮件，并带有 **Open in mail app** 按钮。请用您常用的邮件应用发送，然后点击 **Mark sent**，让 Delistd 记录下来。面对 1,000 多家经纪商，这样比较慢，所以许多人只对少数重要的经纪商手动发送，其余交给 Delistd。
+选择 Skip 选项后，Delistd 不会发送任何内容。在 **Brokers** 页面上，每个经纪商都有一个 **Email** 链接，显示可直接发送的邮件，并带有 **Open in mail app** 按钮。请用您常用的邮件应用发送，然后点击 **Mark sent**，让 Delistd 记录下来。面对 1,300 多家经纪商，这样比较慢，所以许多人只对少数重要的经纪商手动发送，其余交给 Delistd。
 
 ## 故障排除
 
@@ -159,7 +163,9 @@ xattr -dr com.apple.quarantine ./delistd
 
 ## 接下来
 
-- 如果这为您节省了时间，在 [GitHub](https://github.com/drumandbytes/delistd) 上点个星，或写几句[反馈](https://github.com/drumandbytes/delistd/issues/new?template=feedback.yml)，能帮助更多人找到它。
+- **Accounts** 标签页列出了在社交媒体、购物、约会等不接受删除邮件的服务上删除账户的位置：[account-checklist.md](account-checklist.md)
+- [security.md](security.md)：您的数据和密码保存在哪里，以及 Delistd 会和不会如何处理它们
+
 - [broker-replies.md](broker-replies.md)：如何处理每种回复
 - [multi-profile.md](multi-profile.md)：也为伴侣或亲属发送
 - [commands.md](commands.md)：完整的命令与设置参考，适合需要更多控制时使用

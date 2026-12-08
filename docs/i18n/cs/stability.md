@@ -8,26 +8,26 @@ Tato stránka definuje, co se považuje za „funkční nastavení“.
 
 ## Stabilní: v rámci hlavní verze se nerozbije
 
-- **`config.yaml`**: každý klíč ve schématu v [commands.md](commands.md#configuration). Konfigurace, která funguje na 3.0, se na každé 3.x dál načítá a chová stejně. Nové klíče jsou volitelné a výchozí je staré chování. Starší formáty se stále načítají a při dalším uložení se přepíšou do současné podoby:
+- **`config.yaml`**: každý klíč ve schématu v [configuration.md](configuration.md#every-key) a [commands.md](commands.md#configuration), včetně `social.*`, `inbox.account_replies` a `options.no_local_law`. Konfigurace, která funguje na 3.0, se na každé 3.x dál načítá a chová stejně. Nové klíče jsou volitelné a výchozí je staré chování. Starší formáty se stále načítají a při dalším uložení se přepíšou do současné podoby:
   - formáty 1.x se při prvním načtení migrují (originál se uchová jako `config.yaml.1x.bak`): blok `profile:` na nejvyšší úrovni z doby před 0.11 se stane `profiles: [{id: default}]` a volný text `country` se stane kódem ISO
   - `email.provider` se už nečte; při dalším uložení zmizí
   - `smtp.use_tls` lze nastavit explicitně
   - odstraněné klíče jako `pipeline.auto_confirm` se ignorují
 - **Příkazy a příznaky CLI** zobrazené `delistd --help` a `delistd <command> --help`:
   - Názvy, argumenty a význam zůstávají stejné.
-  - Návratové kódy: 0 znamená úspěch a nenulový selhání. Dva příznaky je používají záměrně: `update-brokers --check` skončí s 1, když je k dispozici aktualizace, a `audit-brokers --fail-on-dead` skončí nenulově, když je zprostředkovatel mrtvý.
+  - Návratové kódy: 0 znamená úspěch a nenulový selhání. Dva příznaky je používají záměrně: `update-brokers --check` skončí s 1, když je k dispozici aktualizace, a `audit-brokers --fail-on-dead` skončí nenulově, když je zprostředkovatel mrtvý. `fill` a `confirm` skončí nenulově, když selhala každá položka běhu, a `update-brokers` skončí nenulově, když odmítne seznam, který mění více než 20 % e-mailových adres (`--force` jej použije).
   - Vyřazený příznak dál funguje, s varováním o zastarání, až do další hlavní verze. (`monitor --once` byl vyřazen v 1.x a odstraněn ve 2.0; `auto --once` je jiný, aktuální příznak.)
 - **`history.db`**: aktualizace se při prvním spuštění migrují automaticky bez ručního kroku. Návrat na starší verzi po aktualizaci není podporován.
-- **Formát `brokers.yaml`** (`id`, `name`, `email`, `website`, `opt_out_url`, `region`, `category`, `notes` a volitelné `countries`): `update-brokers` na jakémkoli vydání 3.x stáhne aktuální seznam z `main`, takže formát může získat jen volitelná pole. Vaše vlastní seznamy `options.broker_file` zůstávají platné.
+- **Formát `brokers.yaml`** (`id`, `name`, `email`, `website`, `opt_out_url`, `region`, `category`, `notes` a volitelná `countries` a `language`): `update-brokers` na jakémkoli vydání 3.x stáhne aktuální seznam z `main`, takže formát může získat jen volitelná pole. Vaše vlastní seznamy `options.broker_file` zůstávají platné.
 - **Názvy polí `delistd export --format json`**: pole mohou přibývat, nikdy se nepřejmenují ani neodeberou. Nástroje zpracovávající zprávu s důkazy se na ně mohou spolehnout. Verze 1.3 přidala `pipeline_set_by` a odpověď i hodnotu pipeline `no_data_held`; spotřebitelé by měli ignorovat hodnoty, které neznají.
 
 ## Nepokryto: může se změnit v jakémkoli vydání
 
 - Webové rozhraní: jeho stránky, trasy, koncové body HTMX a rozvržení. Je to místní rozhraní, ne API.
 - Čitelný výstup CLI: tabulky, emoji a formulace. Pro cokoli strojově čteného použijte `export --format json`.
-- Znění šablon žádostí o výmaz. Zlepšuje se, jak nás odpovědi zprostředkovatelů učí, co funguje.
+- Znění šablon žádostí o výmaz a stížností, jejich překladů a přeložený text webového rozhraní. Zlepšuje se, jak nás odpovědi zprostředkovatelů učí, co funguje.
 - `delistd mcp` (server MCP, názvy jeho nástrojů a argumenty a jeho podpříkazy `approve`/`pending`). Je experimentální a mimo záruku stability, dokud sem nebude povýšen.
-- Obsah seznamů zprostředkovatelů a předvoleb poskytovatelů pošty v nastavení. Předvolby jen předvyplňují pole, takže změněná předvolba nikdy nezmění uloženou konfiguraci.
+- Obsah seznamů zprostředkovatelů, `data/social.yaml` (kontrolní seznam pro smazání účtů), `data/authorities.yaml` a předvoleb poskytovatelů pošty v nastavení. Předvolby jen předvyplňují pole, takže změněná předvolba nikdy nezmění uloženou konfiguraci.
 - Skryté příkazy, například `guides`, generátor stránek webu projektu.
 - Balíčky Go pod `internal/`. Delistd je program, ne knihovna.
 

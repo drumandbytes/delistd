@@ -93,7 +93,7 @@ Hvis nettleseren ikke åpnes av seg selv, åpne **<http://localhost:8080>**. Den
 
 Siden leder deg gjennom tre skjermbilder.
 
-**1. Welcome.** Klikk **Get Started** («Kom i gang»).
+**1. Welcome.** Klikk **Get Started** («Kom i gang»). Hvis du heller vil bruke et annet språk, bytter språkvelgeren i bunnteksten på siden hele grensesnittet (35 språk, se [languages.md](languages.md)); valget huskes i nettleseren din.
 
 
 <picture>
@@ -125,13 +125,17 @@ Delistd tilbyr deretter å sende en **testmelding** til deg selv. Klikk på den,
 2. Klikk **Send to All**. Delistd sender inntil 450 e-poster per dag (like under Gmails grense) og fortsetter ved neste kjøring til alle meglerne er kontaktet.
 3. La det være i noen dager. **Dashboard** viser hvem som har svart og hva som trenger deg.
 
+Send to All sender e-post til meglerne som tar imot forespørsler på e-post (over 1 000 av de 1 300+ i listen). Resten tar bare imot et avmeldingsskjema på sitt eget nettsted; siden Brokers markerer dem og lenker til skjemaet, og dem fyller du ut selv.
+
 Noen meglere svarer med en lenke du må klikke på eller et skjema du må fylle ut. Delistd lister disse på siden **Pipeline**, slik at du ser hva som trenger deg. [Svar fra meglere](broker-replies.md) forklarer hva hver type svar betyr.
+
+Landet ditt avgjør brevet. Profiler i EU, EØS og Storbritannia sender GDPR-brevet, og på meglerens språk der det finnes en oversettelse. Brasil, Mexico, Argentina og Sør-Afrika får et brev skrevet for sin egen lov, og innbyggere i Colorado kan velge brevet etter Colorado Privacy Act under **Settings**. [templates.md](templates.md) har listen.
 
 Meglere legger folk inn igjen over tid, så gjenta hver fjerde uke eller så. For at Delistd skal gjøre det automatisk, åpne **Settings > Automation** og installer tidsplanen.
 
 ## Sende manuelt
 
-Når du har valgt Skip, sender Delistd aldri noe. På siden **Brokers** har hver megler en **Email**-lenke som viser den ferdige meldingen med en knapp **Open in mail app**. Send den fra den vanlige e-postappen din, og trykk deretter **Mark sent** slik at Delistd holder oversikt. Det går tregere med over 1 000 meglere, så mange bruker det til en håndfull viktige og lar Delistd sende resten.
+Når du har valgt Skip, sender Delistd aldri noe. På siden **Brokers** har hver megler en **Email**-lenke som viser den ferdige meldingen med en knapp **Open in mail app**. Send den fra den vanlige e-postappen din, og trykk deretter **Mark sent** slik at Delistd holder oversikt. Det går tregere med over 1 300 meglere, så mange bruker det til en håndfull viktige og lar Delistd sende resten.
 
 ## Feilsøking
 
@@ -159,7 +163,8 @@ Står du fortsatt fast? [Opprett en sak](https://github.com/drumandbytes/delistd
 
 ## Hva nå
 
-- Hvis dette sparte deg tid, hjelper en stjerne på [GitHub](https://github.com/drumandbytes/delistd) eller noen ord med [tilbakemelding](https://github.com/drumandbytes/delistd/issues/new?template=feedback.yml) andre med å finne det.
+- Fanen **Accounts** viser hvor du sletter kontoen din på sosiale medier, nettbutikker, datingtjenester og andre tjenester som ikke tar imot slettings-e-poster: [account-checklist.md](account-checklist.md)
+- [security.md](security.md): hvor dataene og passordene dine lagres, og hva Delistd vil og ikke vil gjøre med dem
 - [broker-replies.md](broker-replies.md): hva du gjør med hver type svar
 - [multi-profile.md](multi-profile.md): å sende for en partner eller et familiemedlem også
 - [commands.md](commands.md): den fullstendige kommando- og innstillingsreferansen når du vil ha mer kontroll

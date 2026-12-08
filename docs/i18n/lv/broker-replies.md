@@ -16,6 +16,12 @@ Statuss katram pieprasījumam (nosūtīts, apstiprināts, apliecināts, nokavēt
 SQLite vēsturē; nevis šajā repozitorijā. Tikai fakti par *pašu brokeri* tiek ierakstīti
 `data/brokers.yaml`. Kāpēc šeit nav pārskatīšanas statusa faila, skatiet [EU-NOTES.md](../EU-NOTES.md).
 
+**Neverificēti sūtītāji.** Galveni `From` var viltot, tāpēc atbildei, kas izskatās pēc sekmīgas izpildes vai „dati nav“, uzticas tikai tad, ja saņēmējserveris par sūtītāju galvoja (`dmarc=pass` vai `dkim=pass` sūtītāja domēnam) vai atbilde citē `Message-ID` e-pastam, ko Delistd nosūtīja šim brokerim. Pretējā gadījumā tā tiek saglabāta, atzīmēta kā „needs review“, tās ticamība ierobežota līdz 0,5 un procesa posms netiek virzīts uz priekšu; lapa Pipeline to parāda, lai jūs to izlasītu. Pasts bez galvenes `Authentication-Results` tiek uzskatīts par neverificētu, nevis viltotu. Atlēkušo vēstuļu paziņojumiem ir tā pati pārbaude: paziņojums par īstu brokera adresi bez veiksmīga DMARC vai DKIM rezultāta tiek uzrādīts kā neverificēts un nekad netiek notīrīts automātiski.
+
+**Kurš profils saņem atbildi.** Ja pastkasti koplieto vairāki profili, atbilde tiek piesaistīta profilam, kura e-pastam bija citētais `Message-ID` (`In-Reply-To` vai `References`). Atbilde, kas neko necitē, tiek piešķirta profilam, kas šim brokerim rakstīja pēdējais.
+
+**Savienojuma ierobežojumi.** `monitor` katrai iesūtnei dod 30 sekundes savienojuma izveidei, 60 sekundes katrai IMAP komandai un kopā 5 minūtes, tāpēc uzkāries serveris nevar apturēt skenēšanu.
+
 Kad esat rīkojies pēc atbildes, pārvietojiet to ārpus iesūtnes (der Trash: tas ir
 atgriezeniski, un šeit nekas neiztukšo miskasti).
 
@@ -31,7 +37,7 @@ Klasifikācijas atbilst `ResponseType` failā `internal/inbox/response.go`.
 | “Mēs to neapstrādāsim pa e-pastu - izmantojiet mūsu tīmekļa veidlapu / portālu” | `form_required` | iestatiet `email: ""`, iestatiet/atsvaidziniet `opt_out_url` uz viņu nosaukto veidlapu, pievienojiet datētu `notes:` rindu |
 | “Mums ir dati tikai par valsti X; pārtrauciet sūtīt mums pieprasījumus no citurienes” | - | iestatiet `countries: [XX]` (ISO kods) un pievienojiet datētu `notes:` rindu; ja viņi lūdz dzēšanu, tā vietā noņemiet ierakstu |
 | Neizpildīs bez valdības izdota personu apliecinoša dokumenta | - | iestatiet `category: requires-id`, pievienojiet datētu `notes:` rindu (lietotāji šo kategoriju izslēdz masveidā) |
-| Apstiprinājuma / identitātes saite, uz kuras jānoklikšķina | `confirmation_required` | noklikšķiniet uz tās (vai palaidiet `delistd confirm`): datu izmaiņu nav |
+| Apstiprinājuma / identitātes saite, uz kuras jānoklikšķina | `confirmation_required` | noklikšķiniet uz tās (vai palaidiet `delistd confirm`): datu izmaiņu nav. `confirm` atver tikai `https` saites paša brokera domēnā |
 | Atlēkšana / nedarbojoša adrese | `bounced` | `delistd mark-bounced <id>` vai ar roku iestatiet `email: ""` + datētu piezīmi. Nekad nedzēsiet īstu brokeri atlēkšanas dēļ: `MarkEmailUnreachable` failā `internal/broker/broker.go` pastāv, lai ieraksts saglabātos vēlākai darbojošai adresei |
 | Atsakās, balstoties uz reālu likumisku izņēmumu (FCRA / GLBA / DPPA), īsts strupceļš | `rejected` | iestatiet `email: ""`, pievienojiet datētu `notes:` rindu ar atsauci uz pamatu; saglabājiet rindu (skatiet ierakstu `goodhire`) |
 
@@ -48,4 +54,4 @@ piezīmi, kad tas ir brokeris, kuru ar e-pastu vienkārši nevar sasniegt, vai s
 - **Datētas piezīmes**: `notes: '<summary> (YYYY-MM-DD): <detail, quoting the reply where useful>'`. Pievienojiet esošai piezīmei, nevis aizstājiet tās vēsturi.
 - **Commit**: kur praktiski, viena ieraksta izmaiņas vienā commit, ar apjomu `fix(brokers):` vai `chore(brokers):`. Conventional Commits; release-please tos lasa.
 - **Ģenerētie faili**: `site/data/brokers.json` un `site/data/guides.json` tiek izveidoti ar `delistd guides` un ir git-ignored; Hugo no tiem būvē pamācību lapas (`site/content/brokers/_content.gotmpl`). Neģenerējiet tos no jauna datu rediģēšanai.
-- **Skaita slieksnis**: pēc jebkādas pievienošanas/noņemšanas palaidiet `grep -c '^    - id:' data/brokers.yaml`. `README.md`, `docs/architecture.md` un `EU-NOTES.md` visi apgalvo “1,000+”: uzturiet patieso skaitu vismaz 1000 līmenī vai labojiet šos dokumentus. `internal/broker` CI arī neizdodas zem `MinSaneBrokerCount` (200).
+- **Skaita slieksnis**: pēc jebkādas pievienošanas/noņemšanas palaidiet `grep -c '^    - id:' data/brokers.yaml`. `README.md`, `docs/architecture.md` un `EU-NOTES.md` visi apgalvo “1,300+”: uzturiet patieso skaitu vismaz 1300 līmenī vai labojiet šos dokumentus. `internal/broker` CI arī neizdodas zem `MinSaneBrokerCount` (200).

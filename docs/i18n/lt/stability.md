@@ -8,26 +8,26 @@ Delistd laikosi [semantinio versijavimo](https://semver.org/). Pakeitimui, galin
 
 ## Stabilu: nesuges major versijos ribose
 
-- **`config.yaml`**: kiekvienas schemos raktas [commands.md](commands.md#konfigūracija). Konfigūracija, veikianti 3.0, toliau įsikelia ir elgiasi taip pat kiekvienoje 3.x. Nauji raktai neprivalomi ir pagal numatytuosius nustatymus išlaiko seną elgseną. Senesni formatai vis dar įkeliami ir kitą kartą išsaugant perrašomi dabartine forma:
+- **`config.yaml`**: kiekvienas schemos raktas [configuration.md](configuration.md#every-key) ir [commands.md](commands.md#konfigūracija), įskaitant `social.*`, `inbox.account_replies` ir `options.no_local_law`. Konfigūracija, veikianti 3.0, toliau įsikelia ir elgiasi taip pat kiekvienoje 3.x. Nauji raktai neprivalomi ir pagal numatytuosius nustatymus išlaiko seną elgseną. Senesni formatai vis dar įkeliami ir kitą kartą išsaugant perrašomi dabartine forma:
   - 1.x formatai perkeliami pirmą kartą įkeliant (originalas išsaugomas kaip `config.yaml.1x.bak`): iki 0.11 buvęs viršutinio lygio blokas `profile:` tampa `profiles: [{id: default}]`, o laisvo teksto `country` tampa ISO kodu
   - `email.provider` nebeskaitomas; kitą kartą išsaugant jis iškrenta
   - `smtp.use_tls` galima nustatyti aiškiai
   - pašalinti raktai, pvz., `pipeline.auto_confirm`, ignoruojami
 - **CLI komandos ir vėliavėlės**, rodomos per `delistd --help` ir `delistd <command> --help`:
   - Pavadinimai, argumentai ir prasmė išlieka tokie patys.
-  - Išėjimo kodai: 0 reiškia sėkmę, o nenulinis – nesėkmę. Dvi vėliavėlės juos naudoja sąmoningai: `update-brokers --check` išeina su 1, kai yra atnaujinimas, o `audit-brokers --fail-on-dead` išeina su nenuliniu kodu, kai brokeris negyvas.
+  - Išėjimo kodai: 0 reiškia sėkmę, o nenulinis – nesėkmę. Dvi vėliavėlės juos naudoja sąmoningai: `update-brokers --check` išeina su 1, kai yra atnaujinimas, o `audit-brokers --fail-on-dead` išeina su nenuliniu kodu, kai brokeris negyvas. `fill` ir `confirm` išeina su nenuliniu kodu, kai nepavyko kiekvienas paleidimo elementas, o `update-brokers` išeina su nenuliniu kodu, kai atsisako sąrašo, keičiančio daugiau nei 20 % el. pašto adresų (`--force` jį pritaiko).
   - Atšaukta vėliavėlė toliau veikia su įspėjimu apie nebenaudojimą iki kitos major versijos. (`monitor --once` buvo atšaukta 1.x ir pašalinta 2.0; `auto --once` yra kita, dabartinė vėliavėlė.)
 - **`history.db`**: atnaujinimai perkeliami automatiškai pirmą kartą paleidus, be rankinio žingsnio. Grįžti prie senesnės versijos po atnaujinimo nepalaikoma.
-- **`brokers.yaml` formatas** (`id`, `name`, `email`, `website`, `opt_out_url`, `region`, `category`, `notes` ir neprivalomas `countries`): bet kurio 3.x leidimo `update-brokers` gauna dabartinį sąrašą iš `main`, todėl formatas gali tik įgyti neprivalomų laukų. Jūsų pačių `options.broker_file` sąrašai lieka galioti.
+- **`brokers.yaml` formatas** (`id`, `name`, `email`, `website`, `opt_out_url`, `region`, `category`, `notes` ir neprivalomi `countries` ir `language`): bet kurio 3.x leidimo `update-brokers` gauna dabartinį sąrašą iš `main`, todėl formatas gali tik įgyti neprivalomų laukų. Jūsų pačių `options.broker_file` sąrašai lieka galioti.
 - **`delistd export --format json`** laukų pavadinimai: laukai gali būti pridedami, bet niekada pervadinami ar pašalinami. Įrankiai, apdorojantys įrodymų ataskaitą, gali pasikliauti jais. 1.3 pridėjo `pipeline_set_by` ir atsakymą bei proceso reikšmę `no_data_held`; vartotojai turėtų ignoruoti jiems nežinomas reikšmes.
 
 ## Neapima: gali keistis bet kuriame leidime
 
 - Žiniatinklio sąsaja: jos puslapiai, maršrutai, HTMX galiniai taškai ir išdėstymas. Tai vietinė sąsaja, o ne API.
 - Žmogui skirta CLI išvestis: lentelės, emoji ir formuluotės. Viskam, ką skaito mašinos, naudokite `export --format json`.
-- Pašalinimo prašymų šablonų formuluotė. Ji tobulinama, kai brokerių atsakymai parodo, kas veikia.
+- Pašalinimo prašymų ir skundų laiškų formuluotė bei jų vertimai, taip pat žiniatinklio sąsajos išversti tekstai. Ji tobulinama, kai brokerių atsakymai parodo, kas veikia.
 - `delistd mcp` (MCP serveris, jo įrankių pavadinimai ir argumentai bei subkomandos `approve`/`pending`). Jis eksperimentinis ir nepatenka į stabilumo sutartį, kol čia nebus perkeltas.
-- Brokerių sąrašų ir sąrankoje esančių pašto paslaugų teikėjų šablonų turinys. Šablonai tik iš anksto užpildo laukus, todėl pasikeitęs šablonas niekada nekeičia išsaugotos konfigūracijos.
+- Brokerių sąrašų, `data/social.yaml` (paskyrų ištrynimo kontrolinis sąrašas), `data/authorities.yaml` ir sąrankoje esančių pašto paslaugų teikėjų šablonų turinys. Šablonai tik iš anksto užpildo laukus, todėl pasikeitęs šablonas niekada nekeičia išsaugotos konfigūracijos.
 - Paslėptos komandos, pvz., `guides`, projekto svetainės puslapių generatorius.
 - Go paketai po `internal/`. Delistd yra programa, o ne biblioteka.
 

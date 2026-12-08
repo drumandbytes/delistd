@@ -93,7 +93,7 @@ Tarayıcınız kendiliğinden açılmazsa **<http://localhost:8080>** adresini a
 
 Sayfa sizi üç ekranda yönlendirir.
 
-**1. Hoş geldiniz.** **Başlayın**'a tıklayın.
+**1. Hoş geldiniz.** **Başlayın**'a tıklayın. Başka bir dili tercih ederseniz sayfa altbilgisindeki dil seçici tüm arayüzü değiştirir (35 dil, bkz. [languages.md](languages.md)); seçiminiz tarayıcınızda hatırlanır.
 
 
 <picture>
@@ -125,13 +125,17 @@ Delistd ardından kendinize bir **test e-postası** göndermeyi önerir. Tıklay
 2. **Tümüne Gönder**'e tıklayın. Delistd günde en fazla 450 e-posta gönderir (Gmail'in sınırının hemen altında) ve her aracıya ulaşılana kadar bir sonraki çalıştırmada devam eder.
 3. Birkaç gün kendi haline bırakın. **Gösterge Paneli**, kimin yanıt verdiğini ve neyin size ihtiyaç duyduğunu gösterir.
 
+Tümüne Gönder, e-postayla talep kabul eden aracılara e-posta gönderir (listedeki 1.300'den fazla aracının 1.000'den fazlası). Geri kalanlar yalnızca kendi sitelerindeki bir kaldırma formunu kabul eder; **Aracılar** sayfası onları işaretler ve formun bağlantısını verir, bunları kendiniz tamamlarsınız.
+
 Bazı aracılar tıklanacak bir bağlantı veya doldurulacak bir formla yanıt verir. Delistd bunları **Hat** sayfasında listeler; böylece neyin size ihtiyaç duyduğunu görebilirsiniz. [Aracı yanıtları](broker-replies.md) her yanıt türünün ne anlama geldiğini açıklar.
+
+Mektubu ülkeniz belirler. AB, AEA ve Birleşik Krallık profilleri GDPR mektubunu gönderir; çevirisi varsa aracının dilinde. Brezilya, Meksika, Arjantin ve Güney Afrika kendi yasaları için yazılmış bir mektup alır; Colorado sakinleri **Ayarlar** altından Colorado Privacy Act mektubunu seçebilir. Liste için bkz. [templates.md](templates.md).
 
 Aracılar zamanla kişileri yeniden listeler; bu yüzden birkaç haftada bir tekrarlayın. Delistd'in bunu otomatik yapmasını istiyorsanız **Ayarlar > Otomasyon**'u açın ve zamanlamayı kurun.
 
 ## Elle gönderme
 
-Atla seçeneği seçiliyken Delistd hiçbir şey göndermez. **Aracılar** sayfasında her aracının, gönderime hazır iletiyi **Posta uygulamasında aç** düğmesiyle gösteren bir **E-posta** bağlantısı vardır. Normal posta uygulamanızdan gönderin, ardından Delistd'in izlemesi için **Gönderildi işaretle**'ye basın. 1.000'den fazla aracı için daha yavaştır; bu yüzden birçok kişi bunu önemli birkaçı için kullanır ve gerisini Delistd'e bırakır.
+Atla seçeneği seçiliyken Delistd hiçbir şey göndermez. **Aracılar** sayfasında her aracının, gönderime hazır iletiyi **Posta uygulamasında aç** düğmesiyle gösteren bir **E-posta** bağlantısı vardır. Normal posta uygulamanızdan gönderin, ardından Delistd'in izlemesi için **Gönderildi işaretle**'ye basın. 1.300'den fazla aracı için daha yavaştır; bu yüzden birçok kişi bunu önemli birkaçı için kullanır ve gerisini Delistd'e bırakır.
 
 ## Sorun giderme
 
@@ -159,7 +163,9 @@ Hâlâ takıldınız mı? [Bir issue açın](https://github.com/drumandbytes/del
 
 ## Sırada ne var
 
-- Bu size zaman kazandırdıysa, [GitHub](https://github.com/drumandbytes/delistd) üzerinde bir yıldız ya da birkaç kelimelik [geri bildirim](https://github.com/drumandbytes/delistd/issues/new?template=feedback.yml) başkalarının onu bulmasına yardımcı olur.
+- **Hesaplar** sekmesi, silme e-postası kabul etmeyen sosyal medya, alışveriş, flört ve diğer hizmetlerde hesabınızı nerede sileceğinizi listeler: [account-checklist.md](account-checklist.md)
+- [security.md](security.md): verilerinizin ve parolalarınızın nerede tutulduğu, Delistd'in bunlarla neyi yapıp neyi yapmayacağı
+
 - [broker-replies.md](broker-replies.md): her yanıt türüyle ne yapılacağı
 - [multi-profile.md](multi-profile.md): bir eş veya akraba için de gönderim yapma
 - [commands.md](commands.md): daha fazla denetim istediğinizde komut ve ayar başvurusunun tamamı

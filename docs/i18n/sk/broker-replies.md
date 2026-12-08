@@ -18,6 +18,12 @@ histórii SQLite; nie v tomto repozitári. Do `data/brokers.yaml` patria len fak
 sprostredkovateľovi*. Prečo tu nie je súbor so stavom kontroly, nájdete v
 [EU-NOTES.md](../EU-NOTES.md).
 
+**Neoverení odosielatelia.** Hlavičku `From` možno sfalšovať, preto odpoveď, ktorá vyzerá ako úspech alebo „údaje sa nevedú“, sa považuje za dôveryhodnú, len keď prijímajúci server odosielateľa overil (`dmarc=pass`, alebo `dkim=pass` pre doménu odosielateľa) alebo keď odpoveď cituje `Message-ID` e-mailu, ktorý Delistd tomuto sprostredkovateľovi poslal. Inak sa uloží, označí „vyžaduje kontrolu“ s istotou obmedzenou na 0,5 a neposunie fázu pipeline; stránka Pipeline ju zobrazí, aby ste si ju prečítali. Pošta bez hlavičky `Authentication-Results` sa počíta ako neoverená, nie ako sfalšovaná. Oznámenia o nedoručení prechádzajú rovnakou kontrolou: oznámenie o adrese skutočného sprostredkovateľa bez úspešného výsledku DMARC alebo DKIM sa hlási ako neoverené a nikdy sa automaticky nevymaže.
+
+**Ktorý profil dostane odpoveď.** Keď si schránku zdieľa viac profilov, odpoveď sa zaradí k profilu, ktorého e-mail niesol `Message-ID`, ktorý cituje (`In-Reply-To` alebo `References`). Odpoveď, ktorá necituje žiadny, ide k profilu, ktorý tomuto sprostredkovateľovi písal naposledy.
+
+**Limity pripojenia.** `monitor` dáva každej schránke 30 sekúnd na pripojenie, 60 sekúnd na príkaz IMAP a 5 minút celkovo, aby zaseknutý server nemohol zablokovať prehľadávanie.
+
 Keď odpoveď vybavíte, presuňte ju zo schránky (kôš je v poriadku: je to
 vratné a nič tu kôš nevyprázdňuje).
 
@@ -33,7 +39,7 @@ Klasifikácie zodpovedajú `ResponseType` v `internal/inbox/response.go`.
 | „Týmto e-mailom to nespracujeme - použite náš webový formulár / portál“ | `form_required` | nastavte `email: ""`, nastavte/obnovte `opt_out_url` na formulár, ktorý uvádzajú, pridajte riadok `notes:` s dátumom |
 | „Uchovávame údaje len pre krajinu X; prestaňte nám posielať žiadosti z iných krajín“ | - | nastavte `countries: [XX]` (kód ISO) a pridajte riadok `notes:` s dátumom; ak žiadajú odstránenie, záznam radšej odstráňte |
 | Nekoná bez dokladu totožnosti vydaného štátom | - | nastavte `category: requires-id`, pridajte riadok `notes:` s dátumom (používatelia túto kategóriu hromadne vylučujú) |
-| Potvrdzovací / overovací odkaz na kliknutie | `confirmation_required` | kliknite naň (alebo spustite `delistd confirm`): žiadna zmena údajov |
+| Potvrdzovací / overovací odkaz na kliknutie | `confirmation_required` | kliknite naň (alebo spustite `delistd confirm`): žiadna zmena údajov. `confirm` otvára len odkazy `https` na vlastnej doméne sprostredkovateľa |
 | Vrátený e-mail / mŕtva adresa | `bounced` | `delistd mark-bounced <id>`, alebo ručne nastavte `email: ""` + poznámku s dátumom. Nikdy neodstraňujte skutočného sprostredkovateľa kvôli vrátenému e-mailu: `MarkEmailUnreachable` v `internal/broker/broker.go` existuje preto, aby záznam prežil pre neskoršiu funkčnú adresu |
 | Odmieta na základe skutočnej zákonnej výnimky (FCRA / GLBA / DPPA), skutočná slepá ulička | `rejected` | nastavte `email: ""`, pridajte riadok `notes:` s dátumom s uvedením základu; riadok ponechajte (pozri záznam `goodhire`) |
 
@@ -51,4 +57,4 @@ si pamätať.
 - **Poznámky s dátumom**: `notes: '<zhrnutie> (YYYY-MM-DD): <detail, podľa potreby s citáciou odpovede>'`. K existujúcej poznámke pripíšte, nenahrádzajte jej históriu.
 - **Commity**: pokiaľ je to praktické, jedna zmena jedného záznamu na commit, s rozsahom `fix(brokers):` alebo `chore(brokers):`. Conventional Commits; release-please ich číta.
 - **Generované súbory**: `site/data/brokers.json` a `site/data/guides.json` vytvára `delistd guides` a sú ignorované v gite; Hugo z nich zostavuje stránky návodov (`site/content/brokers/_content.gotmpl`). Pri úprave údajov ich nepregenerujte.
-- **Spodná hranica počtu**: po každom pridaní/odstránení spustite `grep -c '^    - id:' data/brokers.yaml`. `README.md`, `docs/architecture.md` a `EU-NOTES.md` všetky tvrdia „1,000+“: udržte skutočný počet na úrovni aspoň 1 000 alebo tieto dokumenty opravte. CI `internal/broker` tiež zlyhá pod `MinSaneBrokerCount` (200).
+- **Spodná hranica počtu**: po každom pridaní/odstránení spustite `grep -c '^    - id:' data/brokers.yaml`. `README.md`, `docs/architecture.md`, `EU-NOTES.md`, web a webová stránka nastavenia všetky tvrdia „1,300+“: udržte skutočný počet na úrovni aspoň 1 300 alebo ich všetky opravte ([auditing.md](auditing.md#the-public-count-claim)). CI `internal/broker` tiež zlyhá pod `MinSaneBrokerCount` (200).

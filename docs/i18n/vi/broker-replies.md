@@ -16,6 +16,12 @@ lịch sử SQLite; không nằm trong repo này. Chỉ các sự kiện về *b
 `data/brokers.yaml`. Xem [EU-NOTES.md](../EU-NOTES.md) để biết vì sao ở đây không có
 tệp trạng thái xem xét.
 
+**Người gửi chưa xác minh.** Tiêu đề `From` có thể bị giả mạo, nên một phản hồi đọc như thành công hoặc "không lưu giữ dữ liệu" chỉ được tin khi máy chủ nhận đã bảo chứng cho người gửi (`dmarc=pass`, hoặc `dkim=pass` cho tên miền của người gửi) hoặc phản hồi trích dẫn `Message-ID` của một email Delistd đã gửi cho nhà môi giới đó. Nếu không, nó được lưu, đánh dấu "needs review" với độ tin cậy bị giới hạn ở 0,5, và không đẩy giai đoạn quy trình tiến lên; trang Quy trình hiển thị nó để bạn đọc. Thư không có tiêu đề `Authentication-Results` được tính là chưa xác minh, không phải giả mạo. Thông báo trả lại cũng được kiểm tra như vậy: thông báo cho một địa chỉ nhà môi giới thật mà không có kết quả DMARC hoặc DKIM đạt sẽ được báo là chưa xác minh và không bao giờ tự động xóa.
+
+**Hồ sơ nào nhận phản hồi.** Khi nhiều hồ sơ dùng chung một hộp thư, một phản hồi được lưu vào hồ sơ có email mang `Message-ID` mà nó trích dẫn (`In-Reply-To` hoặc `References`). Phản hồi không trích dẫn gì sẽ đến hồ sơ đã gửi email cho nhà môi giới đó gần nhất.
+
+**Giới hạn kết nối.** `monitor` cho mỗi hộp thư đến 30 giây để kết nối, 60 giây cho mỗi lệnh IMAP và tổng cộng 5 phút, để một máy chủ bị treo không thể làm kẹt lần quét.
+
 Khi bạn đã xử lý xong một phản hồi, hãy chuyển nó ra khỏi hộp thư đến (Thùng rác là được: có thể
 khôi phục, và không có gì ở đây làm trống thùng rác).
 
@@ -31,7 +37,7 @@ Các phân loại khớp với `ResponseType` trong `internal/inbox/response.go`
 | “Chúng tôi sẽ không xử lý việc này qua email - hãy dùng biểu mẫu web / cổng của chúng tôi” | `form_required` | đặt `email: ""`, đặt/làm mới `opt_out_url` thành biểu mẫu họ nêu, thêm một dòng `notes:` có ghi ngày |
 | “Chúng tôi chỉ giữ dữ liệu cho quốc gia X; hãy ngừng gửi yêu cầu từ nơi khác cho chúng tôi” | - | đặt `countries: [XX]` (mã ISO) và thêm một dòng `notes:` có ghi ngày; hoặc xóa mục đó nếu họ yêu cầu được gỡ |
 | Không xử lý nếu không có giấy tờ tùy thân do chính phủ cấp | - | đặt `category: requires-id`, thêm một dòng `notes:` có ghi ngày (người dùng loại trừ hàng loạt danh mục này) |
-| Liên kết xác nhận / danh tính để nhấp vào | `confirmation_required` | nhấp vào nó (hoặc chạy `delistd confirm`): không thay đổi dữ liệu |
+| Liên kết xác nhận / danh tính để nhấp vào | `confirmation_required` | nhấp vào nó (hoặc chạy `delistd confirm`): không thay đổi dữ liệu. `confirm` chỉ mở các liên kết `https` thuộc tên miền của chính nhà môi giới |
 | Thư bị trả lại / địa chỉ không còn hoạt động | `bounced` | `delistd mark-bounced <id>`, hoặc đặt `email: ""` + ghi chú có ngày bằng tay. Đừng bao giờ xóa một nhà môi giới thật chỉ vì thư bị trả lại: `MarkEmailUnreachable` trong `internal/broker/broker.go` tồn tại để bản ghi được giữ lại cho một địa chỉ hoạt động sau này |
 | Từ chối dựa trên một trường hợp miễn trừ luật định có thật (FCRA / GLBA / DPPA), ngõ cụt thực sự | `rejected` | đặt `email: ""`, thêm một dòng `notes:` có ghi ngày nêu căn cứ; giữ lại dòng đó (xem mục `goodhire`) |
 
@@ -48,4 +54,4 @@ ghi chú khi họ là nhà môi giới mà bạn chỉ không thể liên hệ q
 - **Ghi chú có ngày**: `notes: '<tóm tắt> (YYYY-MM-DD): <chi tiết, trích dẫn phản hồi khi hữu ích>'`. Nối thêm vào ghi chú hiện có thay vì thay thế lịch sử của nó.
 - **Commit**: nếu khả thi, mỗi commit chỉ chứa thay đổi của một mục, với phạm vi `fix(brokers):` hoặc `chore(brokers):`. Conventional Commits; release-please đọc chúng.
 - **Các tệp được tạo**: `site/data/brokers.json` và `site/data/guides.json` được tạo bởi `delistd guides` và bị git bỏ qua; Hugo dựng các trang hướng dẫn từ chúng (`site/content/brokers/_content.gotmpl`). Đừng tạo lại chúng chỉ vì một chỉnh sửa dữ liệu.
-- **Ngưỡng số lượng**: sau mỗi lần thêm/xóa, hãy chạy `grep -c '^    - id:' data/brokers.yaml`. `README.md`, `docs/architecture.md` và `EU-NOTES.md` đều nêu “1,000+”: hãy giữ số lượng thực tế bằng hoặc trên 1.000 hoặc sửa các tài liệu đó. CI của `internal/broker` cũng thất bại khi dưới `MinSaneBrokerCount` (200).
+- **Ngưỡng số lượng**: sau mỗi lần thêm/xóa, hãy chạy `grep -c '^    - id:' data/brokers.yaml`. `README.md`, `docs/architecture.md`, `EU-NOTES.md`, trang web và trang thiết lập trên web đều nêu “1,300+”: hãy giữ số lượng thực tế bằng hoặc trên 1.300 hoặc sửa tất cả ([auditing.md](auditing.md#the-public-count-claim)). CI của `internal/broker` cũng thất bại khi dưới `MinSaneBrokerCount` (200).

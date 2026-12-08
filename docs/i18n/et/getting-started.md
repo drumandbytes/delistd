@@ -93,7 +93,7 @@ Kui brauser ei avane ise, avage **<http://localhost:8080>**. See aadress tööta
 
 Leht juhatab teid läbi kolme ekraani.
 
-**1. Welcome.** Klõpsake **Get Started**.
+**1. Welcome.** Klõpsake **Get Started**. Kui eelistate mõnda teist keelt, vahetab lehe jaluse valija kogu liidese keelt (35 keelt, vt [languages.md](languages.md)); valik jäetakse teie brauseris meelde.
 
 
 <picture>
@@ -125,13 +125,17 @@ Seejärel pakub Delistd saata endale **testkirja**. Klõpsake seda, vaadake oma 
 2. Klõpsake **Send to All**. Delistd saadab kuni 450 kirja päevas (veidi alla Gmaili piiri) ja jätkab järgmisel käivitusel, kuni kõigi vahendajatega on ühendust võetud.
 3. Jätke see mõneks päevaks rahule. **Dashboard** näitab, kes on vastanud ja mis vajab teid.
 
+Send to All saadab e-kirju vahendajatele, kes võtavad taotlusi vastu e-posti teel (üle 1000 nimekirja enam kui 1300 vahendajast). Ülejäänud võtavad vastu ainult loobumisvormi oma saidil; leht **Brokers** märgib need ja lingib vormi, ning täidate need ise.
+
 Mõned vahendajad vastavad lingiga, mida klõpsata, või vormiga, mida täita. Delistd loetleb need lehel **Pipeline**, et näeksite, mis vajab teid. [Vahendajate vastused](broker-replies.md) selgitab, mida iga vastuse tüüp tähendab.
+
+Teie riik määrab kirja. EL-i, EMP ja Ühendkuningriigi profiilid saadavad GDPR-i kirja, ning vahendaja keeles, kui tõlge on olemas. Brasiilia, Mehhiko, Argentina ja Lõuna-Aafrika saavad oma seaduse jaoks koostatud kirja ning Colorado elanikud saavad valida Colorado Privacy Act'i kirja jaotises **Settings**. [templates.md](templates.md) sisaldab nimekirja.
 
 Vahendajad lisavad inimesi aja jooksul uuesti nimekirja, seega korrake iga paari nädala järel. Et Delistd teeks seda automaatselt, avage **Settings > Automation** ja installige ajakava.
 
 ## Käsitsi saatmine
 
-Valitud Skip-valiku korral ei saada Delistd kunagi midagi. Lehel **Brokers** on igal vahendajal link **Email**, mis näitab saatmisvalmis sõnumit koos nupuga **Open in mail app**. Saatke see oma tavalisest meilirakendusest, seejärel vajutage **Mark sent**, et Delistd seda jälgiks. 1000+ vahendaja puhul on see aeglasem, mistõttu paljud kasutavad seda käputäie olulisemate jaoks ja lasevad Delistdil ülejäänud saata.
+Valitud Skip-valiku korral ei saada Delistd kunagi midagi. Lehel **Brokers** on igal vahendajal link **Email**, mis näitab saatmisvalmis sõnumit koos nupuga **Open in mail app**. Saatke see oma tavalisest meilirakendusest, seejärel vajutage **Mark sent**, et Delistd seda jälgiks. 1300+ vahendaja puhul on see aeglasem, mistõttu paljud kasutavad seda käputäie olulisemate jaoks ja lasevad Delistdil ülejäänud saata.
 
 ## Tõrkeotsing
 
@@ -159,7 +163,8 @@ Ikka hätta jäänud? [Avage issue](https://github.com/drumandbytes/delistd/issu
 
 ## Mis edasi
 
-- Kui see säästis teie aega, aitab täht [GitHubis](https://github.com/drumandbytes/delistd) või paar sõna [tagasisidet](https://github.com/drumandbytes/delistd/issues/new?template=feedback.yml) teistel selle leida.
+- Vahekaart **Accounts** loetleb, kust oma konto kustutada sotsiaalmeedias, e-poodides, tutvumisteenustes ja muudes teenustes, mis kustutamiskirju vastu ei võta: [account-checklist.md](account-checklist.md)
+- [security.md](security.md): kus teie andmeid ja paroole hoitakse ning mida Delistd nendega teeb ja mida mitte
 - [broker-replies.md](broker-replies.md): mida iga vastuse liigiga teha
 - [multi-profile.md](multi-profile.md): saatmine ka partneri või sugulase eest
 - [commands.md](commands.md): täielik käskude ja sätete viide, kui soovite rohkem kontrolli

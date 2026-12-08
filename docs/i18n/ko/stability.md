@@ -8,26 +8,26 @@ Delistd는 [유의적 버전](https://semver.org/)을 따릅니다. 잘 작동�
 
 ## 안정: 메이저 버전 안에서는 깨지지 않음
 
-- **`config.yaml`**: [commands.md](commands.md#configuration)의 스키마에 있는 모든 키. 3.0에서 작동하는 설정은 모든 3.x에서 계속 로드되며 동일하게 동작합니다. 새 키는 선택 사항이며 기본값은 이전 동작입니다. 이전 형식도 여전히 로드되며 다음 저장 때 현재 형태로 다시 기록됩니다.
+- **`config.yaml`**: [configuration.md](configuration.md#every-key)와 [commands.md](commands.md#configuration)의 스키마에 있는 모든 키(`social.*`, `inbox.account_replies`, `options.no_local_law` 포함). 3.0에서 작동하는 설정은 모든 3.x에서 계속 로드되며 동일하게 동작합니다. 새 키는 선택 사항이며 기본값은 이전 동작입니다. 이전 형식도 여전히 로드되며 다음 저장 때 현재 형태로 다시 기록됩니다.
   - 1.x 형식은 처음 로드할 때 마이그레이션됩니다(원본은 `config.yaml.1x.bak`으로 보관). 0.11 이전의 최상위 `profile:` 블록은 `profiles: [{id: default}]`가 되고, 자유 텍스트 `country`는 ISO 코드가 됩니다
   - `email.provider`는 더 이상 읽지 않으며 다음 저장 때 빠집니다
   - `smtp.use_tls`를 명시적으로 지정할 수 있습니다
   - `pipeline.auto_confirm` 같은 제거된 키는 무시됩니다
 - `delistd --help`와 `delistd <command> --help`가 보여 주는 **CLI 명령과 플래그**:
   - 이름, 인수, 의미가 그대로 유지됩니다.
-  - 종료 코드: 0은 성공, 0이 아닌 값은 실패를 뜻합니다. 두 플래그는 이를 의도적으로 활용합니다. `update-brokers --check`는 업데이트가 있으면 1로 종료하고, `audit-brokers --fail-on-dead`는 죽은 브로커가 있으면 0이 아닌 값으로 종료합니다.
+  - 종료 코드: 0은 성공, 0이 아닌 값은 실패를 뜻합니다. 두 플래그는 이를 의도적으로 활용합니다. `update-brokers --check`는 업데이트가 있으면 1로 종료하고, `audit-brokers --fail-on-dead`는 죽은 브로커가 있으면 0이 아닌 값으로 종료합니다. `fill`과 `confirm`은 실행의 모든 항목이 실패하면 0이 아닌 값으로 종료하고, `update-brokers`는 이메일 주소의 20%를 넘게 바꾸는 목록을 거부할 때 0이 아닌 값으로 종료합니다(`--force`로 적용).
   - 폐기된 플래그는 다음 메이저 버전까지 사용 중단 경고와 함께 계속 작동합니다. (`monitor --once`는 1.x에서 폐기되어 2.0에서 제거되었습니다. `auto --once`는 별개의 현재 플래그입니다.)
 - **`history.db`**: 업그레이드는 처음 실행할 때 수동 작업 없이 자동으로 마이그레이션됩니다. 업그레이드 후 이전 버전으로 다운그레이드하는 것은 지원되지 않습니다.
-- **`brokers.yaml` 형식**(`id`, `name`, `email`, `website`, `opt_out_url`, `region`, `category`, `notes`, 선택적 `countries`): 모든 3.x 릴리스의 `update-brokers`는 `main`에서 현재 목록을 가져오므로 형식은 선택 필드만 추가될 수 있습니다. 직접 만든 `options.broker_file` 목록은 계속 유효합니다.
+- **`brokers.yaml` 형식**(`id`, `name`, `email`, `website`, `opt_out_url`, `region`, `category`, `notes`, 선택적 `countries`와 `language`): 모든 3.x 릴리스의 `update-brokers`는 `main`에서 현재 목록을 가져오므로 형식은 선택 필드만 추가될 수 있습니다. 직접 만든 `options.broker_file` 목록은 계속 유효합니다.
 - **`delistd export --format json`** 필드 이름: 필드는 추가될 수 있지만 이름이 바뀌거나 제거되지 않습니다. 증빙 보고서를 처리하는 도구는 이를 믿고 사용할 수 있습니다. 1.3에서 `pipeline_set_by`와 `no_data_held` 응답 및 파이프라인 값이 추가되었으며, 소비하는 쪽은 모르는 값을 무시해야 합니다.
 
 ## 대상 아님: 어떤 릴리스에서든 바뀔 수 있음
 
 - 웹 UI: 페이지, 라우트, HTMX 엔드포인트, 레이아웃. 로컬 인터페이스이지 API가 아닙니다.
 - 사람이 읽는 CLI 출력: 표, 이모지, 문구. 기계가 읽는 용도에는 `export --format json`을 사용하세요.
-- 삭제 요청 템플릿의 문구. 브로커의 답장에서 무엇이 효과적인지 배우며 개선됩니다.
+- 삭제 요청 및 민원 서신의 문구와 그 번역, 그리고 웹 UI의 번역된 텍스트. 브로커의 답장에서 무엇이 효과적인지 배우며 개선됩니다.
 - `delistd mcp`(MCP 서버, 도구 이름과 인수, `approve`/`pending` 하위 명령). 실험적이며 여기로 승격되기 전까지는 안정성 계약 밖입니다.
-- 브로커 목록과 설정의 메일 제공업체 프리셋 내용. 프리셋은 필드를 미리 채울 뿐이므로 프리셋이 바뀌어도 저장된 설정은 바뀌지 않습니다.
+- 브로커 목록, `data/social.yaml`(계정 삭제 체크리스트), `data/authorities.yaml`, 설정의 메일 제공업체 프리셋 내용. 프리셋은 필드를 미리 채울 뿐이므로 프리셋이 바뀌어도 저장된 설정은 바뀌지 않습니다.
 - 프로젝트 웹사이트의 페이지 생성기인 `guides` 같은 숨겨진 명령.
 - `internal/` 아래의 Go 패키지. Delistd는 라이브러리가 아니라 프로그램입니다.
 

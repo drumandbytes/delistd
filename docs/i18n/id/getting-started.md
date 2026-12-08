@@ -93,7 +93,7 @@ Jika browser Anda tidak terbuka sendiri, buka **<http://localhost:8080>**. Alama
 
 Halaman ini memandu Anda melalui tiga layar.
 
-**1. Selamat datang.** Klik **Mulai**.
+**1. Selamat datang.** Klik **Mulai**. Jika Anda lebih suka bahasa lain, pemilih di footer halaman mengganti seluruh antarmuka (35 bahasa, lihat [languages.md](languages.md)); pilihan itu diingat di browser Anda.
 
 
 <picture>
@@ -125,13 +125,17 @@ Delistd lalu menawarkan untuk mengirim **email uji** ke diri Anda sendiri. Klik 
 2. Klik **Kirim ke Semua**. Delistd mengirim hingga 450 email per hari (tepat di bawah batas Gmail) dan melanjutkan pada proses berikutnya sampai setiap broker telah dihubungi.
 3. Biarkan selama beberapa hari. **Dasbor** menampilkan siapa yang membalas dan apa yang memerlukan Anda.
 
+Kirim ke Semua mengirim email ke broker yang menerima permintaan lewat email (lebih dari 1.000 dari 1.300+ dalam daftar). Sisanya hanya menerima formulir opt-out di situs mereka sendiri; halaman **Broker** menandainya dan menautkan formulirnya, dan Anda menyelesaikannya sendiri.
+
 Sebagian broker menjawab dengan tautan untuk diklik atau formulir untuk diisi. Delistd mencantumkannya di halaman **Alur**, sehingga Anda dapat melihat apa yang memerlukan Anda. [Balasan broker](broker-replies.md) menjelaskan arti setiap jenis balasan.
+
+Negara Anda menentukan suratnya. Profil UE, EEA, dan Inggris mengirim surat GDPR, dalam bahasa broker bila terjemahannya ada. Brasil, Meksiko, Argentina, dan Afrika Selatan mendapat surat yang ditulis untuk hukum masing-masing, dan penduduk Colorado dapat memilih surat Colorado Privacy Act di bawah **Pengaturan**. [templates.md](templates.md) memuat daftarnya.
 
 Broker mendaftarkan ulang orang dari waktu ke waktu, jadi ulangi setiap beberapa minggu. Agar Delistd melakukannya secara otomatis, buka **Pengaturan > Otomatisasi** dan pasang jadwalnya.
 
 ## Mengirim secara manual
 
-Dengan opsi Lewati terpilih, Delistd tidak pernah mengirim apa pun. Di halaman **Broker**, setiap broker memiliki tautan **Email** yang menampilkan pesan siap kirim dengan tombol **Buka di aplikasi email**. Kirim dari aplikasi email biasa Anda, lalu tekan **Tandai terkirim** agar Delistd mencatatnya. Cara ini lebih lambat untuk 1.000+ broker, jadi banyak orang memakainya untuk segelintir broker penting dan membiarkan Delistd mengirim sisanya.
+Dengan opsi Lewati terpilih, Delistd tidak pernah mengirim apa pun. Di halaman **Broker**, setiap broker memiliki tautan **Email** yang menampilkan pesan siap kirim dengan tombol **Buka di aplikasi email**. Kirim dari aplikasi email biasa Anda, lalu tekan **Tandai terkirim** agar Delistd mencatatnya. Cara ini lebih lambat untuk 1.300+ broker, jadi banyak orang memakainya untuk segelintir broker penting dan membiarkan Delistd mengirim sisanya.
 
 ## Pemecahan masalah
 
@@ -159,7 +163,8 @@ Masih buntu? [Buka issue](https://github.com/drumandbytes/delistd/issues/new) da
 
 ## Selanjutnya
 
-- Jika ini menghemat waktu Anda, bintang di [GitHub](https://github.com/drumandbytes/delistd) atau beberapa kata [umpan balik](https://github.com/drumandbytes/delistd/issues/new?template=feedback.yml) membantu orang lain menemukannya.
+- Tab **Akun** mencantumkan tempat menghapus akun Anda di media sosial, belanja, kencan, dan layanan lain yang tidak menerima email penghapusan: [account-checklist.md](account-checklist.md)
+- [security.md](security.md): tempat data dan kata sandi Anda disimpan, dan apa yang akan serta tidak akan dilakukan Delistd terhadapnya
 - [broker-replies.md](broker-replies.md): apa yang harus dilakukan untuk setiap jenis balasan
 - [multi-profile.md](multi-profile.md): mengirim untuk pasangan atau kerabat juga
 - [commands.md](commands.md): referensi lengkap perintah dan pengaturan jika Anda ingin kendali lebih

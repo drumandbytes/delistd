@@ -93,7 +93,7 @@ Jeśli przeglądarka nie otworzy się sama, otwórz **<http://localhost:8080>**.
 
 Strona prowadzi Cię przez trzy ekrany.
 
-**1. Welcome.** Kliknij **Get Started**.
+**1. Welcome.** Kliknij **Get Started**. Jeśli wolisz inny język, wybór w stopce strony przełącza cały interfejs (35 języków, zobacz [languages.md](languages.md)); wybór jest zapamiętywany w przeglądarce.
 
 
 <picture>
@@ -125,13 +125,17 @@ Następnie Delistd proponuje wysłanie **testowej wiadomości** do Ciebie. Klikn
 2. Kliknij **Send to All**. Delistd wysyła do 450 wiadomości dziennie (tuż poniżej limitu Gmaila) i kontynuuje przy następnym uruchomieniu, aż skontaktuje się z każdym brokerem.
 3. Zostaw to na kilka dni. **Dashboard** pokazuje, kto odpowiedział i co wymaga Twojej uwagi.
 
+Send to All wysyła e-maile do brokerów, którzy przyjmują wnioski e-mailem (ponad 1000 z 1300+ na liście). Pozostali przyjmują tylko formularz rezygnacji na własnej stronie; strona Brokers oznacza ich i linkuje formularz, a Ty wypełniasz je sam.
+
 Niektórzy brokerzy odpowiadają linkiem do kliknięcia lub formularzem do wypełnienia. Delistd wyświetla je na stronie **Pipeline**, abyś widział, co wymaga Twojej uwagi. [Odpowiedzi brokerów](broker-replies.md) wyjaśniają, co oznacza każdy typ odpowiedzi.
+
+Twój kraj decyduje o liście. Profile z UE, EOG i Wielkiej Brytanii wysyłają list RODO, a w języku brokera, jeśli istnieje tłumaczenie. Brazylia, Meksyk, Argentyna i Republika Południowej Afryki dostają list napisany pod własne prawo, a mieszkańcy Kolorado mogą wybrać list Colorado Privacy Act w **Settings**. Lista jest w [templates.md](templates.md).
 
 Brokerzy z czasem znów umieszczają ludzi na listach, więc powtarzaj to co kilka tygodni. Aby Delistd robił to automatycznie, otwórz **Settings > Automation** i zainstaluj harmonogram.
 
 ## Wysyłanie ręczne
 
-Przy wybranej opcji Skip Delistd nigdy niczego nie wysyła. Na stronie **Brokers** każdy broker ma link **Email** pokazujący gotową do wysłania wiadomość z przyciskiem **Open in mail app**. Wyślij ją ze swojej zwykłej aplikacji pocztowej, a następnie naciśnij **Mark sent**, aby Delistd to zapisał. Przy ponad 1000 brokerów jest to wolniejsze, dlatego wiele osób używa tego dla kilku ważnych i zostawia resztę Delistd.
+Przy wybranej opcji Skip Delistd nigdy niczego nie wysyła. Na stronie **Brokers** każdy broker ma link **Email** pokazujący gotową do wysłania wiadomość z przyciskiem **Open in mail app**. Wyślij ją ze swojej zwykłej aplikacji pocztowej, a następnie naciśnij **Mark sent**, aby Delistd to zapisał. Przy ponad 1300 brokerów jest to wolniejsze, dlatego wiele osób używa tego dla kilku ważnych i zostawia resztę Delistd.
 
 ## Rozwiązywanie problemów
 
@@ -159,7 +163,8 @@ Nadal utknąłeś? [Otwórz zgłoszenie](https://github.com/drumandbytes/delistd
 
 ## Co dalej
 
-- Jeśli to zaoszczędziło Ci czas, gwiazdka na [GitHubie](https://github.com/drumandbytes/delistd) lub kilka słów [opinii](https://github.com/drumandbytes/delistd/issues/new?template=feedback.yml) pomaga innym go znaleźć.
+- Karta **Accounts** wymienia, gdzie usunąć konto w mediach społecznościowych, sklepach, serwisach randkowych i innych usługach, które nie przyjmują e-maili z prośbą o usunięcie: [account-checklist.md](account-checklist.md)
+- [security.md](security.md): gdzie przechowywane są Twoje dane i hasła oraz co Delistd z nimi zrobi, a czego nie zrobi
 - [broker-replies.md](broker-replies.md): co zrobić z każdym rodzajem odpowiedzi
 - [multi-profile.md](multi-profile.md): wysyłanie także dla partnera lub krewnego
 - [commands.md](commands.md): pełna dokumentacja poleceń i ustawień, gdy chcesz mieć większą kontrolę

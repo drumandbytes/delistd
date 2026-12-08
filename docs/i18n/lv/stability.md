@@ -8,26 +8,26 @@ Delistd ievēro [semantisko versiju numerāciju](https://semver.org/). Izmaiņai
 
 ## Stabils: nesabojāsies galvenās versijas ietvaros
 
-- **`config.yaml`**: katra atslēga shēmā [commands.md](commands.md#configuration). Konfigurācija, kas darbojas 3.0, turpina ielādēties un darboties tāpat katrā 3.x. Jaunas atslēgas ir neobligātas un pēc noklusējuma uzvedas kā iepriekš. Vecāki formāti joprojām ielādējas un nākamajā saglabāšanā tiek pārrakstīti pašreizējā formā:
+- **`config.yaml`**: katra atslēga shēmā [configuration.md](configuration.md#every-key) un [commands.md](commands.md#configuration), tostarp `social.*`, `inbox.account_replies` un `options.no_local_law`. Konfigurācija, kas darbojas 3.0, turpina ielādēties un darboties tāpat katrā 3.x. Jaunas atslēgas ir neobligātas un pēc noklusējuma uzvedas kā iepriekš. Vecāki formāti joprojām ielādējas un nākamajā saglabāšanā tiek pārrakstīti pašreizējā formā:
   - 1.x formāti tiek migrēti pirmajā ielādē (oriģināls tiek saglabāts kā `config.yaml.1x.bak`): augšējā līmeņa bloks `profile:` pirms 0.11 kļūst par `profiles: [{id: default}]`, un brīvā teksta `country` kļūst par ISO kodu
   - `email.provider` vairs netiek lasīts; tas izkrīt nākamajā saglabāšanā
   - `smtp.use_tls` var iestatīt tieši
   - noņemtās atslēgas, piemēram, `pipeline.auto_confirm`, tiek ignorētas
 - **CLI komandas un karodziņi**, ko rāda `delistd --help` un `delistd <command> --help`:
   - Nosaukumi, argumenti un nozīme paliek nemainīgi.
-  - Izejas kodi: 0 nozīmē sekmes, nenulles nozīmē kļūmi. Divi karodziņi tos izmanto apzināti: `update-brokers --check` beidzas ar 1, kad pieejams atjauninājums, un `audit-brokers --fail-on-dead` beidzas ar nenulles kodu, kad brokeris nedarbojas.
+  - Izejas kodi: 0 nozīmē sekmes, nenulles nozīmē kļūmi. Divi karodziņi tos izmanto apzināti: `update-brokers --check` beidzas ar 1, kad pieejams atjauninājums, un `audit-brokers --fail-on-dead` beidzas ar nenulles kodu, kad brokeris nedarbojas. `fill` un `confirm` beidzas ar nenulles kodu, kad neizdevās katrs palaišanas elements, un `update-brokers` beidzas ar nenulles kodu, kad noraida sarakstu, kas maina vairāk nekā 20 % e-pasta adrešu (`--force` to piemēro).
   - Atcelts karodziņš turpina darboties, ar brīdinājumu par novecošanu, līdz nākamajai galvenajai versijai. (`monitor --once` tika atcelts 1.x un noņemts 2.0; `auto --once` ir cits, pašreizējs karodziņš.)
 - **`history.db`**: jauninājumi migrē automātiski pirmajā palaišanā bez manuāla soļa. Atgriešanās pie vecākas versijas pēc jauninājuma netiek atbalstīta.
-- **`brokers.yaml` formāts** (`id`, `name`, `email`, `website`, `opt_out_url`, `region`, `category`, `notes` un neobligātais `countries`): `update-brokers` jebkurā 3.x izlaidē ielādē pašreizējo sarakstu no `main`, tāpēc formāts var iegūt tikai neobligātus laukus. Jūsu pašu `options.broker_file` saraksti paliek derīgi.
+- **`brokers.yaml` formāts** (`id`, `name`, `email`, `website`, `opt_out_url`, `region`, `category`, `notes` un neobligātie `countries` un `language`): `update-brokers` jebkurā 3.x izlaidē ielādē pašreizējo sarakstu no `main`, tāpēc formāts var iegūt tikai neobligātus laukus. Jūsu pašu `options.broker_file` saraksti paliek derīgi.
 - **`delistd export --format json`** lauku nosaukumi: laukus var pievienot, nekad pārdēvēt vai noņemt. Rīki, kas apstrādā pierādījumu pārskatu, var uz tiem paļauties. 1.3 pievienoja `pipeline_set_by` un atbildi un procesa vērtību `no_data_held`; patērētājiem jāignorē vērtības, kuras tie nezina.
 
 ## Nav aptverts: var mainīties jebkurā izlaidē
 
 - Tīmekļa saskarne: tās lapas, maršruti, HTMX galapunkti un izkārtojums. Tā ir lokāla saskarne, nevis API.
 - Cilvēkam lasāma CLI izvade: tabulas, emocijzīmes un formulējumi. Visam, ko lasa mašīna, izmantojiet `export --format json`.
-- Dzēšanas pieprasījumu veidņu formulējumi. Tie tiek uzlaboti, kad brokeru atbildes iemāca, kas darbojas.
+- Dzēšanas pieprasījumu un sūdzību vēstuļu formulējumi un to tulkojumi, kā arī tīmekļa saskarnes tulkotie teksti. Tie tiek uzlaboti, kad brokeru atbildes iemāca, kas darbojas.
 - `delistd mcp` (MCP serveris, tā rīku nosaukumi un argumenti un tā apakškomandas `approve`/`pending`). Tas ir eksperimentāls un ārpus stabilitātes līguma, kamēr nav šeit pārcelts.
-- Brokeru sarakstu saturs un pasta pakalpojumu sniedzēju sagataves iestatīšanā. Sagataves tikai iepriekš aizpilda laukus, tāpēc mainīta sagatave nekad nemaina saglabātu konfigurāciju.
+- Brokeru sarakstu, `data/social.yaml` (kontu dzēšanas kontrolsaraksts), `data/authorities.yaml` un pasta pakalpojumu sniedzēju sagatavju saturs iestatīšanā. Sagataves tikai iepriekš aizpilda laukus, tāpēc mainīta sagatave nekad nemaina saglabātu konfigurāciju.
 - Slēptās komandas, piemēram, `guides`, projekta vietnes lapu ģenerators.
 - Go pakotnes zem `internal/`. Delistd ir programma, nevis bibliotēka.
 

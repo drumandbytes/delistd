@@ -93,7 +93,7 @@ Ef vafrinn þinn opnast ekki sjálfkrafa skaltu opna **<http://localhost:8080>**
 
 Síðan leiðir þig í gegnum þrjá skjái.
 
-**1. Welcome.** Smelltu á **Get Started**.
+**1. Welcome.** Smelltu á **Get Started**. Ef þú vilt frekar annað tungumál skiptir valmöguleikinn í síðufætinum um tungumál alls viðmótsins (35 tungumál, sjá [languages.md](languages.md)); valið er munað í vafranum þínum.
 
 
 <picture>
@@ -125,13 +125,17 @@ Delistd býðst þá til að senda **prófunarpóst** til þín. Smelltu á þa�
 2. Smelltu á **Send to All**. Delistd sendir allt að 450 tölvupósta á dag (rétt undir mörkum Gmail) og heldur áfram í næstu keyrslu þar til haft hefur verið samband við alla gagnamiðlara.
 3. Láttu það í friði í nokkra daga. **Dashboard** sýnir hverjir svöruðu og hvað krefst þín.
 
+Send to All sendir tölvupóst til gagnamiðlara sem taka við beiðnum í tölvupósti (yfir 1.000 af þeim 1.300+ sem eru á listanum). Hinir taka aðeins við afþökkunareyðublaði á eigin vef; **Brokers** síðan merkir þá og tengir á eyðublaðið, og þú fyllir þau út sjálf(ur).
+
 Sumir gagnamiðlarar svara með tengli til að smella á eða eyðublaði til að fylla út. Delistd telur þetta upp á **Pipeline**-síðunni, svo þú sjáir hvað krefst þín. [Svör gagnamiðlara](broker-replies.md) útskýrir hvað hver tegund svars þýðir.
+
+Landið þitt ræður bréfinu. Prófílar í ESB, EES og Bretlandi senda GDPR-bréfið, á tungumáli gagnamiðlarans þar sem þýðing er til. Brasilía, Mexíkó, Argentína og Suður-Afríka fá bréf skrifað fyrir eigin lög, og íbúar Colorado geta valið Colorado Privacy Act bréfið undir **Settings**. [templates.md](templates.md) hefur listann.
 
 Gagnamiðlarar skrá fólk aftur með tímanum, svo endurtaktu á nokkurra vikna fresti. Til að láta Delistd gera það sjálfkrafa skaltu opna **Settings > Automation** og setja upp tímaáætlunina.
 
 ## Að senda í höndunum
 
-Með Skip-valkostinn valinn sendir Delistd aldrei neitt. Á **Brokers**-síðunni er hjá hverjum gagnamiðlara **Email**-tengill sem sýnir tilbúna skeytið með hnappnum **Open in mail app**. Sendu það úr venjulega póstforritinu þínu og ýttu svo á **Mark sent** svo Delistd haldi utan um það. Það er hægara fyrir yfir 1.000 gagnamiðlara, og því nota margir það fyrir fáeina mikilvæga og láta Delistd senda afganginn.
+Með Skip-valkostinn valinn sendir Delistd aldrei neitt. Á **Brokers**-síðunni er hjá hverjum gagnamiðlara **Email**-tengill sem sýnir tilbúna skeytið með hnappnum **Open in mail app**. Sendu það úr venjulega póstforritinu þínu og ýttu svo á **Mark sent** svo Delistd haldi utan um það. Það er hægara fyrir yfir 1.300 gagnamiðlara, og því nota margir það fyrir fáeina mikilvæga og láta Delistd senda afganginn.
 
 ## Bilanaleit
 
@@ -159,7 +163,8 @@ Enn föst(fastur)? [Opnaðu issue](https://github.com/drumandbytes/delistd/issue
 
 ## Hvað næst
 
-- Ef þetta sparaði þér tíma hjálpar stjarna á [GitHub](https://github.com/drumandbytes/delistd) eða nokkur orð af [endurgjöf](https://github.com/drumandbytes/delistd/issues/new?template=feedback.yml) öðrum að finna það.
+- **Accounts** flipinn telur upp hvar þú eyðir reikningnum þínum á samfélagsmiðlum, í netverslunum, á stefnumótasíðum og hjá annarri þjónustu sem tekur ekki við eyðingarpóstum: [account-checklist.md](account-checklist.md)
+- [security.md](security.md): hvar gögnin þín og lykilorð eru geymd, og hvað Delistd gerir og gerir ekki við þau
 - [broker-replies.md](broker-replies.md): hvað á að gera við hverja tegund svars
 - [multi-profile.md](multi-profile.md): að senda líka fyrir maka eða ættingja
 - [commands.md](commands.md): full skipana- og stillingahandbók þegar þú vilt meiri stjórn

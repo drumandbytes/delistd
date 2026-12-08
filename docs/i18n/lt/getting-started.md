@@ -93,7 +93,7 @@ Jei naršyklė neatsidaro pati, atidarykite **<http://localhost:8080>**. Šis ad
 
 Puslapis veda jus per tris ekranus.
 
-**1. Welcome.** Spustelėkite **Get Started**.
+**1. Welcome.** Spustelėkite **Get Started**. Jei norite naudoti kitą kalbą, puslapio apačioje esantis pasirinkimas perjungia visą sąsają (35 kalbos, žr. [languages.md](languages.md)); pasirinkimas įsimenamas jūsų naršyklėje.
 
 
 <picture>
@@ -125,13 +125,17 @@ Tada Delistd pasiūlo išsiųsti **bandomąjį laišką** jums pačiam. Spustel�
 2. Spustelėkite **Send to All**. Delistd per dieną išsiunčia iki 450 laiškų (kiek mažiau nei Gmail riba) ir kitą kartą paleistas tęsia, kol bus susisiekta su kiekvienu brokeriu.
 3. Kelias dienas palikite ramybėje. **Dashboard** parodo, kas atsakė ir kam reikia jūsų.
 
+Send to All išsiunčia laiškus brokeriams, kurie priima prašymus el. paštu (daugiau nei 1 000 iš 1 300+ sąraše). Likusieji priima tik atsisakymo formą savo svetainėje; puslapis Brokers juos pažymi ir nurodo formos nuorodą, o tokias formas užpildote patys.
+
 Kai kurie brokeriai atsako nuoroda, kurią reikia spustelėti, arba forma, kurią reikia užpildyti. Delistd išvardija juos puslapyje **Pipeline**, kad matytumėte, ko reikia iš jūsų. [Brokerių atsakymai](broker-replies.md) paaiškina, ką reiškia kiekvienas atsakymo tipas.
+
+Jūsų šalis lemia laišką. ES, EEA ir JK profiliai siunčia BDAR laišką, o jei yra vertimas, brokerio kalba. Brazilija, Meksika, Argentina ir Pietų Afrika gauna laišką, parašytą pagal jų pačių įstatymus, o Kolorado gyventojai gali pasirinkti Colorado Privacy Act laišką skiltyje **Settings**. Sąrašas pateiktas [templates.md](templates.md).
 
 Brokeriai laikui bėgant vėl įtraukia žmones į sąrašus, todėl kartokite kas kelias savaites. Kad Delistd tai darytų automatiškai, atidarykite **Settings > Automation** ir įdiekite tvarkaraštį.
 
 ## Siuntimas rankiniu būdu
 
-Pasirinkus parinktį Skip, Delistd niekada nieko nesiunčia. Puslapyje **Brokers** prie kiekvieno brokerio yra nuoroda **Email**, rodanti paruoštą išsiųsti žinutę su mygtuku **Open in mail app**. Išsiųskite ją iš savo įprastos pašto programos, tada paspauskite **Mark sent**, kad Delistd tai sektų. Tai lėčiau, kai brokerių yra 1 000+, todėl daugelis žmonių taip siunčia kelis svarbius, o likusius palieka Delistd.
+Pasirinkus parinktį Skip, Delistd niekada nieko nesiunčia. Puslapyje **Brokers** prie kiekvieno brokerio yra nuoroda **Email**, rodanti paruoštą išsiųsti žinutę su mygtuku **Open in mail app**. Išsiųskite ją iš savo įprastos pašto programos, tada paspauskite **Mark sent**, kad Delistd tai sektų. Tai lėčiau, kai brokerių yra 1 300+, todėl daugelis žmonių taip siunčia kelis svarbius, o likusius palieka Delistd.
 
 ## Problemų sprendimas
 
@@ -159,7 +163,8 @@ Vis dar strigote? [Atidarykite issue](https://github.com/drumandbytes/delistd/is
 
 ## Kas toliau
 
-- Jei tai sutaupė jūsų laiko, žvaigždutė [GitHub](https://github.com/drumandbytes/delistd) arba keli žodžiai [atsiliepimo](https://github.com/drumandbytes/delistd/issues/new?template=feedback.yml) padeda kitiems jį rasti.
+- Skirtuke **Accounts** išvardyta, kur ištrinti paskyrą socialiniuose tinkluose, parduotuvėse, pažinčių ir kitose paslaugose, kurios nepriima pašalinimo laiškų: [account-checklist.md](account-checklist.md)
+- [security.md](security.md): kur laikomi jūsų duomenys ir slaptažodžiai ir ką Delistd su jais darys ar nedarys
 - [broker-replies.md](broker-replies.md): ką daryti su kiekvienos rūšies atsakymu
 - [multi-profile.md](multi-profile.md): siuntimas ir už partnerį ar giminaitį
 - [commands.md](commands.md): visa komandų ir nustatymų nuoroda, kai norite daugiau kontrolės

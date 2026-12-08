@@ -93,7 +93,7 @@ Si votre navigateur ne s'ouvre pas tout seul, ouvrez **<http://localhost:8080>**
 
 La page vous guide à travers trois écrans.
 
-**1. Welcome.** Cliquez sur **Get Started**.
+**1. Welcome.** Cliquez sur **Get Started**. Si vous préférez une autre langue, le sélecteur en pied de page change toute l'interface (35 langues, voir [languages.md](languages.md)) ; le choix est mémorisé dans votre navigateur.
 
 
 <picture>
@@ -125,13 +125,17 @@ Delistd propose ensuite de vous envoyer un **e-mail de test**. Cliquez dessus, v
 2. Cliquez sur **Send to All**. Delistd envoie jusqu'à 450 e-mails par jour (juste sous la limite de Gmail) et continue à la prochaine exécution jusqu'à ce que chaque courtier ait été contacté.
 3. Laissez faire quelques jours. Le **Dashboard** indique qui a répondu et ce qui demande votre attention.
 
+Send to All envoie des e-mails aux courtiers qui acceptent les demandes par e-mail (plus de 1 000 des plus de 1 300 de la liste). Les autres n'acceptent qu'un formulaire de désinscription sur leur propre site ; la page Brokers les signale et renvoie vers le formulaire, que vous remplissez vous-même.
+
 Certains courtiers répondent par un lien sur lequel cliquer ou un formulaire à remplir. Delistd les liste sur la page **Pipeline**, afin que vous voyiez ce qui requiert votre action. [Réponses des courtiers](broker-replies.md) explique ce que signifie chaque type de réponse.
+
+Votre pays détermine la lettre. Les profils UE, EEE et Royaume-Uni envoient la lettre RGPD, dans la langue du courtier lorsqu'une traduction existe. Le Brésil, le Mexique, l'Argentine et l'Afrique du Sud reçoivent une lettre rédigée pour leur propre loi, et les résidents du Colorado peuvent choisir la lettre du Colorado Privacy Act sous **Settings**. [templates.md](templates.md) en donne la liste.
 
 Les courtiers réinscrivent les gens avec le temps, alors recommencez toutes les quelques semaines. Pour que Delistd le fasse automatiquement, ouvrez **Settings > Automation** et installez la planification.
 
 ## Envoi manuel
 
-Avec l'option Skip choisie, Delistd n'envoie jamais rien. Sur la page **Brokers**, chaque courtier a un lien **Email** qui affiche le message prêt à envoyer avec un bouton **Open in mail app**. Envoyez-le depuis votre application de messagerie habituelle, puis appuyez sur **Mark sent** pour que Delistd en garde la trace. C'est plus lent pour plus de 1 000 courtiers, c'est pourquoi beaucoup de personnes l'utilisent pour une poignée de courtiers importants et laissent Delistd envoyer le reste.
+Avec l'option Skip choisie, Delistd n'envoie jamais rien. Sur la page **Brokers**, chaque courtier a un lien **Email** qui affiche le message prêt à envoyer avec un bouton **Open in mail app**. Envoyez-le depuis votre application de messagerie habituelle, puis appuyez sur **Mark sent** pour que Delistd en garde la trace. C'est plus lent pour plus de 1 300 courtiers, c'est pourquoi beaucoup de personnes l'utilisent pour une poignée de courtiers importants et laissent Delistd envoyer le reste.
 
 ## Dépannage
 
@@ -159,7 +163,8 @@ Toujours bloqué ? [Ouvrez une issue](https://github.com/drumandbytes/delistd/is
 
 ## Et ensuite
 
-- Si cela vous a fait gagner du temps, une étoile sur [GitHub](https://github.com/drumandbytes/delistd) ou quelques mots de [retour](https://github.com/drumandbytes/delistd/issues/new?template=feedback.yml) aident d'autres personnes à le trouver.
+- L'onglet **Accounts** indique où supprimer votre compte sur les réseaux sociaux, les boutiques, les sites de rencontre et les autres services qui n'acceptent pas les e-mails de suppression : [account-checklist.md](account-checklist.md)
+- [security.md](security.md) : où sont conservés vos données et vos mots de passe, et ce que Delistd fera ou ne fera pas avec
 - [broker-replies.md](broker-replies.md) : que faire avec chaque type de réponse
 - [multi-profile.md](multi-profile.md) : envoyer aussi pour un partenaire ou un proche
 - [commands.md](commands.md) : la référence complète des commandes et des paramètres, pour quand vous voulez plus de contrôle

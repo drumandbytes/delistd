@@ -43,13 +43,15 @@ profiles:
 
 Vartdera fältet är valfritt: en profil kan skicka från sitt eget konto och ändå dela standardinkorgen, eller tvärtom. Leverantörer som bara skickar (Amazon SES) får bara `email`, så deras svar faller tillbaka på den delade inkorgen.
 
-`EmailForProfile(p)` och `InboxForProfile(p)` returnerar det gällande kontot (åsidosättningen, annars det delade blocket); varje utskicksväg går via `EmailForProfile`. `ConfiguredInboxes()` listar varje distinkt aktiverad inkorg över profilerna, avduplicerad på adress: `delistd monitor` skannar var och en (samtidigt bara under `--watch`), medan webbgränssnittets skanning, omskanning och omklassificering bara omfattar den aktiva profilens inkorg, så kör `monitor` för alla. `delistd profile add|edit` och webbens profilformulär (`partials/mail-account.html`, `mailform.go`) anger åsidosättningen med samma förval som installationen.
+`EmailForProfile(p)` och `InboxForProfile(p)` returnerar det gällande kontot (åsidosättningen, annars det delade blocket); varje utskicksväg går via `EmailForProfile`. `ConfiguredInboxes()` listar varje distinkt aktiverad inkorg över profilerna, avduplicerad på adress: `delistd monitor` skannar var och en (samtidigt bara under `--watch`; varje inkorg begränsas av en tidsgräns på 5 minuter för skanningen), medan webbgränssnittets skanning, omskanning och omklassificering bara omfattar den aktiva profilens inkorg, så kör `monitor` för alla. `delistd profile add|edit` och webbens profilformulär (`partials/mail-account.html`, `mailform.go`) anger åsidosättningen med samma förval som installationen.
 
 ## Historikavgränsning
 
 Nästan varje `history.Store`-metod tar ett `profileID` och filtrerar på det. En är medvetet global, `GetAllBrokerResponses`, eftersom den verkar på den enda delade inkorgen.
 
-**Delad inkorg.** En brevlåda som delas av flera profiler bär alla deras svar tillsammans, så ett svar tillskrivs den profil som faktiskt mejlade den brokern, inte den profil som är aktiv i sessionen som gör skanningen. `Store.ResolveProfileForBroker(brokerID)` hittar den senaste `removal_requests`-raden för den brokern över alla profiler (med `default` som reserv), och `inbox.RecordReply` anropar den per mejl innan det klassificerade svaret lagras.
+**Delad inkorg.** En brevlåda som delas av flera profiler bär alla deras svar tillsammans, så ett svar tillskrivs den profil som faktiskt mejlade den brokern, inte den profil som är aktiv i sessionen som gör skanningen. `Store.ResolveProfileForReply(brokerID, refs)` letar först efter den `removal_requests`-rad vars `Message-ID` svaret citerar (`In-Reply-To`, sedan `References`, skiftlägesokänsligt, vinkelparenteser ignoreras). Bara när ingen matchar faller den tillbaka på `ResolveProfileForBroker`, den senaste begäran till den brokern över alla profiler (sedan `default`). `inbox.RecordReply` anropar den per mejl innan det klassificerade svaret lagras. Två profiler som skrivit till samma broker får därför var sitt svar när det citerar deras meddelande.
+
+**Delad dagsgräns.** Leverantörens utskicksgräns tillhör kontot, så `options.daily_send_limit` räknas per brevlåda: `Config.MailboxProfileIDs` listar varje profil som skickar via samma SMTP-värd och användarnamn (skiftlägesokänsligt), och `send` räknar de senaste 24 timmarnas utskick från alla dessa. En profil med eget `mail.email`-konto räknar bara sig själv. Mejl om kontoradering räknas in i samma summa. Profiler som delar ett konto delar därför en gräns, inte en var.
 
 ## CLI
 

@@ -17,6 +17,12 @@ SQLite-Verlauf, nicht in diesem Repository. Nur Fakten über den *Broker selbst*
 `data/brokers.yaml`. Siehe [EU-NOTES.md](../EU-NOTES.md), warum es hier keine
 Datei mit Prüfstatus gibt.
 
+**Nicht verifizierte Absender.** Der `From`-Header lässt sich fälschen, daher wird eine Antwort, die nach Erfolg oder „keine Daten gespeichert“ klingt, nur dann als vertrauenswürdig behandelt, wenn der empfangende Server für den Absender gebürgt hat (`dmarc=pass`, oder `dkim=pass` für die Domain des Absenders) oder die Antwort die `Message-ID` einer E-Mail zitiert, die Delistd an diesen Broker gesendet hat. Andernfalls wird sie gespeichert, als „needs review“ markiert, ihre Sicherheit auf 0,5 begrenzt, und sie bringt die Pipeline-Stufe nicht voran; die Seite Pipeline zeigt sie zum Lesen an. E-Mails ohne `Authentication-Results`-Header gelten als nicht verifiziert, nicht als gefälscht. Unzustellbarkeitsmeldungen werden gleich geprüft: Eine für eine echte Broker-Adresse ohne bestandenes DMARC- oder DKIM-Ergebnis wird als nicht verifiziert gemeldet und nie automatisch entfernt.
+
+**Welches Profil eine Antwort bekommt.** Teilen sich mehrere Profile ein Postfach, wird eine Antwort unter dem Profil abgelegt, dessen E-Mail die zitierte `Message-ID` trug (`In-Reply-To` oder `References`). Eine Antwort, die keine zitiert, geht an das Profil, das diesem Broker zuletzt geschrieben hat.
+
+**Verbindungslimits.** `monitor` gibt jedem Postfach 30 Sekunden zum Verbinden, 60 Sekunden pro IMAP-Befehl und insgesamt 5 Minuten, damit ein hängender Server einen Scan nicht blockieren kann.
+
 Sobald Sie eine Antwort bearbeitet haben, verschieben Sie sie aus dem Posteingang (der Papierkorb genügt: Das ist
 umkehrbar, und nichts hier leert den Papierkorb).
 
@@ -32,7 +38,7 @@ Die Klassifizierungen entsprechen `ResponseType` in `internal/inbox/response.go`
 | „Wir bearbeiten das nicht per E-Mail – nutzen Sie unser Webformular / Portal“ | `form_required` | `email: ""` setzen, `opt_out_url` auf das genannte Formular setzen/aktualisieren, eine datierte `notes:`-Zeile hinzufügen |
 | „Wir halten nur Daten für Land X; senden Sie uns keine Anfragen aus anderen Ländern mehr“ | - | `countries: [XX]` (ISO-Code) setzen und eine datierte `notes:`-Zeile hinzufügen; den Eintrag stattdessen entfernen, wenn sie um Entfernung bitten |
 | Handelt nicht ohne ein amtliches Ausweisdokument | - | `category: requires-id` setzen, eine datierte `notes:`-Zeile hinzufügen (Nutzer schließen diese Kategorie gesammelt aus) |
-| Bestätigungs- / Identitätslink zum Anklicken | `confirmation_required` | anklicken (oder `delistd confirm` ausführen): keine Datenänderung |
+| Bestätigungs- / Identitätslink zum Anklicken | `confirmation_required` | anklicken (oder `delistd confirm` ausführen): keine Datenänderung. `confirm` öffnet nur `https`-Links auf der eigenen Domain des Brokers |
 | Unzustellbar / tote Adresse | `bounced` | `delistd mark-bounced <id>`, oder `email: ""` + datierte Notiz von Hand setzen. Löschen Sie nie einen echten Broker wegen einer Unzustellbarkeit: `MarkEmailUnreachable` in `internal/broker/broker.go` gibt es, damit der Eintrag für eine spätere funktionierende Adresse erhalten bleibt |
 | Lehnt sich auf eine echte gesetzliche Ausnahme (FCRA / GLBA / DPPA) ab, echte Sackgasse | `rejected` | `email: ""` setzen, eine datierte `notes:`-Zeile mit der Rechtsgrundlage hinzufügen; die Zeile behalten (siehe den Eintrag `goodhire`) |
 
@@ -49,4 +55,4 @@ Notiz, wenn es ein Broker ist, den Sie nur nicht per E-Mail erreichen, oder eine
 - **Datierte Notizen**: `notes: '<summary> (YYYY-MM-DD): <detail, quoting the reply where useful>'`. Hängen Sie an eine bestehende Notiz an, statt ihren Verlauf zu ersetzen.
 - **Commits**: soweit praktikabel die Änderung eines Eintrags pro Commit, mit Scope `fix(brokers):` oder `chore(brokers):`. Conventional Commits; release-please liest sie.
 - **Generierte Dateien**: `site/data/brokers.json` und `site/data/guides.json` werden von `delistd guides` erzeugt und per Git ignoriert; Hugo baut die Anleitungsseiten daraus (`site/content/brokers/_content.gotmpl`). Erzeugen Sie sie bei einer Datenänderung nicht neu.
-- **Mindestanzahl**: Führen Sie nach jedem Hinzufügen/Entfernen `grep -c '^    - id:' data/brokers.yaml` aus. `README.md`, `docs/architecture.md` und `EU-NOTES.md` behaupten alle „1,000+“: Halten Sie die tatsächliche Anzahl bei mindestens 1.000 oder korrigieren Sie diese Dokumente. Auch die CI von `internal/broker` schlägt unterhalb von `MinSaneBrokerCount` (200) fehl.
+- **Mindestanzahl**: Führen Sie nach jedem Hinzufügen/Entfernen `grep -c '^    - id:' data/brokers.yaml` aus. `README.md`, `docs/architecture.md`, `EU-NOTES.md`, die Website und die Einrichtungsseite der Weboberfläche behaupten alle „1,300+“: Halten Sie die tatsächliche Anzahl bei mindestens 1.300 oder korrigieren Sie sie alle ([auditing.md](auditing.md#the-public-count-claim)). Auch die CI von `internal/broker` schlägt unterhalb von `MinSaneBrokerCount` (200) fehl.

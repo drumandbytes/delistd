@@ -8,26 +8,26 @@ Deze pagina definieert wat telt als "een werkende installatie".
 
 ## Stabiel: breekt niet binnen een major versie
 
-- **`config.yaml`**: elke sleutel in het schema in [commands.md](commands.md#configuration). Een configuratie die op 3.0 werkt, blijft op elke 3.x laden en zich hetzelfde gedragen. Nieuwe sleutels zijn optioneel en vallen standaard terug op het oude gedrag. Oudere formaten worden nog steeds geladen en bij de volgende keer opslaan in de huidige vorm herschreven:
+- **`config.yaml`**: elke sleutel in het schema in [configuration.md](configuration.md#every-key) en [commands.md](commands.md#configuration), inclusief `social.*`, `inbox.account_replies` en `options.no_local_law`. Een configuratie die op 3.0 werkt, blijft op elke 3.x laden en zich hetzelfde gedragen. Nieuwe sleutels zijn optioneel en vallen standaard terug op het oude gedrag. Oudere formaten worden nog steeds geladen en bij de volgende keer opslaan in de huidige vorm herschreven:
   - 1.x-formaten worden bij het eerste laden gemigreerd (het origineel wordt bewaard als `config.yaml.1x.bak`): het `profile:`-blok op het bovenste niveau van vóór 0.11 wordt `profiles: [{id: default}]`, en een `country` als vrije tekst wordt een ISO-code
   - `email.provider` wordt niet meer gelezen; het verdwijnt bij de volgende keer opslaan
   - `smtp.use_tls` kan expliciet worden ingesteld
   - verwijderde sleutels zoals `pipeline.auto_confirm` worden genegeerd
 - **CLI-opdrachten en -vlaggen** zoals getoond door `delistd --help` en `delistd <command> --help`:
   - Namen, argumenten en betekenis blijven hetzelfde.
-  - Afsluitcodes: 0 betekent succes en niet-nul betekent mislukking. Twee vlaggen gebruiken ze bewust: `update-brokers --check` sluit af met 1 als er een update beschikbaar is, en `audit-brokers --fail-on-dead` sluit af met niet-nul als een broker dood is.
+  - Afsluitcodes: 0 betekent succes en niet-nul betekent mislukking. Twee vlaggen gebruiken ze bewust: `update-brokers --check` sluit af met 1 als er een update beschikbaar is, en `audit-brokers --fail-on-dead` sluit af met niet-nul als een broker dood is. `fill` en `confirm` sluiten af met niet-nul als elk item in een run is mislukt, en `update-brokers` sluit af met niet-nul als het een lijst weigert die meer dan 20% van de e-mailadressen wijzigt (`--force` past haar toe).
   - Een vlag die buiten gebruik wordt gesteld, blijft werken, met een waarschuwing over het verouderen, tot de volgende major versie. (`monitor --once` is in 1.x buiten gebruik gesteld en in 2.0 verwijderd; `auto --once` is een andere, actuele vlag.)
 - **`history.db`**: upgrades migreren automatisch bij de eerste run zonder handmatige stap. Terug naar een oudere versie na een upgrade wordt niet ondersteund.
-- **Formaat van `brokers.yaml`** (`id`, `name`, `email`, `website`, `opt_out_url`, `region`, `category`, `notes` en het optionele `countries`): `update-brokers` haalt op elke 3.x-release de huidige lijst op van `main`, dus het formaat mag alleen optionele velden erbij krijgen. Uw eigen `options.broker_file`-lijsten blijven geldig.
+- **Formaat van `brokers.yaml`** (`id`, `name`, `email`, `website`, `opt_out_url`, `region`, `category`, `notes` en de optionele `countries` en `language`): `update-brokers` haalt op elke 3.x-release de huidige lijst op van `main`, dus het formaat mag alleen optionele velden erbij krijgen. Uw eigen `options.broker_file`-lijsten blijven geldig.
 - **Veldnamen van `delistd export --format json`**: er mogen velden worden toegevoegd, nooit hernoemd of verwijderd. Tools die het bewijsrapport verwerken kunnen erop vertrouwen. 1.3 voegde `pipeline_set_by` en de reactie- en pipelinewaarde `no_data_held` toe; consumenten moeten waarden negeren die ze niet kennen.
 
 ## Niet gedekt: kan in elke release veranderen
 
 - De webinterface: haar pagina's, routes, HTMX-eindpunten en opmaak. Het is een lokale interface, geen API.
 - Voor mensen leesbare CLI-uitvoer: tabellen, emoji en formuleringen. Gebruik `export --format json` voor alles wat door machines wordt gelezen.
-- De formulering van de sjablonen voor verwijderverzoeken. Die wordt verbeterd naarmate brokerreacties ons leren wat werkt.
+- De formulering van de verwijderverzoeken en klachtbrieven en hun vertalingen, en de vertaalde tekst van de webinterface. Die wordt verbeterd naarmate brokerreacties ons leren wat werkt.
 - `delistd mcp` (de MCP-server, zijn toolnamen en argumenten, en zijn subopdrachten `approve`/`pending`). Het is experimenteel en valt buiten het stabiliteitscontract tot het hier wordt opgenomen.
-- De inhoud van de brokerlijsten en van de presets voor mailproviders in de installatie. Presets vullen alleen velden vooraf in, dus een gewijzigde preset verandert nooit een opgeslagen configuratie.
+- De inhoud van de brokerlijsten, van `data/social.yaml` (de checklist voor accountverwijdering), van `data/authorities.yaml` en van de presets voor mailproviders in de installatie. Presets vullen alleen velden vooraf in, dus een gewijzigde preset verandert nooit een opgeslagen configuratie.
 - Verborgen opdrachten, zoals `guides`, de paginagenerator van de projectwebsite.
 - Go-pakketten onder `internal/`. Delistd is een programma, geen bibliotheek.
 

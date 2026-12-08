@@ -17,6 +17,12 @@ SQLite geçmişinde yaşar; bu depoda değil. `data/brokers.yaml` dosyasına yal
 ilgili olgular girer. Burada neden bir inceleme durumu dosyası olmadığı için bkz.
 [EU-NOTES.md](../EU-NOTES.md).
 
+**Doğrulanmamış göndericiler.** `From` başlığı sahtelenebilir; bu yüzden başarı veya "veri tutulmuyor" gibi okunan bir yanıta ancak alan sunucu göndericiyi doğruladıysa (`dmarc=pass` veya gönderici alan adı için `dkim=pass`) ya da yanıt, Delistd'in o aracıya gönderdiği bir e-postanın `Message-ID` değerini alıntılıyorsa güvenilir. Aksi halde saklanır, "needs review" olarak işaretlenir, güveni 0,5 ile sınırlanır ve hat aşamasını ilerletmez; Hat sayfası okumanız için onu gösterir. `Authentication-Results` başlığı olmayan posta sahte değil, doğrulanmamış sayılır. Geri dönme bildirimleri de aynı denetimi görür: DMARC veya DKIM geçmeyen gerçek bir aracı adresi için olan bildirim doğrulanmamış olarak raporlanır ve asla otomatik temizlenmez.
+
+**Bir yanıtı hangi profil alır.** Birkaç profil bir posta kutusunu paylaştığında yanıt, alıntıladığı `Message-ID` değerini taşıyan e-postayı gönderen profilin altına kaydedilir (`In-Reply-To` veya `References`). Hiçbirini alıntılamayan bir yanıt, o aracıya en son e-posta gönderen profile gider.
+
+**Bağlantı sınırları.** `monitor`, her gelen kutusuna bağlanmak için 30 saniye, IMAP komutu başına 60 saniye ve toplamda 5 dakika verir; böylece takılan bir sunucu taramayı durduramaz.
+
 Bir yanıta işlem yaptıktan sonra onu gelen kutusundan çıkarın (Çöp kutusu olur: geri
 alınabilir ve burada hiçbir şey çöpü boşaltmaz).
 
@@ -32,7 +38,7 @@ Sınıflandırmalar `internal/inbox/response.go` içindeki `ResponseType` ile e�
 | “Bunu e-postayla işlemeyiz - web formumuzu / portalımızı kullanın” | `form_required` | `email: ""` ayarlayın, belirttikleri forma `opt_out_url` ayarlayın/yenileyin, tarihli bir `notes:` satırı ekleyin |
 | “Yalnızca X ülkesi için veri tutuyoruz; başka yerlerden bize talep göndermeyi bırakın” | - | `countries: [XX]` (ISO kodu) ayarlayın ve tarihli bir `notes:` satırı ekleyin; kaldırılmayı isterlerse bunun yerine kaydı kaldırın |
 | Resmi kimlik belgesi olmadan işlem yapmayacak | - | `category: requires-id` ayarlayın, tarihli bir `notes:` satırı ekleyin (kullanıcılar bu kategoriyi toplu olarak hariç tutar) |
-| Tıklanacak onay / kimlik bağlantısı | `confirmation_required` | tıklayın (veya `delistd confirm` çalıştırın): veri değişikliği yok |
+| Tıklanacak onay / kimlik bağlantısı | `confirmation_required` | tıklayın (veya `delistd confirm` çalıştırın): veri değişikliği yok. `confirm` yalnızca aracının kendi alan adındaki `https` bağlantılarını açar |
 | Geri dönme / ölü adres | `bounced` | `delistd mark-bounced <id>` ya da elle `email: ""` + tarihli not. Bir geri dönme nedeniyle gerçek bir aracıyı asla silmeyin: `internal/broker/broker.go` içindeki `MarkEmailUnreachable`, kayıt daha sonraki çalışan bir adres için hayatta kalsın diye vardır |
 | Gerçek bir yasal istisnaya (FCRA / GLBA / DPPA) dayanarak reddediyor, gerçek bir çıkmaz | `rejected` | `email: ""` ayarlayın, dayanağı belirten tarihli bir `notes:` satırı ekleyin; satırı tutun (bkz. `goodhire` kaydı) |
 
@@ -49,4 +55,4 @@ ya da hatırlamaya değer bir çıkmazsa boşaltın + not düşün.
 - **Tarihli notlar**: `notes: '<summary> (YYYY-MM-DD): <detail, quoting the reply where useful>'`. Mevcut bir notun geçmişini değiştirmek yerine ona ekleyin.
 - **Commit'ler**: mümkün olduğunda commit başına bir kaydın değişikliği, `fix(brokers):` veya `chore(brokers):` kapsamıyla. Conventional Commits; release-please bunları okur.
 - **Üretilen dosyalar**: `site/data/brokers.json` ve `site/data/guides.json`, `delistd guides` tarafından üretilir ve git tarafından yok sayılır; Hugo kılavuz sayfalarını bunlardan oluşturur (`site/content/brokers/_content.gotmpl`). Bir veri düzenlemesi için bunları yeniden üretmeyin.
-- **Sayı tabanı**: her ekleme/kaldırmadan sonra `grep -c '^    - id:' data/brokers.yaml` komutunu çalıştırın. `README.md`, `docs/architecture.md` ve `EU-NOTES.md` dosyalarının hepsi “1,000+” iddiasında bulunur: gerçek sayıyı 1.000'in üzerinde tutun veya bu belgeleri düzeltin. `internal/broker` CI'ı da `MinSaneBrokerCount` (200) değerinin altında başarısız olur.
+- **Sayı tabanı**: her ekleme/kaldırmadan sonra `grep -c '^    - id:' data/brokers.yaml` komutunu çalıştırın. `README.md`, `docs/architecture.md`, `EU-NOTES.md`, web sitesi ve web kurulum sayfasının hepsi “1,300+” iddiasında bulunur: gerçek sayıyı 1.300'in üzerinde tutun veya hepsini düzeltin ([auditing.md](auditing.md#the-public-count-claim)). `internal/broker` CI'ı da `MinSaneBrokerCount` (200) değerinin altında başarısız olur.

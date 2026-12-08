@@ -8,26 +8,26 @@ Denne side definerer, hvad der tæller som "en fungerende opsætning".
 
 ## Stabilt: går ikke i stykker inden for en hovedversion
 
-- **`config.yaml`**: hver nøgle i skemaet i [commands.md](commands.md#konfiguration). En konfiguration, der virker på 3.0, bliver ved med at indlæses og opføre sig det samme på hver 3.x. Nye nøgler er valgfrie og har som standard den gamle adfærd. Ældre formater indlæses stadig og omskrives til den nuværende form ved næste gemning:
+- **`config.yaml`**: hver nøgle i skemaet i [configuration.md](configuration.md#every-key) og [commands.md](commands.md#konfiguration), herunder `social.*`, `inbox.account_replies` og `options.no_local_law`. En konfiguration, der virker på 3.0, bliver ved med at indlæses og opføre sig det samme på hver 3.x. Nye nøgler er valgfrie og har som standard den gamle adfærd. Ældre formater indlæses stadig og omskrives til den nuværende form ved næste gemning:
   - 1.x-formater migreres ved første indlæsning (originalen gemmes som `config.yaml.1x.bak`): `profile:`-blokken på øverste niveau fra før 0.11 bliver til `profiles: [{id: default}]`, og et `country` i fri tekst bliver til en ISO-kode
   - `email.provider` læses ikke længere; det forsvinder ved næste gemning
   - `smtp.use_tls` kan sættes eksplicit
   - fjernede nøgler som `pipeline.auto_confirm` ignoreres
 - **CLI-kommandoer og flag** vist af `delistd --help` og `delistd <command> --help`:
   - Navne, argumenter og betydning forbliver de samme.
-  - Afslutningskoder: 0 betyder succes og alt andet end 0 betyder fejl. To flag bruger dem bevidst: `update-brokers --check` afslutter med 1, når en opdatering er tilgængelig, og `audit-brokers --fail-on-dead` afslutter med en kode forskellig fra 0, når en mægler er død.
+  - Afslutningskoder: 0 betyder succes og alt andet end 0 betyder fejl. To flag bruger dem bevidst: `update-brokers --check` afslutter med 1, når en opdatering er tilgængelig, og `audit-brokers --fail-on-dead` afslutter med en kode forskellig fra 0, når en mægler er død. `fill` og `confirm` afslutter med en kode forskellig fra 0, når hvert element i en kørsel mislykkedes, og `update-brokers` afslutter med en kode forskellig fra 0, når den afviser en liste, der ændrer mere end 20 % af e-mailadresserne (`--force` anvender den).
   - Et flag, der udgår, bliver ved med at virke med en advarsel om udfasning indtil den næste hovedversion. (`monitor --once` udgik i 1.x og blev fjernet i 2.0; `auto --once` er et andet, aktuelt flag.)
 - **`history.db`**: opgraderinger migrerer automatisk ved første kørsel uden manuelt trin. At gå tilbage til en ældre version efter en opgradering understøttes ikke.
-- **Formatet for `brokers.yaml`** (`id`, `name`, `email`, `website`, `opt_out_url`, `region`, `category`, `notes` og det valgfrie `countries`): `update-brokers` på enhver 3.x-udgivelse henter den aktuelle liste fra `main`, så formatet kun kan få valgfrie felter. Dine egne `options.broker_file`-lister forbliver gyldige.
+- **Formatet for `brokers.yaml`** (`id`, `name`, `email`, `website`, `opt_out_url`, `region`, `category`, `notes` og de valgfrie `countries` og `language`): `update-brokers` på enhver 3.x-udgivelse henter den aktuelle liste fra `main`, så formatet kun kan få valgfrie felter. Dine egne `options.broker_file`-lister forbliver gyldige.
 - **Feltnavne i `delistd export --format json`**: felter kan tilføjes, aldrig omdøbes eller fjernes. Værktøjer, der behandler bevisrapporten, kan stole på dem. 1.3 tilføjede `pipeline_set_by` og svar- og pipeline-værdien `no_data_held`; forbrugere bør ignorere værdier, de ikke kender.
 
 ## Ikke dækket: kan ændres i enhver udgivelse
 
 - Weblinjefladen: dens sider, ruter, HTMX-endpoints og layout. Det er en lokal brugerflade, ikke et API.
 - Menneskelæsbart CLI-output: tabeller, emoji og ordlyd. Brug `export --format json` til alt, der læses maskinelt.
-- Ordlyden i skabelonerne til anmodninger om sletning. Den forbedres, efterhånden som mæglersvar lærer os, hvad der virker.
+- Ordlyden i skabelonerne til anmodninger om sletning og i klagebrevene samt deres oversættelser og weblinjefladens oversatte tekst. Den forbedres, efterhånden som mæglersvar lærer os, hvad der virker.
 - `delistd mcp` (MCP-serveren, dens værktøjsnavne og argumenter og dens underkommandoer `approve`/`pending`). Den er eksperimentel og uden for stabilitetskontrakten, indtil den løftes herind.
-- Indholdet af mæglerlisterne og af forvalgene for mailudbydere i opsætningen. Forvalg udfylder kun felter på forhånd, så et ændret forvalg ændrer aldrig en gemt konfiguration.
+- Indholdet af mæglerlisterne, af `data/social.yaml` (tjeklisten til sletning af konti), af `data/authorities.yaml` og af forvalgene for mailudbydere i opsætningen. Forvalg udfylder kun felter på forhånd, så et ændret forvalg ændrer aldrig en gemt konfiguration.
 - Skjulte kommandoer, såsom `guides`, projektwebstedets sidegenerator.
 - Go-pakker under `internal/`. Delistd er et program, ikke et bibliotek.
 

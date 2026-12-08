@@ -93,7 +93,7 @@ Dacă browserul nu se deschide singur, deschideți **<http://localhost:8080>**. 
 
 Pagina vă conduce prin trei ecrane.
 
-**1. Welcome.** Apăsați **Get Started**.
+**1. Welcome.** Apăsați **Get Started**. Dacă preferați altă limbă, selectorul din subsolul paginii schimbă întreaga interfață (35 de limbi, vedeți [languages.md](languages.md)); alegerea este reținută în browser.
 
 
 <picture>
@@ -125,13 +125,17 @@ Delistd vă propune apoi să trimiteți un **e-mail de test** către dvs. înși
 2. Apăsați **Send to All**. Delistd trimite până la 450 de e-mailuri pe zi (puțin sub limita Gmail) și continuă la următoarea rulare până când a fost contactat fiecare broker.
 3. Lăsați-l în pace câteva zile. **Dashboard** arată cine a răspuns și ce are nevoie de dvs.
 
+**Send to All** trimite e-mail brokerilor care primesc cereri prin e-mail (peste 1.000 din cei peste 1.300 din listă). Ceilalți primesc doar un formular de dezabonare pe propriul site; pagina **Brokers** îi marchează și leagă formularul, pe care îl completați dvs.
+
 Unii brokeri răspund cu un link pe care trebuie să dați clic sau cu un formular de completat. Delistd le listează pe pagina **Pipeline**, așa că puteți vedea ce are nevoie de dvs. [Răspunsurile brokerilor](broker-replies.md) explică ce înseamnă fiecare tip de răspuns.
+
+Țara dvs. stabilește scrisoarea. Profilurile din UE, SEE și Regatul Unit trimit scrisoarea GDPR, în limba brokerului acolo unde există traducere. Brazilia, Mexic, Argentina și Africa de Sud primesc o scrisoare scrisă pentru propria lege, iar rezidenții din Colorado pot alege scrisoarea Colorado Privacy Act la **Settings**. [templates.md](templates.md) conține lista.
 
 Brokerii înscriu persoanele din nou în timp, deci repetați la câteva săptămâni. Pentru ca Delistd să facă asta automat, deschideți **Settings > Automation** și instalați programarea.
 
 ## Trimiterea manuală
 
-Cu opțiunea Skip aleasă, Delistd nu trimite niciodată nimic. Pe pagina **Brokers**, fiecare broker are un link **Email** care afișează mesajul gata de trimis, cu un buton **Open in mail app**. Trimiteți-l din aplicația dvs. obișnuită de e-mail, apoi apăsați **Mark sent**, astfel încât Delistd să îl urmărească. Este mai lent pentru peste 1.000 de brokeri, așa că mulți oameni îl folosesc pentru câțiva importanți și lasă restul în seama Delistd.
+Cu opțiunea Skip aleasă, Delistd nu trimite niciodată nimic. Pe pagina **Brokers**, fiecare broker are un link **Email** care afișează mesajul gata de trimis, cu un buton **Open in mail app**. Trimiteți-l din aplicația dvs. obișnuită de e-mail, apoi apăsați **Mark sent**, astfel încât Delistd să îl urmărească. Este mai lent pentru peste 1.300 de brokeri, așa că mulți oameni îl folosesc pentru câțiva importanți și lasă restul în seama Delistd.
 
 ## Depanare
 
@@ -159,7 +163,8 @@ Tot blocat? [Deschideți un issue](https://github.com/drumandbytes/delistd/issue
 
 ## Și mai departe
 
-- Dacă v-a economisit timp, o stea pe [GitHub](https://github.com/drumandbytes/delistd) sau câteva cuvinte de [feedback](https://github.com/drumandbytes/delistd/issues/new?template=feedback.yml) îi ajută pe alții să îl găsească.
+- Fila **Accounts** arată unde să vă ștergeți contul pe rețele sociale, în magazine online, pe site-uri de dating și în alte servicii care nu acceptă e-mailuri de ștergere: [account-checklist.md](account-checklist.md)
+- [security.md](security.md): unde sunt păstrate datele și parolele dvs. și ce va face și ce nu va face Delistd cu ele
 - [broker-replies.md](broker-replies.md): ce să faceți cu fiecare tip de răspuns
 - [multi-profile.md](multi-profile.md): trimiterea și pentru un partener sau o rudă
 - [commands.md](commands.md): referința completă a comenzilor și setărilor, pentru când doriți mai mult control

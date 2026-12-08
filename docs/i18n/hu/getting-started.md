@@ -93,7 +93,7 @@ Ha a böngésző nem nyílik meg magától, nyissa meg a **<http://localhost:808
 
 Az oldal három képernyőn vezeti végig.
 
-**1. Welcome.** Kattintson a **Get Started** gombra.
+**1. Welcome.** Kattintson a **Get Started** gombra. Ha inkább másik nyelvet használna, az oldal láblécében lévő választó az egész felületet átkapcsolja (35 nyelv, lásd [languages.md](languages.md)); a választást a böngészője megjegyzi.
 
 
 <picture>
@@ -125,13 +125,17 @@ A Delistd ezután felajánlja, hogy **tesztlevelet** küld Önnek. Kattintson r�
 2. Kattintson a **Send to All** gombra. A Delistd naponta legfeljebb 450 e-mailt küld (valamivel a Gmail korlátja alatt), és a következő futtatáskor folytatja, amíg minden adatkereskedőt meg nem keresett.
 3. Hagyja békén néhány napig. A **Dashboard** megmutatja, ki válaszolt, és mi igényel Öntől valamit.
 
+A Send to All azokat az adatkereskedőket keresi meg e-mailben, amelyek e-mailben fogadnak kérelmet (az 1300+ listabeli közül több mint 1000). A többi csak a saját oldalán lévő leiratkozási űrlapot fogadja el; a **Brokers** oldal megjelöli ezeket, és megadja az űrlap hivatkozását, a kitöltést Ön végzi el.
+
 Egyes adatkereskedők egy kattintandó hivatkozással vagy kitöltendő űrlappal válaszolnak. A Delistd ezeket a **Pipeline** oldalon listázza, így látja, mi vár Önre. Az [Adatkereskedői válaszok](broker-replies.md) elmagyarázza az egyes választípusok jelentését.
+
+Az Ön országa dönti el a levelet. Az EU-s, EGT-s és brit profilok a GDPR-levelet küldik, az adatkereskedő nyelvén, ahol van fordítás. Brazília, Mexikó, Argentína és Dél-Afrika a saját jogszabályukra írt levelet kapja, a colorado lakosok pedig a **Settings** alatt választhatják a Colorado Privacy Act levelet. A listát a [templates.md](templates.md) tartalmazza.
 
 Az adatkereskedők idővel újra felveszik az embereket, ezért néhány hetente ismételje meg. Ha azt szeretné, hogy a Delistd ezt automatikusan elvégezze, nyissa meg a **Settings > Automation** oldalt, és telepítse az ütemezést.
 
 ## Kézi küldés
 
-A Skip lehetőség kiválasztásakor a Delistd sosem küld semmit. A **Brokers** oldalon minden adatkereskedőnél van egy **Email** hivatkozás, amely a küldésre kész üzenetet mutatja egy **Open in mail app** gombbal. Küldje el a megszokott levelezőprogramjából, majd nyomja meg a **Mark sent** gombot, hogy a Delistd nyomon kövesse. 1000+ adatkereskedőnél ez lassabb, ezért sokan néhány fontosnál használják, a többit pedig a Delistdre bízzák.
+A Skip lehetőség kiválasztásakor a Delistd sosem küld semmit. A **Brokers** oldalon minden adatkereskedőnél van egy **Email** hivatkozás, amely a küldésre kész üzenetet mutatja egy **Open in mail app** gombbal. Küldje el a megszokott levelezőprogramjából, majd nyomja meg a **Mark sent** gombot, hogy a Delistd nyomon kövesse. 1300+ adatkereskedőnél ez lassabb, ezért sokan néhány fontosnál használják, a többit pedig a Delistdre bízzák.
 
 ## Hibaelhárítás
 
@@ -159,7 +163,8 @@ Még mindig elakadt? [Nyisson hibajegyet](https://github.com/drumandbytes/delist
 
 ## Mi következik
 
-- Ha a Delistd időt takarított meg Önnek, egy csillag a [GitHubon](https://github.com/drumandbytes/delistd) vagy néhány szó [visszajelzés](https://github.com/drumandbytes/delistd/issues/new?template=feedback.yml) segít másoknak megtalálni.
+- Az **Accounts** fül felsorolja, hol törölheti fiókját a közösségi médiában, webáruházakban, társkereső és egyéb szolgáltatásoknál, amelyek nem fogadnak törlési e-mailt: [account-checklist.md](account-checklist.md)
+- [security.md](security.md): hol tárolódnak az adatai és jelszavai, és mit tesz és mit nem tesz velük a Delistd
 - [broker-replies.md](broker-replies.md): mit kezdjen az egyes válaszfajtákkal
 - [multi-profile.md](multi-profile.md): küldés egy partnernek vagy rokonnak is
 - [commands.md](commands.md): a teljes parancs- és beállítás-referencia, ha több irányítást szeretne

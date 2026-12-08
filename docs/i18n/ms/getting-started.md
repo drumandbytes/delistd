@@ -93,7 +93,7 @@ Jika pelayar anda tidak terbuka sendiri, buka **<http://localhost:8080>**. Alama
 
 Halaman itu membimbing anda melalui tiga skrin.
 
-**1. Selamat Datang.** Klik **Mulakan**.
+**1. Selamat Datang.** Klik **Mulakan**. Jika anda lebih suka bahasa lain, pemilih di kaki halaman menukar seluruh antara muka (35 bahasa, lihat [languages.md](languages.md)); pilihan itu diingati dalam pelayar anda.
 
 
 <picture>
@@ -125,13 +125,17 @@ Delistd kemudian menawarkan untuk menghantar **e-mel ujian** kepada anda sendiri
 2. Klik **Hantar kepada Semua**. Delistd menghantar sehingga 450 e-mel sehari (sedikit di bawah had Gmail) dan menyambung pada larian seterusnya sehingga setiap broker dihubungi.
 3. Biarkan ia beberapa hari. **Papan Pemuka** menunjukkan siapa yang membalas dan apa yang memerlukan anda.
 
+Hantar kepada Semua menghantar e-mel kepada broker yang menerima permintaan melalui e-mel (lebih 1,000 daripada 1,300+ dalam senarai). Selebihnya hanya menerima borang penyingkiran di laman mereka sendiri; halaman **Broker** menandakannya dan memaut borang itu, dan anda melengkapkannya sendiri.
+
 Sesetengah broker menjawab dengan pautan untuk diklik atau borang untuk diisi. Delistd menyenaraikannya pada halaman **Saluran Paip**, supaya anda boleh melihat apa yang memerlukan anda. [Balasan broker](broker-replies.md) menerangkan maksud setiap jenis balasan.
+
+Negara anda menentukan surat itu. Profil EU, EEA dan UK menghantar surat GDPR, dalam bahasa broker jika terjemahan wujud. Brazil, Mexico, Argentina dan Afrika Selatan mendapat surat yang ditulis untuk undang-undang mereka sendiri, dan penduduk Colorado boleh memilih surat Colorado Privacy Act di bawah **Tetapan**. [templates.md](templates.md) mempunyai senarainya.
 
 Broker menyenaraikan semula orang dari semasa ke semasa, jadi ulang setiap beberapa minggu. Untuk Delistd melakukannya secara automatik, buka **Tetapan > Automasi** dan pasang jadual itu.
 
 ## Menghantar secara manual
 
-Dengan pilihan Langkau dipilih, Delistd tidak pernah menghantar apa-apa. Pada halaman **Broker**, setiap broker mempunyai pautan **E-mel** yang menunjukkan mesej sedia hantar dengan butang **Buka dalam aplikasi mel**. Hantar daripada aplikasi mel biasa anda, kemudian tekan **Tandakan dihantar** supaya Delistd menjejaknya. Ia lebih perlahan untuk 1,000+ broker, jadi ramai orang menggunakannya untuk segelintir yang penting dan membiarkan Delistd menghantar selebihnya.
+Dengan pilihan Langkau dipilih, Delistd tidak pernah menghantar apa-apa. Pada halaman **Broker**, setiap broker mempunyai pautan **E-mel** yang menunjukkan mesej sedia hantar dengan butang **Buka dalam aplikasi mel**. Hantar daripada aplikasi mel biasa anda, kemudian tekan **Tandakan dihantar** supaya Delistd menjejaknya. Ia lebih perlahan untuk 1,300+ broker, jadi ramai orang menggunakannya untuk segelintir yang penting dan membiarkan Delistd menghantar selebihnya.
 
 ## Penyelesaian masalah
 
@@ -159,7 +163,8 @@ Masih tersekat? [Buka isu](https://github.com/drumandbytes/delistd/issues/new) d
 
 ## Seterusnya
 
-- Jika ini menjimatkan masa anda, bintang di [GitHub](https://github.com/drumandbytes/delistd) atau beberapa patah [maklum balas](https://github.com/drumandbytes/delistd/issues/new?template=feedback.yml) membantu orang lain menemuinya.
+- Tab **Akaun** menyenaraikan tempat memadam akaun anda di media sosial, beli-belah, temu janji dan perkhidmatan lain yang tidak menerima e-mel penyingkiran: [account-checklist.md](account-checklist.md)
+- [security.md](security.md): tempat data dan kata laluan anda disimpan, dan apa yang Delistd akan dan tidak akan lakukan dengannya
 - [broker-replies.md](broker-replies.md): apa yang perlu dilakukan dengan setiap jenis respons
 - [multi-profile.md](multi-profile.md): menghantar untuk pasangan atau saudara juga
 - [commands.md](commands.md): rujukan penuh perintah dan tetapan apabila anda mahukan lebih kawalan

@@ -17,6 +17,12 @@ SQLite-ferlinum; ekki í þessu gagnasafni. Aðeins staðreyndir um *gagnamiðla
 `data/brokers.yaml`. Sjá [EU-NOTES.md](../EU-NOTES.md) um hvers vegna hér er engin
 skrá yfir yfirferðarstöðu.
 
+**Óstaðfestir sendendur.** `From` hausinn má falsa, svo svari sem les sem árangur eða „engin gögn í vörslu“ er aðeins treyst þegar móttökuþjónninn ábyrgðist sendandann (`dmarc=pass`, eða `dkim=pass` fyrir lén sendanda) eða svarið vitnar í `Message-ID` tölvupósts sem Delistd sendi þeim gagnamiðlara. Annars er það vistað, merkt „needs review“ með öryggi takmarkað við 0,5, og færir ekki stig ferlisins áfram; Pipeline síðan sýnir það svo þú getir lesið það. Póstur án `Authentication-Results` hauss telst óstaðfestur, ekki falsaður. Tilkynningar um endursendingu fá sömu athugun: ein vegna raunverulegs netfangs gagnamiðlara án DMARC- eða DKIM-staðfestingar er tilkynnt sem óstaðfest og aldrei hreinsuð sjálfkrafa.
+
+**Hvaða prófíll fær svar.** Þegar margir prófílar deila pósthólfi er svar skráð undir þeim prófíl sem tölvupóstur bar `Message-ID` sem það vitnar í (`In-Reply-To` eða `References`). Svar sem vitnar í ekkert fer til þess prófíls sem síðast sendi þeim gagnamiðlara tölvupóst.
+
+**Tengimörk.** `monitor` gefur hverju pósthólfi 30 sekúndur til að tengjast, 60 sekúndur á hverja IMAP-skipun og 5 mínútur í heild, svo fastur þjónn getur ekki stöðvað skönnun.
+
 Þegar þú hefur brugðist við svari skaltu færa það úr pósthólfinu (ruslið dugar: það er
 afturkræft og ekkert hér tæmir ruslið).
 
@@ -32,7 +38,7 @@ Flokkanir samsvara `ResponseType` í `internal/inbox/response.go`.
 | „Við afgreiðum þetta ekki með tölvupósti - notaðu vefeyðublaðið / gáttina okkar“ | `form_required` | stilltu `email: ""`, stilltu/endurnýjaðu `opt_out_url` á eyðublaðið sem þeir nefna, bættu við dagsettri `notes:`-línu |
 | „Við geymum aðeins gögn fyrir landið X; hættið að senda okkur beiðnir annars staðar frá“ | - | stilltu `countries: [XX]` (ISO-kóði) og bættu við dagsettri `notes:`-línu; fjarlægðu frekar færsluna ef þeir biðja um að vera fjarlægðir |
 | Vilja ekki bregðast við án opinberra skilríkja | - | stilltu `category: requires-id`, bættu við dagsettri `notes:`-línu (notendur útiloka þennan flokk í lotu) |
-| Staðfestingar- / auðkennistengill til að smella á | `confirmation_required` | smelltu á hann (eða keyrðu `delistd confirm`): engin gagnabreyting |
+| Staðfestingar- / auðkennistengill til að smella á | `confirmation_required` | smelltu á hann (eða keyrðu `delistd confirm`): engin gagnabreyting. `confirm` opnar aðeins `https` tengla á léni gagnamiðlarans sjálfs |
 | Skilaði sér ekki / dautt netfang | `bounced` | `delistd mark-bounced <id>`, eða stilltu `email: ""` + dagsetta athugasemd í höndunum. Eyddu aldrei raunverulegum gagnamiðlara vegna þess að póstur skilaði sér ekki: `MarkEmailUnreachable` í `internal/broker/broker.go` er til svo færslan lifi af þar til virkt netfang fæst síðar |
 | Neitar á grundvelli raunverulegrar lögbundinnar undanþágu (FCRA / GLBA / DPPA), raunverulegt öngstræti | `rejected` | stilltu `email: ""`, bættu við dagsettri `notes:`-línu með tilvísun í grundvöllinn; haltu röðinni (sjá `goodhire`-færsluna) |
 
@@ -49,4 +55,4 @@ athugasemd þegar þeir eru gagnamiðlari sem þú nærð einfaldlega ekki með 
 - **Dagsettar athugasemdir**: `notes: '<summary> (YYYY-MM-DD): <detail, quoting the reply where useful>'`. Bættu við núverandi athugasemd frekar en að skipta út sögu hennar.
 - **Commit**: eitt færslu-virði af breytingu í hverju commit þar sem það er raunhæft, með umfangið `fix(brokers):` eða `chore(brokers):`. Conventional Commits; release-please les þau.
 - **Búnar til skrár**: `site/data/brokers.json` og `site/data/guides.json` eru framleiddar af `delistd guides` og git-hunsaðar; Hugo byggir leiðbeiningasíðurnar úr þeim (`site/content/brokers/_content.gotmpl`). Ekki endurbúa þær fyrir gagnabreytingu.
-- **Fjöldamörk**: eftir hverja viðbót/fjarlægingu skaltu keyra `grep -c '^    - id:' data/brokers.yaml`. `README.md`, `docs/architecture.md` og `EU-NOTES.md` segja öll „1,000+“: haltu raunfjöldanum í eða yfir 1.000 eða lagfærðu þau skjöl. `internal/broker` CI fellur einnig undir `MinSaneBrokerCount` (200).
+- **Fjöldamörk**: eftir hverja viðbót/fjarlægingu skaltu keyra `grep -c '^    - id:' data/brokers.yaml`. `README.md`, `docs/architecture.md`, `EU-NOTES.md`, vefsíðan og uppsetningarsíða vefviðmótsins segja öll „1,300+“: haltu raunfjöldanum í eða yfir 1.300 eða lagfærðu þau öll ([auditing.md](auditing.md#the-public-count-claim)). `internal/broker` CI fellur einnig undir `MinSaneBrokerCount` (200).

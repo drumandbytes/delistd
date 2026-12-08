@@ -93,7 +93,7 @@ Nếu trình duyệt không tự mở, hãy mở **<http://localhost:8080>**. Đ
 
 Trang này dẫn bạn qua ba màn hình.
 
-**1. Chào mừng.** Nhấp **Bắt đầu**.
+**1. Chào mừng.** Nhấp **Bắt đầu**. Nếu bạn muốn dùng ngôn ngữ khác, bộ chọn ngôn ngữ ở chân trang sẽ đổi toàn bộ giao diện (35 ngôn ngữ, xem [languages.md](languages.md)); lựa chọn được ghi nhớ trong trình duyệt của bạn.
 
 
 <picture>
@@ -125,13 +125,17 @@ Sau đó Delistd đề nghị gửi một **email thử** cho chính bạn. Hãy
 2. Nhấp **Gửi cho tất cả**. Delistd gửi tối đa 450 email mỗi ngày (ngay dưới giới hạn của Gmail) và tiếp tục ở lần chạy sau cho đến khi mọi nhà môi giới đã được liên hệ.
 3. Cứ để yên vài ngày. **Bảng điều khiển** cho thấy ai đã phản hồi và điều gì cần đến bạn.
 
+Gửi cho tất cả sẽ gửi email cho các nhà môi giới nhận yêu cầu qua email (hơn 1.000 trong số hơn 1.300 trong danh sách). Số còn lại chỉ nhận biểu mẫu từ chối trên trang web của họ; trang **Nhà môi giới** đánh dấu chúng và dẫn liên kết tới biểu mẫu, và bạn tự hoàn tất những biểu mẫu đó.
+
 Một số nhà môi giới trả lời bằng một liên kết để nhấp hoặc một biểu mẫu để điền. Delistd liệt kê những mục này trên trang **Quy trình**, để bạn thấy điều gì cần đến mình. [Phản hồi của nhà môi giới](broker-replies.md) giải thích ý nghĩa của từng loại phản hồi.
+
+Quốc gia của bạn quyết định bức thư. Hồ sơ EU, EEA và Vương quốc Anh gửi thư GDPR, bằng ngôn ngữ của nhà môi giới nếu có bản dịch. Brazil, Mexico, Argentina và Nam Phi nhận một bức thư viết theo luật của chính họ, và cư dân Colorado có thể chọn thư theo Colorado Privacy Act trong **Cài đặt**. [templates.md](templates.md) có danh sách đầy đủ.
 
 Các nhà môi giới đưa người ta trở lại danh sách theo thời gian, vì vậy hãy lặp lại mỗi vài tuần. Để Delistd tự động làm việc đó, hãy mở **Cài đặt > Tự động hóa** và cài đặt lịch.
 
 ## Tự gửi thủ công
 
-Khi chọn tùy chọn Bỏ qua, Delistd không bao giờ gửi bất cứ thứ gì. Trên trang **Nhà môi giới**, mỗi nhà môi giới có một liên kết **Email** hiển thị thư sẵn sàng gửi cùng nút **Mở trong ứng dụng thư**. Hãy gửi nó từ ứng dụng thư thông thường của bạn, rồi nhấn **Đánh dấu đã gửi** để Delistd theo dõi. Cách này chậm hơn với hơn 1.000 nhà môi giới, nên nhiều người dùng nó cho một số ít nhà môi giới quan trọng và để Delistd gửi phần còn lại.
+Khi chọn tùy chọn Bỏ qua, Delistd không bao giờ gửi bất cứ thứ gì. Trên trang **Nhà môi giới**, mỗi nhà môi giới có một liên kết **Email** hiển thị thư sẵn sàng gửi cùng nút **Mở trong ứng dụng thư**. Hãy gửi nó từ ứng dụng thư thông thường của bạn, rồi nhấn **Đánh dấu đã gửi** để Delistd theo dõi. Cách này chậm hơn với hơn 1.300 nhà môi giới, nên nhiều người dùng nó cho một số ít nhà môi giới quan trọng và để Delistd gửi phần còn lại.
 
 ## Khắc phục sự cố
 
@@ -159,7 +163,9 @@ Vẫn bị kẹt? [Mở một issue](https://github.com/drumandbytes/delistd/iss
 
 ## Tiếp theo
 
-- Nếu việc này giúp bạn tiết kiệm thời gian, một ngôi sao trên [GitHub](https://github.com/drumandbytes/delistd) hoặc vài lời [phản hồi](https://github.com/drumandbytes/delistd/issues/new?template=feedback.yml) sẽ giúp người khác tìm thấy nó.
+- Tab **Tài khoản** liệt kê nơi xóa tài khoản của bạn trên mạng xã hội, mua sắm, hẹn hò và các dịch vụ khác không nhận email yêu cầu xóa: [account-checklist.md](account-checklist.md)
+- [security.md](security.md): dữ liệu và mật khẩu của bạn được lưu ở đâu, và Delistd sẽ và sẽ không làm gì với chúng
+
 - [broker-replies.md](broker-replies.md): việc cần làm với từng loại phản hồi
 - [multi-profile.md](multi-profile.md): gửi cho đối tác hoặc người thân nữa
 - [commands.md](commands.md): tham chiếu đầy đủ về lệnh và cài đặt khi bạn muốn kiểm soát nhiều hơn
