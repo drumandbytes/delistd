@@ -36,7 +36,7 @@ func TestRenderCPAMinimalProfile(t *testing.T) {
 		"C.R.S. § 6-1-1306",
 		"45 days",
 		"suppression list",
-		"authenticate this request",
+		"Rule 4.08(F)",
 		"- Full Name: Alex Rivera",
 		"- Email Address: alex.rivera@example.com",
 		"- State of Residence: Colorado, United States",
