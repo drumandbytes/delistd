@@ -1373,11 +1373,15 @@ brokers:
       category: marketing
     - id: ctam-leadshare
       name: CTAM Leadshare Corp.
-      email: zell@ctam.com
+      email: compliance@ctam.com
       website: https://www.ctam.com/
       opt_out_url: https://www.smartmove.us/company/do-not-sell
       region: us
       category: marketing
+      notes: Runs SmartMove.us, a moving and cable-signup site powered by CTAM MSO Marketing Corp. Its privacy policy takes access, correction and deletion requests at compliance@ctam.com (subject "Data Privacy Request") or by form, and says it shares data with third parties and cooperatives, which counts as a sale; the do-not-sell form handles that. It honours requests from any US resident.
+      sources:
+        - https://www.smartmove.us/company/privacy
+      researched: "2026-12-08"
     - id: cuebiq-group
       name: Cuebiq Group, LLC
       email: privacy@cuebiq.com
