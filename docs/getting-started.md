@@ -5,7 +5,7 @@ This guide is for people who have never used a command line or a self-hosted too
 Delistd runs on your own computer and has no server of ours. Where your data goes:
 
 - **Your email provider** (Gmail, etc.): receives the emails Delistd sends and lets it read replies, using your app password.
-- **The data brokers**: receive your removal requests, which contain your name and any details you entered. That is the point of the tool. Opt-out forms and confirmation links also open broker websites.
+- **The data brokers**: receive your removal requests, which contain your name and any details you entered. Opt-out forms and confirmation links also open broker websites.
 - **GitHub**: only if you click "update broker list" (or run `delistd update-brokers`), and then Delistd downloads a public file. None of your details are sent.
 - **Your AI agent**: only if you turn on the experimental [MCP feature](mcp.md).
 
@@ -19,7 +19,7 @@ You need:
 - An email address you are happy to send from (Gmail, iCloud, Fastmail and others work). Delistd sends each removal request from it, so brokers' replies land in your inbox.
 - Your name and, if you want brokers to find you reliably, your postal address.
 
-You do **not** need to know how to code.
+You don't need to know how to code.
 
 ## Step 1: Decide how emails get sent
 
@@ -36,7 +36,7 @@ If you choose "send them yourself", skip ahead to [Step 5](#step-5-run-the-setup
 
 ## Step 2: Get an app password (Gmail)
 
-Many people ask: "Do I have to enter my Google password?" No. Delistd asks for an **app password**, a separate 16-character password Google generates for one app. It can send and read mail only, you can delete it at any time, and your real Google password stays private.
+Delistd does not ask for your Google password. It asks for an **app password**, a separate 16-character password Google generates for one app. It can send and read mail only, you can delete it at any time, and your real Google password stays private.
 
 Delistd does not use "Sign in with Google" (OAuth). Google requires an app review for that, which a self-hosted, open-source tool cannot reasonably pass. An app password is the supported alternative.
 
@@ -91,7 +91,7 @@ If your browser doesn't open by itself, open **<http://localhost:8080>**. This a
 
 The page walks you through three screens.
 
-**1. Welcome.** Click **Get Started**.
+**1. Welcome.** Click **Get Started**. If you would rather use another language, the picker in the page footer switches the whole interface (35 languages, see [languages.md](languages.md)); the choice is remembered in your browser.
 
 
 <picture>
@@ -123,13 +123,17 @@ Delistd then offers to send a **test email** to yourself. Click it, check your i
 2. Click **Send to All**. Delistd sends up to 450 emails per day (just under Gmail's limit) and continues on the next run until every broker has been contacted.
 3. Leave it be for a few days. The **Dashboard** shows who replied and what needs you.
 
+Send to All emails the brokers that take requests by email (over 1,000 of the 1,300+ in the list). The rest only take an opt-out form on their own site; the Brokers page marks them and links the form, and you complete those yourself.
+
 Some brokers answer with a link to click or a form to fill in. Delistd lists these on the **Pipeline** page, so you can see what needs you. [Broker replies](broker-replies.md) explains what each reply type means.
+
+Your country decides the letter. EU, EEA and UK profiles send the GDPR letter, and in the language of the broker where a translation exists. Brazil, Mexico, Argentina and South Africa get a letter written for their own law, and Colorado residents can pick the Colorado Privacy Act letter under **Settings**. [templates.md](templates.md) has the list.
 
 Brokers re-list people over time, so repeat every few weeks. To have Delistd do that automatically, open **Settings > Automation** and install the schedule.
 
 ## Sending by hand
 
-With the Skip option chosen, Delistd never sends anything. On the **Brokers** page each broker has an **Email** link showing the ready-to-send message with an **Open in mail app** button. Send it from your normal mail app, then press **Mark sent** so Delistd tracks it. It is slower for 1,000+ brokers, so many people use it for a handful of important ones and let Delistd send the rest.
+With the Skip option chosen, Delistd never sends anything. On the **Brokers** page each broker has an **Email** link showing the ready-to-send message with an **Open in mail app** button. Send it from your normal mail app, then press **Mark sent** so Delistd tracks it. It is slower for 1,300+ brokers, so many people use it for a handful of important ones and let Delistd send the rest.
 
 ## Troubleshooting
 
@@ -157,7 +161,9 @@ Still stuck? [Open an issue](https://github.com/drumandbytes/delistd/issues/new)
 
 ## What next
 
-- If this saved you time, a star on [GitHub](https://github.com/drumandbytes/delistd) or a few words of [feedback](https://github.com/drumandbytes/delistd/issues/new?template=feedback.yml) helps others find it.
+- The **Accounts** tab lists where to delete your account on social media, shopping, dating and other services that don't take removal emails: [account-checklist.md](account-checklist.md)
+- [security.md](security.md): where your data and passwords are kept, and what Delistd will and won't do with them
+
 - [broker-replies.md](broker-replies.md): what to do with each kind of response
 - [multi-profile.md](multi-profile.md): sending for a partner or relative as well
 - [commands.md](commands.md): the full command and settings reference for when you want more control

@@ -1,0 +1,39 @@
+# Templates and authorities
+
+## Request templates
+
+`options.template` picks the letter every request uses. A request records the template it was sent with, so the evidence report cites the right law and deadline later.
+
+| Template | Law it cites | Response deadline used by `export` |
+|---|---|---|
+| `gdpr` (default) | GDPR Article 17, right to erasure | one calendar month (Article 12(3)) |
+| `ccpa` | California Consumer Privacy Act, Civil Code § 1798.105 | 45 days |
+| `cpa` | Colorado Privacy Act, C.R.S. § 6-1-1306(1)(d), with the Colorado Attorney General's rules (4 CCR 904-3) | 45 days, extendable once by 45 |
+| `generic` | GDPR, CCPA/CPRA, VCDPA and CPA together; works anywhere | 30 days requested |
+| `lgpd` | Brazil, LGPD art. 18 (Brazilian Portuguese) | 30 days requested |
+| `lfpdppp` | Mexico, LFPDPPP ARCO rights (Spanish) | 30 days requested |
+| `lpdp` | Argentina, Ley 25.326 art. 16 (Spanish) | 30 days requested |
+| `popia` | South Africa, POPIA sections 11 and 24 (English) | 30 days requested |
+| `custom` | whatever you write in `options.custom_template` | 30 days requested |
+
+The `cpa` letter asks for deletion, an opt-out of targeted advertising, sale and profiling, a suppression record that holds only the minimum identifiers, and deletion by your processors. It asks the broker to authenticate the request with identifiers it already holds, and, if it declines in whole or part, to state the legal basis, the categories of data not deleted and how to appeal. It is not legal advice.
+
+**Local-law letters.** With `template: gdpr` (the default), a profile whose country is Brazil, Mexico, Argentina or South Africa sends its own law's letter instead. Set `no_local_law: true` (Settings, "Use my country's own law letter") to keep the GDPR letter. An explicit `ccpa`, `cpa`, `generic`, `custom` or local-law name is never replaced. These four letters ask for deletion "to the extent the law applies" and have not been reviewed by a local lawyer.
+
+**Localized GDPR letters.** 13 translations of `gdpr` are picked by a broker's `language:` field: [languages.md](languages.md#removal-letters).
+
+**Custom templates.** `template: custom` with `custom_template: |` takes a Go text template. An optional first line `Subject: ...` sets the subject. The fields are `FullName`, `FirstName`, `LastName`, `Email`, `Address`, `City`, `State`, `ZipCode`, `Country`, `Phone`, `DateOfBirth`, `OtherNames`, `OtherEmails`, `OtherAddresses`, `OtherPhones`, `BrokerName`, `BrokerEmail`, `BrokerWebsite`, `BrokerOptOut`, `Date`, `Year` and `Month`; wrap optional ones in `{{if}}` as the built-in letters do. Settings has a "Custom template text" box. Preview with `delistd draft <broker-id>`.
+
+Which to pick: EU, EEA and UK residents use `gdpr`; California residents `ccpa`; Colorado residents `cpa`; Brazil, Mexico, Argentina and South Africa get their own automatically; everyone else `generic`. [EU-NOTES.md](../EU-NOTES.md) covers the EU side.
+
+## Authorities
+
+`data/authorities.yaml` lists 50 privacy and data-protection authorities: 30 EU/EEA supervisory authorities (from the EDPB members list), the UK ICO, five North America entries (US federal FTC, California CPPA, Colorado Attorney General, other US states, Canada OPC) and 14 more across the rest of the world (Switzerland, Australia, New Zealand, Brazil, Japan, South Korea, Singapore, South Africa, Argentina, India, Israel, Kenya, Nigeria, Thailand). Each entry has the authority's name, acronym, its own website and, outside the EU, the law that applies.
+
+Where it is used:
+
+- `delistd export` names the authority for your profile's `country`. A Colorado profile, or a `cpa` request, names the Colorado Attorney General.
+- `delistd complaint` writes an Article 77 letter for GDPR and UK GDPR authorities, in the authority's language ([languages.md](languages.md#complaint-letters)), plus separate letters to ANPD, SABG (Mexico), AAIP and the South African Information Regulator for requests sent with a local-law letter.
+- The website renders the table at [delistd.dev/authorities](https://delistd.dev/authorities/).
+
+Links move; re-check before relying on them. To fix or add an entry, edit `data/authorities.yaml` or open an issue.

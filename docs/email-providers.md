@@ -13,12 +13,14 @@ Delistd sends from your own account over SMTP and can read replies over IMAP. Pi
 | Posteo | Your address and password | |
 | iCloud Mail | App-specific password | SMTP on port 587 (STARTTLS) |
 | Amazon SES | SES SMTP credentials, From address/domain verified in SES | Send-only: monitor replies on a separate mailbox; change the region in the host if yours isn't `eu-west-1` |
-| Outlook.com / Hotmail / Live | **Sign in with Microsoft** (OAuth) in setup, or `delistd oauth login` | Microsoft ended password sign-in for personal accounts; see [docs/outlook.md](outlook.md). The approval page calls Delistd's app an "unverified" publisher (verification is pending). Microsoft 365 work accounts aren't covered. |
+| Outlook.com / Hotmail / Live | **Sign in with Microsoft** (OAuth) in setup, or `delistd oauth login` | Microsoft ended password sign-in for personal accounts; see [docs/outlook.md](outlook.md). Microsoft 365 work accounts aren't covered. |
 | Anything else | Choose "Other" and enter the SMTP (and optionally IMAP) server | |
 
 Ports 465 (SMTP) and 993 (IMAP) use TLS from the start; any other port must support STARTTLS. Delistd never sends your password unencrypted. Provider missing or broken? [Open a mail provider issue](https://github.com/drumandbytes/delistd/issues/new?template=mail_provider.yml) or [add it](../CONTRIBUTING.md#adding-a-mail-provider).
 
-**Limits.** Delistd caps itself at 450 emails per rolling 24 hours (`options.daily_send_limit`), under Gmail's ~500. Check your provider's cap and lower it if needed; if the provider refuses a send because a cap was hit, Delistd says so (and names the provider) instead of blaming your settings. A run resumes where the last stopped, so re-running `delistd send` until nothing is left is safe.
+**Limits.** Delistd caps itself at 450 emails per rolling 24 hours (`options.daily_send_limit`), under Gmail's ~500. Check your provider's cap and lower it if needed; if the provider refuses a send because a cap was hit, Delistd says so (and names the provider) instead of blaming your settings. A run resumes where the last stopped, so re-running `delistd send` until nothing is left is safe. The limit belongs to the mailbox: profiles that send through the same SMTP host and username share one count, and account deletion emails count too ([multi-profile.md](multi-profile.md#history-scoping)). `send` stops after three authentication failures in a row.
+
+**Reading replies.** IMAP connections give up after 30 seconds to connect and 60 seconds per command, and one inbox scan after 5 minutes, so a hung server cannot stall `monitor`, `auto` or the web UI. Replies from a sender no receiving server vouched for are stored for review but do not change a request's status ([broker-replies.md](broker-replies.md)).
 
 **Automation.** `delistd schedule install` has your OS run Delistd every 6 hours: send to brokers that are due (each re-sent 25 days after its last request, within the daily cap) and check the inbox. `delistd schedule status` shows the last run and `delistd schedule remove` undoes it. Settings → Automation in the web UI does the same, including a "run while this app is open" option for systems without launchd or systemd; `delistd auto` loops in the foreground.
 

@@ -20,6 +20,8 @@ internal/
   inbox/           IMAP scan + reply classification (rules.go, classify.go, response.go)
   evidence/        the export report (requests, replies, deadlines, authority)
   i18n/            web UI translation: rendered HTML is translated against per-language catalogs (catalogs/<lang>.json)
+  social/          the account deletion checklist: embedded social.yaml, country scoping, draft.go for the email composer
+  accountmail/     account deletion emails: compose, send, 25-day cooldown, reply matching to the account
   complaint/       Art. 77 complaint letters, one embedded template per language (authority code -> language map in complaint.go)
   schedule/        unattended cycles: shared lock, state file, launchd/systemd install
   mcpserver/       profile-scoped MCP tools, reviewed batches, persistent browser sessions
@@ -29,8 +31,9 @@ internal/
                    data; templates/ and static/ are embedded
   bounces, country, dpa, datadir, fsutil, reclassify   small helpers
   imaptest, smtptest, testenv                          test-only servers and helpers
-data/              brokers.yaml (1,000+, embedded via embed.go), brokers-verified.yaml,
-                   authorities.yaml, social.yaml (account deletion checklist)
+data/              brokers.yaml (1,346 entries at 3.2: 1,069 with an email, 277 form-only, 230 scoped
+                   by country; embedded via embed.go), brokers-verified.yaml (59), authorities.yaml (50),
+                   social.yaml (account deletion checklist, 1,589 services)
 scripts/           covgate (CI coverage gate), docs-versions, import-registries,
                    stylesnap (CSS regression tool), a11y/ (axe scan)
 site/              the Hugo site (delistd.dev)
@@ -83,10 +86,12 @@ and then clears every email listed in `~/.delistd/dead-emails.yaml`
 (`internal/broker/dead.go`, written by `bounces.Clear`); it also migrates the
 whole-entry copies older `cleanup-bounces` versions pinned into the local file.
 
+**Update safety.** `broker.Update` (`internal/broker/update.go`) validates the download, then compares it with the copy now in use. If more than `MaxEmailChangeShare` (20%) of the entries changed their email address it refuses unless `update-brokers --force` is given: the list decides where personal data is mailed. After a successful write it saves `brokers.stamp`, the hash of the embedded list it was fetched next to (`internal/broker/load.go`). When the binary is upgraded the stamp no longer matches and the embedded list wins until the next `update-brokers`; a file with no stamp (fetched by an older version) is kept.
+
 `data/brokers-verified.yaml` is a second embedded list: a smaller set built from
 public registries and authoritative privacy notices, where every entry is a
 confirmed data broker with a current first-party privacy email or rights portal.
-The send-family commands (`send`, `draft`, `mark-sent`, `serve`) call
+The send-family commands (`send`, `draft`, `mark-sent`, `list-brokers`, `fill`, `confirm`, `monitor`, `export`, `complaint`, `serve`) call
 `broker.LoadList(flag, cfg.Options.BrokerFile, cfg.Options.BrokerList)` instead of
 `broker.Load`, adding two steps ahead of the `~/.delistd` fallback: an
 `options.broker_file` path, then the verified list when `options.broker_list`
@@ -112,8 +117,10 @@ Each broker in `data/brokers.yaml` (top-level key `brokers:`) has:
 Built-in email templates (`internal/template/templates/`):
 - **GDPR**: Invokes EU Article 17 "Right to Erasure", the correct default for EU users
 - **CCPA**: Invokes California Consumer Privacy Act
-- **CPA**: Invokes Colorado Privacy Act (C.R.S. § 6-1-1301 et seq.)
+- **CPA**: Invokes Colorado Privacy Act (C.R.S. § 6-1-1301 et seq.) and the Colorado Attorney General's rules (4 CCR 904-3); `evidence` names the Colorado Attorney General as the authority for a Colorado profile or a `cpa` request
 - **Generic**: General privacy request referencing multiple laws
+
+Counts at 3.2: 8 base letters (`gdpr`, `ccpa`, `cpa`, `generic`, `lgpd`, `lfpdppp`, `lpdp`, `popia`), 13 `gdpr.<lang>` translations, `custom`, and 28 complaint letters (24 languages plus 4 local-law). [templates.md](templates.md) is the user-facing overview.
 
 **Local-law letters.** `lgpd`, `lfpdppp`, `lpdp` and `popia` are written for Brazil, Mexico, Argentina and South Africa (each its own text, not a GDPR translation). `config.RequestTemplate(country)` turns the default `gdpr` into the profile country's letter unless `options.no_local_law`; every send, draft and manual path calls it, and history records the resolved name. `complaint` finds the authority from the template a request used (`localAuthority` in complaint.go; `complaint.<template>.tmpl`). To add a country: write both letters from a verified reading of the law, add the country to `localLaw` in `internal/config/locallaw.go`, its subject to `subjects`, its authority to `localAuthority`, its deadline wording to `internal/evidence/evidence.go`, and a name to `lawNames` in `internal/web/lawnotice.go`. Unverified legal points are phrased as requests, never as law.
 
@@ -124,7 +131,7 @@ Built-in email templates (`internal/template/templates/`):
 `delistd guides` writes `site/data/brokers.json` and `guides.json` (broker facts, editorial text and the request letters rendered with the real templates); Hugo builds the directory and the per-broker guide pages from them (`site/content/brokers/_content.gotmpl`, `site/layouts/partials/guide-body.md`). `deploy.yaml` runs both. See [site/README.md](../site/README.md).
 
 ### Web UI languages
-The UI is written in English and translated at response time, so templates and snapshots stay English. `translate` middleware (`internal/web/lang.go`) picks the language (`delistd_lang` cookie, else `Accept-Language`, else English), buffers HTML responses and passes them through `i18n.Translate`, which walks the HTML tokens and swaps text nodes and `title`/`placeholder`/`aria-label`/`alt`/button values for the catalog entry whose key is the English text (whitespace-collapsed; dates, numbers, emails and URLs become `{}` so "Showing 1–4 of 4" is one entry). `script`, `style`, `code`, `pre`, `textarea` and `translate="no"` are skipped; country names come from the CLDR display names, not the catalogs; English dates are rewritten per language (`dates.go`). Text assembled by JavaScript lives in `<template id="js-strings">` in `layout.html` and is read through `t()` in `app.js`. The footer picker posts to `/api/lang`. 24 languages plus Russian: `internal/i18n/catalogs/<lang>.json`; a string missing from a catalog just shows in English. After changing UI text run `go test ./internal/web -run TestUpdateI18nKeys -update-i18n-keys` to refresh `catalogs/keys.json`, then translate the new keys into every catalog (`TestCatalogsComplete` fails until you do). Handler error text sent as plain text, and JSON messages shown by scripts, stay English.
+The UI is written in English and translated at response time, so templates and snapshots stay English. `translate` middleware (`internal/web/lang.go`) picks the language (`delistd_lang` cookie, else `Accept-Language`, else English), buffers HTML responses and passes them through `i18n.Translate`, which walks the HTML tokens and swaps text nodes and `title`/`placeholder`/`aria-label`/`alt`/button values for the catalog entry whose key is the English text (whitespace-collapsed; dates, numbers, emails and URLs become `{}` so "Showing 1–4 of 4" is one entry). `script`, `style`, `code`, `pre`, `textarea` and `translate="no"` are skipped; country names come from the CLDR display names, not the catalogs; English dates are rewritten per language (`dates.go`). Text assembled by JavaScript lives in `<template id="js-strings">` in `layout.html` and is read through `t()` in `app.js`. The footer picker posts to `/api/lang`. 35 languages (English plus 34 catalogs, listed in [languages.md](languages.md)): `internal/i18n/catalogs/<lang>.json`; a string missing from a catalog just shows in English. After changing UI text run `go test ./internal/web -run TestUpdateI18nKeys -update-i18n-keys` to refresh `catalogs/keys.json`, then translate the new keys into every catalog (`TestCatalogsComplete` fails until you do). Handler error text sent as plain text, and JSON messages shown by scripts, stay English.
 
 ### Web UI static assets
 `internal/web/static/` (embedded via `//go:embed static/*`) holds:
@@ -150,11 +157,23 @@ record again afterwards and `-compare` the two: it lists exactly which propertie
 on how many elements, which is how a dropped rule shows up. It needs Chrome and a running
 `delistd serve` on demo data, so it is a local tool, not a CI step.
 
+### Authorities
+`data/authorities.yaml` (50 entries, `internal/dpa`): 30 EU/EEA supervisory authorities, the UK ICO, five North America entries (FTC, California, Colorado, other states, Canada) and 14 elsewhere. `dpa.ForCountry` accepts an ISO code or a country name; `evidence.Build` and `complaint` use it, and the website renders the table from a copy made by `site/build.sh`.
+
+### Account deletion checklist
+`data/social.yaml` is embedded and read by `internal/social` (1,589 services in 13 categories; 865 carry `countries:`; `popular` / `popular_in` choose the default view; 10 carry a verified `email:` route). `social.Partition(country)` puts a profile's services first and the rest after, never hiding any. The marks ("have", "deleted"), logins, sent emails and matched replies live in `history.db` per profile. `internal/accountmail` composes and sends the optional deletion email: off unless `social.email: true`, only for an account marked "have", recipient fixed from the checklist, 25-day cooldown per service, counted in the same rolling `daily_send_limit` as broker emails (so profiles sharing one SMTP account share it), never sent by `auto`. Replies are matched by `In-Reply-To`/`References`, then address, then domain; a domain-only match is kept only if it reads like a reply. `inbox.account_replies` (`folder`, `read`, `label`, `leave`) decides what a scan does with them. See [account-checklist.md](account-checklist.md).
+
+### Reply handling
+The inbox scan (`internal/inbox/scan.go`) picks out broker mail and calls `RecordReplyForProfile`. The owner comes from `history.ResolveProfileForReply` (the `Message-ID` a reply quotes, else the last profile that emailed that broker). Before a verdict is stored, `markUnverified` (`internal/inbox/verify.go`) checks `Authentication-Results` (`dmarc=pass`, or `dkim=pass` for the sender's domain) and whether the reply quotes a recorded `Message-ID`; a success or no-data reply failing both is flagged `needs_review` with confidence capped at 0.5 and does not advance `pipeline_status`. `internal/bounces` applies the same test and reports an `Unverified` kind that is never cleared automatically. IMAP connections time out after 30 seconds to connect, 60 seconds per command and 5 minutes per inbox scan (`Watch` lifts the command limit for IDLE).
+
+### Browser commands
+`fill` and `confirm` read stored links from `history` (`storedLinksFor` in `cmd/delistd/links.go`). `--pending` skips any broker whose pipeline stage is already at or past the one the command produces. Links come from email, so the browser only visits `https` pages on the broker's own domains (`domainsFor`), and `confirm` follows at most 10 redirects and checks every hop. When every item in a run fails the command exits non-zero (`all N forms failed`, `all N confirmation links failed`); a partial failure exits 0.
+
 ### Send flow
 1. Load `~/.delistd/config.yaml` and resolve the active profile ([multi-profile.md](multi-profile.md)).
 2. Load the broker list, then narrow it by region, category, exclusions and the profile's country (`broker.Select`, `broker.ForCountry`).
 3. Keep brokers that match the `--status` filter (`history.MatchesFilter`, shared with the web Brokers page) and order them never-sent first, then oldest send (`history.SortBySendPriority`).
-4. Cap the list at `options.daily_send_limit` per rolling 24h.
+4. Cap the list at `options.daily_send_limit` per rolling 24h, counting sends from every profile that shares the SMTP account (`Config.MailboxProfileIDs`).
 5. `email.Batch` renders each email, sends it over SMTP, stores the result in SQLite tagged with the profile, paces the sends, and stops after three authentication failures in a row. The CLI `send` and the web "Send all" job both run on it.
 
 `send` skips brokers emailed successfully in the last 25 days (per profile), so re-running is always safe.

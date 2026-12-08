@@ -24,7 +24,10 @@ import (
 )
 
 // pages are the user-facing docs. Developer notes stay out of the site.
-var pages = []string{"getting-started", "commands", "multi-profile", "mcp", "stability", "broker-replies", "account-checklist"}
+var pages = []string{"getting-started", "commands", "multi-profile", "mcp", "stability", "broker-replies", "account-checklist", "configuration", "ui-cli-parity"}
+
+// sitePages are docs that live as top-level site pages instead of versioned doc pages.
+var sitePages = map[string]string{"languages": "/languages/", "templates": "/templates/", "security": "/security/"}
 
 // translations are published for these pages only, from docs/i18n/<lang>/<page>.md.
 var translatedPages = []string{"getting-started", "commands", "multi-profile", "broker-replies", "stability"}
@@ -181,6 +184,9 @@ func render(name, body string, v Version, lang string) string {
 	text = parentLink.ReplaceAllString(text, "]("+repoURL+"/blob/"+ref+"/$1$2)")
 	text = docLink.ReplaceAllStringFunc(text, func(m string) string {
 		sub := docLink.FindStringSubmatch(m)
+		if u, ok := sitePages[sub[1]]; ok {
+			return "](" + u + sub[2] + ")"
+		}
 		if known[sub[1]] {
 			return "](../" + sub[1] + "/" + sub[2] + ")"
 		}
@@ -227,6 +233,8 @@ var docDescriptions = map[string]string{
 	"broker-replies":    "How to handle data broker replies to your removal requests: confirmations, ID checks, refusals, and what Delistd classifies automatically.",
 	"mcp":               "Run Delistd's local MCP server so an agent can work through broker follow-ups while you review batches and handle verification.",
 	"account-checklist": "Where to delete an account, or ask for your data to be deleted, on social media, shopping and other services, from the Delistd command line or web app.",
+	"configuration":     "Every config.yaml key Delistd reads: profile, mail, sending limits, browser automation and web UI settings, with defaults.",
+	"ui-cli-parity":     "What the Delistd web UI and the command line can each do, and what is deliberately available on only one side.",
 	"multi-profile":     "Send and track removal requests for more than one person from a single Delistd install, with fully separate history per profile.",
 	"stability":         "What Delistd's semantic versioning promises in 1.x: the config, CLI, data and API surface that will not break between minor releases.",
 }

@@ -1,6 +1,6 @@
 # Local MCP automation
 
-> **Experimental.** This feature should work, but it is still new: its commands,
+> **Experimental.** This feature is new: its commands,
 > tool names and arguments may change in a future minor release without a major
 > version bump. See [stability](stability.md).
 
@@ -37,7 +37,7 @@ or release a retry by itself.
   <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/.github/images/automation-approvals-light.png" alt="The Automation approvals page showing a pending batch with the profile fields, opt-out forms and emails the agent may use" width="800">
 </picture>
 
-That separation has limits. `delistd mcp approve` refuses to run without a
+The separation has limits: `delistd mcp approve` refuses to run without a
 terminal, and the web page only accepts a browser's same-origin form post, but
 an agent that can run commands or drive your browser can still approve its own
 batch. Don't give the agent a shell or browser for the same session, or keep
@@ -102,7 +102,7 @@ Ask **“Handle my pending removal tasks.”** The agent should:
    problem. `get_screenshot` returns an MCP image for visual inspection.
 6. End the batch after reporting completed tasks and those needing your help.
 
-Previews expire after 15 minutes. A batch can contain up to 100 explicit items
+A batch can contain up to 100 explicit items
 and have at most five browser sessions open. Settings or broker-list changes
 require a new preview. Ending the batch, disconnecting STDIO, or restarting the
 process closes its browsers and revokes authorization. Cookies and intermediate
@@ -173,7 +173,7 @@ or sending through another UI is outside its duplicate protection.
 
 ## Known limits
 
-This feature is experimental. It should work, but these limits are known:
+This feature is experimental. Known limits:
 
 - **Tested mostly on fixtures.** It has run against the fake-data demo and local
   test forms with Codex. Real broker forms, other MCP clients, and macOS or

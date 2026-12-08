@@ -41,13 +41,15 @@ profiles:
 
 Either field is optional: a profile can send from its own account and still share the default inbox, or the reverse. Send-only providers (Amazon SES) get only `email`, so their replies fall back to the shared inbox.
 
-`EmailForProfile(p)` and `InboxForProfile(p)` return the effective account (the override, else the shared block); every send path goes through `EmailForProfile`. `ConfiguredInboxes()` lists every distinct enabled inbox across profiles, de-duplicated by address: `delistd monitor` scans each (concurrently only under `--watch`), while the web UI's scan, rescan and reclassify cover only the active profile's inbox, so run `monitor` for all of them. `delistd profile add|edit` and the web profile forms (`partials/mail-account.html`, `mailform.go`) set the override with the same presets as setup.
+`EmailForProfile(p)` and `InboxForProfile(p)` return the effective account (the override, else the shared block); every send path goes through `EmailForProfile`. `ConfiguredInboxes()` lists every distinct enabled inbox across profiles, de-duplicated by address: `delistd monitor` scans each (concurrently only under `--watch`; each inbox is bounded by a 5-minute scan timeout), while the web UI's scan, rescan and reclassify cover only the active profile's inbox, so run `monitor` for all of them. `delistd profile add|edit` and the web profile forms (`partials/mail-account.html`, `mailform.go`) set the override with the same presets as setup.
 
 ## History scoping
 
 Nearly every `history.Store` method takes a `profileID` and filters by it. One is deliberately global, `GetAllBrokerResponses`, because it acts on the one shared inbox.
 
-**Shared inbox.** A mailbox shared by several profiles carries all their replies together, so a reply is attributed to the profile that actually emailed that broker, not to whichever profile is active in the session doing the scan. `Store.ResolveProfileForBroker(brokerID)` finds the most recent `removal_requests` row for that broker across all profiles (falling back to `default`), and `inbox.RecordReply` calls it per email before storing the classified reply.
+**Shared inbox.** A mailbox shared by several profiles carries all their replies together, so a reply is attributed to the profile that actually emailed that broker, not to whichever profile is active in the session doing the scan. `Store.ResolveProfileForReply(brokerID, refs)` looks first for the `removal_requests` row whose `Message-ID` the reply quotes (`In-Reply-To`, then `References`, case-insensitive, angle brackets ignored). Only when none matches does it fall back to `ResolveProfileForBroker`, the most recent request to that broker across all profiles (then `default`). `inbox.RecordReply` calls it per email before storing the classified reply. Two profiles that wrote to the same broker therefore each get their own reply when it quotes their message.
+
+**Shared daily limit.** The provider's sending limit belongs to the account, so `options.daily_send_limit` is counted per mailbox: `Config.MailboxProfileIDs` lists every profile that sends through the same SMTP host and username (case-insensitive), and `send` counts the last 24 hours of sends from all of them. A profile with its own `mail.email` account counts only itself. Account deletion emails count toward the same total. Profiles sharing one account therefore share one limit, not one each.
 
 ## CLI
 

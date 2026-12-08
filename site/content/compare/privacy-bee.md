@@ -26,7 +26,7 @@ The page shows three plans, each marked "approx when billed annually": Essential
 
 ## What the numbers mean
 
-Essentials is described as 577 people-search sites only (339 people-search sites plus 238 affiliates). Pro and Signature say 1,386 brokers across categories such as advertising and marketing, background check, data enrichment and job recruiting, and "185,188 sites supported". The page does not explain the last figure. Delistd's list is 1,218 brokers, of which 1,002 have an email address it sends to and 167 have a form.
+Essentials is described as 577 people-search sites only (339 people-search sites plus 238 affiliates). Pro and Signature say 1,386 brokers across categories such as advertising and marketing, background check, data enrichment and job recruiting, and "185,188 sites supported". The page does not explain the last figure. Delistd's list is 1,346 brokers, of which 1,069 have an email address it sends to and 228 have a form.
 
 ## Where your details go
 

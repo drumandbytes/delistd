@@ -15,7 +15,7 @@ Yes. The tool, the broker list and the docs are MIT licensed. [Paid setup help](
 
 ### Where does my data go?
 
-Your details stay on your computer. The requests go from your mail account to the brokers, which is the point of the tool. Nothing goes to the Delistd project: no account, no sync, no telemetry. The [privacy page](/privacy/) has the details.
+Your details stay on your computer. The requests go from your mail account to the brokers. Nothing goes to the Delistd project: no account, no sync, no telemetry. The [privacy page](/privacy/) has the details.
 
 ### Do I need to be technical?
 
@@ -47,11 +47,61 @@ Not all of them, and nobody can promise they will. Some act quickly, some ask fo
 
 ### How long does it take?
 
-Under GDPR a broker must answer within a month, which can be extended in complex cases. California's law allows 45 days. Replies arrive over weeks, so the first send is the start, not the end.
+Under GDPR a broker must answer within a month, which can be extended in complex cases. California's law allows 45 days. Replies arrive over weeks, so expect to re-send.
 
 ### Does Delistd find where my data is?
 
 No. It sends requests to the brokers in its list. It does not search the web for your details and cannot verify that a broker really deleted anything, only record what they said.
+
+## The list and the letters
+
+### How many brokers are in the list?
+
+Over 1,300: 1,346 entries at version 3.2. 1,069 have an email address Delistd sends to. 277 have none: 228 of those have an opt-out form you complete yourself, and 49 have no working route today. About 230 entries hold one country's data and are skipped for profiles in other countries. A smaller hand-checked list of 59 brokers is available through `send --list verified`. The [broker directory](/brokers/) shows every one.
+
+### Which letter is sent?
+
+The one for your country: the GDPR letter for the EU, EEA and UK, with your chosen template otherwise. California and Colorado have their own (CCPA and the Colorado Privacy Act), and Brazil, Mexico, Argentina and South Africa get a letter for their own law. See [letters and authorities](/templates/).
+
+### Which languages does it support?
+
+The interface comes in 35 languages. GDPR letters go out in the broker's language where a translation exists (14 languages including English), and complaint letters are written in 24. See [languages](/languages/).
+
+### Who do I complain to if a broker ignores me?
+
+Your data protection authority. Delistd lists 50 worldwide, and `delistd export` and `delistd complaint` use the one for your country. See [when a broker ignores you](/guides/when-a-broker-ignores-you/).
+
+### Can I trust a reply that says my data was deleted?
+
+Only as far as the sender can be checked. A reply that claims success or "no data held" is trusted to change your status only if the receiving mail server vouched for the sender or the reply quotes your message. Otherwise Delistd keeps it, flags it for you to read and leaves the status alone. It also cannot confirm that a broker really deleted anything.
+
+### Is there a limit on how many emails it sends?
+
+Yes. 450 per rolling 24 hours by default, counted for the whole mailbox, so two profiles sending from one account share it. Brokers emailed in the last 25 days are skipped, and re-running `delistd send` carries on where it stopped.
+
+### Why did a list update get refused?
+
+A broker list update that changes more than 20% of the email addresses is refused, because the list decides where your personal data is mailed. If you expect it, run `delistd update-brokers --force`.
+
+## Accounts you delete yourself
+
+### Does Delistd delete my Facebook, Amazon or Spotify account?
+
+No. Those services don't take removal emails. The [account checklist](/accounts/) has 1,589 services with the page where you delete the account or ask for your data to be erased, by category and country. You open each link yourself.
+
+### Can it email a service for me?
+
+For ten services whose own page says to email a request, yes, but only if you turn it on (Settings, Account Checklist), only for accounts you marked as yours, and only after you read and send the draft. The address is fixed from the checklist, a service gets at most one email per 25 days, and automation never sends them. Replies are matched to the account and shown there.
+
+### What happens to those replies in my inbox?
+
+You choose: file them in the Delistd folder (the default), mark them read, label them in Gmail and leave them in the inbox, or leave them alone.
+
+## Security
+
+### Is the web interface safe to leave running?
+
+It listens on localhost only and has no login, so keep it that way. Mail passwords are encrypted with a key tied to your machine and can be locked behind a passphrase. The [security page](/security/) explains what is stored and what each check does.
 
 ## Paid setup sessions
 
@@ -74,6 +124,6 @@ You get a quote with the final price, then we agree a slot by email and you pay 
 
 ### Do you offer a hosted version?
 
-No, and that is deliberate. A hosted copy would mean holding your mailbox credentials and your personal details. Doing it on your own machine keeps both with you.
+No. A hosted copy would mean holding your mailbox credentials and personal details, so it runs on your own machine.
 
-Something missing from this page, or a few words on how Delistd worked for you? Use the [feedback form on GitHub](https://github.com/drumandbytes/delistd/issues/new?template=feedback.yml), or just write to [{{< param supportEmail >}}](mailto:{{< param supportEmail >}}) if you don't use GitHub. If Delistd has been useful, a star on [GitHub](https://github.com/drumandbytes/delistd) or a share helps it reach more people.
+Something missing from this page, or a few words on how Delistd worked for you? Use the [feedback form on GitHub](https://github.com/drumandbytes/delistd/issues/new?template=feedback.yml), or just write to [{{< param supportEmail >}}](mailto:{{< param supportEmail >}}) if you don't use GitHub.
