@@ -185,9 +185,13 @@ func replyKey(e *Email) string {
 }
 
 func (m *Monitor) tidyAccountReplies(uids []uint32) error {
-	switch m.config.AccountRepliesMode() {
-	case config.AccountRepliesLeave:
+	if m.config.AccountRepliesMode() == config.AccountRepliesLeave {
 		return nil
+	}
+	if m.client == nil {
+		return errNotConnected
+	}
+	switch m.config.AccountRepliesMode() {
 	case config.AccountRepliesLabel:
 		if ok, _ := m.client.Support("X-GM-EXT-1"); ok {
 			set := new(imap.SeqSet)
