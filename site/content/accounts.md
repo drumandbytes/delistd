@@ -12,5 +12,5 @@ own page before relying on a step.
 
 The Delistd app does more with it. `delistd social` and the web app's Accounts tab
 show the services that might apply in your country first, let you mark the ones you
-have an account on, and keep the list on your machine. Nothing leaves it.
+have an account on, and keep the list on your machine.
 See [the account checklist docs](https://github.com/drumandbytes/delistd/blob/main/docs/account-checklist.md) for how.
