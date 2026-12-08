@@ -14,6 +14,9 @@
 - [Broker directory]({{ "/brokers/" | absURL }}): every broker Delistd contacts, with region, category and opt-out route
 - [Docs]({{ with index (where hugo.Data.docs_versions.versions "latest" true) 0 }}{{ printf "/docs/%s/" .slug | absURL }}{{ end }}): step-by-step setup for beginners, commands, configuration, broker replies, multi-profile, MCP, stability policy
 - [Account deletion checklist]({{ "/accounts/" | absURL }}): where to delete an account on social media, shopping, dating and other services that don't take removal emails
+- [Languages]({{ "/languages/" | absURL }}): which languages the web interface, removal letters and complaint letters come in
+- [Request letters and authorities]({{ "/templates/" | absURL }}): the GDPR, CCPA, Colorado, generic and local-law letters, their deadlines, and the authorities to complain to
+- [Security and privacy model]({{ "/security/" | absURL }}): what Delistd stores, what leaves your computer and how untrusted input is handled
 - [EU/EEA data protection authorities]({{ "/authorities/" | absURL }}): where to complain if a broker ignores you
 
 ## Guides

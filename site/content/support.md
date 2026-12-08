@@ -18,13 +18,13 @@ A fixed-scope session, done remotely with you at the keyboard, on your own compu
 - Set up the unattended re-send, so brokers that re-list you are written to again.
 - One follow-up message afterwards for anything that didn't make sense.
 
-The scope is fixed. The time it takes is not: we go at your pace. If your setup turns out to need more than this, we stop and quote the extra before doing it.
+The scope is fixed; the time is not, so we go at your pace. If your setup turns out to need more than this, we stop and quote the extra before doing it.
 
 You need a computer (macOS, Linux or Windows) and an email account you're happy to dedicate to removal requests (or we create a fresh one together).
 
 ### What stays with you
 
-You keep every credential and all of your data. The mailbox password is entered by you on your own machine, and we have no remote access afterwards. We don't host your copy, store your details or see your replies. That is the point of doing it this way, and it is why we don't offer a hosted version.
+You keep every credential and all of your data. The mailbox password is entered by you on your own machine, and we have no remote access afterwards. We don't host your copy, store your details or see your replies. That is also why we don't offer a hosted version.
 
 ### What we don't promise
 
@@ -46,9 +46,9 @@ You get the final price in writing before you pay.
 
 ## Staying covered
 
-Removal is not a one-off job. Brokers re-list people, new ones appear, and replies keep arriving long after the first batch has gone out. Most people don't mind the work so much as not knowing whether something needs them.
+Brokers re-list people, new ones appear, and replies keep arriving after the first batch. Knowing whether something needs you is the hard part.
 
-A support period takes that off your plate. We agree a length and a rhythm that suit you, for example a few months with a regular session each month. In those sessions we go through the replies together, deal with anything that needs a decision, and keep your settings and exclusions current, so you always know what has happened and what, if anything, is waiting for you. When the period ends you can renew it, change it, or carry on alone. The tool and your data are yours either way.
+A support period takes that off your plate. We agree a length and a rhythm that suit you, for example a few months with a regular session each month. In those sessions we go through the replies together, deal with anything that needs a decision, and keep your settings and exclusions current, so you can see what has happened and what is waiting. When the period ends you can renew it, change it, or carry on alone. The tool and your data are yours either way.
 
 ## For organisations
 
@@ -62,6 +62,6 @@ Write to [{{< param supportEmail >}}](mailto:{{< param supportEmail >}}) with:
 - Your operating system (macOS, Linux, Windows, or a home server)
 - The country or region you live in
 
-You get a quote with the final price before you pay, or an honest *"this isn't something we can help with"*, in reply. Organisations are quoted as agreed. The [terms for paid setup](/support/terms/) cover scope, rescheduling and the right of withdrawal.
+You get a quote with the final price before you pay, or a plain "we can't help with this" in reply. Organisations are quoted as agreed. The [terms for paid setup](/support/terms/) cover scope, rescheduling and the right of withdrawal.
 
-Bug reports and feature requests are free and public: [open an issue on GitHub](https://github.com/drumandbytes/delistd/issues/new). Questions before you decide are answered in the [FAQ](/faq/). If Delistd is useful to you, a star on [GitHub](https://github.com/drumandbytes/delistd) helps it reach the people who need it.
+Bug reports and feature requests are free and public: [open an issue on GitHub](https://github.com/drumandbytes/delistd/issues/new). Questions before you decide are answered in the [FAQ](/faq/).

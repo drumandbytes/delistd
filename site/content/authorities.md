@@ -4,6 +4,8 @@ description: "Where to complain, worldwide, if a data broker ignores or refuses 
 layout: authorities
 ---
 
+The list has 50 authorities: 30 in the EU/EEA, the UK, five in North America (including California and Colorado) and 14 elsewhere.
+
 If a broker blows past the statutory deadline or refuses without a valid basis,
 you can escalate to the regulator for your country. `delistd export` names the
 one for your profile's country and lists the brokers that are overdue.

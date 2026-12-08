@@ -2,7 +2,7 @@
 
 ## Configuration
 
-Your config lives at `~/.delistd/config.yaml`; [config.example.yaml](../config.example.yaml) and [docs/commands.md](commands.md#configuration) document every key. The essentials:
+Your config lives at `~/.delistd/config.yaml`; [config.example.yaml](../config.example.yaml) and [docs/commands.md](commands.md#configuration) cover the keys. The essentials:
 
 ```yaml
 profiles:
@@ -35,6 +35,47 @@ options:
 ```
 
 **Templates.** `gdpr` invokes Article 17 (right to erasure) under EU law, `ccpa` the California Consumer Privacy Act, `cpa` the Colorado Privacy Act (C.R.S. § 6-1-1301 et seq.), and `generic` references several laws and works anywhere. EU residents should pick `gdpr`: see [EU-NOTES.md](../EU-NOTES.md).
+
+## Every key
+
+The file is YAML. Unknown keys are ignored, so a newer config still loads on an older build. [config.example.yaml](../config.example.yaml) is the commented starting point.
+
+| Key | Meaning |
+|---|---|
+| `profiles[]` | One entry per person. `id` (stable, stored in history; `default` for the first), `first_name`, `middle_name`, `last_name`, `email`, `address`, `city`, `state`, `zip_code`, `country` (ISO 3166-1 alpha-2), `phone`, `date_of_birth`, and the lists `additional_emails`, `name_variants`, `previous_addresses`, `additional_phones` for records indexed under an old identity |
+| `profiles[].mail` | Optional per-profile `email` and/or `inbox` blocks that replace the shared ones ([multi-profile.md](multi-profile.md#per-profile-email-accounts)) |
+| `passphrase_protected` | Set by `delistd passphrase set`; mail passwords then need the passphrase |
+| `email.from` | Sender address |
+| `email.smtp` | `host`, `port`, `username`, `password`, `use_tls`, `auth` (`oauth2` for Outlook.com), `client_id`. Port 465 is implicit TLS, any other port is STARTTLS; `use_tls: false` is accepted only without a username |
+| `options.template` | `gdpr` (default), `ccpa`, `cpa`, `generic`, a local-law letter (`lgpd`, `lfpdppp`, `lpdp`, `popia`) or `custom` |
+| `options.custom_template` | Your own text for `template: custom` (Go template; an optional first line `Subject: ...`) |
+| `options.no_local_law` | `true` keeps the GDPR letter for a Brazil, Mexico, Argentina or South Africa profile |
+| `options.notices_seen` | Notices dismissed in the web UI; written by the app |
+| `options.send_mode` | `manual`: Delistd never sends; no `email:` block needed |
+| `options.dry_run` | Render only, send nothing |
+| `options.rate_limit_ms` | Pause between emails (default 2000) |
+| `options.daily_send_limit` | Emails per rolling 24 hours (default 450). Counted per mailbox: profiles that send through the same SMTP host and username share it, and account deletion emails count too |
+| `options.broker_list` | `full` (default) or `verified` |
+| `options.broker_file` | Path to your own broker list |
+| `options.regions`, `excluded_brokers`, `excluded_categories` | Selection filters; `excluded_brokers` takes ids or names |
+| `inbox.enabled`, `provider`, `server`, `port`, `email`, `password` | IMAP account for replies. Port 993 is implicit TLS, any other port is STARTTLS. `auth: oauth2` and `client_id` for Outlook.com |
+| `inbox.folder` | Folder to scan (default `INBOX`) |
+| `inbox.auto_archive`, `archive_folder` | Move processed replies to a folder (default name `Delistd`) |
+| `inbox.account_replies` | What a scan does with replies to account deletion emails: `folder` (default), `read`, `label` or `leave` |
+| `pipeline.browser_headless` | Run Chrome without a window for `fill` (default true; `--headless` wins) |
+| `pipeline.browser_timeout_sec` | Per browser operation |
+| `schedule.enabled` | A running `delistd serve` runs a cycle every 6 hours (ignored while the OS job is installed) |
+| `social.enabled` | `false` turns the account checklist off in the web UI and CLI; unset means not asked yet, treated as on |
+| `social.categories` | Categories the default checklist views show (empty = all) |
+| `social.email` | Allow the account deletion email composer (default off) |
+
+Mail passwords are stored encrypted (`enc:v1:...`); see [security.md](security.md). A config from 1.x is migrated on first load; see [stability.md](stability.md).
+
+### Timeouts and limits
+
+- IMAP: 30 seconds to connect and greet, 60 seconds per command, and 5 minutes for one inbox scan, so a hung server cannot stall `monitor`, `auto` or the web UI. `monitor --watch` lifts the per-command limit while it waits for new mail.
+- `send` stops after three authentication failures in a row.
+- The daily limit is a rolling 24 hours, not a calendar day.
 
 ## Brokers
 

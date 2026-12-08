@@ -14,6 +14,17 @@ go run golang.org/x/vuln/cmd/govulncheck@latest ./...    # known CVEs in reachab
 
 `golangci-lint` (config: `.golangci.yml`: errcheck, govet, staticcheck, unused) also runs in CI, so a clean `go build`, `go vet` and `go test` isn't the whole picture. Its default caps hide duplicates past the first few and read as "mostly clean", so pass `--max-issues-per-linter=0 --max-same-issues=0` when you audit.
 
+## The public count claim
+
+README, EU-NOTES, the website (home page, meta description, compare pages) and the web setup page say the list has "1,300+" brokers. Keep it true:
+
+```bash
+grep -c '^    - id:' data/brokers.yaml                          # total entries
+grep -c '^      countries:' data/brokers.yaml                   # scoped to a country
+```
+
+At 3.2.0 the list has 1,346 entries: 1,069 with an email address `send` mails, 277 without (228 of those with an `opt_out_url` form, 49 with neither), and 230 scoped by `countries:`. `data/brokers-verified.yaml` has 59, `data/authorities.yaml` 50 and `data/social.yaml` 1,589 services. If a prune takes the total below 1,300, lower the claim everywhere in the same change (the English pages and `site/hugo.toml`, `site/layouts/index.html`, `site/layouts/partials/head-seo.html`, the setup page template, `AGENTS.md`); translated pages carry their own rounded number and are updated by their maintainers. The compare pages quote the exact figures (`1,346`, `1,069`, `228`, `49`): update them when the list changes materially and leave each competitor's figure as sourced. The floor the tests enforce is lower (`MinSaneBrokerCount`, 200), so a failing claim is only caught by this check.
+
 ## Country scope
 
 When a broker's own reply, privacy policy or registry entry says it holds data for one country only, add `countries: [XX]` (upper-case ISO code) to that entry, and note where that was stated. Don't scope on a guess from the domain or HQ: a wrong scope hides the broker from people it does hold data on.
@@ -139,6 +150,10 @@ Two checks, both also wired into CI:
   until it is; `go test ./internal/broker -run TestEmbeddedListsCanonical -update`
   rewrites `data/brokers*.yaml` in place.
 - **Dated evidence**: when you add or change a broker's email or opt-out URL, record the date you verified it and the source you checked (the broker's privacy page or registry entry). A channel with no dated verification is unconfirmed, even if it passes the checks above; the verified list needs this for every entry.
+
+## The account checklist and authorities
+
+`data/social.yaml` entries record the page they were read from (`sources`) and the day (`researched`). Run `go test ./internal/social` after an edit: it validates the embedded list. An `email:` route is added only where the service's own page names the address. `data/authorities.yaml` links move; `site/build.sh` copies both files into the site build.
 
 ## Dead code
 

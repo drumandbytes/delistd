@@ -15,6 +15,12 @@ SQLite history; not in this repo. Only facts about the *broker itself* go in
 `data/brokers.yaml`. See [EU-NOTES.md](../EU-NOTES.md) for why there's no
 review-status file here.
 
+**Unverified senders.** The `From` header can be forged, so a reply that reads as success or "no data held" is trusted only when the receiving server vouched for the sender (`dmarc=pass`, or `dkim=pass` for the sender's domain) or the reply quotes the `Message-ID` of an email Delistd sent that broker. Otherwise it is stored, marked "needs review" with its confidence capped at 0.5, and does not advance the pipeline stage; the Pipeline page shows it for you to read. Mail with no `Authentication-Results` header counts as unverified, not as forged. Bounce notices get the same check: one for a real broker address without a passing DMARC or DKIM result is reported as unverified and never cleared automatically.
+
+**Which profile gets a reply.** When several profiles share a mailbox, a reply is filed under the profile whose email carried the `Message-ID` it quotes (`In-Reply-To` or `References`). A reply that quotes none goes to the profile that most recently emailed that broker.
+
+**Connection limits.** `monitor` gives each inbox 30 seconds to connect, 60 seconds per IMAP command and 5 minutes in all, so a hung server cannot stall a scan.
+
 Once you've actioned a reply, move it out of the inbox (Trash is fine: it's
 reversible, and nothing here empties the trash).
 
@@ -30,7 +36,7 @@ Classifications match `ResponseType` in `internal/inbox/response.go`.
 | "We won't process this by email - use our web form / portal" | `form_required` | set `email: ""`, set/refresh `opt_out_url` to the form they name, add a dated `notes:` line |
 | "We only hold data for country X; stop sending us requests from elsewhere" | - | set `countries: [XX]` (ISO code) and add a dated `notes:` line; remove the entry instead if they ask for removal |
 | Won't act without a government-ID document | - | set `category: requires-id`, add a dated `notes:` line (users exclude this category in bulk) |
-| Confirmation / identity link to click | `confirmation_required` | click it (or run `delistd confirm`): no data change |
+| Confirmation / identity link to click | `confirmation_required` | click it (or run `delistd confirm`): no data change. `confirm` opens only `https` links on the broker's own domain |
 | Bounce / dead address | `bounced` | `delistd mark-bounced <id>`, or set `email: ""` + dated note by hand. Never delete a real broker over a bounce: `MarkEmailUnreachable` in `internal/broker/broker.go` exists so the record survives for a later working address |
 | Refuses on a real statutory exemption (FCRA / GLBA / DPPA), genuine dead end | `rejected` | set `email: ""`, add a dated `notes:` line citing the basis; keep the row (see the `goodhire` entry) |
 
@@ -48,4 +54,4 @@ remembering.
 - **Dated notes**: `notes: '<summary> (YYYY-MM-DD): <detail, quoting the reply where useful>'`. Append to an existing note rather than replacing its history.
 - **Commits**: one entry's worth of change per commit where practical, scoped `fix(brokers):` or `chore(brokers):`. Conventional Commits; release-please reads them.
 - **Generated files**: `site/data/brokers.json` and `site/data/guides.json` are produced by `delistd guides` and git-ignored; Hugo builds the guide pages from them (`site/content/brokers/_content.gotmpl`). Don't regenerate them for a data edit.
-- **Count floor**: after any add/remove, run `grep -c '^    - id:' data/brokers.yaml`. `README.md`, `docs/architecture.md`, and `EU-NOTES.md` all claim "1,000+": keep the true count at or above 1,000 or fix those docs. `internal/broker` CI also fails below `MinSaneBrokerCount` (200).
+- **Count floor**: after any add/remove, run `grep -c '^    - id:' data/brokers.yaml`. `README.md`, `docs/architecture.md`, `EU-NOTES.md`, the website and the web setup page claim "1,300+": keep the true count at or above 1,300 or fix them all ([auditing.md](auditing.md#the-public-count-claim)). `internal/broker` CI also fails below `MinSaneBrokerCount` (200).

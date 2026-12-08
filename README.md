@@ -10,9 +10,9 @@
 [![GitHub stars](https://img.shields.io/github/stars/drumandbytes/delistd?style=social)](https://github.com/drumandbytes/delistd/stargazers)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-**Your data is traded. You can ask for it back.**
+**Ask the data brokers to delete what they hold on you.**
 
-Delistd emails 1,000+ data brokers a GDPR or CCPA removal request from your own mailbox and tracks every reply. Companies you have never heard of collect your home address, phone number and relatives' names, and sell them on; this asks them to stop. It is free and open source, and your details stay on your computer.
+Delistd emails 1,300+ data brokers a GDPR or CCPA removal request from your own mailbox and tracks every reply. Companies you have never heard of collect your home address, phone number and relatives' names, and sell them on; this asks them to stop. It is free and open source, and your details stay on your computer.
 
 1. Answer a few questions in the setup wizard (about ten minutes): your name, where you live and an email account to send from.
 2. Press send. Delistd emails every broker that takes email requests, using the GDPR or CCPA template you pick.
@@ -24,7 +24,7 @@ Delistd emails 1,000+ data brokers a GDPR or CCPA removal request from your own 
 
 If Delistd saves you time, [star the repo](https://github.com/drumandbytes/delistd): it helps other people find it.
 
-Works worldwide, with a focus on the EU/EEA, the UK and the US. Brokers that only hold one country's data are hidden for everyone else, and credit bureaus are included for access and correction requests; they will not delete real credit history.
+Works worldwide, with a focus on the EU/EEA, the UK and the US. The web interface comes in 35 languages, and GDPR letters go out in the broker's own language where a translation exists ([docs/languages.md](docs/languages.md)). Brokers that only hold one country's data are hidden for everyone else, and credit bureaus are included for access and correction requests; they will not delete real credit history.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/images/dashboard-dark.png">
@@ -43,11 +43,11 @@ Brokers such as Spokeo, BeenVerified and Whitepages sell this data usually witho
 
 ## What to expect
 
-Many brokers act on the email alone. Others reply with a confirmation link, an opt-out form or an identity check. Delistd sends the emails, reads the replies, and shows exactly what needs you (the Pipeline and Tasks pages, or `delistd pipeline`). It is not fully automated, but it does the tedious part: 1,000+ emails and tracking every reply.
+Many brokers act on the email alone. Others reply with a confirmation link, an opt-out form or an identity check. Delistd sends the emails, reads the replies, and shows exactly what needs you (the Pipeline and Tasks pages, or `delistd pipeline`). It emails the 1,000+ brokers that take requests by email, tracks every reply, and lists the rest as forms to complete; you handle the confirmation links and forms.
 
-- **Most brokers comply.** GDPR and CCPA oblige them, and many honour requests anyway.
-- **It takes time.** Brokers have 30-45 days depending on the law.
-- **Repeat it.** Brokers re-list you as they buy and sell data. Delistd re-sends 25 days after a broker's last request (`delistd schedule install` automates it).
+- Most brokers comply. GDPR and CCPA oblige them, and many honour requests anyway.
+- It takes time. Brokers have 30-45 days depending on the law.
+- Repeat it. Brokers re-list you as they buy and sell data. Delistd re-sends 25 days after a broker's last request (`delistd schedule install` automates it).
 
 ## Install
 
@@ -98,7 +98,7 @@ Setup, the fake-data demo, the tool list and how approval works: [docs/mcp.md](d
 | `delistd monitor` | Read your inbox (IMAP) for broker replies; `--reclassify` re-runs the classifier over saved replies, `--watch` keeps running |
 | `delistd confirm` / `fill` | Click confirmation links from broker emails; fill opt-out forms with a browser |
 | `delistd export` | Evidence report (HTML/JSON) of every request and reply, for a DPA or noyb complaint |
-| `delistd list-brokers` | Show the 1,000+ brokers minus those that only handle other countries than your profile's (`--all-countries` shows all) |
+| `delistd list-brokers` | Show the 1,300+ brokers minus those that only handle other countries than your profile's (`--all-countries` shows all) |
 | `delistd add-broker` / `update-brokers` | Add a broker of your own; refresh the list from this repo |
 | `delistd mark-bounced` / `cleanup-bounces` | Correct the record for brokers whose email bounced; clear dead addresses (keeps the entry) |
 | `delistd audit-brokers` / `validate-brokers` | Check broker sites and domains for signs of life; structural check of a list |
@@ -107,7 +107,9 @@ Setup, the fake-data demo, the tool list and how approval works: [docs/mcp.md](d
 | `delistd profile add` / `list` / `edit` / `remove` | Extra profiles, e.g. a household member ([docs/multi-profile.md](docs/multi-profile.md)) |
 | `delistd oauth login` | Sign in to Outlook.com |
 | `delistd mcp` | Local AI-agent server (experimental) |
-| `delistd serve` | The web interface (`-p 3000` for another port) |
+| `delistd social` | The account deletion checklist: where to delete an account, 1,589 services ([docs/account-checklist.md](docs/account-checklist.md)) |
+| `delistd complaint` | GDPR Article 77 complaint letters to your authority for brokers that ignored you, in 24 languages |
+| `delistd serve` | The web interface (port 8080; `-p 3000` for another port) |
 
 Full reference: [docs/commands.md](docs/commands.md).
 
@@ -128,21 +130,23 @@ email:
   smtp: { host: smtp.fastmail.com, port: 465, username: jane@example.org, password: your-app-password }
 
 options:
-  template: gdpr         # gdpr, ccpa or generic (BR/MX/AR/ZA profiles get their own law's letter)
+  template: gdpr         # gdpr, ccpa, cpa (Colorado), generic or custom (BR/MX/AR/ZA profiles get their own law's letter)
   daily_send_limit: 450  # keep under your provider's cap
 ```
 
-Templates, optional profile fields, the inbox section, broker filters, the verified list, how a broker entry looks and the Pipeline page: [docs/configuration.md](docs/configuration.md). EU residents should pick the `gdpr` template: see [EU-NOTES.md](EU-NOTES.md).
+Every key, the templates ([docs/templates.md](docs/templates.md)), the inbox section, broker filters, the verified list (59 brokers), how a broker entry looks and the Pipeline page: [docs/configuration.md](docs/configuration.md). EU residents should pick the `gdpr` template: see [EU-NOTES.md](EU-NOTES.md).
 
 ## Account deletion checklist
 
-Many services (social media, shopping, dating, travel) don't take a removal email. Delistd keeps a checklist of where to delete the account or ask for your data to be deleted on each one: `delistd social` on the command line, or the Accounts tab in the web UI. It shows what applies in your country first and lets you mark the accounts you have. Nothing is sent anywhere. It is a list of links, not legal advice. For the few services that take a deletion request by email, there is an optional composer (off by default; you edit and click send) that also reads the replies. [docs/account-checklist.md](docs/account-checklist.md), or [browse it online](https://delistd.dev/accounts/?ref=delistd-readme).
+Many services (social media, shopping, dating, travel) don't take a removal email. Delistd keeps a checklist of where to delete the account or ask for your data to be deleted on each one: `delistd social` on the command line, or the Accounts tab in the web UI. It shows what applies in your country first and lets you mark the accounts you have. Nothing is sent anywhere. It is a list of links, not legal advice. For the ten services that take a deletion request by email, there is an optional composer (off by default; you edit and click send, once per service per 25 days) that also reads the replies and can file, mark read or label them (`inbox.account_replies`). [docs/account-checklist.md](docs/account-checklist.md), or [browse it online](https://delistd.dev/accounts/?ref=delistd-readme).
 
 ## Security
 
-- **Your config holds personal data.** Don't commit it. It's created readable only by you.
-- **Mail passwords are never stored in plain text.** `smtp.password` and `inbox.password` are saved as `enc:v1:...` (AES-256-GCM, key from this machine's ID and your user). A copied config or synced dotfile can't be decrypted elsewhere, so after moving machines re-enter the passwords (`delistd init` or Settings). Anyone logged in as you can still use Delistd, and so the password, unless you add a passphrase: `delistd passphrase set` makes the passwords undecryptable without it. With one set, unattended runs can't unlock them: `delistd schedule install` is refused, and `delistd auto` and `delistd serve` ask once at startup. There is no recovery; if you forget it, re-enter the passwords.
-- **Use app passwords**, and consider a dedicated mailbox to keep removal traffic out of your main inbox.
+- Your config holds personal data. Don't commit it. It's created readable only by you.
+- Mail passwords are never stored in plain text. `smtp.password` and `inbox.password` are saved as `enc:v1:...` (AES-256-GCM, key from this machine's ID and your user). A copied config or synced dotfile can't be decrypted elsewhere, so after moving machines re-enter the passwords (`delistd init` or Settings). Anyone logged in as you can still use Delistd, and so the password, unless you add a passphrase: `delistd passphrase set` makes the passwords undecryptable without it. With one set, unattended runs can't unlock them: `delistd schedule install` is refused, and `delistd auto` and `delistd serve` ask once at startup. There is no recovery; if you forget it, re-enter the passwords.
+- Use app passwords, and consider a dedicated mailbox to keep removal traffic out of your main inbox.
+- Replies are untrusted. A reply that reads as success or "no data held" but comes from a sender no receiving server vouched for (no DMARC/DKIM pass) and doesn't quote your email is stored for review and does not advance the status. `update-brokers` refuses a list that changes more than 20% of the email addresses unless you pass `--force`, and `fill` and `confirm` only open `https` pages on the broker's own domain.
+- The web UI binds to localhost and has no login. The full model is in [docs/security.md](docs/security.md).
 
 ## How it compares
 
@@ -151,7 +155,7 @@ Many services (social media, shopping, dating, travel) don't take a removal emai
 | Price | $95.88/year (Standard) or $179.88/year (Unlimited), billed annually | $129/year for one person | Free, MIT licence |
 | Who sends the requests | Incogni | DeleteMe | You, from your own email account |
 | Where your details are kept | With the service | With the service | On your machine only |
-| Coverage | 420+ broker sites | Automated plus manual custom removals | 1,000+ brokers worldwide in a published list you can extend |
+| Coverage | 420+ broker sites | Automated plus manual custom removals | 1,300+ brokers worldwide in a published list you can extend |
 
 A paid service saves you time and handles replies and ID checks for you; Delistd gives you control and costs nothing. Prices checked 10 November 2026; the [full comparison](https://delistd.dev/compare/?ref=delistd-readme) has the details, sources and when a paid service is the better choice.
 
@@ -160,8 +164,9 @@ A paid service saves you time and handles replies and ID checks for you; Delistd
 - **EU / GDPR:** read [EU-NOTES.md](EU-NOTES.md) first: which template, safe send volume, and what to do if a broker ignores you.
 - **Contributing:** brokers, fixes, templates and docs are welcome: [CONTRIBUTING.md](CONTRIBUTING.md).
 - **Code layout and CI:** [docs/architecture.md](docs/architecture.md).
+- **Reference:** [commands](docs/commands.md), [templates and authorities](docs/templates.md), [languages](docs/languages.md), [security model](docs/security.md), [stability promise](docs/stability.md).
 
-Stuck on setup? [We can help](https://delistd.dev/support/?ref=delistd-readme). Found Delistd useful? Please **star the repo**, share it, or leave [a few words of feedback](https://github.com/drumandbytes/delistd/issues/new?template=feedback.yml) (or email support@drumandbytes.com if you don't use GitHub). It helps Delistd reach the people who need it.
+Stuck on setup? [We can help](https://delistd.dev/support/?ref=delistd-readme). Found Delistd useful? Please **star the repo**, share it, or leave [a few words of feedback](https://github.com/drumandbytes/delistd/issues/new?template=feedback.yml) (or email support@drumandbytes.com if you don't use GitHub).
 
 ## License
 

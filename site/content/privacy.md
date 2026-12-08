@@ -15,12 +15,11 @@ Nothing is sent to us. There is no account, no sync, no telemetry, and no
 server of ours in the path. We could not tell you how many people use Delistd, or
 which brokers they've written to, because we never receive any of it.
 
-That isn't a promise about our intentions; it's a property of how the thing is
-built, and you can check it in the source.
+This follows from how the tool is built, and you can check it in the source.
 
 ### Signing in to Outlook.com
 
-Microsoft only accepts OAuth for Outlook.com, Hotmail and Live accounts. If you use that sign-in, you approve Delistd at Microsoft's own page and your computer talks to Microsoft directly. The sign-in (a refresh token) is stored on your computer, encrypted like a password, and used only to send your requests and read replies. Drumandbytes registered the "Delistd" app with Microsoft but receives no tokens, no mail and no list of who signed in. Microsoft, as the provider of your account, processes the sign-in under its own privacy terms. Microsoft marks the app as from an unverified publisher on its approval page. Revoke Delistd at any time in your Microsoft account's app permissions.
+Microsoft only accepts OAuth for Outlook.com, Hotmail and Live accounts. If you use that sign-in, you approve Delistd at Microsoft's own page and your computer talks to Microsoft directly. The sign-in (a refresh token) is stored on your computer, encrypted like a password, and used only to send your requests and read replies. Drumandbytes registered the "Delistd" app with Microsoft but receives no tokens, no mail and no list of who signed in. Microsoft, as the provider of your account, processes the sign-in under its own privacy terms. Microsoft's approval page shows the app as publisher-verified (Drumandbytes OÜ). Revoke Delistd at any time in your Microsoft account's app permissions.
 
 ## This website
 

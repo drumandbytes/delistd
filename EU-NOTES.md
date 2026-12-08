@@ -10,9 +10,9 @@ Delistd suits an EU/EEA resident exercising GDPR rights (Article 17, erasure); C
 
 ## Brokers
 
-The list is mostly US-region on purpose: US platforms, ad-tech and breach-sourced people-search sites hold EU residents' data too. EU and UK entries with a direct opt-out address are added as they are found (`delistd list-brokers --region eu` shows them), among them credit bureaus (SCHUFA, Creditreform, CRIF, Creditsafe, Dun & Bradstreet), address-marketing and list brokers (Deutsche Post Direkt, bpost, Ediscom, QUADRESS, TwentyCi, Data HQ and many smaller UK, German, Nordic and Southern European list sellers) and ad-tech (Adform, Criteo, RTB House, Teads, Equativ). The exact count moves as entries are added and dead ones removed, so the docs quote a round floor ("1,000+"); `grep -c '^    - id:' data/brokers.yaml` gives the true one. Most EU entries are also in the smaller `data/brokers-verified.yaml` (`send --list verified`; see [architecture.md](docs/architecture.md)).
+The list is mostly US-region on purpose: US platforms, ad-tech and breach-sourced people-search sites hold EU residents' data too. EU and UK entries with a direct opt-out address are added as they are found (`delistd list-brokers --region eu` shows them), among them credit bureaus (SCHUFA, Creditreform, CRIF, Creditsafe, Dun & Bradstreet), address-marketing and list brokers (Deutsche Post Direkt, bpost, Ediscom, QUADRESS, TwentyCi, Data HQ and many smaller UK, German, Nordic and Southern European list sellers) and ad-tech (Adform, Criteo, RTB House, Teads, Equativ). The exact count moves as entries are added and dead ones removed, so the docs quote a round floor ("1,300+"); `grep -c '^    - id:' data/brokers.yaml` gives the true one (1,346 at 3.2.0, of which 1,069 take email and 277 are form-only). Most EU entries are also in the smaller `data/brokers-verified.yaml` (59 entries) (`send --list verified`; see [architecture.md](docs/architecture.md)).
 
-**Country-scoped brokers.** About a hundred entries carry `countries:` (`schufa`: `[DE]`, `regis24`: `[DE, AT]`, `192-com`: `[GB]`, plus credit bureaus and directories in Latin America, Africa, Asia, Oceania and across Europe). The list covers people worldwide, but most of these brokers hold one market's data, and requests from elsewhere only produce no-match replies, so Delistd skips them for profiles whose `country` is outside the list. Most US brokers are deliberately not scoped. If you lived in a scoped country before, name the broker: `send --broker <id>`.
+**Country-scoped brokers.** About 230 entries carry `countries:` (`schufa`: `[DE]`, `regis24`: `[DE, AT]`, `192-com`: `[GB]`, plus credit bureaus and directories in Latin America, Africa, Asia, Oceania and across Europe). The list covers people worldwide, but most of these brokers hold one market's data, and requests from elsewhere only produce no-match replies, so Delistd skips them for profiles whose `country` is outside the list. Most US brokers are deliberately not scoped. If you lived in a scoped country before, name the broker: `send --broker <id>`.
 
 **Brokers without an email.** Many brokers, in the US and the EU alike, don't take a removal email: they want an Article 15/17 request through their own form or DSR portal (often Termly, OneTrust or saymine.io). About a fifth of the list is already like that (an `opt_out_url` and no `email`): `send` skips them and prints the form link, and the brokers page shows them as needing action. An EU or UK broker with a real DSR page belongs in `brokers.yaml` the same way, with `countries:` when it states it holds one market's data. Delistd doesn't auto-fill portals: that isn't safe to automate.
 
@@ -20,20 +20,28 @@ The list is mostly US-region on purpose: US platforms, ad-tech and breach-source
 
 ## If a company ignores or refuses a request
 
-Controllers have one month to respond, extendable to three for complex requests. If they miss that or refuse without a valid legal basis, you can complain (Article 77) to the supervisory authority of the EU/EEA country where you live, work, or where the infringement happened. The authorities and their websites are in [data/authorities.yaml](data/authorities.yaml); `delistd export` also names the one for your profile's `country` (an ISO code, e.g. `LV`).
+Controllers have one month to respond, extendable to three for complex requests. If they miss that or refuse without a valid legal basis, you can complain (Article 77) to the supervisory authority of the EU/EEA country where you live, work, or where the infringement happened. The authorities and their websites (30 EU/EEA authorities, the UK ICO and 19 more worldwide) are in [data/authorities.yaml](data/authorities.yaml) and on [delistd.dev/authorities](https://delistd.dev/authorities/); `delistd export` also names the one for your profile's `country` (an ISO code, e.g. `LV`).
 
-Expect DPAs to be slow: noyb.eu shows some of its own complaints pending for years. In practice the request itself, and the liability it creates, is usually what gets compliance. [noyb.eu](https://noyb.eu) has complaint templates and occasionally takes cases.
+Expect DPAs to be slow: noyb.eu shows some of its own complaints pending for years. The request itself, and the liability it creates, usually gets compliance. [noyb.eu](https://noyb.eu) has complaint templates and occasionally takes cases.
 
 `delistd export` builds the evidence to attach: per broker, what was sent and when, the reconstructed request, every reply with its date, and the controllers past the one-month deadline with no substantive answer. `--format html` opens in a browser and prints to PDF.
 
 - **Germany:** a complaint against a private company normally goes to the supervisory authority of your own federal state (Land), not the federal BfDI; the [BfDI site](https://www.bfdi.bund.de) links all 16.
 - **UK:** outside GDPR and the EDPB since Brexit, but the UK GDPR mirrors the right to erasure. Complain to the ICO: <https://ico.org.uk/make-a-complaint/>.
 
+## Letters in your language
+
+Brokers that work in a language Delistd has a translation for get the GDPR letter in that language (Danish, German, Spanish, Estonian, Finnish, French, Italian, Dutch, Norwegian, Polish, Portuguese, Slovak, Swedish), set per broker with `language:`; the rest get English. Complaint letters to the supervisory authorities are written in 24 languages, in the authority's own language where Delistd has one (`delistd complaint --lang en` forces English). The web UI itself comes in 35 languages. All translations are AI drafts: check the wording before you rely on it, and see [docs/languages.md](docs/languages.md) and [docs/templates.md](docs/templates.md).
+
+## Accounts you delete yourself
+
+Social media, shopping and most other services don't take a removal email. The Accounts tab (or `delistd social`) lists 1,589 services with the page to delete an account or request erasure under Article 17, EU and EEA services first when your profile's country is in the EU: [docs/account-checklist.md](docs/account-checklist.md).
+
 ## Sending by hand
 
 A request sent from your own mail client is exactly as valid as one Delistd sends. To avoid configuring an app password, set `options.send_mode: manual` (or choose "Skip" in the web setup): `delistd draft` and `delistd send --manual` render the emails, you send them, and `delistd mark-sent` records them so `export` and `pipeline` still work.
 
-## Sending 1,000+ emails safely
+## Sending a thousand emails safely
 
 `send` caps itself at `options.daily_send_limit` (450 by default, under Gmail's ~500/day; lower it if your provider caps lower) per rolling 24 hours, and skips any broker it already emailed successfully in the last 25 days. So just run `delistd send` again, the same day or the next, until it reports nothing left, or let `delistd schedule install` run it every 6 hours. It resumes where it stopped without double-emailing anyone. `--ignore-daily-limit` sends everything in one run (only if your provider can take that volume); `--resend` re-sends even inside the 25-day cooldown.
 

@@ -7,8 +7,8 @@ sharing the pod's network. Read [docker.md](docker.md) first: the volume,
 `machine-id`, passphrase and browser notes there apply unchanged.
 
 Every release publishes the image to `ghcr.io/drumandbytes/delistd` for
-`linux/amd64` and `linux/arm64`, tagged with the exact release (`v3.0.0`), the minor
-line (`3.0`) and `latest`. Pin the full tag in the manifest below; `latest` moves on
+`linux/amd64` and `linux/arm64`, tagged with the exact release (`v3.1.0`), the minor
+line (`3.1`) and `latest`. Pin the full tag in the manifest below; `latest` moves on
 every release. The package is public, so the cluster needs no pull secret.
 
 ## Manifest
@@ -46,7 +46,7 @@ spec:
         seccompProfile: {type: RuntimeDefault}
       containers:
         - name: delistd
-          image: ghcr.io/drumandbytes/delistd:v3.0.0
+          image: ghcr.io/drumandbytes/delistd:v3.1.0
           ports:
             - {name: http, containerPort: 8080}
           env:
@@ -65,7 +65,7 @@ spec:
             allowPrivilegeEscalation: false
             capabilities: {drop: [ALL]}
         - name: chrome
-          image: chromedp/headless-shell:158.0.8127.18@sha256:830fa77e0602cb42e5cb2cbd9237ba27b649ad69d5fb82b54713aac8b7ab4f29
+          image: chromedp/headless-shell:159.0.8154.13@sha256:381353d3530ab9d579d2fe8b9c0f4519c995617f5a71daf6bb649e2d12005bd9
           volumeMounts:
             - {name: shm, mountPath: /dev/shm}
             - {name: tmp, mountPath: /tmp}

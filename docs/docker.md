@@ -222,12 +222,12 @@ If you run the published image instead, see the next section.
 ## Using the published image
 
 Each release pushes `ghcr.io/drumandbytes/delistd` (`linux/amd64`, `linux/arm64`)
-with the tags `v3.0.0` (exact release), `3.0` (latest patch of that minor,
+with the tags `v3.1.0` (exact release), `3.1` (latest patch of that minor,
 no `v`) and `latest`. To run it from the same
 `compose.yaml` without building, set `DELISTD_IMAGE`:
 
 ```bash
-export DELISTD_IMAGE=ghcr.io/drumandbytes/delistd:v3.0.0
+export DELISTD_IMAGE=ghcr.io/drumandbytes/delistd:v3.1.0
 docker compose up -d --pull always --no-build
 ```
 

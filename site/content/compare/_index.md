@@ -7,7 +7,7 @@ faq:
   - q: "Is there a free alternative to Incogni or DeleteMe?"
     a: "Delistd is free and open source (MIT). It sends GDPR and CCPA removal requests to the brokers in its list from your own email account, so no third party holds your details. You do the setup and handle replies that need action, and it does not scan the web for where your data appears."
   - q: "Are the broker counts of these services comparable?"
-    a: "No. Each service counts something different: sites it covers, people-search sites only, sites it can search for, or brokers in a list. The comparison table below says what each figure counts, and none of them are the same measure as Delistd's list of 1,218 brokers."
+    a: "No. Each service counts something different: sites it covers, people-search sites only, sites it can search for, or brokers in a list. The comparison table below says what each figure counts, and none of them are the same measure as Delistd's list of 1,346 brokers."
   - q: "Do I need to give Incogni, DeleteMe, Optery or Privacy Bee my personal details?"
     a: "Yes. To find and remove your records, each service collects identifiers such as your name, address and date of birth, and acts for you through an authorization you sign or accept. Delistd keeps your profile on your own machine instead."
 ---
@@ -32,9 +32,9 @@ Prices are the entry price shown on each vendor's own page on 3 December 2026, i
 | [Kanary](/compare/kanary/) | $250/year per account | Kanary, as managed removals | A site list; no count read | Not read | Not shown |
 | [EasyOptOuts](/compare/easyoptouts/) | $19.99/year | EasyOptOuts, fully automated | 200+ brokers and people-search sites | Not read | 150 days |
 | [PrivacyDuck](/compare/privacyduck/) | $299/year per household | PrivacyDuck staff ("real people") | 400+ brokers and people-search sites | Not read | Not shown |
-| **Delistd** | Free, MIT licence | You, from your own email account | 1,218 brokers in a public list; 1,002 have an email address it sends to | On your machine only | Not applicable |
+| **Delistd** | Free, MIT licence | You, from your own email account | 1,346 brokers in a public list; 1,069 have an email address it sends to | On your machine only | Not applicable |
 
-Counts are vendor claims and are not the same measure. Delistd's 1,218 is a list you can read; the 1,002 with an email address are the ones it sends to automatically, 167 more have an opt-out form you complete yourself, and 49 have neither.
+Counts are vendor claims and are not the same measure. Delistd's 1,346 is a list you can read; the 1,069 with an email address are the ones it sends to automatically, 228 more have an opt-out form you complete yourself, and 49 have neither.
 
 ## What a paid service gives you
 
@@ -59,7 +59,7 @@ Counts are vendor claims and are not the same measure. Delistd's 1,218 is a list
 - Setup and follow-up. You create a sending mail account (an app password) and handle the "needs action" items: confirmation links, ID checks and replies that ask a question.
 - No scanning. It sends requests to the brokers in its list. It does not search the web for where your data appears and cannot verify that a broker deleted it, only record the reply.
 - No guarantee. Brokers decide how they respond. Delistd re-sends every 25 days because brokers re-list people. Help is community-based on GitHub, with [paid setup](/support/) if you want a person.
-- Its own list. 1,218 brokers is large, but it is not the same list as any service above.
+- Its own list. 1,346 brokers is large, but it is not the same list as any service above.
 
 ## Which should you choose?
 

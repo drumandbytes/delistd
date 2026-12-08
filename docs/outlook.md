@@ -8,7 +8,7 @@ It is for **personal** accounts (outlook.com, hotmail.com, live.com); Microsoft 
 
 Microsoft only allows sign-in through a registered app. Delistd ships a shared one, so you just click **Sign in with Microsoft** and can skip the rest of this section.
 
-Microsoft's approval page calls the app an **unverified** publisher: Drumandbytes has not completed Microsoft's publisher verification yet. The app asks only for `IMAP.AccessAsUser.All`, `SMTP.Send` and `offline_access` (read and send mail for the account you approve, and stay signed in). It has no secret, Delistd never sees your Microsoft password, and you can revoke it any time in your Microsoft account's app permissions.
+Microsoft's approval page shows the app as publisher-verified (Drumandbytes OÜ). The app asks only for `IMAP.AccessAsUser.All`, `SMTP.Send` and `offline_access` (read and send mail for the account you approve, and stay signed in). It has no secret, Delistd never sees your Microsoft password, and you can revoke it any time in your Microsoft account's app permissions.
 
 To avoid depending on the shared app, register your own (free, no secret) and use it with `client_id:` in the config or `--client-id`. `DELISTD_OAUTH_CLIENT_ID` overrides the shared app for accounts without their own `client_id` ([oauth-app.md](oauth-app.md)). Steps:
 

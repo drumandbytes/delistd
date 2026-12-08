@@ -6,7 +6,7 @@ layout: accounts
 
 Most services don't take a removal email: you delete the account, or ask for
 your data to be deleted, in their own settings or privacy form. This is a
-checklist of those pages, for over a thousand services, by category and country.
+checklist of those pages, for 1,589 services in 13 categories, by country.
 It is a list of links, not legal advice, and the pages change: check the service's
 own page before relying on a step.
 

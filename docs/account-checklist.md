@@ -1,6 +1,6 @@
 # Account deletion checklist
 
-Most services don't take a removal email. You delete the account, or ask for your data to be deleted, in their own settings or privacy form. The checklist (`data/social.yaml`, over a thousand services) collects those pages: social media, messaging, shopping, dating, gaming, travel, finance and more. It is a list of links, not legal advice. The pages change, and every entry records when it was last checked and from which sources.
+Most services don't take a removal email. You delete the account, or ask for your data to be deleted, in their own settings or privacy form. The checklist (`data/social.yaml`, 1,589 services in 13 categories: social, messaging, professional, video, community, dating, gaming, streaming, shopping, travel, finance, tools and other) collects those pages. It is a list of links, not legal advice. The pages change, and every entry records when it was last checked and from which sources.
 
 Delistd does not delete anything for you here. Each step is a link you open yourself. The one exception is optional: a few services take deletion requests by email, and for those Delistd can write and send the email for you (see below).
 
@@ -16,7 +16,7 @@ A small number of entries carry a verified `email:` address, because the service
 
 - **Web:** a "Write the deletion email" link appears on the row. The page asks for the email or username the account was made with (stored per profile in `history.db`), shows an editable draft, and sends only when you click Send. Without a sending account, or in manual mode, it gives a mail-app link and an "I sent it" button.
 - **CLI:** `delistd social <name> --email` prints the draft (`--login` saves the account's login). `--send` sends it after you answer `y`. `--sent` records an email you sent yourself.
-- **Limits:** the recipient is always the checklist's address, never typed. A second email to the same service waits 25 days. Account emails count against `daily_send_limit` with the broker emails. `delistd auto` and the schedule never send them.
+- **Limits:** the recipient is always the checklist's address, never typed. A second email to the same service waits 25 days. Account emails count against `daily_send_limit` with the broker emails, and that limit is per mailbox: profiles that send through the same SMTP account share it. `delistd auto` and the schedule never send them. Ten services carry a verified email route today.
 - **The draft** is short and neutral. It cites GDPR Article 17 only when the profile's country is in the EU, the EEA or the UK.
 - **Replies:** a scan of your inbox (`delistd monitor`, or Scan in the web UI) matches replies to what you sent by the `In-Reply-To` and `References` headers, then by the address you wrote to, then by its domain. A domain-only match is a guess (it may be a newsletter), so it is kept only when it reads like a reply, and it is never moved or marked read. They are classified like broker replies and shown on the account's row and on its email page: waiting, deleted, needs you (a confirmation link or a form), or refused. Delistd shows confirmation links and never opens them. What a scan does with these replies is `inbox.account_replies` (Settings, Account Checklist): `folder` (default) moves them to the archive folder, `read` marks them read in place, `label` adds a Gmail label named like the archive folder and leaves them in the inbox (on a server that isn't Gmail it marks them read), `leave` does nothing. Outlook categories are not supported: they need Microsoft's Graph API and a permission the shared app doesn't have.
 
@@ -36,6 +36,10 @@ Sending needs SMTP. Everything after that needs inbox monitoring (IMAP) on the m
 `inbox.account_replies` picks one of `folder`, `read`, `label` or `leave`.
 
 Only entries whose own page names the address get an `email:` block; a service that also wants ID or a form is not an email route. Details in [Keeping it honest](#keeping-it-honest).
+
+## Scope and country
+
+865 of the 1,589 entries carry `countries:` and apply to people connected to those countries (for example a service that only operates in China). The rest apply everywhere. 100 are marked popular everywhere and 60 are popular in particular countries only. Your profile's country (or `--country`) decides what comes first. `delistd social` with no argument prints the categories with their counts, the popular names for your country and how many more are tied to other countries; `--all` lists everything.
 
 ## Choices
 
