@@ -2885,12 +2885,9 @@ platforms:
     name: Lemon8
     category: social
     request_url: https://www.lemon8-app.com/legal/privacy
-    notes: "The live site (lemon8-app.com) returned 'Service Unavailable' from Europe, so this comes from the Wayback Machine copy of the privacy policy taken 30 April 2025. It says you can delete content you uploaded and, if you choose, delete your entire account in Settings in the app. For anything else, or to exercise rights where you live, email contact@lemon8-app.com. You may ask Lemon8 to disclose the history of personal data collected and to erase your data from its servers; withdrawing consent may limit what Lemon8 can do for you. The policy does not describe a separate web form. Lemon8 accounts are tied to ByteDance's other apps, so check what deleting does to any linked account before confirming."
+    notes: "The live site (lemon8-app.com) returned 'Service Unavailable' from Europe, so this comes from the Wayback Machine copy of the privacy policy taken 30 April 2025. It says you can delete content you uploaded and, if you choose, delete your entire account in Settings in the app. As of 2026-12-08 the privacy policy link resolves to TikTok's privacy policy, which routes account and data deletion through in-app settings (or the linked TikTok account) and an online privacy request portal; contact@lemon8-app.com is no longer named for privacy requests, so no email route is offered. You may ask Lemon8 to disclose the history of personal data collected and to erase your data from its servers; withdrawing consent may limit what Lemon8 can do for you. The policy does not describe a separate web form. Lemon8 accounts are tied to ByteDance's other apps, so check what deleting does to any linked account before confirming."
     sources:
       - https://web.archive.org/web/20250430130500/https://www.lemon8-app.com/legal/privacy
-    email:
-      address: contact@lemon8-app.com
-      verified: 2026-11-28
     researched: "2026-11-28"
   - id: parler
     name: Parler
@@ -2946,7 +2943,7 @@ platforms:
       - https://onlyfans.com/privacy
     email:
       address: privacy@onlyfans.com
-      verified: 2026-11-28
+      verified: 2026-12-08
     researched: "2026-11-28"
   - id: fansly
     name: Fansly
@@ -2957,7 +2954,7 @@ platforms:
       - https://fansly.com/privacy
     email:
       address: privacy@fansly.com
-      verified: 2026-11-28
+      verified: 2026-12-08
     researched: "2026-11-28"
   - id: imgur
     name: Imgur
@@ -2977,7 +2974,7 @@ platforms:
       - https://dribbble.com/privacy
     email:
       address: help@dribbble.com
-      verified: 2026-11-28
+      verified: 2026-12-08
     researched: "2026-11-28"
   - id: xing
     name: XING
@@ -3027,7 +3024,7 @@ platforms:
       - https://support.happn.fr/hc/en-us/p/privacy
     email:
       address: support@happn.com
-      verified: 2026-11-28
+      verified: 2026-12-08
     researched: "2026-11-28"
   - id: vk
     name: VK
@@ -3077,7 +3074,7 @@ platforms:
       - https://help.weverse.io/weverse?language=en
     email:
       address: privacy@weverse.io
-      verified: 2026-11-28
+      verified: 2026-12-08
     researched: "2026-11-28"
   - id: rednote
     name: "RedNote (Xiaohongshu)"
