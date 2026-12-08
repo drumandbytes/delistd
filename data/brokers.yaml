@@ -339,11 +339,15 @@ brokers:
       notes: Email privacy@4-eyes.ai hard-bounced (2026-08-23) - recipient server rejected all delivery attempts. Opt-out URL https://www.4-eyes.ai/privacy-policy?cord_section=privacy_options_dns returns 404 (2026-10-04) - cleared, needs a current form.
     - id: 4legalleads
       name: 4Legalleads
-      email: tapster13@gmail.com
+      email: CCPA@4legalleads.com
       website: https://www.4legalleads.com/
       opt_out_url: https://www.4legalleads.com/removal
       region: us
       category: marketing
+      notes: Lead generator for law firms. Its privacy policy names CCPA@4legalleads.com for verifiable requests and support@4legalleads.com for other privacy questions; do-not-sell opt-out is the removal form (no account needed).
+      sources:
+        - https://www.4legalleads.com/
+      researched: "2026-12-08"
     - id: 6sense-insights
       name: 6SENSE INSIGHTS Inc
       email: datasubjectrequests@6sense.com
