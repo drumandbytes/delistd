@@ -518,6 +518,7 @@
  "The OS schedule keeps working with this app closed; the in-app option only runs while it's open.": "OS tvarkaraštis veikia ir uždarius šią programą; programos viduje esanti parinktis veikia tik tol, kol programa atidaryta.",
  "The email bounced": "El. laiškas grįžo",
  "The email bounced: record it as failed so it's retried": "Laiškas grįžo: užfiksuokite kaip nepavykusį, kad būtų bandoma iš naujo",
+ "The email could not be sent": "Nepavyko išsiųsti el. laiško",
  "The list ships with Delistd and is updated in the public repository as brokers appear, move or shut down. Fetching it only downloads the list - nothing about you is sent.": "Sąrašas pateikiamas kartu su Delistd ir atnaujinamas viešoje saugykloje, kai tarpininkai atsiranda, persikelia ar nutraukia veiklą. Gavimas tik atsisiunčia sąrašą - jokie jūsų duomenys nesiunčiami.",
  "The rest: {} for other countries": "Likusios: {} kitoms šalims",
  "The same report as JSON": "Ta pati ataskaita kaip JSON",

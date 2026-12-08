@@ -518,6 +518,7 @@
  "The OS schedule keeps working with this app closed; the in-app option only runs while it's open.": "Планирането на ОС продължава да работи при затворено приложение; опцията в приложението работи само докато е отворено.",
  "The email bounced": "Имейлът не е доставен",
  "The email bounced: record it as failed so it's retried": "Имейлът е върнат: запишете го като неуспешен, за да бъде опитан отново",
+ "The email could not be sent": "Имейлът не можа да бъде изпратен",
  "The list ships with Delistd and is updated in the public repository as brokers appear, move or shut down. Fetching it only downloads the list - nothing about you is sent.": "Списъкът се доставя с Delistd и се актуализира в публичното хранилище, когато брокери се появяват, сменят се или спират. Изтеглянето му сваля само списъка - нищо за вас не се изпраща.",
  "The rest: {} for other countries": "Останалите: {} за други държави",
  "The same report as JSON": "Същият доклад като JSON",

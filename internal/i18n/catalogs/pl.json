@@ -518,6 +518,7 @@
  "The OS schedule keeps working with this app closed; the in-app option only runs while it's open.": "Harmonogram systemu działa przy zamkniętej aplikacji; opcja w aplikacji działa tylko, gdy jest ona otwarta.",
  "The email bounced": "E-mail wrócił",
  "The email bounced: record it as failed so it's retried": "E-mail został zwrócony: zapisz go jako nieudany, aby został ponowiony",
+ "The email could not be sent": "Nie udało się wysłać e-maila",
  "The list ships with Delistd and is updated in the public repository as brokers appear, move or shut down. Fetching it only downloads the list - nothing about you is sent.": "Lista jest dostarczana z Delistd i aktualizowana w publicznym repozytorium, gdy brokerzy się pojawiają, przenoszą lub zamykają. Pobieranie tylko ściąga listę - nic o Tobie nie jest wysyłane.",
  "The rest: {} for other countries": "Pozostałe: {} dla innych krajów",
  "The same report as JSON": "Ten sam raport jako JSON",

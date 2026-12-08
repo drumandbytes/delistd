@@ -518,6 +518,7 @@
  "The OS schedule keeps working with this app closed; the in-app option only runs while it's open.": "系统计划任务在应用关闭时仍会运行；应用内选项仅在应用打开时运行。",
  "The email bounced": "邮件被退回",
  "The email bounced: record it as failed so it's retried": "邮件被退回：记为失败，以便重试",
+ "The email could not be sent": "邮件发送失败",
  "The list ships with Delistd and is updated in the public repository as brokers appear, move or shut down. Fetching it only downloads the list - nothing about you is sent.": "该列表随 Delistd 一同发布，并在经纪商出现、搬迁或关闭时于公开仓库中更新。获取列表只会下载列表本身，不会发送任何与您有关的信息。",
  "The rest: {} for other countries": "其余：适用于其他国家/地区的 {} 项",
  "The same report as JSON": "与上述报告相同的 JSON 版本",

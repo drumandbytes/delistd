@@ -518,6 +518,7 @@
  "The OS schedule keeps working with this app closed; the in-app option only runs while it's open.": "Tímasetning stýrikerfis heldur áfram að virka þótt forritið sé lokað; valkosturinn í forritinu keyrir aðeins á meðan það er opið.",
  "The email bounced": "Tölvupósturinn skilaði sér ekki",
  "The email bounced: record it as failed so it's retried": "Tölvupósturinn skilaði sér ekki: skráðu hann sem mistókst svo hann verði reyndur aftur",
+ "The email could not be sent": "Ekki tókst að senda tölvupóstinn",
  "The list ships with Delistd and is updated in the public repository as brokers appear, move or shut down. Fetching it only downloads the list - nothing about you is sent.": "Listinn fylgir Delistd og er uppfærður í opinberu hugbúnaðarsafni þegar gagnamiðlarar koma fram, flytja sig eða loka. Sótt er aðeins listinn - ekkert um þig er sent.",
  "The rest: {} for other countries": "Hinar: {} fyrir önnur lönd",
  "The same report as JSON": "Sama skýrsla sem JSON",

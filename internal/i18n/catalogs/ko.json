@@ -518,6 +518,7 @@
  "The OS schedule keeps working with this app closed; the in-app option only runs while it's open.": "OS 일정은 앱을 닫아도 계속 작동하며, 앱 내 옵션은 앱이 열려 있는 동안에만 실행됩니다.",
  "The email bounced": "이메일이 반송되었습니다",
  "The email bounced: record it as failed so it's retried": "이메일이 반송됨: 다시 시도되도록 실패로 기록합니다",
+ "The email could not be sent": "이메일을 보내지 못했습니다",
  "The list ships with Delistd and is updated in the public repository as brokers appear, move or shut down. Fetching it only downloads the list - nothing about you is sent.": "이 목록은 Delistd와 함께 제공되며, 브로커가 나타나거나 이전하거나 폐업할 때마다 공개 저장소에서 업데이트됩니다. 가져오기는 목록만 다운로드하며 내 정보는 전혀 전송되지 않습니다.",
  "The rest: {} for other countries": "나머지: 다른 국가용 {}개",
  "The same report as JSON": "동일한 보고서를 JSON으로",
