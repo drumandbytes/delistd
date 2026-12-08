@@ -7,7 +7,7 @@ description: "Heldere antwoorden over Delistd: wat het doet, wat het van u vraag
 
 ### Wat doet Delistd?
 
-Het stuurt verwijderverzoeken naar de databrokers in de lijst, vanuit uw eigen e-mailaccount, geformuleerd voor de plek waar u woont (artikel 17 GDPR voor de EU, het VK en de EER; CCPA voor Californië). Het leest de reacties, sorteert ze en laat u weten welke iets van u vragen. Het houdt bij wat er wanneer is verstuurd.
+Het stuurt verwijderverzoeken naar de databrokers in de lijst, vanuit uw eigen e-mailaccount, geformuleerd voor de plek waar u woont (artikel 17 AVG voor de EU, het VK en de EER; CCPA voor Californië). Het leest de reacties, sorteert ze en laat u weten welke iets van u vragen. Het houdt bij wat er wanneer is verstuurd.
 
 ### Is het echt gratis?
 
@@ -47,7 +47,7 @@ Niet allemaal, en niemand kan beloven dat ze het doen. Sommigen handelen snel, s
 
 ### Hoe lang duurt het?
 
-Onder de GDPR moet een broker binnen een maand antwoorden, wat in complexe gevallen kan worden verlengd. De Californische wet staat 45 dagen toe. Reacties komen over weken binnen, dus de eerste verzending is het begin, niet het einde.
+Onder de AVG moet een broker binnen een maand antwoorden, wat in complexe gevallen kan worden verlengd. De Californische wet staat 45 dagen toe. Reacties komen over weken binnen, dus de eerste verzending is het begin, niet het einde.
 
 ### Vindt Delistd waar mijn gegevens staan?
 

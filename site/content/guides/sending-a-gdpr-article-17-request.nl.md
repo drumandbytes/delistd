@@ -1,9 +1,9 @@
 ---
-title: "Een GDPR-verzoek op grond van artikel 17 versturen"
-description: "Een GDPR-wissingsverzoek op grond van artikel 17 versturen: wat u schrijft, aan wie u het stuurt, hoe brokers moeten reageren en welke uitzonderingen ze rechtmatig kunnen inroepen."
+title: "Een AVG-verzoek op grond van artikel 17 versturen"
+description: "Een AVG-wissingsverzoek op grond van artikel 17 versturen: wat u schrijft, aan wie u het stuurt, hoe brokers moeten reageren en welke uitzonderingen ze rechtmatig kunnen inroepen."
 ---
 
-Woont u in de EU of de EER, dan geeft **artikel 17 van de GDPR** u het recht om een bedrijf de persoonsgegevens te laten wissen die het over u bewaart. Databrokers zijn onder de GDPR "verwerkingsverantwoordelijken" en dit recht is volledig op hen van toepassing; het maakt niet uit dat u zich nooit bij hen hebt aangemeld of dat het bedrijf buiten de EU is gevestigd, zolang het gegevens van mensen in de EU verwerkt.
+Woont u in de EU of de EER, dan geeft **artikel 17 van de AVG** u het recht om een bedrijf de persoonsgegevens te laten wissen die het over u bewaart. Databrokers zijn onder de AVG "verwerkingsverantwoordelijken" en dit recht is volledig op hen van toepassing; het maakt niet uit dat u zich nooit bij hen hebt aangemeld of dat het bedrijf buiten de EU is gevestigd, zolang het gegevens van mensen in de EU verwerkt.
 
 ## Wat telt als "uw persoonsgegevens"
 
@@ -14,7 +14,7 @@ Alles wat u identificeert of naar u herleid kan worden: uw naam, adressen (huidi
 Een korte e-mail volstaat. Daarin moet staan:
 
 1. **Wie u bent**: volledige naam, e-mailadres en (zodat ze het dossier kunnen vinden) postadres, plus eventuele eerdere namen, e-mailadressen of adressen waaronder een broker u mogelijk heeft geïndexeerd.
-2. **Uw verzoek**: dat u uw recht op wissing uitoefent op grond van **artikel 17 van de GDPR** en wilt dat alle persoonsgegevens over u worden verwijderd.
+2. **Uw verzoek**: dat u uw recht op wissing uitoefent op grond van **artikel 17 van de AVG** en wilt dat alle persoonsgegevens over u worden verwijderd.
 3. **Een verzoek om schriftelijke bevestiging** zodra dit is gebeurd.
 4. Eventueel een verwijzing naar **artikel 19**: de broker moet ook alle partijen aan wie hij uw gegevens heeft verkocht of doorgegeven opdragen deze te wissen, en moet die ontvangers noemen als u daarom vraagt.
 

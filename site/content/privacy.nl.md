@@ -61,7 +61,7 @@ De [voorwaarden voor betaalde installatie](/support/terms/) regelen de rest.
 
 ## Rechtsgrond
 
-Geaggregeerde, cookieloze analyse op een openbare site: gerechtvaardigd belang, artikel 6, lid 1, onder f, GDPR. Ruwweg weten hoeveel mensen het project vinden is evenredig, en het kan niemand identificeren.
+Geaggregeerde, cookieloze analyse op een openbare site: gerechtvaardigd belang, artikel 6, lid 1, onder f, AVG. Ruwweg weten hoeveel mensen het project vinden is evenredig, en het kan niemand identificeren.
 
 Betaalde installatie en ondersteuning: het nemen van stappen op uw verzoek vóór een overeenkomst en het uitvoeren ervan (artikel 6, lid 1, onder b), en het bewaren van facturen omdat de wet dat vereist (artikel 6, lid 1, onder c).
 
