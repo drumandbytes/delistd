@@ -1,4 +1,4 @@
-// The rows are server-rendered; this only filters them by toggling `hidden`.
+// Rows and labels are server-rendered; this builds the category options and filters rows by toggling `hidden`.
 (function () {
   var rows = Array.prototype.slice.call(document.querySelectorAll("#rows tr"));
   var q = document.getElementById("q");
@@ -9,7 +9,7 @@
 
   var cats = {};
   rows.forEach(function (r) { if (r.dataset.c) cats[r.dataset.c] = r.dataset.cl || r.dataset.c; });
-  Object.keys(cats).sort(function (a, b) { return cats[a].localeCompare(cats[b]); }).forEach(function (c) {
+  Object.keys(cats).sort(function (a, b) { return cats[a].localeCompare(cats[b], document.documentElement.lang); }).forEach(function (c) {
     var o = document.createElement("option");
     o.value = c;
     o.textContent = cats[c];

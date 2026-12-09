@@ -21,23 +21,31 @@ var countryLangs = map[string][]string{
 	"SI": {"sl"}, "ES": {"es"}, "SE": {"sv"},
 }
 
+// euLangs is every language in countryLangs, sorted. guides.json carries it so the site's
+// directory link doesn't keep a second copy.
+func euLangs() []string {
+	var out []string
+	for _, ls := range countryLangs {
+		out = append(out, ls...)
+	}
+	slices.Sort(out)
+	return slices.Compact(out)
+}
+
 // guideLangs lists the languages (never "en") that get a translated guide for b.
 // A broker with no country list is pan-European or global: every EU/EEA language.
 // A country-scoped one gets only its countries' languages, and a US-only broker
 // none, since nobody it serves has a GDPR right to cite.
 func guideLangs(b broker.Broker) []string {
-	var out []string
 	if len(b.Countries) == 0 {
 		if b.Region == "us" {
 			return nil
 		}
-		for _, ls := range countryLangs {
-			out = append(out, ls...)
-		}
-	} else {
-		for _, c := range b.Countries {
-			out = append(out, countryLangs[strings.ToUpper(c)]...)
-		}
+		return euLangs()
+	}
+	var out []string
+	for _, c := range b.Countries {
+		out = append(out, countryLangs[strings.ToUpper(c)]...)
 	}
 	slices.Sort(out)
 	return slices.Compact(out)
