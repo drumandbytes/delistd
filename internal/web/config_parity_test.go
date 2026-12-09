@@ -24,6 +24,7 @@ var webFields = map[string]string{
 	"options.regions":              `name="regions"`,
 	"options.excluded_brokers":     `name="excluded_brokers"`,
 	"options.excluded_categories":  `name="excluded_categories"`,
+	"options.no_local_law":         `name="local_law"`,
 	"pipeline.browser_headless":    `name="browser_headless"`,
 	"pipeline.browser_timeout_sec": `name="browser_timeout_sec"`,
 	"schedule.enabled":             `value="enable"`, // Automation: run while this app is open
@@ -40,10 +41,16 @@ var webFields = map[string]string{
 	"inbox.folder":                 `name="folder"`,
 	"inbox.auto_archive":           `name="auto_archive"`,
 	"inbox.archive_folder":         `name="archive_folder"`,
+	"inbox.auth_server_id":         `name="auth_server_id"`,
+	"inbox.account_replies":        `name="account_replies"`,
+	"social.enabled":               `name="enabled"`,
+	"social.categories":            `name="categories"`,
+	"social.email":                 `name="email" value="1"`,
 }
 
 func TestEveryConfigKeyHasAWebField(t *testing.T) {
 	cfg := testConfig()
+	cfg.Profiles[0].Country = "BR" // the local-law checkbox only shows for a country that has its own law
 	cfg.Inbox = config.InboxConfig{Enabled: true, Email: "me@example.org", Server: "imap.example.org", Port: 993, Password: "x"}
 	s := newTestServer(t, cfg)
 	rec := do(t, s, http.MethodGet, "/settings", false)

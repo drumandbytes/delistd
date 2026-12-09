@@ -90,6 +90,12 @@ func TestKeysSetAndGet(t *testing.T) {
 		"inbox.folder":                 {"Brokers", "Brokers"},
 		"inbox.auto_archive":           {"true", "true"},
 		"inbox.archive_folder":         {"Done", "Done"},
+		"inbox.auth_server_id":         {"mx.example.org", "mx.example.org"},
+		"inbox.account_replies":        {"Label", "label"},
+		"options.no_local_law":         {"true", "true"},
+		"social.enabled":               {"no", "false"},
+		"social.categories":            {"Dating, shopping", "dating,shopping"},
+		"social.email":                 {"on", "true"},
 	}
 	cfg := &Config{Inbox: InboxConfig{Email: "me@example.org", Server: "imap.example.org"}}
 	for _, k := range Keys {

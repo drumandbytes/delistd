@@ -183,6 +183,11 @@ func (s *Server) handleSettingsInbox(w http.ResponseWriter, r *http.Request) {
 	inbox := *form.inboxConfig()
 	// A post without the folder fields (an older page) keeps the saved ones.
 	inbox.Folder, inbox.AutoArchive, inbox.ArchiveFolder = cfg.Inbox.Folder, cfg.Inbox.AutoArchive, cfg.Inbox.ArchiveFolder
+	// Other forms own these (the checklist settings, config.yaml): keep them.
+	inbox.AccountReplies, inbox.AuthServerID = cfg.Inbox.AccountReplies, cfg.Inbox.AuthServerID
+	if r.Form.Has("auth_server_id") {
+		inbox.AuthServerID = strings.TrimSpace(r.FormValue("auth_server_id"))
+	}
 	if r.Form.Has("folder") {
 		inbox.Folder = strings.TrimSpace(r.FormValue("folder"))
 		inbox.ArchiveFolder = strings.TrimSpace(r.FormValue("archive_folder"))
@@ -210,7 +215,7 @@ func (s *Server) handleSettingsInbox(w http.ResponseWriter, r *http.Request) {
 }
 
 // requestTemplates are the built-in email templates (internal/template/templates).
-var requestTemplates = []string{"gdpr", "ccpa", "cpa", "generic", "lgpd", "lfpdppp", "lpdp", "popia"}
+var requestTemplates = config.BuiltinTemplates
 
 type regionChoice struct {
 	Name    string

@@ -9,7 +9,12 @@ import (
 	"strings"
 
 	"github.com/drumandbytes/delistd/internal/broker"
+	"github.com/drumandbytes/delistd/internal/social"
 )
+
+// BuiltinTemplates are the request templates that ship with Delistd
+// (internal/template/templates); options.template also accepts "custom".
+var BuiltinTemplates = []string{"gdpr", "ccpa", "cpa", "generic", "lgpd", "lfpdppp", "lpdp", "popia"}
 
 // KeyType says how a registry key's value is written on the command line.
 type KeyType string
@@ -37,8 +42,8 @@ type Key struct {
 // Keys is every setting `delistd config` can read and write, in the order
 // `config list` prints them.
 var Keys = []Key{
-	enumKey("options.template", "Request template: gdpr, ccpa, generic or custom", func(c *Config) *string { return &c.Options.Template }, false,
-		[]string{"gdpr", "ccpa", "generic", "custom"}, func(c *Config, v string) error {
+	enumKey("options.template", "Request template: "+strings.Join(BuiltinTemplates, ", ")+" or custom", func(c *Config) *string { return &c.Options.Template }, false,
+		append(slices.Clone(BuiltinTemplates), "custom"), func(c *Config, v string) error {
 			if v == "custom" && strings.TrimSpace(c.Options.CustomTemplate) == "" {
 				return fmt.Errorf("set options.custom_template first, or pick a built-in template")
 			}
@@ -68,6 +73,8 @@ var Keys = []Key{
 	listKey("options.excluded_brokers", "Brokers to skip, by id or name", func(c *Config) *[]string { return &c.Options.ExcludedBrokers }, false, nil),
 	listKey("options.excluded_categories", "Broker categories to skip, e.g. requires-id", func(c *Config) *[]string { return &c.Options.ExcludedCategories }, true, nil),
 
+	boolKey("options.no_local_law", "Keep the GDPR letter even for a profile in a country with its own privacy law", func(c *Config) *bool { return &c.Options.NoLocalLaw }),
+
 	boolPtrKey("pipeline.browser_headless", "Run the automation browser without a window", func(c *Config) **bool { return &c.Pipeline.BrowserHeadless }, func(c *Config) bool { return c.Pipeline.Headless() }),
 	intKey("pipeline.browser_timeout_sec", "Seconds allowed per browser operation", func(c *Config) *int { return &c.Pipeline.BrowserTimeoutSec }, 1),
 	boolKey("schedule.enabled", "Let a running `delistd serve` run a cycle every 6 hours", func(c *Config) *bool { return &c.Schedule.Enabled }),
@@ -91,13 +98,28 @@ var Keys = []Key{
 	stringKey("inbox.folder", "Mailbox folder scanned for replies; empty means INBOX", func(c *Config) *string { return &c.Inbox.Folder }, checkFolder),
 	boolKey("inbox.auto_archive", "Move processed replies to the archive folder", func(c *Config) *bool { return &c.Inbox.AutoArchive }),
 	stringKey("inbox.archive_folder", "Folder processed replies move to; empty means Delistd", func(c *Config) *string { return &c.Inbox.ArchiveFolder }, checkFolder),
+	stringKey("inbox.auth_server_id", "Name your mail server puts in Authentication-Results, if replies are never treated as verified; empty for the usual providers", func(c *Config) *string { return &c.Inbox.AuthServerID }, checkFolder),
+	enumKey("inbox.account_replies", "What a scan does with replies to account deletion emails: "+strings.Join(accountRepliesModes, ", ")+"; empty is folder", func(c *Config) *string { return &c.Inbox.AccountReplies }, true, accountRepliesModes, nil),
+
+	boolPtrKey("social.enabled", "Show the account deletion checklist (the Accounts tab and `delistd social`)", func(c *Config) **bool { return &c.Social.Enabled }, func(c *Config) bool { return c.Social.On() }),
+	listKey("social.categories", "Checklist categories shown by default ("+strings.Join(social.Categories, ", ")+"); empty means all", func(c *Config) *[]string { return &c.Social.Categories }, true,
+		func(v string) error {
+			if !slices.Contains(social.Categories, v) {
+				return fmt.Errorf("unknown category %q (use %s)", v, strings.Join(social.Categories, ", "))
+			}
+			return nil
+		}),
+	boolKey("social.email", "Allow account deletion emails from the checklist (sent only when you click Send)", func(c *Config) *bool { return &c.Social.Email }),
 }
+
+var accountRepliesModes = []string{AccountRepliesFolder, AccountRepliesLabel, AccountRepliesRead, AccountRepliesLeave}
 
 // exemptKeys are config.yaml settings that are not in Keys: they carry
 // secrets or have a flow of their own (profiles, passphrase, OAuth sign-in).
 // The parity test fails on any yaml key that is in neither list.
 var exemptKeys = []string{
 	"profiles", "passphrase_protected",
+	"options.notices_seen", // which one-off notices were dismissed: state, not a setting
 	"email.smtp.password", "email.smtp.auth", "email.smtp.client_id",
 	"inbox.password", "inbox.auth", "inbox.client_id",
 }
