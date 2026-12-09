@@ -113,7 +113,6 @@ type guideEntry struct {
 	Langs     []string          `json:"langs,omitempty"`      // languages with a translated page; "en" is implied
 	WhereI18n map[string]string `json:"where_i18n,omitempty"` // Where, per language in Langs
 	Window    string            `json:"window"`               // eu, us, global: which deadline and law sentence
-	Method    string            `json:"method"`               // form, email, direct: the first thing to try
 	RouteKind string            `json:"route_kind"`           // both, form, email, none
 }
 
@@ -379,13 +378,13 @@ func runGuides(dataDir string) error {
 		}
 		switch {
 		case b.OptOutURL != "" && b.Email != "":
-			g.RouteKind, g.Method = "both", "form"
+			g.RouteKind = "both"
 		case b.OptOutURL != "":
-			g.RouteKind, g.Method = "form", "form"
+			g.RouteKind = "form"
 		case b.Email != "":
-			g.RouteKind, g.Method = "email", "email"
+			g.RouteKind = "email"
 		default:
-			g.RouteKind, g.Method = "none", "direct"
+			g.RouteKind = "none"
 		}
 		if !gdprOK && !ccpaOK {
 			g.Langs = nil // a national-law-only broker has nothing to say in an EU language
@@ -433,7 +432,7 @@ func runGuides(dataDir string) error {
 	slices.SortFunc(dir, func(a, b dirEntry) int { return cmp.Compare(strings.ToLower(a.Name), strings.ToLower(b.Name)) })
 
 	// Hugo data files must be objects, not top-level arrays.
-	for name, v := range map[string]any{"guides.json": map[string]any{"guides": guides}, "brokers.json": map[string]any{"brokers": dir}} {
+	for name, v := range map[string]any{"guides.json": map[string]any{"guides": guides, "eu_langs": euLangs()}, "brokers.json": map[string]any{"brokers": dir}} {
 		out, err := json.MarshalIndent(v, "", "  ")
 		if err != nil {
 			return err

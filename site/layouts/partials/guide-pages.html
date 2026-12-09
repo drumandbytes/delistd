@@ -36,7 +36,7 @@ with the adapter as the context. A guide gets a page here only when its `langs` 
 
     {{ $data := merge $g (dict "letter" $letter "letter_en" $letterEn "related" $related "reading" $reading "where_i18n_here" (index (.where_i18n | default dict) $lang)) }}
 
-    {{ $method := i18n (printf "guide_desc_%s" .method) }}
+    {{ $method := i18n (printf "guide_desc_%s" (cond (in (slice "both" "form") .route_kind) "form" (cond (eq .route_kind "email") "email" "direct"))) }}
     {{ $desc := i18n "guide_desc" (dict "Name" .name "Method" $method "Window" (i18n (printf "guide_desc_%s" .window) | strings.FirstUpper)) }}
     {{ if or .gdpr .ccpa }}{{ $desc = printf "%s %s" $desc (i18n "guide_desc_letter") }}{{ end }}
     {{ with .last_checked }}{{ $desc = printf "%s %s" $desc (i18n "guide_desc_checked" (dict "Date" .)) }}{{ end }}

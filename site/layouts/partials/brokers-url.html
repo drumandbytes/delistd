@@ -1,6 +1,5 @@
-{{- /* The broker directory link for the page's language. The directory is English only, so the language travels as a region
-       preset: the EU/EEA languages open it on EU and global brokers (the ones that apply to them), the rest on everything. */ -}}
-{{ $eu := slice "bg" "cs" "da" "de" "el" "es" "et" "fi" "fr" "hr" "hu" "is" "it" "lt" "lv" "nl" "no" "pl" "pt" "ro" "sk" "sl" "sv" }}
+{{- /* The broker directory link for the page's language. The directory is translated; the language also picks a region
+       preset: the EU/EEA languages (eu_langs, written by `delistd guides`) open it on EU and global brokers, the rest on everything. */ -}}
 {{ $u := "/brokers/" | relLangURL }}
-{{ if in $eu .Language.Lang }}{{ $u = printf "%s?region=eu%%2Bglobal" $u }}{{ end }}
+{{ if in hugo.Data.guides.eu_langs .Language.Lang }}{{ $u = printf "%s?region=eu%%2Bglobal" $u }}{{ end }}
 {{ return $u }}
