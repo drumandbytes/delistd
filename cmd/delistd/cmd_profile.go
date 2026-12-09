@@ -5,10 +5,8 @@ import (
 	"fmt"
 	"os"
 	"strings"
-	"time"
 
 	"github.com/drumandbytes/delistd/internal/config"
-	"github.com/drumandbytes/delistd/internal/email"
 	"github.com/spf13/cobra"
 )
 
@@ -41,19 +39,34 @@ func profileListCmd() *cobra.Command {
 }
 
 func profileAddCmd() *cobra.Command {
-	return &cobra.Command{
+	var f profileFlags
+	cmd := &cobra.Command{
 		Use:   "add",
 		Short: "Add a new named profile",
-		Long: `Interactively add a new named profile to the config file, so you can send
-removal requests, check status, etc. for a second identity via --profile <id>.`,
+		Long: `Add a new named profile to the config file, so you can send removal
+requests, check status, etc. for a second identity via --profile <id>.
+
+Without flags it asks the questions. Give --id and the flags below to add the
+profile without them, for scripts. --id, --first-name, --last-name and --email
+are then required. A profile can have its own mail account (--mail-provider,
+--mail-address, --mail-password-stdin ...).
+
+Example:
+  delistd profile add --id spouse --first-name Ana --last-name Berzina --email ana@example.org --country Latvia`,
 		RunE: func(cmd *cobra.Command, args []string) error {
+			f.collect(cmd)
+			if f.any() {
+				return runProfileAddFlags(f)
+			}
 			return runProfileAdd()
 		},
 	}
+	f.register(cmd, true)
+	return cmd
 }
 
 func profileEditCmd() *cobra.Command {
-	var f profileEditFlags
+	var f profileFlags
 	cmd := &cobra.Command{
 		Use:   "edit <id>",
 		Short: "Edit an existing profile's details",
@@ -71,62 +84,12 @@ Examples:
   delistd profile edit spouse --previous-addresses "1 Old St, Riga; 2 Older St, Tartu"`,
 		Args: cobra.ExactArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
-			f.set = map[string]bool{}
-			for _, name := range []string{"date-of-birth", "other-names", "other-emails", "previous-addresses", "other-phones"} {
-				f.set[name] = cmd.Flags().Changed(name)
-			}
+			f.collect(cmd)
 			return runProfileEdit(args[0], f)
 		},
 	}
-	cmd.Flags().StringVar(&f.dob, "date-of-birth", "", "date of birth, YYYY-MM-DD")
-	cmd.Flags().StringVar(&f.names, "other-names", "", "other spellings of the name, comma separated")
-	cmd.Flags().StringVar(&f.emails, "other-emails", "", "other email addresses used, comma separated")
-	cmd.Flags().StringVar(&f.addresses, "previous-addresses", "", "previous addresses, semicolon separated")
-	cmd.Flags().StringVar(&f.phones, "other-phones", "", "other phone numbers used, comma separated")
+	f.register(cmd, false)
 	return cmd
-}
-
-// profileEditFlags are the non-interactive edits; set names the ones given.
-type profileEditFlags struct {
-	dob, names, emails, addresses, phones string
-	set                                   map[string]bool
-}
-
-func (f profileEditFlags) any() bool {
-	for _, v := range f.set {
-		if v {
-			return true
-		}
-	}
-	return false
-}
-
-// apply writes the flagged fields into p and checks them like the web form does.
-func (f profileEditFlags) apply(p *config.NamedProfile) error {
-	if f.set["date-of-birth"] {
-		p.DateOfBirth = strings.TrimSpace(f.dob)
-	}
-	if f.set["other-names"] {
-		p.NameVariants = splitAndTrim(f.names)
-	}
-	if f.set["other-emails"] {
-		p.AdditionalEmails = splitAndTrim(f.emails)
-	}
-	if f.set["previous-addresses"] {
-		p.PreviousAddresses = splitAndTrimBy(f.addresses, ";")
-	}
-	if f.set["other-phones"] {
-		p.AdditionalPhones = splitAndTrim(f.phones)
-	}
-	for _, msg := range config.ValidateProfileFields(p.Profile, time.Now()) {
-		return fmt.Errorf("%s", msg)
-	}
-	for _, e := range p.AdditionalEmails {
-		if email.ValidateEmail(e) != nil {
-			return fmt.Errorf("%q isn't a valid email address", e)
-		}
-	}
-	return nil
 }
 
 func profileRemoveCmd() *cobra.Command {
@@ -167,6 +130,42 @@ func runProfileList() error {
 		fmt.Println("Use --profile <id> on send/status/monitor/pipeline/fill/confirm/mark-bounced to select one.")
 	}
 
+	return nil
+}
+
+// runProfileAddFlags adds a profile from flags alone.
+func runProfileAddFlags(f profileFlags) error {
+	for name, v := range map[string]string{"--id": f.id, "--first-name": f.first, "--last-name": f.last, "--email": f.email} {
+		if strings.TrimSpace(v) == "" {
+			return fmt.Errorf("%s is required when adding a profile with flags", name)
+		}
+	}
+	id := config.SlugifyID(strings.TrimSpace(f.id))
+	if id == "" {
+		return fmt.Errorf("--id must contain letters or digits")
+	}
+	np := config.NamedProfile{ID: id}
+	if err := f.apply(&np); err != nil {
+		return err
+	}
+	var err error
+	if np.Mail, err = f.mail(nil); err != nil {
+		return err
+	}
+	configPath := resolveConfigPath()
+	if err := config.Update(configPath, func(cfg *config.Config) error {
+		profiles := cfg.GetProfiles()
+		for _, p := range profiles {
+			if strings.EqualFold(p.ID, id) {
+				return fmt.Errorf("profile %q already exists", id)
+			}
+		}
+		cfg.Profiles = append(profiles, np)
+		return nil
+	}); err != nil {
+		return fmt.Errorf("failed to save config: %w", err)
+	}
+	fmt.Printf("✅ Added profile %q\nUse it with: delistd send --profile %s\n", id, id)
 	return nil
 }
 
@@ -231,7 +230,7 @@ func runProfileAdd() error {
 	return nil
 }
 
-func runProfileEdit(id string, flags profileEditFlags) error {
+func runProfileEdit(id string, flags profileFlags) error {
 	reader := bufio.NewReader(os.Stdin)
 	configPath := resolveConfigPath()
 
@@ -248,6 +247,9 @@ func runProfileEdit(id string, flags profileEditFlags) error {
 	if flags.any() {
 		updated := existing
 		if err := flags.apply(&updated); err != nil {
+			return err
+		}
+		if updated.Mail, err = flags.mail(existing.Mail); err != nil {
 			return err
 		}
 		return saveEditedProfile(configPath, existing.ID, updated)
