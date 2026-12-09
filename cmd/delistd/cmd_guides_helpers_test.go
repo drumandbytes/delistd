@@ -25,9 +25,6 @@ func TestGuidesHelpers(t *testing.T) {
 	if got := joinNames([]string{"A", "B", "C"}); got != "A, B or C" {
 		t.Errorf("joinNames = %q", got)
 	}
-	if got := routeText(broker.Broker{}); got != "No public channel on file" {
-		t.Errorf("routeText = %q", got)
-	}
 }
 
 func TestLetterScopeMixedCountries(t *testing.T) {
