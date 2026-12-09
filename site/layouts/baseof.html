@@ -32,7 +32,7 @@
   <a class="brand" href="{{ "/" | relLangURL }}">delistd</a>
   {{ partial "nav.html" . }}
   {{ partial "langmenu.html" . }}
-  <a class="findbar" href="{{ "/brokers/" | relURL }}">{{ i18n "search_brokers" }}</a>
+  <a class="findbar" href="{{ partial "brokers-url.html" . }}">{{ i18n "search_brokers" }}</a>
   <a class="btn btn--primary" href="https://github.com/drumandbytes/delistd/releases">{{ i18n "download" }}</a>
  </div>
 </header>

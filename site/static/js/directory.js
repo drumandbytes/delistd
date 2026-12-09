@@ -15,6 +15,10 @@
     cat.appendChild(o);
   });
 
+  // ?region=eu+global (set by the links on translated pages) opens the list on that region
+  var preset = new URLSearchParams(location.search).get("region");
+  if (preset && Array.prototype.some.call(region.options, function (o) { return o.value === preset || o.text === preset; })) region.value = preset;
+
   function filter() {
     var term = q.value.trim().toLowerCase();
     var reg = region.value, ct = cat.value, cur = curatedOnly.checked;
@@ -22,7 +26,7 @@
     rows.forEach(function (r) {
       var d = r.dataset;
       var hide = (term && d.n.indexOf(term) === -1) ||
-        (reg && d.r !== reg) ||
+        (reg && (reg === "eu+global" ? d.r !== "eu" && d.r !== "global" : d.r !== reg)) ||
         (ct && d.c !== ct) ||
         (cur && !("g" in d));
       r.hidden = !!hide;
@@ -35,4 +39,5 @@
     el.addEventListener("input", filter);
     el.addEventListener("change", filter);
   });
+  filter();
 })();
