@@ -138,6 +138,11 @@ Every key, the templates ([docs/templates.md](docs/templates.md)), the inbox sec
 
 ## Account deletion checklist
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/images/accounts-dark.png">
+  <img src=".github/images/accounts-light.png" alt="The Accounts tab: services grouped by category, with My accounts marked" width="800">
+</picture>
+
 Many services (social media, shopping, dating, travel) don't take a removal email. Delistd keeps a checklist of where to delete the account or ask for your data to be deleted on each one: `delistd social` on the command line, or the Accounts tab in the web UI. It shows what applies in your country first and lets you mark the accounts you have. Nothing is sent anywhere. It is a list of links, not legal advice. For the ten services that take a deletion request by email, there is an optional composer (off by default; you edit and click send, once per service per 25 days) that also reads the replies and can file, mark read or label them (`inbox.account_replies`). [docs/account-checklist.md](docs/account-checklist.md), or [browse it online](https://delistd.dev/accounts/?ref=delistd-readme).
 
 ## Security

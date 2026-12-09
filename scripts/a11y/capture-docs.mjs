@@ -33,6 +33,7 @@ for (const scheme of ["light", "dark"]) {
     ["/", ".github/images", "dashboard", 545],
     ["/automation", ".github/images", "automation-approvals", 520],
     ["/brokers", ".github/images", "brokers", 640],
+    ["/accounts", ".github/images", "accounts", 640],
   ]) {
     const page = await session(scheme, 1280, height);
     await dismissBanners(page, seeded + path);

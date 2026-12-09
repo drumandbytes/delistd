@@ -31,6 +31,8 @@ email:
 options:
   template: gdpr
   send_mode: manual
+social:
+  enabled: true
 `
 
 func main() {
@@ -71,6 +73,9 @@ func main() {
 	for i, t := range []history.TaskType{history.TaskManualForm, history.TaskCaptcha, history.TaskConfirm, history.TaskReview} {
 		must(s.AddPendingTask(&history.PendingTask{ProfileID: "default", BrokerID: rows[6].id, BrokerName: fmt.Sprintf("Example Data Co %d", i+1),
 			TaskType: t, FormURL: "https://privacy.example-data.test/optout", Status: "pending", ReviewReason: "reply is ambiguous"}))
+	}
+	for id, mark := range map[string]string{"facebook": history.AccountHave, "pinterest": history.AccountDeleted, "telegram": history.AccountHave} {
+		must(s.SetAccountMark("default", id, mark))
 	}
 	must(s.CreateBatchApproval(history.BatchApproval{PlanID: "b7c0f3e91d2a4c58", ProfileID: "default", Digest: "d",
 		Preview:   `{"profile_fields":{"first_name":"Jane","last_name":"Doe","email":"jane@example.com","country":"Latvia"},"forms":[{"broker":"Example Data Co","url":"https://privacy.example-data.test/optout"}],"emails":[]}`,

@@ -6,6 +6,11 @@ Delistd does not delete anything for you here. Each step is a link you open your
 
 ## Using it
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/.github/images/accounts-dark.png">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/.github/images/accounts-light.png" alt="The Accounts tab: services grouped by category, with My accounts marked" width="800">
+</picture>
+
 **Web UI:** the Accounts tab. It shows the popular services for your profile's country, grouped by category. Search or pick a category to reach everything. Services tied to another country come after yours, under "The rest", marked with their countries, so nothing is hidden. "I have an account" and "I deleted it" on a row keep a list under "My accounts".
 
 **CLI:** `delistd social` prints the categories and the popular names. `delistd social <name>` shows the steps in order (export your data, deactivate, delete, request deletion). `--all`, `--category` and `--country` list more; `--mark have|deleted|clear` and `--mine` track your accounts. See [commands.md](commands.md).
