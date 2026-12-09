@@ -97,15 +97,15 @@ La page vous guide à travers trois écrans.
 
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-dark.png">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-light.png" alt="Écran Your Information" width="420">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-fr-dark.webp">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-fr-light.webp" alt="Écran Your Information" width="420">
 </picture>
 
 **2. Your Information.** Saisissez votre nom, votre adresse e-mail et, idéalement, votre adresse et votre pays. Les courtiers s'en servent pour rapprocher les demandes de leurs fiches : plus ces informations sont exactes, plus de fiches sont retrouvées. Elles restent sur votre ordinateur. Les champs facultatifs (téléphone, date de naissance, anciens noms) aident mais ne sont pas obligatoires.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-dark.png">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-light.png" alt="Écran Connect Your Email avec Gmail sélectionné" width="420">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-fr-dark.webp">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-fr-light.webp" alt="Écran Connect Your Email avec Gmail sélectionné" width="420">
 </picture>
 
 **3. Connect Your Email.**

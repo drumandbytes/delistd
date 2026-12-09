@@ -97,15 +97,15 @@ Puslapis veda jus per tris ekranus.
 
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-dark.png">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-light.png" alt="Ekranas „Your Information“" width="420">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-lt-dark.webp">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-lt-light.webp" alt="Ekranas „Your Information“" width="420">
 </picture>
 
 **2. Your Information.** Įveskite savo vardą, el. pašto adresą ir, geriausia, adresą bei šalį. Brokeriai pagal juos suderina prašymus su įrašais, todėl kuo tikslesni duomenys, tuo daugiau įrašų randama. Tai lieka jūsų kompiuteryje. Neprivalomi laukai (telefonas, gimimo data, buvę vardai) padeda, bet nėra būtini.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-dark.png">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-light.png" alt="Ekranas „Connect Your Email“ su pasirinktu Gmail" width="420">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-lt-dark.webp">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-lt-light.webp" alt="Ekranas „Connect Your Email“ su pasirinktu Gmail" width="420">
 </picture>
 
 **3. Connect Your Email.**

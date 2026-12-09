@@ -97,15 +97,15 @@ brew install --cask drumandbytes/tap/delistd
 
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-dark.png">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-light.png" alt="Экран Your Information" width="420">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-ru-dark.webp">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-ru-light.webp" alt="Экран Your Information" width="420">
 </picture>
 
 **2. Your Information.** Введите имя, адрес электронной почты и, по возможности, адрес проживания и страну. Брокеры сопоставляют запросы с записями по этим данным, поэтому чем они точнее, тем больше записей будет найдено. Они остаются на вашем компьютере. Необязательные поля (телефон, дата рождения, прежние имена) помогают, но не требуются.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-dark.png">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-light.png" alt="Экран Connect Your Email с выбранным Gmail" width="420">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-ru-dark.webp">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-ru-light.webp" alt="Экран Connect Your Email с выбранным Gmail" width="420">
 </picture>
 
 **3. Connect Your Email.**

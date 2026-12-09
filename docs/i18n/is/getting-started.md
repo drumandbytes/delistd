@@ -97,15 +97,15 @@ Síðan leiðir þig í gegnum þrjá skjái.
 
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-dark.png">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-light.png" alt="Your Information screen" width="420">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-is-dark.webp">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-is-light.webp" alt="Your Information screen" width="420">
 </picture>
 
 **2. Your Information.** Sláðu inn nafn þitt, netfang og helst heimilisfang og land. Gagnamiðlarar nota þetta til að tengja beiðnir við færslur, svo því nákvæmari sem upplýsingarnar eru, því fleiri færslur finnast. Þetta helst á tölvunni þinni. Valfrjálsir reitir (sími, fæðingardagur, fyrri nöfn) hjálpa en eru ekki nauðsynlegir.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-dark.png">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-light.png" alt="Connect Your Email screen with Gmail selected" width="420">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-is-dark.webp">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-is-light.webp" alt="Connect Your Email screen with Gmail selected" width="420">
 </picture>
 
 **3. Connect Your Email.**

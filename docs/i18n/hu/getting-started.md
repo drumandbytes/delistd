@@ -97,15 +97,15 @@ Az oldal három képernyőn vezeti végig.
 
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-dark.png">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-light.png" alt="Az Your Information képernyő" width="420">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-hu-dark.webp">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-hu-light.webp" alt="Az Your Information képernyő" width="420">
 </picture>
 
 **2. Your Information.** Adja meg a nevét, az e-mail-címét és lehetőleg a lakcímét és az országát. Az adatkereskedők ezek alapján párosítják a kérelmeket a rekordokhoz, így minél pontosabbak, annál több rekordot találnak meg. Ez az Ön számítógépén marad. A nem kötelező mezők (telefonszám, születési dátum, korábbi nevek) segítenek, de nem szükségesek.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-dark.png">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-light.png" alt="A Connect Your Email képernyő kiválasztott Gmaillel" width="420">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-hu-dark.webp">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-hu-light.webp" alt="A Connect Your Email képernyő kiválasztott Gmaillel" width="420">
 </picture>
 
 **3. Connect Your Email.**

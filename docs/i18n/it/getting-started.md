@@ -97,15 +97,15 @@ La pagina la accompagna attraverso tre schermate.
 
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-dark.png">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-light.png" alt="Schermata Le sue informazioni" width="420">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-it-dark.webp">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-it-light.webp" alt="Schermata Le sue informazioni" width="420">
 </picture>
 
 **2. Le sue informazioni.** Inserisca nome, indirizzo email e, idealmente, indirizzo e Paese. I broker usano questi dati per associare le richieste ai record, quindi più sono accurati, più record vengono trovati. Restano sul suo computer. I campi facoltativi (telefono, data di nascita, nomi precedenti) aiutano ma non sono obbligatori.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-dark.png">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-light.png" alt="Schermata Collega la tua email con Gmail selezionato" width="420">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-it-dark.webp">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-it-light.webp" alt="Schermata Collega la tua email con Gmail selezionato" width="420">
 </picture>
 
 **3. Colleghi la sua email.**

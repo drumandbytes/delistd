@@ -97,15 +97,15 @@ Siden leder deg gjennom tre skjermbilder.
 
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-dark.png">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-light.png" alt="Skjermbildet Your Information" width="420">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-no-dark.webp">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-no-light.webp" alt="Skjermbildet Your Information" width="420">
 </picture>
 
 **2. Your Information.** Skriv inn navnet ditt, e-postadressen din og helst adressen og landet ditt. Meglerne bruker disse til å finne frem til oppføringene dine, så jo mer nøyaktige de er, desto flere oppføringer blir funnet. Dette blir på datamaskinen din. Valgfrie felt (telefon, fødselsdato, tidligere navn) hjelper, men er ikke påkrevd.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-dark.png">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-light.png" alt="Skjermbildet Connect Your Email med Gmail valgt" width="420">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-no-dark.webp">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-no-light.webp" alt="Skjermbildet Connect Your Email med Gmail valgt" width="420">
 </picture>
 
 **3. Connect Your Email.**

@@ -97,15 +97,15 @@ Halaman ini memandu Anda melalui tiga layar.
 
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-dark.png">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-light.png" alt="Layar Informasi Anda" width="420">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-id-dark.webp">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-id-light.webp" alt="Layar Informasi Anda" width="420">
 </picture>
 
 **2. Informasi Anda.** Masukkan nama, alamat email, dan sebaiknya alamat serta negara Anda. Broker mencocokkan permintaan dengan data mereka memakai informasi ini, sehingga semakin akurat, semakin banyak data yang ditemukan. Data ini tetap berada di komputer Anda. Kolom opsional (telepon, tanggal lahir, nama lama) membantu tetapi tidak wajib.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-dark.png">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-light.png" alt="Layar Hubungkan Email Anda dengan Gmail terpilih" width="420">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-id-dark.webp">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-id-light.webp" alt="Layar Hubungkan Email Anda dengan Gmail terpilih" width="420">
 </picture>
 
 **3. Hubungkan email Anda.**

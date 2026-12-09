@@ -97,15 +97,15 @@ Stránka vás provede třemi obrazovkami.
 
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-dark.png">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-light.png" alt="Obrazovka Your Information" width="420">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-cs-dark.webp">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-cs-light.webp" alt="Obrazovka Your Information" width="420">
 </picture>
 
 **2. Your Information.** Zadejte své jméno, e-mailovou adresu a ideálně i adresu a zemi. Zprostředkovatelé podle nich přiřazují žádosti k záznamům, takže čím přesnější jsou, tím více záznamů se najde. Zůstává to ve vašem počítači. Nepovinná pole (telefon, datum narození, dřívější jména) pomáhají, ale nejsou nutná.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-dark.png">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-light.png" alt="Obrazovka Connect Your Email s vybraným Gmailem" width="420">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-cs-dark.webp">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-cs-light.webp" alt="Obrazovka Connect Your Email s vybraným Gmailem" width="420">
 </picture>
 
 **3. Connect Your Email.**

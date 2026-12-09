@@ -97,15 +97,15 @@ brew install --cask drumandbytes/tap/delistd
 
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-dark.png">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-light.png" alt="“您的信息”界面" width="420">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-zh-dark.webp">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-zh-light.webp" alt="“您的信息”界面" width="420">
 </picture>
 
 **2. 您的信息。**输入您的姓名、邮箱地址，最好还有您的地址和国家。经纪商依靠这些信息把请求与记录匹配起来，因此越准确，找到的记录就越多。这些信息保留在您的电脑上。可选字段（电话、出生日期、曾用名）有帮助，但不是必填。
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-dark.png">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-light.png" alt="已选择 Gmail 的“连接您的邮箱”界面" width="420">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-zh-dark.webp">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-zh-light.webp" alt="已选择 Gmail 的“连接您的邮箱”界面" width="420">
 </picture>
 
 **3. 连接您的邮箱。**

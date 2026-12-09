@@ -97,15 +97,15 @@ Die Seite führt Sie durch drei Bildschirme.
 
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-dark.png">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-light.png" alt="Bildschirm „Your Information“" width="420">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-de-dark.webp">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-de-light.webp" alt="Bildschirm „Your Information“" width="420">
 </picture>
 
 **2. Your Information.** Geben Sie Ihren Namen, Ihre E-Mail-Adresse und idealerweise Ihre Anschrift und Ihr Land ein. Broker ordnen Anfragen damit Datensätzen zu; je genauer die Angaben, desto mehr Datensätze werden gefunden. Das bleibt auf Ihrem Computer. Optionale Felder (Telefon, Geburtsdatum, frühere Namen) helfen, sind aber nicht erforderlich.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-dark.png">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-light.png" alt="Bildschirm „Connect Your Email“ mit ausgewähltem Gmail" width="420">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-de-dark.webp">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-de-light.webp" alt="Bildschirm „Connect Your Email“ mit ausgewähltem Gmail" width="420">
 </picture>
 
 **3. Connect Your Email.**

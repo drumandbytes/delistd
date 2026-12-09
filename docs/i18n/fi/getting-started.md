@@ -97,15 +97,15 @@ Sivu opastaa sinut kolmen näytön läpi.
 
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-dark.png">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-light.png" alt="Your Information screen" width="420">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-fi-dark.webp">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-fi-light.webp" alt="Your Information screen" width="420">
 </picture>
 
 **2. Your Information.** Syötä nimesi, sähköpostiosoitteesi ja mieluiten osoitteesi ja maasi. Välittäjät yhdistävät pyynnöt tietueisiin näiden avulla, joten mitä tarkempia ne ovat, sitä useampia tietueita löytyy. Tiedot pysyvät tietokoneellasi. Valinnaiset kentät (puhelin, syntymäaika, entiset nimet) auttavat mutta eivät ole pakollisia.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-dark.png">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-light.png" alt="Connect Your Email screen with Gmail selected" width="420">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-fi-dark.webp">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-fi-light.webp" alt="Connect Your Email screen with Gmail selected" width="420">
 </picture>
 
 **3. Connect Your Email.**

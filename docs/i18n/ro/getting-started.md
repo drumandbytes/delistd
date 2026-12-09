@@ -97,15 +97,15 @@ Pagina vă conduce prin trei ecrane.
 
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-dark.png">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-light.png" alt="Ecranul Your Information" width="420">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-ro-dark.webp">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-ro-light.webp" alt="Ecranul Your Information" width="420">
 </picture>
 
 **2. Your Information.** Introduceți numele, adresa de e-mail și, de preferat, adresa și țara. Brokerii potrivesc cererile cu înregistrările folosind aceste date, așa că cu cât sunt mai exacte, cu atât se găsesc mai multe înregistrări. Acestea rămân pe computerul dvs. Câmpurile opționale (telefon, data nașterii, nume anterioare) ajută, dar nu sunt obligatorii.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-dark.png">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-light.png" alt="Ecranul Connect Your Email cu Gmail selectat" width="420">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-ro-dark.webp">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-ro-light.webp" alt="Ecranul Connect Your Email cu Gmail selectat" width="420">
 </picture>
 
 **3. Connect Your Email.**

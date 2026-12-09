@@ -97,15 +97,15 @@ Lapa jūs ved cauri trim ekrāniem.
 
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-dark.png">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-light.png" alt="Ekrāns Your Information" width="420">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-lv-dark.webp">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-lv-light.webp" alt="Ekrāns Your Information" width="420">
 </picture>
 
 **2. Your Information.** Ievadiet savu vārdu, e-pasta adresi un, ja iespējams, adresi un valsti. Brokeri pēc šiem datiem saskaņo pieprasījumus ar ierakstiem, tāpēc, jo precīzāki tie ir, jo vairāk ierakstu tiek atrasts. Tas paliek jūsu datorā. Neobligātie lauki (tālrunis, dzimšanas datums, agrākie vārdi) palīdz, bet nav obligāti.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-dark.png">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-light.png" alt="Ekrāns Connect Your Email ar izvēlētu Gmail" width="420">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-lv-dark.webp">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-lv-light.webp" alt="Ekrāns Connect Your Email ar izvēlētu Gmail" width="420">
 </picture>
 
 **3. Connect Your Email.**

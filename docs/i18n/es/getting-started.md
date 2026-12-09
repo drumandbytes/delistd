@@ -97,15 +97,15 @@ La página le guía por tres pantallas.
 
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-dark.png">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-light.png" alt="Pantalla Your Information" width="420">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-es-dark.webp">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-es-light.webp" alt="Pantalla Your Information" width="420">
 </picture>
 
 **2. Your Information.** Introduzca su nombre, dirección de correo y, a ser posible, su dirección y país. Los corredores usan estos datos para localizar sus registros, así que cuanto más exactos sean, más registros se encontrarán. Esto permanece en su ordenador. Los campos opcionales (teléfono, fecha de nacimiento, nombres anteriores) ayudan, pero no son obligatorios.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-dark.png">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-light.png" alt="Pantalla Connect Your Email con Gmail seleccionado" width="420">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-es-dark.webp">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-es-light.webp" alt="Pantalla Connect Your Email con Gmail seleccionado" width="420">
 </picture>
 
 **3. Connect Your Email.**

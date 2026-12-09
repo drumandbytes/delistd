@@ -45,8 +45,8 @@ terminal. A client that auto-approves every tool therefore cannot start a batch
 or release a retry by itself.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/.github/images/automation-approvals-dark.png">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/.github/images/automation-approvals-light.png" alt="The Automation approvals page showing a pending batch with the profile fields, opt-out forms and emails the agent may use" width="800">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/.github/images/automation-approvals-dark.webp">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/.github/images/automation-approvals-light.webp" alt="The Automation approvals page showing a pending batch with the profile fields, opt-out forms and emails the agent may use" width="800">
 </picture>
 
 The separation has limits: `delistd mcp approve` refuses to run without a

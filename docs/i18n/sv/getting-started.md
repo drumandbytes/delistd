@@ -97,15 +97,15 @@ Sidan leder dig genom tre skärmar.
 
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-dark.png">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-light.png" alt="Skärmen Your Information" width="420">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-sv-dark.webp">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-sv-light.webp" alt="Skärmen Your Information" width="420">
 </picture>
 
 **2. Your Information.** Ange ditt namn, din e-postadress och helst din adress och ditt land. Brokerna använder dem för att koppla begäranden till poster, så ju mer korrekta de är, desto fler poster hittas. Det stannar på din dator. Valfria fält (telefon, födelsedatum, tidigare namn) hjälper men krävs inte.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-dark.png">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-light.png" alt="Skärmen Connect Your Email med Gmail valt" width="420">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-sv-dark.webp">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-sv-light.webp" alt="Skärmen Connect Your Email med Gmail valt" width="420">
 </picture>
 
 **3. Connect Your Email.**
