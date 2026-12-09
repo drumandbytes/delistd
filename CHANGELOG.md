@@ -1,5 +1,14 @@
 # Changelog
 
+## [3.2.1](https://github.com/drumandbytes/delistd/compare/v3.2.0...v3.2.1) (2026-12-09)
+
+
+### Bug Fixes
+
+* **browser:** fill textareas and submit typeless buttons, bump chromedp to 0.24.7 ([f19b2ff](https://github.com/drumandbytes/delistd/commit/f19b2ff10f9d7c026370577e109477066445ed3d))
+* **inbox:** return not-connected instead of dereferencing a nil client when tidying account replies ([c0b8531](https://github.com/drumandbytes/delistd/commit/c0b853149132b293a80a1010b53544311413ea26))
+* **mcp:** treat 'has not been received' as a failed submission, not a receipt ([6620335](https://github.com/drumandbytes/delistd/commit/6620335ed0817d57fe7809954d4718f93ee14b09))
+
 ## [3.2.0](https://github.com/drumandbytes/delistd/compare/v3.1.0...v3.2.0) (2026-12-08)
 
 
