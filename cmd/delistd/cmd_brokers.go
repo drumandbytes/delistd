@@ -35,14 +35,34 @@ func listBrokersCmd() *cobra.Command {
 }
 
 func addBrokerCmd() *cobra.Command {
-	return &cobra.Command{
+	var name, email, website, optOutURL, region, category string
+	cmd := &cobra.Command{
 		Use:   "add-broker",
 		Short: "Add a data broker that is missing from the list",
-		Long:  "Asks for a broker's details and adds it to your own broker list, which list updates never overwrite.",
+		Long: `Adds a broker to your own broker list, which list updates never overwrite.
+
+Without flags it asks for the details. Give --name (and the other flags) to add
+it without the questions, for scripts.
+
+Example:
+  delistd add-broker --name "Acme Data" --email privacy@acme.example --region eu --category marketing`,
 		RunE: func(cmd *cobra.Command, args []string) error {
+			if cmd.Flags().Changed("name") {
+				return addBroker(broker.Broker{Name: strings.TrimSpace(name), ID: broker.NewID(name), Email: strings.TrimSpace(email),
+					Website: strings.TrimSpace(website), OptOutURL: strings.TrimSpace(optOutURL),
+					Region: strings.TrimSpace(region), Category: strings.TrimSpace(category)})
+			}
 			return runAddBroker()
 		},
 	}
+	fl := cmd.Flags()
+	fl.StringVar(&name, "name", "", "broker name")
+	fl.StringVar(&email, "email", "", "privacy or removal email")
+	fl.StringVar(&website, "website", "", "website")
+	fl.StringVar(&optOutURL, "opt-out-url", "", "opt-out page URL")
+	fl.StringVar(&region, "region", "", "us, eu or global")
+	fl.StringVar(&category, "category", "", "category, e.g. people-search, marketing, background-check")
+	return cmd
 }
 
 func runListBrokers(regions, categories []string, search string, missingEmail, allCountries bool) error {
@@ -137,7 +157,12 @@ func runAddBroker() error {
 	b.OptOutURL = prompt(reader, "Opt-out URL (optional): ")
 	b.Region = prompt(reader, "Region (us/eu/global): ")
 	b.Category = prompt(reader, "Category (people-search/marketing/background-check): ")
+	return addBroker(b)
+}
 
+// addBroker checks b and saves it: to the list file being maintained, or to
+// the user's own entries.
+func addBroker(b broker.Broker) error {
 	if b.ID == "" {
 		return fmt.Errorf("broker name is required")
 	}
