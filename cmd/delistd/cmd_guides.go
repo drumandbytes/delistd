@@ -74,25 +74,19 @@ func placeholderProfile() config.Profile {
 
 var dateInText = regexp.MustCompile(`\b(\d{4}-\d{2}-\d{2})\b`)
 
-// guideEntry is one opt-out page's data. The site's content adapter lays it out.
+// guideEntry is one opt-out page's data. The site lays it out and writes every sentence
+// from its i18n files (site/layouts/partials/guide-body.md), English included.
 type guideEntry struct {
 	ID            string         `json:"id"`
 	Name          string         `json:"name"`
-	Title         string         `json:"title"`
-	Description   string         `json:"description"`
 	Region        string         `json:"region"`
 	Category      string         `json:"category"`
-	CategoryTitle string         `json:"category_title"`
-	CategoryLabel string         `json:"category_label,omitempty"`
-	CategoryIntro string         `json:"category_intro,omitempty"`
 	Email         string         `json:"email,omitempty"`
 	OptOutURL     string         `json:"opt_out_url,omitempty"`
 	LastChecked   string         `json:"last_checked,omitempty"`
 	Noindex       bool           `json:"noindex,omitempty"`
 	Notes         string         `json:"notes,omitempty"`
-	Timeline      string         `json:"timeline"`
-	Law           string         `json:"law"`
-	Route         string         `json:"route"`
+	Law           string         `json:"law,omitempty"` // names the law when neither GDPR nor the CCPA applies (Window "other")
 	NeedsID       bool           `json:"needs_id,omitempty"`
 	Parent        string         `json:"parent,omitempty"`
 	HQ            string         `json:"hq,omitempty"`
@@ -105,14 +99,13 @@ type guideEntry struct {
 	GDPR          string         `json:"gdpr,omitempty"`
 	CCPA          string         `json:"ccpa,omitempty"`
 	Scope         string         `json:"scope,omitempty"`
-	Where         string         `json:"where,omitempty"` // the broker's countries, shown instead of the region
+	Where         string         `json:"where,omitempty"` // the broker's countries in English, shown instead of the region
 	LocalLaw      string         `json:"local_law,omitempty"`
 
-	// For the translated pages: the English prose above stays the source of the English page,
-	// these name which sentence each translation picks.
+	// What the page's sentences are picked by; the wording itself is in site/i18n.
 	Langs     []string          `json:"langs,omitempty"`      // languages with a translated page; "en" is implied
 	WhereI18n map[string]string `json:"where_i18n,omitempty"` // Where, per language in Langs
-	Window    string            `json:"window"`               // eu, us, global: which deadline and law sentence
+	Window    string            `json:"window"`               // eu, us, global, other: which deadline and law sentence
 	RouteKind string            `json:"route_kind"`           // both, form, email, none
 }
 
@@ -189,57 +182,6 @@ var noindexedBrokers = map[string]bool{
 	"regis24":          true, // DE/AT-only credit bureau; explicit no-further-action reply
 }
 
-// timelineText names the deadline a broker's reply is legally bound by.
-// Region-gated: previously this sentence cited both GDPR's one month and the
-// CCPA's 45 days on every page, including e.g. a German-only credit bureau
-// with no CCPA exposure at all.
-func timelineText(region string) string {
-	switch region {
-	case "eu":
-		return "Under GDPR they must respond within one month."
-	case "us":
-		return "Under the CCPA, they must respond within 45 days."
-	default: // "global" - could be either, depending on the requester
-		return "Under GDPR they must respond within one month if you're in the EU/EEA/UK, or within 45 days under the CCPA if you're in the US."
-	}
-}
-
-// categoryInfo explains, per curated category, what these brokers do and what removal looks
-// like. Shared by every page in the category, so keep it general and true of all of them.
-var categoryInfo = map[string]struct{ Label, Intro string }{
-	"marketing":        {"Marketing-data broker", "Marketing-data brokers compile consumer or business contact data and audience segments for advertisers, usually without a public search site. Removal means an opt-out or deletion request to the company itself, and you may need to repeat it for each brand or affiliate it operates."},
-	"people-search":    {"People-search site", "People-search sites assemble public records (addresses, phone numbers, ages, relatives) into searchable profiles. Most have a web form, and many ask you to confirm by email. Profiles often reappear after a few months as the underlying records are re-ingested, so check again every 60-90 days."},
-	"background-check": {"Background-check company", "Background-check and screening companies sell reports built from court, address and employment records to employers, landlords and the public. Some are consumer reporting agencies, which gives you access and dispute rights as well as deletion, and the law can require them to keep some records. Ask for access first if you want to see what they hold."},
-	"financial-b2b":    {"Credit bureau or business-data provider", "Credit bureaus and business-data providers hold financial and company-contact data. Credit reporting is regulated, so erasure is often limited to data held beyond what the law requires; access, correction and objection rights usually still apply. Expect a longer, more formal reply than from a people-search site."},
-	"requires-id":      {"Broker that verifies identity first", "These brokers ask you to prove who you are before they act, usually with a copy of an ID or a verification form, so that nobody else can delete your record. Send only what their own page asks for, and cover or redact anything they do not need."},
-	"device-id-only":   {"Mobile and device-data broker", "These companies hold mobile advertising IDs, location and app data rather than names. Their forms usually need your device's advertising ID, so reset or delete it in your phone's privacy settings as well, otherwise a new ID starts collecting again."},
-}
-
-// lawText names the law that gives the requester a deletion right, by broker region.
-func lawText(region string) string {
-	switch region {
-	case "eu":
-		return "EU / EEA (GDPR Article 17)"
-	case "us":
-		return "United States (CCPA / CPRA and other state laws)"
-	default:
-		return "Global (GDPR Article 17 for EU/EEA/UK residents, CCPA / CPRA for California)"
-	}
-}
-
-func routeText(b broker.Broker) string {
-	switch {
-	case b.OptOutURL != "" && b.Email != "":
-		return "Web form, with an email fallback"
-	case b.OptOutURL != "":
-		return "Web form"
-	case b.Email != "":
-		return "Email"
-	default:
-		return "No public channel on file"
-	}
-}
-
 // relatedGuides returns up to n other guides from the same category: the ones that follow b in
 // name order, wrapping around, so every guide in a category gets about the same number of
 // incoming links. Noindexed brokers are not linked to.
@@ -264,53 +206,6 @@ func relatedGuides(b broker.Broker, curated []broker.Broker, n int) []relatedGui
 		out = append(out, relatedGuide{ID: o.ID, Name: o.Name})
 	}
 	return out
-}
-
-// guideDescription is the meta description / JSON-LD description for a
-// broker page - previously the site-wide default, verbatim, on every page.
-// onlyFor names the countries when neither GDPR nor the CCPA applies.
-func guideDescription(b broker.Broker, lastChecked string, hasLetter bool, onlyFor string) string {
-	var method string
-	switch {
-	case b.OptOutURL != "":
-		method = "submit their opt-out form"
-	case b.Email != "":
-		method = "email a data-removal request"
-	default:
-		method = "contact them directly"
-	}
-
-	var window string
-	switch {
-	case onlyFor != "":
-		window = "It only holds data on residents of " + onlyFor
-	case b.Region == "eu":
-		window = "GDPR gives them one month to respond"
-	case b.Region == "us":
-		window = "CCPA gives them 45 days to respond"
-	default:
-		window = "GDPR or CCPA applies depending on your location"
-	}
-
-	desc := fmt.Sprintf("How to opt out of %s: %s. %s.", b.Name, method, window)
-	if hasLetter {
-		desc += " Includes a ready-to-send request letter."
-	}
-	if lastChecked != "" {
-		desc = fmt.Sprintf("%s Checked %s.", desc, lastChecked)
-	}
-	return truncateRunes(desc, 160)
-}
-
-// truncateRunes cuts by rune, not byte: broker names carry accented
-// characters (Buró, Crédito, Investigación), and byte-slicing a UTF-8 string
-// can split one in half.
-func truncateRunes(s string, max int) string {
-	r := []rune(s)
-	if len(r) <= max {
-		return s
-	}
-	return strings.TrimSpace(string(r[:max-1])) + "…"
 }
 
 func runGuides(dataDir string) error {
@@ -339,42 +234,39 @@ func runGuides(dataDir string) error {
 	letters := map[string]map[string]string{} // language -> guide id -> localized GDPR letter
 	for _, b := range curated {
 		g := guideEntry{
-			ID: b.ID, Name: b.Name, Title: "How to opt out of " + b.Name,
-			Region: b.Region, Category: b.Category, CategoryTitle: titleCase(b.Category),
+			ID: b.ID, Name: b.Name, Region: b.Region, Category: b.Category,
 			Email: b.Email, OptOutURL: b.OptOutURL, Notes: b.Notes,
-			Timeline: timelineText(b.Region), Law: lawText(b.Region), Route: routeText(b),
 			Parent: b.Parent, HQ: b.HQ, Holds: b.Holds, Verification: b.Verification,
 			ResponseTime: b.ResponseTime, Researched: b.Researched, Sources: b.Sources,
 			Related: relatedGuides(b, curated, 5), Noindex: noindexedBrokers[b.ID],
+			NeedsID: strings.EqualFold(b.Category, "requires-id"),
 		}
 		if m := dateInText.FindStringSubmatch(b.Notes); m != nil {
 			g.LastChecked = m[1]
 		}
-		cat := strings.ToLower(b.Category)
-		g.CategoryLabel, g.CategoryIntro, g.NeedsID = categoryInfo[cat].Label, categoryInfo[cat].Intro, cat == "requires-id"
 		gdprOK, ccpaOK, scope, local, law := letterScope(b)
 		g.Scope, g.LocalLaw = scope, local
 		if len(b.Countries) > 0 {
 			g.Where = countryNames(b)
 		}
 		en := b
-		en.Language = "" // the guide pages are English
+		en.Language = "" // the English page shows the English letter
 		if gdpr, err := engine.Render("gdpr", pp, en); err == nil && gdprOK {
 			g.GDPR = gdpr.Body
 		}
 		if ccpa, err := engine.Render("ccpa", pp, b); err == nil && ccpaOK {
 			g.CCPA = ccpa.Body
 		}
-		onlyFor := ""
-		if !gdprOK && !ccpaOK {
-			g.Law, onlyFor = law, countryNames(b)
-			g.Timeline = "Set by that law, not by GDPR or the CCPA."
-		}
-		g.Description = guideDescription(b, g.LastChecked, g.GDPR != "" || g.CCPA != "", onlyFor)
 
-		g.Window = b.Region
-		if g.Window != "eu" && g.Window != "us" {
-			g.Window = "global"
+		// Which deadline and law sentence the page uses. Neither GDPR nor the CCPA: the broker's own
+		// national law, named in Law.
+		switch {
+		case !gdprOK && !ccpaOK:
+			g.Window, g.Law = "other", law
+		case b.Region == "eu" || b.Region == "us":
+			g.Window = b.Region
+		default:
+			g.Window = "global" // could be either, depending on the requester
 		}
 		switch {
 		case b.OptOutURL != "" && b.Email != "":
@@ -386,9 +278,7 @@ func runGuides(dataDir string) error {
 		default:
 			g.RouteKind = "none"
 		}
-		if !gdprOK && !ccpaOK {
-			g.Langs = nil // a national-law-only broker has nothing to say in an EU language
-		} else {
+		if g.Window != "other" { // a national-law-only broker has nothing to say in an EU language
 			g.Langs = guideLangs(b)
 		}
 		for _, lang := range g.Langs {
@@ -464,13 +354,4 @@ func runGuides(dataDir string) error {
 	fmt.Println("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━")
 	fmt.Printf("   %d guide(s) and a directory of %d brokers in %s\n", len(guides), len(dir), dataDir)
 	return nil
-}
-
-// titleCase turns "people-search" into "People Search".
-func titleCase(s string) string {
-	words := strings.Fields(strings.ReplaceAll(s, "-", " "))
-	for i, w := range words {
-		words[i] = strings.ToUpper(w[:1]) + w[1:]
-	}
-	return strings.Join(words, " ")
 }

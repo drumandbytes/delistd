@@ -1,6 +1,7 @@
-{{- /* Adds the translated opt-out guides to the current language's site. Called by content/brokers/_content.<lang>.gotmpl
-with the adapter as the context. A guide gets a page here only when its `langs` (from `delistd guides`) names this language. */ -}}
+{{- /* Adds the opt-out guides to the current language's site, English included. Called by content/brokers/_content*.gotmpl
+with the adapter as the context. A guide gets a page in a language only when its `langs` (from `delistd guides`) names it. */ -}}
 {{- $lang := site.Language.Lang -}}
+{{- $isEn := eq $lang "en" -}}
 {{- $letters := dict -}}
 {{- with index hugo.Data.guide_letters $lang }}{{ $letters = .letters }}{{ end -}}
 {{- $langsByID := dict -}}
@@ -18,26 +19,45 @@ with the adapter as the context. A guide gets a page here only when its `langs` 
   (dict "title" (i18n "guide_all_brokers") "url" ("/brokers/" | relLangURL)) -}}
 
 {{ range hugo.Data.guides.guides }}
-  {{ if in (.langs | default slice) $lang }}
+  {{ if or $isEn (in (.langs | default slice) $lang) }}
     {{ $g := . }}
+
+    {{/* The letter: localized when the language has a template, else the English one (with a note). English has no ph swap. */}}
     {{ $letter := "" }}
     {{ $letterEn := false }}
-    {{ with index $letters $g.id }}
-      {{ $letter = . }}
-      {{ range $from, $key := $ph }}{{ $letter = replace $letter $from (i18n $key) }}{{ end }}
+    {{ if $isEn }}
+      {{ $letter = .gdpr | default "" }}
     {{ else }}
-      {{ with $g.gdpr }}{{ $letter = . }}{{ $letterEn = true }}{{ end }}
+      {{ with index $letters $g.id }}
+        {{ $letter = . }}
+        {{ range $from, $key := $ph }}{{ $letter = replace $letter $from (i18n $key) }}{{ end }}
+      {{ else }}
+        {{ with $g.gdpr }}{{ $letter = . }}{{ $letterEn = true }}{{ end }}
+      {{ end }}
     {{ end }}
 
     {{ $related := slice }}
     {{ range .related }}
-      {{ if in (index $langsByID .id) $lang }}{{ $related = $related | append (dict "name" .name "url" (printf "/brokers/%s/" .id | relLangURL)) }}{{ end }}
+      {{ if or $isEn (in (index $langsByID .id) $lang) }}{{ $related = $related | append (dict "name" .name "url" (printf "/brokers/%s/" .id | relLangURL)) }}{{ end }}
     {{ end }}
 
-    {{ $data := merge $g (dict "letter" $letter "letter_en" $letterEn "related" $related "reading" $reading "english_url" (printf "/brokers/%s/" .id | relURL) "where_i18n_here" (index (.where_i18n | default dict) $lang)) }}
+    {{ $where := .where | default "" }}
+    {{ $scope := .scope | default "" }}
+    {{ if not $isEn }}
+      {{ $where = index (.where_i18n | default dict) $lang | default "" }}
+      {{ $scope = cond (ne $where "") (i18n "guide_scope" (dict "Name" (replace .name "<" "&lt;") "Where" $where)) "" }}
+    {{ end }}
 
-    {{ $method := i18n (printf "guide_desc_%s" (cond (in (slice "both" "form") .route_kind) "form" (cond (eq .route_kind "email") "email" "direct"))) }}
-    {{ $desc := i18n "guide_desc" (dict "Name" .name "Method" $method "Window" (i18n (printf "guide_desc_%s" .window) | strings.FirstUpper)) }}
+    {{ $data := merge $g (dict
+      "letter" $letter "letter_en" $letterEn "ccpa_here" (cond $isEn (.ccpa | default "") "")
+      "related" $related "reading" $reading "is_en" $isEn
+      "english_url" (printf "/brokers/%s/" .id | relURL)
+      "where_here" $where "scope_here" $scope) }}
+
+    {{ $method := "direct" }}
+    {{ if in (slice "both" "form") .route_kind }}{{ $method = "form" }}{{ else if eq .route_kind "email" }}{{ $method = "email" }}{{ end }}
+    {{ $window := i18n (printf "guide_desc_%s" .window) (dict "Where" (.where | default "")) | strings.FirstUpper }}
+    {{ $desc := i18n "guide_desc" (dict "Name" .name "Method" (i18n (printf "guide_desc_%s" $method)) "Window" $window) }}
     {{ if or .gdpr .ccpa }}{{ $desc = printf "%s %s" $desc (i18n "guide_desc_letter") }}{{ end }}
     {{ with .last_checked }}{{ $desc = printf "%s %s" $desc (i18n "guide_desc_checked" (dict "Date" .)) }}{{ end }}
 
@@ -49,7 +69,7 @@ with the adapter as the context. A guide gets a page here only when its `langs` 
       "title" (i18n "guide_title" (dict "Name" .name) | string)
       "description" ($desc | string | strings.Truncate 160)
       "params" $params
-      "content" (dict "mediaType" "text/markdown" "value" (partial "guide-body-i18n.md" $data))
+      "content" (dict "mediaType" "text/markdown" "value" (partial "guide-body.md" $data))
     }}
     {{ if .last_checked }}{{ $page = merge $page (dict "dates" (dict "lastmod" (time.AsTime .last_checked))) }}{{ end }}
     {{ $page = merge $page (dict "sitemap" (dict "priority" -1 "disable" (.noindex | default false))) }}

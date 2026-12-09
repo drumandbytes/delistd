@@ -1,62 +1,75 @@
-{{- /* The body of a "how to opt out" page; data comes from `delistd guides` (site/data/guides.json).
-A text template rendered as Markdown with raw HTML on, so broker free text gets "<" escaped:
-notes like "11880-<trade>.com" would otherwise be swallowed as tags. Only "<", so quotes still
-get typographer curls. */ -}}
-**{{ replace .name "<" "&lt;" }}** is a {{ .category_title }} data broker{{ if .where }} ({{ .where }}){{ else if eq .region "eu" }} (EU){{ else if eq .region "us" }} (US){{ end }}.
+{{- /* The body of a "how to opt out" page, in any language: the data is site/data/guides.json (written by
+`delistd guides`), every sentence comes from the page language's i18n file. guide-pages.html adds to the dict:
+letter (GDPR letter: localized, or the English one when the language has none), letter_en, ccpa_here, scope_here,
+where_here, is_en, related, reading, english_url.
+A text template rendered as Markdown with raw HTML on, so broker free text gets "<" escaped: notes like
+"11880-<trade>.com" would otherwise be swallowed as tags. Only "<", so quotes still get typographer curls.
+Broker free text (notes, holds, ...) is the broker's own English words and stays English. */ -}}
+{{- $n := replace .name "<" "&lt;" -}}
+{{- $cat := i18n (printf "cat_%s" (replace .category "-" "_")) -}}
+{{- $key := replace .category "-" "_" -}}
+{{ if not .is_en }}> {{ i18n "guide_translation_notice" (dict "Link" .english_url) }}
+
+{{ end -}}
+{{ if .where_here }}{{ i18n "guide_intro_where" (dict "Name" $n "Where" .where_here "Category" $cat) }}{{ else if eq .region "eu" }}{{ i18n "guide_intro_eu" (dict "Name" $n "Category" $cat) }}{{ else if eq .region "us" }}{{ i18n "guide_intro_us" (dict "Name" $n "Category" $cat) }}{{ else }}{{ i18n "guide_intro" (dict "Name" $n "Category" $cat) }}{{ end }}
 {{ with .notes }}
 > {{ replace . "<" "&lt;" }}
 {{ end }}
 
-## At a glance
+## {{ i18n "guide_h_glance" }}
 
-- **Type:** {{ .category_label }}
-- **Law that applies:** {{ .law }}
-- **How to opt out:** {{ .route }}
-- **Response deadline:** {{ .timeline }}
+{{ with i18n (printf "guide_type_%s" $key) }}- **{{ i18n "guide_type" }}:** {{ . }}
+{{ end -}}
+- **{{ i18n "guide_law" }}:** {{ if eq .window "other" }}{{ .law }}{{ else }}{{ i18n (printf "guide_law_%s" .window) }}{{ end }}
+- **{{ i18n "guide_route" }}:** {{ i18n (printf "guide_route_%s" .route_kind) }}
+- **{{ i18n "guide_deadline" }}:** {{ i18n (printf "guide_tl_%s" .window) }}
 {{- if .parent }}
-- **Operated by:** {{ replace .parent "<" "&lt;" }}{{ with .hq }}, {{ replace . "<" "&lt;" }}{{ end }}
+- **{{ i18n "guide_operated_by" }}:** {{ replace .parent "<" "&lt;" }}{{ with .hq }}, {{ replace . "<" "&lt;" }}{{ end }}
 {{- else if .hq }}
-- **Based in:** {{ replace .hq "<" "&lt;" }}
+- **{{ i18n "guide_based_in" }}:** {{ replace .hq "<" "&lt;" }}
 {{- end }}
 {{- with .holds }}
-- **Data they say they hold:** {{ replace . "<" "&lt;" }}
+- **{{ i18n "guide_holds" }}:** {{ replace . "<" "&lt;" }}
 {{- end }}
 {{- if .verification }}
-- **Identity check:** {{ replace .verification "<" "&lt;" }}
+- **{{ i18n "guide_identity" }}:** {{ replace .verification "<" "&lt;" }}
 {{- else if .needs_id }}
-- **Identity check:** expect to be asked for proof of identity
+- **{{ i18n "guide_identity" }}:** {{ i18n "guide_identity_expect" }}
 {{- end }}
 {{- with .response_time }}
-- **Response time in their policy:** {{ replace . "<" "&lt;" }}
+- **{{ i18n "guide_response_time" }}:** {{ replace . "<" "&lt;" }}
 {{- end }}
 
-## Opt out
+## {{ i18n "guide_h_optout" }}
 
-{{ with .scope }}> **Who this applies to:** {{ replace . "<" "&lt;" }}
+{{ with .scope_here }}> **{{ i18n "guide_who" }}** {{ replace . "<" "&lt;" }}
 
 {{ end -}}
+{{ $letterNote := or .letter .ccpa_here -}}
 {{ if .opt_out_url -}}
-1. Go to **[{{ replace .opt_out_url "<" "&lt;" }}]({{ .opt_out_url }})**.
-2. Follow their removal / suppression process. You may need to confirm by email or verify your identity.
-{{ with .email }}3. If the form fails, email **{{ replace . "<" "&lt;" }}**{{ if or $.gdpr $.ccpa }} with the request below{{ end }}.
+1. {{ i18n "guide_step1" (dict "URL" (replace .opt_out_url "<" "&lt;") "Link" .opt_out_url) }}
+2. {{ i18n "guide_step2" }}
+{{ with .email }}3. {{ if $letterNote }}{{ i18n "guide_step3_letter" (dict "Email" (replace . "<" "&lt;")) }}{{ else }}{{ i18n "guide_step3" (dict "Email" (replace . "<" "&lt;")) }}{{ end }}
 {{ end -}}
 {{ else if .email -}}
-Email **{{ replace .email "<" "&lt;" }}**{{ if or .gdpr .ccpa }} with the request below{{ end }}.
+{{ if $letterNote }}{{ i18n "guide_email_only_letter" (dict "Email" (replace .email "<" "&lt;")) }}{{ else }}{{ i18n "guide_email_only" (dict "Email" (replace .email "<" "&lt;")) }}{{ end }}
 {{ else -}}
-No public opt-out URL or email is on file for this broker yet. Try their website's privacy page, or contact them and cite the laws below.
+{{ i18n "guide_none" }}
 {{ end }}
-{{ if or .gdpr .ccpa }}
+{{ if $letterNote }}
 <details>
-<summary>Request letter templates</summary>
-{{ with .gdpr }}
-### GDPR request (EU/EEA residents)
-
+<summary>{{ i18n "guide_letters" }}</summary>
+{{ with .letter }}
+### {{ i18n "guide_letter_gdpr" }}
+{{ if $.letter_en }}
+{{ i18n "guide_letter_english" }}
+{{ end }}
 ```
 {{ . }}
 ```
 {{ end }}
-{{ with .ccpa }}
-### CCPA request (California residents)
+{{ with .ccpa_here }}
+### {{ i18n "guide_letter_ccpa" }}
 
 ```
 {{ . }}
@@ -67,30 +80,27 @@ No public opt-out URL or email is on file for this broker yet. Try their website
 {{ with .local_law }}
 {{ replace . "<" "&lt;" }}
 {{ end }}
-{{ with .category_intro }}
-## About {{ lower $.category_label }}s
+{{ with i18n (printf "guide_cat_%s" $key) }}
+## {{ i18n "guide_h_about" }}
 
 {{ . }}
 {{ end }}
 {{ with .sources }}
-## Sources
+## {{ i18n "guide_h_sources" }}
 
-Facts above come from the broker's own pages{{ with $.researched }}, read on {{ . }}{{ end }}:
+{{ if $.researched }}{{ i18n "guide_sources_date" (dict "Date" $.researched) }}{{ else }}{{ i18n "guide_sources" }}{{ end }}
 
 {{ range . }}- <{{ replace (replace . "<" "%3C") ">" "%3E" }}>
 {{ end }}{{ end }}
 {{ with .related }}
-## Related guides
+## {{ i18n "guide_h_related" }}
 
-{{ range . }}- [How to opt out of {{ replace .name "<" "&lt;" }}](/brokers/{{ .id }}/)
+{{ range . }}- [{{ i18n "guide_title" (dict "Name" (replace .name "<" "&lt;")) }}]({{ .url }})
 {{ end }}{{ end }}
-## Related reading
+## {{ i18n "guide_h_reading" }}
 
-- [Sending a GDPR Article 17 request](/guides/sending-a-gdpr-article-17-request/)
-- [When a broker ignores you](/guides/when-a-broker-ignores-you/)
-- [Opting out of advertising data brokers](/guides/opting-out-of-advertising-data-brokers/)
-- [All brokers Delistd covers](/brokers/)
-
+{{ range .reading }}- [{{ .title }}]({{ .url }})
+{{ end }}
 ---
 
-*Fill in the bracketed placeholders before sending. [Delistd](https://github.com/drumandbytes/delistd) can send this and track the reply for you, or you can send it yourself.*
+{{ i18n "guide_footer" }}

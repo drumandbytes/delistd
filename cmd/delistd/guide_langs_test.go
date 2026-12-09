@@ -22,6 +22,7 @@ func TestGuideLangs(t *testing.T) {
 		{"german bureau", broker.Broker{Region: "eu", Countries: []string{"DE", "AT"}}, []string{"de"}},
 		{"belgium has two", broker.Broker{Region: "eu", Countries: []string{"BE"}}, []string{"fr", "nl"}},
 		{"swiss only is not EU/EEA", broker.Broker{Region: "eu", Countries: []string{"CH"}}, nil},
+		{"country-scoped brokers skip the non-EU languages", broker.Broker{Region: "eu", Countries: []string{"FR"}}, []string{"fr"}},
 		{"uk and ireland read English", broker.Broker{Region: "eu", Countries: []string{"GB", "IE"}}, nil},
 		{"mixed EU and non-EU keeps the EU language", broker.Broker{Region: "eu", Countries: []string{"DE", "CH"}}, []string{"de"}},
 	}
@@ -33,8 +34,8 @@ func TestGuideLangs(t *testing.T) {
 
 	for _, r := range []string{"eu", "global"} {
 		got := guideLangs(broker.Broker{Region: r})
-		if len(got) != 23 || slices.Contains(got, "en") {
-			t.Errorf("region %s with no countries: got %d languages (%v), want the 23 EU/EEA ones", r, len(got), got)
+		if len(got) != 34 || slices.Contains(got, "en") || !slices.Contains(got, "ja") || !slices.Contains(got, "de") {
+			t.Errorf("region %s with no countries: got %d languages (%v), want all 34 non-English ones", r, len(got), got)
 		}
 	}
 }
@@ -124,8 +125,8 @@ func TestGuideAdaptersMatchLanguages(t *testing.T) {
 		got = append(got, name)
 	}
 	slices.Sort(got)
-	if want := euLangs(); !slices.Equal(got, want) {
-		t.Errorf("site/content/brokers adapters %v, want one per language in countryLangs %v", got, want)
+	if want := allGuideLangs(); !slices.Equal(got, want) {
+		t.Errorf("site/content/brokers adapters %v, want one per guide language %v", got, want)
 	}
 }
 

@@ -78,13 +78,8 @@ func TestRunGuidesData(t *testing.T) {
 	}
 
 	acme := guides["acme"]
-	if acme.Title != "How to opt out of Acme People Finder" || acme.LastChecked != "2026-08-01" ||
-		acme.CategoryTitle != "People Search" || acme.CategoryLabel != "People-search site" ||
-		acme.Route != "Web form, with an email fallback" || !strings.HasPrefix(acme.Law, "United States (CCPA") {
+	if acme.LastChecked != "2026-08-01" || acme.Window != "us" || acme.RouteKind != "both" || acme.Law != "" {
 		t.Errorf("acme entry: %+v", acme)
-	}
-	if !strings.Contains(acme.Description, "Includes a ready-to-send request letter.") {
-		t.Errorf("description does not mention the letters: %q", acme.Description)
 	}
 	for name, want := range map[string]string{"GDPR": "Article 17", "CCPA": "1798.105", "placeholder": "[your first name]"} {
 		if !strings.Contains(acme.GDPR+acme.CCPA, want) {
@@ -170,8 +165,7 @@ func TestGuidesResearchedFields(t *testing.T) {
 		t.Fatal("guide: true broker has no guide")
 	}
 	if g.Parent != "Ad Holdings Inc." || g.HQ != "Austin, USA" || g.Holds != "email addresses and device IDs" ||
-		g.Verification != "none stated" || g.ResponseTime != "45 days" || g.Researched != "2026-10-25" ||
-		g.CategoryLabel != "Marketing-data broker" {
+		g.Verification != "none stated" || g.ResponseTime != "45 days" || g.Researched != "2026-10-25" {
 		t.Errorf("researched fields not carried: %+v", g)
 	}
 	// An invalid source URL is dropped when the list is loaded.
@@ -212,8 +206,8 @@ func TestGuidesLetterScope(t *testing.T) {
 	if !strings.Contains(ch.Scope, "living in Switzerland") || !strings.Contains(ch.LocalLaw, "revFADP") || !strings.Contains(ch.Law, "Switzerland") {
 		t.Errorf("Swiss scope not stated: scope=%q local=%q law=%q", ch.Scope, ch.LocalLaw, ch.Law)
 	}
-	if strings.Contains(ch.Description, "GDPR") {
-		t.Errorf("description cites GDPR: %q", ch.Description)
+	if ch.Window != "other" {
+		t.Errorf("a Swiss-only page must not cite GDPR or the CCPA deadline: window %q", ch.Window)
 	}
 	de := g["de-only"]
 	if de.GDPR == "" || de.CCPA != "" || de.LocalLaw != "" || !strings.Contains(de.Scope, "Germany") {
