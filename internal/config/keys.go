@@ -184,7 +184,7 @@ func enumKey(name, help string, p func(*Config) *string, blankOK bool, values []
 		Get: func(c *Config) string { return *p(c) },
 		Set: func(c *Config, v string) error {
 			v = strings.ToLower(strings.TrimSpace(v))
-			if !(blankOK && v == "") && !slices.Contains(values, v) {
+			if (!blankOK || v != "") && !slices.Contains(values, v) {
 				return fmt.Errorf("%q is not one of %s", v, strings.Join(values, ", "))
 			}
 			if after != nil {
