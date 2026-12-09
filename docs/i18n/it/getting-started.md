@@ -105,7 +105,7 @@ La pagina la accompagna attraverso tre schermate.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-it-dark.webp">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-it-light.webp" alt="Schermata Collega la tua email con Gmail selezionato" width="420">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-it-light.webp" alt="Schermata Colleghi la Sua email con Gmail selezionato" width="420">
 </picture>
 
 **3. Colleghi la sua email.**
