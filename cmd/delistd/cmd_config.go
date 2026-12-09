@@ -1,7 +1,6 @@
 package main
 
 import (
-	"bufio"
 	"fmt"
 	"os"
 	"strings"
@@ -79,6 +78,14 @@ func configKey(name string) (config.Key, error) {
 	return config.Key{}, fmt.Errorf("%s", msg)
 }
 
+func existingConfigPath() (string, error) {
+	path := resolveConfigPath()
+	if _, err := os.Stat(path); err != nil {
+		return "", fmt.Errorf("no config at %s (run `delistd init` first)", path)
+	}
+	return path, nil
+}
+
 func loadConfigForRead() (*config.Config, error) {
 	cfg, err := config.LoadWithoutPasswords(resolveConfigPath())
 	if err != nil {
@@ -126,9 +133,9 @@ func runConfigSet(name, value string) error {
 			return fmt.Errorf("custom template: %w", err)
 		}
 	}
-	path := resolveConfigPath()
-	if _, err := os.Stat(path); err != nil {
-		return fmt.Errorf("no config at %s (run `delistd init` first)", path)
+	path, err := existingConfigPath()
+	if err != nil {
+		return err
 	}
 	if err := config.Update(path, func(c *config.Config) error { return k.Set(c, value) }); err != nil {
 		return fmt.Errorf("%s: %w", k.Name, err)
@@ -155,9 +162,9 @@ func runConfigListEdit(name, value string, add bool) error {
 	if value == "" || strings.Contains(value, ",") {
 		return fmt.Errorf("give exactly one entry")
 	}
-	path := resolveConfigPath()
-	if _, err := os.Stat(path); err != nil {
-		return fmt.Errorf("no config at %s (run `delistd init` first)", path)
+	path, err := existingConfigPath()
+	if err != nil {
+		return err
 	}
 	err = config.Update(path, func(c *config.Config) error {
 		var kept []string
@@ -208,8 +215,8 @@ func runConfigSecret(name string) error {
 	}
 	value, err := readSecret(name + ": ")
 	if err != nil {
-		line, rerr := bufio.NewReader(os.Stdin).ReadString('\n')
-		if rerr != nil && line == "" {
+		line, rerr := readStdinLine()
+		if rerr != nil {
 			return fmt.Errorf("read the password from a terminal or pipe it on stdin: %w", rerr)
 		}
 		value = line
@@ -218,9 +225,9 @@ func runConfigSecret(name string) error {
 	if value == "" {
 		return fmt.Errorf("an empty password was not saved")
 	}
-	path := resolveConfigPath()
-	if _, err := os.Stat(path); err != nil {
-		return fmt.Errorf("no config at %s (run `delistd init` first)", path)
+	path, err := existingConfigPath()
+	if err != nil {
+		return err
 	}
 	err = config.Update(path, func(c *config.Config) error {
 		pw, auth := secretKeys[name](c)

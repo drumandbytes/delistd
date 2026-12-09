@@ -351,16 +351,21 @@ Type=oneshot
 ExecStart=%s
 `, strings.Join(quoted, " "))
 	// Persistent=true runs a slot missed while the machine was off.
+	step := config.Schedule{IntervalHours: j.Hours}.Hours()
+	calendar := fmt.Sprintf("*-*-* 00/%d:07:00", step)
+	if step == 24 {
+		calendar = "*-*-* 00:07:00" // a step of 24 is past the hour field's range
+	}
 	timer = fmt.Sprintf(`[Unit]
 Description=Run Delistd %s
 
 [Timer]
-OnCalendar=*-*-* 00/%d:07:00
+OnCalendar=%s
 Persistent=true
 
 [Install]
 WantedBy=timers.target
-`, EveryFor(j.Hours), config.Schedule{IntervalHours: j.Hours}.Hours())
+`, EveryFor(j.Hours), calendar)
 	return service, timer
 }
 

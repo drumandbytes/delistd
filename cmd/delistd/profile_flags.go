@@ -4,7 +4,9 @@ import (
 	"bufio"
 	"cmp"
 	"fmt"
+	"maps"
 	"os"
+	"slices"
 	"strings"
 	"time"
 
@@ -136,8 +138,9 @@ func (f profileFlags) apply(p *config.NamedProfile) error {
 	if p.Email != "" && email.ValidateEmail(p.Email) != nil {
 		return fmt.Errorf("%q isn't a valid email address", p.Email)
 	}
-	for _, msg := range config.ValidateProfileFields(p.Profile, time.Now()) {
-		return fmt.Errorf("%s", msg)
+	if msgs := config.ValidateProfileFields(p.Profile, time.Now()); len(msgs) > 0 {
+		keys := slices.Sorted(maps.Keys(msgs))
+		return fmt.Errorf("%s", msgs[keys[0]])
 	}
 	for _, e := range p.AdditionalEmails {
 		if email.ValidateEmail(e) != nil {
@@ -183,9 +186,14 @@ func (f profileFlags) mail(existing *config.MailConfig) (*config.MailConfig, err
 		}
 	}
 	if p.ID == "custom" {
-		imapHost = f.imapHost
+		// keep the stored inbox server unless a flag changes it
+		var prevInbox config.InboxConfig
+		if existing != nil && existing.Inbox != nil {
+			prevInbox = *existing.Inbox
+		}
+		imapHost = cmp.Or(f.imapHost, prevInbox.Server)
 		if imapHost != "" {
-			imapPort = cmp.Or(f.imapPort, imapPort, 993)
+			imapPort = cmp.Or(f.imapPort, prevInbox.Port, 993)
 		}
 	}
 	addr := cmp.Or(f.mailAddress, prev.From)
@@ -198,11 +206,11 @@ func (f profileFlags) mail(existing *config.MailConfig) (*config.MailConfig, err
 	}
 	password := prev.SMTP.Password
 	if f.mailPasswordStdin {
-		line, err := bufio.NewReader(os.Stdin).ReadString('\n')
-		if err != nil && line == "" {
+		line, err := readStdinLine()
+		if err != nil {
 			return nil, fmt.Errorf("--mail-password-stdin: no password on stdin: %w", err)
 		}
-		password = strings.TrimRight(line, "\r\n")
+		password = line
 	}
 	if password == "" {
 		return nil, fmt.Errorf("the mail account needs a password: add --mail-password-stdin and pipe it in")
@@ -218,6 +226,15 @@ func (f profileFlags) mail(existing *config.MailConfig) (*config.MailConfig, err
 	inbox := &config.InboxConfig{Enabled: true, Provider: provider, Server: imapHost, Port: imapPort, Email: user, Password: password}
 	config.ApplyInboxDefaults(inbox)
 	return &config.MailConfig{Email: &e, Inbox: inbox}, nil
+}
+
+// readStdinLine reads one line from stdin without its line ending.
+func readStdinLine() (string, error) {
+	line, err := bufio.NewReader(os.Stdin).ReadString('\n')
+	if err != nil && line == "" {
+		return "", err
+	}
+	return strings.TrimRight(line, "\r\n"), nil
 }
 
 func (f profileFlags) anyMailExceptRemove() bool {
