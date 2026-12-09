@@ -1,9 +1,12 @@
 {{- /* The translated twin of guide-body.md. Same data (site/data/guides.json), but every sentence comes from the
 language's i18n file; the English page keeps its text in cmd/delistd/cmd_guides.go. Extra keys on the dict:
-letter (localized GDPR letter, or the English one when the language has none), letter_en, related, reading.
+letter (localized GDPR letter, or the English one when the language has none), letter_en, related, reading,
+english_url (the notice at the top points there: the translation is AI-drafted and the English page prevails).
 Broker free text (notes, holds, ...) is English: it is the broker's own words. */ -}}
 {{- $n := replace .name "<" "&lt;" -}}
 {{- $cat := i18n (printf "cat_%s" (replace .category "-" "_")) -}}
+> {{ i18n "guide_translation_notice" (dict "Link" .english_url) }}
+
 {{ if .where_i18n_here }}{{ i18n "guide_intro_where" (dict "Name" $n "Where" .where_i18n_here "Category" $cat) }}{{ else if eq .region "eu" }}{{ i18n "guide_intro_eu" (dict "Name" $n "Category" $cat) }}{{ else if eq .region "us" }}{{ i18n "guide_intro_us" (dict "Name" $n "Category" $cat) }}{{ else }}{{ i18n "guide_intro" (dict "Name" $n "Category" $cat) }}{{ end }}
 {{ with .notes }}
 > {{ replace . "<" "&lt;" }}
