@@ -97,15 +97,15 @@ brew install --cask drumandbytes/tap/delistd
 
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-dark.png">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-light.png" alt="お客様の情報の画面" width="420">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-ja-dark.webp">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-ja-light.webp" alt="お客様の情報の画面" width="420">
 </picture>
 
 **2. お客様の情報。** お名前、メールアドレス、できれば住所と国を入力します。ブローカーはこれらを使ってリクエストを記録と照合するため、正確であるほど多くの記録が見つかります。これらはお使いのコンピューターに残ります。任意の項目(電話番号、生年月日、旧姓)は役に立ちますが、必須ではありません。
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-dark.png">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-light.png" alt="Gmail を選択したメールアカウント接続の画面" width="420">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-ja-dark.webp">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-ja-light.webp" alt="Gmail を選択したメールアカウント接続の画面" width="420">
 </picture>
 
 **3. メールアカウントの接続。**

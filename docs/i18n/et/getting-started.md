@@ -97,15 +97,15 @@ Leht juhatab teid läbi kolme ekraani.
 
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-dark.png">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-light.png" alt="Ekraan Your Information" width="420">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-et-dark.webp">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-et-light.webp" alt="Ekraan Your Information" width="420">
 </picture>
 
 **2. Your Information.** Sisestage oma nimi, e-posti aadress ja ideaalis ka aadress ja riik. Vahendajad seovad taotlused kirjetega nende järgi, seega mida täpsemad need on, seda rohkem kirjeid leitakse. See jääb teie arvutisse. Valikulised väljad (telefon, sünniaeg, varasemad nimed) aitavad, kuid ei ole kohustuslikud.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-dark.png">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-light.png" alt="Ekraan Connect Your Email, kus on valitud Gmail" width="420">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-et-dark.webp">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-et-light.webp" alt="Ekraan Connect Your Email, kus on valitud Gmail" width="420">
 </picture>
 
 **3. Connect Your Email.**

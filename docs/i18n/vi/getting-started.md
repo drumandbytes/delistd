@@ -97,15 +97,15 @@ Trang này dẫn bạn qua ba màn hình.
 
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-dark.png">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-light.png" alt="Màn hình Thông tin của bạn" width="420">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-vi-dark.webp">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-vi-light.webp" alt="Màn hình Thông tin của bạn" width="420">
 </picture>
 
 **2. Thông tin của bạn.** Nhập tên, địa chỉ email và, nếu có thể, địa chỉ và quốc gia của bạn. Các nhà môi giới dùng những thông tin này để đối chiếu yêu cầu với hồ sơ, nên càng chính xác thì càng nhiều hồ sơ được tìm thấy. Thông tin này ở lại trên máy tính của bạn. Các trường tùy chọn (điện thoại, ngày sinh, tên cũ) có ích nhưng không bắt buộc.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-dark.png">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-light.png" alt="Màn hình Kết nối email của bạn với Gmail được chọn" width="420">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-vi-dark.webp">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-vi-light.webp" alt="Màn hình Kết nối email của bạn với Gmail được chọn" width="420">
 </picture>
 
 **3. Kết nối email của bạn.**

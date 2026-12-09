@@ -97,15 +97,15 @@ Stranica vas vodi kroz tri zaslona.
 
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-dark.png">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-light.png" alt="Zaslon Your Information" width="420">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-hr-dark.webp">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-hr-light.webp" alt="Zaslon Your Information" width="420">
 </picture>
 
 **2. Vaši podaci.** Unesite svoje ime, e-adresu i, idealno, adresu i zemlju. Posrednici pomoću njih povezuju zahtjeve sa zapisima, pa što su točniji, to se više zapisa pronađe. Ovo ostaje na vašem računalu. Neobavezna polja (telefon, datum rođenja, prijašnja imena) pomažu, ali nisu obavezna.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-dark.png">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-light.png" alt="Zaslon Connect Your Email s odabranim Gmailom" width="420">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-hr-dark.webp">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-hr-light.webp" alt="Zaslon Connect Your Email s odabranim Gmailom" width="420">
 </picture>
 
 **3. Povežite svoju e-poštu.**

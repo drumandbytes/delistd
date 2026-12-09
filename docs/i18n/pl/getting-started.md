@@ -97,15 +97,15 @@ Strona prowadzi Cię przez trzy ekrany.
 
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-dark.png">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-light.png" alt="Ekran Your Information" width="420">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-pl-dark.webp">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-pl-light.webp" alt="Ekran Your Information" width="420">
 </picture>
 
 **2. Your Information.** Wpisz swoje imię i nazwisko, adres e-mail oraz, najlepiej, adres i kraj. Brokerzy dopasowują wnioski do rekordów na podstawie tych danych, więc im są dokładniejsze, tym więcej rekordów zostanie znalezionych. Zostaje to na Twoim komputerze. Pola opcjonalne (telefon, data urodzenia, dawne nazwiska) pomagają, ale nie są wymagane.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-dark.png">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-light.png" alt="Ekran Connect Your Email z wybranym Gmailem" width="420">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-pl-dark.webp">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-pl-light.webp" alt="Ekran Connect Your Email z wybranym Gmailem" width="420">
 </picture>
 
 **3. Connect Your Email.**

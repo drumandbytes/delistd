@@ -97,15 +97,15 @@ De pagina leidt u door drie schermen.
 
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-dark.png">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-light.png" alt="Scherm Uw gegevens" width="420">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-nl-dark.webp">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-nl-light.webp" alt="Scherm Uw gegevens" width="420">
 </picture>
 
 **2. Uw gegevens.** Voer uw naam, e-mailadres en bij voorkeur uw adres en land in. Brokers koppelen verzoeken aan dossiers met behulp hiervan, dus hoe nauwkeuriger ze zijn, hoe meer dossiers worden gevonden. Dit blijft op uw computer. Optionele velden (telefoon, geboortedatum, vorige namen) helpen maar zijn niet verplicht.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-dark.png">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-light.png" alt="Scherm Uw e-mail koppelen met Gmail geselecteerd" width="420">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-nl-dark.webp">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-nl-light.webp" alt="Scherm Uw e-mail koppelen met Gmail geselecteerd" width="420">
 </picture>
 
 **3. Uw e-mail koppelen.**

@@ -97,15 +97,15 @@ Siden fører dig gennem tre skærmbilleder.
 
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-dark.png">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-light.png" alt="Skærmbilledet Your Information" width="420">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-da-dark.webp">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-da-light.webp" alt="Skærmbilledet Your Information" width="420">
 </picture>
 
 **2. Your Information.** Indtast dit navn, din e-mailadresse og helst din adresse og dit land. Mæglerne matcher anmodninger med poster ud fra disse, så jo mere præcise de er, desto flere poster bliver fundet. Det bliver på din computer. Valgfrie felter (telefon, fødselsdato, tidligere navne) hjælper, men er ikke påkrævet.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-dark.png">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-light.png" alt="Skærmbilledet Connect Your Email med Gmail valgt" width="420">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-da-dark.webp">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-da-light.webp" alt="Skærmbilledet Connect Your Email med Gmail valgt" width="420">
 </picture>
 
 **3. Connect Your Email.**

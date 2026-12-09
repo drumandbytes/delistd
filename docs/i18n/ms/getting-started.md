@@ -97,15 +97,15 @@ Halaman itu membimbing anda melalui tiga skrin.
 
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-dark.png">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-light.png" alt="Skrin Maklumat Anda" width="420">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-ms-dark.webp">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-ms-light.webp" alt="Skrin Maklumat Anda" width="420">
 </picture>
 
 **2. Maklumat Anda.** Masukkan nama, alamat e-mel dan, sebaik-baiknya, alamat serta negara anda. Broker memadankan permintaan dengan rekod menggunakan ini, jadi semakin tepat maklumat itu, semakin banyak rekod ditemui. Ia kekal pada komputer anda. Medan pilihan (telefon, tarikh lahir, nama terdahulu) membantu tetapi tidak diwajibkan.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-dark.png">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-light.png" alt="Skrin Sambungkan E-mel Anda dengan Gmail dipilih" width="420">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-ms-dark.webp">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-ms-light.webp" alt="Skrin Sambungkan E-mel Anda dengan Gmail dipilih" width="420">
 </picture>
 
 **3. Sambungkan E-mel Anda.**

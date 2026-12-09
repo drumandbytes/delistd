@@ -97,15 +97,15 @@ brew install --cask drumandbytes/tap/delistd
 
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-dark.png">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-light.png" alt="Οθόνη Your Information" width="420">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-el-dark.webp">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-el-light.webp" alt="Οθόνη Your Information" width="420">
 </picture>
 
 **2. Your Information.** Καταχωρίστε το όνομά σας, τη διεύθυνση email και, κατά προτίμηση, τη διεύθυνση και τη χώρα σας. Οι μεσίτες αντιστοιχίζουν τα αιτήματα με τις εγγραφές τους βάσει αυτών, επομένως όσο πιο ακριβή είναι, τόσο περισσότερες εγγραφές βρίσκονται. Αυτά μένουν στον υπολογιστή σας. Τα προαιρετικά πεδία (τηλέφωνο, ημερομηνία γέννησης, παλαιότερα ονόματα) βοηθούν αλλά δεν είναι υποχρεωτικά.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-dark.png">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-light.png" alt="Οθόνη Connect Your Email με επιλεγμένο το Gmail" width="420">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-el-dark.webp">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-el-light.webp" alt="Οθόνη Connect Your Email με επιλεγμένο το Gmail" width="420">
 </picture>
 
 **3. Connect Your Email.**

@@ -27,8 +27,8 @@ If Delistd saves you time, [star the repo](https://github.com/drumandbytes/delis
 Works worldwide, with a focus on the EU/EEA, the UK and the US. The web interface comes in 35 languages, and GDPR letters go out in the broker's own language where a translation exists ([docs/languages.md](docs/languages.md)). Brokers that only hold one country's data are hidden for everyone else, and credit bureaus are included for access and correction requests; they will not delete real credit history.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset=".github/images/dashboard-dark.png">
-  <img src=".github/images/dashboard-light.png" alt="Delistd dashboard" width="800">
+  <source media="(prefers-color-scheme: dark)" srcset=".github/images/dashboard-dark.webp">
+  <img src=".github/images/dashboard-light.webp" alt="Delistd dashboard" width="800">
 </picture>
 
 Brokers such as Spokeo, BeenVerified and Whitepages sell this data usually without people knowing. Services like Incogni and DeleteMe send opt-outs for $100+ a year and hold your details to do it. Delistd sends the same kind of requests from your own account, so nobody else holds them. See [how it compares](https://delistd.dev/compare/?ref=delistd-readme).
@@ -139,8 +139,8 @@ Every key, the templates ([docs/templates.md](docs/templates.md)), the inbox sec
 ## Account deletion checklist
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset=".github/images/accounts-dark.png">
-  <img src=".github/images/accounts-light.png" alt="The Accounts tab: services grouped by category, with My accounts marked" width="800">
+  <source media="(prefers-color-scheme: dark)" srcset=".github/images/accounts-dark.webp">
+  <img src=".github/images/accounts-light.webp" alt="The Accounts tab: services grouped by category, with My accounts marked" width="800">
 </picture>
 
 Many services (social media, shopping, dating, travel) don't take a removal email. Delistd keeps a checklist of where to delete the account or ask for your data to be deleted on each one: `delistd social` on the command line, or the Accounts tab in the web UI. It shows what applies in your country first and lets you mark the accounts you have. Nothing is sent anywhere. It is a list of links, not legal advice. For the ten services that take a deletion request by email, there is an optional composer (off by default; you edit and click send, once per service per 25 days) that also reads the replies and can file, mark read or label them (`inbox.account_replies`). [docs/account-checklist.md](docs/account-checklist.md), or [browse it online](https://delistd.dev/accounts/?ref=delistd-readme).

@@ -97,15 +97,15 @@ brew install --cask drumandbytes/tap/delistd
 
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-dark.png">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-light.png" alt="شاشة Your Information" width="420">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-ar-dark.webp">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-ar-light.webp" alt="شاشة Your Information" width="420">
 </picture>
 
 **2. Your Information.** أدخل اسمك وعنوان بريدك الإلكتروني، ويفضّل عنوانك وبلدك. يطابق الوسطاء الطلبات مع السجلات بالاعتماد على هذه البيانات، فكلما كانت أدق، عُثر على سجلات أكثر. وتبقى هذه البيانات على حاسوبك. والحقول الاختيارية (الهاتف وتاريخ الميلاد والأسماء السابقة) مفيدة لكنها غير مطلوبة.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-dark.png">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-light.png" alt="شاشة Connect Your Email مع تحديد Gmail" width="420">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-ar-dark.webp">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-ar-light.webp" alt="شاشة Connect Your Email مع تحديد Gmail" width="420">
 </picture>
 
 **3. Connect Your Email.**

@@ -97,15 +97,15 @@ Windows може да покаже син екран „Windows protected your P
 
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-dark.png">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-light.png" alt="Екранът Your Information" width="420">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-bg-dark.webp">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-bg-light.webp" alt="Екранът Your Information" width="420">
 </picture>
 
 **2. Your Information.** Въведете името, имейл адреса и, в идеалния случай, адреса и държавата си. Брокерите съпоставят исканията със записи по тези данни, така че колкото по-точни са, толкова повече записи се намират. Те остават на вашия компютър. Незадължителните полета (телефон, дата на раждане, предишни имена) помагат, но не са задължителни.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-dark.png">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-light.png" alt="Екранът Connect Your Email с избран Gmail" width="420">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-bg-dark.webp">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-bg-light.webp" alt="Екранът Connect Your Email с избран Gmail" width="420">
 </picture>
 
 **3. Connect Your Email.**

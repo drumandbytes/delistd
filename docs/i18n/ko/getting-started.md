@@ -97,15 +97,15 @@ brew install --cask drumandbytes/tap/delistd
 
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-dark.png">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-light.png" alt="내 정보 화면" width="420">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-ko-dark.webp">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-ko-light.webp" alt="내 정보 화면" width="420">
 </picture>
 
 **2. 내 정보.** 이름, 이메일 주소, 가능하면 주소와 국가를 입력합니다. 브로커는 이 정보로 요청을 기록과 대조하므로 정확할수록 더 많은 기록이 발견됩니다. 이 정보는 내 컴퓨터에 머뭅니다. 선택 항목(전화번호, 생년월일, 이전 이름)은 도움이 되지만 필수는 아닙니다.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-dark.png">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-light.png" alt="Gmail이 선택된 이메일 연결 화면" width="420">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-ko-dark.webp">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-ko-light.webp" alt="Gmail이 선택된 이메일 연결 화면" width="420">
 </picture>
 
 **3. 이메일 연결.**

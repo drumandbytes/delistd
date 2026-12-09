@@ -97,15 +97,15 @@ Sayfa sizi üç ekranda yönlendirir.
 
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-dark.png">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-light.png" alt="Bilgileriniz ekranı" width="420">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-tr-dark.webp">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-tr-light.webp" alt="Bilgileriniz ekranı" width="420">
 </picture>
 
 **2. Bilgileriniz.** Adınızı, e-posta adresinizi ve mümkünse adresinizi ve ülkenizi girin. Aracılar talepleri kayıtlarla bunlar sayesinde eşleştirir; ne kadar doğru olurlarsa o kadar çok kayıt bulunur. Bunlar bilgisayarınızda kalır. İsteğe bağlı alanlar (telefon, doğum tarihi, eski adlar) yardımcı olur ancak zorunlu değildir.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-dark.png">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-light.png" alt="Gmail seçili E-postanızı Bağlayın ekranı" width="420">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-tr-dark.webp">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-tr-light.webp" alt="Gmail seçili E-postanızı Bağlayın ekranı" width="420">
 </picture>
 
 **3. E-postanızı Bağlayın.**
