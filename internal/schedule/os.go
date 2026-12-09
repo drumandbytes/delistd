@@ -31,8 +31,7 @@ var (
 	executable  = os.Executable
 )
 
-// slotsFor are the local hours the OS job fires at, on minute 7, for a cycle
-// every hours hours.
+// slotsFor: local hours the OS job fires at (minute 7) for an N-hour interval.
 func slotsFor(hours int) []int {
 	step := config.Schedule{IntervalHours: hours}.Hours()
 	var slots []int
@@ -59,7 +58,7 @@ func EveryFor(hours int) string {
 // interval.
 func NextOSRun(now time.Time) time.Time { return NextOSRunEvery(now, 0) }
 
-// NextOSRunEvery is NextOSRun for a job that runs every hours hours.
+// NextOSRunEvery is NextOSRun for a job installed with an N-hour interval.
 func NextOSRunEvery(now time.Time, hours int) time.Time {
 	day := time.Date(now.Year(), now.Month(), now.Day(), 0, 7, 0, 0, now.Location())
 	for d := 0; d < 2; d++ {

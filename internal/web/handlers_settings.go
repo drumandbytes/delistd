@@ -37,7 +37,6 @@ type automationView struct {
 	Success   bool
 }
 
-// intervalChoice is one option of the Automation card's interval select.
 type intervalChoice struct {
 	Hours    int
 	Label    string // "every 6 hours"
@@ -382,7 +381,6 @@ func (s *Server) handleSettingsOptions(w http.ResponseWriter, r *http.Request) {
 	s.renderSettings(w, r, map[string]interface{}{"OptionsMessage": "Request options saved.", "OptionsSuccess": true})
 }
 
-// handleSettingsPipeline saves the browser-automation settings.
 func (s *Server) handleSettingsPipeline(w http.ResponseWriter, r *http.Request) {
 	limitFormBody(w, r)
 	fail := func(msg string) {

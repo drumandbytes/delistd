@@ -9,7 +9,7 @@ The web UI is available in 35 languages (footer picker, else the browser's langu
 | Task | CLI | Web UI |
 |---|---|---|
 | First-time setup | `init` | Setup wizard |
-| Profiles (add, edit, delete) | `profile` | Settings, Profiles |
+| Profiles (add, edit, delete) | `profile add\|edit\|remove`, a flag for every field and for the profile's own mail account | Settings, Profiles |
 | Country (stored as ISO code) | prompts accept a name or code | dropdown |
 | Account deletion checklist, with "I have it" / "deleted" marks per profile | `social` (`--mark`, `--mine`) | Accounts tab |
 | Account deletion email for services that take requests by email (opt-in), with replies matched in a scan | `social <name> --email [--send]` | Accounts tab, "Write the deletion email" |
@@ -28,7 +28,7 @@ The web UI is available in 35 languages (footer picker, else the browser's langu
 | Re-run the reply classifier | `monitor --reclassify` | Pipeline, Reclassify |
 | Clear dead broker addresses (bounces) | `cleanup-bounces [--remove]` | Pipeline, Check bounces, Clear |
 | Drafts to send by hand, in bulk | `draft -o dir` | Brokers, Download drafts (.zip) |
-| Settings (`options.*`, `inbox.*`, `pipeline.*`, `schedule.enabled`, `email.*` apart from passwords) | `config list\|get\|set` | Settings (Request Options, Browser Automation, Inbox Monitoring, Automation, Edit Email Settings) |
+| Settings (`options.*`, `inbox.*`, `pipeline.*`, `schedule.*`, `social.*`, `email.*`) | `config list\|get\|set`, `config add\|rm` for lists, `config secret` for mail passwords | Settings (Request Options, Browser Automation, Inbox Monitoring, Automation, Edit Email Settings) |
 | Config edited elsewhere | read on each run | reloaded automatically while serving |
 
 ## Web UI pages
