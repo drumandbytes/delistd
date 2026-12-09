@@ -19,6 +19,12 @@
   var preset = new URLSearchParams(location.search).get("region");
   if (preset && Array.prototype.some.call(region.options, function (o) { return o.value === preset || o.text === preset; })) region.value = preset;
 
+  var guides = Array.prototype.slice.call(document.querySelectorAll(".guide-links li[data-r]"));
+
+  function inRegion(r, reg) {
+    return !reg || (reg === "eu+global" ? r === "eu" || r === "global" : r === reg);
+  }
+
   function filter() {
     var term = q.value.trim().toLowerCase();
     var reg = region.value, ct = cat.value, cur = curatedOnly.checked;
@@ -26,12 +32,13 @@
     rows.forEach(function (r) {
       var d = r.dataset;
       var hide = (term && d.n.indexOf(term) === -1) ||
-        (reg && (reg === "eu+global" ? d.r !== "eu" && d.r !== "global" : d.r !== reg)) ||
+        !inRegion(d.r, reg) ||
         (ct && d.c !== ct) ||
         (cur && !("g" in d));
       r.hidden = !!hide;
       if (!hide) shown++;
     });
+    guides.forEach(function (g) { g.hidden = !inRegion(g.dataset.r, reg); });
     count.textContent = shown + " of " + rows.length + " brokers";
   }
 
