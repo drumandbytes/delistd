@@ -39,7 +39,7 @@
       if (!hide) shown++;
     });
     guides.forEach(function (g) { g.hidden = !inRegion(g.dataset.r, reg); });
-    count.textContent = shown + " of " + rows.length + " brokers";
+    count.textContent = count.dataset.template.replace("{shown}", shown).replace("{total}", rows.length);
   }
 
   [q, region, cat, curatedOnly].forEach(function (el) {

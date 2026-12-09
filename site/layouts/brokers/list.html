@@ -1,39 +1,43 @@
 {{ define "main" }}
+{{- /* The guide pages exist in English only, so the guide list and the links come from the default site; everything around them is translated. */ -}}
+{{ $guides := where site.Sites.Default.RegularPages "Section" "brokers" }}
+{{ $all := hugo.Data.brokers.brokers }}
 <div class="prose wide">
-  <p class="crumb"><a href="{{ "/" | relURL }}">Home</a> <span class="sep" aria-hidden="true">/</span> {{ "Broker directory" }}</p>
-  <h1>Broker directory</h1>
-  <p>Delistd sends removal requests to {{ len hugo.Data.brokers.brokers }} data brokers. {{ len .Pages }} of them
-  have a full opt-out guide, listed below and marked <strong>guide</strong> in the
-  full list. The rest are mostly advertising / data-append brokers you remove with
-  the same GDPR or CCPA email — see
-  <a href="{{ "/guides/opting-out-of-advertising-data-brokers/" | relURL }}">the adtech guide</a>.</p>
-  <p class="meta">The list is a work in progress — new brokers appear, contact
-  details change. Missing one, or spotted a bad address?
-  <a href="https://github.com/drumandbytes/delistd/issues/new">Let us know.</a></p>
+  <p class="crumb"><a href="{{ "/" | relLangURL }}">{{ i18n "crumb_home" }}</a> <span class="sep" aria-hidden="true">/</span> {{ .Title }}</p>
+  <h1>{{ .Title }}</h1>
+  <p>{{ i18n "dir_intro" (dict "Total" (len $all) "Guides" (len $guides)) }}
+  <a href="{{ "/guides/opting-out-of-advertising-data-brokers/" | relURL }}">{{ i18n "dir_adtech_link" }}</a></p>
+  <p class="meta">{{ i18n "dir_wip" }}
+  <a href="https://github.com/drumandbytes/delistd/issues/new">{{ i18n "dir_tell_us" }}</a></p>
 
-  <h2>Opt-out guides</h2>
+  <h2>{{ i18n "dir_guides_h" }}</h2>
   <ul class="guide-links">
-    {{ range .Pages.ByTitle }}
+    {{ range $guides.ByTitle }}
     <li data-r="{{ .Params.region }}"><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
     {{ end }}
   </ul>
 
-  <h2>Full broker list</h2>
+  <h2>{{ i18n "dir_full_h" }}</h2>
   <div class="filters">
-    <input type="search" id="q" placeholder="Filter by name…" autocomplete="off">
-    <select id="region" aria-label="Region"><option value="">All regions</option><option>us</option><option>eu</option><option>global</option><option value="eu+global">eu and global</option></select>
-    <select id="cat" aria-label="Category"><option value="">All categories</option></select>
-    <label><input type="checkbox" id="curatedonly"> Guides only</label>
+    <input type="search" id="q" placeholder="{{ i18n "dir_filter_name" }}" aria-label="{{ i18n "dir_filter_name" }}" autocomplete="off">
+    <select id="region" aria-label="{{ i18n "home_sheet_region" }}">
+      <option value="">{{ i18n "dir_all_regions" }}</option>
+      <option value="us">{{ i18n "region_us" }}</option>
+      <option value="eu">{{ i18n "region_eu" }}</option>
+      <option value="global">{{ i18n "region_global" }}</option>
+      <option value="eu+global">{{ i18n "dir_region_eu_global" }}</option>
+    </select>
+    <select id="cat" aria-label="{{ i18n "dir_category" }}"><option value="">{{ i18n "dir_all_categories" }}</option></select>
+    <label><input type="checkbox" id="curatedonly"> {{ i18n "dir_guides_only" }}</label>
   </div>
-  {{ $all := hugo.Data.brokers.brokers }}
-  <p class="meta"><span id="count">{{ len $all }} of {{ len $all }} brokers</span></p>
+  <p class="meta"><span id="count" data-template="{{ i18n "dir_count" (dict "Shown" "{shown}" "Total" "{total}") }}">{{ i18n "dir_count" (dict "Shown" (len $all) "Total" (len $all)) }}</span></p>
 
-  <div class="table-scroll" role="region" aria-label="Broker list" tabindex="0">
+  <div class="table-scroll" role="region" aria-label="{{ i18n "dir_table_aria" }}" tabindex="0">
   <table class="dir">
-    <thead><tr><th scope="col">Broker</th><th scope="col">Region</th><th scope="col">Category</th><th scope="col">Opt out</th></tr></thead>
+    <thead><tr><th scope="col">{{ i18n "home_sheet_broker" }}</th><th scope="col">{{ i18n "home_sheet_region" }}</th><th scope="col">{{ i18n "dir_category" }}</th><th scope="col">{{ i18n "home_sheet_optout" }}</th></tr></thead>
     <tbody id="rows">
     {{- range $all }}
-    <tr data-n="{{ lower .name }}" data-r="{{ .region }}" data-c="{{ .category }}"{{ if .curated }} data-g{{ end }}><td>{{ if .curated }}<a href="{{ printf "/brokers/%s/" .id | relURL }}">{{ .name }}</a> <span class="tag">guide</span>{{ else }}{{ .name }}{{ end }}</td><td>{{ .region }}</td><td>{{ .category }}</td><td>{{ if .opt_out_url }}<a href="{{ .opt_out_url }}" rel="nofollow noopener">form</a>{{ else if .email }}email {{ .email }}{{ else }}—{{ end }}</td></tr>
+    <tr data-n="{{ lower .name }}" data-r="{{ .region }}" data-c="{{ .category }}"{{ if .curated }} data-g{{ end }}><td>{{ if .curated }}<a href="{{ printf "/brokers/%s/" .id | relURL }}">{{ .name }}</a> <span class="tag">{{ i18n "dir_tag_guide" }}</span>{{ else }}{{ .name }}{{ end }}</td><td>{{ if eq .region "global" }}{{ i18n "region_global" }}{{ else }}{{ upper .region }}{{ end }}</td><td>{{ .category }}</td><td>{{ if .opt_out_url }}<a href="{{ .opt_out_url }}" rel="nofollow noopener">{{ i18n "dir_cell_form" }}</a>{{ else if .email }}{{ i18n "dir_cell_email" }} {{ .email }}{{ else }}—{{ end }}</td></tr>
     {{- end }}
     </tbody>
   </table>
