@@ -1,6 +1,9 @@
 package config
 
-import "strings"
+import (
+	"slices"
+	"strings"
+)
 
 // Options are the sending and broker-selection settings.
 type Options struct {
@@ -59,4 +62,25 @@ type Schedule struct {
 	// Enabled makes a running `delistd serve` run a cycle every 6 hours. It is
 	// ignored while the OS job is installed.
 	Enabled bool `yaml:"enabled,omitempty"`
+	// IntervalHours is how often a cycle runs, in every mode: one of
+	// IntervalChoices, 0 meaning the default of 6. An installed OS job keeps
+	// its old slots until `delistd schedule install` runs again.
+	IntervalHours int `yaml:"interval_hours,omitempty"`
+}
+
+// IntervalChoices are the hours between cycles that fit evenly into a day,
+// so the OS job's slots land on the same times every day.
+var IntervalChoices = []int{1, 2, 3, 4, 6, 8, 12, 24}
+
+// DefaultIntervalHours is six rather than 24: the send cap is a rolling 24h
+// window, so a run exactly a day after the last one sends nothing.
+const DefaultIntervalHours = 6
+
+// Hours is the hours between cycles; a value that is not one of
+// IntervalChoices means the default.
+func (s Schedule) Hours() int {
+	if !slices.Contains(IntervalChoices, s.IntervalHours) {
+		return DefaultIntervalHours
+	}
+	return s.IntervalHours
 }

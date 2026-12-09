@@ -103,6 +103,18 @@
                 {{if not .Next.IsZero}}{{template "partials/info-row.html" (dict "Label" "Next run" "Value" (print "Around " (.Next.Format "Jan 2, 15:04")) "Last" true)}}{{end}}
             </div>
 
+            <form method="POST" action="/settings/automation#automation" class="flex flex-wrap gap-3 items-end mb-4">
+                {{$.CSRFField}}
+                <input type="hidden" name="action" value="interval">
+                <div>
+                    <label for="interval_hours" class="label">How often</label>
+                    <select id="interval_hours" name="interval_hours" class="input">
+                        {{range .Choices}}<option value="{{.Hours}}"{{if .Selected}} selected{{end}}>{{.Label}}</option>{{end}}
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-secondary">Save</button>
+            </form>
+
             <div class="flex flex-wrap gap-3">
                 {{if .Supported}}
                 <form method="POST" action="/settings/automation#automation">

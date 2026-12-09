@@ -52,7 +52,11 @@ func (s *Server) cycleDue() bool {
 	}
 	// The state file is shared with the CLI and the OS job, so a recent
 	// cycle from any mode counts, and restarting serve doesn't trigger one.
-	return st == nil || time.Since(st.LastRun) >= schedule.Interval
+	hours := 0
+	if cfg := s.getConfig(); cfg != nil {
+		hours = cfg.Schedule.IntervalHours
+	}
+	return st == nil || time.Since(st.LastRun) >= schedule.IntervalFor(hours)
 }
 
 // startCycle launches one cycle in the background. It returns false if one

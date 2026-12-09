@@ -28,11 +28,20 @@ type automationView struct {
 	Enabled   bool // in-app scheduler turned on (schedule.enabled)
 	Running   bool // a cycle holds the lock right now
 	Every     string
+	Hours     int // hours between cycles (schedule.interval_hours)
+	Choices   []intervalChoice
 	Last      *schedule.State
 	LastVia   string
 	Next      time.Time // zero when nothing is scheduled
 	Message   string
 	Success   bool
+}
+
+// intervalChoice is one option of the Automation card's interval select.
+type intervalChoice struct {
+	Hours    int
+	Label    string // "every 6 hours"
+	Selected bool
 }
 
 func (s *Server) automationView() automationView {
@@ -41,20 +50,24 @@ func (s *Server) automationView() automationView {
 		Installed: s.osInstalled(),
 		Legacy:    schedule.LegacyInstalled(),
 		Running:   s.cycleInProgress(),
-		Every:     schedule.Every,
 	}
 	if cfg := s.getConfig(); cfg != nil {
 		v.Enabled = cfg.Schedule.Enabled
+		v.Hours = cfg.Schedule.IntervalHours
+	}
+	v.Every, v.Hours = schedule.EveryFor(v.Hours), config.Schedule{IntervalHours: v.Hours}.Hours()
+	for _, h := range config.IntervalChoices {
+		v.Choices = append(v.Choices, intervalChoice{Hours: h, Label: schedule.EveryFor(h), Selected: h == v.Hours})
 	}
 	if st, err := schedule.LoadState(s.dataDir); err == nil && st != nil {
 		v.Last = st
 		v.LastVia = map[string]string{"os": "OS scheduler", "serve": "this web app", "once": "delistd auto --once", "loop": "delistd auto"}[st.Mode]
 		if v.Enabled && !v.Installed {
-			v.Next = st.LastRun.Add(schedule.Interval)
+			v.Next = st.LastRun.Add(schedule.IntervalFor(v.Hours))
 		}
 	}
 	if v.Installed {
-		v.Next = schedule.NextOSRun(time.Now())
+		v.Next = schedule.NextOSRunEvery(time.Now(), v.Hours)
 	}
 	return v
 }
@@ -84,10 +97,35 @@ func (s *Server) handleSettingsAutomation(w http.ResponseWriter, r *http.Request
 		}
 		s.config.Store(&newCfg)
 		if newCfg.Schedule.Enabled {
-			s.renderAutomationMessage(w, r, "Automation is on. Delistd runs "+schedule.Every+" while this web app is open.", true)
+			s.renderAutomationMessage(w, r, "Automation is on. Delistd runs "+schedule.EveryFor(newCfg.Schedule.IntervalHours)+" while this web app is open.", true)
 		} else {
 			s.renderAutomationMessage(w, r, "In-app automation is off.", true)
 		}
+
+	case "interval":
+		defer s.lockConfig()()
+		cfg := s.getConfig()
+		if cfg == nil {
+			s.renderAutomationMessage(w, r, "Finish setup before changing the interval.", false)
+			return
+		}
+		hours, err := strconv.Atoi(r.FormValue("interval_hours"))
+		if err != nil || !slices.Contains(config.IntervalChoices, hours) {
+			s.renderAutomationMessage(w, r, "Pick one of the listed intervals.", false)
+			return
+		}
+		newCfg := *cfg
+		newCfg.Schedule.IntervalHours = hours
+		if err := s.saveConfig(&newCfg); err != nil {
+			s.renderAutomationMessage(w, r, "Failed to save configuration: "+err.Error(), false)
+			return
+		}
+		s.config.Store(&newCfg)
+		msg := "Delistd now runs " + schedule.EveryFor(hours) + "."
+		if s.osInstalled() {
+			msg += " The scheduled job keeps its old times until you remove it and schedule it again."
+		}
+		s.renderAutomationMessage(w, r, msg, true)
 
 	case "install":
 		cfg := s.getConfig()
@@ -107,7 +145,7 @@ func (s *Server) handleSettingsAutomation(w http.ResponseWriter, r *http.Request
 			s.renderAutomationMessage(w, r, "Couldn't install the scheduled job: "+err.Error(), false)
 			return
 		}
-		s.renderAutomationMessage(w, r, "Scheduled. Your OS now runs Delistd "+schedule.Every+", even when this web app is closed.", true)
+		s.renderAutomationMessage(w, r, "Scheduled. Your OS now runs Delistd "+schedule.EveryFor(cfg.Schedule.IntervalHours)+", even when this web app is closed.", true)
 
 	case "remove":
 		if err := s.removeOS(); err != nil {

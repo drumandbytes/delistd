@@ -31,14 +31,39 @@ var (
 	executable  = os.Executable
 )
 
-// osSlots are the local hours the OS job fires at, on minute 7.
-var osSlots = []int{0, 6, 12, 18}
+// slotsFor are the local hours the OS job fires at, on minute 7, for a cycle
+// every hours hours.
+func slotsFor(hours int) []int {
+	step := config.Schedule{IntervalHours: hours}.Hours()
+	var slots []int
+	for h := 0; h < 24; h += step {
+		slots = append(slots, h)
+	}
+	return slots
+}
 
-// NextOSRun is when the installed OS job next fires after now.
-func NextOSRun(now time.Time) time.Time {
+// IntervalFor is the time between cycles for a configured number of hours.
+func IntervalFor(hours int) time.Duration {
+	return time.Duration(config.Schedule{IntervalHours: hours}.Hours()) * time.Hour
+}
+
+// EveryFor describes IntervalFor for messages.
+func EveryFor(hours int) string {
+	if h := (config.Schedule{IntervalHours: hours}).Hours(); h != 1 {
+		return fmt.Sprintf("every %d hours", h)
+	}
+	return "every hour"
+}
+
+// NextOSRun is when the installed OS job next fires after now, on the default
+// interval.
+func NextOSRun(now time.Time) time.Time { return NextOSRunEvery(now, 0) }
+
+// NextOSRunEvery is NextOSRun for a job that runs every hours hours.
+func NextOSRunEvery(now time.Time, hours int) time.Time {
 	day := time.Date(now.Year(), now.Month(), now.Day(), 0, 7, 0, 0, now.Location())
 	for d := 0; d < 2; d++ {
-		for _, h := range osSlots {
+		for _, h := range slotsFor(hours) {
 			if t := day.AddDate(0, 0, d).Add(time.Duration(h) * time.Hour); t.After(now) {
 				return t
 			}
@@ -86,6 +111,7 @@ type Job struct {
 	Exe        string
 	ConfigPath string
 	LogPath    string // launchd only; systemd logs to the journal
+	Hours      int    // hours between runs; 0 is the default
 }
 
 func (j Job) args() []string {
@@ -118,7 +144,7 @@ func NewJob(cfg *config.Config, configPath string) (Job, error) {
 	if err != nil {
 		return Job{}, err
 	}
-	return Job{Exe: exe, ConfigPath: abs, LogPath: filepath.Join(filepath.Dir(abs), "auto.log")}, nil
+	return Job{Exe: exe, ConfigPath: abs, LogPath: filepath.Join(filepath.Dir(abs), "auto.log"), Hours: cfg.Schedule.Hours()}, nil
 }
 
 // StableExecutable is the path the OS job should run. It prefers the delistd
@@ -280,7 +306,7 @@ func renderPlist(j Job) string {
 		fmt.Fprintf(&args, "\t\t<string>%s</string>\n", esc(a))
 	}
 	var times strings.Builder
-	for _, h := range osSlots {
+	for _, h := range slotsFor(j.Hours) {
 		fmt.Fprintf(&times, "\t\t<dict><key>Hour</key><integer>%d</integer><key>Minute</key><integer>7</integer></dict>\n", h)
 	}
 	// StartCalendarInterval (unlike StartInterval) runs a missed slot on
@@ -325,16 +351,16 @@ Type=oneshot
 ExecStart=%s
 `, strings.Join(quoted, " "))
 	// Persistent=true runs a slot missed while the machine was off.
-	timer = `[Unit]
-Description=Run Delistd every 6 hours
+	timer = fmt.Sprintf(`[Unit]
+Description=Run Delistd %s
 
 [Timer]
-OnCalendar=*-*-* 00/6:07:00
+OnCalendar=*-*-* 00/%d:07:00
 Persistent=true
 
 [Install]
 WantedBy=timers.target
-`
+`, EveryFor(j.Hours), config.Schedule{IntervalHours: j.Hours}.Hours())
 	return service, timer
 }
 

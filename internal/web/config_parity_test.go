@@ -28,6 +28,7 @@ var webFields = map[string]string{
 	"pipeline.browser_headless":    `name="browser_headless"`,
 	"pipeline.browser_timeout_sec": `name="browser_timeout_sec"`,
 	"schedule.enabled":             `value="enable"`, // Automation: run while this app is open
+	"schedule.interval_hours":      `name="interval_hours"`,
 	"email.from":                   `name="mail_address"`,
 	"email.smtp.host":              `name="smtp_host"`,
 	"email.smtp.port":              `name="smtp_port"`,
