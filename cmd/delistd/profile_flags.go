@@ -228,7 +228,6 @@ func (f profileFlags) mail(existing *config.MailConfig) (*config.MailConfig, err
 	return &config.MailConfig{Email: &e, Inbox: inbox}, nil
 }
 
-// readStdinLine reads one line from stdin without its line ending.
 func readStdinLine() (string, error) {
 	line, err := bufio.NewReader(os.Stdin).ReadString('\n')
 	if err != nil && line == "" {

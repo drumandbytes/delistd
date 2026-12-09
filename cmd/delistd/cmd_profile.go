@@ -133,7 +133,6 @@ func runProfileList() error {
 	return nil
 }
 
-// runProfileAddFlags adds a profile from flags alone.
 func runProfileAddFlags(f profileFlags) error {
 	for name, v := range map[string]string{"--id": f.id, "--first-name": f.first, "--last-name": f.last, "--email": f.email} {
 		if strings.TrimSpace(v) == "" {
