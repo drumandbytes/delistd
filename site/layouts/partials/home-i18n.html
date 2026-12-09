@@ -1,5 +1,6 @@
 {{- /* Home page for the translated languages: the hero text comes from the page's
        front matter (hero) and body (_index.<lang>.md), links point at what exists in this language. */ -}}
+{{ $all := hugo.Data.brokers.brokers }}
 {{ $docs := "" }}{{ with index (where hugo.Data.docs_versions.versions "latest" true) 0 }}{{ $docs = printf "/%s/docs/%s/getting-started/" $.Language.Lang .slug | relURL }}{{ end }}
 <section class="hero">
   <div class="container">
@@ -14,6 +15,26 @@
           <a class="btn" href="https://github.com/drumandbytes/delistd">{{ i18n "home_source" }}</a>
         </p>
         <p class="after-steps">{{ i18n "home_privacy_line" }}</p>
+      </div>
+      <div class="sheet">
+        <div class="sheet-head"><p>{{ i18n "home_brokers" }}</p><span class="figure">{{ len $all }}</span></div>
+        <div class="table-scroll" role="region" aria-label="{{ i18n "home_brokers" }}" tabindex="0">
+        <table>
+          <caption class="visually-hidden">{{ i18n "home_brokers" }}</caption>
+          <thead><tr><th scope="col">{{ i18n "home_sheet_broker" }}</th><th scope="col">{{ i18n "home_sheet_region" }}</th><th scope="col">{{ i18n "home_sheet_optout" }}</th></tr></thead>
+          <tbody>
+          {{ range slice "spokeo" "beenverified" "whitepages" "intelius" "truthfinder" "acxiom" }}{{ with index (where $all "id" .) 0 }}
+            <tr><td><a href="{{ printf "/brokers/%s/" .id | relURL }}">{{ .name }}</a></td><td>{{ if eq .region "global" }}{{ i18n "region_global" }}{{ else }}{{ upper .region }}{{ end }}</td><td>{{ if .email }}{{ i18n "home_sheet_email" }}{{ else if .opt_out_url }}{{ i18n "home_sheet_form" }}{{ else }}{{ i18n "home_sheet_letter" }}{{ end }}</td></tr>
+          {{ end }}{{ end }}
+          </tbody>
+        </table>
+        </div>
+        <dl class="sheet-foot">
+          <div><dt>{{ i18n "region_us" }}</dt><dd>{{ len (where $all "region" "us") }}</dd></div>
+          <div><dt>{{ i18n "region_global" }}</dt><dd>{{ len (where $all "region" "global") }}</dd></div>
+          <div><dt>{{ i18n "region_eu" }}</dt><dd>{{ len (where $all "region" "eu") }}</dd></div>
+        </dl>
+        <p class="sheet-note">{{ i18n "home_sheet_note" (dict "N" (len $all)) }}</p>
       </div>
     </div>
   </div>
