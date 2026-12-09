@@ -53,12 +53,17 @@ progress exits quietly.`,
 				}
 				return runAutoCycle(mode)
 			}
+			if !cmd.Flags().Changed("every") {
+				if cfg, err := config.LoadWithoutPasswords(resolveConfigPath()); err == nil {
+					every = schedule.IntervalFor(cfg.Schedule.IntervalHours)
+				}
+			}
 			return runAutoLoop(every)
 		},
 	}
 
 	cmd.Flags().BoolVar(&once, "once", false, "Run one cycle and exit")
-	cmd.Flags().DurationVar(&every, "every", schedule.Interval, "Time between cycles in loop mode (minimum 1h)")
+	cmd.Flags().DurationVar(&every, "every", schedule.Interval, "Time between cycles in loop mode (minimum 1h; default is schedule.interval_hours, 6 if unset)")
 
 	return cmd
 }

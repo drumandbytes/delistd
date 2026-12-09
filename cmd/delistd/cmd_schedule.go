@@ -15,7 +15,8 @@ func scheduleCmd() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "schedule",
 		Short: "Run Delistd automatically via the OS scheduler (launchd / systemd)",
-		Long: `Have the operating system run 'delistd auto --once' ` + schedule.Every + `: send to
+		Long: `Have the operating system run 'delistd auto --once' every 6 hours (or the
+interval in schedule.interval_hours): send to
 brokers that are due, then check the inbox for replies. Runs missed while the
 machine was asleep or off happen at the next wake.
 
@@ -70,7 +71,7 @@ func runScheduleInstall() error {
 	if err := schedule.Install(job); err != nil {
 		return err
 	}
-	fmt.Printf("✅ Scheduled: %s auto --once, %s.\n", job.Exe, schedule.Every)
+	fmt.Printf("✅ Scheduled: %s auto --once, %s.\n", job.Exe, schedule.EveryFor(job.Hours))
 	if cfg.IsManualSend() {
 		fmt.Println("   send_mode is manual, so runs only check the inbox.")
 	}
@@ -89,7 +90,11 @@ func runScheduleStatus() error {
 	dir := filepath.Dir(resolveConfigPath())
 	switch {
 	case schedule.Installed():
-		fmt.Printf("OS scheduler: installed (%s)\n", schedule.Every)
+		hours := 0
+		if cfg, err := config.LoadWithoutPasswords(resolveConfigPath()); err == nil {
+			hours = cfg.Schedule.IntervalHours
+		}
+		fmt.Printf("OS scheduler: installed (config says %s; the job keeps the times it was installed with)\n", schedule.EveryFor(hours))
 	case schedule.Supported():
 		fmt.Println("OS scheduler: not installed ('delistd schedule install' to set it up)")
 	default:

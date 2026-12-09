@@ -77,7 +77,8 @@ var Keys = []Key{
 
 	boolPtrKey("pipeline.browser_headless", "Run the automation browser without a window", func(c *Config) **bool { return &c.Pipeline.BrowserHeadless }, func(c *Config) bool { return c.Pipeline.Headless() }),
 	intKey("pipeline.browser_timeout_sec", "Seconds allowed per browser operation", func(c *Config) *int { return &c.Pipeline.BrowserTimeoutSec }, 1),
-	boolKey("schedule.enabled", "Let a running `delistd serve` run a cycle every 6 hours", func(c *Config) *bool { return &c.Schedule.Enabled }),
+	boolKey("schedule.enabled", "Let a running `delistd serve` run a cycle on the interval below", func(c *Config) *bool { return &c.Schedule.Enabled }),
+	scheduleIntervalKey(),
 
 	stringKey("email.from", "Address removal requests are sent from", func(c *Config) *string { return &c.Email.From }, checkAddress),
 	stringKey("email.smtp.host", "SMTP server", func(c *Config) *string { return &c.Email.SMTP.Host }, nil),
@@ -205,6 +206,22 @@ func intKey(name, help string, p func(*Config) *int, min int) Key {
 				return fmt.Errorf("%q is not a whole number of at least %d", v, min)
 			}
 			*p(c) = n
+			return nil
+		}}
+}
+
+// scheduleIntervalKey is the hours between automatic cycles: one that fits
+// evenly into a day, so the OS job's slots repeat at the same times.
+func scheduleIntervalKey() Key {
+	help := "Hours between automatic cycles (" + strings.Trim(strings.Join(strings.Fields(fmt.Sprint(IntervalChoices)), ", "), "[]") + "); 0 means the default of 6. An installed OS job needs `delistd schedule install` again"
+	return Key{Name: "schedule.interval_hours", Type: KeyInt, Help: help,
+		Get: func(c *Config) string { return strconv.Itoa(c.Schedule.IntervalHours) },
+		Set: func(c *Config, v string) error {
+			n, err := strconv.Atoi(strings.TrimSpace(v))
+			if err != nil || (n != 0 && !slices.Contains(IntervalChoices, n)) {
+				return fmt.Errorf("%q is not one of %v (or 0 for the default)", v, IntervalChoices)
+			}
+			c.Schedule.IntervalHours = n
 			return nil
 		}}
 }
