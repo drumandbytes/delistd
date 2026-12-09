@@ -68,6 +68,8 @@ func inboxFolderFields(cfg *config.Config) (fields []formField, autoArchive bool
 			Hint: "The mailbox folder Delistd reads for broker replies. Use another folder if a mail filter moves them out of the inbox.", HintClass: hintSmall},
 		{Name: "archive_folder", Label: "Archive folder", Type: "text", Value: in.ArchiveFolder, Placeholder: "Delistd",
 			Hint: "Where processed replies move to when archiving is on. It is created if it doesn't exist.", HintClass: hintSmall},
+		{Name: "auth_server_id", Label: "Server name in authentication results (optional)", Type: "text", Value: in.AuthServerID, Placeholder: "mx.example.org",
+			Hint: "Only needed if replies from your mail server are never treated as verified: the name it puts in the Authentication-Results header. Leave empty for the usual providers.", HintClass: hintSmall},
 	}, in.AutoArchive
 }
 
