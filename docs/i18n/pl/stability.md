@@ -18,13 +18,13 @@ Ta strona definiuje, co oznacza „działająca konfiguracja”.
   - Kody wyjścia: 0 oznacza sukces, a niezerowy oznacza niepowodzenie. Dwie flagi używają ich celowo: `update-brokers --check` kończy z kodem 1, gdy dostępna jest aktualizacja, a `audit-brokers --fail-on-dead` kończy z kodem niezerowym, gdy broker jest martwy. `fill` i `confirm` kończą z kodem niezerowym, gdy nie powiódł się żaden element przebiegu, a `update-brokers` kończy z kodem niezerowym, gdy odrzuca listę zmieniającą ponad 20% adresów e-mail (`--force` ją stosuje).
   - Wycofana flaga nadal działa, z ostrzeżeniem o wycofaniu, do następnej wersji major. (`monitor --once` wycofano w 1.x i usunięto w 2.0; `auto --once` to inna, aktualna flaga.)
 - **`history.db`**: aktualizacje migrują automatycznie przy pierwszym uruchomieniu bez ręcznego kroku. Powrót do starszej wersji po aktualizacji nie jest obsługiwany.
-- **Format `brokers.yaml`** (`id`, `name`, `email`, `website`, `opt_out_url`, `region`, `category`, `notes` oraz opcjonalne `countries` i `language`): `update-brokers` w dowolnym wydaniu 3.x pobiera bieżącą listę z `main`, więc format może jedynie zyskiwać opcjonalne pola. Twoje własne listy `options.broker_file` pozostają ważne.
+- **Format `brokers.yaml`** (`id`, `name`, `email`, `website`, `opt_out_url`, `region`, `category`, `notes` oraz opcjonalne `countries` i `language`): `update-brokers` w dowolnym wydaniu 3.x pobiera bieżącą listę z `main`, więc format może jedynie zyskiwać opcjonalne pola. Własne listy `options.broker_file` pozostają ważne.
 - **Nazwy pól w `delistd export --format json`**: pola można dodawać, ale nigdy zmieniać ich nazw ani usuwać. Narzędzia przetwarzające raport z dowodami mogą na nich polegać. W 1.3 dodano `pipeline_set_by` oraz odpowiedź i wartość pipeline `no_data_held`; konsumenci powinni ignorować wartości, których nie znają.
 
 ## Nieobjęte: może się zmienić w dowolnym wydaniu
 
 - Interfejs webowy: jego strony, trasy, endpointy HTMX i układ. To interfejs lokalny, a nie API.
-- Czytelne dla człowieka wyjście CLI: tabele, emoji i sformułowania. Do wszystkiego, co czytają maszyny, używaj `export --format json`.
+- Czytelne dla człowieka wyjście CLI: tabele, emoji i sformułowania. Do wszystkiego, co czytają maszyny, należy używać `export --format json`.
 - Sformułowania listów z wnioskiem o usunięcie danych i listów ze skargą oraz ich tłumaczenia, a także przetłumaczone teksty interfejsu webowego. Są ulepszane, w miarę jak odpowiedzi brokerów uczą nas, co działa.
 - `delistd mcp` (serwer MCP, nazwy jego narzędzi i argumenty oraz podpolecenia `approve`/`pending`). Jest eksperymentalny i poza kontraktem stabilności, dopóki nie zostanie tu uwzględniony.
 - Zawartość list brokerów, `data/social.yaml` (lista kontrolna usuwania kont), `data/authorities.yaml` i presetów dostawców poczty w konfiguracji. Presety jedynie wstępnie wypełniają pola, więc zmieniony preset nigdy nie zmienia zapisanej konfiguracji.
@@ -35,6 +35,6 @@ Ta strona definiuje, co oznacza „działająca konfiguracja”.
 
 Projekt zmienił nazwę z Eraser na Delistd w 2.3. Wszystkie stare nazwy działały przez całe 2.x. W 3.0 usunięto polecenie `eraser`, zmienne środowiskowe `ERASER_*` oraz tag obrazu `ghcr.io/drumandbytes/eraser`; [upgrading-to-3.0.md](upgrading-to-3.0.md) wymienia, co zmienić. Pozostają dwa przekierowania: `eraser.drumandbytes.dev` do `delistd.dev` (ze ścieżką zachowaną) oraz cask Homebrew `eraser`, który tap przemianowuje na `delistd`.
 
-Dawna ścieżka modułu Go `github.com/drumandbytes/eraser/cmd/eraser@latest` nigdy nie działała dla 2.x (Go ignoruje tagi v2+ bez sufiksu modułu `/v2`), a pod starą ścieżką po cichu instalowała v1.8.0. Użyj `@main`, Homebrew, Dockera lub pobrania wydania. Dla ścieżek modułów Go nie ma przekierowania.
+Dawna ścieżka modułu Go `github.com/drumandbytes/eraser/cmd/eraser@latest` nigdy nie działała dla 2.x (Go ignoruje tagi v2+ bez sufiksu modułu `/v2`), a pod starą ścieżką po cichu instalowała v1.8.0. Należy użyć `@main`, Homebrew, Dockera lub pobrania wydania. Dla ścieżek modułów Go nie ma przekierowania.
 
 Jakie nazwy się zmieniły i jak istniejące konfiguracje je przenoszą, opisano w [upgrading-to-3.0.md](upgrading-to-3.0.md#renamed-data-and-schedule-names).

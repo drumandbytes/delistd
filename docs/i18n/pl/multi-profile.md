@@ -1,8 +1,8 @@
-<!-- description: Wysyłaj i śledź wnioski o usunięcie danych dla więcej niż jednej osoby z jednej instalacji Delistd, z całkowicie oddzielną historią każdego profilu. -->
+<!-- description: Wysyłanie i śledzenie wniosków o usunięcie danych dla więcej niż jednej osoby z jednej instalacji Delistd, z całkowicie oddzielną historią każdego profilu. -->
 
 # Wiele profili
 
-Jedna instalacja może wysyłać i śledzić wnioski o usunięcie danych dla więcej niż jednej tożsamości (małżonka, członka rodziny) z tej samej konfiguracji, listy brokerów i skrzynki odbiorczej, przy czym historia, status pipeline i zadania wysyłania każdego profilu są oddzielne. Większość instalacji potrzebuje tylko profilu tworzonego przez `delistd init`; wszystko poniżej ma znaczenie dopiero wtedy, gdy uruchomisz `delistd profile add`.
+Jedna instalacja może wysyłać i śledzić wnioski o usunięcie danych dla więcej niż jednej tożsamości (małżonka, członka rodziny) z tej samej konfiguracji, listy brokerów i skrzynki odbiorczej, przy czym historia, status pipeline i zadania wysyłania każdego profilu są oddzielne. Większość instalacji potrzebuje tylko profilu tworzonego przez `delistd init`; wszystko poniżej ma znaczenie dopiero wtedy, gdy zostanie uruchomione `delistd profile add`.
 
 Instalacja z jednym profilem nie wymaga żadnych zmian. `config.Load` przenosi dawny blok `profile:` z najwyższego poziomu (sprzed 0.11) do `profiles:` jako `id: default` i zachowuje oryginał jako `config.yaml.1x.bak`. W historii do `removal_requests`, `broker_responses` i `pending_tasks` dodano kolumnę `profile_id TEXT NOT NULL DEFAULT 'default'`, która uzupełnia każdy stary wiersz; sprawdza to `TestMigrationBackfillsExistingRowsToDefaultProfile`.
 
@@ -43,7 +43,7 @@ profiles:
 
 Każde z pól jest opcjonalne: profil może wysyłać z własnego konta i nadal współdzielić domyślną skrzynkę odbiorczą albo odwrotnie. Dostawcy tylko do wysyłania (Amazon SES) dostają wyłącznie `email`, więc ich odpowiedzi wracają do wspólnej skrzynki.
 
-`EmailForProfile(p)` i `InboxForProfile(p)` zwracają obowiązujące konto (nadpisanie, a w jego braku wspólny blok); każda ścieżka wysyłania przechodzi przez `EmailForProfile`. `ConfiguredInboxes()` wymienia każdą odrębną włączoną skrzynkę ze wszystkich profili, z deduplikacją według adresu: `delistd monitor` skanuje każdą (współbieżnie tylko przy `--watch`; każda skrzynka jest ograniczona 5-minutowym limitem czasu skanowania), natomiast skanowanie, ponowne skanowanie i reklasyfikacja w interfejsie webowym obejmują wyłącznie skrzynkę aktywnego profilu, więc uruchom `monitor`, aby objąć wszystkie. `delistd profile add|edit` oraz formularze profilu w interfejsie webowym (`partials/mail-account.html`, `mailform.go`) ustawiają nadpisanie z tymi samymi presetami co podczas konfiguracji.
+`EmailForProfile(p)` i `InboxForProfile(p)` zwracają obowiązujące konto (nadpisanie, a w jego braku wspólny blok); każda ścieżka wysyłania przechodzi przez `EmailForProfile`. `ConfiguredInboxes()` wymienia każdą odrębną włączoną skrzynkę ze wszystkich profili, z deduplikacją według adresu: `delistd monitor` skanuje każdą (współbieżnie tylko przy `--watch`; każda skrzynka jest ograniczona 5-minutowym limitem czasu skanowania), natomiast skanowanie, ponowne skanowanie i reklasyfikacja w interfejsie webowym obejmują wyłącznie skrzynkę aktywnego profilu, więc aby objąć wszystkie, należy uruchomić `monitor`. `delistd profile add|edit` oraz formularze profilu w interfejsie webowym (`partials/mail-account.html`, `mailform.go`) ustawiają nadpisanie z tymi samymi presetami co podczas konfiguracji.
 
 ## Zakres historii
 
@@ -55,7 +55,7 @@ Niemal każda metoda `history.Store` przyjmuje `profileID` i filtruje według ni
 
 ## CLI
 
-Globalna flaga `--profile <id>` przechodzi przez `resolveProfile(cfg)` i dotyczy `send`, `status`, `monitor`, `pipeline`, `fill`, `confirm`, `mark-bounced`, `export`, `draft` i `mark-sent`. `profile list|add|edit|remove` zarządzają wpisami. Ponowne uruchomienie `init` na istniejącej konfiguracji zachowuje profile dodane przez `profile add` i utrzymuje wpis `default` w zgodzie z polami, które właśnie wpisałeś ponownie.
+Globalna flaga `--profile <id>` przechodzi przez `resolveProfile(cfg)` i dotyczy `send`, `status`, `monitor`, `pipeline`, `fill`, `confirm`, `mark-bounced`, `export`, `draft` i `mark-sent`. `profile list|add|edit|remove` zarządzają wpisami. Ponowne uruchomienie `init` na istniejącej konfiguracji zachowuje profile dodane przez `profile add` i utrzymuje wpis `default` w zgodzie z polami, które właśnie wpisano ponownie.
 
 ## Interfejs webowy
 
