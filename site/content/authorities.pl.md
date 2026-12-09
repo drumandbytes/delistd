@@ -4,14 +4,14 @@ description: "Gdzie złożyć skargę na całym świecie, jeśli broker danych i
 layout: authorities
 ---
 
-Jeśli broker przekroczy ustawowy termin lub odmówi bez ważnej podstawy, możesz
+Jeśli broker przekroczy ustawowy termin lub odmówi bez ważnej podstawy, można
 zwrócić się do organu nadzorczego w swoim kraju. `delistd export` wskazuje organ
-właściwy dla kraju Twojego profilu i wymienia brokerów, którzy nie dotrzymali
+właściwy dla kraju profilu i wymienia brokerów, którzy nie dotrzymali
 terminu.
 
-- **UE / EOG**: na podstawie art. 77 RODO skargę składasz do organu w miejscu
+- **UE / EOG**: na podstawie art. 77 RODO skargę składa się do organu w miejscu
   zamieszkania, pracy lub w miejscu, w którym doszło do naruszenia. Zobacz
-  także [Gdy broker Cię ignoruje](/pl/guides/when-a-broker-ignores-you/).
+  także [Gdy broker ignoruje wniosek](/pl/guides/when-a-broker-ignores-you/).
 - **Stany Zjednoczone**: FTC jest federalnym zabezpieczeniem; w Kalifornii
   działa CPPA; w pozostałych stanach przepisów pilnuje prokurator generalny
   stanu.
@@ -19,4 +19,4 @@ terminu.
 
 Ta lista nie jest wyczerpująca. Obejmuje jurysdykcje z praktyczną drogą
 składania skarg, a linki się zmieniają. Jeśli jakiś wpis jest błędny lub brakuje
-Twojego kraju, [zgłoś problem lub otwórz pull request](https://github.com/drumandbytes/delistd/issues/new).
+danego kraju, [proszę zgłosić problem lub otworzyć pull request](https://github.com/drumandbytes/delistd/issues/new).

@@ -34,7 +34,7 @@ Fiecare comandă, cu excepția `profile`, `add-broker` și `list-brokers`, accep
 | `schedule install\|remove\|status` | Pune launchd sau systemd să ruleze `auto --once` la fiecare 6 ore |
 | `passphrase set\|clear` | Protecție suplimentară pentru parolele de e-mail stocate ([README](../README.md#security)) |
 | `profile list\|add\|edit\|remove` | Profiluri denumite |
-| `oauth login [--client-id ID] [--email ADDRESS]` | Autentifică-te la Outlook.com cu un cod de dispozitiv și îl stochează drept cont de trimitere și de căsuță de e-mail ([outlook.md](outlook.md)); necesită o configurație existentă. Folosește aplicația Microsoft partajată a Delistd, cu excepția cazului în care `--client-id`, un `client_id` din config sau `DELISTD_OAUTH_CLIENT_ID` indică altceva |
+| `oauth login [--client-id ID] [--email ADDRESS]` | Vă autentifică la Outlook.com cu un cod de dispozitiv și îl stochează drept cont de trimitere și de căsuță de e-mail ([outlook.md](outlook.md)); necesită o configurație existentă. Folosește aplicația Microsoft partajată a Delistd, cu excepția cazului în care `--client-id`, un `client_id` din config sau `DELISTD_OAUTH_CLIENT_ID` indică altceva |
 | `mcp [--demo] [--headless] [--chrome-path p]`, `mcp approve <id>`, `mcp pending` | Server MCP local prin stdio (experimental); aprobă sau listează loturile agentului ([mcp.md](mcp.md)) |
 | `guides [-o site/data]` | Pentru mentenanță: scrie datele din care site-ul web își construiește paginile de ghiduri |
 
