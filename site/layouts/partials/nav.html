@@ -1,0 +1,31 @@
+{{- /* Main navigation: the first four entries sit in the bar, the rest under "More". */ -}}
+{{ $page := . }}
+{{ $docs := "" }}{{ range hugo.Data.docs_versions.versions }}{{ if .latest }}{{ $docs = printf "/docs/%s/" .slug }}{{ end }}{{ end }}
+{{ $items := slice }}
+{{ if ne .Language.Lang "en" }}
+  {{ $lang := .Language.Lang }}
+  {{ range slice (dict "k" "nav_brokers" "u" "/brokers/") (dict "k" "nav_guides" "u" "/guides/") (dict "k" "nav_compare" "u" "/compare/") (dict "k" "nav_docs" "u" "/docs/") (dict "k" "nav_accounts" "u" "/accounts/") (dict "k" "nav_authorities" "u" "/authorities/") (dict "k" "nav_support" "u" "/support/") }}
+    {{ $u := .u }}
+    {{ if eq .k "nav_guides" }}{{ $u = printf "/%s/guides/" $lang }}{{ else if and (eq .k "nav_docs") $docs }}{{ $u = $docs }}{{ end }}
+    {{ $items = $items | append (dict "label" (i18n .k) "url" ($u | relURL) "active" false) }}
+  {{ end }}
+{{ else }}
+  {{ range .Site.Menus.main }}
+    {{ $u := .URL }}{{ if and (eq .Name "Docs") $docs }}{{ $u = $docs }}{{ end }}
+    {{ $items = $items | append (dict "label" .Name "url" ($u | relLangURL) "active" ($page.IsMenuCurrent "main" .)) }}
+  {{ end }}
+{{ end }}
+{{ $primary := first 4 $items }}
+{{ $more := after 4 $items }}
+{{ $moreActive := false }}{{ range $more }}{{ if .active }}{{ $moreActive = true }}{{ end }}{{ end }}
+<nav aria-label="Main">
+  {{ range $primary }}<a href="{{ .url }}"{{ if .active }} class="active" aria-current="page"{{ end }}>{{ .label }}</a>{{ end }}
+  {{ if $more }}
+  <details class="menu">
+    <summary{{ if $moreActive }} class="active"{{ end }}>{{ i18n "nav_more" }}</summary>
+    <ul>
+      {{ range $more }}<li><a href="{{ .url }}"{{ if .active }} class="active" aria-current="page"{{ end }}>{{ .label }}</a></li>{{ end }}
+    </ul>
+  </details>
+  {{ end }}
+</nav>
