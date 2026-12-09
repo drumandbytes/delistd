@@ -221,22 +221,8 @@ func singleLine(tag, value string) string {
 	return strings.NewReplacer("\r\n", " ", "\n", " ", "\r", " ").Replace(value)
 }
 
-// sendKeys is chromedp.SendKeys without its input[type=file] branch, which we
-// never use. chromedp v0.24.3-v0.24.6 reads Node.Attributes there before taking
-// the node's lock (query.go:1294), racing with its own DOM event goroutine, so
-// `go test -race` flags it. Drop this for SendKeys once upstream locks first.
-func sendKeys(selector, value string) chromedp.Action[chromedp.Void] {
-	return chromedp.QueryAfter(selector, func(ctx context.Context, t *chromedp.Target, nodes []*chromedp.Node) (chromedp.Void, error) {
-		if len(nodes) < 1 {
-			return chromedp.Void{}, fmt.Errorf("selector %q did not return any nodes", selector)
-		}
-		_, err := chromedp.KeyEventNode(nodes[0], value)(ctx, t)
-		return chromedp.Void{}, err
-	}, chromedp.NodeVisible)
-}
-
 func (f *FormFiller) typeInto(ctx context.Context, selector, value string) (bool, error) {
-	if err := chromedp.Do(ctx, chromedp.Clear(selector), sendKeys(selector, value)); err != nil {
+	if err := chromedp.Do(ctx, chromedp.Clear(selector), chromedp.SendKeys(selector, value)); err != nil {
 		if isContextErr(err) {
 			return false, err
 		}

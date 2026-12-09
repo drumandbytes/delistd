@@ -14,6 +14,7 @@ import (
 var submitSelectors = []string{
 	"button[type='submit']",
 	"input[type='submit']",
+	"form button:not([type])", // HTML's default button type is submit
 	".submit-button",
 	"#submit",
 	"#submit-btn",
