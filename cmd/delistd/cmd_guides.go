@@ -77,30 +77,30 @@ var dateInText = regexp.MustCompile(`\b(\d{4}-\d{2}-\d{2})\b`)
 // guideEntry is one opt-out page's data. The site lays it out and writes every sentence
 // from its i18n files (site/layouts/partials/guide-body.md), English included.
 type guideEntry struct {
-	ID            string         `json:"id"`
-	Name          string         `json:"name"`
-	Region        string         `json:"region"`
-	Category      string         `json:"category"`
-	Email         string         `json:"email,omitempty"`
-	OptOutURL     string         `json:"opt_out_url,omitempty"`
-	LastChecked   string         `json:"last_checked,omitempty"`
-	Noindex       bool           `json:"noindex,omitempty"`
-	Notes         string         `json:"notes,omitempty"`
-	Law           string         `json:"law,omitempty"` // names the law when neither GDPR nor the CCPA applies (Window "other")
-	NeedsID       bool           `json:"needs_id,omitempty"`
-	Parent        string         `json:"parent,omitempty"`
-	HQ            string         `json:"hq,omitempty"`
-	Holds         string         `json:"holds,omitempty"`
-	Verification  string         `json:"verification,omitempty"`
-	ResponseTime  string         `json:"response_time,omitempty"`
-	Researched    string         `json:"researched,omitempty"`
-	Sources       []string       `json:"sources,omitempty"`
-	Related       []relatedGuide `json:"related,omitempty"`
-	GDPR          string         `json:"gdpr,omitempty"`
-	CCPA          string         `json:"ccpa,omitempty"`
-	Scope         string         `json:"scope,omitempty"`
-	Where         string         `json:"where,omitempty"` // the broker's countries in English, shown instead of the region
-	LocalLaw      string         `json:"local_law,omitempty"`
+	ID           string         `json:"id"`
+	Name         string         `json:"name"`
+	Region       string         `json:"region"`
+	Category     string         `json:"category"`
+	Email        string         `json:"email,omitempty"`
+	OptOutURL    string         `json:"opt_out_url,omitempty"`
+	LastChecked  string         `json:"last_checked,omitempty"`
+	Noindex      bool           `json:"noindex,omitempty"`
+	Notes        string         `json:"notes,omitempty"`
+	Law          string         `json:"law,omitempty"` // names the law when neither GDPR nor the CCPA applies (Window "other")
+	NeedsID      bool           `json:"needs_id,omitempty"`
+	Parent       string         `json:"parent,omitempty"`
+	HQ           string         `json:"hq,omitempty"`
+	Holds        string         `json:"holds,omitempty"`
+	Verification string         `json:"verification,omitempty"`
+	ResponseTime string         `json:"response_time,omitempty"`
+	Researched   string         `json:"researched,omitempty"`
+	Sources      []string       `json:"sources,omitempty"`
+	Related      []relatedGuide `json:"related,omitempty"`
+	GDPR         string         `json:"gdpr,omitempty"`
+	CCPA         string         `json:"ccpa,omitempty"`
+	Scope        string         `json:"scope,omitempty"`
+	Where        string         `json:"where,omitempty"` // the broker's countries in English, shown instead of the region
+	LocalLaw     string         `json:"local_law,omitempty"`
 
 	// What the page's sentences are picked by; the wording itself is in site/i18n.
 	Langs     []string          `json:"langs,omitempty"`      // languages with a translated page; "en" is implied
