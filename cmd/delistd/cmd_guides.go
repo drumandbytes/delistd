@@ -107,6 +107,14 @@ type guideEntry struct {
 	Scope         string         `json:"scope,omitempty"`
 	Where         string         `json:"where,omitempty"` // the broker's countries, shown instead of the region
 	LocalLaw      string         `json:"local_law,omitempty"`
+
+	// For the translated pages: the English prose above stays the source of the English page,
+	// these name which sentence each translation picks.
+	Langs     []string          `json:"langs,omitempty"`      // languages with a translated page; "en" is implied
+	WhereI18n map[string]string `json:"where_i18n,omitempty"` // Where, per language in Langs
+	Window    string            `json:"window"`               // eu, us, global: which deadline and law sentence
+	Method    string            `json:"method"`               // form, email, direct: the first thing to try
+	RouteKind string            `json:"route_kind"`           // both, form, email, none
 }
 
 // letterScope decides which letters a country-scoped broker's page offers: the
@@ -329,6 +337,7 @@ func runGuides(dataDir string) error {
 	slices.SortFunc(curated, func(a, b broker.Broker) int { return cmp.Compare(a.Name, b.Name) })
 
 	guides := make([]guideEntry, 0, len(curated))
+	letters := map[string]map[string]string{} // language -> guide id -> localized GDPR letter
 	for _, b := range curated {
 		g := guideEntry{
 			ID: b.ID, Name: b.Name, Title: "How to opt out of " + b.Name,
@@ -363,6 +372,44 @@ func runGuides(dataDir string) error {
 			g.Timeline = "Set by that law, not by GDPR or the CCPA."
 		}
 		g.Description = guideDescription(b, g.LastChecked, g.GDPR != "" || g.CCPA != "", onlyFor)
+
+		g.Window = b.Region
+		if g.Window != "eu" && g.Window != "us" {
+			g.Window = "global"
+		}
+		switch {
+		case b.OptOutURL != "" && b.Email != "":
+			g.RouteKind, g.Method = "both", "form"
+		case b.OptOutURL != "":
+			g.RouteKind, g.Method = "form", "form"
+		case b.Email != "":
+			g.RouteKind, g.Method = "email", "email"
+		default:
+			g.RouteKind, g.Method = "none", "direct"
+		}
+		if !gdprOK && !ccpaOK {
+			g.Langs = nil // a national-law-only broker has nothing to say in an EU language
+		} else {
+			g.Langs = guideLangs(b)
+		}
+		for _, lang := range g.Langs {
+			if len(b.Countries) > 0 {
+				if g.WhereI18n == nil {
+					g.WhereI18n = map[string]string{}
+				}
+				g.WhereI18n[lang] = countryNamesIn(b, lang)
+			}
+			lb := b
+			lb.Language = lang
+			if gdprOK && emailtmpl.ResolveName("gdpr", lb) != "gdpr" {
+				if l, err := engine.Render("gdpr", pp, lb); err == nil {
+					if letters[lang] == nil {
+						letters[lang] = map[string]string{}
+					}
+					letters[lang][b.ID] = l.Body
+				}
+			}
+		}
 		guides = append(guides, g)
 	}
 
@@ -392,6 +439,24 @@ func runGuides(dataDir string) error {
 			return err
 		}
 		if err := os.WriteFile(filepath.Join(dataDir, name), out, 0o644); err != nil {
+			return err
+		}
+	}
+
+	// One file per language, so a page only loads its own letters (hugo.Data.guide_letters.<lang>).
+	lettersDir := filepath.Join(dataDir, "guide_letters")
+	if err := os.RemoveAll(lettersDir); err != nil {
+		return err
+	}
+	if err := os.MkdirAll(lettersDir, 0o755); err != nil {
+		return err
+	}
+	for lang, byID := range letters {
+		out, err := json.MarshalIndent(map[string]any{"letters": byID}, "", "  ")
+		if err != nil {
+			return err
+		}
+		if err := os.WriteFile(filepath.Join(lettersDir, lang+".json"), out, 0o644); err != nil {
 			return err
 		}
 	}
