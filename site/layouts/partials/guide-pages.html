@@ -1,0 +1,58 @@
+{{- /* Adds the translated opt-out guides to the current language's site. Called by content/brokers/_content.<lang>.gotmpl
+with the adapter as the context. A guide gets a page here only when its `langs` (from `delistd guides`) names this language. */ -}}
+{{- $lang := site.Language.Lang -}}
+{{- $letters := dict -}}
+{{- with index hugo.Data.guide_letters $lang }}{{ $letters = .letters }}{{ end -}}
+{{- $langsByID := dict -}}
+{{- range hugo.Data.guides.guides }}{{ $langsByID = merge $langsByID (dict .id (.langs | default slice)) }}{{ end -}}
+{{- $ph := dict
+  "[your first name]" "guide_ph_first_name" "[your last name]" "guide_ph_last_name"
+  "[your email address]" "guide_ph_email" "[your street address]" "guide_ph_address"
+  "[your city]" "guide_ph_city" "[your state/province]" "guide_ph_state"
+  "[your postal code]" "guide_ph_zip" "[your country]" "guide_ph_country" -}}
+{{- /* GetPage is off limits in an adapter, so the three titles are i18n keys copied from those pages' front matter. */ -}}
+{{- $reading := slice
+  (dict "title" (i18n "guide_read_send") "url" ("/guides/sending-a-gdpr-article-17-request/" | relLangURL))
+  (dict "title" (i18n "guide_read_ignore") "url" ("/guides/when-a-broker-ignores-you/" | relLangURL))
+  (dict "title" (i18n "guide_read_adtech") "url" ("/guides/opting-out-of-advertising-data-brokers/" | relLangURL))
+  (dict "title" (i18n "guide_all_brokers") "url" ("/brokers/" | relLangURL)) -}}
+
+{{ range hugo.Data.guides.guides }}
+  {{ if in (.langs | default slice) $lang }}
+    {{ $g := . }}
+    {{ $letter := "" }}
+    {{ $letterEn := false }}
+    {{ with index $letters $g.id }}
+      {{ $letter = . }}
+      {{ range $from, $key := $ph }}{{ $letter = replace $letter $from (i18n $key) }}{{ end }}
+    {{ else }}
+      {{ with $g.gdpr }}{{ $letter = . }}{{ $letterEn = true }}{{ end }}
+    {{ end }}
+
+    {{ $related := slice }}
+    {{ range .related }}
+      {{ if in (index $langsByID .id) $lang }}{{ $related = $related | append (dict "name" .name "url" (printf "/brokers/%s/" .id | relLangURL)) }}{{ end }}
+    {{ end }}
+
+    {{ $data := merge $g (dict "letter" $letter "letter_en" $letterEn "related" $related "reading" $reading "where_i18n_here" (index (.where_i18n | default dict) $lang)) }}
+
+    {{ $method := i18n (printf "guide_desc_%s" .method) }}
+    {{ $desc := i18n "guide_desc" (dict "Name" .name "Method" $method "Window" (i18n (printf "guide_desc_%s" .window) | strings.FirstUpper)) }}
+    {{ if or .gdpr .ccpa }}{{ $desc = printf "%s %s" $desc (i18n "guide_desc_letter") }}{{ end }}
+    {{ with .last_checked }}{{ $desc = printf "%s %s" $desc (i18n "guide_desc_checked" (dict "Date" .)) }}{{ end }}
+
+    {{ $params := dict "broker_id" .id "region" .region "category" .category "email" .email "opt_out_url" .opt_out_url "last_checked" .last_checked }}
+    {{ if .noindex }}{{ $params = merge $params (dict "robots" "noindex,follow") }}{{ end }}
+    {{ $page := dict
+      "kind" "page"
+      "path" .id
+      "title" (i18n "guide_title" (dict "Name" .name) | string)
+      "description" ($desc | string | strings.Truncate 160)
+      "params" $params
+      "content" (dict "mediaType" "text/markdown" "value" (partial "guide-body-i18n.md" $data))
+    }}
+    {{ if .last_checked }}{{ $page = merge $page (dict "dates" (dict "lastmod" (time.AsTime .last_checked))) }}{{ end }}
+    {{ $page = merge $page (dict "sitemap" (dict "priority" -1 "disable" (.noindex | default false))) }}
+    {{ $.AddPage $page }}
+  {{ end }}
+{{ end }}

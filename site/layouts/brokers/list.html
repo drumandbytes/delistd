@@ -1,6 +1,18 @@
 {{ define "main" }}
-{{- /* The guide pages exist in English only, so the guide list and the links come from the default site; everything around them is translated. */ -}}
+{{- /* Every guide exists in English; a translated one exists only where the broker applies to that language's readers
+(`langs` in guides.json). The list takes the translated page when there is one and the English page otherwise. */ -}}
 {{ $guides := where site.Sites.Default.RegularPages "Section" "brokers" }}
+{{ $lang := site.Language.Lang }}
+{{ $items := slice }}
+{{ $url := dict }}
+{{ $names := dict }}
+{{ range hugo.Data.guides.guides }}{{ $names = merge $names (dict .id (lower .name)) }}{{ end }}
+{{ range $guides }}
+  {{ $p := . }}
+  {{ with index (where .Translations "Lang" $lang) 0 }}{{ $p = . }}{{ end }}
+  {{ $items = $items | append (dict "sort" (index $names .Params.broker_id) "title" $p.Title "url" $p.RelPermalink "region" .Params.region) }}
+  {{ $url = merge $url (dict .Params.broker_id $p.RelPermalink) }}
+{{ end }}
 {{ $all := hugo.Data.brokers.brokers }}
 <div class="prose wide">
   <p class="crumb"><a href="{{ "/" | relLangURL }}">{{ i18n "crumb_home" }}</a> <span class="sep" aria-hidden="true">/</span> {{ .Title }}</p>
@@ -12,8 +24,8 @@
 
   <h2>{{ i18n "dir_guides_h" }}</h2>
   <ul class="guide-links">
-    {{ range $guides.ByTitle }}
-    <li data-r="{{ .Params.region }}"><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+    {{ range sort $items "sort" }}
+    <li data-r="{{ .region }}"><a href="{{ .url }}">{{ .title }}</a></li>
     {{ end }}
   </ul>
 
@@ -37,7 +49,7 @@
     <thead><tr><th scope="col">{{ i18n "home_sheet_broker" }}</th><th scope="col">{{ i18n "home_sheet_region" }}</th><th scope="col">{{ i18n "dir_category" }}</th><th scope="col">{{ i18n "home_sheet_optout" }}</th></tr></thead>
     <tbody id="rows">
     {{- range $all }}
-    <tr data-n="{{ lower .name }}" data-r="{{ .region }}" data-c="{{ .category }}" data-cl="{{ i18n (printf "cat_%s" (replace .category "-" "_")) }}"{{ if .curated }} data-g{{ end }}><td>{{ if .curated }}<a href="{{ printf "/brokers/%s/" .id | relURL }}">{{ .name }}</a> <span class="tag">{{ i18n "dir_tag_guide" }}</span>{{ else }}{{ .name }}{{ end }}</td><td>{{ if eq .region "global" }}{{ i18n "region_global" }}{{ else }}{{ upper .region }}{{ end }}</td><td>{{ i18n (printf "cat_%s" (replace .category "-" "_")) }}</td><td>{{ if .opt_out_url }}<a href="{{ .opt_out_url }}" rel="nofollow noopener">{{ i18n "dir_cell_form" }}</a>{{ else if .email }}{{ i18n "dir_cell_email" }} {{ .email }}{{ else }}—{{ end }}</td></tr>
+    <tr data-n="{{ lower .name }}" data-r="{{ .region }}" data-c="{{ .category }}" data-cl="{{ i18n (printf "cat_%s" (replace .category "-" "_")) }}"{{ if .curated }} data-g{{ end }}><td>{{ if .curated }}<a href="{{ index $url .id | default (printf "/brokers/%s/" .id | relURL) }}">{{ .name }}</a> <span class="tag">{{ i18n "dir_tag_guide" }}</span>{{ else }}{{ .name }}{{ end }}</td><td>{{ if eq .region "global" }}{{ i18n "region_global" }}{{ else }}{{ upper .region }}{{ end }}</td><td>{{ i18n (printf "cat_%s" (replace .category "-" "_")) }}</td><td>{{ if .opt_out_url }}<a href="{{ .opt_out_url }}" rel="nofollow noopener">{{ i18n "dir_cell_form" }}</a>{{ else if .email }}{{ i18n "dir_cell_email" }} {{ .email }}{{ else }}—{{ end }}</td></tr>
     {{- end }}
     </tbody>
   </table>
