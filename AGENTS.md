@@ -54,7 +54,7 @@ The risks in full are in [docs/ai-assistants.md](docs/ai-assistants.md#risks).
 
 ## Translations
 
-The web UI ([architecture.md](docs/architecture.md#web-ui-languages)), the GDPR/complaint letters, the site (`site/content/*.<lang>.md`, `site/i18n/`) and five docs (`docs/i18n/<lang>/`) exist in many languages. They are AI-drafted without native review. English is the source: when you change user-facing UI text, a letter, or one of those pages, update the translations too (UI: regenerate `catalogs/keys.json`, `TestCatalogsComplete` lists what is missing), or say in the PR that they lag. Wording is not covered by [docs/stability.md](docs/stability.md).
+The web UI ([architecture.md](docs/architecture.md#web-ui-languages)), the GDPR/complaint letters, the site (`site/content/*.<lang>.md`, `site/i18n/`) and five docs (`docs/i18n/<lang>/`) exist in many languages. They are AI-drafted without native review. English is the source: when you change user-facing UI text, a letter, or one of those pages, update the translations too (UI: regenerate `catalogs/keys.json`, `TestCatalogsComplete` lists what is missing), or say in the PR that they lag. Use the formal register wherever the language has one (German Sie, French vous, Spanish usted, Italian Lei, Dutch u, Russian Вы, Turkish siz, and so on): these pages are legal information. Wording is not covered by [docs/stability.md](docs/stability.md).
 
 ## Recurring work
 
