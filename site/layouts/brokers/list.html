@@ -14,7 +14,7 @@
   <h2>Opt-out guides</h2>
   <ul class="guide-links">
     {{ range .Pages.ByTitle }}
-    <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+    <li data-r="{{ .Params.region }}"><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
     {{ end }}
   </ul>
 
