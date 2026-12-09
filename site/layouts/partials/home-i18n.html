@@ -11,7 +11,7 @@
         <p class="actions">
           <a class="btn btn--primary" href="https://github.com/drumandbytes/delistd/releases">{{ i18n "download" }}</a>
           {{ if $docs }}<a class="btn" href="{{ $docs }}">{{ i18n "home_setup_guide" }}</a>{{ end }}
-          <a class="textlink" href="{{ "/brokers/" | relURL }}">{{ i18n "home_brokers" }}</a>
+          <a class="textlink" href="{{ partial "brokers-url.html" . }}">{{ i18n "home_brokers" }}</a>
           <a class="btn" href="https://github.com/drumandbytes/delistd">{{ i18n "home_source" }}</a>
         </p>
         <p class="after-steps">{{ i18n "home_privacy_line" }}</p>
