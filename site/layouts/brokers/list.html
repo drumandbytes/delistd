@@ -37,7 +37,7 @@
     <thead><tr><th scope="col">{{ i18n "home_sheet_broker" }}</th><th scope="col">{{ i18n "home_sheet_region" }}</th><th scope="col">{{ i18n "dir_category" }}</th><th scope="col">{{ i18n "home_sheet_optout" }}</th></tr></thead>
     <tbody id="rows">
     {{- range $all }}
-    <tr data-n="{{ lower .name }}" data-r="{{ .region }}" data-c="{{ .category }}"{{ if .curated }} data-g{{ end }}><td>{{ if .curated }}<a href="{{ printf "/brokers/%s/" .id | relURL }}">{{ .name }}</a> <span class="tag">{{ i18n "dir_tag_guide" }}</span>{{ else }}{{ .name }}{{ end }}</td><td>{{ if eq .region "global" }}{{ i18n "region_global" }}{{ else }}{{ upper .region }}{{ end }}</td><td>{{ .category }}</td><td>{{ if .opt_out_url }}<a href="{{ .opt_out_url }}" rel="nofollow noopener">{{ i18n "dir_cell_form" }}</a>{{ else if .email }}{{ i18n "dir_cell_email" }} {{ .email }}{{ else }}—{{ end }}</td></tr>
+    <tr data-n="{{ lower .name }}" data-r="{{ .region }}" data-c="{{ .category }}" data-cl="{{ i18n (printf "cat_%s" (replace .category "-" "_")) }}"{{ if .curated }} data-g{{ end }}><td>{{ if .curated }}<a href="{{ printf "/brokers/%s/" .id | relURL }}">{{ .name }}</a> <span class="tag">{{ i18n "dir_tag_guide" }}</span>{{ else }}{{ .name }}{{ end }}</td><td>{{ if eq .region "global" }}{{ i18n "region_global" }}{{ else }}{{ upper .region }}{{ end }}</td><td>{{ i18n (printf "cat_%s" (replace .category "-" "_")) }}</td><td>{{ if .opt_out_url }}<a href="{{ .opt_out_url }}" rel="nofollow noopener">{{ i18n "dir_cell_form" }}</a>{{ else if .email }}{{ i18n "dir_cell_email" }} {{ .email }}{{ else }}—{{ end }}</td></tr>
     {{- end }}
     </tbody>
   </table>

@@ -8,10 +8,11 @@
   var count = document.getElementById("count");
 
   var cats = {};
-  rows.forEach(function (r) { if (r.dataset.c) cats[r.dataset.c] = true; });
-  Object.keys(cats).sort().forEach(function (c) {
+  rows.forEach(function (r) { if (r.dataset.c) cats[r.dataset.c] = r.dataset.cl || r.dataset.c; });
+  Object.keys(cats).sort(function (a, b) { return cats[a].localeCompare(cats[b]); }).forEach(function (c) {
     var o = document.createElement("option");
-    o.value = o.textContent = c;
+    o.value = c;
+    o.textContent = cats[c];
     cat.appendChild(o);
   });
 
