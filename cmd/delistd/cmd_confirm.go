@@ -140,29 +140,41 @@ const (
 // clickOne checks, clicks and reports one link, and records the outcome in the
 // pipeline.
 func clickOne(handler *browser.ConfirmationHandler, store *history.Store, profileID string, link storedLink, validateDomain, dryRun bool) clickOutcome {
-	if validateDomain {
-		valid, domain, err := handler.ValidateDomain(link.URL)
-		if err != nil {
-			fmt.Printf("       ❌ Invalid URL: %v\n", err)
-			return clickFailed
-		}
-		if !valid {
-			fmt.Printf("       ⚠️  Domain %s is not a known broker domain\n", domain)
-			fmt.Printf("       Use --validate-domain=false to override\n")
-			return clickFailed
-		}
-		fmt.Printf("       ✓ Domain validated: %s\n", domain)
-	}
 	if dryRun {
+		if validateDomain {
+			valid, domain, err := handler.ValidateDomain(link.URL)
+			if err != nil {
+				fmt.Printf("       ❌ Invalid URL: %v\n", err)
+				return clickFailed
+			}
+			if !valid {
+				fmt.Printf("       ⚠️  Domain %s is not a known broker domain\n", domain)
+				fmt.Printf("       Use --validate-domain=false to override\n")
+				return clickFailed
+			}
+			fmt.Printf("       ✓ Domain validated: %s\n", domain)
+		}
 		fmt.Printf("       📋 Would click this link (dry run)\n")
 		return clickOK
 	}
 
-	result, err := handler.ClickConfirmationLink(link.URL, false) // the domain was checked just above
-	if err != nil {
-		fmt.Printf("       ❌ Error: %v\n", err)
+	rep := handler.Confirm(link.URL, validateDomain)
+	if rep.Err != nil {
+		switch {
+		case rep.Result == nil && rep.Domain == "": // the link did not parse
+			fmt.Printf("       ❌ Invalid URL: %v\n", rep.Err)
+		case rep.Result == nil: // refused before anything was opened
+			fmt.Printf("       ⚠️  Domain %s is not a known broker domain\n", rep.Domain)
+			fmt.Printf("       Use --validate-domain=false to override\n")
+		default:
+			fmt.Printf("       ❌ Error: %v\n", rep.Err)
+		}
 		return clickFailed
 	}
+	if validateDomain {
+		fmt.Printf("       ✓ Domain validated: %s\n", rep.Domain)
+	}
+	result := rep.Result
 	fmt.Printf("       HTTP Status: %d\n", result.StatusCode)
 	if len(result.RedirectPath) > 1 {
 		fmt.Printf("       Redirects: %d hops\n", len(result.RedirectPath)-1)
@@ -171,13 +183,12 @@ func clickOne(handler *browser.ConfirmationHandler, store *history.Store, profil
 		fmt.Printf("       Final URL: %s\n", truncate(result.FinalURL, 60))
 	}
 
-	status := handler.ExtractConfirmationStatus(result)
 	stage, outcome, mark := history.PipelineConfirmed, clickOK, "✅"
-	if !result.Success {
+	if !rep.Success {
 		stage, outcome, mark = history.PipelineFailed, clickFailed, "⚠️ "
 	}
-	fmt.Printf("       %s %s\n", mark, status)
-	if !result.Success && result.StatusCode < 300 && status == "Unknown status" {
+	fmt.Printf("       %s %s\n", mark, rep.Status)
+	if rep.Undecided {
 		// the page said neither way: leave it awaiting confirmation for a person
 		fmt.Printf("       The page didn't say whether it worked; open the link to check\n")
 		return outcome

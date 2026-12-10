@@ -31,6 +31,11 @@
                 Configure Inbox
             </a>
             {{end}}
+            <button class="btn btn-secondary" hx-post="/api/confirm-pending" hx-target="#scan-result" hx-swap="innerHTML"
+                    hx-confirm="Open every confirmation link that is still waiting? Each link is opened only on its own broker's site.">
+                {{icon "link" "w-5 h-5"}}
+                Open the waiting confirmation links
+            </button>
         </div>
     </div>
 
