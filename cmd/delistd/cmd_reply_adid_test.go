@@ -64,3 +64,78 @@ func TestReplyAdID(t *testing.T) {
 		t.Errorf("send after reset: %v recipients=%v", err, rl.Recipients())
 	}
 }
+
+func TestReplyAdIDRefusals(t *testing.T) {
+	const id = "6d9f1f2e-7c34-4b4e-9a53-0c1f2d3e4a5b"
+	withID := strings.Replace(oneProfile, "    email: jane@example.com\n", "    email: jane@example.com\n    advertising_ids:\n      - label: phone\n        id: "+id+"\n", 1)
+	e := newCLIEnv(t, withID)
+	var asks, ghost, unverified int64
+	e.seedHistory(t, func(s *history.Store) {
+		rows := []*history.BrokerResponse{
+			{ProfileID: "default", BrokerID: "acme", BrokerName: "Acme Data", ResponseType: "no_data_held", EmailFrom: "dpo@acme.example", EmailSubject: "Re: x", AsksAdID: true},
+			{ProfileID: "default", BrokerID: "ghost", BrokerName: "Ghost", ResponseType: "no_data_held", EmailSubject: "Re: x", AsksAdID: true},
+			{ProfileID: "default", BrokerID: "acme", BrokerName: "Acme Data", ResponseType: "no_data_held", EmailFrom: "dpo@acme.example", EmailSubject: "Re: y", AsksAdID: true, Unverified: true},
+		}
+		for _, r := range rows {
+			if err := s.AddBrokerResponse(r); err != nil {
+				t.Fatal(err)
+			}
+		}
+		asks, ghost, unverified = rows[0].ID, rows[1].ID, rows[2].ID
+	})
+	run := func(args ...string) (string, error) {
+		return e.run(t, "y\n", append([]string{"pipeline", "reply-adid"}, args...)...)
+	}
+
+	if _, err := run("abc"); err == nil {
+		t.Error("a non-numeric id was accepted")
+	}
+	if _, err := run("9999"); err == nil || !strings.Contains(err.Error(), "no reply") {
+		t.Errorf("unknown reply: %v", err)
+	}
+	if _, err := run(strconv.FormatInt(ghost, 10)); err == nil || !strings.Contains(err.Error(), "broker list") {
+		t.Errorf("broker not in the list: %v", err)
+	}
+	if _, err := run(strconv.FormatInt(asks, 10), "--reset"); err == nil || !strings.Contains(err.Error(), "nothing was recorded") {
+		t.Errorf("reset with nothing sent: %v", err)
+	}
+	// manual mode (no sending account): shows the mail, refuses to send
+	out, err := run(strconv.FormatInt(asks, 10), "--send")
+	if err == nil || !strings.Contains(err.Error(), "no sending account") || !strings.Contains(out, id) {
+		t.Errorf("manual mode: %v\n%s", err, out)
+	}
+	// an unverified sender is called out in the preview
+	if out, err := run(strconv.FormatInt(unverified, 10)); err != nil || !strings.Contains(out, "could not be verified") {
+		t.Errorf("unverified preview: %v\n%s", err, out)
+	}
+	// a profile with no IDs says how to add one
+	bare := newCLIEnv(t, oneProfile)
+	bare.seedHistory(t, func(s *history.Store) {
+		_ = s.AddBrokerResponse(&history.BrokerResponse{ProfileID: "default", BrokerID: "acme", BrokerName: "Acme Data", ResponseType: "no_data_held", EmailFrom: "dpo@acme.example", EmailSubject: "Re: x", AsksAdID: true})
+	})
+	if _, err := bare.run(t, "", "pipeline", "reply-adid", "1"); err == nil || !strings.Contains(err.Error(), "profile edit") {
+		t.Errorf("no IDs on the profile: %v", err)
+	}
+}
+
+func TestProfileEditAdvertisingIDsReasksOnABadEntry(t *testing.T) {
+	const id = "6d9f1f2e-7c34-4b4e-9a53-0c1f2d3e4a5b"
+	e := newCLIEnv(t, oneProfile)
+	in := strings.Repeat("\n", 15) + "no-label\nphone=" + id + "\n\n"
+	out, err := e.run(t, in, "profile", "edit", "default")
+	if err != nil {
+		t.Fatalf("%v\n%s", err, out)
+	}
+	if !strings.Contains(out, "label=id") {
+		t.Errorf("a bad entry was not explained:\n%s", out)
+	}
+	p, _ := loadCfg(t, e).GetProfile("default")
+	if len(p.AdvertisingIDs) != 1 || p.AdvertisingIDs[0].Label != "phone" || p.AdvertisingIDs[0].ID != id {
+		t.Errorf("saved IDs = %+v", p.AdvertisingIDs)
+	}
+
+	// input that ends on a bad entry gives up instead of looping
+	if _, err := e.run(t, strings.Repeat("\n", 15)+"still-bad\n", "profile", "edit", "default"); err == nil {
+		t.Error("ran out of input on a bad entry without an error")
+	}
+}
