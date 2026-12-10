@@ -238,6 +238,11 @@ func TestConfigDigestCoversSendingAccount(t *testing.T) {
 			t.Errorf("a changed %s kept the digest", name)
 		}
 	}
+	prof2 := prof
+	prof2.AdvertisingIDs = []config.AdvertisingID{{Label: "phone", ID: "6d9f1f2e-7c34-4b4e-9a53-0c1f2d3e4a5b"}}
+	if configDigest(cfg, prof2, db) != base {
+		t.Error("an advertising ID changed the digest, so editing one would kill an approved batch")
+	}
 	c := *cfg
 	c.Email.SMTP.Password = "rotated"
 	if configDigest(&c, prof, db) != base {

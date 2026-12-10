@@ -138,6 +138,18 @@ type Profile struct {
 	// instead of your current one.
 	AdditionalPhones []string `yaml:"additional_phones,omitempty"`
 	DateOfBirth      string   `yaml:"date_of_birth,omitempty"`
+	// AdvertisingIDs are mobile advertising IDs (MAID/IDFA/AAID), one per
+	// device. They are only ever sent in a reply to a broker that asked for
+	// one. Nothing in the request templates, form autofill or the MCP tools
+	// reads this field, so a broker that never had the ID never gets it
+	// alongside your name.
+	AdvertisingIDs []AdvertisingID `yaml:"advertising_ids,omitempty"`
+}
+
+// AdvertisingID is one device's advertising ID with a label such as "phone".
+type AdvertisingID struct {
+	Label string `yaml:"label"`
+	ID    string `yaml:"id"`
 }
 
 func (p Profile) FullName() string {

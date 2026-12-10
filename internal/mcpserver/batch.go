@@ -129,7 +129,8 @@ func configDigest(cfg *config.Config, p config.NamedProfile, db *broker.BrokerDa
 	// the sending account: who mails and through which server, never the password or token
 	mail := cfg.EmailForProfile(p)
 	acct := []any{mail.From, mail.SMTP.Host, mail.SMTP.Port, mail.SMTP.Username, mail.SMTP.Auth, mail.SMTP.ClientID, mail.SMTP.TLS()}
-	p.Mail = nil // its password would rotate the digest; the account fields above cover it
+	p.AdvertisingIDs = nil // not part of any batch; editing one must not kill an approved batch
+	p.Mail = nil           // its password would rotate the digest; the account fields above cover it
 	return digest(struct {
 		O config.Options
 		P config.NamedProfile

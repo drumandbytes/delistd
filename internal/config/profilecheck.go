@@ -1,6 +1,7 @@
 package config
 
 import (
+	"errors"
 	"fmt"
 	"regexp"
 	"strings"
@@ -44,6 +45,9 @@ func ValidateProfileFields(p Profile, today time.Time) map[string]string {
 			errs["date_of_birth"] = msg
 		}
 	}
+	if msg := checkAdvertisingIDs(p.AdvertisingIDs); msg != "" {
+		errs["advertising_ids"] = msg
+	}
 	for field, lines := range map[string][]string{
 		"name_variants": p.NameVariants, "previous_addresses": p.PreviousAddresses,
 		"additional_emails": p.AdditionalEmails, "additional_phones": p.AdditionalPhones,
@@ -60,6 +64,31 @@ func ValidateProfileFields(p Profile, today time.Time) map[string]string {
 		}
 	}
 	return errs
+}
+
+var adIDRe = regexp.MustCompile(`^[0-9A-Fa-f]{8}-?[0-9A-Fa-f]{4}-?[0-9A-Fa-f]{4}-?[0-9A-Fa-f]{4}-?[0-9A-Fa-f]{12}$`)
+
+// checkAdvertisingIDs wants a UUID (MAID, IDFA and AAID all are) and a
+// distinct label per device.
+func checkAdvertisingIDs(ids []AdvertisingID) string {
+	if len(ids) > 10 {
+		return "At most 10 advertising IDs"
+	}
+	seen := map[string]bool{}
+	for _, a := range ids {
+		if a.Label == "" || checkText(a.Label, 40) != "" {
+			return "Give each advertising ID a short label such as \"phone\""
+		}
+		if !adIDRe.MatchString(a.ID) {
+			return fmt.Sprintf("%q: an advertising ID looks like 8-4-4-4-12 hex digits", a.Label)
+		}
+		if k := strings.ToLower(a.Label); seen[k] {
+			return fmt.Sprintf("%q is used twice", a.Label)
+		} else {
+			seen[k] = true
+		}
+	}
+	return ""
 }
 
 const phoneMsg = "Enter a phone number with 6 to 15 digits; spaces, + ( ) - . are fine"
@@ -110,4 +139,36 @@ func checkDOB(s string, today time.Time) string {
 		return "Enter a year from 1900 on"
 	}
 	return ""
+}
+
+// ParseAdvertisingIDs reads "label=id" entries split by sep (a comma on the
+// command line, a newline in the web form), and checks them.
+func ParseAdvertisingIDs(s, sep string) ([]AdvertisingID, error) {
+	var out []AdvertisingID
+	for _, part := range strings.Split(s, sep) {
+		if part = strings.TrimSpace(part); part == "" {
+			continue
+		}
+		label, id, ok := strings.Cut(part, "=")
+		if !ok {
+			label, id, ok = strings.Cut(part, ":")
+		}
+		if !ok {
+			return nil, fmt.Errorf("%q: write it as label=id, for example phone=6d9f1f2e-7c34-4b4e-9a53-0c1f2d3e4a5b", part)
+		}
+		out = append(out, AdvertisingID{Label: strings.TrimSpace(label), ID: strings.TrimSpace(id)})
+	}
+	if msg := checkAdvertisingIDs(out); msg != "" {
+		return nil, errors.New(msg)
+	}
+	return out, nil
+}
+
+// FormatAdvertisingIDs is ParseAdvertisingIDs the other way round.
+func FormatAdvertisingIDs(ids []AdvertisingID, sep string) string {
+	parts := make([]string, len(ids))
+	for i, a := range ids {
+		parts[i] = a.Label + "=" + a.ID
+	}
+	return strings.Join(parts, sep)
 }
