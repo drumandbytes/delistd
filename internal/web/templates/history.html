@@ -8,18 +8,49 @@
             <p class="mt-1 note">A broker is not emailed again for 25 days after a request is sent. A failed request does not start that wait, so it is retried on the next send. Clear Failed deletes only the failed entries.</p>
         </div>
         <!-- Same report as `delistd export`: for a complaint to a data protection authority -->
-        <div class="row-tight">
-            <a href="/export?format=html" class="btn btn-secondary" title="Every request and reply, response deadlines and your supervisory authority - printable, for a complaint">
+        <form action="/export" method="get" class="flex-wrap row-tight">
+            <label for="export-since" class="note">Only requests since</label>
+            <input type="date" id="export-since" name="since" class="input w-auto">
+            <button type="submit" name="format" value="html" class="btn btn-secondary" title="Every request and reply, response deadlines and your supervisory authority - printable, for a complaint. Leave the date empty to export everything.">
                 {{icon "download" "w-4 h-4"}}
                 Export evidence
-            </a>
-            <a href="/export?format=json" class="btn btn-ghost text-sm" title="The same report as JSON">JSON</a>
-            <a href="/export/complaints.zip" class="btn btn-secondary" title="One GDPR Article 77 complaint letter per broker past its response deadline, in your authority's language (same as delistd complaint)">
-                {{icon "download" "w-4 h-4"}}
-                Complaint letters
-            </a>
-        </div>
+            </button>
+            <button type="submit" name="format" value="json" class="btn btn-ghost text-sm" title="The same report as JSON">JSON</button>
+        </form>
     </div>
+
+    {{with .Complaint}}{{if .Choices}}
+    <!-- Same letters as `delistd complaint` -->
+    <form action="/export/complaints.zip" method="get" class="card mb-6 p-4">
+        <h2 class="emph">Complaint letters</h2>
+        {{if .Supported}}
+        <p class="mt-1 note">Each letter is a GDPR Article 77 complaint to {{.Authority}}. Without a language chosen below, it is written in {{.Lang}}.</p>
+        {{else}}
+        <p class="mt-1 note">Your profile country has no GDPR or UK GDPR authority, so only brokers you contacted under a local law (Brazil, Mexico, Argentina, South Africa) can get a letter.</p>
+        {{end}}
+        <p class="mt-1 note">Brokers past their response deadline are ticked. Tick any other broker you have sent a request to if you want a letter for it too.</p>
+        <div class="mt-3">
+            <label for="complaint-lang" class="label">Language</label>
+            <select id="complaint-lang" name="lang" class="input w-auto">
+                <option value="">The authority's language</option>
+                {{range .Languages}}<option value="{{.}}">{{.}}</option>{{end}}
+            </select>
+        </div>
+        <fieldset class="mt-3">
+            <legend class="label">Brokers</legend>
+            {{range .Choices}}
+            <label class="flex gap-2 items-center">
+                <input type="checkbox" name="broker" value="{{.ID}}"{{if .Overdue}} checked{{end}}>
+                <span>{{.Name}}{{if .Overdue}} <span class="note">past its deadline</span>{{end}}</span>
+            </label>
+            {{end}}
+        </fieldset>
+        <button type="submit" class="btn btn-secondary mt-3">
+            {{icon "download" "w-4 h-4"}}
+            Download complaint letters
+        </button>
+    </form>
+    {{end}}{{end}}
 
     <div class="flex flex-wrap gap-4 items-center justify-between mb-6">
         <div class="cluster">
