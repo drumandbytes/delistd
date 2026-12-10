@@ -1,0 +1,287 @@
+package main
+
+import (
+	"os"
+	"path/filepath"
+	"sort"
+	"strings"
+	"testing"
+
+	"github.com/spf13/cobra"
+	"github.com/spf13/pflag"
+)
+
+// The rule (docs/ui-cli-parity.md): choosing the CLI or the web UI must never
+// limit what a person can do. Interaction may differ, capability may not.
+//
+// This test walks every command and flag of the CLI. Each command must say where
+// the web UI does the same (web) or why only the CLI does (oneSided), and every
+// flag the web UI does not offer must be listed in oneSidedFlags with a reason.
+// A new command or flag fails here until someone decides which it is.
+type parity struct {
+	// web lists where the web UI does it. "METHOD /path" entries are checked
+	// against internal/web/routes.go; anything else (a page, a Settings card)
+	// is a human-readable pointer.
+	web []string
+	// oneSided is the reason only the CLI does it; set it instead of web.
+	oneSided string
+}
+
+var commandParity = map[string]parity{
+	"delistd add-broker":            {web: []string{"POST /brokers/new"}},
+	"delistd audit-brokers":         {oneSided: "list maintenance for the repository, not an end-user task"},
+	"delistd auto":                  {web: []string{"POST /settings/automation", "Settings > Automation: Run now"}},
+	"delistd cleanup-bounces":       {web: []string{"POST /api/inbox/bounces", "POST /api/inbox/bounces/clear"}},
+	"delistd complaint":             {web: []string{"GET /export/complaints.zip", "History page: complaint form"}},
+	"delistd config":                {web: []string{"Settings (every config key has a field: internal/web/config_parity_test.go)"}},
+	"delistd config add":            {web: []string{"Settings"}},
+	"delistd config get":            {web: []string{"Settings"}},
+	"delistd config list":           {web: []string{"Settings"}},
+	"delistd config rm":             {web: []string{"Settings"}},
+	"delistd config secret":         {web: []string{"POST /settings/inbox", "Settings > Email"}},
+	"delistd config set":            {web: []string{"Settings"}},
+	"delistd confirm":               {web: []string{"POST /api/pipeline/responses/{responseID}/confirm", "POST /api/confirm-pending"}},
+	"delistd draft":                 {web: []string{"GET /export/drafts.zip", "GET /brokers/{brokerID}/email"}},
+	"delistd export":                {web: []string{"GET /export", "History page: export form"}},
+	"delistd fill":                  {oneSided: "drives Chrome on this machine (CLI or MCP); the Tasks and Forms pages guide a person through the same forms by hand"},
+	"delistd guides":                {oneSided: "generates the website's guide data from a source checkout; repository tooling"},
+	"delistd healthcheck":           {oneSided: "a container probe that starts nothing a person uses"},
+	"delistd history":               {web: []string{"Settings > Danger Zone"}},
+	"delistd history clear":         {web: []string{"DELETE /api/history"}},
+	"delistd history delete-failed": {web: []string{"DELETE /api/history/failed"}},
+	"delistd init":                  {web: []string{"the /setup wizard"}},
+	"delistd list-brokers":          {web: []string{"GET /brokers", "GET /api/brokers"}},
+	"delistd mark-bounced":          {web: []string{"POST /api/brokers/{brokerID}/mark-bounced"}},
+	"delistd mark-sent":             {web: []string{"POST /api/brokers/{brokerID}/mark-sent", "POST /api/mark-sent"}},
+	"delistd mcp":                   {oneSided: "starts the agent server, the other surface"},
+	"delistd mcp approve":           {web: []string{"POST /automation/approve"}},
+	"delistd mcp pending":           {web: []string{"GET /automation"}},
+	"delistd monitor":               {web: []string{"POST /api/inbox/scan", "POST /api/inbox/rescan", "POST /api/inbox/reclassify"}},
+	"delistd oauth":                 {web: []string{"POST /oauth/start"}},
+	"delistd oauth login":           {web: []string{"POST /oauth/start", "GET /oauth/status"}},
+	"delistd passphrase":            {web: []string{"POST /settings/passphrase"}},
+	"delistd passphrase clear":      {web: []string{"POST /settings/passphrase"}},
+	"delistd passphrase set":        {web: []string{"POST /settings/passphrase"}},
+	"delistd pipeline":              {web: []string{"GET /pipeline"}},
+	"delistd pipeline form":         {web: []string{"POST /forms/{brokerID}/complete", "POST /forms/{brokerID}/skip"}},
+	"delistd pipeline replies":      {web: []string{"GET /api/pipeline/responses"}},
+	"delistd pipeline review":       {web: []string{"POST /api/pipeline/responses/{responseID}/reviewed", "POST /api/pipeline/responses/{responseID}/type"}},
+	"delistd pipeline task":         {web: []string{"POST /tasks/{taskID}/complete", "POST /tasks/{taskID}/skip"}},
+	"delistd pipeline tasks":        {web: []string{"GET /tasks"}},
+	"delistd profile":               {web: []string{"Settings > Profiles"}},
+	"delistd profile add":           {web: []string{"POST /settings/profiles/new"}},
+	"delistd profile edit":          {web: []string{"POST /settings/profiles/{profileID}/edit"}},
+	"delistd profile list":          {web: []string{"Settings > Profiles"}},
+	"delistd profile remove":        {web: []string{"POST /settings/profiles/{profileID}/delete"}},
+	"delistd schedule":              {web: []string{"POST /settings/automation"}},
+	"delistd schedule install":      {web: []string{"POST /settings/automation"}},
+	"delistd schedule remove":       {web: []string{"POST /settings/automation"}},
+	"delistd schedule status":       {web: []string{"GET /settings", "Settings > Automation: Installed, Last run, Next run"}},
+	"delistd send":                  {web: []string{"POST /api/send-all", "POST /api/send/{brokerID}", "POST /api/send-preview"}},
+	"delistd serve":                 {oneSided: "starts the web UI, the other surface"},
+	"delistd social":                {web: []string{"GET /accounts", "POST /accounts/{platformID}/mark", "POST /accounts/{platformID}/email"}},
+	"delistd status":                {web: []string{"GET /", "GET /history"}},
+	"delistd test-email":            {web: []string{"POST /setup/test/send"}},
+	"delistd update-brokers":        {web: []string{"POST /settings/brokers/update"}},
+	"delistd validate-brokers":      {oneSided: "list maintenance for the repository, not an end-user task"},
+}
+
+// oneSidedFlags are flags of a command the web UI covers that the web UI itself
+// does not offer, each with the reason.
+var oneSidedFlags = map[string]string{
+	"delistd auto --every":              "a custom foreground-loop interval; the web UI offers the intervals that divide a day (schedule.interval_hours)",
+	"delistd confirm --url":             "opens an arbitrary link; the web UI opens only links a stored reply carried",
+	"delistd confirm --validate-domain": "a safety override; skipping the broker-domain check is never one click in the web UI",
+	"delistd monitor --watch":           "a long-lived live watch; the web UI scans on demand and the scheduler scans hourly",
+	"delistd send --list":               "a one-run list override; Settings > options.broker_list gives the same capability",
+	"delistd status --limit":            "the History page shows the newest 1000 requests; the export holds the whole history",
+	"delistd update-brokers --url":      "a user-chosen list source is a trust risk; the web UI fetches only the official address",
+}
+
+// persistent flags that every command shares are the web UI's profile switch and Settings.
+var globalFlags = map[string]bool{"brokers": true, "config": true, "profile": true, "help": true, "version": true}
+
+func walkCommands(c *cobra.Command, fn func(path string, c *cobra.Command, flags []string)) {
+	var flags []string
+	c.LocalFlags().VisitAll(func(f *pflag.Flag) {
+		if !globalFlags[f.Name] {
+			flags = append(flags, f.Name)
+		}
+	})
+	// a group's own persistent flags (history --yes) belong to it
+	c.PersistentFlags().VisitAll(func(f *pflag.Flag) {
+		if !globalFlags[f.Name] && !contains(flags, f.Name) {
+			flags = append(flags, f.Name)
+		}
+	})
+	sort.Strings(flags)
+	fn(c.CommandPath(), c, flags)
+	for _, s := range c.Commands() {
+		if s.Name() == "help" || s.Name() == "completion" {
+			continue
+		}
+		walkCommands(s, fn)
+	}
+}
+
+func contains(s []string, v string) bool {
+	for _, x := range s {
+		if x == v {
+			return true
+		}
+	}
+	return false
+}
+
+func TestEveryCommandHasAWebCounterpartOrAReason(t *testing.T) {
+	seen := map[string]bool{}
+	seenFlags := map[string]bool{}
+	walkCommands(newRootCmd(), func(path string, c *cobra.Command, flags []string) {
+		if path == "delistd" {
+			return // the bare command starts the web UI
+		}
+		seen[path] = true
+		p, ok := commandParity[path]
+		if !ok {
+			t.Errorf("%q is not in commandParity: say where the web UI does it, or why only the CLI can", path)
+			return
+		}
+		if (len(p.web) == 0) == (p.oneSided == "") {
+			t.Errorf("%q needs exactly one of web and oneSided", path)
+		}
+		for _, f := range flags {
+			seenFlags[path+" --"+f] = true
+		}
+	})
+	for path := range commandParity {
+		if !seen[path] {
+			t.Errorf("commandParity has %q, which is no longer a command: remove it", path)
+		}
+	}
+	for key, why := range oneSidedFlags {
+		if !seenFlags[key] {
+			t.Errorf("oneSidedFlags has %q, which is no longer a flag: remove it", key)
+		}
+		if why == "" {
+			t.Errorf("oneSidedFlags %q needs a reason", key)
+		}
+	}
+}
+
+// coveredFlags pins every flag of a command the web UI covers, so adding a flag
+// forces the same decision as adding a command: offer it in the web UI and list
+// it here, or list it in oneSidedFlags with the reason.
+var coveredFlags = map[string][]string{
+	"delistd add-broker":       {"category", "email", "name", "opt-out-url", "region", "website"},
+	"delistd cleanup-bounces":  {"days", "include-unverified", "remove"},
+	"delistd complaint":        {"lang", "output"},
+	"delistd confirm":          {"broker", "dry-run", "pending"},
+	"delistd draft":            {"category", "output", "region"},
+	"delistd export":           {"format", "output", "since"},
+	"delistd history":          {"yes"},
+	"delistd history clear":    {"what"},
+	"delistd list-brokers":     {"all-countries", "category", "missing-email", "region", "search"},
+	"delistd mark-bounced":     {"note"},
+	"delistd mark-sent":        {"category", "dry-run", "region"},
+	"delistd monitor":          {"days", "reclassify"},
+	"delistd oauth login":      {"client-id", "email"},
+	"delistd passphrase set":   {"yes"},
+	"delistd pipeline replies": {"limit", "needs-review", "search", "type"},
+	"delistd pipeline review":  {"type"},
+	"delistd pipeline tasks":   {"all"},
+	"delistd auto":             {"once"},
+	"delistd profile add": {"address", "city", "country", "date-of-birth", "email", "first-name", "id", "imap-host", "imap-port", "last-name",
+		"mail-address", "mail-password-stdin", "mail-provider", "mail-remove", "mail-username", "middle-name", "other-emails", "other-names",
+		"other-phones", "phone", "previous-addresses", "smtp-host", "smtp-port", "state", "zip"},
+	"delistd profile edit": {"address", "city", "country", "date-of-birth", "email", "first-name", "imap-host", "imap-port", "last-name",
+		"mail-address", "mail-password-stdin", "mail-provider", "mail-remove", "mail-username", "middle-name", "other-emails", "other-names",
+		"other-phones", "phone", "previous-addresses", "smtp-host", "smtp-port", "state", "zip"},
+	"delistd send":           {"broker", "category", "dry-run", "exclude", "ignore-daily-limit", "manual", "region", "resend", "status"},
+	"delistd social":         {"all", "category", "country", "email", "login", "mark", "mine", "send", "sent"},
+	"delistd test-email":     {"to"},
+	"delistd update-brokers": {"check", "force"},
+}
+
+func TestEveryFlagIsCoveredOrExplained(t *testing.T) {
+	walkCommands(newRootCmd(), func(path string, c *cobra.Command, flags []string) {
+		if path == "delistd" || commandParity[path].oneSided != "" {
+			return
+		}
+		for _, f := range flags {
+			key := path + " --" + f
+			if _, ok := oneSidedFlags[key]; ok {
+				continue
+			}
+			if !contains(coveredFlags[path], f) {
+				t.Errorf("%s: flag --%s is neither in coveredFlags (the web UI offers it) nor oneSidedFlags (with a reason)", path, f)
+			}
+		}
+	})
+	for path, fl := range coveredFlags {
+		found := false
+		walkCommands(newRootCmd(), func(p string, c *cobra.Command, flags []string) {
+			if p != path {
+				return
+			}
+			found = true
+			for _, f := range fl {
+				if !contains(flags, f) {
+					t.Errorf("coveredFlags lists %s --%s, which no longer exists", path, f)
+				}
+			}
+		})
+		if !found {
+			t.Errorf("coveredFlags lists %q, which is no longer a command", path)
+		}
+	}
+}
+
+// Every "METHOD /path" the map names must still be a route, so a renamed or
+// deleted handler cannot leave the map claiming a counterpart that is gone.
+func TestParityRoutesExist(t *testing.T) {
+	src, err := os.ReadFile(filepath.Join("..", "..", "internal", "web", "routes.go"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	routes := string(src)
+	for cmdPath, p := range commandParity {
+		for _, w := range p.web {
+			method, path, ok := strings.Cut(w, " ")
+			if !ok || (method != "GET" && method != "POST" && method != "DELETE") || !strings.HasPrefix(path, "/") {
+				continue // a page or a Settings card, named for people
+			}
+			found := false
+			for _, cand := range []string{path, strings.TrimPrefix(path, "/api"), strings.TrimPrefix(path, "/setup")} {
+				if cand != "" && strings.Contains(routes, `"`+cand+`"`) {
+					found = true
+				}
+			}
+			if !found {
+				t.Errorf("%s: %s is not a route in internal/web/routes.go", cmdPath, w)
+			}
+		}
+	}
+}
+
+// docs/ui-cli-parity.md names every one-sided command and flag.
+func TestParityDocNamesTheOneSidedItems(t *testing.T) {
+	doc, err := os.ReadFile(filepath.Join("..", "..", "docs", "ui-cli-parity.md"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for path, p := range commandParity {
+		if p.oneSided == "" {
+			continue
+		}
+		name := strings.TrimPrefix(path, "delistd ")
+		if !strings.Contains(string(doc), "`"+name) {
+			t.Errorf("docs/ui-cli-parity.md does not mention the one-sided command %q", name)
+		}
+	}
+	for key := range oneSidedFlags {
+		flag := key[strings.LastIndex(key, " --")+1:]
+		if !strings.Contains(string(doc), flag) {
+			t.Errorf("docs/ui-cli-parity.md does not mention the one-sided flag %q (%s)", flag, key)
+		}
+	}
+}
