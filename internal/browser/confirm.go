@@ -202,3 +202,42 @@ func (h *ConfirmationHandler) ExtractConfirmationStatus(result *ConfirmationResu
 	}
 	return "Unknown status"
 }
+
+// ConfirmReport is what opening one confirmation link came to, shared by the
+// CLI and the web UI so both settle the pipeline the same way.
+type ConfirmReport struct {
+	Domain string // the link's host, once it was checked
+	Err    error  // the link was refused or the request failed; Result is nil when nothing was opened
+	Result *ConfirmationResult
+	Status string // for a person: "Confirmation successful", "Link expired" ...
+	// Success: the page said it worked. Undecided: it said neither way, so the
+	// request stays awaiting confirmation for a person to look at.
+	Success, Undecided bool
+}
+
+// Confirm checks the link's domain (when validateDomain) and opens it.
+func (h *ConfirmationHandler) Confirm(confirmURL string, validateDomain bool) ConfirmReport {
+	var rep ConfirmReport
+	if validateDomain {
+		ok, domain, err := h.ValidateDomain(confirmURL)
+		rep.Domain = domain
+		switch {
+		case err != nil:
+			rep.Err = err
+			return rep
+		case !ok:
+			rep.Err = fmt.Errorf("domain %s is not a known broker domain", domain)
+			return rep
+		}
+	}
+	res, err := h.ClickConfirmationLink(confirmURL, false) // checked just above
+	rep.Result = res
+	if err != nil {
+		rep.Err = err
+		return rep
+	}
+	rep.Status = h.ExtractConfirmationStatus(res)
+	rep.Success = res.Success
+	rep.Undecided = !res.Success && res.StatusCode < 300 && rep.Status == "Unknown status"
+	return rep
+}

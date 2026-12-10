@@ -188,7 +188,7 @@
     async function previewSend() {
         try {
             const d = await postJSON('/api/send-preview', {...bulkParams(), ignore_daily_limit: $('send-ignore-limit').checked});
-            const rows = d.brokers.map((b) => `<li>${esc(t('{} ({}): {}', b.name, b.email, b.subject))}</li>`).join('');
+            const rows = d.brokers.map((b) => `<li>${esc(b.name + ' (' + b.email + '): ' + b.subject)}</li>`).join('');
             const limit = d.ignore_daily_limit
                 ? t('The daily limit is ignored for this run.')
                 : t('The daily limit of {} leaves room for {} more today ({} already sent in the last 24 hours). The rest go out later.', d.daily_limit, Math.max(d.daily_limit - d.sent_today, 0), d.sent_today);

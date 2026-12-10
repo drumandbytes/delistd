@@ -188,6 +188,39 @@ func TestPublicIP(t *testing.T) {
 	}
 }
 
+// Confirm is the one routine the CLI and the web UI settle a link with.
+func TestConfirmReport(t *testing.T) {
+	srv := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case "/ok":
+			_, _ = w.Write([]byte("your removal request has been successfully confirmed"))
+		case "/expired":
+			_, _ = w.Write([]byte("this link has expired"))
+		default:
+			_, _ = w.Write([]byte("<html>hello</html>"))
+		}
+	}))
+	defer srv.Close()
+	h := NewConfirmationHandler([]string{hostOnly(t, srv.URL)})
+	h.client = &http.Client{Transport: srv.Client().Transport}
+
+	if rep := h.Confirm(srv.URL+"/ok", true); rep.Err != nil || !rep.Success || rep.Undecided || rep.Status != "Confirmation successful" {
+		t.Errorf("success: %+v", rep)
+	}
+	if rep := h.Confirm(srv.URL+"/expired", true); rep.Err != nil || rep.Success || rep.Undecided || rep.Status != "Link expired" {
+		t.Errorf("expired: %+v", rep)
+	}
+	if rep := h.Confirm(srv.URL+"/other", true); rep.Err != nil || rep.Success || !rep.Undecided {
+		t.Errorf("a page that says neither way should be undecided: %+v", rep)
+	}
+	if rep := NewConfirmationHandler([]string{"example.org"}).Confirm(srv.URL+"/ok", true); rep.Err == nil || rep.Result != nil || rep.Domain == "" {
+		t.Errorf("a foreign domain must be refused before anything is opened: %+v", rep)
+	}
+	if rep := h.Confirm("://bad", true); rep.Err == nil || rep.Result != nil {
+		t.Errorf("an unparsable link: %+v", rep)
+	}
+}
+
 // hostOnly returns an httptest URL's bare host: allowlist entries are stored
 // verbatim, so host:port would never match.
 func hostOnly(t *testing.T, rawURL string) string {
