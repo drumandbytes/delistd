@@ -39,6 +39,7 @@ Classifications match `ResponseType` in `internal/inbox/response.go`.
 | "We only hold data for country X; stop sending us requests from elsewhere" | - | set `countries: [XX]` (ISO code) and add a dated `notes:` line; remove the entry instead if they ask for removal |
 | Won't act without a government-ID document | - | set `category: requires-id`, add a dated `notes:` line (users exclude this category in bulk) |
 | Confirmation / identity link to click | `confirmation_required` | click it (or run `delistd confirm`): no data change. `confirm` opens only `https` links on the broker's own domain |
+| "We hold only mobile advertising IDs; send your MAID / IDFA / AAID" | any (a flag, not a type) | Flagged "asks for an advertising ID". Answer with `delistd pipeline reply-adid <id> [--label phone] --send` or the "Reply with advertising ID" box on the review page. The ID comes from the profile's `advertising_ids` and goes once, to the broker's own address. Never put it in a request template or `notes:`. Replies stored earlier get the flag after `delistd monitor --reclassify` |
 | Bounce / dead address | `bounced` | `delistd mark-bounced <id>`, or set `email: ""` + dated note by hand. Never delete a real broker over a bounce: `MarkEmailUnreachable` in `internal/broker/broker.go` exists so the record survives for a later working address |
 | Refuses on a real statutory exemption (FCRA / GLBA / DPPA), genuine dead end | `rejected` | set `email: ""`, add a dated `notes:` line citing the basis; keep the row (see the `goodhire` entry) |
 
