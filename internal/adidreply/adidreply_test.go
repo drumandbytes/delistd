@@ -158,3 +158,62 @@ func TestSendOnceAndNoLeak(t *testing.T) {
 		t.Error("sent in dry-run")
 	}
 }
+
+type silentFail struct{}
+
+func (silentFail) Send(context.Context, email.Message) email.Result { return email.Result{} }
+
+func TestPlanAndSendEdgeCases(t *testing.T) {
+	cfg, store, np, b := setup(t)
+
+	// no usable address: nothing listed and a sender on another domain
+	noAddr := b
+	noAddr.Email = ""
+	r := asking()
+	r.EmailFrom = "someone@elsewhere.example"
+	if _, err := Plan(store, np, r, noAddr, ""); err == nil {
+		t.Error("planned with no address to send to")
+	}
+	if _, err := Plan(store, np, nil, b, ""); err == nil {
+		t.Error("planned with no reply")
+	}
+
+	// subject: line breaks flattened, empty gets a default, long ones are cut
+	for in, want := range map[string]string{
+		"Re: AW: hello\r\nBcc: x@y": "Re: hello  Bcc: x@y",
+		"":                          "Re: Erasure request",
+		"RE:":                       "Re: Erasure request",
+	} {
+		if got := subjectFor(in); got != want {
+			t.Errorf("subjectFor(%q) = %q, want %q", in, got, want)
+		}
+	}
+	if got := subjectFor(strings.Repeat("x", 400)); len([]rune(got)) != len("Re: ")+150 {
+		t.Errorf("long subject not cut: %d", len([]rune(got)))
+	}
+
+	// a sender that fails without saying why still frees the slot
+	d, _ := Plan(store, np, asking(), b, "")
+	if _, err := Send(context.Background(), cfg, store, silentFail{}, np, d); err == nil || !strings.Contains(err.Error(), "unknown error") {
+		t.Errorf("silent failure: %v", err)
+	}
+	if again, _ := Plan(store, np, asking(), b, ""); again.Sent {
+		t.Error("a failed send kept its slot")
+	}
+
+	// no sending account
+	cfg.Email = config.EmailConfig{}
+	fs := &fakeSender{}
+	if _, err := Send(context.Background(), cfg, store, fs, np, d); err == nil || len(fs.got) != 0 {
+		t.Errorf("sent without an account: %v", err)
+	}
+
+	// a cancelled context is treated as maybe-delivered
+	cfg2, store2, np2, b2 := setup(t)
+	d2, _ := Plan(store2, np2, asking(), b2, "")
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+	if _, err := Send(ctx, cfg2, store2, &fakeSender{err: errors.New("boom")}, np2, d2); err == nil || !strings.Contains(err.Error(), "--reset") {
+		t.Errorf("cancelled send: %v", err)
+	}
+}

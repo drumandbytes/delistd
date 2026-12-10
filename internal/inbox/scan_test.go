@@ -218,3 +218,56 @@ func TestReviewingAHeldReplyReleasesIt(t *testing.T) {
 		}
 	}
 }
+
+func TestRecordReplySetsAndRefreshesAdIDFlag(t *testing.T) {
+	store, err := history.NewStore(filepath.Join(t.TempDir(), "history.db"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = store.Close() }()
+	e := &Email{From: "dpo@acme.example", FromDomain: "acme.example", BrokerID: "acme", BrokerName: "Acme", Subject: "Re: Erasure request",
+		Body: "We hold only MAIDs. Please send your MAID.", ReceivedAt: time.Date(2026, 9, 1, 10, 0, 0, 0, time.UTC)}
+
+	if _, _, err := RecordReplyForProfile(store, e, "jane", false); err != nil {
+		t.Fatal(err)
+	}
+	all, _ := store.GetAllBrokerResponses()
+	if len(all) != 1 || !all[0].AsksAdID {
+		t.Fatalf("flag not stored: %+v", all)
+	}
+
+	// a row stored before the flag existed (or one a person already reviewed)
+	// gains it on a reclassify scan
+	if err := store.SetBrokerResponseAsksAdID(all[0].ID, "jane", false); err != nil {
+		t.Fatal(err)
+	}
+	if err := store.MarkBrokerResponseReviewed(all[0].ID, "jane"); err != nil {
+		t.Fatal(err)
+	}
+	if _, _, err := RecordReplyForProfile(store, e, "jane", true); err != nil {
+		t.Fatal(err)
+	}
+	if all, _ = store.GetAllBrokerResponses(); !all[0].AsksAdID {
+		t.Error("reviewed reply did not get the flag on reclassify")
+	}
+
+	// and an unreviewed one follows the current text
+	e2 := *e
+	e2.Subject, e2.Body = "Second", "We hold only MAIDs."
+	_, _, _ = RecordReplyForProfile(store, &e2, "jane", false)
+	e2.Body = "Your data is deleted."
+	if _, outcome, err := RecordReplyForProfile(store, &e2, "jane", true); err != nil || outcome != ReplyUpdated {
+		t.Fatalf("reclassify: %v %v", outcome, err)
+	}
+	for _, r := range func() []history.BrokerResponse { a, _ := store.GetAllBrokerResponses(); return a }() {
+		if r.EmailSubject == "Second" && r.AsksAdID {
+			t.Error("flag stayed after the text stopped asking")
+		}
+	}
+}
+
+func TestIsFreeMail(t *testing.T) {
+	if !IsFreeMail("Gmail.com") || IsFreeMail("acme.example") {
+		t.Error("IsFreeMail wrong")
+	}
+}
