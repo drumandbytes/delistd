@@ -1,5 +1,17 @@
 # Changelog
 
+## [3.4.0](https://github.com/drumandbytes/delistd/compare/v3.3.0...v3.4.0) (2026-12-10)
+
+
+### Features
+
+* **cli:** review replies, settle tasks and forms, delete history and send a test email from the CLI ([62b9c82](https://github.com/drumandbytes/delistd/commit/62b9c82b10152e481333fc3223cb9798a3b35f3b))
+* **web:** bulk mark-sent, send preview, ignore daily limit, other-country brokers and drafts that follow the filter ([1b1a814](https://github.com/drumandbytes/delistd/commit/1b1a814b7cc1a033e1ca74fc6586a80eebbebe32))
+* **web:** check/force broker updates, country picker and sources on the accounts page ([e83649f](https://github.com/drumandbytes/delistd/commit/e83649f12e8381404f95e8320ff574184ff62072))
+* **web:** export date filter and complaint language and broker pick on the History page ([a7fb2b5](https://github.com/drumandbytes/delistd/commit/a7fb2b5a35401bcf0d711dd0ad331292aa1bdf3f))
+* **web:** look-back days, per-item unverified bounce confirm and a note on mark-bounced ([027ee5b](https://github.com/drumandbytes/delistd/commit/027ee5b4d677b7d5d3e217819ee606a185325b12))
+* **web:** open confirmation links from the UI, and translate the new parity strings into all 34 languages ([dcc7f2c](https://github.com/drumandbytes/delistd/commit/dcc7f2c18b110edb8e00b7c1834d1cbad72987cf))
+
 ## [3.3.0](https://github.com/drumandbytes/delistd/compare/v3.2.1...v3.3.0) (2026-12-10)
 
 
