@@ -11,22 +11,28 @@ The web UI is available in 35 languages (footer picker, else the browser's langu
 | First-time setup | `init` | Setup wizard |
 | Profiles (add, edit, delete) | `profile add\|edit\|remove`, a flag for every field and for the profile's own mail account | Settings, Profiles |
 | Country (stored as ISO code) | prompts accept a name or code | dropdown |
-| Account deletion checklist, with "I have it" / "deleted" marks per profile | `social` (`--mark`, `--mine`) | Accounts tab |
+| Account deletion checklist, with "I have it" / "deleted" marks per profile, for any country | `social` (`--mark`, `--mine`, `--country`) | Accounts tab (country picker, "Checked ... from ..." line) |
 | Account deletion email for services that take requests by email (opt-in), with replies matched in a scan | `social <name> --email [--send]` | Accounts tab, "Write the deletion email" |
-| Browse brokers, with country scope | `list-brokers` (hides out-of-scope for `--profile`; `--all-countries`) | Brokers (badges, "N hidden") |
-| Send removal requests | `send` | Send, Send to All |
-| Hand-send a request | `draft`, `mark-sent` | per-broker email page, Mark sent |
-| Mark a bounce | `mark-bounced` | Mark bounced |
-| Add / update brokers | `add-broker`, `update-brokers` | Add broker, Settings, Broker List |
-| Read replies | `monitor` | Inbox scan, rescan |
-| Pipeline and form tasks | `pipeline`, `fill` | Pipeline, Tasks, Forms |
-| Evidence report | `export` | Export |
-| Complaint letters to the authority | `complaint` | History, Complaint letters (.zip) |
+| Browse brokers, with country scope | `list-brokers` (hides out-of-scope for `--profile`; `--all-countries`) | Brokers (badges, "N hidden", "Include other countries") |
+| Send removal requests | `send` (`--dry-run`, `--ignore-daily-limit`, `--broker`, `--exclude`, `--status`, `--resend`, `--manual`) | Send, Send to All, Preview Send to All, the daily-limit checkbox; a broker named by id is sent to even outside the profile's country |
+| Hand-send requests, one or many | `draft`, `mark-sent` (broker ids, `--region`, `--category`, `--dry-run`) | per-broker email page and Mark sent in either send mode; Mark all shown as sent (with a preview); drafts download follows the filter |
+| Mark a bounce, with a note | `mark-bounced [--note]` | Mark bounced (asks for a note) |
+| Add brokers | `add-broker` | Add broker |
+| Check for and apply broker list updates | `update-brokers --check`, `--force` | Settings, Broker List: Check, Update, and Apply anyway after a refusal |
+| Read replies | `monitor [--days]` | Inbox scan and rescan, with a days field |
+| Pipeline status | `pipeline` | Pipeline |
+| What needs you: forms, tasks, replies to review | `pipeline tasks`, `pipeline task <id> complete\|skip`, `pipeline form <broker> complete\|skip` | Tasks, Forms |
+| Read stored replies, accept a held one, or set its type by hand | `pipeline replies`, `pipeline review <id> [--type]` | Pipeline, response review |
+| Open the confirmation links brokers emailed | `confirm --broker\|--pending\|--dry-run` | Pipeline: "Open it for me" on a reply, "Open the waiting confirmation links" |
+| Delete failed send records, or all history / account marks | `history delete-failed`, `history clear [--what]` | Settings, Danger Zone |
+| Check the mail settings work | `test-email [--to]` | Setup wizard, test email step |
+| Evidence report | `export [--since]` | History, Export (with a since date) |
+| Complaint letters to the authority | `complaint [--lang] [broker...]` | History, complaint form (language, broker pick) |
 | Automation | `auto`, `schedule` | Settings, Automation |
 | Passphrase for mail passwords | `passphrase set\|clear` | Settings, Passphrase; `/unlock` page |
 | Agent batch approvals | `mcp approve` | Automation approvals |
 | Re-run the reply classifier | `monitor --reclassify` | Pipeline, Reclassify |
-| Clear dead broker addresses (bounces) | `cleanup-bounces [--remove]` | Pipeline, Check bounces, Clear |
+| Clear dead broker addresses (bounces) | `cleanup-bounces [--days] [--remove] [--include-unverified]` | Pipeline, Check bounces (days field), Clear; an unverified bounce is cleared only after you tick it |
 | Drafts to send by hand, in bulk | `draft -o dir` | Brokers, Download drafts (.zip) |
 | Settings (`options.*`, `inbox.*`, `pipeline.*`, `schedule.*`, `social.*`, `email.*`) | `config list\|get\|set`, `config add\|rm` for lists, `config secret` for mail passwords | Settings (Request Options, Browser Automation, Inbox Monitoring, Automation, Edit Email Settings) |
 | Config edited elsewhere | read on each run | reloaded automatically while serving |
@@ -50,12 +56,17 @@ The language picker is in the footer on every page. There is also `/healthz` for
 
 ## One-sided today
 
+`cmd/delistd/parity_test.go` walks every command and flag. A new one fails the test until it is mapped to a web counterpart or listed here with a reason, and the test fails if this page stops naming a one-sided item. The rule behind it: choosing the CLI or the web UI must never limit what a person can do.
+
 | Task | Where | Why |
 |---|---|---|
-| `confirm` (open confirmation links in a browser) | CLI only | Needs the headless-browser automation, which the web server doesn't drive; the web UI lists confirmation links as tasks to do by hand |
-| `audit-brokers`, `validate-brokers`, `guides` | CLI only | List maintenance and site generation, not end-user tasks |
-| `serve`, `mcp` server | CLI only | They start the other surfaces |
-| `fill` (web side) | Web: Tasks and Forms pages guide you, but the browser automation is CLI or MCP | The server does not drive Chrome |
-| `update-brokers --force`, `--check`, `--url` | CLI only | The Settings button never forces: if over 20% of entries changed (emails, links, ids) it shows "Update failed" with the reason, and you run `update-brokers --force` yourself |
-| Mark a reply reviewed, or set its type by hand | Web only (review page) | The CLI has no review queue; `monitor` prints what it found and the Pipeline page is where a held or unclear reply is settled |
-| `cleanup-bounces --include-unverified` | CLI only | Clearing a bounce nobody vouched for is your call. The web bounce check accepts a bounce that quotes a `Message-ID` Delistd sent, but cannot be told to include unverified ones |
+| `fill` | CLI or MCP | It drives Chrome on this machine. The web UI's Tasks and Forms pages walk a person through the same forms by hand. Confirmation links are different: `confirm` is a plain HTTPS request and the web UI does it |
+| `audit-brokers`, `validate-brokers`, `guides` | CLI only | List maintenance and website generation from a source checkout, not end-user tasks |
+| `serve`, `mcp`, `healthcheck` | CLI only | They start the other surfaces, or probe them |
+| `update-brokers --url` | CLI only | A list source the user picks is a trust risk; the web UI fetches only the official address |
+| `confirm --url`, `confirm --validate-domain` | CLI only | Opening an arbitrary link, or skipping the broker-domain check, stays a deliberate command-line act; the web UI opens only links a stored reply carried, on that broker's own domain |
+| `monitor --watch` | CLI only | A long-lived live watch. The web UI scans on demand and the scheduler scans every hour |
+| `auto --every` | CLI only | A custom foreground-loop interval. The web UI offers the intervals that divide a day (`schedule.interval_hours`) |
+| `send --list` | CLI only | A one-run list override. Settings (`options.broker_list`) gives the same capability |
+| `status --limit` | CLI only | The History page shows the newest 1000 requests, the export holds the whole history |
+| The CLI's own output language | CLI only | English only; letters follow the broker's and the authority's language on both surfaces |
