@@ -34,6 +34,10 @@ var freeMail = map[string]bool{
 	"mail.com": true, "zoho.com": true, "yandex.com": true,
 }
 
+// IsFreeMail reports whether domain is a public mailbox provider, whose
+// addresses say nothing about who owns them.
+func IsFreeMail(domain string) bool { return freeMail[strings.ToLower(domain)] }
+
 // brokerFor finds the broker a sender belongs to.
 func (m *Monitor) brokerFor(from, domain string) (broker.Broker, bool) {
 	if domain == "" {

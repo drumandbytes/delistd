@@ -153,8 +153,9 @@ func RecordReplyForProfile(store *history.Store, e *Email, profileID string, rec
 			return classified, ReplySeen, err
 		}
 		if existing != nil && existing.Reviewed {
-			// a person already accepted this one: don't flag it again
-			return classified, ReplySeen, nil
+			// a person already accepted this one: don't flag it again, but
+			// it may predate the advertising-ID flag
+			return classified, ReplySeen, store.SetBrokerResponseAsksAdID(existing.ID, existing.ProfileID, classified.AsksForAdID)
 		}
 		if existing != nil {
 			if err := store.UpdateBrokerResponseClassification(existing.ID, existing.ProfileID, string(classified.Type),
@@ -162,6 +163,9 @@ func RecordReplyForProfile(store *history.Store, e *Email, profileID string, rec
 				return classified, ReplySeen, err
 			}
 			if err := store.SetBrokerResponseUnverified(existing.ID, existing.ProfileID, unverified); err != nil {
+				return classified, ReplySeen, err
+			}
+			if err := store.SetBrokerResponseAsksAdID(existing.ID, existing.ProfileID, classified.AsksForAdID); err != nil {
 				return classified, ReplySeen, err
 			}
 			if existing.EmailBody == "" && body != "" {
@@ -191,6 +195,7 @@ func RecordReplyForProfile(store *history.Store, e *Email, profileID string, rec
 		Confidence:   classified.Confidence,
 		NeedsReview:  classified.NeedsReview,
 		Unverified:   unverified,
+		AsksAdID:     classified.AsksForAdID,
 		ReceivedAt:   e.ReceivedAt,
 	})
 	if err != nil {

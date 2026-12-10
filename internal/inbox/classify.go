@@ -117,6 +117,7 @@ func scoreReply(subject, content string, urls ExtractedURLs) points {
 func ClassifyResponse(email *Email) ClassifiedResponse {
 	res := ClassifiedResponse{Email: email, Type: ResponseUnknown, URLs: ParseEmailURLs(email)}
 	subject, content := emailText(email)
+	res.AsksForAdID = AsksForAdID(email)
 
 	if anyPattern(testEmailPatterns, subject) || anyPattern(testEmailPatterns, content) {
 		res.Type, res.Confidence = ResponseSuccess, 1.0

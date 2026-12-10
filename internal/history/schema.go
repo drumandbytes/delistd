@@ -19,6 +19,7 @@ var addedColumns = []string{
 	`ALTER TABLE pending_tasks ADD COLUMN opened_at DATETIME`,
 	`ALTER TABLE broker_responses ADD COLUMN unverified INTEGER NOT NULL DEFAULT 0`, // sender not vouched for when stored; reclassify keeps it under review. Rows stored before this column read as verified and cannot be backfilled
 	`ALTER TABLE broker_responses ADD COLUMN reviewed INTEGER NOT NULL DEFAULT 0`,   // a person confirmed it; reclassify must not re-flag it
+	`ALTER TABLE broker_responses ADD COLUMN asks_ad_id INTEGER NOT NULL DEFAULT 0`, // the broker asked for a mobile advertising ID; set at classification
 	`ALTER TABLE broker_responses ADD COLUMN email_body TEXT`,                       // queried everywhere but missing from the first schema
 	// rows from before profiles existed become the default profile's
 	`ALTER TABLE removal_requests ADD COLUMN profile_id TEXT NOT NULL DEFAULT '` + DefaultProfileID + `'`,
@@ -83,6 +84,7 @@ CREATE TABLE IF NOT EXISTS broker_responses (
 	needs_review INTEGER DEFAULT 0,
 	unverified INTEGER NOT NULL DEFAULT 0,
 	reviewed INTEGER NOT NULL DEFAULT 0,
+	asks_ad_id INTEGER NOT NULL DEFAULT 0,
 	received_at DATETIME,
 	processed_at DATETIME,
 	created_at DATETIME DEFAULT CURRENT_TIMESTAMP
@@ -91,6 +93,21 @@ CREATE INDEX IF NOT EXISTS idx_br_broker_id ON broker_responses(broker_id);
 CREATE INDEX IF NOT EXISTS idx_br_response_type ON broker_responses(response_type);
 CREATE INDEX IF NOT EXISTS idx_br_needs_review ON broker_responses(needs_review);
 CREATE INDEX IF NOT EXISTS idx_br_profile_id ON broker_responses(profile_id);
+
+-- One advertising-ID reply per broker per ID. The row is the claim taken
+-- before sending, so a retry or a second click cannot send twice. Only a hash
+-- of the ID is kept.
+CREATE TABLE IF NOT EXISTS adid_replies (
+	id INTEGER PRIMARY KEY AUTOINCREMENT,
+	profile_id TEXT NOT NULL,
+	broker_id TEXT NOT NULL,
+	id_hash TEXT NOT NULL,
+	label TEXT NOT NULL,
+	sent_to TEXT NOT NULL,
+	message_id TEXT NOT NULL DEFAULT '',
+	sent_at DATETIME NOT NULL,
+	UNIQUE (profile_id, broker_id, id_hash)
+);
 
 CREATE TABLE IF NOT EXISTS pending_tasks (
 	id INTEGER PRIMARY KEY AUTOINCREMENT,
