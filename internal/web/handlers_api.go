@@ -9,6 +9,7 @@ import (
 	"html/template"
 	"net/http"
 	"slices"
+	"strconv"
 	"strings"
 	"time"
 
@@ -280,13 +281,39 @@ func (s *Server) handleAPIResponseType(w http.ResponseWriter, r *http.Request) {
 	http.Redirect(w, r, "/tasks", http.StatusFound)
 }
 
-func (s *Server) handleAPIInboxScan(w http.ResponseWriter, r *http.Request) {
-	s.scanInbox(w, r, inbox.ScanOptions{Days: 7, IncludeArchive: true}, 60*time.Second)
+const maxScanDays = 365
+
+// formDays reads the optional "days" field (`monitor --days`, `cleanup-bounces
+// --days`): empty means def, anything outside 1..365 is refused with an alert.
+func formDays(w http.ResponseWriter, r *http.Request, def int) (int, bool) {
+	limitFormBody(w, r)
+	v := strings.TrimSpace(r.FormValue("days"))
+	if v == "" {
+		return def, true
+	}
+	n, err := strconv.Atoi(v)
+	if err != nil || n < 1 || n > maxScanDays {
+		writeScanAlert(w, "error", fmt.Sprintf("Days must be a whole number from 1 to %d.", maxScanDays), "")
+		return 0, false
+	}
+	return n, true
 }
 
-// handleAPIInboxRescan re-reads 30 days and reclassifies replies already stored.
+func (s *Server) handleAPIInboxScan(w http.ResponseWriter, r *http.Request) {
+	days, ok := formDays(w, r, 7)
+	if !ok {
+		return
+	}
+	s.scanInbox(w, r, inbox.ScanOptions{Days: days, IncludeArchive: true}, 60*time.Second)
+}
+
+// handleAPIInboxRescan re-reads 30 days (or "days") and reclassifies replies already stored.
 func (s *Server) handleAPIInboxRescan(w http.ResponseWriter, r *http.Request) {
-	s.scanInbox(w, r, inbox.ScanOptions{Days: 30, IncludeArchive: true, Reclassify: true}, 180*time.Second)
+	days, ok := formDays(w, r, 30)
+	if !ok {
+		return
+	}
+	s.scanInbox(w, r, inbox.ScanOptions{Days: days, IncludeArchive: true, Reclassify: true}, 180*time.Second)
 }
 
 func (s *Server) inboxConfigured(r *http.Request) bool {

@@ -6,6 +6,7 @@ import (
 	"net/url"
 	"strings"
 	"time"
+	"unicode"
 
 	"github.com/drumandbytes/delistd/internal/broker"
 	"github.com/drumandbytes/delistd/internal/history"
@@ -95,6 +96,25 @@ func (s *Server) handleAPIMarkSent(w http.ResponseWriter, r *http.Request) {
 	})
 }
 
+// bouncedNote appends the person's optional note (HX-Prompt) to the default
+// reason: control characters stripped, at most 200 characters.
+func bouncedNote(prompt string) string {
+	const base = "bounced - manually confirmed"
+	note := strings.TrimSpace(strings.Map(func(r rune) rune {
+		if unicode.IsControl(r) {
+			return -1
+		}
+		return r
+	}, prompt))
+	if rs := []rune(note); len(rs) > 200 {
+		note = strings.TrimSpace(string(rs[:200]))
+	}
+	if note == "" {
+		return base
+	}
+	return base + ": " + note
+}
+
 // handleAPIMarkBounced is `delistd mark-bounced` for one broker: flips the
 // active profile's latest "sent" record to failed so the next send retries it.
 func (s *Server) handleAPIMarkBounced(w http.ResponseWriter, r *http.Request) {
@@ -108,7 +128,7 @@ func (s *Server) handleAPIMarkBounced(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "History database not available", http.StatusInternalServerError)
 		return
 	}
-	if _, err := s.historyStore.MarkFailed(s.activeProfile(r).ID, b.ID, "bounced - manually confirmed"); err != nil {
+	if _, err := s.historyStore.MarkFailed(s.activeProfile(r).ID, b.ID, bouncedNote(r.Header.Get("HX-Prompt"))); err != nil {
 		http.Error(w, "Failed to record: "+err.Error(), http.StatusInternalServerError)
 		return
 	}
