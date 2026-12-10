@@ -22,6 +22,7 @@ The web UI is available in 35 languages (footer picker, else the browser's langu
 | Read replies | `monitor [--days]` | Inbox scan and rescan, with a days field |
 | Pipeline status | `pipeline` | Pipeline |
 | What needs you: forms, tasks, replies to review | `pipeline tasks`, `pipeline task <id> complete\|skip`, `pipeline form <broker> complete\|skip` | Tasks, Forms |
+| Answer a broker that asks for a mobile advertising ID | `pipeline reply-adid <id> [--label] [--send]` | Response review, "Reply with advertising ID" |
 | Read stored replies, accept a held one, or set its type by hand | `pipeline replies`, `pipeline review <id> [--type]` | Pipeline, response review |
 | Open the confirmation links brokers emailed | `confirm --broker\|--pending\|--dry-run` | Pipeline: "Open it for me" on a reply, "Open the waiting confirmation links" |
 | Delete failed send records, or all history / account marks | `history delete-failed`, `history clear [--what]` | Settings, Danger Zone |
@@ -65,6 +66,7 @@ The language picker is in the footer on every page. There is also `/healthz` for
 | `serve`, `mcp`, `healthcheck` | CLI only | They start the other surfaces, or probe them |
 | `update-brokers --url` | CLI only | A list source the user picks is a trust risk; the web UI fetches only the official address |
 | `confirm --url`, `confirm --validate-domain` | CLI only | Opening an arbitrary link, or skipping the broker-domain check, stays a deliberate command-line act; the web UI opens only links a stored reply carried, on that broker's own domain |
+| `pipeline reply-adid --reset` | CLI only | Frees a stuck send slot after a timed-out advertising-ID reply that was not delivered. A rare repair, so not a web button |
 | `monitor --watch` | CLI only | A long-lived live watch. The web UI scans on demand and the scheduler scans every hour |
 | `auto --every` | CLI only | A custom foreground-loop interval. The web UI offers the intervals that divide a day (`schedule.interval_hours`) |
 | `send --list` | CLI only | A one-run list override. Settings (`options.broker_list`) gives the same capability |
