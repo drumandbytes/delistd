@@ -7,6 +7,7 @@ import (
 	"html/template"
 	"log"
 	"net/http"
+	"slices"
 	"strings"
 	"time"
 
@@ -34,10 +35,8 @@ func (s *Server) handleAPISendOne(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	if !br.AppliesTo(s.activeProfile(r).Country) {
-		writeFragment(w, http.StatusNotFound, `<span class="text-error">This broker only handles other countries</span>`)
-		return
-	}
+	// No country check: clicking Send on this broker names it, which the CLI
+	// also treats as deliberate (e.g. a past address in another country).
 
 	cfg := s.getConfig()
 	if cfg == nil {
@@ -76,7 +75,7 @@ func (s *Server) handleAPISendOne(w http.ResponseWriter, r *http.Request) {
 	defer release()
 
 	// Same rules as Send all: exclusions, regions and the resend cooldown.
-	if len(s.listBrokers(activeProfile.ID, brokerQuery{Status: "eligible", Only: []string{br.ID}})) == 0 {
+	if len(s.listBrokers(activeProfile.ID, brokerQuery{Status: "eligible", Only: []string{br.ID}, AllCountries: true})) == 0 {
 		writeFragment(w, http.StatusConflict, `<span class="text-warning">Not sent: excluded, outside your regions, or already emailed in the last 25 days.</span>`)
 		return
 	}
@@ -178,47 +177,10 @@ func (s *Server) handleAPISendAll(w http.ResponseWriter, r *http.Request) {
 	}
 
 	limitFormBody(w, r)
-	search := r.FormValue("search")
-	category := r.FormValue("category")
-	region := r.FormValue("region")
-	status := strings.ToLower(strings.TrimSpace(r.FormValue("status")))
-	includeIDs := splitBrokerIDs(r.FormValue("broker_ids"))
-	excludeIDs := splitBrokerIDs(r.FormValue("exclude_ids"))
-	if status == "" {
-		status = "eligible"
-	}
-	if !history.IsSendFilter(status) {
+	toSend, errMsg := s.sendSelection(r, activeProfile.ID)
+	if errMsg != "" {
 		w.WriteHeader(http.StatusBadRequest)
-		_ = json.NewEncoder(w).Encode(map[string]string{"error": "Status must be eligible, never, failed, or all."})
-		return
-	}
-	if unknown := s.brokers().UnknownIDs(includeIDs); len(unknown) > 0 {
-		w.WriteHeader(http.StatusBadRequest)
-		_ = json.NewEncoder(w).Encode(map[string]string{"error": "Unknown broker IDs: " + strings.Join(unknown, ", ")})
-		return
-	}
-
-	// Bulk send never targets missing-email or excluded brokers - there's
-	// nowhere to send, and exclusion means "don't send to this one".
-	toSend := s.listBrokers(activeProfile.ID, brokerQuery{Search: search, Category: category, Region: region, Status: status, Only: includeIDs, Skip: excludeIDs})
-	filtered := toSend[:0:0]
-	for _, b := range toSend {
-		if strings.TrimSpace(b.Email) != "" {
-			filtered = append(filtered, b)
-		}
-	}
-	toSend = filtered
-	history.SortBySendPriority(toSend, func(b BrokerWithStatus) time.Time { return b.lastSentAt })
-
-	if len(toSend) == 0 {
-		noneMsg := "No pending brokers to send to."
-		if status == "failed" {
-			noneMsg = "No failed brokers to retry."
-		} else if status != "eligible" {
-			noneMsg = fmt.Sprintf("No brokers matching status %q to send to.", status)
-		}
-		w.WriteHeader(http.StatusBadRequest)
-		_ = json.NewEncoder(w).Encode(map[string]string{"error": noneMsg})
+		_ = json.NewEncoder(w).Encode(map[string]string{"error": errMsg})
 		return
 	}
 
@@ -259,11 +221,112 @@ func (s *Server) handleAPISendAll(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	job.ignoreLimit = r.FormValue("ignore_daily_limit") == "true"
 	go s.processSendJob(job, toSend, sender, release)
 
 	_ = json.NewEncoder(w).Encode(map[string]interface{}{
 		"job_id": job.ID,
 		"total":  len(toSend),
+	})
+}
+
+// bulkQuery reads the filters shared by Send to all, its preview and bulk Mark
+// sent from the form. An empty status becomes defaultStatus. The message is
+// non-empty when the request names an unknown status or broker.
+func (s *Server) bulkQuery(r *http.Request, defaultStatus string) (brokerQuery, string) {
+	status := strings.ToLower(strings.TrimSpace(r.FormValue("status")))
+	if status == "" {
+		status = defaultStatus
+	}
+	if !history.IsSendFilter(status) {
+		return brokerQuery{}, "Status must be eligible, never, failed, or all."
+	}
+	only := splitBrokerIDs(r.FormValue("broker_ids"))
+	if unknown := s.brokers().UnknownIDs(only); len(unknown) > 0 {
+		return brokerQuery{}, "Unknown broker IDs: " + strings.Join(unknown, ", ")
+	}
+	return brokerQuery{
+		Search: r.FormValue("search"), Category: r.FormValue("category"), Region: r.FormValue("region"), Status: status,
+		Only: only, Skip: splitBrokerIDs(r.FormValue("exclude_ids")),
+	}, ""
+}
+
+// sendSelection is who Send to all would mail, in send order. Bulk send never
+// targets missing-email or excluded brokers: there's nowhere to send, and
+// exclusion means "don't send to this one". all_countries is ignored, like the CLI.
+func (s *Server) sendSelection(r *http.Request, profileID string) ([]BrokerWithStatus, string) {
+	q, errMsg := s.bulkQuery(r, "eligible")
+	if errMsg != "" {
+		return nil, errMsg
+	}
+	toSend := slices.DeleteFunc(s.listBrokers(profileID, q), func(b BrokerWithStatus) bool { return strings.TrimSpace(b.Email) == "" })
+	history.SortBySendPriority(toSend, func(b BrokerWithStatus) time.Time { return b.lastSentAt })
+
+	if len(toSend) == 0 {
+		switch q.Status {
+		case "eligible":
+			return nil, "No pending brokers to send to."
+		case "failed":
+			return nil, "No failed brokers to retry."
+		}
+		return nil, fmt.Sprintf("No brokers matching status %q to send to.", q.Status)
+	}
+	return toSend, ""
+}
+
+const sendPreviewRows = 10
+
+// handleAPISendPreview is `send --dry-run`: what Send to all would mail right
+// now. It sends nothing and writes no history.
+func (s *Server) handleAPISendPreview(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Content-Type", "application/json")
+	fail := func(code int, msg string) {
+		w.WriteHeader(code)
+		_ = json.NewEncoder(w).Encode(map[string]string{"error": msg})
+	}
+	cfg := s.getConfig()
+	if cfg == nil {
+		fail(http.StatusBadRequest, "Email not configured. Please configure email settings first.")
+		return
+	}
+	limitFormBody(w, r)
+	active := s.activeProfile(r)
+	toSend, errMsg := s.sendSelection(r, active.ID)
+	if errMsg != "" {
+		fail(http.StatusBadRequest, errMsg)
+		return
+	}
+
+	limit := effectiveDailyLimit(cfg)
+	today := 0
+	if s.historyStore != nil {
+		today, _ = s.historyStore.CountSentSinceProfiles(cfg.MailboxProfileIDs(active), time.Now().Add(-24*time.Hour))
+	}
+	now := len(toSend)
+	ignore := r.FormValue("ignore_daily_limit") == "true"
+	if !ignore {
+		now = min(now, max(limit-today, 0))
+	}
+
+	type row struct {
+		ID      string `json:"id"`
+		Name    string `json:"name"`
+		Email   string `json:"email"`
+		Subject string `json:"subject"`
+	}
+	rows := make([]row, 0, sendPreviewRows)
+	for _, b := range toSend[:min(now, sendPreviewRows)] {
+		rw := row{ID: b.ID, Name: b.Name, Email: b.Email}
+		if e, err := s.tmplEngine.Render(cfg.RequestTemplate(active.Country), active.Profile, b.Broker); err == nil {
+			rw.Subject = e.Subject
+		} else {
+			rw.Subject = "(template error: " + err.Error() + ")"
+		}
+		rows = append(rows, rw)
+	}
+	_ = json.NewEncoder(w).Encode(map[string]any{
+		"total": len(toSend), "send_now": now, "daily_limit": limit, "sent_today": today,
+		"ignore_daily_limit": ignore, "brokers": rows,
 	})
 }
 
@@ -312,6 +375,12 @@ func (s *Server) processSendJob(job *Job, toSend []BrokerWithStatus, sender *ema
 		}
 	}
 
+	budget := max(dailyLimit-alreadySentToday, 0)
+	if job.ignoreLimit {
+		budget = -1 // like send --ignore-daily-limit
+		log.Printf("Job %s ignores the daily send limit", job.ID)
+	}
+
 	brokers := make([]broker.Broker, len(toSend))
 	for i, b := range toSend {
 		brokers[i] = b.Broker
@@ -327,7 +396,7 @@ func (s *Server) processSendJob(job *Job, toSend []BrokerWithStatus, sender *ema
 		From:        cfg.EmailForProfile(activeProfile).From,
 		RateLimit:   time.Duration(rateLimitMs) * time.Millisecond,
 		SendTimeout: 30 * time.Second,
-		Budget:      max(dailyLimit-alreadySentToday, 0),
+		Budget:      budget,
 		Record:      s.recordOnce, // Batch retries and journals a lost record itself
 		Before:      func(_ int, b broker.Broker, sent, failed int) { job.Update(sent, failed, b.Name, b.ID) },
 		After: func(a email.Attempt) {

@@ -7,7 +7,8 @@
             <p class="lede">{{.Total}} brokers in database</p>
         </div>
         <div class="flex flex-wrap gap-2 items-center sm:ml-auto">
-        <a href="/export/drafts.zip" class="btn btn-secondary" title="One .eml file per in-scope broker that has an email address. Open each in your mail app and send it yourself, then use Mark sent. Nothing is sent from here.">Download drafts (.zip)</a>
+        <a href="/export/drafts.zip" data-drafts-link class="btn btn-secondary" title="One .eml file for each broker in the list below that has an email address, following the search and filters. Open each in your mail app and send it yourself, then use Mark sent. Nothing is sent from here.">Download drafts (.zip)</a>
+        <button type="button" id="mark-all-btn" data-mark-all class="btn btn-secondary" title="Record every broker in the list below as emailed by you from your own mail app. Nothing is sent from here.">Mark all shown as sent</button>
         <a href="/brokers/new" class="btn btn-secondary" title="Add a broker that's missing from the list - kept on your machine, safe from list updates">+ Add broker</a>
         {{if not .ManualMode}}
         <div class="flex flex-wrap gap-2">
@@ -93,10 +94,13 @@
                         <input type="checkbox" name="show_excluded" value="true"{{if .ShowExcluded}} checked{{end}}>
                         Show excluded
                     </label>
+                    <label class="cursor-pointer flex gap-2 items-center select-none text-secondary text-sm whitespace-nowrap" title="Also list brokers that only handle countries other than your profile's. Send to All ignores this.">
+                        <input type="checkbox" name="all_countries" value="true"{{if .AllCountries}} checked{{end}}>
+                        Include other countries
+                    </label>
                 </div>
             </div>
         </form>
-        {{if not .ManualMode}}
         <details class="mt-4">
             <summary class="cursor-pointer font-medium text-secondary text-sm">Advanced send filters</summary>
             <div class="gap-3 grid grid-cols-1 md:grid-cols-3 mt-3">
@@ -119,8 +123,19 @@
                 </div>
             </div>
             <p class="mt-2 text-muted text-xs">Search, category, and region above are also applied. “All” ignores send history; review the list before sending.</p>
+            {{if not .ManualMode}}
+            <label class="cursor-pointer flex gap-2 items-center mt-3 select-none text-secondary text-sm">
+                <input type="checkbox" id="send-ignore-limit">
+                Ignore the daily send limit ({{.DailyLimit}} a day)
+            </label>
+            {{end}}
+            <div class="flex flex-wrap gap-2 mt-3">
+                {{if not .ManualMode}}
+                <button type="button" id="send-preview-btn" data-send-preview class="btn btn-secondary btn-sm" title="Show who Send to All would email now. Nothing is sent and nothing is saved.">Preview Send to All</button>
+                {{end}}
+                <button type="button" id="mark-preview-btn" data-mark-preview class="btn btn-secondary btn-sm" title="Show which brokers Mark all shown as sent would record. Nothing is saved.">Preview Mark all shown as sent</button>
+            </div>
         </details>
-        {{end}}
     </div>
 
     <!-- Broker list: count header + desktop table + mobile cards. The inner

@@ -39,6 +39,7 @@ type brokerQuery struct {
 	Only, Skip   []string // broker IDs: when Only is set nothing else is listed; Skip marks IDs excluded for this run
 	MissingEmail bool     // only brokers with no contact address
 	ShowExcluded bool     // keep excluded brokers, with Excluded set, instead of dropping them
+	AllCountries bool     // keep brokers that only handle other countries than the profile's
 }
 
 func lowerSet(items []string, trim bool) map[string]bool {
@@ -96,7 +97,7 @@ func (s *Server) listBrokers(profileID string, q brokerQuery) []BrokerWithStatus
 		if category != "" && strings.ToLower(b.Category) != category {
 			continue
 		}
-		if !b.AppliesTo(country) || !b.InRegions(regions) {
+		if (!q.AllCountries && !b.AppliesTo(country)) || !b.InRegions(regions) {
 			continue
 		}
 		if region != "" && strings.ToLower(b.Region) != region {

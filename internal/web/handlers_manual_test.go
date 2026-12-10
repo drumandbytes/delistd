@@ -88,7 +88,8 @@ func TestBrokersPageManualMode(t *testing.T) {
 	}
 }
 
-func TestBrokerEmailPageHiddenOutsideCountryScope(t *testing.T) {
+// Opening the page for a named broker is deliberate, like `draft <id>` in the CLI.
+func TestBrokerEmailPageOpensOutsideCountryScope(t *testing.T) {
 	s := manualTestServer(t)
 	s.brokers().FindByID("acme").Countries = []string{"DE"}
 	s.getConfig().Profiles[0].Country = "FR"
@@ -96,8 +97,8 @@ func TestBrokerEmailPageHiddenOutsideCountryScope(t *testing.T) {
 	req := withURLParam(httptest.NewRequest(http.MethodGet, "/brokers/acme/email", nil), "brokerID", "acme")
 	w := httptest.NewRecorder()
 	s.handleBrokerEmail(w, req)
-	if w.Code != http.StatusNotFound {
-		t.Fatalf("out-of-scope broker email page: want 404, got %d", w.Code)
+	if w.Code != http.StatusOK {
+		t.Fatalf("named out-of-scope broker email page: want 200, got %d", w.Code)
 	}
 }
 

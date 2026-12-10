@@ -47,6 +47,8 @@ type Job struct {
 	DailyLimit int    `json:"daily_limit,omitempty"` // emails allowed per day
 	DaySent    int    `json:"day_sent,omitempty"`    // emails sent today
 
+	ignoreLimit bool // set before processSendJob starts: send past the daily limit
+
 	mu     sync.Mutex
 	ctx    context.Context
 	cancel context.CancelFunc

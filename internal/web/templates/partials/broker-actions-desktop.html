@@ -40,6 +40,16 @@
         <span class="spinner"></span>
     </span>
 </button>
+<a href="/brokers/{{.ID}}/email" class="btn btn-ghost btn-sm" title="Open the email to send from your own mail app instead, then use Mark sent">Send by hand</a>
+<button
+    class="btn btn-ghost btn-sm"
+    hx-post="/api/brokers/{{.ID}}/mark-sent"
+    hx-target="#status-{{.ID}}"
+    hx-swap="innerHTML"
+    title="Record that you've sent this by hand"
+>
+    Mark sent
+</button>
 {{else}}
 <button class="btn btn-ghost btn-sm" disabled title="No email on file">
     Send
