@@ -247,6 +247,12 @@ func (s *Server) getPipelineStats(profileID string) PipelineStats {
 }
 
 func (s *Server) handleResponseReview(w http.ResponseWriter, r *http.Request) {
+	s.responsePage(w, r, r.URL.Query().Get("label"), "")
+}
+
+// responsePage renders one stored reply. When the broker asked for an
+// advertising ID it also shows the reply that would answer it (see adidreply).
+func (s *Server) responsePage(w http.ResponseWriter, r *http.Request, label, adIDError string) {
 	id, ok := urlID(r, "responseID")
 	if !ok {
 		http.Error(w, "Response not found", http.StatusNotFound)
@@ -256,12 +262,17 @@ func (s *Server) handleResponseReview(w http.ResponseWriter, r *http.Request) {
 	if store == nil {
 		return
 	}
-	response, err := store.GetBrokerResponseByID(id, s.activeProfile(r).ID)
+	np := s.activeProfile(r)
+	response, err := store.GetBrokerResponseByID(id, np.ID)
 	if err != nil || response == nil {
 		http.Error(w, "Response not found", http.StatusNotFound)
 		return
 	}
-	s.renderWithCSRF(w, r, "response-review.html", map[string]interface{}{"Title": "Review Response", "Response": response})
+	data := map[string]interface{}{"Title": "Review Response", "Response": response}
+	if response.AsksAdID {
+		s.addAdIDDraft(data, store, np, response, label, adIDError)
+	}
+	s.renderWithCSRF(w, r, "response-review.html", data)
 }
 
 // handleExport downloads the active profile's evidence report, the same one

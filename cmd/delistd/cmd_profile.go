@@ -279,6 +279,11 @@ func runProfileEdit(id string, flags profileFlags) error {
 		"Previous addresses - semicolon separated (optional)", strings.Join(existing.PreviousAddresses, "; ")), ";")
 	updated.AdditionalPhones = splitAndTrim(promptWithDefault(reader,
 		"Other phone numbers used - comma separated (optional)", strings.Join(existing.AdditionalPhones, ", ")))
+	ids, err := promptAdvertisingIDs(reader, existing.AdvertisingIDs)
+	if err != nil {
+		return err
+	}
+	updated.AdvertisingIDs = ids
 	updated.Mail = promptMailOverride(reader, existing.Mail)
 
 	return saveEditedProfile(configPath, existing.ID, updated)
@@ -388,4 +393,22 @@ func promptMailOverride(reader *bufio.Reader, existing *config.MailConfig) *conf
 	e, inbox := promptMailAccount(reader, "", prev)
 	// SES and IMAP-less custom accounts are send-only: replies stay on the shared inbox.
 	return &config.MailConfig{Email: &e, Inbox: inbox}
+}
+
+// promptAdvertisingIDs asks for label=id pairs and re-asks on a bad entry, so
+// the other answers aren't lost. The IDs are only used by `pipeline reply-adid`,
+// never in requests.
+func promptAdvertisingIDs(reader *bufio.Reader, existing []config.AdvertisingID) ([]config.AdvertisingID, error) {
+	cur := config.FormatAdvertisingIDs(existing, ", ")
+	for {
+		ids, err := config.ParseAdvertisingIDs(promptWithDefault(reader,
+			"Mobile advertising IDs as label=id, comma separated (optional; only sent to a broker that asks for one)", cur), ",")
+		if err == nil {
+			return ids, nil
+		}
+		fmt.Println("  " + err.Error())
+		if _, peek := reader.Peek(1); peek != nil { // no more input: give up rather than loop
+			return nil, err
+		}
+	}
 }

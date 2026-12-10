@@ -100,6 +100,7 @@ func (s *Server) pageRoutes() []route {
 
 		{mGet, "/pipeline", s.handlePipeline},
 		{mGet, "/pipeline/responses/{responseID}", s.handleResponseReview},
+		{mPost, "/pipeline/responses/{responseID}/reply-adid", long(s.handleAdIDReply)},
 		{mGet, "/automation", s.handleAutomation},
 		{mPost, "/automation/approve", s.handleAutomationApprove},
 

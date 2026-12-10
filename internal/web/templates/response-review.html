@@ -84,6 +84,46 @@
                 </div>
                 {{end}}
             </div>
+            {{if .Response.AsksAdID}}
+            <div class="card p-6">
+                <h2 class="font-display font-semibold mb-2 text-lg text-primary">Reply with advertising ID</h2>
+                <p class="mb-4 note">This broker says it holds only mobile advertising IDs and asks for yours. The ID goes once, to this broker's own address.</p>
+                {{if .AdIDError}}<div class="alert alert-error mb-4"><p class="text-sm">{{.AdIDError}}</p></div>{{end}}
+                {{if .AdIDBlocked}}
+                <div class="alert alert-info"><p class="text-sm">{{.AdIDBlocked}}</p></div>
+                {{else}}
+                {{if .AdIDDraft.Unverified}}<div class="alert alert-warning mb-4"><p class="text-sm">The sender of this reply could not be verified, so it may not come from the broker. Check it before you send.</p></div>{{end}}
+                {{if gt (len .AdIDLabels) 1}}
+                <form method="GET" class="flex gap-2 items-end mb-4">
+                    <div class="grow">
+                        <label for="adid-label" class="note-xs">Device</label>
+                        <select id="adid-label" name="label" class="input w-full">
+                            {{range .AdIDLabels}}<option value="{{.Label}}" {{if eq .Label $.AdIDDraft.Label}}selected{{end}}>{{.Label}}</option>{{end}}
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-secondary">Preview</button>
+                </form>
+                {{end}}
+                <dl class="mb-3 text-sm">
+                    <div class="cluster"><dt class="text-muted w-16">To</dt><dd class="text-primary break-words">{{.AdIDDraft.To}}</dd></div>
+                    <div class="cluster"><dt class="text-muted w-16">From</dt><dd class="text-primary break-words">{{.AdIDFrom}}</dd></div>
+                    <div class="cluster"><dt class="text-muted w-16">Subject</dt><dd class="text-primary break-words">{{.AdIDDraft.Subject}}</dd></div>
+                </dl>
+                <pre class="bg-elevated border break-words mb-4 p-4 rounded-lg text-sm whitespace-pre-wrap">{{.AdIDDraft.Body}}</pre>
+                {{if .AdIDDraft.Sent}}
+                <div class="alert alert-success"><p class="text-sm">Already sent the {{.AdIDDraft.Label}} ID to {{.AdIDDraft.To}}.</p></div>
+                {{else if .AdIDManual}}
+                <p class="note">Sending is off (no sending account, or send mode is manual). Copy this into your mail app.</p>
+                {{else}}
+                <form method="POST" action="/pipeline/responses/{{.Response.ID}}/reply-adid">
+                    {{.CSRFField}}
+                    <input type="hidden" name="label" value="{{.AdIDDraft.Label}}">
+                    <button type="submit" class="btn btn-primary w-full">Send to {{.AdIDDraft.To}}</button>
+                </form>
+                {{end}}
+                {{end}}
+            </div>
+            {{end}}
         </div>
     </div>
 </div>

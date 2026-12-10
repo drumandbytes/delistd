@@ -36,6 +36,9 @@
                 {{if .NeedsReview}}
                 <span class="chip chip-warning ml-1 rounded-full">Review</span>
                 {{end}}
+                {{if .AsksAdID}}
+                <a href="/pipeline/responses/{{.ID}}" class="chip chip-info ml-1 rounded-full">Asks for advertising ID</a>
+                {{end}}
             </div>
         </div>
         {{if or .FormURL .ConfirmURL}}

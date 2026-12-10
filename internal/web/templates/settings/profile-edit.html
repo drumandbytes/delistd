@@ -19,6 +19,14 @@
 
                 {{template "profile-fields" .}}
 
+                <div>
+                    <label for="advertising_ids" class="label">Mobile advertising IDs <span class="note">(optional)</span></label>
+                    <textarea id="advertising_ids" name="advertising_ids" rows="3" class="input" autocomplete="off" spellcheck="false" placeholder="phone=6d9f1f2e-7c34-4b4e-9a53-0c1f2d3e4a5b">{{range .Profile.AdvertisingIDs}}{{.Label}}={{.ID}}
+{{end}}</textarea>
+                    {{if index .Errors "advertising_ids"}}<p class="mt-1 text-error text-sm">{{index .Errors "advertising_ids"}}</p>{{end}}
+                    <p class="mt-1 note">One per line, as label=id. Sent only to a broker that asks for one, at that broker's own address. Never put in a removal request, web form or the agent tools.</p>
+                </div>
+
                 <!-- Navigation -->
                 <div class="flex items-center justify-between pt-6">
                     <a href="/settings" class="btn btn-ghost">
