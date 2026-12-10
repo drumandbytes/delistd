@@ -207,6 +207,7 @@ func (s *Server) handleHistory(w http.ResponseWriter, r *http.Request) {
 	tabs := []struct{ Label, Href, Key string }{{"All", "/history", ""}, {"Sent", "/history?status=sent", "sent"}, {"Failed", "/history?status=failed", "failed"}}
 	s.renderWithCSRF(w, r, "history.html", map[string]interface{}{
 		"Title":        "History",
+		"Complaint":    s.complaintForm(r),
 		"History":      records,
 		"StatusFilter": filter,
 		"Tabs":         tabs,
@@ -309,21 +310,64 @@ var exportNow = time.Now
 
 // evidenceReport builds the profile's evidence report, writing the HTTP error itself on failure.
 func (s *Server) evidenceReport(w http.ResponseWriter, profile config.NamedProfile, since, now time.Time) (evidence.EvidenceReport, bool) {
-	store := s.store(w, "History database not available")
-	if store == nil {
+	report, msg := s.buildEvidence(profile, since, now)
+	if msg != "" {
+		http.Error(w, msg, http.StatusInternalServerError)
 		return evidence.EvidenceReport{}, false
+	}
+	return report, true
+}
+
+// buildEvidence returns a non-empty message when the report cannot be built.
+func (s *Server) buildEvidence(profile config.NamedProfile, since, now time.Time) (evidence.EvidenceReport, string) {
+	store := s.historyStore
+	if store == nil {
+		return evidence.EvidenceReport{}, "History database not available"
 	}
 	requests, err := store.GetAllRequests(profile.ID)
 	if err != nil {
-		http.Error(w, "Failed to read requests: "+err.Error(), http.StatusInternalServerError)
-		return evidence.EvidenceReport{}, false
+		return evidence.EvidenceReport{}, "Failed to read requests: " + err.Error()
 	}
 	responses, err := store.GetBrokerResponsesForExport(profile.ID)
 	if err != nil {
-		http.Error(w, "Failed to read responses: "+err.Error(), http.StatusInternalServerError)
-		return evidence.EvidenceReport{}, false
+		return evidence.EvidenceReport{}, "Failed to read responses: " + err.Error()
 	}
-	return evidence.Build(profile.Profile, requests, responses, s.brokers(), s.tmplEngine, since, now), true
+	return evidence.Build(profile.Profile, requests, responses, s.brokers(), s.tmplEngine, since, now), ""
+}
+
+// complaintChoice is a broker the History page's complaint form can pick.
+type complaintChoice struct {
+	ID, Name string
+	Overdue  bool
+}
+
+// complaintForm is what the History page shows for `delistd complaint`.
+type complaintForm struct {
+	Choices   []complaintChoice
+	Languages []string
+	Authority string // the authority the letters go to, empty if unknown
+	Lang      string // the language used when none is picked
+	Supported bool
+}
+
+func (s *Server) complaintForm(r *http.Request) complaintForm {
+	report, msg := s.buildEvidence(s.activeProfile(r), time.Time{}, exportNow())
+	if msg != "" {
+		return complaintForm{}
+	}
+	f := complaintForm{Languages: complaint.Languages(), Lang: complaint.LangFor(report.Authority), Supported: complaint.Supported(report.Authority)}
+	if report.Authority != nil {
+		f.Authority = report.Authority.Authority
+	}
+	for _, b := range report.Brokers {
+		for _, q := range b.Requests {
+			if q.Status == "sent" || q.Manual {
+				f.Choices = append(f.Choices, complaintChoice{b.BrokerID, b.BrokerName, b.PastDeadline})
+				break
+			}
+		}
+	}
+	return f
 }
 
 // handleComplaintsZip is `delistd complaint` as a download: one letter per
