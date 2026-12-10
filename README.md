@@ -58,7 +58,7 @@ Many brokers act on the email alone. Others reply with a confirmation link, an o
 | **Docker** | `docker compose up -d`, then open <http://localhost:8080>; or pull `ghcr.io/drumandbytes/delistd`. Keep the port published to `127.0.0.1`: the web UI has no login. Data, backups, LAN access and scheduling: [docs/docker.md](docs/docker.md). |
 | **From source** | With [Go](https://go.dev/dl/): `git clone https://github.com/drumandbytes/delistd.git && cd delistd && go build -o delistd ./cmd/delistd` (on Windows, `-o delistd.exe`). |
 
-`delistd fill` and `delistd confirm` (browser automation for opt-out forms) need Chrome or Chromium; nothing else does.
+`delistd fill` (browser automation for opt-out forms) needs Chrome or Chromium; nothing else does. Opening confirmation links does not.
 
 ## Quick start
 
@@ -73,7 +73,7 @@ Many brokers act on the email alone. Others reply with a confirmation link, an o
 ./delistd status          # history and stats
 ```
 
-Everything in the web interface has a command-line twin and the other way round (apart from a few maintainer commands and `confirm`): [docs/ui-cli-parity.md](docs/ui-cli-parity.md).
+Everything in the web interface has a command-line twin and the other way round (apart from a few maintainer commands and `fill`, which drives Chrome): [docs/ui-cli-parity.md](docs/ui-cli-parity.md).
 
 ## Email account
 
@@ -96,7 +96,7 @@ Setup, the fake-data demo, the tool list and how approval works: [docs/mcp.md](d
 | `delistd draft` / `mark-sent` | Write the emails as `.eml` files to send by hand, then record them as sent |
 | `delistd status` / `pipeline` | History and stats; which brokers need follow-up |
 | `delistd monitor` | Read your inbox (IMAP) for broker replies; `--reclassify` re-runs the classifier over saved replies, `--watch` keeps running |
-| `delistd confirm` / `fill` | Click confirmation links from broker emails; fill opt-out forms with a browser |
+| `delistd confirm` / `fill` | Open the confirmation links from broker emails (the web UI does too); fill opt-out forms with a browser |
 | `delistd export` | Evidence report (HTML/JSON) of every request and reply, for a DPA or noyb complaint |
 | `delistd list-brokers` | Show the 1,300+ brokers minus those that only handle other countries than your profile's (`--all-countries` shows all) |
 | `delistd config list` / `get` / `set` | Read and change settings without editing `config.yaml` |
