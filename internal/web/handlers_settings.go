@@ -2,6 +2,7 @@ package web
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"net/http"
 	"os"
@@ -473,16 +474,29 @@ func inboxFormView(cfg *config.Config) mailFormView {
 
 // handleSettingsBrokersUpdate is `delistd update-brokers`: fetch the published
 // list into ~/.delistd/brokers.yaml, then reload the list this server uses.
+// action=check only reports (--check); force=1 is --force. The source URL is
+// not settable here: it decides where removal emails go.
 func (s *Server) handleSettingsBrokersUpdate(w http.ResponseWriter, r *http.Request) {
+	limitFormBody(w, r)
+	_ = r.ParseForm()
+	check, force := r.FormValue("action") == "check", r.FormValue("force") == "1"
 	ctx, cancel := context.WithTimeout(r.Context(), 45*time.Second)
 	defer cancel()
-	res, err := broker.Update(ctx, s.brokerUpdateURL, false, false)
+	res, err := broker.Update(ctx, s.brokerUpdateURL, check, force)
+	if errors.Is(err, broker.ErrBulkChange) {
+		s.renderSettings(w, r, map[string]interface{}{"BrokersForce": true, "BrokersChanged": res.EmailsChanged, "BrokersBefore": res.Before})
+		return
+	}
 	if err != nil {
 		s.renderBrokersMessage(w, r, "Update failed: "+err.Error(), false)
 		return
 	}
 	if !res.Changed {
 		s.renderBrokersMessage(w, r, "The broker list is already up to date.", true)
+		return
+	}
+	if check {
+		s.renderBrokersMessage(w, r, "A newer broker list is available. Nothing was changed yet; use Update broker list to fetch it.", true)
 		return
 	}
 

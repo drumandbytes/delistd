@@ -268,11 +268,21 @@
         {{/* the same as `delistd update-brokers` */}}
         {{section "refresh" "Broker List" "" "broker-list"}}
             <div class="mb-4">{{template "partials/info-row.html" (dict "Label" "In use" "Value" (print .BrokerCount " brokers" (or (and .OwnBrokers (print ", including " .OwnBrokers " you added (kept across updates)")) "")))}}</div>
-            <p class="mb-4 text-secondary text-sm" data-t>The list ships with Delistd and is updated in the public repository as brokers appear, move or shut down. Fetching it only downloads the list - nothing about you is sent. If more than 20% of the entries changed their email address, the update is refused as a safety check; run <code>delistd update-brokers --force</code> if that is expected.</p>
-            <form method="POST" action="/settings/brokers/update">
+            <p class="mb-4 text-secondary text-sm" data-t>The list ships with Delistd and is updated in the public repository as brokers appear, move or shut down. Fetching it only downloads the list - nothing about you is sent. If more than 20% of the entries changed their email address, the update is refused as a safety check, and you can then apply it anyway. The download address can only be changed on the command line (<code>delistd update-brokers --url</code>), because it decides where your removal emails go.</p>
+            <form method="POST" action="/settings/brokers/update" class="cluster">
                 {{.CSRFField}}
-                <button type="submit" class="btn btn-secondary w-full">Check for broker list updates</button>
+                <button type="submit" name="action" value="check" class="btn btn-secondary">Check for broker list updates</button>
+                <button type="submit" name="action" value="apply" class="btn btn-secondary">Update broker list</button>
             </form>
+            {{if .BrokersForce}}
+            <form method="POST" action="/settings/brokers/update" class="alert alert-warning mt-4">
+                {{.CSRFField}}
+                <input type="hidden" name="force" value="1">
+                <p class="mb-2 text-sm">The update was refused: {{.BrokersChanged}} of {{.BrokersBefore}} entries changed their email address, more than 20%. That is normal after a big cleanup, but it could also mean the list was tampered with, because the list decides where your removal emails go.</p>
+                <label class="flex gap-2 items-center mb-2 text-sm"><input type="checkbox" required> I want to apply the new list anyway.</label>
+                <button type="submit" class="btn btn-danger">Apply anyway</button>
+            </form>
+            {{end}}
             {{template "partials/flash.html" (dict "Text" .BrokersMessage "OK" .BrokersSuccess)}}
         {{endcard}}
 

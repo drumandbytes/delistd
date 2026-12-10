@@ -2,6 +2,7 @@ package broker
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"io"
 	"net"
@@ -19,6 +20,9 @@ import (
 // fetch the current list from. Every 1.x release reads it, so the format may
 // only gain optional fields (docs/stability.md).
 const DefaultUpdateURL = "https://raw.githubusercontent.com/drumandbytes/delistd/main/data/brokers.yaml"
+
+// ErrBulkChange is Update refusing a list that changes too many entries; force overrides it.
+var ErrBulkChange = errors.New("refusing to replace the local copy")
 
 // UpdateResult reports what Update did. Changed is false when the server
 // answered 304 (nothing new); with checkOnly, Changed means "an update is
@@ -158,8 +162,8 @@ func Update(ctx context.Context, url string, checkOnly, force bool) (UpdateResul
 	if cur, err := loadPublished(); err == nil && len(cur.Brokers) > 0 {
 		res.EmailsChanged = emailsChanged(cur, db)
 		if !force && float64(res.EmailsChanged) > MaxEmailChangeShare*float64(len(cur.Brokers)) {
-			return res, fmt.Errorf("refusing to replace the local copy - %d of %d entries changed their email address (more than %.0f%%); if that is expected, run `delistd update-brokers --force`",
-				res.EmailsChanged, len(cur.Brokers), MaxEmailChangeShare*100)
+			return res, fmt.Errorf("%w - %d of %d entries changed their email address (more than %.0f%%); if that is expected, run `delistd update-brokers --force`",
+				ErrBulkChange, res.EmailsChanged, len(cur.Brokers), MaxEmailChangeShare*100)
 		}
 	}
 	if err := os.MkdirAll(filepath.Dir(res.Path), 0o700); err != nil {
