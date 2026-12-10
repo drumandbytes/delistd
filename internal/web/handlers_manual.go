@@ -1,6 +1,8 @@
 package web
 
 import (
+	"encoding/json"
+	"fmt"
 	"html/template"
 	"net/http"
 	"net/url"
@@ -26,7 +28,8 @@ func (s *Server) configuredTemplate(country string) string {
 func (s *Server) handleBrokerEmail(w http.ResponseWriter, r *http.Request) {
 	brokerID := chi.URLParam(r, "brokerID")
 	b := s.brokers().FindByID(brokerID)
-	if b == nil || !b.AppliesTo(s.activeProfile(r).Country) {
+	// No country check: opening this page for a broker names it.
+	if b == nil {
 		http.NotFound(w, r)
 		return
 	}
@@ -94,6 +97,59 @@ func (s *Server) handleAPIMarkSent(w http.ResponseWriter, r *http.Request) {
 		"ID":     b.ID,
 		"Status": "sent",
 	})
+}
+
+// handleAPIMarkSentMany is `delistd mark-sent --region/--category/ids` with its
+// --dry-run (preview=true): records every broker the filters select as sent by
+// hand. Like the CLI it ignores history, so the status defaults to "all", and
+// naming brokers skips the country rule.
+func (s *Server) handleAPIMarkSentMany(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Content-Type", "application/json")
+	fail := func(code int, msg string) {
+		w.WriteHeader(code)
+		_ = json.NewEncoder(w).Encode(map[string]string{"error": msg})
+	}
+	limitFormBody(w, r)
+	active := s.activeProfile(r)
+	q, errMsg := s.bulkQuery(r, "all")
+	if errMsg != "" {
+		fail(http.StatusBadRequest, errMsg)
+		return
+	}
+	q.AllCountries = len(q.Only) > 0
+	picked := s.listBrokers(active.ID, q)
+	if len(picked) == 0 {
+		fail(http.StatusBadRequest, "No brokers match.")
+		return
+	}
+	tmpl := s.configuredTemplate(active.Country)
+
+	if r.FormValue("preview") == "true" {
+		names := make([]string, 0, 10)
+		for _, b := range picked[:min(len(picked), 10)] {
+			names = append(names, b.Name)
+		}
+		_ = json.NewEncoder(w).Encode(map[string]any{"total": len(picked), "names": names, "template": tmpl})
+		return
+	}
+	if s.historyStore == nil {
+		fail(http.StatusInternalServerError, "History database not available")
+		return
+	}
+	recorded := 0
+	for _, b := range picked {
+		rec := &history.Record{
+			ProfileID: active.ID, BrokerID: b.ID, BrokerName: b.Name, Email: b.Email,
+			Template: emailtmpl.ResolveName(tmpl, b.Broker), Status: history.StatusSent,
+			SentAt: time.Now(), SentMethod: "manual",
+		}
+		if err := s.historyStore.Add(rec); err != nil {
+			fail(http.StatusInternalServerError, fmt.Sprintf("Recorded %d of %d, then failed on %s: %v", recorded, len(picked), b.Name, err))
+			return
+		}
+		recorded++
+	}
+	_ = json.NewEncoder(w).Encode(map[string]any{"recorded": recorded})
 }
 
 // bouncedNote appends the person's optional note (HX-Prompt) to the default

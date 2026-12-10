@@ -24,17 +24,14 @@ import (
 // API handlers
 
 func (s *Server) handleAPIBrokers(w http.ResponseWriter, r *http.Request) {
-	search := r.URL.Query().Get("search")
-	category := r.URL.Query().Get("category")
-	region := r.URL.Query().Get("region")
-	status := r.URL.Query().Get("status")
-	missingEmail := r.URL.Query().Get("missing_email") == "true"
-	showExcluded := r.URL.Query().Get("show_excluded") == "true"
-
-	brokers := s.listBrokers(s.activeProfile(r).ID, brokerQuery{Search: search, Category: category, Region: region, Status: status, MissingEmail: missingEmail, ShowExcluded: showExcluded})
+	q := brokerQueryFrom(r)
+	brokers := s.listBrokers(s.activeProfile(r).ID, q)
 
 	shown, limit := pageOfBrokers(r, brokers)
 	hidden, country := s.countryHidden(s.activeProfile(r).ID)
+	if q.AllCountries {
+		hidden = 0
+	}
 	s.renderPartial(w, "partials/broker-list.html", map[string]interface{}{
 		"Brokers":       shown,
 		"Limit":         limit,
@@ -42,7 +39,7 @@ func (s *Server) handleAPIBrokers(w http.ResponseWriter, r *http.Request) {
 		"Country":       country,
 		"Filtered":      len(brokers),
 		"Total":         len(s.brokers().Brokers),
-		"ShowExcluded":  showExcluded,
+		"ShowExcluded":  q.ShowExcluded,
 	})
 }
 

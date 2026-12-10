@@ -145,6 +145,8 @@ func (s *Server) apiRoutes() []route {
 
 		{mPost, "/send/{brokerID}", long(s.handleAPISendOne)},
 		{mPost, "/send-all", s.handleAPISendAll},
+		{mPost, "/send-preview", s.handleAPISendPreview},
+		{mPost, "/mark-sent", s.handleAPIMarkSentMany},
 		{mGet, "/job/active", s.handleAPIJobActive},
 		{mGet, "/job/{jobID}/status", s.handleAPIJobStatus},
 		{mPost, "/job/{jobID}/cancel", s.handleAPIJobCancel},

@@ -26,7 +26,22 @@ func (s *Server) handleDraftsZip(w http.ResponseWriter, r *http.Request) {
 		from = active.Email
 	}
 
-	brokers := broker.ForCountry(s.brokers().Filter(cfg.Options.Regions, cfg.Options.ExcludedBrokers, cfg.Options.ExcludedCategories), active.Country)
+	// The Brokers page's current filter (search, category, region, status) plus
+	// broker_ids/exclude_ids, like `delistd draft --region id1 id2`. Naming
+	// brokers skips the country rule.
+	q := brokerQueryFrom(r)
+	q.Only, q.Skip = splitBrokerIDs(r.URL.Query().Get("broker_ids")), splitBrokerIDs(r.URL.Query().Get("exclude_ids"))
+	if unknown := s.brokers().UnknownIDs(q.Only); len(unknown) > 0 {
+		http.Error(w, "Unknown broker IDs: "+strings.Join(unknown, ", "), http.StatusBadRequest)
+		return
+	}
+	q.AllCountries = q.AllCountries || len(q.Only) > 0
+	q.MissingEmail, q.ShowExcluded = false, false // drafts need an address and skip exclusions
+	rows := s.listBrokers(active.ID, q)
+	brokers := make([]broker.Broker, len(rows))
+	for i, b := range rows {
+		brokers[i] = b.Broker
+	}
 	// A broker that fails to render fails the download: a silently short zip
 	// would read as "all drafted".
 	serveZip(w, "delistd-drafts.zip", func(zw *zip.Writer) error {

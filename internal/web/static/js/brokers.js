@@ -163,6 +163,76 @@
         }
     }
 
+    // the advanced filters, as the form fields the bulk endpoints read
+    const bulkParams = () => ({
+        search: $('broker-search').value,
+        category: document.querySelector('[name="category"]').value,
+        region: document.querySelector('[name="region"]').value,
+        status: $('send-status').value,
+        broker_ids: $('send-broker-ids').value,
+        exclude_ids: $('send-exclude-ids').value,
+    });
+
+    async function postJSON(url, params) {
+        const resp = await fetch(url, {
+            method: 'POST',
+            headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+            body: new URLSearchParams(params),
+        });
+        const data = await resp.json();
+        if (!resp.ok) throw new Error(data.error || t('Failed to start sending'));
+        return data;
+    }
+
+    // `send --dry-run`: who Send to All would email now, nothing sent or saved
+    async function previewSend() {
+        try {
+            const d = await postJSON('/api/send-preview', {...bulkParams(), ignore_daily_limit: $('send-ignore-limit').checked});
+            const rows = d.brokers.map((b) => `<li>${esc(t('{} ({}): {}', b.name, b.email, b.subject))}</li>`).join('');
+            const limit = d.ignore_daily_limit
+                ? t('The daily limit is ignored for this run.')
+                : t('The daily limit of {} leaves room for {} more today ({} already sent in the last 24 hours). The rest go out later.', d.daily_limit, Math.max(d.daily_limit - d.sent_today, 0), d.sent_today);
+            showMessage(`
+                <div class="alert alert-info">
+                    <p class="font-medium text-primary">${esc(t('Preview: Send to All would email {} of {} matching brokers now. Nothing was sent.', d.send_now, d.total))}</p>
+                    <p class="text-sm mt-1">${esc(limit)}</p>
+                    <ul class="list-disc list-inside mt-2 text-sm">${rows}</ul>
+                </div>`);
+        } catch (err) {
+            showError(err.message);
+        }
+    }
+
+    // `mark-sent --dry-run` (preview only) and `mark-sent` (after a count confirm)
+    async function markAll(previewOnly) {
+        try {
+            const d = await postJSON('/api/mark-sent', {...bulkParams(), preview: 'true'});
+            const names = d.names.join(', ') + (d.total > d.names.length ? ', ...' : '');
+            if (previewOnly) {
+                showMessage(`<div class="alert alert-info">${esc(t('Preview: Mark all shown as sent would record {} brokers as sent by hand: {}. Nothing was saved.', d.total, names))}</div>`);
+                return;
+            }
+            if (!confirm(t('Record {} brokers as sent by hand, starting with {}? Nothing is emailed. This only adds them to your history.', d.total, names))) return;
+            const done = await postJSON('/api/mark-sent', bulkParams());
+            showMessage(`<div class="alert alert-success">${esc(t('Recorded {} brokers as sent by hand.', done.recorded))} <a href="/brokers" class="underline ml-2">${esc(t('Refresh page'))}</a></div>`);
+            refreshList();
+        } catch (err) {
+            showError(err.message);
+        }
+    }
+
+    // the drafts link follows the page's current filter, like `delistd draft --region ...`
+    function draftsURL() {
+        const f = new FormData($('broker-filters'));
+        const p = new URLSearchParams();
+        for (const k of ['search', 'category', 'region', 'status', 'all_countries']) {
+            if (f.get(k)) p.set(k, f.get(k));
+        }
+        if ($('send-broker-ids').value.trim()) p.set('broker_ids', $('send-broker-ids').value);
+        if ($('send-exclude-ids').value.trim()) p.set('exclude_ids', $('send-exclude-ids').value);
+        return '/export/drafts.zip?' + p;
+    }
+
     // "failed" is the Retry Failed button: only brokers whose last attempt
     // failed. With no argument the "Advanced send filters" status applies.
     async function startSendAll(statusOverride) {
@@ -176,14 +246,13 @@
             resetButtons();
             return;
         }
-        const params = {
-            search: $('broker-search').value,
-            category: document.querySelector('[name="category"]').value,
-            region: document.querySelector('[name="region"]').value,
-            status,
-            broker_ids: $('send-broker-ids').value,
-            exclude_ids: $('send-exclude-ids').value,
-        };
+        const ignoreLimit = $('send-ignore-limit').checked;
+        if (ignoreLimit && !confirm(t('Ignore the daily limit? Sending many emails in one run can get your email account suspended by your provider. Only continue if your provider allows this volume.'))) {
+            resetButtons();
+            return;
+        }
+        const params = {...bulkParams(), status};
+        if (ignoreLimit) params.ignore_daily_limit = 'true';
 
         try {
             const resp = await fetch('/api/send-all', {
@@ -220,6 +289,13 @@
         const send = e.target.closest('[data-send-all]');
         if (send) startSendAll(send.dataset.sendAll || undefined);
         else if (e.target.closest('[data-cancel-job]')) cancelJob();
+        else if (e.target.closest('[data-send-preview]')) previewSend();
+        else if (e.target.closest('[data-mark-all]')) markAll(false);
+        else if (e.target.closest('[data-mark-preview]')) markAll(true);
+        else {
+            const link = e.target.closest('[data-drafts-link]');
+            if (link) link.href = draftsURL();
+        }
     });
 
     window.addEventListener('delistd:job-update', (e) => onJobUpdate(e.detail));

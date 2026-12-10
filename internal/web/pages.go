@@ -112,7 +112,7 @@ func brokerQueryFrom(r *http.Request) brokerQuery {
 	q := r.URL.Query()
 	return brokerQuery{
 		Search: q.Get("search"), Category: q.Get("category"), Region: q.Get("region"), Status: q.Get("status"),
-		MissingEmail: q.Get("missing_email") == "true", ShowExcluded: q.Get("show_excluded") == "true",
+		MissingEmail: q.Get("missing_email") == "true", ShowExcluded: q.Get("show_excluded") == "true", AllCountries: q.Get("all_countries") == "true",
 	}
 }
 
@@ -152,6 +152,9 @@ func (s *Server) handleBrokers(w http.ResponseWriter, r *http.Request) {
 	all := s.listBrokers(profileID, q)
 	shown, limit := pageOfBrokers(r, all)
 	hidden, country := s.countryHidden(profileID)
+	if q.AllCountries {
+		hidden = 0
+	}
 	cfg := s.getConfig()
 
 	s.renderWithCSRF(w, r, "brokers.html", map[string]interface{}{
@@ -165,6 +168,7 @@ func (s *Server) handleBrokers(w http.ResponseWriter, r *http.Request) {
 		"Status":        q.Status,
 		"MissingEmail":  q.MissingEmail,
 		"ShowExcluded":  q.ShowExcluded,
+		"AllCountries":  q.AllCountries,
 		"Total":         len(s.brokers().Brokers),
 		"Filtered":      len(all),
 		"CountryHidden": hidden,
