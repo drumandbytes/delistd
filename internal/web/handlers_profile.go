@@ -69,6 +69,14 @@ func buildProfileFromForm(r *http.Request) (config.Profile, map[string]string) {
 	}
 
 	errors := make(map[string]string)
+	// only the edit form has this field; a form without it must not erase the IDs
+	if _, ok := r.Form["advertising_ids"]; ok {
+		ids, err := config.ParseAdvertisingIDs(r.FormValue("advertising_ids"), "\n")
+		if err != nil {
+			errors["advertising_ids"] = err.Error()
+		}
+		profile.AdvertisingIDs = append([]config.AdvertisingID{}, ids...)
+	}
 	if profile.FirstName == "" {
 		errors["first_name"] = "First name is required"
 	}
@@ -121,6 +129,9 @@ func applyProfileForm(p, form config.Profile) config.Profile {
 	p.Address, p.City, p.State, p.ZipCode, p.Country, p.Phone = form.Address, form.City, form.State, form.ZipCode, form.Country, form.Phone
 	p.DateOfBirth, p.NameVariants, p.AdditionalEmails = form.DateOfBirth, form.NameVariants, form.AdditionalEmails
 	p.AdditionalPhones, p.PreviousAddresses = form.AdditionalPhones, form.PreviousAddresses
+	if form.AdvertisingIDs != nil { // nil: the form had no such field
+		p.AdvertisingIDs = form.AdvertisingIDs
+	}
 	return p
 }
 
