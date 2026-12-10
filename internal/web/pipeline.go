@@ -345,14 +345,16 @@ type inboxAction struct {
 	ID, Class, Post, Label, Tip, TipWidth string
 	Icon                                  string // "" for a text-only button
 	Spinner                               string // id of the busy indicator, "" for none
+	DaysID                                string // id of the look-back input beside the button, "" for none
+	DaysDefault                           int
 }
 
 var inboxActions = []inboxAction{
-	{ID: "scan-inbox-btn", Class: "btn btn-primary", Post: "/api/inbox/scan", Label: "Scan Inbox", Icon: "mail", Spinner: "scan-spinner", TipWidth: "w-72",
-		Tip: `Fetches the last 7 days of broker emails and extracts opt-out form links. Processed emails are automatically moved to a "Delistd" folder in your inbox. Replies from unverified senders are flagged for review and do not change a broker's status.`},
+	{ID: "scan-inbox-btn", Class: "btn btn-primary", Post: "/api/inbox/scan", Label: "Scan Inbox", Icon: "mail", Spinner: "scan-spinner", DaysID: "scan-days", DaysDefault: 7, TipWidth: "w-72",
+		Tip: `Fetches the broker emails of the last 7 days (or the number of days you set) and extracts opt-out form links. Processed emails are automatically moved to a "Delistd" folder in your inbox. Replies from unverified senders are flagged for review and do not change a broker's status.`},
 	{ID: "reclassify-btn", Class: "btn btn-secondary", Post: "/api/inbox/reclassify", Label: "Reclassify", Icon: "refresh", Spinner: "reclassify-spinner", TipWidth: "w-64",
 		Tip: "Re-analyzes previously scanned emails to extract form URLs that may have been missed. Use if forms aren't showing up."},
-	{ID: "bounces-btn", Class: "btn btn-secondary", Post: "/api/inbox/bounces", Label: "Check bounces", TipWidth: "w-64",
+	{ID: "bounces-btn", Class: "btn btn-secondary", Post: "/api/inbox/bounces", Label: "Check bounces", DaysID: "bounce-days", DaysDefault: 30, TipWidth: "w-64",
 		Tip: "Looks for undeliverable-mail notices for brokers you emailed, and lets you clear their dead addresses. Bounces from unverified senders are listed but never cleared automatically."},
 }
 

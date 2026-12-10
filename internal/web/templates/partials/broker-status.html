@@ -10,7 +10,7 @@
     hx-post="/api/brokers/{{.ID}}/mark-bounced"
     hx-target="#status-{{.ID}}"
     hx-swap="innerHTML"
-    hx-confirm="Mark the last request to this broker as bounced? It will be retried on the next send."
+    hx-prompt="Mark the last request to this broker as bounced? It will be retried on the next send. You can add a short note, or leave it empty."
     title="The email bounced: record it as failed so it's retried">bounced?</button>
 {{else if eq .Status "failed"}}
 <span class="badge badge-error">

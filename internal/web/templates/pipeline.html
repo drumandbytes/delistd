@@ -9,8 +9,13 @@
         <div class="row">
             {{if .InboxConfigured}}
             {{range .InboxActions}}
+            {{if .DaysID}}
+            <label class="row-tight text-muted text-xs" for="{{.DaysID}}">Days to look back
+                <input type="number" id="{{.DaysID}}" name="days" class="input w-20" min="1" max="365" value="{{.DaysDefault}}">
+            </label>
+            {{end}}
             <div class="group relative">
-                <button id="{{.ID}}" class="{{.Class}}" hx-post="{{.Post}}" hx-target="#scan-result" hx-swap="innerHTML"{{if .Spinner}} hx-indicator="#{{.Spinner}}"{{end}}>
+                <button id="{{.ID}}" class="{{.Class}}" hx-post="{{.Post}}"{{if .DaysID}} hx-include="#{{.DaysID}}"{{end}} hx-target="#scan-result" hx-swap="innerHTML"{{if .Spinner}} hx-indicator="#{{.Spinner}}"{{end}}>
                     {{if .Icon}}{{icon .Icon "w-5 h-5"}}{{end}}
                     {{if .Spinner}}{{spinner .Spinner "w-5 h-5"}}{{end}}
                     {{.Label}}

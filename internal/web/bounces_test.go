@@ -50,7 +50,7 @@ func TestBounceCheckAndClear(t *testing.T) {
 	s := bounceServer(t)
 
 	body := do(t, s, http.MethodPost, "/api/inbox/bounces", true).Body.String()
-	if !strings.Contains(body, "Found 4 bounced email(s)") || !strings.Contains(body, "privacy@spokeo.com") || !strings.Contains(body, "Clear 1 dead address") {
+	if !strings.Contains(body, "Found 4 bounced email(s)") || !strings.Contains(body, "privacy@spokeo.com") || !strings.Contains(body, "Clear the dead and confirmed addresses") {
 		t.Fatalf("scan:\n%s", body)
 	}
 	if strings.Contains(body, "dpo@acme.example") {
