@@ -66,7 +66,7 @@ func runReplyAdID(cmd *cobra.Command, replyID int64, label string, send, reset b
 	defer func() { _ = store.Close() }()
 
 	resp, err := store.GetBrokerResponseByID(replyID, np.ID)
-	if err != nil {
+	if err != nil || resp == nil {
 		return fmt.Errorf("no reply #%d for this profile", replyID)
 	}
 	brokerDB, err := broker.LoadList(brokerFile, cfg.Options.BrokerFile, cfg.Options.BrokerList)
