@@ -1,5 +1,19 @@
 # Changelog
 
+## [3.5.0](https://github.com/drumandbytes/delistd/compare/v3.4.0...v3.5.0) (2026-12-10)
+
+
+### Features
+
+* **config:** per-profile advertising IDs, kept out of requests and exports ([d35f1dd](https://github.com/drumandbytes/delistd/commit/d35f1dd5b47fe25b61da57dfa76f10e0ba1d0e9a))
+* **inbox:** flag replies that ask for an advertising ID ([1c37b67](https://github.com/drumandbytes/delistd/commit/1c37b673677297ab33c1b947e4b7e45e7a306238))
+* **web:** answer a broker that asks for an advertising ID ([813fac1](https://github.com/drumandbytes/delistd/commit/813fac186fb96a44cf562a1603df2189ad7ad97c))
+
+
+### Bug Fixes
+
+* **web:** handle an unknown reply id in pipeline reply-adid ([cc79187](https://github.com/drumandbytes/delistd/commit/cc791870a298bc90bc11ac3aa7f4e00d813c123a))
+
 ## [3.4.0](https://github.com/drumandbytes/delistd/compare/v3.3.0...v3.4.0) (2026-12-10)
 
 
