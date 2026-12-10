@@ -4,6 +4,8 @@ import (
 	"database/sql"
 	"errors"
 	"fmt"
+	"maps"
+	"slices"
 	"time"
 )
 
@@ -194,6 +196,11 @@ var manualReplyStatus = map[string]PipelineStatus{
 	"form_required":         PipelineFormRequired,
 	"confirmation_required": PipelineAwaitingConfirmation,
 	"rejected":              PipelineRejected,
+}
+
+// ManualReplyTypes lists the reply types SetBrokerResponseType accepts, sorted.
+func ManualReplyTypes() []string {
+	return slices.Sorted(maps.Keys(manualReplyStatus))
 }
 
 // ErrBadReplyType is returned by SetBrokerResponseType for a type a person

@@ -18,6 +18,7 @@ func pipelineCmd() *cobra.Command {
 		},
 	}
 
+	cmd.AddCommand(pipelineActionCmds()...)
 	return cmd
 }
 
