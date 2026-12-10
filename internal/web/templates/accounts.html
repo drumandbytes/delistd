@@ -12,6 +12,7 @@
                     </div>
                 </div>
                 {{if .Notes}}<p class="mt-1 note">{{.Notes}}</p>{{end}}
+                {{if .Researched}}<p class="mt-1 note text-xs">Checked {{.Researched}} from {{.SourcesText}}.</p>{{end}}
                 {{if .Mail}}<p class="mt-2 text-sm"><a href="/accounts/{{.ID}}/email" class="link">{{template "partials/mail-note.html" .Mail}}</a></p>{{else if .CanEmail}}<p class="mt-2 text-sm"><a href="/accounts/{{.ID}}/email" class="link">Write the deletion email</a> <span class="note">(they take requests at {{.Email.Address}})</span></p>{{end}}
                 <form method="POST" action="/accounts/{{.ID}}/mark" class="cluster mt-2">
                     <input type="hidden" name="next" value="{{$next}}">
@@ -42,14 +43,24 @@
     {{end}}
 
     <form method="GET" action="/accounts" class="flex gap-2 mb-4">
+        {{if .CountryOverride}}<input type="hidden" name="country" value="{{.CountryOverride}}">{{end}}
         <input type="search" name="q" value="{{.Query}}" placeholder="Search all {{.TotalAll}} services" class="input" aria-label="Search services">
         <button type="submit" class="btn btn-primary">Search</button>
     </form>
 
+    <form method="GET" action="/accounts" class="cluster mb-4">
+        <label for="accounts-country" class="note">Show the routes for</label>
+        <select id="accounts-country" name="country" class="input w-auto">
+            {{range .Countries}}<option value="{{.Code}}"{{if eq .Code $.PickedCountry}} selected{{end}}>{{.Name}}</option>{{end}}
+        </select>
+        <button type="submit" class="btn btn-secondary">Show</button>
+        {{if .CountryOverride}}<span class="note">Not your profile's country. <a href="/accounts" class="link">Back to the default</a></span>{{end}}
+    </form>
+
     <div class="cluster mb-6">
-        <a href="/accounts" class="btn {{if eq .Mode "popular"}}btn-primary{{else}}btn-secondary{{end}}">Popular</a>
-        <a href="/accounts?view=mine" class="btn {{if eq .Mode "mine"}}btn-primary{{else}}btn-secondary{{end}}">My accounts <span class="text-xs">{{.Mine}}</span></a>
-        {{range .Chips}}<a href="/accounts?category={{.Name}}" class="btn {{if .Active}}btn-primary{{else}}btn-secondary{{end}}">{{.Name}} <span class="text-xs">{{.Count}}</span></a>{{end}}
+        <a href="/accounts{{if .CountryOverride}}?country={{.CountryOverride}}{{end}}" class="btn {{if eq .Mode "popular"}}btn-primary{{else}}btn-secondary{{end}}">Popular</a>
+        <a href="/accounts?view=mine{{if .CountryOverride}}&amp;country={{.CountryOverride}}{{end}}" class="btn {{if eq .Mode "mine"}}btn-primary{{else}}btn-secondary{{end}}">My accounts <span class="text-xs">{{.Mine}}</span></a>
+        {{range .Chips}}<a href="/accounts?category={{.Name}}{{if $.CountryOverride}}&amp;country={{$.CountryOverride}}{{end}}" class="btn {{if .Active}}btn-primary{{else}}btn-secondary{{end}}">{{.Name}} <span class="text-xs">{{.Count}}</span></a>{{end}}
     </div>
 
     {{if not .Groups}}

@@ -6,6 +6,7 @@ import (
 	"strings"
 
 	"github.com/drumandbytes/delistd/internal/config"
+	"github.com/drumandbytes/delistd/internal/country"
 	"github.com/drumandbytes/delistd/internal/history"
 	"github.com/drumandbytes/delistd/internal/social"
 	"github.com/go-chi/chi/v5"
@@ -20,6 +21,8 @@ type accountRow struct {
 	CanEmail bool
 	Mail     *history.AccountRequest
 }
+
+func (r accountRow) SourcesText() string { return strings.Join(r.Sources, ", ") }
 
 // mailView is what the rows need to show email state.
 type mailView struct {
@@ -50,7 +53,12 @@ func (s *Server) handleAccounts(w http.ResponseWriter, r *http.Request) {
 		http.Redirect(w, r, "/settings#social", http.StatusSeeOther)
 		return
 	}
-	code := s.activeProfile(r).Country
+	// ?country= is `delistd social --country`: see another country's routes
+	own := s.activeProfile(r).Country
+	code := own
+	if c, ok := country.Code(r.URL.Query().Get("country")); ok {
+		code = c
+	}
 	list, elsewhere := social.Partition(code)
 	q := strings.TrimSpace(r.URL.Query().Get("q"))
 	cat := r.URL.Query().Get("category")
@@ -120,7 +128,26 @@ func (s *Server) handleAccounts(w http.ResponseWriter, r *http.Request) {
 	for _, c := range social.CategoryCounts(append(slices.Clone(list), elsewhere...)) {
 		chips = append(chips, categoryChip{c.Category, c.Count, c.Category == cat})
 	}
+	// the picker offers the countries the data has a route for, plus the current ones
+	seen := map[string]bool{own: true, code: true}
+	for _, p := range social.All() {
+		for _, c := range p.Where() {
+			seen[c] = true
+		}
+	}
+	var countries []country.Entry
+	for c := range seen {
+		if n := country.Name(c); n != "" {
+			countries = append(countries, country.Entry{Code: c, Name: n})
+		}
+	}
+	slices.SortFunc(countries, func(a, b country.Entry) int { return strings.Compare(a.Name, b.Name) })
+	countryQ := ""
+	if code != own {
+		countryQ = code
+	}
 	s.renderWithCSRF(w, r, "accounts.html", map[string]interface{}{
+		"Countries": countries, "CountryOverride": countryQ, "OwnCountry": own, "PickedCountry": code,
 		"Title": "Accounts", "Groups": groups, "OtherGroups": otherGroups, "OtherCount": len(other), "Chips": chips, "Query": q, "Category": cat,
 		"Mode": mode, "Total": len(list), "TotalAll": len(list) + len(elsewhere), "Shown": len(shown), "HasCountry": code != "", "Country": code, "Mine": mine,
 		"Next": r.URL.RequestURI(), "NeedsYou": needsYou,
