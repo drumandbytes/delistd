@@ -1,5 +1,39 @@
 # Changelog
 
+## [3.3.0](https://github.com/drumandbytes/delistd/compare/v3.2.1...v3.3.0) (2026-12-10)
+
+
+### Features
+
+* **brokers:** add-broker takes flags for the six fields the web form has ([ce13ee5](https://github.com/drumandbytes/delistd/commit/ce13ee5ff91c2a1b3ad7ef4b80f64c682b3c7eac))
+* **config:** add a key registry and the config list|get|set command ([c835dd1](https://github.com/drumandbytes/delistd/commit/c835dd13fce76c555cfd8697cbc5e976fea83151))
+* **config:** config add|rm for list settings and config secret for mail passwords ([6d0afa3](https://github.com/drumandbytes/delistd/commit/6d0afa323b399b67db378943552284d16c5fd61f))
+* **config:** profile edit takes flags for date of birth and the other-names, emails, addresses and phones ([12d56a3](https://github.com/drumandbytes/delistd/commit/12d56a319818e9a2cf69d2fd2ff17ee2d2e8d8d0))
+* **i18n:** translate the new Settings strings into all 34 languages ([394244c](https://github.com/drumandbytes/delistd/commit/394244c9bd6f17a19e3515ef7cfcb0543c1f9055))
+* **profile:** a flag for every field, and for the profile's own mail account ([5fbbd32](https://github.com/drumandbytes/delistd/commit/5fbbd32ae15af5f4b07640ddf9df518ed7bd2bf1))
+* **schedule:** the time between automatic cycles is a setting, in the CLI and the Automation card ([a0fcbf4](https://github.com/drumandbytes/delistd/commit/a0fcbf4c548195760ee03d0bfb44d04b6e41df1b))
+* **site:** filter the opt-out guides list by the same region as the directory ([8992197](https://github.com/drumandbytes/delistd/commit/8992197b7fd2ab8a6261d0d489fdd6092a5a3a09))
+* **site:** offer pan-EU and global guides in the 11 non-EU languages, render every language from one template ([660e24c](https://github.com/drumandbytes/delistd/commit/660e24c7ed27d7a00dffa6701fa277049b0d5d10))
+* **site:** one-row nav with a More menu, a link-list language picker, and the broker sheet on translated home pages ([186901f](https://github.com/drumandbytes/delistd/commit/186901f87ffae1e2c3ef07361f54df31a79e5f7d))
+* **site:** open the broker directory on EU and global brokers from EU-language pages ([c205b2d](https://github.com/drumandbytes/delistd/commit/c205b2daff2c2e0d22af212b581266f0ac1a3d72))
+* **site:** translate broker category labels in the directory table and filter ([0d82a64](https://github.com/drumandbytes/delistd/commit/0d82a6458ae6e6fdbb365be958f7e8ec8e471b10))
+* **site:** translate the broker directory page into all 34 languages ([a236933](https://github.com/drumandbytes/delistd/commit/a23693328f3d03a0f23a17594bc337cc802b14d2))
+* **site:** translate the opt-out guides for the languages each broker applies to ([3d8bd0d](https://github.com/drumandbytes/delistd/commit/3d8bd0d7c48a1b25d22e1aa66d0dd12b808466ba))
+* **site:** warn on every translated guide that it is AI-drafted and not legal advice ([2af2eae](https://github.com/drumandbytes/delistd/commit/2af2eae0e12b95d7acdc0797b22b3c37c45d59a1))
+* **web:** edit dry run, broker file, excluded brokers, browser and TLS settings ([9473fe8](https://github.com/drumandbytes/delistd/commit/9473fe8f29b2105a5cb81cbb749cd0e13bc16d45))
+* **web:** edit the inbox folder and archive settings in Settings ([cad3168](https://github.com/drumandbytes/delistd/commit/cad3168b2910080822f35aad6817f45855fd5548))
+
+
+### Bug Fixes
+
+* **config:** register the 3.2 settings and stop the inbox form dropping them ([a377fad](https://github.com/drumandbytes/delistd/commit/a377fadcf654600d1fd22c6eec2e3e74466cdac7))
+* **i18n:** formal register for the settings strings added in the config parity work ([33d7d4a](https://github.com/drumandbytes/delistd/commit/33d7d4a001045c5301a482e3f87f9a6489cd7fcf))
+* **i18n:** use the formal register in the web UI text for Italian, Polish, Estonian, German, Spanish, Dutch and Romanian ([5f06ef6](https://github.com/drumandbytes/delistd/commit/5f06ef69ced26878cd3a3e74206adc533140fbf8))
+* **profile:** keep a custom provider's inbox on a partial mail edit ([0af43b4](https://github.com/drumandbytes/delistd/commit/0af43b4111fc4f9353388ec1a515166d113e62f5))
+* **site:** pre-ship fixes for translated guides ([f29178c](https://github.com/drumandbytes/delistd/commit/f29178c1400d1fd78ee3a5e5e693d2f1ce9a4470))
+* **site:** use the formal register in the guide and directory text ([a36eb5c](https://github.com/drumandbytes/delistd/commit/a36eb5cc9a2076d7782b651fa4af2b55f0abd0cb))
+* **site:** use the formal register on the Polish, Chinese, Bulgarian and Romanian pages ([ca96db8](https://github.com/drumandbytes/delistd/commit/ca96db87b0773953be57e90b19f4a750fb4ee790))
+
 ## [3.2.1](https://github.com/drumandbytes/delistd/compare/v3.2.0...v3.2.1) (2026-12-09)
 
 
