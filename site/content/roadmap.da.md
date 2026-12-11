@@ -3,7 +3,7 @@ title: "Køreplan"
 description: "Hvad Delistd arbejder på næste gang, hvad der overvejes, og hvad der allerede er udgivet. Temaer uden datoer."
 ---
 
-Det her er en liste over hensigter, ikke løfter, og den har ingen datoer. Det, der allerede er udgivet, står i [ændringsloggen](/changelog/). Idéer og stemmer er velkomne i [Discussions](https://github.com/drumandbytes/delistd/discussions).
+Det her er en liste over hensigter uden datoer, og intet af det er et løfte. Det, der allerede er udgivet, står i [ændringsloggen](/changelog/). Idéer og stemmer er velkomne i [Discussions](https://github.com/drumandbytes/delistd/discussions).
 
 ## Næste: version 4.0
 

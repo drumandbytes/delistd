@@ -104,6 +104,13 @@ func seed(dir string) error {
 		if err := add(b.ID, b.Name, b.Email, 9+i%6, history.StatusSent); err != nil {
 			return err
 		}
+		stage := history.PipelineAwaitingResponse
+		if i%3 == 0 {
+			stage = history.PipelineEmailSent
+		}
+		if err := st.UpdatePipelineStatus("default", b.ID, stage); err != nil {
+			return err
+		}
 	}
 	for i, f := range fakes {
 		if err := add(f.ID, f.Name, "privacy@"+f.ID+".example.invalid", 8-i%3, history.StatusSent); err != nil {
@@ -139,18 +146,6 @@ func seed(dir string) error {
 			return err
 		}
 	}
-	for i, b := range real {
-		if i >= sentCount {
-			break
-		}
-		status := history.PipelineAwaitingResponse
-		if i%3 == 0 {
-			status = history.PipelineEmailSent
-		}
-		if err := st.UpdatePipelineStatus("default", b.ID, status); err != nil {
-			return err
-		}
-	}
 	for _, id := range []string{"facebook", "pinterest", "telegram", "x", "snapchat"} {
 		if err := st.SetAccountMark("default", id, history.AccountDeleted); err != nil {
 			return err
@@ -161,11 +156,9 @@ func seed(dir string) error {
 			return err
 		}
 	}
-	{
-		f := fakes[3]
-		if err := st.AddPendingTask(&history.PendingTask{ProfileID: "default", BrokerID: f.ID, BrokerName: f.Name, TaskType: history.TaskManualForm, FormURL: "https://" + f.ID + ".example.invalid/optout", Status: "pending", CreatedAt: now.AddDate(0, 0, -4), Actor: "human"}); err != nil {
-			return err
-		}
+	f := fakes[3]
+	if err := st.AddPendingTask(&history.PendingTask{ProfileID: "default", BrokerID: f.ID, BrokerName: f.Name, TaskType: history.TaskManualForm, FormURL: "https://" + f.ID + ".example.invalid/optout", Status: "pending", CreatedAt: now.AddDate(0, 0, -4), Actor: "human"}); err != nil {
+		return err
 	}
 	fmt.Fprintf(os.Stderr, "seeded %s\n", dir)
 	return nil

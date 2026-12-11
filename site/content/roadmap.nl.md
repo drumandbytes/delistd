@@ -3,7 +3,7 @@ title: "Roadmap"
 description: "Waar Delistd hierna aan werkt, wat wordt overwogen en wat al is uitgebracht. Thema's zonder data."
 ---
 
-Dit is een lijst van voornemens, geen beloften, en hij heeft geen data. Wat al is uitgebracht staat in het [wijzigingslog](/changelog/). Ideeën en stemmen zijn welkom in de [Discussions](https://github.com/drumandbytes/delistd/discussions).
+Dit is een lijst van voornemens zonder data, en niets ervan is een belofte. Wat al is uitgebracht staat in het [wijzigingslog](/changelog/). Ideeën en stemmen zijn welkom in de [Discussions](https://github.com/drumandbytes/delistd/discussions).
 
 ## Hierna: versie 4.0
 

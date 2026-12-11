@@ -3,7 +3,7 @@ title: "Roadmap"
 description: "What Delistd is working on next, what it is considering, and what has shipped. Themes without dates."
 ---
 
-This is a list of intentions, not promises, and it has no dates. What has already shipped is in the [changelog](/changelog/). Ideas and votes are welcome in [Discussions](https://github.com/drumandbytes/delistd/discussions).
+This is a list of intentions with no dates, and none of it is a promise. What has already shipped is in the [changelog](/changelog/). Ideas and votes are welcome in [Discussions](https://github.com/drumandbytes/delistd/discussions).
 
 ## Next: version 4.0
 

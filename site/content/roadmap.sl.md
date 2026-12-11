@@ -3,7 +3,7 @@ title: "Načrt razvoja"
 description: "Na čem Delistd dela naprej, kaj se preudarja in kaj je že izšlo. Teme brez datumov."
 ---
 
-To je seznam namer, ne obljub, in nima datumov. Kar je že izšlo, je v [dnevniku sprememb](/changelog/). Ideje in glasovi so dobrodošli v [Discussions](https://github.com/drumandbytes/delistd/discussions).
+To je seznam namer brez datumov in nič od tega ni obljuba. Kar je že izšlo, je v [dnevniku sprememb](/changelog/). Ideje in glasovi so dobrodošli v [Discussions](https://github.com/drumandbytes/delistd/discussions).
 
 ## Naslednje: različica 4.0
 

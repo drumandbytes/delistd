@@ -10,8 +10,7 @@ go run ./scripts/docs-versions
 mkdir -p site/data
 cp data/authorities.yaml site/data/authorities.yaml
 cp data/social.yaml site/data/social.yaml
-# CHANGELOG.md is the source; the page is built from it.
-{ printf -- '---\ntitle: "Changelog"\ndescription: "What changed in each Delistd release."\n---\n\n'; tail -n +3 CHANGELOG.md; } > site/content/changelog.md
+scripts/changelog-page.sh
 
 cd site
 if command -v hugo >/dev/null 2>&1; then

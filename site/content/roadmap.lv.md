@@ -3,7 +3,7 @@ title: "Ceļvedis"
 description: "Pie kā Delistd strādā tālāk, ko apsver un kas jau izdots. Tēmas bez datumiem."
 ---
 
-Šis ir nodomu saraksts, nevis solījumu, un tajā nav datumu. Kas jau izdots, ir [izmaiņu žurnālā](/changelog/). Idejas un balsis laipni gaidītas [Discussions](https://github.com/drumandbytes/delistd/discussions).
+Šis ir nodomu saraksts bez datumiem, un nekas tajā nav solījums. Kas jau izdots, ir [izmaiņu žurnālā](/changelog/). Idejas un balsis laipni gaidītas [Discussions](https://github.com/drumandbytes/delistd/discussions).
 
 ## Nākamais: versija 4.0
 

@@ -3,7 +3,7 @@ title: "Yol haritası"
 description: "Delistd'in sırada üzerinde çalıştığı, değerlendirdiği ve yayımladığı şeyler. Tarihsiz başlıklar."
 ---
 
-Bu, sözlerin değil niyetlerin listesidir ve tarih içermez. Yayımlananlar [değişiklik günlüğünde](/changelog/) yer alır. Fikirler ve oylar [Discussions](https://github.com/drumandbytes/delistd/discussions) sayfasında memnuniyetle karşılanır.
+Bu, tarihsiz bir niyet listesidir ve hiçbiri söz değildir. Yayımlananlar [değişiklik günlüğünde](/changelog/) yer alır. Fikirler ve oylar [Discussions](https://github.com/drumandbytes/delistd/discussions) sayfasında memnuniyetle karşılanır.
 
 ## Sırada: 4.0 sürümü
 

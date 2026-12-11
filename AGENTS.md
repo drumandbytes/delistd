@@ -55,6 +55,8 @@ The risks in full are in [docs/ai-assistants.md](docs/ai-assistants.md#risks).
 
 ## Translations
 
+**Any time you change phrasing, address the translations in the same change.** That covers UI text, letters, the site pages (`/roadmap/`, `/privacy/`, FAQ, guides), the `/try` tour strings in `scripts/try-snapshot/tour.json`, and `site/i18n` labels, including a rewording that changes no meaning. Either update every language, or list the languages that lag in the PR. Do not leave the English changed and the rest silently stale.
+
 The web UI ([architecture.md](docs/architecture.md#web-ui-languages)), the GDPR/complaint letters, the site (`site/content/*.<lang>.md`, `site/i18n/`) and five docs (`docs/i18n/<lang>/`) exist in many languages. They are AI-drafted without native review. English is the source: when you change user-facing UI text, a letter, or one of those pages, update the translations too (UI: regenerate `catalogs/keys.json`, `TestCatalogsComplete` lists what is missing), or say in the PR that they lag. Use the formal register wherever the language has one (German Sie, French vous, Spanish usted, Italian Lei, Dutch u, Russian Вы, Turkish siz, and so on): these pages are legal information. Wording is not covered by [docs/stability.md](docs/stability.md).
 
 ## Recurring work

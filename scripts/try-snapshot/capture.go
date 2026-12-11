@@ -25,6 +25,9 @@ const prefix = "/try"
 var assets embed.FS
 
 var (
+	nonAlnumRe = regexp.MustCompile(`[^a-zA-Z0-9]+`)
+	// no redirects: a redirected page is not a page of its own
+	client   = &http.Client{CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}
 	linkRe   = regexp.MustCompile(`(href|action)="(/[^"]*)"`)
 	htmxRe   = regexp.MustCompile(`<script[^>]*htmx[^>]*></script>`)
 	srcRe    = regexp.MustCompile(`(src|href)="/static/`)
@@ -35,7 +38,7 @@ var (
 func outPath(u *url.URL) string {
 	p := strings.Trim(u.Path, "/")
 	if u.RawQuery != "" {
-		q := regexp.MustCompile(`[^a-zA-Z0-9]+`).ReplaceAllString(u.RawQuery, "-")
+		q := nonAlnumRe.ReplaceAllString(u.RawQuery, "-")
 		p = filepath.Join(p, "q-"+strings.Trim(q, "-"))
 	}
 	return p
@@ -62,7 +65,6 @@ func skipped(raw string) bool {
 }
 
 func fetch(base, uri, lang string) (string, bool, error) {
-	client := &http.Client{CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}
 	req, err := http.NewRequest("GET", base+uri, nil)
 	if err != nil {
 		return "", false, err
@@ -73,7 +75,10 @@ func fetch(base, uri, lang string) (string, bool, error) {
 		return "", false, err
 	}
 	defer func() { _ = resp.Body.Close() }()
-	body, _ := io.ReadAll(resp.Body)
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		return "", false, err
+	}
 	ok := resp.StatusCode == 200 && strings.Contains(resp.Header.Get("Content-Type"), "text/html")
 	return string(body), ok, nil
 }
@@ -252,7 +257,7 @@ func writeData(out string) error {
 	return nil
 }
 
-// writeTour saves the tour and bar strings of each language, English where one is missing.
+// writeTour saves the tour and bar strings of each language.
 func writeTour(dir string, brokers, services int) error {
 	raw, _ := assets.ReadFile("tour.json")
 	var all map[string]map[string]string
@@ -262,10 +267,7 @@ func writeTour(dir string, brokers, services int) error {
 	fill := strings.NewReplacer("{brokers}", fmt.Sprint(brokers), "{services}", fmt.Sprint(services))
 	for lang := range i18n.Names {
 		out := map[string]string{}
-		for k, v := range all["en"] {
-			if t := all[lang][k]; t != "" {
-				v = t
-			}
+		for k, v := range all[lang] {
 			out[k] = fill.Replace(v)
 		}
 		b, _ := json.Marshal(out)

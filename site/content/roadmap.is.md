@@ -3,7 +3,7 @@ title: "Vegvísir"
 description: "Hvað Delistd vinnur að næst, hvað er til skoðunar og hvað er þegar komið út. Þemu án dagsetninga."
 ---
 
-Þetta er listi yfir áform, ekki loforð, og engar dagsetningar fylgja. Það sem þegar er komið út er í [breytingaskránni](/changelog/). Hugmyndir og atkvæði eru velkomin í [Discussions](https://github.com/drumandbytes/delistd/discussions).
+Þetta er listi yfir áform án dagsetninga og ekkert í honum er loforð. Það sem þegar er komið út er í [breytingaskránni](/changelog/). Hugmyndir og atkvæði eru velkomin í [Discussions](https://github.com/drumandbytes/delistd/discussions).
 
 ## Næst: útgáfa 4.0
 

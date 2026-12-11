@@ -3,7 +3,7 @@ title: "路线图"
 description: "Delistd 接下来要做什么、正在考虑什么、已经发布了什么。按主题列出，不含日期。"
 ---
 
-这是一份意向清单，不是承诺，也没有日期。已经发布的内容见[更新日志](/changelog/)。欢迎在 [Discussions](https://github.com/drumandbytes/delistd/discussions) 提出想法和投票。
+这是一份没有日期的意向清单，其中没有任何一项是承诺。已经发布的内容见[更新日志](/changelog/)。欢迎在 [Discussions](https://github.com/drumandbytes/delistd/discussions) 提出想法和投票。
 
 ## 下一步：4.0 版本
 

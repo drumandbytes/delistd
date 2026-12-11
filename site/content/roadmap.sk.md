@@ -3,7 +3,7 @@ title: "Plán vývoja"
 description: "Na čom Delistd pracuje ďalej, čo sa zvažuje a čo už vyšlo. Témy bez dátumov."
 ---
 
-Toto je zoznam zámerov, nie sľubov, a nemá dátumy. Čo už vyšlo, je v [zozname zmien](/changelog/). Nápady a hlasy uvítame v [Discussions](https://github.com/drumandbytes/delistd/discussions).
+Toto je zoznam zámerov bez dátumov a nič z neho nie je sľub. Čo už vyšlo, je v [zozname zmien](/changelog/). Nápady a hlasy uvítame v [Discussions](https://github.com/drumandbytes/delistd/discussions).
 
 ## Ďalej: verzia 4.0
 

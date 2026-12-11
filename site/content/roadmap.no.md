@@ -3,7 +3,7 @@ title: "Veikart"
 description: "Hva Delistd jobber med videre, hva som vurderes, og hva som allerede er utgitt. Temaer uten datoer."
 ---
 
-Dette er en liste over hensikter, ikke løfter, og den har ingen datoer. Det som allerede er utgitt, står i [endringsloggen](/changelog/). Ideer og stemmer er velkomne i [Discussions](https://github.com/drumandbytes/delistd/discussions).
+Dette er en liste over hensikter uten datoer, og ingenting av det er et løfte. Det som allerede er utgitt, står i [endringsloggen](/changelog/). Ideer og stemmer er velkomne i [Discussions](https://github.com/drumandbytes/delistd/discussions).
 
 ## Neste: versjon 4.0
 

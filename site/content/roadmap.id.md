@@ -3,7 +3,7 @@ title: "Peta jalan"
 description: "Apa yang dikerjakan Delistd berikutnya, apa yang dipertimbangkan, dan apa yang sudah dirilis. Tema tanpa tanggal."
 ---
 
-Ini daftar niat, bukan janji, dan tidak memuat tanggal. Yang sudah dirilis ada di [catatan perubahan](/changelog/). Ide dan suara sangat diterima di [Discussions](https://github.com/drumandbytes/delistd/discussions).
+Ini daftar niat tanpa tanggal, dan tidak ada satu pun yang merupakan janji. Yang sudah dirilis ada di [catatan perubahan](/changelog/). Ide dan suara sangat diterima di [Discussions](https://github.com/drumandbytes/delistd/discussions).
 
 ## Berikutnya: versi 4.0
 

@@ -3,7 +3,7 @@ title: "خارطة الطريق"
 description: "ما يعمل عليه Delistd لاحقًا، وما يُنظر فيه، وما صدر بالفعل. مواضيع بلا تواريخ."
 ---
 
-هذه قائمة نوايا لا وعود، وليس فيها تواريخ. ما صدر بالفعل موجود في [سجل التغييرات](/changelog/). نرحّب بالأفكار والأصوات في [Discussions](https://github.com/drumandbytes/delistd/discussions).
+هذه قائمة نوايا بلا تواريخ، وليس فيها أي وعد. ما صدر بالفعل موجود في [سجل التغييرات](/changelog/). نرحّب بالأفكار والأصوات في [Discussions](https://github.com/drumandbytes/delistd/discussions).
 
 ## التالي: الإصدار 4.0
 

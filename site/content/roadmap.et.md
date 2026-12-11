@@ -3,7 +3,7 @@ title: "Teekaart"
 description: "Millega Delistd edasi tegeleb, mida kaalutakse ja mis on juba ilmunud. Teemad ilma kuupäevadeta."
 ---
 
-See on kavatsuste loend, mitte lubadused, ja kuupäevi pole. Mis on juba ilmunud, on [muudatuste logis](/changelog/). Ideid ja hääli ootame [Discussions](https://github.com/drumandbytes/delistd/discussions) lehel.
+See on kavatsuste loend ilma kuupäevadeta ja midagi selles ei ole lubadus. Mis on juba ilmunud, on [muudatuste logis](/changelog/). Ideid ja hääli ootame [Discussions](https://github.com/drumandbytes/delistd/discussions) lehel.
 
 ## Järgmisena: versioon 4.0
 

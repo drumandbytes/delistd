@@ -3,7 +3,7 @@ title: "Útiterv"
 description: "Min dolgozik a Delistd legközelebb, mi van mérlegelés alatt, és mi jelent meg már. Témák dátumok nélkül."
 ---
 
-Ez szándékok listája, nem ígéreteké, és nincsenek rajta dátumok. Ami már megjelent, az a [változásnaplóban](/changelog/) van. Ötleteket és szavazatokat szívesen fogadunk a [Discussions](https://github.com/drumandbytes/delistd/discussions) oldalon.
+Ez szándékok listája dátumok nélkül, és semmi sem ígéret benne. Ami már megjelent, az a [változásnaplóban](/changelog/) van. Ötleteket és szavazatokat szívesen fogadunk a [Discussions](https://github.com/drumandbytes/delistd/discussions) oldalon.
 
 ## Következik: a 4.0-s verzió
 

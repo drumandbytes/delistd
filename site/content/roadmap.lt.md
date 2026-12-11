@@ -3,7 +3,7 @@ title: "Planas"
 description: "Prie ko Delistd dirba toliau, ką svarsto ir kas jau išleista. Temos be datų."
 ---
 
-Tai ketinimų, o ne pažadų sąrašas, ir jame nėra datų. Kas jau išleista, yra [pakeitimų istorijoje](/changelog/). Idėjų ir balsų laukiame [Discussions](https://github.com/drumandbytes/delistd/discussions).
+Tai ketinimų sąrašas be datų ir niekas jame nėra pažadas. Kas jau išleista, yra [pakeitimų istorijoje](/changelog/). Idėjų ir balsų laukiame [Discussions](https://github.com/drumandbytes/delistd/discussions).
 
 ## Toliau: 4.0 versija
 

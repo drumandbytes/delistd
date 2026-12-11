@@ -3,7 +3,7 @@ title: "Plan rozwoju"
 description: "Nad czym Delistd pracuje dalej, co jest rozważane i co już wydano. Tematy bez dat."
 ---
 
-To lista zamiarów, nie obietnic, i nie ma w niej dat. To, co już wydano, jest w [dzienniku zmian](/changelog/). Pomysły i głosy są mile widziane w [Discussions](https://github.com/drumandbytes/delistd/discussions).
+To lista zamiarów bez dat i nic w niej nie jest obietnicą. To, co już wydano, jest w [dzienniku zmian](/changelog/). Pomysły i głosy są mile widziane w [Discussions](https://github.com/drumandbytes/delistd/discussions).
 
 ## Następne: wersja 4.0
 

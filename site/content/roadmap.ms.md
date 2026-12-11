@@ -3,7 +3,7 @@ title: "Peta jalan"
 description: "Apa yang Delistd usahakan seterusnya, apa yang dipertimbangkan dan apa yang sudah dikeluarkan. Tema tanpa tarikh."
 ---
 
-Ini senarai hasrat, bukan janji, dan tiada tarikh. Apa yang sudah dikeluarkan ada dalam [log perubahan](/changelog/). Idea dan undi dialu-alukan di [Discussions](https://github.com/drumandbytes/delistd/discussions).
+Ini senarai hasrat tanpa tarikh, dan tiada satu pun merupakan janji. Apa yang sudah dikeluarkan ada dalam [log perubahan](/changelog/). Idea dan undi dialu-alukan di [Discussions](https://github.com/drumandbytes/delistd/discussions).
 
 ## Seterusnya: versi 4.0
 
