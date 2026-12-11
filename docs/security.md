@@ -14,6 +14,14 @@ What Delistd stores, what leaves your machine, and which checks stand between un
 
 There is no account, sync or telemetry. The project never receives anything. The website's own analytics are described on the [privacy page](https://delistd.dev/privacy/).
 
+## Verify a download
+
+Release archives, the Windows binaries and `checksums.txt` carry a signed build provenance attestation from the release workflow. To check that a file was built from this repository by that workflow:
+
+```
+gh attestation verify delistd_<version>_<os>_<arch>.tar.gz --repo drumandbytes/delistd
+```
+
 ## What is stored
 
 Everything is under `~/.delistd` (or the directory in `--config`):

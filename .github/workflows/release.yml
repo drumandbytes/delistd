@@ -20,6 +20,8 @@ jobs:
     if: github.event_name == 'push'
     permissions:
       contents: write
+      id-token: write # sign the attestations
+      attestations: write
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -51,6 +53,15 @@ jobs:
           args: release --clean
         env:
           GITHUB_TOKEN: ${{ steps.app_token.outputs.token }}
+
+      # Verify a download with: gh attestation verify <file> --repo drumandbytes/delistd
+      - uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: |
+            dist/*.tar.gz
+            dist/*.zip
+            dist/*.exe
+            dist/checksums.txt
 
   # The release is already published by now, so a failure here is an alarm, not
   # a gate. Download each binary as a user would, check it against
