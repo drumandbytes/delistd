@@ -15,26 +15,23 @@
 html, body { overflow-x: clip; }
 body { padding-bottom: var(--demo-bar-h); }
 
-.demo-bar { position: fixed; inset: auto 0 0; z-index: 9999; display: flex; flex-wrap: wrap; gap: 4px 16px; justify-content: center; align-items: center; min-height: var(--demo-bar-h); padding: 8px 16px; background: var(--demo-bg); color: var(--demo-fg); border-top: 1px solid var(--demo-border); font: 500 0.875rem/1.4 var(--font-body, system-ui, sans-serif); text-align: center; }
-.demo-bar a, .demo-bar button { color: var(--demo-link); background: none; border: 0; font: inherit; cursor: pointer; text-decoration: underline; padding: 8px 4px; }
-.demo-bar a:focus-visible, .demo-bar button:focus-visible, .tour-card button:focus-visible { outline: 2px solid var(--demo-focus); outline-offset: 2px; }
+.demo-bar { position: fixed; inset: auto 0 0; z-index: 9999; display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: center; align-items: center; min-height: var(--demo-bar-h); padding: 8px 16px; background: var(--demo-surface); color: var(--demo-muted); border-top: 1px solid var(--demo-border); font-size: var(--fs-sm); line-height: 1.25rem; text-align: center; }
+.demo-actions { display: flex; gap: 8px; }
+.demo-bar .btn, .tour-card .btn { text-decoration: none; }
+.demo-bar :focus-visible, .tour-card :focus-visible { outline: 2px solid var(--demo-focus); outline-offset: 2px; }
 
-.demo-toast { position: fixed; left: 50%; bottom: calc(var(--demo-bar-h) + 12px); transform: translateX(-50%); z-index: 10000; width: max-content; max-width: calc(100% - 24px); padding: 8px 16px; border-radius: var(--demo-radius); background: var(--demo-surface); color: var(--demo-fg); border: 1px solid var(--demo-border); box-shadow: var(--demo-shadow); font: 500 0.875rem/1.4 var(--font-body, system-ui, sans-serif); }
+.demo-toast { position: fixed; left: 50%; bottom: calc(var(--demo-bar-h) + 12px); transform: translateX(-50%); z-index: 10000; width: max-content; max-width: calc(100% - 24px); padding: 8px 16px; border-radius: var(--demo-radius); background: var(--demo-surface); color: var(--demo-fg); border: 1px solid var(--demo-border); box-shadow: var(--demo-shadow); font-size: var(--fs-sm); line-height: 1.25rem; }
 
 .tour-spot { position: absolute; z-index: 9990; border-radius: var(--demo-radius); outline: 3px solid var(--demo-focus); outline-offset: 0; pointer-events: none; }
-.tour-card { position: absolute; z-index: 9995; width: 360px; max-width: calc(100% - 24px); padding: 16px; border-radius: var(--demo-radius); background: var(--demo-surface); color: var(--demo-fg); border: 1px solid var(--demo-border); box-shadow: var(--demo-shadow); font: 400 0.875rem/1.5 var(--font-body, system-ui, sans-serif); }
+.tour-card { position: absolute; z-index: 9995; width: 360px; max-width: calc(100% - 24px); padding: 20px; }
 .tour-card:focus { outline: none; }
-.tour-card h3 { margin: 0 0 4px; font: 600 1rem/1.3 var(--font-body, system-ui, sans-serif); }
+.tour-card h3 { margin: 0 0 4px; font-size: var(--fs-lg, 1.125rem); line-height: 1.5rem; font-weight: 600; color: var(--demo-fg); }
 .tour-card p { margin: 0 0 12px; }
-.tour-card .tour-hint { color: var(--demo-link); font-weight: 500; }
+.tour-card .tour-hint { color: var(--demo-link); }
 .tour-card .tour-row { display: flex; gap: 8px; align-items: center; justify-content: space-between; }
-.tour-card .tour-count { color: var(--demo-muted); font-size: 0.75rem; }
 .tour-card .tour-actions { display: flex; gap: 8px; }
-.tour-card button { min-height: 36px; padding: 8px 12px; border-radius: var(--radius-control, 8px); border: 1px solid var(--demo-border); background: var(--demo-bg); color: var(--demo-fg); font: 500 0.875rem var(--font-body, system-ui, sans-serif); cursor: pointer; }
-.tour-card button.primary { background: var(--demo-solid); border-color: var(--demo-solid); color: var(--demo-solid-ink); }
-.tour-card button:active, .demo-bar button:active { opacity: 0.8; }
 
-@media (pointer: coarse) { .tour-card button { min-height: 44px; } }
+@media (pointer: coarse) { .tour-card .btn, .demo-bar .btn { min-height: 44px; } }
 @media (max-width: 720px) {
   .tour-card { position: fixed; inset: auto 12px calc(var(--demo-bar-h) + 8px); width: auto; max-width: none; }
 }
