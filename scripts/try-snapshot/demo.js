@@ -141,18 +141,18 @@
     if (!spot) { spot = document.createElement('div'); spot.className = 'tour-spot'; document.body.appendChild(spot); }
     if (!card) {
       card = document.createElement('div');
-      card.className = 'tour-card';
+      card.className = 'tour-card card';
       card.setAttribute('role', 'dialog');
       card.tabIndex = -1;
       document.body.appendChild(card);
     }
     var n = i + 1;
     card.setAttribute('aria-label', T['s' + n + 't']);
-    card.innerHTML = '<h3>' + esc(T['s' + n + 't']) + '</h3><p>' + esc(T['s' + n + 'x']) + '</p>' +
-      (s.wait ? '<p class="tour-hint">' + esc(T.hint) + '</p>' : '') +
-      '<div class="tour-row"><span class="tour-count">' + n + ' / ' + steps.length + '</span><span class="tour-actions">' +
-      '<button type="button" data-t="skip">' + esc(T.close) + '</button>' + (i > 0 ? '<button type="button" data-t="back">' + esc(T.back) + '</button>' : '') +
-      '<button type="button" class="primary" data-t="next">' + esc(s.last ? T.finish : T.next) + '</button></span></div>';
+    card.innerHTML = '<h3 class="font-display">' + esc(T['s' + n + 't']) + '</h3><p class="note-secondary">' + esc(T['s' + n + 'x']) + '</p>' +
+      (s.wait ? '<p class="tour-hint emph">' + esc(T.hint) + '</p>' : '') +
+      '<div class="tour-row"><span class="tour-count note-xs">' + n + ' / ' + steps.length + '</span><span class="tour-actions">' +
+      '<button type="button" class="btn btn-ghost" data-t="skip">' + esc(T.close) + '</button>' + (i > 0 ? '<button type="button" class="btn btn-secondary" data-t="back">' + esc(T.back) + '</button>' : '') +
+      '<button type="button" class="btn btn-primary" data-t="next">' + esc(s.last ? T.finish : T.next) + '</button></span></div>';
     place(el);
     // fonts and images move the layout after first paint
     setTimeout(function () { if (current === i && spot) place(el); }, 400);
@@ -183,7 +183,7 @@
     var bar = document.createElement('div');
     bar.className = 'demo-bar';
     bar.setAttribute('role', 'note');
-    bar.innerHTML = '<span>' + esc(T.bar) + '</span><span><button type="button" data-tour>' + esc(T.tour) + '</button> <a href="/' + (lang === 'en' ? '' : lang + '/') + '">' + esc(T.get) + '</a></span>';
+    bar.innerHTML = '<span>' + esc(T.bar) + '</span><span class="demo-actions"><button type="button" class="btn btn-secondary" data-tour>' + esc(T.tour) + '</button><a class="btn btn-primary" href="/' + (lang === 'en' ? '' : lang + '/') + '">' + esc(T.get) + '</a></span>';
     document.body.appendChild(bar);
     document.documentElement.style.setProperty('--demo-bar-h', bar.offsetHeight + 'px');
     bar.addEventListener('click', function (e) {
