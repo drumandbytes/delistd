@@ -1,0 +1,30 @@
+---
+title: "Vegvísir"
+description: "Hvað Delistd vinnur að næst, hvað er til skoðunar og hvað er þegar komið út. Þemu án dagsetninga."
+---
+
+Þetta er listi yfir áform, ekki loforð, og engar dagsetningar fylgja. Það sem þegar er komið út er í [breytingaskránni](/changelog/). Hugmyndir og atkvæði eru velkomin í [Discussions](https://github.com/drumandbytes/delistd/discussions).
+
+## Næst: útgáfa 4.0
+
+Stór útgáfa, því báðir liðirnir hér að neðan verða hluti af [stöðugleikasamningnum](https://github.com/drumandbytes/delistd/blob/main/docs/stability.md).
+
+**Miðlaralistinn sem gagnaútgáfa.** Í dag er listinn YAML-skrá sem sótt er af aðalgreininni. Áætlunin:
+
+- Miðlaralistinn, gátlistinn til að eyða aðgöngum og listi persónuverndaryfirvalda eru gefin út sem dagsettar, útgáfumerktar og undirritaðar útgáfur. YAML er áfram heimildin sem þátttakendur breyta; CI býr til þjappaðan pakka úr henni.
+- Uppfærsla verður „sæktu nýju útgáfuna“ með athugasemd um hvað breyttist og þarf ekki lengur nýja appútgáfu.
+- Valfrjáls tilkynning um að ný skrá sé komin út. Hún er sjálfgefið slökkt og spyr einu sinni. Ef kveikt er á henni sækir appið eina litla skrá í mesta lagi einu sinni á dag og [persónuverndarsíðan](/is/privacy/) mun segja frá því. Án hennar er ekkert haft samband nema þú ýtir á uppfærsluhnappinn.
+
+**MCP-þjónninn hættir að vera tilraunakenndur.** `delistd mcp` verður stöðugur þegar nöfn verkfæra og stikar hafa haldist óbreyttir í nokkrum minni útgáfum. Þangað til er hann utan samningsins.
+
+## Til skoðunar
+
+- **Hönnunarkerfi.** Skjalfest safn íhluta og tákna (tokens), stílleiðbeiningasíða sem sýnir hvern íhlut í öllum ástöndum og aðgengisathugun í CI. Viðmótið á þegar hlutina; þetta myndi skrá þá og halda þeim samræmdum.
+- **Stillingar viðmóts.** Fleiri valkostir um útlit og hegðun viðmótsins. Hverjir það verða er opið; segðu okkur í Discussions.
+- **Mac App Store, iPhone og iPad.** Í skoðun. Mac-forrit í einangruðu umhverfi (sandbox) utan um vefviðmótið gæti takmarkað sjálfvirkni vafra og tímasettar keyrslur. iPhone og iPad eru erfiðari: iOS leyfir ekki forriti að keyra í bakgrunni eins og Delistd fylgist með pósthólfinu þínu, svo þetta yrði annað forrit en ekki flutningur. Enn sem komið er er þetta rannsókn.
+
+## Nýlega gefið út
+
+- Svör sem biðja um auðkenni farsímaauglýsinga eru merkt og þú getur svarað án þess að senda það til nokkurs annars (3.5).
+- Gátlistinn til að eyða aðgöngum, með tengli á eyðingarsíðu hverrar þjónustu.
+- [Gagnvirk sýnikennsla](/try/is/) með tilbúnum gögnum, á 35 tungumálum.

@@ -1,0 +1,30 @@
+---
+title: "Tiekartta"
+description: "Mitä Delistd tekee seuraavaksi, mitä harkitaan ja mitä on jo julkaistu. Teemoja ilman päivämääriä."
+---
+
+Tämä on luettelo aikomuksista, ei lupauksista, eikä siinä ole päivämääriä. Jo julkaistu löytyy [muutoslokista](/changelog/). Ideat ja äänet ovat tervetulleita [Discussions](https://github.com/drumandbytes/delistd/discussions)-palstalle.
+
+## Seuraavaksi: versio 4.0
+
+Pääversio, koska molemmista alla olevista tulee osa [vakaussopimusta](https://github.com/drumandbytes/delistd/blob/main/docs/stability.md).
+
+**Välittäjälista dataversiona.** Nyt lista on YAML-tiedosto, joka haetaan päähaarasta. Suunnitelma:
+
+- Välittäjälista, tilien poiston tarkistuslista ja tietosuojaviranomaisten luettelo julkaistaan päivättyinä, versioituina ja allekirjoitettuina julkaisuina. YAML pysyy lähteenä, jota avustajat muokkaavat; CI kokoaa siitä pienen paketin.
+- Päivittäminen tarkoittaa ”hae uusi julkaisu”, ja mukana on muistiinpano muutoksista. Se ei enää vaadi uutta sovellusversiota.
+- Valinnainen ilmoitus uudesta listasta. Se on oletuksena pois päältä ja kysyy kerran. Kun sen kytkee päälle, sovellus hakee yhden pienen tiedoston korkeintaan kerran päivässä, ja [tietosuojasivu](/fi/privacy/) kertoo asiasta. Ilman sitä mitään ei kontaktoida, ellet paina päivityspainiketta.
+
+**MCP-palvelin ei enää kokeellinen.** `delistd mcp` vakiintuu, kun työkalujen nimet ja argumentit ovat pysyneet muuttumattomina useamman pienen julkaisun ajan. Siihen asti se on sopimuksen ulkopuolella.
+
+## Harkinnassa
+
+- **Suunnittelujärjestelmä.** Dokumentoitu joukko komponentteja ja tokeneita, tyyliopassivu, joka näyttää jokaisen kaikissa tiloissa, ja saavutettavuustarkistus CI:ssä. Käyttöliittymässä on jo palaset; tämä kirjaisi ne ylös ja pitäisi ne yhdenmukaisina.
+- **Käyttöliittymäasetukset.** Lisää valintoja siitä, miltä käyttöliittymä näyttää ja miten se toimii. Mitkä, on auki; kerro meille Discussions-palstalla.
+- **Mac App Store, iPhone ja iPad.** Selvityksessä. Hiekkalaatikossa toimiva Mac-sovellus verkkokäyttöliittymän ympärillä voisi rajoittaa selainautomaatiota ja ajastettuja ajoja. iPhone ja iPad ovat vaikeampia: iOS ei anna sovelluksen pyöriä taustalla niin kuin Delistd seuraa postilaatikkoasi, joten se olisi eri sovellus eikä siirros. Toistaiseksi tämä on tutkimusta.
+
+## Äskettäin julkaistu
+
+- Vastaukset, jotka pyytävät mobiilimainostunnusta, merkitään, ja voit vastata lähettämättä sitä kenellekään muulle (3.5).
+- Tilien poiston tarkistuslista, jossa on linkki jokaisen palvelun omalle poistosivulle.
+- [Interaktiivinen demo](/try/fi/) kuvitteellisilla tiedoilla, 35 kielellä.

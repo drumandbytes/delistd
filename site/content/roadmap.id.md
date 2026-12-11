@@ -1,0 +1,30 @@
+---
+title: "Peta jalan"
+description: "Apa yang dikerjakan Delistd berikutnya, apa yang dipertimbangkan, dan apa yang sudah dirilis. Tema tanpa tanggal."
+---
+
+Ini daftar niat, bukan janji, dan tidak memuat tanggal. Yang sudah dirilis ada di [catatan perubahan](/changelog/). Ide dan suara sangat diterima di [Discussions](https://github.com/drumandbytes/delistd/discussions).
+
+## Berikutnya: versi 4.0
+
+Rilis mayor, karena kedua butir di bawah menjadi bagian dari [kontrak stabilitas](https://github.com/drumandbytes/delistd/blob/main/docs/stability.md).
+
+**Daftar broker sebagai rilis data.** Saat ini daftar berupa berkas YAML yang diambil dari cabang utama. Rencananya:
+
+- Daftar broker, daftar periksa penghapusan akun, dan daftar otoritas perlindungan data diterbitkan sebagai rilis bertanggal, berversi, dan bertanda tangan. YAML tetap menjadi sumber yang diedit kontributor; CI mengompilasinya menjadi paket ringkas.
+- Pembaruan menjadi “ambil rilis baru”, disertai catatan apa yang berubah, dan tidak lagi memerlukan versi aplikasi baru.
+- Pemberitahuan opsional bahwa ada daftar baru. Nonaktif secara bawaan dan hanya bertanya sekali. Jika diaktifkan, aplikasi mengambil satu berkas kecil paling sering sekali sehari, dan [halaman privasi](/id/privacy/) akan menyebutkannya. Tanpa itu, tidak ada yang dihubungi kecuali Anda menekan tombol pembaruan.
+
+**Server MCP tidak lagi eksperimental.** `delistd mcp` menjadi stabil setelah nama alat dan argumennya tidak berubah selama beberapa rilis minor. Sampai saat itu, ia berada di luar kontrak.
+
+## Sedang dipertimbangkan
+
+- **Sistem desain.** Kumpulan komponen dan token yang terdokumentasi, halaman panduan gaya yang menampilkan setiap komponen di setiap kondisi, dan pemeriksaan aksesibilitas di CI. Antarmuka sudah punya bagian-bagiannya; ini akan menuliskannya dan menjaganya tetap konsisten.
+- **Preferensi antarmuka.** Lebih banyak pilihan tentang tampilan dan perilaku antarmuka. Pilihan apa saja masih terbuka; beri tahu kami di Discussions.
+- **Mac App Store, iPhone, dan iPad.** Sedang dijajaki. Aplikasi Mac ber-sandbox di sekitar antarmuka web dapat membatasi otomatisasi browser dan eksekusi terjadwal. iPhone dan iPad lebih sulit: iOS tidak mengizinkan aplikasi berjalan di latar belakang seperti Delistd memantau kotak masuk Anda, jadi itu akan menjadi aplikasi yang berbeda, bukan porting. Untuk sekarang ini masih riset.
+
+## Baru dirilis
+
+- Balasan yang meminta ID iklan seluler ditandai, dan Anda bisa membalas tanpa mengirimkannya ke pihak lain (3.5).
+- Daftar periksa penghapusan akun, dengan tautan ke halaman penghapusan setiap layanan.
+- [Demo interaktif](/try/id/) dengan data fiktif, dalam 35 bahasa.

@@ -1,0 +1,30 @@
+---
+title: "Roteiro"
+description: "No que o Delistd vai trabalhar a seguir, o que está a ser considerado e o que já foi publicado. Temas sem datas."
+---
+
+Esta é uma lista de intenções, não de promessas, e não tem datas. O que já foi publicado está no [registo de alterações](/changelog/). Ideias e votos são bem-vindos nas [Discussions](https://github.com/drumandbytes/delistd/discussions).
+
+## A seguir: versão 4.0
+
+Uma versão principal, porque os dois pontos abaixo passam a fazer parte do [contrato de estabilidade](https://github.com/drumandbytes/delistd/blob/main/docs/stability.md).
+
+**A lista de corretores como lançamento de dados.** Hoje a lista é um ficheiro YAML obtido do ramo principal. O plano:
+
+- A lista de corretores, a lista para eliminar contas e a lista de autoridades de proteção de dados são publicadas como lançamentos datados, numerados e assinados. O YAML continua a ser a fonte que os colaboradores editam; a CI compila-o num pacote compacto.
+- Atualizar passa a ser «obter o novo lançamento», com uma nota do que mudou, e já não precisa de uma nova versão da aplicação.
+- Um aviso opcional de que saiu uma lista nova. Vem desativado e pergunta uma só vez. Ativá-lo significa que a aplicação obtém um ficheiro pequeno no máximo uma vez por dia, e a [página de privacidade](/pt/privacy/) vai dizê-lo. Sem ele, nada é contactado a menos que prima o botão de atualizar.
+
+**O servidor MCP deixa de ser experimental.** `delistd mcp` fica estável quando os nomes e argumentos das suas ferramentas passarem várias versões menores sem alteração. Até lá fica fora do contrato.
+
+## Em consideração
+
+- **Um sistema de design.** Um conjunto documentado de componentes e tokens, uma página de guia de estilo que mostre cada um em todos os estados e uma verificação de acessibilidade na CI. A interface já tem as peças; isto deixá-las-ia escritas e coerentes.
+- **Preferências da interface.** Mais escolhas sobre o aspeto e o comportamento da interface. Quais ainda está em aberto; diga-nos nas Discussions.
+- **Mac App Store, iPhone e iPad.** Em exploração. Uma app de Mac em ambiente isolado em torno da interface web pode limitar a automatização do navegador e as execuções agendadas. iPhone e iPad são mais difíceis: o iOS não deixa uma app correr em segundo plano como o Delistd vigia a sua caixa de correio, por isso seria outra app, não uma adaptação. Por agora é investigação.
+
+## Publicado recentemente
+
+- As respostas que pedem um identificador publicitário móvel são assinaladas, e pode responder sem o enviar a mais ninguém (3.5).
+- A lista para eliminar contas, com uma ligação para a página de eliminação de cada serviço.
+- Uma [demonstração interativa](/try/pt/) com dados fictícios, em 35 idiomas.

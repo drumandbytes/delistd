@@ -1,0 +1,30 @@
+---
+title: "Ceļvedis"
+description: "Pie kā Delistd strādā tālāk, ko apsver un kas jau izdots. Tēmas bez datumiem."
+---
+
+Šis ir nodomu saraksts, nevis solījumu, un tajā nav datumu. Kas jau izdots, ir [izmaiņu žurnālā](/changelog/). Idejas un balsis laipni gaidītas [Discussions](https://github.com/drumandbytes/delistd/discussions).
+
+## Nākamais: versija 4.0
+
+Lielais izdevums, jo abi punkti zemāk kļūst par daļu no [stabilitātes līguma](https://github.com/drumandbytes/delistd/blob/main/docs/stability.md).
+
+**Brokeru saraksts kā datu izdevums.** Šobrīd saraksts ir YAML fails, ko lejupielādē no galvenā zara. Plāns:
+
+- Brokeru saraksts, kontu dzēšanas kontrolsaraksts un datu aizsardzības iestāžu saraksts tiks publicēti kā datēti, versionēti, parakstīti izdevumi. YAML paliek avots, ko rediģē līdzstrādnieki; CI no tā sagatavo kompaktu paketi.
+- Atjaunināšana kļūst par “lejupielādē jauno izdevumu” ar piezīmi par izmaiņām, un tai vairs nevajag jaunu lietotnes versiju.
+- Izvēles paziņojums, ka iznācis jauns saraksts. Pēc noklusējuma tas ir izslēgts un pajautā vienu reizi. Ieslēdzot lietotne lejupielādē vienu nelielu failu ne biežāk kā reizi dienā, un [privātuma lapa](/lv/privacy/) to norādīs. Bez tā nekas netiek kontaktēts, kamēr nenospiežat atjaunināšanas pogu.
+
+**MCP serveris vairs nav eksperimentāls.** `delistd mcp` kļūs stabils, kad rīku nosaukumi un argumenti vairākus mazākos izdevumus paliks nemainīgi. Līdz tam tas ir ārpus līguma.
+
+## Apsvērumā
+
+- **Dizaina sistēma.** Dokumentēts komponentu un tokenu kopums, stila rokasgrāmatas lapa, kas parāda katru visos stāvokļos, un pieejamības pārbaude CI. Saskarnei jau ir šīs daļas; tas tās pierakstītu un uzturētu vienotas.
+- **Saskarnes preferences.** Vairāk izvēļu par to, kā saskarne izskatās un uzvedas. Kuras, vēl ir atklāts; pastāstiet mums Discussions.
+- **Mac App Store, iPhone un iPad.** Tiek pētīts. Smilškastē darbināma Mac lietotne ap tīmekļa saskarni var ierobežot pārlūka automatizāciju un plānotās palaišanas. iPhone un iPad ir grūtāk: iOS neļauj lietotnei darboties fonā tā, kā Delistd uzrauga jūsu pastkasti, tāpēc tā būtu cita lietotne, nevis portēšana. Pagaidām tas ir pētījums.
+
+## Nesen izdots
+
+- Atbildes, kas prasa mobilo reklāmas ID, tiek atzīmētas, un varat atbildēt, nesūtot to nevienam citam (3.5).
+- Kontu dzēšanas kontrolsaraksts ar saiti uz katra pakalpojuma dzēšanas lapu.
+- [Interaktīva demonstrācija](/try/lv/) ar izdomātiem datiem 35 valodās.
