@@ -55,7 +55,7 @@ var fakes = []fake{
 	{"mock-credit-leads", "Mock Credit Leads", "marketing", "us"},
 	{"test-address-finder", "Test Address Finder", "people-search", "eu"},
 	{"fictional-id-verify", "Fictional ID Verify", "requires-id", "global"},
-	{"acme-contact-graph", "Acme Contact Graph", "marketing", "global"},
+	{"harbor-contact-graph", "Harbor Contact Graph", "marketing", "global"},
 }
 
 func seed(dir string) error {

@@ -21,7 +21,7 @@ import (
 
 const prefix = "/try"
 
-//go:embed demo.js demo.css
+//go:embed demo.js demo.css tour.json
 var assets embed.FS
 
 var (
@@ -217,6 +217,9 @@ func writeData(out string) error {
 	for i, b := range db.Brokers {
 		brokers = append(brokers, []any{b.Name, b.ID, b.Email, b.Category, b.Region, i < sentCount})
 	}
+	for _, f := range fakes {
+		brokers = append(brokers, []any{f.Name, f.ID, "privacy@" + f.ID + ".example.invalid", f.Category, f.Region, true})
+	}
 	raw, err := os.ReadFile("data/social.yaml")
 	if err != nil {
 		return err
@@ -237,9 +240,36 @@ func writeData(out string) error {
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		return err
 	}
+	if err := writeTour(dir, len(brokers), len(services)); err != nil {
+		return err
+	}
 	for name, v := range map[string]any{"brokers": brokers, "services": services} {
 		b, _ := json.Marshal(v)
 		if err := os.WriteFile(filepath.Join(dir, name+".json"), b, 0o644); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// writeTour saves the tour and bar strings of each language, English where one is missing.
+func writeTour(dir string, brokers, services int) error {
+	raw, _ := assets.ReadFile("tour.json")
+	var all map[string]map[string]string
+	if err := json.Unmarshal(raw, &all); err != nil {
+		return err
+	}
+	fill := strings.NewReplacer("{brokers}", fmt.Sprint(brokers), "{services}", fmt.Sprint(services))
+	for lang := range i18n.Names {
+		out := map[string]string{}
+		for k, v := range all["en"] {
+			if t := all[lang][k]; t != "" {
+				v = t
+			}
+			out[k] = fill.Replace(v)
+		}
+		b, _ := json.Marshal(out)
+		if err := os.WriteFile(filepath.Join(dir, "tour-"+lang+".json"), b, 0o644); err != nil {
 			return err
 		}
 	}
