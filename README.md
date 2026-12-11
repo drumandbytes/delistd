@@ -170,6 +170,7 @@ A paid service saves you time and handles replies and ID checks for you; Delistd
 - **EU / GDPR:** read [EU-NOTES.md](EU-NOTES.md) first: which template, safe send volume, and what to do if a broker ignores you.
 - **Contributing:** brokers, fixes, templates and docs are welcome: [CONTRIBUTING.md](CONTRIBUTING.md).
 - **Code layout and CI:** [docs/architecture.md](docs/architecture.md).
+- **What's next:** the [roadmap](https://delistd.dev/roadmap/?ref=delistd-readme) and the [changelog](https://delistd.dev/changelog/?ref=delistd-readme).
 - **Reference:** [commands](docs/commands.md), [templates and authorities](docs/templates.md), [languages](docs/languages.md), [security model](docs/security.md), [using AI assistants (risks first)](docs/ai-assistants.md), [stability promise](docs/stability.md).
 
 Stuck on setup? [We can help](https://delistd.dev/support/?ref=delistd-readme). Found Delistd useful? Please **star the repo**, share it, or leave [a few words of feedback](https://github.com/drumandbytes/delistd/issues/new?template=feedback.yml) (or email support@drumandbytes.com if you don't use GitHub).
