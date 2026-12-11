@@ -54,6 +54,10 @@ enableGitInfo = true
   name = "Support"
   pageRef = "/support"
   weight = 35
+[[menu.main]]
+  name = "Demo"
+  url = "/try/"
+  weight = 38
 
 [mediaTypes."text/x-redirects"]
   suffixes = [""]

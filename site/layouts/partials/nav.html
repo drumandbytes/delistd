@@ -4,9 +4,9 @@
 {{ $items := slice }}
 {{ if ne .Language.Lang "en" }}
   {{ $lang := .Language.Lang }}
-  {{ range slice (dict "k" "nav_brokers" "u" "/brokers/") (dict "k" "nav_guides" "u" "/guides/") (dict "k" "nav_compare" "u" "/compare/") (dict "k" "nav_docs" "u" "/docs/") (dict "k" "nav_accounts" "u" "/accounts/") (dict "k" "nav_authorities" "u" "/authorities/") (dict "k" "nav_support" "u" "/support/") }}
+  {{ range slice (dict "k" "nav_brokers" "u" "/brokers/") (dict "k" "nav_guides" "u" "/guides/") (dict "k" "nav_compare" "u" "/compare/") (dict "k" "nav_docs" "u" "/docs/") (dict "k" "nav_accounts" "u" "/accounts/") (dict "k" "nav_authorities" "u" "/authorities/") (dict "k" "nav_support" "u" "/support/") (dict "k" "nav_demo" "u" "/try/") }}
     {{ $u := .u }}
-    {{ if eq .k "nav_guides" }}{{ $u = printf "/%s/guides/" $lang }}{{ else if and (eq .k "nav_docs") $docs }}{{ $u = $docs }}{{ end }}
+    {{ if eq .k "nav_demo" }}{{ $u = printf "/try/%s/" $lang }}{{ else if eq .k "nav_guides" }}{{ $u = printf "/%s/guides/" $lang }}{{ else if and (eq .k "nav_docs") $docs }}{{ $u = $docs }}{{ end }}
     {{ $url := $u | relURL }}{{ if eq .k "nav_brokers" }}{{ $url = partial "brokers-url.html" $page }}{{ end }}
     {{ $items = $items | append (dict "label" (i18n .k) "url" $url "active" false) }}
   {{ end }}
