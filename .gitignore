@@ -47,6 +47,7 @@ vendor/
 /site/resources/
 /site/.hugo_build.lock
 /site/data/
+/site/static/try/
 /site/content/docs/*/
 
 # scripts/import-registries output

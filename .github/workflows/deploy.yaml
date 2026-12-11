@@ -13,6 +13,9 @@ on:
       - "data/authorities.yaml"
       - "data/social.yaml"
       - "site/**"
+      - "scripts/try-snapshot/**"
+      - "internal/web/**"
+      - "internal/i18n/**"
       - "cmd/delistd/cmd_guides.go"
       - "internal/template/templates/**"
       - "internal/broker/**"
@@ -59,6 +62,10 @@ jobs:
           mkdir -p site/data
           cp data/authorities.yaml site/data/authorities.yaml
           cp data/social.yaml site/data/social.yaml
+
+      # The /try demo is captured from the web UI with a fictional account.
+      - name: Build demo
+        run: scripts/try-snapshot/run.sh
 
       - name: Build
         run: hugo --minify --source site
