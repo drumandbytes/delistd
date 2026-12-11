@@ -3,7 +3,7 @@ title: "Färdplan"
 description: "Vad Delistd arbetar med härnäst, vad som övervägs och vad som redan har släppts. Teman utan datum."
 ---
 
-Det här är en lista över avsikter, inte löften, och den har inga datum. Det som redan har släppts finns i [ändringsloggen](/changelog/). Idéer och röster är välkomna i [Discussions](https://github.com/drumandbytes/delistd/discussions).
+Det här är en lista över avsikter utan datum, och inget av det är ett löfte. Det som redan har släppts finns i [ändringsloggen](/changelog/). Idéer och röster är välkomna i [Discussions](https://github.com/drumandbytes/delistd/discussions).
 
 ## Nästa: version 4.0
 

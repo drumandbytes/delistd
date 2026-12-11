@@ -3,7 +3,7 @@ title: "Plan de dezvoltare"
 description: "La ce lucrează Delistd în continuare, ce se ia în calcul și ce a apărut deja. Teme fără date."
 ---
 
-Aceasta este o listă de intenții, nu de promisiuni, și nu are date. Ce a apărut deja se găsește în [jurnalul de modificări](/changelog/). Ideile și voturile sunt binevenite în [Discussions](https://github.com/drumandbytes/delistd/discussions).
+Aceasta este o listă de intenții fără date, iar nimic din ea nu este o promisiune. Ce a apărut deja se găsește în [jurnalul de modificări](/changelog/). Ideile și voturile sunt binevenite în [Discussions](https://github.com/drumandbytes/delistd/discussions).
 
 ## Urmează: versiunea 4.0
 

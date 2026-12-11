@@ -3,7 +3,7 @@ title: "Roadmap"
 description: "Su cosa lavora Delistd in seguito, cosa sta valutando e cosa è già uscito. Temi senza date."
 ---
 
-Questo è un elenco di intenzioni, non di promesse, e non ha date. Ciò che è già uscito si trova nel [registro delle modifiche](/changelog/). Idee e voti sono benvenuti nelle [Discussions](https://github.com/drumandbytes/delistd/discussions).
+Questo è un elenco di intenzioni senza date, e nulla è una promessa. Ciò che è già uscito si trova nel [registro delle modifiche](/changelog/). Idee e voti sono benvenuti nelle [Discussions](https://github.com/drumandbytes/delistd/discussions).
 
 ## Prossimo passo: versione 4.0
 

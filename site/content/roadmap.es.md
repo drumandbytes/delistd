@@ -3,7 +3,7 @@ title: "Hoja de ruta"
 description: "En qué trabaja Delistd a continuación, qué se está considerando y qué ya se ha publicado. Temas sin fechas."
 ---
 
-Esta es una lista de intenciones, no de promesas, y no tiene fechas. Lo que ya se ha publicado está en el [registro de cambios](/changelog/). Las ideas y los votos son bienvenidos en [Discussions](https://github.com/drumandbytes/delistd/discussions).
+Esta es una lista de intenciones sin fechas, y nada de ello es una promesa. Lo que ya se ha publicado está en el [registro de cambios](/changelog/). Las ideas y los votos son bienvenidos en [Discussions](https://github.com/drumandbytes/delistd/discussions).
 
 ## Lo siguiente: versión 4.0
 

@@ -19,7 +19,7 @@ This follows from how the tool is built, and you can check it in the source.
 
 ### What leaves your machine
 
-These are the only connections Delistd makes. Each one is a mail or web request you can see in the source and in your own mail account.
+These are the only connections Delistd makes. Each one is visible in the source.
 
 | To | What it gets | When |
 | --- | --- | --- |

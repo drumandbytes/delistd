@@ -3,7 +3,7 @@ title: "Plán vývoje"
 description: "Na čem Delistd pracuje dál, co se zvažuje a co už vyšlo. Témata bez dat."
 ---
 
-Toto je seznam záměrů, ne slibů, a nemá data. Co už vyšlo, je v [seznamu změn](/changelog/). Nápady a hlasy uvítáme v [Discussions](https://github.com/drumandbytes/delistd/discussions).
+Toto je seznam záměrů bez dat a nic z něj není slib. Co už vyšlo, je v [seznamu změn](/changelog/). Nápady a hlasy uvítáme v [Discussions](https://github.com/drumandbytes/delistd/discussions).
 
 ## Další: verze 4.0
 

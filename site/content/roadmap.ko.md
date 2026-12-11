@@ -3,7 +3,7 @@ title: "로드맵"
 description: "Delistd가 다음에 작업할 것, 검토 중인 것, 이미 공개된 것. 날짜 없는 주제별 목록입니다."
 ---
 
-이 목록은 약속이 아닌 계획이며 날짜가 없습니다. 이미 공개된 내용은 [변경 내역](/changelog/)에 있습니다. 아이디어와 투표는 [Discussions](https://github.com/drumandbytes/delistd/discussions)에서 환영합니다.
+이 목록은 날짜 없는 계획이며, 어느 항목도 약속이 아닙니다. 이미 공개된 내용은 [변경 내역](/changelog/)에 있습니다. 아이디어와 투표는 [Discussions](https://github.com/drumandbytes/delistd/discussions)에서 환영합니다.
 
 ## 다음: 버전 4.0
 

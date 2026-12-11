@@ -3,7 +3,7 @@ title: "Roadmap"
 description: "Woran Delistd als Nächstes arbeitet, was erwogen wird und was bereits veröffentlicht ist. Themen ohne Termine."
 ---
 
-Das ist eine Liste von Absichten, keine Versprechen, und sie enthält keine Termine. Was schon erschienen ist, steht im [Änderungsprotokoll](/changelog/). Ideen und Stimmen sind in den [Discussions](https://github.com/drumandbytes/delistd/discussions) willkommen.
+Das ist eine Liste von Absichten ohne Termine, und nichts davon ist ein Versprechen. Was schon erschienen ist, steht im [Änderungsprotokoll](/changelog/). Ideen und Stimmen sind in den [Discussions](https://github.com/drumandbytes/delistd/discussions) willkommen.
 
 ## Als Nächstes: Version 4.0
 

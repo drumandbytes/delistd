@@ -3,7 +3,7 @@ title: "ロードマップ"
 description: "Delistd が次に取り組むこと、検討中のこと、すでに公開したこと。日付のないテーマ別の一覧です。"
 ---
 
-これは約束ではなく意図の一覧で、日付はありません。公開済みのものは[変更履歴](/changelog/)にあります。アイデアや投票は [Discussions](https://github.com/drumandbytes/delistd/discussions) で歓迎します。
+これは日付のない意図の一覧であり、どの項目も約束ではありません。公開済みのものは[変更履歴](/changelog/)にあります。アイデアや投票は [Discussions](https://github.com/drumandbytes/delistd/discussions) で歓迎します。
 
 ## 次: バージョン 4.0
 

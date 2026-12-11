@@ -3,7 +3,7 @@ title: "Feuille de route"
 description: "Ce sur quoi Delistd travaille ensuite, ce qui est envisagé et ce qui est déjà sorti. Des thèmes, sans dates."
 ---
 
-Voici une liste d'intentions, pas de promesses, et elle ne comporte pas de dates. Ce qui est déjà sorti se trouve dans le [journal des modifications](/changelog/). Les idées et les votes sont les bienvenus dans les [Discussions](https://github.com/drumandbytes/delistd/discussions).
+Voici une liste d'intentions sans dates, et rien n'y est une promesse. Ce qui est déjà sorti se trouve dans le [journal des modifications](/changelog/). Les idées et les votes sont les bienvenus dans les [Discussions](https://github.com/drumandbytes/delistd/discussions).
 
 ## Prochaine étape : la version 4.0
 

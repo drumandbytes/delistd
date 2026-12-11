@@ -3,7 +3,7 @@ title: "Tiekartta"
 description: "Mitä Delistd tekee seuraavaksi, mitä harkitaan ja mitä on jo julkaistu. Teemoja ilman päivämääriä."
 ---
 
-Tämä on luettelo aikomuksista, ei lupauksista, eikä siinä ole päivämääriä. Jo julkaistu löytyy [muutoslokista](/changelog/). Ideat ja äänet ovat tervetulleita [Discussions](https://github.com/drumandbytes/delistd/discussions)-palstalle.
+Tämä on luettelo aikomuksista ilman päivämääriä, eikä mikään niistä ole lupaus. Jo julkaistu löytyy [muutoslokista](/changelog/). Ideat ja äänet ovat tervetulleita [Discussions](https://github.com/drumandbytes/delistd/discussions)-palstalle.
 
 ## Seuraavaksi: versio 4.0
 

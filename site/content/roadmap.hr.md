@@ -3,7 +3,7 @@ title: "Plan razvoja"
 description: "Na čemu Delistd radi dalje, što se razmatra i što je već objavljeno. Teme bez datuma."
 ---
 
-Ovo je popis namjera, ne obećanja, i nema datume. Ono što je već objavljeno nalazi se u [popisu promjena](/changelog/). Ideje i glasovi dobrodošli su u [Discussions](https://github.com/drumandbytes/delistd/discussions).
+Ovo je popis namjera bez datuma i ništa u njemu nije obećanje. Ono što je već objavljeno nalazi se u [popisu promjena](/changelog/). Ideje i glasovi dobrodošli su u [Discussions](https://github.com/drumandbytes/delistd/discussions).
 
 ## Sljedeće: verzija 4.0
 

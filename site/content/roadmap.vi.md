@@ -3,7 +3,7 @@ title: "Lộ trình"
 description: "Delistd sẽ làm gì tiếp theo, đang cân nhắc gì và đã phát hành gì. Các chủ đề không kèm ngày."
 ---
 
-Đây là danh sách ý định, không phải lời hứa, và không có ngày tháng. Những gì đã phát hành nằm trong [nhật ký thay đổi](/changelog/). Ý tưởng và lượt bình chọn được hoan nghênh tại [Discussions](https://github.com/drumandbytes/delistd/discussions).
+Đây là danh sách ý định không có ngày tháng, và không mục nào là lời hứa. Những gì đã phát hành nằm trong [nhật ký thay đổi](/changelog/). Ý tưởng và lượt bình chọn được hoan nghênh tại [Discussions](https://github.com/drumandbytes/delistd/discussions).
 
 ## Tiếp theo: phiên bản 4.0
 
