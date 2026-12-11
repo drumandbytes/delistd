@@ -17,6 +17,20 @@ which brokers they've written to, because we never receive any of it.
 
 This follows from how the tool is built, and you can check it in the source.
 
+### What leaves your machine
+
+These are the only connections Delistd makes. Each one is a mail or web request you can see in the source and in your own mail account.
+
+| To | What it gets | When |
+| --- | --- | --- |
+| Your mail provider | The removal emails you send (SMTP), and a login to read the replies (IMAP) | When you send, or scan for replies |
+| The data brokers | The request itself: your name and the details you entered, by email from your own mailbox. Opt-out forms and confirmation links open on the broker's own site | When you send, fill a form or confirm a link |
+| GitHub (`raw.githubusercontent.com`) | A download of the public broker list. None of your details; the request only says `delistd-update-brokers` | Only when you run `update-brokers` or press the button in Settings |
+| Microsoft | The sign-in, for Outlook.com, Hotmail and Live accounts | At sign-in and when the token refreshes |
+| Your AI assistant | What the tools return, if you run `delistd mcp` and approve a batch | Only while `delistd mcp` is running |
+
+Nothing else is contacted. Delistd does not check for new versions, load fonts or scripts from other sites, or send crash reports. The [security and privacy model](https://github.com/drumandbytes/delistd/blob/main/docs/security.md) lists where each of these is enforced in code.
+
 ### Signing in to Outlook.com
 
 Microsoft only accepts OAuth for Outlook.com, Hotmail and Live accounts. If you use that sign-in, you approve Delistd at Microsoft's own page and your computer talks to Microsoft directly. The sign-in (a refresh token) is stored on your computer, encrypted like a password, and used only to send your requests and read replies. Drumandbytes registered the "Delistd" app with Microsoft but receives no tokens, no mail and no list of who signed in. Microsoft, as the provider of your account, processes the sign-in under its own privacy terms. Microsoft's approval page shows the app as publisher-verified (Drumandbytes OÜ). Revoke Delistd at any time in your Microsoft account's app permissions.
