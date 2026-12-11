@@ -1,0 +1,30 @@
+---
+title: "Roadmap"
+description: "Woran Delistd als Nächstes arbeitet, was erwogen wird und was bereits veröffentlicht ist. Themen ohne Termine."
+---
+
+Das ist eine Liste von Absichten, keine Versprechen, und sie enthält keine Termine. Was schon erschienen ist, steht im [Änderungsprotokoll](/changelog/). Ideen und Stimmen sind in den [Discussions](https://github.com/drumandbytes/delistd/discussions) willkommen.
+
+## Als Nächstes: Version 4.0
+
+Ein Hauptrelease, weil beide Punkte unten Teil des [Stabilitätsvertrags](https://github.com/drumandbytes/delistd/blob/main/docs/stability.md) werden.
+
+**Broker-Liste als Daten-Release.** Heute ist die Liste eine YAML-Datei, die vom Hauptzweig geladen wird. Der Plan:
+
+- Die Broker-Liste, die Checkliste zum Löschen von Konten und die Liste der Datenschutzbehörden werden als datierte, versionierte, signierte Releases veröffentlicht. YAML bleibt die Quelle, die Mitwirkende bearbeiten; die CI erzeugt daraus ein kompaktes Paket.
+- Aktualisieren heißt dann „das neue Release holen“, mit einem Hinweis, was sich geändert hat, und braucht keine neue App-Version mehr.
+- Ein optionaler Hinweis, dass eine neue Liste erschienen ist. Er ist standardmäßig aus und fragt einmal nach. Wer ihn einschaltet, lässt die App höchstens einmal täglich eine kleine Datei abrufen; die [Datenschutzseite](/de/privacy/) wird das sagen. Ohne ihn wird nichts kontaktiert, solange Sie nicht auf die Aktualisieren-Schaltfläche drücken.
+
+**MCP-Server nicht mehr experimentell.** `delistd mcp` wird stabil, sobald Toolnamen und Argumente mehrere Minor-Releases lang unverändert geblieben sind. Bis dahin bleibt er außerhalb des Vertrags.
+
+## Wird erwogen
+
+- **Ein Designsystem.** Eine dokumentierte Sammlung von Komponenten und Tokens, eine Styleguide-Seite, die jede Komponente in jedem Zustand zeigt, und eine Barrierefreiheitsprüfung in der CI. Die Oberfläche hat die Bausteine bereits; das würde sie festhalten und einheitlich halten.
+- **Oberflächeneinstellungen.** Mehr Auswahl dazu, wie die Oberfläche aussieht und sich verhält. Welche, ist offen; sagen Sie es uns in den Discussions.
+- **Mac App Store, iPhone und iPad.** Wird erkundet. Eine Mac-App in der Sandbox um die Weboberfläche könnte Browser-Automatisierung und geplante Läufe einschränken. iPhone und iPad sind schwieriger: iOS lässt eine App nicht so im Hintergrund laufen, wie Delistd Ihr Postfach beobachtet, es wäre also eine andere App und keine Portierung. Vorerst ist das Recherche.
+
+## Kürzlich veröffentlicht
+
+- Antworten, die nach einer mobilen Werbe-ID fragen, werden markiert, und Sie können antworten, ohne sie an jemand anderen zu senden (3.5).
+- Die Checkliste zum Löschen von Konten, mit einem Link zur Löschseite jedes Dienstes.
+- Eine [interaktive Demo](/try/de/) mit erfundenen Daten, in 35 Sprachen.

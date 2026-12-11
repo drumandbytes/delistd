@@ -1,0 +1,30 @@
+---
+title: "Teekaart"
+description: "Millega Delistd edasi tegeleb, mida kaalutakse ja mis on juba ilmunud. Teemad ilma kuupäevadeta."
+---
+
+See on kavatsuste loend, mitte lubadused, ja kuupäevi pole. Mis on juba ilmunud, on [muudatuste logis](/changelog/). Ideid ja hääli ootame [Discussions](https://github.com/drumandbytes/delistd/discussions) lehel.
+
+## Järgmisena: versioon 4.0
+
+Suurväljalase, sest mõlemast allolevast punktist saab [stabiilsuslepingu](https://github.com/drumandbytes/delistd/blob/main/docs/stability.md) osa.
+
+**Vahendajate loend andmeväljalasena.** Praegu on loend YAML-fail, mis tõmmatakse põhiharust. Plaan:
+
+- Vahendajate loend, kontode kustutamise kontrollnimekiri ja andmekaitseasutuste loend avaldatakse kuupäevastatud, versioonitud ja allkirjastatud väljalasetena. YAML jääb allikaks, mida kaasautorid muudavad; CI koostab sellest kompaktse paketi.
+- Uuendamisest saab „tõmba uus väljalase“ koos märkusega muutuste kohta ning see ei vaja enam uut rakenduseversiooni.
+- Valikuline teade, et ilmus uus loend. See on vaikimisi väljas ja küsib ühe korra. Sisselülitamine tähendab, et rakendus tõmbab ühe väikese faili kõige rohkem kord päevas ja [privaatsuslehel](/et/privacy/) on see kirjas. Ilma selleta ei võeta kellegagi ühendust, kui te uuendamisnuppu ei vajuta.
+
+**MCP server ei ole enam eksperimentaalne.** `delistd mcp` muutub stabiilseks, kui tööriistade nimed ja argumendid on püsinud muutumatuna mitu väiksemat väljalaset. Seni on see lepingust väljas.
+
+## Kaalumisel
+
+- **Disainisüsteem.** Dokumenteeritud komponentide ja tokenite komplekt, stiilijuhise leht, mis näitab igaüht kõigis olekutes, ja ligipääsetavuse kontroll CI-s. Liidesel on osad juba olemas; see paneks need kirja ja hoiaks ühtsena.
+- **Liidese eelistused.** Rohkem valikuid selle kohta, kuidas liides välja näeb ja käitub. Millised, on lahtine; öelge meile Discussionsis.
+- **Mac App Store, iPhone ja iPad.** Uuritakse. Liivakastis töötav Maci rakendus veebiliidese ümber võib piirata brauseriautomaatikat ja ajastatud käivitusi. iPhone ja iPad on keerulisemad: iOS ei lase rakendusel taustal töötada nii, nagu Delistd teie postkasti jälgib, seega oleks see teine rakendus, mitte port. Praegu on see uurimistöö.
+
+## Hiljuti ilmunud
+
+- Vastused, mis küsivad mobiilset reklaamitunnust, märgitakse ning saate vastata seda kellelegi teisele saatmata (3.5).
+- Kontode kustutamise kontrollnimekiri koos lingiga iga teenuse enda kustutuslehele.
+- [Interaktiivne demo](/try/et/) väljamõeldud andmetega, 35 keeles.

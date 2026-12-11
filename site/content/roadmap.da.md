@@ -1,0 +1,30 @@
+---
+title: "Køreplan"
+description: "Hvad Delistd arbejder på næste gang, hvad der overvejes, og hvad der allerede er udgivet. Temaer uden datoer."
+---
+
+Det her er en liste over hensigter, ikke løfter, og den har ingen datoer. Det, der allerede er udgivet, står i [ændringsloggen](/changelog/). Idéer og stemmer er velkomne i [Discussions](https://github.com/drumandbytes/delistd/discussions).
+
+## Næste: version 4.0
+
+En stor udgivelse, fordi begge punkter nedenfor bliver en del af [stabilitetskontrakten](https://github.com/drumandbytes/delistd/blob/main/docs/stability.md).
+
+**Formidlerlisten som dataudgivelse.** I dag er listen en YAML-fil, der hentes fra hovedgrenen. Planen:
+
+- Formidlerlisten, tjeklisten til sletning af konti og listen over databeskyttelsesmyndigheder udgives som daterede, versionerede, signerede udgivelser. YAML forbliver kilden, som bidragydere redigerer; CI bygger en kompakt pakke ud af den.
+- Opdatering bliver til “hent den nye udgivelse”, med en note om, hvad der er ændret, og kræver ikke længere en ny appversion.
+- En valgfri besked om, at der er en ny liste. Den er slået fra som standard og spørger én gang. Slår du den til, henter appen en lille fil højst én gang om dagen, og [privatlivssiden](/da/privacy/) kommer til at sige det. Uden den kontaktes intet, medmindre du trykker på opdateringsknappen.
+
+**MCP-serveren ikke længere eksperimentel.** `delistd mcp` bliver stabil, når værktøjsnavne og argumenter har været uændrede i flere mindre udgivelser. Indtil da står den uden for kontrakten.
+
+## Overvejes
+
+- **Et designsystem.** Et dokumenteret sæt komponenter og tokens, en stilguideside, der viser hver enkelt i alle tilstande, og en tilgængelighedskontrol i CI. Brugerfladen har allerede delene; det her ville skrive dem ned og holde dem ensartede.
+- **Præferencer for brugerfladen.** Flere valg om, hvordan brugerfladen ser ud og opfører sig. Hvilke er åbent; fortæl os det i Discussions.
+- **Mac App Store, iPhone og iPad.** Undersøges. En sandboxet Mac-app omkring webgrænsefladen kan begrænse browserautomatisering og planlagte kørsler. iPhone og iPad er sværere: iOS lader ikke en app køre i baggrunden, sådan som Delistd overvåger din indbakke, så det ville blive en anden app, ikke en portering. Foreløbig er det research.
+
+## Nyligt udgivet
+
+- Svar, der beder om et mobilt reklame-id, markeres, og du kan svare uden at sende det til andre (3.5).
+- Tjeklisten til sletning af konti med et link til hver tjenestes egen sletteside.
+- En [interaktiv demo](/try/da/) med opdigtede data på 35 sprog.
