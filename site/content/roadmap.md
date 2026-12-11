@@ -1,0 +1,30 @@
+---
+title: "Roadmap"
+description: "What Delistd is working on next, what it is considering, and what has shipped. Themes without dates."
+---
+
+This is a list of intentions, not promises, and it has no dates. What has already shipped is in the [changelog](/changelog/). Ideas and votes are welcome in [Discussions](https://github.com/drumandbytes/delistd/discussions).
+
+## Next: version 4.0
+
+A major release, because both items below become part of the [stability contract](https://github.com/drumandbytes/delistd/blob/main/docs/stability.md).
+
+**Broker list as a data release.** Today the list is a YAML file fetched from the main branch. The plan:
+
+- The broker list, the account deletion checklist and the list of data protection authorities are published as dated, versioned, signed releases. YAML stays the source that contributors edit; CI compiles it into a compact bundle.
+- Updating becomes "pull the new release", with a note of what changed, and it no longer needs a new app version.
+- An optional notice that a new list is out. It is off by default and asks once. Turning it on means the app fetches one small file at most once a day, and the [privacy page](/privacy/) will say so. Without it, nothing is contacted unless you press the update button.
+
+**MCP server out of experimental.** `delistd mcp` becomes stable once its tool names and arguments have gone several minor releases without a change. Until then it stays outside the contract.
+
+## Considering
+
+- **A design system.** A documented set of components and tokens, a style guide page that shows each one in every state, and an accessibility check in CI. The interface already has the pieces; this would write them down and keep them consistent.
+- **Interface preferences.** More choices about how the interface looks and behaves. Which ones is open; tell us in Discussions.
+- **Mac App Store.** Exploring a sandboxed Mac app around the web interface. The sandbox may restrict browser automation and scheduled runs, so this is research for now.
+
+## Recently shipped
+
+- Replies that ask for a mobile advertising ID are flagged, and you can answer without sending it to anyone else (3.5).
+- The account deletion checklist, with a link to each service's own deletion page.
+- An [interactive demo](/try/) with fictional data, in 35 languages.
