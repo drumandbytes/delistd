@@ -1,5 +1,25 @@
 # Changelog
 
+## [3.6.0](https://github.com/drumandbytes/delistd/compare/v3.5.0...v3.6.0) (2026-12-12)
+
+
+### Features
+
+* **site:** add iPhone and iPad to the roadmap exploration and translate it into all 35 languages ([adc804a](https://github.com/drumandbytes/delistd/commit/adc804a6b4a8e2cf6869f47c746dd020b938986c))
+* **site:** changelog page, what leaves your machine on the privacy page, release attestations ([d44209e](https://github.com/drumandbytes/delistd/commit/d44209e10396a3fc06c133241e0df6b83b8d284f))
+* **site:** interactive web UI demo at /try, built from a fictional account ([b0c5c02](https://github.com/drumandbytes/delistd/commit/b0c5c02c16fc55234ceea9845fc1c1273c4d7217))
+* **site:** roadmap page, linked from the footer ([dd0904c](https://github.com/drumandbytes/delistd/commit/dd0904c30c6e44c8ae026576cf484452f1b22006))
+* **site:** translate the /try tour, link the demo from the nav, polish its styling ([d589941](https://github.com/drumandbytes/delistd/commit/d589941fee3679bbd425d0ca18a1834d33f225f9))
+
+
+### Bug Fixes
+
+* **site:** only follow /docs/ paths from the version picker ([1b663b9](https://github.com/drumandbytes/delistd/commit/1b663b9a72a7ec1cfd6986ec7c40faa69ebba9c8))
+* **site:** resolve the version picker target as a URL and check its origin ([5a4840f](https://github.com/drumandbytes/delistd/commit/5a4840f59275d46a3e234457b8f39f9656402123))
+* **site:** send a Content-Security-Policy and drop the inline onchange handler ([260ad93](https://github.com/drumandbytes/delistd/commit/260ad93ff5522be77aa3787daea46ed672ccac12))
+* **site:** the analytics beacon reports to the site's own origin, so connect-src needs no extra host ([31788a3](https://github.com/drumandbytes/delistd/commit/31788a31d1355eff4a78a19ec4dedc16a85af32b))
+* **web:** keep every @ readable in the mail-app link ([ff18e1d](https://github.com/drumandbytes/delistd/commit/ff18e1dc5c088edaa6290f02354f965221e6e89c))
+
 ## [3.5.0](https://github.com/drumandbytes/delistd/compare/v3.4.0...v3.5.0) (2026-12-10)
 
 
