@@ -27,5 +27,9 @@
 // The docs version picker: a CSP without inline handlers means no onchange attribute.
 (function () {
   var pick = document.getElementById("docs-version");
-  if (pick) pick.addEventListener("change", function () { location.href = pick.value; });
+  if (!pick) return;
+  pick.addEventListener("change", function () {
+    // the options are our own /docs/... paths; refuse anything else (a javascript: or // URL)
+    if (/^\/docs\/[A-Za-z0-9_-][A-Za-z0-9._-]*\//.test(pick.value)) location.href = pick.value;
+  });
 })();
