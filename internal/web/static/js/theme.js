@@ -1,3 +1,6 @@
+// Copyright the Delistd contributors.
+// SPDX-License-Identifier: MIT
+
 // Theme: "auto" follows the OS, "light" and "dark" are explicit. Only an
 // explicit choice is stored; auto is the absence of one. Loaded in <head>, so
 // the theme is applied before the first paint.

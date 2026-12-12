@@ -1,3 +1,6 @@
+// Copyright the Delistd contributors.
+// SPDX-License-Identifier: MIT
+
 // Package social exposes the account deletion checklist embedded
 // from data/social.yaml: platforms where the account or the data is deleted
 // by hand, because it can't be done by email.

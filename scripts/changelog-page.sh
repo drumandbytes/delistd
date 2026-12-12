@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# Copyright the Delistd contributors.
+# SPDX-License-Identifier: MIT
 # Writes site/content/changelog.md from CHANGELOG.md. The page is generated, not committed.
 set -euo pipefail
 cd "$(dirname "$0")/.."

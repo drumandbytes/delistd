@@ -1,3 +1,6 @@
+// Copyright the Delistd contributors.
+// SPDX-License-Identifier: MIT
+
 (() => {
     const dob = document.getElementById('date_of_birth');
     if (!dob) return;

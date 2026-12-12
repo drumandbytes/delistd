@@ -1,3 +1,6 @@
+/* Copyright the Delistd contributors.
+   SPDX-License-Identifier: MIT */
+
 /* Design tokens: colour, elevation, type scale and corners. Nothing else names a
    raw colour or a font size. Both themes (Coral) redefine the same custom
    properties; the `.light` class on <html> (set by theme.js) selects the light

@@ -1,3 +1,6 @@
+// Copyright the Delistd contributors.
+// SPDX-License-Identifier: MIT
+
 // Package testenv has helpers for tests that must not touch the real home directory.
 package testenv
 

@@ -1,3 +1,6 @@
+// Copyright the Delistd contributors.
+// SPDX-License-Identifier: MIT
+
 // Package schedule runs Delistd's send + inbox cycle unattended: the OS
 // scheduler (launchd, systemd) when installed, otherwise an in-process loop.
 // All modes share one lock so two cycles never overlap.

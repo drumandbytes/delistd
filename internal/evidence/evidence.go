@@ -1,3 +1,6 @@
+// Copyright the Delistd contributors.
+// SPDX-License-Identifier: MIT
+
 // Package evidence builds the per-profile evidence report (every removal
 // request and reply, deadlines, the supervisory authority) shared by
 // `delistd export` and the web UI's export download.

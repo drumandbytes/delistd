@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# Copyright the Delistd contributors.
+# SPDX-License-Identifier: MIT
 # Regenerates the light/dark screenshots in docs/images and .github/images
 # (and the per-language hero and wizard cards in site/static/img) as WebP,
 # against fictional seed data. Needs cwebp. usage: scripts/a11y/doc-images.sh [chrome-binary]

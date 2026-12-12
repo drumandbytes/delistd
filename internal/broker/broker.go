@@ -1,3 +1,6 @@
+// Copyright the Delistd contributors.
+// SPDX-License-Identifier: MIT
+
 // Package broker holds the data-broker list: the entry type, loading and
 // saving it, validating it, and picking the brokers a request should go to.
 package broker

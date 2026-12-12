@@ -1,3 +1,6 @@
+// Copyright the Delistd contributors.
+// SPDX-License-Identifier: MIT
+
 // Package dpa exposes the worldwide privacy / data-protection authority
 // reference embedded from data/authorities.yaml.
 package dpa

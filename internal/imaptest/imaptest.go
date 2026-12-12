@@ -1,3 +1,6 @@
+// Copyright the Delistd contributors.
+// SPDX-License-Identifier: MIT
+
 // Package imaptest runs go-imap's in-memory server for tests: STARTTLS on
 // loopback (config.TLSFor skips verification there), any login name with
 // password "password".

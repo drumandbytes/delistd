@@ -1,3 +1,6 @@
+// Copyright the Delistd contributors.
+// SPDX-License-Identifier: MIT
+
 // Package complaint renders a GDPR Article 77 complaint to a data protection
 // authority about one controller that ignored an erasure request.
 package complaint

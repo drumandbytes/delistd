@@ -1,3 +1,6 @@
+// Copyright the Delistd contributors.
+// SPDX-License-Identifier: MIT
+
 package config
 
 import "github.com/drumandbytes/delistd/internal/country"

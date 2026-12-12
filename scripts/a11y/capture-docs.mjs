@@ -1,3 +1,6 @@
+// Copyright the Delistd contributors.
+// SPDX-License-Identifier: MIT
+
 // usage: node capture.mjs <chrome> <repo-root> <seeded-url> <empty-url> <png-out-dir>
 // Writes <name>-light.png and <name>-dark.png at 2x for every screen under
 // <png-out-dir>/<the path it ends up at in the repo>; doc-images.sh turns them

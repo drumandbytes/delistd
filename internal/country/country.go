@@ -1,3 +1,6 @@
+// Copyright the Delistd contributors.
+// SPDX-License-Identifier: MIT
+
 // Package country maps between ISO 3166-1 alpha-2 codes and English country
 // names. Profiles store the code; names are for display and form fields.
 package country

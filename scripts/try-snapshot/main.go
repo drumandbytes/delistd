@@ -1,3 +1,6 @@
+// Copyright the Delistd contributors.
+// SPDX-License-Identifier: MIT
+
 // Command try-snapshot builds the static click-through behind delistd.dev/try.
 // It is a one-off tool for the demo site, not part of the shipped binary.
 //

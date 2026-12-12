@@ -1,3 +1,6 @@
+// Copyright the Delistd contributors.
+// SPDX-License-Identifier: MIT
+
 // Settings page: the buttons that act without leaving the page.
 (function () {
     'use strict';

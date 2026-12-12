@@ -1,3 +1,6 @@
+// Copyright the Delistd contributors.
+// SPDX-License-Identifier: MIT
+
 // History page: "Clear Failed" deletes the failed requests after a confirmation.
 (function () {
     'use strict';

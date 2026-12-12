@@ -1,3 +1,6 @@
+// Copyright the Delistd contributors.
+// SPDX-License-Identifier: MIT
+
 // Package oauth signs in to mail providers that no longer accept passwords
 // (Outlook.com, Hotmail, Live) with the OAuth2 device-code flow and turns the
 // result into SASL XOAUTH2 for SMTP and IMAP.

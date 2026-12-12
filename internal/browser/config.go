@@ -1,3 +1,6 @@
+// Copyright the Delistd contributors.
+// SPDX-License-Identifier: MIT
+
 // Package browser fills opt-out forms in a headless Chrome: it finds the
 // fields, types the profile in, notices CAPTCHAs, and takes screenshots.
 package browser

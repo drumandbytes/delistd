@@ -1,3 +1,6 @@
+// Copyright the Delistd contributors.
+// SPDX-License-Identifier: MIT
+
 // Command import-registries helps grow data/brokers.yaml from public
 // data-broker lists: the US state registries (California CPPA, Vermont, Oregon,
 // Texas) and the IAB TCF Global Vendor List.

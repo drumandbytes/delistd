@@ -1,3 +1,6 @@
+// Copyright the Delistd contributors.
+// SPDX-License-Identifier: MIT
+
 // docs-versions writes the versioned documentation pages for the site.
 //
 // Every release line gets a snapshot of the user-facing docs taken from its

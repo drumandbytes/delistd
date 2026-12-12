@@ -1,3 +1,6 @@
+/* Copyright the Delistd contributors.
+   SPDX-License-Identifier: MIT */
+
 /* Layout utilities: the spacing, sizing, flex and grid classes the templates use.
    Hand-maintained plain CSS, loaded after app.css so a utility such as .w-auto
    beats a same-specificity component class such as .input { width: 100% }.

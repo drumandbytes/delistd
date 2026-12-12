@@ -1,3 +1,6 @@
+// Copyright the Delistd contributors.
+// SPDX-License-Identifier: MIT
+
 // covgate fails CI when coverage drops: the project total under a floor, or too
 // little of the lines a PR changed covered. It enforces what codecov.yml asks
 // for without needing Codecov's GitHub app, which posts no commit statuses here.

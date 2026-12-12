@@ -1,3 +1,6 @@
+/* Copyright the Delistd contributors.
+   SPDX-License-Identifier: MIT */
+
 /* Delistd app components, built on the tokens in tokens.css. Loaded before
    utilities.css so a utility like .w-auto wins over a component class. */
 

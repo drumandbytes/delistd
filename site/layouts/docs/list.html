@@ -1,3 +1,4 @@
+{{- /* Copyright the Delistd contributors. SPDX-License-Identifier: MIT */ -}}
 {{ define "head" }}
 {{- if not .Params.docs_version }}{{ range hugo.Data.docs_versions.versions }}{{ if .latest }}
 <meta http-equiv="refresh" content="0; url={{ printf "/docs/%s/" .slug | relURL }}">

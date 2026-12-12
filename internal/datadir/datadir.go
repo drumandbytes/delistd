@@ -1,3 +1,6 @@
+// Copyright the Delistd contributors.
+// SPDX-License-Identifier: MIT
+
 // Package datadir resolves where Delistd keeps config.yaml, history.db and
 // friends.
 package datadir
