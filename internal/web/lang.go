@@ -68,6 +68,13 @@ func requestLang(r *http.Request) string {
 	return "en"
 }
 
+// secureCookie says whether a cookie for this request should carry the Secure flag:
+// only when the page was served over TLS, directly or through a TLS-terminating proxy.
+// The UI is normally plain HTTP on loopback, where a Secure cookie would never be sent back.
+func secureCookie(r *http.Request) bool {
+	return r.TLS != nil || strings.EqualFold(r.Header.Get("X-Forwarded-Proto"), "https")
+}
+
 // handleAPISetLang stores the language choice and returns to the page it came from.
 func (s *Server) handleAPISetLang(w http.ResponseWriter, r *http.Request) {
 	limitFormBody(w, r)
@@ -76,7 +83,7 @@ func (s *Server) handleAPISetLang(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if l := r.FormValue("lang"); i18n.Supported(l) {
-		http.SetCookie(w, &http.Cookie{Name: langCookie, Value: l, Path: "/", SameSite: http.SameSiteLaxMode, MaxAge: 365 * 24 * 60 * 60}) //nolint:gosec // language choice carries no secret
+		http.SetCookie(w, &http.Cookie{Name: langCookie, Value: l, Path: "/", Secure: secureCookie(r), SameSite: http.SameSiteLaxMode, MaxAge: 365 * 24 * 60 * 60}) //nolint:gosec // language choice carries no secret
 	}
 	redirect := localPath(r.FormValue("redirect"))
 	if redirect == "" {

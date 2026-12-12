@@ -43,6 +43,7 @@ Settings, Danger Zone, "Clear selected data" deletes history and checklist data.
 - The `Host` header must be loopback or listed in `--allowed-hosts` (or `DELISTD_ALLOWED_HOSTS`), which blocks DNS rebinding.
 - State-changing requests are checked with `Sec-Fetch-Site`, so a page on another site cannot post to it.
 - Agent batch approval (`/automation/approve`) only accepts a same-origin browser request.
+- Cookies (the language, the active profile and the setup session) carry no credentials. They get the `Secure` flag when the page is served over TLS, directly or through a proxy that sends `X-Forwarded-Proto: https`; on plain loopback HTTP a `Secure` cookie would never be sent back, so it is left off there.
 
 ## Replies are untrusted
 
