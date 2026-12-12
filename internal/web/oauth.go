@@ -188,7 +188,7 @@ func (s *Server) handleOAuthStart(w http.ResponseWriter, r *http.Request) {
 		s.renderPartial(w, "partials/oauth-status.html", oauthView{Error: "Other sign-ins are still waiting. Finish one of them, or wait for its code to expire, then try again."})
 		return
 	}
-	go func() {
+	go func() { //nolint:gosec // polling outlives the request on purpose; it has its own timeout
 		pctx, stop := context.WithTimeout(context.Background(), time.Duration(dc.ExpiresIn)*time.Second+30*time.Second)
 		defer stop()
 		tok, err := c.PollDeviceCode(pctx, dc)

@@ -46,7 +46,7 @@ func (i actionItem) Hidden() bool { return i.Status == "completed" }
 const (
 	btnSmall   = "btn text-xs px-3 py-1.5"
 	chipInfo   = "chip chip-info"
-	chipWarn   = "chip chip-warning"
+	chipWarn   = "chip chip-warning" //nolint:gosec // CSS class names, not credentials
 	chipDone   = "chip chip-success"
 	lineMuted  = "text-xs text-muted mt-1"
 	lineLink   = "text-xs text-accent mt-1 truncate"

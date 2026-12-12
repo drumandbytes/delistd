@@ -317,7 +317,7 @@ func (s *Server) handleExport(w http.ResponseWriter, r *http.Request) {
 	}
 	w.Header().Set("Content-Type", contentType)
 	w.Header().Set("Content-Disposition", fmt.Sprintf(`attachment; filename="delistd-evidence-%s-%s.%s"`, profile.ID, now.Format("2006-01-02"), format))
-	_, _ = w.Write(body)
+	_, _ = w.Write(body) //nolint:gosec // a generated report sent as an attachment
 }
 
 // exportNow is the clock the evidence report's deadlines are measured against; tests pin it.

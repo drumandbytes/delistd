@@ -239,7 +239,7 @@ func rewriteAsUTC(tx *sql.Tx, table, column string) error {
 	if err != nil {
 		return err
 	}
-	update := fmt.Sprintf(`UPDATE %s SET %s = ? WHERE rowid = ?`, table, column)
+	update := fmt.Sprintf(`UPDATE %s SET %s = ? WHERE rowid = ?`, table, column) //nolint:gosec // table and column come from the constant list in the caller, never from input
 	for _, f := range fixes {
 		if _, err := tx.Exec(update, f.at, f.rowid); err != nil {
 			return err

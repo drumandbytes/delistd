@@ -37,6 +37,7 @@ func init() {
 	config.PassphraseProvider = func() (string, error) { return readSecret("Delistd passphrase: ") }
 }
 
+//nolint:gosec // user-facing text, not a credential
 const passphraseHeadsUp = `Heads-up: with a passphrase set, runs with nobody at the keyboard can't unlock your mail password.
   - 'delistd schedule install' (the OS scheduler) is refused, and an installed one will fail to send.
   - 'delistd auto' and 'delistd serve' ask once at startup and then keep running; after a reboot you enter it again.

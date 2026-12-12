@@ -83,7 +83,7 @@ func (s *Server) startCycle() bool {
 			log.Printf("Automatic run: can't find the delistd binary: %v", err)
 			return
 		}
-		cmd := exec.Command(exe, "auto", "--once", "--config", s.configPath)
+		cmd := exec.Command(exe, "auto", "--once", "--config", s.configPath) //nolint:gosec // runs our own binary with our own config path
 		cmd.Env = append(os.Environ(), "DELISTD_AUTO_MODE=serve")
 		cmd.Stdout, cmd.Stderr = os.Stdout, os.Stderr
 		log.Printf("Automatic run starting")

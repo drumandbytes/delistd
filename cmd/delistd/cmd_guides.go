@@ -218,7 +218,7 @@ func runGuides(dataDir string) error {
 		return fmt.Errorf("failed to init template engine: %w", err)
 	}
 	pp := placeholderProfile()
-	if err := os.MkdirAll(dataDir, 0o755); err != nil {
+	if err := os.MkdirAll(dataDir, 0o755); err != nil { //nolint:gosec // generated site content is public
 		return err
 	}
 
@@ -327,7 +327,7 @@ func runGuides(dataDir string) error {
 		if err != nil {
 			return err
 		}
-		if err := os.WriteFile(filepath.Join(dataDir, name), out, 0o644); err != nil {
+		if err := os.WriteFile(filepath.Join(dataDir, name), out, 0o644); err != nil { //nolint:gosec // generated site content is public
 			return err
 		}
 	}
@@ -337,7 +337,7 @@ func runGuides(dataDir string) error {
 	if err := os.RemoveAll(lettersDir); err != nil {
 		return err
 	}
-	if err := os.MkdirAll(lettersDir, 0o755); err != nil {
+	if err := os.MkdirAll(lettersDir, 0o755); err != nil { //nolint:gosec // generated site content is public
 		return err
 	}
 	for lang, byID := range letters {
@@ -345,7 +345,7 @@ func runGuides(dataDir string) error {
 		if err != nil {
 			return err
 		}
-		if err := os.WriteFile(filepath.Join(lettersDir, lang+".json"), out, 0o644); err != nil {
+		if err := os.WriteFile(filepath.Join(lettersDir, lang+".json"), out, 0o644); err != nil { //nolint:gosec // generated site content is public
 			return err
 		}
 	}
