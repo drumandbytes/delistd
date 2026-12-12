@@ -20,6 +20,20 @@ Delistd ali katerim posrednikom so pisali, ker česa takega nikoli ne prejmemo.
 To ni obljuba o naših namerah; je lastnost načina, kako je stvar zgrajena, in
 to lahko preverite v izvorni kodi.
 
+### Kaj zapusti vaš računalnik
+
+To so edine povezave, ki jih vzpostavi Delistd. Vsaka je vidna v izvorni kodi.
+
+| Kam | Kaj prejme | Kdaj |
+| --- | --- | --- |
+| Vaš ponudnik e-pošte | Zahteve za izbris, ki jih pošljete (SMTP), in prijava za branje odgovorov (IMAP) | Ko pošljete ali iščete odgovore |
+| Posredniki podatkov | Sama zahteva: vaše ime in podatki, ki ste jih vnesli, po e-pošti iz vašega poštnega predala. Obrazci za odjavo in potrditvene povezave se odprejo na spletnem mestu posrednika | Ko pošljete, izpolnite obrazec ali potrdite povezavo |
+| GitHub (`raw.githubusercontent.com`) | Prenos javnega seznama posrednikov. Nobeni vaši podatki; zahteva navaja samo `delistd-update-brokers` | Samo ko zaženete `update-brokers` ali pritisnete gumb v Nastavitvah |
+| Microsoft | Prijava za račune Outlook.com, Hotmail in Live | Ob prijavi in ko se žeton obnovi |
+| Vaš pomočnik z umetno inteligenco | Kar vrnejo orodja, če zaženete `delistd mcp` in odobrite paket | Samo medtem ko teče `delistd mcp` |
+
+Nič drugega se ne kontaktira. Delistd ne preverja novih različic, ne nalaga pisav ali skript z drugih mest in ne pošilja poročil o zrušitvah. [Model varnosti in zasebnosti](https://github.com/drumandbytes/delistd/blob/main/docs/security.md) navaja, kje se vsaka od teh točk uveljavlja v kodi.
+
 ### Prijava v Outlook.com
 
 Microsoft za račune Outlook.com, Hotmail in Live sprejema samo OAuth. Če
@@ -29,8 +43,7 @@ shranjena na vašem računalniku, šifrirana kot geslo, in se uporablja samo za
 pošiljanje vaših zahtev in branje odgovorov. Drumandbytes je aplikacijo »Delistd«
 pri Microsoftu registriral, vendar ne prejema žetonov, pošte ali seznama, kdo se
 je prijavil. Microsoft kot ponudnik vašega računa prijavo obdeluje po lastnih
-pogojih zasebnosti. Microsoft na svoji strani za odobritev aplikacijo označi kot
-aplikacijo nepreverjenega izdajatelja. Delistd lahko kadar koli prekličete v
+pogojih zasebnosti. Microsoft na svoji strani za odobritev aplikacijo prikaže kot aplikacijo preverjenega izdajatelja (Drumandbytes OÜ). Delistd lahko kadar koli prekličete v
 dovoljenjih aplikacij svojega Microsoftovega računa.
 
 ## Ta spletna stran

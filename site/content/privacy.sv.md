@@ -21,9 +21,23 @@ får något av det.
 Det är inget löfte om våra avsikter; det är en egenskap hos hur verktyget är
 byggt, och du kan kontrollera det i källkoden.
 
+### Vad som lämnar din maskin
+
+Det här är de enda anslutningar Delistd gör. Var och en syns i källkoden.
+
+| Till | Vad den får | När |
+| --- | --- | --- |
+| Din e-postleverantör | De raderingsbegäranden du skickar (SMTP) och en inloggning för att läsa svaren (IMAP) | När du skickar eller söker efter svar |
+| Datamäklarna | Själva begäran: ditt namn och de uppgifter du angav, med e-post från din egen brevlåda. Opt out-formulär och bekräftelselänkar öppnas på mäklarens egen webbplats | När du skickar, fyller i ett formulär eller bekräftar en länk |
+| GitHub (`raw.githubusercontent.com`) | En nedladdning av den offentliga mäklarlistan. Inga av dina uppgifter; förfrågan anger bara `delistd-update-brokers` | Bara när du kör `update-brokers` eller trycker på knappen i Inställningar |
+| Microsoft | Inloggningen, för Outlook.com-, Hotmail- och Live-konton | Vid inloggning och när token förnyas |
+| Din AI-assistent | Det verktygen returnerar, om du kör `delistd mcp` och godkänner en batch | Bara medan `delistd mcp` körs |
+
+Inget annat kontaktas. Delistd söker inte efter nya versioner, laddar inte typsnitt eller skript från andra webbplatser och skickar inte kraschrapporter. [Säkerhets- och integritetsmodellen](https://github.com/drumandbytes/delistd/blob/main/docs/security.md) anger var var och en av dessa punkter upprätthålls i koden.
+
 ### Inloggning med Outlook.com
 
-Microsoft accepterar bara OAuth för konton på Outlook.com, Hotmail och Live. Om du använder den inloggningen godkänner du Delistd på Microsofts egen sida och din dator pratar direkt med Microsoft. Inloggningen (en refresh token) lagras på din dator, krypterad som ett lösenord, och används bara för att skicka dina begäranden och läsa svar. Drumandbytes registrerade appen "Delistd" hos Microsoft men får inga token, ingen e-post och ingen lista över vem som loggat in. Microsoft, som leverantör av ditt konto, behandlar inloggningen enligt sina egna integritetsvillkor. Microsoft markerar appen som från en overifierad utgivare på sin godkännandesida. Du kan när som helst återkalla Delistd under appbehörigheterna i ditt Microsoft-konto.
+Microsoft accepterar bara OAuth för konton på Outlook.com, Hotmail och Live. Om du använder den inloggningen godkänner du Delistd på Microsofts egen sida och din dator pratar direkt med Microsoft. Inloggningen (en refresh token) lagras på din dator, krypterad som ett lösenord, och används bara för att skicka dina begäranden och läsa svar. Drumandbytes registrerade appen "Delistd" hos Microsoft men får inga token, ingen e-post och ingen lista över vem som loggat in. Microsoft, som leverantör av ditt konto, behandlar inloggningen enligt sina egna integritetsvillkor. Microsoft visar appen på sin godkännandesida som från en verifierad utgivare (Drumandbytes OÜ). Du kan när som helst återkalla Delistd under appbehörigheterna i ditt Microsoft-konto.
 
 ## Den här webbplatsen
 

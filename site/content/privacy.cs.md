@@ -15,9 +15,23 @@ Nic se nám neodesílá. Neexistuje účet, synchronizace ani telemetrie a v ces
 
 Není to slib o našich záměrech; je to vlastnost toho, jak je to postaveno, a můžete si to ověřit ve zdrojovém kódu.
 
+### Co opouští váš počítač
+
+Toto jsou jediná spojení, která Delistd navazuje. Každé je vidět ve zdrojovém kódu.
+
+| Kam | Co dostane | Kdy |
+| --- | --- | --- |
+| Váš poskytovatel e-mailu | Žádosti o výmaz, které odesíláte (SMTP), a přihlášení ke čtení odpovědí (IMAP) | Když odesíláte nebo hledáte odpovědi |
+| Datoví makléři | Samotná žádost: vaše jméno a údaje, které jste zadali, e-mailem z vaší vlastní schránky. Formuláře pro odhlášení a potvrzovací odkazy se otevírají na webu makléře | Když odesíláte, vyplňujete formulář nebo potvrzujete odkaz |
+| GitHub (`raw.githubusercontent.com`) | Stažení veřejného seznamu makléřů. Žádné vaše údaje; požadavek uvádí jen `delistd-update-brokers` | Jen když spustíte `update-brokers` nebo stisknete tlačítko v Nastavení |
+| Microsoft | Přihlášení u účtů Outlook.com, Hotmail a Live | Při přihlášení a při obnově tokenu |
+| Váš AI asistent | Co vracejí nástroje, pokud spustíte `delistd mcp` a schválíte dávku | Jen dokud běží `delistd mcp` |
+
+Nic dalšího se nekontaktuje. Delistd nekontroluje nové verze, nenačítá písma ani skripty z jiných webů a neodesílá zprávy o pádech. [Model zabezpečení a soukromí](https://github.com/drumandbytes/delistd/blob/main/docs/security.md) uvádí, kde se každý z těchto bodů vynucuje v kódu.
+
 ### Přihlášení k Outlook.com
 
-Microsoft u účtů Outlook.com, Hotmail a Live přijímá pouze OAuth. Pokud toto přihlášení použijete, schválíte Delistd na stránce samotného Microsoftu a váš počítač komunikuje přímo s Microsoftem. Přihlášení (obnovovací token) je uloženo ve vašem počítači, šifrované jako heslo, a používá se jen k odesílání vašich žádostí a čtení odpovědí. Drumandbytes zaregistrovalo aplikaci „Delistd“ u Microsoftu, ale nedostává žádné tokeny, žádnou poštu ani seznam toho, kdo se přihlásil. Microsoft jako poskytovatel vašeho účtu zpracovává přihlášení podle vlastních zásad ochrany soukromí. Microsoft na schvalovací stránce označuje aplikaci jako od neověřeného vydavatele. Delistd můžete kdykoli odvolat v oprávněních aplikací svého účtu Microsoft.
+Microsoft u účtů Outlook.com, Hotmail a Live přijímá pouze OAuth. Pokud toto přihlášení použijete, schválíte Delistd na stránce samotného Microsoftu a váš počítač komunikuje přímo s Microsoftem. Přihlášení (obnovovací token) je uloženo ve vašem počítači, šifrované jako heslo, a používá se jen k odesílání vašich žádostí a čtení odpovědí. Drumandbytes zaregistrovalo aplikaci „Delistd“ u Microsoftu, ale nedostává žádné tokeny, žádnou poštu ani seznam toho, kdo se přihlásil. Microsoft jako poskytovatel vašeho účtu zpracovává přihlášení podle vlastních zásad ochrany soukromí. Microsoft na schvalovací stránce zobrazuje aplikaci jako od ověřeného vydavatele (Drumandbytes OÜ). Delistd můžete kdykoli odvolat v oprávněních aplikací svého účtu Microsoft.
 
 ## Tento web
 

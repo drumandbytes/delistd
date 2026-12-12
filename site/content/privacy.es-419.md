@@ -20,9 +20,23 @@ a qué corredores han escrito, porque nunca recibimos nada de eso.
 Eso no es una promesa sobre nuestras intenciones; es una propiedad de cómo está
 construido, y puede comprobarlo en el código fuente.
 
+### Qué sale de su equipo
+
+Estas son las únicas conexiones que realiza Delistd. Cada una se puede verificar en el código fuente.
+
+| A | Qué recibe | Cuándo |
+| --- | --- | --- |
+| Su proveedor de correo | Los correos de eliminación que envía (SMTP) y un inicio de sesión para leer las respuestas (IMAP) | Cuando envía o busca respuestas |
+| Los brokers de datos | La solicitud en sí: su nombre y los datos que ingresó, por correo desde su propio buzón. Los formularios de baja y los enlaces de confirmación se abren en el sitio del broker | Cuando envía, llena un formulario o confirma un enlace |
+| GitHub (`raw.githubusercontent.com`) | Una descarga de la lista pública de brokers. Ninguno de sus datos; la solicitud solo indica `delistd-update-brokers` | Solo cuando ejecuta `update-brokers` o presiona el botón en Configuración |
+| Microsoft | El inicio de sesión, para cuentas de Outlook.com, Hotmail y Live | Al iniciar sesión y cuando se renueva el token |
+| Su asistente de IA | Lo que devuelven las herramientas, si ejecuta `delistd mcp` y aprueba un lote | Solo mientras `delistd mcp` está en ejecución |
+
+No se contacta nada más. Delistd no verifica si hay versiones nuevas, no carga fuentes ni scripts de otros sitios y no envía informes de fallas. El [modelo de seguridad y privacidad](https://github.com/drumandbytes/delistd/blob/main/docs/security.md) indica dónde se aplica cada uno de estos puntos en el código.
+
 ### Inicio de sesión en Outlook.com
 
-Microsoft solo acepta OAuth para las cuentas de Outlook.com, Hotmail y Live. Si usa ese inicio de sesión, usted autoriza a Delistd en la propia página de Microsoft y su computadora se comunica directamente con Microsoft. El inicio de sesión (un token de actualización) se guarda en su computadora, cifrado como una contraseña, y se usa únicamente para enviar sus solicitudes y leer las respuestas. Drumandbytes registró la aplicación «Delistd» en Microsoft, pero no recibe tokens, ni correo, ni una lista de quién ha iniciado sesión. Microsoft, como proveedor de su cuenta, trata el inicio de sesión conforme a sus propias condiciones de privacidad. Microsoft marca la aplicación como de un editor no verificado en su página de autorización. Puede revocar Delistd en cualquier momento en los permisos de aplicaciones de su cuenta de Microsoft.
+Microsoft solo acepta OAuth para las cuentas de Outlook.com, Hotmail y Live. Si usa ese inicio de sesión, usted autoriza a Delistd en la propia página de Microsoft y su computadora se comunica directamente con Microsoft. El inicio de sesión (un token de actualización) se guarda en su computadora, cifrado como una contraseña, y se usa únicamente para enviar sus solicitudes y leer las respuestas. Drumandbytes registró la aplicación «Delistd» en Microsoft, pero no recibe tokens, ni correo, ni una lista de quién ha iniciado sesión. Microsoft, como proveedor de su cuenta, trata el inicio de sesión conforme a sus propias condiciones de privacidad. Microsoft muestra la aplicación en su página de autorización como de un editor verificado (Drumandbytes OÜ). Puede revocar Delistd en cualquier momento en los permisos de aplicaciones de su cuenta de Microsoft.
 
 ## Este sitio web
 

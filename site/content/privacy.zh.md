@@ -15,9 +15,23 @@ Delistd 运行在您自己的电脑上。您的档案、您联系过的经纪商
 
 这不是对我们意图的承诺，而是它的构建方式所决定的属性，您可以在源代码中验证。
 
+### 哪些内容会离开您的设备
+
+这些是 Delistd 建立的全部连接,每一项都能在源代码中查到。
+
+| 发往 | 收到什么 | 何时 |
+| --- | --- | --- |
+| 您的邮件服务商 | 您发送的删除请求邮件(SMTP),以及用于读取回复的登录(IMAP) | 当您发送或查收回复时 |
+| 数据经纪商 | 请求本身:您的姓名和您填写的信息,通过您自己的邮箱以邮件发送。退出订阅表单和确认链接在经纪商的网站上打开 | 当您发送、填写表单或确认链接时 |
+| GitHub(`raw.githubusercontent.com`) | 下载公开的经纪商列表。不含您的任何信息;请求中只写有 `delistd-update-brokers` | 仅当您运行 `update-brokers` 或点击设置中的按钮时 |
+| Microsoft | Outlook.com、Hotmail 和 Live 账户的登录 | 登录时以及令牌刷新时 |
+| 您的 AI 助手 | 如果您运行 `delistd mcp` 并批准一个批次,工具返回的内容 | 仅在 `delistd mcp` 运行期间 |
+
+不会联系其他任何地方。Delistd 不会检查新版本,不会从其他网站加载字体或脚本,也不会发送崩溃报告。这些要求在代码中的哪里强制执行,请见[安全与隐私模型](https://github.com/drumandbytes/delistd/blob/main/docs/security.md)。
+
 ### 登录 Outlook.com
 
-Microsoft 对 Outlook.com、Hotmail 和 Live 账户只接受 OAuth。如果您使用该登录方式，您在 Microsoft 自己的页面上批准 Delistd，您的电脑直接与 Microsoft 通信。登录凭据（刷新令牌）保存在您的电脑上，像密码一样加密，仅用于发送您的请求和读取回复。Drumandbytes 在 Microsoft 注册了“Delistd”应用，但不会收到任何令牌、邮件，也不会得到谁登录过的名单。Microsoft 作为您账户的提供方，依据其自己的隐私条款处理登录。Microsoft 会在其授权页面上将该应用标记为来自未经验证的发布者。您可以随时在 Microsoft 账户的应用权限中撤销 Delistd。
+Microsoft 对 Outlook.com、Hotmail 和 Live 账户只接受 OAuth。如果您使用该登录方式，您在 Microsoft 自己的页面上批准 Delistd，您的电脑直接与 Microsoft 通信。登录凭据（刷新令牌）保存在您的电脑上，像密码一样加密，仅用于发送您的请求和读取回复。Drumandbytes 在 Microsoft 注册了“Delistd”应用，但不会收到任何令牌、邮件，也不会得到谁登录过的名单。Microsoft 作为您账户的提供方，依据其自己的隐私条款处理登录。Microsoft 会在其授权页面上将该应用显示为来自已验证的发布者（Drumandbytes OÜ）。您可以随时在 Microsoft 账户的应用权限中撤销 Delistd。
 
 ## 本网站
 

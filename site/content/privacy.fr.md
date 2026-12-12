@@ -20,9 +20,23 @@ serveur à nous sur le trajet. Nous ne pourrions pas vous dire combien de person
 Ce n'est pas une promesse sur nos intentions ; c'est une propriété de la façon dont l'outil
 est conçu, et vous pouvez le vérifier dans le code source.
 
+### Ce qui quitte votre machine
+
+Ce sont les seules connexions que Delistd établit. Chacune est visible dans le code source.
+
+| Vers | Ce qu'il reçoit | Quand |
+| --- | --- | --- |
+| Votre fournisseur de messagerie | Les e-mails de suppression que vous envoyez (SMTP) et une connexion pour lire les réponses (IMAP) | Lorsque vous envoyez ou recherchez des réponses |
+| Les courtiers en données | La demande elle-même : votre nom et les informations saisies, par e-mail depuis votre propre boîte aux lettres. Les formulaires de désinscription et les liens de confirmation s'ouvrent sur le site du courtier | Lorsque vous envoyez, remplissez un formulaire ou confirmez un lien |
+| GitHub (`raw.githubusercontent.com`) | Un téléchargement de la liste publique des courtiers. Aucune de vos informations ; la requête indique seulement `delistd-update-brokers` | Uniquement lorsque vous lancez `update-brokers` ou cliquez sur le bouton dans les Réglages |
+| Microsoft | La connexion, pour les comptes Outlook.com, Hotmail et Live | À la connexion et lors du renouvellement du jeton |
+| Votre assistant IA | Ce que renvoient les outils, si vous lancez `delistd mcp` et approuvez un lot | Uniquement tant que `delistd mcp` est en cours d'exécution |
+
+Rien d'autre n'est contacté. Delistd ne vérifie pas les nouvelles versions, ne charge ni polices ni scripts depuis d'autres sites et n'envoie pas de rapports de plantage. Le [modèle de sécurité et de confidentialité](https://github.com/drumandbytes/delistd/blob/main/docs/security.md) indique où chacun de ces points est appliqué dans le code.
+
 ### Connexion à Outlook.com
 
-Microsoft n'accepte qu'OAuth pour les comptes Outlook.com, Hotmail et Live. Si vous utilisez cette connexion, vous autorisez Delistd sur la page de Microsoft elle-même et votre ordinateur communique directement avec Microsoft. La connexion (un jeton d'actualisation) est stockée sur votre ordinateur, chiffrée comme un mot de passe, et utilisée uniquement pour envoyer vos demandes et lire les réponses. Drumandbytes a enregistré l'application « Delistd » auprès de Microsoft mais ne reçoit ni jetons, ni e-mails, ni liste des personnes connectées. Microsoft, en tant que fournisseur de votre compte, traite la connexion selon ses propres conditions de confidentialité. Microsoft signale l'application comme provenant d'un éditeur non vérifié sur sa page d'autorisation. Vous pouvez révoquer Delistd à tout moment dans les autorisations d'applications de votre compte Microsoft.
+Microsoft n'accepte qu'OAuth pour les comptes Outlook.com, Hotmail et Live. Si vous utilisez cette connexion, vous autorisez Delistd sur la page de Microsoft elle-même et votre ordinateur communique directement avec Microsoft. La connexion (un jeton d'actualisation) est stockée sur votre ordinateur, chiffrée comme un mot de passe, et utilisée uniquement pour envoyer vos demandes et lire les réponses. Drumandbytes a enregistré l'application « Delistd » auprès de Microsoft mais ne reçoit ni jetons, ni e-mails, ni liste des personnes connectées. Microsoft, en tant que fournisseur de votre compte, traite la connexion selon ses propres conditions de confidentialité. Microsoft affiche l'application sur sa page d'autorisation comme provenant d'un éditeur vérifié (Drumandbytes OÜ). Vous pouvez révoquer Delistd à tout moment dans les autorisations d'applications de votre compte Microsoft.
 
 ## Ce site web
 

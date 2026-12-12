@@ -21,11 +21,25 @@ tästä.
 Kyse ei ole lupauksesta aikeistamme vaan siitä, miten työkalu on rakennettu, ja voit
 tarkistaa sen lähdekoodista.
 
+### Mitä poistuu koneeltasi
+
+Nämä ovat ainoat yhteydet, joita Delistd muodostaa. Jokainen näkyy lähdekoodissa.
+
+| Minne | Mitä se saa | Milloin |
+| --- | --- | --- |
+| Sähköpostipalveluntarjoajasi | Lähettämäsi poistopyynnöt (SMTP) ja kirjautuminen vastausten lukemiseen (IMAP) | Kun lähetät tai haet vastauksia |
+| Tietovälittäjät | Itse pyyntö: nimesi ja antamasi tiedot sähköpostilla omasta postilaatikostasi. Opt-out-lomakkeet ja vahvistuslinkit avautuvat välittäjän omalla sivustolla | Kun lähetät, täytät lomakkeen tai vahvistat linkin |
+| GitHub (`raw.githubusercontent.com`) | Julkisen välittäjäluettelon lataus. Ei mitään tietojasi; pyynnössä lukee vain `delistd-update-brokers` | Vain kun ajat `update-brokers` tai painat Asetusten painiketta |
+| Microsoft | Kirjautuminen Outlook.com-, Hotmail- ja Live-tileille | Kirjautuessa ja kun tunniste uusitaan |
+| Tekoälyavustajasi | Mitä työkalut palauttavat, jos ajat `delistd mcp` ja hyväksyt erän | Vain kun `delistd mcp` on käynnissä |
+
+Mihinkään muuhun ei ole yhteyttä. Delistd ei tarkista uusia versioita, lataa fontteja tai skriptejä muilta sivustoilta eikä lähetä kaatumisraportteja. [Turvallisuus- ja tietosuojamalli](https://github.com/drumandbytes/delistd/blob/main/docs/security.md) kertoo, missä kukin näistä pakotetaan koodissa.
+
 ### Kirjautuminen Outlook.comiin
 
 Microsoft hyväksyy Outlook.com-, Hotmail- ja Live-tileille vain OAuthin. Jos käytät
 tätä kirjautumista, hyväksyt Delistdin Microsoftin omalla sivulla ja tietokoneesi
-keskustelee suoraan Microsoftin kanssa. Kirjautumistieto (päivitystunnus eli refresh token) tallennetaan tietokoneellesi salattuna kuten salasana, ja sitä käytetään vain pyyntöjesi lähettämiseen ja vastausten lukemiseen. Drumandbytes rekisteröi "Delistd"-sovelluksen Microsoftille mutta ei saa tunnuksia, sähköpostia eikä luetteloa kirjautuneista. Microsoft, tilisi tarjoajana, käsittelee kirjautumisen omien tietosuojaehtojensa mukaan. Microsoft merkitsee sovelluksen vahvistamattoman julkaisijan sovellukseksi hyväksyntäsivullaan. Voit peruuttaa Delistdin milloin tahansa Microsoft-tilisi sovellusluvissa.
+keskustelee suoraan Microsoftin kanssa. Kirjautumistieto (päivitystunnus eli refresh token) tallennetaan tietokoneellesi salattuna kuten salasana, ja sitä käytetään vain pyyntöjesi lähettämiseen ja vastausten lukemiseen. Drumandbytes rekisteröi "Delistd"-sovelluksen Microsoftille mutta ei saa tunnuksia, sähköpostia eikä luetteloa kirjautuneista. Microsoft, tilisi tarjoajana, käsittelee kirjautumisen omien tietosuojaehtojensa mukaan. Microsoft näyttää hyväksyntäsivullaan sovelluksen vahvistetun julkaisijan (Drumandbytes OÜ) sovelluksena. Voit peruuttaa Delistdin milloin tahansa Microsoft-tilisi sovellusluvissa.
 
 ## Tämä verkkosivusto
 

@@ -15,9 +15,23 @@ Delistd는 내 컴퓨터에서 실행됩니다. 프로필, 연락한 브로커, 
 
 이것은 저희 의도에 대한 약속이 아니라 이 도구가 만들어진 방식의 특성이며, 소스 코드에서 직접 확인할 수 있습니다.
 
+### 컴퓨터를 벗어나는 것
+
+Delistd가 만드는 연결은 이것뿐입니다. 각 연결은 소스 코드에서 확인할 수 있습니다.
+
+| 대상 | 받는 것 | 시점 |
+| --- | --- | --- |
+| 사용자의 메일 제공업체 | 사용자가 보내는 삭제 요청 이메일(SMTP)과 회신을 읽기 위한 로그인(IMAP) | 보내거나 회신을 확인할 때 |
+| 데이터 브로커 | 요청 자체: 이름과 입력한 정보를 사용자 본인의 사서함에서 이메일로 보냅니다. 수신 거부 양식과 확인 링크는 브로커의 사이트에서 열립니다 | 보내거나, 양식을 작성하거나, 링크를 확인할 때 |
+| GitHub(`raw.githubusercontent.com`) | 공개 브로커 목록 다운로드. 사용자의 정보는 없으며, 요청에는 `delistd-update-brokers`만 적힙니다 | `update-brokers`를 실행하거나 설정의 버튼을 누를 때만 |
+| Microsoft | Outlook.com, Hotmail, Live 계정의 로그인 | 로그인할 때와 토큰이 갱신될 때 |
+| AI 어시스턴트 | `delistd mcp`를 실행하고 배치를 승인한 경우 도구가 반환하는 내용 | `delistd mcp`가 실행되는 동안만 |
+
+그 밖의 곳에는 연결하지 않습니다. Delistd는 새 버전을 확인하지 않고, 다른 사이트에서 글꼴이나 스크립트를 불러오지 않으며, 충돌 보고서를 보내지 않습니다. 이러한 항목이 코드의 어디에서 보장되는지는 [보안 및 개인정보 모델](https://github.com/drumandbytes/delistd/blob/main/docs/security.md)에 나와 있습니다.
+
 ### Outlook.com 로그인
 
-Microsoft는 Outlook.com, Hotmail, Live 계정에 OAuth만 허용합니다. 이 로그인을 사용하면 Microsoft의 자체 페이지에서 Delistd를 승인하고, 내 컴퓨터가 Microsoft와 직접 통신합니다. 로그인 정보(리프레시 토큰)는 비밀번호처럼 암호화되어 내 컴퓨터에 저장되며, 요청을 보내고 답장을 읽는 데만 사용됩니다. Drumandbytes는 "Delistd" 앱을 Microsoft에 등록했지만 토큰도, 메일도, 로그인한 사람의 목록도 받지 않습니다. 내 계정의 제공업체인 Microsoft는 자체 개인정보 약관에 따라 로그인을 처리합니다. Microsoft는 승인 페이지에서 이 앱을 확인되지 않은 게시자의 앱으로 표시합니다. Microsoft 계정의 앱 권한에서 언제든 Delistd를 해지할 수 있습니다.
+Microsoft는 Outlook.com, Hotmail, Live 계정에 OAuth만 허용합니다. 이 로그인을 사용하면 Microsoft의 자체 페이지에서 Delistd를 승인하고, 내 컴퓨터가 Microsoft와 직접 통신합니다. 로그인 정보(리프레시 토큰)는 비밀번호처럼 암호화되어 내 컴퓨터에 저장되며, 요청을 보내고 답장을 읽는 데만 사용됩니다. Drumandbytes는 "Delistd" 앱을 Microsoft에 등록했지만 토큰도, 메일도, 로그인한 사람의 목록도 받지 않습니다. 내 계정의 제공업체인 Microsoft는 자체 개인정보 약관에 따라 로그인을 처리합니다. Microsoft는 승인 페이지에서 이 앱을 확인된 게시자(Drumandbytes OÜ)의 앱으로 표시합니다. Microsoft 계정의 앱 권한에서 언제든 Delistd를 해지할 수 있습니다.
 
 ## 이 웹사이트
 

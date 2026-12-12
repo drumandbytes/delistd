@@ -21,9 +21,23 @@ acestea.
 Aceasta nu este o promisiune despre intențiile noastre; este o proprietate a
 modului în care este construit instrumentul, și o puteți verifica în codul sursă.
 
+### Ce părăsește computerul dumneavoastră
+
+Acestea sunt singurele conexiuni pe care le face Delistd. Fiecare este vizibilă în codul sursă.
+
+| Către | Ce primește | Când |
+| --- | --- | --- |
+| Furnizorul dumneavoastră de e-mail | Cererile de ștergere pe care le trimiteți (SMTP) și o autentificare pentru citirea răspunsurilor (IMAP) | Când trimiteți sau căutați răspunsuri |
+| Brokerii de date | Cererea în sine: numele dumneavoastră și datele introduse, prin e-mail din propria căsuță poștală. Formularele de dezabonare și linkurile de confirmare se deschid pe site-ul brokerului | Când trimiteți, completați un formular sau confirmați un link |
+| GitHub (`raw.githubusercontent.com`) | O descărcare a listei publice de brokeri. Niciun detaliu despre dumneavoastră; cererea menționează doar `delistd-update-brokers` | Doar când rulați `update-brokers` sau apăsați butonul din Setări |
+| Microsoft | Autentificarea, pentru conturile Outlook.com, Hotmail și Live | La autentificare și când tokenul este reînnoit |
+| Asistentul dumneavoastră AI | Ceea ce returnează instrumentele, dacă rulați `delistd mcp` și aprobați un lot | Doar cât timp rulează `delistd mcp` |
+
+Nimic altceva nu este contactat. Delistd nu verifică versiuni noi, nu încarcă fonturi sau scripturi de pe alte site-uri și nu trimite rapoarte de eroare. [Modelul de securitate și confidențialitate](https://github.com/drumandbytes/delistd/blob/main/docs/security.md) arată unde este impus în cod fiecare dintre aceste puncte.
+
 ### Autentificarea la Outlook.com
 
-Microsoft acceptă doar OAuth pentru conturile Outlook.com, Hotmail și Live. Dacă folosiți această autentificare, aprobați Delistd chiar pe pagina Microsoft, iar computerul dvs. comunică direct cu Microsoft. Autentificarea (un token de reîmprospătare) este stocată pe computerul dvs., criptată ca o parolă, și folosită doar pentru a trimite cererile și a citi răspunsurile. Drumandbytes a înregistrat aplicația „Delistd” la Microsoft, dar nu primește tokenuri, nici mesaje, nici o listă cu cine s-a autentificat. Microsoft, în calitate de furnizor al contului dvs., prelucrează autentificarea conform propriilor termeni de confidențialitate. Microsoft marchează aplicația ca provenind de la un editor neverificat în pagina sa de aprobare. Puteți revoca Delistd oricând din permisiunile aplicațiilor din contul dvs. Microsoft.
+Microsoft acceptă doar OAuth pentru conturile Outlook.com, Hotmail și Live. Dacă folosiți această autentificare, aprobați Delistd chiar pe pagina Microsoft, iar computerul dvs. comunică direct cu Microsoft. Autentificarea (un token de reîmprospătare) este stocată pe computerul dvs., criptată ca o parolă, și folosită doar pentru a trimite cererile și a citi răspunsurile. Drumandbytes a înregistrat aplicația „Delistd” la Microsoft, dar nu primește tokenuri, nici mesaje, nici o listă cu cine s-a autentificat. Microsoft, în calitate de furnizor al contului dvs., prelucrează autentificarea conform propriilor termeni de confidențialitate. Microsoft afișează aplicația în pagina sa de aprobare ca provenind de la un editor verificat (Drumandbytes OÜ). Puteți revoca Delistd oricând din permisiunile aplicațiilor din contul dvs. Microsoft.
 
 ## Acest site
 

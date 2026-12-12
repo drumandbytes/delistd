@@ -15,9 +15,23 @@ Meile ei saadeta midagi. Kontot ei ole, sünkroonimist ei ole, telemeetriat ei o
 
 See ei ole lubadus meie kavatsuste kohta; see on omadus, kuidas asi on ehitatud, ja te saate seda lähtekoodist kontrollida.
 
+### Mis lahkub teie masinast
+
+Need on ainsad ühendused, mida Delistd loob. Igaüks on lähtekoodis nähtav.
+
+| Kuhu | Mida see saab | Millal |
+| --- | --- | --- |
+| Teie e-posti teenusepakkuja | Teie saadetud kustutamistaotlused (SMTP) ja sisselogimine vastuste lugemiseks (IMAP) | Kui saadate või otsite vastuseid |
+| Andmevahendajad | Taotlus ise: teie nimi ja sisestatud andmed, e-kirjaga teie enda postkastist. Loobumisvormid ja kinnituslingid avanevad vahendaja veebisaidil | Kui saadate, täidate vormi või kinnitate lingi |
+| GitHub (`raw.githubusercontent.com`) | Avaliku vahendajate nimekirja allalaadimine. Mitte ühtegi teie andmetükki; päring sisaldab ainult `delistd-update-brokers` | Ainult siis, kui käivitate `update-brokers` või vajutate seadete nuppu |
+| Microsoft | Sisselogimine Outlook.com, Hotmaili ja Live'i kontodele | Sisselogimisel ja tokeni uuendamisel |
+| Teie tehisintellekti assistent | Mida tööriistad tagastavad, kui käivitate `delistd mcp` ja kinnitate partii | Ainult nii kaua, kuni `delistd mcp` töötab |
+
+Midagi muud ei kontakteerita. Delistd ei kontrolli uusi versioone, ei laadi fonte ega skripte teistelt saitidelt ega saada krahhiaruandeid. [Turvalisuse ja privaatsuse mudel](https://github.com/drumandbytes/delistd/blob/main/docs/security.md) näitab, kus igaüht neist koodis jõustatakse.
+
 ### Outlook.com-i sisselogimine
 
-Microsoft võtab Outlook.com-i, Hotmaili ja Live'i kontode puhul vastu ainult OAuthi. Kui kasutate seda sisselogimist, kinnitate Delistdi Microsofti enda lehel ja teie arvuti suhtleb otse Microsoftiga. Sisselogimine (värskendustoken) salvestatakse teie arvutisse, krüpteerituna nagu parool, ning seda kasutatakse ainult teie taotluste saatmiseks ja vastuste lugemiseks. Drumandbytes registreeris rakenduse "Delistd" Microsoftis, kuid ei saa mingeid tokeneid, kirju ega nimekirja sisseloginutest. Microsoft kui teie konto pakkuja töötleb sisselogimist oma privaatsustingimuste alusel. Microsoft märgib rakenduse oma kinnituslehel kontrollimata väljaandjalt pärinevaks. Delistdi saate igal ajal tühistada oma Microsofti konto rakenduste õigustes.
+Microsoft võtab Outlook.com-i, Hotmaili ja Live'i kontode puhul vastu ainult OAuthi. Kui kasutate seda sisselogimist, kinnitate Delistdi Microsofti enda lehel ja teie arvuti suhtleb otse Microsoftiga. Sisselogimine (värskendustoken) salvestatakse teie arvutisse, krüpteerituna nagu parool, ning seda kasutatakse ainult teie taotluste saatmiseks ja vastuste lugemiseks. Drumandbytes registreeris rakenduse "Delistd" Microsoftis, kuid ei saa mingeid tokeneid, kirju ega nimekirja sisseloginutest. Microsoft kui teie konto pakkuja töötleb sisselogimist oma privaatsustingimuste alusel. Microsoft näitab rakendust oma kinnituslehel kontrollitud väljaandjalt pärinevana (Drumandbytes OÜ). Delistdi saate igal ajal tühistada oma Microsofti konto rakenduste õigustes.
 
 ## See veebisait
 

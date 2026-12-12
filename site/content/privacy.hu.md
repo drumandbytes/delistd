@@ -15,9 +15,23 @@ Hozzánk semmi nem jut el. Nincs fiók, nincs szinkronizálás, nincs telemetria
 
 Ez nem a szándékainkra vonatkozó ígéret, hanem az eszköz felépítésének tulajdonsága, és a forráskódban ellenőrizheti.
 
+### Mi hagyja el a gépét
+
+Ezek az egyedüli kapcsolatok, amelyeket a Delistd létesít. Mindegyik látható a forráskódban.
+
+| Hová | Mit kap | Mikor |
+| --- | --- | --- |
+| E-mail-szolgáltatója | Az Ön által küldött törlési kérelmek (SMTP), és egy bejelentkezés a válaszok olvasásához (IMAP) | Amikor küld vagy válaszokat keres |
+| Az adatközvetítők | Maga a kérelem: az Ön neve és a megadott adatok, e-mailben az Ön saját postaládájából. A leiratkozási űrlapok és a megerősítő hivatkozások a közvetítő weboldalán nyílnak meg | Amikor küld, űrlapot tölt ki vagy hivatkozást erősít meg |
+| GitHub (`raw.githubusercontent.com`) | A nyilvános közvetítőlista letöltése. Az Ön adataiból semmi; a kérés csak annyit tartalmaz: `delistd-update-brokers` | Csak ha futtatja az `update-brokers` parancsot, vagy megnyomja a gombot a Beállításokban |
+| Microsoft | A bejelentkezés Outlook.com-, Hotmail- és Live-fiókokhoz | Bejelentkezéskor és a token megújításakor |
+| Az Ön MI-asszisztense | Amit az eszközök visszaadnak, ha futtatja a `delistd mcp` parancsot, és jóváhagy egy köteget | Csak amíg a `delistd mcp` fut |
+
+Máshoz nem csatlakozik. A Delistd nem keres új verziókat, nem tölt be betűtípusokat vagy szkripteket más webhelyekről, és nem küld összeomlási jelentéseket. A [biztonsági és adatvédelmi modell](https://github.com/drumandbytes/delistd/blob/main/docs/security.md) megmutatja, hol érvényesül ezek mindegyike a kódban.
+
 ### Bejelentkezés az Outlook.comba
 
-A Microsoft az Outlook.com, a Hotmail és a Live fiókokhoz csak OAuth-ot fogad el. Ha ezt a bejelentkezést használja, a Delistdet a Microsoft saját oldalán hagyja jóvá, és a számítógépe közvetlenül a Microsofttal kommunikál. A bejelentkezést (egy frissítési tokent) az Ön számítógépén tároljuk, jelszóhoz hasonlóan titkosítva, és kizárólag a kérelmei elküldésére és a válaszok olvasására használjuk. A Drumandbytes regisztrálta a „Delistd” alkalmazást a Microsoftnál, de nem kap tokeneket, leveleket, sem listát arról, hogy ki jelentkezett be. A Microsoft, mint a fiókja szolgáltatója, a saját adatvédelmi feltételei szerint kezeli a bejelentkezést. A Microsoft a jóváhagyó oldalán az alkalmazást ellenőrizetlen kiadótól származóként jelöli. A Delistd hozzáférését bármikor visszavonhatja a Microsoft-fiókja alkalmazásengedélyei között.
+A Microsoft az Outlook.com, a Hotmail és a Live fiókokhoz csak OAuth-ot fogad el. Ha ezt a bejelentkezést használja, a Delistdet a Microsoft saját oldalán hagyja jóvá, és a számítógépe közvetlenül a Microsofttal kommunikál. A bejelentkezést (egy frissítési tokent) az Ön számítógépén tároljuk, jelszóhoz hasonlóan titkosítva, és kizárólag a kérelmei elküldésére és a válaszok olvasására használjuk. A Drumandbytes regisztrálta a „Delistd” alkalmazást a Microsoftnál, de nem kap tokeneket, leveleket, sem listát arról, hogy ki jelentkezett be. A Microsoft, mint a fiókja szolgáltatója, a saját adatvédelmi feltételei szerint kezeli a bejelentkezést. A Microsoft a jóváhagyó oldalán az alkalmazást ellenőrzött kiadótól származóként mutatja (Drumandbytes OÜ). A Delistd hozzáférését bármikor visszavonhatja a Microsoft-fiókja alkalmazásengedélyei között.
 
 ## Ez a weboldal
 

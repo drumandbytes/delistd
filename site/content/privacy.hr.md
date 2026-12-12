@@ -15,9 +15,23 @@ Ništa se ne šalje nama. Nema računa, sinkronizacije ni telemetrije, a nijedan
 
 To nije obećanje o našim namjerama; to je svojstvo načina na koji je alat izgrađen i možete to provjeriti u izvornom kodu.
 
+### Što napušta vaše računalo
+
+Ovo su jedine veze koje Delistd uspostavlja. Svaka je vidljiva u izvornom kodu.
+
+| Kamo | Što prima | Kada |
+| --- | --- | --- |
+| Vaš pružatelj e-pošte | Zahtjevi za brisanje koje šaljete (SMTP) i prijava za čitanje odgovora (IMAP) | Kada šaljete ili tražite odgovore |
+| Brokeri podataka | Sam zahtjev: vaše ime i podaci koje ste unijeli, e-poštom iz vašeg sandučića. Obrasci za odjavu i poveznice za potvrdu otvaraju se na web-stranici brokera | Kada šaljete, ispunjavate obrazac ili potvrđujete poveznicu |
+| GitHub (`raw.githubusercontent.com`) | Preuzimanje javnog popisa brokera. Nijedan vaš podatak; zahtjev navodi samo `delistd-update-brokers` | Samo kada pokrenete `update-brokers` ili pritisnete gumb u Postavkama |
+| Microsoft | Prijava, za račune Outlook.com, Hotmail i Live | Pri prijavi i kada se token obnavlja |
+| Vaš AI asistent | Ono što alati vraćaju, ako pokrenete `delistd mcp` i odobrite seriju | Samo dok `delistd mcp` radi |
+
+Ništa se drugo ne kontaktira. Delistd ne provjerava ima li novih verzija, ne učitava fontove ni skripte s drugih stranica i ne šalje izvješća o rušenju. [Model sigurnosti i privatnosti](https://github.com/drumandbytes/delistd/blob/main/docs/security.md) navodi gdje se svaka od ovih točaka provodi u kodu.
+
 ### Prijava u Outlook.com
 
-Microsoft za račune Outlook.com, Hotmail i Live prihvaća samo OAuth. Ako koristite tu prijavu, Delistd odobravate na Microsoftovoj vlastitoj stranici, a vaše računalo komunicira izravno s Microsoftom. Prijava (token za osvježavanje) pohranjuje se na vašem računalu, šifrirana poput lozinke, i koristi se samo za slanje vaših zahtjeva i čitanje odgovora. Drumandbytes je aplikaciju "Delistd" registrirao kod Microsofta, ali ne prima nikakve tokene, poštu ni popis tko se prijavio. Microsoft, kao pružatelj vašeg računa, obrađuje prijavu prema vlastitim uvjetima privatnosti. Microsoft na svojoj stranici za odobrenje aplikaciju označava kao aplikaciju neprovjerenog izdavača. Delistd možete opozvati u bilo kojem trenutku u dozvolama aplikacija svog Microsoftova računa.
+Microsoft za račune Outlook.com, Hotmail i Live prihvaća samo OAuth. Ako koristite tu prijavu, Delistd odobravate na Microsoftovoj vlastitoj stranici, a vaše računalo komunicira izravno s Microsoftom. Prijava (token za osvježavanje) pohranjuje se na vašem računalu, šifrirana poput lozinke, i koristi se samo za slanje vaših zahtjeva i čitanje odgovora. Drumandbytes je aplikaciju "Delistd" registrirao kod Microsofta, ali ne prima nikakve tokene, poštu ni popis tko se prijavio. Microsoft, kao pružatelj vašeg računa, obrađuje prijavu prema vlastitim uvjetima privatnosti. Microsoft na svojoj stranici za odobrenje prikazuje aplikaciju kao aplikaciju provjerenog izdavača (Drumandbytes OÜ). Delistd možete opozvati u bilo kojem trenutku u dozvolama aplikacija svog Microsoftova računa.
 
 ## Ova web-stranica
 

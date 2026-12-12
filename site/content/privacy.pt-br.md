@@ -20,9 +20,23 @@ a quais brokers elas escreveram, porque nunca recebemos nada disso.
 Isso não é uma promessa sobre as nossas intenções; é uma propriedade da forma como a
 ferramenta foi construída, e você pode verificar isso no código-fonte.
 
+### O que sai da sua máquina
+
+Estas são as únicas conexões que o Delistd faz. Cada uma é visível no código-fonte.
+
+| Para | O que recebe | Quando |
+| --- | --- | --- |
+| Seu provedor de e-mail | Os e-mails de exclusão que você envia (SMTP) e um login para ler as respostas (IMAP) | Quando você envia ou procura respostas |
+| Os corretores de dados | O próprio pedido: seu nome e os dados que você informou, por e-mail a partir da sua própria caixa de entrada. Os formulários de exclusão e os links de confirmação abrem no site do corretor | Quando você envia, preenche um formulário ou confirma um link |
+| GitHub (`raw.githubusercontent.com`) | Um download da lista pública de corretores. Nenhum dado seu; a solicitação só informa `delistd-update-brokers` | Somente quando você executa `update-brokers` ou aperta o botão em Configurações |
+| Microsoft | O login, para contas Outlook.com, Hotmail e Live | No login e quando o token é renovado |
+| Seu assistente de IA | O que as ferramentas retornam, se você executar `delistd mcp` e aprovar um lote | Somente enquanto `delistd mcp` estiver em execução |
+
+Nada mais é contatado. O Delistd não verifica se há novas versões, não carrega fontes nem scripts de outros sites e não envia relatórios de falha. O [modelo de segurança e privacidade](https://github.com/drumandbytes/delistd/blob/main/docs/security.md) indica onde cada um desses pontos é aplicado no código.
+
 ### Login no Outlook.com
 
-A Microsoft só aceita OAuth para contas Outlook.com, Hotmail e Live. Se você usar esse login, aprova o Delistd na página da própria Microsoft e o seu computador se comunica diretamente com a Microsoft. O login (um refresh token) fica guardado no seu computador, criptografado como uma senha, e é usado apenas para enviar seus pedidos e ler as respostas. A Drumandbytes registrou o aplicativo "Delistd" na Microsoft, mas não recebe tokens, nem e-mails, nem uma lista de quem fez login. A Microsoft, como provedora da sua conta, trata o login de acordo com os próprios termos de privacidade. A Microsoft sinaliza o aplicativo como proveniente de um editor não verificado na página de aprovação. Você pode revogar o Delistd a qualquer momento nas permissões de aplicativos da sua conta Microsoft.
+A Microsoft só aceita OAuth para contas Outlook.com, Hotmail e Live. Se você usar esse login, aprova o Delistd na página da própria Microsoft e o seu computador se comunica diretamente com a Microsoft. O login (um refresh token) fica guardado no seu computador, criptografado como uma senha, e é usado apenas para enviar seus pedidos e ler as respostas. A Drumandbytes registrou o aplicativo "Delistd" na Microsoft, mas não recebe tokens, nem e-mails, nem uma lista de quem fez login. A Microsoft, como provedora da sua conta, trata o login de acordo com os próprios termos de privacidade. A Microsoft mostra o aplicativo na página de aprovação como proveniente de um editor verificado (Drumandbytes OÜ). Você pode revogar o Delistd a qualquer momento nas permissões de aplicativos da sua conta Microsoft.
 
 ## Este site
 
