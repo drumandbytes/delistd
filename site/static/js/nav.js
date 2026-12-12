@@ -23,3 +23,9 @@
     });
   });
 })();
+
+// The docs version picker: a CSP without inline handlers means no onchange attribute.
+(function () {
+  var pick = document.getElementById("docs-version");
+  if (pick) pick.addEventListener("change", function () { location.href = pick.value; });
+})();
