@@ -1,3 +1,6 @@
+// Copyright the Delistd contributors.
+// SPDX-License-Identifier: MIT
+
 // Runs axe-core (WCAG 2.x A/AA) over the given URLs in light and dark mode.
 // usage: node scan.mjs <chrome> <url>...   exit 1 on any violation
 import { readFileSync } from "node:fs";

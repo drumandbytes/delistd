@@ -1,3 +1,6 @@
+// Copyright the Delistd contributors.
+// SPDX-License-Identifier: MIT
+
 // Seeds a throwaway HOME with a fictional profile and a spread of history so
 // the accessibility scan sees every status colour, badge and task type.
 // usage: go run ./scripts/a11y/seed <home-dir>

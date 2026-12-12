@@ -1,3 +1,6 @@
+// Copyright the Delistd contributors.
+// SPDX-License-Identifier: MIT
+
 // Package template renders the removal-request emails.
 package template
 

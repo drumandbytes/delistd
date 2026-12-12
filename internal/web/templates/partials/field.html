@@ -1,3 +1,4 @@
+{{- /* Copyright the Delistd contributors. SPDX-License-Identifier: MIT */ -}}
 {{/* One labelled form control, from a formField (see formfields.go). */}}
 <div{{if .Span}} class="{{.Span}}"{{end}}>
     <label for="{{.Name}}" class="label">{{.Label}}{{if .Required}} <span class="text-error">*</span>{{end}}</label>

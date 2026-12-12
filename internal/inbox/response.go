@@ -1,3 +1,6 @@
+// Copyright the Delistd contributors.
+// SPDX-License-Identifier: MIT
+
 package inbox
 
 // ResponseType is what a broker's reply amounts to.

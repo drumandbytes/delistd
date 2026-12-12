@@ -1,3 +1,6 @@
+// Copyright the Delistd contributors.
+// SPDX-License-Identifier: MIT
+
 // Command stylesnap records the computed style of every element on every page
 // of a running Delistd UI (desktop light and phone dark), so a CSS or template
 // refactor can be compared element by element instead of by eye.

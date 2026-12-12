@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# Copyright the Delistd contributors.
+# SPDX-License-Identifier: MIT
 # Rebuild site/static/try from a fresh fictional account. Never touches ~/.delistd.
 set -euo pipefail
 cd "$(dirname "$0")/../.."

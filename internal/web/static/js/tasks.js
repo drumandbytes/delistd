@@ -1,3 +1,6 @@
+// Copyright the Delistd contributors.
+// SPDX-License-Identifier: MIT
+
 // A row shows when its type matches the filter; finished rows only under
 // "completed", and "all" means every row that is not finished.
 (function () {

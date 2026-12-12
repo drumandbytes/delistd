@@ -1,3 +1,6 @@
+// Copyright the Delistd contributors.
+// SPDX-License-Identifier: MIT
+
 // Package i18n translates rendered HTML pages. Templates stay English (the
 // message key is the English text); a catalog per language maps it to that
 // language and anything without an entry shows in English.

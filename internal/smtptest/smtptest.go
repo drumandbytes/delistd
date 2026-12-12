@@ -1,3 +1,6 @@
+// Copyright the Delistd contributors.
+// SPDX-License-Identifier: MIT
+
 // Package smtptest is a plaintext SMTP relay for send tests.
 package smtptest
 

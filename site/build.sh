@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# Copyright the Delistd contributors.
+# SPDX-License-Identifier: MIT
 # Build the docs site locally. CI does the same steps in pages.yml.
 #   hugo:  go run github.com/gohugoio/hugo@latest   (or install it)
 set -euo pipefail

@@ -1,3 +1,6 @@
+// Copyright the Delistd contributors.
+// SPDX-License-Identifier: MIT
+
 // Package adidreply answers a broker that asks for a mobile advertising ID
 // (MAID, IDFA, AAID) before it will act on an erasure request. The ID links a
 // person to a device, so it stays on the profile and goes only in reply to a

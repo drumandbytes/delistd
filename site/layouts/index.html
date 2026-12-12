@@ -1,3 +1,4 @@
+{{- /* Copyright the Delistd contributors. SPDX-License-Identifier: MIT */ -}}
 {{ define "main" }}
 {{ if ne .Language.Lang "en" }}{{ partial "home-i18n.html" . }}{{ else }}
 {{ $all := hugo.Data.brokers.brokers }}

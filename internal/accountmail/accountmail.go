@@ -1,3 +1,6 @@
+// Copyright the Delistd contributors.
+// SPDX-License-Identifier: MIT
+
 // Package accountmail writes and sends account deletion emails for the
 // checklist entries that have a verified email route. Sends only on a click
 // or --send; nothing unattended calls it.

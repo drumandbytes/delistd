@@ -1,3 +1,6 @@
+// Copyright the Delistd contributors.
+// SPDX-License-Identifier: MIT
+
 // The brokers page: starting a send, following its progress, and keeping the
 // list in step. Job tracking itself is window.delistdJobPoll (layout.html);
 // this reacts to its "delistd:job-update" events.

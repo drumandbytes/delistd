@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# Copyright the Delistd contributors.
+# SPDX-License-Identifier: MIT
 # Builds the website and the web UI against fictional data, then runs the
 # axe-core scan over both. usage: scripts/a11y/run.sh [chrome-binary]
 set -euo pipefail

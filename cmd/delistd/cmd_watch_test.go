@@ -1,3 +1,6 @@
+// Copyright the Delistd contributors.
+// SPDX-License-Identifier: MIT
+
 //go:build !race
 
 // go-imap v1.2.1 writes IDLE's DONE from its own goroutine; -race flags it

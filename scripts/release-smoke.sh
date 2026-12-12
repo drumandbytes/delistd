@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# Copyright the Delistd contributors.
+# SPDX-License-Identifier: MIT
 # Download a published release asset, check it against checksums.txt, and run it.
 # release.yml runs this on every OS and architecture it ships.
 #   scripts/release-smoke.sh v1.4.0 darwin_arm64.tar.gz

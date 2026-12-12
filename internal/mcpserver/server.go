@@ -1,3 +1,6 @@
+// Copyright the Delistd contributors.
+// SPDX-License-Identifier: MIT
+
 // Package mcpserver exposes Delistd's local workflow to an MCP client over stdio.
 // It calls no LLM and shares the web UI's config and history.
 package mcpserver

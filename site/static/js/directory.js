@@ -1,3 +1,6 @@
+// Copyright the Delistd contributors.
+// SPDX-License-Identifier: MIT
+
 // Rows and labels are server-rendered; this builds the category options and filters rows by toggling `hidden`.
 (function () {
   var rows = Array.prototype.slice.call(document.querySelectorAll("#rows tr"));

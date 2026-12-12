@@ -1,3 +1,6 @@
+// Copyright the Delistd contributors.
+// SPDX-License-Identifier: MIT
+
 // Keyboard and structure probe that axe can't do: tab stops, focus rings,
 // skip link, mouse-only controls, 320px reflow. Informational, not run in CI.
 // usage: node probe.mjs <chrome> <url>...

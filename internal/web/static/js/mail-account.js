@@ -1,3 +1,6 @@
+// Copyright the Delistd contributors.
+// SPDX-License-Identifier: MIT
+
 (() => {
     const sel = document.getElementById('mail_provider');
     const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };

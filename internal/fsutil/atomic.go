@@ -1,3 +1,6 @@
+// Copyright the Delistd contributors.
+// SPDX-License-Identifier: MIT
+
 // Package fsutil has the small file helpers the rest of the program shares.
 package fsutil
 

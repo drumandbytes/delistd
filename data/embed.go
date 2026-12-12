@@ -1,3 +1,6 @@
+// Copyright the Delistd contributors.
+// SPDX-License-Identifier: MIT
+
 // Package data embeds the files under data/ into the binary so a released
 // delistd is self-contained (no data/ directory needs to sit beside it).
 package data

@@ -1,3 +1,6 @@
+// Copyright the Delistd contributors.
+// SPDX-License-Identifier: MIT
+
 // Package reclassify re-runs the reply classifier over every saved broker
 // response, first filling in message bodies that were stored without one.
 // `delistd monitor --reclassify` and the web UI's Reclassify button share it.

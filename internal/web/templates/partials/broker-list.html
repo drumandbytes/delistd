@@ -1,3 +1,4 @@
+{{- /* Copyright the Delistd contributors. SPDX-License-Identifier: MIT */ -}}
 <!-- Count header -->
 <div class="bg-elevated border-b px-4 py-3">
     <p class="note-secondary">{{if gt .Filtered (len .Brokers)}}<span data-t>Showing the first <span class="emph">{{len .Brokers}}</span> of <span class="emph">{{.Filtered}}</span> matching, out of <span class="emph">{{.Total}}</span> brokers</span>{{else}}<span data-t>Showing <span class="emph">{{.Filtered}}</span> of <span class="emph">{{.Total}}</span> brokers</span>{{end}}{{if .CountryHidden}} <span class="text-muted" data-t>&middot; {{.CountryHidden}} hidden - they only handle countries other than <span translate="no">{{.Country}}</span></span>{{end}}</p>

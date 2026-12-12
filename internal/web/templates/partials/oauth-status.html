@@ -1,3 +1,4 @@
+{{- /* Copyright the Delistd contributors. SPDX-License-Identifier: MIT */ -}}
 {{/* Sign-in progress for Outlook.com. Data: web.oauthView. While pending it
      polls itself; once done it carries the id the form posts. */}}
 <div id="oauth_status" {{if .Pending}}hx-get="/oauth/status?id={{.ID}}" hx-trigger="every 3s" hx-swap="outerHTML"{{end}}>

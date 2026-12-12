@@ -1,3 +1,6 @@
+// Copyright the Delistd contributors.
+// SPDX-License-Identifier: MIT
+
 package inbox
 
 // i18nMore widens classifier_i18n.go with the other ways brokers phrase the

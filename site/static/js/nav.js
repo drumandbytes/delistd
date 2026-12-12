@@ -1,3 +1,6 @@
+// Copyright the Delistd contributors.
+// SPDX-License-Identifier: MIT
+
 // Close an open menu on Escape or a click outside it; the menus work without this.
 (function () {
   var menus = document.querySelectorAll("details.menu");
