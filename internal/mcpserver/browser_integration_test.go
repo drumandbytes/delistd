@@ -12,12 +12,13 @@ import (
 	"testing"
 
 	"github.com/drumandbytes/delistd/internal/browser"
+	"github.com/drumandbytes/delistd/internal/testenv"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 )
 
 func demoTestChrome(t *testing.T) string {
 	t.Helper()
-	path := os.Getenv("DELISTD_TEST_CHROME")
+	path := testenv.ChromePath()
 	if os.Getenv("GITHUB_ACTIONS") != "true" || runtime.GOOS != "linux" {
 		return path
 	}
