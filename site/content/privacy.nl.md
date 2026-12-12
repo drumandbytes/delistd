@@ -15,9 +15,23 @@ Er wordt niets naar ons gestuurd. Er is geen account, geen synchronisatie, geen 
 
 Dat is geen belofte over onze bedoelingen; het is een eigenschap van hoe het is gebouwd, en u kunt het controleren in de broncode.
 
+### Wat uw machine verlaat
+
+Dit zijn de enige verbindingen die Delistd maakt. Elke is zichtbaar in de broncode.
+
+| Naar | Wat het krijgt | Wanneer |
+| --- | --- | --- |
+| Uw e-mailprovider | De verwijderverzoeken die u verstuurt (SMTP) en een login om de reacties te lezen (IMAP) | Wanneer u verstuurt of naar reacties zoekt |
+| De databrokers | Het verzoek zelf: uw naam en de gegevens die u invulde, per e-mail vanuit uw eigen mailbox. Opt-outformulieren en bevestigingslinks openen op de eigen site van de broker | Wanneer u verstuurt, een formulier invult of een link bevestigt |
+| GitHub (`raw.githubusercontent.com`) | Een download van de openbare brokerlijst. Geen gegevens van u; het verzoek bevat alleen `delistd-update-brokers` | Alleen wanneer u `update-brokers` uitvoert of op de knop in Instellingen drukt |
+| Microsoft | De aanmelding, voor Outlook.com-, Hotmail- en Live-accounts | Bij het aanmelden en wanneer het token wordt vernieuwd |
+| Uw AI-assistent | Wat de tools teruggeven, als u `delistd mcp` uitvoert en een batch goedkeurt | Alleen zolang `delistd mcp` draait |
+
+Er wordt niets anders gecontacteerd. Delistd controleert niet op nieuwe versies, laadt geen lettertypen of scripts van andere sites en verstuurt geen crashrapporten. Het [beveiligings- en privacymodel](https://github.com/drumandbytes/delistd/blob/main/docs/security.md) noemt waar elk van deze punten in de code wordt afgedwongen.
+
 ### Aanmelden bij Outlook.com
 
-Microsoft accepteert voor Outlook.com-, Hotmail- en Live-accounts alleen OAuth. Gebruikt u die aanmelding, dan keurt u Delistd goed op de eigen pagina van Microsoft en praat uw computer rechtstreeks met Microsoft. De aanmelding (een refresh token) wordt op uw computer opgeslagen, versleuteld zoals een wachtwoord, en alleen gebruikt om uw verzoeken te versturen en reacties te lezen. Drumandbytes heeft de app "Delistd" bij Microsoft geregistreerd, maar ontvangt geen tokens, geen e-mail en geen lijst van wie zich heeft aangemeld. Microsoft, als aanbieder van uw account, verwerkt de aanmelding onder zijn eigen privacyvoorwaarden. Microsoft markeert de app op zijn goedkeuringspagina als afkomstig van een niet-geverifieerde uitgever. U kunt Delistd op elk moment intrekken in de app-machtigingen van uw Microsoft-account.
+Microsoft accepteert voor Outlook.com-, Hotmail- en Live-accounts alleen OAuth. Gebruikt u die aanmelding, dan keurt u Delistd goed op de eigen pagina van Microsoft en praat uw computer rechtstreeks met Microsoft. De aanmelding (een refresh token) wordt op uw computer opgeslagen, versleuteld zoals een wachtwoord, en alleen gebruikt om uw verzoeken te versturen en reacties te lezen. Drumandbytes heeft de app "Delistd" bij Microsoft geregistreerd, maar ontvangt geen tokens, geen e-mail en geen lijst van wie zich heeft aangemeld. Microsoft, als aanbieder van uw account, verwerkt de aanmelding onder zijn eigen privacyvoorwaarden. Microsoft toont de app op zijn goedkeuringspagina als afkomstig van een geverifieerde uitgever (Drumandbytes OÜ). U kunt Delistd op elk moment intrekken in de app-machtigingen van uw Microsoft-account.
 
 ## Deze website
 

@@ -15,9 +15,23 @@ Bize hiçbir şey gönderilmez. Hesap yok, eşitleme yok, telemetri yok ve yolda
 
 Bu, niyetlerimize dair bir söz değil; işin nasıl inşa edildiğinin bir özelliğidir ve kaynak kodunda kendiniz kontrol edebilirsiniz.
 
+### Makinenizden neler çıkar
+
+Delistd'in kurduğu tek bağlantılar bunlardır. Her biri kaynak kodunda görülebilir.
+
+| Nereye | Ne alır | Ne zaman |
+| --- | --- | --- |
+| E-posta sağlayıcınız | Gönderdiğiniz silme talepleri (SMTP) ve yanıtları okumak için bir oturum açma (IMAP) | Gönderdiğinizde veya yanıt aradığınızda |
+| Veri aracıları | Talebin kendisi: adınız ve girdiğiniz bilgiler, kendi posta kutunuzdan e-posta ile. Vazgeçme formları ve onay bağlantıları aracının sitesinde açılır | Gönderdiğinizde, form doldurduğunuzda veya bir bağlantıyı onayladığınızda |
+| GitHub (`raw.githubusercontent.com`) | Herkese açık aracı listesinin indirilmesi. Bilgilerinizden hiçbiri yok; istek yalnızca `delistd-update-brokers` der | Yalnızca `update-brokers` çalıştırdığınızda veya Ayarlar'daki düğmeye bastığınızda |
+| Microsoft | Outlook.com, Hotmail ve Live hesapları için oturum açma | Oturum açarken ve belirteç yenilendiğinde |
+| Yapay zekâ asistanınız | `delistd mcp` çalıştırıp bir toplu işi onaylarsanız araçların döndürdükleri | Yalnızca `delistd mcp` çalışırken |
+
+Başka hiçbir yerle iletişim kurulmaz. Delistd yeni sürüm denetlemez, başka sitelerden yazı tipi veya betik yüklemez ve çökme raporu göndermez. [Güvenlik ve gizlilik modeli](https://github.com/drumandbytes/delistd/blob/main/docs/security.md), bunların her birinin kodda nerede uygulandığını listeler.
+
 ### Outlook.com'a oturum açma
 
-Microsoft, Outlook.com, Hotmail ve Live hesapları için yalnızca OAuth kabul eder. Bu oturum açmayı kullanırsanız, Delistd'i Microsoft'un kendi sayfasında onaylarsınız ve bilgisayarınız doğrudan Microsoft ile konuşur. Oturum açma bilgisi (bir yenileme belirteci) bilgisayarınızda, bir parola gibi şifrelenerek saklanır ve yalnızca taleplerinizi göndermek ve yanıtları okumak için kullanılır. Drumandbytes, “Delistd” uygulamasını Microsoft'a kaydetti ancak hiçbir belirteç, posta veya kimin oturum açtığına dair liste almaz. Hesabınızın sağlayıcısı olarak Microsoft, oturum açmayı kendi gizlilik koşulları uyarınca işler. Microsoft, onay sayfasında uygulamayı doğrulanmamış bir yayıncıdan olarak işaretler. Delistd'in erişimini Microsoft hesabınızın uygulama izinlerinden istediğiniz zaman iptal edebilirsiniz.
+Microsoft, Outlook.com, Hotmail ve Live hesapları için yalnızca OAuth kabul eder. Bu oturum açmayı kullanırsanız, Delistd'i Microsoft'un kendi sayfasında onaylarsınız ve bilgisayarınız doğrudan Microsoft ile konuşur. Oturum açma bilgisi (bir yenileme belirteci) bilgisayarınızda, bir parola gibi şifrelenerek saklanır ve yalnızca taleplerinizi göndermek ve yanıtları okumak için kullanılır. Drumandbytes, “Delistd” uygulamasını Microsoft'a kaydetti ancak hiçbir belirteç, posta veya kimin oturum açtığına dair liste almaz. Hesabınızın sağlayıcısı olarak Microsoft, oturum açmayı kendi gizlilik koşulları uyarınca işler. Microsoft, onay sayfasında uygulamayı doğrulanmış bir yayıncıdan (Drumandbytes OÜ) olarak gösterir. Delistd'in erişimini Microsoft hesabınızın uygulama izinlerinden istediğiniz zaman iptal edebilirsiniz.
 
 ## Bu web sitesi
 

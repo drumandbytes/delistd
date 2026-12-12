@@ -19,9 +19,23 @@ họ đã viết cho những nhà môi giới nào, vì chúng tôi không bao g
 
 Đó không phải là lời hứa về ý định của chúng tôi; đó là đặc tính của cách công cụ được xây dựng, và bạn có thể tự kiểm chứng trong mã nguồn.
 
+### Điều gì rời khỏi máy của bạn
+
+Đây là những kết nối duy nhất Delistd thực hiện. Mỗi kết nối đều thấy được trong mã nguồn.
+
+| Đến | Nhận được gì | Khi nào |
+| --- | --- | --- |
+| Nhà cung cấp email của bạn | Email yêu cầu xóa bạn gửi (SMTP) và một lần đăng nhập để đọc phản hồi (IMAP) | Khi bạn gửi hoặc kiểm tra phản hồi |
+| Các nhà môi giới dữ liệu | Chính yêu cầu: tên của bạn và thông tin bạn đã nhập, qua email từ hộp thư của chính bạn. Biểu mẫu từ chối nhận và liên kết xác nhận mở trên trang của nhà môi giới | Khi bạn gửi, điền biểu mẫu hoặc xác nhận liên kết |
+| GitHub (`raw.githubusercontent.com`) | Một lần tải danh sách nhà môi giới công khai. Không có thông tin nào của bạn; yêu cầu chỉ ghi `delistd-update-brokers` | Chỉ khi bạn chạy `update-brokers` hoặc nhấn nút trong Cài đặt |
+| Microsoft | Việc đăng nhập, cho tài khoản Outlook.com, Hotmail và Live | Khi đăng nhập và khi token được làm mới |
+| Trợ lý AI của bạn | Những gì các công cụ trả về, nếu bạn chạy `delistd mcp` và phê duyệt một lô | Chỉ khi `delistd mcp` đang chạy |
+
+Không có gì khác được liên hệ. Delistd không kiểm tra phiên bản mới, không tải phông chữ hay script từ trang khác và không gửi báo cáo sự cố. [Mô hình bảo mật và quyền riêng tư](https://github.com/drumandbytes/delistd/blob/main/docs/security.md) nêu rõ từng điểm này được thực thi ở đâu trong mã nguồn.
+
 ### Đăng nhập vào Outlook.com
 
-Microsoft chỉ chấp nhận OAuth cho các tài khoản Outlook.com, Hotmail và Live. Nếu bạn dùng cách đăng nhập đó, bạn phê duyệt Delistd tại trang của chính Microsoft và máy tính của bạn trao đổi trực tiếp với Microsoft. Thông tin đăng nhập (refresh token) được lưu trên máy tính của bạn, mã hóa như một mật khẩu, và chỉ dùng để gửi các yêu cầu của bạn và đọc phản hồi. Drumandbytes đã đăng ký ứng dụng “Delistd” với Microsoft nhưng không nhận token, không nhận thư và không nhận danh sách ai đã đăng nhập. Microsoft, với tư cách nhà cung cấp tài khoản của bạn, xử lý việc đăng nhập theo điều khoản quyền riêng tư của chính họ. Microsoft đánh dấu ứng dụng là của nhà phát hành chưa được xác minh trên trang phê duyệt. Bạn có thể thu hồi Delistd bất cứ lúc nào trong phần quyền ứng dụng của tài khoản Microsoft.
+Microsoft chỉ chấp nhận OAuth cho các tài khoản Outlook.com, Hotmail và Live. Nếu bạn dùng cách đăng nhập đó, bạn phê duyệt Delistd tại trang của chính Microsoft và máy tính của bạn trao đổi trực tiếp với Microsoft. Thông tin đăng nhập (refresh token) được lưu trên máy tính của bạn, mã hóa như một mật khẩu, và chỉ dùng để gửi các yêu cầu của bạn và đọc phản hồi. Drumandbytes đã đăng ký ứng dụng “Delistd” với Microsoft nhưng không nhận token, không nhận thư và không nhận danh sách ai đã đăng nhập. Microsoft, với tư cách nhà cung cấp tài khoản của bạn, xử lý việc đăng nhập theo điều khoản quyền riêng tư của chính họ. Trên trang phê duyệt, Microsoft hiển thị ứng dụng là của nhà phát hành đã được xác minh (Drumandbytes OÜ). Bạn có thể thu hồi Delistd bất cứ lúc nào trong phần quyền ứng dụng của tài khoản Microsoft.
 
 ## Trang web này
 

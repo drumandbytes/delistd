@@ -15,9 +15,23 @@ Do nas nie jest wysyłane nic. Nie ma konta, synchronizacji, telemetrii ani nasz
 
 To nie jest obietnica dotycząca naszych intencji, lecz właściwość sposobu, w jaki to zbudowano, i można to sprawdzić w kodzie źródłowym.
 
+### Co opuszcza Państwa komputer
+
+To jedyne połączenia, jakie nawiązuje Delistd. Każde z nich jest widoczne w kodzie źródłowym.
+
+| Dokąd | Co otrzymuje | Kiedy |
+| --- | --- | --- |
+| Państwa dostawca poczty | Wysyłane przez Państwa wnioski o usunięcie (SMTP) oraz logowanie do odczytu odpowiedzi (IMAP) | Gdy wysyłają Państwo lub sprawdzają odpowiedzi |
+| Brokerzy danych | Sam wniosek: Państwa imię i nazwisko oraz wpisane dane, e-mailem z Państwa własnej skrzynki. Formularze rezygnacji i linki potwierdzające otwierają się na stronie brokera | Gdy wysyłają Państwo, wypełniają formularz lub potwierdzają link |
+| GitHub (`raw.githubusercontent.com`) | Pobranie publicznej listy brokerów. Żadnych Państwa danych; żądanie zawiera tylko `delistd-update-brokers` | Tylko gdy uruchamiają Państwo `update-brokers` lub naciskają przycisk w Ustawieniach |
+| Microsoft | Logowanie, dla kont Outlook.com, Hotmail i Live | Przy logowaniu i odświeżaniu tokenu |
+| Państwa asystent AI | To, co zwracają narzędzia, jeśli uruchamiają Państwo `delistd mcp` i zatwierdzają partię | Tylko gdy działa `delistd mcp` |
+
+Nic poza tym nie jest kontaktowane. Delistd nie sprawdza nowych wersji, nie ładuje czcionek ani skryptów z innych stron i nie wysyła raportów o awariach. [Model bezpieczeństwa i prywatności](https://github.com/drumandbytes/delistd/blob/main/docs/security.md) wskazuje, gdzie w kodzie egzekwowany jest każdy z tych punktów.
+
 ### Logowanie do Outlook.com
 
-Microsoft akceptuje wyłącznie OAuth w przypadku kont Outlook.com, Hotmail i Live. Jeśli używa się tego logowania, Delistd zatwierdza się na stronie samego Microsoftu, a komputer komunikuje się bezpośrednio z Microsoftem. Dane logowania (token odświeżania) są przechowywane na komputerze użytkownika, zaszyfrowane jak hasło, i używane wyłącznie do wysyłania wniosków i czytania odpowiedzi. Drumandbytes zarejestrował aplikację „Delistd” w Microsoft, ale nie otrzymuje żadnych tokenów, żadnej poczty ani listy osób, które się zalogowały. Microsoft, jako dostawca konta, przetwarza dane logowania zgodnie z własnymi warunkami prywatności. Na swojej stronie zatwierdzania Microsoft oznacza aplikację jako pochodzącą od niezweryfikowanego wydawcy. Zgodę dla Delistd można w każdej chwili cofnąć w uprawnieniach aplikacji konta Microsoft.
+Microsoft akceptuje wyłącznie OAuth w przypadku kont Outlook.com, Hotmail i Live. Jeśli używa się tego logowania, Delistd zatwierdza się na stronie samego Microsoftu, a komputer komunikuje się bezpośrednio z Microsoftem. Dane logowania (token odświeżania) są przechowywane na komputerze użytkownika, zaszyfrowane jak hasło, i używane wyłącznie do wysyłania wniosków i czytania odpowiedzi. Drumandbytes zarejestrował aplikację „Delistd” w Microsoft, ale nie otrzymuje żadnych tokenów, żadnej poczty ani listy osób, które się zalogowały. Microsoft, jako dostawca konta, przetwarza dane logowania zgodnie z własnymi warunkami prywatności. Na swojej stronie zatwierdzania Microsoft pokazuje aplikację jako pochodzącą od zweryfikowanego wydawcy (Drumandbytes OÜ). Zgodę dla Delistd można w każdej chwili cofnąć w uprawnieniach aplikacji konta Microsoft.
 
 ## Ta strona
 

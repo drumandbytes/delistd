@@ -15,9 +15,23 @@ Tidak ada yang dikirim kepada kami. Tidak ada akun, sinkronisasi, telemetri, mau
 
 Itu bukan janji tentang niat kami; itu sifat dari cara alat ini dibuat, dan Anda dapat memeriksanya di kode sumbernya.
 
+### Apa yang keluar dari mesin Anda
+
+Inilah satu-satunya koneksi yang dibuat Delistd. Masing-masing terlihat di kode sumber.
+
+| Ke | Apa yang diterima | Kapan |
+| --- | --- | --- |
+| Penyedia email Anda | Email penghapusan yang Anda kirim (SMTP), dan login untuk membaca balasan (IMAP) | Saat Anda mengirim atau memeriksa balasan |
+| Para data broker | Permintaan itu sendiri: nama Anda dan data yang Anda masukkan, lewat email dari kotak surat Anda sendiri. Formulir opt-out dan tautan konfirmasi terbuka di situs broker | Saat Anda mengirim, mengisi formulir, atau mengonfirmasi tautan |
+| GitHub (`raw.githubusercontent.com`) | Unduhan daftar broker publik. Tidak ada data Anda; permintaan hanya menyebut `delistd-update-brokers` | Hanya saat Anda menjalankan `update-brokers` atau menekan tombol di Pengaturan |
+| Microsoft | Login, untuk akun Outlook.com, Hotmail, dan Live | Saat login dan saat token diperbarui |
+| Asisten AI Anda | Apa yang dikembalikan alat, jika Anda menjalankan `delistd mcp` dan menyetujui sebuah batch | Hanya selama `delistd mcp` berjalan |
+
+Tidak ada yang lain yang dihubungi. Delistd tidak memeriksa versi baru, tidak memuat font atau skrip dari situs lain, dan tidak mengirim laporan crash. [Model keamanan dan privasi](https://github.com/drumandbytes/delistd/blob/main/docs/security.md) mencantumkan di mana masing-masing hal ini ditegakkan dalam kode.
+
 ### Masuk ke Outlook.com
 
-Microsoft hanya menerima OAuth untuk akun Outlook.com, Hotmail, dan Live. Jika Anda memakai login tersebut, Anda menyetujui Delistd di halaman Microsoft sendiri dan komputer Anda berkomunikasi langsung dengan Microsoft. Login tersebut (sebuah refresh token) disimpan di komputer Anda, dienkripsi seperti kata sandi, dan hanya dipakai untuk mengirim permintaan Anda serta membaca balasan. Drumandbytes mendaftarkan aplikasi “Delistd” pada Microsoft tetapi tidak menerima token, email, maupun daftar siapa yang masuk. Microsoft, sebagai penyedia akun Anda, memproses login tersebut berdasarkan ketentuan privasinya sendiri. Microsoft menandai aplikasi ini berasal dari penerbit yang belum terverifikasi di halaman persetujuannya. Cabut Delistd kapan saja di izin aplikasi akun Microsoft Anda.
+Microsoft hanya menerima OAuth untuk akun Outlook.com, Hotmail, dan Live. Jika Anda memakai login tersebut, Anda menyetujui Delistd di halaman Microsoft sendiri dan komputer Anda berkomunikasi langsung dengan Microsoft. Login tersebut (sebuah refresh token) disimpan di komputer Anda, dienkripsi seperti kata sandi, dan hanya dipakai untuk mengirim permintaan Anda serta membaca balasan. Drumandbytes mendaftarkan aplikasi “Delistd” pada Microsoft tetapi tidak menerima token, email, maupun daftar siapa yang masuk. Microsoft, sebagai penyedia akun Anda, memproses login tersebut berdasarkan ketentuan privasinya sendiri. Halaman persetujuan Microsoft menampilkan aplikasi ini berasal dari penerbit yang terverifikasi (Drumandbytes OÜ). Cabut Delistd kapan saja di izin aplikasi akun Microsoft Anda.
 
 ## Situs web ini
 

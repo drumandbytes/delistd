@@ -1,0 +1,45 @@
+---
+title: "Öryggis- og persónuverndarlíkan"
+description: "Hvað Delistd geymir, hvað fer úr tölvunni þinni, hvernig tölvupóstlykilorð eru vernduð og hvaða athuganir gilda um svör miðlara, tengla og uppfærslur á listanum."
+---
+
+Þýðingin er til hægðarauka; enska útgáfan er bindandi.
+
+Delistd keyrir á þinni eigin tölvu. Þessi síða lýsir því hvað það geymir, hvað það sendir og hvernig það meðhöndlar gögn sem það getur ekki treyst. Athuganirnar sem lýst er eru í kóðanum.
+
+## Hvað fer úr tölvunni þinni
+
+- Beiðnir um eyðingu fara af tölvupóstreikningi þínum til miðlaranna. Delistd les svör með innskráningu í þitt eigið pósthólf.
+- Afskráningareyðublöð og staðfestingartenglar opnast á vefsvæði miðlarans sjálfs.
+- GitHub fær beiðni um opinbera miðlaralistann þegar þú biður um uppfærslu. Engar upplýsingar um þig eru sendar.
+- Outlook.com-reikningar skrá sig inn beint hjá Microsoft.
+- Ekkert fer til Delistd-verkefnisins. Það er enginn reikningur, samstilling eða fjarmæling.
+
+## Hvað er geymt
+
+Prófíllinn þinn, stillingar og saga eru skrár undir `~/.delistd`. Stillingaskráin er aðeins læsileg fyrir þig. Tölvupóstlykilorð eru dulkóðuð með lykli sem er bundinn við vélina þína og notandann, þannig að afrituð skrá virkar ekki annars staðar. Þú getur bætt við lykilsetningu; eftir það er ekki hægt að afkóða lykilorðin án hennar og engin endurheimt er til ef þú gleymir henni. Merkingar þínar á gátlista um eyðingu reikninga eru geymdar í sögugagnagrunninum og aldrei í stillingaskránni.
+
+## Vefviðmótið
+
+Það hlustar aðeins á localhost og hefur enga innskráningu. Það hafnar beiðnum til annarra vélarheita og beiðnum sem aðrar vefsíður hafa hafið. Ef þú keyrir það í gámi skaltu aðeins birta gáttina á `127.0.0.1`.
+
+## Svörum er ekki treyst
+
+- Svar sem hljómar eins og „lokið“ eða „við eigum engin gögn um þig“ breytir stöðu beiðni aðeins ef móttökupóstþjónninn ábyrgðist sendandann (staðist DMARC- eða DKIM-prófun) eða svarið vitnar í skilaboðin sem þú sendir. Annars er það geymt svo þú getir lesið það og merkt til yfirferðar.
+- Skilatilkynning án slíkrar sönnunar er aldrei notuð til að fjarlægja netfang miðlara sjálfkrafa.
+- Þegar margir prófílar eru á einu pósthólfi er svar skráð undir prófílnum sem sendi skilaboðin sem það vitnar í.
+- Staðfestingartenglar opnast aðeins ef þeir nota `https`, vísa á lén sendandi miðlara og haldast þar í gegnum allar áframsendingar. Eyðublöð eru aðeins fyllt út á `https`-síðum miðlarans sjálfs.
+
+## Miðlaralistinn
+
+Listinn ákveður hvert gögnin þín eru send. Uppfærsla er staðfest áður en hún kemur í stað nokkurs hlutar og Delistd hafnar uppfærslu þar sem meira en 20 % núverandi miðlara hafa breytt netfangi, afskráningartengli eða vefsvæði (eða verið bætt við eða fjarlægð), nema þú gefir `--force`. Eftir uppfærslu á Delistd gildir listinn sem er innbyggður í nýju útgáfuna fram yfir eldra niðurhal þar til þú uppfærir aftur.
+
+## Sendingarmörk
+
+Dagleg mörk (450 sjálfgefið) eru talin fyrir allt pósthólfið: prófílar sem senda af sama reikningi deila þeim, og það gera líka tölvupóstar um eyðingu reikninga. Delistd stöðvast eftir þrjár misheppnaðar auðkenningar í röð.
+
+Allar upplýsingar eru í [öryggisskjölunum](https://github.com/drumandbytes/delistd/blob/main/docs/security.md). Til að tilkynna vandamál skaltu opna [GitHub-issue](https://github.com/drumandbytes/delistd/issues) eða skrifa á {{< param supportEmail >}}.
+
+## Tilkynning um öryggisveikleika
+
+Opnaðu ekki opinbert issue vegna öryggisveikleika. Notaðu [einkatilkynningu um veikleika](https://github.com/drumandbytes/delistd/security/advisories/new) á GitHub eða skrifaðu á contact@drumandbytes.com. Þú færð móttökustaðfestingu innan 5 virkra daga og fyrsta mat innan 10. Lagfæringa er getið í útgáfuskýringum. Fullar reglur eru í [öryggisstefnu Drumandbytes](https://github.com/drumandbytes/.github/blob/main/SECURITY.md). Láttu aldrei lykilorð eða aðgangslykil fylgja.

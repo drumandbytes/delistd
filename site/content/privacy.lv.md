@@ -20,9 +20,23 @@ brokeriem tie rakstījuši, jo mēs nekad to nesaņemam.
 Tas nav solījums par mūsu nodomiem; tā ir īpašība tam, kā šī lieta ir
 uzbūvēta, un to var pārbaudīt pirmkodā.
 
+### Kas atstāj jūsu datoru
+
+Šie ir vienīgie savienojumi, ko izveido Delistd. Katrs ir redzams pirmkodā.
+
+| Uz kurieni | Ko tas saņem | Kad |
+| --- | --- | --- |
+| Jūsu e-pasta pakalpojumu sniedzējs | Jūsu nosūtītie dzēšanas pieprasījumi (SMTP) un pieteikšanās atbilžu lasīšanai (IMAP) | Kad sūtāt vai meklējat atbildes |
+| Datu starpnieki | Pats pieprasījums: jūsu vārds un ievadītā informācija, pa e-pastu no jūsu pašu pastkastes. Atteikšanās veidlapas un apstiprinājuma saites tiek atvērtas starpnieka vietnē | Kad sūtāt, aizpildāt veidlapu vai apstiprināt saiti |
+| GitHub (`raw.githubusercontent.com`) | Publiskā starpnieku saraksta lejupielāde. Nekādu jūsu datu; pieprasījumā norādīts tikai `delistd-update-brokers` | Tikai tad, kad palaižat `update-brokers` vai nospiežat pogu Iestatījumos |
+| Microsoft | Pieteikšanās Outlook.com, Hotmail un Live kontiem | Pieteikšanās brīdī un kad pilnvara tiek atjaunota |
+| Jūsu MI asistents | Ko atgriež rīki, ja palaižat `delistd mcp` un apstiprināt partiju | Tikai tik ilgi, kamēr darbojas `delistd mcp` |
+
+Nekas cits netiek kontaktēts. Delistd nepārbauda jaunas versijas, neielādē fontus vai skriptus no citām vietnēm un nesūta avāriju pārskatus. [Drošības un privātuma modelis](https://github.com/drumandbytes/delistd/blob/main/docs/security.md) norāda, kur katrs no šiem punktiem tiek nodrošināts kodā.
+
 ### Pierakstīšanās Outlook.com
 
-Microsoft Outlook.com, Hotmail un Live kontiem pieņem tikai OAuth. Ja izmantojat šo pierakstīšanos, jūs apstiprināt Delistd Microsoft paša lapā, un jūsu dators sazinās tieši ar Microsoft. Pierakstīšanās (atjaunošanas marķieris) tiek glabāta jūsu datorā, šifrēta kā parole, un izmantota tikai jūsu pieprasījumu sūtīšanai un atbilžu lasīšanai. Drumandbytes reģistrēja lietotni “Delistd” pie Microsoft, bet nesaņem ne marķierus, ne pastu, ne sarakstu ar to, kas pierakstījies. Microsoft kā jūsu konta nodrošinātājs apstrādā pierakstīšanos saskaņā ar saviem privātuma noteikumiem. Microsoft savā apstiprināšanas lapā atzīmē lietotni kā nepārbaudīta izdevēja lietotni. Delistd varat atsaukt jebkurā laikā sava Microsoft konta lietotņu atļaujās.
+Microsoft Outlook.com, Hotmail un Live kontiem pieņem tikai OAuth. Ja izmantojat šo pierakstīšanos, jūs apstiprināt Delistd Microsoft paša lapā, un jūsu dators sazinās tieši ar Microsoft. Pierakstīšanās (atjaunošanas marķieris) tiek glabāta jūsu datorā, šifrēta kā parole, un izmantota tikai jūsu pieprasījumu sūtīšanai un atbilžu lasīšanai. Drumandbytes reģistrēja lietotni “Delistd” pie Microsoft, bet nesaņem ne marķierus, ne pastu, ne sarakstu ar to, kas pierakstījies. Microsoft kā jūsu konta nodrošinātājs apstrādā pierakstīšanos saskaņā ar saviem privātuma noteikumiem. Microsoft savā apstiprināšanas lapā rāda lietotni kā verificēta izdevēja (Drumandbytes OÜ) lietotni. Delistd varat atsaukt jebkurā laikā sava Microsoft konta lietotņu atļaujās.
 
 ## Šī vietne
 

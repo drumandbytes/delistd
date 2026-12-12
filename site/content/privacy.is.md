@@ -20,9 +20,23 @@ hvaða gagnamiðlurum þeir hafa skrifað, því við fáum aldrei neitt af þv�
 Þetta er ekki loforð um fyrirætlanir okkar; það er eiginleiki þess hvernig forritið
 er smíðað og þú getur sannreynt það í frumkóðanum.
 
+### Hvað fer úr vélinni þinni
+
+Þetta eru einu tengingarnar sem Delistd myndar. Hver þeirra sést í frumkóðanum.
+
+| Til | Hvað það fær | Hvenær |
+| --- | --- | --- |
+| Tölvupóstveitan þín | Eyðingarbeiðnirnar sem þú sendir (SMTP) og innskráning til að lesa svörin (IMAP) | Þegar þú sendir eða leitar að svörum |
+| Gagnamiðlararnir | Beiðnin sjálf: nafnið þitt og upplýsingarnar sem þú slóst inn, með tölvupósti úr þínu eigin pósthólfi. Afskráningareyðublöð og staðfestingartenglar opnast á vefsvæði miðlarans | Þegar þú sendir, fyllir út eyðublað eða staðfestir tengil |
+| GitHub (`raw.githubusercontent.com`) | Niðurhal á opinbera miðlaralistanum. Engar upplýsingar um þig; beiðnin tilgreinir aðeins `delistd-update-brokers` | Aðeins þegar þú keyrir `update-brokers` eða ýtir á hnappinn í Stillingum |
+| Microsoft | Innskráningin, fyrir Outlook.com-, Hotmail- og Live-reikninga | Við innskráningu og þegar aðgangslyklinum er endurnýjað |
+| Gervigreindaraðstoðarmaðurinn þinn | Það sem verkfærin skila, ef þú keyrir `delistd mcp` og samþykkir lotu | Aðeins á meðan `delistd mcp` er í gangi |
+
+Ekkert annað er haft samband við. Delistd athugar ekki hvort nýjar útgáfur séu til, hleður ekki letri eða skriftum frá öðrum vefsvæðum og sendir ekki hrunskýrslur. [Öryggis- og persónuverndarlíkanið](https://github.com/drumandbytes/delistd/blob/main/docs/security.md) sýnir hvar hvert þessara atriða er framfylgt í kóðanum.
+
 ### Innskráning á Outlook.com
 
-Microsoft tekur aðeins við OAuth fyrir Outlook.com-, Hotmail- og Live-reikninga. Ef þú notar þá innskráningu samþykkirðu Delistd á síðu Microsoft sjálfs og tölvan þín talar beint við Microsoft. Innskráningin (endurnýjunarteikn, e. refresh token) er geymd á tölvunni þinni, dulkóðuð eins og lykilorð, og notuð eingöngu til að senda beiðnirnar þínar og lesa svör. Drumandbytes skráði „Delistd“-forritið hjá Microsoft en fær engin teikn, engan póst og engan lista yfir þá sem skráðu sig inn. Microsoft, sem þjónustuveitandi reikningsins þíns, vinnur með innskráninguna samkvæmt eigin persónuverndarskilmálum. Microsoft merkir forritið sem frá óstaðfestum útgefanda á samþykktarsíðu sinni. Þú getur afturkallað Delistd hvenær sem er í forritaheimildum Microsoft-reikningsins þíns.
+Microsoft tekur aðeins við OAuth fyrir Outlook.com-, Hotmail- og Live-reikninga. Ef þú notar þá innskráningu samþykkirðu Delistd á síðu Microsoft sjálfs og tölvan þín talar beint við Microsoft. Innskráningin (endurnýjunarteikn, e. refresh token) er geymd á tölvunni þinni, dulkóðuð eins og lykilorð, og notuð eingöngu til að senda beiðnirnar þínar og lesa svör. Drumandbytes skráði „Delistd“-forritið hjá Microsoft en fær engin teikn, engan póst og engan lista yfir þá sem skráðu sig inn. Microsoft, sem þjónustuveitandi reikningsins þíns, vinnur með innskráninguna samkvæmt eigin persónuverndarskilmálum. Microsoft sýnir forritið á samþykktarsíðu sinni sem frá staðfestum útgefanda (Drumandbytes OÜ). Þú getur afturkallað Delistd hvenær sem er í forritaheimildum Microsoft-reikningsins þíns.
 
 ## Þessi vefur
 

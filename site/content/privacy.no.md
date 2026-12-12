@@ -21,6 +21,20 @@ mottar noe av det.
 Det er ikke et løfte om hva vi har tenkt; det er en egenskap ved hvordan
 verktøyet er bygget, og du kan kontrollere det i kildekoden.
 
+### Hva som forlater maskinen din
+
+Dette er de eneste tilkoblingene Delistd oppretter. Hver av dem kan sees i kildekoden.
+
+| Til | Hva den får | Når |
+| --- | --- | --- |
+| E-postleverandøren din | Slettekravene du sender (SMTP), og en pålogging for å lese svarene (IMAP) | Når du sender eller søker etter svar |
+| Datameglerne | Selve forespørselen: navnet ditt og opplysningene du har skrevet inn, på e-post fra din egen postboks. Opt-out-skjemaer og bekreftelseslenker åpnes på meglerens eget nettsted | Når du sender, fyller ut et skjema eller bekrefter en lenke |
+| GitHub (`raw.githubusercontent.com`) | En nedlasting av den offentlige meglerlisten. Ingen av opplysningene dine; forespørselen sier bare `delistd-update-brokers` | Bare når du kjører `update-brokers` eller trykker på knappen i Innstillinger |
+| Microsoft | Påloggingen, for Outlook.com-, Hotmail- og Live-kontoer | Ved pålogging og når tokenet fornyes |
+| AI-assistenten din | Det verktøyene returnerer, hvis du kjører `delistd mcp` og godkjenner en batch | Bare mens `delistd mcp` kjører |
+
+Ingenting annet kontaktes. Delistd sjekker ikke etter nye versjoner, laster ikke skrifter eller skript fra andre nettsteder og sender ikke krasjrapporter. [Sikkerhets- og personvernmodellen](https://github.com/drumandbytes/delistd/blob/main/docs/security.md) viser hvor hvert av disse punktene håndheves i koden.
+
 ### Pålogging til Outlook.com
 
 Microsoft godtar bare OAuth for Outlook.com-, Hotmail- og Live-kontoer. Hvis du
@@ -30,8 +44,7 @@ lagres på datamaskinen din, kryptert som et passord, og brukes bare til å send
 forespørslene dine og lese svar. Drumandbytes har registrert «Delistd»-appen hos
 Microsoft, men mottar ingen tokens, ingen e-post og ingen liste over hvem som har
 logget inn. Microsoft, som leverandør av kontoen din, behandler påloggingen etter
-sine egne personvernvilkår. Microsoft merker appen som fra en ubekreftet utgiver
-på godkjenningssiden sin. Du kan når som helst trekke tilbake Delistd i
+sine egne personvernvilkår. Microsoft viser appen på godkjenningssiden sin som fra en bekreftet utgiver (Drumandbytes OÜ). Du kan når som helst trekke tilbake Delistd i
 apptillatelsene til Microsoft-kontoen din.
 
 ## Dette nettstedet

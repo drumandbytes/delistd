@@ -20,9 +20,23 @@ kuriems brokeriams jie rašė, nes nieko iš to negauname.
 Tai nėra pažadas dėl mūsų ketinimų; tai savybė, kaip viskas
 sukurta, ir galite ją patikrinti šaltinio kode.
 
+### Kas palieka jūsų kompiuterį
+
+Tai vieninteliai ryšiai, kuriuos užmezga Delistd. Kiekvieną galima matyti šaltinio kode.
+
+| Kam | Ką gauna | Kada |
+| --- | --- | --- |
+| Jūsų el. pašto paslaugų teikėjas | Jūsų siunčiami prašymai ištrinti duomenis (SMTP) ir prisijungimas atsakymams skaityti (IMAP) | Kai siunčiate arba ieškote atsakymų |
+| Duomenų tarpininkai | Pats prašymas: jūsų vardas ir įvesti duomenys, el. paštu iš jūsų pačių pašto dėžutės. Atsisakymo formos ir patvirtinimo nuorodos atidaromos tarpininko svetainėje | Kai siunčiate, pildote formą ar patvirtinate nuorodą |
+| „GitHub“ (`raw.githubusercontent.com`) | Viešo tarpininkų sąrašo atsisiuntimas. Jokių jūsų duomenų; užklausoje nurodoma tik `delistd-update-brokers` | Tik kai paleidžiate `update-brokers` arba paspaudžiate mygtuką Nustatymuose |
+| „Microsoft“ | Prisijungimas „Outlook.com“, „Hotmail“ ir „Live“ paskyroms | Prisijungiant ir atnaujinant prieigos raktą |
+| Jūsų dirbtinio intelekto asistentas | Tai, ką grąžina įrankiai, jei paleidžiate `delistd mcp` ir patvirtinate paketą | Tik kol veikia `delistd mcp` |
+
+Su niekuo kitu nesisiekiama. Delistd netikrina naujų versijų, neįkelia šriftų ar scenarijų iš kitų svetainių ir nesiunčia strigčių ataskaitų. [Saugumo ir privatumo modelis](https://github.com/drumandbytes/delistd/blob/main/docs/security.md) nurodo, kur kiekvienas šių punktų užtikrinamas kode.
+
 ### Prisijungimas prie Outlook.com
 
-Microsoft Outlook.com, Hotmail ir Live paskyroms priima tik OAuth. Jei naudojate šį prisijungimą, patvirtinate Delistd Microsoft puslapyje ir jūsų kompiuteris bendrauja tiesiai su Microsoft. Prisijungimas (atnaujinimo prieigos raktas) saugomas jūsų kompiuteryje, užšifruotas kaip slaptažodis, ir naudojamas tik jūsų prašymams siųsti bei atsakymams skaityti. Drumandbytes užregistravo programą „Delistd“ pas Microsoft, bet negauna jokių raktų, jokių laiškų ir jokio sąrašo, kas prisijungė. Microsoft, kaip jūsų paskyros teikėjas, tvarko prisijungimą pagal savo privatumo sąlygas. Patvirtinimo puslapyje Microsoft pažymi programą kaip neverifikuoto leidėjo. Delistd galite bet kada atšaukti savo Microsoft paskyros programų leidimuose.
+Microsoft Outlook.com, Hotmail ir Live paskyroms priima tik OAuth. Jei naudojate šį prisijungimą, patvirtinate Delistd Microsoft puslapyje ir jūsų kompiuteris bendrauja tiesiai su Microsoft. Prisijungimas (atnaujinimo prieigos raktas) saugomas jūsų kompiuteryje, užšifruotas kaip slaptažodis, ir naudojamas tik jūsų prašymams siųsti bei atsakymams skaityti. Drumandbytes užregistravo programą „Delistd“ pas Microsoft, bet negauna jokių raktų, jokių laiškų ir jokio sąrašo, kas prisijungė. Microsoft, kaip jūsų paskyros teikėjas, tvarko prisijungimą pagal savo privatumo sąlygas. Patvirtinimo puslapyje Microsoft rodo programą kaip patikrinto leidėjo (Drumandbytes OÜ). Delistd galite bet kada atšaukti savo Microsoft paskyros programų leidimuose.
 
 ## Ši svetainė
 

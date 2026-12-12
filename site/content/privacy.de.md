@@ -22,6 +22,20 @@ haben, weil wir nichts davon je erhalten.
 Das ist kein Versprechen über unsere Absichten, sondern eine Eigenschaft der
 Bauweise, und Sie können es im Quellcode nachprüfen.
 
+### Was Ihren Rechner verlässt
+
+Das sind die einzigen Verbindungen, die Delistd herstellt. Jede ist im Quellcode nachvollziehbar.
+
+| An | Was es erhält | Wann |
+| --- | --- | --- |
+| Ihr E-Mail-Anbieter | Die Löschanfragen, die Sie senden (SMTP), und ein Login zum Lesen der Antworten (IMAP) | Wenn Sie senden oder nach Antworten suchen |
+| Die Datenbroker | Die Anfrage selbst: Ihr Name und die Angaben, die Sie eingegeben haben, per E-Mail aus Ihrem eigenen Postfach. Opt-out-Formulare und Bestätigungslinks öffnen sich auf der eigenen Website des Brokers | Wenn Sie senden, ein Formular ausfüllen oder einen Link bestätigen |
+| GitHub (`raw.githubusercontent.com`) | Ein Download der öffentlichen Broker-Liste. Keine Ihrer Angaben; die Anfrage enthält nur `delistd-update-brokers` | Nur wenn Sie `update-brokers` ausführen oder in den Einstellungen auf die Schaltfläche klicken |
+| Microsoft | Die Anmeldung, bei Outlook.com-, Hotmail- und Live-Konten | Bei der Anmeldung und wenn das Token erneuert wird |
+| Ihr KI-Assistent | Was die Tools zurückgeben, wenn Sie `delistd mcp` ausführen und einen Stapel freigeben | Nur solange `delistd mcp` läuft |
+
+Sonst wird nichts kontaktiert. Delistd prüft nicht auf neue Versionen, lädt keine Schriften oder Skripte von anderen Websites und sendet keine Absturzberichte. Das [Sicherheits- und Datenschutzmodell](https://github.com/drumandbytes/delistd/blob/main/docs/security.md) nennt, wo jeder dieser Punkte im Code durchgesetzt wird.
+
 ### Anmeldung bei Outlook.com
 
 Microsoft akzeptiert für Outlook.com-, Hotmail- und Live-Konten nur OAuth. Wenn
@@ -32,8 +46,7 @@ verschlüsselt, und nur zum Senden Ihrer Anfragen und zum Lesen der Antworten
 verwendet. Drumandbytes hat die App „Delistd“ bei Microsoft registriert, erhält
 aber keine Tokens, keine E-Mails und keine Liste, wer sich angemeldet hat.
 Microsoft verarbeitet als Anbieter Ihres Kontos die Anmeldung nach den eigenen
-Datenschutzbestimmungen. Microsoft kennzeichnet die App auf seiner
-Genehmigungsseite als von einem nicht verifizierten Herausgeber. Sie können
+Datenschutzbestimmungen. Microsoft zeigt die App auf seiner Genehmigungsseite als von einem verifizierten Herausgeber an (Drumandbytes OÜ). Sie können
 Delistd jederzeit in den App-Berechtigungen Ihres Microsoft-Kontos widerrufen.
 
 ## Diese Website
