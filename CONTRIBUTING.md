@@ -82,6 +82,8 @@ A single maintainer reviews every PR; expect a first response within a few days.
 
 Go code follows [Effective Go](https://go.dev/doc/effective_go) and the [Go Code Review Comments](https://go.dev/wiki/CodeReviewComments), plus the project conventions in [docs/code-patterns.md](docs/code-patterns.md). CI enforces the mechanical part: `gofmt` and `golangci-lint` (errcheck, govet, staticcheck, unused, gosec; see `.golangci.yml`) must report nothing, and a `//nolint` needs a reason after it. Run `golangci-lint run` and `gofmt -l .` before opening a PR.
 
+New source files (Go, JavaScript, CSS, shell, HTML templates) start with a copyright and licence header: `Copyright the Delistd contributors.` and `SPDX-License-Identifier: MIT`, in the file's own comment syntax. Copy it from a neighbour; a test in `scripts/spdx` fails the build when one is missing.
+
 ## Code review
 
 Every change goes through a pull request, including the maintainer's own. The reviewer checks that:
