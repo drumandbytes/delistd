@@ -1,6 +1,6 @@
 # Security and privacy model
 
-What Delistd stores, what leaves your machine, and which checks stand between untrusted input (broker replies, the downloaded broker list, a web page) and your personal data. Everything here is enforced in code; the packages are named so you can check.
+What Delistd stores, what leaves your machine, and which checks stand between untrusted input (broker replies, the downloaded broker list, a web page) and your personal data. Everything here is enforced in code; the packages are named so you can check. [assurance-case.md](assurance-case.md) argues why these checks are enough: the threat model, the trust boundaries and the design principles behind them.
 
 ## What leaves your machine
 

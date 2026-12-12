@@ -3,7 +3,7 @@ title: "Roadmap"
 description: "What Delistd is working on next, what it is considering, and what has shipped. Themes without dates."
 ---
 
-This is a list of intentions with no dates, and none of it is a promise. What has already shipped is in the [changelog](/changelog/). Ideas and votes are welcome in [Discussions](https://github.com/drumandbytes/delistd/discussions).
+This is a list of intentions with no dates, and none of it is a promise. It covers what the project means to do, and not to do, over roughly the next year. What has already shipped is in the [changelog](/changelog/). Ideas and votes are welcome in [Discussions](https://github.com/drumandbytes/delistd/discussions).
 
 ## Next: version 4.0
 
@@ -16,6 +16,11 @@ A major release, because both items below become part of the [stability contract
 - An optional notice that a new list is out. It is off by default and asks once. Turning it on means the app fetches one small file at most once a day, and the [privacy page](/privacy/) will say so. Without it, nothing is contacted unless you press the update button.
 
 **MCP server out of experimental.** `delistd mcp` becomes stable once its tool names and arguments have gone several minor releases without a change. Until then it stays outside the contract.
+
+## Not planned
+
+- **A hosted version.** There is no account, sync or telemetry, and the project never receives your data. A service that held your details would break that, so Delistd stays something you run yourself.
+- **Anything that phones home.** The only optional outbound check on the roadmap is the broker-list notice above, and it is off by default.
 
 ## Considering
 
