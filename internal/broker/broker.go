@@ -135,7 +135,7 @@ func (db *BrokerDatabase) Save(path string) error {
 func (db *BrokerDatabase) SaveWithBackup(path string) error {
 	switch prev, err := os.ReadFile(path); {
 	case err == nil:
-		if err := os.WriteFile(path+".bak", prev, 0o644); err != nil {
+		if err := os.WriteFile(path+".bak", prev, 0o600); err != nil {
 			return fmt.Errorf("failed to create backup: %w", err)
 		}
 	case !os.IsNotExist(err):

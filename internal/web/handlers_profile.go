@@ -27,7 +27,7 @@ func (s *Server) handleAPISwitchProfile(w http.ResponseWriter, r *http.Request) 
 	if cfg := s.getConfig(); cfg != nil {
 		for _, p := range cfg.GetProfiles() {
 			if p.ID == id {
-				http.SetCookie(w, &http.Cookie{
+				http.SetCookie(w, &http.Cookie{ //nolint:gosec // carries no secret, see activeProfileCookie
 					Name:     activeProfileCookie,
 					Value:    id,
 					Path:     "/",
@@ -356,7 +356,7 @@ func (s *Server) handleSettingsProfileDelete(w http.ResponseWriter, r *http.Requ
 	// of leaving it pointing at an ID that no longer resolves - activeProfile
 	// falls back to the first configured profile once it's gone.
 	if cookie, err := r.Cookie(activeProfileCookie); err == nil && strings.EqualFold(cookie.Value, id) {
-		http.SetCookie(w, &http.Cookie{
+		http.SetCookie(w, &http.Cookie{ //nolint:gosec // carries no secret, see activeProfileCookie
 			Name:     activeProfileCookie,
 			Value:    "",
 			Path:     "/",

@@ -306,7 +306,7 @@ func (s *Server) getOrCreateSession(w http.ResponseWriter, r *http.Request) *Ses
 	}
 
 	// Set secure session cookie (ID only, no credentials)
-	http.SetCookie(w, &http.Cookie{
+	http.SetCookie(w, &http.Cookie{ //nolint:gosec // setup-session ID on a localhost HTTP UI; HttpOnly and SameSite=Strict are set
 		Name:     "delistd_session",
 		Value:    sessionID,
 		Path:     "/",
@@ -320,7 +320,7 @@ func (s *Server) getOrCreateSession(w http.ResponseWriter, r *http.Request) *Ses
 	// updateSession(r) right after this, and on a fresh install r has no
 	// session cookie yet - without this the profile never persists and the
 	// wizard loops back to step one.
-	r.AddCookie(&http.Cookie{Name: "delistd_session", Value: sessionID})
+	r.AddCookie(&http.Cookie{Name: "delistd_session", Value: sessionID}) //nolint:gosec // setup-session ID on a localhost HTTP UI; HttpOnly and SameSite=Strict are set
 
 	return s.sessions.Get(sessionID)
 }
@@ -347,7 +347,7 @@ func (s *Server) clearSession(w http.ResponseWriter, r *http.Request) {
 		s.sessions.Delete(cookie.Value)
 	}
 
-	http.SetCookie(w, &http.Cookie{
+	http.SetCookie(w, &http.Cookie{ //nolint:gosec // setup-session ID on a localhost HTTP UI; HttpOnly and SameSite=Strict are set
 		Name:     "delistd_session",
 		Value:    "",
 		Path:     "/",

@@ -39,7 +39,7 @@ func optionFields(cfg *config.Config) (before []optField, after []optField) {
 			Hint: "gdpr goes out in the broker's own language when a translation exists, otherwise in English. ccpa, cpa (Colorado), generic and custom are always English."},
 		{Label: "Custom template text", ID: "opt-custom", Name: "custom_template", Kind: "textarea", Value: o.CustomTemplate, Class: "font-mono text-xs",
 			Placeholder: "Subject: Data erasure request\n\nTo {{.BrokerName}},\n...\n{{.FullName}}",
-			Hint: template.HTML(`Used when the template above is "custom". An optional first line <code>Subject: ...</code> sets the subject. Fields: ` +
+			Hint: template.HTML(`Used when the template above is "custom". An optional first line <code>Subject: ...</code> sets the subject. Fields: ` + //nolint:gosec // literal markup, no user input
 				template.HTMLEscapeString(customFields))},
 		{Label: "Rate Limit (ms between emails)", ID: "opt-rate", Name: "rate_limit_ms", Kind: "input", Type: "number", Attrs: `min="0"`, Value: strconv.Itoa(o.RateLimitMs),
 			Hint: "Pause between sends, to stay under your provider's rate limits."},

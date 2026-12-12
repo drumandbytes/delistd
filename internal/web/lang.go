@@ -73,7 +73,7 @@ func (s *Server) handleAPISetLang(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if l := r.FormValue("lang"); i18n.Supported(l) {
-		http.SetCookie(w, &http.Cookie{Name: langCookie, Value: l, Path: "/", SameSite: http.SameSiteLaxMode, MaxAge: 365 * 24 * 60 * 60})
+		http.SetCookie(w, &http.Cookie{Name: langCookie, Value: l, Path: "/", SameSite: http.SameSiteLaxMode, MaxAge: 365 * 24 * 60 * 60}) //nolint:gosec // language choice carries no secret
 	}
 	redirect := localPath(r.FormValue("redirect"))
 	if redirect == "" {

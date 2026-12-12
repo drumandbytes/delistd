@@ -50,6 +50,8 @@ var iconPaths = map[string][]string{
 
 // icon renders one of iconPaths with the given CSS classes. An unknown name
 // renders nothing.
+//
+//nolint:gosec // every argument is passed through html.EscapeString; paths are package constants
 func icon(name, class string) template.HTML {
 	if name == "github" {
 		return template.HTML(`<svg class="` + html.EscapeString(class) + `" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="` + githubPath + `"/></svg>`)
@@ -67,6 +69,8 @@ func icon(name, class string) template.HTML {
 
 // spinner is the animated busy indicator HTMX shows while a request runs; id
 // lets hx-indicator point at it.
+//
+//nolint:gosec // every argument is passed through html.EscapeString; paths are package constants
 func spinner(id, class string) template.HTML {
 	return template.HTML(fmt.Sprintf(`<svg id="%s" class="htmx-indicator %s animate-spin" fill="none" viewBox="0 0 24 24" aria-hidden="true">`+
 		`<circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>`+
@@ -76,6 +80,8 @@ func spinner(id, class string) template.HTML {
 
 // card opens a card, with a heading when title is not empty; {{endcard}}
 // closes it. A card is the page's basic block: a bordered panel with padding.
+//
+//nolint:gosec // every argument is passed through html.EscapeString; paths are package constants
 func card(title string, class ...string) template.HTML {
 	pad := "p-6"
 	if len(class) > 0 {
@@ -100,13 +106,15 @@ func dict(pairs ...any) (map[string]any, error) {
 		if !ok {
 			return nil, fmt.Errorf("dict: key %v is not a string", pairs[i])
 		}
-		m[key] = pairs[i+1]
+		m[key] = pairs[i+1] //nolint:gosec // len(pairs) is even (checked above)
 	}
 	return m, nil
 }
 
 // section opens a settings-style card: an icon beside a heading and an
 // optional line under it, then {{endcard}}. id makes the card a link target.
+//
+//nolint:gosec // every argument is passed through html.EscapeString; paths are package constants
 func section(iconName, title, subtitle string, id ...string) template.HTML {
 	attr := ""
 	if len(id) > 0 && id[0] != "" {
@@ -121,6 +129,8 @@ func section(iconName, title, subtitle string, id ...string) template.HTML {
 }
 
 // badge is a small status label: kind is success, warning, error or neutral.
+//
+//nolint:gosec // every argument is passed through html.EscapeString; paths are package constants
 func badge(kind, text string) template.HTML {
 	return template.HTML(`<span class="badge badge-` + html.EscapeString(kind) + `">` + html.EscapeString(text) + `</span>`)
 }

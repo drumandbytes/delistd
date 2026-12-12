@@ -34,7 +34,7 @@ type Endpoints struct {
 
 // MicrosoftConsumers is Outlook.com / Hotmail / Live. IMAP and SMTP share one
 // resource, so a single token covers both.
-var MicrosoftConsumers = Endpoints{
+var MicrosoftConsumers = Endpoints{ //nolint:gosec // public Microsoft endpoint URLs
 	DeviceCode: "https://login.microsoftonline.com/consumers/oauth2/v2.0/devicecode",
 	Token:      "https://login.microsoftonline.com/consumers/oauth2/v2.0/token",
 	Scopes: []string{

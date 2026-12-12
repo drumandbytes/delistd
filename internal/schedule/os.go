@@ -369,10 +369,10 @@ WantedBy=timers.target
 }
 
 func writeFile(path, content string) error {
-	if err := os.MkdirAll(filepath.Dir(path), 0755); err != nil {
+	if err := os.MkdirAll(filepath.Dir(path), 0755); err != nil { //nolint:gosec // user unit and LaunchAgent files are 0755/0644 by convention and hold no secrets
 		return fmt.Errorf("failed to create %s: %w", filepath.Dir(path), err)
 	}
-	if err := os.WriteFile(path, []byte(content), 0644); err != nil {
+	if err := os.WriteFile(path, []byte(content), 0644); err != nil { //nolint:gosec // user unit and LaunchAgent files are 0755/0644 by convention and hold no secrets
 		return fmt.Errorf("failed to write %s: %w", path, err)
 	}
 	return nil
