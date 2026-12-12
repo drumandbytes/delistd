@@ -37,3 +37,7 @@ The list decides where your data is mailed. An update is validated before it rep
 The daily limit (450 by default) is counted for the whole mailbox: profiles that send from the same account share it, and so do account deletion emails. Delistd stops after three authentication failures in a row.
 
 Full detail is in the [security documentation](https://github.com/drumandbytes/delistd/blob/main/docs/security.md). To report a problem, open a [GitHub issue](https://github.com/drumandbytes/delistd/issues) or write to {{< param supportEmail >}}.
+
+## Reporting a vulnerability
+
+Don't open a public issue for a security vulnerability. Use [private vulnerability reporting](https://github.com/drumandbytes/delistd/security/advisories/new) on GitHub, or email contact@drumandbytes.com. You get an acknowledgement within 5 working days and an initial assessment within 10. Fixes are credited in the release notes. The full policy is in the [Drumandbytes security policy](https://github.com/drumandbytes/.github/blob/main/SECURITY.md). Never include a password or token.
