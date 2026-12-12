@@ -5,7 +5,7 @@
 {{- range $versions }}{{ if eq .slug $cur }}{{ $current = . }}{{ end }}{{ end -}}
 <div class="docs-bar">
   <label for="docs-version">{{ i18n "docs_version" }}</label>
-  <select id="docs-version" aria-label="{{ i18n "docs_version_aria" }}" onchange="location.href=this.value">
+  <select id="docs-version" aria-label="{{ i18n "docs_version_aria" }}">
     {{- range $versions }}
     {{- $target := printf "/docs/%s/" .slug }}
     {{- if and $page (in (.pages | default slice) $page) }}{{ $target = printf "/docs/%s/%s/" .slug $page }}{{ end }}
