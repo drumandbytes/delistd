@@ -74,3 +74,7 @@ The list decides where your personal data is mailed, so updates are guarded:
 ## Reporting a problem
 
 Open a GitHub issue, or write to support@drumandbytes.com if you don't use GitHub. Never paste a password or token.
+
+### A security vulnerability
+
+Don't open a public issue. Use [private vulnerability reporting](https://github.com/drumandbytes/delistd/security/advisories/new) on GitHub, or email contact@drumandbytes.com. You get an acknowledgement within 5 working days and an initial assessment within 10. The full policy is in the [Drumandbytes security policy](https://github.com/drumandbytes/.github/blob/main/SECURITY.md).
