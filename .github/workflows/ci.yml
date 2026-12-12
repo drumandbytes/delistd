@@ -162,6 +162,33 @@ jobs:
   # The shared go-ci job covers Linux amd64. Release binaries also ship for
   # macOS, Windows and Linux arm64, so run the tests there too (no -race:
   # that needs cgo, and the release builds don't use it).
+  # Dynamic analysis of the code that reads untrusted input: 30 seconds of Go
+  # fuzzing on each target. A failure leaves the input in testdata/fuzz;
+  # commit it so the ordinary tests keep checking it.
+  fuzz:
+    name: Fuzz untrusted input
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+
+      - name: Reply classifier
+        run: go test ./internal/inbox -run '^$' -fuzz '^FuzzClassifyResponse$' -fuzztime 30s
+      - name: Broker list parser
+        run: go test ./internal/broker -run '^$' -fuzz '^FuzzParse$' -fuzztime 30s
+      - name: Broker address check
+        run: go test ./internal/broker -run '^$' -fuzz '^FuzzIsValidEmail$' -fuzztime 30s
+      - name: Redirect guard
+        run: go test ./internal/web -run '^$' -fuzz '^FuzzLocalPath$' -fuzztime 30s
+
   cross-platform:
     name: Test on ${{ matrix.os }}
     needs: changes

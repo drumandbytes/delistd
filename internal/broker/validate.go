@@ -41,6 +41,10 @@ var (
 // net/mail, and free of the characters that would add recipients or
 // query parameters to a mailto: link (",;?&").
 func isValidEmail(raw string) bool {
+	// TrimSpace below would forgive a trailing CR or LF, which then rides along in the stored address.
+	if strings.ContainsAny(raw, "\r\n") {
+		return false
+	}
 	s := strings.TrimSpace(raw)
 	if !plausibleEmail.MatchString(s) || strings.ContainsAny(s, ",;?&") {
 		return false
