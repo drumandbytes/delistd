@@ -22,6 +22,7 @@ func scriptedSecrets(t *testing.T, answers ...string) {
 	t.Cleanup(func() { readSecret = old; config.SetPassphrase("") })
 }
 
+//nolint:gosec // test fixture, not a credential
 const passphraseTestConfig = `profiles:
   - id: default
     first_name: Jane

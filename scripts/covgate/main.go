@@ -201,7 +201,7 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
-	diff, err := exec.Command("git", "diff", "-U0", *base+"...HEAD", "--", "*.go", ":!*_test.go").Output()
+	diff, err := exec.Command("git", "diff", "-U0", *base+"...HEAD", "--", "*.go", ":!*_test.go").Output() //nolint:gosec // test runs a fixed command
 	if err != nil {
 		log.Fatalf("git diff against %s: %v", *base, err)
 	}
@@ -213,7 +213,7 @@ func main() {
 		pct(projCov, projAll), *projectMin, pct(patchCov, patchAll), patchAll, *patchMin)
 	fmt.Print(summary)
 	if path := os.Getenv("GITHUB_STEP_SUMMARY"); path != "" {
-		if f, err := os.OpenFile(path, os.O_APPEND|os.O_WRONLY, 0o644); err == nil {
+		if f, err := os.OpenFile(path, os.O_APPEND|os.O_WRONLY, 0o600); err == nil {
 			_, _ = fmt.Fprintf(f, "### Coverage gate\n\n```\n%s```\n", summary)
 			_ = f.Close()
 		}

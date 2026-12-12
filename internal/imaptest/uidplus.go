@@ -68,7 +68,7 @@ func (e *expunge) expunge(conn server.Conn) error {
 			deleted = deleted || f == imap.DeletedFlag
 		}
 		if deleted && (e.cmd.SeqSet == nil || e.cmd.SeqSet.Contains(m.Uid)) {
-			gone = append(gone, uint32(i+1-len(gone))) // later numbers shift down as earlier ones go
+			gone = append(gone, uint32(i+1-len(gone))) //nolint:gosec // bounded test value; later numbers shift down as earlier ones go
 			continue
 		}
 		kept = append(kept, m)

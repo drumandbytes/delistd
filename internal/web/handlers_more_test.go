@@ -30,7 +30,7 @@ func sessionRequest(t *testing.T, s *Server, method, target string, fill func(*S
 		t.Fatal(err)
 	}
 	s.sessions.Update(id, fill)
-	req.AddCookie(&http.Cookie{Name: "delistd_session", Value: id})
+	req.AddCookie(&http.Cookie{Name: "delistd_session", Value: id}) //nolint:gosec // test client cookie
 	return req
 }
 
@@ -338,7 +338,7 @@ func TestExportPreservesProfileScope(t *testing.T) {
 		t.Fatal(err)
 	}
 	req := loopbackRequest(http.MethodGet, "/export?format=json", nil)
-	req.AddCookie(&http.Cookie{Name: activeProfileCookie, Value: "default"})
+	req.AddCookie(&http.Cookie{Name: activeProfileCookie, Value: "default"}) //nolint:gosec // test client cookie
 	rec := serve(s, req)
 	if strings.Contains(rec.Body.String(), `"broker_id": "spokeo"`) {
 		t.Error("export leaked another profile's requests")

@@ -237,7 +237,7 @@ func TestErrorStatusPagesAndFragmentsStayHTMLAndTranslated(t *testing.T) {
 	s.rateLimiter = NewRateLimiter(0, time.Minute)
 	req := loopbackRequest(http.MethodPost, "/unlock", strings.NewReader("passphrase=x"))
 	req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
-	req.AddCookie(&http.Cookie{Name: langCookie, Value: "de"})
+	req.AddCookie(&http.Cookie{Name: langCookie, Value: "de"}) //nolint:gosec // test client cookie
 	rec := httptest.NewRecorder()
 	s.setupRouter().ServeHTTP(rec, req)
 	if rec.Code != http.StatusTooManyRequests || !strings.Contains(rec.Body.String(), "Delistd entsperren") {

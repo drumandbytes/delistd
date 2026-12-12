@@ -50,7 +50,7 @@ func TestClickConfirmationLinkRedirectRules(t *testing.T) {
 		var hits int32
 		srv := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 			atomic.AddInt32(&hits, 1)
-			http.Redirect(w, r, r.URL.Path+"x", http.StatusFound)
+			http.Redirect(w, r, r.URL.Path+"x", http.StatusFound) //nolint:gosec // test redirect target is a fixed local URL
 		}))
 		defer srv.Close()
 		res, err := confirmHandler(t, srv).ClickConfirmationLink(srv.URL+"/a", true)
@@ -64,7 +64,7 @@ func TestClickConfirmationLinkRedirectRules(t *testing.T) {
 
 	t.Run("downgrade to http is refused", func(t *testing.T) {
 		srv := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-			http.Redirect(w, r, "http://"+strings.TrimPrefix(r.Host, "https://")+"/plain", http.StatusFound)
+			http.Redirect(w, r, "http://"+strings.TrimPrefix(r.Host, "https://")+"/plain", http.StatusFound) //nolint:gosec // test redirect target is a fixed local URL
 		}))
 		defer srv.Close()
 		res, err := confirmHandler(t, srv).ClickConfirmationLink(srv.URL+"/a", true)

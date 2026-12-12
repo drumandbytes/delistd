@@ -46,7 +46,7 @@ func markupSource(t *testing.T) string {
 		if err != nil || d.IsDir() || strings.HasSuffix(path, "_test.go") {
 			return err
 		}
-		b, _ := os.ReadFile(path)
+		b, _ := os.ReadFile(path) //nolint:gosec // test walks its own source tree
 		switch {
 		case strings.HasSuffix(path, ".html"):
 			sb.WriteString(tmplComment.ReplaceAllString(string(b), ""))
@@ -83,7 +83,7 @@ func TestTemplateUtilityClassesHaveRules(t *testing.T) {
 		if err != nil || d.IsDir() || !strings.HasSuffix(path, ".html") {
 			return err
 		}
-		b, _ := os.ReadFile(path)
+		b, _ := os.ReadFile(path) //nolint:gosec // test walks its own source tree
 		for _, m := range attr.FindAllStringSubmatch(string(b), -1) {
 			for _, tok := range strings.Fields(m[1]) {
 				if strings.Contains(tok, "{{") || strings.Contains(tok, "}}") || seen[tok] || !utility.MatchString(tok) {
@@ -106,7 +106,7 @@ func TestTemplateUtilityClassesHaveRules(t *testing.T) {
 		if err != nil || d.IsDir() || !strings.HasSuffix(path, ".go") || strings.HasSuffix(path, "_test.go") {
 			return err
 		}
-		b, _ := os.ReadFile(path)
+		b, _ := os.ReadFile(path) //nolint:gosec // test walks its own source tree
 		for _, m := range str.FindAllStringSubmatch(string(b), -1) {
 			for _, tok := range strings.Fields(m[1] + m[2]) {
 				if seen[tok] || !strings.Contains(tok, "-") || strings.HasSuffix(tok, "-src") || !utility.MatchString(tok) || strings.ContainsAny(tok, "{}<>=/\\") && !strings.HasPrefix(tok, "-") {
@@ -154,7 +154,7 @@ func TestTemplatesHaveNoInlineStyles(t *testing.T) {
 		if err != nil || d.IsDir() || !strings.HasSuffix(path, ".html") {
 			return err
 		}
-		b, _ := os.ReadFile(path)
+		b, _ := os.ReadFile(path) //nolint:gosec // test walks its own source tree
 		for _, m := range regexp.MustCompile(`style="[^"]*"`).FindAllString(string(b), -1) {
 			t.Errorf("%s: inline %s - add a class to app.css instead", path, m)
 		}

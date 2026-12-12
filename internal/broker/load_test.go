@@ -47,7 +47,7 @@ func TestLoadPrecedence(t *testing.T) {
 	if err := os.MkdirAll(filepath.Dir(userPath), 0o700); err != nil {
 		t.Fatal(err)
 	}
-	if err := os.WriteFile(userPath, []byte("brokers:\n  - {id: only, name: Only, email: a@b.c, region: us}\n"), 0o644); err != nil {
+	if err := os.WriteFile(userPath, []byte("brokers:\n  - {id: only, name: Only, email: a@b.c, region: us}\n"), 0o600); err != nil {
 		t.Fatal(err)
 	}
 	got, err := Load("")
@@ -60,7 +60,7 @@ func TestLoadPrecedence(t *testing.T) {
 
 	// Explicit override wins over both.
 	overridePath := filepath.Join(tmp, "override.yaml")
-	if err := os.WriteFile(overridePath, []byte("brokers:\n  - {id: ov1, name: O1, email: x@y.z, region: eu}\n  - {id: ov2, name: O2, email: p@q.r, region: eu}\n"), 0o644); err != nil {
+	if err := os.WriteFile(overridePath, []byte("brokers:\n  - {id: ov1, name: O1, email: x@y.z, region: eu}\n  - {id: ov2, name: O2, email: p@q.r, region: eu}\n"), 0o600); err != nil {
 		t.Fatal(err)
 	}
 	got, err = Load(overridePath)
@@ -94,7 +94,7 @@ func TestLoadList(t *testing.T) {
 
 	// configPath (options.broker_file) beats the verified list.
 	cfgList := filepath.Join(tmp, "cfg.yaml")
-	if err := os.WriteFile(cfgList, []byte("brokers:\n  - {id: c1, name: C1, email: a@b.c, region: us}\n"), 0o644); err != nil {
+	if err := os.WriteFile(cfgList, []byte("brokers:\n  - {id: c1, name: C1, email: a@b.c, region: us}\n"), 0o600); err != nil {
 		t.Fatal(err)
 	}
 	got, err := LoadList("", cfgList, "verified")
@@ -107,7 +107,7 @@ func TestLoadList(t *testing.T) {
 
 	// overridePath (--brokers) beats everything.
 	flagList := filepath.Join(tmp, "flag.yaml")
-	if err := os.WriteFile(flagList, []byte("brokers:\n  - {id: f1, name: F1, email: a@b.c, region: us}\n  - {id: f2, name: F2, email: d@e.f, region: us}\n"), 0o644); err != nil {
+	if err := os.WriteFile(flagList, []byte("brokers:\n  - {id: f1, name: F1, email: a@b.c, region: us}\n  - {id: f2, name: F2, email: d@e.f, region: us}\n"), 0o600); err != nil {
 		t.Fatal(err)
 	}
 	got, err = LoadList(flagList, cfgList, "verified")

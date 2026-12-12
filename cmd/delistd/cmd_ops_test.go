@@ -517,7 +517,7 @@ func TestDraftReportsAnUnwritableOutputFolder(t *testing.T) {
 	if err := os.MkdirAll(out, 0o500); err != nil {
 		t.Fatal(err)
 	}
-	t.Cleanup(func() { _ = os.Chmod(out, 0o700) })
+	t.Cleanup(func() { _ = os.Chmod(out, 0o700) }) //nolint:gosec // test fixture
 	if _, err := e.run(t, "", "draft", "acme", "--profile", "default", "-o", out); err == nil || !strings.Contains(err.Error(), "failed to write") {
 		t.Errorf("err = %v", err)
 	}

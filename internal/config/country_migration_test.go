@@ -70,10 +70,10 @@ func TestLoadCountryMigrationSurvivesWriteFailures(t *testing.T) {
 	t.Run("backup fails", func(t *testing.T) {
 		p := writeCfg(t, body)
 		dir := filepath.Dir(p)
-		if err := os.Chmod(dir, 0o500); err != nil {
+		if err := os.Chmod(dir, 0o500); err != nil { //nolint:gosec // test fixture
 			t.Fatal(err)
 		}
-		t.Cleanup(func() { _ = os.Chmod(dir, 0o700) })
+		t.Cleanup(func() { _ = os.Chmod(dir, 0o700) }) //nolint:gosec // test fixture
 		cfg, err := Load(p)
 		if err != nil || cfg.Profiles[0].Country != "DE" {
 			t.Fatalf("load = %v, %v", cfg, err)

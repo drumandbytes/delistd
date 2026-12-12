@@ -366,7 +366,7 @@ func TestHandleSettingsProfileDeleteClearsActiveProfileCookie(t *testing.T) {
 	s.configPath = filepath.Join(t.TempDir(), "config.yaml")
 
 	req := withURLParam(httptest.NewRequest(http.MethodPost, "/settings/profiles/spouse/delete", nil), "profileID", "spouse")
-	req.AddCookie(&http.Cookie{Name: activeProfileCookie, Value: "spouse"})
+	req.AddCookie(&http.Cookie{Name: activeProfileCookie, Value: "spouse"}) //nolint:gosec // test client cookie
 	rec := httptest.NewRecorder()
 	s.handleSettingsProfileDelete(rec, req)
 

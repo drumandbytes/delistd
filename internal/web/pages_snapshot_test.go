@@ -256,7 +256,7 @@ func TestPagesMatchSnapshot(t *testing.T) {
 		zw, _ := gzip.NewWriterLevel(&zb, 9)
 		_, _ = zw.Write(b)
 		_ = zw.Close()
-		if err := os.WriteFile(file, zb.Bytes(), 0o644); err != nil {
+		if err := os.WriteFile(file, zb.Bytes(), 0o600); err != nil {
 			t.Fatal(err)
 		}
 		return

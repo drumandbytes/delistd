@@ -30,7 +30,7 @@ func failInserts(t *testing.T, s *Server, table string) {
 		t.Fatal(err)
 	}
 	defer func() { _ = db.Close() }()
-	if _, err := db.Exec(`CREATE TRIGGER fail_ins BEFORE INSERT ON ` + table + ` BEGIN SELECT RAISE(ABORT, 'disk full'); END`); err != nil {
+	if _, err := db.Exec(`CREATE TRIGGER fail_ins BEFORE INSERT ON ` + table + ` BEGIN SELECT RAISE(ABORT, 'disk full'); END`); err != nil { //nolint:gosec // test query built from constants
 		t.Fatal(err)
 	}
 	s.historyStore = store

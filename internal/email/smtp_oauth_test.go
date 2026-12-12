@@ -172,7 +172,7 @@ func TestVerifyLoginFailureModes(t *testing.T) {
 	if err := NewSMTPSender(config.SMTPConfig{Host: "127.0.0.1", Port: 1, Username: "u", Password: "p"}, "").VerifyLogin(context.Background()); err == nil || !strings.Contains(err.Error(), "connection failed") {
 		t.Fatalf("unreachable: %v", err)
 	}
-	if err := NewSMTPSender(config.SMTPConfig{Host: "h", Port: 587, Username: "u", Password: "enc:v2:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="}, "").VerifyLogin(context.Background()); err == nil {
+	if err := NewSMTPSender(config.SMTPConfig{Host: "h", Port: 587, Username: "u", Password: "enc:v2:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="}, "").VerifyLogin(context.Background()); err == nil { //nolint:gosec // test fixture, not a credential
 		t.Fatal("a locked password must not verify")
 	}
 	fakeTokenServer(t, 400, map[string]any{"error": "invalid_grant"})

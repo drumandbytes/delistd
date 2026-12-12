@@ -15,6 +15,7 @@ func withMachineID(t *testing.T, id string) {
 	t.Cleanup(func() { machineID = old })
 }
 
+//nolint:gosec // test fixture, not a credential
 const secretCfg = `profiles:
   - id: default
     first_name: A

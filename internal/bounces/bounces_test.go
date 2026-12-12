@@ -211,7 +211,7 @@ func TestClearReportsSaveFailures(t *testing.T) {
 	if err := os.MkdirAll(delistdDir, 0o500); err != nil {
 		t.Fatal(err)
 	}
-	t.Cleanup(func() { _ = os.Chmod(delistdDir, 0o700) })
+	t.Cleanup(func() { _ = os.Chmod(delistdDir, 0o700) }) //nolint:gosec // test fixture
 	testenv.SetHome(t, home)
 	if _, err := Clear("", dead); err == nil || !strings.Contains(err.Error(), "failed to save") {
 		t.Errorf("unwritable user entries: %v", err)
@@ -223,10 +223,10 @@ func TestClearReportsSaveFailures(t *testing.T) {
 	if err := testBrokers().Save(path); err != nil {
 		t.Fatal(err)
 	}
-	if err := os.Chmod(dir, 0o500); err != nil {
+	if err := os.Chmod(dir, 0o500); err != nil { //nolint:gosec // test fixture
 		t.Fatal(err)
 	}
-	t.Cleanup(func() { _ = os.Chmod(dir, 0o700) })
+	t.Cleanup(func() { _ = os.Chmod(dir, 0o700) }) //nolint:gosec // test fixture
 	item := Item{Kind: Dead, Email: "privacy@acme.example", Subject: "bounce", Broker: testBrokers().Brokers[0]}
 	if _, err := Clear(path, []Item{item}); err == nil {
 		t.Error("a read-only directory must fail the save")

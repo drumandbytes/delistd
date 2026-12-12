@@ -240,7 +240,7 @@ var docDescriptions = map[string]string{
 }
 
 func git(repo string, args ...string) ([]byte, error) {
-	cmd := exec.Command("git", args...)
+	cmd := exec.Command("git", args...) //nolint:gosec // test runs a fixed command
 	cmd.Dir = repo
 	return cmd.Output()
 }
@@ -275,7 +275,7 @@ func run(repo, siteDir string) error {
 		v := &versions[i]
 		v.Pages = []string{}
 		dir := filepath.Join(content, v.Slug)
-		if err := os.MkdirAll(dir, 0o755); err != nil {
+		if err := os.MkdirAll(dir, 0o750); err != nil {
 			return err
 		}
 		for _, page := range pages {
@@ -283,7 +283,7 @@ func run(repo, siteDir string) error {
 			if !ok {
 				continue
 			}
-			if err := os.WriteFile(filepath.Join(dir, page+".md"), []byte(render(page, string(body), *v, "")), 0o644); err != nil {
+			if err := os.WriteFile(filepath.Join(dir, page+".md"), []byte(render(page, string(body), *v, "")), 0o600); err != nil {
 				return err
 			}
 			v.Pages = append(v.Pages, page)
@@ -294,7 +294,7 @@ func run(repo, siteDir string) error {
 				if !ok {
 					continue
 				}
-				if err := os.WriteFile(filepath.Join(dir, page+"."+lang+".md"), []byte(render(page, string(body), *v, lang)), 0o644); err != nil {
+				if err := os.WriteFile(filepath.Join(dir, page+"."+lang+".md"), []byte(render(page, string(body), *v, lang)), 0o600); err != nil {
 					return err
 				}
 			}
@@ -303,7 +303,7 @@ func run(repo, siteDir string) error {
 		if !v.Latest {
 			index += "robots: noindex\nsitemap:\n  disable: true\n"
 		}
-		if err := os.WriteFile(filepath.Join(dir, "_index.md"), []byte(index+"---\n"), 0o644); err != nil {
+		if err := os.WriteFile(filepath.Join(dir, "_index.md"), []byte(index+"---\n"), 0o600); err != nil {
 			return err
 		}
 	}
@@ -312,10 +312,10 @@ func run(repo, siteDir string) error {
 	if err != nil {
 		return err
 	}
-	if err := os.MkdirAll(filepath.Join(siteDir, "data"), 0o755); err != nil {
+	if err := os.MkdirAll(filepath.Join(siteDir, "data"), 0o750); err != nil {
 		return err
 	}
-	return os.WriteFile(filepath.Join(siteDir, "data", "docs_versions.json"), append(data, '\n'), 0o644)
+	return os.WriteFile(filepath.Join(siteDir, "data", "docs_versions.json"), append(data, '\n'), 0o600)
 }
 
 func main() {

@@ -122,7 +122,7 @@ func TestJSDataHooksExistInMarkup(t *testing.T) {
 	var markup strings.Builder
 	_ = filepath.WalkDir(".", func(p string, d os.DirEntry, err error) error {
 		if err == nil && !d.IsDir() && (strings.HasSuffix(p, ".html") || (strings.HasSuffix(p, ".go") && !strings.HasSuffix(p, "_test.go"))) {
-			b, _ := os.ReadFile(p)
+			b, _ := os.ReadFile(p) //nolint:gosec // test walks its own source tree
 			markup.Write(b)
 		}
 		return nil

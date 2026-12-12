@@ -56,7 +56,7 @@ func TestTaskScreenshotOwnershipAndFileBoundary(t *testing.T) {
 				t.Fatal(err)
 			}
 			r := loopbackRequest(http.MethodGet, fmt.Sprintf("/tasks/%d/screenshot", task.ID), nil)
-			r.AddCookie(&http.Cookie{Name: activeProfileCookie, Value: tc.profile})
+			r.AddCookie(&http.Cookie{Name: activeProfileCookie, Value: tc.profile}) //nolint:gosec // test client cookie
 			w := httptest.NewRecorder()
 			router.ServeHTTP(w, r)
 			if w.Code != tc.want {

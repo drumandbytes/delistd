@@ -36,7 +36,7 @@ func demoTestChrome(t *testing.T) string {
 	}
 	wrapper := filepath.Join(t.TempDir(), "chrome-for-mcp-tests")
 	script := "#!/bin/sh\nexec '" + strings.ReplaceAll(path, "'", "'\"'\"'") + "' --no-sandbox \"$@\"\n"
-	if err := os.WriteFile(wrapper, []byte(script), 0700); err != nil {
+	if err := os.WriteFile(wrapper, []byte(script), 0700); err != nil { //nolint:gosec // test fixture
 		t.Fatal(err)
 	}
 	return wrapper

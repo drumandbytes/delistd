@@ -199,7 +199,7 @@ func TestUILanguage(t *testing.T) {
 			req.Header.Set("Accept-Language", accept)
 		}
 		if cookie != "" {
-			req.AddCookie(&http.Cookie{Name: langCookie, Value: cookie})
+			req.AddCookie(&http.Cookie{Name: langCookie, Value: cookie}) //nolint:gosec // test client cookie
 		}
 		rec := httptest.NewRecorder()
 		router.ServeHTTP(rec, req)

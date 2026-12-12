@@ -338,7 +338,7 @@ func writeCandidates(path string, brokers []broker.Broker) {
 		fatal(err)
 	}
 	_ = enc.Close()
-	if err := os.WriteFile(path, []byte(b.String()), 0o644); err != nil {
+	if err := os.WriteFile(path, []byte(b.String()), 0o600); err != nil {
 		fatal(err)
 	}
 }
@@ -351,7 +351,7 @@ func writeReview(path string, lines []string, total, candidates int) {
 		b.WriteString(l)
 		b.WriteString("\n")
 	}
-	if err := os.WriteFile(path, []byte(b.String()), 0o644); err != nil {
+	if err := os.WriteFile(path, []byte(b.String()), 0o600); err != nil {
 		fatal(err)
 	}
 }

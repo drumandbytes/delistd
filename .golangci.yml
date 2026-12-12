@@ -13,9 +13,3 @@ linters:
         # a CLI that opens the files the user names: path rules (file inclusion, traversal) don't apply
         - G304
         - G703
-  exclusions:
-    rules:
-      # tests, dev scripts and the fake IMAP server read fixtures, write temp files and
-      # start subprocesses on purpose; gosec is for the shipped code
-      - path: '(_test\.go|^scripts/|^internal/imaptest/)'
-        linters: [gosec]

@@ -28,7 +28,7 @@ func newJobTestRouter(s *Server) *chi.Mux {
 
 func requestWithProfileCookie(method, target, profileID string) *http.Request {
 	req := httptest.NewRequest(method, target, nil)
-	req.AddCookie(&http.Cookie{Name: activeProfileCookie, Value: profileID})
+	req.AddCookie(&http.Cookie{Name: activeProfileCookie, Value: profileID}) //nolint:gosec // test client cookie
 	return req
 }
 

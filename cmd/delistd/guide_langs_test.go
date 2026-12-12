@@ -62,7 +62,7 @@ func TestRunGuidesTranslations(t *testing.T) {
 `)
 	out := t.TempDir()
 	stale := filepath.Join(out, "guide_letters", "xx.json")
-	if err := os.MkdirAll(filepath.Dir(stale), 0o755); err != nil {
+	if err := os.MkdirAll(filepath.Dir(stale), 0o750); err != nil {
 		t.Fatal(err)
 	}
 	if err := os.WriteFile(stale, []byte("{}"), 0o600); err != nil {
