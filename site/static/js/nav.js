@@ -29,7 +29,8 @@
   var pick = document.getElementById("docs-version");
   if (!pick) return;
   pick.addEventListener("change", function () {
-    // the options are our own /docs/... paths; refuse anything else (a javascript: or // URL)
-    if (/^\/docs\/[A-Za-z0-9_-][A-Za-z0-9._-]*\//.test(pick.value)) location.href = pick.value;
+    // the options are our own /docs/... paths: resolve against this page and only follow one on this origin
+    var to = new URL(pick.value, location.href);
+    if (to.origin === location.origin && to.pathname.indexOf("/docs/") === 0) location.assign(to.pathname);
   });
 })();
