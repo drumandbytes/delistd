@@ -315,8 +315,8 @@ func (s *Server) getOrCreateSession(w http.ResponseWriter, r *http.Request) *Ses
 		Path:     "/",
 		MaxAge:   1800, // 30 minutes
 		HttpOnly: true,
+		Secure:   secureCookie(r),
 		SameSite: http.SameSiteStrictMode,
-		// Note: Secure flag omitted for localhost HTTP; add for production HTTPS
 	})
 
 	// Attach to the incoming request too: handleSetupProfile calls
@@ -356,6 +356,7 @@ func (s *Server) clearSession(w http.ResponseWriter, r *http.Request) {
 		Path:     "/",
 		MaxAge:   -1,
 		HttpOnly: true,
+		Secure:   secureCookie(r),
 		SameSite: http.SameSiteStrictMode,
 	})
 }

@@ -34,6 +34,7 @@ func (s *Server) handleAPISwitchProfile(w http.ResponseWriter, r *http.Request) 
 					Name:     activeProfileCookie,
 					Value:    id,
 					Path:     "/",
+					Secure:   secureCookie(r),
 					SameSite: http.SameSiteLaxMode,
 					MaxAge:   365 * 24 * 60 * 60,
 				})
@@ -363,6 +364,7 @@ func (s *Server) handleSettingsProfileDelete(w http.ResponseWriter, r *http.Requ
 			Name:     activeProfileCookie,
 			Value:    "",
 			Path:     "/",
+			Secure:   secureCookie(r),
 			MaxAge:   -1,
 			SameSite: http.SameSiteLaxMode,
 		})
