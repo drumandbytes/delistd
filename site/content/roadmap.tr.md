@@ -3,7 +3,7 @@ title: "Yol haritası"
 description: "Delistd'in sırada üzerinde çalıştığı, değerlendirdiği ve yayımladığı şeyler. Tarihsiz başlıklar."
 ---
 
-Bu, tarihsiz bir niyet listesidir ve hiçbiri söz değildir. Yayımlananlar [değişiklik günlüğünde](/changelog/) yer alır. Fikirler ve oylar [Discussions](https://github.com/drumandbytes/delistd/discussions) sayfasında memnuniyetle karşılanır.
+Bu, tarihsiz bir niyet listesidir ve hiçbiri söz değildir. Projenin önümüzdeki yaklaşık bir yıl içinde yapmayı ve yapmamayı düşündüklerini kapsar. Yayımlananlar [değişiklik günlüğünde](/changelog/) yer alır. Fikirler ve oylar [Discussions](https://github.com/drumandbytes/delistd/discussions) sayfasında memnuniyetle karşılanır.
 
 ## Sırada: 4.0 sürümü
 
@@ -16,6 +16,11 @@ Ana sürüm, çünkü aşağıdaki iki madde de [kararlılık sözleşmesinin](h
 - Yeni bir liste çıktığını bildiren isteğe bağlı bir bildirim. Varsayılan olarak kapalıdır ve bir kez sorar. Açarsanız uygulama günde en fazla bir kez küçük bir dosya indirir ve [gizlilik sayfası](/tr/privacy/) bunu belirtir. Bildirim olmadan, güncelleme düğmesine basmadıkça hiçbir yere bağlanılmaz.
 
 **MCP sunucusu deneysel olmaktan çıkıyor.** `delistd mcp`, araç adları ve argümanları birkaç küçük sürüm boyunca değişmeden kaldığında kararlı olur. O zamana kadar sözleşmenin dışında kalır.
+
+## Planlanmayanlar
+
+- **Barındırılan bir sürüm.** Hesap, eşitleme ya da telemetri yoktur ve proje verilerinizi hiçbir zaman almaz. Bilgilerinizi tutan bir hizmet bunu bozardı, bu yüzden Delistd kendinizin çalıştırdığı bir şey olarak kalır.
+- **Kendiliğinden projeye bağlanan her şey.** Yol haritasındaki tek isteğe bağlı dışa dönük denetim, yukarıdaki komisyoncu listesi bildirimidir ve varsayılan olarak kapalıdır.
 
 ## Değerlendirilenler
 

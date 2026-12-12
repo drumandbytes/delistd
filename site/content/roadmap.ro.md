@@ -3,7 +3,7 @@ title: "Plan de dezvoltare"
 description: "La ce lucrează Delistd în continuare, ce se ia în calcul și ce a apărut deja. Teme fără date."
 ---
 
-Aceasta este o listă de intenții fără date, iar nimic din ea nu este o promisiune. Ce a apărut deja se găsește în [jurnalul de modificări](/changelog/). Ideile și voturile sunt binevenite în [Discussions](https://github.com/drumandbytes/delistd/discussions).
+Aceasta este o listă de intenții fără date, iar nimic din ea nu este o promisiune. Acoperă ce intenționează proiectul să facă și ce nu, în următorul an, aproximativ. Ce a apărut deja se găsește în [jurnalul de modificări](/changelog/). Ideile și voturile sunt binevenite în [Discussions](https://github.com/drumandbytes/delistd/discussions).
 
 ## Urmează: versiunea 4.0
 
@@ -16,6 +16,11 @@ O versiune majoră, deoarece ambele puncte de mai jos devin parte din [contractu
 - O notificare opțională că a apărut o listă nouă. Este dezactivată implicit și întreabă o singură dată. Activarea înseamnă că aplicația descarcă un fișier mic cel mult o dată pe zi, iar [pagina de confidențialitate](/ro/privacy/) va spune asta. Fără ea, nu se contactează nimic decât dacă apeși butonul de actualizare.
 
 **Serverul MCP nu mai este experimental.** `delistd mcp` devine stabil după ce numele instrumentelor și argumentele rămân neschimbate prin mai multe versiuni minore. Până atunci rămâne în afara contractului.
+
+## Nu este planificat
+
+- **O versiune găzduită.** Nu există cont, sincronizare sau telemetrie, iar proiectul nu primește niciodată datele tale. Un serviciu care ți-ar păstra datele ar încălca asta, așa că Delistd rămâne ceva ce rulezi tu însuți.
+- **Orice contactează proiectul de la sine.** Singura verificare opțională spre exterior de pe foaia de parcurs este notificarea despre lista de brokeri de mai sus, și este dezactivată implicit.
 
 ## În analiză
 

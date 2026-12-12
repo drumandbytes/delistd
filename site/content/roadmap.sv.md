@@ -3,7 +3,7 @@ title: "Färdplan"
 description: "Vad Delistd arbetar med härnäst, vad som övervägs och vad som redan har släppts. Teman utan datum."
 ---
 
-Det här är en lista över avsikter utan datum, och inget av det är ett löfte. Det som redan har släppts finns i [ändringsloggen](/changelog/). Idéer och röster är välkomna i [Discussions](https://github.com/drumandbytes/delistd/discussions).
+Det här är en lista över avsikter utan datum, och inget av det är ett löfte. Den täcker vad projektet tänker göra, och inte göra, under ungefär det kommande året. Det som redan har släppts finns i [ändringsloggen](/changelog/). Idéer och röster är välkomna i [Discussions](https://github.com/drumandbytes/delistd/discussions).
 
 ## Nästa: version 4.0
 
@@ -16,6 +16,11 @@ En större version, eftersom båda punkterna nedan blir en del av [stabilitetsko
 - En valfri avisering om att en ny lista finns. Den är avstängd som standard och frågar en gång. Slår du på den hämtar appen en liten fil högst en gång per dag, och [integritetssidan](/sv/privacy/) kommer att säga det. Utan den kontaktas inget om du inte trycker på uppdateringsknappen.
 
 **MCP-servern inte längre experimentell.** `delistd mcp` blir stabil när verktygsnamn och argument har varit oförändrade under flera mindre versioner. Tills dess står den utanför kontraktet.
+
+## Inte planerat
+
+- **En värdbaserad version.** Det finns inget konto, ingen synkronisering och ingen telemetri, och projektet tar aldrig emot dina data. En tjänst som lagrade dina uppgifter skulle bryta mot det, så Delistd förblir något du kör själv.
+- **Allt som kontaktar projektet av sig självt.** Den enda valfria utgående kontrollen på färdplanen är aviseringen om förmedlarlistan ovan, och den är avstängd som standard.
 
 ## Övervägs
 

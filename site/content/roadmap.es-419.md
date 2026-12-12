@@ -3,7 +3,7 @@ title: "Hoja de ruta"
 description: "En qué trabaja Delistd a continuación, qué se está considerando y qué ya se publicó. Temas sin fechas."
 ---
 
-Esta es una lista de intenciones sin fechas, y nada de ello es una promesa. Lo que ya se publicó está en el [registro de cambios](/changelog/). Las ideas y los votos son bienvenidos en [Discussions](https://github.com/drumandbytes/delistd/discussions).
+Esta es una lista de intenciones sin fechas, y nada de ello es una promesa. Abarca lo que el proyecto piensa hacer, y lo que no, durante aproximadamente el próximo año. Lo que ya se publicó está en el [registro de cambios](/changelog/). Las ideas y los votos son bienvenidos en [Discussions](https://github.com/drumandbytes/delistd/discussions).
 
 ## Lo siguiente: versión 4.0
 
@@ -16,6 +16,11 @@ Una versión mayor, porque los dos puntos siguientes pasan a formar parte del [c
 - Un aviso opcional de que hay una lista nueva. Viene desactivado y pregunta una sola vez. Activarlo significa que la aplicación descarga un archivo pequeño como máximo una vez al día, y la [página de privacidad](/es-419/privacy/) lo va a indicar. Sin él, no se contacta nada a menos que presiones el botón de actualizar.
 
 **El servidor MCP deja de ser experimental.** `delistd mcp` será estable cuando los nombres y argumentos de sus herramientas lleven varias versiones menores sin cambios. Hasta entonces queda fuera del contrato.
+
+## No previsto
+
+- **Una versión alojada.** No hay cuenta, sincronización ni telemetría, y el proyecto nunca recibe tus datos. Un servicio que guardara tus datos lo rompería, así que Delistd sigue siendo algo que ejecutas tú mismo.
+- **Cualquier cosa que contacte al proyecto por su cuenta.** La única verificación saliente opcional del plan es el aviso de la lista de corredores de arriba, y viene desactivado por defecto.
 
 ## En consideración
 

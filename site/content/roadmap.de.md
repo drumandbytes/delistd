@@ -3,7 +3,7 @@ title: "Roadmap"
 description: "Woran Delistd als Nächstes arbeitet, was erwogen wird und was bereits veröffentlicht ist. Themen ohne Termine."
 ---
 
-Das ist eine Liste von Absichten ohne Termine, und nichts davon ist ein Versprechen. Was schon erschienen ist, steht im [Änderungsprotokoll](/changelog/). Ideen und Stimmen sind in den [Discussions](https://github.com/drumandbytes/delistd/discussions) willkommen.
+Das ist eine Liste von Absichten ohne Termine, und nichts davon ist ein Versprechen. Sie umfasst, was das Projekt im Lauf des nächsten Jahres vorhat und was nicht. Was schon erschienen ist, steht im [Änderungsprotokoll](/changelog/). Ideen und Stimmen sind in den [Discussions](https://github.com/drumandbytes/delistd/discussions) willkommen.
 
 ## Als Nächstes: Version 4.0
 
@@ -16,6 +16,11 @@ Ein Hauptrelease, weil beide Punkte unten Teil des [Stabilitätsvertrags](https:
 - Ein optionaler Hinweis, dass eine neue Liste erschienen ist. Er ist standardmäßig aus und fragt einmal nach. Wer ihn einschaltet, lässt die App höchstens einmal täglich eine kleine Datei abrufen; die [Datenschutzseite](/de/privacy/) wird das sagen. Ohne ihn wird nichts kontaktiert, solange Sie nicht auf die Aktualisieren-Schaltfläche drücken.
 
 **MCP-Server nicht mehr experimentell.** `delistd mcp` wird stabil, sobald Toolnamen und Argumente mehrere Minor-Releases lang unverändert geblieben sind. Bis dahin bleibt er außerhalb des Vertrags.
+
+## Nicht geplant
+
+- **Eine gehostete Version.** Es gibt kein Konto, keine Synchronisierung und keine Telemetrie, und das Projekt erhält Ihre Daten nie. Ein Dienst, der Ihre Angaben speichert, würde das brechen, deshalb bleibt Delistd etwas, das Sie selbst betreiben.
+- **Alles, was von sich aus beim Projekt anfragt.** Die einzige optionale ausgehende Prüfung auf der Roadmap ist der Hinweis auf die Broker-Liste oben, und er ist standardmäßig aus.
 
 ## Wird erwogen
 

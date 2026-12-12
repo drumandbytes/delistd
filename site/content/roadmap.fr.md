@@ -3,7 +3,7 @@ title: "Feuille de route"
 description: "Ce sur quoi Delistd travaille ensuite, ce qui est envisagé et ce qui est déjà sorti. Des thèmes, sans dates."
 ---
 
-Voici une liste d'intentions sans dates, et rien n'y est une promesse. Ce qui est déjà sorti se trouve dans le [journal des modifications](/changelog/). Les idées et les votes sont les bienvenus dans les [Discussions](https://github.com/drumandbytes/delistd/discussions).
+Voici une liste d'intentions sans dates, et rien n'y est une promesse. Elle couvre ce que le projet compte faire, et ne pas faire, sur environ l'année à venir. Ce qui est déjà sorti se trouve dans le [journal des modifications](/changelog/). Les idées et les votes sont les bienvenus dans les [Discussions](https://github.com/drumandbytes/delistd/discussions).
 
 ## Prochaine étape : la version 4.0
 
@@ -16,6 +16,11 @@ Une version majeure, car les deux points ci-dessous entrent dans le [contrat de 
 - Un avertissement facultatif quand une nouvelle liste est publiée. Il est désactivé par défaut et ne demande qu'une fois. L'activer signifie que l'application récupère un petit fichier au plus une fois par jour, et la [page de confidentialité](/fr/privacy/) le dira. Sans lui, rien n'est contacté tant que vous n'appuyez pas sur le bouton de mise à jour.
 
 **Le serveur MCP n'est plus expérimental.** `delistd mcp` devient stable quand les noms et arguments de ses outils sont restés inchangés pendant plusieurs versions mineures. D'ici là, il reste hors du contrat.
+
+## Non prévu
+
+- **Une version hébergée.** Il n'y a ni compte, ni synchronisation, ni télémétrie, et le projet ne reçoit jamais vos données. Un service qui conserverait vos informations irait à l'encontre de cela, donc Delistd reste quelque chose que vous exécutez vous-même.
+- **Tout ce qui contacte le projet de lui-même.** La seule vérification sortante facultative de la feuille de route est la notification de la liste des courtiers ci-dessus, et elle est désactivée par défaut.
 
 ## À l'étude
 

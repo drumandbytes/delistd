@@ -3,7 +3,7 @@ title: "Veikart"
 description: "Hva Delistd jobber med videre, hva som vurderes, og hva som allerede er utgitt. Temaer uten datoer."
 ---
 
-Dette er en liste over hensikter uten datoer, og ingenting av det er et løfte. Det som allerede er utgitt, står i [endringsloggen](/changelog/). Ideer og stemmer er velkomne i [Discussions](https://github.com/drumandbytes/delistd/discussions).
+Dette er en liste over hensikter uten datoer, og ingenting av det er et løfte. Den dekker det prosjektet har tenkt å gjøre, og ikke gjøre, i løpet av omtrent det neste året. Det som allerede er utgitt, står i [endringsloggen](/changelog/). Ideer og stemmer er velkomne i [Discussions](https://github.com/drumandbytes/delistd/discussions).
 
 ## Neste: versjon 4.0
 
@@ -16,6 +16,11 @@ En stor utgivelse, fordi begge punktene under blir en del av [stabilitetskontrak
 - Et valgfritt varsel om at det finnes en ny liste. Det er av som standard og spør én gang. Slår du det på, henter appen en liten fil høyst én gang i døgnet, og [personvernsiden](/no/privacy/) vil si det. Uten det kontaktes ingenting med mindre du trykker på oppdateringsknappen.
 
 **MCP-serveren ikke lenger eksperimentell.** `delistd mcp` blir stabil når verktøynavn og argumenter har vært uendret gjennom flere mindre utgivelser. Til da står den utenfor kontrakten.
+
+## Ikke planlagt
+
+- **En vertsbasert versjon.** Det finnes ingen konto, synkronisering eller telemetri, og prosjektet mottar aldri dataene dine. En tjeneste som lagret opplysningene dine, ville brutt med det, så Delistd forblir noe du kjører selv.
+- **Alt som tar kontakt med prosjektet på egen hånd.** Den eneste valgfrie utgående sjekken på veikartet er varselet om formidlerlisten ovenfor, og det er slått av som standard.
 
 ## Vurderes
 

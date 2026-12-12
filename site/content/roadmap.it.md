@@ -3,7 +3,7 @@ title: "Roadmap"
 description: "Su cosa lavora Delistd in seguito, cosa sta valutando e cosa è già uscito. Temi senza date."
 ---
 
-Questo è un elenco di intenzioni senza date, e nulla è una promessa. Ciò che è già uscito si trova nel [registro delle modifiche](/changelog/). Idee e voti sono benvenuti nelle [Discussions](https://github.com/drumandbytes/delistd/discussions).
+Questo è un elenco di intenzioni senza date, e nulla è una promessa. Copre ciò che il progetto intende fare, e non fare, nel corso del prossimo anno circa. Ciò che è già uscito si trova nel [registro delle modifiche](/changelog/). Idee e voti sono benvenuti nelle [Discussions](https://github.com/drumandbytes/delistd/discussions).
 
 ## Prossimo passo: versione 4.0
 
@@ -16,6 +16,11 @@ Una versione maggiore, perché i due punti qui sotto entrano nel [contratto di s
 - Un avviso facoltativo quando esce un nuovo elenco. È disattivato per impostazione predefinita e chiede una sola volta. Attivarlo significa che l'app scarica un piccolo file al massimo una volta al giorno, e la [pagina sulla privacy](/it/privacy/) lo dirà. Senza, non viene contattato nulla finché non premi il pulsante di aggiornamento.
 
 **Il server MCP non è più sperimentale.** `delistd mcp` diventa stabile quando nomi e argomenti dei suoi strumenti restano invariati per diverse versioni minori. Fino ad allora resta fuori dal contratto.
+
+## Non previsto
+
+- **Una versione ospitata.** Non ci sono account, sincronizzazione o telemetria, e il progetto non riceve mai i tuoi dati. Un servizio che conservasse i tuoi dati lo contraddirebbe, quindi Delistd resta qualcosa che esegui tu stesso.
+- **Qualsiasi cosa che contatti il progetto di propria iniziativa.** L'unico controllo in uscita facoltativo nella roadmap è la notifica dell'elenco dei broker qui sopra, ed è disattivata per impostazione predefinita.
 
 ## In valutazione
 

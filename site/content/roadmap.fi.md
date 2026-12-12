@@ -3,7 +3,7 @@ title: "Tiekartta"
 description: "Mitä Delistd tekee seuraavaksi, mitä harkitaan ja mitä on jo julkaistu. Teemoja ilman päivämääriä."
 ---
 
-Tämä on luettelo aikomuksista ilman päivämääriä, eikä mikään niistä ole lupaus. Jo julkaistu löytyy [muutoslokista](/changelog/). Ideat ja äänet ovat tervetulleita [Discussions](https://github.com/drumandbytes/delistd/discussions)-palstalle.
+Tämä on luettelo aikomuksista ilman päivämääriä, eikä mikään niistä ole lupaus. Se kattaa sen, mitä projekti aikoo tehdä ja mitä ei, noin seuraavan vuoden ajalta. Jo julkaistu löytyy [muutoslokista](/changelog/). Ideat ja äänet ovat tervetulleita [Discussions](https://github.com/drumandbytes/delistd/discussions)-palstalle.
 
 ## Seuraavaksi: versio 4.0
 
@@ -16,6 +16,11 @@ Pääversio, koska molemmista alla olevista tulee osa [vakaussopimusta](https://
 - Valinnainen ilmoitus uudesta listasta. Se on oletuksena pois päältä ja kysyy kerran. Kun sen kytkee päälle, sovellus hakee yhden pienen tiedoston korkeintaan kerran päivässä, ja [tietosuojasivu](/fi/privacy/) kertoo asiasta. Ilman sitä mitään ei kontaktoida, ellet paina päivityspainiketta.
 
 **MCP-palvelin ei enää kokeellinen.** `delistd mcp` vakiintuu, kun työkalujen nimet ja argumentit ovat pysyneet muuttumattomina useamman pienen julkaisun ajan. Siihen asti se on sopimuksen ulkopuolella.
+
+## Ei suunnitelmissa
+
+- **Isännöity versio.** Tiliä, synkronointia tai telemetriaa ei ole, eikä projekti koskaan saa tietojasi. Palvelu, joka säilyttäisi tietosi, rikkoisi tämän, joten Delistd pysyy jonakin, jota ajat itse.
+- **Mikä tahansa, joka ottaa itsestään yhteyttä projektiin.** Ainoa valinnainen ulospäin suuntautuva tarkistus tiekartalla on yllä mainittu välittäjälistan ilmoitus, ja se on oletuksena pois päältä.
 
 ## Harkinnassa
 

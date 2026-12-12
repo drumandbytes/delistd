@@ -3,7 +3,7 @@ title: "Útiterv"
 description: "Min dolgozik a Delistd legközelebb, mi van mérlegelés alatt, és mi jelent meg már. Témák dátumok nélkül."
 ---
 
-Ez szándékok listája dátumok nélkül, és semmi sem ígéret benne. Ami már megjelent, az a [változásnaplóban](/changelog/) van. Ötleteket és szavazatokat szívesen fogadunk a [Discussions](https://github.com/drumandbytes/delistd/discussions) oldalon.
+Ez szándékok listája dátumok nélkül, és semmi sem ígéret benne. Arra terjed ki, mit szándékozik tenni a projekt, és mit nem, nagyjából a következő évben. Ami már megjelent, az a [változásnaplóban](/changelog/) van. Ötleteket és szavazatokat szívesen fogadunk a [Discussions](https://github.com/drumandbytes/delistd/discussions) oldalon.
 
 ## Következik: a 4.0-s verzió
 
@@ -16,6 +16,11 @@ Főverzió, mert az alábbi két pont a [stabilitási szerződés](https://githu
 - Választható értesítés arról, hogy új lista jelent meg. Alapból ki van kapcsolva, és egyszer rákérdez. Bekapcsolva az alkalmazás legfeljebb naponta egyszer letölt egy kis fájlt, és az [adatvédelmi oldal](/hu/privacy/) ezt ki fogja mondani. Nélküle semmit sem keres meg, amíg nem nyomja meg a frissítés gombot.
 
 **Az MCP-kiszolgáló már nem kísérleti.** A `delistd mcp` stabil lesz, ha az eszközök nevei és argumentumai több kisebb kiadáson át változatlanok maradnak. Addig a szerződésen kívül marad.
+
+## Nem tervezett
+
+- **Üzemeltetett változat.** Nincs fiók, szinkronizálás vagy telemetria, és a projekt soha nem kap meg semmilyen adatot. Egy olyan szolgáltatás, amely tárolná az adatokat, ezt megszegné, ezért a Delistd olyasmi marad, amit mindenki maga futtat.
+- **Bármi, ami magától jelentkezik a projektnél.** Az ütemterv egyetlen opcionális kimenő ellenőrzése a fenti közvetítőlista-értesítés, és alapértelmezés szerint ki van kapcsolva.
 
 ## Mérlegelés alatt
 

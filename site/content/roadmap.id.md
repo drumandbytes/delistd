@@ -3,7 +3,7 @@ title: "Peta jalan"
 description: "Apa yang dikerjakan Delistd berikutnya, apa yang dipertimbangkan, dan apa yang sudah dirilis. Tema tanpa tanggal."
 ---
 
-Ini daftar niat tanpa tanggal, dan tidak ada satu pun yang merupakan janji. Yang sudah dirilis ada di [catatan perubahan](/changelog/). Ide dan suara sangat diterima di [Discussions](https://github.com/drumandbytes/delistd/discussions).
+Ini daftar niat tanpa tanggal, dan tidak ada satu pun yang merupakan janji. Ini mencakup apa yang berniat dikerjakan proyek dan apa yang tidak, kira-kira untuk setahun ke depan. Yang sudah dirilis ada di [catatan perubahan](/changelog/). Ide dan suara sangat diterima di [Discussions](https://github.com/drumandbytes/delistd/discussions).
 
 ## Berikutnya: versi 4.0
 
@@ -16,6 +16,11 @@ Rilis mayor, karena kedua butir di bawah menjadi bagian dari [kontrak stabilitas
 - Pemberitahuan opsional bahwa ada daftar baru. Nonaktif secara bawaan dan hanya bertanya sekali. Jika diaktifkan, aplikasi mengambil satu berkas kecil paling sering sekali sehari, dan [halaman privasi](/id/privacy/) akan menyebutkannya. Tanpa itu, tidak ada yang dihubungi kecuali Anda menekan tombol pembaruan.
 
 **Server MCP tidak lagi eksperimental.** `delistd mcp` menjadi stabil setelah nama alat dan argumennya tidak berubah selama beberapa rilis minor. Sampai saat itu, ia berada di luar kontrak.
+
+## Tidak direncanakan
+
+- **Versi yang di-host.** Tidak ada akun, sinkronisasi, atau telemetri, dan proyek tidak pernah menerima data Anda. Layanan yang menyimpan data Anda akan melanggar hal itu, jadi Delistd tetap sesuatu yang Anda jalankan sendiri.
+- **Apa pun yang menghubungi proyek dengan sendirinya.** Satu-satunya pemeriksaan keluar yang opsional di peta jalan ini adalah pemberitahuan daftar broker di atas, dan itu nonaktif secara bawaan.
 
 ## Sedang dipertimbangkan
 

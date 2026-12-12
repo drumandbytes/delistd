@@ -3,7 +3,7 @@ title: "Načrt razvoja"
 description: "Na čem Delistd dela naprej, kaj se preudarja in kaj je že izšlo. Teme brez datumov."
 ---
 
-To je seznam namer brez datumov in nič od tega ni obljuba. Kar je že izšlo, je v [dnevniku sprememb](/changelog/). Ideje in glasovi so dobrodošli v [Discussions](https://github.com/drumandbytes/delistd/discussions).
+To je seznam namer brez datumov in nič od tega ni obljuba. Zajema, kaj projekt namerava početi in česa ne, približno v prihodnjem letu. Kar je že izšlo, je v [dnevniku sprememb](/changelog/). Ideje in glasovi so dobrodošli v [Discussions](https://github.com/drumandbytes/delistd/discussions).
 
 ## Naslednje: različica 4.0
 
@@ -16,6 +16,11 @@ Večja izdaja, ker bosta obe točki spodaj postali del [pogodbe o stabilnosti](h
 - Neobvezno obvestilo, da je izšel nov seznam. Privzeto je izklopljeno in vpraša enkrat. Vklop pomeni, da aplikacija prenese eno majhno datoteko največ enkrat na dan, [stran o zasebnosti](/sl/privacy/) pa bo to navedla. Brez njega se nič ne kontaktira, dokler ne pritisnete gumba za posodobitev.
 
 **Strežnik MCP ni več eksperimentalen.** `delistd mcp` postane stabilen, ko imena orodij in argumenti ostanejo nespremenjeni skozi več manjših izdaj. Do takrat je zunaj pogodbe.
+
+## Ni v načrtu
+
+- **Gostovana različica.** Ni računa, sinhronizacije ali telemetrije, projekt pa nikoli ne prejme vaših podatkov. Storitev, ki bi hranila vaše podatke, bi to kršila, zato Delistd ostaja nekaj, kar poganjate sami.
+- **Vse, kar samo vzpostavi stik s projektom.** Edino izbirno odhodno preverjanje na načrtu je zgoraj omenjeno obvestilo o seznamu posrednikov in je privzeto izklopljeno.
 
 ## V preudarku
 

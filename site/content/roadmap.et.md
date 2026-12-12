@@ -3,7 +3,7 @@ title: "Teekaart"
 description: "Millega Delistd edasi tegeleb, mida kaalutakse ja mis on juba ilmunud. Teemad ilma kuupäevadeta."
 ---
 
-See on kavatsuste loend ilma kuupäevadeta ja midagi selles ei ole lubadus. Mis on juba ilmunud, on [muudatuste logis](/changelog/). Ideid ja hääli ootame [Discussions](https://github.com/drumandbytes/delistd/discussions) lehel.
+See on kavatsuste loend ilma kuupäevadeta ja midagi selles ei ole lubadus. See hõlmab seda, mida projekt kavatseb teha ja mida mitte, ligikaudu järgmise aasta jooksul. Mis on juba ilmunud, on [muudatuste logis](/changelog/). Ideid ja hääli ootame [Discussions](https://github.com/drumandbytes/delistd/discussions) lehel.
 
 ## Järgmisena: versioon 4.0
 
@@ -16,6 +16,11 @@ Suurväljalase, sest mõlemast allolevast punktist saab [stabiilsuslepingu](http
 - Valikuline teade, et ilmus uus loend. See on vaikimisi väljas ja küsib ühe korra. Sisselülitamine tähendab, et rakendus tõmbab ühe väikese faili kõige rohkem kord päevas ja [privaatsuslehel](/et/privacy/) on see kirjas. Ilma selleta ei võeta kellegagi ühendust, kui te uuendamisnuppu ei vajuta.
 
 **MCP server ei ole enam eksperimentaalne.** `delistd mcp` muutub stabiilseks, kui tööriistade nimed ja argumendid on püsinud muutumatuna mitu väiksemat väljalaset. Seni on see lepingust väljas.
+
+## Ei ole kavas
+
+- **Majutatud versioon.** Kontot, sünkroonimist ega telemeetriat ei ole ja projekt ei saa kunagi teie andmeid. Teenus, mis teie andmeid hoiaks, rikuks seda, seega jääb Delistd millekski, mida käitate ise.
+- **Kõik, mis võtab omal käel projektiga ühendust.** Ainus valikuline väljaminev kontroll teekaardil on ülalnimetatud vahendajate loendi teavitus ja see on vaikimisi välja lülitatud.
 
 ## Kaalumisel
 

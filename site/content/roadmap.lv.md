@@ -3,7 +3,7 @@ title: "Ceļvedis"
 description: "Pie kā Delistd strādā tālāk, ko apsver un kas jau izdots. Tēmas bez datumiem."
 ---
 
-Šis ir nodomu saraksts bez datumiem, un nekas tajā nav solījums. Kas jau izdots, ir [izmaiņu žurnālā](/changelog/). Idejas un balsis laipni gaidītas [Discussions](https://github.com/drumandbytes/delistd/discussions).
+Šis ir nodomu saraksts bez datumiem, un nekas tajā nav solījums. Tajā ir aprakstīts, ko projekts plāno darīt un ko ne, aptuveni nākamā gada laikā. Kas jau izdots, ir [izmaiņu žurnālā](/changelog/). Idejas un balsis laipni gaidītas [Discussions](https://github.com/drumandbytes/delistd/discussions).
 
 ## Nākamais: versija 4.0
 
@@ -16,6 +16,11 @@ Lielais izdevums, jo abi punkti zemāk kļūst par daļu no [stabilitātes līgu
 - Izvēles paziņojums, ka iznācis jauns saraksts. Pēc noklusējuma tas ir izslēgts un pajautā vienu reizi. Ieslēdzot lietotne lejupielādē vienu nelielu failu ne biežāk kā reizi dienā, un [privātuma lapa](/lv/privacy/) to norādīs. Bez tā nekas netiek kontaktēts, kamēr nenospiežat atjaunināšanas pogu.
 
 **MCP serveris vairs nav eksperimentāls.** `delistd mcp` kļūs stabils, kad rīku nosaukumi un argumenti vairākus mazākos izdevumus paliks nemainīgi. Līdz tam tas ir ārpus līguma.
+
+## Nav plānots
+
+- **Mitināta versija.** Nav konta, sinhronizācijas vai telemetrijas, un projekts nekad nesaņem jūsu datus. Pakalpojums, kas glabātu jūsu datus, to pārkāptu, tāpēc Delistd paliek kaut kas, ko darbinat paši.
+- **Viss, kas pats sazinās ar projektu.** Vienīgā neobligātā izejošā pārbaude ceļvedī ir iepriekš minētais brokeru saraksta paziņojums, un tas pēc noklusējuma ir izslēgts.
 
 ## Apsvērumā
 

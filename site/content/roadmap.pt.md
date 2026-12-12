@@ -3,7 +3,7 @@ title: "Roteiro"
 description: "No que o Delistd vai trabalhar a seguir, o que está a ser considerado e o que já foi publicado. Temas sem datas."
 ---
 
-Esta é uma lista de intenções sem datas, e nada nela é uma promessa. O que já foi publicado está no [registo de alterações](/changelog/). Ideias e votos são bem-vindos nas [Discussions](https://github.com/drumandbytes/delistd/discussions).
+Esta é uma lista de intenções sem datas, e nada nela é uma promessa. Abrange o que o projeto pretende fazer, e não fazer, ao longo do próximo ano, mais ou menos. O que já foi publicado está no [registo de alterações](/changelog/). Ideias e votos são bem-vindos nas [Discussions](https://github.com/drumandbytes/delistd/discussions).
 
 ## A seguir: versão 4.0
 
@@ -16,6 +16,11 @@ Uma versão principal, porque os dois pontos abaixo passam a fazer parte do [con
 - Um aviso opcional de que saiu uma lista nova. Vem desativado e pergunta uma só vez. Ativá-lo significa que a aplicação obtém um ficheiro pequeno no máximo uma vez por dia, e a [página de privacidade](/pt/privacy/) vai dizê-lo. Sem ele, nada é contactado a menos que prima o botão de atualizar.
 
 **O servidor MCP deixa de ser experimental.** `delistd mcp` fica estável quando os nomes e argumentos das suas ferramentas passarem várias versões menores sem alteração. Até lá fica fora do contrato.
+
+## Não planeado
+
+- **Uma versão alojada.** Não há conta, sincronização nem telemetria, e o projeto nunca recebe os seus dados. Um serviço que guardasse os seus dados quebraria isso, por isso o Delistd continua a ser algo que executa por sua conta.
+- **Qualquer coisa que contacte o projeto por iniciativa própria.** A única verificação de saída opcional no roteiro é o aviso da lista de corretores acima, e vem desativado por predefinição.
 
 ## Em consideração
 

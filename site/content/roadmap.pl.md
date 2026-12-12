@@ -3,7 +3,7 @@ title: "Plan rozwoju"
 description: "Nad czym Delistd pracuje dalej, co jest rozważane i co już wydano. Tematy bez dat."
 ---
 
-To lista zamiarów bez dat i nic w niej nie jest obietnicą. To, co już wydano, jest w [dzienniku zmian](/changelog/). Pomysły i głosy są mile widziane w [Discussions](https://github.com/drumandbytes/delistd/discussions).
+To lista zamiarów bez dat i nic w niej nie jest obietnicą. Obejmuje to, co projekt zamierza robić, a czego nie, mniej więcej w ciągu następnego roku. To, co już wydano, jest w [dzienniku zmian](/changelog/). Pomysły i głosy są mile widziane w [Discussions](https://github.com/drumandbytes/delistd/discussions).
 
 ## Następne: wersja 4.0
 
@@ -16,6 +16,11 @@ Wydanie główne, bo oba punkty poniżej staną się częścią [umowy o stabiln
 - Opcjonalne powiadomienie, że jest nowa lista. Domyślnie wyłączone, pyta raz. Włączenie oznacza, że aplikacja pobiera jeden mały plik najwyżej raz dziennie, a [strona prywatności](/pl/privacy/) to opisze. Bez niego nic nie jest kontaktowane, dopóki nie klikniesz przycisku aktualizacji.
 
 **Serwer MCP przestaje być eksperymentalny.** `delistd mcp` stanie się stabilny, gdy nazwy narzędzi i argumenty przetrwają kilka wydań pomocniczych bez zmian. Do tego czasu pozostaje poza umową.
+
+## Nie planujemy
+
+- **Wersja hostowana.** Nie ma konta, synchronizacji ani telemetrii, a projekt nigdy nie otrzymuje żadnych danych. Usługa, która przechowywałaby dane użytkowników, by to złamała, więc Delistd pozostaje czymś, co uruchamia się samodzielnie.
+- **Wszystko, co samo łączy się z projektem.** Jedyne opcjonalne sprawdzenie wychodzące na mapie drogowej to powyższe powiadomienie o liście brokerów, a jest ono domyślnie wyłączone.
 
 ## Rozważane
 

@@ -3,7 +3,7 @@ title: "Vegvísir"
 description: "Hvað Delistd vinnur að næst, hvað er til skoðunar og hvað er þegar komið út. Þemu án dagsetninga."
 ---
 
-Þetta er listi yfir áform án dagsetninga og ekkert í honum er loforð. Það sem þegar er komið út er í [breytingaskránni](/changelog/). Hugmyndir og atkvæði eru velkomin í [Discussions](https://github.com/drumandbytes/delistd/discussions).
+Þetta er listi yfir áform án dagsetninga og ekkert í honum er loforð. Hann nær yfir það sem verkefnið ætlar að gera, og ætlar ekki að gera, næstu tólf mánuði eða svo. Það sem þegar er komið út er í [breytingaskránni](/changelog/). Hugmyndir og atkvæði eru velkomin í [Discussions](https://github.com/drumandbytes/delistd/discussions).
 
 ## Næst: útgáfa 4.0
 
@@ -16,6 +16,11 @@ Stór útgáfa, því báðir liðirnir hér að neðan verða hluti af [stöðu
 - Valfrjáls tilkynning um að ný skrá sé komin út. Hún er sjálfgefið slökkt og spyr einu sinni. Ef kveikt er á henni sækir appið eina litla skrá í mesta lagi einu sinni á dag og [persónuverndarsíðan](/is/privacy/) mun segja frá því. Án hennar er ekkert haft samband nema þú ýtir á uppfærsluhnappinn.
 
 **MCP-þjónninn hættir að vera tilraunakenndur.** `delistd mcp` verður stöðugur þegar nöfn verkfæra og stikar hafa haldist óbreyttir í nokkrum minni útgáfum. Þangað til er hann utan samningsins.
+
+## Ekki á döfinni
+
+- **Hýst útgáfa.** Það er enginn reikningur, samstilling né fjarmæling og verkefnið fær aldrei gögnin þín. Þjónusta sem geymdi upplýsingarnar þínar myndi brjóta það, svo Delistd er áfram eitthvað sem þú keyrir sjálfur.
+- **Allt sem hefur samband við verkefnið að fyrra bragði.** Eina valfrjálsa útleiðandi athugunin á vegvísinum er tilkynningin um miðlaralistann hér að ofan og hún er slökkt sjálfgefið.
 
 ## Til skoðunar
 

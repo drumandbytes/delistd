@@ -3,7 +3,7 @@ title: "Køreplan"
 description: "Hvad Delistd arbejder på næste gang, hvad der overvejes, og hvad der allerede er udgivet. Temaer uden datoer."
 ---
 
-Det her er en liste over hensigter uden datoer, og intet af det er et løfte. Det, der allerede er udgivet, står i [ændringsloggen](/changelog/). Idéer og stemmer er velkomne i [Discussions](https://github.com/drumandbytes/delistd/discussions).
+Det her er en liste over hensigter uden datoer, og intet af det er et løfte. Den dækker, hvad projektet vil gøre, og hvad det ikke vil gøre, over cirka det næste år. Det, der allerede er udgivet, står i [ændringsloggen](/changelog/). Idéer og stemmer er velkomne i [Discussions](https://github.com/drumandbytes/delistd/discussions).
 
 ## Næste: version 4.0
 
@@ -16,6 +16,11 @@ En stor udgivelse, fordi begge punkter nedenfor bliver en del af [stabilitetskon
 - En valgfri besked om, at der er en ny liste. Den er slået fra som standard og spørger én gang. Slår du den til, henter appen en lille fil højst én gang om dagen, og [privatlivssiden](/da/privacy/) kommer til at sige det. Uden den kontaktes intet, medmindre du trykker på opdateringsknappen.
 
 **MCP-serveren ikke længere eksperimentel.** `delistd mcp` bliver stabil, når værktøjsnavne og argumenter har været uændrede i flere mindre udgivelser. Indtil da står den uden for kontrakten.
+
+## Ikke planlagt
+
+- **En hostet version.** Der er ingen konto, synkronisering eller telemetri, og projektet modtager aldrig dine data. En tjeneste, der opbevarede dine oplysninger, ville bryde med det, så Delistd forbliver noget, du kører selv.
+- **Alt, der kontakter projektet af sig selv.** Den eneste valgfrie udgående kontrol på køreplanen er meddelelsen om formidlerlisten ovenfor, og den er slået fra som standard.
 
 ## Overvejes
 

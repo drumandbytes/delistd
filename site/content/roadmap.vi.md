@@ -3,7 +3,7 @@ title: "Lộ trình"
 description: "Delistd sẽ làm gì tiếp theo, đang cân nhắc gì và đã phát hành gì. Các chủ đề không kèm ngày."
 ---
 
-Đây là danh sách ý định không có ngày tháng, và không mục nào là lời hứa. Những gì đã phát hành nằm trong [nhật ký thay đổi](/changelog/). Ý tưởng và lượt bình chọn được hoan nghênh tại [Discussions](https://github.com/drumandbytes/delistd/discussions).
+Đây là danh sách ý định không có ngày tháng, và không mục nào là lời hứa. Danh sách này nêu những gì dự án định làm và không định làm trong khoảng một năm tới. Những gì đã phát hành nằm trong [nhật ký thay đổi](/changelog/). Ý tưởng và lượt bình chọn được hoan nghênh tại [Discussions](https://github.com/drumandbytes/delistd/discussions).
 
 ## Tiếp theo: phiên bản 4.0
 
@@ -16,6 +16,11 @@ Một bản phát hành chính, vì cả hai mục dưới đây sẽ trở thà
 - Một thông báo tùy chọn khi có danh sách mới. Mặc định tắt và chỉ hỏi một lần. Bật lên nghĩa là ứng dụng tải một tệp nhỏ nhiều nhất một lần mỗi ngày, và [trang quyền riêng tư](/vi/privacy/) sẽ nói rõ điều đó. Nếu không bật, sẽ không có gì được liên hệ trừ khi bạn nhấn nút cập nhật.
 
 **Máy chủ MCP không còn thử nghiệm.** `delistd mcp` sẽ ổn định khi tên công cụ và đối số không đổi qua vài bản phát hành nhỏ. Cho đến lúc đó nó nằm ngoài cam kết.
+
+## Không có kế hoạch
+
+- **Bản được lưu trữ sẵn.** Không có tài khoản, đồng bộ hay telemetry, và dự án không bao giờ nhận dữ liệu của bạn. Một dịch vụ giữ thông tin của bạn sẽ phá vỡ điều đó, nên Delistd vẫn là thứ bạn tự chạy.
+- **Bất cứ thứ gì tự liên hệ với dự án.** Lần kiểm tra gửi ra ngoài tùy chọn duy nhất trong lộ trình là thông báo danh sách nhà môi giới ở trên, và nó tắt theo mặc định.
 
 ## Đang cân nhắc
 

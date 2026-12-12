@@ -3,7 +3,7 @@ title: "Planas"
 description: "Prie ko Delistd dirba toliau, ką svarsto ir kas jau išleista. Temos be datų."
 ---
 
-Tai ketinimų sąrašas be datų ir niekas jame nėra pažadas. Kas jau išleista, yra [pakeitimų istorijoje](/changelog/). Idėjų ir balsų laukiame [Discussions](https://github.com/drumandbytes/delistd/discussions).
+Tai ketinimų sąrašas be datų ir niekas jame nėra pažadas. Jame aprašoma, ką projektas ketina daryti ir ko nedaryti maždaug per artimiausius metus. Kas jau išleista, yra [pakeitimų istorijoje](/changelog/). Idėjų ir balsų laukiame [Discussions](https://github.com/drumandbytes/delistd/discussions).
 
 ## Toliau: 4.0 versija
 
@@ -16,6 +16,11 @@ Pagrindinis leidimas, nes abu punktai žemiau tampa [stabilumo sutarties](https:
 - Neprivalomas pranešimas, kad pasirodė naujas sąrašas. Pagal numatytuosius nustatymus išjungtas ir paklausia vieną kartą. Įjungus programa atsisiunčia vieną mažą failą ne dažniau kaip kartą per dieną, o [privatumo puslapis](/lt/privacy/) tai nurodys. Be jo niekas nekontaktuojama, kol nepaspaudžiate atnaujinimo mygtuko.
 
 **MCP serveris nebe eksperimentinis.** `delistd mcp` taps stabilus, kai įrankių pavadinimai ir argumentai kelis mažesnius leidimus išliks nepakitę. Iki tol jis lieka už sutarties ribų.
+
+## Neplanuojama
+
+- **Prieglobos versija.** Nėra paskyros, sinchronizavimo ar telemetrijos, o projektas niekada negauna jūsų duomenų. Paslauga, kuri saugotų jūsų duomenis, tai sulaužytų, todėl Delistd lieka tai, ką paleidžiate patys.
+- **Viskas, kas pati kreipiasi į projektą.** Vienintelis neprivalomas išorinis patikrinimas veiksmų plane yra aukščiau minėtas tarpininkų sąrašo pranešimas, ir jis pagal numatytuosius nustatymus išjungtas.
 
 ## Svarstoma
 

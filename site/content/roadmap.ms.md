@@ -3,7 +3,7 @@ title: "Peta jalan"
 description: "Apa yang Delistd usahakan seterusnya, apa yang dipertimbangkan dan apa yang sudah dikeluarkan. Tema tanpa tarikh."
 ---
 
-Ini senarai hasrat tanpa tarikh, dan tiada satu pun merupakan janji. Apa yang sudah dikeluarkan ada dalam [log perubahan](/changelog/). Idea dan undi dialu-alukan di [Discussions](https://github.com/drumandbytes/delistd/discussions).
+Ini senarai hasrat tanpa tarikh, dan tiada satu pun merupakan janji. Ia merangkumi apa yang projek ini berniat lakukan, dan tidak lakukan, dalam kira-kira setahun akan datang. Apa yang sudah dikeluarkan ada dalam [log perubahan](/changelog/). Idea dan undi dialu-alukan di [Discussions](https://github.com/drumandbytes/delistd/discussions).
 
 ## Seterusnya: versi 4.0
 
@@ -16,6 +16,11 @@ Keluaran utama, kerana kedua-dua perkara di bawah menjadi sebahagian daripada [k
 - Pemberitahuan pilihan bahawa senarai baharu telah keluar. Ia dimatikan secara lalai dan bertanya sekali. Jika dihidupkan, aplikasi mengambil satu fail kecil paling kerap sekali sehari, dan [halaman privasi](/ms/privacy/) akan menyatakannya. Tanpanya, tiada apa dihubungi melainkan anda menekan butang kemas kini.
 
 **Pelayan MCP tidak lagi eksperimen.** `delistd mcp` menjadi stabil apabila nama alat dan hujahnya tidak berubah merentas beberapa keluaran kecil. Sehingga itu, ia kekal di luar kontrak.
+
+## Tidak dirancang
+
+- **Versi yang dihoskan.** Tiada akaun, penyegerakan atau telemetri, dan projek ini tidak pernah menerima data anda. Perkhidmatan yang menyimpan butiran anda akan melanggar perkara itu, jadi Delistd kekal sesuatu yang anda jalankan sendiri.
+- **Apa-apa yang menghubungi projek dengan sendirinya.** Satu-satunya semakan keluar pilihan dalam pelan hala tuju ialah pemberitahuan senarai broker di atas, dan ia dimatikan secara lalai.
 
 ## Dalam pertimbangan
 
