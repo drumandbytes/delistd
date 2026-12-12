@@ -6,9 +6,11 @@ import (
 )
 
 // OpenBrowser opens url in the default browser. Tests replace it.
+//
+//nolint:gosec // fixed opener per OS; the URL is our own listen address
 var OpenBrowser = func(url string) {
 	if name, args := browserCommand(runtime.GOOS, url); name != "" {
-		_ = exec.Command(name, args...).Start() //nolint:gosec // fixed opener per OS; the URL is our own listen address
+		_ = exec.Command(name, args...).Start()
 	}
 }
 
