@@ -23,7 +23,7 @@
             const form = a.closest('form');
             const sync = () => {
                 const enc = (v) => encodeURIComponent(v);
-                a.href = 'mailto:' + enc(a.dataset.mailto).replace('%40', '@') +
+                a.href = 'mailto:' + enc(a.dataset.mailto).replace(/%40/g, '@') +
                     '?subject=' + enc(form.elements.subject.value) + '&body=' + enc(form.elements.body.value);
             };
             form.addEventListener('input', sync);
