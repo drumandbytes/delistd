@@ -312,7 +312,7 @@ func TestUpdateRestoresDeletedFileAndIgnoresStaleDownload(t *testing.T) {
 	}
 
 	// a binary upgrade changes the embedded list: the old download no longer wins
-	if err := os.WriteFile(stampPath(), []byte("from-an-older-binary"), 0o644); err != nil {
+	if err := os.WriteFile(stampPath(), []byte("from-an-older-binary"), 0o600); err != nil {
 		t.Fatal(err)
 	}
 	if CurrentCount() == MinSaneBrokerCount {
@@ -359,7 +359,7 @@ func TestStaleDownloadHintAndLegacyFile(t *testing.T) {
 	if err := os.MkdirAll(filepath.Dir(UserBrokersPath()), 0o700); err != nil {
 		t.Fatal(err)
 	}
-	if err := os.WriteFile(UserBrokersPath(), []byte(saneList(MinSaneBrokerCount, "")), 0o644); err != nil {
+	if err := os.WriteFile(UserBrokersPath(), []byte(saneList(MinSaneBrokerCount, "")), 0o600); err != nil {
 		t.Fatal(err)
 	}
 	// no stamp, file newer than the embedded list: kept

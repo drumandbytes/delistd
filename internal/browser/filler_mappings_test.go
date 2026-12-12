@@ -19,10 +19,10 @@ func TestFieldMappingsMatchRecorded(t *testing.T) {
 	file := filepath.Join("testdata", "filler_mappings.json")
 	if *updateFiller {
 		raw, _ := json.MarshalIndent(got, "", " ")
-		if err := os.MkdirAll("testdata", 0o755); err != nil {
+		if err := os.MkdirAll("testdata", 0o750); err != nil {
 			t.Fatal(err)
 		}
-		if err := os.WriteFile(file, raw, 0o644); err != nil {
+		if err := os.WriteFile(file, raw, 0o600); err != nil {
 			t.Fatal(err)
 		}
 		return

@@ -48,7 +48,7 @@ func TestSetupCompleteManual(t *testing.T) {
 	})
 
 	req := httptest.NewRequest(http.MethodGet, "/setup/complete", nil)
-	req.AddCookie(&http.Cookie{Name: "delistd_session", Value: id})
+	req.AddCookie(&http.Cookie{Name: "delistd_session", Value: id}) //nolint:gosec // test client cookie
 	w := httptest.NewRecorder()
 	s.handleSetupComplete(w, req)
 
@@ -160,7 +160,7 @@ func TestBrokerEmailPageUsesProfileMailOverrideFrom(t *testing.T) {
 
 	req := httptest.NewRequest(http.MethodGet, "/brokers/acme/email", nil)
 	req = withURLParam(req, "brokerID", "acme")
-	req.AddCookie(&http.Cookie{Name: activeProfileCookie, Value: "spouse"})
+	req.AddCookie(&http.Cookie{Name: activeProfileCookie, Value: "spouse"}) //nolint:gosec // test client cookie
 	w := httptest.NewRecorder()
 	s.handleBrokerEmail(w, req)
 

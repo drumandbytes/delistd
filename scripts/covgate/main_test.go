@@ -89,7 +89,7 @@ func TestCheck(t *testing.T) {
 
 func TestIgnoreFromCodecov(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "codecov.yml")
-	if err := os.WriteFile(path, []byte("ignore:\n  - \"scripts/**\"\n  - \"internal/imaptest/**\"\n"), 0o644); err != nil {
+	if err := os.WriteFile(path, []byte("ignore:\n  - \"scripts/**\"\n  - \"internal/imaptest/**\"\n"), 0o600); err != nil {
 		t.Fatal(err)
 	}
 	got, err := ignoreFromCodecov(path)

@@ -120,7 +120,7 @@ func templateStrings(t *testing.T) []string {
 		if err != nil || d.IsDir() || !strings.HasSuffix(path, ".html") {
 			return err
 		}
-		b, err := os.ReadFile("templates/" + path)
+		b, err := os.ReadFile("templates/" + path) //nolint:gosec // test walks its own source tree
 		if err != nil {
 			return err
 		}
@@ -163,7 +163,7 @@ func TestUpdateI18nKeys(t *testing.T) {
 	}
 	sort.Strings(all)
 	b, _ := json.MarshalIndent(all, "", " ")
-	if err := os.WriteFile("../i18n/catalogs/keys.json", b, 0o644); err != nil {
+	if err := os.WriteFile("../i18n/catalogs/keys.json", b, 0o600); err != nil {
 		t.Fatal(err)
 	}
 }

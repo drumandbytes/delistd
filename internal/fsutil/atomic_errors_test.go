@@ -14,7 +14,7 @@ func TestWriteFileAtomicFailures(t *testing.T) {
 
 	// The rename onto a non-empty directory fails; the temp file must not be left behind.
 	target := filepath.Join(dir, "target")
-	if err := os.MkdirAll(filepath.Join(target, "inner"), 0o755); err != nil {
+	if err := os.MkdirAll(filepath.Join(target, "inner"), 0o750); err != nil {
 		t.Fatal(err)
 	}
 	if err := WriteFileAtomic(target, []byte("x"), 0o600); err == nil {

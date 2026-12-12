@@ -91,7 +91,7 @@ func TestRender(t *testing.T) {
 
 func runGit(t *testing.T, dir string, args ...string) {
 	t.Helper()
-	cmd := exec.Command("git", append([]string{"-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false", "-c", "tag.gpgsign=false"}, args...)...)
+	cmd := exec.Command("git", append([]string{"-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false", "-c", "tag.gpgsign=false"}, args...)...) //nolint:gosec // test runs a fixed command
 	cmd.Dir = dir
 	if out, err := cmd.CombinedOutput(); err != nil {
 		t.Fatalf("git %v: %v\n%s", args, err, out)
@@ -103,10 +103,10 @@ func TestRunBuildsSnapshotsFromTags(t *testing.T) {
 	runGit(t, repo, "init", "-q")
 	write := func(name, body string) {
 		t.Helper()
-		if err := os.MkdirAll(filepath.Join(repo, "docs"), 0o755); err != nil {
+		if err := os.MkdirAll(filepath.Join(repo, "docs"), 0o750); err != nil {
 			t.Fatal(err)
 		}
-		if err := os.WriteFile(filepath.Join(repo, "docs", name), []byte(body), 0o644); err != nil {
+		if err := os.WriteFile(filepath.Join(repo, "docs", name), []byte(body), 0o600); err != nil {
 			t.Fatal(err)
 		}
 	}
@@ -123,10 +123,10 @@ func TestRunBuildsSnapshotsFromTags(t *testing.T) {
 
 	site := filepath.Join(repo, "site")
 	// A stale snapshot from an earlier run must disappear; the root index stays.
-	if err := os.MkdirAll(filepath.Join(site, "content", "docs", "0.1"), 0o755); err != nil {
+	if err := os.MkdirAll(filepath.Join(site, "content", "docs", "0.1"), 0o750); err != nil {
 		t.Fatal(err)
 	}
-	if err := os.WriteFile(filepath.Join(site, "content", "docs", "_index.md"), []byte("keep"), 0o644); err != nil {
+	if err := os.WriteFile(filepath.Join(site, "content", "docs", "_index.md"), []byte("keep"), 0o600); err != nil {
 		t.Fatal(err)
 	}
 	if err := run(repo, site); err != nil {

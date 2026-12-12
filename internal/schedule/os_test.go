@@ -258,7 +258,7 @@ func TestStableExecutable(t *testing.T) {
 	// through a symlink, resolves to the PATH entry.
 	binDir, dir := outsideTMPDIR(t), t.TempDir()
 	bin := filepath.Join(binDir, "delistd-real")
-	if err := os.WriteFile(bin, []byte("#!/bin/sh\n"), 0o755); err != nil {
+	if err := os.WriteFile(bin, []byte("#!/bin/sh\n"), 0o755); err != nil { //nolint:gosec // test fixture
 		t.Fatal(err)
 	}
 	link := filepath.Join(dir, "delistd")
@@ -324,7 +324,7 @@ func TestNewJob(t *testing.T) {
 	}
 
 	bin := filepath.Join(outsideTMPDIR(t), "delistd")
-	if err := os.WriteFile(bin, nil, 0o755); err != nil {
+	if err := os.WriteFile(bin, nil, 0o755); err != nil { //nolint:gosec // test fixture
 		t.Fatal(err)
 	}
 	stubExecutable(t, bin, nil)

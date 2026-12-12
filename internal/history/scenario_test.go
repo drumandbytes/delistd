@@ -254,10 +254,10 @@ func TestStoreMatchesScenario(t *testing.T) {
 		zw, _ := gzip.NewWriterLevel(&zb, 9)
 		_, _ = zw.Write(got)
 		_ = zw.Close()
-		if err := os.MkdirAll("testdata", 0o755); err != nil {
+		if err := os.MkdirAll("testdata", 0o750); err != nil {
 			t.Fatal(err)
 		}
-		if err := os.WriteFile(file, zb.Bytes(), 0o644); err != nil {
+		if err := os.WriteFile(file, zb.Bytes(), 0o600); err != nil {
 			t.Fatal(err)
 		}
 		return

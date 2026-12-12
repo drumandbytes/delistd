@@ -226,7 +226,7 @@ func TestTransportAndDecodeFailures(t *testing.T) {
 		t.Fatal("poll: expected error")
 	}
 
-	dead := NewClient(Endpoints{DeviceCode: "http://127.0.0.1:1", Token: "http://127.0.0.1:1"}, "cid")
+	dead := NewClient(Endpoints{DeviceCode: "http://127.0.0.1:1", Token: "http://127.0.0.1:1"}, "cid") //nolint:gosec // test fixture, not a credential
 	dead.sleep = c.sleep
 	if _, err := dead.StartDeviceCode(ctx); err == nil {
 		t.Fatal("start: expected connection error")
@@ -341,7 +341,7 @@ func TestTwoRotationsChainOldToNew(t *testing.T) {
 	n := 0
 	c, _ := fake(t, func(*http.Request) (int, any) {
 		n++
-		return 200, map[string]any{"access_token": "a", "refresh_token": "r" + string(rune('0'+n)), "expires_in": 3600}
+		return 200, map[string]any{"access_token": "a", "refresh_token": "r" + string(rune('0'+n)), "expires_in": 3600} //nolint:gosec // bounded test value
 	})
 	var pairs [][2]string
 	s := NewSource(c, "r0", func(o, nw string) error { pairs = append(pairs, [2]string{o, nw}); return nil })

@@ -37,7 +37,7 @@ func TestEmbeddedListsCanonical(t *testing.T) {
 			continue
 		}
 		if *updateCanonical {
-			if err := os.WriteFile(f.path, want, 0o644); err != nil {
+			if err := os.WriteFile(f.path, want, 0o600); err != nil {
 				t.Fatal(err)
 			}
 			continue

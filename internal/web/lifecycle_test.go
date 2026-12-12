@@ -41,7 +41,7 @@ func TestStartServesAndShutsDown(t *testing.T) {
 	url := "http://127.0.0.1:" + strconv.Itoa(s.port) + "/"
 	deadline := time.Now().Add(10 * time.Second)
 	for {
-		resp, err := http.Get(url)
+		resp, err := http.Get(url) //nolint:gosec // URL is the local test server
 		if err == nil {
 			_ = resp.Body.Close()
 			if resp.StatusCode != http.StatusOK {

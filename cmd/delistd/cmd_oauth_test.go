@@ -230,10 +230,10 @@ func TestOAuthLoginPollFailsAndSaveFails(t *testing.T) {
 	if err := os.Chmod(path, 0o400); err != nil {
 		t.Fatal(err)
 	}
-	if err := os.Chmod(dir, 0o500); err != nil {
+	if err := os.Chmod(dir, 0o500); err != nil { //nolint:gosec // test fixture
 		t.Fatal(err)
 	}
-	t.Cleanup(func() { _ = os.Chmod(dir, 0o700); _ = os.Chmod(path, 0o600) })
+	t.Cleanup(func() { _ = os.Chmod(dir, 0o700); _ = os.Chmod(path, 0o600) }) //nolint:gosec // test fixture
 	if err := runOAuthLogin(context.Background(), &bytes.Buffer{}, path, "c", ""); err == nil {
 		t.Skip("directory is writable here (running as root?)")
 	}

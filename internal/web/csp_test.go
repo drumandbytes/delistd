@@ -43,7 +43,7 @@ func TestTemplatesHaveNoInlineScript(t *testing.T) {
 		isTemplate := strings.HasPrefix(path, "templates"+string(filepath.Separator)) && strings.HasSuffix(path, ".html")
 		isGo := strings.HasSuffix(path, ".go") && !strings.HasSuffix(path, "_test.go")
 		if isTemplate || isGo {
-			b, _ := os.ReadFile(path)
+			b, _ := os.ReadFile(path) //nolint:gosec // test walks its own source tree
 			check(path, b)
 		}
 		return nil

@@ -65,12 +65,12 @@ func skipped(raw string) bool {
 }
 
 func fetch(base, uri, lang string) (string, bool, error) {
-	req, err := http.NewRequest("GET", base+uri, nil)
+	req, err := http.NewRequest("GET", base+uri, nil) //nolint:gosec // test fetches the local server
 	if err != nil {
 		return "", false, err
 	}
-	req.AddCookie(&http.Cookie{Name: "delistd_lang", Value: lang})
-	resp, err := client.Do(req)
+	req.AddCookie(&http.Cookie{Name: "delistd_lang", Value: lang}) //nolint:gosec // test client cookie
+	resp, err := client.Do(req)                                    //nolint:gosec // test fetches the local server
 	if err != nil {
 		return "", false, err
 	}
@@ -142,10 +142,10 @@ func capture(base, out string) error {
 			}
 			u, _ := url.Parse(uri)
 			dst := filepath.Join(out, langDir(lang), outPath(u), "index.html")
-			if err := os.MkdirAll(filepath.Dir(dst), 0o755); err != nil {
+			if err := os.MkdirAll(filepath.Dir(dst), 0o750); err != nil {
 				return err
 			}
-			if err := os.WriteFile(dst, []byte(rewrite(body, seen, lang)), 0o644); err != nil {
+			if err := os.WriteFile(dst, []byte(rewrite(body, seen, lang)), 0o600); err != nil {
 				return err
 			}
 			n++
@@ -188,24 +188,24 @@ func copyStatic(out string) error {
 			return nil
 		}
 		dst := filepath.Join(out, "static", rel)
-		if err := os.MkdirAll(filepath.Dir(dst), 0o755); err != nil {
+		if err := os.MkdirAll(filepath.Dir(dst), 0o750); err != nil {
 			return err
 		}
-		b, err := os.ReadFile(p)
+		b, err := os.ReadFile(p) //nolint:gosec // test walks its own source tree
 		if err != nil {
 			return err
 		}
 		if strings.HasSuffix(rel, ".css") {
 			b = []byte(strings.ReplaceAll(string(b), `url("/static/`, `url("`+prefix+`/static/`))
 		}
-		return os.WriteFile(dst, b, 0o644)
+		return os.WriteFile(dst, b, 0o600)
 	})
 	if err != nil {
 		return err
 	}
 	for name, dst := range map[string]string{"demo.css": "css/demo.css", "demo.js": "js/demo.js"} {
 		b, _ := assets.ReadFile(name)
-		if err := os.WriteFile(filepath.Join(out, "static", dst), b, 0o644); err != nil {
+		if err := os.WriteFile(filepath.Join(out, "static", dst), b, 0o600); err != nil {
 			return err
 		}
 	}
@@ -242,7 +242,7 @@ func writeData(out string) error {
 		services = append(services, []string{p.Name, p.Category, link})
 	}
 	dir := filepath.Join(out, "static", "data")
-	if err := os.MkdirAll(dir, 0o755); err != nil {
+	if err := os.MkdirAll(dir, 0o750); err != nil {
 		return err
 	}
 	if err := writeTour(dir, len(brokers), len(services)); err != nil {
@@ -250,7 +250,7 @@ func writeData(out string) error {
 	}
 	for name, v := range map[string]any{"brokers": brokers, "services": services} {
 		b, _ := json.Marshal(v)
-		if err := os.WriteFile(filepath.Join(dir, name+".json"), b, 0o644); err != nil {
+		if err := os.WriteFile(filepath.Join(dir, name+".json"), b, 0o600); err != nil {
 			return err
 		}
 	}
@@ -271,7 +271,7 @@ func writeTour(dir string, brokers, services int) error {
 			out[k] = fill.Replace(v)
 		}
 		b, _ := json.Marshal(out)
-		if err := os.WriteFile(filepath.Join(dir, "tour-"+lang+".json"), b, 0o644); err != nil {
+		if err := os.WriteFile(filepath.Join(dir, "tour-"+lang+".json"), b, 0o600); err != nil {
 			return err
 		}
 	}
