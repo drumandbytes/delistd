@@ -74,7 +74,7 @@ The UI is English in the templates and translated afterwards from `internal/i18n
    It rewrites `internal/web/testdata/pages_snapshot.json.gz`; review the diff in the test output, not the binary.
 6. Styling: no inline styles, no new CSS toolchain. A class used in a template needs a rule and vice versa: `go test ./internal/web -run 'TestStylesheetClasses|TestTemplateUtility'` ([architecture.md](architecture.md#web-ui-static-assets)).
 7. Accessibility: `scripts/a11y/run.sh` builds the site and the app on fictional data and runs axe-core (needs Go, Hugo, Node and Chrome; pass the Chrome path as an argument if it isn't on `PATH`). Add a new page to its URL list.
-8. Browser tests (`internal/browser`, `internal/mcpserver`) use Chrome or Chromium; set `DELISTD_TEST_CHROME=/path/to/chrome` if it isn't found, otherwise they skip. CI requires it.
+8. Browser tests (`internal/browser`, `internal/mcpserver`) use Chrome or Chromium. They look for one on `PATH`, in `/Applications`, then in a Playwright download (`npx playwright install chromium`); set `DELISTD_TEST_CHROME=/path/to/chrome` to pick another, otherwise they skip. CI requires it.
 
 A new language also needs an entry in `i18n.Names`, `docs/languages.md`, the site's `site/i18n/<lang>.toml` and `hugo.toml` language block, and the `siteLangs` list in `scripts/docs-versions/main.go`.
 
