@@ -24,6 +24,7 @@ Read the doc relevant to what you're touching rather than everything up front.
 - [docs/ai-assistants.md](docs/ai-assistants.md): using Delistd with an AI assistant: risks, what an agent can and cannot do, setup, a safe workflow and prompts. Read it before connecting an agent to a real config.
 - [docs/dev-recipes.md](docs/dev-recipes.md): step-by-step checklists with exact commands and guarding tests for the recurring changes (broker, letter template, UI text and language, broker reply, release, pre-merge checks). Project skills for Claude Code are in `.claude/skills/`.
 - [docs/security.md](docs/security.md): what Delistd stores, what leaves your machine, the checks on untrusted input, and how to verify a release download (`gh attestation verify`). Its "What leaves your machine" table, the same section on `site/content/privacy.md` and the list in `site/content/security.md` must match the code: if you add any outbound connection (an update check, a new host), change all three, and the privacy page's "nothing else is contacted" claim with them.
+- [docs/assurance-case.md](docs/assurance-case.md): the threat model, trust boundaries and design argument behind security.md. Update its threat table when a check on untrusted input is added, changed or removed.
 - [docs/stability.md](docs/stability.md): what a major version promises not to break (config keys, CLI flags, `history.db`, `brokers.yaml`, export JSON). Check before renaming or removing any of them.
 - [docs/upgrading-to-3.0.md](docs/upgrading-to-3.0.md): what 3.0 removed and what to change.
 

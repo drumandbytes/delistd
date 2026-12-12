@@ -76,7 +76,22 @@ Before opening the PR, send a real test email with your own account from the web
 - A `PR title` check warns when the title isn't a Conventional Commit. It's advisory, but the title decides the release version, so fix it before merging.
 - Update documentation and tests alongside the code.
 
-A single maintainer reviews every PR; expect a first response within a few days.
+A single maintainer reviews every PR; expect a first response within a few days. Who decides what is in [GOVERNANCE.md](GOVERNANCE.md); everyone taking part follows the [code of conduct](https://github.com/drumandbytes/.github/blob/main/CODE_OF_CONDUCT.md).
+
+## Code style
+
+Go code follows [Effective Go](https://go.dev/doc/effective_go) and the [Go Code Review Comments](https://go.dev/wiki/CodeReviewComments), plus the project conventions in [docs/code-patterns.md](docs/code-patterns.md). CI enforces the mechanical part: `gofmt` and `golangci-lint` (errcheck, govet, staticcheck, unused, gosec; see `.golangci.yml`) must report nothing, and a `//nolint` needs a reason after it. Run `golangci-lint run` and `gofmt -l .` before opening a PR.
+
+## Code review
+
+Every change goes through a pull request, including the maintainer's own. The reviewer checks that:
+
+- the change does what the PR says, and the approach was agreed in the issue if it was non-trivial;
+- tests cover the new behaviour or the bug being fixed (the patch-coverage gate must pass), and docs and, where text changes, translations are updated;
+- nothing new leaves the user's machine, no check on untrusted input (broker replies, the downloaded broker list, a web page) is weakened, and the [security model](docs/security.md) still holds;
+- the commit messages are scoped Conventional Commits.
+
+A change is acceptable when CI is green, those points hold and the maintainer approves. Review comments are answered in the PR; a change that needs a rework is left open rather than merged with a follow-up promise.
 
 ## Reporting a security issue
 
