@@ -23,6 +23,8 @@ grep -c '^    - id:' data/brokers.yaml                          # total entries
 grep -c '^      countries:' data/brokers.yaml                   # scoped to a country
 ```
 
+The sentences that say Delistd emails or sends to "over 1,000" brokers (README, the home page lead and meta description in every language, `site/hugo.toml`, `head-seo.html`) rest on the 1,069 entries that have an email address. If a prune takes that below 1,000, lower it in the same change.
+
 At 3.2.0 the list has 1,346 entries: 1,069 with an email address `send` mails, 277 without (228 of those with an `opt_out_url` form, 49 with neither), and 230 scoped by `countries:`. `data/brokers-verified.yaml` has 59, `data/authorities.yaml` 50 and `data/social.yaml` 1,589 services. If a prune takes the total below 1,300, lower the claim everywhere in the same change (the English pages and `site/hugo.toml`, `site/layouts/index.html`, `site/layouts/partials/head-seo.html`, the setup page template, `AGENTS.md`); translated pages carry their own rounded number and are updated by their maintainers. The compare pages quote the exact figures (`1,346`, `1,069`, `228`, `49`): update them when the list changes materially and leave each competitor's figure as sourced. The floor the tests enforce is lower (`MinSaneBrokerCount`, 200), so a failing claim is only caught by this check.
 
 ## Country scope
