@@ -28,7 +28,7 @@ func complaintCmd() *cobra.Command {
 		Use:   "complaint [broker-id...]",
 		Short: "Draft a GDPR Article 77 complaint for each controller that ignored you",
 		Long: `Write one ready-to-send complaint per controller to your data protection
-authority (GDPR Article 77; UK GDPR for the ICO). With no arguments it covers
+authority (GDPR Article 77; UK GDPR for the Information Commission (ICO)). With no arguments it covers
 every broker past the one-month response deadline with no substantive reply;
 name broker IDs to pick them yourself.
 
