@@ -127,7 +127,7 @@ Send to All emails the brokers that take requests by email (over 1,000 of the 1,
 
 Some brokers answer with a link to click or a form to fill in. Delistd lists these on the **Pipeline** page, so you can see what needs you. [Broker replies](broker-replies.md) explains what each reply type means.
 
-Your country decides the letter. EU, EEA and UK profiles send the GDPR letter, and in the language of the broker where a translation exists. Brazil, Mexico, Argentina and South Africa get a letter written for their own law, and Colorado residents can pick the Colorado Privacy Act letter under **Settings**. [templates.md](templates.md) has the list.
+Your country decides the letter. EU and EEA profiles send the GDPR letter, in the language of the broker where a translation exists. Brazil, Mexico, Argentina, South Africa and the United Kingdom get a letter written for their own law (the UK GDPR letter is in English), and Colorado residents can pick the Colorado Privacy Act letter under **Settings**. [templates.md](templates.md) has the list.
 
 Brokers re-list people over time, so repeat every few weeks. To have Delistd do that automatically, open **Settings > Automation** and install the schedule.
 

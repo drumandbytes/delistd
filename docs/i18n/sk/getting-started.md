@@ -129,7 +129,7 @@ Delistd vám potom ponúkne odoslanie **testovacieho e-mailu** sebe. Kliknite na
 
 Niektorí sprostredkovatelia odpovedajú odkazom na kliknutie alebo formulárom na vyplnenie. Delistd ich uvádza na stránke **Pipeline**, takže vidíte, čo vyžaduje vás. [Odpovede sprostredkovateľov](broker-replies.md) vysvetľujú, čo jednotlivé typy odpovedí znamenajú.
 
-O liste rozhoduje vaša krajina. Profily z EÚ, EHP a Spojeného kráľovstva posielajú list podľa GDPR, a to v jazyku sprostredkovateľa, ak existuje preklad. Brazília, Mexiko, Argentína a Južná Afrika dostanú list napísaný pre ich vlastný zákon a obyvatelia Colorada si môžu v **Settings** zvoliť list podľa Colorado Privacy Act. Zoznam je v [templates.md](templates.md).
+O liste rozhoduje vaša krajina. Profily z EÚ a EHP posielajú list podľa GDPR, a to v jazyku sprostredkovateľa, ak existuje preklad. Brazília, Mexiko, Argentína, Južná Afrika a Spojené kráľovstvo dostanú list napísaný pre ich vlastný zákon (list podľa UK GDPR je v angličtine) a obyvatelia Colorada si môžu v **Settings** zvoliť list podľa Colorado Privacy Act. Zoznam je v [templates.md](templates.md).
 
 Sprostredkovatelia ľudí časom zaraďujú späť, preto postup opakujte každých pár týždňov. Ak chcete, aby to Delistd robil automaticky, otvorte **Settings > Automation** a nainštalujte plán.
 

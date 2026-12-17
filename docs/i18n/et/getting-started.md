@@ -129,7 +129,7 @@ Send to All saadab e-kirju vahendajatele, kes võtavad taotlusi vastu e-posti te
 
 Mõned vahendajad vastavad lingiga, mida klõpsata, või vormiga, mida täita. Delistd loetleb need lehel **Pipeline**, et näeksite, mis vajab teid. [Vahendajate vastused](broker-replies.md) selgitab, mida iga vastuse tüüp tähendab.
 
-Teie riik määrab kirja. EL-i, EMP ja Ühendkuningriigi profiilid saadavad GDPR-i kirja, ning vahendaja keeles, kui tõlge on olemas. Brasiilia, Mehhiko, Argentina ja Lõuna-Aafrika saavad oma seaduse jaoks koostatud kirja ning Colorado elanikud saavad valida Colorado Privacy Act'i kirja jaotises **Settings**. [templates.md](templates.md) sisaldab nimekirja.
+Teie riik määrab kirja. EL-i ja EMP profiilid saadavad GDPR-i kirja, ning vahendaja keeles, kui tõlge on olemas. Brasiilia, Mehhiko, Argentina, Lõuna-Aafrika ja Ühendkuningriik saavad oma seaduse jaoks koostatud kirja (UK GDPR-i kiri on inglise keeles) ning Colorado elanikud saavad valida Colorado Privacy Act'i kirja jaotises **Settings**. [templates.md](templates.md) sisaldab nimekirja.
 
 Vahendajad lisavad inimesi aja jooksul uuesti nimekirja, seega korrake iga paari nädala järel. Et Delistd teeks seda automaatselt, avage **Settings > Automation** ja installige ajakava.
 

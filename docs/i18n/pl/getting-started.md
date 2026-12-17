@@ -129,7 +129,7 @@ Send to All wysyła e-maile do brokerów, którzy przyjmują wnioski e-mailem (p
 
 Niektórzy brokerzy odpowiadają linkiem do kliknięcia lub formularzem do wypełnienia. Delistd wyświetla je na stronie **Pipeline**, aby było widać, co wymaga uwagi. [Odpowiedzi brokerów](broker-replies.md) wyjaśniają, co oznacza każdy typ odpowiedzi.
 
-Kraj użytkownika decyduje o liście. Profile z UE, EOG i Wielkiej Brytanii wysyłają list RODO, a w języku brokera, jeśli istnieje tłumaczenie. Brazylia, Meksyk, Argentyna i Republika Południowej Afryki dostają list napisany pod własne prawo, a mieszkańcy Kolorado mogą wybrać list Colorado Privacy Act w **Settings**. Lista jest w [templates.md](templates.md).
+Kraj użytkownika decyduje o liście. Profile z UE i EOG wysyłają list RODO, a w języku brokera, jeśli istnieje tłumaczenie. Brazylia, Meksyk, Argentyna, Republika Południowej Afryki i Wielka Brytania dostają list napisany pod własne prawo (list UK GDPR jest po angielsku), a mieszkańcy Kolorado mogą wybrać list Colorado Privacy Act w **Settings**. Lista jest w [templates.md](templates.md).
 
 Brokerzy z czasem znów umieszczają ludzi na listach, więc warto powtarzać to co kilka tygodni. Aby Delistd robił to automatycznie, należy otworzyć **Settings > Automation** i zainstalować harmonogram.
 

@@ -129,7 +129,7 @@ Naar alle verzenden mailt de brokers die verzoeken per e-mail accepteren (meer d
 
 Sommige brokers antwoorden met een link om op te klikken of een formulier om in te vullen. Delistd toont die op de pagina **Pipeline**, zodat u kunt zien wat iets van u vraagt. [Brokerreacties](broker-replies.md) legt uit wat elk type reactie betekent.
 
-Uw land bepaalt de brief. Profielen in de EU, de EER en het VK sturen de AVG-brief, en in de taal van de broker als er een vertaling is. Brazilië, Mexico, Argentinië en Zuid-Afrika krijgen een brief die voor hun eigen wetgeving is geschreven, en inwoners van Colorado kunnen onder **Instellingen** de Colorado Privacy Act-brief kiezen. [templates.md](templates.md) heeft de lijst.
+Uw land bepaalt de brief. Profielen in de EU en de EER sturen de AVG-brief, en in de taal van de broker als er een vertaling is. Brazilië, Mexico, Argentinië, Zuid-Afrika en het VK krijgen een brief die voor hun eigen wetgeving is geschreven (de UK GDPR-brief is in het Engels), en inwoners van Colorado kunnen onder **Instellingen** de Colorado Privacy Act-brief kiezen. [templates.md](templates.md) heeft de lijst.
 
 Brokers nemen mensen na verloop van tijd opnieuw op, dus herhaal dit om de paar weken. Wilt u dat Delistd dat automatisch doet, open dan **Instellingen > Automatisering** en installeer het schema.
 

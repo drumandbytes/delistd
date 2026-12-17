@@ -129,7 +129,7 @@ Send to All envía correo a los corredores que aceptan solicitudes por correo el
 
 Algunos corredores responden con un enlace en el que presionar o un formulario que rellenar. Delistd los enumera en la página **Pipeline**, para que vea qué requiere su atención. [Respuestas de los corredores](broker-replies.md) explica qué significa cada tipo de respuesta.
 
-Su país decide la carta. Los perfiles de la UE, el EEE y el Reino Unido envían la carta del RGPD, y en el idioma del corredor cuando existe traducción. Brasil, México, Argentina y Sudáfrica reciben una carta redactada para su propia ley, y los residentes de Colorado pueden elegir la carta de la Colorado Privacy Act en **Settings**. [templates.md](templates.md) tiene la lista.
+Su país decide la carta. Los perfiles de la UE y el EEE envían la carta del RGPD, y en el idioma del corredor cuando existe traducción. Brasil, México, Argentina, Sudáfrica y el Reino Unido reciben una carta redactada para su propia ley (la carta del UK GDPR está en inglés), y los residentes de Colorado pueden elegir la carta de la Colorado Privacy Act en **Settings**. [templates.md](templates.md) tiene la lista.
 
 Los corredores vuelven a incluir a las personas con el tiempo, así que repita cada pocas semanas. Para que Delistd lo haga automáticamente, abra **Settings > Automation** e instale la programación.
 

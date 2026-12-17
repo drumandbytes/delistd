@@ -129,7 +129,7 @@ Send to All 会给接受邮件请求的经纪商发送邮件（列表中 1,300 �
 
 有些经纪商会回复一个需要点击的链接或需要填写的表单。Delistd 把这些列在 **Pipeline** 页面，方便您看到哪些需要处理。[经纪商回复](broker-replies.md)解释了每种回复类型的含义。
 
-信件取决于您所在的国家。欧盟、EEA 和英国的档案发送 GDPR 信件，在有译文时使用经纪商的语言。巴西、墨西哥、阿根廷和南非使用为其本国法律撰写的信件，科罗拉多州居民可在 **Settings** 中选择《科罗拉多州隐私法》（Colorado Privacy Act）信件。完整列表见 [templates.md](templates.md)。
+信件取决于您所在的国家。欧盟和 EEA 的档案发送 GDPR 信件，在有译文时使用经纪商的语言。巴西、墨西哥、阿根廷、南非和英国使用为其本国法律撰写的信件（英国的 UK GDPR 信件为英文），科罗拉多州居民可在 **Settings** 中选择《科罗拉多州隐私法》（Colorado Privacy Act）信件。完整列表见 [templates.md](templates.md)。
 
 经纪商会随着时间重新收录个人信息，所以请每隔几周重复一次。若想让 Delistd 自动完成，请打开 **Settings > Automation** 并安装计划任务。
 

@@ -129,7 +129,7 @@ Send to All lähettää sähköpostia välittäjille, jotka ottavat pyyntöjä v
 
 Jotkut välittäjät vastaavat napsautettavalla linkillä tai täytettävällä lomakkeella. Delistd listaa nämä **Pipeline**-sivulle, jotta näet, mikä vaatii sinua. [Välittäjien vastaukset](broker-replies.md) selittää, mitä kukin vastaustyyppi tarkoittaa.
 
-Maasi ratkaisee, mikä kirje lähetetään. EU-, ETA- ja Iso-Britannian profiilit lähettävät GDPR-kirjeen, ja välittäjän kielellä, jos käännös on olemassa. Brasilia, Meksiko, Argentiina ja Etelä-Afrikka saavat oman lakinsa mukaan laaditun kirjeen, ja Coloradon asukkaat voivat valita Colorado Privacy Act -kirjeen kohdasta **Settings**. [templates.md](templates.md) sisältää luettelon.
+Maasi ratkaisee, mikä kirje lähetetään. EU- ja ETA-profiilit lähettävät GDPR-kirjeen, ja välittäjän kielellä, jos käännös on olemassa. Brasilia, Meksiko, Argentiina, Etelä-Afrikka ja Iso-Britannia saavat oman lakinsa mukaan laaditun kirjeen (UK GDPR -kirje on englanniksi), ja Coloradon asukkaat voivat valita Colorado Privacy Act -kirjeen kohdasta **Settings**. [templates.md](templates.md) sisältää luettelon.
 
 Välittäjät listaavat ihmisiä uudelleen ajan myötä, joten toista muutaman viikon välein. Jos haluat Delistdin tekevän sen automaattisesti, avaa **Settings > Automation** ja asenna ajastus.
 

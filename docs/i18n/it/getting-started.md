@@ -129,7 +129,7 @@ Invia a tutti scrive via email ai broker che accettano richieste per email (oltr
 
 Alcuni broker rispondono con un link da cliccare o un modulo da compilare. Delistd li elenca nella pagina **Pipeline**, così può vedere cosa richiede il suo intervento. [Risposte dei broker](broker-replies.md) spiega cosa significa ogni tipo di risposta.
 
-Il suo paese determina la lettera. I profili UE, SEE e Regno Unito inviano la lettera GDPR, nella lingua del broker dove esiste una traduzione. Brasile, Messico, Argentina e Sudafrica ricevono una lettera scritta per la propria legge, e i residenti in Colorado possono scegliere la lettera del Colorado Privacy Act in **Impostazioni**. [templates.md](templates.md) ha l'elenco.
+Il suo paese determina la lettera. I profili UE e SEE inviano la lettera GDPR, nella lingua del broker dove esiste una traduzione. Brasile, Messico, Argentina, Sudafrica e Regno Unito ricevono una lettera scritta per la propria legge (la lettera UK GDPR è in inglese), e i residenti in Colorado possono scegliere la lettera del Colorado Privacy Act in **Impostazioni**. [templates.md](templates.md) ha l'elenco.
 
 I broker reinseriscono le persone nel tempo, quindi ripeta ogni poche settimane. Per far sì che Delistd lo faccia automaticamente, apra **Impostazioni > Automazione** e installi la pianificazione.
 

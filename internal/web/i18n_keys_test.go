@@ -48,14 +48,14 @@ func pageStrings(t *testing.T) []string {
 	}
 	// text the templates build around a name or title, which normalize cannot see
 	for _, k := range []string{"Welcome back, {}", "Data removal evidence report - {}",
-		// the local-law banner and its settings checkbox only render for BR/MX/AR/ZA profiles
+		// the local-law banner and its settings checkbox only render for BR/MX/AR/ZA/GB profiles
 		"Your requests now use a template written for your country's law",
-		"Your profile country has its own data-protection law, so Delistd now sends a letter that cites it, in the local language, instead of the GDPR one. It has not been reviewed by a local lawyer. Your history and past requests are unchanged.",
+		"Your profile country has its own data-protection law, so Delistd now sends a letter that cites it instead of the GDPR one. The letter is in English for the United Kingdom (UK GDPR) and in the local language elsewhere. It has not been reviewed by a local lawyer. Your history and past requests are unchanged.",
 		"Template:", "Got it", "Keep the GDPR letter",
 		// shown on the account composer after a send whose history row was lost
 		"Sent. The history could not be saved; do not send it again.",
 		"Use my country's own law letter",
-		"When the template above is gdpr, profiles in Brazil, Mexico, Argentina and South Africa send the letter written for their own law. Untick to keep the GDPR letter."} {
+		"When the template above is gdpr, profiles in Brazil, Mexico, Argentina, South Africa and the United Kingdom send the letter written for their own law (the UK GDPR for the United Kingdom). Untick to keep the GDPR letter."} {
 		seen[k] = true
 	}
 	for _, frag := range goFragments() {

@@ -129,7 +129,7 @@ Send to All sūta e-pastus brokeriem, kas pieņem pieprasījumus pa e-pastu (vai
 
 Daži brokeri atbild ar saiti, uz kuras jānoklikšķina, vai veidlapu, kas jāaizpilda. Delistd uzskaita tos lapā **Pipeline**, lai redzētu, kam vajadzīga jūsu uzmanība. [Brokeru atbildes](broker-replies.md) izskaidro, ko nozīmē katrs atbildes veids.
 
-Vēstules veidu nosaka jūsu valsts. ES, EEZ un AK profili sūta VDAR vēstuli, un brokera valodā, ja ir tulkojums. Brazīlija, Meksika, Argentīna un Dienvidāfrika saņem vēstuli, kas rakstīta pēc to pašu valstu likumiem, un Kolorādo iedzīvotāji sadaļā **Settings** var izvēlēties Colorado Privacy Act vēstuli. Saraksts ir [templates.md](templates.md).
+Vēstules veidu nosaka jūsu valsts. ES un EEZ profili sūta VDAR vēstuli, un brokera valodā, ja ir tulkojums. Brazīlija, Meksika, Argentīna, Dienvidāfrika un AK saņem vēstuli, kas rakstīta pēc to pašu valstu likumiem (UK GDPR vēstule ir angļu valodā), un Kolorādo iedzīvotāji sadaļā **Settings** var izvēlēties Colorado Privacy Act vēstuli. Saraksts ir [templates.md](templates.md).
 
 Brokeri laika gaitā cilvēkus ieraksta atkal, tāpēc atkārtojiet ik pēc dažām nedēļām. Lai Delistd to dara automātiski, atveriet **Settings > Automation** un instalējiet grafiku.
 

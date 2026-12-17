@@ -129,7 +129,7 @@ Hantar kepada Semua menghantar e-mel kepada broker yang menerima permintaan mela
 
 Sesetengah broker menjawab dengan pautan untuk diklik atau borang untuk diisi. Delistd menyenaraikannya pada halaman **Saluran Paip**, supaya anda boleh melihat apa yang memerlukan anda. [Balasan broker](broker-replies.md) menerangkan maksud setiap jenis balasan.
 
-Negara anda menentukan surat itu. Profil EU, EEA dan UK menghantar surat GDPR, dalam bahasa broker jika terjemahan wujud. Brazil, Mexico, Argentina dan Afrika Selatan mendapat surat yang ditulis untuk undang-undang mereka sendiri, dan penduduk Colorado boleh memilih surat Colorado Privacy Act di bawah **Tetapan**. [templates.md](templates.md) mempunyai senarainya.
+Negara anda menentukan surat itu. Profil EU dan EEA menghantar surat GDPR, dalam bahasa broker jika terjemahan wujud. Brazil, Mexico, Argentina, Afrika Selatan dan UK mendapat surat yang ditulis untuk undang-undang mereka sendiri (surat UK GDPR dalam bahasa Inggeris), dan penduduk Colorado boleh memilih surat Colorado Privacy Act di bawah **Tetapan**. [templates.md](templates.md) mempunyai senarainya.
 
 Broker menyenaraikan semula orang dari semasa ke semasa, jadi ulang setiap beberapa minggu. Untuk Delistd melakukannya secara automatik, buka **Tetapan > Automasi** dan pasang jadual itu.
 

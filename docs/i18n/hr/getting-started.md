@@ -129,7 +129,7 @@ Send to All šalje e-poruke posrednicima koji zahtjeve primaju e-poštom (više 
 
 Neki posrednici odgovaraju poveznicom na koju treba kliknuti ili obrascem koji treba ispuniti. Delistd ih navodi na stranici **Pipeline**, pa vidite što treba vas. [Odgovori posrednika](broker-replies.md) objašnjavaju što znači koja vrsta odgovora.
 
-Vaša zemlja određuje pismo. Profili iz EU-a, EGP-a i Ujedinjene Kraljevine šalju GDPR pismo, i to na jeziku posrednika ako prijevod postoji. Brazil, Meksiko, Argentina i Južnoafrička Republika dobivaju pismo napisano za njihov vlastiti zakon, a stanovnici Colorada mogu u **Settings** odabrati pismo prema Colorado Privacy Act. [templates.md](templates.md) sadrži popis.
+Vaša zemlja određuje pismo. Profili iz EU-a i EGP-a šalju GDPR pismo, i to na jeziku posrednika ako prijevod postoji. Brazil, Meksiko, Argentina, Južnoafrička Republika i Ujedinjena Kraljevina dobivaju pismo napisano za njihov vlastiti zakon (pismo prema UK GDPR-u je na engleskom), a stanovnici Colorada mogu u **Settings** odabrati pismo prema Colorado Privacy Act. [templates.md](templates.md) sadrži popis.
 
 Posrednici ljude s vremenom ponovno unose u baze, pa ponavljajte svakih nekoliko tjedana. Da Delistd to radi automatski, otvorite **Settings > Automation** i instalirajte raspored.
 

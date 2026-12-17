@@ -129,7 +129,7 @@ Gửi cho tất cả sẽ gửi email cho các nhà môi giới nhận yêu cầ
 
 Một số nhà môi giới trả lời bằng một liên kết để nhấp hoặc một biểu mẫu để điền. Delistd liệt kê những mục này trên trang **Quy trình**, để bạn thấy điều gì cần đến mình. [Phản hồi của nhà môi giới](broker-replies.md) giải thích ý nghĩa của từng loại phản hồi.
 
-Quốc gia của bạn quyết định bức thư. Hồ sơ EU, EEA và Vương quốc Anh gửi thư GDPR, bằng ngôn ngữ của nhà môi giới nếu có bản dịch. Brazil, Mexico, Argentina và Nam Phi nhận một bức thư viết theo luật của chính họ, và cư dân Colorado có thể chọn thư theo Colorado Privacy Act trong **Cài đặt**. [templates.md](templates.md) có danh sách đầy đủ.
+Quốc gia của bạn quyết định bức thư. Hồ sơ EU và EEA gửi thư GDPR, bằng ngôn ngữ của nhà môi giới nếu có bản dịch. Brazil, Mexico, Argentina, Nam Phi và Vương quốc Anh nhận một bức thư viết theo luật của chính họ (thư UK GDPR bằng tiếng Anh), và cư dân Colorado có thể chọn thư theo Colorado Privacy Act trong **Cài đặt**. [templates.md](templates.md) có danh sách đầy đủ.
 
 Các nhà môi giới đưa người ta trở lại danh sách theo thời gian, vì vậy hãy lặp lại mỗi vài tuần. Để Delistd tự động làm việc đó, hãy mở **Cài đặt > Tự động hóa** và cài đặt lịch.
 

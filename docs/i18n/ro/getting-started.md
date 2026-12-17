@@ -129,7 +129,7 @@ Delistd vă propune apoi să trimiteți un **e-mail de test** către dvs. înși
 
 Unii brokeri răspund cu un link pe care trebuie să dați clic sau cu un formular de completat. Delistd le listează pe pagina **Pipeline**, așa că puteți vedea ce are nevoie de dvs. [Răspunsurile brokerilor](broker-replies.md) explică ce înseamnă fiecare tip de răspuns.
 
-Țara dvs. stabilește scrisoarea. Profilurile din UE, SEE și Regatul Unit trimit scrisoarea GDPR, în limba brokerului acolo unde există traducere. Brazilia, Mexic, Argentina și Africa de Sud primesc o scrisoare scrisă pentru propria lege, iar rezidenții din Colorado pot alege scrisoarea Colorado Privacy Act la **Settings**. [templates.md](templates.md) conține lista.
+Țara dvs. stabilește scrisoarea. Profilurile din UE și SEE trimit scrisoarea GDPR, în limba brokerului acolo unde există traducere. Brazilia, Mexic, Argentina, Africa de Sud și Regatul Unit primesc o scrisoare scrisă pentru propria lege (scrisoarea UK GDPR este în engleză), iar rezidenții din Colorado pot alege scrisoarea Colorado Privacy Act la **Settings**. [templates.md](templates.md) conține lista.
 
 Brokerii înscriu persoanele din nou în timp, deci repetați la câteva săptămâni. Pentru ca Delistd să facă asta automat, deschideți **Settings > Automation** și instalați programarea.
 

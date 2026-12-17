@@ -129,7 +129,7 @@ Send to All sendir tölvupóst til gagnamiðlara sem taka við beiðnum í tölv
 
 Sumir gagnamiðlarar svara með tengli til að smella á eða eyðublaði til að fylla út. Delistd telur þetta upp á **Pipeline**-síðunni, svo þú sjáir hvað krefst þín. [Svör gagnamiðlara](broker-replies.md) útskýrir hvað hver tegund svars þýðir.
 
-Landið þitt ræður bréfinu. Prófílar í ESB, EES og Bretlandi senda GDPR-bréfið, á tungumáli gagnamiðlarans þar sem þýðing er til. Brasilía, Mexíkó, Argentína og Suður-Afríka fá bréf skrifað fyrir eigin lög, og íbúar Colorado geta valið Colorado Privacy Act bréfið undir **Settings**. [templates.md](templates.md) hefur listann.
+Landið þitt ræður bréfinu. Prófílar í ESB og EES senda GDPR-bréfið, á tungumáli gagnamiðlarans þar sem þýðing er til. Brasilía, Mexíkó, Argentína, Suður-Afríka og Bretland fá bréf skrifað fyrir eigin lög (UK GDPR bréfið er á ensku), og íbúar Colorado geta valið Colorado Privacy Act bréfið undir **Settings**. [templates.md](templates.md) hefur listann.
 
 Gagnamiðlarar skrá fólk aftur með tímanum, svo endurtaktu á nokkurra vikna fresti. Til að láta Delistd gera það sjálfkrafa skaltu opna **Settings > Automation** og setja upp tímaáætlunina.
 

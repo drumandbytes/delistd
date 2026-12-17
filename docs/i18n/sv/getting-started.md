@@ -129,7 +129,7 @@ Send to All mejlar de brokers som tar emot begäranden via e-post (över 1 000 a
 
 Vissa brokers svarar med en länk att klicka på eller ett formulär att fylla i. Delistd listar dessa på sidan **Pipeline**, så att du ser vad som kräver dig. [Brokersvar](broker-replies.md) förklarar vad varje svarstyp betyder.
 
-Ditt land avgör brevet. Profiler i EU, EES och Storbritannien skickar GDPR-brevet, på brokerns språk där en översättning finns. Brasilien, Mexiko, Argentina och Sydafrika får ett brev skrivet för sin egen lag, och invånare i Colorado kan välja brevet enligt Colorado Privacy Act under **Settings**. [templates.md](templates.md) har listan.
+Ditt land avgör brevet. Profiler i EU och EES skickar GDPR-brevet, på brokerns språk där en översättning finns. Brasilien, Mexiko, Argentina, Sydafrika och Storbritannien får ett brev skrivet för sin egen lag (UK GDPR-brevet är på engelska), och invånare i Colorado kan välja brevet enligt Colorado Privacy Act under **Settings**. [templates.md](templates.md) har listan.
 
 Brokers lägger upp människor igen med tiden, så upprepa med några veckors mellanrum. För att Delistd ska göra det automatiskt, öppna **Settings > Automation** och installera schemat.
 

@@ -182,7 +182,7 @@
                     {{range .OptionsBefore}}{{template "partials/opt.html" .}}{{end}}
                     {{if .LocalLaw}}<label class="flex gap-2 items-start text-secondary">
                         <input type="checkbox" name="local_law" value="1" class="mt-1"{{if not .Config.Options.NoLocalLaw}} checked{{end}}>
-                        <span>Use my country's own law letter <span class="block text-muted text-xs">When the template above is gdpr, profiles in Brazil, Mexico, Argentina and South Africa send the letter written for their own law. Untick to keep the GDPR letter.</span></span>
+                        <span>Use my country's own law letter <span class="block text-muted text-xs">When the template above is gdpr, profiles in Brazil, Mexico, Argentina, South Africa and the United Kingdom send the letter written for their own law (the UK GDPR for the United Kingdom). Untick to keep the GDPR letter.</span></span>
                     </label>{{end}}
                     <label class="flex gap-2 items-start text-secondary">
                         <input type="checkbox" name="minimal_details" value="1" class="mt-1"{{if .Config.Options.MinimalDetails}} checked{{end}}>

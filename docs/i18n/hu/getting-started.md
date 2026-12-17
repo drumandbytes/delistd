@@ -129,7 +129,7 @@ A Send to All azokat az adatkereskedőket keresi meg e-mailben, amelyek e-mailbe
 
 Egyes adatkereskedők egy kattintandó hivatkozással vagy kitöltendő űrlappal válaszolnak. A Delistd ezeket a **Pipeline** oldalon listázza, így látja, mi vár Önre. Az [Adatkereskedői válaszok](broker-replies.md) elmagyarázza az egyes választípusok jelentését.
 
-Az Ön országa dönti el a levelet. Az EU-s, EGT-s és brit profilok a GDPR-levelet küldik, az adatkereskedő nyelvén, ahol van fordítás. Brazília, Mexikó, Argentína és Dél-Afrika a saját jogszabályukra írt levelet kapja, a colorado lakosok pedig a **Settings** alatt választhatják a Colorado Privacy Act levelet. A listát a [templates.md](templates.md) tartalmazza.
+Az Ön országa dönti el a levelet. Az EU-s és EGT-s profilok a GDPR-levelet küldik, az adatkereskedő nyelvén, ahol van fordítás. Brazília, Mexikó, Argentína, Dél-Afrika és az Egyesült Királyság a saját jogszabályukra írt levelet kapja (a UK GDPR-levél angol nyelvű), a colorado lakosok pedig a **Settings** alatt választhatják a Colorado Privacy Act levelet. A listát a [templates.md](templates.md) tartalmazza.
 
 Az adatkereskedők idővel újra felveszik az embereket, ezért néhány hetente ismételje meg. Ha azt szeretné, hogy a Delistd ezt automatikusan elvégezze, nyissa meg a **Settings > Automation** oldalt, és telepítse az ütemezést.
 

@@ -129,7 +129,7 @@ Delistd vam nato ponudi, da sebi pošlje **testno e-pošto**. Kliknite jo, preve
 
 Nekateri posredniki odgovorijo s povezavo, na katero morate klikniti, ali obrazcem, ki ga morate izpolniti. Delistd jih našteje na strani **Pipeline**, tako da vidite, kaj potrebuje vas. [Odgovori posrednikov](broker-replies.md) razloži, kaj pomeni posamezna vrsta odgovora.
 
-Pismo določa vaša država. Profili iz EU, EGP in Združenega kraljestva pošljejo pismo po GDPR, in sicer v jeziku posrednika, kjer prevod obstaja. Brazilija, Mehika, Argentina in Južna Afrika dobijo pismo, napisano za njihovo lastno zakonodajo, prebivalci Colorada pa lahko v **Settings** izberejo pismo po Colorado Privacy Act. Seznam je v [templates.md](templates.md).
+Pismo določa vaša država. Profili iz EU in EGP pošljejo pismo po GDPR, in sicer v jeziku posrednika, kjer prevod obstaja. Brazilija, Mehika, Argentina, Južna Afrika in Združeno kraljestvo dobijo pismo, napisano za njihovo lastno zakonodajo (pismo po UK GDPR je v angleščini), prebivalci Colorada pa lahko v **Settings** izberejo pismo po Colorado Privacy Act. Seznam je v [templates.md](templates.md).
 
 Posredniki ljudi sčasoma znova uvrstijo, zato ponavljajte vsakih nekaj tednov. Če želite, da to počne Delistd samodejno, odprite **Settings > Automation** in namestite urnik.
 

@@ -129,7 +129,7 @@ Tümüne Gönder, e-postayla talep kabul eden aracılara e-posta gönderir (list
 
 Bazı aracılar tıklanacak bir bağlantı veya doldurulacak bir formla yanıt verir. Delistd bunları **Hat** sayfasında listeler; böylece neyin size ihtiyaç duyduğunu görebilirsiniz. [Aracı yanıtları](broker-replies.md) her yanıt türünün ne anlama geldiğini açıklar.
 
-Mektubu ülkeniz belirler. AB, AEA ve Birleşik Krallık profilleri GDPR mektubunu gönderir; çevirisi varsa aracının dilinde. Brezilya, Meksika, Arjantin ve Güney Afrika kendi yasaları için yazılmış bir mektup alır; Colorado sakinleri **Ayarlar** altından Colorado Privacy Act mektubunu seçebilir. Liste için bkz. [templates.md](templates.md).
+Mektubu ülkeniz belirler. AB ve AEA profilleri GDPR mektubunu gönderir; çevirisi varsa aracının dilinde. Brezilya, Meksika, Arjantin, Güney Afrika ve Birleşik Krallık kendi yasaları için yazılmış bir mektup alır (UK GDPR mektubu İngilizcedir); Colorado sakinleri **Ayarlar** altından Colorado Privacy Act mektubunu seçebilir. Liste için bkz. [templates.md](templates.md).
 
 Aracılar zamanla kişileri yeniden listeler; bu yüzden birkaç haftada bir tekrarlayın. Delistd'in bunu otomatik yapmasını istiyorsanız **Ayarlar > Otomasyon**'u açın ve zamanlamayı kurun.
 

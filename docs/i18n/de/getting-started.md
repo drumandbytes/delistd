@@ -129,7 +129,7 @@ Send to All sendet E-Mails an die Broker, die Anfragen per E-Mail annehmen (übe
 
 Manche Broker antworten mit einem Link zum Anklicken oder einem Formular zum Ausfüllen. Delistd listet diese auf der Seite **Pipeline** auf, sodass Sie sehen, wo etwas von Ihnen verlangt wird. [Broker-Antworten](broker-replies.md) erklärt, was jede Antwortart bedeutet.
 
-Ihr Land bestimmt das Schreiben. Profile aus der EU, dem EWR und dem Vereinigten Königreich senden das DSGVO-Schreiben, und wo eine Übersetzung existiert, in der Sprache des Brokers. Brasilien, Mexiko, Argentinien und Südafrika erhalten ein Schreiben nach ihrem eigenen Recht, und Einwohner von Colorado können unter **Settings** das Schreiben nach dem Colorado Privacy Act wählen. [templates.md](templates.md) hat die Liste.
+Ihr Land bestimmt das Schreiben. Profile aus der EU und dem EWR senden das DSGVO-Schreiben, und wo eine Übersetzung existiert, in der Sprache des Brokers. Brasilien, Mexiko, Argentinien, Südafrika und das Vereinigte Königreich erhalten ein Schreiben nach ihrem eigenen Recht (das UK-GDPR-Schreiben ist auf Englisch), und Einwohner von Colorado können unter **Settings** das Schreiben nach dem Colorado Privacy Act wählen. [templates.md](templates.md) hat die Liste.
 
 Broker führen Personen mit der Zeit erneut auf, wiederholen Sie den Versand also alle paar Wochen. Damit Delistd das automatisch erledigt, öffnen Sie **Settings > Automation** und installieren den Zeitplan.
 

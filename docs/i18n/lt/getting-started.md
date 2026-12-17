@@ -129,7 +129,7 @@ Send to All išsiunčia laiškus brokeriams, kurie priima prašymus el. paštu (
 
 Kai kurie brokeriai atsako nuoroda, kurią reikia spustelėti, arba forma, kurią reikia užpildyti. Delistd išvardija juos puslapyje **Pipeline**, kad matytumėte, ko reikia iš jūsų. [Brokerių atsakymai](broker-replies.md) paaiškina, ką reiškia kiekvienas atsakymo tipas.
 
-Jūsų šalis lemia laišką. ES, EEA ir JK profiliai siunčia BDAR laišką, o jei yra vertimas, brokerio kalba. Brazilija, Meksika, Argentina ir Pietų Afrika gauna laišką, parašytą pagal jų pačių įstatymus, o Kolorado gyventojai gali pasirinkti Colorado Privacy Act laišką skiltyje **Settings**. Sąrašas pateiktas [templates.md](templates.md).
+Jūsų šalis lemia laišką. ES ir EEA profiliai siunčia BDAR laišką, o jei yra vertimas, brokerio kalba. Brazilija, Meksika, Argentina, Pietų Afrika ir JK gauna laišką, parašytą pagal jų pačių įstatymus (UK GDPR laiškas anglų kalba), o Kolorado gyventojai gali pasirinkti Colorado Privacy Act laišką skiltyje **Settings**. Sąrašas pateiktas [templates.md](templates.md).
 
 Brokeriai laikui bėgant vėl įtraukia žmones į sąrašus, todėl kartokite kas kelias savaites. Kad Delistd tai darytų automatiškai, atidarykite **Settings > Automation** ir įdiekite tvarkaraštį.
 
