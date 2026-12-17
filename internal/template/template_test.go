@@ -311,6 +311,16 @@ func TestMinimalDetails(t *testing.T) {
 	}
 }
 
+func TestRenderAtIgnoresMinimal(t *testing.T) {
+	e, _ := NewEngine()
+	e.SetMinimal(true)
+	p := config.Profile{FirstName: "A", LastName: "B", Email: "a@example.org", Phone: "+1 555 0100"}
+	m, err := e.RenderAt("gdpr", p, broker.Broker{Name: "X"}, time.Now())
+	if err != nil || !strings.Contains(m.Body, "555") {
+		t.Errorf("evidence rebuild must keep full details: %v", err)
+	}
+}
+
 func TestUseConfigSetsMinimal(t *testing.T) {
 	e, _ := NewEngine()
 	cfg := &config.Config{Options: config.Options{MinimalDetails: true}}

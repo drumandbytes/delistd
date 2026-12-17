@@ -220,17 +220,22 @@ func (e *Engine) UseConfig(cfg *config.Config) error {
 
 // Render fills the named template with the profile and broker.
 func (e *Engine) Render(name string, profile config.Profile, b broker.Broker) (*Email, error) {
-	return e.RenderAt(name, profile, b, time.Now())
+	return e.render(name, profile, b, time.Now(), true)
 }
 
 // RenderAt is Render with the letter dated at, for rebuilding one that was
-// sent earlier. A name with a "." (gdpr.de, as history records it) is already
+// sent earlier. It ignores minimal_details: history does not record whether a
+// letter went out minimal, so the evidence rebuild shows the full profile. A name with a "." (gdpr.de, as history records it) is already
 // the localized variant and gets the localized date and country.
 func (e *Engine) RenderAt(name string, profile config.Profile, b broker.Broker, at time.Time) (*Email, error) {
+	return e.render(name, profile, b, at, false)
+}
+
+func (e *Engine) render(name string, profile config.Profile, b broker.Broker, at time.Time, honorMinimal bool) (*Email, error) {
 	e.mu.RLock()
 	tmpl, ok := e.byName[name]
 	custom := e.customSubject
-	minimal := e.minimal
+	minimal := e.minimal && honorMinimal
 	localName := ResolveName(name, b)
 	if lt, found := e.byName[localName]; found && localName != name {
 		tmpl = lt
