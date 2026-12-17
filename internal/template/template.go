@@ -220,22 +220,29 @@ func (e *Engine) UseConfig(cfg *config.Config) error {
 
 // Render fills the named template with the profile and broker.
 func (e *Engine) Render(name string, profile config.Profile, b broker.Broker) (*Email, error) {
-	return e.render(name, profile, b, time.Now(), true)
+	return e.render(name, profile, b, time.Now(), e.Minimal())
 }
 
 // RenderAt is Render with the letter dated at, for rebuilding one that was
-// sent earlier. It ignores minimal_details: history does not record whether a
-// letter went out minimal, so the evidence rebuild shows the full profile. A name with a "." (gdpr.de, as history records it) is already
-// the localized variant and gets the localized date and country.
-func (e *Engine) RenderAt(name string, profile config.Profile, b broker.Broker, at time.Time) (*Email, error) {
-	return e.render(name, profile, b, at, false)
+// sent earlier. minimal says whether it went out with minimal_details (the
+// stored Record.Minimal), regardless of the current option. A name with a "."
+// (gdpr.de, as history records it) is already the localized variant and gets
+// the localized date and country.
+func (e *Engine) RenderAt(name string, profile config.Profile, b broker.Broker, at time.Time, minimal bool) (*Email, error) {
+	return e.render(name, profile, b, at, minimal)
 }
 
-func (e *Engine) render(name string, profile config.Profile, b broker.Broker, at time.Time, honorMinimal bool) (*Email, error) {
+// Minimal reports the current minimal_details setting.
+func (e *Engine) Minimal() bool {
+	e.mu.RLock()
+	defer e.mu.RUnlock()
+	return e.minimal
+}
+
+func (e *Engine) render(name string, profile config.Profile, b broker.Broker, at time.Time, minimal bool) (*Email, error) {
 	e.mu.RLock()
 	tmpl, ok := e.byName[name]
 	custom := e.customSubject
-	minimal := e.minimal && honorMinimal
 	localName := ResolveName(name, b)
 	if lt, found := e.byName[localName]; found && localName != name {
 		tmpl = lt

@@ -480,3 +480,30 @@ func TestGDPRDeadlineClampsToMonthEnd(t *testing.T) {
 		}
 	}
 }
+
+func TestBuildRebuildsMinimalLettersFromStoredFlag(t *testing.T) {
+	now := time.Date(2026, 6, 1, 12, 0, 0, 0, time.UTC)
+	mk := func(minimal bool) history.Record {
+		return history.Record{BrokerID: "acme", BrokerName: "Acme Data", Email: "privacy@acme.example",
+			Template: "gdpr", Status: history.StatusSent, SentAt: now.AddDate(0, 0, -3), Minimal: minimal}
+	}
+	for _, current := range []bool{false, true} { // the current option must not matter
+		eng := testEngine(t)
+		eng.SetMinimal(current)
+		rep := Build(testProfile(), []history.Record{mk(false), mk(true)}, nil, testBrokerDB(), eng, time.Time{}, now)
+		reqs := findBroker(t, rep, "acme").Requests
+		if len(reqs) != 2 || reqs[0].Minimal || !reqs[1].Minimal {
+			t.Fatalf("current=%v: flags = %+v", current, reqs)
+		}
+		if !strings.Contains(reqs[0].RenderedBody, "1990-01-01") && !strings.Contains(reqs[0].RenderedBody, "1 Main St") {
+			t.Errorf("current=%v: full rebuild lost profile details:\n%s", current, reqs[0].RenderedBody)
+		}
+		if strings.Contains(reqs[1].RenderedBody, "1 Main St") || strings.Contains(reqs[1].RenderedBody, "1990-01-01") {
+			t.Errorf("current=%v: minimal rebuild kept details:\n%s", current, reqs[1].RenderedBody)
+		}
+		b, _ := json.Marshal(reqs[1])
+		if !strings.Contains(string(b), `"minimal":true`) {
+			t.Errorf("json lacks minimal: %s", b)
+		}
+	}
+}

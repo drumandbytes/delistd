@@ -64,6 +64,7 @@ type Record struct {
 	PipelineStatus PipelineStatus // where the request stands now
 	PipelineActor  string         // "human", "mcp:<client>", or empty when automatic
 	SentMethod     string         // "smtp" when Delistd sent it, "manual" when the user did
+	Minimal        bool           // the letter carried only name, email and country (options.minimal_details at send time)
 }
 
 type BrokerResponse struct {

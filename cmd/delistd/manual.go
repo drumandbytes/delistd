@@ -31,7 +31,7 @@ func selectBrokers(db *broker.BrokerDatabase, args, regions, categories []string
 }
 
 // manualSentRecord builds the history row for a request the user sent by hand.
-func manualSentRecord(profileID string, b broker.Broker, templateName string) *history.Record {
+func manualSentRecord(profileID string, b broker.Broker, templateName string, minimal bool) *history.Record {
 	return &history.Record{
 		ProfileID:  profileID,
 		BrokerID:   b.ID,
@@ -41,5 +41,6 @@ func manualSentRecord(profileID string, b broker.Broker, templateName string) *h
 		Status:     history.StatusSent,
 		SentAt:     time.Now(),
 		SentMethod: "manual",
+		Minimal:    minimal,
 	}
 }

@@ -102,6 +102,13 @@ options:
 		t.Errorf("json summary = %+v", rep.Summary)
 	}
 
+	if len(rep.Brokers) != 1 || len(rep.Brokers[0].Requests) != 1 || rep.Brokers[0].Requests[0].Minimal {
+		t.Errorf("old-style record must export minimal=false: %+v", rep.Brokers)
+	}
+	if !strings.Contains(string(jsonData), `"minimal": false`) {
+		t.Errorf("export JSON lacks the minimal field:\n%s", jsonData)
+	}
+
 	if err := runExport(exportOptions{output: filepath.Join(dir, "x"), format: "xml"}); err == nil {
 		t.Error("expected error for unknown format")
 	}

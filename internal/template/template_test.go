@@ -252,7 +252,7 @@ func TestUKGDPRRender(t *testing.T) {
 	}
 	p := config.Profile{FirstName: "Jane", LastName: "Roe", Email: "jane@example.com", Country: "GB"}
 	at := time.Date(2026, 1, 2, 0, 0, 0, 0, time.UTC)
-	m, err := e.RenderAt("ukgdpr", p, broker.Broker{Name: "Acme"}, at)
+	m, err := e.RenderAt("ukgdpr", p, broker.Broker{Name: "Acme"}, at, false)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -311,13 +311,19 @@ func TestMinimalDetails(t *testing.T) {
 	}
 }
 
-func TestRenderAtIgnoresMinimal(t *testing.T) {
-	e, _ := NewEngine()
-	e.SetMinimal(true)
+func TestRenderAtFollowsFlagNotOption(t *testing.T) {
 	p := config.Profile{FirstName: "A", LastName: "B", Email: "a@example.org", Phone: "+1 555 0100"}
-	m, err := e.RenderAt("gdpr", p, broker.Broker{Name: "X"}, time.Now())
-	if err != nil || !strings.Contains(m.Body, "555") {
-		t.Errorf("evidence rebuild must keep full details: %v", err)
+	for _, current := range []bool{false, true} {
+		e, _ := NewEngine()
+		e.SetMinimal(current)
+		full, err := e.RenderAt("gdpr", p, broker.Broker{Name: "X"}, time.Now(), false)
+		if err != nil || !strings.Contains(full.Body, "555") {
+			t.Errorf("current=%v: stored full must keep details: %v", current, err)
+		}
+		min, err := e.RenderAt("gdpr", p, broker.Broker{Name: "X"}, time.Now(), true)
+		if err != nil || strings.Contains(min.Body, "555") {
+			t.Errorf("current=%v: stored minimal must drop details: %v", current, err)
+		}
 	}
 }
 

@@ -67,6 +67,7 @@ type RequestEvidence struct {
 	MessageID       string    `json:"message_id,omitempty"`
 	Status          string    `json:"status"`
 	Manual          bool      `json:"sent_manually"`
+	Minimal         bool      `json:"minimal"`
 	Error           string    `json:"error,omitempty"`
 	RenderedSubject string    `json:"reconstructed_subject,omitempty"`
 	RenderedBody    string    `json:"reconstructed_body,omitempty"`
@@ -235,6 +236,7 @@ func Build(
 				MessageID:  req.MessageID,
 				Status:     string(req.Status),
 				Manual:     req.SentMethod == "manual",
+				Minimal:    req.Minimal,
 				Error:      req.Error,
 			}
 			if b != nil {
@@ -245,7 +247,7 @@ func Build(
 				if at.IsZero() {
 					at = now
 				}
-				if email, err := engine.RenderAt(req.Template, profile, eb, at); err == nil {
+				if email, err := engine.RenderAt(req.Template, profile, eb, at, req.Minimal); err == nil {
 					re.RenderedSubject = email.Subject
 					re.RenderedBody = email.Body
 				}

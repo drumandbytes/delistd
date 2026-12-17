@@ -17,6 +17,7 @@ var addedColumns = []string{
 	`ALTER TABLE removal_requests ADD COLUMN pipeline_status TEXT DEFAULT 'email_sent'`,
 	`ALTER TABLE removal_requests ADD COLUMN sent_method TEXT DEFAULT 'smtp'`, // before manual mode every send was SMTP
 	`ALTER TABLE removal_requests ADD COLUMN pipeline_actor TEXT NOT NULL DEFAULT ''`,
+	`ALTER TABLE removal_requests ADD COLUMN minimal INTEGER NOT NULL DEFAULT 0`, // letter sent with minimal_details; rows before this column read as full
 	`ALTER TABLE pending_tasks ADD COLUMN actor TEXT NOT NULL DEFAULT 'human'`,
 	`ALTER TABLE pending_tasks ADD COLUMN review_reason TEXT NOT NULL DEFAULT ''`,
 	`ALTER TABLE pending_tasks ADD COLUMN opened_at DATETIME`,
@@ -60,7 +61,8 @@ CREATE TABLE IF NOT EXISTS removal_requests (
 	created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
 	pipeline_status TEXT DEFAULT 'email_sent',
 	pipeline_actor TEXT NOT NULL DEFAULT '',
-	sent_method TEXT DEFAULT 'smtp'
+	sent_method TEXT DEFAULT 'smtp',
+	minimal INTEGER NOT NULL DEFAULT 0
 );
 CREATE INDEX IF NOT EXISTS idx_broker_id ON removal_requests(broker_id);
 CREATE INDEX IF NOT EXISTS idx_sent_at ON removal_requests(sent_at);

@@ -429,7 +429,7 @@ func runSendManual(cfg *config.Config, activeProfile config.NamedProfile, broker
 		case strings.HasPrefix(ans, "q"):
 			return true, nil
 		case strings.HasPrefix(ans, yes):
-			if err := store.Add(manualSentRecord(activeProfile.ID, b, tmplName)); err != nil {
+			if err := store.Add(manualSentRecord(activeProfile.ID, b, tmplName, cfg.Options.MinimalDetails)); err != nil {
 				return false, fmt.Errorf("failed to record %s: %w", b.ID, err)
 			}
 			recorded++

@@ -90,6 +90,7 @@ func (s *Server) handleAPIMarkSent(w http.ResponseWriter, r *http.Request) {
 		Status:     history.StatusSent,
 		SentAt:     time.Now(),
 		SentMethod: "manual",
+		Minimal:    s.tmplEngine.Minimal(),
 	}
 	if err := s.historyStore.Add(rec); err != nil {
 		http.Error(w, "Failed to record: "+err.Error(), http.StatusInternalServerError)
@@ -144,7 +145,7 @@ func (s *Server) handleAPIMarkSentMany(w http.ResponseWriter, r *http.Request) {
 		rec := &history.Record{
 			ProfileID: active.ID, BrokerID: b.ID, BrokerName: b.Name, Email: b.Email,
 			Template: emailtmpl.ResolveName(tmpl, b.Broker), Status: history.StatusSent,
-			SentAt: time.Now(), SentMethod: "manual",
+			SentAt: time.Now(), SentMethod: "manual", Minimal: s.tmplEngine.Minimal(),
 		}
 		if err := s.historyStore.Add(rec); err != nil {
 			fail(http.StatusInternalServerError, fmt.Sprintf("Recorded %d of %d, then failed on %s: %v", recorded, len(picked), b.Name, err))

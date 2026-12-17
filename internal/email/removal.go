@@ -19,6 +19,7 @@ import (
 // to store. A render failure returns an error and no record: nothing was
 // attempted.
 func SendRemoval(ctx context.Context, s *SMTPSender, eng *template.Engine, tmpl string, np config.NamedProfile, from string, b broker.Broker) (*history.Record, error) {
+	minimal := eng.Minimal()
 	rendered, err := eng.Render(tmpl, np.Profile, b)
 	if err != nil {
 		return nil, fmt.Errorf("failed to render template: %w", err)
@@ -34,6 +35,7 @@ func SendRemoval(ctx context.Context, s *SMTPSender, eng *template.Engine, tmpl 
 		SentAt:     time.Now(),
 		Status:     history.StatusSent,
 		MessageID:  result.MessageID,
+		Minimal:    minimal,
 	}
 	if !result.Success {
 		record.Status = history.StatusFailed

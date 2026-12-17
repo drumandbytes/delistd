@@ -22,7 +22,7 @@ func TestAdvertisingIDNeverRendered(t *testing.T) {
 		t.Fatal(err)
 	}
 	for name := range eng.byName {
-		out, err := eng.RenderAt(name, p, broker.Broker{ID: "x", Name: "X", Email: "x@example.com"}, time.Now())
+		out, err := eng.RenderAt(name, p, broker.Broker{ID: "x", Name: "X", Email: "x@example.com"}, time.Now(), false)
 		if err != nil {
 			continue
 		}
