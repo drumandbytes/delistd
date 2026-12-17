@@ -5192,7 +5192,10 @@ brokers:
       website: https://www.creditsafe.com/
       region: eu
       category: financial-b2b
-      notes: Added 2026-08-20 from their EU DPO contact. Not previously in the campaign.
+      notes: 'Added 2026-08-20 from their EU DPO contact. Business-information data on companies and their representatives: its privacy notice grants erasure only where there is no statutory obligation or outweighing legitimate interest, and lets you object to direct marketing use, so ask for the marketing objection and for access or correction rather than expecting full erasure (2026-12-17).'
+      sources:
+        - https://www.creditsafe.com/gb/en/legal/privacy-policy.html
+      researched: "2026-12-17"
     - id: schufa
       name: SCHUFA Holding AG
       email: datenschutz@schufa.de
@@ -6998,25 +7001,26 @@ brokers:
       opt_out_url: https://www.gbg.com/en/privacy-policy/#privacyrights
       region: eu
       category: financial-b2b
-      notes: Identity-verification data.
+      notes: 'Identity-verification data. Multinational (UK, EEA, US, APAC), so no country scope. Its privacy policy lists erasure and objection but says some rights are subject to an internal assessment, and product data sits under a separate Products & Services notice: expect erasure of client-held verification data to be refused, ask for access or correction instead.'
       parent: GB Group plc
       sources:
         - https://www.gbg.com/en/privacy-policy/
-      researched: "2026-11-18"
+      researched: "2026-12-17"
     - id: experian-uk
       name: Experian Limited (UK)
-      email: ""
+      email: customerservices@uk.experian.com
       website: https://www.experian.co.uk
       opt_out_url: https://www.experianmarketingservices.digital/OptOut/OptOut
       region: eu
       category: marketing
-      notes: 'No rights-request email on its consumer information page: use the marketing opt-out form. A separate UK controller from `experian-marketing`.'
+      notes: 'Marketing databases only: Experian UK''s FAQ gives customerservices@uk.experian.com for deleting marketing data, but says opting out (it keeps a minimal suppression record) works better than deletion, which does not stop the data returning. Credit reference data is kept under a legal basis and is not covered. A separate UK controller from `experian-marketing`.'
       countries:
         - GB
       parent: Experian Ltd
       sources:
         - https://www.experian.co.uk/privacy/consumer-information-portal
-      researched: "2026-11-18"
+        - https://www.experian.co.uk/privacy/consumer-information-portal/help-faqs/
+      researched: "2026-12-17"
     - id: transunion-uk
       name: TransUnion International UK Limited
       email: ""
@@ -7024,13 +7028,13 @@ brokers:
       opt_out_url: https://www.transunion.co.uk/legal/privacy-centre/your-data-rights
       region: eu
       category: financial-b2b
-      notes: 'No rights-request email on its privacy centre: use the data-rights page. A separate UK controller from `transunion-marketing`.'
+      notes: 'No rights-request email verified on its privacy centre (the site blocks automated reads): use the data-rights page. Credit reference data is held under a legal basis and erasure is usually refused: ask for access or correction. A separate UK controller from `transunion-marketing`.'
       countries:
         - GB
       parent: TransUnion International UK Limited
       sources:
         - https://www.transunion.co.uk/legal/privacy-centre
-      researched: "2026-11-18"
+      researched: "2026-12-17"
     - id: inforegister-kreedix
       name: Inforegister (Kreedix OÜ)
       email: andmekaitse@ir.ee
@@ -10670,12 +10674,12 @@ brokers:
       opt_out_url: https://www.cifas.org.uk/dsar
       region: eu
       category: financial-b2b
-      notes: UK fraud-prevention database; subject access page only, no email on the pages read.
+      notes: 'UK fraud-prevention database; subject access page only, no email on the pages read. Markers are held for up to six years under the fraud-prevention basis, so erasure is usually refused: request a copy (free, one month) and use the dispute route for wrong markers.'
       countries:
         - GB
       sources:
         - https://www.cifas.org.uk/dsar
-      researched: "2026-12-05"
+      researched: "2026-12-17"
     - id: lseg-world-check
       name: LSEG Data & Analytics (World-Check)
       email: dataprotectionofficer@lseg.com
@@ -10713,12 +10717,12 @@ brokers:
       website: https://www.synectics-solutions.com
       region: eu
       category: financial-b2b
-      notes: UK fraud and identity data consortium operator (SIRA).
+      notes: 'UK fraud and identity data consortium operator (SIRA). Not UK-only (clients may transfer data outside the UK/EEA, EU representative appointed), but scoped GB. Fraud risk records are held up to six years, so erasure is usually refused: ask for access or correction. marketing@synectics-solutions.com handles withdrawing marketing consent.'
       countries:
         - GB
       sources:
         - https://www.synectics-solutions.com/privacy-policy
-      researched: "2026-12-05"
+      researched: "2026-12-17"
     - id: fivecast
       name: Fivecast
       email: privacy@fivecast.com
