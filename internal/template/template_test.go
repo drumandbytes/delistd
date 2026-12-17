@@ -6,6 +6,7 @@ package template
 import (
 	"strings"
 	"testing"
+	"time"
 
 	"gopkg.in/yaml.v3"
 
@@ -241,5 +242,26 @@ func TestLocalLawTemplatesRender(t *testing.T) {
 		if m.Subject == defaultSubject || m.Template != name {
 			t.Errorf("%s: subject %q template %q", name, m.Subject, m.Template)
 		}
+	}
+}
+
+func TestUKGDPRRender(t *testing.T) {
+	e, err := NewEngine()
+	if err != nil {
+		t.Fatal(err)
+	}
+	p := config.Profile{FirstName: "Jane", LastName: "Roe", Email: "jane@example.com", Country: "GB"}
+	at := time.Date(2026, 1, 2, 0, 0, 0, 0, time.UTC)
+	m, err := e.RenderAt("ukgdpr", p, broker.Broker{Name: "Acme"}, at)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, want := range []string{"UK General Data Protection Regulation", "Article 12A", "Article 21(2)", "Article 19", "Article 17(3)", "Information Commission", "2 January 2026", "United Kingdom"} {
+		if !strings.Contains(m.Body, want) {
+			t.Errorf("body missing %q:\n%s", want, m.Body)
+		}
+	}
+	if strings.Contains(m.Body, "<no value>") || m.Template != "ukgdpr" {
+		t.Errorf("template %q body:\n%s", m.Template, m.Body)
 	}
 }

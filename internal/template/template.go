@@ -36,6 +36,7 @@ var subjects = map[string]string{
 	"lgpd":    "Solicitação de eliminação de dados pessoais - LGPD art. 18",
 	"lfpdppp": "Solicitud de cancelación de datos personales (derechos ARCO) - LFPDPPP",
 	"lpdp":    "Solicitud de supresión de datos personales - Ley 25.326 art. 16",
+	"ukgdpr":  "UK GDPR Data Erasure Request - Article 17 Right to Erasure",
 	"popia":   "Request for deletion of personal information - POPIA section 24 and objection under section 11(3)",
 
 	"gdpr.da": "Anmodning om sletning af personoplysninger - artikel 17 GDPR",
@@ -254,6 +255,10 @@ func (e *Engine) RenderAt(name string, profile config.Profile, b broker.Broker, 
 }
 
 func newEmailData(name string, p config.Profile, b broker.Broker, now time.Time) EmailData {
+	date := now.Format("January 2, 2006")
+	if name == "ukgdpr" {
+		date = now.Format("2 January 2006")
+	}
 	return EmailData{
 		FirstName:      p.FirstName,
 		LastName:       p.LastName,
@@ -274,7 +279,7 @@ func newEmailData(name string, p config.Profile, b broker.Broker, now time.Time)
 		BrokerEmail:    b.Email,
 		BrokerWebsite:  b.Website,
 		BrokerOptOut:   b.OptOutURL,
-		Date:           now.Format("January 2, 2006"),
+		Date:           date,
 		Year:           now.Year(),
 		Month:          now.Format("January"),
 		Template:       name,

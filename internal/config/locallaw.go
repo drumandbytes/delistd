@@ -7,7 +7,7 @@ import "github.com/drumandbytes/delistd/internal/country"
 
 // localLaw maps a profile country to the request template written for that
 // country's own data-protection law.
-var localLaw = map[string]string{"BR": "lgpd", "MX": "lfpdppp", "AR": "lpdp", "ZA": "popia"}
+var localLaw = map[string]string{"BR": "lgpd", "MX": "lfpdppp", "AR": "lpdp", "ZA": "popia", "GB": "ukgdpr"}
 
 // LocalLawTemplate is the template written for country's own law ("" if none).
 // country is an ISO code or an English name.

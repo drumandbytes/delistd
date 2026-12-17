@@ -20,7 +20,7 @@ The command line is English only.
 
 The `gdpr` template exists in English and 13 translations: Danish, German, Spanish, Estonian, Finnish, French, Italian, Dutch, Norwegian, Polish, Portuguese, Slovak and Swedish. A broker entry with a `language:` code (for example `language: de` on a German credit bureau) gets the matching translation; every other broker gets English. Each translation keeps the same fields as the English letter and says that a reply in that language or English is fine. The language that was sent is stored with the request, so `export` and the reconstruction on the Brokers page show the right letter.
 
-The `ccpa`, `cpa` and `generic` letters, custom templates and the website's guide pages are English only. The four local-law letters are written in the language of their country: `lgpd` in Brazilian Portuguese, `lfpdppp` and `lpdp` in Spanish, `popia` in English. See [templates.md](templates.md).
+The `ccpa`, `cpa` and `generic` letters, custom templates and the website's guide pages are English only. `ukgdpr` (UK GDPR) is English only. The other four local-law letters are written in the language of their country: `lgpd` in Brazilian Portuguese, `lfpdppp` and `lpdp` in Spanish, `popia` in English. See [templates.md](templates.md).
 
 ## Complaint letters
 

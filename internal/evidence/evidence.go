@@ -112,6 +112,8 @@ func legalBasisFor(templateName string) string {
 		return "Mexico LFPDPPP, ARCO rights (cancelación, arts. 24 and 26). The controller must respond within 20 business days (art. 31)."
 	case "lpdp":
 		return "Argentina Ley 25.326, art. 16 (supresión). A response within 30 days was requested."
+	case "ukgdpr":
+		return "UK GDPR Article 17 (Right to Erasure). The controller must respond within one month of the latest of receipt, receipt of identity information it requested under Article 12(6), or payment of any fee, extendable by two months with notice (Articles 12(3) and 12A)."
 	case "popia":
 		return "South Africa POPIA, section 24 and section 11(3). A response within 30 days was requested; the Act sets no fixed deadline."
 	case "cpa":
@@ -147,7 +149,7 @@ func deadlineFor(templateName string, sentAt time.Time) time.Time {
 	switch baseTemplate(templateName) {
 	case "ccpa", "cpa":
 		return sentAt.AddDate(0, 0, 45)
-	case "gdpr":
+	case "gdpr", "ukgdpr":
 		return addMonthClamped(sentAt)
 	default:
 		return sentAt.AddDate(0, 0, 30)

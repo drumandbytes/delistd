@@ -17,7 +17,7 @@ func (o Options) ResendRecheck() time.Duration {
 
 // Options are the sending and broker-selection settings.
 type Options struct {
-	Template string `yaml:"template"` // gdpr, ccpa, cpa, generic, a local-law template or custom
+	Template string `yaml:"template"` // gdpr, ccpa, cpa, generic, a local-law template (incl. ukgdpr) or custom
 	// NoLocalLaw keeps the GDPR letter for profiles in a country that has its
 	// own law template (see LocalLawTemplate).
 	NoLocalLaw bool `yaml:"no_local_law,omitempty"`

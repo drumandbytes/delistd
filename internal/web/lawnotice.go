@@ -13,7 +13,7 @@ import (
 
 // lawNames is how each local-law template is named to the user.
 var lawNames = map[string]string{
-	"lgpd": "LGPD", "lfpdppp": "LFPDPPP", "lpdp": "Ley 25.326", "popia": "POPIA",
+	"lgpd": "LGPD", "lfpdppp": "LFPDPPP", "lpdp": "Ley 25.326", "popia": "POPIA", "ukgdpr": "UK GDPR",
 }
 
 // lawNotice is the banner telling a user their requests now cite their own

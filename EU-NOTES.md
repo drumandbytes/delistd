@@ -20,14 +20,14 @@ The list is mostly US-region on purpose: US platforms, ad-tech and breach-source
 
 ## If a company ignores or refuses a request
 
-Controllers have one month to respond, extendable to three for complex requests. If they miss that or refuse without a valid legal basis, you can complain (Article 77) to the supervisory authority of the EU/EEA country where you live, work, or where the infringement happened. The authorities and their websites (30 EU/EEA authorities, the UK ICO and 19 more worldwide) are in [data/authorities.yaml](data/authorities.yaml) and on [delistd.dev/authorities](https://delistd.dev/authorities/); `delistd export` also names the one for your profile's `country` (an ISO code, e.g. `LV`).
+Controllers have one month to respond, extendable to three for complex requests. If they miss that or refuse without a valid legal basis, you can complain (Article 77) to the supervisory authority of the EU/EEA country where you live, work, or where the infringement happened. The authorities and their websites (30 EU/EEA authorities, the UK Information Commission (ICO) and 19 more worldwide) are in [data/authorities.yaml](data/authorities.yaml) and on [delistd.dev/authorities](https://delistd.dev/authorities/); `delistd export` also names the one for your profile's `country` (an ISO code, e.g. `LV`).
 
 Expect DPAs to be slow: noyb.eu shows some of its own complaints pending for years. The request itself, and the liability it creates, usually gets compliance. [noyb.eu](https://noyb.eu) has complaint templates and occasionally takes cases.
 
 `delistd export` builds the evidence to attach: per broker, what was sent and when, the reconstructed request, every reply with its date, and the controllers past the one-month deadline with no substantive answer. `--format html` opens in a browser and prints to PDF.
 
 - **Germany:** a complaint against a private company normally goes to the supervisory authority of your own federal state (Land), not the federal BfDI; the [BfDI site](https://www.bfdi.bund.de) links all 16.
-- **UK:** outside GDPR and the EDPB since Brexit, but the UK GDPR mirrors the right to erasure. Complain to the ICO: <https://ico.org.uk/make-a-complaint/>.
+- **UK:** outside GDPR and the EDPB since Brexit, but the UK GDPR mirrors the right to erasure, and a profile in GB sends the `ukgdpr` letter (UK GDPR, Articles 12A and 12(4)). Complain to the Information Commission (ICO, formerly the Information Commissioner's Office): <https://ico.org.uk/make-a-complaint/>.
 
 ## Letters in your language
 

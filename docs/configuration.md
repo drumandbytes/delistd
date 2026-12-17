@@ -48,7 +48,7 @@ The file is YAML. Unknown keys are ignored, so a newer config still loads on an 
 | `passphrase_protected` | Set by `delistd passphrase set`; mail passwords then need the passphrase |
 | `email.from` | Sender address |
 | `email.smtp` | `host`, `port`, `username`, `password`, `use_tls`, `auth` (`oauth2` for Outlook.com), `client_id`. Port 465 is implicit TLS, any other port is STARTTLS; `use_tls: false` is accepted only without a username |
-| `options.template` | `gdpr` (default), `ccpa`, `cpa`, `generic`, a local-law letter (`lgpd`, `lfpdppp`, `lpdp`, `popia`) or `custom` |
+| `options.template` | `gdpr` (default), `ccpa`, `cpa`, `generic`, a local-law letter (`ukgdpr`, `lgpd`, `lfpdppp`, `lpdp`, `popia`) or `custom` |
 | `options.custom_template` | Your own text for `template: custom` (Go template; an optional first line `Subject: ...`) |
 | `options.no_local_law` | `true` keeps the GDPR letter for a Brazil, Mexico, Argentina or South Africa profile |
 | `options.notices_seen` | Notices dismissed in the web UI; written by the app |

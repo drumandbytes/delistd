@@ -237,6 +237,7 @@ func TestLegalBasisAndDeadline(t *testing.T) {
 		deadline    time.Time
 	}{
 		{"gdpr", "Article 17", time.Date(2026, 2, 28, 0, 0, 0, 0, time.UTC)},
+		{"ukgdpr", "12A", time.Date(2026, 2, 28, 0, 0, 0, 0, time.UTC)},
 		{"ccpa", "1798.105", sent.AddDate(0, 0, 45)},
 		{"cpa", "C.R.S. § 6-1-1306", sent.AddDate(0, 0, 45)},
 		{"generic", "30 days", sent.AddDate(0, 0, 30)},

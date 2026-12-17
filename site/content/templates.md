@@ -11,6 +11,7 @@ Delistd sends one of these letters from your own mailbox. The `gdpr` letter is t
 | CCPA | California Civil Code § 1798.105 | 45 days |
 | CPA | Colorado Privacy Act, C.R.S. § 6-1-1306(1)(d) and the Attorney General's rules | 45 days, extendable once by 45 |
 | Generic | GDPR, CCPA/CPRA, VCDPA and CPA together; works anywhere | 30 days requested |
+| UK GDPR | UK GDPR Article 17, Articles 12(3) and 12A, Data Protection Act 2018 | one month from the relevant time, extendable by two |
 | LGPD | Brazil, art. 18 | 30 days requested |
 | LFPDPPP | Mexico, ARCO rights | 30 days requested |
 | LPDP | Argentina, Ley 25.326 | 30 days requested |
@@ -19,8 +20,8 @@ Delistd sends one of these letters from your own mailbox. The `gdpr` letter is t
 
 The deadline runs from the first send after a broker's last substantive reply. Automatic resends repeat the request and do not restart it, and a month that runs past the end of a shorter month stops at its last day.
 
-EU, EEA and UK residents use the GDPR letter. A profile in Brazil, Mexico, Argentina or South Africa sends its own country's letter automatically, unless you choose to keep the GDPR one. The Colorado letter is picked in Settings. None of the letters has been reviewed by a local lawyer, and none is legal advice.
+EU and EEA residents use the GDPR letter. A profile in the United Kingdom, Brazil, Mexico, Argentina or South Africa sends its own country's letter automatically, unless you choose to keep the GDPR one. The Colorado letter is picked in Settings. None of the letters has been reviewed by a local lawyer, and none is legal advice.
 
 ## Authorities
 
-If a broker misses the deadline or refuses without a valid reason, you can complain to the regulator. Delistd's list has 50 authorities: 30 EU/EEA supervisory authorities, the UK ICO, the US federal FTC, California, Colorado, the other US states, Canada, and 14 more from Switzerland to Thailand. `delistd export` names the one for your country and `delistd complaint` drafts the letter. See the [authorities page](/authorities/), [when a broker ignores you](/guides/when-a-broker-ignores-you/) and the [templates documentation](https://github.com/drumandbytes/delistd/blob/main/docs/templates.md).
+If a broker misses the deadline or refuses without a valid reason, you can complain to the regulator. Delistd's list has 50 authorities: 30 EU/EEA supervisory authorities, the UK Information Commission (ICO), the US federal FTC, California, Colorado, the other US states, Canada, and 14 more from Switzerland to Thailand. `delistd export` names the one for your country and `delistd complaint` drafts the letter. See the [authorities page](/authorities/), [when a broker ignores you](/guides/when-a-broker-ignores-you/) and the [templates documentation](https://github.com/drumandbytes/delistd/blob/main/docs/templates.md).
