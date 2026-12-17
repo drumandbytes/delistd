@@ -35,7 +35,7 @@ func autoCmd() *cobra.Command {
 		Use:   "auto",
 		Short: "Send due removal requests and check the inbox, once or on a loop",
 		Long: `Run one unattended cycle for every profile: send to brokers that are due
-(resend cooldown and daily_send_limit apply, as with 'delistd send'), then
+(the resend wait and daily_send_limit apply, as with 'delistd send'), then
 scan each configured inbox for replies.
 
 'delistd schedule install' has the OS run 'delistd auto --once' every 6 hours.

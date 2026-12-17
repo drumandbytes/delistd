@@ -22,6 +22,7 @@ var webFields = map[string]string{
 	"options.dry_run":              `name="dry_run"`,
 	"options.rate_limit_ms":        `name="rate_limit_ms"`,
 	"options.daily_send_limit":     `name="daily_send_limit"`,
+	"options.resend_after_days":    `name="resend_after_days"`,
 	"options.broker_list":          `name="broker_list"`,
 	"options.broker_file":          `name="broker_file"`,
 	"options.regions":              `name="regions"`,

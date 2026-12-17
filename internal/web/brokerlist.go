@@ -37,7 +37,7 @@ type BrokerWithStatus struct {
 type brokerQuery struct {
 	Search, Category, Region string
 	// Status is one of never/pending, sent, failed, eligible (not sent within
-	// the resend cooldown); anything else, including "all", keeps everyone.
+	// the resend wait); anything else, including "all", keeps everyone.
 	Status       string
 	Only, Skip   []string // broker IDs: when Only is set nothing else is listed; Skip marks IDs excluded for this run
 	MissingEmail bool     // only brokers with no contact address
@@ -69,6 +69,7 @@ func (s *Server) listBrokers(profileID string, q brokerQuery) []BrokerWithStatus
 	var excludedKeys, excludedCategories, regions map[string]bool // nil sets match nothing
 	var country string
 	manual := false
+	var recheck time.Duration
 	if cfg := s.getConfig(); cfg != nil {
 		if p, err := cfg.GetProfile(profileID); err == nil {
 			country = p.Country
@@ -77,6 +78,7 @@ func (s *Server) listBrokers(profileID string, q brokerQuery) []BrokerWithStatus
 		excludedCategories = lowerSet(cfg.Options.ExcludedCategories, true)
 		regions = broker.Set(cfg.Options.Regions)
 		manual = cfg.IsManualSend()
+		recheck = cfg.Options.ResendRecheck()
 	}
 
 	search, category, region, status := clean(q.Search), clean(q.Category), clean(q.Region), clean(q.Status)
@@ -119,7 +121,7 @@ func (s *Server) listBrokers(profileID string, q brokerQuery) []BrokerWithStatus
 				row.LastSent = h.LastSent.Format("Jan 2, 2006")
 			}
 		}
-		if !history.MatchesFilter(status, st, now) {
+		if !history.MatchesFilter(status, st, now, recheck) {
 			continue
 		}
 		out = append(out, row)

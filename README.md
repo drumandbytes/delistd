@@ -17,7 +17,7 @@ Delistd emails over 1,000 data brokers a GDPR or CCPA removal request from your 
 
 1. Answer a few questions in the setup wizard (about ten minutes): your name, where you live and an email account to send from.
 2. Press send. Delistd emails every broker that takes email requests, using the GDPR or CCPA template you pick.
-3. Follow up in one place. It reads the replies and shows only what needs you, like a confirmation link or an opt-out form, and re-sends every 25 days because brokers re-list you.
+3. Follow up in one place. It reads the replies and shows only what needs you, like a confirmation link or an opt-out form, and re-sends later because brokers re-list you: after a month if a broker has not answered, after six months if it confirmed.
 
 <video src="https://github.com/drumandbytes/delistd/raw/main/.github/images/demo.mp4" width="800" autoplay loop muted playsinline>
   <img src=".github/images/demo.gif" alt="Screen recording: setup wizard, test email, then sending a removal request to Spokeo" width="800">
@@ -48,7 +48,7 @@ Many brokers act on the email alone. Others reply with a confirmation link, an o
 
 - Most brokers comply. GDPR and CCPA oblige them, and many honour requests anyway.
 - It takes time. Brokers have 30-45 days depending on the law.
-- Repeat it. Brokers re-list you as they buy and sell data. Delistd re-sends 25 days after a broker's last request (`delistd schedule install` automates it).
+- Repeat it. Brokers re-list you as they buy and sell data. Delistd re-sends 31 days after a request that got no answer, and 180 days after a broker confirmed deletion or said it holds nothing (`options.resend_after_days` changes that; `delistd schedule install` automates it).
 
 ## Install
 
@@ -93,7 +93,7 @@ Setup, the fake-data demo, the tool list and how approval works: [docs/mcp.md](d
 | Command | What it does |
 |---|---|
 | `delistd init` | Interactive config setup |
-| `delistd send` | Send removal requests (capped at `daily_send_limit`/day, resumable). `--dry-run` previews, `--resend` ignores the 25-day cooldown, `--ignore-daily-limit` ignores the cap, `--manual` walks the list for hand-sending |
+| `delistd send` | Send removal requests (capped at `daily_send_limit`/day, resumable). `--dry-run` previews, `--resend` ignores the resend wait, `--ignore-daily-limit` ignores the cap, `--manual` walks the list for hand-sending |
 | `delistd draft` / `mark-sent` | Write the emails as `.eml` files to send by hand, then record them as sent |
 | `delistd status` / `pipeline` | History and stats; which brokers need follow-up |
 | `delistd monitor` | Read your inbox (IMAP) for broker replies; `--reclassify` re-runs the classifier over saved replies, `--watch` keeps running |

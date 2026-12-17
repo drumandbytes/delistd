@@ -44,8 +44,9 @@ func sendCmd() *cobra.Command {
 
 To avoid tripping your email provider's daily sending limit (or looking like
 bulk spam to it), each run only sends up to options.daily_send_limit emails
-(default 450) and skips brokers it already emailed successfully in the last
-25 days. Run it again - the same day or tomorrow - to keep working through
+(default 450) and skips brokers it already emailed successfully: 31 days
+for ones that have not replied (or rejected), 180 days for ones that confirmed
+deletion or hold no data (options.resend_after_days). Run it again - the same day or tomorrow - to keep working through
 a large broker list; already-sent brokers are automatically skipped, so it's
 safe to just re-run 'delistd send' until it reports nothing left to do.`,
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -56,7 +57,7 @@ safe to just re-run 'delistd send' until it reports nothing left to do.`,
 
 	cmd.Flags().BoolVar(&dryRun, "dry-run", false, "Show what would be sent, without sending")
 	cmd.Flags().BoolVar(&ignoreDailyLimit, "ignore-daily-limit", false, "Send to all matching brokers in one run, ignoring the daily cap (only if your provider can handle the volume)")
-	cmd.Flags().BoolVar(&resend, "resend", false, "Also re-send to brokers already emailed within the last 25 days")
+	cmd.Flags().BoolVar(&resend, "resend", false, "Also re-send to brokers still inside their resend wait")
 	cmd.Flags().BoolVar(&manualSend, "manual", false, "Don't send: show each email and let you mark it sent after you send it by hand (implied by options.send_mode: manual)")
 	cmd.Flags().StringVar(&listFlag, "list", "", "Which broker list to use: full (default) or verified (smaller, registry-sourced). Overrides options.broker_list")
 	cmd.Flags().StringSliceVar(&brokerIDs, "broker", nil, "Only send to these broker IDs (comma-separated or repeated)")
@@ -67,14 +68,14 @@ safe to just re-run 'delistd send' until it reports nothing left to do.`,
 	return cmd
 }
 
-func filterBrokersByStatus(brokers []broker.Broker, statuses map[string]history.BrokerStatus, statusFilter string, now time.Time) []broker.Broker {
+func filterBrokersByStatus(brokers []broker.Broker, statuses map[string]history.BrokerStatus, statusFilter string, now time.Time, recheck time.Duration) []broker.Broker {
 	filtered := brokers[:0:0]
 	for _, b := range brokers {
 		var st *history.BrokerStatus
 		if h, ok := statuses[b.ID]; ok {
 			st = &h
 		}
-		if history.MatchesFilter(statusFilter, st, now) {
+		if history.MatchesFilter(statusFilter, st, now, recheck) {
 			filtered = append(filtered, b)
 		}
 	}
@@ -146,7 +147,7 @@ func profileBrokers(cfg *config.Config, activeProfile config.NamedProfile) ([]br
 // eligibleBrokers narrows brokers to the --status filter (everything with
 // --resend) and orders them by send priority. An empty result has already been
 // explained.
-func eligibleBrokers(store *history.Store, activeProfile config.NamedProfile, brokers []broker.Broker) ([]broker.Broker, error) {
+func eligibleBrokers(store *history.Store, activeProfile config.NamedProfile, brokers []broker.Broker, recheck time.Duration) ([]broker.Broker, error) {
 	statusFilter = strings.ToLower(strings.TrimSpace(statusFilter))
 	if statusFilter == "" {
 		statusFilter = "eligible"
@@ -161,7 +162,7 @@ func eligibleBrokers(store *history.Store, activeProfile config.NamedProfile, br
 	if err != nil {
 		return nil, fmt.Errorf("failed to check send history: %w", err)
 	}
-	brokers = filterBrokersByStatus(brokers, statuses, statusFilter, time.Now())
+	brokers = filterBrokersByStatus(brokers, statuses, statusFilter, time.Now(), recheck)
 	history.SortBySendPriority(brokers, func(b broker.Broker) time.Time { return statuses[b.ID].LastSent })
 
 	if len(brokers) == 0 {
@@ -347,7 +348,7 @@ func runSend() error {
 		defer release()
 	}
 
-	brokers, err = eligibleBrokers(store, activeProfile, brokers)
+	brokers, err = eligibleBrokers(store, activeProfile, brokers, cfg.Options.ResendRecheck())
 	if err != nil || len(brokers) == 0 {
 		return err
 	}

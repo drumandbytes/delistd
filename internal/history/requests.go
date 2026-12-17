@@ -304,8 +304,20 @@ func (s *Store) HasMessageID(profileID, brokerID string, ids []string) bool {
 }
 
 // ResendCooldown is long enough that resuming a backlog across the daily cap
-// skips yesterday's brokers, and short enough for the monthly re-run.
+// skips yesterday's brokers, and short enough for the monthly re-run. It
+// guards every outbound path that has no reply pipeline to consult (account
+// mail, the journal, batch sends); the broker "eligible" filter uses
+// AwaitingWait and ConfirmedRecheck instead.
 const ResendCooldown = 25 * 24 * time.Hour
+
+const (
+	// AwaitingWait is one calendar month plus a day: a broker with no final
+	// answer is not asked again before the first request's deadline has passed.
+	AwaitingWait = 31 * 24 * time.Hour
+	// ConfirmedRecheck is how long a broker that confirmed deletion or holds
+	// nothing is left alone before a re-check, since brokers re-list people.
+	ConfirmedRecheck = 180 * 24 * time.Hour
+)
 
 // SortBySendPriority puts never-sent items first, then the oldest last send,
 // and keeps the given order among ties. Senders cut the list at the daily cap
@@ -314,6 +326,8 @@ const ResendCooldown = 25 * 24 * time.Hour
 func SortBySendPriority[T any](items []T, lastSent func(T) time.Time) {
 	sort.SliceStable(items, func(i, j int) bool { return lastSent(items[i]).Before(lastSent(items[j])) })
 }
+
+const latestPipeline = `(SELECT pipeline_status FROM removal_requests r2 WHERE r2.profile_id = r.profile_id AND r2.broker_id = r.broker_id ORDER BY sent_at DESC, id DESC LIMIT 1)`
 
 const latestStatus = `(SELECT status FROM removal_requests r2 WHERE r2.profile_id = r.profile_id AND r2.broker_id = r.broker_id ORDER BY sent_at DESC, id DESC LIMIT 1)`
 
@@ -332,7 +346,7 @@ func parseLastSent(text sql.NullString, brokerID string) time.Time {
 
 // GetAllBrokerStatuses summarises every broker a profile has contacted.
 func (s *Store) GetAllBrokerStatuses(profileID string) (map[string]BrokerStatus, error) {
-	rows, err := s.query(`SELECT broker_id, MAX(sent_at), `+latestStatus+`, COUNT(*)
+	rows, err := s.query(`SELECT broker_id, MAX(sent_at), `+latestStatus+`, `+latestPipeline+`, COUNT(*)
 		FROM removal_requests r WHERE profile_id = ? GROUP BY broker_id`, normalizeProfileID(profileID))
 	if err != nil {
 		return nil, fmt.Errorf("failed to query broker statuses: %w", err)
@@ -344,10 +358,11 @@ func (s *Store) GetAllBrokerStatuses(profileID string) (map[string]BrokerStatus,
 		var bs BrokerStatus
 		var last sql.NullString
 		var status string
-		if err := rows.Scan(&bs.BrokerID, &last, &status, &bs.TotalSent); err != nil {
+		var pipeline sql.NullString
+		if err := rows.Scan(&bs.BrokerID, &last, &status, &pipeline, &bs.TotalSent); err != nil {
 			return nil, fmt.Errorf("failed to scan broker status: %w", err)
 		}
-		bs.LastSent, bs.Status = parseLastSent(last, bs.BrokerID), Status(status)
+		bs.LastSent, bs.Status, bs.Pipeline = parseLastSent(last, bs.BrokerID), Status(status), PipelineStatus(pipeline.String)
 		out[bs.BrokerID] = bs
 	}
 	return out, rows.Err()
@@ -357,9 +372,9 @@ func (s *Store) GetAllBrokerStatuses(profileID string) (map[string]BrokerStatus,
 // refresh a single row while a send is running.
 func (s *Store) GetBrokerStatus(profileID, brokerID string) (BrokerStatus, error) {
 	bs := BrokerStatus{BrokerID: brokerID}
-	var last, status sql.NullString
-	err := s.queryRow(`SELECT MAX(sent_at), `+latestStatus+`, COUNT(*) FROM removal_requests r WHERE profile_id = ? AND broker_id = ?`,
-		normalizeProfileID(profileID), brokerID).Scan(&last, &status, &bs.TotalSent)
+	var last, status, pipeline sql.NullString
+	err := s.queryRow(`SELECT MAX(sent_at), `+latestStatus+`, `+latestPipeline+`, COUNT(*) FROM removal_requests r WHERE profile_id = ? AND broker_id = ?`,
+		normalizeProfileID(profileID), brokerID).Scan(&last, &status, &pipeline, &bs.TotalSent)
 	if err != nil {
 		return bs, fmt.Errorf("failed to query broker status: %w", err)
 	}
@@ -367,6 +382,7 @@ func (s *Store) GetBrokerStatus(profileID, brokerID string) (BrokerStatus, error
 	if status.Valid {
 		bs.Status = Status(status.String)
 	}
+	bs.Pipeline = PipelineStatus(pipeline.String)
 	return bs, nil
 }
 

@@ -316,6 +316,13 @@ func (s *Server) handleSettingsOptions(w http.ResponseWriter, r *http.Request) {
 		fail("Daily send limit must be a positive number")
 		return
 	}
+	resendAfter := cfg.Options.ResendAfterDays // a post from an older page leaves it alone
+	if r.Form.Has("resend_after_days") {
+		if resendAfter, err = strconv.Atoi(strings.TrimSpace(r.FormValue("resend_after_days"))); err != nil || resendAfter < 0 {
+			fail("Re-check interval must be a non-negative number of days")
+			return
+		}
+	}
 	list := r.FormValue("broker_list")
 	if list != "full" && list != "verified" {
 		fail("Broker list must be full or verified")
@@ -365,6 +372,7 @@ func (s *Server) handleSettingsOptions(w http.ResponseWriter, r *http.Request) {
 		o.NoLocalLaw = r.FormValue("local_law") == ""
 	}
 	o.Template, o.CustomTemplate, o.RateLimitMs, o.DailySendLimit = tmpl, custom, rate, daily
+	o.ResendAfterDays = resendAfter
 	o.Regions, o.BrokerList, o.ExcludedCategories = regions, list, cats
 	o.DryRun = r.FormValue("dry_run") != ""
 	if r.Form.Has("broker_file") { // a post from an older page leaves these alone

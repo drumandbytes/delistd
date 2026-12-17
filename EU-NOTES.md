@@ -43,7 +43,7 @@ A request sent from your own mail client is exactly as valid as one Delistd send
 
 ## Sending a thousand emails safely
 
-`send` caps itself at `options.daily_send_limit` (450 by default, under Gmail's ~500/day; lower it if your provider caps lower) per rolling 24 hours, and skips any broker it already emailed successfully in the last 25 days. So just run `delistd send` again, the same day or the next, until it reports nothing left, or let `delistd schedule install` run it every 6 hours. It resumes where it stopped without double-emailing anyone. `--ignore-daily-limit` sends everything in one run (only if your provider can take that volume); `--resend` re-sends even inside the 25-day cooldown.
+`send` caps itself at `options.daily_send_limit` (450 by default, under Gmail's ~500/day; lower it if your provider caps lower) per rolling 24 hours, and skips any broker it already emailed successfully until its wait is over: 31 days (one month plus a day, so the first request's deadline has passed) for a broker that has not replied or has rejected, and 180 days for one that confirmed deletion or says it holds nothing (`options.resend_after_days` changes the 180). So just run `delistd send` again, the same day or the next, until it reports nothing left, or let `delistd schedule install` run it every 6 hours. It resumes where it stopped without double-emailing anyone. `--ignore-daily-limit` sends everything in one run (only if your provider can take that volume); `--resend` re-sends even inside the wait.
 
 ## Recurring maintenance
 

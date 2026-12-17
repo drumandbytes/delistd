@@ -113,8 +113,9 @@ type PendingTask struct {
 type BrokerStatus struct {
 	BrokerID  string
 	LastSent  time.Time
-	Status    Status // of the latest request
-	TotalSent int    // number of requests, not only successful ones
+	Status    Status         // of the latest request
+	Pipeline  PipelineStatus // reply stage of the latest request; empty on rows from before the pipeline existed
+	TotalSent int            // number of requests, not only successful ones
 }
 
 // FormWithStatus is an opt-out form found in a reply and how far it has got.

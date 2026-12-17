@@ -77,7 +77,7 @@ Only as far as the sender can be checked. A reply that claims success or "no dat
 
 ### Is there a limit on how many emails it sends?
 
-Yes. 450 per rolling 24 hours by default, counted for the whole mailbox, so two profiles sending from one account share it. Brokers emailed in the last 25 days are skipped, and re-running `delistd send` carries on where it stopped.
+Yes. 450 per rolling 24 hours by default, counted for the whole mailbox, so two profiles sending from one account share it. Brokers still inside their wait are skipped (31 days if they have not replied, 180 if they confirmed deletion or hold no data), and re-running `delistd send` carries on where it stopped.
 
 ### Why did a list update get refused?
 

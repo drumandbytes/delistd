@@ -20,7 +20,7 @@ func TestFilterBrokersByStatus(t *testing.T) {
 	statuses := map[string]history.BrokerStatus{
 		"failed": {Status: history.StatusFailed, LastSent: now.Add(-time.Hour)},
 		"recent": {Status: history.StatusSent, LastSent: now.Add(-24 * time.Hour)},
-		"old":    {Status: history.StatusSent, LastSent: now.Add(-26 * 24 * time.Hour)},
+		"old":    {Status: history.StatusSent, LastSent: now.Add(-32 * 24 * time.Hour)},
 	}
 
 	cases := []struct {
@@ -34,7 +34,7 @@ func TestFilterBrokersByStatus(t *testing.T) {
 	}
 	for _, tc := range cases {
 		t.Run(tc.status, func(t *testing.T) {
-			got := filterBrokersByStatus(brokers, statuses, tc.status, now)
+			got := filterBrokersByStatus(brokers, statuses, tc.status, now, 0)
 			if len(got) != len(tc.want) {
 				t.Fatalf("got %+v, want %v", got, tc.want)
 			}
@@ -44,6 +44,36 @@ func TestFilterBrokersByStatus(t *testing.T) {
 				}
 			}
 		})
+	}
+}
+
+func TestFilterBrokersByStatusPipelineAware(t *testing.T) {
+	now := time.Date(2026, 9, 12, 12, 0, 0, 0, time.UTC)
+	ago := func(d int) time.Time { return now.Add(-time.Duration(d) * 24 * time.Hour) }
+	brokers := []broker.Broker{{ID: "confirmed"}, {ID: "nodata"}, {ID: "waiting"}, {ID: "waiting-old"}, {ID: "bounced"}}
+	statuses := map[string]history.BrokerStatus{
+		"confirmed":   {Status: history.StatusSent, Pipeline: history.PipelineConfirmed, LastSent: ago(100)},
+		"nodata":      {Status: history.StatusSent, Pipeline: history.PipelineNoData, LastSent: ago(200)},
+		"waiting":     {Status: history.StatusSent, Pipeline: history.PipelineAwaitingResponse, LastSent: ago(26)},
+		"waiting-old": {Status: history.StatusSent, Pipeline: history.PipelineAwaitingResponse, LastSent: ago(32)},
+		"bounced":     {Status: history.StatusSent, Pipeline: history.PipelineFailed, LastSent: ago(26)},
+	}
+	ids := func(bs []broker.Broker) string {
+		var out []string
+		for _, b := range bs {
+			out = append(out, b.ID)
+		}
+		return strings.Join(out, ",")
+	}
+	if got := ids(filterBrokersByStatus(brokers, statuses, "eligible", now, 0)); got != "nodata,waiting-old,bounced" {
+		t.Errorf("default = %s", got)
+	}
+	// options.resend_after_days: 90 brings the 100-day confirmed broker back.
+	if got := ids(filterBrokersByStatus(brokers, statuses, "eligible", now, 90*24*time.Hour)); got != "confirmed,nodata,waiting-old,bounced" {
+		t.Errorf("recheck 90d = %s", got)
+	}
+	if got := ids(filterBrokersByStatus(brokers, statuses, "all", now, 0)); got != "confirmed,nodata,waiting,waiting-old,bounced" {
+		t.Errorf("all = %s", got)
 	}
 }
 
@@ -79,7 +109,7 @@ func TestSendStepsStopWhenHistoryFails(t *testing.T) {
 	profile := config.NamedProfile{ID: "default"}
 	list := []broker.Broker{{ID: "a", Email: "a@example.com"}}
 
-	if _, err := eligibleBrokers(store, profile, list); err == nil {
+	if _, err := eligibleBrokers(store, profile, list, 0); err == nil {
 		t.Error("eligibleBrokers ignored a failing history store")
 	}
 	cfg := &config.Config{Options: config.Options{DailySendLimit: 10}}
@@ -96,7 +126,7 @@ func TestEligibleBrokersRejectsAnUnknownStatus(t *testing.T) {
 	defer func() { _ = store.Close() }()
 	defer func(s string) { statusFilter = s }(statusFilter)
 	statusFilter = "sent"
-	if _, err := eligibleBrokers(store, config.NamedProfile{ID: "default"}, []broker.Broker{{ID: "a"}}); err == nil || !strings.Contains(err.Error(), "invalid status") {
+	if _, err := eligibleBrokers(store, config.NamedProfile{ID: "default"}, []broker.Broker{{ID: "a"}}, 0); err == nil || !strings.Contains(err.Error(), "invalid status") {
 		t.Errorf("err = %v", err)
 	}
 }

@@ -18,7 +18,7 @@ Delistd sends real legal emails that contain your personal data to third parties
 
 The separation has limits: `delistd mcp approve` refuses to run without a terminal, and the web page only accepts a browser's same-origin form post, but an agent that can run commands or drive your browser can still approve its own batch. Don't give the agent a shell or browser for the same session, or keep those tools on a prompt in your client.
 
-The same applies to the command line. The approval gate belongs to the MCP server. An agent with a shell can run `delistd send`, `delistd fill --submit` or `delistd confirm` directly: they ask nothing beyond the limits in your config (`daily_send_limit`, the 25-day cooldown, `dry_run`, `send_mode`). Handing an assistant a shell on the machine that holds your config hands it your sending ability.
+The same applies to the command line. The approval gate belongs to the MCP server. An agent with a shell can run `delistd send`, `delistd fill --submit` or `delistd confirm` directly: they ask nothing beyond the limits in your config (`daily_send_limit`, the resend wait, `dry_run`, `send_mode`). Handing an assistant a shell on the machine that holds your config hands it your sending ability.
 
 An approval is bound to a digest of the options, the profile, the sending account (from address, SMTP host, port, username, auth method, client id and TLS; no secrets) and the broker entries. If any of them changes the batch stops and needs a new preview ([mcp.md](mcp.md)).
 
@@ -156,7 +156,7 @@ Paste these as they are, and adjust the details. They assume the CLI or MCP is c
 
 **Plan a monthly re-send**
 
-> Brokers re-list people, and `delistd send` skips brokers emailed in the last 25 days. Run `delistd send --dry-run` and `delistd status`. Tell me how many brokers are due, how many fit under my `daily_send_limit`, and which categories or regions they fall in. Suggest an order, then stop. Do not run `send` without `--dry-run`. I will run it myself.
+> Brokers re-list people, and `delistd send` skips brokers still inside their wait (31 days if they have not replied, 180 if they confirmed deletion or hold no data). Run `delistd send --dry-run` and `delistd status`. Tell me how many brokers are due, how many fit under my `daily_send_limit`, and which categories or regions they fall in. Suggest an order, then stop. Do not run `send` without `--dry-run`. I will run it myself.
 
 ## Developing Delistd with an assistant
 

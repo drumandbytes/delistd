@@ -50,6 +50,8 @@ func optionFields(cfg *config.Config) (before []optField, after []optField) {
 	after = []optField{
 		{Label: "Daily send limit", ID: "opt-daily", Name: "daily_send_limit", Kind: "input", Type: "number", Attrs: `min="1"`, Value: strconv.Itoa(o.DailySendLimit),
 			Hint: "Counted over a rolling 24 hours across every profile that sends from the same mailbox. Delistd stops there and the rest wait for the next run."},
+		{Label: "Re-check confirmed brokers after (days)", ID: "opt-resend", Name: "resend_after_days", Kind: "input", Type: "number", Attrs: `min="0"`, Value: strconv.Itoa(o.ResendAfterDays),
+			Hint: "How long a broker that confirmed deletion or holds no data is left alone before it is emailed again. 0 means 180. A broker that has not replied is asked again after 31 days."},
 		{Label: "Broker list", ID: "opt-list", Name: "broker_list", Kind: "select", Options: list},
 		{Label: "Excluded categories (comma-separated, e.g. requires-id)", ID: "opt-cats", Name: "excluded_categories", Kind: "input", Type: "text", Value: strings.Join(o.ExcludedCategories, ", ")},
 		{Label: "Excluded brokers (comma-separated ids or names)", ID: "opt-excluded", Name: "excluded_brokers", Kind: "input", Type: "text", Value: strings.Join(o.ExcludedBrokers, ", ")},

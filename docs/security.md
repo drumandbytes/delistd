@@ -66,7 +66,7 @@ The list decides where your personal data is mailed, so updates are guarded:
 
 ## Sending limits
 
-`daily_send_limit` is a rolling 24 hours counted per mailbox: profiles that send through the same SMTP host and username share it, and account deletion emails and sends that went out but could not be recorded (kept in `unrecorded-sends.jsonl` next to `history.db`, which also blocks a second send to that broker for the cooldown) count too. Brokers already emailed within 25 days are skipped. `send` stops after three authentication failures in a row so a wrong password does not lock the account.
+`daily_send_limit` is a rolling 24 hours counted per mailbox: profiles that send through the same SMTP host and username share it, and account deletion emails and sends that went out but could not be recorded (kept in `unrecorded-sends.jsonl` next to `history.db`, which also blocks a second send to that broker for the cooldown) count too. Brokers still inside their resend wait (31 days without a reply, 180 once confirmed or no data held) are skipped. `send` stops after three authentication failures in a row so a wrong password does not lock the account.
 
 ## Agent access
 

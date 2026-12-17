@@ -58,7 +58,7 @@ Counts are vendor claims and are not the same measure. Delistd's 1,346 is a list
 
 - Setup and follow-up. You create a sending mail account (an app password) and handle the "needs action" items: confirmation links, ID checks and replies that ask a question.
 - No scanning. It sends requests to the brokers in its list. It does not search the web for where your data appears and cannot verify that a broker deleted it, only record the reply.
-- No guarantee. Brokers decide how they respond. Delistd re-sends every 25 days because brokers re-list people. Help is community-based on GitHub, with [paid setup](/support/) if you want a person.
+- No guarantee. Brokers decide how they respond. Delistd re-sends after a month without an answer, or six months after a confirmation, because brokers re-list people. Help is community-based on GitHub, with [paid setup](/support/) if you want a person.
 - Its own list. 1,346 brokers is large, but it is not the same list as any service above.
 
 ## Which should you choose?

@@ -710,3 +710,35 @@ func TestAccountMarks(t *testing.T) {
 		t.Errorf("profile b = %v", b)
 	}
 }
+
+func TestBrokerStatusCarriesLatestPipeline(t *testing.T) {
+	s := newTestStore(t)
+	now := time.Now()
+	addRecord(t, s, "a", StatusSent, now.Add(-48*time.Hour))
+	addRecord(t, s, "b", StatusSent, now.Add(-time.Hour))
+	if err := s.UpdatePipelineStatus("", "a", PipelineConfirmed); err != nil {
+		t.Fatal(err)
+	}
+	// A later request starts at the pipeline's first stage; the latest one wins.
+	addRecord(t, s, "a", StatusSent, now.Add(-time.Hour))
+	if err := s.UpdatePipelineStatus("", "a", PipelineNoData); err != nil {
+		t.Fatal(err)
+	}
+	all, err := s.GetAllBrokerStatuses("")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if all["a"].Pipeline != PipelineNoData {
+		t.Errorf("all[a].Pipeline = %q, want %q", all["a"].Pipeline, PipelineNoData)
+	}
+	one, err := s.GetBrokerStatus("", "a")
+	if err != nil || one.Pipeline != PipelineNoData {
+		t.Errorf("GetBrokerStatus(a) = %+v, %v", one, err)
+	}
+	if all["b"].Pipeline == PipelineConfirmed {
+		t.Errorf("b must not inherit a's stage: %q", all["b"].Pipeline)
+	}
+	if none, _ := s.GetBrokerStatus("", "zzz"); none.Pipeline != "" {
+		t.Errorf("unknown broker pipeline = %q", none.Pipeline)
+	}
+}

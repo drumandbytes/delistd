@@ -22,6 +22,7 @@ options:
   template: gdpr         # gdpr, ccpa, cpa or generic
   rate_limit_ms: 2000    # pause between emails
   daily_send_limit: 450  # keep under your provider's cap
+  # resend_after_days: 180  # re-check brokers that confirmed deletion after this many days
   # regions: [us, global]
   # excluded_brokers: [spokeo]
   # excluded_categories: [requires-id]   # brokers that demand an ID document
@@ -55,6 +56,7 @@ The file is YAML. Unknown keys are ignored, so a newer config still loads on an 
 | `options.dry_run` | Render only, send nothing |
 | `options.rate_limit_ms` | Pause between emails (default 2000) |
 | `options.daily_send_limit` | Emails per rolling 24 hours (default 450). Counted per mailbox: profiles that send through the same SMTP host and username share it, and account deletion emails count too |
+| `options.resend_after_days` | Days before re-sending to a broker that confirmed deletion or says it holds no data (0 or unset: 180). A broker that has not replied is asked again after 31 days; a bounce after 25. `--resend` ignores both |
 | `options.broker_list` | `full` (default) or `verified` |
 | `options.broker_file` | Path to your own broker list |
 | `options.regions`, `excluded_brokers`, `excluded_categories` | Selection filters; `excluded_brokers` takes ids or names |
@@ -105,7 +107,7 @@ The broker database (`data/brokers.yaml`) is compiled into the binary; `delistd 
 ./delistd send --exclude broker-id --status never
 ```
 
-`--broker`, `--region`, `--category` and `--exclude` repeat or take commas. `--status eligible` (the default) skips brokers sent to within 25 days; `never`, `failed` and `all` select by history. The web Brokers page has the same filters.
+`--broker`, `--region`, `--category` and `--exclude` repeat or take commas. `--status eligible` (the default) skips brokers still inside their resend wait (31 days without a reply, 180 once confirmed or no data held, 25 after a bounce); `never`, `failed` and `all` select by history. The web Brokers page has the same filters.
 
 ## The Pipeline
 

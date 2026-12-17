@@ -6,7 +6,14 @@ package config
 import (
 	"slices"
 	"strings"
+	"time"
 )
+
+// ResendRecheck is ResendAfterDays as a duration; 0 lets the history package
+// pick its default.
+func (o Options) ResendRecheck() time.Duration {
+	return time.Duration(o.ResendAfterDays) * 24 * time.Hour
+}
 
 // Options are the sending and broker-selection settings.
 type Options struct {
@@ -29,6 +36,10 @@ type Options struct {
 	// DailySendLimit caps sends per rolling 24h to stay under the provider's
 	// limit; 0 means DefaultDailySendLimit. --ignore-daily-limit bypasses it.
 	DailySendLimit int `yaml:"daily_send_limit,omitempty"`
+	// ResendAfterDays is how long a broker that confirmed deletion or holds no
+	// data is left alone before a re-check; 0 means 180. Brokers still waiting
+	// on a reply are not asked again for 31 days regardless.
+	ResendAfterDays int `yaml:"resend_after_days,omitempty"`
 	// BrokerList is "" or "full" (the default) or "verified"
 	// (data/brokers-verified.yaml). `send --list` overrides it; BrokerFile and
 	// --brokers win over it.

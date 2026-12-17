@@ -16,7 +16,7 @@
 | `popia` | South Africa, POPIA sections 11 and 24 (English) | 30 days requested |
 | `custom` | whatever you write in `options.custom_template` | 30 days requested |
 
-The deadline runs from the first send after the broker's last substantive reply. An automatic resend after the 25-day cooldown repeats the request and does not restart it. If a reply is followed by a later forced resend, that resend starts its own clock and the broker is not flagged past its deadline until that passes. One month clamps to the end of a shorter month. A localized letter is reconstructed in the report with its send date.
+The deadline runs from the first send after the broker's last substantive reply. An automatic resend after the wait repeats the request and does not restart it. If a reply is followed by a later forced resend, that resend starts its own clock and the broker is not flagged past its deadline until that passes. One month clamps to the end of a shorter month. A localized letter is reconstructed in the report with its send date.
 
 The `cpa` letter asks for deletion, an opt-out of targeted advertising, sale and profiling, a suppression record that holds only the minimum identifiers, and deletion by your processors. It asks the broker to authenticate the request with identifiers it already holds, and, if it declines in whole or part, to state the legal basis, the categories of data not deleted and how to appeal. It is not legal advice.
 

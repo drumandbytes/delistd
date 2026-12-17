@@ -58,6 +58,7 @@ var Keys = []Key{
 	boolKey("options.dry_run", "Render the emails but send nothing", func(c *Config) *bool { return &c.Options.DryRun }),
 	intKey("options.rate_limit_ms", "Pause between emails in milliseconds; 0 means the default (2000)", func(c *Config) *int { return &c.Options.RateLimitMs }, 0),
 	intKey("options.daily_send_limit", "Most emails sent in a rolling 24 hours", func(c *Config) *int { return &c.Options.DailySendLimit }, 1),
+	intKey("options.resend_after_days", "Days before re-sending to a broker that confirmed deletion or holds no data; 0 means 180", func(c *Config) *int { return &c.Options.ResendAfterDays }, 0),
 	enumKey("options.broker_list", "full (all brokers) or verified (hand-checked subset); empty is full", func(c *Config) *string { return &c.Options.BrokerList }, true,
 		[]string{"full", "verified"}, nil),
 	stringKey("options.broker_file", "Path to your own broker list", func(c *Config) *string { return &c.Options.BrokerFile }, func(v string) error {

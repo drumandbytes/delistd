@@ -58,9 +58,14 @@ options:
 
   # Most emails `send` dispatches per rolling 24 hours, to stay under your
   # provider's cap (Gmail allows about 500 a day; others differ). Brokers emailed
-  # in the last 25 days are skipped, so re-running `send` resumes where it stopped.
+  # recently are skipped (31 days if they have not replied, 180 if they confirmed
+  # deletion or hold no data), so re-running `send` resumes where it stopped.
   # `--ignore-daily-limit` and `--resend` override this for one run.
   daily_send_limit: 450
+
+  # Days before re-sending to a broker that confirmed deletion or holds no data.
+  # 0 or unset means 180. Brokers still waiting on a reply always wait 31 days.
+  # resend_after_days: 180
 
   # Which built-in list to use: full (default, 1,000+ entries) or verified (a smaller
   # list of confirmed brokers with a working removal contact). `send --list` overrides.
