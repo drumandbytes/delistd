@@ -16,6 +16,7 @@ import (
 
 	"github.com/drumandbytes/delistd/internal/dpa"
 	"github.com/drumandbytes/delistd/internal/evidence"
+	"github.com/drumandbytes/delistd/internal/history"
 )
 
 //go:embed templates/*.tmpl
@@ -59,6 +60,7 @@ func localLaw(b evidence.BrokerEvidence) (string, bool) {
 	for i := len(b.Requests) - 1; i >= 0; i-- {
 		if q := b.Requests[i]; q.Status == "sent" || q.Manual {
 			base, _, _ := strings.Cut(q.Template, ".")
+			base = strings.TrimSuffix(base, history.FollowUpSuffix)
 			_, ok := localAuthority[base]
 			return base, ok
 		}

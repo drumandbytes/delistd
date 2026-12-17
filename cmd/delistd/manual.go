@@ -8,6 +8,8 @@ import (
 	"time"
 
 	"github.com/drumandbytes/delistd/internal/broker"
+	"github.com/drumandbytes/delistd/internal/config"
+	"github.com/drumandbytes/delistd/internal/email"
 	"github.com/drumandbytes/delistd/internal/history"
 	emailtmpl "github.com/drumandbytes/delistd/internal/template"
 )
@@ -28,6 +30,12 @@ func selectBrokers(db *broker.BrokerDatabase, args, regions, categories []string
 	}
 
 	return broker.ForCountry(db.Select(nil, regions, categories, nil, nil), country), nil
+}
+
+// letterFor is the letter a send to b gets right now: the configured request
+// letter, or its follow-up (options.followup). store may be nil.
+func letterFor(cfg *config.Config, store *history.Store, p config.NamedProfile, b broker.Broker) email.Letter {
+	return email.ChooseLetter(store, cfg.Options.FollowUp, cfg.RequestTemplate(p.Country), p.ID, b, time.Now())
 }
 
 // manualSentRecord builds the history row for a request the user sent by hand.

@@ -1,0 +1,29 @@
+Til personvernteamet i {{.BrokerName}},
+
+Den {{.OriginalDate}} sendte jeg dere et krav etter artikkel 17 i personvernforordningen (GDPR), retten til sletting, om å slette alle personopplysninger dere har om meg. Etter artikkel 12 nr. 3 skulle dere behandle kravet uten ugrunnet opphold og senest innen én måned etter at dere mottok det. Fristen er ute, og jeg har ikke fått noe svar i det hele tatt.
+
+KRAVET DENNE HENVENDELSEN GJELDER
+- Navn: {{.FullName}}
+{{- if .OtherNames}}
+- Også kjent som: {{.OtherNames}}
+{{- end}}
+- E-post: {{.Email}}
+{{- if .OtherEmails}}
+- Andre e-postadresser jeg har brukt: {{.OtherEmails}}
+{{- end}}
+{{- if .Country}}
+- Land: {{.Country}}
+{{- end}}
+
+HVA JEG BER DERE GJØRE
+1. Svar meg skriftlig innen 14 dager etter denne e-posten.
+2. Bekreft skriftlig at dere har slettet alle personopplysninger om meg. Hvis dere støtter dere på et unntak i artikkel 17 nr. 3 eller i nasjonal rett for å beholde noe av dem, oppgi hvilken bestemmelse, hvilke kategorier opplysninger og hvor lenge, og slett resten.
+3. Hvis mitt tidligere krav ikke har nådd dere, behandle denne e-posten som det kravet og opplys meg om hvilken dato dere mottok det.
+
+Får jeg ikke svar innen 14 dager, forbeholder jeg meg retten til å klage til den kompetente tilsynsmyndigheten etter artikkel 77 i GDPR og til å gå til domstolene etter artikkel 79.
+
+Hvis dere trenger mer for å finne dataene mine, svar til {{.Email}}. Dere kan gjerne svare på norsk eller engelsk.
+
+Med vennlig hilsen,
+{{.FullName}}
+{{.Date}}

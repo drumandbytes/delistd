@@ -1,0 +1,29 @@
+Hyvä {{.BrokerName}}-yhtiön tietosuojatiimi,
+
+Lähetin teille {{.OriginalDate}} tietosuoja-asetuksen (GDPR) 17 artiklan nojalla pyynnön, oikeus tietojen poistamiseen, poistaa kaikki minusta säilyttämänne henkilötiedot. 12 artiklan 3 kohdan mukaan teidän oli käsiteltävä pyyntö ilman aiheetonta viivytystä ja joka tapauksessa kuukauden kuluessa sen vastaanottamisesta. Määräaika on päättynyt, enkä ole saanut mitään vastausta.
+
+PYYNTÖ, JOHON TÄMÄ VIESTI VIITTAA
+- Nimi: {{.FullName}}
+{{- if .OtherNames}}
+- Tunnetaan myös nimellä: {{.OtherNames}}
+{{- end}}
+- Sähköposti: {{.Email}}
+{{- if .OtherEmails}}
+- Muut käyttämäni sähköpostiosoitteet: {{.OtherEmails}}
+{{- end}}
+{{- if .Country}}
+- Maa: {{.Country}}
+{{- end}}
+
+MITÄ PYYDÄN TEITÄ TEKEMÄÄN
+1. Vastatkaa minulle kirjallisesti 14 päivän kuluessa tämän sähköpostin lähettämisestä.
+2. Vahvistakaa kirjallisesti, että olette poistaneet kaikki minua koskevat henkilötiedot. Jos vetoatte GDPR:n 17 artiklan 3 kohdan tai kansallisen lain poikkeukseen säilyttääksenne osan tiedoista, ilmoittakaa, mihin säännökseen vetoatte, mitä tietoryhmiä säilytätte ja kuinka kauan, ja poistakaa loput.
+3. Jos aiempi pyyntöni ei tavoittanut teitä, käsitelkää tämä sähköposti kyseisenä pyyntönä ja ilmoittakaa, minä päivänä saitte sen.
+
+Jos en saa vastausta 14 päivän kuluessa, pidätän oikeuden tehdä GDPR:n 77 artiklan mukaisen kantelun toimivaltaiselle valvontaviranomaiselle ja hakea 79 artiklan mukaista oikeussuojaa tuomioistuimessa.
+
+Jos tarvitsette lisätietoja tietojeni löytämiseen, vastatkaa osoitteeseen {{.Email}}. Voitte vastata suomeksi tai englanniksi.
+
+Ystävällisin terveisin,
+{{.FullName}}
+{{.Date}}

@@ -1,0 +1,29 @@
+Till dataskyddsteamet på {{.BrokerName}},
+
+Den {{.OriginalDate}} skickade jag en begäran till er enligt artikel 17 i dataskyddsförordningen (GDPR), rätten till radering, om att radera alla personuppgifter ni har om mig. Enligt artikel 12.3 skulle ni behandla begäran utan onödigt dröjsmål och senast en månad efter att ni tog emot den. Tiden har gått ut och jag har inte fått något svar alls.
+
+BEGÄRAN SOM DETTA MEDDELANDE GÄLLER
+- Namn: {{.FullName}}
+{{- if .OtherNames}}
+- Även känd som: {{.OtherNames}}
+{{- end}}
+- E-post: {{.Email}}
+{{- if .OtherEmails}}
+- Andra e-postadresser jag har använt: {{.OtherEmails}}
+{{- end}}
+{{- if .Country}}
+- Land: {{.Country}}
+{{- end}}
+
+VAD JAG BER ER GÖRA
+1. Svara mig skriftligen inom 14 dagar från detta e-postmeddelande.
+2. Bekräfta skriftligen att ni har raderat alla personuppgifter om mig. Om ni åberopar ett undantag i artikel 17.3 eller i nationell rätt för att behålla något av dem, uppge vilken bestämmelse, vilka kategorier av uppgifter och hur länge, och radera resten.
+3. Om min tidigare begäran inte har nått er, behandla detta e-postmeddelande som den begäran och uppge vilken dag ni tog emot den.
+
+Får jag inget svar inom 14 dagar förbehåller jag mig rätten att lämna in ett klagomål till den behöriga tillsynsmyndigheten enligt artikel 77 i GDPR och att begära rättslig prövning enligt artikel 79.
+
+Om ni behöver något mer för att hitta mina poster, svara till {{.Email}}. Ni får gärna svara på svenska eller engelska.
+
+Med vänliga hälsningar,
+{{.FullName}}
+{{.Date}}

@@ -1,0 +1,82 @@
+// Copyright the Delistd contributors.
+// SPDX-License-Identifier: MIT
+
+package email
+
+import (
+	"path/filepath"
+	"testing"
+	"time"
+
+	"github.com/drumandbytes/delistd/internal/broker"
+	"github.com/drumandbytes/delistd/internal/history"
+)
+
+func TestChooseLetter(t *testing.T) {
+	now := time.Date(2026, 6, 20, 12, 0, 0, 0, time.UTC)
+	day := 24 * time.Hour
+	b := broker.Broker{ID: "acme", Name: "Acme", Language: "de"}
+	send := func(t *testing.T, s *history.Store, tmpl string, age time.Duration) {
+		t.Helper()
+		if err := s.Add(&history.Record{ProfileID: "p", BrokerID: "acme", BrokerName: "Acme", Template: tmpl, Status: history.StatusSent, SentAt: now.Add(-age)}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	cases := []struct {
+		name     string
+		tmpl     string
+		followUp bool
+		setup    func(t *testing.T, s *history.Store)
+		want     string
+		orig     time.Duration // age of the request a follow-up refers to
+	}{
+		{"never contacted", "gdpr", true, func(t *testing.T, s *history.Store) {}, "gdpr", 0},
+		{"before the deadline (day 20)", "gdpr", true, func(t *testing.T, s *history.Store) { send(t, s, "gdpr.de", 20*day) }, "gdpr", 0},
+		{"on the deadline day", "gdpr", true, func(t *testing.T, s *history.Store) {
+			send(t, s, "gdpr", now.Sub(time.Date(2026, 5, 20, 12, 0, 0, 0, time.UTC)))
+		}, "gdpr", 0},
+		{"after the deadline (day 40)", "gdpr", true, func(t *testing.T, s *history.Store) { send(t, s, "gdpr.de", 40*day) }, "gdpr-followup", 40 * day},
+		{"option off", "gdpr", false, func(t *testing.T, s *history.Store) { send(t, s, "gdpr", 40*day) }, "gdpr", 0},
+		{"replied", "gdpr", true, func(t *testing.T, s *history.Store) {
+			send(t, s, "gdpr", 40*day)
+			if err := s.AddBrokerResponse(&history.BrokerResponse{ProfileID: "p", BrokerID: "acme", BrokerName: "Acme", ResponseType: "other", ReceivedAt: now.Add(-30 * day)}); err != nil {
+				t.Fatal(err)
+			}
+		}, "gdpr", 0},
+		{"already followed up", "gdpr", true, func(t *testing.T, s *history.Store) {
+			send(t, s, "gdpr", 80*day)
+			send(t, s, "gdpr-followup.de", 40*day)
+		}, "gdpr", 0},
+		{"confirmed", "gdpr", true, func(t *testing.T, s *history.Store) {
+			send(t, s, "gdpr", 40*day)
+			if err := s.UpdatePipelineStatus("p", "acme", history.PipelineConfirmed); err != nil {
+				t.Fatal(err)
+			}
+		}, "gdpr", 0},
+		{"ccpa has no follow-up", "ccpa", true, func(t *testing.T, s *history.Store) { send(t, s, "ccpa", 60*day) }, "ccpa", 0},
+		{"generic has none", "generic", true, func(t *testing.T, s *history.Store) { send(t, s, "generic", 60*day) }, "generic", 0},
+		{"UK letter gets the UK follow-up", "ukgdpr", true, func(t *testing.T, s *history.Store) { send(t, s, "ukgdpr", 33*day) }, "ukgdpr-followup", 33 * day},
+		{"follow-up keys off the original, not the current setting", "ccpa", true, func(t *testing.T, s *history.Store) { send(t, s, "gdpr", 40*day) }, "gdpr-followup", 40 * day},
+	}
+	for _, c := range cases {
+		s, err := history.NewStore(filepath.Join(t.TempDir(), "h.db"))
+		if err != nil {
+			t.Fatal(err)
+		}
+		c.setup(t, s)
+		got := ChooseLetter(s, c.followUp, c.tmpl, "p", b, now)
+		_ = s.Close()
+		if got.Template != c.want {
+			t.Errorf("%s: template %q, want %q", c.name, got.Template, c.want)
+		}
+		if c.orig == 0 && !got.Original.IsZero() {
+			t.Errorf("%s: Original set on a plain letter", c.name)
+		}
+		if c.orig != 0 && !got.Original.Equal(now.Add(-c.orig)) {
+			t.Errorf("%s: Original %v, want %v", c.name, got.Original, now.Add(-c.orig))
+		}
+	}
+	if got := ChooseLetter(nil, true, "gdpr", "p", b, now); got.Template != "gdpr" {
+		t.Errorf("nil store: %q", got.Template)
+	}
+}

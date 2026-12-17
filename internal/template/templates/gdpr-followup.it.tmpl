@@ -1,0 +1,29 @@
+Gentile team privacy di {{.BrokerName}},
+
+Il {{.OriginalDate}} vi ho inviato una richiesta ai sensi dell'articolo 17 del Regolamento generale sulla protezione dei dati (GDPR), il diritto alla cancellazione, chiedendovi di cancellare tutti i dati personali che detenete su di me. L'articolo 12, paragrafo 3, vi imponeva di darvi seguito senza ingiustificato ritardo e in ogni caso entro un mese dal ricevimento. Tale termine è scaduto e non ho ricevuto alcuna risposta.
+
+LA RICHIESTA CUI SI RIFERISCE QUESTO MESSAGGIO
+- Nome: {{.FullName}}
+{{- if .OtherNames}}
+- Noto anche come: {{.OtherNames}}
+{{- end}}
+- E-mail: {{.Email}}
+{{- if .OtherEmails}}
+- Altri indirizzi e-mail che ho utilizzato: {{.OtherEmails}}
+{{- end}}
+{{- if .Country}}
+- Paese: {{.Country}}
+{{- end}}
+
+COSA VI CHIEDO
+1. Rispondetemi per iscritto entro 14 giorni da questa e-mail.
+2. Confermatemi per iscritto di aver cancellato tutti i dati personali che mi riguardano. Se invocate un'eccezione dell'articolo 17, paragrafo 3, o del diritto nazionale per conservarne una parte, indicatemi quale disposizione, quali categorie di dati e per quanto tempo, e cancellate il resto.
+3. Se la mia richiesta precedente non vi è pervenuta, considerate questa e-mail come tale richiesta e indicatemi la data in cui l'avete ricevuta.
+
+Se non ricevo risposta entro 14 giorni, mi riservo il diritto di proporre reclamo all'autorità di controllo competente ai sensi dell'articolo 77 del GDPR e di agire in sede giurisdizionale ai sensi dell'articolo 79.
+
+Se vi serve altro per individuare i miei record, rispondete a {{.Email}}. Potete rispondere in italiano o in inglese.
+
+Cordiali saluti,
+{{.FullName}}
+{{.Date}}

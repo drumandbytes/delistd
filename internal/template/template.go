@@ -19,6 +19,7 @@ import (
 	"github.com/drumandbytes/delistd/internal/broker"
 	"github.com/drumandbytes/delistd/internal/config"
 	"github.com/drumandbytes/delistd/internal/country"
+	"github.com/drumandbytes/delistd/internal/history"
 )
 
 //go:embed templates/*.tmpl
@@ -30,7 +31,10 @@ const CustomName = "custom"
 // subjects maps a built-in template to its subject line; anything else gets defaultSubject.
 var subjects = map[string]string{
 	"gdpr": "GDPR Data Erasure Request - Article 17 Right to Erasure",
-	"ccpa": "CCPA Data Deletion Request - Right to Delete Personal Information",
+
+	"gdpr-followup":   "Follow-up: GDPR erasure request - no response within the legal deadline",
+	"ukgdpr-followup": "Follow-up: UK GDPR erasure request - no response within the legal deadline",
+	"ccpa":            "CCPA Data Deletion Request - Right to Delete Personal Information",
 
 	"cpa":     "Colorado Privacy Act (CPA) Request - Deletion & Opt-Out of Sale of Personal Data",
 	"lgpd":    "Solicitação de eliminação de dados pessoais - LGPD art. 18",
@@ -52,12 +56,38 @@ var subjects = map[string]string{
 	"gdpr.pt": "Pedido de apagamento de dados pessoais - artigo 17.º do RGPD",
 	"gdpr.sk": "Žiadosť o vymazanie osobných údajov - článok 17 GDPR",
 	"gdpr.sv": "Begäran om radering av personuppgifter - artikel 17 GDPR",
+
+	"gdpr-followup.da": "Opfølgning: anmodning om sletning efter GDPR - intet svar inden for den lovpligtige frist",
+	"gdpr-followup.de": "Nachfrage: Löschantrag nach DSGVO - keine Antwort innerhalb der gesetzlichen Frist",
+	"gdpr-followup.es": "Seguimiento: solicitud de supresión conforme al RGPD - sin respuesta dentro del plazo legal",
+	"gdpr-followup.et": "Järelpäring: GDPR-i kohane kustutamistaotlus - seadusjärgse tähtaja jooksul vastust ei saadud",
+	"gdpr-followup.fi": "Seuranta: GDPR-poistopyyntö - vastausta ei saatu lakisääteisessä määräajassa",
+	"gdpr-followup.fr": "Relance : demande d'effacement au titre du RGPD - aucune réponse dans le délai légal",
+	"gdpr-followup.it": "Sollecito: richiesta di cancellazione ai sensi del GDPR - nessuna risposta entro il termine di legge",
+	"gdpr-followup.nl": "Herinnering: verzoek tot wissing onder de AVG - geen antwoord binnen de wettelijke termijn",
+	"gdpr-followup.no": "Oppfølging: krav om sletting etter GDPR - ingen svar innen den lovfestede fristen",
+	"gdpr-followup.pl": "Ponaglenie: wniosek o usunięcie danych na podstawie RODO - brak odpowiedzi w ustawowym terminie",
+	"gdpr-followup.pt": "Seguimento: pedido de apagamento ao abrigo do RGPD - sem resposta dentro do prazo legal",
+	"gdpr-followup.sk": "Urgencia: žiadosť o vymazanie podľa GDPR - bez odpovede v zákonnej lehote",
+	"gdpr-followup.sv": "Uppföljning: begäran om radering enligt GDPR - inget svar inom den lagstadgade tiden",
 }
 
-// localizable is the template that has per-language variants, named
+// localizable reports whether name has per-language variants, named
 // "<name>.<lang>" (gdpr.de). A broker's Language picks one; without a match the
 // English original is used.
-const localizable = "gdpr"
+func localizable(name string) bool { return name == "gdpr" || name == "gdpr"+history.FollowUpSuffix }
+
+// FollowUpName is the follow-up letter for an original request's template
+// ("gdpr", "gdpr.de" and "ukgdpr" give "gdpr-followup", "gdpr-followup",
+// "ukgdpr-followup"); "" when that template has none.
+func FollowUpName(original string) string {
+	base, _, _ := strings.Cut(original, ".")
+	name := base + history.FollowUpSuffix
+	if _, err := fs.Stat(embeddedTemplates, "templates/"+name+".tmpl"); err != nil {
+		return ""
+	}
+	return name
+}
 
 const defaultSubject = "Personal Data Removal Request"
 
@@ -90,10 +120,13 @@ type EmailData struct {
 	BrokerOptOut  string
 
 	// when and what
-	Date     string
-	Year     int
-	Month    string
-	Template string
+	Date string
+	// OriginalDate is when the request a follow-up letter refers to was sent,
+	// formatted like Date; empty in every other letter.
+	OriginalDate string
+	Year         int
+	Month        string
+	Template     string
 }
 
 // Email is a rendered message.
@@ -108,7 +141,7 @@ type Email struct {
 // name, in history, so a later reconstruction shows the language that was sent.
 func ResolveName(name string, b broker.Broker) string {
 	lang := strings.ToLower(strings.TrimSpace(b.Language))
-	if name == localizable && lang != "" {
+	if localizable(name) && lang != "" {
 		if _, err := fs.Stat(embeddedTemplates, "templates/"+name+"."+lang+".tmpl"); err == nil {
 			return name + "." + lang
 		}
@@ -220,7 +253,7 @@ func (e *Engine) UseConfig(cfg *config.Config) error {
 
 // Render fills the named template with the profile and broker.
 func (e *Engine) Render(name string, profile config.Profile, b broker.Broker) (*Email, error) {
-	return e.render(name, profile, b, time.Now(), e.Minimal())
+	return e.render(name, profile, b, time.Now(), time.Time{}, e.Minimal())
 }
 
 // RenderAt is Render with the letter dated at, for rebuilding one that was
@@ -229,7 +262,7 @@ func (e *Engine) Render(name string, profile config.Profile, b broker.Broker) (*
 // (gdpr.de, as history records it) is already the localized variant and gets
 // the localized date and country.
 func (e *Engine) RenderAt(name string, profile config.Profile, b broker.Broker, at time.Time, minimal bool) (*Email, error) {
-	return e.render(name, profile, b, at, minimal)
+	return e.render(name, profile, b, at, time.Time{}, minimal)
 }
 
 // Minimal reports the current minimal_details setting.
@@ -239,7 +272,18 @@ func (e *Engine) Minimal() bool {
 	return e.minimal
 }
 
-func (e *Engine) render(name string, profile config.Profile, b broker.Broker, at time.Time, minimal bool) (*Email, error) {
+// RenderFollowUp fills a follow-up template (FollowUpName) that refers to the
+// request sent at original.
+func (e *Engine) RenderFollowUp(name string, profile config.Profile, b broker.Broker, original time.Time) (*Email, error) {
+	return e.render(name, profile, b, time.Now(), original, e.Minimal())
+}
+
+// RenderFollowUpAt is RenderFollowUp dated at, like RenderAt.
+func (e *Engine) RenderFollowUpAt(name string, profile config.Profile, b broker.Broker, original, at time.Time, minimal bool) (*Email, error) {
+	return e.render(name, profile, b, at, original, minimal)
+}
+
+func (e *Engine) render(name string, profile config.Profile, b broker.Broker, at, original time.Time, minimal bool) (*Email, error) {
 	e.mu.RLock()
 	tmpl, ok := e.byName[name]
 	custom := e.customSubject
@@ -251,15 +295,28 @@ func (e *Engine) render(name string, profile config.Profile, b broker.Broker, at
 	if !ok {
 		return nil, fmt.Errorf("unknown template: %s", name)
 	}
+	if history.IsFollowUp(name) && original.IsZero() {
+		return nil, fmt.Errorf("template %s needs the date of the original request", name)
+	}
 
 	if minimal {
 		profile = minimalProfile(profile)
 	}
 	data := newEmailData(name, profile, b, at)
+	if !original.IsZero() {
+		data.OriginalDate = original.Format("January 2, 2006")
+		if strings.HasPrefix(name, "ukgdpr") {
+			data.OriginalDate = original.Format("2 January 2006")
+		}
+	}
 	if localName != name || strings.Contains(localName, ".") {
 		// English month names and country names would be wrong in a localized letter
 		data.Date = at.Format("2006-01-02")
-		data.Country = country.DisplayIn(profile.Country, strings.TrimPrefix(localName, localizable+"."))
+		if !original.IsZero() {
+			data.OriginalDate = original.Format("2006-01-02")
+		}
+		_, lang, _ := strings.Cut(localName, ".")
+		data.Country = country.DisplayIn(profile.Country, lang)
 	}
 	var body bytes.Buffer
 	if err := tmpl.Execute(&body, data); err != nil {
@@ -288,7 +345,7 @@ func minimalProfile(p config.Profile) config.Profile {
 
 func newEmailData(name string, p config.Profile, b broker.Broker, now time.Time) EmailData {
 	date := now.Format("January 2, 2006")
-	if name == "ukgdpr" {
+	if strings.HasPrefix(name, "ukgdpr") {
 		date = now.Format("2 January 2006")
 	}
 	return EmailData{

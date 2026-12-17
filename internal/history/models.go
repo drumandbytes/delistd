@@ -117,6 +117,8 @@ type BrokerStatus struct {
 	Status    Status         // of the latest request
 	Pipeline  PipelineStatus // reply stage of the latest request; empty on rows from before the pipeline existed
 	TotalSent int            // number of requests, not only successful ones
+	// FollowedUp is set when the latest request was a follow-up letter.
+	FollowedUp bool `json:",omitempty"`
 }
 
 // FormWithStatus is an opt-out form found in a reply and how far it has got.

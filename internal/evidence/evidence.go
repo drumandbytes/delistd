@@ -94,10 +94,11 @@ type EvidenceSummary struct {
 	PastDeadline     []string `json:"past_deadline_no_reply"`
 }
 
-// baseTemplate drops a language suffix: "gdpr.de" is the German gdpr letter.
+// baseTemplate drops a language suffix ("gdpr.de" is the German gdpr letter)
+// and the follow-up marker: a follow-up letter cites the law of its original.
 func baseTemplate(name string) string {
 	base, _, _ := strings.Cut(name, ".")
-	return base
+	return strings.TrimSuffix(base, history.FollowUpSuffix)
 }
 
 // legalBasisFor returns the citation and statutory deadline for a template name.
@@ -143,6 +144,12 @@ func addMonthClamped(t time.Time) time.Time {
 		return d.AddDate(0, 0, -d.Day())
 	}
 	return d
+}
+
+// DeadlineFor is the statutory response deadline for a request sent at sentAt
+// with the named template; a follow-up letter has its original's.
+func DeadlineFor(templateName string, sentAt time.Time) time.Time {
+	return deadlineFor(templateName, sentAt)
 }
 
 // deadlineFor returns the statutory response deadline for a request.
@@ -226,7 +233,8 @@ func Build(
 
 		var latestPipeline history.PipelineStatus
 		var latestActor string
-		var sends []history.Record
+		var sends []history.Record // follow-ups excluded: they never restart the deadline
+		var lastOriginal time.Time // when the latest non-follow-up request went out
 		for _, req := range reqs {
 			re := RequestEvidence{
 				SentAt:     req.SentAt,
@@ -247,7 +255,14 @@ func Build(
 				if at.IsZero() {
 					at = now
 				}
-				if email, err := engine.RenderAt(req.Template, profile, eb, at, req.Minimal); err == nil {
+				var email *emailtmpl.Email
+				var err error
+				if history.IsFollowUp(req.Template) {
+					email, err = engine.RenderFollowUpAt(req.Template, profile, eb, lastOriginal, at, req.Minimal)
+				} else {
+					email, err = engine.RenderAt(req.Template, profile, eb, at, req.Minimal)
+				}
+				if err == nil {
 					re.RenderedSubject = email.Subject
 					re.RenderedBody = email.Body
 				}
@@ -256,8 +271,11 @@ func Build(
 			if req.PipelineStatus != "" {
 				latestPipeline, latestActor = req.PipelineStatus, req.PipelineActor
 			}
-			if req.Status == history.StatusSent && !req.SentAt.IsZero() {
+			if req.Status == history.StatusSent && !req.SentAt.IsZero() && !history.IsFollowUp(req.Template) {
 				sends = append(sends, req)
+			}
+			if req.Status == history.StatusSent && !history.IsFollowUp(req.Template) && !req.SentAt.IsZero() {
+				lastOriginal = req.SentAt
 			}
 		}
 		be.PipelineStatus = string(latestPipeline)

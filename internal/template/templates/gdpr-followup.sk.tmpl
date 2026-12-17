@@ -1,0 +1,29 @@
+Vážený tím pre ochranu osobných údajov spoločnosti {{.BrokerName}},
+
+Moja žiadosť zo dňa {{.OriginalDate}} podľa článku 17 Všeobecného nariadenia o ochrane údajov (GDPR), práva na vymazanie, o vymazanie všetkých osobných údajov, ktoré o mne uchovávate, zostala bez odpovede. Podľa článku 12 ods. 3 ste boli povinní vybaviť ju bez zbytočného odkladu a v každom prípade do jedného mesiaca od jej doručenia. Táto lehota uplynula a žiadna odpoveď mi nebola doručená.
+
+ŽIADOSŤ, NA KTORÚ SA TÁTO SPRÁVA VZŤAHUJE
+- Meno: {{.FullName}}
+{{- if .OtherNames}}
+- Používam aj meno: {{.OtherNames}}
+{{- end}}
+- E-mail: {{.Email}}
+{{- if .OtherEmails}}
+- Ďalšie e-mailové adresy, ktoré som používal(a): {{.OtherEmails}}
+{{- end}}
+{{- if .Country}}
+- Krajina: {{.Country}}
+{{- end}}
+
+ČO OD VÁS ŽIADAM
+1. Odpovedzte mi písomne do 14 dní od tohto e-mailu.
+2. Písomne potvrďte, že ste vymazali všetky osobné údaje o mne. Ak sa na uchovanie niektorých z nich odvolávate na výnimku podľa článku 17 ods. 3 alebo vnútroštátneho práva, uveďte, na ktoré ustanovenie, ktoré kategórie údajov a ako dlho, a ostatné vymažte.
+3. Ak sa k vám moja predchádzajúca žiadosť nedostala, považujte tento e-mail za túto žiadosť a oznámte mi, kedy ste ju prijali.
+
+Ak do 14 dní nedostanem odpoveď, vyhradzujem si právo podať sťažnosť príslušnému dozornému orgánu podľa článku 77 GDPR a domáhať sa súdnej ochrany podľa článku 79.
+
+Ak potrebujete ďalšie informácie na vyhľadanie mojich údajov, odpovedzte na {{.Email}}. Odpovedať môžete po slovensky alebo po anglicky.
+
+S pozdravom,
+{{.FullName}}
+{{.Date}}

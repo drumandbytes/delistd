@@ -52,7 +52,7 @@ func (s *Server) handleDraftsZip(w http.ResponseWriter, r *http.Request) {
 			if strings.TrimSpace(b.Email) == "" {
 				continue
 			}
-			email, err := s.tmplEngine.Render(s.configuredTemplate(active.Country), active.Profile, b)
+			email, err := s.letterFor(active, b).Render(s.tmplEngine, active.Profile, b)
 			if err != nil {
 				return fmt.Errorf("the template failed for %s (%s): %w. Exclude that broker on the Brokers page, or fix the template in Settings, then download again", b.Name, b.ID, err)
 			}

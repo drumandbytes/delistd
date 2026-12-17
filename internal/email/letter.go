@@ -1,0 +1,52 @@
+// Copyright the Delistd contributors.
+// SPDX-License-Identifier: MIT
+
+package email
+
+import (
+	"time"
+
+	"github.com/drumandbytes/delistd/internal/broker"
+	"github.com/drumandbytes/delistd/internal/config"
+	"github.com/drumandbytes/delistd/internal/evidence"
+	"github.com/drumandbytes/delistd/internal/history"
+	"github.com/drumandbytes/delistd/internal/template"
+)
+
+// Letter is what one send says: a template name and, for a follow-up, when
+// the request it refers to went out.
+type Letter struct {
+	Template string
+	Original time.Time // zero unless Template is a follow-up
+}
+
+// ChooseLetter is the one place that decides between the configured request
+// letter (tmpl) and a follow-up. With followUp on, it picks the follow-up of
+// the broker's last request when that request is still unanswered (no reply of
+// any kind, stage "email sent" or "awaiting response"), is not itself a
+// follow-up, and its statutory deadline has passed. Anything else, or a
+// history error, gives the plain letter, which is what a send did before
+// follow-ups existed.
+func ChooseLetter(store *history.Store, followUp bool, tmpl, profileID string, b broker.Broker, now time.Time) Letter {
+	plain := Letter{Template: tmpl}
+	if !followUp || store == nil {
+		return plain
+	}
+	orig, err := store.FollowUpOriginal(profileID, b.ID)
+	if err != nil || orig == nil {
+		return plain
+	}
+	name := template.FollowUpName(orig.Template)
+	if name == "" || !now.After(evidence.DeadlineFor(orig.Template, orig.SentAt)) {
+		return plain
+	}
+	return Letter{Template: name, Original: orig.SentAt}
+}
+
+// Render fills the letter for the profile and broker.
+func (l Letter) Render(e *template.Engine, p config.Profile, b broker.Broker) (*template.Email, error) {
+	if l.Original.IsZero() {
+		return e.Render(l.Template, p, b)
+	}
+	return e.RenderFollowUp(l.Template, p, b, l.Original)
+}

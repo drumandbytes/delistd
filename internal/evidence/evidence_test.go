@@ -507,3 +507,38 @@ func TestBuildRebuildsMinimalLettersFromStoredFlag(t *testing.T) {
 		}
 	}
 }
+
+// A follow-up letter does not restart the original's deadline, cites the
+// original's law, and is rebuilt with the date of the request it refers to.
+func TestBuildFollowUpKeepsOriginalDeadline(t *testing.T) {
+	first := time.Date(2026, 3, 5, 9, 0, 0, 0, time.UTC)
+	requests := []history.Record{
+		{BrokerID: "acme", BrokerName: "Acme Data", Template: "gdpr", Status: history.StatusSent, SentAt: first},
+		{BrokerID: "acme", BrokerName: "Acme Data", Template: "gdpr-followup", Status: history.StatusSent, SentAt: first.AddDate(0, 1, 2)},
+	}
+	now := first.AddDate(0, 1, 10) // inside the follow-up's own month, past the original's
+	rep := Build(testProfile(), requests, nil, testBrokerDB(), testEngine(t), time.Time{}, now)
+	acme := findBroker(t, rep, "acme")
+	if !acme.PastDeadline {
+		t.Error("the follow-up restarted the deadline")
+	}
+	if want := time.Date(2026, 4, 5, 9, 0, 0, 0, time.UTC); !acme.DeadlineDate.Equal(want) {
+		t.Errorf("deadline = %v, want %v", acme.DeadlineDate, want)
+	}
+	if len(acme.Requests) != 2 {
+		t.Fatalf("%d requests", len(acme.Requests))
+	}
+	fu := acme.Requests[1]
+	if fu.Template != "gdpr-followup" || !strings.Contains(fu.LegalBasis, "Article 17") || !strings.Contains(fu.LegalBasis, "one month") {
+		t.Errorf("follow-up request evidence: %+v", fu)
+	}
+	if !strings.Contains(fu.RenderedBody, "March 5, 2026") {
+		t.Errorf("follow-up not rebuilt with the original date:\n%s", fu.RenderedBody)
+	}
+	if got := deadlineFor("ukgdpr-followup", first); !got.Equal(addMonthClamped(first)) {
+		t.Errorf("deadlineFor(ukgdpr-followup) = %v", got)
+	}
+	if got := DeadlineFor("gdpr-followup.de", first); !got.Equal(addMonthClamped(first)) {
+		t.Errorf("DeadlineFor(gdpr-followup.de) = %v", got)
+	}
+}

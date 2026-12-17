@@ -1,0 +1,29 @@
+Caros Senhores da equipa de privacidade da {{.BrokerName}},
+
+Em {{.OriginalDate}} enviei-lhes um pedido ao abrigo do artigo 17.º do Regulamento Geral sobre a Proteção de Dados (RGPD), o direito ao apagamento, para que apaguem todos os dados pessoais que detêm sobre mim. O artigo 12.º, n.º 3, obrigava-os a dar seguimento ao pedido sem demora injustificada e, em qualquer caso, no prazo de um mês a contar da sua receção. Esse prazo terminou e não recebi qualquer resposta.
+
+O PEDIDO A QUE ESTA MENSAGEM SE REFERE
+- Nome: {{.FullName}}
+{{- if .OtherNames}}
+- Também conhecido como: {{.OtherNames}}
+{{- end}}
+- E-mail: {{.Email}}
+{{- if .OtherEmails}}
+- Outros endereços de e-mail que utilizei: {{.OtherEmails}}
+{{- end}}
+{{- if .Country}}
+- País: {{.Country}}
+{{- end}}
+
+O QUE SOLICITO
+1. Respondam-me por escrito no prazo de 14 dias a contar deste e-mail.
+2. Confirmem por escrito que apagaram todos os dados pessoais que me dizem respeito. Se invocarem uma exceção do artigo 17.º, n.º 3, ou do direito nacional para conservar alguns, indiquem qual a disposição, que categorias de dados e durante quanto tempo, e apaguem os restantes.
+3. Se o meu pedido anterior não lhes chegou, considerem este e-mail como esse pedido e indiquem-me a data em que o receberam.
+
+Se não receber resposta no prazo de 14 dias, reservo-me o direito de apresentar reclamação à autoridade de controlo competente ao abrigo do artigo 77.º do RGPD e de recorrer aos tribunais ao abrigo do artigo 79.º.
+
+Se precisarem de mais alguma informação para localizar os meus registos, respondam para {{.Email}}. Podem responder em português ou em inglês.
+
+Com os melhores cumprimentos,
+{{.FullName}}
+{{.Date}}

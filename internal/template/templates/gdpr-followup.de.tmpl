@@ -1,0 +1,29 @@
+Sehr geehrtes Datenschutzteam von {{.BrokerName}},
+
+Am {{.OriginalDate}} habe ich Ihnen einen Antrag nach Artikel 17 der Datenschutz-Grundverordnung (DSGVO), dem Recht auf Löschung, geschickt und Sie gebeten, alle personenbezogenen Daten zu löschen, die Sie über mich gespeichert haben. Nach Artikel 12 Absatz 3 DSGVO mussten Sie unverzüglich, spätestens innerhalb eines Monats nach Eingang des Antrags darauf reagieren. Diese Frist ist abgelaufen, und ich habe überhaupt keine Antwort erhalten.
+
+DER ANTRAG, AUF DEN SICH DIESES SCHREIBEN BEZIEHT
+- Name: {{.FullName}}
+{{- if .OtherNames}}
+- Auch bekannt als: {{.OtherNames}}
+{{- end}}
+- E-Mail: {{.Email}}
+{{- if .OtherEmails}}
+- Weitere von mir genutzte E-Mail-Adressen: {{.OtherEmails}}
+{{- end}}
+{{- if .Country}}
+- Land: {{.Country}}
+{{- end}}
+
+WAS ICH VON IHNEN ERBITTE
+1. Antworten Sie mir innerhalb von 14 Tagen nach dieser E-Mail schriftlich.
+2. Bestätigen Sie mir schriftlich, dass Sie alle personenbezogenen Daten über mich gelöscht haben. Falls Sie sich auf eine Ausnahme nach Artikel 17 Absatz 3 oder im nationalen Recht berufen, um Daten zu behalten, teilen Sie mir mit, auf welche Vorschrift, welche Datenkategorien und wie lange, und löschen Sie den Rest.
+3. Falls Sie meinen früheren Antrag nicht erhalten haben, behandeln Sie diese E-Mail als diesen Antrag und teilen Sie mir mit, an welchem Tag er bei Ihnen eingegangen ist.
+
+Erhalte ich innerhalb von 14 Tagen keine Antwort, behalte ich mir vor, nach Artikel 77 DSGVO Beschwerde bei der zuständigen Aufsichtsbehörde einzulegen und nach Artikel 79 einen gerichtlichen Rechtsbehelf zu ergreifen.
+
+Falls Sie weitere Angaben zum Auffinden meiner Daten benötigen, antworten Sie bitte an {{.Email}}. Sie können gerne auf Deutsch oder Englisch antworten.
+
+Mit freundlichen Grüßen,
+{{.FullName}}
+{{.Date}}

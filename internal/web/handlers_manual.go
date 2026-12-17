@@ -14,6 +14,8 @@ import (
 	"unicode"
 
 	"github.com/drumandbytes/delistd/internal/broker"
+	"github.com/drumandbytes/delistd/internal/config"
+	mail "github.com/drumandbytes/delistd/internal/email"
 	"github.com/drumandbytes/delistd/internal/history"
 	emailtmpl "github.com/drumandbytes/delistd/internal/template"
 	"github.com/go-chi/chi/v5"
@@ -24,6 +26,16 @@ func (s *Server) configuredTemplate(country string) string {
 		return cfg.RequestTemplate(country)
 	}
 	return "gdpr"
+}
+
+// letterFor is the letter a send to b gets now: the configured one or its
+// follow-up (options.followup).
+func (s *Server) letterFor(p config.NamedProfile, b broker.Broker) mail.Letter {
+	follow := false
+	if cfg := s.getConfig(); cfg != nil {
+		follow = cfg.Options.FollowUp
+	}
+	return mail.ChooseLetter(s.historyStore, follow, s.configuredTemplate(p.Country), p.ID, b, time.Now())
 }
 
 // handleBrokerEmail renders the removal email for one broker so a manual-mode
@@ -38,7 +50,7 @@ func (s *Server) handleBrokerEmail(w http.ResponseWriter, r *http.Request) {
 	}
 
 	active := s.activeProfile(r)
-	email, err := s.tmplEngine.Render(s.configuredTemplate(active.Country), active.Profile, *b)
+	email, err := s.letterFor(active, *b).Render(s.tmplEngine, active.Profile, *b)
 	if err != nil {
 		http.Error(w, "Failed to render email: "+err.Error(), http.StatusInternalServerError)
 		return
@@ -86,7 +98,7 @@ func (s *Server) handleAPIMarkSent(w http.ResponseWriter, r *http.Request) {
 		BrokerID:   b.ID,
 		BrokerName: b.Name,
 		Email:      b.Email,
-		Template:   emailtmpl.ResolveName(s.configuredTemplate(s.activeProfile(r).Country), *b),
+		Template:   emailtmpl.ResolveName(s.letterFor(s.activeProfile(r), *b).Template, *b),
 		Status:     history.StatusSent,
 		SentAt:     time.Now(),
 		SentMethod: "manual",
@@ -144,7 +156,7 @@ func (s *Server) handleAPIMarkSentMany(w http.ResponseWriter, r *http.Request) {
 	for _, b := range picked {
 		rec := &history.Record{
 			ProfileID: active.ID, BrokerID: b.ID, BrokerName: b.Name, Email: b.Email,
-			Template: emailtmpl.ResolveName(tmpl, b.Broker), Status: history.StatusSent,
+			Template: emailtmpl.ResolveName(s.letterFor(active, b.Broker).Template, b.Broker), Status: history.StatusSent,
 			SentAt: time.Now(), SentMethod: "manual", Minimal: s.tmplEngine.Minimal(),
 		}
 		if err := s.historyStore.Add(rec); err != nil {

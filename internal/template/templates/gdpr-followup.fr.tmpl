@@ -1,0 +1,29 @@
+À l'attention de l'équipe protection des données de {{.BrokerName}},
+
+Le {{.OriginalDate}}, je vous ai adressé une demande fondée sur l'article 17 du Règlement général sur la protection des données (RGPD), le droit à l'effacement, afin que vous supprimiez toutes les données personnelles que vous détenez à mon sujet. L'article 12, paragraphe 3, vous imposait d'y donner suite sans retard injustifié et en tout état de cause dans un délai d'un mois à compter de sa réception. Ce délai est écoulé et je n'ai reçu aucune réponse.
+
+LA DEMANDE À LAQUELLE SE RÉFÈRE CE MESSAGE
+- Nom: {{.FullName}}
+{{- if .OtherNames}}
+- Également connu sous le nom de: {{.OtherNames}}
+{{- end}}
+- E-mail: {{.Email}}
+{{- if .OtherEmails}}
+- Autres adresses e-mail que j'ai utilisées: {{.OtherEmails}}
+{{- end}}
+{{- if .Country}}
+- Pays: {{.Country}}
+{{- end}}
+
+CE QUE JE VOUS DEMANDE
+1. Répondez-moi par écrit dans un délai de 14 jours à compter de cet e-mail.
+2. Confirmez-moi par écrit que vous avez supprimé toutes les données personnelles me concernant. Si vous invoquez une exception de l'article 17, paragraphe 3, ou du droit national pour en conserver une partie, indiquez-moi quelle disposition, quelles catégories de données et pour quelle durée, et supprimez le reste.
+3. Si ma demande précédente ne vous est pas parvenue, considérez cet e-mail comme cette demande et indiquez-moi la date à laquelle vous l'avez reçue.
+
+Si je ne reçois pas de réponse sous 14 jours, je me réserve le droit d'introduire une réclamation auprès de l'autorité de contrôle compétente au titre de l'article 77 du RGPD et d'exercer un recours juridictionnel au titre de l'article 79.
+
+Si vous avez besoin d'autres éléments pour retrouver mes données, répondez à {{.Email}}. Vous pouvez répondre en français ou en anglais.
+
+Cordialement,
+{{.FullName}}
+{{.Date}}

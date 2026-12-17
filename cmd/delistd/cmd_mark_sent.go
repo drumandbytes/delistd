@@ -90,7 +90,7 @@ func runMarkSent(args, regions, categories []string, dryRun bool) error {
 
 	recorded := 0
 	for _, b := range brokers {
-		if err := store.Add(manualSentRecord(activeProfile.ID, b, tmpl, cfg.Options.MinimalDetails)); err != nil {
+		if err := store.Add(manualSentRecord(activeProfile.ID, b, letterFor(cfg, store, activeProfile, b).Template, cfg.Options.MinimalDetails)); err != nil {
 			return fmt.Errorf("failed to record %s: %w", b.ID, err)
 		}
 		recorded++

@@ -18,9 +18,9 @@ import (
 // returns the history record for the attempt (sent or failed) for the caller
 // to store. A render failure returns an error and no record: nothing was
 // attempted.
-func SendRemoval(ctx context.Context, s *SMTPSender, eng *template.Engine, tmpl string, np config.NamedProfile, from string, b broker.Broker) (*history.Record, error) {
+func SendRemoval(ctx context.Context, s *SMTPSender, eng *template.Engine, letter Letter, np config.NamedProfile, from string, b broker.Broker) (*history.Record, error) {
 	minimal := eng.Minimal()
-	rendered, err := eng.Render(tmpl, np.Profile, b)
+	rendered, err := letter.Render(eng, np.Profile, b)
 	if err != nil {
 		return nil, fmt.Errorf("failed to render template: %w", err)
 	}

@@ -11,6 +11,7 @@ import (
 
 	"github.com/drumandbytes/delistd/internal/broker"
 	"github.com/drumandbytes/delistd/internal/config"
+	"github.com/drumandbytes/delistd/internal/history"
 	emailtmpl "github.com/drumandbytes/delistd/internal/template"
 	"github.com/spf13/cobra"
 )
@@ -79,7 +80,14 @@ func runDraft(args []string, output string, regions, categories []string) error 
 	if err := engine.UseConfig(cfg); err != nil {
 		return fmt.Errorf("custom template: %w", err)
 	}
-	tmpl := cfg.RequestTemplate(activeProfile.Country)
+	// A draft only reads history, and only when there is one: a follow-up needs it.
+	var store *history.Store
+	if dbPath := history.DBPathFor(resolveConfigPath()); dbExists(dbPath) {
+		if store, err = openHistoryStore(dbPath); err != nil {
+			return fmt.Errorf("failed to open history: %w", err)
+		}
+		defer func() { _ = store.Close() }()
+	}
 	printLawNotice(cfg, activeProfile)
 
 	from := cfg.EmailForProfile(activeProfile).From
@@ -100,7 +108,7 @@ func runDraft(args []string, output string, regions, categories []string) error 
 			}
 			fmt.Println()
 		}
-		email, err := engine.Render(tmpl, activeProfile.Profile, b)
+		email, err := letterFor(cfg, store, activeProfile, b).Render(engine, activeProfile.Profile, b)
 		if err != nil {
 			return fmt.Errorf("failed to render email for %s: %w", b.ID, err)
 		}
@@ -122,7 +130,7 @@ func runDraft(args []string, output string, regions, categories []string) error 
 			skipped++
 			continue
 		}
-		email, err := engine.Render(tmpl, activeProfile.Profile, b)
+		email, err := letterFor(cfg, store, activeProfile, b).Render(engine, activeProfile.Profile, b)
 		if err != nil {
 			return fmt.Errorf("failed to render email for %s: %w", b.ID, err)
 		}
@@ -141,4 +149,9 @@ func runDraft(args []string, output string, regions, categories []string) error 
 	}
 	fmt.Println("   Open each in your mail client, send it, then: delistd mark-sent <broker-id>")
 	return nil
+}
+
+func dbExists(path string) bool {
+	_, err := os.Stat(path)
+	return err == nil
 }

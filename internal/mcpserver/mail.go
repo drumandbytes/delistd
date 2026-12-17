@@ -131,7 +131,7 @@ func (s *Service) send(ctx context.Context, in sendInput) (map[string]any, error
 		}
 		return map[string]any{"sent": false, "needs_user": err.Error(), "attempts": attempts}, nil
 	}
-	record, err := email.SendRemoval(ctx, sender, engine, p.Config.RequestTemplate(p.Profile.Country), p.Profile, ec.From, b)
+	record, err := email.SendRemoval(ctx, sender, engine, email.ChooseLetter(s.store, p.Config.Options.FollowUp, p.Config.RequestTemplate(p.Profile.Country), p.Profile.ID, b, time.Now()), p.Profile, ec.From, b)
 	p.LastSend = time.Now()
 	if err != nil {
 		return nil, err

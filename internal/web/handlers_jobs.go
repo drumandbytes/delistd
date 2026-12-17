@@ -94,7 +94,7 @@ func (s *Server) handleAPISendOne(w http.ResponseWriter, r *http.Request) {
 
 	ctx, cancel := context.WithTimeout(r.Context(), 30*time.Second)
 	defer cancel()
-	record, err := email.SendRemoval(ctx, sender, s.tmplEngine, cfg.RequestTemplate(activeProfile.Country), activeProfile, emailCfg.From, *br)
+	record, err := email.SendRemoval(ctx, sender, s.tmplEngine, email.ChooseLetter(s.historyStore, cfg.Options.FollowUp, cfg.RequestTemplate(activeProfile.Country), activeProfile.ID, *br, time.Now()), activeProfile, emailCfg.From, *br)
 	if err != nil {
 		_, _ = fmt.Fprintf(w, `<span class="text-error">Template error: %s</span>`, template.HTMLEscapeString(err.Error()))
 		return
@@ -320,7 +320,7 @@ func (s *Server) handleAPISendPreview(w http.ResponseWriter, r *http.Request) {
 	rows := make([]row, 0, sendPreviewRows)
 	for _, b := range toSend[:min(now, sendPreviewRows)] {
 		rw := row{ID: b.ID, Name: b.Name, Email: b.Email}
-		if e, err := s.tmplEngine.Render(cfg.RequestTemplate(active.Country), active.Profile, b.Broker); err == nil {
+		if e, err := s.letterFor(active, b.Broker).Render(s.tmplEngine, active.Profile, b.Broker); err == nil {
 			rw.Subject = e.Subject
 		} else {
 			rw.Subject = "(template error: " + err.Error() + ")"
@@ -395,7 +395,7 @@ func (s *Server) processSendJob(job *Job, toSend []BrokerWithStatus, sender *ema
 	ctx, stop := context.WithCancel(job.Context())
 	defer stop()
 	batch := &email.Batch{
-		Sender: sender, Engine: s.tmplEngine, Template: cfg.RequestTemplate(activeProfile.Country), Profile: activeProfile, Store: s.historyStore,
+		Sender: sender, Engine: s.tmplEngine, Template: cfg.RequestTemplate(activeProfile.Country), FollowUp: cfg.Options.FollowUp, Profile: activeProfile, Store: s.historyStore,
 		From:        cfg.EmailForProfile(activeProfile).From,
 		RateLimit:   time.Duration(rateLimitMs) * time.Millisecond,
 		SendTimeout: 30 * time.Second,

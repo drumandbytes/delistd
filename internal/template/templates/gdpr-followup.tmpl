@@ -1,0 +1,29 @@
+Dear {{.BrokerName}} privacy team,
+
+On {{.OriginalDate}} I sent you a request under Article 17 of the General Data Protection Regulation (GDPR), the right to erasure, asking you to delete all personal data you hold about me. Article 12(3) required you to act on it without undue delay and in any event within one month of receiving it. That period has passed and I have received no response of any kind.
+
+THE REQUEST THIS REFERS TO
+- Name: {{.FullName}}
+{{- if .OtherNames}}
+- Also known as: {{.OtherNames}}
+{{- end}}
+- Email: {{.Email}}
+{{- if .OtherEmails}}
+- Other emails I have used: {{.OtherEmails}}
+{{- end}}
+{{- if .Country}}
+- Country: {{.Country}}
+{{- end}}
+
+WHAT I ASK YOU TO DO
+1. Reply to me in writing within 14 days of this email.
+2. Confirm in writing that you have erased all personal data about me or, if you rely on an exception in Article 17(3) or in national law to keep any of it, tell me which provision, what categories of data and for how long, and erase the rest.
+3. If my earlier request did not reach you, treat this email as that request and tell me the date on which you received it.
+
+If I receive no answer within 14 days, I reserve the right to lodge a complaint with the competent supervisory authority under Article 77 GDPR and to seek a judicial remedy under Article 79.
+
+If you need anything more to find my records, reply to {{.Email}}.
+
+Thank you,
+{{.FullName}}
+{{.Date}}

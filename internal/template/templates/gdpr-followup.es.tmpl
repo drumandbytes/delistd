@@ -1,0 +1,29 @@
+Estimado equipo de privacidad de {{.BrokerName}}:
+
+El {{.OriginalDate}} les envié una solicitud al amparo del artículo 17 del Reglamento General de Protección de Datos (RGPD), el derecho de supresión, para que eliminen todos los datos personales que conservan sobre mí. El artículo 12, apartado 3, les obligaba a atenderla sin dilación indebida y, en cualquier caso, en el plazo de un mes desde su recepción. Ese plazo ha vencido y no he recibido ninguna respuesta.
+
+LA SOLICITUD A LA QUE SE REFIERE ESTE MENSAJE
+- Nombre: {{.FullName}}
+{{- if .OtherNames}}
+- También conocido como: {{.OtherNames}}
+{{- end}}
+- Correo electrónico: {{.Email}}
+{{- if .OtherEmails}}
+- Otros correos electrónicos que he utilizado: {{.OtherEmails}}
+{{- end}}
+{{- if .Country}}
+- País: {{.Country}}
+{{- end}}
+
+LO QUE LES PIDO
+1. Respóndanme por escrito en un plazo de 14 días desde este correo.
+2. Confirmen por escrito que han eliminado todos los datos personales sobre mí o, si invocan una excepción del artículo 17, apartado 3, o del Derecho nacional para conservar alguno, indiquen qué disposición, qué categorías de datos y durante cuánto tiempo, y eliminen el resto.
+3. Si mi solicitud anterior no les llegó, consideren este correo como esa solicitud e indíquenme la fecha en que la recibieron.
+
+Si no recibo respuesta en 14 días, me reservo el derecho de presentar una reclamación ante la autoridad de control competente conforme al artículo 77 del RGPD y de ejercer la tutela judicial conforme al artículo 79.
+
+Si necesitan algo más para localizar mis registros, respondan a {{.Email}}. Pueden responder en español o en inglés.
+
+Atentamente,
+{{.FullName}}
+{{.Date}}

@@ -19,7 +19,7 @@ func MatchesFilter(filter string, st *BrokerStatus, now time.Time, recheck time.
 	case "failed":
 		return st != nil && st.Status == StatusFailed
 	case "eligible":
-		return st == nil || st.Status != StatusSent || now.Sub(st.LastSent) >= resendWait(st.Pipeline, recheck)
+		return st == nil || st.Status != StatusSent || now.Sub(st.LastSent) >= resendWait(st, recheck)
 	}
 	return true
 }
@@ -28,13 +28,22 @@ func MatchesFilter(filter string, st *BrokerStatus, now time.Time, recheck time.
 // "eligible", by where its reply stands. A rejection is treated like a pending
 // answer: it gets the deadline wait, not the long re-check. A bounce or failed
 // stage keeps the short ResendCooldown so a bad address is retried soon.
-func resendWait(p PipelineStatus, recheck time.Duration) time.Duration {
-	switch p {
-	case PipelineConfirmed, PipelineNoData:
+//
+// A broker still silent after a follow-up gets the long re-check too, not
+// another letter after a month: the next step is a complaint to the authority.
+func resendWait(st *BrokerStatus, recheck time.Duration) time.Duration {
+	long := func() time.Duration {
 		if recheck > 0 {
 			return recheck
 		}
 		return ConfirmedRecheck
+	}
+	if st.FollowedUp && st.Pipeline != PipelineFailed {
+		return long()
+	}
+	switch st.Pipeline {
+	case PipelineConfirmed, PipelineNoData:
+		return long()
 	case PipelineFailed:
 		return ResendCooldown
 	}

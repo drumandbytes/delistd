@@ -39,7 +39,10 @@ const (
 type Batch struct {
 	Sender   *SMTPSender
 	Engine   *template.Engine
-	Template string
+	Template string // the configured request letter
+	// FollowUp lets a broker whose last request went unanswered past its
+	// deadline get a follow-up letter instead (options.followup); needs Store.
+	FollowUp bool
 	Profile  config.NamedProfile
 	From     string
 
@@ -220,6 +223,11 @@ func (b *Batch) after(a Attempt) {
 	}
 }
 
+// Letter is what the batch sends to br.
+func (b *Batch) Letter(br broker.Broker) Letter {
+	return ChooseLetter(b.Store, b.FollowUp, b.Template, b.Profile.ID, br, time.Now())
+}
+
 func (b *Batch) attempt(ctx context.Context, br broker.Broker) (*history.Record, error) {
 	if b.SendTimeout > 0 {
 		var cancel context.CancelFunc
@@ -229,5 +237,5 @@ func (b *Batch) attempt(ctx context.Context, br broker.Broker) (*history.Record,
 	if b.Attempt != nil {
 		return b.Attempt(ctx, br)
 	}
-	return SendRemoval(ctx, b.Sender, b.Engine, b.Template, b.Profile, b.From, br)
+	return SendRemoval(ctx, b.Sender, b.Engine, b.Letter(br), b.Profile, b.From, br)
 }

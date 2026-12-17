@@ -211,7 +211,7 @@ func sendLoop(cfg *config.Config, activeProfile config.NamedProfile, emailCfg co
 	var unrecorded []string
 	batch := &email.Batch{
 		Store:  store,
-		Sender: sender, Engine: tmplEngine, Template: cfg.RequestTemplate(activeProfile.Country), Profile: activeProfile, From: emailCfg.From,
+		Sender: sender, Engine: tmplEngine, Template: cfg.RequestTemplate(activeProfile.Country), FollowUp: cfg.Options.FollowUp, Profile: activeProfile, From: emailCfg.From,
 		RateLimit: rateLimit,
 		// same bound as the web: a silent server must not hang a cycle that holds the lock
 		SendTimeout: 30 * time.Second,
@@ -248,7 +248,7 @@ func sendLoop(cfg *config.Config, activeProfile config.NamedProfile, emailCfg co
 	}
 	if dry {
 		batch.Attempt = func(_ context.Context, b broker.Broker) (*history.Record, error) {
-			msg, err := tmplEngine.Render(cfg.RequestTemplate(activeProfile.Country), activeProfile.Profile, b)
+			msg, err := batch.Letter(b).Render(tmplEngine, activeProfile.Profile, b)
 			if err != nil {
 				return nil, err
 			}
@@ -408,7 +408,6 @@ func runSendManual(cfg *config.Config, activeProfile config.NamedProfile, broker
 	if err := tmplEngine.UseConfig(cfg); err != nil {
 		return fmt.Errorf("custom template: %w", err)
 	}
-	tmplName := cfg.RequestTemplate(activeProfile.Country)
 	printLawNotice(cfg, activeProfile)
 	from := cfg.EmailForProfile(activeProfile).From
 	if from == "" {
@@ -429,7 +428,7 @@ func runSendManual(cfg *config.Config, activeProfile config.NamedProfile, broker
 		case strings.HasPrefix(ans, "q"):
 			return true, nil
 		case strings.HasPrefix(ans, yes):
-			if err := store.Add(manualSentRecord(activeProfile.ID, b, tmplName, cfg.Options.MinimalDetails)); err != nil {
+			if err := store.Add(manualSentRecord(activeProfile.ID, b, letterFor(cfg, store, activeProfile, b).Template, cfg.Options.MinimalDetails)); err != nil {
 				return false, fmt.Errorf("failed to record %s: %w", b.ID, err)
 			}
 			recorded++
@@ -458,7 +457,7 @@ func runSendManual(cfg *config.Config, activeProfile config.NamedProfile, broker
 			continue
 		}
 
-		email, err := tmplEngine.Render(tmplName, activeProfile.Profile, b)
+		email, err := letterFor(cfg, store, activeProfile, b).Render(tmplEngine, activeProfile.Profile, b)
 		if err != nil {
 			fmt.Printf("  ❌ Failed to render: %v\n", err)
 			skipped++

@@ -329,6 +329,8 @@ func SortBySendPriority[T any](items []T, lastSent func(T) time.Time) {
 
 const latestPipeline = `(SELECT pipeline_status FROM removal_requests r2 WHERE r2.profile_id = r.profile_id AND r2.broker_id = r.broker_id ORDER BY sent_at DESC, id DESC LIMIT 1)`
 
+const latestTemplate = `(SELECT template FROM removal_requests r2 WHERE r2.profile_id = r.profile_id AND r2.broker_id = r.broker_id ORDER BY sent_at DESC, id DESC LIMIT 1)`
+
 const latestStatus = `(SELECT status FROM removal_requests r2 WHERE r2.profile_id = r.profile_id AND r2.broker_id = r.broker_id ORDER BY sent_at DESC, id DESC LIMIT 1)`
 
 // parseLastSent reads a MAX(sent_at) text. A value that does not parse is
@@ -346,7 +348,7 @@ func parseLastSent(text sql.NullString, brokerID string) time.Time {
 
 // GetAllBrokerStatuses summarises every broker a profile has contacted.
 func (s *Store) GetAllBrokerStatuses(profileID string) (map[string]BrokerStatus, error) {
-	rows, err := s.query(`SELECT broker_id, MAX(sent_at), `+latestStatus+`, `+latestPipeline+`, COUNT(*)
+	rows, err := s.query(`SELECT broker_id, MAX(sent_at), `+latestStatus+`, `+latestPipeline+`, `+latestTemplate+`, COUNT(*)
 		FROM removal_requests r WHERE profile_id = ? GROUP BY broker_id`, normalizeProfileID(profileID))
 	if err != nil {
 		return nil, fmt.Errorf("failed to query broker statuses: %w", err)
@@ -358,11 +360,12 @@ func (s *Store) GetAllBrokerStatuses(profileID string) (map[string]BrokerStatus,
 		var bs BrokerStatus
 		var last sql.NullString
 		var status string
-		var pipeline sql.NullString
-		if err := rows.Scan(&bs.BrokerID, &last, &status, &pipeline, &bs.TotalSent); err != nil {
+		var pipeline, tmpl sql.NullString
+		if err := rows.Scan(&bs.BrokerID, &last, &status, &pipeline, &tmpl, &bs.TotalSent); err != nil {
 			return nil, fmt.Errorf("failed to scan broker status: %w", err)
 		}
 		bs.LastSent, bs.Status, bs.Pipeline = parseLastSent(last, bs.BrokerID), Status(status), PipelineStatus(pipeline.String)
+		bs.FollowedUp = IsFollowUp(tmpl.String)
 		out[bs.BrokerID] = bs
 	}
 	return out, rows.Err()
@@ -372,9 +375,9 @@ func (s *Store) GetAllBrokerStatuses(profileID string) (map[string]BrokerStatus,
 // refresh a single row while a send is running.
 func (s *Store) GetBrokerStatus(profileID, brokerID string) (BrokerStatus, error) {
 	bs := BrokerStatus{BrokerID: brokerID}
-	var last, status, pipeline sql.NullString
-	err := s.queryRow(`SELECT MAX(sent_at), `+latestStatus+`, `+latestPipeline+`, COUNT(*) FROM removal_requests r WHERE profile_id = ? AND broker_id = ?`,
-		normalizeProfileID(profileID), brokerID).Scan(&last, &status, &pipeline, &bs.TotalSent)
+	var last, status, pipeline, tmpl sql.NullString
+	err := s.queryRow(`SELECT MAX(sent_at), `+latestStatus+`, `+latestPipeline+`, `+latestTemplate+`, COUNT(*) FROM removal_requests r WHERE profile_id = ? AND broker_id = ?`,
+		normalizeProfileID(profileID), brokerID).Scan(&last, &status, &pipeline, &tmpl, &bs.TotalSent)
 	if err != nil {
 		return bs, fmt.Errorf("failed to query broker status: %w", err)
 	}
@@ -383,6 +386,7 @@ func (s *Store) GetBrokerStatus(profileID, brokerID string) (BrokerStatus, error
 		bs.Status = Status(status.String)
 	}
 	bs.Pipeline = PipelineStatus(pipeline.String)
+	bs.FollowedUp = IsFollowUp(tmpl.String)
 	return bs, nil
 }
 

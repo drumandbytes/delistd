@@ -1,0 +1,29 @@
+Kære databeskyttelsesteam hos {{.BrokerName}},
+
+Den {{.OriginalDate}} sendte jeg jer en anmodning i medfør af artikel 17 i databeskyttelsesforordningen (GDPR), retten til sletning, om at slette alle personoplysninger, I har om mig. Efter artikel 12, stk. 3, skulle I behandle anmodningen uden unødig forsinkelse og under alle omstændigheder senest en måned efter modtagelsen. Fristen er udløbet, og jeg har ikke modtaget noget svar overhovedet.
+
+DEN ANMODNING, DENNE HENVENDELSE HANDLER OM
+- Navn: {{.FullName}}
+{{- if .OtherNames}}
+- Også kendt som: {{.OtherNames}}
+{{- end}}
+- E-mail: {{.Email}}
+{{- if .OtherEmails}}
+- Andre e-mailadresser, jeg har brugt: {{.OtherEmails}}
+{{- end}}
+{{- if .Country}}
+- Land: {{.Country}}
+{{- end}}
+
+HVAD JEG ANMODER JER OM
+1. Svar mig skriftligt inden for 14 dage efter denne e-mail.
+2. Bekræft skriftligt, at I har slettet alle personoplysninger om mig. Hvis I støtter jer på en undtagelse i artikel 17, stk. 3, eller i national ret for at beholde nogle af dem, så oplys hvilken bestemmelse, hvilke kategorier af oplysninger og hvor længe, og slet resten.
+3. Hvis min tidligere anmodning ikke er nået frem til jer, bedes I behandle denne e-mail som den anmodning og oplyse, hvornår I modtog den.
+
+Hvis jeg ikke har modtaget svar inden for 14 dage, forbeholder jeg mig ret til at indgive klage til den kompetente tilsynsmyndighed efter artikel 77 i GDPR og til at anlægge sag efter artikel 79.
+
+Hvis I har brug for yderligere oplysninger for at finde mine data, så svar til {{.Email}}. I må gerne svare på dansk eller engelsk.
+
+Med venlig hilsen,
+{{.FullName}}
+{{.Date}}

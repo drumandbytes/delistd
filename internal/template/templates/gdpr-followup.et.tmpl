@@ -1,0 +1,29 @@
+Lugupeetud {{.BrokerName}} andmekaitsemeeskond,
+
+{{.OriginalDate}} saatsin teile isikuandmete kaitse üldmääruse (GDPR) artikli 17 alusel taotluse, õigus andmete kustutamisele, kustutada kõik isikuandmed, mida te minu kohta hoiate. Artikli 12 lõike 3 kohaselt pidite taotlusele reageerima põhjendamatu viivituseta ja igal juhul ühe kuu jooksul selle kättesaamisest. See tähtaeg on möödunud ning ma ei ole saanud mingit vastust.
+
+TAOTLUS, MILLELE SEE KIRI VIITAB
+- Nimi: {{.FullName}}
+{{- if .OtherNames}}
+- Tuntud ka kui: {{.OtherNames}}
+{{- end}}
+- E-post: {{.Email}}
+{{- if .OtherEmails}}
+- Muud e-posti aadressid, mida olen kasutanud: {{.OtherEmails}}
+{{- end}}
+{{- if .Country}}
+- Riik: {{.Country}}
+{{- end}}
+
+MIDA MA TEILT PALUN
+1. Vastake mulle kirjalikult 14 päeva jooksul pärast selle e-kirja saamist.
+2. Kinnitage kirjalikult, et olete kustutanud kõik minu isikuandmed. Kui tuginete andmete säilitamisel GDPR artikli 17 lõike 3 või siseriikliku õiguse erandile, teatage, millisele sättele, milliseid andmekategooriaid ja kui kaua, ning kustutage ülejäänud.
+3. Kui minu varasem taotlus ei jõudnud teieni, käsitlege seda e-kirja selle taotlusena ja teatage, mis kuupäeval te selle kätte saite.
+
+Kui ma ei saa 14 päeva jooksul vastust, jätan endale õiguse esitada GDPR artikli 77 alusel kaebus pädevale järelevalveasutusele ja pöörduda artikli 79 alusel kohtusse.
+
+Kui vajate minu andmete leidmiseks veel midagi, vastake aadressil {{.Email}}. Võite vastata eesti või inglise keeles.
+
+Lugupidamisega,
+{{.FullName}}
+{{.Date}}
