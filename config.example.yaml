@@ -79,7 +79,7 @@ options:
   # broker_file: /home/you/.delistd/my-brokers.yaml
 
   # Narrow the brokers (all optional):
-  # regions: [us, global]
+  # regions: [eu]   # eu or us brokers plus global ones; listing "global" means every broker
   # excluded_brokers: [spokeo, whitepages]
   # excluded_categories: [requires-id]   # brokers that insist on a government ID document
 

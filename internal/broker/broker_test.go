@@ -203,3 +203,26 @@ func TestDomainsAndInRegions(t *testing.T) {
 		}
 	}
 }
+
+// "global" in a region set matches every broker, so [eu, global] filters nothing.
+func TestGlobalInRegionsMatchesEverything(t *testing.T) {
+	db := &BrokerDatabase{Brokers: []Broker{
+		{ID: "a", Region: "us"}, {ID: "b", Region: "eu"}, {ID: "c", Region: "global"},
+	}}
+	if n := len(db.Filter([]string{"eu", "global"}, nil, nil)); n != 3 {
+		t.Errorf("[eu, global] kept %d, want all 3", n)
+	}
+	if n := len(db.Filter([]string{"eu"}, nil, nil)); n != 2 {
+		t.Errorf("[eu] kept %d, want 2 (eu + global)", n)
+	}
+}
+
+func TestRegionCounts(t *testing.T) {
+	db := &BrokerDatabase{Brokers: []Broker{
+		{ID: "a", Region: "us"}, {ID: "b", Region: "eu"}, {ID: "c", Region: "global"},
+		{ID: "d", Region: "us", Countries: []string{"US"}},
+	}}
+	if all, eu := db.RegionCounts("GB"); all != 3 || eu != 2 {
+		t.Errorf("GB: all=%d eu=%d, want 3 and 2", all, eu)
+	}
+}

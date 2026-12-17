@@ -128,6 +128,12 @@ public. So EU expansion is per-country research. The sources worth mining:
 
 ## Keeping `data/brokers.yaml` honest
 
+**What `region` means**: whose data the broker holds, not where the company is
+incorporated. A US-incorporated broker whose own policy covers EU or UK people in
+its dataset is `eu` or `global`, not `us`. A broker that only holds one market
+gets `countries: [XX]`. Users filter with `options.regions`, where `global`
+matches every broker.
+
 Two checks, both also wired into CI:
 
 - **Structure**: `delistd validate-brokers` (or `go test ./internal/broker/...`,

@@ -29,7 +29,7 @@ argument). OAuth sign-in and profiles keep their own commands: 'oauth' and
 Examples:
   delistd config list
   delistd config get options.rate_limit_ms
-  delistd config set options.regions eu,global
+  delistd config set options.regions eu
   delistd config set inbox.folder Brokers
   delistd config add options.excluded_brokers spokeo
   delistd config rm options.excluded_brokers spokeo
