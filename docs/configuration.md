@@ -92,6 +92,8 @@ The broker database (`data/brokers.yaml`) is compiled into the binary; `delistd 
   category: people-search   # people-search, marketing, background-check, financial-b2b, data-intermediary, device-id-only, requires-id
 ```
 
+`financial-b2b` covers credit reference, fraud prevention, identity verification and B2B company data, where erasure is usually refused (a request can still get you access or correction). To leave these out, set `options.excluded_categories: [financial-b2b]`.
+
 `id` matches `[A-Za-z0-9][A-Za-z0-9._-]*`; the shipped ids are lowercase and hyphenated. Draft and screenshot files are named from the id lower-cased, with a short hash added when it has capitals.
 
 `countries` is for brokers that hold one market's data (a German or Mexican credit bureau) and ask not to be sent requests from elsewhere. They're skipped for profiles whose `country` is outside the list; `send --broker <id>` overrides that.

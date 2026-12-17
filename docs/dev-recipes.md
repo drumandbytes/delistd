@@ -22,7 +22,7 @@ Entries live in `data/brokers.yaml` (and the smaller `data/brokers-verified.yaml
    - Form-only: `email: ""` plus `opt_out_url:`. `send` skips it; it appears as a task.
    - One-country holder: add `countries: [XX]` (upper-case ISO code) only where the broker's own reply, policy or registry entry says so, and say where in `notes:`. Unscoped single-country bureaus get a request from every profile and complain.
    - `language: <iso639-1>` only if a `gdpr.<lang>` letter exists.
-   - Category: one of `people-search`, `marketing`, `background-check`, `financial-b2b`, `data-intermediary`, `device-id-only`, `requires-id`.
+   - Category: one of `people-search`, `marketing`, `background-check`, `financial-b2b`, `data-intermediary`, `device-id-only`, `requires-id`. `financial-b2b` is credit reference, fraud prevention, identity verification and B2B data (users can exclude it via `options.excluded_categories`); put a bureau's marketing route in a separate `marketing` entry and say in `notes` what a request can achieve.
 4. Put the file in canonical form, then validate:
    ```bash
    go test ./internal/broker -run TestEmbeddedListsCanonical -update
