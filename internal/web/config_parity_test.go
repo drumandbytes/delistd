@@ -30,6 +30,7 @@ var webFields = map[string]string{
 	"options.excluded_categories":  `name="excluded_categories"`,
 	"options.no_local_law":         `name="local_law"`,
 	"options.minimal_details":      `name="minimal_details"`,
+	"options.followup":             `name="followup"`,
 	"pipeline.browser_headless":    `name="browser_headless"`,
 	"pipeline.browser_timeout_sec": `name="browser_timeout_sec"`,
 	"schedule.enabled":             `value="enable"`, // Automation: run while this app is open

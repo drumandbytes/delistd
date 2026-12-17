@@ -353,6 +353,24 @@ func TestHandleSettingsOptionsMinimalDetails(t *testing.T) {
 	}
 }
 
+func TestHandleSettingsOptionsFollowUp(t *testing.T) {
+	s := newTestServer(t, testConfig())
+	s.configPath = filepath.Join(t.TempDir(), "config.yaml")
+	if s.getConfig().Options.FollowUp {
+		t.Fatal("followup must default to off")
+	}
+	form := validOptions()
+	form.Set("followup", "1")
+	postOptions(t, s, form)
+	if !s.getConfig().Options.FollowUp {
+		t.Fatal("followup not saved")
+	}
+	postOptions(t, s, validOptions())
+	if s.getConfig().Options.FollowUp {
+		t.Error("unticking did not clear followup")
+	}
+}
+
 func TestHandleSettingsPipeline(t *testing.T) {
 	s := newTestServer(t, testConfig())
 	s.configPath = filepath.Join(t.TempDir(), "config.yaml")

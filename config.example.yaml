@@ -58,6 +58,12 @@ options:
   # birth or other names). Some brokers will reply asking for more.
   # minimal_details: true
 
+  # When a broker has not replied at all and the legal deadline of your last
+  # GDPR or UK GDPR request has passed, send a short follow-up letter (answer
+  # within 14 days, else a complaint) instead of repeating the request. One
+  # follow-up per request. Off by default.
+  # followup: true
+
   rate_limit_ms: 2000             # pause between emails, in milliseconds
 
   # Most emails `send` dispatches per rolling 24 hours, to stay under your

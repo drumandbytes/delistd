@@ -396,6 +396,7 @@ func (s *Server) handleSettingsOptions(w http.ResponseWriter, r *http.Request) {
 	o.Regions, o.BrokerList, o.ExcludedCategories = regions, list, cats
 	o.DryRun = r.FormValue("dry_run") != ""
 	o.MinimalDetails = r.FormValue("minimal_details") != ""
+	o.FollowUp = r.FormValue("followup") != ""
 	if r.Form.Has("broker_file") { // a post from an older page leaves these alone
 		o.BrokerFile, o.ExcludedBrokers = brokerFile, excluded
 	}

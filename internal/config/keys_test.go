@@ -99,6 +99,7 @@ func TestKeysSetAndGet(t *testing.T) {
 		"inbox.account_replies":        {"Label", "label"},
 		"options.no_local_law":         {"true", "true"},
 		"options.minimal_details":      {"true", "true"},
+		"options.followup":             {"true", "true"},
 		"social.enabled":               {"no", "false"},
 		"social.categories":            {"Dating, shopping", "dating,shopping"},
 		"social.email":                 {"on", "true"},

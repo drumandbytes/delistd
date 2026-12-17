@@ -24,6 +24,10 @@ type Options struct {
 	// MinimalDetails sends only name, email and country in the letters; a broker
 	// that needs more will say so.
 	MinimalDetails bool `yaml:"minimal_details,omitempty"`
+	// FollowUp sends a short follow-up letter, instead of repeating the request,
+	// to a broker that has not replied at all once the legal deadline of its
+	// last GDPR or UK GDPR request has passed. Default off.
+	FollowUp bool `yaml:"followup,omitempty"`
 	// NoticesSeen lists the one-off notices the user has dismissed.
 	NoticesSeen []string `yaml:"notices_seen,omitempty"`
 	// CustomTemplate is the body of the user-written "custom" template (Go
