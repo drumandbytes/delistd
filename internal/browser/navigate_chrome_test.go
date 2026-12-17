@@ -53,6 +53,21 @@ func (s *optOutSite) form() map[string]string {
 	return s.submitted
 }
 
+// awaitForm is form for tests that expect a submission: the POST reaches the
+// server after NavigateAndFill returns, and on a slow runner (Windows CI)
+// that can be later than the first read. It gives up after a few seconds so a
+// missing submission still fails on the assertion, not here.
+func (s *optOutSite) awaitForm() map[string]string {
+	deadline := time.Now().Add(5 * time.Second)
+	for time.Now().Before(deadline) {
+		if f := s.form(); f != nil {
+			return f
+		}
+		time.Sleep(25 * time.Millisecond)
+	}
+	return s.form()
+}
+
 const optOutForm = `<html><body><form method="post" action="/">
 <input name="email"><input name="first_name"><input name="last_name">
 <select name="state"><option value="">-</option><option value="CA">California</option></select>
@@ -102,7 +117,7 @@ func TestNavigateAndFillSubmitsForm(t *testing.T) {
 	if !res.Success || !res.SubmitAttempted || res.CaptchaFound {
 		t.Fatalf("result = %+v", res)
 	}
-	got := site.form()
+	got := site.awaitForm()
 	if got["email"] != "test@example.com" || got["first_name"] != "Test" || got["last_name"] != "User" || got["state"] != "CA" {
 		t.Errorf("submitted form = %v", got)
 	}
@@ -123,7 +138,7 @@ func TestNavigateAndFillClosesDialogs(t *testing.T) {
 	if err != nil || !res.Success {
 		t.Fatalf("NavigateAndFill: %+v, %v", res, err)
 	}
-	if got := site.form(); got["email"] != "test@example.com" {
+	if got := site.awaitForm(); got["email"] != "test@example.com" {
 		t.Errorf("submitted form = %v", got)
 	}
 }
@@ -207,7 +222,7 @@ func TestNavigateAndFillFormCaptcha(t *testing.T) {
 	if err != nil || !solved || !res.Success || !res.SubmitAttempted {
 		t.Errorf("after solving: %+v, %v", res, err)
 	}
-	if site.form()["email"] != "test@example.com" {
+	if site.awaitForm()["email"] != "test@example.com" {
 		t.Errorf("submitted form = %v", site.form())
 	}
 
@@ -296,7 +311,7 @@ func TestFillDoesNotOverwriteClaimedField(t *testing.T) {
 	if _, err := b.NavigateAndFill(site.URL, "acme", true); err != nil {
 		t.Fatal(err)
 	}
-	got := site.form()
+	got := site.awaitForm()
 	if got["email_address"] != "test@example.com" || got["street_address"] != "1 Main St" {
 		t.Errorf("submitted %v, want email in email_address and the street in street_address", got)
 	}

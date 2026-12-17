@@ -83,7 +83,11 @@ func TestFillerMatchesRecordedBehaviour(t *testing.T) {
 			filled, missing, ferrs := append([]string{}, res.FieldsFilled...), append([]string{}, res.FieldsMissing...), append([]string{}, res.FillErrors...)
 			sort.Strings(filled)
 			sort.Strings(missing)
-			got[pname+"/"+page] = fillerOutcome{Success: res.Success, FieldsFilled: filled, FieldsMissing: missing, FillErrors: ferrs, SubmitAttempted: res.SubmitAttempted, Submitted: site.form()}
+			submitted := site.form()
+			if res.SubmitAttempted {
+				submitted = site.awaitForm() // the POST lands after NavigateAndFill returns
+			}
+			got[pname+"/"+page] = fillerOutcome{Success: res.Success, FieldsFilled: filled, FieldsMissing: missing, FillErrors: ferrs, SubmitAttempted: res.SubmitAttempted, Submitted: submitted}
 		}
 	}
 
