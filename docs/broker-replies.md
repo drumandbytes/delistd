@@ -19,6 +19,8 @@ review-status file here.
 
 **Setting a reply's type yourself.** When the classifier cannot tell what a reply means ("We do not hold any personal data about you", "The data related to the details you provided has been deleted"), open it from Needs review and use "Set the type yourself" on the review page: completed, no data held, form required, confirmation required or rejected. The type is stored with full confidence, the flags clear, a rescan or `delistd monitor --reclassify` leaves it alone, and the broker's latest request moves to the matching stage, the same as if the reply had arrived classified that way (a reply older than the latest send leaves the stage alone). The CLI does the same with `delistd pipeline replies --needs-review` to list them and `delistd pipeline review <id> [--type t]` to settle one.
 
+**Minimal letters.** With `options.minimal_details` on, letters carry only name, email and country, so expect more "we need more information to find you" replies. Answer those by hand with the extra detail the broker asks for; that is the intended trade-off, not a broker fault.
+
 **Which profile gets a reply.** When several profiles share a mailbox, a reply is filed under the profile whose email carried the `Message-ID` it quotes (`In-Reply-To` or `References`). A reply that quotes none goes to the profile that most recently emailed that broker.
 
 **Connection limits.** `monitor` gives each inbox 30 seconds to connect, 60 seconds per IMAP command and 5 minutes in all, so a hung server cannot stall a scan.

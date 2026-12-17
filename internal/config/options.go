@@ -21,6 +21,9 @@ type Options struct {
 	// NoLocalLaw keeps the GDPR letter for profiles in a country that has its
 	// own law template (see LocalLawTemplate).
 	NoLocalLaw bool `yaml:"no_local_law,omitempty"`
+	// MinimalDetails sends only name, email and country in the letters; a broker
+	// that needs more will say so.
+	MinimalDetails bool `yaml:"minimal_details,omitempty"`
 	// NoticesSeen lists the one-off notices the user has dismissed.
 	NoticesSeen []string `yaml:"notices_seen,omitempty"`
 	// CustomTemplate is the body of the user-written "custom" template (Go

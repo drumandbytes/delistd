@@ -185,6 +185,10 @@
                         <span>Use my country's own law letter <span class="block text-muted text-xs">When the template above is gdpr, profiles in Brazil, Mexico, Argentina and South Africa send the letter written for their own law. Untick to keep the GDPR letter.</span></span>
                     </label>{{end}}
                     <label class="flex gap-2 items-start text-secondary">
+                        <input type="checkbox" name="minimal_details" value="1" class="mt-1"{{if .Config.Options.MinimalDetails}} checked{{end}}>
+                        <span>Send only the details needed to find my records <span class="block text-muted text-xs">Letters carry just your name, email and country, with no address, phone, date of birth or other names. Some brokers will reply asking for more.</span></span>
+                    </label>
+                    <label class="flex gap-2 items-start text-secondary">
                         <input type="checkbox" name="manual_send" value="1" class="mt-1"{{if .Config.IsManualSend}} checked{{end}}>
                         <span>I send the emails myself <span class="block text-muted text-xs">Delistd renders each email for you to send from your own mail client and you mark it sent. No email account needed; any saved one is kept.</span></span>
                     </label>

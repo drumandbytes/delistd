@@ -265,3 +265,60 @@ func TestUKGDPRRender(t *testing.T) {
 		t.Errorf("template %q body:\n%s", m.Template, m.Body)
 	}
 }
+
+func TestMinimalDetails(t *testing.T) {
+	e, err := NewEngine()
+	if err != nil {
+		t.Fatal(err)
+	}
+	p := config.Profile{
+		FirstName: "Jane", LastName: "Doe", Email: "jane@example.org", Phone: "+371 20000000",
+		Address: "Brivibas iela 1", City: "Riga", State: "Vidzeme", ZipCode: "LV-1010", Country: "DE",
+		DateOfBirth: "1990-01-02", AdditionalEmails: []string{"other@example.org"}, AdditionalPhones: []string{"+371 21111111"},
+		NameVariants: []string{"J. Doe"}, PreviousAddresses: []string{"Tartu mnt 15"},
+	}
+	extras := []string{"+371", "Brivibas", "Riga", "Vidzeme", "LV-1010", "1990", "other@example.org", "J. Doe", "Tartu"}
+	b := broker.Broker{Name: "Acme"}
+	for _, name := range []string{"gdpr", "ccpa", "generic"} {
+		full, err := e.Render(name, p, b)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if !strings.Contains(full.Body, "Brivibas") || !strings.Contains(full.Body, "1990") {
+			t.Fatalf("%s: default letter lost its details", name)
+		}
+		e.SetMinimal(true)
+		min, err := e.Render(name, p, b)
+		e.SetMinimal(false)
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, want := range []string{"Jane Doe", "jane@example.org"} {
+			if !strings.Contains(min.Body, want) {
+				t.Errorf("%s minimal: missing %q", name, want)
+			}
+		}
+		for _, bad := range extras {
+			if strings.Contains(min.Body, bad) {
+				t.Errorf("%s minimal: still has %q", name, bad)
+			}
+		}
+	}
+	e.SetMinimal(true)
+	g, _ := e.Render("gdpr", p, b)
+	if !strings.Contains(g.Body, "Germany") {
+		t.Errorf("minimal gdpr lost the country:\n%s", g.Body)
+	}
+}
+
+func TestUseConfigSetsMinimal(t *testing.T) {
+	e, _ := NewEngine()
+	cfg := &config.Config{Options: config.Options{MinimalDetails: true}}
+	if err := e.UseConfig(cfg); err != nil {
+		t.Fatal(err)
+	}
+	m, _ := e.Render("gdpr", config.Profile{FirstName: "A", LastName: "B", Email: "a@example.org", Phone: "+1 555 0100"}, broker.Broker{Name: "X"})
+	if strings.Contains(m.Body, "555") {
+		t.Error("UseConfig did not enable minimal details")
+	}
+}

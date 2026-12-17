@@ -78,6 +78,7 @@ var Keys = []Key{
 	listKey("options.excluded_categories", "Broker categories to skip, e.g. requires-id", func(c *Config) *[]string { return &c.Options.ExcludedCategories }, true, nil),
 
 	boolKey("options.no_local_law", "Keep the GDPR letter even for a profile in a country with its own privacy law", func(c *Config) *bool { return &c.Options.NoLocalLaw }),
+	boolKey("options.minimal_details", "Letters carry only name, email and country, no address, phone or date of birth", func(c *Config) *bool { return &c.Options.MinimalDetails }),
 
 	boolPtrKey("pipeline.browser_headless", "Run the automation browser without a window", func(c *Config) **bool { return &c.Pipeline.BrowserHeadless }, func(c *Config) bool { return c.Pipeline.Headless() }),
 	intKey("pipeline.browser_timeout_sec", "Seconds allowed per browser operation", func(c *Config) *int { return &c.Pipeline.BrowserTimeoutSec }, 1),

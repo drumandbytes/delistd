@@ -337,6 +337,21 @@ func TestHandleSettingsOptionsDryRunBrokerFileExcluded(t *testing.T) {
 	}
 }
 
+func TestHandleSettingsOptionsMinimalDetails(t *testing.T) {
+	s := newTestServer(t, testConfig())
+	s.configPath = filepath.Join(t.TempDir(), "config.yaml")
+	form := validOptions()
+	form.Set("minimal_details", "1")
+	postOptions(t, s, form)
+	if !s.getConfig().Options.MinimalDetails {
+		t.Fatal("minimal_details not saved")
+	}
+	postOptions(t, s, validOptions())
+	if s.getConfig().Options.MinimalDetails {
+		t.Error("unticking did not clear minimal_details")
+	}
+}
+
 func TestHandleSettingsPipeline(t *testing.T) {
 	s := newTestServer(t, testConfig())
 	s.configPath = filepath.Join(t.TempDir(), "config.yaml")

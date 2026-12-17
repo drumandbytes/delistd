@@ -54,6 +54,10 @@ options:
   #                   `delistd mark-sent`. No email: block needed.
   # send_mode: manual
 
+  # Send only name, email and country in the letters (no address, phone, date of
+  # birth or other names). Some brokers will reply asking for more.
+  # minimal_details: true
+
   rate_limit_ms: 2000             # pause between emails, in milliseconds
 
   # Most emails `send` dispatches per rolling 24 hours, to stay under your

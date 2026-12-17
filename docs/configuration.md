@@ -51,6 +51,7 @@ The file is YAML. Unknown keys are ignored, so a newer config still loads on an 
 | `options.template` | `gdpr` (default), `ccpa`, `cpa`, `generic`, a local-law letter (`ukgdpr`, `lgpd`, `lfpdppp`, `lpdp`, `popia`) or `custom` |
 | `options.custom_template` | Your own text for `template: custom` (Go template; an optional first line `Subject: ...`) |
 | `options.no_local_law` | `true` keeps the GDPR letter for a Brazil, Mexico, Argentina or South Africa profile |
+| `options.minimal_details` | `true` puts only name, email and country in the letters: no address, phone, date of birth, previous addresses, other emails or name variants. Default `false`. Settings, "Send only the details needed to find my records" |
 | `options.notices_seen` | Notices dismissed in the web UI; written by the app |
 | `options.send_mode` | `manual`: Delistd never sends; no `email:` block needed |
 | `options.dry_run` | Render only, send nothing |

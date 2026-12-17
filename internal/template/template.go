@@ -121,6 +121,7 @@ type Engine struct {
 	mu            sync.RWMutex
 	byName        map[string]*template.Template
 	customSubject *template.Template // nil = use the default subject
+	minimal       bool               // letters carry only name, email and country
 }
 
 // NewEngine parses every embedded template.
@@ -200,11 +201,20 @@ func (e *Engine) SetCustom(body string) error {
 	return nil
 }
 
+// SetMinimal makes later renders leave out every profile detail except name,
+// email and country (options.minimal_details).
+func (e *Engine) SetMinimal(on bool) {
+	e.mu.Lock()
+	e.minimal = on
+	e.mu.Unlock()
+}
+
 // UseConfig registers the config's custom template, if it has one.
 func (e *Engine) UseConfig(cfg *config.Config) error {
 	if cfg == nil {
 		return nil
 	}
+	e.SetMinimal(cfg.Options.MinimalDetails)
 	return e.SetCustom(cfg.Options.CustomTemplate)
 }
 
@@ -220,6 +230,7 @@ func (e *Engine) RenderAt(name string, profile config.Profile, b broker.Broker, 
 	e.mu.RLock()
 	tmpl, ok := e.byName[name]
 	custom := e.customSubject
+	minimal := e.minimal
 	localName := ResolveName(name, b)
 	if lt, found := e.byName[localName]; found && localName != name {
 		tmpl = lt
@@ -229,6 +240,9 @@ func (e *Engine) RenderAt(name string, profile config.Profile, b broker.Broker, 
 		return nil, fmt.Errorf("unknown template: %s", name)
 	}
 
+	if minimal {
+		profile = minimalProfile(profile)
+	}
 	data := newEmailData(name, profile, b, at)
 	if localName != name || strings.Contains(localName, ".") {
 		// English month names and country names would be wrong in a localized letter
@@ -252,6 +266,12 @@ func (e *Engine) RenderAt(name string, profile config.Profile, b broker.Broker, 
 		subject = defaultSubject
 	}
 	return &Email{Subject: subject, Body: body.String(), Template: localName}, nil
+}
+
+// minimalProfile keeps only what identifies the person to the broker: name,
+// email and country.
+func minimalProfile(p config.Profile) config.Profile {
+	return config.Profile{FirstName: p.FirstName, MiddleName: p.MiddleName, LastName: p.LastName, Email: p.Email, Country: p.Country}
 }
 
 func newEmailData(name string, p config.Profile, b broker.Broker, now time.Time) EmailData {

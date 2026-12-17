@@ -375,6 +375,7 @@ func (s *Server) handleSettingsOptions(w http.ResponseWriter, r *http.Request) {
 	o.ResendAfterDays = resendAfter
 	o.Regions, o.BrokerList, o.ExcludedCategories = regions, list, cats
 	o.DryRun = r.FormValue("dry_run") != ""
+	o.MinimalDetails = r.FormValue("minimal_details") != ""
 	if r.Form.Has("broker_file") { // a post from an older page leaves these alone
 		o.BrokerFile, o.ExcludedBrokers = brokerFile, excluded
 	}
@@ -383,6 +384,7 @@ func (s *Server) handleSettingsOptions(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	s.config.Store(&newCfg)
+	s.tmplEngine.SetMinimal(o.MinimalDetails)
 	_ = s.tmplEngine.SetCustom(custom) // already validated by CheckCustom
 	if list != cfg.Options.BrokerList || newCfg.Options.BrokerFile != cfg.Options.BrokerFile {
 		if err := s.reloadBrokers(); err != nil {

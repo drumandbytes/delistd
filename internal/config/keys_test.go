@@ -98,6 +98,7 @@ func TestKeysSetAndGet(t *testing.T) {
 		"inbox.auth_server_id":         {"mx.example.org", "mx.example.org"},
 		"inbox.account_replies":        {"Label", "label"},
 		"options.no_local_law":         {"true", "true"},
+		"options.minimal_details":      {"true", "true"},
 		"social.enabled":               {"no", "false"},
 		"social.categories":            {"Dating, shopping", "dating,shopping"},
 		"social.email":                 {"on", "true"},
