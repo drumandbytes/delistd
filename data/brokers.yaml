@@ -191,12 +191,19 @@ brokers:
       researched: "2026-10-25"
       guide: true
     - id: equifax-marketing
-      name: Equifax Marketing Services
+      name: Equifax Marketing Services (UK)
       email: UKDPO@equifax.com
-      website: https://www.equifax.com
-      region: global
+      website: https://www.equifax.co.uk
+      opt_out_url: https://www.equifax.co.uk/contact-us
+      region: eu
       category: marketing
-      notes: Opt-out URL https://www.equifax.com/personal/education/identity/opt-out-prescreen/ returns 404 (2026-10-04) - cleared, needs a current form.
+      notes: 'Equifax Limited''s marketing services (pre-screening, suppression, open register and mover data, aggregated postcode data) as set out in section 10 of its Credit Reference and Related Services Privacy Notice (updated August 2026). Section 10.6 says to object or withdraw consent through the section 1 contacts (the DPO at UKDPO@equifax.com, or Equifax Limited, Customer Service Centre, PO Box 10036, Leicester LE3 4FS). Objecting to direct marketing is an absolute right; it adds you to its marketing suppression files, which are also shared with customers, so some data is kept by design. Credit reference data is not covered: see `equifax-uk`. Open register data also reaches Acxiom and CACI; opt out of the open register with your local Electoral Registration Office. The earlier US opt-out URL returned 404 (2026-10-04) and was dropped.'
+      countries:
+        - GB
+      parent: Equifax Limited
+      sources:
+        - https://www.equifax.co.uk/privacy-hub/ein
+      researched: "2026-12-17"
     - id: transunion-marketing
       name: TransUnion Marketing
       email: privacy@transunion.com
