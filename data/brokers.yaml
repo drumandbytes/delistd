@@ -7028,12 +7028,27 @@ brokers:
       opt_out_url: https://www.transunion.co.uk/legal/privacy-centre/your-data-rights
       region: eu
       category: financial-b2b
-      notes: 'No rights-request email verified on its privacy centre (the site blocks automated reads): use the data-rights page. Credit reference data is held under a legal basis and erasure is usually refused: ask for access or correction. A separate UK controller from `transunion-marketing`.'
+      notes: 'Credit reference data is held under a legal basis and erasure is usually refused: ask for access or correction through the data-rights page. Its DPO is ukdpo@transunion.com (Marketing Services Privacy Notice v1.13, 26 Nov 2026). Marketing data is a separate route: see `transunion-uk-marketing`. A separate UK controller from `transunion-marketing`.'
       countries:
         - GB
       parent: TransUnion International UK Limited
       sources:
         - https://www.transunion.co.uk/legal/privacy-centre
+        - https://www.transunion.co.uk/legal/privacy-centre/pc-marketing-services
+      researched: "2026-12-17"
+    - id: transunion-uk-marketing
+      name: TransUnion International Europe Limited (UK marketing services)
+      email: ukconsumer@transunion.com
+      website: https://www.transunion.co.uk
+      opt_out_url: https://www.transunion.co.uk/legal/privacy-centre/pc-marketing-services
+      region: eu
+      category: marketing
+      notes: 'Marketing services only (open register names and addresses, CAMEO household data, digital audiences, pre-screening). Its Marketing Services Privacy Notice (v1.13, 26 Nov 2026) gives ukconsumer@transunion.com for opting out of marketing services and says it can take up to 30 days. An opt-out adds you to a suppression list and a minimal record (name, address, date of birth) is kept so the data is not used again, so erasure is not complete by design. Credit reference data is not covered: see `transunion-uk`. The open register itself is opted out through your local council.'
+      countries:
+        - GB
+      parent: TransUnion International UK Limited
+      sources:
+        - https://www.transunion.co.uk/legal/privacy-centre/pc-marketing-services
       researched: "2026-12-17"
     - id: inforegister-kreedix
       name: Inforegister (Kreedix OÜ)
