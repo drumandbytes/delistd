@@ -117,6 +117,11 @@ func runListBrokers(regions, categories []string, search string, missingEmail, a
 	if hidden > 0 {
 		fmt.Printf("🗺  %d hidden: they only handle countries other than %s (--all-countries to show them)\n", hidden, country.Display(profileCountry))
 	}
+	if code, ok := country.Code(profileCountry); ok && code != "US" && len(opts.Regions) == 0 {
+		if all, eu := brokerDB.RegionCounts(code); all != eu {
+			fmt.Printf("🧭 For %s: %d brokers with no options.regions set, %d with only [eu] (global in regions means all)\n", country.Name(code), all, eu)
+		}
+	}
 	fmt.Println("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━")
 
 	for _, b := range matched {

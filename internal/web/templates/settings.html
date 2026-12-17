@@ -198,10 +198,11 @@
                     </label>
                     {{range .OptionsAfter}}{{template "partials/opt.html" .}}{{end}}
                     <fieldset>
-                        <legend class="note">Target Regions <span class="text-xs">(none checked = all brokers)</span></legend>
+                        <legend class="note">Target Regions <span class="text-xs">(none checked, or global checked = all brokers)</span></legend>
                         <div class="flex gap-4 mt-1">
                             {{range .Regions}}<label class="flex gap-2 items-center text-secondary uppercase"><input type="checkbox" name="regions" value="{{.Name}}"{{if .Checked}} checked{{end}}> {{.Name}}</label>{{end}}
                         </div>
+                        {{with .RegionNote}}<p class="note mt-1">For {{.Country}}: {{.All}} brokers with no region checked, {{.EU}} with only EU checked.</p>{{end}}
                     </fieldset>
                     <button type="submit" class="btn btn-secondary w-full">Save request options</button>
                     {{if .OptionsMessage}}<p class="text-sm {{if .OptionsSuccess}}text-success{{else}}text-error{{end}}">{{.OptionsMessage}}</p>{{end}}

@@ -12,6 +12,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/drumandbytes/delistd/internal/broker"
 	"github.com/drumandbytes/delistd/internal/config"
 )
 
@@ -390,5 +391,25 @@ func TestHandleSettingsInboxCanBeTurnedOff(t *testing.T) {
 	in := s.getConfig().Inbox
 	if in.Enabled || in.Email != "user@example.org" || in.Password != "pw" {
 		t.Errorf("turning off should keep the account: %+v", in)
+	}
+}
+
+func TestSettingsRegionNote(t *testing.T) {
+	page := func(country string, regions []string) string {
+		cfg := testConfig()
+		cfg.Profiles[0].Country = country
+		cfg.Options.Regions = regions
+		s := newTestServer(t, cfg)
+		s.brokerDB.Store(&broker.BrokerDatabase{Brokers: []broker.Broker{{ID: "a", Region: "us"}, {ID: "b", Region: "eu"}}})
+		return do(t, s, http.MethodGet, "/settings", false).Body.String()
+	}
+	if b := page("GB", nil); !strings.Contains(b, "For United Kingdom:") || !strings.Contains(b, "with only EU checked") {
+		t.Error("non-US profile with no regions should get the note")
+	}
+	if strings.Contains(page("US", nil), "with only EU checked") {
+		t.Error("US profile should not get the note")
+	}
+	if strings.Contains(page("GB", []string{"eu"}), "with only EU checked") {
+		t.Error("note should vanish once regions are set")
 	}
 }

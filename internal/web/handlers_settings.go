@@ -16,6 +16,7 @@ import (
 
 	"github.com/drumandbytes/delistd/internal/broker"
 	"github.com/drumandbytes/delistd/internal/config"
+	"github.com/drumandbytes/delistd/internal/country"
 	"github.com/drumandbytes/delistd/internal/schedule"
 	emaTemplate "github.com/drumandbytes/delistd/internal/template"
 )
@@ -274,6 +275,25 @@ func regionChoices(cfg *config.Config) []regionChoice {
 	return out
 }
 
+type regionNote struct {
+	Country string
+	All, EU int
+}
+
+// regionNoteFor is the setup hint for a non-US profile with no regions set:
+// what the default mails versus only EU. nil when it would say nothing.
+func regionNoteFor(db *broker.BrokerDatabase, cfg *config.Config, profileCountry string) *regionNote {
+	code, ok := country.Code(profileCountry)
+	if cfg == nil || len(cfg.Options.Regions) > 0 || !ok || code == "US" {
+		return nil
+	}
+	all, eu := db.RegionCounts(code)
+	if all == eu {
+		return nil
+	}
+	return &regionNote{Country: country.Name(code), All: all, EU: eu}
+}
+
 func (s *Server) handleSettingsOptions(w http.ResponseWriter, r *http.Request) {
 	limitFormBody(w, r)
 	fail := func(msg string) {
@@ -445,6 +465,7 @@ func (s *Server) renderSettings(w http.ResponseWriter, r *http.Request, extra ma
 		"OwnBrokers":  ownBrokerCount(),
 		"Templates":   requestTemplates,
 		"Regions":     regionChoices(cfg),
+		"RegionNote":  regionNoteFor(s.brokers(), cfg, s.activeProfile(r).Country),
 		"Passphrase":  s.passphraseView(cfg),
 		"Browser":     browserSettingsView(cfg),
 	}

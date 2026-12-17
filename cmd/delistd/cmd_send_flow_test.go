@@ -328,3 +328,10 @@ func TestExportCommand(t *testing.T) {
 		t.Error("export without --profile on a two-profile config succeeded")
 	}
 }
+
+func TestListBrokersRegionNote(t *testing.T) {
+	rl := smtptest.Start(t)
+	e := newCLIEnv(t, relayConfig(rl, ""))
+	out, _ := e.run(t, "", "list-brokers")
+	mustContain(t, out, "For Latvia: 3 brokers with no options.regions set, 1 with only [eu]")
+}
