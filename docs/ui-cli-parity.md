@@ -4,7 +4,7 @@ Everything a person needs should be doable from either surface. What each surfac
 
 ## Both
 
-The web UI is available in 35 languages (footer picker, else the browser's language). The CLI's own output is English only; that is deliberate, not a gap. Removal letters and complaint letters follow the broker's and the authority's language on both surfaces, and a United Kingdom, Brazil, Mexico, Argentina or South Africa profile gets its own law's letter on both (the CLI prints a notice, the web UI shows a dismissible banner).
+The web UI is available in 35 languages (footer picker, else the browser's language). The CLI's own output is English only; that is deliberate, not a gap. Removal letters and complaint letters follow the broker's and the authority's language on both surfaces, and a United Kingdom, Brazil, Mexico, Argentina or South Africa profile gets its own law's letter on both (the CLI prints a notice, the web UI shows a dismissible banner). `options.english_copy` (translated letters also carry the English text) is one setting on both: `delistd config set options.english_copy ...` and three Settings checkboxes. It applies to `draft`, the web previews and downloads, `send`, the MCP tools and `complaint` alike.
 
 | Task | CLI | Web UI |
 |---|---|---|
