@@ -64,6 +64,12 @@ options:
   # follow-up per request. Off by default.
   # followup: true
 
+  # Letter kinds that also carry the English text after a translated letter, so
+  # a broker or authority that prefers English, or an imperfect translation, is
+  # covered. Kinds: removal, followup, complaint. Absent means [removal,
+  # followup]; [] turns it off. Letters already in English are never repeated.
+  # english_copy: [removal, followup, complaint]
+
   rate_limit_ms: 2000             # pause between emails, in milliseconds
 
   # Most emails `send` dispatches per rolling 24 hours, to stay under your

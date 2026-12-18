@@ -79,6 +79,7 @@ var Keys = []Key{
 
 	boolKey("options.no_local_law", "Keep the GDPR letter even for a profile in a country with its own privacy law", func(c *Config) *bool { return &c.Options.NoLocalLaw }),
 	boolKey("options.minimal_details", "Letters carry only name, email and country, no address, phone or date of birth", func(c *Config) *bool { return &c.Options.MinimalDetails }),
+	englishCopyKey(),
 	boolKey("options.followup", "Send a short follow-up letter, not a repeat, to a broker that never replied once its legal deadline has passed", func(c *Config) *bool { return &c.Options.FollowUp }),
 
 	boolPtrKey("pipeline.browser_headless", "Run the automation browser without a window", func(c *Config) **bool { return &c.Pipeline.BrowserHeadless }, func(c *Config) bool { return c.Pipeline.Headless() }),
@@ -306,4 +307,52 @@ func inboxEnabledKey() Key {
 		return set(c, v)
 	}
 	return k
+}
+
+// englishCopyKey is options.english_copy. Blank resets it to the default; "none"
+// turns the English copy off.
+func englishCopyKey() Key {
+	return Key{Name: "options.english_copy", Type: KeyList,
+		Help: "Letter kinds that also carry the English text after a translated letter (" + strings.Join(EnglishCopyKinds, ", ") + "); empty resets to the default, none turns it off",
+		Get: func(c *Config) string {
+			var out []string
+			for _, k := range EnglishCopyKinds {
+				if c.Options.EnglishCopyFor(k) {
+					out = append(out, k)
+				}
+			}
+			return strings.Join(out, ",")
+		},
+		Set: func(c *Config, v string) error {
+			v = strings.ToLower(strings.TrimSpace(v))
+			if v == "" {
+				c.Options.EnglishCopy = nil
+				return nil
+			}
+			out := KindList{}
+			for _, s := range strings.Split(v, ",") {
+				s = strings.TrimSpace(s)
+				if s == "" || s == "none" {
+					continue
+				}
+				if !slices.Contains(EnglishCopyKinds, s) {
+					return fmt.Errorf("unknown english_copy kind %q (use %s)", s, strings.Join(EnglishCopyKinds, ", "))
+				}
+				if !slices.Contains(out, s) {
+					out = append(out, s)
+				}
+			}
+			c.Options.EnglishCopy = out
+			return nil
+		}}
+}
+
+// CheckEnglishCopy rejects an unknown kind in a loaded config.
+func (o Options) CheckEnglishCopy() error {
+	for _, k := range o.EnglishCopy {
+		if !slices.Contains(EnglishCopyKinds, k) {
+			return fmt.Errorf("options.english_copy: unknown kind %q (use %s)", k, strings.Join(EnglishCopyKinds, ", "))
+		}
+	}
+	return nil
 }
