@@ -82,7 +82,7 @@ func runComplaint(ids []string, lang, outDir string) error {
 
 	now := time.Now()
 	report := evidence.Build(activeProfile.Profile, requests, responses, brokerDB, engine, time.Time{}, now)
-	files, lang, err := complaint.GenerateWith(&report, ids, lang, now, cfg.Options.EnglishCopyFor(config.CopyComplaint))
+	files, lang, err := complaint.Generate(&report, ids, lang, now, cfg.Options.EnglishCopyFor(config.CopyComplaint))
 	if err != nil {
 		return err
 	}

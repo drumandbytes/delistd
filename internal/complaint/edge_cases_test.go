@@ -81,7 +81,7 @@ func TestGenerateSelectionAndLanguage(t *testing.T) {
 	// default: only brokers past their deadline with a sent request, in the authority's language
 	r := covReport(de)
 	r.Brokers = r.Brokers[:2]
-	files, lang, err := Generate(r, nil, "", now)
+	files, lang, err := Generate(r, nil, "", now, false)
 	if err != nil || len(files) != 1 || lang != "de" {
 		t.Fatalf("default: %d files, lang %q, err %v", len(files), lang, err)
 	}
@@ -90,26 +90,26 @@ func TestGenerateSelectionAndLanguage(t *testing.T) {
 	}
 
 	// explicit ids pick brokers regardless of the deadline, explicit language wins
-	files, lang, err = Generate(r, []string{"ontime"}, "fr", now)
+	files, lang, err = Generate(r, []string{"ontime"}, "fr", now, false)
 	if err != nil || len(files) != 1 || lang != "fr" || !strings.Contains(files[0].Name, "ontime") {
 		t.Fatalf("ids: %v %q %v", files, lang, err)
 	}
 
 	// nothing selected is not an error
-	files, lang, err = Generate(r, []string{"nope"}, "", now)
+	files, lang, err = Generate(r, []string{"nope"}, "", now, false)
 	if err != nil || len(files) != 0 || lang != "" {
 		t.Errorf("unknown id: %v %q %v", files, lang, err)
 	}
 
 	// a broker with no sent request cannot be complained about
 	r = covReport(de)
-	if _, _, err := Generate(r, []string{"unsent"}, "", now); err == nil || !strings.Contains(err.Error(), "unsent") {
+	if _, _, err := Generate(r, []string{"unsent"}, "", now, false); err == nil || !strings.Contains(err.Error(), "unsent") {
 		t.Errorf("unsent broker err = %v", err)
 	}
 
 	// non-GDPR authority and no local-law request
 	r = covReport(dpa.ForCountry("US-CA"))
-	if _, _, err := Generate(r, nil, "", now); err != ErrUnsupported {
+	if _, _, err := Generate(r, nil, "", now, false); err != ErrUnsupported {
 		t.Errorf("err = %v, want ErrUnsupported", err)
 	}
 }

@@ -335,8 +335,8 @@ func englishCopyKey() Key {
 				if s == "" || s == "none" {
 					continue
 				}
-				if !slices.Contains(EnglishCopyKinds, s) {
-					return fmt.Errorf("unknown english_copy kind %q (use %s)", s, strings.Join(EnglishCopyKinds, ", "))
+				if err := checkEnglishKind(s); err != nil {
+					return err
 				}
 				if !slices.Contains(out, s) {
 					out = append(out, s)
@@ -347,11 +347,17 @@ func englishCopyKey() Key {
 		}}
 }
 
-// CheckEnglishCopy rejects an unknown kind in a loaded config.
+func checkEnglishKind(k string) error {
+	if !slices.Contains(EnglishCopyKinds, k) {
+		return fmt.Errorf("unknown kind %q (use %s)", k, strings.Join(EnglishCopyKinds, ", "))
+	}
+	return nil
+}
+
 func (o Options) CheckEnglishCopy() error {
 	for _, k := range o.EnglishCopy {
-		if !slices.Contains(EnglishCopyKinds, k) {
-			return fmt.Errorf("options.english_copy: unknown kind %q (use %s)", k, strings.Join(EnglishCopyKinds, ", "))
+		if err := checkEnglishKind(k); err != nil {
+			return fmt.Errorf("options.english_copy: %w", err)
 		}
 	}
 	return nil

@@ -397,7 +397,7 @@ func (s *Server) handleComplaintsZip(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		return
 	}
-	files, _, err := complaint.GenerateWith(&report, r.URL.Query()["broker"], r.URL.Query().Get("lang"), now, s.getConfig().Options.EnglishCopyFor(config.CopyComplaint))
+	files, _, err := complaint.Generate(&report, r.URL.Query()["broker"], r.URL.Query().Get("lang"), now, s.getConfig().Options.EnglishCopyFor(config.CopyComplaint))
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusBadRequest)
 		return
