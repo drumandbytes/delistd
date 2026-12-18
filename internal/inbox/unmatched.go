@@ -41,7 +41,8 @@ func (m *Monitor) unmatchedKeep(store *history.Store, days int) (func(Email) boo
 		return nil, err
 	}
 	return func(e Email) bool {
-		return !fromBroker(e) && e.MessageID != "" && looksLikeReply(e) && (matcher == nil || !matcher.matches(e))
+		_, filed := m.threads[history.NormalizeMessageID(e.MessageID)] // attached before and left in INBOX
+		return !fromBroker(e) && e.MessageID != "" && !filed && looksLikeReply(e) && (matcher == nil || !matcher.matches(e))
 	}, nil
 }
 
@@ -106,7 +107,8 @@ func (m *Monitor) AttachReply(ctx context.Context, store *history.Store, days in
 		}
 	}
 	if m.config.AutoArchive && e.UID > 0 {
-		if err := m.EnsureFolderExists(m.config.ArchiveFolder); err == nil {
+		err := m.EnsureFolderExists(m.config.ArchiveFolder)
+		if err == nil {
 			err = m.ArchiveEmails([]uint32{e.UID}, m.config.ArchiveFolder)
 		}
 		if err != nil {

@@ -77,6 +77,56 @@ func TestMonitor(t *testing.T) {
 	}
 }
 
+func TestMonitorUnmatchedAndAttach(t *testing.T) {
+	rl := smtptest.Start(t)
+	inboxYAML := imapInbox(t,
+		[3]string{"noreply@m.onetrust.com", "Your request", "We have deleted your personal data from our systems."},
+		[3]string{"friend@gmail.com", "Lunch?", "Are you free?"},
+	)
+	e := newCLIEnv(t, relayConfig(rl, inboxYAML))
+	addSent(t, e, "default", "acme", "privacy@acme.example")
+
+	out, err := e.run(t, "", "monitor", "--unmatched")
+	if err != nil {
+		t.Fatalf("monitor --unmatched: %v\n%s", err, out)
+	}
+	mustContain(t, out, "from: noreply@m.onetrust.com", "subject: Your request", "1 unmatched in")
+	if strings.Contains(out, "Lunch?") {
+		t.Errorf("listed unrelated mail:\n%s", out)
+	}
+	id := ""
+	for _, line := range strings.Split(out, "\n") {
+		if v, ok := strings.CutPrefix(strings.TrimSpace(line), "id: "); ok {
+			id = v
+		}
+	}
+	if id == "" {
+		t.Fatalf("no message id in:\n%s", out)
+	}
+
+	if _, err := e.run(t, "", "monitor", "--attach", id); err == nil || !strings.Contains(out+err.Error(), "--broker") {
+		t.Errorf("--attach without --broker: %v", err)
+	}
+	if _, err := e.run(t, "", "monitor", "--attach", "<nope@x>", "--broker", "acme"); err == nil || !strings.Contains(err.Error(), "no unmatched message") {
+		t.Errorf("unknown message: %v", err)
+	}
+	if _, err := e.run(t, "", "monitor", "--attach", id, "--broker", "no-such-broker"); err == nil || !strings.Contains(err.Error(), "unknown broker") {
+		t.Errorf("unknown broker: %v", err)
+	}
+	out, err = e.run(t, "", "monitor", "--attach", id, "--broker", "acme")
+	if err != nil {
+		t.Fatalf("monitor --attach: %v\n%s", err, out)
+	}
+	mustContain(t, out, "Filed under acme")
+
+	// the attached reply is the pipeline's now
+	out, err = e.run(t, "", "monitor", "--unmatched")
+	if err != nil {
+		t.Fatalf("second --unmatched: %v\n%s", err, out)
+	}
+	mustContain(t, out, "0 unmatched in")
+}
+
 func TestMonitorNotConfiguredAndUnreachable(t *testing.T) {
 	e := newCLIEnv(t, manualConfig)
 	out, err := e.run(t, "", "monitor")
