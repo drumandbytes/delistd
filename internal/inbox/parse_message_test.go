@@ -183,3 +183,31 @@ func TestParseMessageReadsQuotedIDFromBounceAttachment(t *testing.T) {
 		t.Errorf("ids = %v", ids)
 	}
 }
+
+func TestBrokerForSubdomain(t *testing.T) {
+	m := NewMonitor(config.InboxConfig{}, []broker.Broker{
+		{ID: "intelius", Name: "Intelius", Email: "privacy@intelius.com"},
+		{ID: "experian", Name: "Experian", Email: "privacy@experian.com"},
+		{ID: "experian-uk", Name: "Experian UK", Email: "privacy@uk.experian.com"},
+		{ID: "hubspot", Name: "HubSpot", Email: "privacy@hubspot.com"},
+		{ID: "acme", Name: "Acme", Email: "privacy@acme.co.uk"},
+	})
+	for _, c := range []struct{ from, want string }{
+		{"no_reply@mg.mailer.intelius.com", "intelius"},
+		{"x@intelius.com", "intelius"},
+		{"x@eu.uk.experian.com", "experian-uk"}, // the nearest indexed parent wins
+		{"x@mail.experian.com", "experian"},
+		{"x@help.acme.co.uk", "acme"},
+		{"x@acme.co.uk.evil.example", ""},
+		{"x@customer.hubspot.com", ""}, // a shared platform owns no subdomains
+		{"x@hubspot.com", "hubspot"},
+		{"x@co.uk", ""},
+		{"x@notintelius.com", ""},
+	} {
+		domain := strings.ToLower(c.from[strings.Index(c.from, "@")+1:])
+		b, ok := m.brokerFor(c.from, domain)
+		if b.ID != c.want || ok != (c.want != "") {
+			t.Errorf("%s -> %q, %v; want %q", c.from, b.ID, ok, c.want)
+		}
+	}
+}

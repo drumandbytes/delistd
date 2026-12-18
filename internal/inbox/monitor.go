@@ -19,6 +19,7 @@ import (
 	"github.com/drumandbytes/delistd/internal/history"
 	"github.com/drumandbytes/delistd/internal/oauth"
 	"github.com/emersion/go-imap/client"
+	"golang.org/x/net/publicsuffix"
 )
 
 // Monitor reads the inbox over IMAP and recognises mail from known brokers.
@@ -53,8 +54,37 @@ func (m *Monitor) brokerFor(from, domain string) (broker.Broker, bool) {
 		b, ok := m.brokers[strings.ToLower(from)]
 		return b, ok
 	}
-	b, ok := m.brokers[domain]
-	return b, ok
+	if b, ok := m.brokers[domain]; ok {
+		return b, true
+	}
+	// A subdomain of a broker's own domain (mg.mailer.intelius.com for
+	// intelius.com) is the broker's mail system. The nearest indexed parent
+	// wins, and the walk stops at the registrable domain so a public suffix is
+	// never a parent.
+	root, err := publicsuffix.EffectiveTLDPlusOne(domain)
+	if err != nil {
+		return broker.Broker{}, false
+	}
+	for p := domain; p != root; {
+		_, p, _ = strings.Cut(p, ".")
+		if sharedPlatforms[p] {
+			return broker.Broker{}, false
+		}
+		if b, ok := m.brokers[p]; ok {
+			return b, true
+		}
+	}
+	return broker.Broker{}, false
+}
+
+// sharedPlatforms host mail for many unrelated senders. A broker indexed on
+// one (hubspot-inc owns hubspot.com) owns that domain only, never its
+// subdomains, which customers send from.
+var sharedPlatforms = map[string]bool{
+	"hubspot.com": true, "zendesk.com": true, "freshdesk.com": true, "atlassian.net": true,
+	"onetrust.com": true, "salesforce.com": true, "force.com": true, "mailgun.org": true,
+	"sendgrid.net": true, "amazonses.com": true, "amazonaws.com": true, "google.com": true,
+	"microsoft.com": true, "office365.com": true, "intercom.io": true, "helpscout.net": true,
 }
 
 // LoadThreads reads the Message-IDs of the requests we sent, so mail from a
