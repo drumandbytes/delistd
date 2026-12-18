@@ -50,7 +50,7 @@ The file is YAML. Unknown keys are ignored, so a newer config still loads on an 
 | `email.smtp` | `host`, `port`, `username`, `password`, `use_tls`, `auth` (`oauth2` for Outlook.com), `client_id`. Port 465 is implicit TLS, any other port is STARTTLS; `use_tls: false` is accepted only without a username |
 | `options.template` | `gdpr` (default), `ccpa`, `cpa`, `generic`, a local-law letter (`ukgdpr`, `lgpd`, `lfpdppp`, `lpdp`, `popia`) or `custom` |
 | `options.custom_template` | Your own text for `template: custom` (Go template; an optional first line `Subject: ...`) |
-| `options.no_local_law` | `true` keeps the GDPR letter for a Brazil, Mexico, Argentina or South Africa profile |
+| `options.no_local_law` | `true` keeps the GDPR letter for a United Kingdom, Brazil, Mexico, Argentina or South Africa profile |
 | `options.followup` | `true` sends a short follow-up letter instead of repeating the request to a broker that has not replied at all once the legal deadline of its last GDPR or UK GDPR request has passed (see [templates.md](templates.md#request-templates)). One per request; a broker silent after it is left alone for `resend_after_days` (180). Default `false`. Settings, "Send a follow-up letter when a broker never replies" |
 | `options.minimal_details` | `true` puts only name, email and country in the letters: no address, phone, date of birth, previous addresses, other emails or name variants. Default `false`. Settings, "Send only the details needed to find my records" |
 | `options.notices_seen` | Notices dismissed in the web UI; written by the app |

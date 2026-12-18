@@ -4,7 +4,7 @@ Everything a person needs should be doable from either surface. What each surfac
 
 ## Both
 
-The web UI is available in 35 languages (footer picker, else the browser's language). The CLI's own output is English only; that is deliberate, not a gap. Removal letters and complaint letters follow the broker's and the authority's language on both surfaces, and a Brazil, Mexico, Argentina or South Africa profile gets its own law's letter on both (the CLI prints a notice, the web UI shows a dismissible banner).
+The web UI is available in 35 languages (footer picker, else the browser's language). The CLI's own output is English only; that is deliberate, not a gap. Removal letters and complaint letters follow the broker's and the authority's language on both surfaces, and a United Kingdom, Brazil, Mexico, Argentina or South Africa profile gets its own law's letter on both (the CLI prints a notice, the web UI shows a dismissible banner).
 
 | Task | CLI | Web UI |
 |---|---|---|
