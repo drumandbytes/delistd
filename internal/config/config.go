@@ -240,6 +240,9 @@ func Update(path string, fn func(*Config) error) error {
 // Validate checks every profile and, unless sending is manual, the shared
 // email account.
 func (c *Config) Validate() error {
+	if err := c.Options.CheckEnglishCopy(); err != nil {
+		return err
+	}
 	manual := c.IsManualSend()
 	seen := map[string]bool{}
 	for _, np := range c.GetProfiles() {
