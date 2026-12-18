@@ -310,7 +310,29 @@ func (s *Store) BrokersByMessageID() (map[string]MessageBroker, error) {
 			out[id] = b
 		}
 	}
-	return out, rows.Err()
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	// a reply a person attached by hand: its thread continues for that broker
+	replies, err := s.query(`SELECT message_id, broker_id, broker_name FROM broker_responses
+		WHERE message_id <> '' AND broker_id <> '' ORDER BY received_at ASC, id ASC`)
+	if err != nil {
+		return nil, fmt.Errorf("failed to query reply message ids: %w", err)
+	}
+	defer func() { _ = replies.Close() }()
+	for replies.Next() {
+		var id string
+		var b MessageBroker
+		if err := replies.Scan(&id, &b.ID, &b.Name); err != nil {
+			return nil, fmt.Errorf("failed to scan reply message id: %w", err)
+		}
+		if id = NormalizeMessageID(id); id != "" {
+			if _, sent := out[id]; !sent {
+				out[id] = b
+			}
+		}
+	}
+	return out, replies.Err()
 }
 
 // NormalizeMessageID lower-cases a Message-ID and strips whitespace and angle

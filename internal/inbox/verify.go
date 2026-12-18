@@ -129,7 +129,7 @@ func markUnverified(store *history.Store, profileID string, e *Email, c *Classif
 	if c.Type != ResponseSuccess && c.Type != ResponseNoData {
 		return false
 	}
-	if e.Authenticated() || (!e.ThreadMatched && inRecordedThread(store, profileID, e)) {
+	if e.ManualMatch || e.Authenticated() || (!e.ThreadMatched && inRecordedThread(store, profileID, e)) {
 		return false
 	}
 	c.NeedsReview = true

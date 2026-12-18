@@ -22,7 +22,8 @@ import (
 
 func monitorCmd() *cobra.Command {
 	var days int
-	var watch, doReclassify bool
+	var watch, doReclassify, unmatched bool
+	var attach, attachBroker string
 
 	cmd := &cobra.Command{
 		Use:   "monitor",
@@ -36,6 +37,9 @@ the pipeline. The inbox has to be set up in config.yaml first.`,
 			if doReclassify {
 				return runReclassify()
 			}
+			if unmatched || attach != "" {
+				return runUnmatched(days, attach, attachBroker)
+			}
 			return runMonitor(days, watch)
 		},
 	}
@@ -44,7 +48,79 @@ the pipeline. The inbox has to be set up in config.yaml first.`,
 	cmd.Flags().BoolVar(&watch, "watch", false, "Keep running and handle new mail as it arrives")
 	cmd.Flags().BoolVar(&doReclassify, "reclassify", false, "Re-run the classifier over every saved reply instead of scanning (fills in missing bodies from your inbox first)")
 
+	cmd.Flags().BoolVar(&unmatched, "unmatched", false, "List recent mail that looks like a reply but matched no broker (helpdesk and privacy-platform senders) instead of scanning")
+	cmd.Flags().StringVar(&attach, "attach", "", "File the unmatched message with this Message-ID under the broker given by --broker")
+	cmd.Flags().StringVar(&attachBroker, "broker", "", "Broker id for --attach")
+
 	return cmd
+}
+
+// runUnmatched lists the unmatched mail of every inbox, or with attach set
+// files that one message under brokerID.
+func runUnmatched(days int, attach, brokerID string) error {
+	if attach != "" && brokerID == "" {
+		return fmt.Errorf("--attach needs --broker <id>")
+	}
+	cfg, err := config.Load(resolveConfigPath())
+	if err != nil {
+		return fmt.Errorf("failed to load config: %w", err)
+	}
+	inboxes := cfg.ConfiguredInboxes()
+	if len(inboxes) == 0 {
+		return fmt.Errorf("inbox: monitoring is not enabled in config")
+	}
+	brokerDB, err := broker.LoadList(brokerFile, cfg.Options.BrokerFile, cfg.Options.BrokerList)
+	if err != nil {
+		return fmt.Errorf("failed to load brokers: %w", err)
+	}
+	store, err := openHistoryStore(history.DBPathFor(resolveConfigPath()))
+	if err != nil {
+		return fmt.Errorf("failed to initialize history: %w", err)
+	}
+	defer func() { _ = store.Close() }()
+	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGINT, syscall.SIGTERM)
+	defer stop()
+
+	var errs []error
+	for _, inboxCfg := range inboxes {
+		err := func() error {
+			ctx, cancel := context.WithTimeout(ctx, scanTimeout)
+			defer cancel()
+			monitor := inbox.NewMonitor(inboxCfg, brokerDB.Brokers)
+			if err := monitor.Connect(ctx); err != nil {
+				return fmt.Errorf("failed to connect to inbox %s: %w", inboxCfg.Email, err)
+			}
+			defer func() { _ = monitor.Disconnect() }()
+			if attach != "" {
+				found, c, err := monitor.AttachReply(ctx, store, days, attach, brokerID)
+				if found && err == nil {
+					fmt.Printf("Filed under %s (%s):\n", brokerID, inboxCfg.Email)
+					printClassifiedResponse(c)
+					attach = ""
+				}
+				return err
+			}
+			list, err := monitor.Unmatched(ctx, store, days)
+			if err != nil {
+				return err
+			}
+			for _, e := range list {
+				fmt.Printf("%s\n  from: %s\n  subject: %s\n  id: %s\n  %s\n\n", e.ReceivedAt.Format("2006-01-02"), e.From, e.Subject, e.MessageID, inbox.Snippet(e, 160))
+			}
+			fmt.Printf("%d unmatched in %s. File one with: delistd monitor --attach <id> --broker <broker-id>\n", len(list), inboxCfg.Email)
+			return nil
+		}()
+		if err != nil {
+			errs = append(errs, err)
+		}
+		if attach == "" && brokerID != "" && len(errs) == 0 {
+			return nil // attached
+		}
+	}
+	if attach != "" && len(errs) == 0 {
+		return fmt.Errorf("no unmatched message with that Message-ID in the last %d days (try --days)", days)
+	}
+	return errors.Join(errs...)
 }
 
 func runMonitor(days int, watch bool) error {

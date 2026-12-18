@@ -75,6 +75,7 @@ type BrokerResponse struct {
 	ResponseType string // form_required, confirmation_required, success, no_data_held, rejected, pending, bounced or unknown
 	EmailFrom    string
 	EmailSubject string
+	MessageID    string // the reply's own Message-ID header
 	EmailBody    string // kept so a reply can be classified again
 	FormURL      string // the opt-out form the reply points at, if any
 	ConfirmURL   string // the confirmation link in the reply, if any

@@ -141,6 +141,9 @@ type Email struct {
 	// Message-ID because the sender's domain is not the broker's (a helpdesk or
 	// privacy platform answering for it).
 	ThreadMatched bool
+	// ManualMatch is set when a person attached the mail to its broker: they
+	// read it, so the sender needs no further vouching.
+	ManualMatch bool
 }
 
 func NewMonitor(cfg config.InboxConfig, brokerList []broker.Broker) *Monitor {

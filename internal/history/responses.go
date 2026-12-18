@@ -18,10 +18,10 @@ func (s *Store) AddBrokerResponse(resp *BrokerResponse) error {
 	now := time.Now()
 	result, err := s.exec(`
 		INSERT INTO broker_responses (profile_id, broker_id, broker_name, response_type, email_from, email_subject, email_body,
-			form_url, confirm_url, confidence, needs_review, unverified, asks_ad_id, received_at, processed_at, created_at)
-		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+			form_url, confirm_url, confidence, needs_review, unverified, asks_ad_id, received_at, processed_at, created_at, message_id)
+		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
 		resp.ProfileID, resp.BrokerID, resp.BrokerName, resp.ResponseType, resp.EmailFrom, resp.EmailSubject, resp.EmailBody,
-		resp.FormURL, resp.ConfirmURL, resp.Confidence, boolInt(resp.NeedsReview), boolInt(resp.Unverified), boolInt(resp.AsksAdID), resp.ReceivedAt, now, now)
+		resp.FormURL, resp.ConfirmURL, resp.Confidence, boolInt(resp.NeedsReview), boolInt(resp.Unverified), boolInt(resp.AsksAdID), resp.ReceivedAt, now, now, resp.MessageID)
 	if err != nil {
 		return fmt.Errorf("failed to insert broker response: %w", err)
 	}
@@ -41,12 +41,12 @@ func (s *Store) AddBrokerResponseIfNew(resp *BrokerResponse) (inserted bool, err
 	// one statement, so two scans racing cannot both pass the existence check
 	result, err := s.exec(`
 		INSERT INTO broker_responses (profile_id, broker_id, broker_name, response_type, email_from, email_subject, email_body,
-			form_url, confirm_url, confidence, needs_review, unverified, asks_ad_id, received_at, processed_at, created_at)
-		SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
+			form_url, confirm_url, confidence, needs_review, unverified, asks_ad_id, received_at, processed_at, created_at, message_id)
+		SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
 		WHERE NOT EXISTS (SELECT 1 FROM broker_responses
 			WHERE profile_id = ? AND broker_id = ? AND email_subject = ? AND received_at = ?)`,
 		resp.ProfileID, resp.BrokerID, resp.BrokerName, resp.ResponseType, resp.EmailFrom, resp.EmailSubject, resp.EmailBody,
-		resp.FormURL, resp.ConfirmURL, resp.Confidence, boolInt(resp.NeedsReview), boolInt(resp.Unverified), boolInt(resp.AsksAdID), resp.ReceivedAt, now, now,
+		resp.FormURL, resp.ConfirmURL, resp.Confidence, boolInt(resp.NeedsReview), boolInt(resp.Unverified), boolInt(resp.AsksAdID), resp.ReceivedAt, now, now, resp.MessageID,
 		resp.ProfileID, resp.BrokerID, resp.EmailSubject, resp.ReceivedAt)
 	if err != nil {
 		return false, fmt.Errorf("failed to insert broker response: %w", err)

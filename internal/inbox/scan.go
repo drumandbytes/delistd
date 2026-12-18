@@ -200,6 +200,7 @@ func RecordReplyForProfile(store *history.Store, e *Email, profileID string, rec
 		NeedsReview:  classified.NeedsReview,
 		Unverified:   unverified,
 		AsksAdID:     classified.AsksForAdID,
+		MessageID:    e.MessageID,
 		ReceivedAt:   e.ReceivedAt,
 	})
 	if err != nil {

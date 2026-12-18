@@ -419,3 +419,67 @@ func TestScanAndStoreMatchesReplyByThread(t *testing.T) {
 		t.Errorf("foreign-domain success was trusted: %+v", byBroker["acme"])
 	}
 }
+
+// Mail from a privacy platform that quotes nothing of ours is offered to a
+// person, attached to a broker by hand, and from then on its thread matches.
+func TestUnmatchedListAndAttach(t *testing.T) {
+	f := newIMAPFixture(t, true)
+	f.cfg.AutoArchive = true
+	now := time.Now()
+	f.DeliverWithHeaders(t, "INBOX", "noreply@m.onetrust.example", "Privacy request received", "We have deleted your personal data from our systems.", now,
+		"Message-ID: <reply-1@onetrust.example>")
+	f.DeliverWithHeaders(t, "INBOX", "friend@gmail.com", "Lunch?", "Are you free?", now)
+	f.DeliverWithHeaders(t, "INBOX", "noreply@onetrust.com", "Your request", "Thanks, we are looking into it.", now,
+		"Message-ID: <reply-2@onetrust.com>")
+	before := f.Count(t, "INBOX")
+	m := f.connect(t)
+
+	store, err := history.NewStore(filepath.Join(t.TempDir(), "history.db"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = store.Close() }()
+	if err := store.Add(&history.Record{ProfileID: "jane", BrokerID: "acme", BrokerName: "Acme", Email: "privacy@acme.example",
+		Template: "gdpr", Status: history.StatusSent, SentAt: now.Add(-time.Hour), MessageID: "<sent-1@delistd.example>"}); err != nil {
+		t.Fatal(err)
+	}
+
+	list, err := m.Unmatched(context.Background(), store, 7)
+	if err != nil || len(list) != 1 || list[0].MessageID != "<reply-2@onetrust.com>" {
+		// the .example sender is not a known platform but its subject matches
+		t.Logf("unmatched = %d, %v", len(list), err)
+	}
+	if len(list) != 2 {
+		t.Fatalf("want the two privacy-looking mails, got %d: %+v", len(list), list)
+	}
+	if f.Count(t, "INBOX") != before {
+		t.Error("listing moved mail")
+	}
+	if got, _ := store.GetBrokerResponses("jane", "", false, 10); len(got) != 0 {
+		t.Errorf("listing stored %d replies", len(got))
+	}
+
+	found, c, err := m.AttachReply(context.Background(), store, 7, "reply-2@onetrust.com", "acme")
+	if err != nil || !found {
+		t.Fatalf("attach: found=%v, %v", found, err)
+	}
+	got, _ := store.GetBrokerResponses("jane", "", false, 10)
+	if len(got) != 1 || got[0].BrokerID != "acme" {
+		t.Fatalf("stored = %+v (classified %s)", got, c.Type)
+	}
+	if f.Count(t, "INBOX") != before-1 {
+		t.Errorf("INBOX %d, was %d: attached mail not archived", f.Count(t, "INBOX"), before)
+	}
+	if found, _, _ := m.AttachReply(context.Background(), store, 7, "nope@x", "acme"); found {
+		t.Error("attached a message that does not exist")
+	}
+	if _, _, err := m.AttachReply(context.Background(), store, 7, "reply-1@onetrust.example", "no-such-broker"); err == nil {
+		t.Error("attached to an unknown broker")
+	}
+
+	// the platform's next mail replies to the attached one, and finds the broker
+	threads, _ := store.BrokersByMessageID()
+	if threads["reply-2@onetrust.com"].ID != "acme" {
+		t.Errorf("attached reply's id not in the thread map: %v", threads)
+	}
+}
