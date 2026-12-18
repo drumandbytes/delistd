@@ -446,9 +446,8 @@ func TestHandleSettingsOptionsEnglishCopy(t *testing.T) {
 		}
 		postOptions(t, s, form)
 	}
-	post("removal", "followup") // the boxes as rendered for an unset key: stays unset
-	if s.getConfig().Options.EnglishCopy != nil {
-		t.Errorf("saving the default selection must keep the key unset, got %#v", s.getConfig().Options.EnglishCopy)
+	if len(s.getConfig().Options.EnglishCopy) != 0 {
+		t.Fatal("english_copy must default to off")
 	}
 	post("removal", "complaint")
 	o := s.getConfig().Options
@@ -457,12 +456,13 @@ func TestHandleSettingsOptionsEnglishCopy(t *testing.T) {
 	}
 	post()
 	o = s.getConfig().Options
-	if o.EnglishCopy == nil || o.EnglishCopyFor("removal") || o.EnglishCopyFor("followup") {
-		t.Errorf("unticking everything must switch it off, not reset it: %#v", o.EnglishCopy)
+	if len(o.EnglishCopy) != 0 {
+		t.Errorf("unticking everything must switch it off: %#v", o.EnglishCopy)
 	}
 	// a post from a page without the boxes leaves the setting alone
+	post("followup")
 	postOptions(t, s, validOptions())
-	if s.getConfig().Options.EnglishCopy == nil {
+	if !s.getConfig().Options.EnglishCopyFor("followup") {
 		t.Error("a form without english_copy_form changed the setting")
 	}
 }

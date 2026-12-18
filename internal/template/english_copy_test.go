@@ -155,13 +155,12 @@ func TestUseConfigEnglishCopy(t *testing.T) {
 	de := broker.Broker{Name: "Acme", Language: "de"}
 	cases := []struct {
 		name string
-		kind config.KindList
+		kind []string
 		want bool
 	}{
-		{"absent is the default (on)", nil, true},
-		{"explicit empty is off", config.KindList{}, false},
-		{"removal listed", config.KindList{"removal"}, true},
-		{"only complaint", config.KindList{"complaint"}, false},
+		{"absent is off", nil, false},
+		{"removal listed", []string{"removal"}, true},
+		{"only complaint", []string{"complaint"}, false},
 	}
 	for _, c := range cases {
 		e, _ := NewEngine()

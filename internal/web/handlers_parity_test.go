@@ -19,7 +19,6 @@ import (
 	"time"
 
 	"github.com/drumandbytes/delistd/internal/broker"
-	"github.com/drumandbytes/delistd/internal/config"
 	"github.com/drumandbytes/delistd/internal/history"
 	"github.com/drumandbytes/delistd/internal/testenv"
 )
@@ -305,7 +304,7 @@ func TestHandleComplaintsZipEnglishCopy(t *testing.T) {
 	if strings.Contains(text(), "English version") {
 		t.Error("complaint copy is off by default")
 	}
-	s.getConfig().Options.EnglishCopy = config.KindList{"complaint"}
+	s.getConfig().Options.EnglishCopy = []string{"complaint"}
 	if !strings.Contains(text(), "English version") {
 		t.Error("complaint copy not added when switched on")
 	}

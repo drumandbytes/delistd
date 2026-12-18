@@ -19,26 +19,8 @@ const (
 // EnglishCopyKinds is every valid options.english_copy entry.
 var EnglishCopyKinds = []string{CopyRemoval, CopyFollowUp, CopyComplaint}
 
-// DefaultEnglishCopy is what options.english_copy means when the key is
-// absent. Changing it changes the outgoing mail of every user with a
-// translated-letter broker who never set the key.
-var DefaultEnglishCopy = []string{CopyRemoval, CopyFollowUp}
-
-// KindList is a list that tells "absent" (nil) from "empty" (off): yaml omits
-// only the nil one.
-type KindList []string
-
-// IsZero makes yaml's omitempty drop a nil list but keep an explicit `[]`.
-func (l KindList) IsZero() bool { return l == nil }
-
-// EnglishCopyFor applies DefaultEnglishCopy when the key is absent.
-func (o Options) EnglishCopyFor(kind string) bool {
-	list := []string(o.EnglishCopy)
-	if o.EnglishCopy == nil {
-		list = DefaultEnglishCopy
-	}
-	return slices.Contains(list, kind)
-}
+// EnglishCopyFor reports whether kind is listed; the feature is off by default.
+func (o Options) EnglishCopyFor(kind string) bool { return slices.Contains(o.EnglishCopy, kind) }
 
 // ResendRecheck is ResendAfterDays as a duration; 0 lets the history package
 // pick its default.
@@ -60,9 +42,9 @@ type Options struct {
 	// last GDPR or UK GDPR request has passed. Default off.
 	FollowUp bool `yaml:"followup,omitempty"`
 	// EnglishCopy lists the letter kinds that carry the English version after
-	// the local text when the letter is not written in English. nil (absent)
-	// means DefaultEnglishCopy; an explicit empty list turns the feature off.
-	EnglishCopy KindList `yaml:"english_copy,omitempty"`
+	// the local text when the letter is not written in English. Empty (the
+	// default) means none.
+	EnglishCopy []string `yaml:"english_copy,omitempty"`
 	// NoticesSeen lists the one-off notices the user has dismissed.
 	NoticesSeen []string `yaml:"notices_seen,omitempty"`
 	// CustomTemplate is the body of the user-written "custom" template (Go

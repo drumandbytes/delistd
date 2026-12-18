@@ -10,7 +10,7 @@ This page defines what counts as "a working setup".
   - 1.x formats are migrated on first load (the original is kept as `config.yaml.1x.bak`): the pre-0.11 top-level `profile:` block becomes `profiles: [{id: default}]`, and a free-text `country` becomes an ISO code
   - `email.provider` is no longer read; it drops out on the next save
   - `smtp.use_tls` can be set explicitly
-  - `options.english_copy` (optional list, additive): absent keeps the default of `[removal, followup]`, which appends the English text to translated letters; `[]` restores the old, local-text-only letters
+  - `options.english_copy` (optional list, additive): absent or empty keeps the old, local-text-only letters
   - removed keys such as `pipeline.auto_confirm` are ignored
 - **CLI commands and flags** shown by `delistd --help` and `delistd <command> --help`:
   - Names, arguments and meaning stay the same.

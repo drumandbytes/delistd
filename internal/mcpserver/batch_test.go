@@ -277,15 +277,15 @@ func TestEnglishCopyInPrepareAndDigest(t *testing.T) {
 		}
 		return out["emails"].([]map[string]any)[0]["body"].(string)
 	}
-	if !strings.Contains(body(), "English version") {
-		t.Error("the preview of a translated letter lacks the English copy by default")
+	if strings.Contains(body(), "English version") {
+		t.Error("the English copy is off by default")
 	}
-	cfg.Options.EnglishCopy = config.KindList{}
+	cfg.Options.EnglishCopy = []string{"removal"}
 	if err := config.Save(s.opts.ConfigPath, cfg); err != nil {
 		t.Fatal(err)
 	}
-	if strings.Contains(body(), "English version") {
-		t.Error("english_copy: [] still added the copy")
+	if !strings.Contains(body(), "English version") {
+		t.Error("the preview of a translated letter lacks the English copy once switched on")
 	}
 
 	// switching it changes what an approved batch would send, so the batch must end
