@@ -35,6 +35,7 @@ The web UI is available in 35 languages (footer picker, else the browser's langu
 | Agent batch approvals | `mcp approve` | Automation approvals |
 | Re-run the reply classifier | `monitor --reclassify` | Pipeline, Reclassify |
 | Clear dead broker addresses (bounces) | `cleanup-bounces [--days] [--remove] [--include-unverified]` | Pipeline, Check bounces (days field), Clear; an unverified bounce is cleared only after you tick it |
+| English text after translated letters (removal, follow-up, complaint) | `config set options.english_copy removal,followup,complaint` (`none` = off); applies to `draft`, `send`, `complaint` | Settings, three "Add the English text to translated ..." checkboxes; applies to previews, downloads, sends and the complaint zip. MCP has no settings tools: its previews and `send_request` follow the saved setting, and changing it ends an approved batch |
 | Drafts to send by hand, in bulk | `draft -o dir` | Brokers, Download drafts (.zip) |
 | Settings (`options.*`, `inbox.*`, `pipeline.*`, `schedule.*`, `social.*`, `email.*`) | `config list\|get\|set`, `config add\|rm` for lists, `config secret` for mail passwords | Settings (Request Options, Browser Automation, Inbox Monitoring, Automation, Edit Email Settings) |
 | Config edited elsewhere | read on each run | reloaded automatically while serving |

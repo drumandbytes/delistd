@@ -116,6 +116,8 @@ Ask **“Handle my pending removal tasks.”** The agent should:
    problem. `get_screenshot` returns an MCP image for visual inspection.
 6. End the batch after reporting completed tasks and those needing your help.
 
+Letters in a broker's language carry the English copy when `options.english_copy` lists their kind (default `removal` and `followup`), in the preview and in `send_request` alike; there is no MCP tool to change the setting, and changing it ends an approved batch. MCP does not write complaint letters.
+
 A batch can contain up to 100 explicit items
 and have at most five browser sessions open. The approval digest covers the options, the profile, the sending account (from address, SMTP host, port, username, auth method, client id and TLS; never a password or token) and the broker entries, so a change to any of them requires a new preview. Ending the batch, disconnecting STDIO, or restarting the
 process closes its browsers and revokes authorization. Cookies and intermediate
