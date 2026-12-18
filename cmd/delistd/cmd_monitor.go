@@ -83,44 +83,51 @@ func runUnmatched(days int, attach, brokerID string) error {
 
 	var errs []error
 	for _, inboxCfg := range inboxes {
-		err := func() error {
-			ctx, cancel := context.WithTimeout(ctx, scanTimeout)
-			defer cancel()
-			monitor := inbox.NewMonitor(inboxCfg, brokerDB.Brokers)
-			if err := monitor.Connect(ctx); err != nil {
-				return fmt.Errorf("failed to connect to inbox %s: %w", inboxCfg.Email, err)
-			}
-			defer func() { _ = monitor.Disconnect() }()
-			if attach != "" {
-				found, c, err := monitor.AttachReply(ctx, store, days, attach, brokerID)
-				if found && err == nil {
-					fmt.Printf("Filed under %s (%s):\n", brokerID, inboxCfg.Email)
-					printClassifiedResponse(c)
-					attach = ""
-				}
-				return err
-			}
-			list, err := monitor.Unmatched(ctx, store, days)
-			if err != nil {
-				return err
-			}
-			for _, e := range list {
-				fmt.Printf("%s\n  from: %s\n  subject: %s\n  id: %s\n  %s\n\n", e.ReceivedAt.Format("2006-01-02"), e.From, e.Subject, e.MessageID, inbox.Snippet(e, 160))
-			}
-			fmt.Printf("%d unmatched in %s. File one with: delistd monitor --attach <id> --broker <broker-id>\n", len(list), inboxCfg.Email)
+		done, err := unmatchedIn(ctx, inboxCfg, brokerDB, store, days, attach, brokerID)
+		if done {
 			return nil
-		}()
+		}
 		if err != nil {
 			errs = append(errs, err)
 		}
-		if attach == "" && brokerID != "" && len(errs) == 0 {
-			return nil // attached
-		}
 	}
 	if attach != "" && len(errs) == 0 {
-		return fmt.Errorf("no unmatched message with that Message-ID in the last %d days (try --days)", days)
+		return fmt.Errorf("%w in the last %d days (try --days)", inbox.ErrNoSuchReply, days)
 	}
 	return errors.Join(errs...)
+}
+
+// unmatchedIn lists one inbox's unmatched mail, or with attach set files that
+// message under brokerID. done is true once it has been filed.
+func unmatchedIn(ctx context.Context, inboxCfg config.InboxConfig, brokerDB *broker.BrokerDatabase, store *history.Store, days int, attach, brokerID string) (done bool, _ error) {
+	ctx, cancel := context.WithTimeout(ctx, scanTimeout)
+	defer cancel()
+	monitor := inbox.NewMonitor(inboxCfg, brokerDB.Brokers)
+	if err := monitor.Connect(ctx); err != nil {
+		return false, fmt.Errorf("failed to connect to inbox %s: %w", inboxCfg.Email, err)
+	}
+	defer func() { _ = monitor.Disconnect() }()
+	if attach != "" {
+		c, err := monitor.AttachReply(ctx, store, days, attach, brokerID)
+		if errors.Is(err, inbox.ErrNoSuchReply) {
+			return false, nil // maybe in another inbox
+		}
+		if err != nil {
+			return false, err
+		}
+		fmt.Printf("Filed under %s (%s):\n", brokerID, inboxCfg.Email)
+		printClassifiedResponse(c)
+		return true, nil
+	}
+	list, err := monitor.Unmatched(ctx, store, days)
+	if err != nil {
+		return false, err
+	}
+	for _, e := range list {
+		fmt.Printf("%s\n  from: %s\n  subject: %s\n  id: %s\n  %s\n\n", e.ReceivedAt.Format("2006-01-02"), e.From, e.Subject, e.MessageID, inbox.Snippet(e, 160))
+	}
+	fmt.Printf("%d unmatched in %s. File one with: delistd monitor --attach <id> --broker <broker-id>\n", len(list), inboxCfg.Email)
+	return false, nil
 }
 
 func runMonitor(days int, watch bool) error {

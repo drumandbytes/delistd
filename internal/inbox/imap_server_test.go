@@ -426,7 +426,7 @@ func TestUnmatchedListAndAttach(t *testing.T) {
 	f := newIMAPFixture(t, true)
 	f.cfg.AutoArchive = true
 	now := time.Now()
-	f.DeliverWithHeaders(t, "INBOX", "noreply@m.onetrust.example", "Privacy request received", "We have deleted your personal data from our systems.", now,
+	f.DeliverWithHeaders(t, "INBOX", "noreply@m.onetrust.example", "Your request", "We have deleted your personal data from our systems.", now,
 		"Message-ID: <reply-1@onetrust.example>")
 	f.DeliverWithHeaders(t, "INBOX", "friend@gmail.com", "Lunch?", "Are you free?", now)
 	f.DeliverWithHeaders(t, "INBOX", "noreply@onetrust.com", "Your request", "Thanks, we are looking into it.", now,
@@ -445,9 +445,8 @@ func TestUnmatchedListAndAttach(t *testing.T) {
 	}
 
 	list, err := m.Unmatched(context.Background(), store, 7)
-	if err != nil || len(list) != 1 || list[0].MessageID != "<reply-2@onetrust.com>" {
-		// the .example sender is not a known platform but its subject matches
-		t.Logf("unmatched = %d, %v", len(list), err)
+	if err != nil {
+		t.Fatal(err)
 	}
 	if len(list) != 2 {
 		t.Fatalf("want the two privacy-looking mails, got %d: %+v", len(list), list)
@@ -459,9 +458,9 @@ func TestUnmatchedListAndAttach(t *testing.T) {
 		t.Errorf("listing stored %d replies", len(got))
 	}
 
-	found, c, err := m.AttachReply(context.Background(), store, 7, "reply-2@onetrust.com", "acme")
-	if err != nil || !found {
-		t.Fatalf("attach: found=%v, %v", found, err)
+	c, err := m.AttachReply(context.Background(), store, 7, "reply-2@onetrust.com", "acme")
+	if err != nil {
+		t.Fatalf("attach: %v", err)
 	}
 	got, _ := store.GetBrokerResponses("jane", "", false, 10)
 	if len(got) != 1 || got[0].BrokerID != "acme" {
@@ -470,11 +469,21 @@ func TestUnmatchedListAndAttach(t *testing.T) {
 	if f.Count(t, "INBOX") != before-1 {
 		t.Errorf("INBOX %d, was %d: attached mail not archived", f.Count(t, "INBOX"), before)
 	}
-	if found, _, _ := m.AttachReply(context.Background(), store, 7, "nope@x", "acme"); found {
-		t.Error("attached a message that does not exist")
+	if _, err := m.AttachReply(context.Background(), store, 7, "nope@x", "acme"); !errors.Is(err, ErrNoSuchReply) {
+		t.Errorf("attaching a message that does not exist: %v", err)
 	}
-	if _, _, err := m.AttachReply(context.Background(), store, 7, "reply-1@onetrust.example", "no-such-broker"); err == nil {
+	if _, err := m.AttachReply(context.Background(), store, 7, "reply-1@onetrust.example", "no-such-broker"); err == nil {
 		t.Error("attached to an unknown broker")
+	}
+	// a success the person vouched for is pinned, so a rescan cannot hold it back again
+	if c, err := m.AttachReply(context.Background(), store, 7, "reply-1@onetrust.example", "acme"); err != nil || c.Type != ResponseSuccess {
+		t.Fatalf("attach success: %s, %v", c.Type, err)
+	}
+	all, _ := store.GetBrokerResponses("jane", "", false, 10)
+	for _, r := range all {
+		if r.ResponseType == "success" && (!r.Reviewed || r.NeedsReview || r.Unverified) {
+			t.Errorf("attached success not pinned: %+v", r)
+		}
 	}
 
 	// the platform's next mail replies to the attached one, and finds the broker

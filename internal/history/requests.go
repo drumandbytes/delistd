@@ -287,14 +287,19 @@ func (s *Store) ResolveProfileForReply(brokerID string, refs []string) (string, 
 // MessageBroker is the broker a sent request went to.
 type MessageBroker struct{ ID, Name string }
 
-// BrokersByMessageID maps each recorded outgoing Message-ID (lower-case, no
-// angle brackets) to the broker that request went to, so a reply can be
-// traced to its broker by the id it quotes. When an id repeats, the newest
-// request wins.
+// BrokersByMessageID maps each Message-ID we know (lower-case, no angle
+// brackets) to its broker, so mail can be traced to a broker by the id it
+// quotes: the ids of requests we sent, and of replies a person attached by hand
+// (their thread continues for that broker). A request's id wins over a reply's,
+// and the newest wins among the same kind.
 func (s *Store) BrokersByMessageID() (map[string]MessageBroker, error) {
-	rows, err := s.query(`SELECT message_id, broker_id, broker_name FROM removal_requests
-		WHERE message_id IS NOT NULL AND message_id <> '' AND broker_id <> ''
-		ORDER BY sent_at ASC, id ASC`)
+	rows, err := s.query(`SELECT message_id, broker_id, broker_name FROM (
+			SELECT message_id, broker_id, broker_name, 0 AS src, received_at AS at, id FROM broker_responses
+				WHERE message_id <> '' AND broker_id <> ''
+			UNION ALL
+			SELECT message_id, broker_id, broker_name, 1, sent_at, id FROM removal_requests
+				WHERE message_id IS NOT NULL AND message_id <> '' AND broker_id <> '')
+		ORDER BY src, at, id`)
 	if err != nil {
 		return nil, fmt.Errorf("failed to query message ids: %w", err)
 	}
@@ -310,29 +315,7 @@ func (s *Store) BrokersByMessageID() (map[string]MessageBroker, error) {
 			out[id] = b
 		}
 	}
-	if err := rows.Err(); err != nil {
-		return nil, err
-	}
-	// a reply a person attached by hand: its thread continues for that broker
-	replies, err := s.query(`SELECT message_id, broker_id, broker_name FROM broker_responses
-		WHERE message_id <> '' AND broker_id <> '' ORDER BY received_at ASC, id ASC`)
-	if err != nil {
-		return nil, fmt.Errorf("failed to query reply message ids: %w", err)
-	}
-	defer func() { _ = replies.Close() }()
-	for replies.Next() {
-		var id string
-		var b MessageBroker
-		if err := replies.Scan(&id, &b.ID, &b.Name); err != nil {
-			return nil, fmt.Errorf("failed to scan reply message id: %w", err)
-		}
-		if id = NormalizeMessageID(id); id != "" {
-			if _, sent := out[id]; !sent {
-				out[id] = b
-			}
-		}
-	}
-	return out, replies.Err()
+	return out, rows.Err()
 }
 
 // NormalizeMessageID lower-cases a Message-ID and strips whitespace and angle

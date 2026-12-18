@@ -9,9 +9,9 @@ import (
 	"fmt"
 	"log"
 	"net"
+	"slices"
 	"strconv"
 	"strings"
-	"sync/atomic"
 	"time"
 
 	"github.com/drumandbytes/delistd/internal/broker"
@@ -26,9 +26,9 @@ import (
 type Monitor struct {
 	config  config.InboxConfig
 	client  *client.Client
-	brokers map[string]broker.Broker                         // by the domain mail comes from; by full address for a free-mail broker
-	stop    func() bool                                      // cancels the ctx watcher that closes the connection; see Connect
-	threads atomic.Pointer[map[string]history.MessageBroker] // sent Message-ID -> broker, see LoadThreads
+	brokers map[string]broker.Broker         // by the domain mail comes from; by full address for a free-mail broker
+	stop    func() bool                      // cancels the ctx watcher that closes the connection; see Connect
+	threads map[string]history.MessageBroker // known Message-ID -> broker, see LoadThreads
 }
 
 // freeMail domains host unrelated senders, so a broker on one (a gmail.com
@@ -67,7 +67,7 @@ func (m *Monitor) brokerFor(from, domain string) (broker.Broker, bool) {
 	}
 	for p := domain; p != root; {
 		_, p, _ = strings.Cut(p, ".")
-		if sharedPlatforms[p] {
+		if isSharedPlatform(p) {
 			return broker.Broker{}, false
 		}
 		if b, ok := m.brokers[p]; ok {
@@ -77,39 +77,38 @@ func (m *Monitor) brokerFor(from, domain string) (broker.Broker, bool) {
 	return broker.Broker{}, false
 }
 
-// sharedPlatforms host mail for many unrelated senders. A broker indexed on
-// one (hubspot-inc owns hubspot.com) owns that domain only, never its
-// subdomains, which customers send from.
-var sharedPlatforms = map[string]bool{
-	"hubspot.com": true, "zendesk.com": true, "freshdesk.com": true, "atlassian.net": true,
-	"onetrust.com": true, "salesforce.com": true, "force.com": true, "mailgun.org": true,
-	"sendgrid.net": true, "amazonses.com": true, "amazonaws.com": true, "google.com": true,
-	"microsoft.com": true, "office365.com": true, "intercom.io": true, "helpscout.net": true,
+// genericPlatforms host mail for many unrelated senders, and with
+// privacyPlatforms make up the shared platforms: a broker indexed on one
+// (hubspot-inc owns hubspot.com) owns that domain only, never its subdomains,
+// which customers send from.
+var genericPlatforms = []string{
+	"hubspot.com", "salesforce.com", "force.com", "mailgun.org", "sendgrid.net", "amazonses.com",
+	"amazonaws.com", "google.com", "microsoft.com", "office365.com", "intercom.io", "helpscout.net",
 }
 
-// LoadThreads reads the Message-IDs of the requests we sent, so mail from a
-// sender that is not a broker's own domain (a helpdesk or privacy platform
-// answering for it) is still attributed when it quotes one of them. Without a
-// call, mail is matched by sender domain only. A failure is logged and leaves
-// the monitor domain-only.
+func isSharedPlatform(host string) bool {
+	return slices.ContainsFunc(privacyPlatforms, func(p string) bool { return hostIs(host, p) }) ||
+		slices.ContainsFunc(genericPlatforms, func(p string) bool { return hostIs(host, p) })
+}
+
+// LoadThreads reads the Message-IDs we sent, so mail from a sender that is not
+// a broker's own domain (a helpdesk or privacy platform answering for it) is
+// still attributed when it quotes one. A failure is logged and leaves the
+// monitor domain-only.
 func (m *Monitor) LoadThreads(store *history.Store) {
 	threads, err := store.BrokersByMessageID()
 	if err != nil {
 		log.Printf("Warning: failed to load sent message ids, matching replies by sender domain only: %v", err)
 		return
 	}
-	m.threads.Store(&threads)
+	m.threads = threads
 }
 
 // threadBroker finds the broker of the request that e quotes in In-Reply-To
 // or References. Only someone who saw our Message-ID can quote it.
 func (m *Monitor) threadBroker(e *Email) (history.MessageBroker, bool) {
-	threads := m.threads.Load()
-	if threads == nil {
-		return history.MessageBroker{}, false
-	}
 	for _, id := range append([]string{e.InReplyTo}, e.References...) {
-		if b, ok := (*threads)[history.NormalizeMessageID(id)]; ok {
+		if b, ok := m.threads[history.NormalizeMessageID(id)]; ok {
 			return b, true
 		}
 	}

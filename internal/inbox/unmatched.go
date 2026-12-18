@@ -5,6 +5,7 @@ package inbox
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"log"
 	"regexp"
@@ -17,8 +18,7 @@ import (
 // domain, so their mail names no broker.
 var privacyPlatforms = []string{
 	"onetrust.com", "zendesk.com", "freshdesk.com", "atlassian.net", "atlassian.com", "transcend.io",
-	"datagrail.io", "trustarc.com", "securiti.ai", "ketch.com", "osano.com", "mailgun.org",
-	"helpscout.net", "servicenowservices.com", "privacyrequest.com", "mine.com",
+	"datagrail.io", "trustarc.com", "securiti.ai", "ketch.com", "osano.com",
 }
 
 var privacySubject = regexp.MustCompile(`(?i)privacy|data (subject|request|protection|deletion)|erasure|delet|opt.?out|gdpr|ccpa|dsar|your request|ticket|case #`)
@@ -57,13 +57,13 @@ func (m *Monitor) Unmatched(ctx context.Context, store *history.Store, days int)
 	return m.fetchMatching(ctx, m.config.Folder, days, keep)
 }
 
-// AttachReply files the unmatched message with this Message-ID under the
-// broker, as if it had come from that broker: it is classified, attributed to
-// a profile, stored, and (with auto_archive) archived. A person chose the
-// broker after reading the mail, so the sender counts as vouched for, and the
-// reply's own Message-ID is kept so later replies in its thread match by
-// themselves. It reports whether the message was found.
-func (m *Monitor) AttachReply(ctx context.Context, store *history.Store, days int, messageID, brokerID string) (found bool, _ ClassifiedResponse, _ error) {
+// ErrNoSuchReply is AttachReply finding no unmatched message with that id.
+var ErrNoSuchReply = errors.New("no unmatched message with that Message-ID")
+
+// AttachReply files the message with this Message-ID under brokerID as if that
+// broker had sent it. A person chose the broker, so the sender counts as
+// vouched for; the reply's own Message-ID is kept so its thread matches later.
+func (m *Monitor) AttachReply(ctx context.Context, store *history.Store, days int, messageID, brokerID string) (ClassifiedResponse, error) {
 	var target string
 	for _, b := range m.brokers {
 		if b.ID == brokerID {
@@ -72,25 +72,38 @@ func (m *Monitor) AttachReply(ctx context.Context, store *history.Store, days in
 		}
 	}
 	if target == "" {
-		return false, ClassifiedResponse{}, fmt.Errorf("unknown broker %q", brokerID)
+		return ClassifiedResponse{}, fmt.Errorf("unknown broker %q", brokerID)
 	}
 	m.LoadThreads(store)
 	keep, err := m.unmatchedKeep(store, days)
 	if err != nil {
-		return false, ClassifiedResponse{}, err
+		return ClassifiedResponse{}, err
 	}
 	want := history.NormalizeMessageID(messageID)
 	emails, err := m.fetchMatching(ctx, m.config.Folder, days, func(e Email) bool {
 		return history.NormalizeMessageID(e.MessageID) == want && keep(e)
 	})
-	if err != nil || len(emails) == 0 {
-		return false, ClassifiedResponse{}, err
+	if err != nil {
+		return ClassifiedResponse{}, err
+	}
+	if len(emails) == 0 {
+		return ClassifiedResponse{}, ErrNoSuchReply
 	}
 	e := emails[0]
 	e.BrokerID, e.BrokerName, e.ManualMatch = brokerID, target, true
-	classified, _, err := RecordReply(store, &e, false)
+	profileID, err := store.ResolveProfileForReply(brokerID, append([]string{e.InReplyTo}, e.References...))
 	if err != nil {
-		return true, classified, err
+		profileID = history.DefaultProfileID
+	}
+	classified, _, err := RecordReplyForProfile(store, &e, profileID, false)
+	if err != nil {
+		return classified, err
+	}
+	// a later --reclassify cannot know a person vouched for it, so pin the verdict
+	if classified.Type == ResponseSuccess || classified.Type == ResponseNoData {
+		if r, err := store.FindBrokerResponseBySubject(profileID, brokerID, e.Subject, e.ReceivedAt); err == nil && r != nil {
+			_ = store.MarkBrokerResponseReviewed(r.ID, profileID)
+		}
 	}
 	if m.config.AutoArchive && e.UID > 0 {
 		if err := m.EnsureFolderExists(m.config.ArchiveFolder); err == nil {
@@ -100,7 +113,7 @@ func (m *Monitor) AttachReply(ctx context.Context, store *history.Store, days in
 			log.Printf("Warning: could not archive the attached reply: %v", err)
 		}
 	}
-	return true, classified, nil
+	return classified, nil
 }
 
 // Snippet is the start of a mail's text on one line, n characters at most.
