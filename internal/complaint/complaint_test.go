@@ -134,13 +134,13 @@ func TestGenerateUsesTheLawOfTheRequest(t *testing.T) {
 			Requests: []evidence.RequestEvidence{{SentAt: sent, Recipient: "dpo@acme.example", Template: "lgpd", Status: "sent"}},
 		}},
 	}
-	files, key, err := Generate(r, nil, "", time.Date(2026, 3, 1, 0, 0, 0, 0, time.UTC))
+	files, key, err := Generate(r, nil, "", time.Date(2026, 3, 1, 0, 0, 0, 0, time.UTC), false)
 	if err != nil || len(files) != 1 || key != "lgpd" || files[0].Authority != localAuthority["lgpd"] || !strings.Contains(files[0].Text, "ANPD") {
 		t.Fatalf("got %v %q %v", files, key, err)
 	}
 	// a plain gdpr request without a GDPR authority is still unsupported
 	r.Brokers[0].Requests[0].Template = "gdpr"
-	if _, _, err := Generate(r, nil, "", time.Now()); err != ErrUnsupported {
+	if _, _, err := Generate(r, nil, "", time.Now(), false); err != ErrUnsupported {
 		t.Errorf("err = %v, want ErrUnsupported", err)
 	}
 }
@@ -159,15 +159,15 @@ func TestGenerateWithEnglishCopy(t *testing.T) {
 		}
 	}
 	now := time.Date(2026, 3, 1, 0, 0, 0, 0, time.UTC)
-	en, _, err := Generate(mk("gdpr"), nil, "en", now)
+	en, _, err := Generate(mk("gdpr"), nil, "en", now, false)
 	if err != nil {
 		t.Fatal(err)
 	}
-	plain, key, err := Generate(mk("gdpr"), nil, "", now)
+	plain, key, err := Generate(mk("gdpr"), nil, "", now, false)
 	if err != nil || key != "de" || strings.Contains(plain[0].Text, emailtmpl.EnglishSeparator) {
 		t.Fatalf("plain: %q %v", key, err)
 	}
-	both, _, err := GenerateWith(mk("gdpr"), nil, "", now, true)
+	both, _, err := Generate(mk("gdpr"), nil, "", now, true)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -177,7 +177,7 @@ func TestGenerateWithEnglishCopy(t *testing.T) {
 	}
 	// an English complaint and the local-law ones are never duplicated
 	for _, c := range []struct{ tmpl, lang string }{{"gdpr", "en"}, {"lgpd", ""}, {"popia", ""}, {"lfpdppp", ""}, {"lpdp", ""}} {
-		got, _, err := GenerateWith(mk(c.tmpl), nil, c.lang, now, true)
+		got, _, err := Generate(mk(c.tmpl), nil, c.lang, now, true)
 		if err != nil {
 			t.Fatalf("%s: %v", c.tmpl, err)
 		}
@@ -186,7 +186,7 @@ func TestGenerateWithEnglishCopy(t *testing.T) {
 		}
 	}
 	// an authority language without a template falls back to English: no copy
-	if got, _, err := GenerateWith(mk("gdpr"), nil, "xx", now, true); err != nil || strings.Contains(got[0].Text, emailtmpl.EnglishSeparator) {
+	if got, _, err := Generate(mk("gdpr"), nil, "xx", now, true); err != nil || strings.Contains(got[0].Text, emailtmpl.EnglishSeparator) {
 		t.Errorf("fallback duplicated: %v", err)
 	}
 }

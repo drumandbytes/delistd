@@ -31,8 +31,7 @@ type KindList []string
 // IsZero makes yaml's omitempty drop a nil list but keep an explicit `[]`.
 func (l KindList) IsZero() bool { return l == nil }
 
-// EnglishCopyFor reports whether kind (CopyRemoval, CopyFollowUp or
-// CopyComplaint) gets the English copy.
+// EnglishCopyFor applies DefaultEnglishCopy when the key is absent.
 func (o Options) EnglishCopyFor(kind string) bool {
 	list := []string(o.EnglishCopy)
 	if o.EnglishCopy == nil {

@@ -165,15 +165,9 @@ var ErrUnsupported = fmt.Errorf("complaints are drafted for GDPR / UK GDPR autho
 // Generate renders one complaint per broker in the report: those named in ids,
 // or every broker past its deadline when ids is empty. lang "" means the
 // authority's language. It returns the language actually used.
-func Generate(r *evidence.EvidenceReport, ids []string, lang string, now time.Time) ([]File, string, error) {
-	return GenerateWith(r, ids, lang, now, false)
-}
-
-// GenerateWith is Generate that, with englishCopy, appends the English
-// complaint after a complaint written in another language (options.english_copy
-// "complaint"). The local-law complaints (BR, MX, AR, ZA) have no English
-// counterpart and are left alone.
-func GenerateWith(r *evidence.EvidenceReport, ids []string, lang string, now time.Time, englishCopy bool) ([]File, string, error) {
+// With englishCopy, a complaint written in another language is followed by the
+// English complaint; the BR, MX, AR and ZA local-law complaints are skipped.
+func Generate(r *evidence.EvidenceReport, ids []string, lang string, now time.Time, englishCopy bool) ([]File, string, error) {
 	var files []File
 	used := ""
 	for _, b := range r.Brokers {

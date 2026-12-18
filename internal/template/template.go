@@ -163,9 +163,6 @@ type Engine struct {
 // English copy after it.
 const EnglishSeparator = "----------------------------------------------------------------\nEnglish version\n----------------------------------------------------------------"
 
-// subjectJoin joins the local and the English subject.
-const subjectJoin = " / "
-
 // NewEngine parses every embedded template.
 func NewEngine() (*Engine, error) {
 	entries, err := embeddedTemplates.ReadDir("templates")
@@ -301,9 +298,9 @@ func (e *Engine) RenderFollowUpAt(name string, profile config.Profile, b broker.
 	return e.render(name, profile, b, at, original, minimal)
 }
 
-// render is renderOne plus, for a translated letter whose kind is switched on
-// (options.english_copy), the English letter of the same kind after it. The
-// four local-law letters have no English counterpart and never get one.
+// render adds the English letter after a translated one when
+// options.english_copy lists its kind. Local-law letters have no English
+// counterpart and are skipped.
 func (e *Engine) render(name string, profile config.Profile, b broker.Broker, at, original time.Time, minimal bool) (*Email, error) {
 	local, err := e.renderOne(name, profile, b, at, original, minimal)
 	if err != nil {
@@ -327,7 +324,7 @@ func (e *Engine) render(name string, profile config.Profile, b broker.Broker, at
 	if err != nil {
 		return nil, err
 	}
-	local.Subject += subjectJoin + en.Subject
+	local.Subject += " / " + en.Subject
 	local.Body = strings.TrimRight(local.Body, "\n") + "\n\n" + EnglishSeparator + "\n\n" + en.Body
 	return local, nil
 }

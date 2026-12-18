@@ -399,16 +399,19 @@ func (s *Server) handleSettingsOptions(w http.ResponseWriter, r *http.Request) {
 	o.FollowUp = r.FormValue("followup") != ""
 	if r.Form.Has("english_copy_form") { // a post from an older page leaves it alone
 		var picked config.KindList
+		isDefault := true
 		for _, k := range config.EnglishCopyKinds {
-			if r.FormValue("english_copy_"+k) != "" {
+			on := r.FormValue("english_copy_"+k) != ""
+			if on {
 				picked = append(picked, k)
 			}
+			isDefault = isDefault && on == slices.Contains(config.DefaultEnglishCopy, k)
 		}
 		if picked == nil {
 			picked = config.KindList{} // all unticked: off, not "default"
 		}
 		// keep an unset key unset while the boxes still show the default
-		if o.EnglishCopy != nil || !sameKinds(picked, config.DefaultEnglishCopy) {
+		if o.EnglishCopy != nil || !isDefault {
 			o.EnglishCopy = picked
 		}
 	}
@@ -598,8 +601,4 @@ func ownBrokerCount() int {
 		return 0
 	}
 	return len(local.Brokers)
-}
-
-func sameKinds(a, b []string) bool {
-	return len(a) == len(b) && slices.Equal(slices.Sorted(slices.Values(a)), slices.Sorted(slices.Values(b)))
 }
