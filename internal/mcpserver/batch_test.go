@@ -253,3 +253,52 @@ func TestConfigDigestCoversSendingAccount(t *testing.T) {
 		t.Error("a rotated password changed the digest")
 	}
 }
+
+func TestEnglishCopyInPrepareAndDigest(t *testing.T) {
+	s := testService(t)
+	ctx := context.Background()
+	cfg, err := config.Load(s.opts.ConfigPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	db, err := broker.LoadFromFile(cfg.Options.BrokerFile)
+	if err != nil {
+		t.Fatal(err)
+	}
+	db.Brokers[0].Language = "de"
+	if err := db.Save(cfg.Options.BrokerFile); err != nil {
+		t.Fatal(err)
+	}
+	body := func() string {
+		t.Helper()
+		out, err := s.prepare(ctx, prepareInput{BrokerIDs: []string{"one"}})
+		if err != nil {
+			t.Fatal(err)
+		}
+		return out["emails"].([]map[string]any)[0]["body"].(string)
+	}
+	if !strings.Contains(body(), "English version") {
+		t.Error("the preview of a translated letter lacks the English copy by default")
+	}
+	cfg.Options.EnglishCopy = config.KindList{}
+	if err := config.Save(s.opts.ConfigPath, cfg); err != nil {
+		t.Fatal(err)
+	}
+	if strings.Contains(body(), "English version") {
+		t.Error("english_copy: [] still added the copy")
+	}
+
+	// switching it changes what an approved batch would send, so the batch must end
+	cfg, prof, db2, err := s.load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	plan := &batchPlan{ConfigDigest: configDigest(cfg, prof, db2)}
+	cfg.Options.EnglishCopy = nil
+	if err := config.Save(s.opts.ConfigPath, cfg); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := s.checkConfig(plan); err == nil {
+		t.Error("changing english_copy did not invalidate the approved batch")
+	}
+}
