@@ -158,6 +158,7 @@ func TestToolsRefuseWithoutApprovedBatchOrConfig(t *testing.T) {
 		"list_tasks":   func() error { _, err := s.listTasks(ctx, listInput{}); return err },
 		"get_task":     func() error { _, err := s.getTask(ctx, taskInput{TaskID: "task:1"}); return err },
 		"scan":         func() error { _, err := s.scan(ctx, emptyInput{}); return err },
+		"unmatched":    func() error { _, err := s.listUnmatched(ctx, emptyInput{}); return err },
 		"prepare":      func() error { _, err := s.prepare(ctx, prepareInput{BrokerIDs: []string{"one"}}); return err },
 	} {
 		if err := call(); err == nil {

@@ -20,7 +20,7 @@ The web UI is available in 35 languages (footer picker, else the browser's langu
 | Add brokers | `add-broker` | Add broker |
 | Check for and apply broker list updates | `update-brokers --check`, `--force` | Settings, Broker List: Check, Update, and Apply anyway after a refusal |
 | Read replies | `monitor [--days]` | Inbox scan and rescan, with a days field |
-| Attach an unmatched reply to a broker | `monitor --unmatched`, `monitor --attach <message-id> --broker <id>` | CLI only until the Pipeline page gets its list (planned) |
+| Attach an unmatched reply to a broker | `monitor --unmatched`, `monitor --attach <message-id> --broker <id>` | CLI only until the Pipeline page gets its list (planned). MCP can list them (`list_unmatched_replies`) but never attach: attaching vouches for a sender |
 | Pipeline status | `pipeline` | Pipeline |
 | What needs you: forms, tasks, replies to review | `pipeline tasks`, `pipeline task <id> complete\|skip`, `pipeline form <broker> complete\|skip` | Tasks, Forms |
 | Answer a broker that asks for a mobile advertising ID | `pipeline reply-adid <id> [--label] [--send]` | Response review, "Reply with advertising ID" |

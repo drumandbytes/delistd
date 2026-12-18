@@ -53,7 +53,7 @@ The tool list is in [mcp.md](mcp.md#tools). In short:
 | Group | Tools | Gate |
 |---|---|---|
 | Read | `get_status`, `list_brokers`, `list_tasks`, `get_task`, `observe_page`, `get_screenshot` | None for the first four; the page tools need an open task in an approved batch |
-| Replies | `scan_inbox` | None. Reads the inbox, classifies new replies with Delistd's classifier and stores them for the selected profile. Never archives, never opens links |
+| Replies | `scan_inbox`, `list_unmatched_replies` | None. `scan_inbox` reads the inbox, classifies new replies with Delistd's classifier and stores them for the selected profile; `list_unmatched_replies` only lists mail that matched no broker. Neither archives or opens links, and neither can attach a reply to a broker |
 | Plan | `prepare_batch` | None. Previews up to 100 explicit tasks and broker IDs with the profile fields and email drafts. Visits nothing and sends nothing |
 | Start | `begin_batch` | A person approves the preview first: once, for 15 minutes, bound to its contents |
 | Act | `send_request`, `open_task`, `browser_action`, `record_result` | An approved batch, and only for the tasks and brokers in it |

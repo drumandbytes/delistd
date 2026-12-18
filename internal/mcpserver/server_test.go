@@ -144,7 +144,7 @@ func TestMCPTransportDiscoverySchemasAndCredentialRedaction(t *testing.T) {
 			t.Fatal("batch authorization incorrectly read-only")
 		}
 	}
-	for _, name := range []string{"list_tasks", "prepare_batch", "begin_batch", "open_task", "browser_action", "record_result", "send_request", "get_screenshot"} {
+	for _, name := range []string{"list_tasks", "prepare_batch", "begin_batch", "open_task", "browser_action", "record_result", "send_request", "get_screenshot", "list_unmatched_replies"} {
 		if !found[name] {
 			t.Errorf("missing %s", name)
 		}
