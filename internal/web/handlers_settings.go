@@ -397,6 +397,21 @@ func (s *Server) handleSettingsOptions(w http.ResponseWriter, r *http.Request) {
 	o.DryRun = r.FormValue("dry_run") != ""
 	o.MinimalDetails = r.FormValue("minimal_details") != ""
 	o.FollowUp = r.FormValue("followup") != ""
+	if r.Form.Has("english_copy_form") { // a post from an older page leaves it alone
+		var picked config.KindList
+		for _, k := range config.EnglishCopyKinds {
+			if r.FormValue("english_copy_"+k) != "" {
+				picked = append(picked, k)
+			}
+		}
+		if picked == nil {
+			picked = config.KindList{} // all unticked: off, not "default"
+		}
+		// keep an unset key unset while the boxes still show the default
+		if o.EnglishCopy != nil || !sameKinds(picked, config.DefaultEnglishCopy) {
+			o.EnglishCopy = picked
+		}
+	}
 	if r.Form.Has("broker_file") { // a post from an older page leaves these alone
 		o.BrokerFile, o.ExcludedBrokers = brokerFile, excluded
 	}
@@ -406,6 +421,7 @@ func (s *Server) handleSettingsOptions(w http.ResponseWriter, r *http.Request) {
 	}
 	s.config.Store(&newCfg)
 	s.tmplEngine.SetMinimal(o.MinimalDetails)
+	s.tmplEngine.SetEnglishCopy(o.EnglishCopyFor(config.CopyRemoval), o.EnglishCopyFor(config.CopyFollowUp))
 	_ = s.tmplEngine.SetCustom(custom) // already validated by CheckCustom
 	if list != cfg.Options.BrokerList || newCfg.Options.BrokerFile != cfg.Options.BrokerFile {
 		if err := s.reloadBrokers(); err != nil {
@@ -582,4 +598,8 @@ func ownBrokerCount() int {
 		return 0
 	}
 	return len(local.Brokers)
+}
+
+func sameKinds(a, b []string) bool {
+	return len(a) == len(b) && slices.Equal(slices.Sorted(slices.Values(a)), slices.Sorted(slices.Values(b)))
 }

@@ -9,6 +9,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"github.com/drumandbytes/delistd/data"
+	"io"
 	"net/http"
 	"net/http/httptest"
 	"net/url"
@@ -18,6 +19,7 @@ import (
 	"time"
 
 	"github.com/drumandbytes/delistd/internal/broker"
+	"github.com/drumandbytes/delistd/internal/config"
 	"github.com/drumandbytes/delistd/internal/history"
 	"github.com/drumandbytes/delistd/internal/testenv"
 )
@@ -282,5 +284,29 @@ func TestLawNoticeBanner(t *testing.T) {
 	s.getConfig().Profiles[0].Country = "DE"
 	if strings.Contains(page(), "instead of the GDPR one") {
 		t.Error("banner shown outside a local-law country")
+	}
+}
+
+func TestHandleComplaintsZipEnglishCopy(t *testing.T) {
+	s := parityServer(t)
+	s.getConfig().Profiles[0].Country = "DE"
+	text := func() string {
+		rec := httptest.NewRecorder()
+		s.handleComplaintsZip(rec, httptest.NewRequest(http.MethodGet, "/export/complaints.zip", nil))
+		zr, err := zip.NewReader(bytes.NewReader(rec.Body.Bytes()), int64(rec.Body.Len()))
+		if err != nil || len(zr.File) != 1 {
+			t.Fatalf("zip: %v %d", err, rec.Code)
+		}
+		rc, _ := zr.File[0].Open()
+		defer func() { _ = rc.Close() }()
+		b, _ := io.ReadAll(rc)
+		return string(b)
+	}
+	if strings.Contains(text(), "English version") {
+		t.Error("complaint copy is off by default")
+	}
+	s.getConfig().Options.EnglishCopy = config.KindList{"complaint"}
+	if !strings.Contains(text(), "English version") {
+		t.Error("complaint copy not added when switched on")
 	}
 }

@@ -192,6 +192,19 @@
                         <input type="checkbox" name="followup" value="1" class="mt-1"{{if .Config.Options.FollowUp}} checked{{end}}>
                         <span>Send a follow-up letter when a broker never replies <span class="block text-muted text-xs">Once the legal deadline of a GDPR or UK GDPR request has passed with no reply at all, the next email to that broker is a short follow-up that refers to the earlier request and asks for an answer within 14 days, instead of a repeat. Each request is followed up once; after that, silence is a matter for a complaint.</span></span>
                     </label>
+                    <input type="hidden" name="english_copy_form" value="1">
+                    <label class="flex gap-2 items-start text-secondary">
+                        <input type="checkbox" name="english_copy_removal" value="1" class="mt-1"{{if .Config.Options.EnglishCopyFor "removal"}} checked{{end}}>
+                        <span>Add the English text to translated removal requests <span class="block text-muted text-xs">A removal letter written in the broker's language is followed by the same letter in English, so a broker that prefers English, or a translation that is not perfect, is covered. Letters that are already in English are not repeated.</span></span>
+                    </label>
+                    <label class="flex gap-2 items-start text-secondary">
+                        <input type="checkbox" name="english_copy_followup" value="1" class="mt-1"{{if .Config.Options.EnglishCopyFor "followup"}} checked{{end}}>
+                        <span>Add the English text to translated follow-up letters <span class="block text-muted text-xs">Same for the follow-up letter to a broker that never replied.</span></span>
+                    </label>
+                    <label class="flex gap-2 items-start text-secondary">
+                        <input type="checkbox" name="english_copy_complaint" value="1" class="mt-1"{{if .Config.Options.EnglishCopyFor "complaint"}} checked{{end}}>
+                        <span>Add the English text to translated complaint letters <span class="block text-muted text-xs">A complaint written in the authority's language is followed by the same complaint in English.</span></span>
+                    </label>
                     <label class="flex gap-2 items-start text-secondary">
                         <input type="checkbox" name="manual_send" value="1" class="mt-1"{{if .Config.IsManualSend}} checked{{end}}>
                         <span>I send the emails myself <span class="block text-muted text-xs">Delistd renders each email for you to send from your own mail client and you mark it sent. No email account needed; any saved one is kept.</span></span>

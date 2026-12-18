@@ -4,6 +4,9 @@
 package web
 
 import (
+	"archive/zip"
+	"bytes"
+	"io"
 	"net/http"
 	"net/http/httptest"
 	"net/url"
@@ -429,5 +432,80 @@ func TestSettingsRegionNote(t *testing.T) {
 	}
 	if strings.Contains(page("GB", []string{"eu"}), "with only EU checked") {
 		t.Error("note should vanish once regions are set")
+	}
+}
+
+func TestHandleSettingsOptionsEnglishCopy(t *testing.T) {
+	s := newTestServer(t, testConfig())
+	s.configPath = filepath.Join(t.TempDir(), "config.yaml")
+	post := func(kinds ...string) {
+		form := validOptions()
+		form.Set("english_copy_form", "1")
+		for _, k := range kinds {
+			form.Set("english_copy_"+k, "1")
+		}
+		postOptions(t, s, form)
+	}
+	post("removal", "followup") // the boxes as rendered for an unset key: stays unset
+	if s.getConfig().Options.EnglishCopy != nil {
+		t.Errorf("saving the default selection must keep the key unset, got %#v", s.getConfig().Options.EnglishCopy)
+	}
+	post("removal", "complaint")
+	o := s.getConfig().Options
+	if !o.EnglishCopyFor("removal") || o.EnglishCopyFor("followup") || !o.EnglishCopyFor("complaint") {
+		t.Errorf("selection not saved: %#v", o.EnglishCopy)
+	}
+	post()
+	o = s.getConfig().Options
+	if o.EnglishCopy == nil || o.EnglishCopyFor("removal") || o.EnglishCopyFor("followup") {
+		t.Errorf("unticking everything must switch it off, not reset it: %#v", o.EnglishCopy)
+	}
+	// a post from a page without the boxes leaves the setting alone
+	postOptions(t, s, validOptions())
+	if s.getConfig().Options.EnglishCopy == nil {
+		t.Error("a form without english_copy_form changed the setting")
+	}
+}
+
+func TestSettingsEnglishCopyDrivesTheDraftPreview(t *testing.T) {
+	s := smokeServer(t)
+	s.getConfig().Profiles[0].Country = "FR"
+	s.configPath = filepath.Join(t.TempDir(), "config.yaml")
+	draft := func() string {
+		for i := range s.brokers().Brokers { // saving settings may reload the list
+			s.brokers().Brokers[i].Language = "de"
+		}
+		rec := httptest.NewRecorder()
+		s.setupRouter().ServeHTTP(rec, loopbackRequest(http.MethodGet, "/export/drafts.zip", nil))
+		zr, err := zip.NewReader(bytes.NewReader(rec.Body.Bytes()), int64(rec.Body.Len()))
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, f := range zr.File {
+			if f.Name == "spokeo.eml" {
+				rc, _ := f.Open()
+				b, _ := io.ReadAll(rc)
+				_ = rc.Close()
+				return string(b)
+			}
+		}
+		names := []string{}
+		for _, f := range zr.File {
+			names = append(names, f.Name)
+		}
+		t.Fatalf("no spokeo.eml in the zip (%d %v)", rec.Code, names)
+		return ""
+	}
+	if strings.Contains(draft(), "English version") {
+		t.Fatal("copy on before it was switched on")
+	}
+	form := validOptions()
+	form.Set("template", "gdpr")
+	form.Set("broker_list", "full")
+	form.Set("english_copy_form", "1")
+	form.Set("english_copy_removal", "1")
+	postOptions(t, s, form)
+	if got := draft(); !strings.Contains(got, "English version") || !strings.Contains(got, "Dear Spokeo privacy team") {
+		t.Errorf("combined letter missing from the draft:\n%s", got)
 	}
 }
