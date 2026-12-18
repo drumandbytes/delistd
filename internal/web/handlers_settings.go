@@ -398,21 +398,11 @@ func (s *Server) handleSettingsOptions(w http.ResponseWriter, r *http.Request) {
 	o.MinimalDetails = r.FormValue("minimal_details") != ""
 	o.FollowUp = r.FormValue("followup") != ""
 	if r.Form.Has("english_copy_form") { // a post from an older page leaves it alone
-		var picked config.KindList
-		isDefault := true
+		o.EnglishCopy = nil
 		for _, k := range config.EnglishCopyKinds {
-			on := r.FormValue("english_copy_"+k) != ""
-			if on {
-				picked = append(picked, k)
+			if r.FormValue("english_copy_"+k) != "" {
+				o.EnglishCopy = append(o.EnglishCopy, k)
 			}
-			isDefault = isDefault && on == slices.Contains(config.DefaultEnglishCopy, k)
-		}
-		if picked == nil {
-			picked = config.KindList{} // all unticked: off, not "default"
-		}
-		// keep an unset key unset while the boxes still show the default
-		if o.EnglishCopy != nil || !isDefault {
-			o.EnglishCopy = picked
 		}
 	}
 	if r.Form.Has("broker_file") { // a post from an older page leaves these alone

@@ -309,11 +309,10 @@ func inboxEnabledKey() Key {
 	return k
 }
 
-// englishCopyKey is options.english_copy. Blank resets it to the default; "none"
-// turns the English copy off.
+// englishCopyKey is options.english_copy. Blank or "none" turns it off.
 func englishCopyKey() Key {
 	return Key{Name: "options.english_copy", Type: KeyList,
-		Help: "Letter kinds that also carry the English text after a translated letter (" + strings.Join(EnglishCopyKinds, ", ") + "); empty resets to the default, none turns it off",
+		Help: "Letter kinds that also carry the English text after a translated letter (" + strings.Join(EnglishCopyKinds, ", ") + "); off by default, empty or none turns it off",
 		Get: func(c *Config) string {
 			var out []string
 			for _, k := range EnglishCopyKinds {
@@ -324,13 +323,8 @@ func englishCopyKey() Key {
 			return strings.Join(out, ",")
 		},
 		Set: func(c *Config, v string) error {
-			v = strings.ToLower(strings.TrimSpace(v))
-			if v == "" {
-				c.Options.EnglishCopy = nil
-				return nil
-			}
-			out := KindList{}
-			for _, s := range strings.Split(v, ",") {
+			var out []string
+			for _, s := range strings.Split(strings.ToLower(v), ",") {
 				s = strings.TrimSpace(s)
 				if s == "" || s == "none" {
 					continue

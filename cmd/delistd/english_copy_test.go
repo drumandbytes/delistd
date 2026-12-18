@@ -31,14 +31,13 @@ func TestDraftEnglishCopy(t *testing.T) {
 		}
 		return out
 	}
-	both := draft("") // the key is absent: default is removal and follow-up
+	if strings.Contains(draft(""), "English version") {
+		t.Error("the key is absent: the copy must be off")
+	}
+	both := draft("  english_copy: [removal]\n")
 	mustContain(t, both, "Sehr geehrtes", "English version", "Dear Acme DE privacy team")
 	if !strings.Contains(both, " / GDPR Data Erasure Request") {
 		t.Errorf("subject lacks the English half:\n%s", both)
-	}
-	off := draft("  english_copy: []\n")
-	if strings.Contains(off, "English version") {
-		t.Errorf("explicit empty list still added the copy:\n%s", off)
 	}
 	if strings.Contains(draft("  english_copy: [complaint]\n"), "English version") {
 		t.Error("a list without removal must not add the copy to a removal letter")
