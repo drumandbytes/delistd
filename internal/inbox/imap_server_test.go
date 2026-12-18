@@ -362,3 +362,60 @@ func TestOperationsFailWhenTheConnectionIsGone(t *testing.T) {
 		}
 	}
 }
+
+// A helpdesk or privacy platform answers for the broker from its own domain.
+// The reply is attributed through the Message-ID it quotes, filed under the
+// profile that sent that request, and archived, but a "success" from an
+// unauthenticated foreign domain is held for review.
+func TestScanAndStoreMatchesReplyByThread(t *testing.T) {
+	f := newIMAPFixture(t, true)
+	f.cfg.AutoArchive = true
+	now := time.Now()
+	f.DeliverWithHeaders(t, "INBOX", "noreply@m.onetrust.example", "Your request", "We have deleted your personal data from our systems.", now,
+		"In-Reply-To: <SENT-1@delistd.example>")
+	f.DeliverWithHeaders(t, "INBOX", "noreply@m.onetrust.example", "Newsletter", "We have deleted your personal data from our systems.", now,
+		"In-Reply-To: <unrelated@elsewhere.example>")
+	f.DeliverWithHeaders(t, "INBOX", "noreply@m.onetrust.example", "Thread via References", "Please complete our opt-out form at https://www.globex.example/optout", now,
+		"References: <other@x> <sent-2@delistd.example>")
+	before := f.Count(t, "INBOX")
+	m := f.connect(t)
+
+	store, err := history.NewStore(filepath.Join(t.TempDir(), "history.db"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = store.Close() }()
+	for _, r := range []history.Record{
+		{ProfileID: "jane", BrokerID: "acme", BrokerName: "Acme", Email: "privacy@acme.example", MessageID: "<sent-1@delistd.example>"},
+		{ProfileID: "jane", BrokerID: "globex", BrokerName: "Globex", Email: "dpo@globex.example", MessageID: "<sent-2@delistd.example>"},
+	} {
+		r.Template, r.Status, r.SentAt = "gdpr", history.StatusSent, now.Add(-time.Hour)
+		if err := store.Add(&r); err != nil {
+			t.Fatal(err)
+		}
+	}
+
+	res, err := m.ScanAndStore(context.Background(), store, ScanOptions{Days: 7})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if res.Summary.Total != 2 || res.Archived != 2 {
+		t.Fatalf("result = %+v", res)
+	}
+	got, _ := store.GetBrokerResponses("jane", "", false, 10)
+	byBroker := map[string]history.BrokerResponse{}
+	for _, r := range got {
+		byBroker[r.BrokerID] = r
+	}
+	if len(byBroker) != 2 || byBroker["acme"].BrokerID == "" || byBroker["globex"].BrokerID == "" {
+		t.Fatalf("responses = %+v", got)
+	}
+	// the unrelated mail from the same foreign sender stays in INBOX, unrecorded
+	if f.Count(t, "INBOX") != before-2 {
+		t.Errorf("INBOX has %d messages, was %d, want 2 archived", f.Count(t, "INBOX"), before)
+	}
+	// success from a foreign, unauthenticated sender is not trusted
+	if !byBroker["acme"].NeedsReview {
+		t.Errorf("foreign-domain success was trusted: %+v", byBroker["acme"])
+	}
+}

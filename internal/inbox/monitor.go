@@ -11,10 +11,12 @@ import (
 	"net"
 	"strconv"
 	"strings"
+	"sync/atomic"
 	"time"
 
 	"github.com/drumandbytes/delistd/internal/broker"
 	"github.com/drumandbytes/delistd/internal/config"
+	"github.com/drumandbytes/delistd/internal/history"
 	"github.com/drumandbytes/delistd/internal/oauth"
 	"github.com/emersion/go-imap/client"
 )
@@ -23,8 +25,9 @@ import (
 type Monitor struct {
 	config  config.InboxConfig
 	client  *client.Client
-	brokers map[string]broker.Broker // by the domain mail comes from; by full address for a free-mail broker
-	stop    func() bool              // cancels the ctx watcher that closes the connection; see Connect
+	brokers map[string]broker.Broker                         // by the domain mail comes from; by full address for a free-mail broker
+	stop    func() bool                                      // cancels the ctx watcher that closes the connection; see Connect
+	threads atomic.Pointer[map[string]history.MessageBroker] // sent Message-ID -> broker, see LoadThreads
 }
 
 // freeMail domains host unrelated senders, so a broker on one (a gmail.com
@@ -54,6 +57,35 @@ func (m *Monitor) brokerFor(from, domain string) (broker.Broker, bool) {
 	return b, ok
 }
 
+// LoadThreads reads the Message-IDs of the requests we sent, so mail from a
+// sender that is not a broker's own domain (a helpdesk or privacy platform
+// answering for it) is still attributed when it quotes one of them. Without a
+// call, mail is matched by sender domain only. A failure is logged and leaves
+// the monitor domain-only.
+func (m *Monitor) LoadThreads(store *history.Store) {
+	threads, err := store.BrokersByMessageID()
+	if err != nil {
+		log.Printf("Warning: failed to load sent message ids, matching replies by sender domain only: %v", err)
+		return
+	}
+	m.threads.Store(&threads)
+}
+
+// threadBroker finds the broker of the request that e quotes in In-Reply-To
+// or References. Only someone who saw our Message-ID can quote it.
+func (m *Monitor) threadBroker(e *Email) (history.MessageBroker, bool) {
+	threads := m.threads.Load()
+	if threads == nil {
+		return history.MessageBroker{}, false
+	}
+	for _, id := range append([]string{e.InReplyTo}, e.References...) {
+		if b, ok := (*threads)[history.NormalizeMessageID(id)]; ok {
+			return b, true
+		}
+	}
+	return history.MessageBroker{}, false
+}
+
 type Email struct {
 	UID        uint32 // the IMAP UID, for moving or deleting it afterwards
 	MessageID  string
@@ -73,8 +105,12 @@ type Email struct {
 	HTMLBody   string
 	ReceivedAt time.Time // the Date header: the sender sets it
 	Arrived    time.Time // IMAP INTERNALDATE, set by the server; zero if not fetched
-	BrokerID   string    // set when the sender is a known broker
+	BrokerID   string    // set when the sender is a known broker, or the mail quotes a request we sent
 	BrokerName string
+	// ThreadMatched is set when the broker was found only through a quoted
+	// Message-ID because the sender's domain is not the broker's (a helpdesk or
+	// privacy platform answering for it).
+	ThreadMatched bool
 }
 
 func NewMonitor(cfg config.InboxConfig, brokerList []broker.Broker) *Monitor {

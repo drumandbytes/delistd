@@ -143,3 +143,28 @@ func TestPrunesStaleRows(t *testing.T) {
 		t.Errorf("old attempts left = %d, want only the unknown one", n)
 	}
 }
+
+func TestBrokersByMessageID(t *testing.T) {
+	s := newTestStore(t)
+	now := time.Now()
+	for _, r := range []Record{
+		{ProfileID: "alice", BrokerID: "spokeo", BrokerName: "Spokeo", MessageID: "<AAA@x.example>", SentAt: now.Add(-48 * time.Hour)},
+		{ProfileID: "bob", BrokerID: "acme", BrokerName: "Acme", MessageID: "<bbb@x.example>", SentAt: now.Add(-24 * time.Hour)},
+		{ProfileID: "bob", BrokerID: "nomsg", BrokerName: "No id", MessageID: "", SentAt: now},
+	} {
+		r.Email, r.Template, r.Status = "p@x.example", "gdpr", StatusSent
+		if err := s.Add(&r); err != nil {
+			t.Fatal(err)
+		}
+	}
+	got, err := s.BrokersByMessageID()
+	if err != nil || len(got) != 2 {
+		t.Fatalf("got %v, %v", got, err)
+	}
+	if b := got["aaa@x.example"]; b.ID != "spokeo" || b.Name != "Spokeo" {
+		t.Errorf("aaa = %+v", b)
+	}
+	if got[NormalizeMessageID(" <BBB@x.example> ")].ID != "acme" {
+		t.Errorf("bbb = %+v", got)
+	}
+}

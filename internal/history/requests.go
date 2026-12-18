@@ -284,6 +284,41 @@ func (s *Store) ResolveProfileForReply(brokerID string, refs []string) (string, 
 	return s.ResolveProfileForBroker(brokerID)
 }
 
+// MessageBroker is the broker a sent request went to.
+type MessageBroker struct{ ID, Name string }
+
+// BrokersByMessageID maps each recorded outgoing Message-ID (lower-case, no
+// angle brackets) to the broker that request went to, so a reply can be
+// traced to its broker by the id it quotes. When an id repeats, the newest
+// request wins.
+func (s *Store) BrokersByMessageID() (map[string]MessageBroker, error) {
+	rows, err := s.query(`SELECT message_id, broker_id, broker_name FROM removal_requests
+		WHERE message_id IS NOT NULL AND message_id <> '' AND broker_id <> ''
+		ORDER BY sent_at ASC, id ASC`)
+	if err != nil {
+		return nil, fmt.Errorf("failed to query message ids: %w", err)
+	}
+	defer func() { _ = rows.Close() }()
+	out := map[string]MessageBroker{}
+	for rows.Next() {
+		var id string
+		var b MessageBroker
+		if err := rows.Scan(&id, &b.ID, &b.Name); err != nil {
+			return nil, fmt.Errorf("failed to scan message id: %w", err)
+		}
+		if id = NormalizeMessageID(id); id != "" {
+			out[id] = b
+		}
+	}
+	return out, rows.Err()
+}
+
+// NormalizeMessageID lower-cases a Message-ID and strips whitespace and angle
+// brackets, the form the lookups above compare in.
+func NormalizeMessageID(id string) string {
+	return strings.ToLower(strings.Trim(strings.TrimSpace(id), "<>"))
+}
+
 // HasMessageID reports whether one of the profile's requests to brokerID
 // carries one of ids (compared without angle brackets, case-insensitively).
 func (s *Store) HasMessageID(profileID, brokerID string, ids []string) bool {

@@ -129,11 +129,15 @@ func markUnverified(store *history.Store, profileID string, e *Email, c *Classif
 	if c.Type != ResponseSuccess && c.Type != ResponseNoData {
 		return false
 	}
-	if e.Authenticated() || inRecordedThread(store, profileID, e) {
+	if e.Authenticated() || (!e.ThreadMatched && inRecordedThread(store, profileID, e)) {
 		return false
 	}
 	c.NeedsReview = true
 	c.Confidence = min(c.Confidence, 0.5)
-	c.Reason += " (sender not verified: no passing DMARC/DKIM and no reply to our message; review before trusting)"
+	if e.ThreadMatched {
+		c.Reason += " (sender is not the broker's own domain and not verified: no passing DMARC/DKIM; it quotes our message, which is how it was matched; review before trusting)"
+	} else {
+		c.Reason += " (sender not verified: no passing DMARC/DKIM and no reply to our message; review before trusting)"
+	}
 	return true
 }

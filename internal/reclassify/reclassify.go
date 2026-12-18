@@ -124,6 +124,7 @@ func backfillBodies(ctx context.Context, store *history.Store, inboxes []config.
 	var all []inbox.Email
 	for _, inboxCfg := range inboxes {
 		monitor := inbox.NewMonitor(inboxCfg, brokers)
+		monitor.LoadThreads(store)
 		fetchCtx, cancel := context.WithTimeout(ctx, 60*time.Second)
 		if err := monitor.Connect(fetchCtx); err != nil {
 			log.Printf("Warning: failed to connect to IMAP for body fetch: %v", err)

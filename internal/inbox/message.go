@@ -74,6 +74,8 @@ func (m *Monitor) parseMessage(msg *imap.Message, section *imap.BodySectionName)
 	}
 	if b, ok := m.brokerFor(e.From, e.FromDomain); ok {
 		e.BrokerID, e.BrokerName = b.ID, b.Name
+	} else if b, ok := m.threadBroker(e); ok {
+		e.BrokerID, e.BrokerName, e.ThreadMatched = b.ID, b.Name, true
 	}
 
 	raw := msg.GetBody(section)

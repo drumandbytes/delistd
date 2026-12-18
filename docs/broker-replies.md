@@ -23,6 +23,8 @@ review-status file here.
 
 **Minimal letters.** With `options.minimal_details` on, letters carry only name, email and country, so expect more "we need more information to find you" replies. Answer those by hand with the extra detail the broker asks for; that is the intended trade-off, not a broker fault.
 
+**Replies from another domain.** A reply is matched to a broker by its sender's domain first. A privacy platform or helpdesk (OneTrust, Zendesk, Jira) answering from its own domain is matched through the `Message-ID` it quotes in `In-Reply-To` or `References`: the broker is the one whose request carried that id. Because the quoted id is how the reply was found, a success or "no data held" from such a sender still needs a passing `dmarc` or `dkim` result, or it is held for review. A reply from another domain that quotes nothing of ours (many ticket systems send their first acknowledgement as a new thread) is still not matched, and neither is one for a request without a stored `Message-ID`, such as one marked sent by hand.
+
 **Which profile gets a reply.** When several profiles share a mailbox, a reply is filed under the profile whose email carried the `Message-ID` it quotes (`In-Reply-To` or `References`). A reply that quotes none goes to the profile that most recently emailed that broker.
 
 **Connection limits.** `monitor` gives each inbox 30 seconds to connect, 60 seconds per IMAP command and 5 minutes in all, so a hung server cannot stall a scan.
