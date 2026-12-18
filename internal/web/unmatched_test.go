@@ -4,8 +4,8 @@
 package web
 
 import (
+	"html"
 	"net/http"
-	"net/http/httptest"
 	"net/url"
 	"regexp"
 	"strings"
@@ -16,16 +16,6 @@ import (
 	"github.com/drumandbytes/delistd/internal/history"
 	"github.com/drumandbytes/delistd/internal/imaptest"
 )
-
-func postForm(t *testing.T, s *Server, path string, v url.Values) string {
-	t.Helper()
-	req := loopbackRequest(http.MethodPost, path, strings.NewReader(v.Encode()))
-	req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
-	req.Header.Set("HX-Request", "true")
-	rec := httptest.NewRecorder()
-	s.setupRouter().ServeHTTP(rec, req)
-	return rec.Body.String()
-}
 
 func TestUnmatchedListAndAttach(t *testing.T) {
 	imap := imaptest.StartWith(t, imaptest.Options{Move: false})
@@ -53,18 +43,18 @@ func TestUnmatchedListAndAttach(t *testing.T) {
 	if m == nil {
 		t.Fatalf("no message id:\n%s", body)
 	}
-	id := strings.NewReplacer("&lt;", "<", "&gt;", ">", "&amp;", "&", "&#34;", `"`).Replace(m[1])
+	id := html.UnescapeString(m[1])
 
-	if out := postForm(t, s, "/api/inbox/unmatched/attach", url.Values{"message_id": {id}}); !strings.Contains(out, "Pick a broker") {
+	if out := do(t, s, http.MethodPost, "/api/inbox/unmatched/attach", true, url.Values{"message_id": {id}}).Body.String(); !strings.Contains(out, "Pick a broker") {
 		t.Errorf("no broker: %s", out)
 	}
-	if out := postForm(t, s, "/api/inbox/unmatched/attach", url.Values{"message_id": {id}, "broker": {"nope"}}); !strings.Contains(out, "unknown broker") {
+	if out := do(t, s, http.MethodPost, "/api/inbox/unmatched/attach", true, url.Values{"message_id": {id}, "broker": {"nope"}}).Body.String(); !strings.Contains(out, "unknown broker") {
 		t.Errorf("unknown broker: %s", out)
 	}
-	if out := postForm(t, s, "/api/inbox/unmatched/attach", url.Values{"message_id": {"<nope@x>"}, "broker": {"acme"}}); !strings.Contains(out, "no longer in the unmatched list") {
+	if out := do(t, s, http.MethodPost, "/api/inbox/unmatched/attach", true, url.Values{"message_id": {"<nope@x>"}, "broker": {"acme"}}).Body.String(); !strings.Contains(out, "no longer in the unmatched list") {
 		t.Errorf("unknown message: %s", out)
 	}
-	if out := postForm(t, s, "/api/inbox/unmatched/attach", url.Values{"message_id": {id}, "broker": {"acme"}}); !strings.Contains(out, "Filed under acme") {
+	if out := do(t, s, http.MethodPost, "/api/inbox/unmatched/attach", true, url.Values{"message_id": {id}, "broker": {"acme"}}).Body.String(); !strings.Contains(out, "Filed under acme") {
 		t.Fatalf("attach: %s", out)
 	}
 	if body := do(t, s, http.MethodPost, "/api/inbox/unmatched", true).Body.String(); !strings.Contains(body, "No unmatched replies found") {

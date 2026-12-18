@@ -13,12 +13,13 @@ import (
 	"strings"
 	"time"
 
+	"github.com/drumandbytes/delistd/internal/broker"
 	"github.com/drumandbytes/delistd/internal/inbox"
 )
 
 // unmatchedMonitor connects to the active profile's inbox for the two
 // unmatched-reply endpoints; ok is false once it has written the error.
-func (s *Server) unmatchedMonitor(w http.ResponseWriter, r *http.Request, timeout time.Duration) (ctx context.Context, m *inbox.Monitor, days int, done func(), ok bool) {
+func (s *Server) unmatchedMonitor(w http.ResponseWriter, r *http.Request) (ctx context.Context, m *inbox.Monitor, days int, done func(), ok bool) {
 	if !s.inboxConfigured(r) {
 		writeScanAlert(w, "warning", "Inbox monitoring is not configured.", "Set it up in Settings first.")
 		return nil, nil, 0, nil, false
@@ -30,7 +31,7 @@ func (s *Server) unmatchedMonitor(w http.ResponseWriter, r *http.Request, timeou
 	if days, ok = formDays(w, r, 30); !ok {
 		return nil, nil, 0, nil, false
 	}
-	ctx, cancel := context.WithTimeout(r.Context(), timeout)
+	ctx, cancel := context.WithTimeout(r.Context(), 60*time.Second)
 	m = inbox.NewMonitor(s.getConfig().InboxForProfile(s.activeProfile(r)), s.brokers().Brokers)
 	if err := m.Connect(ctx); err != nil {
 		cancel()
@@ -43,7 +44,7 @@ func (s *Server) unmatchedMonitor(w http.ResponseWriter, r *http.Request, timeou
 // handleAPIUnmatched is `delistd monitor --unmatched`: list mail that looks
 // like a reply but matched no broker, each with a box to name its broker.
 func (s *Server) handleAPIUnmatched(w http.ResponseWriter, r *http.Request) {
-	ctx, m, days, done, ok := s.unmatchedMonitor(w, r, 60*time.Second)
+	ctx, m, days, done, ok := s.unmatchedMonitor(w, r)
 	if !ok {
 		return
 	}
@@ -61,12 +62,11 @@ func (s *Server) handleAPIUnmatched(w http.ResponseWriter, r *http.Request) {
 	fmt.Fprintf(&b, `<div class="alert alert-info"><strong>%d unmatched reply(ies).</strong>
 		<p class="mt-1 text-sm">Delistd could not tell which broker these answer. Read one, then type the broker and file it: a reply you file counts as coming from that broker.</p>
 		<datalist id="unmatched-brokers">`, len(list))
-	var brokers []string
-	for _, br := range s.brokers().Brokers {
-		brokers = append(brokers, fmt.Sprintf(`<option value="%s">%s</option>`, template.HTMLEscapeString(br.ID), template.HTMLEscapeString(br.Name)))
+	sorted := append([]broker.Broker(nil), s.brokers().Brokers...)
+	sort.Slice(sorted, func(i, j int) bool { return sorted[i].Name < sorted[j].Name })
+	for _, br := range sorted {
+		fmt.Fprintf(&b, `<option value="%s">%s</option>`, template.HTMLEscapeString(br.ID), template.HTMLEscapeString(br.Name))
 	}
-	sort.Strings(brokers)
-	b.WriteString(strings.Join(brokers, ""))
 	b.WriteString(`</datalist><ul class="mt-3 space-y-3">`)
 	for _, e := range list {
 		id := template.HTMLEscapeString(e.MessageID)
@@ -93,7 +93,7 @@ func (s *Server) handleAPIUnmatchedAttach(w http.ResponseWriter, r *http.Request
 		writeScanAlert(w, "error", "Pick a broker for this reply.", "")
 		return
 	}
-	ctx, m, days, done, ok := s.unmatchedMonitor(w, r, 60*time.Second)
+	ctx, m, days, done, ok := s.unmatchedMonitor(w, r)
 	if !ok {
 		return
 	}

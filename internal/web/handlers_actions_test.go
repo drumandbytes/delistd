@@ -7,6 +7,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"io"
 	"net/http"
 	"net/http/httptest"
 	"net/url"
@@ -21,9 +22,16 @@ import (
 	"github.com/drumandbytes/delistd/internal/schedule"
 )
 
-func do(t *testing.T, s *Server, method, target string, hx bool) *httptest.ResponseRecorder {
+func do(t *testing.T, s *Server, method, target string, hx bool, form ...url.Values) *httptest.ResponseRecorder {
 	t.Helper()
-	req := loopbackRequest(method, target, nil)
+	var body io.Reader
+	if len(form) > 0 {
+		body = strings.NewReader(form[0].Encode())
+	}
+	req := loopbackRequest(method, target, body)
+	if body != nil {
+		req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+	}
 	if hx {
 		req.Header.Set("HX-Request", "true")
 	}
