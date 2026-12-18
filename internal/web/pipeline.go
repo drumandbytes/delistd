@@ -359,6 +359,8 @@ var inboxActions = []inboxAction{
 		Tip: "Re-analyzes previously scanned emails to extract form URLs that may have been missed. Use if forms aren't showing up."},
 	{ID: "bounces-btn", Class: "btn btn-secondary", Post: "/api/inbox/bounces", Label: "Check bounces", DaysID: "bounce-days", DaysDefault: 30, TipWidth: "w-64",
 		Tip: "Looks for undeliverable-mail notices for brokers you emailed, and lets you clear their dead addresses. Bounces from unverified senders are listed but never cleared automatically."},
+	{ID: "unmatched-btn", Class: "btn btn-secondary", Post: "/api/inbox/unmatched", Label: "Unmatched replies", DaysID: "unmatched-days", DaysDefault: 30, TipWidth: "w-64",
+		Tip: "Lists mail that looks like a reply to a removal request but could not be matched to a broker, so you can file each one under the right broker by hand."},
 }
 
 // pipelineSteps are the numbered instructions under "How to track broker responses";

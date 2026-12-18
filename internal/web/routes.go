@@ -165,6 +165,8 @@ func (s *Server) apiRoutes() []route {
 		{mPost, "/inbox/reclassify", long(s.handleAPIReclassify)},
 		{mPost, "/inbox/bounces", long(s.handleAPIBounces)},
 		{mPost, "/inbox/bounces/clear", long(s.handleAPIBouncesClear)},
+		{mPost, "/inbox/unmatched", long(s.handleAPIUnmatched)},
+		{mPost, "/inbox/unmatched/attach", long(s.handleAPIUnmatchedAttach)},
 		{mPost, "/profile", s.handleAPISwitchProfile},
 		{mPost, "/lang", s.handleAPISetLang},
 		{mPost, "/notices/ack", s.handleAPIAckNotice},

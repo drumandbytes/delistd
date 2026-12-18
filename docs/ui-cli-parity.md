@@ -20,7 +20,7 @@ The web UI is available in 35 languages (footer picker, else the browser's langu
 | Add brokers | `add-broker` | Add broker |
 | Check for and apply broker list updates | `update-brokers --check`, `--force` | Settings, Broker List: Check, Update, and Apply anyway after a refusal |
 | Read replies | `monitor [--days]` | Inbox scan and rescan, with a days field |
-| Attach an unmatched reply to a broker | `monitor --unmatched`, `monitor --attach <message-id> --broker <id>` | CLI only until the Pipeline page gets its list (planned). MCP can list them (`list_unmatched_replies`) but never attach: attaching vouches for a sender |
+| Attach an unmatched reply to a broker | `monitor --unmatched`, `monitor --attach <message-id> --broker <id>` | Pipeline, Unmatched replies (days field) lists them; type the broker and File under this broker attaches one. MCP can list them (`list_unmatched_replies`) but never attach: attaching vouches for a sender |
 | Pipeline status | `pipeline` | Pipeline |
 | What needs you: forms, tasks, replies to review | `pipeline tasks`, `pipeline task <id> complete\|skip`, `pipeline form <broker> complete\|skip` | Tasks, Forms |
 | Answer a broker that asks for a mobile advertising ID | `pipeline reply-adid <id> [--label] [--send]` | Response review, "Reply with advertising ID" |
@@ -45,7 +45,7 @@ The web UI is available in 35 languages (footer picker, else the browser's langu
 |---|---|---|
 | Dashboard (`/`) | Welcome, response pipeline, coverage progress, recent activity | `status`, `pipeline` |
 | Brokers (`/brokers`) | List with filters, per-broker send, exclude, mark sent or bounced, Send to All, the email page (`/brokers/<id>/email`), drafts download, "+ Add broker" (`/brokers/new`) | `list-brokers`, `send`, `draft`, `mark-sent`, `mark-bounced`, `add-broker` |
-| Pipeline (`/pipeline`) | Status cards, response filters and search, response review and setting a reply's type by hand (`/pipeline/responses/<id>`), inbox scan, rescan, reclassify, bounce check | `pipeline`, `monitor`, `cleanup-bounces` |
+| Pipeline (`/pipeline`) | Status cards, response filters and search, response review and setting a reply's type by hand (`/pipeline/responses/<id>`), inbox scan, rescan, reclassify, bounce check, unmatched replies and filing one under a broker | `pipeline`, `monitor`, `cleanup-bounces` |
 | Tasks (`/tasks`) and Forms (`/forms`) | What needs you: forms, confirmation links, notes, screenshots, a helper per task; complete or skip | `fill`, `pipeline` |
 | History (`/history`) | Every request; Export evidence (`/export`), Complaint letters (`/export/complaints.zip`) | `status`, `export`, `complaint` |
 | Accounts (`/accounts`) | The account deletion checklist, marks, the optional deletion email (`/accounts/<id>/email`) | `social` |
