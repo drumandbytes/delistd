@@ -155,7 +155,16 @@ type Engine struct {
 	byName        map[string]*template.Template
 	customSubject *template.Template // nil = use the default subject
 	minimal       bool               // letters carry only name, email and country
+	copyRemoval   bool               // translated removal letters carry the English text too
+	copyFollowUp  bool               // same for translated follow-up letters
 }
+
+// EnglishSeparator divides the local text of a translated letter from the
+// English copy after it.
+const EnglishSeparator = "----------------------------------------------------------------\nEnglish version\n----------------------------------------------------------------"
+
+// subjectJoin joins the local and the English subject.
+const subjectJoin = " / "
 
 // NewEngine parses every embedded template.
 func NewEngine() (*Engine, error) {
@@ -242,12 +251,21 @@ func (e *Engine) SetMinimal(on bool) {
 	e.mu.Unlock()
 }
 
+// SetEnglishCopy chooses which translated letters (gdpr.<lang>,
+// gdpr-followup.<lang>) get the English letter appended (options.english_copy).
+func (e *Engine) SetEnglishCopy(removal, followUp bool) {
+	e.mu.Lock()
+	e.copyRemoval, e.copyFollowUp = removal, followUp
+	e.mu.Unlock()
+}
+
 // UseConfig registers the config's custom template, if it has one.
 func (e *Engine) UseConfig(cfg *config.Config) error {
 	if cfg == nil {
 		return nil
 	}
 	e.SetMinimal(cfg.Options.MinimalDetails)
+	e.SetEnglishCopy(cfg.Options.EnglishCopyFor(config.CopyRemoval), cfg.Options.EnglishCopyFor(config.CopyFollowUp))
 	return e.SetCustom(cfg.Options.CustomTemplate)
 }
 
@@ -283,7 +301,38 @@ func (e *Engine) RenderFollowUpAt(name string, profile config.Profile, b broker.
 	return e.render(name, profile, b, at, original, minimal)
 }
 
+// render is renderOne plus, for a translated letter whose kind is switched on
+// (options.english_copy), the English letter of the same kind after it. The
+// four local-law letters have no English counterpart and never get one.
 func (e *Engine) render(name string, profile config.Profile, b broker.Broker, at, original time.Time, minimal bool) (*Email, error) {
+	local, err := e.renderOne(name, profile, b, at, original, minimal)
+	if err != nil {
+		return nil, err
+	}
+	base, _, translated := strings.Cut(local.Template, ".")
+	if !translated || !localizable(base) {
+		return local, nil
+	}
+	e.mu.RLock()
+	want := e.copyRemoval
+	if history.IsFollowUp(base) {
+		want = e.copyFollowUp
+	}
+	e.mu.RUnlock()
+	if !want {
+		return local, nil
+	}
+	b.Language = "" // the English original
+	en, err := e.renderOne(base, profile, b, at, original, minimal)
+	if err != nil {
+		return nil, err
+	}
+	local.Subject += subjectJoin + en.Subject
+	local.Body = strings.TrimRight(local.Body, "\n") + "\n\n" + EnglishSeparator + "\n\n" + en.Body
+	return local, nil
+}
+
+func (e *Engine) renderOne(name string, profile config.Profile, b broker.Broker, at, original time.Time, minimal bool) (*Email, error) {
 	e.mu.RLock()
 	tmpl, ok := e.byName[name]
 	custom := e.customSubject
