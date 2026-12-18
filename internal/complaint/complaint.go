@@ -17,6 +17,7 @@ import (
 	"github.com/drumandbytes/delistd/internal/dpa"
 	"github.com/drumandbytes/delistd/internal/evidence"
 	"github.com/drumandbytes/delistd/internal/history"
+	emailtmpl "github.com/drumandbytes/delistd/internal/template"
 )
 
 //go:embed templates/*.tmpl
@@ -151,6 +152,11 @@ func Render(lang string, d Data) (string, error) {
 	return buf.String(), nil
 }
 
+func hasTemplate(lang string) bool {
+	_, err := templates.ReadFile("templates/complaint." + lang + ".tmpl")
+	return err == nil
+}
+
 // File is one rendered complaint, addressed to Authority.
 type File struct{ Name, Text, Authority string }
 
@@ -160,6 +166,14 @@ var ErrUnsupported = fmt.Errorf("complaints are drafted for GDPR / UK GDPR autho
 // or every broker past its deadline when ids is empty. lang "" means the
 // authority's language. It returns the language actually used.
 func Generate(r *evidence.EvidenceReport, ids []string, lang string, now time.Time) ([]File, string, error) {
+	return GenerateWith(r, ids, lang, now, false)
+}
+
+// GenerateWith is Generate that, with englishCopy, appends the English
+// complaint after a complaint written in another language (options.english_copy
+// "complaint"). The local-law complaints (BR, MX, AR, ZA) have no English
+// counterpart and are left alone.
+func GenerateWith(r *evidence.EvidenceReport, ids []string, lang string, now time.Time, englishCopy bool) ([]File, string, error) {
 	var files []File
 	used := ""
 	for _, b := range r.Brokers {
@@ -186,6 +200,13 @@ func Generate(r *evidence.EvidenceReport, ids []string, lang string, now time.Ti
 			return nil, "", err
 		}
 		used = key
+		if _, local := localAuthority[key]; englishCopy && !local && key != "en" && hasTemplate(key) {
+			en, err := Render("en", d)
+			if err != nil {
+				return nil, "", err
+			}
+			text = strings.TrimRight(text, "\n") + "\n\n" + emailtmpl.EnglishSeparator + "\n\n" + en
+		}
 		files = append(files, File{"delistd-complaint-" + b.BrokerID + "-" + now.Format(isoDay) + ".txt", text, d.Authority})
 	}
 	return files, used, nil

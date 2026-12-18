@@ -11,6 +11,7 @@ import (
 
 	"github.com/drumandbytes/delistd/internal/dpa"
 	"github.com/drumandbytes/delistd/internal/evidence"
+	emailtmpl "github.com/drumandbytes/delistd/internal/template"
 )
 
 func sample() Data {
@@ -141,5 +142,51 @@ func TestGenerateUsesTheLawOfTheRequest(t *testing.T) {
 	r.Brokers[0].Requests[0].Template = "gdpr"
 	if _, _, err := Generate(r, nil, "", time.Now()); err != ErrUnsupported {
 		t.Errorf("err = %v, want ErrUnsupported", err)
+	}
+}
+
+func TestGenerateWithEnglishCopy(t *testing.T) {
+	sent := time.Date(2026, 1, 5, 0, 0, 0, 0, time.UTC)
+	due := sent.AddDate(0, 0, 30)
+	mk := func(tmpl string) *evidence.EvidenceReport {
+		return &evidence.EvidenceReport{
+			Subject:   evidence.DataSubject{FullName: "Jane Roe", Email: "jane@example.com"},
+			Authority: &dpa.Authority{Code: "DE", Authority: "BfDI", Region: "European Union / EEA"},
+			Brokers: []evidence.BrokerEvidence{{
+				BrokerID: "acme", BrokerName: "Acme Data", PastDeadline: true, DeadlineDate: &due,
+				Requests: []evidence.RequestEvidence{{SentAt: sent, Recipient: "dpo@acme.example", Template: tmpl, Status: "sent"}},
+			}},
+		}
+	}
+	now := time.Date(2026, 3, 1, 0, 0, 0, 0, time.UTC)
+	en, _, err := Generate(mk("gdpr"), nil, "en", now)
+	if err != nil {
+		t.Fatal(err)
+	}
+	plain, key, err := Generate(mk("gdpr"), nil, "", now)
+	if err != nil || key != "de" || strings.Contains(plain[0].Text, emailtmpl.EnglishSeparator) {
+		t.Fatalf("plain: %q %v", key, err)
+	}
+	both, _, err := GenerateWith(mk("gdpr"), nil, "", now, true)
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := strings.TrimRight(plain[0].Text, "\n") + "\n\n" + emailtmpl.EnglishSeparator + "\n\n" + en[0].Text
+	if both[0].Text != want {
+		t.Errorf("combined complaint wrong:\n%s", both[0].Text)
+	}
+	// an English complaint and the local-law ones are never duplicated
+	for _, c := range []struct{ tmpl, lang string }{{"gdpr", "en"}, {"lgpd", ""}, {"popia", ""}, {"lfpdppp", ""}, {"lpdp", ""}} {
+		got, _, err := GenerateWith(mk(c.tmpl), nil, c.lang, now, true)
+		if err != nil {
+			t.Fatalf("%s: %v", c.tmpl, err)
+		}
+		if strings.Contains(got[0].Text, emailtmpl.EnglishSeparator) {
+			t.Errorf("%s/%s was duplicated", c.tmpl, c.lang)
+		}
+	}
+	// an authority language without a template falls back to English: no copy
+	if got, _, err := GenerateWith(mk("gdpr"), nil, "xx", now, true); err != nil || strings.Contains(got[0].Text, emailtmpl.EnglishSeparator) {
+		t.Errorf("fallback duplicated: %v", err)
 	}
 }
