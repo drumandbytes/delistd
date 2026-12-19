@@ -86,6 +86,35 @@ func TestSendStepsStopWhenHistoryFails(t *testing.T) {
 	}
 }
 
+func TestAutoShare(t *testing.T) {
+	separate := config.EmailConfig{SMTP: config.SMTPConfig{Host: "smtp.example.com", Username: "other"}}
+	cfg := config.Config{
+		Email: config.EmailConfig{SMTP: config.SMTPConfig{Host: "smtp.example.com", Username: "shared"}},
+		Profiles: []config.NamedProfile{
+			{ID: "alice"},
+			{ID: "bob"},
+			{ID: "carol", Mail: &config.MailConfig{Email: &separate}},
+		},
+	}
+	for _, tc := range []struct {
+		name    string
+		profile config.NamedProfile
+		limit   int
+		want    int
+	}{
+		{"shared mailbox", cfg.Profiles[0], 50, 25},
+		{"limit below profile count", cfg.Profiles[1], 1, 1},
+		{"separate mailbox", cfg.Profiles[2], 50, 50},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			cfg.Options.DailySendLimit = tc.limit
+			if got := autoShare(&cfg, tc.profile); got != tc.want {
+				t.Errorf("autoShare(%s) = %d, want %d", tc.profile.ID, got, tc.want)
+			}
+		})
+	}
+}
+
 func TestApplyDailyCapAutoBudget(t *testing.T) {
 	store, err := history.NewStore(filepath.Join(t.TempDir(), "history.db"))
 	if err != nil {
