@@ -152,6 +152,12 @@ func runAutoCycle(mode string) error {
 	return cycleErr
 }
 
+// autoShare divides the limit among profiles using the same mailbox.
+// applyDailyCap still enforces the rolling limit when the share rounds up to one.
+func autoShare(cfg *config.Config, p config.NamedProfile) int {
+	return max(1, cfg.Options.DailySendLimit/len(cfg.MailboxProfileIDs(p)))
+}
+
 func autoCycle(cfgPath string, start time.Time) error {
 	cfg, err := config.Load(cfgPath)
 	if err != nil {
@@ -162,14 +168,11 @@ func autoCycle(cfgPath string, start time.Time) error {
 	if cfg.IsManualSend() {
 		fmt.Println("⏭️  send_mode is manual - skipping sends (they need you to send each email by hand).")
 	} else {
-		// runSend reads the --profile global. Give each mailbox group an equal
-		// share of its limit, while rechecking the rolling account budget before
-		// every profile so the account cap remains authoritative.
+		// Select each profile in turn, then restore the flag before monitoring.
 		saved := profileFlag
 		for _, p := range cfg.GetProfiles() {
 			profileFlag = p.ID
-			share := max(1, cfg.Options.DailySendLimit/len(cfg.MailboxProfileIDs(p)))
-			if err := runSendWithBudget(share); err != nil {
+			if err := runSendWithBudget(autoShare(cfg, p)); err != nil {
 				errs = append(errs, fmt.Errorf("send (%s): %w", p.ID, err))
 			}
 		}
