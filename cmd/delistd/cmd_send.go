@@ -170,7 +170,7 @@ func eligibleBrokers(store *history.Store, activeProfile config.NamedProfile, br
 // applyDailyCap enforces the rolling daily send cap so a large list cannot blow
 // past the provider's per-day limit or read as bulk spam. It returns nil
 // brokers when the cap is already used up.
-func applyDailyCap(store *history.Store, cfg *config.Config, activeProfile config.NamedProfile, brokers []broker.Broker) ([]broker.Broker, error) {
+func applyDailyCap(store *history.Store, cfg *config.Config, activeProfile config.NamedProfile, brokers []broker.Broker, autoBudget int) ([]broker.Broker, error) {
 	// Enforce the rolling daily send cap so a large broker list can't blow
 	// past the provider's per-day sending limit or read as bulk-spam
 	// behavior. Skipped entirely for --dry-run and --ignore-daily-limit.
@@ -179,6 +179,11 @@ func applyDailyCap(store *history.Store, cfg *config.Config, activeProfile confi
 		return nil, fmt.Errorf("failed to check daily send count: %w", err)
 	}
 	budget := cfg.Options.DailySendLimit - sentLast24h
+	if autoBudget >= 0 && autoBudget < budget {
+		fmt.Printf("📅 Automatic cycle: this profile's share is %d of the %d-message limit (%d already sent in the last 24h).\n",
+			autoBudget, cfg.Options.DailySendLimit, sentLast24h)
+		budget = autoBudget
+	}
 	if budget <= 0 {
 		fmt.Printf("📅 Daily send limit reached (%d/%d sent in the last 24h). Run again later, or use --ignore-daily-limit to override.\n",
 			sentLast24h, cfg.Options.DailySendLimit)
@@ -292,6 +297,10 @@ func sendLoop(cfg *config.Config, activeProfile config.NamedProfile, emailCfg co
 }
 
 func runSend() error {
+	return runSendWithBudget(-1)
+}
+
+func runSendWithBudget(autoBudget int) error {
 	load := config.Load
 	if dryRun {
 		load = config.LoadWithoutPasswords // nothing logs in during a dry run
@@ -356,7 +365,7 @@ func runSend() error {
 	}
 
 	if !cfg.Options.DryRun && !ignoreDailyLimit {
-		brokers, err = applyDailyCap(store, cfg, activeProfile, brokers)
+		brokers, err = applyDailyCap(store, cfg, activeProfile, brokers, autoBudget)
 		if err != nil || len(brokers) == 0 {
 			return err
 		}

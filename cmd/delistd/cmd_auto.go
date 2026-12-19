@@ -154,12 +154,14 @@ func autoCycle(cfgPath string, start time.Time) error {
 	if cfg.IsManualSend() {
 		fmt.Println("⏭️  send_mode is manual - skipping sends (they need you to send each email by hand).")
 	} else {
-		// runSend reads the --profile global; point it at each profile in
-		// turn and put it back afterwards.
+		// runSend reads the --profile global. Give each mailbox group an equal
+		// share of its limit, while rechecking the rolling account budget before
+		// every profile so the account cap remains authoritative.
 		saved := profileFlag
 		for _, p := range cfg.GetProfiles() {
 			profileFlag = p.ID
-			if err := runSend(); err != nil {
+			share := max(1, cfg.Options.DailySendLimit/len(cfg.MailboxProfileIDs(p)))
+			if err := runSendWithBudget(share); err != nil {
 				errs = append(errs, fmt.Errorf("send (%s): %w", p.ID, err))
 			}
 		}

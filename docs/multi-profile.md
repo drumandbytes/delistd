@@ -51,6 +51,8 @@ Nearly every `history.Store` method takes a `profileID` and filters by it. One i
 
 **Shared daily limit.** The provider's sending limit belongs to the account, so `options.daily_send_limit` is counted per mailbox: `Config.MailboxProfileIDs` lists every profile that sends through the same SMTP host and username (case-insensitive), and `send` counts the last 24 hours of sends from all of them. A profile with its own `mail.email` account counts only itself. Account deletion emails count toward the same total. Profiles sharing one account therefore share one limit, not one each.
 
+Automatic cycles divide each mailbox group's configured limit evenly among the profiles in that group, then recheck the shared rolling limit before each profile. With two profiles and a limit of 50, each profile receives a 25-message automatic-cycle budget. A profile with its own SMTP account receives a share of that account's limit. If the limit is smaller than the number of profiles in a mailbox group, each profile receives a budget of 1 and the rolling mailbox limit still caps the total. Unused profile shares are not carried to another profile or cycle. A manual `send` command keeps the full mailbox budget because it operates on the selected profile only.
+
 ## CLI
 
 The global `--profile <id>` flag goes through `resolveProfile(cfg)` and applies to `send`, `status`, `monitor`, `pipeline`, `fill`, `confirm`, `mark-bounced`, `export`, `draft` and `mark-sent`. `profile list|add|edit|remove` manage the entries. Re-running `init` on an existing config keeps the profiles added with `profile add`, and keeps a `default` entry in sync with the fields you just re-entered.
