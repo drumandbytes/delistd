@@ -1,5 +1,58 @@
 # Changelog
 
+## [3.7.0](https://github.com/drumandbytes/delistd/compare/v3.6.0...v3.7.0) (2026-12-19)
+
+
+### Features
+
+* **auto:** split shared send budget across profiles ([494f055](https://github.com/drumandbytes/delistd/commit/494f0554b58d113f74b05bd6f8b8553a7dffeca8))
+* **brokers:** add 12 UK B2B, people-search and credit data brokers ([e80564d](https://github.com/drumandbytes/delistd/commit/e80564df06adf69d43a2829cb3b579291007bdf5))
+* **brokers:** add 12 UK consumer data and lead-generation brokers ([ff9859e](https://github.com/drumandbytes/delistd/commit/ff9859e7a16d021041223de8d06a473298dc0b61))
+* **brokers:** add 22 UK data brokers to the verified list ([83ffbb2](https://github.com/drumandbytes/delistd/commit/83ffbb2d512bec069f525fc3a896617c11d403ba))
+* **config:** add options.english_copy to choose which translated letters carry an English copy ([c937db4](https://github.com/drumandbytes/delistd/commit/c937db4d333a1b78b7f5bf0fce5bb6ba1333bb3c))
+* **config:** make options.english_copy opt-in ([1ed0adb](https://github.com/drumandbytes/delistd/commit/1ed0adbe587caeb92ba79b9d50ac22f8767b3f9d))
+* **history:** record whether each request was sent with minimal details ([fe793fb](https://github.com/drumandbytes/delistd/commit/fe793fb8f42a8bfb42e36701dda1bb235371154e))
+* **inbox:** attribute replies from another domain through the Message-ID they quote ([3d7b997](https://github.com/drumandbytes/delistd/commit/3d7b997dc0c7eb5e794a79573275c4ff63d74e68)), closes [#448](https://github.com/drumandbytes/delistd/issues/448)
+* **inbox:** list unmatched replies and attach one to a broker by hand ([f1d619d](https://github.com/drumandbytes/delistd/commit/f1d619ddcf3362ae86313f3e6ef776bf016e29e7)), closes [#448](https://github.com/drumandbytes/delistd/issues/448)
+* **inbox:** match replies from a subdomain of a broker's own domain ([23ebb09](https://github.com/drumandbytes/delistd/commit/23ebb09af158b00106e1ad4701dfe8e8e811aef9)), closes [#448](https://github.com/drumandbytes/delistd/issues/448)
+* **letters:** add a UK GDPR letter for GB profiles and sharpen the GDPR wording ([2020bbe](https://github.com/drumandbytes/delistd/commit/2020bbe781fd7a60410480b551fcede885844270))
+* **letters:** add options.minimal_details to send only name, email and country ([6d57a47](https://github.com/drumandbytes/delistd/commit/6d57a473d25d746a9706290b713fdfe1317678d1))
+* **letters:** send a follow-up letter when a broker never replies past the deadline ([dfa1917](https://github.com/drumandbytes/delistd/commit/dfa19173a22371091ff99f8861d43ef11ecc2246))
+* **mcp:** thread-match in scan_inbox and add a read-only list_unmatched_replies tool ([9ad2b26](https://github.com/drumandbytes/delistd/commit/9ad2b269b652d44eabeaa863ade394fa6d39167a)), closes [#448](https://github.com/drumandbytes/delistd/issues/448)
+* **send:** make the resend wait follow the reply stage ([c37f9a1](https://github.com/drumandbytes/delistd/commit/c37f9a15d6f5139c622b45cba2e40b0a9df7345e))
+* **template:** append the English letter to translated removal, follow-up and complaint letters ([df6d433](https://github.com/drumandbytes/delistd/commit/df6d43379cb16e8b6e58ce7fc28313a6eff6d9e7))
+* **web:** add a Settings checkbox and config key for options.followup ([74874e2](https://github.com/drumandbytes/delistd/commit/74874e2119a9bc22d3fef9a5d4dabcc459ffd84a))
+* **web:** add the English copy checkboxes to Settings, with translations ([53da692](https://github.com/drumandbytes/delistd/commit/53da692b417d77034993a4e2e3bb1c567f85a7e0))
+* **web:** list unmatched replies on the Pipeline page and file one under a broker ([f379aa8](https://github.com/drumandbytes/delistd/commit/f379aa848a7e268621df8fd1cd59e581fe2e1420))
+* **web:** name the United Kingdom in the local-law settings and banner text ([6314d3b](https://github.com/drumandbytes/delistd/commit/6314d3b120df4a7fc459facf29338bb36e05d45c))
+* **web:** note broker counts for non-US profiles under Target Regions and in list-brokers ([1a24454](https://github.com/drumandbytes/delistd/commit/1a24454016009726e3280aa3d9277c7806ae5b66))
+
+
+### Bug Fixes
+
+* **brokers:** add the TransUnion UK marketing route and its verified DPO address ([547a12a](https://github.com/drumandbytes/delistd/commit/547a12acbf9f5999ca47983a856ff405648daaa0))
+* **brokers:** align UK broker notes with what each policy says ([29b20de](https://github.com/drumandbytes/delistd/commit/29b20deb75b571c1ed0034d120f8c350e00e6313))
+* **brokers:** clarify driven-marketing-services email spellings and DPO ([cab6ee2](https://github.com/drumandbytes/delistd/commit/cab6ee2439df397ffc5e5ef2a3e85b498ac94262))
+* **brokers:** confirm People Data Labs EU/UK scope from policy section 13 ([cec7b78](https://github.com/drumandbytes/delistd/commit/cec7b78edc8583325588df476659ecf3ed11a467))
+* **brokers:** correct Data Locator, UKPhonebook, MyOffers and CACI notes after recheck ([0ce5f42](https://github.com/drumandbytes/delistd/commit/0ce5f42783c51fc410442cdbbb8693da2e59751a))
+* **brokers:** mark 13 B2B contact databases global, not us or eu ([ae29598](https://github.com/drumandbytes/delistd/commit/ae29598b984514bf25740f052a851cb51f68f1f5))
+* **brokers:** record the MyOffers policy as re-read and confirmed ([adc65fc](https://github.com/drumandbytes/delistd/commit/adc65fc657e5cf73a9cb0a7f1d2b53d9ff129312))
+* **brokers:** refresh UK broker contacts from their privacy pages ([ab31a82](https://github.com/drumandbytes/delistd/commit/ab31a82a27ccf1dbcf3f1b8a943b63d6b5c4f508))
+* **brokers:** reword prospecting-for-gold UK scope to what its pages say ([d0eb613](https://github.com/drumandbytes/delistd/commit/d0eb613ca69a35715162e96ee67e045670847e6c))
+* **brokers:** say what a request can achieve at UK credit, fraud and ID bureaus ([eeb62fb](https://github.com/drumandbytes/delistd/commit/eeb62fbb041b53da6d9a72dcc9c484496d3722fb))
+* **brokers:** scope 1st-locate-uk to GB and spell out its removal routes ([52178b9](https://github.com/drumandbytes/delistd/commit/52178b97a27df4a9ced43dd17fd96379843ea9e1))
+* **brokers:** scope crediva to GB and quote its refusal notice ([d8351ec](https://github.com/drumandbytes/delistd/commit/d8351ecbd1518df97f9ebe206df65d123bbf15aa))
+* **brokers:** scope Equifax marketing to the UK entity and record its objection route ([7474523](https://github.com/drumandbytes/delistd/commit/74745234228b3c07cb882d0f7c455e635b39077e))
+* **brokers:** scope UK-only list sellers to GB ([a4c2523](https://github.com/drumandbytes/delistd/commit/a4c2523c55c6b57fdbe67a3814ce10b6db0fff3d))
+* **brokers:** soften electric-marketing and marketscan notes to what the pages say ([1bd5223](https://github.com/drumandbytes/delistd/commit/1bd5223084528c37339e57936453337c8393cd56))
+* **brokers:** source 118-data-resource address to the ICO entry ([7bf1f34](https://github.com/drumandbytes/delistd/commit/7bf1f341f0dbb3470b511c710849958534efbdb1))
+* **brokers:** tag Lead411 global, separate verified claims in B2B notes ([40952f8](https://github.com/drumandbytes/delistd/commit/40952f88d456782f0a4e64c7be458dcdb283e68a))
+* **brokers:** update Lead411, ProspectBase and Kaspr removal routes ([905e1f5](https://github.com/drumandbytes/delistd/commit/905e1f5618683a5eb5f98d244bb6d14b71054814))
+* **docs:** rename the UK regulator to the Information Commission (ICO) ([e6fbf25](https://github.com/drumandbytes/delistd/commit/e6fbf25425e75e51e52eedb44276a96699cb5b8b))
+* **evidence:** rebuild sent letters with the full profile regardless of minimal_details ([d03e7e9](https://github.com/drumandbytes/delistd/commit/d03e7e9bcfeb1ed13df6ddc480f8b1a6b0c27726))
+* **inbox:** report a failed archive of an attached reply and hide filed mail from the list ([84007ad](https://github.com/drumandbytes/delistd/commit/84007adeb4637472cce9da5f101e4e9bf4762448)), closes [#448](https://github.com/drumandbytes/delistd/issues/448)
+* **letters:** make the UK follow-up a section 164A complaint and tighten its wording ([9f0992f](https://github.com/drumandbytes/delistd/commit/9f0992f8705c571f3c4c1f8693497551ebe41bed))
+
 ## [3.6.0](https://github.com/drumandbytes/delistd/compare/v3.5.0...v3.6.0) (2026-12-12)
 
 
