@@ -4,6 +4,7 @@
 package main
 
 import (
+	"fmt"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -113,8 +114,51 @@ func TestSendStepsStopWhenHistoryFails(t *testing.T) {
 		t.Error("eligibleBrokers ignored a failing history store")
 	}
 	cfg := &config.Config{Options: config.Options{DailySendLimit: 10}}
-	if _, err := applyDailyCap(store, cfg, profile, list); err == nil {
+	if _, err := applyDailyCap(store, cfg, profile, list, -1); err == nil {
 		t.Error("applyDailyCap ignored a failing history store")
+	}
+}
+
+func TestApplyDailyCapAutoBudget(t *testing.T) {
+	store, err := history.NewStore(filepath.Join(t.TempDir(), "history.db"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = store.Close() }()
+	profile := config.NamedProfile{ID: "default"}
+	cfg := &config.Config{Options: config.Options{DailySendLimit: 50}}
+	brokers := make([]broker.Broker, 30)
+	for i := range brokers {
+		brokers[i] = broker.Broker{ID: fmt.Sprintf("b%d", i), Email: fmt.Sprintf("b%d@example.com", i)}
+	}
+
+	got, err := applyDailyCap(store, cfg, profile, brokers, 25)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(got) != 25 {
+		t.Fatalf("auto budget returned %d brokers, want 25", len(got))
+	}
+
+	for i := 0; i < 40; i++ {
+		if err := store.Add(&history.Record{ProfileID: profile.ID, BrokerID: fmt.Sprintf("old%d", i), Status: history.StatusSent, SentAt: time.Now()}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	got, err = applyDailyCap(store, cfg, profile, brokers, 25)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(got) != 10 {
+		t.Fatalf("rolling cap returned %d brokers, want 10", len(got))
+	}
+
+	got, err = applyDailyCap(store, cfg, profile, brokers, -1)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(got) != 10 {
+		t.Fatalf("manual budget returned %d brokers, want 10", len(got))
 	}
 }
 
