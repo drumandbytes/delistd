@@ -368,7 +368,7 @@ func (s *Service) retryApproval(profileID, scope string, in retryInput) (map[str
 		waiting++
 	}
 	if waiting >= maxPendingApprovals {
-		return nil, fmt.Errorf("%d approvals are already waiting for this profile; ask the user to approve or decline them first", waiting)
+		return nil, fmt.Errorf("%d approvals are already waiting for this profile; ask the user to approve them or wait 15 minutes for them to expire", waiting)
 	}
 	id := rand.Text()
 	note := fmt.Sprintf("Let the agent retry action %s on %s. Reason the agent gave: %s", in.ActionKey, scope, in.Reason)
