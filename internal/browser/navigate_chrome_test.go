@@ -130,6 +130,10 @@ func TestNavigateAndFillSubmitsForm(t *testing.T) {
 func TestNavigateAndFillClosesDialogs(t *testing.T) {
 	cfg := chromeConfig(t)
 	cfg.Timeout = 10 * time.Second
+	if os.Getenv("GITHUB_ACTIONS") == "true" {
+		// a shared runner: Windows Chrome took over 10s to close the dialog and detect the captcha
+		cfg.Timeout = 60 * time.Second
+	}
 	b := chromeBrowser(t, cfg)
 	site := newOptOutSite(t, strings.Replace(optOutForm, "<body>",
 		`<body><script>alert("Cookies!");</script>`, 1))
