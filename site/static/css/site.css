@@ -50,7 +50,7 @@ a:active { text-decoration-thickness: 3px; }
 .findbar:hover { border-color: var(--color-ink); color: var(--color-ink); }
 .topbar .btn { min-height: 44px; }
 .topbar .container { position: relative; }
-.topbar nav { align-items: center; flex-wrap: wrap; min-width: 0; }
+.topbar nav { align-items: center; flex-wrap: wrap; min-width: 0; flex-shrink: 0; }
 .topbar nav a, .menu summary { white-space: nowrap; }
 .topbar nav summary.active { text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; text-underline-offset: 0.3em; color: var(--color-ink); }
 
