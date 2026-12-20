@@ -630,3 +630,59 @@ authorities:
       The Executive Regulations (Decision 816 of 2025) were read only in an
       unofficial copy, which has no request or complaint procedure; pdpc.gov.eg
       could not be read.
+  - country: Indonesia
+    code: ID
+    region: Rest of world
+    law: Personal Data Protection Law (UU 27/2022 PDP)
+    authority: Kementerian Komunikasi dan Digital (Komdigi), Direktorat Jenderal Pengawasan Ruang Digital (Ministry of Communication and Digital Affairs, interim supervisor)
+    acronym: Komdigi
+    website: https://www.komdigi.go.id
+    notes: >-
+      The independent data protection agency required by article 58 of the
+      Law has not been established yet (the presidential regulation was
+      reported as submitted to the President in November 2026). Until it
+      exists, Komdigi's Directorate General of Digital Space Supervision
+      performs the supervisory function and runs a PDP complaint service, but
+      no public complaint form or address for it could be confirmed. Once the
+      agency exists, Government Regulation 33/2026 (in force 16 January 2027)
+      article 27 lets you report a controller that did not act on a rights
+      request, and article 189 asks for a written complaint naming yourself,
+      the controller, the provision breached and evidence. Contact the
+      controller first, in writing, with proof of identity attached
+      (article 24 of the Regulation).
+  - country: Taiwan
+    code: TW
+    region: Rest of world
+    law: Personal Data Protection Act (個人資料保護法, PDPA)
+    authority: 個人資料保護委員會籌備處 (Personal Data Protection Commission, Preparatory Office)
+    acronym: PDPC (preparatory)
+    website: https://www.pdpc.gov.tw
+    notes: >-
+      Taiwan has no operating data protection authority yet. The PDPA names a
+      Personal Data Protection Commission as competent authority (article 1-1),
+      but that provision is not in force and the Commission is still a
+      preparatory office. Until it starts, a private company's breach of the
+      PDPA (including ignoring a deletion request, articles 11 and 13) is
+      handled by the central authority in charge of its industry or by the
+      municipal or county government (articles 22, 25 and 48 of the text in
+      force). Complain there; the preparatory office takes letters through the
+      public-opinion mailbox on pdpc.gov.tw. A civil action for damages is
+      possible under article 29. The exact complaint procedure was not
+      confirmed on an official page.
+  - country: Hong Kong
+    code: HK
+    region: Rest of world
+    law: Personal Data (Privacy) Ordinance (Cap. 486)
+    authority: Office of the Privacy Commissioner for Personal Data
+    acronym: PCPD
+    website: https://www.pcpd.org.hk
+    notes: >-
+      Ordinance section 37: a complaint to the Commissioner must be in writing
+      in Chinese or English (form OPS001 for general complaints). The PCPD asks
+      you to raise the matter with the company first, and verifies your
+      identity; it may refuse a complaint made anonymously, or about something
+      you have known for more than two years (section 39). A company with no
+      control from Hong Kong may be outside its reach. The Ordinance has no
+      right to erasure: for direct marketing you can require a company to stop
+      (section 35G) and to stop passing your data on (section 35L); access
+      requests have a 40-day deadline (section 19).

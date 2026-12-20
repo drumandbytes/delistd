@@ -34,6 +34,9 @@ func TestForCountry(t *testing.T) {
 		"US-CO":                    "US-CO",
 		"Canada":                   "CA",
 		"Australia":                "AU",
+		"Indonesia":                "ID",
+		"Taiwan":                   "TW",
+		"Hong Kong":                "HK",
 	}
 	for in, wantCode := range cases {
 		got := ForCountry(in)
