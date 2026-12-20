@@ -7,8 +7,8 @@ Acest ghid este pentru persoanele care nu au folosit niciodată o linie de coman
 Delistd rulează pe propriul dvs. computer și nu are un server de-al nostru. Încotro merg datele dvs.:
 
 - **Furnizorul dvs. de e-mail** (Gmail etc.): primește e-mailurile trimise de Delistd și îi permite acestuia să citească răspunsurile, folosind parola dvs. de aplicație.
-- **Brokerii de date**: primesc cererile dvs. de ștergere, care conțin numele dvs. și orice detalii ați introdus. Acesta este rostul instrumentului. Formularele de dezabonare și linkurile de confirmare deschid, de asemenea, site-urile brokerilor.
-- **GitHub**: doar dacă apăsați „update broker list” (sau rulați `delistd update-brokers`), iar atunci Delistd descarcă un fișier public. Nu se trimite niciun detaliu al dvs.
+- **Brokerii de date**: primesc cererile dvs. de ștergere, care conțin numele dvs. și orice detalii ați introdus. Formularele de renunțare și linkurile de confirmare deschid, de asemenea, site-urile brokerilor.
+- **GitHub**: doar dacă apăsați „Actualizați lista de brokeri” (sau rulați `delistd update-brokers`), iar atunci Delistd descarcă un fișier public. Nu se trimite niciun detaliu al dvs.
 - **Agentul dvs. AI**: doar dacă activați [funcția MCP](mcp.md) experimentală.
 
 Nimic nu ajunge la proiectul Delistd și nu există urmărire sau telemetrie.
@@ -25,7 +25,7 @@ Aveți nevoie de:
 
 ## Pasul 1: Decideți cum se trimit e-mailurile
 
-Delistd poate trimite e-mailurile în locul dvs. sau vi le poate da să le trimiteți singur. Alegeți acum, pentru că de asta depinde ce introduceți mai târziu.
+Delistd poate trimite e-mailurile în locul dvs. sau vi le poate da să le trimiteți dvs. Alegeți acum, pentru că de asta depinde ce introduceți mai târziu.
 
 | | Delistd le trimite | Le trimiteți dvs. |
 |---|---|---|
@@ -34,11 +34,11 @@ Delistd poate trimite e-mailurile în locul dvs. sau vi le poate da să le trimi
 | Efort per broker | Niciunul, complet automat | Deschideți, verificați și trimiteți fiecare e-mail manual |
 | Potrivit pentru | Majoritatea persoanelor | Persoanele care nu vor să dea niciunui instrument acces la e-mail |
 
-Dacă alegeți „le trimiteți dvs.”, săriți la [Pasul 5](#pasul-5-rulați-expertul-de-configurare) și alegeți opțiunea **Skip** de pe pagina de e-mail. Vedeți [Trimiterea manuală](#trimiterea-manuală) pentru modul în care funcționează.
+Dacă alegeți „le trimiteți dvs.”, săriți la [Pasul 5](#pasul-5-rulați-expertul-de-configurare) și alegeți opțiunea **Omiteți** de pe pagina de e-mail. Vedeți [Trimiterea manuală](#trimiterea-manuală) pentru modul în care funcționează.
 
 ## Pasul 2: Obțineți o parolă de aplicație (Gmail)
 
-Mulți oameni întreabă: „Trebuie să introduc parola mea Google?” Nu. Delistd cere o **parolă de aplicație**, o parolă separată de 16 caractere pe care Google o generează pentru o singură aplicație. Poate doar să trimită și să citească mesaje, o puteți șterge oricând, iar parola dvs. Google reală rămâne privată.
+Delistd nu vă cere parola Google. Cere o **parolă de aplicație**, o parolă separată de 16 caractere pe care Google o generează pentru o singură aplicație. Poate doar să trimită și să citească mesaje, o puteți șterge oricând, iar parola dvs. Google reală rămâne privată.
 
 Delistd nu folosește „Sign in with Google” (OAuth). Google cere pentru aceasta o verificare a aplicației, pe care un instrument open source, găzduit local, nu o poate trece în mod rezonabil. O parolă de aplicație este alternativa acceptată.
 
@@ -93,55 +93,55 @@ Dacă browserul nu se deschide singur, deschideți **<http://localhost:8080>**. 
 
 Pagina vă conduce prin trei ecrane.
 
-**1. Welcome.** Apăsați **Get Started**. Dacă preferați altă limbă, selectorul din subsolul paginii schimbă întreaga interfață (35 de limbi, vedeți [languages.md](languages.md)); alegerea este reținută în browser.
+**1. Bun venit.** Apăsați **Începeți**. Dacă preferați altă limbă, selectorul din subsolul paginii schimbă întreaga interfață (35 de limbi, vedeți [languages.md](languages.md)); alegerea este reținută în browser.
 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-ro-dark.webp">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-ro-light.webp" alt="Ecranul Your Information" width="420">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-ro-light.webp" alt="Ecranul Informațiile dvs." width="420">
 </picture>
 
-**2. Your Information.** Introduceți numele, adresa de e-mail și, de preferat, adresa și țara. Brokerii potrivesc cererile cu înregistrările folosind aceste date, așa că cu cât sunt mai exacte, cu atât se găsesc mai multe înregistrări. Acestea rămân pe computerul dvs. Câmpurile opționale (telefon, data nașterii, nume anterioare) ajută, dar nu sunt obligatorii.
+**2. Informațiile dvs.** Introduceți numele, adresa de e-mail și, de preferat, adresa și țara. Brokerii potrivesc cererile cu înregistrările folosind aceste date, așa că cu cât sunt mai exacte, cu atât se găsesc mai multe înregistrări. Acestea rămân pe computerul dvs. Câmpurile opționale (telefon, data nașterii, nume anterioare) ajută, dar nu sunt obligatorii.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-ro-dark.webp">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-ro-light.webp" alt="Ecranul Connect Your Email cu Gmail selectat" width="420">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-ro-light.webp" alt="Ecranul Conectați-vă e-mailul cu Gmail selectat" width="420">
 </picture>
 
-**3. Connect Your Email.**
+**3. Conectați-vă e-mailul.**
 
-- **Email provider:** alegeți **Gmail** (sau al dvs.). Setările serverului se completează automat. Ignorați lista derulantă **Server settings**.
-- **Email address:** adresa dvs. Gmail.
-- **App password:** lipiți codul de 16 caractere de la Pasul 2.
-- Apăsați **Continue**.
+- **Furnizor de e-mail:** alegeți **Gmail** (sau al dvs.). Setările serverului se completează automat. Ignorați lista derulantă **Setări server**.
+- **Adresă de e-mail:** adresa dvs. Gmail.
+- **Parolă de aplicație:** lipiți codul de 16 caractere de la Pasul 2.
+- Apăsați **Continuați**.
 
-Pentru a trimite manual, apăsați în schimb **Skip — I'll send the emails myself** sub butonul Continue și lăsați câmpurile goale.
+Pentru a trimite manual, apăsați în schimb **Omiteți — voi trimite eu e-mailurile** sub butonul Continuați și lăsați câmpurile goale.
 
 Delistd vă propune apoi să trimiteți un **e-mail de test** către dvs. înșivă. Apăsați, verificați căsuța (și folderul de spam) și continuați. Dacă testul eșuează, vedeți [Depanare](#depanare).
 
 ## Pasul 6: Trimiteți primele cereri
 
-1. Deschideți **Brokers** din meniul de sus.
-2. Apăsați **Send to All**. Delistd trimite până la 450 de e-mailuri pe zi (puțin sub limita Gmail) și continuă la următoarea rulare până când a fost contactat fiecare broker.
-3. Lăsați-l în pace câteva zile. **Dashboard** arată cine a răspuns și ce are nevoie de dvs.
+1. Deschideți **Brokeri** din meniul de sus.
+2. Apăsați **Trimiteți tuturor**. Delistd trimite până la 450 de e-mailuri pe zi (puțin sub limita Gmail) și continuă la următoarea rulare până când a fost contactat fiecare broker.
+3. Lăsați-l în pace câteva zile. **Panou de control** arată cine a răspuns și ce are nevoie de dvs.
 
-**Send to All** trimite e-mail brokerilor care primesc cereri prin e-mail (peste 1.000 din cei peste 1.300 din listă). Ceilalți primesc doar un formular de dezabonare pe propriul site; pagina **Brokers** îi marchează și leagă formularul, pe care îl completați dvs.
+**Trimiteți tuturor** trimite e-mail brokerilor care primesc cereri prin e-mail (peste 1.000 din cei peste 1.300 din listă). Ceilalți acceptă doar un formular de renunțare pe propriul site; pagina **Brokeri** îi marchează și oferă linkul către formular, pe care îl completați dvs.
 
-Unii brokeri răspund cu un link pe care trebuie să dați clic sau cu un formular de completat. Delistd le listează pe pagina **Pipeline**, așa că puteți vedea ce are nevoie de dvs. [Răspunsurile brokerilor](broker-replies.md) explică ce înseamnă fiecare tip de răspuns.
+Unii brokeri răspund cu un link pe care trebuie să dați clic sau cu un formular de completat. Delistd le listează pe pagina **Flux**, așa că puteți vedea ce are nevoie de dvs. [Răspunsurile brokerilor](broker-replies.md) explică ce înseamnă fiecare tip de răspuns.
 
-Țara dvs. stabilește scrisoarea. Profilurile din UE și SEE trimit scrisoarea GDPR, în limba brokerului acolo unde există traducere. Brazilia, Mexic, Argentina, Africa de Sud și Regatul Unit primesc o scrisoare scrisă pentru propria lege (scrisoarea UK GDPR este în engleză), iar rezidenții din Colorado pot alege scrisoarea Colorado Privacy Act la **Settings**. [templates.md](templates.md) conține lista.
+Țara dvs. stabilește scrisoarea. Profilurile din UE și SEE trimit scrisoarea GDPR, în limba brokerului acolo unde există traducere. Brazilia, Mexic, Argentina, Africa de Sud și Regatul Unit primesc o scrisoare scrisă pentru propria lege (scrisoarea UK GDPR este în engleză), iar rezidenții din Colorado pot alege scrisoarea Colorado Privacy Act la **Setări**. [templates.md](templates.md) conține lista.
 
-Brokerii înscriu persoanele din nou în timp, deci repetați la câteva săptămâni. Pentru ca Delistd să facă asta automat, deschideți **Settings > Automation** și instalați programarea.
+Brokerii înscriu persoanele din nou în timp, deci repetați la câteva săptămâni. Pentru ca Delistd să facă asta automat, deschideți **Setări > Automatizare** și instalați programarea.
 
 ## Trimiterea manuală
 
-Cu opțiunea Skip aleasă, Delistd nu trimite niciodată nimic. Pe pagina **Brokers**, fiecare broker are un link **Email** care afișează mesajul gata de trimis, cu un buton **Open in mail app**. Trimiteți-l din aplicația dvs. obișnuită de e-mail, apoi apăsați **Mark sent**, astfel încât Delistd să îl urmărească. Este mai lent pentru peste 1.300 de brokeri, așa că mulți oameni îl folosesc pentru câțiva importanți și lasă restul în seama Delistd.
+Cu opțiunea Omiteți aleasă, Delistd nu trimite niciodată nimic. Pe pagina **Brokeri**, fiecare broker are un link **E-mail** care afișează mesajul gata de trimis, cu un buton **Deschideți în aplicația de e-mail**. Trimiteți-l din aplicația dvs. obișnuită de e-mail, apoi apăsați **Marcați ca trimis**, astfel încât Delistd să îl urmărească. Este mai lent pentru peste 1.300 de brokeri, așa că mulți oameni îl folosesc pentru câțiva importanți și lasă restul în seama Delistd.
 
 ## Depanare
 
-**Pagina „App passwords” spune că nu este disponibilă.** Google o ascunde când 2-Step Verification este dezactivată, pentru conturile din Advanced Protection și pentru multe conturi de serviciu sau de școală (Google Workspace) la care administratorul a dezactivat-o. Soluție: activați 2-Step Verification, folosiți o adresă Gmail personală sau folosiți opțiunea Skip și trimiteți manual.
+**Pagina „App passwords” spune că nu este disponibilă.** Google o ascunde când 2-Step Verification este dezactivată, pentru conturile din Advanced Protection și pentru multe conturi de serviciu sau de școală (Google Workspace) la care administratorul a dezactivat-o. Soluție: activați 2-Step Verification, folosiți o adresă Gmail personală sau folosiți opțiunea Omiteți și trimiteți manual.
 
-**E-mailul de test eșuează cu „authentication failed” sau „username and password not accepted”.** Parola de aplicație a fost scrisă greșit sau a fost revocată. Creați una nouă conform Pasului 2 și lipiți-o din nou la **Settings**. Folosiți parola de aplicație, nu parola dvs. Google.
+**E-mailul de test eșuează cu „authentication failed” sau „username and password not accepted”.** Parola de aplicație a fost scrisă greșit sau a fost revocată. Creați una nouă conform Pasului 2 și lipiți-o din nou la **Setări**. Folosiți parola de aplicație, nu parola dvs. Google.
 
 **Trimiterea se oprește cu „says the sending limit was reached”.** Furnizorul dvs. de e-mail v-a limitat pentru moment (o limită zilnică sau prea multe încercări de autentificare la rând). Setările sunt în regulă: nu recreați parola de aplicație. Limitele se resetează de obicei în 24 de ore, iar Delistd reia de unde a rămas la următoarea rulare. Dacă se tot repetă, scădeți `daily_send_limit` sub limita furnizorului dvs.
 
@@ -157,13 +157,13 @@ xattr -dr com.apple.quarantine ./delistd
 
 **Am închis fereastra și Delistd s-a oprit.** Porniți-l din nou ca la Pasul 4. Setările și istoricul dvs. sunt salvate și reapar.
 
-**Prefer să nu las o fereastră deschisă.** Folosiți **Settings > Automation** pentru ca computerul dvs. să ruleze Delistd după un program, în fundal.
+**Prefer să nu las o fereastră deschisă.** Folosiți **Setări > Automatizare** pentru ca computerul dvs. să ruleze Delistd după un program, în fundal.
 
 Tot blocat? [Deschideți un issue](https://github.com/drumandbytes/delistd/issues/new) și spuneți ce pas a eșuat și ce arăta ecranul. Nu lipiți niciodată parola de aplicație într-un issue.
 
 ## Și mai departe
 
-- Fila **Accounts** arată unde să vă ștergeți contul pe rețele sociale, în magazine online, pe site-uri de dating și în alte servicii care nu acceptă e-mailuri de ștergere: [account-checklist.md](account-checklist.md)
+- Fila **Conturi** arată unde să vă ștergeți contul pe rețele sociale, în magazine online, pe site-uri de dating și în alte servicii care nu acceptă e-mailuri de ștergere: [account-checklist.md](account-checklist.md)
 - [security.md](security.md): unde sunt păstrate datele și parolele dvs. și ce va face și ce nu va face Delistd cu ele
 - [broker-replies.md](broker-replies.md): ce să faceți cu fiecare tip de răspuns
 - [multi-profile.md](multi-profile.md): trimiterea și pentru un partener sau o rudă

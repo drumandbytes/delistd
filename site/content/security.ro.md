@@ -10,7 +10,7 @@ Delistd rulează pe propriul dumneavoastră computer. Această pagină explică 
 ## Ce părăsește computerul dumneavoastră
 
 - Cererile de ștergere pleacă din contul dumneavoastră de e-mail către brokeri. Delistd citește răspunsurile cu o autentificare în propria dumneavoastră căsuță poștală.
-- Formularele de dezabonare și linkurile de confirmare se deschid pe site-ul brokerului însuși.
+- Formularele de renunțare și linkurile de confirmare se deschid pe site-ul brokerului însuși.
 - GitHub primește o cerere pentru lista publică de brokeri atunci când solicitați o actualizare. Nu se trimite niciun detaliu despre dumneavoastră.
 - Conturile Outlook.com se autentifică direct la Microsoft.
 - Nimic nu ajunge la proiectul Delistd. Nu există cont, sincronizare sau telemetrie.
@@ -32,7 +32,7 @@ Ascultă doar pe localhost și nu are autentificare. Respinge cererile către al
 
 ## Lista brokerilor
 
-Lista stabilește unde sunt trimise datele dumneavoastră. O actualizare este validată înainte să înlocuiască ceva, iar Delistd refuză o actualizare în care mai mult de 20 % dintre brokerii existenți și-au schimbat adresa de e-mail, linkul de dezabonare sau site-ul (sau au fost adăugați ori eliminați), dacă nu transmiteți `--force`. După o actualizare a Delistd, lista încorporată în noua versiune are prioritate față de o descărcare mai veche, până când actualizați din nou.
+Lista stabilește unde sunt trimise datele dumneavoastră. O actualizare este validată înainte să înlocuiască ceva, iar Delistd refuză o actualizare în care mai mult de 20 % dintre brokerii existenți și-au schimbat adresa de e-mail, linkul de renunțare sau site-ul (sau au fost adăugați ori eliminați), dacă nu transmiteți `--force`. După o actualizare a Delistd, lista încorporată în noua versiune are prioritate față de o descărcare mai veche, până când actualizați din nou.
 
 ## Limite de trimitere
 
