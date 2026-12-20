@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -415,5 +416,55 @@ func TestSendRefusesBrokenCustomTemplate(t *testing.T) {
 	}
 	if len(relay.Recipients()) != 0 {
 		t.Fatal("sent mail with a broken template")
+	}
+}
+
+func TestInputSchemasListClosedSetsAsEnums(t *testing.T) {
+	s := testService(t)
+	ctx := context.Background()
+	a, b := mcp.NewInMemoryTransports()
+	ss, err := s.MCP.Connect(ctx, a, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = ss.Close() }()
+	cs, err := mcp.NewClient(&mcp.Implementation{Name: "test", Version: "1"}, nil).Connect(ctx, b, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = cs.Close() }()
+	list, err := cs.ListTools(ctx, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	// which argument of which tool is a closed set
+	holders := map[string][]string{"browser_action": {"action", "profile_field"}, "record_result": {"outcome"}}
+	for _, tool := range list.Tools {
+		raw, _ := json.Marshal(tool.InputSchema)
+		var sc struct {
+			Properties map[string]struct {
+				Enum []string `json:"enum"`
+			} `json:"properties"`
+		}
+		if err := json.Unmarshal(raw, &sc); err != nil {
+			t.Fatal(err)
+		}
+		for prop, values := range enums {
+			got, want := sc.Properties[prop].Enum, []string(nil)
+			if slices.Contains(holders[tool.Name], prop) {
+				want = values
+			}
+			if !slices.Equal(got, want) {
+				t.Errorf("%s.%s enum = %v, want %v", tool.Name, prop, got, want)
+			}
+		}
+	}
+	// an agent that invents a profile field is stopped by the schema, before any handler runs
+	r, err := cs.CallTool(ctx, &mcp.CallToolParams{Name: "browser_action", Arguments: map[string]any{"batch_id": "x", "task_id": "t", "snapshot_id": "s", "ref": "r", "action": "fill", "profile_field": "advertising_ids"}})
+	if err != nil || !r.IsError {
+		t.Fatalf("invented profile_field accepted: %+v %v", r, err)
+	}
+	if slices.Contains(enums["profile_field"], "advertising_ids") || !slices.Contains(enums["profile_field"], "date_of_birth") {
+		t.Fatalf("profile_field enum = %v", enums["profile_field"])
 	}
 }
