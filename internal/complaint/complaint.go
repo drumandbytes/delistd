@@ -194,7 +194,11 @@ func hasTemplate(lang string) bool {
 }
 
 // File is one rendered complaint, addressed to Authority.
-type File struct{ Name, Text, Authority string }
+type File struct {
+	Name, Text, Authority string
+	// Phone marks notes to read out on a call (the Japanese PPC), not a letter to send.
+	Phone bool
+}
 
 var ErrUnsupported = fmt.Errorf("complaints are drafted for GDPR / UK GDPR authorities and for the BR, MX, AR, ZA, JP, KR, TR, RU and CN local-law letters only; your profile country has none")
 
@@ -242,7 +246,11 @@ func Generate(r *evidence.EvidenceReport, ids []string, lang string, now time.Ti
 			}
 			text = strings.TrimRight(text, "\n") + "\n\n" + emailtmpl.EnglishSeparator + "\n\n" + en
 		}
-		files = append(files, File{"delistd-complaint-" + b.BrokerID + "-" + now.Format(isoDay) + ".txt", text, d.Authority})
+		f := File{Name: "delistd-complaint-" + b.BrokerID + "-" + now.Format(isoDay) + ".txt", Text: text, Authority: d.Authority}
+		if key == "appi" {
+			f.Name, f.Phone = "delistd-phone-memo-"+b.BrokerID+"-"+now.Format(isoDay)+".txt", true
+		}
+		files = append(files, f)
 	}
 	return files, used, nil
 }

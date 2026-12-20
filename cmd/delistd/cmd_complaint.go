@@ -109,6 +109,12 @@ func runComplaint(ids []string, lang, outDir string) error {
 		}
 		fmt.Printf("   %s\n", path)
 	}
-	fmt.Println("Attach the evidence report ('delistd export') and send it through the authority's complaint form or email.")
+	for _, f := range files {
+		if f.Phone {
+			fmt.Println("The delistd-phone-memo files are notes to read out when you call the Japanese PPC; there is nothing to send.")
+			break
+		}
+	}
+	fmt.Println("Attach the evidence report ('delistd export') and send each letter through the authority's complaint form or email.")
 	return nil
 }

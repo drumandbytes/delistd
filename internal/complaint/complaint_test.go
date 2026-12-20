@@ -267,3 +267,20 @@ func TestWarningJapanPhoneOnly(t *testing.T) {
 		t.Errorf("no phone-route warning for JP: %q", w)
 	}
 }
+
+func TestJapanComplaintIsPhoneMemoNotLetter(t *testing.T) {
+	d := Data{FullName: "A", Email: "a@x.test", ControllerName: "Co", Authority: "PPC", Deadline: "2026-01-01"}
+	got, err := Render("appi", d)
+	if err != nil || !strings.Contains(got, "メモ") || strings.Contains(got, "書面") {
+		t.Errorf("appi output must be a memo, not a letter: %v", err)
+	}
+	r := &evidence.EvidenceReport{Authority: &dpa.Authority{Code: "FR", Region: "European Union / EEA"}}
+	sent := time.Date(2026, 1, 1, 0, 0, 0, 0, time.UTC)
+	past := sent.AddDate(0, 0, 40)
+	r.Brokers = []evidence.BrokerEvidence{{BrokerID: "jp1", BrokerName: "Co", PastDeadline: true, DeadlineDate: &past,
+		Requests: []evidence.RequestEvidence{{Template: "appi", Status: "sent", SentAt: sent}}}}
+	files, _, err := Generate(r, nil, "", past, false)
+	if err != nil || len(files) != 1 || !files[0].Phone || files[0].Name != "delistd-phone-memo-jp1-2026-02-10.txt" {
+		t.Errorf("Japan file = %+v, %v", files, err)
+	}
+}

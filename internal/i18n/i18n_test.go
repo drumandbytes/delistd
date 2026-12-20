@@ -106,3 +106,19 @@ func TestTranslateBlock(t *testing.T) {
 		t.Errorf("broken translation was applied: %s", got)
 	}
 }
+
+func TestJapanesePPCWarningCallsItAMemo(t *testing.T) {
+	raw, err := catalogFS.ReadFile("catalogs/ja.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var m map[string]string
+	if err := json.Unmarshal(raw, &m); err != nil {
+		t.Fatal(err)
+	}
+	for k, v := range m {
+		if strings.Contains(k, "The Japanese file is a set of notes to read out") && (!strings.Contains(v, "メモ") || strings.Contains(v, "苦情申立書")) {
+			t.Errorf("ja PPC warning must call the file a memo: %q", v)
+		}
+	}
+}
