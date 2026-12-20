@@ -70,7 +70,7 @@ The file is YAML. Unknown keys are ignored, so a newer config still loads on an 
 | `inbox.account_replies` | What a scan does with replies to account deletion emails: `folder` (default), `read`, `label` or `leave` |
 | `pipeline.browser_headless` | Run Chrome without a window for `fill` (default true; `--headless` wins) |
 | `pipeline.browser_timeout_sec` | Per browser operation |
-| `schedule.enabled` | A running `delistd serve` runs a cycle every 6 hours (ignored while the OS job is installed) |
+| `schedule.enabled` | A running `delistd serve` runs a cycle every `schedule.interval_hours` hours, 6 by default (ignored while the OS job is installed) |
 | `social.enabled` | `false` turns the account checklist off in the web UI and CLI; unset means not asked yet, treated as on |
 | `social.categories` | Categories the default checklist views show (empty = all) |
 | `social.email` | Allow the account deletion email composer (default off) |
