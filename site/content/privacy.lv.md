@@ -17,8 +17,7 @@ Mums netiek nosūtīts nekas. Nav konta, sinhronizācijas, telemetrijas un mūsu
 servera ceļā. Mēs nevarētu pateikt, cik cilvēku lieto Delistd vai kuriem
 brokeriem tie rakstījuši, jo mēs nekad to nesaņemam.
 
-Tas nav solījums par mūsu nodomiem; tā ir īpašība tam, kā šī lieta ir
-uzbūvēta, un to var pārbaudīt pirmkodā.
+Tas izriet no tā, kā rīks ir uzbūvēts, un to var pārbaudīt pirmkodā.
 
 ### Kas atstāj jūsu datoru
 
@@ -27,9 +26,9 @@ uzbūvēta, un to var pārbaudīt pirmkodā.
 | Uz kurieni | Ko tas saņem | Kad |
 | --- | --- | --- |
 | Jūsu e-pasta pakalpojumu sniedzējs | Jūsu nosūtītie dzēšanas pieprasījumi (SMTP) un pieteikšanās atbilžu lasīšanai (IMAP) | Kad sūtāt vai meklējat atbildes |
-| Datu starpnieki | Pats pieprasījums: jūsu vārds un ievadītā informācija, pa e-pastu no jūsu pašu pastkastes. Atteikšanās veidlapas un apstiprinājuma saites tiek atvērtas starpnieka vietnē | Kad sūtāt, aizpildāt veidlapu vai apstiprināt saiti |
-| GitHub (`raw.githubusercontent.com`) | Publiskā starpnieku saraksta lejupielāde. Nekādu jūsu datu; pieprasījumā norādīts tikai `delistd-update-brokers` | Tikai tad, kad palaižat `update-brokers` vai nospiežat pogu Iestatījumos |
-| Microsoft | Pieteikšanās Outlook.com, Hotmail un Live kontiem | Pieteikšanās brīdī un kad pilnvara tiek atjaunota |
+| Datu brokeri | Pats pieprasījums: jūsu vārds un ievadītā informācija, pa e-pastu no jūsu pašu pastkastes. Atteikšanās veidlapas un apstiprinājuma saites tiek atvērtas brokera vietnē | Kad sūtāt, aizpildāt veidlapu vai apstiprināt saiti |
+| GitHub (`raw.githubusercontent.com`) | Publiskā brokeru saraksta lejupielāde. Nekādu jūsu datu; pieprasījumā norādīts tikai `delistd-update-brokers` | Tikai tad, kad palaižat `update-brokers` vai nospiežat pogu Iestatījumos |
+| Microsoft | Pieteikšanās Outlook.com, Hotmail un Live kontiem | Pieteikšanās brīdī un kad marķieris tiek atjaunots |
 | Jūsu MI asistents | Ko atgriež rīki, ja palaižat `delistd mcp` un apstiprināt partiju | Tikai tik ilgi, kamēr darbojas `delistd mcp` |
 
 Nekas cits netiek kontaktēts. Delistd nepārbauda jaunas versijas, neielādē fontus vai skriptus no citām vietnēm un nesūta avāriju pārskatus. [Drošības un privātuma modelis](https://github.com/drumandbytes/delistd/blob/main/docs/security.md) norāda, kur katrs no šiem punktiem tiek nodrošināts kodā.
@@ -116,9 +115,9 @@ Delistd vada Drumandbytes OÜ (reģistrācijas kods 17599202), Uus-Sadama tn 21-
 10120 Tallina, Igaunija. Rakstiet uz <privacy@drumandbytes.com> par visu šajā
 lapā, tostarp par jebkurām iepriekš minētajām tiesībām.
 
-Jūs varat jebko arī publiski izcelt kā
-[GitHub problēmu](https://github.com/drumandbytes/delistd/issues/new).
+Par jebko varat arī ziņot publiski, izveidojot
+[GitHub pieteikumu](https://github.com/drumandbytes/delistd/issues/new).
 
-Ja uzskatāt, ka mēs to esam izpratuši nepareizi, varat sūdzēties Igaunijas Datu
+Ja uzskatāt, ka esam rīkojušies nepareizi, varat sūdzēties Igaunijas Datu
 aizsardzības inspekcijai (Andmekaitse Inspektsioon, <https://www.aki.ee>) vai, ja
 atrodaties citur ES vai EEZ, savas valsts datu aizsardzības iestādei; skatiet [Privātuma uzraudzības iestādes](/lv/authorities/).

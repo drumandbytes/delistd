@@ -4,4 +4,4 @@ description: "Kā panākt, lai datu brokeri jūs izdzēstu, ar likuma palīdzīb
 ---
 
 Īsas, praktiskas pamācības par dzēšanas tiesību izmantošanu. Atsevišķu brokeru
-lapas atrodamas [brokeru katalogā](/brokers/).
+lapas atrodamas [brokeru katalogā](/lv/brokers/).

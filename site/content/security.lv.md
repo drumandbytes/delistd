@@ -1,6 +1,6 @@
 ---
 title: "Drošības un privātuma modelis"
-description: "Ko Delistd glabā, kas atstāj jūsu datoru, kā tiek aizsargātas e-pasta paroles un kādas pārbaudes tiek piemērotas starpnieku atbildēm, saitēm un saraksta atjauninājumiem."
+description: "Ko Delistd glabā, kas atstāj jūsu datoru, kā tiek aizsargātas e-pasta paroles un kādas pārbaudes tiek piemērotas brokeru atbildēm, saitēm un saraksta atjauninājumiem."
 ---
 
 *Šis ir tulkojums ērtības labad; noteicošā ir versija angļu valodā.*
@@ -9,9 +9,9 @@ Delistd darbojas jūsu pašu datorā. Šī lapa izskaidro, ko tas glabā, ko sū
 
 ## Kas atstāj jūsu datoru
 
-- Dzēšanas pieprasījumi no jūsu e-pasta konta tiek nosūtīti starpniekiem. Delistd lasa atbildes, pieslēdzoties jūsu pašu pastkastei.
-- Atteikšanās veidlapas un apstiprinājuma saites tiek atvērtas paša starpnieka tīmekļa vietnē.
-- GitHub saņem pieprasījumu pēc publiskā starpnieku saraksta, kad pieprasāt atjauninājumu. Neviena jūsu informācija netiek nosūtīta.
+- Dzēšanas pieprasījumi no jūsu e-pasta konta tiek nosūtīti brokeriem. Delistd lasa atbildes, pieslēdzoties jūsu pašu pastkastei.
+- Atteikšanās veidlapas un apstiprinājuma saites tiek atvērtas paša brokera tīmekļa vietnē.
+- GitHub saņem pieprasījumu pēc publiskā brokeru saraksta, kad pieprasāt atjauninājumu. Neviena jūsu informācija netiek nosūtīta.
 - Outlook.com konti pierakstās tieši pie Microsoft.
 - Delistd projektam netiek nosūtīts nekas. Nav konta, sinhronizācijas vai telemetrijas.
 
@@ -21,18 +21,18 @@ Jūsu profils, iestatījumi un vēsture ir faili mapē `~/.delistd`. Konfigurāc
 
 ## Tīmekļa saskarne
 
-Tā klausās tikai localhost un tai nav pieteikšanās. Tā noraida pieprasījumus citiem resursdatoru nosaukumiem un pieprasījumus, ko sākušas citas vietnes. Ja to darbinat konteinerā, publicējiet portu tikai uz `127.0.0.1`.
+Tā klausās tikai localhost un tai nav pieteikšanās. Tā noraida pieprasījumus citiem resursdatoru nosaukumiem un pieprasījumus, ko sākušas citas vietnes. Ja to darbināt konteinerā, publicējiet portu tikai uz `127.0.0.1`.
 
 ## Atbildēm neuzticas
 
 - Atbilde, kas skan kā „izdarīts” vai „mums nav datu par jums”, maina pieprasījuma statusu tikai tad, ja saņēmēja pasta serveris galvoja par sūtītāju (sekmīgs DMARC vai DKIM rezultāts) vai atbilde citē jūsu nosūtīto vēstuli. Pretējā gadījumā tā tiek saglabāta, lai jūs to varētu izlasīt, un atzīmēta pārskatīšanai.
-- Paziņojums par nepiegādātu vēstuli bez šāda pierādījuma nekad netiek izmantots, lai automātiski noņemtu starpnieka adresi.
+- Paziņojums par nepiegādātu vēstuli bez šāda pierādījuma nekad netiek izmantots, lai automātiski noņemtu brokera adresi.
 - Ja vienā pastkastē ir vairāki profili, atbilde tiek piešķirta profilam, kura vēstuli tā citē.
-- Apstiprinājuma saites tiek atvērtas tikai tad, ja tās izmanto `https`, norāda uz sūtītāja starpnieka paša domēnu un katrā novirzīšanā paliek tajā. Veidlapas tiek aizpildītas tikai paša starpnieka `https` lapās.
+- Apstiprinājuma saites tiek atvērtas tikai tad, ja tās izmanto `https`, norāda uz sūtītāja brokera paša domēnu un katrā novirzīšanā paliek tajā. Veidlapas tiek aizpildītas tikai paša brokera `https` lapās.
 
-## Starpnieku saraksts
+## Brokeru saraksts
 
-Saraksts nosaka, uz kurieni tiek sūtīti jūsu dati. Atjauninājums tiek apstiprināts, pirms tas kaut ko aizstāj, un Delistd noraida atjauninājumu, kurā vairāk nekā 20 % esošo starpnieku ir mainījuši e-pasta adresi, atteikšanās saiti vai vietni (vai ir pievienoti vai noņemti), ja vien nenorādāt `--force`. Pēc Delistd jaunināšanas jaunajā versijā iebūvētajam sarakstam ir priekšroka pār vecāku lejupielādi, līdz atkal atjauninat.
+Saraksts nosaka, uz kurieni tiek sūtīti jūsu dati. Atjauninājums tiek pārbaudīts, pirms tas kaut ko aizstāj, un Delistd noraida atjauninājumu, kurā vairāk nekā 20 % esošo brokeru ir mainījuši e-pasta adresi, atteikšanās saiti vai vietni (vai ir pievienoti vai noņemti), ja vien nenorādāt `--force`. Pēc Delistd jaunināšanas jaunajā versijā iebūvētajam sarakstam ir priekšroka pār vecāku lejupielādi, līdz atkal atjaunināt.
 
 ## Sūtīšanas ierobežojumi
 

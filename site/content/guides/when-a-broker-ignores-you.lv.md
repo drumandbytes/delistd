@@ -10,7 +10,7 @@ Lielākā daļa brokeru izpilda pieprasījumu, tiklīdz tas ir saņemts: darbu p
 - VDAR (ES/EEZ): viens mēnesis no dienas, kad pārzinis saņēmis pieprasījumu.
   Var pagarināt par vēl diviem mēnešiem tikai tad, ja viņi to paziņojuši
   jums ar pamatojumu pirmā mēneša laikā.
-- Apvienotās Karalistes VDAR: tas pats, viens mēnesis, pagarināms par diviem.
+- UK GDPR (Apvienotā Karaliste): tas pats, viens mēnesis, pagarināms par diviem.
 - CCPA (Kalifornija): 45 dienas, ar paziņojumu vienreiz pagarināmas līdz
   kopumā 90.
 - Citu ASV štatu likumi: parasti 45 dienas (dažos 30), bieži ar vienu pagarinājumu.
@@ -24,7 +24,7 @@ pamatota atteikuma.
 Palaidiet `delistd export`. Tas izveido vienu dokumentu par katru brokeri: kas
 un kad nosūtīts, pieprasījuma kopiju, katru atbildi un tās datumu, pašreizējo
 procesa posmu un skaidru to pārziņu sarakstu, kuri ir **nokavējuši termiņu un
-nav sniegši atbildi pēc būtības**. `--format html` izdrukājas tīri kā PDF, ko
+nav snieguši atbildi pēc būtības**. Termiņš tiek skaitīts no pirmās nosūtīšanas pēc brokera pēdējās atbildes pēc būtības; automātiska atkārtota nosūtīšana to nesāk no jauna. `--format html` izdrukājas tīri kā PDF, ko
 pievienot sūdzībai.
 
 Sūdzība ir pārliecinošāka, ja varat uzrādīt:
@@ -49,7 +49,7 @@ pēc jūsu izvēles. [Iestāžu lapā](/lv/authorities/) ir uzskaitītas visas;
 
 - Pārrobežu brokeri: jūs tik un tā vēršaties pie savas *vietējās* iestādes.
   Uzņēmumam, kas darbojas vairākās ES valstīs, šī iestāde sadarbojas ar
-  brokera “vadošo” iestādi saskaņā ar vienas pieturas aģentūras mehānismu; jums
+  brokera vadošo uzraudzības iestādi saskaņā ar vienas pieturas aģentūras mehānismu; jums
   nav jāizdomā, kura tā ir, un nav jāvēršas ārvalstīs.
 - Vācija: sūdzībai pret privātu uzņēmumu vērsieties savas federālās zemes
   (Land) uzraudzības iestādē, nevis federālajā BfDI. BfDI vietnē ir saite uz
@@ -73,9 +73,9 @@ Jums nav vajadzīgs jurists, un nav jāpierāda konkrēts kaitējums.
 
 ## 5. Ko sagaidīt
 
-- Iestādei trīs mēnešu laikā jāinformē jūs par virzību, un jūs varat to
-  apstrīdēt tiesā (78. pants), ja tā apklust vai noraida lietu bez pamatota
-  iemesla.
+- Ja iestāde trīs mēnešu laikā neizskata sūdzību vai neinformē jūs par tās
+  izskatīšanas virzību vai rezultātiem, jums ir tiesības uz efektīvu
+  tiesību aizsardzību tiesā (78. pants).
 - Iznākumi svārstās no vēstules brokerim (bieži vien pietiek ar to vien), līdz
   saistošam dzēšanas rīkojumam un naudas sodam.
 - Lielākā daļa iestāžu ir lēnas; lietas var ilgt no viena gada līdz vairākiem.
@@ -93,8 +93,9 @@ piešķirtās summas ir pieticīgas, taču šāda iespēja pastāv.
 ## 7. noyb un kolektīvie ceļi
 
 [noyb.eu](https://noyb.eu) publicē gatavas sūdzību veidnes un dažkārt tieši
-ņem stratēģiskas lietas. Dažās valstīs arī patērētāju vai privātuma
-organizācijas drīkst celt pārstāvības prasības saskaņā ar 80. pantu.
+ņem stratēģiskas lietas. Dažās valstīs arī bezpeļņas struktūras, organizācijas vai apvienības
+(piemēram, patērētāju vai privātuma aizsardzības) drīkst jūsu vārdā iesniegt
+sūdzību vai celt prasību saskaņā ar 80. pantu.
 
 ## 8. Amerikas Savienotās Valstis
 

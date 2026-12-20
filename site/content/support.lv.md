@@ -14,7 +14,7 @@ Fiksēta apjoma sesija, kas notiek attālināti, jums esot pie tastatūras, jūs
 - Izveidot atsevišķu pastkasti dzēšanas pieprasījumiem, lai jūsu galvenā iesūtne nekad netiktu iesaistīta.
 - Instalēt Delistd un aizpildīt jūsu profilu.
 - Nosūtīt pirmo partiju brokeriem, kas attiecas uz jūsu dzīvesvietu.
-- Parādīt, kā lasīt brokeru atbildes un tikt galā ar ierakstiem “needs action”: apstiprinājuma saitēm, personas pārbaudēm un jautājumiem.
+- Parādīt, kā lasīt brokeru atbildes un tikt galā ar ierakstiem „Nepieciešama darbība”: apstiprinājuma saitēm, personas pārbaudēm un jautājumiem.
 - Iestatīt automātisku atkārtotu sūtīšanu, lai brokeriem, kas jūs ierakstījuši atkārtoti, tiktu rakstīts vēlreiz.
 - Pēc tam viens papildu ziņojums par visu, kas palicis neskaidrs.
 
@@ -24,7 +24,7 @@ Jums vajadzīgs dators (macOS, Linux vai Windows) un e-pasta konts, ko labprāt 
 
 ### Kas paliek pie jums
 
-Jūs paturat visus piekļuves datus un visus savus datus. Pastkastes paroli ievadāt jūs paši savā datorā, un pēc tam mums nav attālinātas piekļuves. Mēs nemitinām jūsu kopiju, neglabājam jūsu datus un neredzam jūsu atbildes. Tāds ir šīs pieejas mērķis, un tāpēc mēs nepiedāvājam mitinātu versiju.
+Jūs paturat visus piekļuves datus un visus savus datus. Pastkastes paroli ievadāt jūs paši savā datorā, un pēc tam mums nav attālinātas piekļuves. Mēs nemitinām jūsu kopiju, neglabājam jūsu datus un neredzam jūsu atbildes. Tāpēc mēs arī nepiedāvājam mitinātu versiju.
 
 ### Ko mēs nesolām
 
@@ -46,13 +46,13 @@ Galīgo cenu jūs saņemat rakstiski pirms maksāšanas.
 
 ## Palikšana aizsargātam
 
-Dzēšana nav vienreizējs darbs. Brokeri cilvēkus ieraksta atkal, parādās jauni, un atbildes turpina ienākt ilgi pēc tam, kad pirmā partija ir nosūtīta. Lielākajai daļai cilvēku darbs netraucē tik ļoti kā nezināšana, vai kaut kas nav vajadzīgs no viņiem.
+Brokeri cilvēkus ieraksta atkal, parādās jauni, un atbildes turpina ienākt arī pēc pirmās partijas. Grūtākais ir zināt, vai kaut kas ir vajadzīgs no jums.
 
-Atbalsta periods to noņem no jūsu pleciem. Mēs vienojamies par ilgumu un ritmu, kas jums der, piemēram, vairāki mēneši ar regulāru sesiju katru mēnesi. Šajās sesijās kopā izejam cauri atbildēm, nokārtojam visu, kam vajadzīgs lēmums, un uzturam jūsu iestatījumus un izņēmumus aktuālus, lai jūs vienmēr zinātu, kas noticis un kas, ja kaut kas, gaida jūs. Kad periods beidzas, varat to atjaunot, mainīt vai turpināt vieni. Rīks un jūsu dati tik un tā ir jūsu.
+Atbalsta periods to noņem no jūsu pleciem. Mēs vienojamies par ilgumu un ritmu, kas jums der, piemēram, vairāki mēneši ar regulāru sesiju katru mēnesi. Šajās sesijās kopā izejam cauri atbildēm, nokārtojam visu, kam vajadzīgs lēmums, un uzturam jūsu iestatījumus un izņēmumus aktuālus, lai jūs redzētu, kas noticis un kas vēl gaida. Kad periods beidzas, varat to atjaunot, mainīt vai turpināt vieni. Rīks un jūsu dati tik un tā ir jūsu.
 
 ## Organizācijām
 
-Komandām, kas vēlas, lai darbinieki, vadītāji vai klienti tiktu izņemti no brokeru sarakstiem: vairāku profilu ieviešana, pārskats par to, kā iestatītas pastkastes un piekļuve, palīdzība ar pierādījumu eksportu jūsu atbilstības nodaļai, brokeru saraksta darbs jūsu reģioniem un atbalsta kontakts ar saskaņotiem atbildes laikiem. Piemēro to pašu noteikumu: jūs to darbinat, mēs konsultējam.
+Komandām, kas vēlas, lai darbinieki, vadītāji vai klienti tiktu izņemti no brokeru sarakstiem: vairāku profilu ieviešana, pārskats par to, kā iestatītas pastkastes un piekļuve, palīdzība ar pierādījumu eksportu jūsu atbilstības nodaļai, brokeru saraksta darbs jūsu reģioniem un atbalsta kontakts ar saskaņotiem atbildes laikiem. Piemēro to pašu noteikumu: jūs to darbināt, mēs konsultējam.
 
 ## Sazinieties
 
@@ -64,4 +64,4 @@ Rakstiet uz [{{< param supportEmail >}}](mailto:{{< param supportEmail >}}) un n
 
 Atbildē jūs saņemat piedāvājumu ar galīgo cenu pirms maksāšanas vai godīgu *“ar to mēs nevaram palīdzēt”*. Organizācijām piedāvājumu sniedzam pēc vienošanās. [Maksas iestatīšanas noteikumi](/support/terms/) aptver apjomu, pārcelšanu un atteikuma tiesības.
 
-Kļūdu ziņojumi un funkciju pieprasījumi ir bezmaksas un publiski: [atveriet problēmu GitHub](https://github.com/drumandbytes/delistd/issues/new). Uz jautājumiem pirms lēmuma atbildes ir [BUJ](/lv/faq/). Ja Delistd jums ir noderīgs, zvaigznīte [GitHub](https://github.com/drumandbytes/delistd) palīdz tam sasniegt cilvēkus, kam tas vajadzīgs.
+Kļūdu ziņojumi un funkciju pieprasījumi ir bezmaksas un publiski: [atveriet problēmu GitHub](https://github.com/drumandbytes/delistd/issues/new). Uz jautājumiem pirms lēmuma atbildes ir [BUJ](/lv/faq/).

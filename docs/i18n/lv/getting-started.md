@@ -7,11 +7,11 @@
 Delistd darbojas jūsu pašu datorā, un mums nav sava servera. Kur nonāk jūsu dati:
 
 - **Jūsu e-pasta pakalpojumu sniedzējs** (Gmail u. c.): saņem e-pastus, ko sūta Delistd, un ļauj tam lasīt atbildes, izmantojot jūsu lietotnes paroli.
-- **Datu brokeri**: saņem jūsu dzēšanas pieprasījumus, kuros ir jūsu vārds un visi jūsu ievadītie dati. Tāds ir rīka mērķis. Atteikšanās veidlapas un apstiprinājuma saites arī atver brokeru vietnes.
-- **GitHub**: tikai tad, ja noklikšķināt uz “update broker list” (vai palaižat `delistd update-brokers`), un tad Delistd lejupielādē publisku failu. Neviens jūsu datu elements netiek nosūtīts.
+- **Datu brokeri**: saņem jūsu dzēšanas pieprasījumus, kuros ir jūsu vārds un visi jūsu ievadītie dati. Atteikšanās veidlapas un apstiprinājuma saites arī atver brokeru vietnes.
+- **GitHub**: tikai tad, ja noklikšķināt uz “Atjaunināt brokeru sarakstu” (vai palaižat `delistd update-brokers`), un tad Delistd lejupielādē publisku failu. Neviens jūsu datu elements netiek nosūtīts.
 - **Jūsu AI aģents**: tikai tad, ja ieslēdzat eksperimentālo [MCP funkciju](mcp.md).
 
-Delistd projektam netiek nosūts nekas, un nav ne izsekošanas, ne telemetrijas.
+Delistd projektam netiek nosūtīts nekas, un nav ne izsekošanas, ne telemetrijas.
 
 ## Pirms sākat
 
@@ -34,11 +34,11 @@ Delistd var sūtīt e-pastus jūsu vietā vai nodot tos jums, lai sūtāt paši.
 | Piepūle par brokeri | Nekādas, pilnīgi automātiski | Katrs e-pasts jāatver, jāpārskata un jānosūta ar roku |
 | Piemērots | Lielākajai daļai cilvēku | Cilvēkiem, kuri nevēlas dot nevienam rīkam piekļuvi e-pastam |
 
-Ja izvēlaties “jūs sūtāt paši”, pārejiet uz [5. soli](#step-5-run-the-setup-wizard) un e-pasta lapā izvēlieties opciju **Skip**. Kā tas darbojas, skatiet [Sūtīšana ar roku](#sending-by-hand).
+Ja izvēlaties “jūs sūtāt paši”, pārejiet uz [5. soli](#step-5-run-the-setup-wizard) un e-pasta lapā izvēlieties opciju **Izlaist**. Kā tas darbojas, skatiet [Sūtīšana ar roku](#sending-by-hand).
 
 ## 2. solis: iegūstiet lietotnes paroli (Gmail)
 
-Daudzi jautā: “Vai man jāievada mana Google parole?” Nē. Delistd lūdz **lietotnes paroli**, atsevišķu 16 rakstzīmju paroli, ko Google izveido vienai lietotnei. Ar to var tikai sūtīt un lasīt pastu, jūs varat to dzēst jebkurā laikā, un jūsu īstā Google parole paliek privāta.
+Delistd neprasa jūsu Google paroli. Tas lūdz **lietotnes paroli**, atsevišķu 16 rakstzīmju paroli, ko Google izveido vienai lietotnei. Ar to var tikai sūtīt un lasīt pastu, jūs varat to dzēst jebkurā laikā, un jūsu īstā Google parole paliek privāta.
 
 Delistd neizmanto “Sign in with Google” (OAuth). Google tam pieprasa lietotnes pārskatīšanu, ko pašmitināts atvērtā pirmkoda rīks saprātīgi nevar nokārtot. Lietotnes parole ir atbalstītā alternatīva.
 
@@ -93,7 +93,7 @@ Ja pārlūkprogramma neatveras pati, atveriet **<http://localhost:8080>**. Šī 
 
 Lapa jūs ved cauri trim ekrāniem.
 
-**1. Welcome.** Noklikšķiniet uz **Get Started**. Ja vēlaties izmantot citu valodu, lapas kājenē esošā izvēle pārslēdz visu saskarni (35 valodas, skatiet [languages.md](languages.md)); izvēle tiek atcerēta jūsu pārlūkā.
+**1. Laipni lūdzam.** Noklikšķiniet uz **Sākt**. Ja vēlaties izmantot citu valodu, lapas kājenē esošā izvēle pārslēdz visu saskarni (35 valodas, skatiet [languages.md](languages.md)); izvēle tiek atcerēta jūsu pārlūkā.
 
 
 <picture>
@@ -101,47 +101,47 @@ Lapa jūs ved cauri trim ekrāniem.
   <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-lv-light.webp" alt="Ekrāns Your Information" width="420">
 </picture>
 
-**2. Your Information.** Ievadiet savu vārdu, e-pasta adresi un, ja iespējams, adresi un valsti. Brokeri pēc šiem datiem saskaņo pieprasījumus ar ierakstiem, tāpēc, jo precīzāki tie ir, jo vairāk ierakstu tiek atrasts. Tas paliek jūsu datorā. Neobligātie lauki (tālrunis, dzimšanas datums, agrākie vārdi) palīdz, bet nav obligāti.
+**2. Jūsu informācija.** Ievadiet savu vārdu, e-pasta adresi un, ja iespējams, adresi un valsti. Brokeri pēc šiem datiem saskaņo pieprasījumus ar ierakstiem, tāpēc, jo precīzāki tie ir, jo vairāk ierakstu tiek atrasts. Tas paliek jūsu datorā. Neobligātie lauki (tālrunis, dzimšanas datums, agrākie vārdi) palīdz, bet nav obligāti.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-lv-dark.webp">
   <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-lv-light.webp" alt="Ekrāns Connect Your Email ar izvēlētu Gmail" width="420">
 </picture>
 
-**3. Connect Your Email.**
+**3. Pievienojiet savu e-pastu.**
 
-- **Email provider:** izvēlieties **Gmail** (vai savu). Servera iestatījumi aizpildās automātiski. Ignorējiet nolaižamo izvēlni **Server settings**.
-- **Email address:** jūsu Gmail adrese.
-- **App password:** ielīmējiet 16 rakstzīmju kodu no 2. soļa.
-- Noklikšķiniet uz **Continue**.
+- **E-pasta pakalpojumu sniedzējs:** izvēlieties **Gmail** (vai savu). Servera iestatījumi aizpildās automātiski. Ignorējiet nolaižamo izvēlni **Servera iestatījumi**.
+- **E-pasta adrese:** jūsu Gmail adrese.
+- **Lietotnes parole:** ielīmējiet 16 rakstzīmju kodu no 2. soļa.
+- Noklikšķiniet uz **Turpināt**.
 
-Lai tā vietā sūtītu ar roku, noklikšķiniet uz **Skip — I'll send the emails myself** zem pogas Continue un atstājiet laukus tukšus.
+Lai tā vietā sūtītu ar roku, noklikšķiniet uz **Izlaist — e-pastus nosūtīšu patstāvīgi** zem pogas Turpināt un atstājiet laukus tukšus.
 
 Pēc tam Delistd piedāvā nosūtīt **testa e-pastu** jums pašam. Noklikšķiniet uz tā, pārbaudiet savu iesūtni (un surogātpasta mapi) un turpiniet. Ja tests neizdodas, skatiet [Problēmu novēršana](#troubleshooting).
 
 ## 6. solis: nosūtiet pirmos pieprasījumus
 
-1. Augšējā izvēlnē atveriet **Brokers**.
-2. Noklikšķiniet uz **Send to All**. Delistd nosūta līdz 450 e-pastiem dienā (nedaudz zem Gmail limita) un nākamajā palaišanas reizē turpina, līdz sazinājies ar katru brokeri.
-3. Atstājiet to uz dažām dienām. **Dashboard** rāda, kas atbildējis un kam vajadzīga jūsu rīcība.
+1. Augšējā izvēlnē atveriet **Brokeri**.
+2. Noklikšķiniet uz **Sūtīt visiem**. Delistd nosūta līdz 450 e-pastiem dienā (nedaudz zem Gmail limita) un nākamajā palaišanas reizē turpina, līdz sazinājies ar katru brokeri.
+3. Atstājiet to uz dažām dienām. **Informācijas panelis** rāda, kas atbildējis un kam vajadzīga jūsu rīcība.
 
-Send to All sūta e-pastus brokeriem, kas pieņem pieprasījumus pa e-pastu (vairāk nekā 1 000 no sarakstā esošajiem 1 300+). Pārējie pieņem tikai atteikšanās veidlapu savā vietnē; lapa Brokers tos atzīmē un norāda veidlapas saiti, un šīs veidlapas aizpildāt jūs paši.
+“Sūtīt visiem” sūta e-pastus brokeriem, kas pieņem pieprasījumus pa e-pastu (vairāk nekā 1 000 no sarakstā esošajiem 1 300+). Pārējie pieņem tikai atteikšanās veidlapu savā vietnē; lapa Brokeri tos atzīmē un norāda veidlapas saiti, un šīs veidlapas aizpildāt jūs paši.
 
-Daži brokeri atbild ar saiti, uz kuras jānoklikšķina, vai veidlapu, kas jāaizpilda. Delistd uzskaita tos lapā **Pipeline**, lai redzētu, kam vajadzīga jūsu uzmanība. [Brokeru atbildes](broker-replies.md) izskaidro, ko nozīmē katrs atbildes veids.
+Daži brokeri atbild ar saiti, uz kuras jānoklikšķina, vai veidlapu, kas jāaizpilda. Delistd uzskaita tos lapā **Process**, lai redzētu, kam vajadzīga jūsu uzmanība. [Brokeru atbildes](broker-replies.md) izskaidro, ko nozīmē katrs atbildes veids.
 
-Vēstules veidu nosaka jūsu valsts. ES un EEZ profili sūta VDAR vēstuli, un brokera valodā, ja ir tulkojums. Brazīlija, Meksika, Argentīna, Dienvidāfrika un AK saņem vēstuli, kas rakstīta pēc to pašu valstu likumiem (UK GDPR vēstule ir angļu valodā), un Kolorādo iedzīvotāji sadaļā **Settings** var izvēlēties Colorado Privacy Act vēstuli. Saraksts ir [templates.md](templates.md).
+Vēstules veidu nosaka jūsu valsts. ES un EEZ profili sūta VDAR vēstuli, un brokera valodā, ja ir tulkojums. Brazīlija, Meksika, Argentīna, Dienvidāfrika un AK saņem vēstuli, kas rakstīta pēc to pašu valstu likumiem (UK GDPR vēstule ir angļu valodā), un Kolorādo iedzīvotāji sadaļā **Iestatījumi** var izvēlēties Colorado Privacy Act vēstuli. Saraksts ir [templates.md](templates.md).
 
-Brokeri laika gaitā cilvēkus ieraksta atkal, tāpēc atkārtojiet ik pēc dažām nedēļām. Lai Delistd to dara automātiski, atveriet **Settings > Automation** un instalējiet grafiku.
+Brokeri laika gaitā cilvēkus ieraksta atkal, tāpēc atkārtojiet ik pēc dažām nedēļām. Lai Delistd to dara automātiski, atveriet **Iestatījumi > Automatizācija** un instalējiet grafiku.
 
 ## Sūtīšana ar roku {#sending-by-hand}
 
-Ja izvēlēta opcija Skip, Delistd nekad neko nesūta. Lapā **Brokers** katram brokerim ir saite **Email**, kas rāda gatavo ziņojumu ar pogu **Open in mail app**. Nosūtiet to no savas parastās pasta lietotnes, pēc tam nospiediet **Mark sent**, lai Delistd to izsekotu. Ar 1300+ brokeriem tas ir lēnāk, tāpēc daudzi cilvēki izmanto to dažiem svarīgiem un pārējos uztic Delistd.
+Ja izvēlēta opcija “Izlaist”, Delistd nekad neko nesūta. Lapā **Brokeri** katram brokerim ir saite **E-pasts**, kas rāda gatavo ziņojumu ar pogu **Atvērt pasta lietotnē**. Nosūtiet to no savas parastās pasta lietotnes, pēc tam nospiediet **Atzīmēt kā nosūtītu**, lai Delistd to izsekotu. Ar 1300+ brokeriem tas ir lēnāk, tāpēc daudzi cilvēki izmanto to dažiem svarīgiem un pārējos uztic Delistd.
 
 ## Problēmu novēršana {#troubleshooting}
 
-**Lapā “App passwords” teikts, ka tā nav pieejama.** Google to paslēpj, ja 2-Step Verification ir izslēgta, kontiem ar Advanced Protection un daudziem darba vai skolas (Google Workspace) kontiem, kuros administrators to izslēdzis. Risinājums: ieslēdziet 2-Step Verification vai izmantojiet personīgu Gmail adresi, vai izmantojiet opciju Skip un sūtiet ar roku.
+**Lapā “App passwords” teikts, ka tā nav pieejama.** Google to paslēpj, ja 2-Step Verification ir izslēgta, kontiem ar Advanced Protection un daudziem darba vai skolas (Google Workspace) kontiem, kuros administrators to izslēdzis. Risinājums: ieslēdziet 2-Step Verification vai izmantojiet personīgu Gmail adresi, vai izmantojiet opciju “Izlaist” un sūtiet ar roku.
 
-**Testa e-pasts neizdodas ar “authentication failed” vai “username and password not accepted”.** Lietotnes parole ir ierakstīta nepareizi vai atsaukta. Izveidojiet jaunu 2. solī un ielīmējiet to vēlreiz sadaļā **Settings**. Izmantojiet lietotnes paroli, nevis savu Google paroli.
+**Testa e-pasts neizdodas ar “authentication failed” vai “username and password not accepted”.** Lietotnes parole ir ierakstīta nepareizi vai atsaukta. Izveidojiet jaunu 2. solī un ielīmējiet to vēlreiz sadaļā **Iestatījumi**. Izmantojiet lietotnes paroli, nevis savu Google paroli.
 
 **Sūtīšana apstājas ar “says the sending limit was reached”.** Jūsu e-pasta pakalpojumu sniedzējs jūs uz laiku ierobežojis (dienas limits vai pārāk daudz pierakstīšanās mēģinājumu pēc kārtas). Iestatījumi ir kārtībā: neveidojiet lietotnes paroli no jauna. Ierobežojumi parasti atjaunojas 24 stundu laikā, un Delistd nākamajā palaišanas reizē turpina no vietas, kur apstājās. Ja tas atkārtojas, samaziniet `daily_send_limit` zem sava pakalpojumu sniedzēja limita.
 
@@ -157,13 +157,13 @@ xattr -dr com.apple.quarantine ./delistd
 
 **Es aizvēru logu, un Delistd apstājās.** Startējiet to vēlreiz, kā 4. solī. Jūsu iestatījumi un vēsture ir saglabāti un atgriežas.
 
-**Es nevēlos atstāt logu atvērtu.** Izmantojiet **Settings > Automation**, lai jūsu dators palaistu Delistd pēc grafika fonā.
+**Es nevēlos atstāt logu atvērtu.** Izmantojiet **Iestatījumi > Automatizācija**, lai jūsu dators palaistu Delistd pēc grafika fonā.
 
 Joprojām iestrēdzis? [Atveriet problēmu](https://github.com/drumandbytes/delistd/issues/new) un norādiet, kurš solis neizdevās un ko rādīja ekrāns. Nekad neielīmējiet savu lietotnes paroli problēmā.
 
 ## Kas tālāk
 
-- Cilne **Accounts** uzskaita, kur dzēst savu kontu sociālajos tīklos, veikalos, iepazīšanās un citos pakalpojumos, kas nepieņem dzēšanas e-pastus: [account-checklist.md](account-checklist.md)
+- Cilne **Konti** uzskaita, kur dzēst savu kontu sociālajos tīklos, veikalos, iepazīšanās un citos pakalpojumos, kas nepieņem dzēšanas e-pastus: [account-checklist.md](account-checklist.md)
 - [security.md](security.md): kur tiek glabāti jūsu dati un paroles un ko Delistd ar tiem darīs un nedarīs
 - [broker-replies.md](broker-replies.md): ko darīt ar katru atbildes veidu
 - [multi-profile.md](multi-profile.md): sūtīšana arī partnerim vai radiniekam

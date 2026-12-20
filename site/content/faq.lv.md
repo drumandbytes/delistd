@@ -15,7 +15,7 @@ Jā. Rīks, brokeru saraksts un dokumentācija ir licencēti ar MIT licenci. [Ma
 
 ### Kur nonāk mani dati?
 
-Jūsu dati paliek jūsu datorā. Pieprasījumi no jūsu pasta konta nonāk pie brokeriem, un tieši tāds ir rīka mērķis. Delistd projektam netiek nosūts nekas: nav konta, sinhronizācijas un telemetrijas. [Privātuma lapā](/lv/privacy/) ir sīkāka informācija.
+Jūsu dati paliek jūsu datorā. Pieprasījumi no jūsu pasta konta nonāk pie brokeriem. Delistd projektam netiek nosūtīts nekas: nav konta, sinhronizācijas un telemetrijas. [Privātuma lapā](/lv/privacy/) ir sīkāka informācija.
 
 ### Vai man jābūt tehniski zinošam?
 
@@ -47,11 +47,61 @@ Ne visi, un neviens nevar apsolīt, ka izdzēsīs. Daži rīkojas ātri, daži p
 
 ### Cik ilgi tas aizņem?
 
-Saskaņā ar VDAR brokerim jāatbild mēneša laikā, un sarežģītos gadījumos šo termiņu var pagarināt. Kalifornijas likums paredz 45 dienas. Atbildes ienāk vairāku nedēļu garumā, tāpēc pirmā nosūtīšana ir sākums, nevis beigas.
+Saskaņā ar VDAR brokerim jāatbild mēneša laikā, un sarežģītos gadījumos šo termiņu var pagarināt. Kalifornijas likums paredz 45 dienas. Atbildes ienāk vairāku nedēļu garumā, tāpēc rēķinieties ar atkārtotu sūtīšanu.
 
 ### Vai Delistd atrod, kur atrodas mani dati?
 
 Nē. Tas nosūta pieprasījumus brokeriem savā sarakstā. Tas nemeklē jūsu datus tīmeklī un nevar pārbaudīt, vai brokeris tiešām kaut ko izdzēsa; tas var tikai reģistrēt, ko brokeri teikuši.
+
+## Saraksts un vēstules
+
+### Cik brokeru ir sarakstā?
+
+Vairāk nekā 1300: versijā 3.2 ir 1346 ieraksti. 1069 ir e-pasta adrese, uz kuru Delistd sūta. 277 tādas nav: 228 no tiem ir atteikšanās veidlapa, ko aizpildāt paši, un 49 pašlaik nav neviena strādājoša ceļa. Aptuveni 230 ieraksti glabā vienas valsts datus un tiek izlaisti profiliem citās valstīs. Mazāks, ar roku pārbaudīts 81 brokera saraksts ir pieejams ar `send --list verified`. [Brokeru katalogā](/lv/brokers/) ir redzami visi.
+
+### Kura vēstule tiek sūtīta?
+
+Jūsu valstij atbilstošā: VDAR vēstule ES, EEZ un Apvienotajai Karalistei, citur jūsu izvēlētā veidne. Kalifornijai un Kolorādo ir savas vēstules (CCPA un Colorado Privacy Act), un Brazīlija, Meksika, Argentīna un Dienvidāfrika saņem vēstuli pēc sava likuma. Skatiet [vēstules un iestādes](/templates/).
+
+### Kādas valodas tiek atbalstītas?
+
+Saskarne ir pieejama 35 valodās. VDAR vēstules tiek sūtītas brokera valodā, ja ir tulkojums (24 valodas, ieskaitot angļu), un sūdzību vēstules tiek rakstītas 24 valodās. Skatiet [valodas](/languages/).
+
+### Kam sūdzēties, ja brokeris mani ignorē?
+
+Savai datu aizsardzības iestādei. Delistd sarakstā ir 58 iestādes visā pasaulē, un `delistd export` un `delistd complaint` izmanto jūsu valsts iestādi. Skatiet [kad brokeris jūs ignorē](/lv/guides/when-a-broker-ignores-you/).
+
+### Vai var uzticēties atbildei, kurā teikts, ka mani dati ir dzēsti?
+
+Tikai tiktāl, ciktāl sūtītāju var pārbaudīt. Atbildei, kurā apgalvots, ka dati ir dzēsti vai ka “datu nav”, uzticas statusa maiņai tikai tad, ja saņēmēja pasta serveris galvojis par sūtītāju vai atbilde citē jūsu vēstuli. Citādi Delistd to saglabā, atzīmē, lai jūs to izlasītu, un statusu nemaina. Tas arī nevar apstiprināt, ka brokeris tiešām kaut ko izdzēsis.
+
+### Vai ir ierobežots nosūtāmo e-pastu skaits?
+
+Jā. Pēc noklusējuma 450 slīdošās 24 stundās, skaitot visai pastkastei, tāpēc divi profili, kas sūta no viena konta, to dala. Brokeri, kuriem vēl nav beidzies gaidīšanas laiks, tiek izlaisti (31 diena, ja nav atbildējuši, 180, ja apstiprinājuši dzēšanu vai neglabā datus), un atkārtoti palaists `delistd send` turpina no vietas, kur apstājās.
+
+### Kāpēc saraksta atjauninājums tika noraidīts?
+
+Brokeru saraksta atjauninājums, kurā vairāk nekā 20 % ierakstu mainījuši e-pasta adresi, atteikšanās saiti vai vietni vai ir pievienoti vai noņemti, tiek noraidīts, jo saraksts nosaka, kurp tiek sūtīti jūsu personas dati. Ja to gaidāt (tāds var būt arī liels likumīgs atjauninājums), palaidiet `delistd update-brokers --force`; tīmekļa poga atjauninājumu nekad nepiemēro piespiedu kārtā.
+
+## Konti, ko dzēšat paši
+
+### Vai Delistd dzēš manu Facebook, Amazon vai Spotify kontu?
+
+Nē. Šie pakalpojumi nepieņem dzēšanas e-pastus. [Kontu kontrolsarakstā](/accounts/) ir 1589 pakalpojumi ar lapu, kurā dzēšat kontu vai lūdzat dzēst savus datus, sakārtoti pēc kategorijas un valsts. Katru saiti atverat paši.
+
+### Vai tas var nosūtīt e-pastu pakalpojumam manā vietā?
+
+Desmit pakalpojumiem, kuru pašu lapā teikts, ka pieprasījums jāsūta pa e-pastu, jā, bet tikai tad, ja to ieslēdzat (Iestatījumi, Kontu saraksts), tikai kontiem, ko atzīmējāt kā savus, un tikai pēc tam, kad izlasāt un nosūtāt melnrakstu. Adrese ir fiksēta kontrolsarakstā, viens pakalpojums saņem ne vairāk kā vienu e-pastu 25 dienās, un automatizācija tos nekad nesūta. Atbildes tiek piesaistītas kontam un parādītas pie tā.
+
+### Kas notiek ar šīm atbildēm manā iesūtnē?
+
+Izvēlaties paši: pārvietot uz mapi Delistd (noklusējums), atzīmēt kā izlasītas, pievienot Gmail etiķeti un atstāt iesūtnē vai neaiztikt.
+
+## Drošība
+
+### Vai tīmekļa saskarni ir droši atstāt darbojamies?
+
+Tā klausās tikai localhost adresē, un tai nav pieteikšanās, tāpēc tā arī atstājiet. Pasta paroles tiek šifrētas ar atslēgu, kas piesaistīta jūsu datoram, un tās var papildus aizsargāt ar paroles frāzi. [Drošības lapā](/lv/security/) ir izskaidrots, kas tiek glabāts un ko dara katra pārbaude.
 
 ## Maksas iestatīšanas sesijas
 
@@ -74,6 +124,6 @@ Jūs saņemat piedāvājumu ar galīgo cenu, pēc tam e-pastā vienojamies par l
 
 ### Vai piedāvājat mitinātu versiju?
 
-Nē, un tas ir apzināti. Mitināta kopija nozīmētu glabāt jūsu pastkastes piekļuves datus un personas datus. Darbs jūsu pašu datorā abus patur pie jums.
+Nē. Mitināta kopija nozīmētu glabāt jūsu pastkastes piekļuves datus un personas datus, tāpēc rīks darbojas jūsu pašu datorā.
 
-Trūkst kaut kā šajā lapā vai vēlaties dažos vārdos pastāstīt, kā Delistd jums noderēja? Izmantojiet [atsauksmju veidlapu GitHub](https://github.com/drumandbytes/delistd/issues/new?template=feedback.yml) vai vienkārši rakstiet uz [{{< param supportEmail >}}](mailto:{{< param supportEmail >}}), ja GitHub nelietojat. Ja Delistd ir bijis noderīgs, zvaigznīte [GitHub](https://github.com/drumandbytes/delistd) vai dalīšanās ar to palīdz tam sasniegt vairāk cilvēku.
+Trūkst kaut kā šajā lapā vai vēlaties dažos vārdos pastāstīt, kā Delistd jums noderēja? Izmantojiet [atsauksmju veidlapu GitHub](https://github.com/drumandbytes/delistd/issues/new?template=feedback.yml) vai vienkārši rakstiet uz [{{< param supportEmail >}}](mailto:{{< param supportEmail >}}), ja GitHub nelietojat.

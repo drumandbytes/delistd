@@ -13,7 +13,7 @@ vien tas apstrādā datus par cilvēkiem ES.
 
 Viss, kas jūs identificē vai ko var sasaistīt ar jums: jūsu vārds, adreses
 (pašreizējās un agrākās), tālruņa numuri, e-pasta adreses, dzimšanas datums,
-radinieki un pazīstami, nodarbinātības un īpašuma ieraksti, kā arī jebkurš
+radinieki un saistītās personas, nodarbinātības un īpašuma ieraksti, kā arī jebkurš
 profils vai vērtējums, ko brokeris no tiem izveidojis. Jums ir tiesības panākt,
 lai tiktu dzēsts **viss** tas, nevis tikai lauki, kas redzami priekšskatījuma
 lapā.
@@ -38,12 +38,12 @@ tika vākti” un “es iebilstu pret apstrādi” (17. panta 1. punkta a) un c)
 apakšpunkts) abi pēc noklusējuma attiecas uz brokeri.
 
 Delistd veidne `gdpr` aptver visu minēto. Lai nosūtītu pats, palaidiet
-`delistd draft <broker-id>` (vai atveriet tīmekļa saskarnes lapu **Email**) un
+`delistd draft <broker-id>` (vai atveriet tīmekļa saskarnes lapu **E-pasts**) un
 ielīmējiet rezultātu savā pasta klientā.
 
 ## Kam sūtīt
 
-Brokera privātuma vai datu aizsardzības adresei. [Brokeru katalogā](/brokers/)
+Brokera privātuma vai datu aizsardzības adresei. [Brokeru katalogā](/lv/brokers/)
 ir norādīta adrese, kas Delistd ir pieejama katram no tiem; ja brokeris
 pieprasījumus pieņem tikai ar tīmekļa veidlapu vai īpašu portālu, tā vietā tiek
 rādīta šī saite. Viņu veidlapas izmantošana ir pieņemama; likumā noteiktais
@@ -83,9 +83,9 @@ pieprasījumam, ja tie joprojām ir nepieciešami:
 
 - tiesību uz vārda brīvību un informāciju īstenošanai;
 - juridiska pienākuma izpildei vai uzdevuma veikšanai sabiedrības interesēs;
-- arhivēšanai sabiedrības interesēs, zinātniskiem vai vēstures pētījumiem vai
+- arhivēšanai sabiedrības interesēs, zinātniskai vai vēstures pētniecībai vai
   statistikai;
-- likumīgu prasījumu celšanai, izpildei vai aizstāvēšanai.
+- likumīgu prasību celšanai, īstenošanai vai aizstāvēšanai.
 
 Datu brokera gadījumā tie gandrīz nekad neattiecas uz pašu mārketinga vai
 cilvēku meklēšanas profilu. Ja kāds no tiem tiek minēts, lūdziet precīzi
@@ -101,10 +101,10 @@ atbilst. Šī rakstiskā atbilde “datu nav” pati par sevi ir noderīgs pier�
 
 ## Saistītas tiesības
 
-- **15. pants (piekļuve)**: pirms dzēšanas pieprasījuma vai tam līdzi
+- **15. pants (piekļuves tiesības)**: pirms dzēšanas pieprasījuma vai tam līdzi
   pajautājiet, kādus datus viņi glabā un ar ko tos kopīgojuši.
-- **21. pants (iebildumi)**: pret tiešā mārketinga apstrādi varat iebilst
-  tieši, un pārzinim tā jāpārtrauc; izņēmuma nav.
+- **21. pants (tiesības iebilst)**: pret apstrādi tiešās tirgvedības nolūkos
+  varat iebilst bez nosacījumiem, un pārzinim tā jāpārtrauc; izņēmuma nav.
 
 ## Ja viņi jūs ignorē
 
