@@ -382,6 +382,7 @@
  "Name it anything. Supported account types: <a>Personal Microsoft accounts only</a>. Leave the redirect URI empty. Register.": "Dê qualquer nome. Tipos de conta compatíveis: <a>Somente contas pessoais da Microsoft</a>. Deixe o URI de redirecionamento vazio. Registrar.",
  "Name:": "Nome:",
  "Narrow the list with search and filters before you send.": "Reduza a lista com a pesquisa e os filtros antes de enviar.",
+ "Nationality": "Nacionalidade",
  "Needs Review": "Requer revisão",
  "Needs inbox monitoring. Replies are read when you scan the inbox.": "Requer monitoramento da caixa de entrada. As respostas são lidas quando você verifica a caixa de entrada.",
  "Needs manual follow-up - no email on file": "Requer acompanhamento manual - sem e-mail registrado",

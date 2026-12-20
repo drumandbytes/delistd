@@ -382,6 +382,7 @@
  "Name it anything. Supported account types: <a>Personal Microsoft accounts only</a>. Leave the redirect URI empty. Register.": "Geef het een willekeurige naam. Ondersteunde accounttypen: <a>Alleen persoonlijke Microsoft-accounts</a>. Laat de omleidings-URI leeg. Registreer.",
  "Name:": "Naam:",
  "Narrow the list with search and filters before you send.": "Beperk de lijst met zoeken en filters voordat u verzendt.",
+ "Nationality": "Nationaliteit",
  "Needs Review": "Controle nodig",
  "Needs inbox monitoring. Replies are read when you scan the inbox.": "Vereist inboxbewaking. Antwoorden worden gelezen wanneer u de inbox scant.",
  "Needs manual follow-up - no email on file": "Handmatige opvolging nodig - geen e-mailadres bekend",

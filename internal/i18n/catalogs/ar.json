@@ -382,6 +382,7 @@
  "Name it anything. Supported account types: <a>Personal Microsoft accounts only</a>. Leave the redirect URI empty. Register.": "اختر أي اسم. أنواع الحسابات المدعومة: <a>حسابات Microsoft الشخصية فقط</a>. اترك عنوان إعادة التوجيه فارغًا. سجّل.",
  "Name:": "الاسم:",
  "Narrow the list with search and filters before you send.": "قلّص القائمة بالبحث والفلاتر قبل الإرسال.",
+ "Nationality": "الجنسية",
  "Needs Review": "بحاجة إلى مراجعة",
  "Needs inbox monitoring. Replies are read when you scan the inbox.": "يتطلب مراقبة صندوق الوارد. تُقرأ الردود عند فحص صندوق الوارد.",
  "Needs manual follow-up - no email on file": "يحتاج متابعة يدوية - لا يوجد بريد إلكتروني مسجّل",

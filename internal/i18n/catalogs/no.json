@@ -382,6 +382,7 @@
  "Name it anything. Supported account types: <a>Personal Microsoft accounts only</a>. Leave the redirect URI empty. Register.": "Gi den et valgfritt navn. Kontotyper som støttes: <a>Bare personlige Microsoft-kontoer</a>. La omdirigerings-URI-en stå tom. Registrer.",
  "Name:": "Navn:",
  "Narrow the list with search and filters before you send.": "Begrens listen med søk og filtre før du sender.",
+ "Nationality": "Statsborgerskap",
  "Needs Review": "Trenger gjennomgang",
  "Needs inbox monitoring. Replies are read when you scan the inbox.": "Krever innboksovervåking. Svar leses når du skanner innboksen.",
  "Needs manual follow-up - no email on file": "Krever manuell oppfølging - ingen e-post registrert",

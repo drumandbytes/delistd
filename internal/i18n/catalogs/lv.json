@@ -382,6 +382,7 @@
  "Name it anything. Supported account types: <a>Personal Microsoft accounts only</a>. Leave the redirect URI empty. Register.": "Nosauciet to jebkā. Atbalstītie kontu veidi: <a>Tikai personīgie Microsoft konti</a>. Atstājiet novirzīšanas URI tukšu. Reģistrējiet.",
  "Name:": "Vārds:",
  "Narrow the list with search and filters before you send.": "Pirms sūtīšanas sašauriniet sarakstu ar meklēšanu un filtriem.",
+ "Nationality": "Pilsonība",
  "Needs Review": "Jāpārskata",
  "Needs inbox monitoring. Replies are read when you scan the inbox.": "Nepieciešama iesūtnes uzraudzība. Atbildes tiek nolasītas, kad skenējat iesūtni.",
  "Needs manual follow-up - no email on file": "Nepieciešama manuāla turpmākā darbība - nav e-pasta",

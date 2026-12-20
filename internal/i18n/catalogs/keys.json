@@ -382,6 +382,7 @@
  "Name it anything. Supported account types: \u003ca\u003ePersonal Microsoft accounts only\u003c/a\u003e. Leave the redirect URI empty. Register.",
  "Name:",
  "Narrow the list with search and filters before you send.",
+ "Nationality",
  "Needs Review",
  "Needs inbox monitoring. Replies are read when you scan the inbox.",
  "Needs manual follow-up - no email on file",

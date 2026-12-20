@@ -382,6 +382,7 @@
  "Name it anything. Supported account types: <a>Personal Microsoft accounts only</a>. Leave the redirect URI empty. Register.": "名称随意。支持的账户类型：<a>仅限个人 Microsoft 账户</a>。重定向 URI 留空。注册。",
  "Name:": "姓名：",
  "Narrow the list with search and filters before you send.": "发送前先用搜索和筛选缩小列表范围。",
+ "Nationality": "国籍",
  "Needs Review": "需要复核",
  "Needs inbox monitoring. Replies are read when you scan the inbox.": "需要启用收件箱监控。扫描收件箱时会读取回复。",
  "Needs manual follow-up - no email on file": "需要人工跟进 - 没有邮箱记录",
