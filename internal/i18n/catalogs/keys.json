@@ -208,7 +208,6 @@
  "Days to look back",
  "Default Template",
  "Delete",
- "Delete ALL send history (sent + failed + pending records)? This cannot be undone. Your broker database and settings are not affected.",
  "Delete all failed records? This cannot be undone.",
  "Delete {} for this profile? This cannot be undone. Your broker database and settings are not affected.",
  "Deleted",

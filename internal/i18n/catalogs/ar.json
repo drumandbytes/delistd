@@ -203,7 +203,6 @@
  "Days to look back": "عدد الأيام للرجوع إليها",
  "Default Template": "القالب الافتراضي",
  "Delete": "حذف",
- "Delete ALL send history (sent + failed + pending records)? This cannot be undone. Your broker database and settings are not affected.": "حذف كل سجل الإرسال (السجلات المرسلة والفاشلة والمعلقة)؟ لا يمكن التراجع عن ذلك. لا تتأثر قاعدة بيانات الوسطاء وإعداداتك.",
  "Delete all failed records? This cannot be undone.": "حذف جميع السجلات الفاشلة؟ لا يمكن التراجع عن ذلك.",
  "Delete {} for this profile? This cannot be undone. Your broker database and settings are not affected.": "هل تريد حذف {} لهذا الملف الشخصي؟ لا يمكن التراجع عن ذلك. قاعدة بيانات الوسطاء وإعداداتك لن تتأثر.",
  "Deleted": "تم الحذف",

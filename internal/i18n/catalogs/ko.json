@@ -203,7 +203,6 @@
  "Days to look back": "조회 기간(일)",
  "Default Template": "기본 템플릿",
  "Delete": "삭제",
- "Delete ALL send history (sent + failed + pending records)? This cannot be undone. Your broker database and settings are not affected.": "모든 전송 기록(전송됨 + 실패 + 대기 중 기록)을 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다. 브로커 데이터베이스와 설정은 영향을 받지 않습니다.",
  "Delete all failed records? This cannot be undone.": "실패한 기록을 모두 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다.",
  "Delete {} for this profile? This cannot be undone. Your broker database and settings are not affected.": "이 프로필의 {}을(를) 삭제하시겠습니까? 되돌릴 수 없습니다. 브로커 데이터베이스와 설정은 영향을 받지 않습니다.",
  "Deleted": "삭제됨",

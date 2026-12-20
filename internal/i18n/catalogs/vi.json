@@ -203,7 +203,6 @@
  "Days to look back": "Số ngày gần nhất cần quét",
  "Default Template": "Mẫu mặc định",
  "Delete": "Xóa",
- "Delete ALL send history (sent + failed + pending records)? This cannot be undone. Your broker database and settings are not affected.": "Xóa TOÀN BỘ lịch sử gửi (bản ghi đã gửi + thất bại + đang chờ)? Không thể hoàn tác. Cơ sở dữ liệu nhà môi giới và cài đặt của bạn không bị ảnh hưởng.",
  "Delete all failed records? This cannot be undone.": "Xóa tất cả bản ghi thất bại? Không thể hoàn tác.",
  "Delete {} for this profile? This cannot be undone. Your broker database and settings are not affected.": "Xóa {} cho hồ sơ này? Không thể hoàn tác. Cơ sở dữ liệu nhà môi giới dữ liệu và cài đặt của bạn không bị ảnh hưởng.",
  "Deleted": "Đã xóa",

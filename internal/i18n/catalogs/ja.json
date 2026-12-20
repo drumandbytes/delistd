@@ -203,7 +203,6 @@
  "Days to look back": "さかのぼる日数",
  "Default Template": "既定のテンプレート",
  "Delete": "削除",
- "Delete ALL send history (sent + failed + pending records)? This cannot be undone. Your broker database and settings are not affected.": "送信履歴(送信済み、失敗、保留中の記録)をすべて削除しますか?この操作は元に戻せません。ブローカーのデータベースと設定は影響を受けません。",
  "Delete all failed records? This cannot be undone.": "失敗した記録をすべて削除しますか?この操作は元に戻せません。",
  "Delete {} for this profile? This cannot be undone. Your broker database and settings are not affected.": "このプロファイルの{}を削除しますか?この操作は元に戻せません。ブローカーデータベースと設定には影響しません。",
  "Deleted": "削除済み",

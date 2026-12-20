@@ -203,7 +203,6 @@
  "Days to look back": "Dias a verificar",
  "Default Template": "Modelo padrão",
  "Delete": "Excluir",
- "Delete ALL send history (sent + failed + pending records)? This cannot be undone. Your broker database and settings are not affected.": "Excluir TODO o histórico de envios (registros enviados + com falha + pendentes)? Esta ação não pode ser desfeita. Seu banco de dados de brokers e suas configurações não são afetados.",
  "Delete all failed records? This cannot be undone.": "Excluir todos os registros com falha? Esta ação não pode ser desfeita.",
  "Delete {} for this profile? This cannot be undone. Your broker database and settings are not affected.": "Excluir {} deste perfil? Isso não pode ser desfeito. Seu banco de dados de brokers e suas configurações não são afetados.",
  "Deleted": "Excluído",

@@ -203,7 +203,6 @@
  "Days to look back": "Geriye bakılacak gün sayısı",
  "Default Template": "Varsayılan Şablon",
  "Delete": "Silin",
- "Delete ALL send history (sent + failed + pending records)? This cannot be undone. Your broker database and settings are not affected.": "TÜM gönderim geçmişi (gönderilen + başarısız + bekleyen kayıtlar) silinsin mi? Bu işlem geri alınamaz. Aracı veritabanınız ve ayarlarınız etkilenmez.",
  "Delete all failed records? This cannot be undone.": "Tüm başarısız kayıtlar silinsin mi? Bu işlem geri alınamaz.",
  "Delete {} for this profile? This cannot be undone. Your broker database and settings are not affected.": "Bu profil için {} silinsin mi? Bu işlem geri alınamaz. Veri aracısı veritabanınız ve ayarlarınız etkilenmez.",
  "Deleted": "Silindi",

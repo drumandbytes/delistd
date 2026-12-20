@@ -203,7 +203,6 @@
  "Days to look back": "Montako päivää taaksepäin",
  "Default Template": "Oletusmalli",
  "Delete": "Poista",
- "Delete ALL send history (sent + failed + pending records)? This cannot be undone. Your broker database and settings are not affected.": "Poistetaanko KAIKKI lähetyshistoria (lähetetyt, epäonnistuneet ja odottavat tietueet)? Tätä ei voi perua. Tietovälittäjätietokantaasi ja asetuksiisi tämä ei vaikuta.",
  "Delete all failed records? This cannot be undone.": "Poistetaanko kaikki epäonnistuneet tietueet? Tätä ei voi perua.",
  "Delete {} for this profile? This cannot be undone. Your broker database and settings are not affected.": "Poistetaanko {} tältä profiililta? Tätä ei voi perua. Tietovälittäjätietokantaasi ja asetuksiasi se ei muuta.",
  "Deleted": "Poistettu",

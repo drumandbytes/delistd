@@ -203,7 +203,6 @@
  "Days to look back": "Visszatekintés napjainak száma",
  "Default Template": "Alapértelmezett sablon",
  "Delete": "Törlés",
- "Delete ALL send history (sent + failed + pending records)? This cannot be undone. Your broker database and settings are not affected.": "Törli az ÖSSZES küldési előzményt (elküldött + sikertelen + függőben lévő rekordok)? Ez nem vonható vissza. Az adatkereskedő-adatbázist és a beállításokat ez nem érinti.",
  "Delete all failed records? This cannot be undone.": "Törli az összes sikertelen rekordot? Ez nem vonható vissza.",
  "Delete {} for this profile? This cannot be undone. Your broker database and settings are not affected.": "Törli ezt: {} ennél a profilnál? Ez nem vonható vissza. Az adatkereskedő-adatbázist és a beállításokat ez nem érinti.",
  "Deleted": "Törölve",

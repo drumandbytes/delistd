@@ -203,7 +203,6 @@
  "Days to look back": "Liczba dni wstecz",
  "Default Template": "Szablon domyślny",
  "Delete": "Usuń",
- "Delete ALL send history (sent + failed + pending records)? This cannot be undone. Your broker database and settings are not affected.": "Usunąć CAŁĄ historię wysyłki (rekordy wysłane, nieudane i oczekujące)? Tej operacji nie można cofnąć. Baza brokerów i ustawienia nie zostaną zmienione.",
  "Delete all failed records? This cannot be undone.": "Usunąć wszystkie nieudane rekordy? Tej operacji nie można cofnąć.",
  "Delete {} for this profile? This cannot be undone. Your broker database and settings are not affected.": "Usunąć {} dla tego profilu? Tej operacji nie można cofnąć. Baza brokerów i ustawienia pozostaną nietknięte.",
  "Deleted": "Usunięto",

@@ -203,7 +203,6 @@
  "Days to look back": "Tage zurückblicken",
  "Default Template": "Standardvorlage",
  "Delete": "Löschen",
- "Delete ALL send history (sent + failed + pending records)? This cannot be undone. Your broker database and settings are not affected.": "Gesamten Versandverlauf löschen (gesendete, fehlgeschlagene und ausstehende Einträge)? Das lässt sich nicht rückgängig machen. Ihre Broker-Datenbank und Einstellungen bleiben unberührt.",
  "Delete all failed records? This cannot be undone.": "Alle fehlgeschlagenen Einträge löschen? Das lässt sich nicht rückgängig machen.",
  "Delete {} for this profile? This cannot be undone. Your broker database and settings are not affected.": "{} für dieses Profil löschen? Das lässt sich nicht rückgängig machen. Ihre Broker-Datenbank und Ihre Einstellungen bleiben unberührt.",
  "Deleted": "Gelöscht",

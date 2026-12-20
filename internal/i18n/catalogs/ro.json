@@ -203,7 +203,6 @@
  "Days to look back": "Numărul de zile de verificat",
  "Default Template": "Șablon implicit",
  "Delete": "Ștergeți",
- "Delete ALL send history (sent + failed + pending records)? This cannot be undone. Your broker database and settings are not affected.": "Ștergeți TOT istoricul de trimitere (înregistrări trimise + eșuate + în așteptare)? Acțiunea nu poate fi anulată. Baza de date a brokerilor și setările dvs. nu sunt afectate.",
  "Delete all failed records? This cannot be undone.": "Ștergeți toate înregistrările eșuate? Acțiunea nu poate fi anulată.",
  "Delete {} for this profile? This cannot be undone. Your broker database and settings are not affected.": "Ștergeți {} pentru acest profil? Acțiunea nu poate fi anulată. Baza de date de brokeri și setările nu sunt afectate.",
  "Deleted": "Șters",

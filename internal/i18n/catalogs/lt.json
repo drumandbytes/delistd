@@ -203,7 +203,6 @@
  "Days to look back": "Kiek dienų atgal žiūrėti",
  "Default Template": "Numatytasis šablonas",
  "Delete": "Ištrinti",
- "Delete ALL send history (sent + failed + pending records)? This cannot be undone. Your broker database and settings are not affected.": "Ištrinti VISĄ siuntimų istoriją (išsiųstus, nepavykusius ir laukiančius įrašus)? Šio veiksmo negalima atšaukti. Jūsų tarpininkų duomenų bazė ir nustatymai nebus paveikti.",
  "Delete all failed records? This cannot be undone.": "Ištrinti visus nepavykusius įrašus? Šio veiksmo negalima atšaukti.",
  "Delete {} for this profile? This cannot be undone. Your broker database and settings are not affected.": "Ištrinti {} šiam profiliui? To negalima atšaukti. Jūsų tarpininkų duomenų bazė ir nustatymai nebus paveikti.",
  "Deleted": "Ištrinta",

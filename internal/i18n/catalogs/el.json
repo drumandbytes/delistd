@@ -203,7 +203,6 @@
  "Days to look back": "Ημέρες αναδρομής",
  "Default Template": "Προεπιλεγμένο πρότυπο",
  "Delete": "Διαγραφή",
- "Delete ALL send history (sent + failed + pending records)? This cannot be undone. Your broker database and settings are not affected.": "Διαγραφή ΟΛΟΥ του ιστορικού αποστολών (εγγραφές απεσταλμένων + αποτυχημένων + σε εκκρεμότητα); Η ενέργεια δεν αναιρείται. Η βάση μεσιτών και οι ρυθμίσεις σας δεν επηρεάζονται.",
  "Delete all failed records? This cannot be undone.": "Διαγραφή όλων των αποτυχημένων εγγραφών; Η ενέργεια δεν αναιρείται.",
  "Delete {} for this profile? This cannot be undone. Your broker database and settings are not affected.": "Διαγραφή για αυτό το προφίλ: {}; Η ενέργεια δεν αναιρείται. Η βάση μεσιτών και οι ρυθμίσεις σας δεν επηρεάζονται.",
  "Deleted": "Διαγράφηκε",

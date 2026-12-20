@@ -203,7 +203,6 @@
  "Days to look back": "Dage at se tilbage",
  "Default Template": "Standardskabelon",
  "Delete": "Slet",
- "Delete ALL send history (sent + failed + pending records)? This cannot be undone. Your broker database and settings are not affected.": "Slette HELE afsendelseshistorikken (sendte + mislykkede + afventende poster)? Det kan ikke fortrydes. Din mæglerdatabase og dine indstillinger påvirkes ikke.",
  "Delete all failed records? This cannot be undone.": "Slette alle mislykkede poster? Det kan ikke fortrydes.",
  "Delete {} for this profile? This cannot be undone. Your broker database and settings are not affected.": "Slet {} for denne profil? Det kan ikke fortrydes. Din mæglerdatabase og dine indstillinger påvirkes ikke.",
  "Deleted": "Slettet",
