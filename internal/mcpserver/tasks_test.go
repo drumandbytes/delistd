@@ -12,6 +12,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/drumandbytes/delistd/internal/broker"
 	"github.com/drumandbytes/delistd/internal/config"
 	"github.com/drumandbytes/delistd/internal/history"
 	"github.com/drumandbytes/delistd/internal/imaptest"
@@ -149,5 +150,47 @@ func TestScanRecordsOnlyThisProfilesReplies(t *testing.T) {
 	out, err = s.scan(context.Background(), emptyInput{})
 	if err != nil || out["new_replies"] != 0 {
 		t.Fatalf("rescan=%v err=%v", out, err)
+	}
+}
+
+func TestAIProvidersAreOptIn(t *testing.T) {
+	s := testService(t)
+	ctx := context.Background()
+	cfg, _, db, err := s.load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	db.Brokers = append(db.Brokers,
+		broker.Broker{ID: "ai-mail", Name: "Ai Mail", Email: "dsar@ai.example", Region: "global", Category: "ai-provider"},
+		broker.Broker{ID: "ai-form", Name: "Ai Form", OptOutURL: "https://8.8.8.8/ai", Region: "global", Category: "ai-provider"})
+	if err := db.Save(cfg.Options.BrokerFile); err != nil {
+		t.Fatal(err)
+	}
+	counts := func() (brokers, tasks int) {
+		b, err := s.listBrokers(ctx, listInput{})
+		if err != nil {
+			t.Fatal(err)
+		}
+		tk, err := s.listTasks(ctx, listInput{})
+		if err != nil {
+			t.Fatal(err)
+		}
+		return b["total"].(int), tk["total"].(int)
+	}
+	if b, tk := counts(); b != 2 || tk != 0 {
+		t.Errorf("default: %d brokers, %d tasks; want 2 and 0 (AI providers skipped)", b, tk)
+	}
+	if eligible(cfg, db, "ai-mail", "") {
+		t.Error("an AI provider must not be eligible for a batch while the option is off")
+	}
+	cfg.Options.AIProviders = true
+	if err := config.Save(s.opts.ConfigPath, cfg); err != nil {
+		t.Fatal(err)
+	}
+	if b, tk := counts(); b != 4 || tk != 1 {
+		t.Errorf("opted in: %d brokers, %d tasks; want 4 and 1", b, tk)
+	}
+	if !eligible(cfg, db, "ai-mail", "") {
+		t.Error("opted in, the AI provider should be eligible")
 	}
 }

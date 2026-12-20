@@ -16,7 +16,7 @@ import (
 
 // selectBrokers returns the brokers named in args (unknown IDs error), else all
 // matching the filters and in scope for country. Brokers without an email are kept; callers decide.
-func selectBrokers(db *broker.BrokerDatabase, args, regions, categories []string, country string) ([]broker.Broker, error) {
+func selectBrokers(db *broker.BrokerDatabase, args, regions, categories, skip []string, country string) ([]broker.Broker, error) {
 	if len(args) > 0 {
 		out := make([]broker.Broker, 0, len(args))
 		for _, id := range args {
@@ -29,7 +29,7 @@ func selectBrokers(db *broker.BrokerDatabase, args, regions, categories []string
 		return out, nil
 	}
 
-	return broker.ForCountry(db.Select(nil, regions, categories, nil, nil), country), nil
+	return broker.ForCountry(db.Select(nil, regions, categories, nil, skip), country), nil
 }
 
 // letterFor is the letter a send to b gets right now: the configured request

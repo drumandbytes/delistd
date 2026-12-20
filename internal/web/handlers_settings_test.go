@@ -374,6 +374,24 @@ func TestHandleSettingsOptionsFollowUp(t *testing.T) {
 	}
 }
 
+func TestHandleSettingsOptionsAIProviders(t *testing.T) {
+	s := newTestServer(t, testConfig())
+	s.configPath = filepath.Join(t.TempDir(), "config.yaml")
+	if s.getConfig().Options.AIProviders {
+		t.Fatal("ai_providers must default to off")
+	}
+	form := validOptions()
+	form.Set("ai_providers", "1")
+	postOptions(t, s, form)
+	if !s.getConfig().Options.AIProviders {
+		t.Fatal("ai_providers not saved")
+	}
+	postOptions(t, s, validOptions())
+	if s.getConfig().Options.AIProviders {
+		t.Error("unticking did not clear ai_providers")
+	}
+}
+
 func TestHandleSettingsPipeline(t *testing.T) {
 	s := newTestServer(t, testConfig())
 	s.configPath = filepath.Join(t.TempDir(), "config.yaml")

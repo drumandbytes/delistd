@@ -41,7 +41,7 @@ func (s *Server) handleAPIBrokers(w http.ResponseWriter, r *http.Request) {
 		"CountryHidden": hidden,
 		"Country":       country,
 		"Filtered":      len(brokers),
-		"Total":         len(s.brokers().Brokers),
+		"Total":         s.brokerTotal(),
 		"ShowExcluded":  q.ShowExcluded,
 	})
 }

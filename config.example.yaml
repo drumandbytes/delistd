@@ -72,6 +72,13 @@ options:
   # in English are never repeated.
   # english_copy: [removal, followup, complaint]
 
+  # Also send the GDPR access, erasure and objection letter to the AI companies
+  # in the broker list (OpenAI, Anthropic and others; English only). Off by
+  # default: tick it only if you used, or worry about, their services. Sent
+  # letters cannot be recalled. `--category ai-provider` or `--broker <id>`
+  # selects them for one run without this.
+  # ai_providers: true
+
   rate_limit_ms: 2000             # pause between emails, in milliseconds
 
   # Most emails `send` dispatches per rolling 24 hours, to stay under your
