@@ -1,21 +1,21 @@
 ---
 title: "Klausimai ir atsakymai"
-description: "Aiškūs atsakymai apie Delistd: ką jis daro, ko iš jūsų reikia, kur keliauja jūsų duomenys, ko tikėtis iš brokerių ir kaip pasiruošti mokamai diegimo sesijai."
+description: "Aiškūs atsakymai apie Delistd: ką jis daro, ko iš jūsų reikia, kur keliauja jūsų duomenys, ko tikėtis iš tarpininkų ir kaip pasiruošti mokamai diegimo sesijai."
 ---
 
 ## Pagrindai
 
 ### Ką daro Delistd?
 
-Jis iš jūsų pačių el. pašto paskyros siunčia duomenų pašalinimo prašymus savo sąraše esantiems duomenų brokeriams, suformuluotus pagal jūsų gyvenamąją vietą (ES, JK ir EEE – BDAR 17 straipsnis; Kalifornijai – CCPA). Jis perskaito atsakymus, išrūšiuoja juos ir pasako, kuriems iš jūsų ko nors reikia. Jis saugo įrašą, kas ir kada buvo išsiųsta.
+Jis iš jūsų pačių el. pašto paskyros siunčia duomenų pašalinimo prašymus savo sąraše esantiems duomenų tarpininkams, suformuluotus pagal jūsų gyvenamąją vietą (ES, JK ir EEE – BDAR 17 straipsnis; Kalifornijai – CCPA). Jis perskaito atsakymus, išrūšiuoja juos ir pasako, kuriems iš jūsų ko nors reikia. Jis saugo įrašą, kas ir kada buvo išsiųsta.
 
 ### Ar tikrai nemokamas?
 
-Taip. Įrankis, brokerių sąrašas ir dokumentacija licencijuoti pagal MIT licenciją. [Mokama diegimo pagalba](/lt/support/) skirta tiems, kas nenori to daryti vieni, o klientams įrankyje nėra nieko užslėpta.
+Taip. Įrankis, tarpininkų sąrašas ir dokumentacija licencijuoti pagal MIT licenciją. [Mokama diegimo pagalba](/lt/support/) skirta tiems, kas nenori to daryti vieni, o klientams įrankyje nėra nieko užslėpta.
 
 ### Kur keliauja mano duomenys?
 
-Jūsų duomenys lieka jūsų kompiuteryje. Prašymai iš jūsų pašto paskyros keliauja brokeriams – tai ir yra įrankio paskirtis. Delistd projektui nesiunčiama nieko: jokios paskyros, jokios sinchronizacijos, jokios telemetrijos. Daugiau informacijos rasite [privatumo puslapyje](/lt/privacy/).
+Jūsų duomenys lieka jūsų kompiuteryje. Prašymai iš jūsų pašto paskyros keliauja tarpininkams. Delistd projektui nesiunčiama nieko: jokios paskyros, jokios sinchronizacijos, jokios telemetrijos. Daugiau informacijos rasite [privatumo puslapyje](/lt/privacy/).
 
 ### Ar reikia išmanyti techniką?
 
@@ -25,7 +25,7 @@ Ne. [Žingsnis po žingsnio vadovas](/docs/) parašytas žmonėms, kurie niekada
 
 ### Ko man reikia?
 
-Kompiuterio su macOS, Windows ar Linux (tai nėra telefono programėlė), el. pašto adreso, iš kurio siųsite, ir jūsų vardo bei, geriausia, pašto adreso, nes brokeriai pagal juos suranda jūsų įrašus.
+Kompiuterio su macOS, Windows ar Linux (tai nėra telefono programėlė), el. pašto adreso, iš kurio siųsite, ir jūsų vardo bei, geriausia, pašto adreso, nes tarpininkai pagal juos suranda jūsų įrašus.
 
 ### Kodėl programos slaptažodis, o ne įprastas slaptažodis?
 
@@ -33,7 +33,7 @@ Programos slaptažodis yra atskiras 16 simbolių slaptažodis, kurį jūsų pasl
 
 ### Ar naudoti savo pagrindinį el. pašto adresą?
 
-Galite, bet atskiras adresas pašalinimo prašymams padeda laikyti atsakymus ir bet kokį naują šlamštą atokiau nuo pagrindinio pašto dėžutės. Rekomenduojame jį turėti ir, jei norite, sukursime jį kartu diegimo sesijos metu.
+Galite, bet atskiras adresas pašalinimo prašymams padeda laikyti atsakymus ir bet kokį naują šlamštą atokiau nuo pagrindinės pašto dėžutės. Rekomenduojame jį turėti ir, jei norite, sukursime jį kartu diegimo sesijos metu.
 
 ### Nenoriu jokiam įrankiui suteikti prieigos prie savo pašto.
 
@@ -41,17 +41,67 @@ Tuomet naudokite parinktį „išsiųsti pačiam". Delistd paruošia kiekvieną 
 
 ## Ko tikėtis
 
-### Ar brokeriai ištrins viską?
+### Ar tarpininkai ištrins viską?
 
-Ne visi, ir niekas negali to pažadėti. Vieni reaguoja greitai, kiti prašo formos ar asmens dokumento, treti niekada neatsako. Delistd užfiksuoja, ką atsakė kiekvienas, ir pagal tvarkaraštį siunčia prašymą iš naujo, nes brokeriai žmones įtraukia į sąrašus vėl. Jei brokeris nepaiso termino, eksporto ataskaita yra jūsų įrodymas skundui duomenų apsaugos institucijai. Žr. [kai brokeris jūsų nepaiso](/lt/guides/when-a-broker-ignores-you/).
+Ne visi, ir niekas negali to pažadėti. Vieni reaguoja greitai, kiti prašo formos ar asmens dokumento, treti niekada neatsako. Delistd užfiksuoja, ką atsakė kiekvienas, ir pagal tvarkaraštį siunčia prašymą iš naujo, nes tarpininkai žmones įtraukia į sąrašus vėl. Jei tarpininkas nepaiso termino, eksporto ataskaita yra jūsų įrodymas skundui duomenų apsaugos institucijai. Žr. [kai tarpininkas jūsų nepaiso](/lt/guides/when-a-broker-ignores-you/).
 
 ### Kiek tai užtrunka?
 
-Pagal BDAR brokeris turi atsakyti per mėnesį, o sudėtingais atvejais šis terminas gali būti pratęstas. Kalifornijos įstatymas numato 45 dienas. Atsakymai ateina savaitėmis, taigi pirmasis išsiuntimas yra pradžia, o ne pabaiga.
+Pagal BDAR tarpininkas turi atsakyti per mėnesį, o sudėtingais atvejais šis terminas gali būti pratęstas. Kalifornijos įstatymas numato 45 dienas. Atsakymai ateina kelias savaites, todėl tikėkitės, kad prašymus teks siųsti iš naujo.
 
 ### Ar Delistd suranda, kur yra mano duomenys?
 
-Ne. Jis siunčia prašymus savo sąraše esantiems brokeriams. Jis neieško jūsų duomenų internete ir negali patikrinti, ar brokeris tikrai ką nors ištrynė, – gali tik užfiksuoti, ką šis atsakė.
+Ne. Jis siunčia prašymus savo sąraše esantiems tarpininkams. Jis neieško jūsų duomenų internete ir negali patikrinti, ar tarpininkas tikrai ką nors ištrynė, – gali tik užfiksuoti, ką šis atsakė.
+
+## Sąrašas ir laiškai
+
+### Kiek tarpininkų yra sąraše?
+
+Daugiau nei 1 300: 3.2 versijoje yra 1 346 įrašai. 1 069 turi el. pašto adresą, kuriuo Delistd siunčia prašymus. 277 jo neturi: 228 iš jų turi atsisakymo formą, kurią užpildote patys, o 49 šiuo metu neturi jokio veikiančio būdo. Apie 230 įrašų tvarko tik vienos šalies duomenis ir kitų šalių profiliams praleidžiami. Mažesnį, rankiniu būdu patikrintą 81 tarpininko sąrašą galima pasirinkti su `send --list verified`. Visi jie rodomi [tarpininkų kataloge](/lt/brokers/).
+
+### Kuris laiškas siunčiamas?
+
+Tas, kuris skirtas jūsų šaliai: ES, EEE ir JK – BDAR laiškas, kitur – jūsų pasirinktas šablonas. Kalifornija ir Koloradas turi savo laiškus (CCPA ir Colorado Privacy Act), o Brazilija, Meksika, Argentina ir Pietų Afrika gauna laišką, parašytą pagal jų pačių įstatymą. Žr. [laiškai ir institucijos](/templates/).
+
+### Kokias kalbas jis palaiko?
+
+Sąsaja pateikiama 35 kalbomis. BDAR laiškai siunčiami tarpininko kalba, jei yra vertimas (24 kalbos, įskaitant anglų), o skundų laiškai rašomi 24 kalbomis. Žr. [kalbos](/languages/).
+
+### Kam skųstis, jei tarpininkas manęs nepaiso?
+
+Savo duomenų apsaugos priežiūros institucijai. Delistd sąraše jų yra 58 visame pasaulyje, o `delistd export` ir `delistd complaint` naudoja jūsų šalies instituciją. Žr. [kai tarpininkas jūsų nepaiso](/lt/guides/when-a-broker-ignores-you/).
+
+### Ar galiu pasitikėti atsakymu, kuriame sakoma, kad mano duomenys ištrinti?
+
+Tik tiek, kiek galima patikrinti siuntėją. Atsakymu, kuriame teigiama, kad prašymas įvykdytas arba kad „duomenų neturime“, pasitikima tiek, kad būtų pakeista būsena, tik tada, kai priimantis pašto serveris laidavo už siuntėją arba atsakyme cituojamas jūsų laiškas. Kitu atveju Delistd atsakymą išsaugo, pažymi, kad jį perskaitytumėte, ir būsenos nekeičia. Jis taip pat negali patvirtinti, kad tarpininkas tikrai ką nors ištrynė.
+
+### Ar yra riba, kiek laiškų jis išsiunčia?
+
+Taip. Pagal numatytuosius nustatymus – 450 per slenkančias 24 valandas, skaičiuojant visai pašto dėžutei, todėl du iš vienos paskyros siunčiantys profiliai šia riba dalijasi. Tarpininkai, kurių laukimo laikas dar nepasibaigęs, praleidžiami (31 diena, jei jie neatsakė, 180 dienų, jei patvirtino ištrynimą arba duomenų neturi), o iš naujo paleista komanda `delistd send` tęsia nuo ten, kur sustojo.
+
+### Kodėl sąrašo atnaujinimas buvo atmestas?
+
+Tarpininkų sąrašo atnaujinimas, kuriame daugiau nei 20 % įrašų pakeitė el. pašto adresą, atsisakymo nuorodą ar svetainę arba buvo pridėti ar pašalinti, atmetamas, nes sąrašas lemia, kur siunčiami jūsų asmens duomenys. Jei to tikėjotės (taip būna ir po didelio teisėto atnaujinimo), paleiskite `delistd update-brokers --force`; žiniatinklio sąsajos mygtukas atnaujinimo niekada nepriverčia.
+
+## Paskyros, kurias ištrinate patys
+
+### Ar Delistd ištrina mano „Facebook“, „Amazon“ ar „Spotify“ paskyrą?
+
+Ne. Šios paslaugos nepriima pašalinimo prašymų el. paštu. [Paskyrų kontroliniame sąraše](/accounts/) yra 1 589 paslaugos su puslapiu, kuriame ištrinate paskyrą arba paprašote ištrinti savo duomenis, suskirstytos pagal kategoriją ir šalį. Kiekvieną nuorodą atidarote patys.
+
+### Ar jis gali parašyti paslaugai už mane?
+
+Dešimčiai paslaugų, kurių pačių puslapyje nurodyta prašymą siųsti el. paštu, – taip, bet tik jei tai įjungiate (Settings, Account Checklist), tik dėl paskyrų, kurias pažymėjote kaip savo, ir tik po to, kai perskaitote ir išsiunčiate juodraštį. Adresas imamas iš kontrolinio sąrašo ir nekeičiamas, viena paslauga gauna ne daugiau kaip vieną laišką per 25 dienas, o automatizavimas šių laiškų niekada nesiunčia. Atsakymai susiejami su paskyra ir rodomi prie jos.
+
+### Kas nutinka tiems atsakymams mano pašto dėžutėje?
+
+Pasirenkate patys: perkelti juos į aplanką „Delistd“ (numatytoji parinktis), pažymėti kaip perskaitytus, „Gmail“ pažymėti etikete ir palikti gautuosiuose arba nieko nedaryti.
+
+## Saugumas
+
+### Ar saugu palikti veikiančią žiniatinklio sąsają?
+
+Ji klausosi tik „localhost“ adresu ir neturi prisijungimo, todėl taip ir palikite. Pašto slaptažodžiai šifruojami raktu, susietu su jūsų kompiuteriu, ir juos galima papildomai užrakinti slaptafraze. [Saugumo puslapyje](/lt/security/) paaiškinta, kas saugoma ir ką daro kiekviena patikra.
 
 ## Mokamos diegimo sesijos
 
@@ -60,7 +110,7 @@ Ne. Jis siunčia prašymus savo sąraše esantiems brokeriams. Jis neieško jūs
 - Kompiuterį, kuriame galite įdiegti programinę įrangą (macOS, Linux ar Windows).
 - El. pašto paskyrą, kurią norite skirti pašalinimo prašymams, arba sukursime ją kartu.
 - Savo telefoną, jei el. pašto paslaugų teikėjas prisijungiant siunčia kodą.
-- Savo vardą ir pašto adresą, kurį norite, kad brokeriai naudotų.
+- Savo vardą ir pašto adresą, kurį norite, kad tarpininkai naudotų.
 
 Asmens dokumento ar techninių žinių nereikia.
 
@@ -74,6 +124,6 @@ Gaunate pasiūlymą su galutine kaina, tada el. paštu susitariame dėl laiko, o
 
 ### Ar siūlote talpinamą versiją?
 
-Ne, ir tai sąmoninga. Talpinama kopija reikštų, kad turime saugoti jūsų pašto dėžutės prisijungimo duomenis ir asmeninę informaciją. Darant tai savo kompiuteryje, abu lieka pas jus.
+Ne. Talpinama kopija reikštų, kad turėtume saugoti jūsų pašto dėžutės prisijungimo duomenis ir asmens duomenis, todėl įrankis veikia jūsų pačių kompiuteryje.
 
-Ko nors trūksta šiame puslapyje arba norite keliais žodžiais papasakoti, kaip jums sekėsi su Delistd? Naudokite [atsiliepimų formą GitHub](https://github.com/drumandbytes/delistd/issues/new?template=feedback.yml) arba tiesiog parašykite adresu [{{< param supportEmail >}}](mailto:{{< param supportEmail >}}), jei GitHub nenaudojate. Jei Delistd buvo naudingas, žvaigždutė [GitHub](https://github.com/drumandbytes/delistd) arba pasidalijimas padeda jam pasiekti daugiau žmonių.
+Ko nors trūksta šiame puslapyje arba norite keliais žodžiais papasakoti, kaip jums sekėsi su Delistd? Naudokite [atsiliepimų formą GitHub](https://github.com/drumandbytes/delistd/issues/new?template=feedback.yml) arba tiesiog parašykite adresu [{{< param supportEmail >}}](mailto:{{< param supportEmail >}}), jei GitHub nenaudojate.

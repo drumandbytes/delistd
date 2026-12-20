@@ -1,5 +1,5 @@
 ---
 title: "Delistd"
-description: "Delistd iš jūsų pačių pašto dėžutės išsiunčia 1 000+ duomenų brokerių BDAR arba CCPA duomenų pašalinimo prašymą ir seka kiekvieną atsakymą. Nemokama ir atviro kodo."
+description: "Siųskite BDAR ir CCPA duomenų pašalinimo prašymus daugiau nei 1 000 duomenų tarpininkų visame pasaulyje iš savo kompiuterio. Atvirojo kodo, veikia vietoje ir nemokama: be paskyros ir be telemetrijos."
 hero: "Jūsų duomenimis prekiaujama. Galite pareikalauti juos atgal."
 ---

@@ -7,8 +7,8 @@
 Delistd veikia jūsų pačių kompiuteryje ir neturi mūsų serverio. Kur keliauja jūsų duomenys:
 
 - **Jūsų el. pašto paslaugų teikėjas** (Gmail ir kt.): gauna Delistd siunčiamus laiškus ir leidžia jam skaityti atsakymus, naudojant jūsų programos slaptažodį.
-- **Duomenų brokeriai**: gauna jūsų pašalinimo prašymus, kuriuose yra jūsų vardas ir bet kokie jūsų įvesti duomenys. Tokia ir yra įrankio paskirtis. Atsisakymo formos ir patvirtinimo nuorodos taip pat atveria brokerių svetaines.
-- **GitHub**: tik jei spustelėsite „update broker list“ (arba paleisite `delistd update-brokers`), ir tada Delistd atsisiunčia viešą failą. Jokie jūsų duomenys nesiunčiami.
+- **Duomenų tarpininkai**: gauna jūsų pašalinimo prašymus, kuriuose yra jūsų vardas ir bet kokie jūsų įvesti duomenys. Atsisakymo formos ir patvirtinimo nuorodos taip pat atveria tarpininkų svetaines.
+- **GitHub**: tik jei spustelėsite „Atnaujinti tarpininkų sąrašą“ (arba paleisite `delistd update-brokers`), ir tada Delistd atsisiunčia viešą failą. Jokie jūsų duomenys nesiunčiami.
 - **Jūsų DI agentas**: tik jei įjungsite eksperimentinę [MCP funkciją](mcp.md).
 
 Delistd projektui nekeliauja nieko, nėra jokio sekimo ar telemetrijos.
@@ -18,8 +18,8 @@ Delistd projektui nekeliauja nieko, nėra jokio sekimo ar telemetrijos.
 Jums reikia:
 
 - Kompiuterio su macOS, Windows ar Linux. Delistd nėra telefono programėlė.
-- El. pašto adreso, iš kurio norite siųsti (tinka Gmail, iCloud, Fastmail ir kiti). Delistd siunčia kiekvieną pašalinimo prašymą iš jo, todėl brokerių atsakymai patenka į jūsų gautuosius.
-- Jūsų vardo ir, jei norite, kad brokeriai jus patikimai rastų, pašto adreso.
+- El. pašto adreso, iš kurio norite siųsti (tinka Gmail, iCloud, Fastmail ir kiti). Delistd siunčia kiekvieną pašalinimo prašymą iš jo, todėl tarpininkų atsakymai patenka į jūsų gautuosius.
+- Jūsų vardo ir, jei norite, kad tarpininkai jus patikimai rastų, pašto adreso.
 
 Programuoti mokėti **nereikia**.
 
@@ -31,14 +31,14 @@ Delistd gali siųsti laiškus už jus arba perduoti juos jums, kad išsiųstumė
 |---|---|---|
 | Sąranka | Vienas papildomas žingsnis: sukurti programos slaptažodį (žemiau) | Nieko nereikia nustatyti |
 | Delistd perduodamas slaptažodis | Programos slaptažodis, ne tikrasis | Jokio |
-| Pastangos vienam brokeriui | Jokių, visiškai automatiškai | Kiekvieną laišką atidaryti, peržiūrėti ir išsiųsti rankomis |
+| Pastangos vienam tarpininkui | Jokių, visiškai automatiškai | Kiekvieną laišką atidaryti, peržiūrėti ir išsiųsti rankomis |
 | Tinka | Daugumai žmonių | Žmonėms, kurie nenori jokiam įrankiui suteikti prieigos prie pašto |
 
-Jei pasirinksite „siųsti patys“, pereikite prie [5 žingsnio](#5-žingsnis-paleiskite-sąrankos-vedlį) ir el. pašto puslapyje pasirinkite parinktį **Skip**. Kaip tai veikia, žr. [Siuntimas rankiniu būdu](#siuntimas-rankiniu-būdu).
+Jei pasirinksite „siųsti patys“, pereikite prie [5 žingsnio](#5-žingsnis-paleiskite-sąrankos-vedlį) ir el. pašto puslapyje pasirinkite parinktį **Praleisti**. Kaip tai veikia, žr. [Siuntimas rankiniu būdu](#siuntimas-rankiniu-būdu).
 
 ## 2 žingsnis: gaukite programos slaptažodį (Gmail)
 
-Daugelis klausia: „Ar turiu įvesti savo Google slaptažodį?“ Ne. Delistd prašo **programos slaptažodžio** – atskiro 16 simbolių slaptažodžio, kurį Google sugeneruoja vienai programai. Jis leidžia tik siųsti ir skaityti laiškus, jį galite ištrinti bet kada, o tikrasis jūsų Google slaptažodis lieka privatus.
+Delistd neprašo jūsų Google slaptažodžio. Jis prašo **programos slaptažodžio** – atskiro 16 simbolių slaptažodžio, kurį Google sugeneruoja vienai programai. Jis leidžia tik siųsti ir skaityti laiškus, jį galite ištrinti bet kada, o tikrasis jūsų Google slaptažodis lieka privatus.
 
 Delistd nenaudoja „Sign in with Google“ (OAuth). Google tam reikalauja programos peržiūros, kurios savarankiškai talpinamas atviro kodo įrankis pagrįstai pereiti negali. Programos slaptažodis yra palaikoma alternatyva.
 
@@ -93,55 +93,55 @@ Jei naršyklė neatsidaro pati, atidarykite **<http://localhost:8080>**. Šis ad
 
 Puslapis veda jus per tris ekranus.
 
-**1. Welcome.** Spustelėkite **Get Started**. Jei norite naudoti kitą kalbą, puslapio apačioje esantis pasirinkimas perjungia visą sąsają (35 kalbos, žr. [languages.md](languages.md)); pasirinkimas įsimenamas jūsų naršyklėje.
+**1. Sveiki.** Spustelėkite **Pradėti**. Jei norite naudoti kitą kalbą, puslapio apačioje esantis pasirinkimas perjungia visą sąsają (35 kalbos, žr. [languages.md](languages.md)); pasirinkimas įsimenamas jūsų naršyklėje.
 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-lt-dark.webp">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-lt-light.webp" alt="Ekranas „Your Information“" width="420">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-lt-light.webp" alt="Ekranas „Jūsų duomenys“" width="420">
 </picture>
 
-**2. Your Information.** Įveskite savo vardą, el. pašto adresą ir, geriausia, adresą bei šalį. Brokeriai pagal juos suderina prašymus su įrašais, todėl kuo tikslesni duomenys, tuo daugiau įrašų randama. Tai lieka jūsų kompiuteryje. Neprivalomi laukai (telefonas, gimimo data, buvę vardai) padeda, bet nėra būtini.
+**2. Jūsų duomenys.** Įveskite savo vardą, el. pašto adresą ir, geriausia, adresą bei šalį. Tarpininkai pagal juos suderina prašymus su įrašais, todėl kuo tikslesni duomenys, tuo daugiau įrašų randama. Tai lieka jūsų kompiuteryje. Neprivalomi laukai (telefonas, gimimo data, buvę vardai) padeda, bet nėra būtini.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-lt-dark.webp">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-lt-light.webp" alt="Ekranas „Connect Your Email“ su pasirinktu Gmail" width="420">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-lt-light.webp" alt="Ekranas „Prijunkite savo el. paštą“ su pasirinktu Gmail" width="420">
 </picture>
 
-**3. Connect Your Email.**
+**3. Prijunkite savo el. paštą.**
 
-- **Email provider:** pasirinkite **Gmail** (arba savo). Serverio nustatymai užsipildo automatiškai. Ignoruokite išskleidžiamąjį sąrašą **Server settings**.
-- **Email address:** jūsų Gmail adresas.
-- **App password:** įklijuokite 16 simbolių kodą iš 2 žingsnio.
-- Spustelėkite **Continue**.
+- **El. pašto paslaugų teikėjas:** pasirinkite **Gmail** (arba savo). Serverio nustatymai užsipildo automatiškai. Ignoruokite išskleidžiamąjį sąrašą **Serverio nustatymai**.
+- **El. pašto adresas:** jūsų Gmail adresas.
+- **Programos slaptažodis:** įklijuokite 16 simbolių kodą iš 2 žingsnio.
+- Spustelėkite **Tęsti**.
 
-Jei vietoj to norite siųsti patys, po mygtuku Continue spustelėkite **Skip — I'll send the emails myself** ir laukus palikite tuščius.
+Jei vietoj to norite siųsti patys, po mygtuku **Tęsti** spustelėkite **Praleisti – laiškus išsiųsiu savarankiškai** ir laukus palikite tuščius.
 
 Tada Delistd pasiūlo išsiųsti **bandomąjį laišką** jums pačiam. Spustelėkite jį, patikrinkite gautuosius (ir šlamšto aplanką) ir tęskite. Jei bandymas nepavyksta, žr. [Problemų sprendimas](#problemų-sprendimas).
 
 ## 6 žingsnis: išsiųskite pirmuosius prašymus
 
-1. Viršutiniame meniu atidarykite **Brokers**.
-2. Spustelėkite **Send to All**. Delistd per dieną išsiunčia iki 450 laiškų (kiek mažiau nei Gmail riba) ir kitą kartą paleistas tęsia, kol bus susisiekta su kiekvienu brokeriu.
-3. Kelias dienas palikite ramybėje. **Dashboard** parodo, kas atsakė ir kam reikia jūsų.
+1. Viršutiniame meniu atidarykite **Tarpininkai**.
+2. Spustelėkite **Siųsti visiems**. Delistd per dieną išsiunčia iki 450 laiškų (kiek mažiau nei Gmail riba) ir kitą kartą paleistas tęsia, kol bus susisiekta su kiekvienu tarpininku.
+3. Kelias dienas palikite ramybėje. **Skydelis** parodo, kas atsakė ir kam reikia jūsų.
 
-Send to All išsiunčia laiškus brokeriams, kurie priima prašymus el. paštu (daugiau nei 1 000 iš 1 300+ sąraše). Likusieji priima tik atsisakymo formą savo svetainėje; puslapis Brokers juos pažymi ir nurodo formos nuorodą, o tokias formas užpildote patys.
+„Siųsti visiems“ išsiunčia laiškus tarpininkams, kurie priima prašymus el. paštu (daugiau nei 1 000 iš 1 300+ sąraše). Likusieji priima tik atsisakymo formą savo svetainėje; puslapis „Tarpininkai“ juos pažymi ir nurodo formos nuorodą, o tokias formas užpildote patys.
 
-Kai kurie brokeriai atsako nuoroda, kurią reikia spustelėti, arba forma, kurią reikia užpildyti. Delistd išvardija juos puslapyje **Pipeline**, kad matytumėte, ko reikia iš jūsų. [Brokerių atsakymai](broker-replies.md) paaiškina, ką reiškia kiekvienas atsakymo tipas.
+Kai kurie tarpininkai atsako nuoroda, kurią reikia spustelėti, arba forma, kurią reikia užpildyti. Delistd išvardija juos puslapyje **Eiga**, kad matytumėte, ko reikia iš jūsų. [Tarpininkų atsakymai](broker-replies.md) paaiškina, ką reiškia kiekvienas atsakymo tipas.
 
-Jūsų šalis lemia laišką. ES ir EEA profiliai siunčia BDAR laišką, o jei yra vertimas, brokerio kalba. Brazilija, Meksika, Argentina, Pietų Afrika ir JK gauna laišką, parašytą pagal jų pačių įstatymus (UK GDPR laiškas anglų kalba), o Kolorado gyventojai gali pasirinkti Colorado Privacy Act laišką skiltyje **Settings**. Sąrašas pateiktas [templates.md](templates.md).
+Jūsų šalis lemia laišką. ES ir EEE profiliai siunčia BDAR laišką, o jei yra vertimas, tarpininko kalba. Brazilija, Meksika, Argentina, Pietų Afrika ir JK gauna laišką, parašytą pagal jų pačių įstatymus (UK GDPR laiškas anglų kalba), o Kolorado gyventojai gali pasirinkti Colorado Privacy Act laišką skiltyje **Nustatymai**. Sąrašas pateiktas [templates.md](templates.md).
 
-Brokeriai laikui bėgant vėl įtraukia žmones į sąrašus, todėl kartokite kas kelias savaites. Kad Delistd tai darytų automatiškai, atidarykite **Settings > Automation** ir įdiekite tvarkaraštį.
+Tarpininkai laikui bėgant vėl įtraukia žmones į sąrašus, todėl kartokite kas kelias savaites. Kad Delistd tai darytų automatiškai, atidarykite **Nustatymai → Automatizavimas** ir įdiekite tvarkaraštį.
 
 ## Siuntimas rankiniu būdu
 
-Pasirinkus parinktį Skip, Delistd niekada nieko nesiunčia. Puslapyje **Brokers** prie kiekvieno brokerio yra nuoroda **Email**, rodanti paruoštą išsiųsti žinutę su mygtuku **Open in mail app**. Išsiųskite ją iš savo įprastos pašto programos, tada paspauskite **Mark sent**, kad Delistd tai sektų. Tai lėčiau, kai brokerių yra 1 300+, todėl daugelis žmonių taip siunčia kelis svarbius, o likusius palieka Delistd.
+Pasirinkus parinktį **Praleisti**, Delistd niekada nieko nesiunčia. Puslapyje **Tarpininkai** prie kiekvieno tarpininko yra nuoroda **El. paštas**, rodanti paruoštą išsiųsti žinutę su mygtuku **Atidaryti pašto programoje**. Išsiųskite ją iš savo įprastos pašto programos, tada paspauskite **Pažymėti išsiųstu**, kad Delistd tai sektų. Tai lėčiau, kai tarpininkų yra 1 300+, todėl daugelis žmonių taip siunčia kelis svarbius, o likusius palieka Delistd.
 
 ## Problemų sprendimas
 
-**Puslapyje „App passwords“ rašoma, kad jis nepasiekiamas.** Google jį paslepia, kai 2-Step Verification išjungtas, Advanced Protection paskyroms ir daugeliui darbo ar mokyklos (Google Workspace) paskyrų, kuriose administratorius jį išjungė. Sprendimas: įjunkite 2-Step Verification, arba naudokite asmeninį Gmail adresą, arba pasirinkite parinktį Skip ir siųskite rankiniu būdu.
+**Puslapyje „App passwords“ rašoma, kad jis nepasiekiamas.** Google jį paslepia, kai 2-Step Verification išjungtas, Advanced Protection paskyroms ir daugeliui darbo ar mokyklos (Google Workspace) paskyrų, kuriose administratorius jį išjungė. Sprendimas: įjunkite 2-Step Verification, arba naudokite asmeninį Gmail adresą, arba pasirinkite parinktį **Praleisti** ir siųskite rankiniu būdu.
 
-**Bandomasis laiškas nepavyksta su „authentication failed“ arba „username and password not accepted“.** Programos slaptažodis įvestas neteisingai arba atšauktas. Sukurkite naują 2 žingsnyje ir įklijuokite dar kartą skiltyje **Settings**. Naudokite programos slaptažodį, ne savo Google slaptažodį.
+**Bandomasis laiškas nepavyksta su „authentication failed“ arba „username and password not accepted“.** Programos slaptažodis įvestas neteisingai arba atšauktas. Sukurkite naują 2 žingsnyje ir įklijuokite dar kartą skiltyje **Nustatymai**. Naudokite programos slaptažodį, ne savo Google slaptažodį.
 
 **Siuntimas sustoja su „says the sending limit was reached“.** Jūsų el. pašto paslaugų teikėjas laikinai jus apribojo (dienos riba arba per daug iš eilės bandytų prisijungimų). Nustatymai tinkami: nekurkite programos slaptažodžio iš naujo. Apribojimai paprastai atsistato per 24 valandas, o Delistd kitą kartą paleistas tęsia nuo vietos, kur sustojo. Jei tai kartojasi, sumažinkite `daily_send_limit` žemiau savo teikėjo ribos.
 
@@ -157,13 +157,13 @@ xattr -dr com.apple.quarantine ./delistd
 
 **Uždariau langą ir Delistd sustojo.** Paleiskite jį iš naujo, kaip 4 žingsnyje. Jūsų nustatymai ir istorija išsaugoti ir sugrįžta.
 
-**Nenoriu palikti atidaryto lango.** Naudokite **Settings > Automation**, kad jūsų kompiuteris paleistų Delistd pagal tvarkaraštį fone.
+**Nenoriu palikti atidaryto lango.** Naudokite **Nustatymai → Automatizavimas**, kad jūsų kompiuteris paleistų Delistd pagal tvarkaraštį fone.
 
 Vis dar strigote? [Atidarykite issue](https://github.com/drumandbytes/delistd/issues/new) ir nurodykite, kuris žingsnis nepavyko ir ką rodė ekranas. Niekada neįklijuokite savo programos slaptažodžio į issue.
 
 ## Kas toliau
 
-- Skirtuke **Accounts** išvardyta, kur ištrinti paskyrą socialiniuose tinkluose, parduotuvėse, pažinčių ir kitose paslaugose, kurios nepriima pašalinimo laiškų: [account-checklist.md](account-checklist.md)
+- Skirtuke **Paskyros** išvardyta, kur ištrinti paskyrą socialiniuose tinkluose, parduotuvėse, pažinčių ir kitose paslaugose, kurios nepriima pašalinimo laiškų: [account-checklist.md](account-checklist.md)
 - [security.md](security.md): kur laikomi jūsų duomenys ir slaptažodžiai ir ką Delistd su jais darys ar nedarys
 - [broker-replies.md](broker-replies.md): ką daryti su kiekvienos rūšies atsakymu
 - [multi-profile.md](multi-profile.md): siuntimas ir už partnerį ar giminaitį

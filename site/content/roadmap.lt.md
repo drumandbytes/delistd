@@ -12,15 +12,15 @@ Pagrindinis leidimas, nes abu punktai žemiau tampa [stabilumo sutarties](https:
 **Tarpininkų sąrašas kaip duomenų leidimas.** Šiandien sąrašas yra YAML failas, atsisiunčiamas iš pagrindinės šakos. Planas:
 
 - Tarpininkų sąrašas, paskyrų ištrynimo kontrolinis sąrašas ir duomenų apsaugos institucijų sąrašas bus skelbiami kaip datuoti, versijuoti, pasirašyti leidimai. YAML išlieka šaltiniu, kurį redaguoja bendradarbiai; CI iš jo sukuria kompaktišką paketą.
-- Atnaujinimas tampa „atsisiųsk naują leidimą“ su pastaba, kas pasikeitė, ir nebereikalauja naujos programos versijos.
-- Neprivalomas pranešimas, kad pasirodė naujas sąrašas. Pagal numatytuosius nustatymus išjungtas ir paklausia vieną kartą. Įjungus programa atsisiunčia vieną mažą failą ne dažniau kaip kartą per dieną, o [privatumo puslapis](/lt/privacy/) tai nurodys. Be jo niekas nekontaktuojama, kol nepaspaudžiate atnaujinimo mygtuko.
+- Atnaujinimas tampa „atsisiųskite naują leidimą“ su pastaba, kas pasikeitė, ir nebereikalauja naujos programos versijos.
+- Neprivalomas pranešimas, kad pasirodė naujas sąrašas. Pagal numatytuosius nustatymus išjungtas ir paklausia vieną kartą. Įjungus programa atsisiunčia vieną mažą failą ne dažniau kaip kartą per dieną, o [privatumo puslapis](/lt/privacy/) tai nurodys. Be jo su niekuo nesisiekiama, kol nepaspaudžiate atnaujinimo mygtuko.
 
 **MCP serveris nebe eksperimentinis.** `delistd mcp` taps stabilus, kai įrankių pavadinimai ir argumentai kelis mažesnius leidimus išliks nepakitę. Iki tol jis lieka už sutarties ribų.
 
 ## Neplanuojama
 
 - **Prieglobos versija.** Nėra paskyros, sinchronizavimo ar telemetrijos, o projektas niekada negauna jūsų duomenų. Paslauga, kuri saugotų jūsų duomenis, tai sulaužytų, todėl Delistd lieka tai, ką paleidžiate patys.
-- **Viskas, kas pati kreipiasi į projektą.** Vienintelis neprivalomas išorinis patikrinimas veiksmų plane yra aukščiau minėtas tarpininkų sąrašo pranešimas, ir jis pagal numatytuosius nustatymus išjungtas.
+- **Viskas, kas savo iniciatyva jungiasi prie projekto serverių.** Vienintelis neprivalomas išorinis patikrinimas veiksmų plane yra aukščiau minėtas tarpininkų sąrašo pranešimas, ir jis pagal numatytuosius nustatymus išjungtas.
 
 ## Svarstoma
 

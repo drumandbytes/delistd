@@ -1,24 +1,23 @@
 ---
 title: "Privatumas"
-description: "Ką renka ši svetainė (be slapukų, suvestiniai apsilankymų skaičiai), ko nerenka jūsų kompiuteryje veikiantis Delistd (mums nepasiekia nieko apie jūsų naudojimą) ir ką Drumandbytes OÜ saugo, kai užsisakote mokamą diegimo pagalbą."
+description: "Ką renka ši svetainė (be slapukų, suvestiniai apsilankymų skaičiai), ko nerenka jūsų kompiuteryje veikiantis Delistd (mūsų nepasiekia niekas apie jūsų naudojimą) ir ką Drumandbytes OÜ saugo, kai užsisakote mokamą diegimo pagalbą."
 ---
 
 Tai vertimas patogumui; autoritetinga yra versija anglų kalba.
 
-Po šiuo pavadinimu telpa trys skirtingi dalykai, ir atsakymai į juos labai skirtingi: įrankis ir ši svetainė, kurie renka beveik nieko, bei pasirenkama mokama diegimo paslauga, kuri saugo dalį jūsų duomenų.
+Po šiuo pavadinimu telpa trys skirtingi dalykai, ir atsakymai į juos labai skirtingi: įrankis ir ši svetainė, kurie beveik nieko nerenka, bei pasirenkama mokama diegimo paslauga, kuri saugo dalį jūsų duomenų.
 
 ## Įrankis
 
-Delistd veikia jūsų pačių kompiuteryje. Jūsų profilis, brokeriai, kuriems rašėte, ir
+Delistd veikia jūsų pačių kompiuteryje. Jūsų profilis, tarpininkai, kuriems rašėte, ir
 kiekvienas gautas atsakymas lieka vietinėje duomenų bazėje tame kompiuteryje. Pašalinimo
-prašymai keliauja tiesiai iš jūsų pašto paskyros brokeriui.
+prašymai keliauja tiesiai iš jūsų pašto paskyros tarpininkui.
 
 Mums nesiunčiama nieko. Nėra paskyros, sinchronizacijos, telemetrijos ir
 mūsų serverio kelyje. Negalėtume pasakyti, kiek žmonių naudoja Delistd ar
-kuriems brokeriams jie rašė, nes nieko iš to negauname.
+kuriems tarpininkams jie rašė, nes nieko iš to negauname.
 
-Tai nėra pažadas dėl mūsų ketinimų; tai savybė, kaip viskas
-sukurta, ir galite ją patikrinti šaltinio kode.
+Tai išplaukia iš to, kaip įrankis sukurtas, ir galite tai patikrinti šaltinio kode.
 
 ### Kas palieka jūsų kompiuterį
 
@@ -30,7 +29,7 @@ Tai vieninteliai ryšiai, kuriuos užmezga Delistd. Kiekvieną galima matyti ša
 | Duomenų tarpininkai | Pats prašymas: jūsų vardas ir įvesti duomenys, el. paštu iš jūsų pačių pašto dėžutės. Atsisakymo formos ir patvirtinimo nuorodos atidaromos tarpininko svetainėje | Kai siunčiate, pildote formą ar patvirtinate nuorodą |
 | „GitHub“ (`raw.githubusercontent.com`) | Viešo tarpininkų sąrašo atsisiuntimas. Jokių jūsų duomenų; užklausoje nurodoma tik `delistd-update-brokers` | Tik kai paleidžiate `update-brokers` arba paspaudžiate mygtuką Nustatymuose |
 | „Microsoft“ | Prisijungimas „Outlook.com“, „Hotmail“ ir „Live“ paskyroms | Prisijungiant ir atnaujinant prieigos raktą |
-| Jūsų dirbtinio intelekto asistentas | Tai, ką grąžina įrankiai, jei paleidžiate `delistd mcp` ir patvirtinate paketą | Tik kol veikia `delistd mcp` |
+| Jūsų dirbtinio intelekto asistentas | Tai, ką grąžina įrankiai, jei paleidžiate `delistd mcp` ir patvirtinate partiją | Tik kol veikia `delistd mcp` |
 
 Su niekuo kitu nesisiekiama. Delistd netikrina naujų versijų, neįkelia šriftų ar scenarijų iš kitų svetainių ir nesiunčia strigčių ataskaitų. [Saugumo ir privatumo modelis](https://github.com/drumandbytes/delistd/blob/main/docs/security.md) nurodo, kur kiekvienas šių punktų užtikrinamas kode.
 
@@ -61,7 +60,7 @@ nėra ir slapukų juostos, kurią tektų spaudyti.
 
 ## Mokamas diegimas ir pagalba
 
-Įrankis ir ši svetainė niekada nemato jūsų prisijungimo duomenų ar brokerių atsakymų. Jei prašote [Drumandbytes OÜ](/lt/support/) pasiūlymo arba mokate už diegimo pagalbą, tai atskiri santykiai, o Drumandbytes OÜ (Estija, išsami informacija toliau) yra to, ką jie apima, duomenų valdytojas.
+Įrankis ir ši svetainė niekada nemato jūsų prisijungimo duomenų ar tarpininkų atsakymų. Jei prašote [Drumandbytes OÜ](/lt/support/) pasiūlymo arba mokate už diegimo pagalbą, tai atskiri santykiai, o Drumandbytes OÜ (Estija, išsami informacija toliau) yra to, ką jie apima, duomenų valdytojas.
 
 Ką renkame iš jūsų: jūsų vardą ir el. pašto adresą, ką pasakote apie savo sąranką (operacinė sistema, šalis, pašto paslaugų teikėjas), pasirinktą laiką ir sąskaitoje faktūroje nurodytus atsiskaitymo duomenis. Turite juos pateikti, kad galėtume pateikti pasiūlymą ir atlikti darbą.
 
@@ -71,7 +70,7 @@ Ką renkame iš jūsų: jūsų vardą ir el. pašto adresą, ką pasakote apie s
 | Susirašinėjimas su klientais | Kad jus palaikytume ir spręstume bet kokius reikalavimus | Iki trejų metų po darbo, tada ištrinama |
 | Sąskaitoje faktūroje nurodyti atsiskaitymo duomenys | Kad jums išrašytume sąskaitą ir vykdytume buhalterinės apskaitos pareigas | Septynerius metus, kaip reikalauja Estijos apskaitos įstatymas |
 
-Tiesioginės diegimo sesijos neįrašomos. Sesijos metu galime matyti jūsų ekraną, kuriame gali būti jūsų profilis ar brokerių atsakymai, bet nieko iš to nesaugome. Pašto dėžutės slaptažodį įvedate savo kompiuteryje; mes jo niekada negauname, neužsirašome ir vėliau neturime jokios prieigos prie jūsų kompiuterio.
+Tiesioginės diegimo sesijos neįrašomos. Sesijos metu galime matyti jūsų ekraną, kuriame gali būti jūsų profilis ar tarpininkų atsakymai, bet nieko iš to nesaugome. Pašto dėžutės slaptažodį įvedate savo kompiuteryje; mes jo niekada negauname, neužsirašome ir vėliau neturime jokios prieigos prie jūsų kompiuterio.
 
 Kas dar tai tvarko: tam naudojame kelis paslaugų teikėjus, kurie veikia pagal mūsų nurodymus:
 
@@ -102,7 +101,7 @@ Taigi nėra nieko jūsų, ką galėtume eksportuoti ar ištrinti.
 
 Jei esate mums rašę ar buvote klientas, galite paklausti, ką saugome, reikalauti
 ištaisyti ar ištrinti, prašyti apriboti jų naudojimą, gauti juos
-naudojamu formatu arba prieštarauti, kad juos naudotume. Ištrynimas nesiekia sąskaitų faktūrų, kurias privalome saugoti
+naudojamu formatu arba prieštarauti, kad juos naudotume. Ištrynimas netaikomas sąskaitoms faktūroms, kurias privalome saugoti
 pagal įstatymą. Kai remiamės jūsų sutikimu, galite jį atšaukti bet kada. Rašykite
 adresu <privacy@drumandbytes.com>, ir atsakysime per mėnesį.
 

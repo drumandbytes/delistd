@@ -26,8 +26,8 @@ Ji klauso tik localhost ir neturi prisijungimo. Atmeta užklausas kitiems pagrin
 ## Atsakymais nepasitikima
 
 - Atsakymas, skambantis kaip „atlikta“ arba „apie jus duomenų neturime“, keičia prašymo būseną tik tada, kai priimantis pašto serveris už siuntėją laidavo (sėkmingas DMARC arba DKIM rezultatas) arba atsakyme cituojamas jūsų išsiųstas laiškas. Kitu atveju jis išsaugomas, kad jį perskaitytumėte, ir pažymimas peržiūrai.
-- Pranešimas apie negrąžintą laišką be tokio įrodymo niekada nenaudojamas tarpininko adresui automatiškai pašalinti.
-- Kai viename pašto dėžutėje yra keli profiliai, atsakymas priskiriamas profiliui, kurio laišką jis cituoja.
+- Pranešimas apie grįžusį (nepristatytą) laišką be tokio įrodymo niekada nenaudojamas tarpininko adresui automatiškai pašalinti.
+- Kai vienoje pašto dėžutėje yra keli profiliai, atsakymas priskiriamas profiliui, kurio laišką jis cituoja.
 - Patvirtinimo nuorodos atidaromos tik jei naudoja `https`, nukreipia į siunčiančio tarpininko domeną ir per kiekvieną peradresavimą lieka jame. Formos pildomos tik paties tarpininko `https` puslapiuose.
 
 ## Tarpininkų sąrašas
