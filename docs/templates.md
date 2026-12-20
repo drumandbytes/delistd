@@ -8,6 +8,7 @@
 |---|---|---|
 | `gdpr` (default) | GDPR Article 17, right to erasure | one calendar month (Article 12(3)) |
 | `ukgdpr` | UK GDPR Article 17 with Articles 12(3) and 12A and the Data Protection Act 2018 (English) | one month from the Article 12A relevant time, extendable by two |
+| `ai-provider` | GDPR Articles 15, 17, 19 and 21 for AI providers (English; access to chat history, account data, uploads and training data, erasure, objection to AI training). Not selectable: sent automatically to brokers of category `ai-provider`, to every profile whatever its country, language or template (a `custom` template still wins) | one calendar month (Article 12(3)) |
 | `ccpa` | California Consumer Privacy Act, Civil Code § 1798.105 | 45 days |
 | `cpa` | Colorado Privacy Act, C.R.S. § 6-1-1306(1)(d), with the Colorado Attorney General's rules (4 CCR 904-3) | 45 days, extendable once by 45 |
 | `generic` | GDPR, CCPA/CPRA, VCDPA and CPA together; works anywhere | 30 days requested |

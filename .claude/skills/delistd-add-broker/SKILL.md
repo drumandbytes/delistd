@@ -27,5 +27,5 @@ Steps:
    go test ./cmd/delistd -run 'TestRunGuidesData|TestGuidesResearchedFields|TestGuidesLetterScope'
    grep -c '^    - id:' data/brokers.yaml
    ```
-5. Guide page: curated categories (`people-search`, `background-check`, `financial-b2b`, `requires-id`, `device-id-only`) get `/brokers/<id>/` automatically. When removing or renaming such an entry add `/brokers/<old-id>/ /brokers/<new-id>/ 301` to `site/layouts/index.redirects`.
+5. Guide page: curated categories (`people-search`, `background-check`, `financial-b2b`, `requires-id`, `device-id-only`, `ai-provider`) get `/brokers/<id>/` automatically. When removing or renaming such an entry add `/brokers/<old-id>/ /brokers/<new-id>/ 301` to `site/layouts/index.redirects`.
 6. Show `git diff`. Stop and ask before committing. Commit when told: `chore(brokers): add <id>`.
