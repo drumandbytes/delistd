@@ -141,13 +141,15 @@ form state live only for the current browser session.
 
 The tool list is checked by a golden test (`internal/mcpserver/testdata/surface.golden.json`, run by `go test ./...`). It covers every tool name, argument name, type, required-ness and allowed value, every output field name and type, the tool annotations and the descriptions. A change to any of them fails the test until the golden file is updated on purpose, so the interface cannot drift by accident. Adding a tool, an optional argument, an enum value or an output field is allowed; renaming or removing one is a breaking change. The wording of `instructions`, `note`, `approve_with` and error messages is not covered: read them, do not parse them. `delistd mcp` stays experimental until it is promoted: the test makes a change visible, it does not yet promise none. [stability.md](stability.md) has not changed.
 
-### Renamed in the release after 3.7
+### Upgrading the MCP interface
 
-These names changed together, so clients and approval entries need one update:
+Everything below changed after 3.7.0, in one release, so clients and approval entries need one update.
+
+**Approval entries.** Only one tool name changed: rename `send_request` to `send_email` in a Claude Code `permissions.ask` entry (`mcp__delistd__send_email`) and in a Codex `[mcp_servers.delistd.tools.send_email]` table. Left as is, the old entry matches nothing and `send_email` falls back to your client's default, which may be to run without asking. Keep a prompt on `begin_batch`, `retry_action`, `send_email` and `browser_action`, and set the client's default for unlisted tools to prompt ([examples/codex-mcp.toml](../examples/codex-mcp.toml)). Also check the batch id: scripts that read `plan_id` from `prepare_batch` must read `batch_id`.
 
 | Before | Now |
 | --- | --- |
-| tool `send_request` | `send_email` (rename `permissions.ask` / Codex `tools.<name>` entries too) |
+| tool `send_request` | `send_email` (see the approval entries above) |
 | `prepare_batch` result `plan_id`; `begin_batch` argument `plan_id` | `batch_id` in both |
 | `open_task`, `observe_page`, `browser_action`, `record_result`: `ui_task_id` | removed; use `task_id` |
 | `send_email` results: `skipped: "cooldown" \| "daily limit"`, `dry_run: true`, `demo: true`, `needs_user: <text>`; manual send mode was an error | `sent` and `outcome` always; `reason` `cooldown`, `daily_limit` or `manual_send`; `outcome` `dry_run` or `demo`; `problem: <text>` |
@@ -157,6 +159,9 @@ These names changed together, so clients and approval entries need one update:
 | `action`, `outcome`, `profile_field` described in prose | JSON Schema enums |
 | `delistd mcp approve <plan_id>` | `delistd mcp approve <id>` (same value) |
 | `delistd mcp approve` with stdin from `/dev/null` passed the terminal check | refused: stdin must be a real terminal |
+| Results declared no schema; empty lists and maps could be `null` | every tool declares an output schema in which arrays are `array` and objects `object`, never `["null","array"]`; empty results are `[]` |
+| `retry_action`: "exactly one of `task_id` or `broker_id`" and `prepare_batch`: "1 to 100 items" were prose and runtime checks | also in the input schema (`oneOf`, `anyOf`, `minItems`, `maxItems`); the runtime checks stay, and the 100 limit still counts both lists together |
+| `retry_action` argument `reason` described as the user's verification | described as the agent's reason, which the user reads when approving; no name or type change |
 
 ## Evidence, interruptions, and privacy
 
