@@ -1,0 +1,64 @@
+Til persónuverndarteymis {{.BrokerName}},
+
+Á grundvelli 17. gr. almennu persónuverndarreglugerðarinnar (ESB) 2016/679 (GDPR), um rétt til eyðingar, fer ég fram á að þið eyðið öllum persónuupplýsingum um mig sem þið hafið undir höndum.
+
+UPPLÝSINGAR TIL AÐ FINNA SKRÁNINGAR MÍNAR
+- Nafn: {{.FullName}}
+{{- if .OtherNames}}
+- Önnur nöfn: {{.OtherNames}}
+{{- end}}
+- Netfang: {{.Email}}
+{{- if .OtherEmails}}
+- Önnur netföng sem ég hef notað: {{.OtherEmails}}
+{{- end}}
+{{- if .Phone}}
+- Sími: {{.Phone}}
+{{- end}}
+{{- if .OtherPhones}}
+- Önnur símanúmer: {{.OtherPhones}}
+{{- end}}
+{{- if .Address}}
+- Heimilisfang (gata og húsnúmer): {{.Address}}
+{{- end}}
+{{- if .City}}
+- Borg eða bær: {{.City}}
+{{- end}}
+{{- if .State}}
+- Svæði: {{.State}}
+{{- end}}
+{{- if .ZipCode}}
+- Póstnúmer: {{.ZipCode}}
+{{- end}}
+{{- if .Country}}
+- Land: {{.Country}}
+{{- end}}
+{{- if .OtherAddresses}}
+- Fyrri heimilisföng: {{.OtherAddresses}}
+{{- end}}
+{{- if .DateOfBirth}}
+- Fæðingardagur: {{.DateOfBirth}}
+{{- end}}
+
+FORSENDUR
+Samkvæmt 1. mgr. 17. gr. á ég rétt á að ábyrgðaraðilinn eyði persónuupplýsingum er mig varða án ótilhlýðilegrar tafar, meðal annars þegar:
+- persónuupplýsingarnar eru ekki lengur nauðsynlegar í þeim tilgangi sem lá að baki söfnun þeirra eða annarri vinnslu þeirra,
+- ég dreg til baka samþykki mitt og ekki er annar lagagrundvöllur fyrir vinnslunni,
+- ég andmæli vinnslunni og ekki eru fyrir hendi lögmætar ástæður fyrir vinnslunni sem ganga framar, eða
+- vinnsla persónuupplýsinganna var ólögmæt.
+
+UM HVAÐ ÉG BIÐ YKKUR
+1. Eyðið öllum persónuupplýsingum um mig úr gagnagrunnum ykkar.
+2. Tilkynnið samkvæmt 19. gr., nema það sé ekki unnt eða feli í sér óhóflega fyrirhöfn, hverjum þeim viðtakanda sem fengið hefur persónuupplýsingar mínar í hendur um eyðinguna, þar á meðal gagnamiðlurum og samstarfsaðilum, og segið mér hverjir þeir viðtakendur eru.
+3. Staðfestið skriflega við mig að upplýsingunum hafi verið eytt.
+
+Jafnframt andmæli ég samkvæmt 2. mgr. 21. gr. vinnslu persónuupplýsinga um mig í þágu beinnar markaðssetningar, þ.m.t. gerð persónusniðs að því marki sem það tengist slíkri beinni markaðssetningu, og því að upplýsingar um mig séu seldar eða leyfðar til notkunar eða þeim miðlað til annarra í markaðssetningarskyni. Samkvæmt 3. mgr. 21. gr. skal ekki vinna persónuupplýsingarnar frekar í slíkum tilgangi og c-liður 1. mgr. 17. gr. veitir mér þá rétt til eyðingar.
+
+Rétturinn til eyðingar er ekki ótakmarkaður. Ef þið byggið á undantekningu í 3. mgr. 17. gr. eða undantekningu í landslögum til að halda eftir hluta persónuupplýsinga um mig, tilgreinið þá ákvæðið sem þið byggið á, hvaða flokka upplýsinga þið geymið og hversu lengi, og eyðið því sem eftir stendur.
+
+Samkvæmt 3. mgr. 12. gr. skal ábyrgðaraðilinn veita mér upplýsingar um aðgerðir, sem gripið er til vegna beiðninnar, án ótilhlýðilegrar tafar og hvað sem öðru líður innan mánaðar frá viðtöku beiðninnar. Berist ekkert svar get ég lagt fram kvörtun hjá til þess bæru eftirlitsyfirvaldi.
+
+Ef ykkur vantar frekari upplýsingar til að staðfesta deili á mér eða finna skráningar mínar, svarið þá á {{.Email}}. Þið getið svarað á íslensku eða ensku.
+
+Virðingarfyllst,
+{{.FullName}}
+{{.Date}}

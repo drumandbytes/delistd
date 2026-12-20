@@ -1,0 +1,29 @@
+Stimată echipă de protecție a datelor de la {{.BrokerName}},
+
+La data de {{.OriginalDate}} v-am trimis o cerere în temeiul articolului 17 din Regulamentul general privind protecția datelor (GDPR), dreptul la ștergerea datelor, prin care vă solicitam să ștergeți toate datele cu caracter personal pe care le dețineți despre mine. Articolul 12 alineatul (3) vă obliga să-mi furnizați informații privind acțiunile întreprinse în urma cererii, fără întârzieri nejustificate și în orice caz în cel mult o lună de la primirea ei. Termenul a trecut și nu am primit niciun fel de răspuns.
+
+CEREREA LA CARE SE REFERĂ ACEST MESAJ
+- Nume: {{.FullName}}
+{{- if .OtherNames}}
+- Cunoscut/cunoscută și ca: {{.OtherNames}}
+{{- end}}
+- E-mail: {{.Email}}
+{{- if .OtherEmails}}
+- Alte adrese de e-mail folosite: {{.OtherEmails}}
+{{- end}}
+{{- if .Country}}
+- Țara: {{.Country}}
+{{- end}}
+
+CE VĂ SOLICIT
+1. Răspundeți-mi în scris în termen de 14 zile de la acest e-mail.
+2. Confirmați în scris că ați șters toate datele cu caracter personal despre mine sau, dacă invocați o excepție prevăzută la articolul 17 alineatul (3) sau în dreptul intern pentru a păstra o parte din ele, indicați dispoziția, categoriile de date și perioada, și ștergeți restul.
+3. Dacă cererea mea anterioară nu v-a ajuns, considerați acest e-mail drept acea cerere și comunicați-mi data la care ați primit-o.
+
+Dacă nu primesc un răspuns în termen de 14 zile, îmi rezerv dreptul de a depune o plângere la autoritatea de supraveghere competentă în temeiul articolului 77 din GDPR și de a exercita o cale de atac judiciară în temeiul articolului 79.
+
+Dacă aveți nevoie de orice altceva pentru a-mi găsi înregistrările, răspundeți la {{.Email}}. Puteți răspunde în limba română sau în engleză.
+
+Cu stimă,
+{{.FullName}}
+{{.Date}}

@@ -27,6 +27,9 @@ type Authority struct {
 	Acronym   string `yaml:"acronym,omitempty" json:"acronym,omitempty"`
 	Website   string `yaml:"website" json:"website"`
 	Notes     string `yaml:"notes,omitempty" json:"notes,omitempty"`
+	// NeedsAddress: the authority does not take a complaint without the
+	// complainant's postal address (or closes it as anonymous).
+	NeedsAddress bool `yaml:"needs_address,omitempty" json:"needs_address,omitempty"`
 }
 
 type file struct {

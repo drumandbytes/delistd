@@ -36,40 +36,41 @@ var subjects = map[string]string{
 	"ukgdpr-followup": "Follow-up: UK GDPR erasure request - no response within the legal deadline",
 	"ccpa":            "CCPA Data Deletion Request - Right to Delete Personal Information",
 
-	"cpa":     "Colorado Privacy Act (CPA) Request - Deletion & Opt-Out of Sale of Personal Data",
-	"lgpd":    "Solicitação de eliminação de dados pessoais - LGPD art. 18",
-	"lfpdppp": "Solicitud de cancelación de datos personales (derechos ARCO) - LFPDPPP",
-	"lpdp":    "Solicitud de supresión de datos personales - Ley 25.326 art. 16",
-	"ukgdpr":  "UK GDPR Data Erasure Request - Article 17 Right to Erasure",
-	"popia":   "Request for deletion of personal information - POPIA section 24 and objection under section 11(3)",
+	"cpa": "Colorado Privacy Act (CPA) Request - Deletion & Opt-Out of Sale of Personal Data",
+}
 
-	"gdpr.da": "Anmodning om sletning af personoplysninger - artikel 17 GDPR",
-	"gdpr.de": "Antrag auf Löschung personenbezogener Daten - Art. 17 DSGVO",
-	"gdpr.es": "Solicitud de supresión de datos personales - artículo 17 RGPD",
-	"gdpr.et": "Isikuandmete kustutamise taotlus - GDPR artikkel 17",
-	"gdpr.fi": "Pyyntö henkilötietojen poistamisesta - GDPR 17 artikla",
-	"gdpr.fr": "Demande d'effacement de données personnelles - article 17 du RGPD",
-	"gdpr.it": "Richiesta di cancellazione dei dati personali - articolo 17 GDPR",
-	"gdpr.nl": "Verzoek tot wissing van persoonsgegevens - artikel 17 AVG",
-	"gdpr.no": "Krav om sletting av personopplysninger - artikkel 17 GDPR",
-	"gdpr.pl": "Wniosek o usunięcie danych osobowych - art. 17 RODO",
-	"gdpr.pt": "Pedido de apagamento de dados pessoais - artigo 17.º do RGPD",
-	"gdpr.sk": "Žiadosť o vymazanie osobných údajov - článok 17 GDPR",
-	"gdpr.sv": "Begäran om radering av personuppgifter - artikel 17 GDPR",
+// langSubjects holds the gdpr.<lang> and gdpr-followup.<lang> subject lines.
+var langSubjects = map[string]struct{ Req, Followup string }{
+	"bg": {"Искане за изтриване на лични данни - член 17 от GDPR", "Напомняне: искане за изтриване по GDPR - без отговор в законоустановения срок"},
+	"cs": {"Žádost o výmaz osobních údajů - čl. 17 GDPR", "Urgence: žádost o výmaz podle GDPR - bez odpovědi ve lhůtě stanovené zákonem"},
+	"da": {"Anmodning om sletning af personoplysninger - artikel 17 i GDPR (retten til sletning)", "Opfølgning: anmodning om sletning efter GDPR - intet svar inden for den lovbestemte frist"},
+	"de": {"Antrag auf Löschung personenbezogener Daten - Art. 17 DSGVO", "Erinnerung: Antrag auf Löschung nach Art. 17 DSGVO - keine Antwort innerhalb der gesetzlichen Frist"},
+	"el": {"Αίτημα διαγραφής δεδομένων προσωπικού χαρακτήρα - άρθρο 17 ΓΚΠΔ", "Υπενθύμιση: αίτημα διαγραφής βάσει ΓΚΠΔ - καμία απάντηση εντός της νόμιμης προθεσμίας"},
+	"es": {"Solicitud de supresión de datos personales - artículo 17 del RGPD", "Reiteración: solicitud de supresión conforme al RGPD - sin respuesta en el plazo legal"},
+	"et": {"Isikuandmete kustutamise taotlus - GDPR artikkel 17", "Järelpäring: GDPR-i kohane kustutamistaotlus - seadusjärgse tähtaja jooksul vastust ei saadud"},
+	"fi": {"Henkilötietojen poistopyyntö - GDPR:n 17 artikla (oikeus tietojen poistamiseen)", "Muistutus: GDPR:n mukainen poistopyyntö - vastausta ei ole saatu säädetyssä määräajassa"},
+	"fr": {"Demande d'effacement de données à caractère personnel - article 17 du RGPD", "Relance : demande d'effacement au titre du RGPD - aucune réponse dans le délai légal"},
+	"hr": {"Zahtjev za brisanje osobnih podataka - članak 17. GDPR-a", "Podsjetnik: zahtjev za brisanje prema GDPR-u - bez odgovora u zakonskom roku"},
+	"hu": {"Személyes adatok törlése iránti kérelem - GDPR 17. cikk", "Emlékeztető: GDPR szerinti törlési kérelem - a törvényi határidőn belül nem érkezett válasz"},
+	"is": {"Beiðni um eyðingu persónuupplýsinga - 17. gr. almennu persónuverndarreglugerðarinnar (GDPR)", "Ítrekun: beiðni um eyðingu skv. almennu persónuverndarreglugerðinni (GDPR) - ekkert svar innan lögbundins frests"},
+	"it": {"Richiesta di cancellazione dei dati personali - articolo 17 del GDPR", "Sollecito: richiesta di cancellazione ai sensi del GDPR - nessuna risposta entro il termine di legge"},
+	"lt": {"Prašymas ištrinti asmens duomenis - GDPR 17 straipsnis", "Priminimas: GDPR prašymas ištrinti duomenis - per teisės aktuose nustatytą terminą atsakymo negauta"},
+	"lv": {"Pieprasījums dzēst personas datus - GDPR 17. pants", "Atgādinājums: dzēšanas pieprasījums saskaņā ar GDPR - atbilde likumā noteiktajā termiņā nav saņemta"},
+	"nl": {"Verzoek tot wissing van persoonsgegevens - artikel 17 AVG", "Herinnering: verzoek tot wissing op grond van de AVG - geen antwoord binnen de wettelijke termijn"},
+	"no": {"Krav om sletting av personopplysninger - artikkel 17 GDPR", "Oppfølging: krav om sletting etter GDPR - ingen svar innen den lovfestede fristen"},
+	"pl": {"Żądanie usunięcia danych osobowych - art. 17 RODO", "Ponaglenie: żądanie usunięcia danych na podstawie RODO - brak odpowiedzi w terminie przewidzianym prawem"},
+	"pt": {"Pedido de apagamento de dados pessoais - artigo 17.º do RGPD", "Insistência: pedido de apagamento ao abrigo do RGPD - sem resposta no prazo legal"},
+	"ro": {"Cerere de ștergere a datelor cu caracter personal - articolul 17 din GDPR", "Reamintire: cerere de ștergere în temeiul GDPR - niciun răspuns în termenul legal"},
+	"sk": {"Žiadosť o vymazanie osobných údajov - článok 17 GDPR", "Urgencia: žiadosť o vymazanie podľa GDPR - bez odpovede v zákonnej lehote"},
+	"sl": {"Zahteva za izbris osebnih podatkov - člen 17 GDPR", "Opomin: zahteva za izbris po GDPR - brez odgovora v zakonskem roku"},
+	"sv": {"Begäran om radering av personuppgifter - artikel 17 i GDPR", "Påminnelse: begäran om radering enligt GDPR - inget svar inom den lagstadgade fristen"},
+}
 
-	"gdpr-followup.da": "Opfølgning: anmodning om sletning efter GDPR - intet svar inden for den lovpligtige frist",
-	"gdpr-followup.de": "Nachfrage: Löschantrag nach DSGVO - keine Antwort innerhalb der gesetzlichen Frist",
-	"gdpr-followup.es": "Seguimiento: solicitud de supresión conforme al RGPD - sin respuesta dentro del plazo legal",
-	"gdpr-followup.et": "Järelpäring: GDPR-i kohane kustutamistaotlus - seadusjärgse tähtaja jooksul vastust ei saadud",
-	"gdpr-followup.fi": "Seuranta: GDPR-poistopyyntö - vastausta ei saatu lakisääteisessä määräajassa",
-	"gdpr-followup.fr": "Relance : demande d'effacement au titre du RGPD - aucune réponse dans le délai légal",
-	"gdpr-followup.it": "Sollecito: richiesta di cancellazione ai sensi del GDPR - nessuna risposta entro il termine di legge",
-	"gdpr-followup.nl": "Herinnering: verzoek tot wissing onder de AVG - geen antwoord binnen de wettelijke termijn",
-	"gdpr-followup.no": "Oppfølging: krav om sletting etter GDPR - ingen svar innen den lovfestede fristen",
-	"gdpr-followup.pl": "Ponaglenie: wniosek o usunięcie danych na podstawie RODO - brak odpowiedzi w ustawowym terminie",
-	"gdpr-followup.pt": "Seguimento: pedido de apagamento ao abrigo do RGPD - sem resposta dentro do prazo legal",
-	"gdpr-followup.sk": "Urgencia: žiadosť o vymazanie podľa GDPR - bez odpovede v zákonnej lehote",
-	"gdpr-followup.sv": "Uppföljning: begäran om radering enligt GDPR - inget svar inom den lagstadgade tiden",
+func init() {
+	for l, s := range langSubjects {
+		subjects["gdpr."+l] = s.Req
+		subjects["gdpr"+history.FollowUpSuffix+"."+l] = s.Followup
+	}
 }
 
 // localizable reports whether name has per-language variants, named
@@ -163,6 +164,53 @@ type Engine struct {
 // English copy after it.
 const EnglishSeparator = "----------------------------------------------------------------\nEnglish version\n----------------------------------------------------------------"
 
+// detailsBlock is the identity block the local-law letters share. A letter
+// calls it with its own labels, separator included, in this order: name, also
+// known as, email, other emails, phone, other phones, address, city, state,
+// postal code, country, previous addresses, date of birth.
+const detailsBlock = `{{define "details"}}- {{index .L 0}}{{.D.FullName}}
+{{- if .D.OtherNames}}
+- {{index .L 1}}{{.D.OtherNames}}
+{{- end}}
+- {{index .L 2}}{{.D.Email}}
+{{- if .D.OtherEmails}}
+- {{index .L 3}}{{.D.OtherEmails}}
+{{- end}}
+{{- if .D.Phone}}
+- {{index .L 4}}{{.D.Phone}}
+{{- end}}
+{{- if .D.OtherPhones}}
+- {{index .L 5}}{{.D.OtherPhones}}
+{{- end}}
+{{- if .D.Address}}
+- {{index .L 6}}{{.D.Address}}
+{{- end}}
+{{- if .D.City}}
+- {{index .L 7}}{{.D.City}}
+{{- end}}
+{{- if .D.State}}
+- {{index .L 8}}{{.D.State}}
+{{- end}}
+{{- if .D.ZipCode}}
+- {{index .L 9}}{{.D.ZipCode}}
+{{- end}}
+{{- if .D.Country}}
+- {{index .L 10}}{{.D.Country}}
+{{- end}}
+{{- if .D.OtherAddresses}}
+- {{index .L 11}}{{.D.OtherAddresses}}
+{{- end}}
+{{- if .D.DateOfBirth}}
+- {{index .L 12}}{{.D.DateOfBirth}}
+{{- end}}{{end}}`
+
+var detailsFuncs = template.FuncMap{"details": func(d EmailData, labels ...string) any {
+	return struct {
+		D EmailData
+		L []string
+	}{d, labels}
+}}
+
 // NewEngine parses every embedded template.
 func NewEngine() (*Engine, error) {
 	entries, err := embeddedTemplates.ReadDir("templates")
@@ -176,9 +224,14 @@ func NewEngine() (*Engine, error) {
 		if err != nil {
 			return nil, fmt.Errorf("read embedded template %s: %w", name, err)
 		}
-		if e.byName[name], err = template.New(name).Parse(string(src)); err != nil {
+		t, err := template.New(name).Funcs(detailsFuncs).Parse(string(src))
+		if err == nil {
+			_, err = t.Parse(detailsBlock)
+		}
+		if err != nil {
 			return nil, fmt.Errorf("parse template %s: %w", name, err)
 		}
+		e.byName[name] = t
 	}
 	return e, nil
 }
@@ -355,13 +408,17 @@ func (e *Engine) renderOne(name string, profile config.Profile, b broker.Broker,
 			data.OriginalDate = original.Format("2 January 2006")
 		}
 	}
-	if localName != name || strings.Contains(localName, ".") {
+	_, lang, _ := strings.Cut(localName, ".")
+	law, isLaw := config.LookupLaw(localName)
+	if isLaw {
+		lang = law.Lang
+	}
+	if lang != "" {
 		// English month names and country names would be wrong in a localized letter
 		data.Date = at.Format("2006-01-02")
 		if !original.IsZero() {
 			data.OriginalDate = original.Format("2006-01-02")
 		}
-		_, lang, _ := strings.Cut(localName, ".")
 		data.Country = country.DisplayIn(profile.Country, lang)
 	}
 	var body bytes.Buffer
@@ -370,6 +427,9 @@ func (e *Engine) renderOne(name string, profile config.Profile, b broker.Broker,
 	}
 
 	subject, ok := subjects[localName]
+	if isLaw {
+		subject, ok = law.Subject, true
+	}
 	switch {
 	case name == CustomName && custom != nil:
 		var s bytes.Buffer

@@ -55,8 +55,8 @@ func TestLocalizedFollowUp(t *testing.T) {
 			langs = append(langs, l)
 		}
 	}
-	if len(langs) != 13 {
-		t.Fatalf("%d localized follow-ups, want 13: %v", len(langs), langs)
+	if len(langs) != 23 {
+		t.Fatalf("%d localized follow-ups, want 23: %v", len(langs), langs)
 	}
 	// every language that has a gdpr letter has a follow-up, and the other way round
 	for name := range e.byName {

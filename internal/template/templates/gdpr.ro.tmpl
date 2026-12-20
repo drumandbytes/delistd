@@ -1,0 +1,64 @@
+Stimată echipă de protecție a datelor de la {{.BrokerName}},
+
+În temeiul articolului 17 din Regulamentul general privind protecția datelor (GDPR), dreptul la ștergerea datelor, vă solicit să ștergeți toate datele cu caracter personal pe care le dețineți despre mine.
+
+DATE PENTRU GĂSIREA ÎNREGISTRĂRILOR MELE
+- Nume: {{.FullName}}
+{{- if .OtherNames}}
+- Cunoscut/cunoscută și ca: {{.OtherNames}}
+{{- end}}
+- E-mail: {{.Email}}
+{{- if .OtherEmails}}
+- Alte adrese de e-mail folosite: {{.OtherEmails}}
+{{- end}}
+{{- if .Phone}}
+- Telefon: {{.Phone}}
+{{- end}}
+{{- if .OtherPhones}}
+- Alte numere de telefon: {{.OtherPhones}}
+{{- end}}
+{{- if .Address}}
+- Adresă (stradă): {{.Address}}
+{{- end}}
+{{- if .City}}
+- Localitate: {{.City}}
+{{- end}}
+{{- if .State}}
+- Județ: {{.State}}
+{{- end}}
+{{- if .ZipCode}}
+- Cod poștal: {{.ZipCode}}
+{{- end}}
+{{- if .Country}}
+- Țara: {{.Country}}
+{{- end}}
+{{- if .OtherAddresses}}
+- Adrese anterioare: {{.OtherAddresses}}
+{{- end}}
+{{- if .DateOfBirth}}
+- Data nașterii: {{.DateOfBirth}}
+{{- end}}
+
+MOTIVE
+Articolul 17 alineatul (1) îmi conferă dreptul la ștergere fără întârzieri nejustificate, printre altele, în cazul în care:
+- datele cu caracter personal nu mai sunt necesare pentru îndeplinirea scopurilor pentru care au fost colectate sau prelucrate;
+- îmi retrag consimțământul și nu există niciun alt temei juridic pentru prelucrare;
+- mă opun prelucrării și nu există motive legitime care să prevaleze în ceea ce privește prelucrarea; sau
+- datele cu caracter personal au fost prelucrate ilegal.
+
+CE VĂ SOLICIT
+1. Ștergeți din bazele dumneavoastră de date toate datele cu caracter personal despre mine.
+2. În temeiul articolului 19, cu excepția cazului în care acest lucru se dovedește imposibil sau presupune eforturi disproporționate, comunicați ștergerea fiecărui destinatar căruia i-au fost divulgate datele mele cu caracter personal, inclusiv rețelelor de brokeri de date și partenerilor acestora, și informați-mă cine sunt acești destinatari.
+3. Confirmați-mi ștergerea în scris.
+
+De asemenea, în temeiul articolului 21 alineatul (2), mă opun oricărei prelucrări a datelor mele cu caracter personal în scopul marketingului direct, inclusiv creării de profiluri, în măsura în care este legată de marketingul direct respectiv, precum și vânzării, licențierii sau partajării datelor mele cu alții pentru marketingul acestora. Conform articolului 21 alineatul (3), datele cu caracter personal nu mai sunt prelucrate în acest scop, iar articolul 17 alineatul (1) litera (c) îmi conferă atunci dreptul la ștergere.
+
+Dreptul la ștergere nu este absolut. Dacă invocați o excepție prevăzută la articolul 17 alineatul (3) sau o excepție din dreptul intern pentru a păstra o parte din datele mele cu caracter personal, vă rog să-mi indicați dispoziția invocată, categoriile de date pe care le păstrați și pentru cât timp, și să ștergeți restul.
+
+Articolul 12 alineatul (3) vă obligă să-mi furnizați informații privind acțiunile întreprinse în urma cererii, fără întârzieri nejustificate și în orice caz în cel mult o lună de la primirea cererii. În caz contrar, pot depune o plângere la autoritatea de supraveghere competentă.
+
+Dacă aveți nevoie de orice altceva pentru a-mi verifica identitatea sau a-mi găsi înregistrările, răspundeți la {{.Email}}. Puteți răspunde în limba română sau în engleză.
+
+Cu stimă,
+{{.FullName}}
+{{.Date}}

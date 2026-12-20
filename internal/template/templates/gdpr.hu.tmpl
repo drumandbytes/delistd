@@ -1,0 +1,64 @@
+Tisztelt {{.BrokerName}} adatvédelmi csapata!
+
+Az általános adatvédelmi rendelet (GDPR) 17. cikke, a törléshez való jog alapján kérem, hogy törölje a rólam kezelt összes személyes adatot.
+
+A NYILVÁNTARTÁSAIM MEGTALÁLÁSÁHOZ SZÜKSÉGES ADATOK
+- Név: {{.FullName}}
+{{- if .OtherNames}}
+- Egyéb használt nevem: {{.OtherNames}}
+{{- end}}
+- E-mail: {{.Email}}
+{{- if .OtherEmails}}
+- Más használt e-mail-címeim: {{.OtherEmails}}
+{{- end}}
+{{- if .Phone}}
+- Telefon: {{.Phone}}
+{{- end}}
+{{- if .OtherPhones}}
+- Más telefonszámaim: {{.OtherPhones}}
+{{- end}}
+{{- if .Address}}
+- Utca, házszám: {{.Address}}
+{{- end}}
+{{- if .City}}
+- Település: {{.City}}
+{{- end}}
+{{- if .State}}
+- Megye: {{.State}}
+{{- end}}
+{{- if .ZipCode}}
+- Irányítószám: {{.ZipCode}}
+{{- end}}
+{{- if .Country}}
+- Ország: {{.Country}}
+{{- end}}
+{{- if .OtherAddresses}}
+- Korábbi címeim: {{.OtherAddresses}}
+{{- end}}
+{{- if .DateOfBirth}}
+- Születési idő: {{.DateOfBirth}}
+{{- end}}
+
+INDOKOK
+A 17. cikk (1) bekezdése alapján jogosult vagyok az indokolatlan késedelem nélküli törlésre, többek között, ha:
+- a személyes adatokra már nincs szükség abból a célból, amelyből azokat gyűjtötték vagy más módon kezelték;
+- visszavonom a hozzájárulásomat, és az adatkezelésnek nincs más jogalapja;
+- tiltakozom az adatkezelés ellen, és nincs elsőbbséget élvező jogszerű ok az adatkezelésre; vagy
+- a személyes adatokat jogellenesen kezelték.
+
+MIT KÉREK ÖNTŐL
+1. Törölje az adatbázisaiból a rám vonatkozó összes személyes adatot.
+2. A 19. cikk alapján, kivéve, ha ez lehetetlennek bizonyul, vagy aránytalanul nagy erőfeszítést igényel, tájékoztasson a törlésről minden olyan címzettet, akivel, illetve amellyel a személyes adataimat közölte, beleértve az adatkereskedelmi hálózatokat és partnereket is, és közölje velem, kik ezek a címzettek.
+3. A törlést írásban erősítse meg számomra.
+
+Ezenkívül a 21. cikk (2) bekezdése alapján tiltakozom a személyes adataim közvetlen üzletszerzés érdekében történő kezelése ellen, ideértve a profilalkotást is, amennyiben az a közvetlen üzletszerzéshez kapcsolódik, valamint az adataim másoknak az ő üzletszerzési céljukra történő eladása, licencelése vagy megosztása ellen. A 21. cikk (3) bekezdése szerint a személyes adatok a továbbiakban e célból nem kezelhetők, a 17. cikk (1) bekezdésének c) pontja pedig ekkor törlésre jogosít.
+
+A törléshez való jog nem korlátlan. Ha a 17. cikk (3) bekezdése szerinti kivételre vagy a nemzeti jogban foglalt kivételre hivatkozva meg kívánja tartani a személyes adataim egy részét, közölje velem, melyik rendelkezésre hivatkozik, milyen adatkategóriákat tart meg és mennyi ideig, a többit pedig törölje.
+
+A 12. cikk (3) bekezdése értelmében Ön indokolatlan késedelem nélkül, de mindenféleképpen a kérelem beérkezésétől számított egy hónapon belül köteles tájékoztatni engem a kérelem nyomán hozott intézkedésekről. Ha ezt elmulasztja, panaszt tehetek az illetékes felügyeleti hatóságnál.
+
+Ha a személyazonosságom igazolásához vagy a nyilvántartásaim megtalálásához bármi másra van szüksége, válaszoljon a következő címre: {{.Email}}. Válaszolhat magyarul vagy angolul.
+
+Üdvözlettel,
+{{.FullName}}
+{{.Date}}

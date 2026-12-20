@@ -1,0 +1,29 @@
+Gerbiama {{.BrokerName}} duomenų apsaugos komanda,
+
+{{.OriginalDate}} Jums išsiunčiau prašymą pagal Bendrojo duomenų apsaugos reglamento (GDPR) 17 straipsnį, teisę reikalauti ištrinti duomenis, kuriuo prašiau ištrinti visus asmens duomenis, kuriuos apie mane saugote. Pagal 12 straipsnio 3 dalį duomenų valdytojas privalėjo pateikti man informaciją apie veiksmus, kurių imtasi gavus prašymą, nepagrįstai nedelsdamas, tačiau bet kuriuo atveju ne vėliau kaip per vieną mėnesį nuo prašymo gavimo. Šis terminas pasibaigė, o aš negavau jokio atsakymo.
+
+PRAŠYMAS, KURIAM SKIRTAS ŠIS LAIŠKAS
+- Vardas, pavardė: {{.FullName}}
+{{- if .OtherNames}}
+- Kiti vardai ir pavardės: {{.OtherNames}}
+{{- end}}
+- El. paštas: {{.Email}}
+{{- if .OtherEmails}}
+- Kiti naudoti el. pašto adresai: {{.OtherEmails}}
+{{- end}}
+{{- if .Country}}
+- Šalis: {{.Country}}
+{{- end}}
+
+KO PRAŠAU JŪSŲ PADARYTI
+1. Atsakykite man raštu per 14 dienų nuo šio el. laiško dienos.
+2. Raštu patvirtinkite, kad ištrynėte visus su manimi susijusius asmens duomenis, arba, jei remiatės 17 straipsnio 3 dalyje numatytu išimties atveju ar nacionalinės teisės išimtimi, norėdami išsaugoti dalį duomenų, nurodykite, kuria nuostata, kokias duomenų kategorijas ir kiek laiko, o likusius ištrinkite.
+3. Jei mano ankstesnis prašymas Jūsų nepasiekė, laikykite šį el. laišką tuo prašymu ir praneškite man datą, kada jį gavote.
+
+Jei per 14 dienų negausiu atsakymo, pasilieku teisę pagal GDPR 77 straipsnį pateikti skundą kompetentingai priežiūros institucijai ir pagal 79 straipsnį imtis teisminių teisių gynimo priemonių.
+
+Jei Jums reikia ko nors daugiau mano įrašams rasti, atsakykite adresu {{.Email}}.
+
+Pagarbiai,
+{{.FullName}}
+{{.Date}}

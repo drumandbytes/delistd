@@ -9,11 +9,13 @@ import (
 	"bytes"
 	"embed"
 	"fmt"
+	"regexp"
 	"slices"
 	"strings"
 	"text/template"
 	"time"
 
+	"github.com/drumandbytes/delistd/internal/config"
 	"github.com/drumandbytes/delistd/internal/dpa"
 	"github.com/drumandbytes/delistd/internal/evidence"
 	"github.com/drumandbytes/delistd/internal/history"
@@ -33,23 +35,13 @@ var authorityLang = map[string]string{
 	"PT": "pt", "RO": "ro", "SK": "sk", "SI": "sl", "ES": "es", "SE": "sv",
 }
 
-// localAuthority names the authority for each local-law request template (see
-// config.LocalLawTemplate). Their complaint letters are complaint.<template>.tmpl
-// and are chosen by the template the request was sent with, not by language.
-var localAuthority = map[string]string{
-	"lgpd":    "Autoridade Nacional de Proteção de Dados (ANPD)",
-	"lfpdppp": "Secretaría Anticorrupción y Buen Gobierno (SABG)",
-	"lpdp":    "Agencia de Acceso a la Información Pública (AAIP)",
-	"popia":   "Information Regulator (South Africa)",
-}
-
 // Languages lists the languages a GDPR complaint can be rendered in.
 func Languages() []string {
 	entries, _ := templates.ReadDir("templates")
 	var out []string
 	for _, e := range entries {
 		n := strings.TrimSuffix(strings.TrimPrefix(e.Name(), "complaint."), ".tmpl")
-		if _, local := localAuthority[n]; !local {
+		if l, _ := config.LookupLaw(n); l.Authority == "" {
 			out = append(out, n)
 		}
 	}
@@ -62,8 +54,8 @@ func localLaw(b evidence.BrokerEvidence) (string, bool) {
 		if q := b.Requests[i]; q.Status == "sent" || q.Manual {
 			base, _, _ := strings.Cut(q.Template, ".")
 			base = strings.TrimSuffix(base, history.FollowUpSuffix)
-			_, ok := localAuthority[base]
-			return base, ok
+			l, _ := config.LookupLaw(base)
+			return base, l.Authority != ""
 		}
 	}
 	return "", false
@@ -84,6 +76,23 @@ func LangFor(a *dpa.Authority) string {
 		return l
 	}
 	return "en"
+}
+
+// englishGloss matches a trailing parenthetical that translates the authority
+// name into English, such as " (Data Protection Authority)". Acronyms and
+// parentheticals in the local language (Finland's "(Tietosuojavaltuutetun
+// toimisto)") don't match, and a name that is itself English is left alone.
+var englishGloss = regexp.MustCompile(`^(.*\S)\s+\(([^()]*\b(?:Data|Protection|Authority|Inspectorate|Commissioner|Ministry)\b[^()]*)\)$`)
+
+var englishWord = regexp.MustCompile(`\b(?:Data|Protection|Authority|Inspectorate|Commissioner|Ministry)\b`)
+
+// stripEnglishGloss drops an English gloss after a non-English authority name.
+func stripEnglishGloss(name string) string {
+	m := englishGloss.FindStringSubmatch(name)
+	if m == nil || englishWord.MatchString(m[1]) {
+		return name
+	}
+	return m[1]
 }
 
 type request struct{ Date, Recipient, MessageID string }
@@ -132,6 +141,15 @@ func NewData(r *evidence.EvidenceReport, b evidence.BrokerEvidence, now time.Tim
 	return d
 }
 
+// Warning says what to fix before sending; today only a missing postal
+// address where the authority requires one. Empty means nothing to fix.
+func Warning(r *evidence.EvidenceReport) string {
+	if r.Authority == nil || !r.Authority.NeedsAddress || r.Subject.HasStreet {
+		return ""
+	}
+	return r.Authority.Authority + " does not take a complaint without your postal address, and your profile has none. Add it to the profile and generate the complaints again, or write it into the letters by hand before sending."
+}
+
 // Render fills the complaint template for lang, falling back to English.
 func Render(lang string, d Data) (string, error) {
 	name := "templates/complaint." + lang + ".tmpl"
@@ -160,7 +178,7 @@ func hasTemplate(lang string) bool {
 // File is one rendered complaint, addressed to Authority.
 type File struct{ Name, Text, Authority string }
 
-var ErrUnsupported = fmt.Errorf("complaints are drafted for GDPR / UK GDPR authorities and for the BR, MX, AR and ZA local-law letters only; your profile country has none")
+var ErrUnsupported = fmt.Errorf("complaints are drafted for GDPR / UK GDPR authorities and for the BR, MX, AR, ZA, JP, KR, TR, RU and CN local-law letters only; your profile country has none")
 
 // Generate renders one complaint per broker in the report: those named in ids,
 // or every broker past its deadline when ids is empty. lang "" means the
@@ -180,7 +198,8 @@ func Generate(r *evidence.EvidenceReport, ids []string, lang string, now time.Ti
 		}
 		key := lang
 		if law, ok := localLaw(b); ok {
-			key, d.Authority, d.Law = law, localAuthority[law], strings.ToUpper(law)
+			l, _ := config.LookupLaw(law)
+			key, d.Authority, d.Law = law, l.Authority, strings.ToUpper(law)
 		} else {
 			if !Supported(r.Authority) {
 				return nil, "", ErrUnsupported
@@ -189,12 +208,16 @@ func Generate(r *evidence.EvidenceReport, ids []string, lang string, now time.Ti
 				key = LangFor(r.Authority)
 			}
 		}
-		text, err := Render(key, d)
+		local := d
+		if key != "en" {
+			local.Authority = stripEnglishGloss(d.Authority)
+		}
+		text, err := Render(key, local)
 		if err != nil {
 			return nil, "", err
 		}
 		used = key
-		if _, local := localAuthority[key]; englishCopy && !local && key != "en" && hasTemplate(key) {
+		if l, _ := config.LookupLaw(key); englishCopy && l.Authority == "" && key != "en" && hasTemplate(key) {
 			en, err := Render("en", d)
 			if err != nil {
 				return nil, "", err

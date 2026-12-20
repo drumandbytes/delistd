@@ -44,6 +44,9 @@ type DataSubject struct {
 	AdditionalEmails  []string `json:"additional_emails,omitempty"`
 	AdditionalPhones  []string `json:"additional_phones,omitempty"`
 	PreviousAddresses []string `json:"previous_addresses,omitempty"`
+	// HasStreet: the profile has a street address (Address always carries at
+	// least the country, so it cannot tell).
+	HasStreet bool `json:"-"`
 }
 
 type BrokerEvidence struct {
@@ -108,19 +111,12 @@ func legalBasisFor(templateName string) string {
 		return "GDPR Article 17 (Right to Erasure). The controller must respond within one month (Article 12(3))."
 	case "ccpa":
 		return "CCPA / California Civil Code § 1798.105 (Right to Delete). The business must respond within 45 days (§ 1798.130)."
-	case "lgpd":
-		return "Brazil LGPD (Lei 13.709/2018), art. 18. The law sets no deadline for erasure; a response within 15 days was requested."
-	case "lfpdppp":
-		return "Mexico LFPDPPP, ARCO rights (cancelación, arts. 24 and 26). The controller must respond within 20 business days (art. 31)."
-	case "lpdp":
-		return "Argentina Ley 25.326, art. 16 (supresión). A response within 30 days was requested."
-	case "ukgdpr":
-		return "UK GDPR Article 17 (Right to Erasure). The controller must respond within one month of the latest of receipt, receipt of identity information it requested under Article 12(6), or payment of any fee, extendable by two months with notice (Articles 12(3) and 12A)."
-	case "popia":
-		return "South Africa POPIA, section 24 and section 11(3). A response within 30 days was requested; the Act sets no fixed deadline."
 	case "cpa":
 		return "Colorado Privacy Act (CPA), C.R.S. § 6-1-1306(1)(d) (Right to Delete). The controller must respond within 45 days, extendable once by 45 days with notice (§ 6-1-1306(2))."
 	default:
+		if l, ok := config.LookupLaw(baseTemplate(templateName)); ok {
+			return l.Basis
+		}
 		return "Multiple privacy laws (GDPR, CCPA/CPRA, VCDPA, CPA). A response within 30 days was requested."
 	}
 }
@@ -191,6 +187,7 @@ func Build(
 			DateOfBirth:       profile.DateOfBirth,
 			Phone:             profile.Phone,
 			Address:           joinAddress(profile),
+			HasStreet:         strings.TrimSpace(profile.Address) != "",
 			NameVariants:      profile.NameVariants,
 			AdditionalEmails:  profile.AdditionalEmails,
 			AdditionalPhones:  profile.AdditionalPhones,

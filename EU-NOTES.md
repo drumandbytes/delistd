@@ -31,7 +31,7 @@ Expect DPAs to be slow: noyb.eu shows some of its own complaints pending for yea
 
 ## Letters in your language
 
-Brokers that work in a language Delistd has a translation for get the GDPR letter in that language (Danish, German, Spanish, Estonian, Finnish, French, Italian, Dutch, Norwegian, Polish, Portuguese, Slovak, Swedish), set per broker with `language:`; the rest get English. Complaint letters to the supervisory authorities are written in 24 languages, in the authority's own language where Delistd has one (`delistd complaint --lang en` forces English). The web UI itself comes in 35 languages. All translations are AI drafts: check the wording before you rely on it, and see [docs/languages.md](docs/languages.md) and [docs/templates.md](docs/templates.md).
+Brokers that work in a language Delistd has a translation for get the GDPR letter in that language (Czech, Danish, German, Spanish, Estonian, Finnish, French, Italian, Dutch, Norwegian, Polish, Portuguese, Slovak, Swedish, Bulgarian, Greek, Croatian, Hungarian, Lithuanian, Latvian, Romanian, Slovenian, Icelandic), set per broker with `language:`; the rest get English. Complaint letters to the supervisory authorities are written in 24 languages, in the authority's own language where Delistd has one (`delistd complaint --lang en` forces English). The web UI itself comes in 35 languages. All translations are AI drafts: check the wording before you rely on it, and see [docs/languages.md](docs/languages.md) and [docs/templates.md](docs/templates.md).
 
 ## Accounts you delete yourself
 

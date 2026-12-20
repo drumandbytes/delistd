@@ -1,0 +1,29 @@
+Til persónuverndarteymis {{.BrokerName}},
+
+{{.OriginalDate}} sendi ég ykkur beiðni á grundvelli 17. gr. almennu persónuverndarreglugerðarinnar (GDPR), um rétt til eyðingar, þar sem ég fór fram á að öllum persónuupplýsingum um mig yrði eytt. Samkvæmt 3. mgr. 12. gr. bar ykkur að veita mér upplýsingar um aðgerðir, sem gripið er til vegna beiðninnar, án ótilhlýðilegrar tafar og hvað sem öðru líður innan mánaðar frá viðtöku hennar. Sá frestur er liðinn og mér hefur ekki borist svar af neinu tagi.
+
+BEIÐNIN SEM ÞESSI PÓSTUR VÍSAR TIL
+- Nafn: {{.FullName}}
+{{- if .OtherNames}}
+- Önnur nöfn: {{.OtherNames}}
+{{- end}}
+- Netfang: {{.Email}}
+{{- if .OtherEmails}}
+- Önnur netföng sem ég hef notað: {{.OtherEmails}}
+{{- end}}
+{{- if .Country}}
+- Land: {{.Country}}
+{{- end}}
+
+UM HVAÐ ÉG BIÐ YKKUR
+1. Svarið mér skriflega innan 14 daga frá dagsetningu þessa tölvupósts.
+2. Staðfestið skriflega að öllum persónuupplýsingum um mig hafi verið eytt eða, ef þið byggið á undantekningu í 3. mgr. 17. gr. eða í landslögum til að halda eftir hluta upplýsinganna, tilgreinið ákvæðið, flokka upplýsinga og geymslutíma, og eyðið því sem eftir stendur.
+3. Hafi fyrri beiðni mín ekki borist ykkur, lítið þá á þennan póst sem beiðnina og segið mér hvenær þið fenguð hann.
+
+Berist ekkert svar innan 14 daga áskil ég mér rétt til að leggja fram kvörtun hjá til þess bæru eftirlitsyfirvaldi samkvæmt 77. gr. GDPR og leita réttarúrræðis samkvæmt 79. gr.
+
+Ef ykkur vantar frekari upplýsingar til að finna skráningar mínar, svarið þá á {{.Email}}. Þið getið svarað á íslensku eða ensku.
+
+Virðingarfyllst,
+{{.FullName}}
+{{.Date}}

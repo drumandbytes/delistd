@@ -9,6 +9,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/drumandbytes/delistd/internal/config"
 	"github.com/drumandbytes/delistd/internal/dpa"
 	"github.com/drumandbytes/delistd/internal/evidence"
 	emailtmpl "github.com/drumandbytes/delistd/internal/template"
@@ -103,7 +104,11 @@ func TestSupportedAndFallback(t *testing.T) {
 }
 
 func TestLocalLawComplaint(t *testing.T) {
-	for law, authority := range localAuthority {
+	for _, l := range config.LocalLaws {
+		law, authority := l.ID, l.Authority
+		if authority == "" {
+			continue
+		}
 		d := sample()
 		d.Authority = authority
 		out, err := Render(law, d)
@@ -135,7 +140,7 @@ func TestGenerateUsesTheLawOfTheRequest(t *testing.T) {
 		}},
 	}
 	files, key, err := Generate(r, nil, "", time.Date(2026, 3, 1, 0, 0, 0, 0, time.UTC), false)
-	if err != nil || len(files) != 1 || key != "lgpd" || files[0].Authority != localAuthority["lgpd"] || !strings.Contains(files[0].Text, "ANPD") {
+	if err != nil || len(files) != 1 || key != "lgpd" || files[0].Authority != config.LocalLaws[0].Authority || !strings.Contains(files[0].Text, "ANPD") {
 		t.Fatalf("got %v %q %v", files, key, err)
 	}
 	// a plain gdpr request without a GDPR authority is still unsupported
@@ -188,5 +193,52 @@ func TestGenerateWithEnglishCopy(t *testing.T) {
 	// an authority language without a template falls back to English: no copy
 	if got, _, err := Generate(mk("gdpr"), nil, "xx", now, true); err != nil || strings.Contains(got[0].Text, emailtmpl.EnglishSeparator) {
 		t.Errorf("fallback duplicated: %v", err)
+	}
+}
+
+func TestWarningsNeedsAddress(t *testing.T) {
+	ro := &dpa.Authority{Authority: "ANSPDCP", NeedsAddress: true}
+	for _, c := range []struct {
+		name string
+		r    *evidence.EvidenceReport
+		warn bool
+	}{
+		{"required, none on file", &evidence.EvidenceReport{Authority: ro}, true},
+		{"required, country only", &evidence.EvidenceReport{Authority: ro, Subject: evidence.DataSubject{Address: "Romania"}}, true},
+		{"required, given", &evidence.EvidenceReport{Authority: ro, Subject: evidence.DataSubject{Address: "Str. X 1, Romania", HasStreet: true}}, false},
+		{"not required", &evidence.EvidenceReport{Authority: &dpa.Authority{Authority: "CNIL"}}, false},
+		{"no authority", &evidence.EvidenceReport{}, false},
+	} {
+		if got := Warning(c.r); (got != "") != c.warn {
+			t.Errorf("%s: warnings = %v", c.name, got)
+		}
+	}
+	if w := Warning(&evidence.EvidenceReport{Authority: ro}); !strings.Contains(w, "ANSPDCP") {
+		t.Errorf("warning does not name the authority: %q", w)
+	}
+}
+
+func TestAddressRequiringAuthorities(t *testing.T) {
+	for _, code := range []string{"BG", "HR", "LV", "RO", "SI", "IS", "RU", "TR", "MY", "SA"} {
+		if a := dpa.ForCountry(code); a == nil || !a.NeedsAddress {
+			t.Errorf("%s: needs_address not set", code)
+		}
+	}
+}
+
+func TestStripEnglishGloss(t *testing.T) {
+	for in, want := range map[string]string{
+		"Datatilsynet (Norwegian Data Protection Authority)":                                  "Datatilsynet",
+		"Österreichische Datenschutzbehörde (Austrian Data Protection Authority)":             "Österreichische Datenschutzbehörde",
+		"Αρχή Προστασίας Δεδομένων Προσωπικού Χαρακτήρα (Hellenic Data Protection Authority)": "Αρχή Προστασίας Δεδομένων Προσωπικού Χαρακτήρα",
+		"Datu valsts inspekcija (Data State Inspectorate)":                                    "Datu valsts inspekcija",
+		"Office of the Data Protection Ombudsman (Tietosuojavaltuutetun toimisto)":            "Office of the Data Protection Ombudsman (Tietosuojavaltuutetun toimisto)",
+		"Commission nationale de l'informatique et des libertés (CNIL)":                       "Commission nationale de l'informatique et des libertés (CNIL)",
+		"Der Hessische Beauftragte": "Der Hessische Beauftragte",
+		"":                          "",
+	} {
+		if got := stripEnglishGloss(in); got != want {
+			t.Errorf("stripEnglishGloss(%q) = %q, want %q", in, got, want)
+		}
 	}
 }

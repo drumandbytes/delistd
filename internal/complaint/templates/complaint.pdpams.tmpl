@@ -1,0 +1,51 @@
+Aduan terhadap pengawal data: {{.ControllerName}} (Akta 709, seksyen 104)
+Kepada: {{.Authority}}
+
+Di bawah seksyen 104 Akta Perlindungan Data Peribadi 2010 (Akta 709), saya membuat aduan bertulis mengenai pengawal data berikut yang tidak berhenti memproses data peribadi saya selepas saya menarik balik persetujuan melalui notis bertulis.
+
+PENGADU
+- Nama: {{.FullName}}
+- E-mel: {{.Email}}
+{{- if .Address}}
+- Alamat: {{.Address}}
+{{- end}}
+{{- if .DateOfBirth}}
+- Tarikh lahir: {{.DateOfBirth}}
+{{- end}}
+
+PENGAWAL DATA
+- Nama pengawal data atau organisasi: {{.ControllerName}}
+{{- if .ControllerEmail}}
+- E-mel: {{.ControllerEmail}}
+{{- end}}
+{{- if .ControllerWebsite}}
+- Laman web: {{.ControllerWebsite}}
+{{- end}}
+
+KRONOLOGI
+{{- range .Requests}}
+- {{.Date}}: notis bertulis penarikan balik persetujuan dan pemberhentian pemasaran langsung (seksyen 38(1) dan 43(1)) dihantar melalui e-mel kepada pengawal data, ke alamat {{.Recipient}}{{if .MessageID}} (ID mesej {{.MessageID}}){{end}}
+{{- end}}
+- Dalam notis itu saya meminta jawapan sebelum {{.Deadline}}. Tarikh itu telah berlalu tanpa jawapan yang substantif.
+{{- if .Replies}}
+- Jawapan yang diterima (tiada yang memberhentikan pemprosesan):
+{{- range .Replies}}
+  - {{.Date}}: {{.Subject}} ({{.From}})
+{{- end}}
+{{- else}}
+- Saya tidak menerima sebarang jawapan yang substantif.
+{{- end}}
+
+ALASAN ADUAN
+Seksyen 38(2) menghendaki pengawal data berhenti memproses data peribadi apabila menerima notis penarikan balik persetujuan, dan seksyen 38(4) menjadikan pelanggaran kewajipan itu suatu kesalahan. Setakat yang saya ketahui, pengawal data tidak memberhentikan pemprosesan dan tidak menyatakan sebarang asas undang-undang lain. Saya maklum bahawa Akta 709 hanya terpakai bagi data peribadi berkenaan dengan transaksi komersial, tertakluk pada seksyen 2 dan 3; saya tidak dapat menilai sendiri sama ada Akta itu terpakai bagi pengawal data ini.
+
+PERMOHONAN SAYA
+1. Supaya Pesuruhjaya menjalankan penyiasatan berhubung dengan pengawal data ini di bawah seksyen 105.
+2. Supaya Pesuruhjaya memastikan pengawal data berhenti memproses data peribadi saya.
+3. Supaya saya dimaklumkan tentang perkembangan dan keputusan aduan ini.
+
+Saya melampirkan laporan bukti yang disediakan oleh Delistd: notis yang dihantar, maklumat penghantaran dan semua jawapan yang diterima.
+
+Yang benar,
+{{.FullName}}
+{{.Today}}

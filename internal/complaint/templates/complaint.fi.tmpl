@@ -1,9 +1,9 @@
 GDPR:n 77 artiklan mukainen valitus: {{.ControllerName}}
 Vastaanottaja: {{.Authority}}
 
-Teen GDPR:n 77 artiklan nojalla valituksen jäljempänä mainitusta rekisterinpitäjästä, joka ei ole toiminut poistopyyntöni mukaisesti.
+Teen GDPR:n 77 artiklan nojalla valituksen jäljempänä mainitusta rekisterinpitäjästä, joka ei ole toteuttanut toimenpiteitä tietojen poistamista koskevan pyyntöni johdosta.
 
-VALITTAJA
+VALITUKSEN TEKIJÄ
 - Nimi: {{.FullName}}
 - Sähköposti: {{.Email}}
 {{- if .Address}}
@@ -22,30 +22,30 @@ REKISTERINPITÄJÄ
 - Verkkosivusto: {{.ControllerWebsite}}
 {{- end}}
 
-TAUSTA
+TOSISEIKAT
 {{- range .Requests}}
 - {{.Date}}: GDPR:n 17 artiklan mukainen poistopyyntö lähetetty osoitteeseen {{.Recipient}}{{if .MessageID}} (viestin tunniste {{.MessageID}}){{end}}
 {{- end}}
 - GDPR:n 12 artiklan 3 kohdan mukaan rekisterinpitäjän oli vastattava kuukauden kuluessa, eli viimeistään {{.Deadline}}. Määräaika on päättynyt.
 {{- if .Replies}}
-- Saadut vastaukset, joista mikään ei poistanut tietojani:
+- Saamani vastaukset, joista yksikään ei ole johtanut tietojeni poistamiseen:
 {{- range .Replies}}
   - {{.Date}}: {{.Subject}} ({{.From}})
 {{- end}}
 {{- else}}
-- En ole saanut asiasisältöistä vastausta.
+- En ole saanut pyyntööni sisällöllistä vastausta.
 {{- end}}
 
 PERUSTEET
-Rekisterinpitäjä ei ole poistanut henkilötietojani viipymättä (17 artiklan 1 kohta) eikä noudattanut 12 artiklan 3 kohdan määräaikaa. Se ei myöskään ole ilmoittanut minulle toimimattomuutensa syitä eikä oikeudestani tehdä valitus, kuten 12 artiklan 4 kohta edellyttää.
+Rekisterinpitäjä ei ole poistanut henkilötietojani ilman aiheetonta viivytystä (17 artiklan 1 kohta) eikä vastannut 12 artiklan 3 kohdan mukaisessa määräajassa. Se ei myöskään ole ilmoittanut minulle syitä toimimatta jättämiselleen eikä kertonut mahdollisuudesta tehdä valitus valvontaviranomaiselle, kuten 12 artiklan 4 kohta edellyttää.
 
-MITÄ PYYDÄN
-1. Tutkimaan tämän valituksen.
-2. Määräämään rekisterinpitäjän poistamaan henkilötietoni 58 artiklan 2 kohdan mukaisilla korjaavilla valtuuksillanne.
-3. Ilmoittamaan minulle valituksen etenemisestä ja lopputuloksesta 77 artiklan 2 kohdan mukaisesti.
+PYYDÄN VALVONTAVIRANOMAISTA
+1. tutkimaan tämän valituksen,
+2. määräämään rekisterinpitäjän poistamaan henkilötietoni 58 artiklan 2 kohdan mukaisten korjaavien toimivaltuuksien nojalla ja
+3. ilmoittamaan minulle valituksen etenemisestä ja ratkaisusta 77 artiklan 2 kohdan mukaisesti.
 
-Liitän mukaan Delistdin tuottaman todisteraportin: lähetetyn pyynnön, toimitustiedot ja kaikki saadut vastaukset.
+Liitän mukaan Delistd-ohjelman tuottaman todisteraportin: pyynnön sellaisena kuin se lähetettiin, toimitustiedot ja kaikki saamani vastaukset.
 
-Ystävällisin terveisin,
+Kunnioittavasti
 {{.FullName}}
 {{.Today}}

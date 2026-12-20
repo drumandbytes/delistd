@@ -1,8 +1,8 @@
-Till dataskyddsteamet på {{.BrokerName}},
+Till dataskyddsteamet på {{.BrokerName}}
 
-Med stöd av artikel 17 i dataskyddsförordningen (GDPR), rätten till radering, ber jag er radera alla personuppgifter ni har om mig.
+Med stöd av artikel 17 i EU:s allmänna dataskyddsförordning (GDPR), rätten till radering, ber jag er radera alla personuppgifter ni har om mig.
 
-UPPGIFTER FÖR ATT HITTA MINA POSTER
+UPPGIFTER FÖR ATT HITTA MIG I ERA REGISTER
 - Namn: {{.FullName}}
 {{- if .OtherNames}}
 - Även känd som: {{.OtherNames}}
@@ -24,7 +24,7 @@ UPPGIFTER FÖR ATT HITTA MINA POSTER
 - Ort: {{.City}}
 {{- end}}
 {{- if .State}}
-- Län eller region: {{.State}}
+- Region eller delstat: {{.State}}
 {{- end}}
 {{- if .ZipCode}}
 - Postnummer: {{.ZipCode}}
@@ -41,24 +41,24 @@ UPPGIFTER FÖR ATT HITTA MINA POSTER
 
 GRUNDER
 Enligt artikel 17.1 har jag rätt till radering utan onödigt dröjsmål när bland annat något av följande gäller:
-- uppgifterna behövs inte längre för de ändamål för vilka de samlades in;
+- uppgifterna är inte längre nödvändiga för de ändamål för vilka de samlats in;
 - jag återkallar mitt samtycke och det saknas annan rättslig grund för behandlingen;
-- jag invänder mot behandlingen och det saknas övervägande berättigade skäl; eller
-- uppgifterna har behandlats olagligt.
+- jag invänder mot behandlingen och det saknas berättigade skäl för behandlingen som väger tyngre; eller
+- uppgifterna har behandlats på olagligt sätt.
 
 VAD JAG BER ER GÖRA
 1. Radera alla personuppgifter om mig ur era databaser.
-2. Meddela enligt artikel 19, om det inte visar sig vara omöjligt eller innebära en oproportionerlig ansträngning, raderingen till varje mottagare som ni har lämnat ut mina personuppgifter till, inklusive datamäklarnätverk och partner, och tala om för mig vilka dessa mottagare är.
+2. Underrätta enligt artikel 19 varje mottagare som ni har lämnat ut mina personuppgifter till, inklusive datamäklarnätverk och partner, om raderingen, såvida detta inte visar sig vara omöjligt eller medföra en oproportionell ansträngning, och tala om för mig vilka dessa mottagare är.
 3. Bekräfta raderingen skriftligen till mig.
 
-Jag invänder dessutom, enligt artikel 21.2, mot all behandling av mina personuppgifter för direkt marknadsföring, inklusive profilering som hör samman med direkt marknadsföring och försäljning, licensiering eller delning av mina uppgifter med andra för deras marknadsföring. Enligt artikel 21.3 får mina uppgifter inte längre behandlas för dessa ändamål, och artikel 17.1 c ger mig då rätt till radering.
+Jag invänder dessutom, enligt artikel 21.2, mot all behandling av mina personuppgifter för direkt marknadsföring, inklusive profilering som har samband med sådan marknadsföring, liksom mot att mina uppgifter säljs, licensieras eller delas med andra för deras marknadsföring. Enligt artikel 21.3 får mina uppgifter inte längre behandlas för dessa ändamål, och artikel 17.1 c ger mig då rätt till radering.
 
 Rätten till radering är inte absolut. Om ni åberopar ett undantag i artikel 17.3, eller ett undantag i nationell rätt, för att behålla några av mina personuppgifter, ber jag er tala om vilken bestämmelse ni åberopar, vilka kategorier av uppgifter ni behåller och hur länge, och radera resten.
 
 Enligt artikel 12.3 ska ni svara utan onödigt dröjsmål och senast en månad efter att ni mottagit denna begäran. Om ni inte gör det kan jag lämna in ett klagomål till den behöriga tillsynsmyndigheten.
 
-Om ni behöver något mer för att verifiera min identitet eller hitta mina poster, svara till {{.Email}}. Ni får gärna svara på svenska eller engelska.
+Om ni behöver något mer för att bekräfta min identitet eller hitta uppgifterna om mig, svara till {{.Email}}. Ni kan svara på svenska eller engelska.
 
-Med vänliga hälsningar,
+Med vänliga hälsningar
 {{.FullName}}
 {{.Date}}

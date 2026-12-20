@@ -1,0 +1,29 @@
+Poštovani tim za zaštitu osobnih podataka tvrtke {{.BrokerName}},
+
+Dana {{.OriginalDate}} poslao/poslala sam Vam zahtjev na temelju članka 17. Opće uredbe o zaštiti podataka (GDPR), prava na brisanje, kojim sam Vas zamolio/zamolila da obrišete sve osobne podatke koje o meni čuvate. Članak 12. stavak 3. obvezivao Vas je da me o poduzetim radnjama obavijestite bez nepotrebnog odgađanja i u svakom slučaju u roku od mjesec dana od zaprimanja zahtjeva. Taj je rok istekao, a nisam primio/primila nikakav odgovor.
+
+ZAHTJEV NA KOJI SE OVO ODNOSI
+- Ime i prezime: {{.FullName}}
+{{- if .OtherNames}}
+- Poznat/poznata i kao: {{.OtherNames}}
+{{- end}}
+- E-pošta: {{.Email}}
+{{- if .OtherEmails}}
+- Druge adrese e-pošte koje sam koristio/koristila: {{.OtherEmails}}
+{{- end}}
+{{- if .Country}}
+- Država: {{.Country}}
+{{- end}}
+
+ŠTO OD VAS TRAŽIM
+1. Odgovorite mi pisanim putem u roku od 14 dana od ove poruke e-pošte.
+2. Pisanim putem potvrdite da ste obrisali sve osobne podatke o meni ili, ako se pozivate na iznimku iz članka 17. stavka 3. ili iz nacionalnog prava kako biste zadržali neke od njih, navedite koju odredbu, koje kategorije podataka i koliko dugo, a ostale obrišite.
+3. Ako moj raniji zahtjev nije stigao do Vas, ovu poruku smatrajte tim zahtjevom i javite mi datum kada ste ga zaprimili.
+
+Ako u roku od 14 dana ne zaprimim odgovor, pridržavam pravo podnijeti pritužbu nadležnom nadzornom tijelu na temelju članka 77. GDPR-a i zatražiti pravni lijek na temelju članka 79.
+
+Ako Vam je potrebno još nešto za pronalaženje mojih zapisa, odgovorite na {{.Email}}.
+
+S poštovanjem,
+{{.FullName}}
+{{.Date}}

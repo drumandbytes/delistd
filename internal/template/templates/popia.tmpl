@@ -3,41 +3,7 @@ Dear Information Officer of {{.BrokerName}},
 This is a request under section 24(1) of the Protection of Personal Information Act 4 of 2013 (POPIA), made on a form substantially similar to Form 2 as Regulation 3 of the Regulations Relating to the Protection of Personal Information allows, for correction or deletion of personal information or destroying or deleting a record of personal information. It is made to the extent POPIA applies to you. I also object to the processing under section 11(3).
 
 DATA SUBJECT DETAILS
-- Name: {{.FullName}}
-{{- if .OtherNames}}
-- Also known as: {{.OtherNames}}
-{{- end}}
-- Email: {{.Email}}
-{{- if .OtherEmails}}
-- Other email addresses I have used: {{.OtherEmails}}
-{{- end}}
-{{- if .Phone}}
-- Phone: {{.Phone}}
-{{- end}}
-{{- if .OtherPhones}}
-- Other phone numbers: {{.OtherPhones}}
-{{- end}}
-{{- if .Address}}
-- Address: {{.Address}}
-{{- end}}
-{{- if .City}}
-- City: {{.City}}
-{{- end}}
-{{- if .State}}
-- Province: {{.State}}
-{{- end}}
-{{- if .ZipCode}}
-- Postal code: {{.ZipCode}}
-{{- end}}
-{{- if .Country}}
-- Country: {{.Country}}
-{{- end}}
-{{- if .OtherAddresses}}
-- Previous addresses: {{.OtherAddresses}}
-{{- end}}
-{{- if .DateOfBirth}}
-- Date of birth: {{.DateOfBirth}}
-{{- end}}
+{{template "details" (details . "Name: " "Also known as: " "Email: " "Other email addresses I have used: " "Phone: " "Other phone numbers: " "Address: " "City: " "Province: " "Postal code: " "Country: " "Previous addresses: " "Date of birth: ")}}
 
 GROUNDS
 I ask you to delete all personal information about me in your possession or under your control and to destroy or delete any record of it, because, to the extent the law permits:

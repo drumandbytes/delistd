@@ -231,7 +231,7 @@ func TestLocalLawTemplatesRender(t *testing.T) {
 		t.Fatal(err)
 	}
 	p := config.Profile{FirstName: "Jane", LastName: "Roe", Email: "jane@example.com", Country: "BR"}
-	for name, cite := range map[string]string{"lgpd": "13.709", "lfpdppp": "LFPDPPP", "lpdp": "25.326", "popia": "POPIA"} {
+	for name, cite := range map[string]string{"lgpd": "13.709", "lfpdppp": "LFPDPPP", "lpdp": "25.326", "popia": "POPIA", "appi": "個人情報保護法", "pipa": "개인정보 보호법", "kvkk": "6698", "fz152": "152-ФЗ", "pipl": "个人信息保护法", "uupdp": "UU PDP", "pdplvn": "Luật BVDLCN", "pdplsa": "م/19", "pdpatw": "個人資料保護法", "pdpams": "Akta 709", "pdplae": "لسنة 2021", "pdpleg": "151 لسنة 2020", "pdpasg": "Personal Data Protection Act 2012"} {
 		m, err := e.Render(name, p, broker.Broker{Name: "Acme"})
 		if err != nil {
 			t.Fatalf("%s: %v", name, err)
@@ -336,5 +336,21 @@ func TestUseConfigSetsMinimal(t *testing.T) {
 	m, _ := e.Render("gdpr", config.Profile{FirstName: "A", LastName: "B", Email: "a@example.org", Phone: "+1 555 0100"}, broker.Broker{Name: "X"})
 	if strings.Contains(m.Body, "555") {
 		t.Error("UseConfig did not enable minimal details")
+	}
+}
+
+func TestLocalLawLettersLocalizeDateAndCountry(t *testing.T) {
+	e, err := NewEngine()
+	if err != nil {
+		t.Fatal(err)
+	}
+	p := config.Profile{FirstName: "Alex", LastName: "Example", Email: "a@example.com", Country: "JP"}
+	at := time.Date(2026, 12, 19, 0, 0, 0, 0, time.UTC)
+	em, err := e.RenderAt("appi", p, broker.Broker{Name: "X"}, at, false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if strings.Contains(em.Body, "December") || !strings.Contains(em.Body, "2026-12-19") || !strings.Contains(em.Body, "日本") {
+		t.Errorf("appi letter should print an ISO date and a Japanese country name:\n%s", em.Body)
 	}
 }

@@ -3,41 +3,7 @@ Estimada Persona o Departamento de Datos Personales de {{.BrokerName}}:
 Con fundamento en los artículos 21, 24, 26, 27 y 28 de la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP, DOF 20-03-2025), y en la medida en que dicha Ley les resulte aplicable, ejerzo mi derecho de cancelación y solicito que cancelen y supriman todos los datos personales que poseen sobre mí.
 
 DATOS PARA LOCALIZAR MIS REGISTROS
-- Nombre: {{.FullName}}
-{{- if .OtherNames}}
-- También conocido como: {{.OtherNames}}
-{{- end}}
-- Correo electrónico: {{.Email}}
-{{- if .OtherEmails}}
-- Otras direcciones de correo que he utilizado: {{.OtherEmails}}
-{{- end}}
-{{- if .Phone}}
-- Teléfono: {{.Phone}}
-{{- end}}
-{{- if .OtherPhones}}
-- Otros números de teléfono: {{.OtherPhones}}
-{{- end}}
-{{- if .Address}}
-- Domicilio: {{.Address}}
-{{- end}}
-{{- if .City}}
-- Ciudad: {{.City}}
-{{- end}}
-{{- if .State}}
-- Estado o región: {{.State}}
-{{- end}}
-{{- if .ZipCode}}
-- Código postal: {{.ZipCode}}
-{{- end}}
-{{- if .Country}}
-- País: {{.Country}}
-{{- end}}
-{{- if .OtherAddresses}}
-- Domicilios anteriores: {{.OtherAddresses}}
-{{- end}}
-{{- if .DateOfBirth}}
-- Fecha de nacimiento: {{.DateOfBirth}}
-{{- end}}
+{{template "details" (details . "Nombre: " "También conocido como: " "Correo electrónico: " "Otras direcciones de correo que he utilizado: " "Teléfono: " "Otros números de teléfono: " "Domicilio: " "Ciudad: " "Estado o región: " "Código postal: " "País: " "Domicilios anteriores: " "Fecha de nacimiento: ")}}
 
 Los datos descritos arriba son los datos personales a los que se refiere esta solicitud (artículo 28, fracciones III y V). Para notificaciones, utilicen el correo electrónico indicado. Pondré a su disposición copia de mi identificación oficial; indíquenme por qué medio seguro enviarla (artículo 28, fracción II).
 

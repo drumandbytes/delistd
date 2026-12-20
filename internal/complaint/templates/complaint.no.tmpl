@@ -1,7 +1,7 @@
 Klage etter artikkel 77 i GDPR mot {{.ControllerName}}
 Til: {{.Authority}}
 
-Jeg inngir en klage etter artikkel 77 i GDPR mot den behandlingsansvarlige nedenfor, som ikke har fulgt opp min forespørsel om sletting.
+Jeg inngir en klage etter artikkel 77 i GDPR mot den behandlingsansvarlige nedenfor, som ikke har imøtekommet mitt krav om sletting.
 
 KLAGER
 - Navn: {{.FullName}}
@@ -24,28 +24,28 @@ BEHANDLINGSANSVARLIG
 
 FAKTA
 {{- range .Requests}}
-- {{.Date}}: forespørsel om sletting etter artikkel 17 i GDPR sendt til {{.Recipient}}{{if .MessageID}} (melding-ID {{.MessageID}}){{end}}
+- {{.Date}}: krav om sletting etter artikkel 17 i GDPR sendt til {{.Recipient}}{{if .MessageID}} (meldings-ID {{.MessageID}}){{end}}
 {{- end}}
 - Etter artikkel 12 nr. 3 i GDPR skulle den behandlingsansvarlige svare innen én måned, altså senest {{.Deadline}}. Fristen er utløpt.
 {{- if .Replies}}
-- Mottatte svar, hvorav ingen har slettet opplysningene mine:
+- Mottatte svar, hvorav ingen bekrefter at opplysningene mine er slettet:
 {{- range .Replies}}
   - {{.Date}}: {{.Subject}} ({{.From}})
 {{- end}}
 {{- else}}
-- Jeg har ikke fått noe svar i sak.
+- Jeg har ikke fått noe reelt svar.
 {{- end}}
 
 GRUNNLAG
-Den behandlingsansvarlige har ikke slettet personopplysningene mine uten ugrunnet opphold (artikkel 17 nr. 1) og har ikke overholdt fristen i artikkel 12 nr. 3. Den har heller ikke opplyst meg om grunnene til passiviteten eller om retten til å klage, slik artikkel 12 nr. 4 krever.
+Den behandlingsansvarlige har ikke slettet personopplysningene mine uten ugrunnet opphold (artikkel 17 nr. 1) og har ikke overholdt fristen i artikkel 12 nr. 3. Den har heller ikke informert meg om årsakene til at den ikke har truffet tiltak, eller om muligheten for å inngi klage til en tilsynsmyndighet, slik artikkel 12 nr. 4 krever.
 
 HVA JEG BER OM
 1. At dere behandler denne klagen.
-2. At dere pålegger den behandlingsansvarlige å slette personopplysningene mine, med hjemmel i korrigerende myndighet etter artikkel 58 nr. 2.
-3. At dere holder meg orientert om fremdriften og utfallet av klagen, jf. artikkel 77 nr. 2.
+2. At dere pålegger den behandlingsansvarlige å slette personopplysningene mine, som et korrigerende tiltak etter artikkel 58 nr. 2.
+3. At dere underretter meg om klagebehandlingsforløpet og utfallet av klagen, jf. artikkel 77 nr. 2.
 
-Jeg legger ved bevisrapporten som Delistd har laget: forespørselen slik den ble sendt, leveringsdata og alle mottatte svar.
+Jeg legger ved bevisrapporten som Delistd har laget: kravet slik det ble sendt, leveringsdata og alle mottatte svar.
 
-Med vennlig hilsen,
+Med vennlig hilsen
 {{.FullName}}
 {{.Today}}

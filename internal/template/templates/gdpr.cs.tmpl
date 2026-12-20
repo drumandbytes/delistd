@@ -1,0 +1,64 @@
+Vážení z týmu pro ochranu osobních údajů společnosti {{.BrokerName}},
+
+podle čl. 17 obecného nařízení o ochraně osobních údajů (GDPR), práva na výmaz, vás žádám o výmaz všech osobních údajů, které o mně uchováváte.
+
+ÚDAJE K VYHLEDÁNÍ MÝCH ZÁZNAMŮ
+- Jméno: {{.FullName}}
+{{- if .OtherNames}}
+- Používám také jméno: {{.OtherNames}}
+{{- end}}
+- E-mail: {{.Email}}
+{{- if .OtherEmails}}
+- Další e-maily, které jsem používal(a): {{.OtherEmails}}
+{{- end}}
+{{- if .Phone}}
+- Telefon: {{.Phone}}
+{{- end}}
+{{- if .OtherPhones}}
+- Další telefonní čísla: {{.OtherPhones}}
+{{- end}}
+{{- if .Address}}
+- Ulice a číslo: {{.Address}}
+{{- end}}
+{{- if .City}}
+- Město: {{.City}}
+{{- end}}
+{{- if .State}}
+- Kraj, stát nebo provincie: {{.State}}
+{{- end}}
+{{- if .ZipCode}}
+- PSČ: {{.ZipCode}}
+{{- end}}
+{{- if .Country}}
+- Země: {{.Country}}
+{{- end}}
+{{- if .OtherAddresses}}
+- Dřívější adresy: {{.OtherAddresses}}
+{{- end}}
+{{- if .DateOfBirth}}
+- Datum narození: {{.DateOfBirth}}
+{{- end}}
+
+DŮVODY
+Podle čl. 17 odst. 1 mám právo na to, abyste osobní údaje, které se mě týkají, vymazali bez zbytečného odkladu, mimo jiné pokud:
+- osobní údaje již nejsou potřebné pro účely, pro které byly shromážděny nebo jinak zpracovány;
+- odvolávám souhlas a neexistuje žádný další právní důvod pro zpracování;
+- vznáším námitky proti zpracování a neexistují žádné převažující oprávněné důvody pro zpracování; nebo
+- osobní údaje byly zpracovány protiprávně.
+
+O CO VÁS ŽÁDÁM
+1. Vymažte ze svých databází všechny osobní údaje, které se mě týkají.
+2. Podle čl. 19, s výjimkou případů, kdy se to ukáže jako nemožné nebo to vyžaduje nepřiměřené úsilí, oznamte výmaz každému příjemci, jemuž jste moje osobní údaje zpřístupnili, včetně sítí zprostředkovatelů údajů a partnerů, a sdělte mi, kdo jsou tito příjemci.
+3. Výmaz mi písemně potvrďte.
+
+Zároveň podle čl. 21 odst. 2 vznáším námitku proti jakémukoli zpracování mých osobních údajů pro účely přímého marketingu, což zahrnuje i profilování související s přímým marketingem a prodej, licencování či sdílení mých údajů s jinými osobami pro jejich marketing. Podle čl. 21 odst. 3 nebudou již moje osobní údaje pro tyto účely zpracovávány a čl. 17 odst. 1 písm. c) mi pak dává právo na výmaz.
+
+Právo na výmaz není absolutní. Pokud se k uchování některých mých osobních údajů dovoláváte výjimky podle čl. 17 odst. 3 nebo výjimky ve vnitrostátním právu, sdělte mi, na které ustanovení se odvoláváte, jaké kategorie údajů uchováváte a jak dlouho, a zbytek vymažte.
+
+Čl. 12 odst. 3 vám ukládá poskytnout mi informace o přijatých opatřeních v každém případě do jednoho měsíce od obdržení této žádosti. Pokud tak neučiníte, mohu podat stížnost u příslušného dozorového úřadu.
+
+Pokud potřebujete k ověření mé totožnosti nebo k nalezení mých záznamů cokoli dalšího, odpovězte na {{.Email}}. Odpovědět můžete česky nebo anglicky.
+
+S pozdravem,
+{{.FullName}}
+{{.Date}}

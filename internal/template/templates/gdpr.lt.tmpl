@@ -1,0 +1,64 @@
+Gerbiama {{.BrokerName}} duomenų apsaugos komanda,
+
+Remiantis Bendrojo duomenų apsaugos reglamento (GDPR) 17 straipsniu, teise reikalauti ištrinti duomenis, prašau ištrinti visus asmens duomenis, kuriuos apie mane saugote.
+
+DUOMENYS MANO ĮRAŠAMS RASTI
+- Vardas, pavardė: {{.FullName}}
+{{- if .OtherNames}}
+- Kiti vardai ir pavardės: {{.OtherNames}}
+{{- end}}
+- El. paštas: {{.Email}}
+{{- if .OtherEmails}}
+- Kiti naudoti el. pašto adresai: {{.OtherEmails}}
+{{- end}}
+{{- if .Phone}}
+- Telefonas: {{.Phone}}
+{{- end}}
+{{- if .OtherPhones}}
+- Kiti telefono numeriai: {{.OtherPhones}}
+{{- end}}
+{{- if .Address}}
+- Gatvė ir namo numeris: {{.Address}}
+{{- end}}
+{{- if .City}}
+- Miestas: {{.City}}
+{{- end}}
+{{- if .State}}
+- Apskritis: {{.State}}
+{{- end}}
+{{- if .ZipCode}}
+- Pašto kodas: {{.ZipCode}}
+{{- end}}
+{{- if .Country}}
+- Šalis: {{.Country}}
+{{- end}}
+{{- if .OtherAddresses}}
+- Ankstesni adresai: {{.OtherAddresses}}
+{{- end}}
+{{- if .DateOfBirth}}
+- Gimimo data: {{.DateOfBirth}}
+{{- end}}
+
+PAGRINDAI
+Pagal 17 straipsnio 1 dalį turiu teisę reikalauti, kad duomenų valdytojas nepagrįstai nedelsdamas ištrintų su manimi susijusius asmens duomenis, be kita ko, kai:
+- asmens duomenys nebėra reikalingi, kad būtų pasiekti tikslai, kuriais jie buvo renkami arba kitaip tvarkomi;
+- atšaukiu sutikimą ir nėra jokio kito teisinio pagrindo tvarkyti duomenis;
+- nesutinku su duomenų tvarkymu ir nėra viršesnių teisėtų priežasčių tvarkyti duomenis; arba
+- asmens duomenys buvo tvarkomi neteisėtai.
+
+KO PRAŠAU JŪSŲ PADARYTI
+1. Ištrinkite iš savo duomenų bazių visus su manimi susijusius asmens duomenis.
+2. Pagal 19 straipsnį, nebent to padaryti nebūtų įmanoma arba tai pareikalautų neproporcingų pastangų, praneškite apie ištrynimą kiekvienam duomenų gavėjui, kuriam buvo atskleisti mano asmens duomenys, įskaitant duomenų prekybos tinklus ir partnerius, ir informuokite mane, kas tie duomenų gavėjai.
+3. Raštu patvirtinkite man, kad duomenys ištrinti.
+
+Taip pat pagal 21 straipsnio 2 dalį nesutinku, kad mano asmens duomenys būtų tvarkomi tiesioginės rinkodaros tikslais, įskaitant profiliavimą, kiek jis susijęs su tokia tiesiogine rinkodara, taip pat kad mano duomenys būtų parduodami, licencijuojami ar perduodami kitiems jų rinkodaros tikslais. Pagal 21 straipsnio 3 dalį asmens duomenys tokiais tikslais nebetvarkomi, o 17 straipsnio 1 dalies c punktas tuomet suteikia man teisę reikalauti ištrinti duomenis.
+
+Teisė reikalauti ištrinti duomenis nėra absoliuti. Jei remiatės 17 straipsnio 3 dalyje numatytu išimties atveju arba nacionalinės teisės išimtimi, norėdami išsaugoti dalį mano asmens duomenų, nurodykite man, kuria nuostata remiatės, kokias duomenų kategorijas saugote ir kiek laiko, o likusius duomenis ištrinkite.
+
+Pagal 12 straipsnio 3 dalį duomenų valdytojas privalo pateikti man informaciją apie veiksmus, kurių imtasi gavus prašymą, nepagrįstai nedelsdamas, tačiau bet kuriuo atveju ne vėliau kaip per vieną mėnesį nuo prašymo gavimo. Jei to nepadarysite, galiu pateikti skundą kompetentingai priežiūros institucijai.
+
+Jei Jums reikia ko nors daugiau mano tapatybei patikrinti ar mano įrašams rasti, atsakykite adresu {{.Email}}. Galite atsakyti lietuvių arba anglų kalba.
+
+Pagarbiai,
+{{.FullName}}
+{{.Date}}

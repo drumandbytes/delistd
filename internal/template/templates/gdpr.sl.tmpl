@@ -1,0 +1,64 @@
+Spoštovana skupina za varstvo osebnih podatkov družbe {{.BrokerName}},
+
+Na podlagi člena 17 Splošne uredbe o varstvu podatkov (GDPR), pravice do izbrisa, Vas prosim, da izbrišete vse osebne podatke, ki jih hranite o meni.
+
+PODATKI ZA ISKANJE MOJIH ZAPISOV
+- Ime in priimek: {{.FullName}}
+{{- if .OtherNames}}
+- Druga uporabljena imena: {{.OtherNames}}
+{{- end}}
+- E-pošta: {{.Email}}
+{{- if .OtherEmails}}
+- Drugi uporabljeni e-poštni naslovi: {{.OtherEmails}}
+{{- end}}
+{{- if .Phone}}
+- Telefon: {{.Phone}}
+{{- end}}
+{{- if .OtherPhones}}
+- Druge telefonske številke: {{.OtherPhones}}
+{{- end}}
+{{- if .Address}}
+- Ulica in hišna številka: {{.Address}}
+{{- end}}
+{{- if .City}}
+- Kraj: {{.City}}
+{{- end}}
+{{- if .State}}
+- Regija: {{.State}}
+{{- end}}
+{{- if .ZipCode}}
+- Poštna številka: {{.ZipCode}}
+{{- end}}
+{{- if .Country}}
+- Država: {{.Country}}
+{{- end}}
+{{- if .OtherAddresses}}
+- Prejšnji naslovi: {{.OtherAddresses}}
+{{- end}}
+{{- if .DateOfBirth}}
+- Datum rojstva: {{.DateOfBirth}}
+{{- end}}
+
+RAZLOGI
+Na podlagi člena 17(1) imam pravico doseči izbris brez nepotrebnega odlašanja, med drugim kadar:
+- osebni podatki niso več potrebni v namene, za katere so bili zbrani ali kako drugače obdelani;
+- prekličem privolitev in za obdelavo ne obstaja nobena druga pravna podlaga;
+- obdelavi ugovarjam in zanjo ne obstajajo nobeni prevladujoči zakoniti razlogi; ali
+- so bili osebni podatki obdelani nezakonito.
+
+KAJ OD VAS ZAHTEVAM
+1. Izbrišite iz svojih zbirk podatkov vse osebne podatke o meni.
+2. Na podlagi člena 19, razen če se to izkaže za nemogoče ali vključuje nesorazmeren napor, izbris sporočite vsakemu uporabniku, ki so mu bili moji osebni podatki razkriti, vključno z omrežji posrednikov podatkov in njihovimi partnerji, in me obvestite, kdo so ti uporabniki.
+3. Izbris mi pisno potrdite.
+
+Poleg tega na podlagi člena 21(2) ugovarjam vsaki obdelavi svojih osebnih podatkov za namene neposrednega trženja, vključno z oblikovanjem profilov, kolikor je povezano s takim neposrednim trženjem, ter prodaji, licenciranju ali deljenju mojih podatkov z drugimi za njihovo trženje. Na podlagi člena 21(3) se osebni podatki ne obdelujejo več v te namene, člen 17(1)(c) pa mi tedaj daje pravico do izbrisa.
+
+Pravica do izbrisa ni absolutna. Če se za ohranitev nekaterih mojih osebnih podatkov sklicujete na izjemo iz člena 17(3) ali na izjemo v nacionalnem pravu, mi sporočite, na katero določbo se sklicujete, katere kategorije podatkov hranite in kako dolgo, preostale pa izbrišite.
+
+Člen 12(3) Vam nalaga, da me o ukrepih, sprejetih na zahtevo, obvestite brez nepotrebnega odlašanja in v vsakem primeru v enem mesecu po prejemu zahteve. Če tega ne storite, lahko vložim pritožbo pri pristojnem nadzornem organu.
+
+Če potrebujete karkoli drugega za potrditev moje identitete ali iskanje mojih zapisov, odgovorite na {{.Email}}. Odgovorite lahko v slovenščini ali angleščini.
+
+Lep pozdrav,
+{{.FullName}}
+{{.Date}}

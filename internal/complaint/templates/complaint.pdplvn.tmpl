@@ -1,0 +1,51 @@
+Khiếu nại đối với bên kiểm soát dữ liệu: {{.ControllerName}} (Luật BVDLCN, điểm đ khoản 1 Điều 4)
+Kính gửi: {{.Authority}}
+
+Căn cứ điểm đ khoản 1 Điều 4 của Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15, tôi khiếu nại về việc bên kiểm soát dữ liệu cá nhân dưới đây không thực hiện yêu cầu xóa dữ liệu cá nhân mà tôi đã gửi trước đó.
+
+NGƯỜI KHIẾU NẠI
+- Họ và tên: {{.FullName}}
+- Email: {{.Email}}
+{{- if .Address}}
+- Địa chỉ: {{.Address}}
+{{- end}}
+{{- if .DateOfBirth}}
+- Ngày sinh: {{.DateOfBirth}}
+{{- end}}
+
+BÊN KIỂM SOÁT DỮ LIỆU
+- Tên tổ chức: {{.ControllerName}}
+{{- if .ControllerEmail}}
+- Email: {{.ControllerEmail}}
+{{- end}}
+{{- if .ControllerWebsite}}
+- Trang web: {{.ControllerWebsite}}
+{{- end}}
+
+DIỄN BIẾN
+{{- range .Requests}}
+- {{.Date}}: yêu cầu xóa dữ liệu cá nhân (điểm d khoản 1 Điều 4, điểm a khoản 1 Điều 14) được gửi tới bên kiểm soát dữ liệu cá nhân tại {{.Recipient}}{{if .MessageID}} (Message-ID: {{.MessageID}}){{end}}
+{{- end}}
+- Trong yêu cầu đó tôi đề nghị phản hồi và thực hiện trong các thời hạn quy định tại khoản 4 Điều 5 Nghị định số 356/2025/NĐ-CP, chậm nhất là ngày {{.Deadline}}. Thời hạn này đã qua mà không có phản hồi thực chất.
+{{- if .Replies}}
+- Các phản hồi nhận được (không phản hồi nào xác nhận đã xóa dữ liệu của tôi):
+{{- range .Replies}}
+  - {{.Date}}: {{.Subject}} ({{.From}})
+{{- end}}
+{{- else}}
+- Tôi không nhận được phản hồi thực chất nào.
+{{- end}}
+
+LÝ DO KHIẾU NẠI
+Khoản 5 Điều 4 yêu cầu bên kiểm soát dữ liệu cá nhân thực hiện kịp thời yêu cầu của chủ thể dữ liệu cá nhân trong thời hạn theo quy định của pháp luật; khoản 4 Điều 5 Nghị định số 356/2025/NĐ-CP quy định thời hạn phản hồi là 02 ngày làm việc và thời hạn thực hiện là 20 ngày (30 ngày nếu cần yêu cầu bên xử lý dữ liệu cá nhân, bên thứ ba xóa dữ liệu); khoản 5 Điều 14 yêu cầu thông báo cho chủ thể dữ liệu cá nhân nếu không thể xóa, hủy vì lý do chính đáng. Theo hiểu biết của tôi, bên kiểm soát dữ liệu cá nhân không xóa dữ liệu và cũng không nêu lý do chính đáng. Tôi thừa nhận Luật chỉ áp dụng đối với bên nước ngoài trong phạm vi khoản 2 Điều 1, và tôi không tự đánh giá được liệu Luật có áp dụng đối với bên kiểm soát dữ liệu cá nhân này hay không.
+
+ĐỀ NGHỊ
+1. Xem xét khiếu nại này theo thẩm quyền quản lý nhà nước về bảo vệ dữ liệu cá nhân (Điều 36).
+2. Yêu cầu bên kiểm soát dữ liệu cá nhân thực hiện yêu cầu xóa dữ liệu của tôi hoặc giải thích lý do.
+3. Thông báo cho tôi về tiến trình và kết quả xử lý.
+
+Tôi gửi kèm báo cáo bằng chứng do Delistd lập: yêu cầu đã gửi, thông tin chuyển phát và mọi phản hồi nhận được.
+
+Trân trọng,
+{{.FullName}}
+{{.Today}}
