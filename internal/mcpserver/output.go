@@ -6,6 +6,7 @@ package mcpserver
 import (
 	"fmt"
 	"reflect"
+	"slices"
 
 	"github.com/drumandbytes/delistd/internal/browser"
 	"github.com/drumandbytes/delistd/internal/history"
@@ -171,6 +172,7 @@ func outputSchema(tool string, v any) *jsonschema.Schema {
 	if err != nil {
 		panic(fmt.Sprintf("output schema of %s: %v", tool, err))
 	}
+	dropNull(sc)
 	for path, values := range outputEnums[tool] {
 		node := sc
 		for _, part := range splitPath(path) {
@@ -188,6 +190,27 @@ func outputSchema(tool string, v any) *jsonschema.Schema {
 		}
 	}
 	return sc
+}
+
+// dropNull turns the ["null","array"] and ["null","object"] that Go nil
+// slices and maps get into plain array/object: handlers always return empty
+// collections, and strict clients reject a union type.
+func dropNull(sc *jsonschema.Schema) {
+	if sc == nil {
+		return
+	}
+	if len(sc.Types) == 2 && slices.Contains(sc.Types, "null") {
+		for _, t := range sc.Types {
+			if t != "null" {
+				sc.Type, sc.Types = t, nil
+			}
+		}
+	}
+	dropNull(sc.Items)
+	dropNull(sc.AdditionalProperties)
+	for _, p := range sc.Properties {
+		dropNull(p)
+	}
 }
 
 func splitPath(p string) []string {
