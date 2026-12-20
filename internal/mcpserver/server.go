@@ -131,6 +131,17 @@ func inputSchema[I any](tool string) *jsonschema.Schema {
 			}
 		}
 	}
+	switch tool {
+	case "prepare_batch":
+		// total 1..100 across both lists stays a runtime check
+		for _, name := range []string{"task_ids", "broker_ids"} {
+			prop := sc.Properties[name]
+			prop.MinItems, prop.MaxItems = jsonschema.Ptr(1), jsonschema.Ptr(100)
+		}
+		sc.AnyOf = []*jsonschema.Schema{{Required: []string{"task_ids"}}, {Required: []string{"broker_ids"}}}
+	case "retry_action":
+		sc.OneOf = []*jsonschema.Schema{{Required: []string{"task_id"}}, {Required: []string{"broker_id"}}}
+	}
 	return sc
 }
 
@@ -179,7 +190,7 @@ type batchInput struct {
 	BatchID string `json:"batch_id"`
 }
 type prepareInput struct {
-	TaskIDs   []string `json:"task_ids,omitempty" jsonschema:"Explicit task IDs returned by list_tasks"`
+	TaskIDs   []string `json:"task_ids,omitempty" jsonschema:"Explicit task IDs returned by list_tasks; at most 100 with broker_ids"`
 	BrokerIDs []string `json:"broker_ids,omitempty" jsonschema:"Explicit broker IDs to email; never implies all brokers"`
 }
 type beginInput struct {

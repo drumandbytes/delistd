@@ -1056,22 +1056,38 @@
     },
     "inputSchema": {
       "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "task_ids"
+          ]
+        },
+        {
+          "required": [
+            "broker_ids"
+          ]
+        }
+      ],
       "properties": {
         "broker_ids": {
           "description": "Explicit broker IDs to email; never implies all brokers",
           "items": {
             "type": "string"
           },
+          "maxItems": 100,
+          "minItems": 1,
           "type": [
             "null",
             "array"
           ]
         },
         "task_ids": {
-          "description": "Explicit task IDs returned by list_tasks",
+          "description": "Explicit task IDs returned by list_tasks; at most 100 with broker_ids",
           "items": {
             "type": "string"
           },
+          "maxItems": 100,
+          "minItems": 1,
           "type": [
             "null",
             "array"
@@ -1280,6 +1296,18 @@
     },
     "inputSchema": {
       "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "task_id"
+          ]
+        },
+        {
+          "required": [
+            "broker_id"
+          ]
+        }
+      ],
       "properties": {
         "action_key": {
           "type": "string"

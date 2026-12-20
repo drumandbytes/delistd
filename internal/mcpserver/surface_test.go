@@ -157,3 +157,84 @@ func TestResultsMatchOutputSchemas(t *testing.T) {
 	o, err = s.send(ctx, sendInput{id, "one"})
 	check("send_email", o, err)
 }
+
+func resolveSchema(t *testing.T, raw any) *jsonschema.Resolved {
+	t.Helper()
+	b, _ := json.Marshal(raw)
+	var sc jsonschema.Schema
+	if err := json.Unmarshal(b, &sc); err != nil {
+		t.Fatal(err)
+	}
+	r, err := sc.Resolve(&jsonschema.ResolveOptions{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	return r
+}
+
+// Sample arguments are checked against each tool's advertised input schema, as
+// a strict client (MCP Inspector, an IDE) would before calling.
+func TestInputSchemasAcceptSamples(t *testing.T) {
+	s := testService(t)
+	ctx := context.Background()
+	a, b := mcp.NewInMemoryTransports()
+	ss, err := s.MCP.Connect(ctx, a, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = ss.Close() }()
+	cs, err := mcp.NewClient(&mcp.Implementation{Name: "test", Version: "1"}, nil).Connect(ctx, b, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = cs.Close() }()
+	list, err := cs.ListTools(ctx, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	ids := func(n int) []any {
+		out := make([]any, n)
+		for i := range out {
+			out[i] = "x"
+		}
+		return out
+	}
+	type m = map[string]any
+	good := map[string][]m{
+		"get_status": {{}}, "list_brokers": {{}, {"offset": 0, "limit": 10}}, "list_tasks": {{}}, "get_task": {{"task_id": "t"}},
+		"prepare_batch": {{"task_ids": ids(1)}, {"broker_ids": ids(100)}, {"task_ids": ids(1), "broker_ids": ids(1)}},
+		"begin_batch":   {{"batch_id": "b"}}, "end_batch": {{"batch_id": "b"}}, "scan_inbox": {{}}, "list_unmatched_replies": {{}},
+		"send_email": {{"batch_id": "b", "broker_id": "x"}}, "open_task": {{"batch_id": "b", "task_id": "t"}},
+		"observe_page": {{"batch_id": "b", "task_id": "t"}}, "get_screenshot": {{"batch_id": "b", "task_id": "t"}},
+		"browser_action": {{"batch_id": "b", "task_id": "t", "snapshot_id": "s", "ref": "r", "action": "fill", "profile_field": "email"}},
+		"record_result":  {{"batch_id": "b", "task_id": "t", "snapshot_id": "s", "outcome": "submitted", "evidence": "e"}},
+		"retry_action": {
+			{"batch_id": "b", "task_id": "t", "action_key": "k", "reason": "r"},
+			{"batch_id": "b", "broker_id": "x", "action_key": "k", "reason": "r", "approval_id": "a"},
+		},
+	}
+	bad := map[string][]m{
+		"prepare_batch": {{}, {"task_ids": []any{}}, {"broker_ids": ids(101)}},
+		"retry_action": {
+			{"batch_id": "b", "action_key": "k", "reason": "r"},
+			{"batch_id": "b", "task_id": "t", "broker_id": "x", "action_key": "k", "reason": "r"},
+		},
+		"browser_action": {{"batch_id": "b", "task_id": "t", "snapshot_id": "s", "ref": "r", "action": "type"}},
+	}
+	for _, tool := range list.Tools {
+		in := resolveSchema(t, tool.InputSchema)
+		if len(good[tool.Name]) == 0 {
+			t.Errorf("no sample arguments for %s", tool.Name)
+		}
+		for _, args := range good[tool.Name] {
+			if err := in.Validate(args); err != nil {
+				t.Errorf("%s rejects valid arguments %v: %v", tool.Name, args, err)
+			}
+		}
+		for _, args := range bad[tool.Name] {
+			if err := in.Validate(args); err == nil {
+				t.Errorf("%s accepts invalid arguments %v", tool.Name, args)
+			}
+		}
+	}
+}
