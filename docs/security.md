@@ -27,7 +27,7 @@ gh attestation verify delistd_<version>_<os>_<arch>.tar.gz --repo drumandbytes/d
 Everything is under `~/.delistd` (or the directory in `--config`):
 
 - `config.yaml`, mode 0600 in a 0700 directory: your profiles, options and mail settings. Loading it warns and corrects looser permissions.
-- `history.db` (SQLite): requests, replies, tasks, pipeline stage, account checklist marks and the account emails you sent, per profile. Account marks live here and never in the config, because they show where you have accounts.
+- `history.db` (SQLite): requests, replies, tasks, pipeline stage, account checklist marks, the account emails you sent and your "still listed?" checks, per profile. Account marks and listing checks live here and never in the config, because they show where you have accounts or where your data is.
 - `brokers.yaml`, `brokers.local.yaml`, `dead-emails.yaml`, `brokers.stamp`, `brokers.etag`: the downloaded list, your own entries, cleared addresses and update bookkeeping.
 - `auto.lock`, `auto-state.json`, `auto.log`: unattended cycles.
 
