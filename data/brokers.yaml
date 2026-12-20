@@ -1151,17 +1151,19 @@ brokers:
       category: marketing
     - id: clearview-ai
       name: Clearview Ai, Inc.
-      email: legal@clearview.ai
+      email: ""
       website: https://www.clearview.ai/
       opt_out_url: https://www.clearview.ai/privacy-and-requests
       region: us
       category: marketing
+      notes: 'Form-only (2026-12-20): the privacy policy says "Please do not email us requesting to process your consumer request such as opting out and access"; requests go through the webform on the opt_out_url or by voicemail. The former legal@clearview.ai address appears on no official page. The policy shows no separate EU/UK route.'
       parent: Clearview AI, Inc.
       verification: May ask for your photo and an image of a government-issued ID
       response_time: Acknowledges requests within 10 business days
       sources:
         - https://www.clearview.ai/public-privacy-policy
-      researched: "2026-10-25"
+        - https://www.clearview.ai/privacy-and-requests
+      researched: "2026-12-20"
       guide: true
     - id: datanyze
       name: DATANYZE LLC
@@ -10245,13 +10247,13 @@ brokers:
       name: PimEyes
       email: dpo@pimeyes.com
       website: https://pimeyes.com
-      opt_out_url: https://pimeyes.com/en/opt-out
+      opt_out_url: https://pimeyes.com/en/opt-out-request-form
       region: us
       category: people-search
-      notes: Email read from the broker's own page (see sources[0]); opt_out_url from the cvs0 list, HTTP 200.
+      notes: Email read from the broker's own page (see sources[0]); opt_out_url is the form the privacy policy names (2026-12-20), which asks for a face photo, an anonymised ID scan and an email.
       sources:
         - https://pimeyes.com/en/privacy-policy
-        - https://pimeyes.com/en/opt-out
+        - https://pimeyes.com/en/opt-out-request-form
         - https://github.com/cvs0/data-brokers-list
       researched: "2026-12-05"
     - id: privateeye-confi-chek
