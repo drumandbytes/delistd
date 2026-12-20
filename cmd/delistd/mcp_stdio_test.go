@@ -35,7 +35,7 @@ func TestMCPStdioProcess(t *testing.T) {
 		t.Fatal(err)
 	}
 	home := t.TempDir()
-	cmd := exec.Command(exe, "mcp", "--demo", "--headless")
+	cmd := exec.Command(exe, "mcp", "--demo", "--headless") //nolint:gosec // our own test binary
 	cmd.Env = append(os.Environ(), reexecEnv+"=1", "HOME="+home, "USERPROFILE="+home)
 	stdin, err := cmd.StdinPipe()
 	if err != nil {
@@ -124,7 +124,8 @@ func TestMCPStdioProcess(t *testing.T) {
 	done := make(chan error, 1)
 	go func() { done <- cmd.Wait() }()
 	select {
-	case <-done:
+	case err := <-done:
+		_ = err
 	case <-time.After(15 * time.Second):
 		t.Error("server did not exit after stdin closed")
 	}
