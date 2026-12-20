@@ -218,6 +218,17 @@ func TestWarningsNeedsAddress(t *testing.T) {
 	}
 }
 
+func TestWarningKVKKWindow(t *testing.T) {
+	tr := &dpa.Authority{Code: "TR", Authority: "KVKK"}
+	if w := Warning(&evidence.EvidenceReport{Authority: tr}); !strings.Contains(w, "day 31") || !strings.Contains(w, "60 days") {
+		t.Errorf("no KVKK window warning: %q", w)
+	}
+	trNeeds := &dpa.Authority{Code: "TR", Authority: "KVKK", NeedsAddress: true}
+	if w := Warning(&evidence.EvidenceReport{Authority: trNeeds}); !strings.Contains(w, "postal address") || !strings.Contains(w, "day 31") {
+		t.Errorf("both warnings expected: %q", w)
+	}
+}
+
 func TestAddressRequiringAuthorities(t *testing.T) {
 	for _, code := range []string{"BG", "HR", "LV", "RO", "SI", "IS", "RU", "TR", "MY", "SA"} {
 		if a := dpa.ForCountry(code); a == nil || !a.NeedsAddress {
