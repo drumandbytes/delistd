@@ -23,10 +23,6 @@ import (
 	"github.com/drumandbytes/delistd/internal/inbox"
 )
 
-type Sender interface {
-	Send(ctx context.Context, msg email.Message) email.Result
-}
-
 // Draft is exactly what Send will mail, for the preview.
 type Draft struct {
 	ResponseID int64
@@ -154,7 +150,7 @@ func subjectFor(s string) string {
 // Send mails d once. The history slot is claimed first, so a double click or a
 // retry cannot send twice. A send that failed before anything left frees the
 // slot; one that timed out may have gone out, so its slot stays until Reset.
-func Send(ctx context.Context, cfg *config.Config, store *history.Store, sender Sender, np config.NamedProfile, d *Draft) (messageID string, err error) {
+func Send(ctx context.Context, cfg *config.Config, store *history.Store, sender email.Sender, np config.NamedProfile, d *Draft) (messageID string, err error) {
 	if cfg.Options.DryRun {
 		return "", errors.New("sending is disabled while options.dry_run is true")
 	}

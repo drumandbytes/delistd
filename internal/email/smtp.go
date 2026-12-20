@@ -24,6 +24,11 @@ import (
 	"github.com/drumandbytes/delistd/internal/oauth"
 )
 
+// Sender is the part of SMTPSender that callers (and their test stubs) need.
+type Sender interface {
+	Send(ctx context.Context, msg Message) Result
+}
+
 // SMTPSender sends mail through the configured account.
 type SMTPSender struct {
 	config config.SMTPConfig
