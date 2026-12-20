@@ -4,4 +4,4 @@ description: "Hvernig fá má gagnamiðlara til að eyða þér, samkvæmt lögu
 ---
 
 Stuttar og hagnýtar leiðbeiningar um að nýta rétt þinn til eyðingar. Síður um
-einstaka gagnamiðlara eru í [skránni yfir gagnamiðlara](/brokers/).
+einstaka gagnamiðlara eru í [skránni yfir gagnamiðlara](/is/brokers/).

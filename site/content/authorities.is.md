@@ -4,9 +4,11 @@ description: "Hvert á að kvarta, hvar sem er í heiminum, ef gagnamiðlari hun
 layout: authorities
 ---
 
+Á listanum eru 58 yfirvöld: 30 í ESB/EES, Bretland, fimm í Norður-Ameríku (þar á meðal Kalifornía og Colorado) og 22 annars staðar.
+
 Ef gagnamiðlari fer fram úr lögbundnum fresti eða hafnar beiðni án gildrar
 ástæðu geturðu skotið málinu til eftirlitsstofnunar í þínu landi. `delistd export`
-nefnir þá sem á við um land sniðsins þíns og telur upp gagnamiðlara sem eru
+nefnir þá sem á við um land prófílsins þíns og telur upp gagnamiðlara sem eru
 komnir fram yfir frest.
 
 - **ESB / EES**: samkvæmt 77. gr. GDPR kvartar þú til stofnunarinnar þar sem þú

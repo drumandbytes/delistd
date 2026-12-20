@@ -9,16 +9,15 @@ description: "Hvað þessi vefur safnar (án vefkaka, samanlagðar heimsóknatö
 
 ## Forritið
 
-Delistd keyrir á þinni eigin tölvu. Sniðið þitt, gagnamiðlararnir sem þú hefur haft samband við og
+Delistd keyrir á þinni eigin tölvu. Prófíllinn þinn, gagnamiðlararnir sem þú hefur haft samband við og
 öll svör sem þú hefur fengið haldast í staðbundnum gagnagrunni á þeirri tölvu. Eyðingarbeiðnir
 fara beint úr pósthólfinu þínu til gagnamiðlarans.
 
-Ekkert er sent til okkar. Enginn aðgangur, engin samstilling, engin fjarmæling og enginn
+Ekkert er sent til okkar. Enginn notandareikningur, engin samstilling, engin fjarmæling og enginn
 þjónn á okkar vegum á leiðinni. Við gætum ekki sagt þér hversu margir nota Delistd, né
 hvaða gagnamiðlurum þeir hafa skrifað, því við fáum aldrei neitt af því.
 
-Þetta er ekki loforð um fyrirætlanir okkar; það er eiginleiki þess hvernig forritið
-er smíðað og þú getur sannreynt það í frumkóðanum.
+Þetta leiðir af því hvernig forritið er smíðað og þú getur sannreynt það í frumkóðanum.
 
 ### Hvað fer úr vélinni þinni
 
@@ -28,15 +27,15 @@ er smíðað og þú getur sannreynt það í frumkóðanum.
 | --- | --- | --- |
 | Tölvupóstveitan þín | Eyðingarbeiðnirnar sem þú sendir (SMTP) og innskráning til að lesa svörin (IMAP) | Þegar þú sendir eða leitar að svörum |
 | Gagnamiðlararnir | Beiðnin sjálf: nafnið þitt og upplýsingarnar sem þú slóst inn, með tölvupósti úr þínu eigin pósthólfi. Afskráningareyðublöð og staðfestingartenglar opnast á vefsvæði miðlarans | Þegar þú sendir, fyllir út eyðublað eða staðfestir tengil |
-| GitHub (`raw.githubusercontent.com`) | Niðurhal á opinbera miðlaralistanum. Engar upplýsingar um þig; beiðnin tilgreinir aðeins `delistd-update-brokers` | Aðeins þegar þú keyrir `update-brokers` eða ýtir á hnappinn í Stillingum |
-| Microsoft | Innskráningin, fyrir Outlook.com-, Hotmail- og Live-reikninga | Við innskráningu og þegar aðgangslyklinum er endurnýjað |
+| GitHub (`raw.githubusercontent.com`) | Niðurhal á opinbera listanum yfir gagnamiðlara. Engar upplýsingar um þig; beiðnin tilgreinir aðeins `delistd-update-brokers` | Aðeins þegar þú keyrir `update-brokers` eða ýtir á hnappinn í Stillingum |
+| Microsoft | Innskráningin, fyrir Outlook.com-, Hotmail- og Live-reikninga | Við innskráningu og þegar aðgangslykillinn er endurnýjaður |
 | Gervigreindaraðstoðarmaðurinn þinn | Það sem verkfærin skila, ef þú keyrir `delistd mcp` og samþykkir lotu | Aðeins á meðan `delistd mcp` er í gangi |
 
 Ekkert annað er haft samband við. Delistd athugar ekki hvort nýjar útgáfur séu til, hleður ekki letri eða skriftum frá öðrum vefsvæðum og sendir ekki hrunskýrslur. [Öryggis- og persónuverndarlíkanið](https://github.com/drumandbytes/delistd/blob/main/docs/security.md) sýnir hvar hvert þessara atriða er framfylgt í kóðanum.
 
 ### Innskráning á Outlook.com
 
-Microsoft tekur aðeins við OAuth fyrir Outlook.com-, Hotmail- og Live-reikninga. Ef þú notar þá innskráningu samþykkirðu Delistd á síðu Microsoft sjálfs og tölvan þín talar beint við Microsoft. Innskráningin (endurnýjunarteikn, e. refresh token) er geymd á tölvunni þinni, dulkóðuð eins og lykilorð, og notuð eingöngu til að senda beiðnirnar þínar og lesa svör. Drumandbytes skráði „Delistd“-forritið hjá Microsoft en fær engin teikn, engan póst og engan lista yfir þá sem skráðu sig inn. Microsoft, sem þjónustuveitandi reikningsins þíns, vinnur með innskráninguna samkvæmt eigin persónuverndarskilmálum. Microsoft sýnir forritið á samþykktarsíðu sinni sem frá staðfestum útgefanda (Drumandbytes OÜ). Þú getur afturkallað Delistd hvenær sem er í forritaheimildum Microsoft-reikningsins þíns.
+Microsoft tekur aðeins við OAuth fyrir Outlook.com-, Hotmail- og Live-reikninga. Ef þú notar þá innskráningu samþykkirðu Delistd á síðu Microsoft sjálfs og tölvan þín talar beint við Microsoft. Innskráningin (endurnýjunarlykill, e. refresh token) er geymd á tölvunni þinni, dulkóðuð eins og lykilorð, og notuð eingöngu til að senda beiðnirnar þínar og lesa svör. Drumandbytes skráði „Delistd“-forritið hjá Microsoft en fær enga lykla, engan póst og engan lista yfir þá sem skráðu sig inn. Microsoft, sem þjónustuveitandi reikningsins þíns, vinnur með innskráninguna samkvæmt eigin persónuverndarskilmálum. Microsoft sýnir forritið á samþykktarsíðu sinni sem frá staðfestum útgefanda (Drumandbytes OÜ). Þú getur afturkallað Delistd hvenær sem er í forritaheimildum Microsoft-reikningsins þíns.
 
 ## Þessi vefur
 
@@ -71,7 +70,7 @@ Forritið og þessi vefur sjá aldrei aðgangsupplýsingarnar þínar eða svör
 | Bréfaskipti við viðskiptavini | Til að veita þér stuðning og bregðast við kröfum | Allt að þremur árum eftir verkið, síðan eytt |
 | Reikningsupplýsingar á reikningi | Til að senda þér reikning og uppfylla bókhaldsskyldur okkar | Sjö ár, eins og eistnesku bókhaldslögin (Accounting Act) krefjast |
 
-Beinar uppsetningarlotur eru ekki teknar upp. Meðan á lotu stendur getum við séð skjáinn þinn, sem gæti sýnt sniðið þitt eða svör gagnamiðlara, en við geymum ekkert af því. Þú slærð lykilorð pósthólfsins inn á þinni eigin tölvu; við fáum það aldrei, skrifum það ekki niður né höldum neinum aðgangi að vélinni þinni eftir á.
+Beinar uppsetningarlotur eru ekki teknar upp. Meðan á lotu stendur getum við séð skjáinn þinn, sem gæti sýnt prófílinn þinn eða svör gagnamiðlara, en við geymum ekkert af því. Þú slærð lykilorð pósthólfsins inn á þinni eigin tölvu; við fáum það aldrei, skrifum það ekki niður né höldum neinum aðgangi að vélinni þinni eftir á.
 
 Hverjir aðrir meðhöndla það: Við notum nokkra þjónustuaðila til að reka þetta og þeir starfa samkvæmt fyrirmælum okkar:
 

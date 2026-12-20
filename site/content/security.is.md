@@ -1,6 +1,6 @@
 ---
 title: "Öryggis- og persónuverndarlíkan"
-description: "Hvað Delistd geymir, hvað fer úr tölvunni þinni, hvernig tölvupóstlykilorð eru vernduð og hvaða athuganir gilda um svör miðlara, tengla og uppfærslur á listanum."
+description: "Hvað Delistd geymir, hvað fer úr tölvunni þinni, hvernig tölvupóstlykilorð eru vernduð og hvaða athuganir gilda um svör gagnamiðlara, tengla og uppfærslur á listanum."
 ---
 
 Þýðingin er til hægðarauka; enska útgáfan er bindandi.
@@ -9,15 +9,15 @@ Delistd keyrir á þinni eigin tölvu. Þessi síða lýsir því hvað það ge
 
 ## Hvað fer úr tölvunni þinni
 
-- Beiðnir um eyðingu fara af tölvupóstreikningi þínum til miðlaranna. Delistd les svör með innskráningu í þitt eigið pósthólf.
-- Afskráningareyðublöð og staðfestingartenglar opnast á vefsvæði miðlarans sjálfs.
-- GitHub fær beiðni um opinbera miðlaralistann þegar þú biður um uppfærslu. Engar upplýsingar um þig eru sendar.
+- Beiðnir um eyðingu fara af tölvupóstreikningi þínum til gagnamiðlaranna. Delistd les svör með innskráningu í þitt eigið pósthólf.
+- Afskráningareyðublöð og staðfestingartenglar opnast á vefsvæði gagnamiðlarans sjálfs.
+- GitHub fær beiðni um opinbera listann yfir gagnamiðlara þegar þú biður um uppfærslu. Engar upplýsingar um þig eru sendar.
 - Outlook.com-reikningar skrá sig inn beint hjá Microsoft.
-- Ekkert fer til Delistd-verkefnisins. Það er enginn reikningur, samstilling eða fjarmæling.
+- Ekkert fer til Delistd-verkefnisins. Það er enginn notandareikningur, samstilling eða fjarmæling.
 
 ## Hvað er geymt
 
-Prófíllinn þinn, stillingar og saga eru skrár undir `~/.delistd`. Stillingaskráin er aðeins læsileg fyrir þig. Tölvupóstlykilorð eru dulkóðuð með lykli sem er bundinn við vélina þína og notandann, þannig að afrituð skrá virkar ekki annars staðar. Þú getur bætt við lykilsetningu; eftir það er ekki hægt að afkóða lykilorðin án hennar og engin endurheimt er til ef þú gleymir henni. Merkingar þínar á gátlista um eyðingu reikninga eru geymdar í sögugagnagrunninum og aldrei í stillingaskránni.
+Prófíllinn þinn, stillingar og saga eru skrár undir `~/.delistd`. Stillingaskráin er aðeins læsileg fyrir þig. Tölvupóstlykilorð eru dulkóðuð með lykli sem er bundinn við vélina þína og notandann, þannig að afrituð skrá virkar ekki annars staðar. Þú getur bætt við aðgangssetningu; eftir það er ekki hægt að afkóða lykilorðin án hennar og engin endurheimt er til ef þú gleymir henni. Merkingar þínar á gátlista um eyðingu aðganga eru geymdar í sögugagnagrunninum og aldrei í stillingaskránni.
 
 ## Vefviðmótið
 
@@ -26,17 +26,17 @@ Prófíllinn þinn, stillingar og saga eru skrár undir `~/.delistd`. Stillingas
 ## Svörum er ekki treyst
 
 - Svar sem hljómar eins og „lokið“ eða „við eigum engin gögn um þig“ breytir stöðu beiðni aðeins ef móttökupóstþjónninn ábyrgðist sendandann (staðist DMARC- eða DKIM-prófun) eða svarið vitnar í skilaboðin sem þú sendir. Annars er það geymt svo þú getir lesið það og merkt til yfirferðar.
-- Skilatilkynning án slíkrar sönnunar er aldrei notuð til að fjarlægja netfang miðlara sjálfkrafa.
+- Tilkynning um óskilaðan tölvupóst án slíkrar sönnunar er aldrei notuð til að fjarlægja netfang gagnamiðlara sjálfkrafa.
 - Þegar margir prófílar eru á einu pósthólfi er svar skráð undir prófílnum sem sendi skilaboðin sem það vitnar í.
-- Staðfestingartenglar opnast aðeins ef þeir nota `https`, vísa á lén sendandi miðlara og haldast þar í gegnum allar áframsendingar. Eyðublöð eru aðeins fyllt út á `https`-síðum miðlarans sjálfs.
+- Staðfestingartenglar opnast aðeins ef þeir nota `https`, vísa á lén sendandi gagnamiðlara og haldast þar í gegnum allar áframsendingar. Eyðublöð eru aðeins fyllt út á `https`-síðum gagnamiðlarans sjálfs.
 
-## Miðlaralistinn
+## Listi gagnamiðlara
 
-Listinn ákveður hvert gögnin þín eru send. Uppfærsla er staðfest áður en hún kemur í stað nokkurs hlutar og Delistd hafnar uppfærslu þar sem meira en 20 % núverandi miðlara hafa breytt netfangi, afskráningartengli eða vefsvæði (eða verið bætt við eða fjarlægð), nema þú gefir `--force`. Eftir uppfærslu á Delistd gildir listinn sem er innbyggður í nýju útgáfuna fram yfir eldra niðurhal þar til þú uppfærir aftur.
+Listinn ákveður hvert gögnin þín eru send. Uppfærsla er staðfest áður en hún kemur í stað nokkurs hlutar og Delistd hafnar uppfærslu þar sem meira en 20 % núverandi gagnamiðlara hafa breytt netfangi, afskráningartengli eða vefsvæði (eða verið bætt við eða fjarlægð), nema þú gefir `--force`. Eftir uppfærslu á Delistd gildir listinn sem er innbyggður í nýju útgáfuna fram yfir eldra niðurhal þar til þú uppfærir aftur.
 
 ## Sendingarmörk
 
-Dagleg mörk (450 sjálfgefið) eru talin fyrir allt pósthólfið: prófílar sem senda af sama reikningi deila þeim, og það gera líka tölvupóstar um eyðingu reikninga. Delistd stöðvast eftir þrjár misheppnaðar auðkenningar í röð.
+Dagleg mörk (450 sjálfgefið) eru talin fyrir allt pósthólfið: prófílar sem senda af sama reikningi deila þeim, og það gera líka tölvupóstar um eyðingu aðganga. Delistd stöðvast eftir þrjár misheppnaðar auðkenningar í röð.
 
 Allar upplýsingar eru í [öryggisskjölunum](https://github.com/drumandbytes/delistd/blob/main/docs/security.md). Til að tilkynna vandamál skaltu opna [GitHub-issue](https://github.com/drumandbytes/delistd/issues) eða skrifa á {{< param supportEmail >}}.
 
