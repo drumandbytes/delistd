@@ -7,7 +7,7 @@ import (
 	"database/sql"
 	"fmt"
 	"log"
-	"sort"
+	"slices"
 	"strings"
 	"time"
 )
@@ -364,7 +364,7 @@ const (
 // afterwards, so runs a cooldown or more apart still reach the tail of the
 // list instead of re-sending its head every time.
 func SortBySendPriority[T any](items []T, lastSent func(T) time.Time) {
-	sort.SliceStable(items, func(i, j int) bool { return lastSent(items[i]).Before(lastSent(items[j])) })
+	slices.SortStableFunc(items, func(a, b T) int { return lastSent(a).Compare(lastSent(b)) })
 }
 
 const latestPipeline = `(SELECT pipeline_status FROM removal_requests r2 WHERE r2.profile_id = r.profile_id AND r2.broker_id = r.broker_id ORDER BY sent_at DESC, id DESC LIMIT 1)`

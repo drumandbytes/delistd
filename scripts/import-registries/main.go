@@ -30,6 +30,7 @@
 package main
 
 import (
+	"cmp"
 	"encoding/csv"
 	"encoding/json"
 	"flag"
@@ -40,7 +41,6 @@ import (
 	"path/filepath"
 	"regexp"
 	"slices"
-	"sort"
 	"strings"
 	"time"
 
@@ -142,8 +142,8 @@ func main() {
 		})
 	}
 
-	sort.Slice(candidates, func(i, j int) bool { return candidates[i].ID < candidates[j].ID })
-	sort.Strings(review)
+	slices.SortFunc(candidates, func(a, b broker.Broker) int { return cmp.Compare(a.ID, b.ID) })
+	slices.Sort(review)
 
 	writeCandidates(filepath.Join(*outDir, "candidates.yaml"), candidates)
 	writeReview(filepath.Join(*outDir, "review.md"), review, len(rows), len(candidates))

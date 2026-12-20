@@ -5,10 +5,11 @@ package web
 
 import (
 	"bytes"
+	"cmp"
 	"html"
 	"net/http"
 	"net/url"
-	"sort"
+	"slices"
 	"strconv"
 	"strings"
 
@@ -26,7 +27,7 @@ var langOptions = func() []langOption {
 	for c, n := range i18n.Names {
 		o = append(o, langOption{c, n})
 	}
-	sort.Slice(o, func(i, j int) bool { return o[i].Name < o[j].Name })
+	slices.SortFunc(o, func(a, b langOption) int { return cmp.Compare(a.Name, b.Name) })
 	return o
 }()
 
@@ -62,7 +63,7 @@ func requestLang(r *http.Request) string {
 			cands = append(cands, cand{base, q})
 		}
 	}
-	sort.SliceStable(cands, func(i, j int) bool { return cands[i].q > cands[j].q })
+	slices.SortStableFunc(cands, func(a, b cand) int { return cmp.Compare(b.q, a.q) })
 	if len(cands) > 0 {
 		return cands[0].lang
 	}

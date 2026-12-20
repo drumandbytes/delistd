@@ -14,7 +14,7 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
-	"sort"
+	"slices"
 	"strings"
 
 	"github.com/drumandbytes/delistd/internal/broker"
@@ -131,7 +131,7 @@ func capture(base, out string) error {
 	for l := range i18n.Names {
 		langs = append(langs, l)
 	}
-	sort.Strings(langs)
+	slices.Sort(langs)
 	n := 0
 	for _, lang := range langs {
 		for uri := range pages {
