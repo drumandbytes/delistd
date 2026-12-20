@@ -7,8 +7,8 @@ Tento návod je pro lidi, kteří nikdy nepoužívali příkazový řádek ani s
 Delistd běží na vašem vlastním počítači a nemá žádný náš server. Kam vaše data putují:
 
 - **Váš poskytovatel e-mailu** (Gmail apod.): přijímá e-maily, které Delistd odesílá, a umožňuje mu číst odpovědi, a to pomocí vašeho hesla aplikace.
-- **Zprostředkovatelé dat**: přijímají vaše žádosti o výmaz, které obsahují vaše jméno a všechny údaje, které jste zadali. To je smyslem nástroje. Formuláře pro odhlášení a potvrzovací odkazy také otevírají weby zprostředkovatelů.
-- **GitHub**: jen pokud kliknete na „update broker list“ (nebo spustíte `delistd update-brokers`); Delistd pak stáhne veřejný soubor. Žádné vaše údaje se neodesílají.
+- **Zprostředkovatelé dat**: přijímají vaše žádosti o výmaz, které obsahují vaše jméno a všechny údaje, které jste zadali. Formuláře pro odhlášení a potvrzovací odkazy také otevírají weby zprostředkovatelů.
+- **GitHub**: jen pokud kliknete na „Aktualizovat seznam zprostředkovatelů“ (nebo spustíte `delistd update-brokers`); Delistd pak stáhne veřejný soubor. Žádné vaše údaje se neodesílají.
 - **Váš AI agent**: jen pokud zapnete experimentální [funkci MCP](mcp.md).
 
 Nic nejde projektu Delistd a neexistuje žádné sledování ani telemetrie.
@@ -34,11 +34,11 @@ Delistd může e-maily odeslat za vás, nebo vám je předat k odeslání vlastn
 | Úsilí na zprostředkovatele | Žádné, plně automatické | E-mail otevřít, zkontrolovat a odeslat ručně |
 | Vhodné pro | Většinu lidí | Lidi, kteří nechtějí žádnému nástroji dát přístup k poště |
 
-Pokud zvolíte „odesílat sám“, přeskočte na [Krok 5](#step-5-run-the-setup-wizard) a na stránce e-mailu vyberte možnost **Skip**. Jak to funguje, viz [Ruční odesílání](#sending-by-hand).
+Pokud zvolíte „odesílat ručně“, přeskočte na [Krok 5](#step-5-run-the-setup-wizard) a na stránce e-mailu vyberte možnost **Přeskočit**. Jak to funguje, viz [Ruční odesílání](#sending-by-hand).
 
 ## Krok 2: Získejte heslo aplikace (Gmail)
 
-Mnoho lidí se ptá: „Musím zadávat své heslo ke Googlu?“ Ne. Delistd žádá o **heslo aplikace**, samostatné 16místné heslo, které Google vygeneruje pro jednu aplikaci. Umí jen odesílat a číst poštu, můžete ho kdykoli smazat a vaše skutečné heslo ke Googlu zůstává soukromé.
+Delistd se neptá na vaše heslo ke Googlu. Žádá o **heslo aplikace**, samostatné 16místné heslo, které Google vygeneruje pro jednu aplikaci. Umí jen odesílat a číst poštu, můžete ho kdykoli smazat a vaše skutečné heslo ke Googlu zůstává soukromé.
 
 Delistd nepoužívá „Přihlásit se přes Google“ (OAuth). Google k tomu vyžaduje kontrolu aplikace, kterou samostatně hostovaný open-source nástroj rozumně nemůže projít. Heslo aplikace je podporovaná alternativa.
 
@@ -93,55 +93,55 @@ Pokud se prohlížeč neotevře sám, otevřete **<http://localhost:8080>**. Tat
 
 Stránka vás provede třemi obrazovkami.
 
-**1. Welcome.** Klikněte na **Get Started**. Pokud dáváte přednost jinému jazyku, výběr v patičce stránky přepne celé rozhraní (35 jazyků, viz [languages.md](languages.md)); volba se zapamatuje ve vašem prohlížeči.
+**1. Welcome.** Klikněte na **Začít**. Pokud dáváte přednost jinému jazyku, výběr v patičce stránky přepne celé rozhraní (35 jazyků, viz [languages.md](languages.md)); volba se zapamatuje ve vašem prohlížeči.
 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-cs-dark.webp">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-cs-light.webp" alt="Obrazovka Your Information" width="420">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-cs-light.webp" alt="Obrazovka Vaše údaje" width="420">
 </picture>
 
-**2. Your Information.** Zadejte své jméno, e-mailovou adresu a ideálně i adresu a zemi. Zprostředkovatelé podle nich přiřazují žádosti k záznamům, takže čím přesnější jsou, tím více záznamů se najde. Zůstává to ve vašem počítači. Nepovinná pole (telefon, datum narození, dřívější jména) pomáhají, ale nejsou nutná.
+**2. Vaše údaje.** Zadejte své jméno, e-mailovou adresu a ideálně i adresu a zemi. Zprostředkovatelé podle nich přiřazují žádosti k záznamům, takže čím přesnější jsou, tím více záznamů se najde. Zůstává to ve vašem počítači. Nepovinná pole (telefon, datum narození, dřívější jména) pomáhají, ale nejsou nutná.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-cs-dark.webp">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-cs-light.webp" alt="Obrazovka Connect Your Email s vybraným Gmailem" width="420">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-cs-light.webp" alt="Obrazovka Připojte svůj e-mail s vybraným Gmailem" width="420">
 </picture>
 
-**3. Connect Your Email.**
+**3. Připojte svůj e-mail.**
 
-- **Email provider:** vyberte **Gmail** (nebo svého poskytovatele). Nastavení serveru se vyplní automaticky. Rozbalovací nabídku **Server settings** ignorujte.
-- **Email address:** vaše adresa Gmail.
-- **App password:** vložte 16znakový kód z Kroku 2.
-- Klikněte na **Continue**.
+- **Poskytovatel e-mailu:** vyberte **Gmail** (nebo svého poskytovatele). Nastavení serveru se vyplní automaticky. Rozbalovací nabídku **Nastavení serveru** ignorujte.
+- **E-mailová adresa:** vaše adresa Gmail.
+- **Heslo aplikace:** vložte 16znakový kód z Kroku 2.
+- Klikněte na **Pokračovat**.
 
-Chcete-li místo toho odesílat ručně, klikněte pod tlačítkem Continue na **Skip — I'll send the emails myself** a pole nechte prázdná.
+Chcete-li místo toho odesílat ručně, klikněte pod tlačítkem Pokračovat na **Přeskočit – e-maily odešlu ručně** a pole nechte prázdná.
 
 Delistd pak nabídne odeslání **zkušebního e-mailu** vám samotným. Klikněte na to, zkontrolujte schránku (a složku se spamem) a pokračujte. Pokud zkouška selže, viz [Řešení potíží](#troubleshooting).
 
 ## Krok 6: Odešlete první žádosti
 
-1. V horní nabídce otevřete **Brokers**.
-2. Klikněte na **Send to All**. Delistd odešle až 450 e-mailů denně (těsně pod limitem Gmailu) a při dalším spuštění pokračuje, dokud nebyl osloven každý zprostředkovatel.
-3. Nechte to několik dní být. **Dashboard** ukazuje, kdo odpověděl a co potřebuje vás.
+1. V horní nabídce otevřete **Zprostředkovatelé**.
+2. Klikněte na **Odeslat všem**. Delistd odešle až 450 e-mailů denně (těsně pod limitem Gmailu) a při dalším spuštění pokračuje, dokud nebyl osloven každý zprostředkovatel.
+3. Nechte to několik dní být. **Přehled** ukazuje, kdo odpověděl a co potřebuje vás.
 
-Send to All pošle e-mail zprostředkovatelům, kteří přijímají žádosti e-mailem (přes 1 000 z 1 300+ v seznamu). Ostatní přijímají jen odhlašovací formulář na vlastním webu; stránka Brokers je označí a odkáže na formulář, který vyplníte sami.
+Odeslat všem pošle e-mail zprostředkovatelům, kteří přijímají žádosti e-mailem (přes 1 000 z 1 300+ v seznamu). Ostatní přijímají jen odhlašovací formulář na vlastním webu; stránka Zprostředkovatelé je označí a odkáže na formulář, který vyplníte sami.
 
-Někteří zprostředkovatelé odpoví odkazem ke kliknutí nebo formulářem k vyplnění. Delistd je uvádí na stránce **Pipeline**, takže vidíte, co vyžaduje vás. [Odpovědi zprostředkovatelů](broker-replies.md) vysvětlují, co znamená každý typ odpovědi.
+Někteří zprostředkovatelé odpoví odkazem ke kliknutí nebo formulářem k vyplnění. Delistd je uvádí na stránce **Průběh**, takže vidíte, co vyžaduje vás. [Odpovědi zprostředkovatelů](broker-replies.md) vysvětlují, co znamená každý typ odpovědi.
 
-O znění dopisu rozhoduje vaše země. Profily z EU a EHP posílají dopis podle GDPR, a pokud existuje překlad, v jazyce zprostředkovatele. Brazílie, Mexiko, Argentina, Jižní Afrika a Spojené království dostanou dopis napsaný pro vlastní zákon (dopis podle UK GDPR je v angličtině) a obyvatelé Colorada si mohou v **Settings** zvolit dopis podle Colorado Privacy Act. Seznam je v [templates.md](templates.md).
+O znění dopisu rozhoduje vaše země. Profily z EU a EHP posílají dopis podle GDPR, a pokud existuje překlad, v jazyce zprostředkovatele. Brazílie, Mexiko, Argentina, Jižní Afrika a Spojené království dostanou dopis napsaný pro vlastní zákon (dopis podle UK GDPR je v angličtině) a obyvatelé Colorada si mohou v **Nastavení** zvolit dopis podle Colorado Privacy Act. Seznam je v [templates.md](templates.md).
 
-Zprostředkovatelé lidi časem znovu zapisují, proto postup každých pár týdnů opakujte. Aby to Delistd dělal automaticky, otevřete **Settings > Automation** a nainstalujte plán.
+Zprostředkovatelé lidi časem znovu zapisují, proto postup každých pár týdnů opakujte. Aby to Delistd dělal automaticky, otevřete **Nastavení > Automatizace** a nainstalujte plán.
 
 ## Ruční odesílání {#sending-by-hand}
 
-Při zvolené možnosti Skip Delistd nikdy nic neodesílá. Na stránce **Brokers** má každý zprostředkovatel odkaz **Email**, který zobrazí připravenou zprávu s tlačítkem **Open in mail app**. Odešlete ji ze své běžné poštovní aplikace a pak stiskněte **Mark sent**, aby to Delistd evidoval. U 1 300+ zprostředkovatelů je to pomalejší, a proto to mnoho lidí používá u několika důležitých a zbytek nechává na Delistd.
+Při zvolené možnosti Přeskočit Delistd nikdy nic neodesílá. Na stránce **Zprostředkovatelé** má každý zprostředkovatel odkaz **E-mail**, který zobrazí připravenou zprávu s tlačítkem **Otevřít v e-mailové aplikaci**. Odešlete ji ze své běžné poštovní aplikace a pak stiskněte **Označit jako odeslané**, aby to Delistd evidoval. U 1 300+ zprostředkovatelů je to pomalejší, a proto to mnoho lidí používá u několika důležitých a zbytek nechává na Delistd.
 
 ## Řešení potíží {#troubleshooting}
 
 **Stránka „App passwords“ uvádí, že není dostupná.** Google ji skrývá, když je dvoufázové ověření vypnuté, u účtů v Advanced Protection a u mnoha pracovních či školních účtů (Google Workspace), kde to správce vypnul. Řešení: zapněte dvoufázové ověření, nebo použijte osobní adresu Gmail, nebo použijte možnost Skip a odesílejte ručně.
 
-**Zkušební e-mail selže s „authentication failed“ nebo „username and password not accepted“.** Heslo aplikace bylo špatně zadáno nebo zrušeno. Vytvořte nové podle Kroku 2 a vložte ho znovu v **Settings**. Použijte heslo aplikace, ne své heslo ke Googlu.
+**Zkušební e-mail selže s „authentication failed“ nebo „username and password not accepted“.** Heslo aplikace bylo špatně zadáno nebo zrušeno. Vytvořte nové podle Kroku 2 a vložte ho znovu v **Nastavení**. Použijte heslo aplikace, ne své heslo ke Googlu.
 
 **Odesílání se zastaví s „says the sending limit was reached“.** Váš poskytovatel e-mailu vás zatím omezil (denní limit, nebo příliš mnoho pokusů o přihlášení za sebou). Nastavení je v pořádku: heslo aplikace znovu nevytvářejte. Omezení se obvykle zruší do 24 hodin a Delistd při dalším spuštění pokračuje, kde skončil. Pokud se to opakuje, snižte `daily_send_limit` pod limit svého poskytovatele.
 
@@ -157,13 +157,13 @@ xattr -dr com.apple.quarantine ./delistd
 
 **Zavřel jsem okno a Delistd se zastavil.** Spusťte ho znovu podle Kroku 4. Vaše nastavení a historie jsou uloženy a vrátí se.
 
-**Nechci nechávat otevřené okno.** Použijte **Settings > Automation**, aby váš počítač spouštěl Delistd podle plánu na pozadí.
+**Nechci nechávat otevřené okno.** Použijte **Nastavení > Automatizace**, aby váš počítač spouštěl Delistd podle plánu na pozadí.
 
 Pořád se nedaří? [Založte issue](https://github.com/drumandbytes/delistd/issues/new) a napište, který krok selhal a co obrazovka ukazovala. Nikdy do issue nevkládejte své heslo aplikace.
 
 ## Co dál
 
-- Karta **Accounts** uvádí, kde smazat účet na sociálních sítích, v obchodech, seznamkách a dalších službách, které nepřijímají e-maily o výmazu: [account-checklist.md](account-checklist.md)
+- Karta **Účty** uvádí, kde smazat účet na sociálních sítích, v obchodech, seznamkách a dalších službách, které nepřijímají e-maily o výmazu: [account-checklist.md](account-checklist.md)
 - [security.md](security.md): kde jsou uloženy vaše údaje a hesla a co s nimi Delistd udělá a neudělá
 - [broker-replies.md](broker-replies.md): co dělat s jednotlivými druhy odpovědí
 - [multi-profile.md](multi-profile.md): odesílání i za partnera nebo příbuzného

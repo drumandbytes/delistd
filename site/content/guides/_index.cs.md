@@ -4,4 +4,4 @@ description: "Jak přimět zprostředkovatele dat, aby vás smazali: ze zákona,
 ---
 
 Stručné praktické návody, jak uplatnit právo na výmaz. Stránky k jednotlivým
-zprostředkovatelům najdete v [adresáři zprostředkovatelů](/brokers/).
+zprostředkovatelům najdete v [adresáři zprostředkovatelů](/cs/brokers/).

@@ -24,7 +24,7 @@ Potřebujete počítač (macOS, Linux nebo Windows) a e-mailový účet, který 
 
 ### Co zůstává u vás
 
-Všechny přihlašovací údaje a všechna data si ponecháváte. Heslo ke schránce zadáváte sami na svém počítači a po schůzce nemáme žádný vzdálený přístup. Nehostujeme vaši kopii, neukládáme vaše údaje ani nevidíme vaše odpovědi. V tom je smysl tohoto postupu a je to důvod, proč hostovanou verzi nenabízíme.
+Všechny přihlašovací údaje a všechna data si ponecháváte. Heslo ke schránce zadáváte sami na svém počítači a po schůzce nemáme žádný vzdálený přístup. Nehostujeme vaši kopii, neukládáme vaše údaje ani nevidíme vaše odpovědi. Proto také nenabízíme hostovanou verzi.
 
 ### Co neslibujeme
 
@@ -37,7 +37,7 @@ Standardní nastavení stojí 39 €: jedna osoba, jeden počítač s Windows, m
 - Druhá osoba na stejném počítači: 15 €
 - Nestandardní schránka (Proton Mail Bridge, uzamčený pracovní účet): 15 €
 - Domácí server, NAS nebo Docker: 69 €. Instaluje se na váš vlastní hardware a je dostupný jen z vašich vlastních zařízení, přes VPN jako Tailscale nebo tunel SSH. Webové rozhraní nevystavujeme na veřejný internet: obsahuje vaše údaje a nemá přihlášení, protože je určeno pro lokální použití.
-- Průvodce důkazy a stížností (exportní zpráva, psaní úřadu na ochranu osobních údajů): 29 €
+- Průvodce důkazy a stížností (exportní zpráva, psaní úřadu pro ochranu osobních údajů): 29 €
 - Další schůzka později: 19 €
 - Krátké oznámení: termíny nejméně 24 hodin předem nestojí nic navíc. Pro cokoli dřívějšího nám nejdřív napište; pokud vás vměstnáme, je to +10 €, rezervováno až po dohodě
 - Tři měsíce kontrol (viz níže): 69 €
@@ -46,9 +46,9 @@ Konečnou cenu dostanete písemně před platbou.
 
 ## Zůstat krytý
 
-Odstranění není jednorázová práce. Zprostředkovatelé lidi znovu zapisují, objevují se noví a odpovědi přicházejí ještě dlouho po odeslání první dávky. Většině lidí nevadí ani tak práce, jako nevědět, zda se něco netýká jich.
+Zprostředkovatelé lidi znovu zapisují, objevují se noví a odpovědi přicházejí i po první dávce. Nejtěžší je poznat, zda něco vyžaduje vás.
 
-Období podpory vám to sejme z talíře. Domluvíme délku a rytmus, které vám vyhovují, například několik měsíců s pravidelnou schůzkou každý měsíc. Na nich společně projdeme odpovědi, vyřídíme vše, co vyžaduje rozhodnutí, a udržujeme vaše nastavení a výjimky aktuální, takže vždy víte, co se stalo a co, pokud něco, čeká na vás. Po skončení období ho můžete obnovit, změnit, nebo pokračovat sami. Nástroj i vaše data jsou vaše v obou případech.
+Období podpory vám to sejme z talíře. Domluvíme délku a rytmus, které vám vyhovují, například několik měsíců s pravidelnou schůzkou každý měsíc. Na nich společně projdeme odpovědi, vyřídíme vše, co vyžaduje rozhodnutí, a udržujeme vaše nastavení a výjimky aktuální, takže vidíte, co se stalo a co čeká. Po skončení období ho můžete obnovit, změnit, nebo pokračovat sami. Nástroj i vaše data jsou vaše v obou případech.
 
 ## Pro organizace
 
@@ -64,4 +64,4 @@ Napište na [{{< param supportEmail >}}](mailto:{{< param supportEmail >}}) a uv
 
 V odpovědi dostanete nabídku s konečnou cenou před platbou, nebo upřímné *„s tímhle vám pomoci nemůžeme“*. Organizacím nabízíme cenu podle dohody. [Podmínky placeného nastavení](/support/terms/) upravují rozsah, přesunutí termínu a právo na odstoupení.
 
-Hlášení chyb a návrhy funkcí jsou zdarma a veřejné: [založte issue na GitHubu](https://github.com/drumandbytes/delistd/issues/new). Otázky před rozhodnutím zodpovídá [FAQ](/cs/faq/). Pokud vám Delistd pomáhá, hvězdička na [GitHubu](https://github.com/drumandbytes/delistd) pomůže, aby se dostal k lidem, kteří ho potřebují.
+Hlášení chyb a návrhy funkcí jsou zdarma a veřejné: [založte issue na GitHubu](https://github.com/drumandbytes/delistd/issues/new). Otázky před rozhodnutím zodpovídá [FAQ](/cs/faq/).
