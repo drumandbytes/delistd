@@ -8,7 +8,6 @@ import (
 	"encoding/json"
 	"fmt"
 	"os"
-	"os/exec"
 	"path/filepath"
 	"runtime"
 	"strings"
@@ -27,14 +26,6 @@ func demoTestChrome(t *testing.T) string {
 	}
 	// Match the existing browser test setup for Ubuntu runners, which cannot
 	// provide Chrome's sandbox. This wrapper is used only with local fixtures.
-	if path == "" {
-		for _, name := range []string{"google-chrome", "chromium", "chromium-browser"} {
-			if found, err := exec.LookPath(name); err == nil {
-				path = found
-				break
-			}
-		}
-	}
 	if path == "" {
 		t.Fatal("Chrome is required on CI")
 	}

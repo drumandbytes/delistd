@@ -12,15 +12,20 @@ import (
 
 	"github.com/chromedp/chromedp"
 	"github.com/drumandbytes/delistd/internal/history"
+	"github.com/drumandbytes/delistd/internal/testenv"
 )
 
 // The real htmx swap: click a row action, the row goes, tasks-changed fires,
 // #tasks-live refetches and the empty state appears. Opt-in: needs a
-// browser, e.g. DELISTD_TEST_CHROME="/Applications/Brave Browser.app/Contents/MacOS/Brave Browser".
+// browser: the shared finder (testenv.ChromePath) or DELISTD_TEST_CHROME. A missing
+// one skips locally and fails on GitHub's runners, like the internal/browser tests.
 func TestTasksPageRefreshesInRealBrowser(t *testing.T) {
-	chrome := os.Getenv("DELISTD_TEST_CHROME")
+	chrome := testenv.ChromePath()
 	if chrome == "" {
-		t.Skip("set DELISTD_TEST_CHROME to run the browser test")
+		if os.Getenv("GITHUB_ACTIONS") == "true" {
+			t.Fatal("Chrome unavailable in CI")
+		}
+		t.Skip("no Chrome found; set DELISTD_TEST_CHROME to run the browser test")
 	}
 	s := smokeServer(t)
 	cfg := *s.getConfig()
