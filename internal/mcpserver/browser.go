@@ -122,7 +122,7 @@ func (s *Service) openTask(ctx context.Context, in openInput) (map[string]any, e
 		if t.Kind == "confirmation" {
 			instructions = "Inspect the retained Chrome window. Observe it after manual intervention; do not reopen or resubmit an uncertain request."
 		}
-		return map[string]any{"task_id": t.ID, "action_key": tp.lastAction, "needs_user": "Page could not be opened: " + err.Error(), "instructions": instructions}, nil
+		return map[string]any{"task_id": t.ID, "action_key": tp.lastAction, "problem": "Page could not be opened: " + err.Error(), "instructions": instructions}, nil
 	}
 	tp.page = snap
 	if err := s.store.MarkTaskOpened(stored.ID, p.Profile.ID); err != nil {

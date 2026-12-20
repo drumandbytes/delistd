@@ -87,7 +87,7 @@ func TestDemoBrowserWorkflowOverMCP(t *testing.T) {
 			t.Fatalf("missing structured result: %+v", r)
 		}
 		if name == "open_task" && out["page"] == nil {
-			msg := fmt.Sprint(out["needs_user"])
+			msg := fmt.Sprint(out["problem"])
 			if os.Getenv("DELISTD_TEST_CHROME") == "" && os.Getenv("GITHUB_ACTIONS") != "true" && strings.Contains(msg, "start Chrome") {
 				t.Skipf("Chrome unavailable: %s", msg)
 			}
