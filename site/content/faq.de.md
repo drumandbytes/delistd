@@ -69,7 +69,7 @@ Die Oberfläche gibt es in 35 Sprachen. DSGVO-Schreiben gehen in der Sprache des
 
 ### Bei wem beschwere ich mich, wenn ein Broker mich ignoriert?
 
-Bei Ihrer Datenschutzaufsichtsbehörde. Delistd führt weltweit 58 auf, und `delistd export` und `delistd complaint` verwenden die für Ihr Land zuständige. Siehe [Wenn ein Broker Sie ignoriert](/de/guides/when-a-broker-ignores-you/).
+Bei Ihrer Datenschutzaufsichtsbehörde. Delistd führt weltweit 61 auf, und `delistd export` und `delistd complaint` verwenden die für Ihr Land zuständige. Siehe [Wenn ein Broker Sie ignoriert](/de/guides/when-a-broker-ignores-you/).
 
 ### Kann ich einer Antwort trauen, die besagt, dass meine Daten gelöscht wurden?
 

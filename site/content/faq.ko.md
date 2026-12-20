@@ -69,7 +69,7 @@ GDPR에서는 브로커가 한 달 안에 답해야 하며, 복잡한 경우 연
 
 ### 브로커가 무시하면 어디에 민원을 내나요?
 
-개인정보 보호 기관입니다. Delistd는 전 세계 58곳을 수록하며, `delistd export`와 `delistd complaint`는 내 국가의 기관을 사용합니다. [브로커가 무시할 때](/ko/guides/when-a-broker-ignores-you/)를 참고하세요.
+개인정보 보호 기관입니다. Delistd는 전 세계 61곳을 수록하며, `delistd export`와 `delistd complaint`는 내 국가의 기관을 사용합니다. [브로커가 무시할 때](/ko/guides/when-a-broker-ignores-you/)를 참고하세요.
 
 ### 데이터를 삭제했다는 답장을 믿어도 되나요?
 

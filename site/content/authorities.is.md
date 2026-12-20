@@ -4,7 +4,7 @@ description: "Hvert á að kvarta, hvar sem er í heiminum, ef gagnamiðlari hun
 layout: authorities
 ---
 
-Á listanum eru 58 yfirvöld: 30 í ESB/EES, Bretland, fimm í Norður-Ameríku (þar á meðal Kalifornía og Colorado) og 22 annars staðar.
+Á listanum eru 61 yfirvöld: 30 í ESB/EES, Bretland, fimm í Norður-Ameríku (þar á meðal Kalifornía og Colorado) og 25 annars staðar.
 
 Ef gagnamiðlari fer fram úr lögbundnum fresti eða hafnar beiðni án gildrar
 ástæðu geturðu skotið málinu til eftirlitsstofnunar í þínu landi. `delistd export`

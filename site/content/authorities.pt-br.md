@@ -4,7 +4,7 @@ description: "Onde reclamar, em todo o mundo, se um data broker ignorar ou recus
 layout: authorities
 ---
 
-A lista tem 58 autoridades: 30 na UE/EEE, a do Reino Unido, cinco na América do Norte (incluindo a Califórnia e o Colorado) e 22 em outros países.
+A lista tem 61 autoridades: 30 na UE/EEE, a do Reino Unido, cinco na América do Norte (incluindo a Califórnia e o Colorado) e 25 em outros países.
 
 Se um broker ultrapassar o prazo legal ou recusar sem fundamento válido, você
 pode recorrer ao regulador do seu país. O `delistd export` indica o do país do

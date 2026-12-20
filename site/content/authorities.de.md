@@ -4,7 +4,7 @@ description: "Wo Sie sich weltweit beschweren können, wenn ein Datenbroker eine
 layout: authorities
 ---
 
-Die Liste umfasst 58 Behörden: 30 in der EU/im EWR, das Vereinigte Königreich, fünf in Nordamerika (darunter Kalifornien und Colorado) und 22 in anderen Teilen der Welt.
+Die Liste umfasst 61 Behörden: 30 in der EU/im EWR, das Vereinigte Königreich, fünf in Nordamerika (darunter Kalifornien und Colorado) und 25 in anderen Teilen der Welt.
 
 Überschreitet ein Broker die gesetzliche Frist oder lehnt er ohne tragfähigen
 Grund ab, können Sie sich an die Aufsichtsbehörde Ihres Landes wenden.

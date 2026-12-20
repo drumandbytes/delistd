@@ -69,7 +69,7 @@ A felület 35 nyelven érhető el. A GDPR-levelek az adatkereskedő nyelvén men
 
 ### Kihez fordulhatok panasszal, ha egy adatkereskedő nem válaszol?
 
-Az adatvédelmi hatóságához. A Delistd világszerte 58 hatóságot tart nyilván, a `delistd export` és a `delistd complaint` pedig az Ön országa szerintit használja. Lásd: [Ha egy adatkereskedő nem válaszol](/hu/guides/when-a-broker-ignores-you/).
+Az adatvédelmi hatóságához. A Delistd világszerte 61 hatóságot tart nyilván, a `delistd export` és a `delistd complaint` pedig az Ön országa szerintit használja. Lásd: [Ha egy adatkereskedő nem válaszol](/hu/guides/when-a-broker-ignores-you/).
 
 ### Megbízhatok abban a válaszban, amely szerint törölték az adataimat?
 

@@ -69,7 +69,7 @@ Antarmukanya tersedia dalam 35 bahasa. Surat GDPR dikirim dalam bahasa broker bi
 
 ### Kepada siapa saya mengadu jika broker mengabaikan saya?
 
-Otoritas perlindungan data Anda. Delistd mencantumkan 58 otoritas di seluruh dunia, dan `delistd export` serta `delistd complaint` memakai otoritas untuk negara Anda. Lihat [ketika broker mengabaikan Anda](/id/guides/when-a-broker-ignores-you/).
+Otoritas perlindungan data Anda. Delistd mencantumkan 61 otoritas di seluruh dunia, dan `delistd export` serta `delistd complaint` memakai otoritas untuk negara Anda. Lihat [ketika broker mengabaikan Anda](/id/guides/when-a-broker-ignores-you/).
 
 ### Bisakah saya memercayai balasan yang menyatakan data saya sudah dihapus?
 

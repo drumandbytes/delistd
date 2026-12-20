@@ -69,7 +69,7 @@ A interface existe em 35 idiomas. As cartas do GDPR seguem no idioma do broker q
 
 ### A quem eu reclamo se um broker me ignorar?
 
-À sua autoridade de proteção de dados. O Delistd lista 58 no mundo todo, e `delistd export` e `delistd complaint` usam a do seu país. Veja [quando um broker ignora você](/pt-br/guides/when-a-broker-ignores-you/).
+À sua autoridade de proteção de dados. O Delistd lista 61 no mundo todo, e `delistd export` e `delistd complaint` usam a do seu país. Veja [quando um broker ignora você](/pt-br/guides/when-a-broker-ignores-you/).
 
 ### Posso confiar em uma resposta que diz que meus dados foram excluídos?
 

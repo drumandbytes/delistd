@@ -69,7 +69,7 @@ Viðmótið er til á 35 tungumálum. GDPR-bréf eru send á tungumáli gagnami�
 
 ### Hvert kvarta ég ef gagnamiðlari hunsar mig?
 
-Til eftirlitsyfirvaldsins í þínu landi (persónuverndarstofnunar). Delistd telur upp 58 slík um allan heim og `delistd export` og `delistd complaint` nota það sem á við um landið þitt. Sjá [þegar gagnamiðlari hunsar þig](/is/guides/when-a-broker-ignores-you/).
+Til eftirlitsyfirvaldsins í þínu landi (persónuverndarstofnunar). Delistd telur upp 61 slík um allan heim og `delistd export` og `delistd complaint` nota það sem á við um landið þitt. Sjá [þegar gagnamiðlari hunsar þig](/is/guides/when-a-broker-ignores-you/).
 
 ### Get ég treyst svari sem segir að gögnunum mínum hafi verið eytt?
 

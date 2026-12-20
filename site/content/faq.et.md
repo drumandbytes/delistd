@@ -69,7 +69,7 @@ Liides on 35 keeles. GDPR-i kirjad saadetakse vahendaja keeles, kui tõlge olema
 
 ### Kellele kaevata, kui vahendaja mind eirab?
 
-Oma andmekaitseasutusele. Delistd loetleb neid kogu maailmas 58 ning `delistd export` ja `delistd complaint` kasutavad teie riigi oma. Vaadake [Kui vahendaja teid eirab](/et/guides/when-a-broker-ignores-you/).
+Oma andmekaitseasutusele. Delistd loetleb neid kogu maailmas 61 ning `delistd export` ja `delistd complaint` kasutavad teie riigi oma. Vaadake [Kui vahendaja teid eirab](/et/guides/when-a-broker-ignores-you/).
 
 ### Kas võin usaldada vastust, mis ütleb, et mu andmed kustutati?
 

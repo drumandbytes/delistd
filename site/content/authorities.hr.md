@@ -4,7 +4,7 @@ description: "Kamo se žaliti, bilo gdje u svijetu, ako posrednik podataka ignor
 layout: authorities
 ---
 
-Popis sadrži 58 tijela: 30 u EU-u/EGP-u, Ujedinjeno Kraljevstvo, pet u Sjevernoj Americi (uključujući Kaliforniju i Colorado) i 22 drugdje.
+Popis sadrži 61 tijela: 30 u EU-u/EGP-u, Ujedinjeno Kraljevstvo, pet u Sjevernoj Americi (uključujući Kaliforniju i Colorado) i 25 drugdje.
 
 Ako posrednik prekorači zakonski rok ili odbije zahtjev bez valjane osnove,
 možete se obratiti regulatoru svoje zemlje. `delistd export` navodi regulatora

@@ -4,7 +4,7 @@ description: "Kuhu kaevata kogu maailmas, kui andmevahendaja eirab või lükkab 
 layout: authorities
 ---
 
-Nimekirjas on 58 asutust: 30 ELis/EMPs, Ühendkuningriigi oma, viis Põhja-Ameerikas (sealhulgas California ja Colorado) ning 22 mujal.
+Nimekirjas on 61 asutust: 30 ELis/EMPs, Ühendkuningriigi oma, viis Põhja-Ameerikas (sealhulgas California ja Colorado) ning 25 mujal.
 
 Kui vahendaja ületab seadusjärgse tähtaja või keeldub ilma kehtiva aluseta,
 võite pöörduda oma riigi reguleerija poole. `delistd export` nimetab teie

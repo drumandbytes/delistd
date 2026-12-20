@@ -69,7 +69,7 @@ Interfejs jest dostępny w 35 językach. Pisma RODO są wysyłane w języku brok
 
 ### Do kogo wnieść skargę, jeśli broker mnie ignoruje?
 
-Do swojego organu ochrony danych (organu nadzorczego). Delistd ma na liście 58 organów z całego świata, a `delistd export` i `delistd complaint` używają organu właściwego dla kraju użytkownika. Zobacz [gdy broker ignoruje wniosek](/pl/guides/when-a-broker-ignores-you/).
+Do swojego organu ochrony danych (organu nadzorczego). Delistd ma na liście 61 organów z całego świata, a `delistd export` i `delistd complaint` używają organu właściwego dla kraju użytkownika. Zobacz [gdy broker ignoruje wniosek](/pl/guides/when-a-broker-ignores-you/).
 
 ### Czy mogę ufać odpowiedzi, że moje dane zostały usunięte?
 

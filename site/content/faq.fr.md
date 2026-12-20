@@ -69,7 +69,7 @@ L'interface existe en 35 langues. Les lettres RGPD partent dans la langue du cou
 
 ### Auprès de qui introduire une réclamation si un courtier m'ignore ?
 
-Auprès de votre autorité de protection des données. Delistd en répertorie 58 dans le monde, et `delistd export` et `delistd complaint` utilisent celle de votre pays. Voir [quand un courtier vous ignore](/fr/guides/when-a-broker-ignores-you/).
+Auprès de votre autorité de protection des données. Delistd en répertorie 61 dans le monde, et `delistd export` et `delistd complaint` utilisent celle de votre pays. Voir [quand un courtier vous ignore](/fr/guides/when-a-broker-ignores-you/).
 
 ### Puis-je me fier à une réponse indiquant que mes données ont été supprimées ?
 

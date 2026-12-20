@@ -4,7 +4,7 @@ description: "Hová fordulhat panasszal a világ különböző országaiban, ha 
 layout: authorities
 ---
 
-A lista 58 hatóságot tartalmaz: 30-at az EU/EGT-ben, az Egyesült Királyságét, ötöt Észak-Amerikában (köztük Kaliforniáét és Coloradóét) és 22-t máshol.
+A lista 61 hatóságot tartalmaz: 30-at az EU/EGT-ben, az Egyesült Királyságét, ötöt Észak-Amerikában (köztük Kaliforniáét és Coloradóét) és 25-t máshol.
 
 Ha egy adatkereskedő túllépi a törvényes határidőt, vagy érvényes jogalap nélkül
 elutasítja a kérelmet, a saját országa szabályozó hatóságához fordulhat. A

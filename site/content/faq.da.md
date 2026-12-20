@@ -69,7 +69,7 @@ Brugerfladen findes på 35 sprog. GDPR-breve sendes på mæglerens sprog, hvor d
 
 ### Hvem klager jeg til, hvis en mægler ignorerer mig?
 
-Din databeskyttelsesmyndighed. Delistd har en liste med 58 i hele verden, og `delistd export` og `delistd complaint` bruger den for dit land. Se [når en mægler ignorerer dig](/da/guides/when-a-broker-ignores-you/).
+Din databeskyttelsesmyndighed. Delistd har en liste med 61 i hele verden, og `delistd export` og `delistd complaint` bruger den for dit land. Se [når en mægler ignorerer dig](/da/guides/when-a-broker-ignores-you/).
 
 ### Kan jeg stole på et svar, der siger, at mine data er slettet?
 

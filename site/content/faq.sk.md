@@ -69,7 +69,7 @@ Rozhranie je v 35 jazykoch. Listy podľa GDPR sa odosielajú v jazyku sprostredk
 
 ### Komu sa sťažovať, ak ma sprostredkovateľ ignoruje?
 
-Svojmu úradu na ochranu osobných údajov. Delistd ich uvádza 58 z celého sveta a `delistd export` a `delistd complaint` použijú ten, ktorý patrí k vašej krajine. Pozrite si [Keď vás sprostredkovateľ ignoruje](/sk/guides/when-a-broker-ignores-you/).
+Svojmu úradu na ochranu osobných údajov. Delistd ich uvádza 61 z celého sveta a `delistd export` a `delistd complaint` použijú ten, ktorý patrí k vašej krajine. Pozrite si [Keď vás sprostredkovateľ ignoruje](/sk/guides/when-a-broker-ignores-you/).
 
 ### Môžem veriť odpovedi, že moje údaje boli vymazané?
 

@@ -4,7 +4,7 @@ description: "Tempat membuat aduan di seluruh dunia jika broker data mengabaikan
 layout: authorities
 ---
 
-Senarai ini mempunyai 58 pihak berkuasa: 30 di EU/EEA, UK, lima di Amerika Utara (termasuk California dan Colorado) dan 22 di tempat lain.
+Senarai ini mempunyai 61 pihak berkuasa: 30 di EU/EEA, UK, lima di Amerika Utara (termasuk California dan Colorado) dan 25 di tempat lain.
 
 Jika broker melepasi tarikh akhir berkanun atau menolak tanpa asas yang sah,
 anda boleh membawa perkara itu kepada pengawal selia di negara anda. `delistd export`

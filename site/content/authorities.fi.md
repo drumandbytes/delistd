@@ -4,7 +4,7 @@ description: "Mihin valittaa maailmanlaajuisesti, jos tietovälittäjä sivuutta
 layout: authorities
 ---
 
-Luettelossa on 58 viranomaista: 30 EU:ssa ja ETA:ssa, Yhdistyneen kuningaskunnan viranomainen, viisi Pohjois-Amerikassa (mukaan lukien Kalifornia ja Colorado) ja 22 muualla.
+Luettelossa on 61 viranomaista: 30 EU:ssa ja ETA:ssa, Yhdistyneen kuningaskunnan viranomainen, viisi Pohjois-Amerikassa (mukaan lukien Kalifornia ja Colorado) ja 25 muualla.
 
 Jos tietovälittäjä ylittää lakisääteisen määräajan tai kieltäytyy ilman pätevää perustetta,
 voit viedä asian oman maasi valvontaviranomaiselle. `delistd export` nimeää

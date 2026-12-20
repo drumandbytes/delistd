@@ -69,7 +69,7 @@ Interfața este disponibilă în 35 de limbi. Scrisorile GDPR pleacă în limba 
 
 ### Cui mă plâng dacă un broker mă ignoră?
 
-Autorității dvs. de protecție a datelor. Delistd listează 58 din întreaga lume, iar `delistd export` și `delistd complaint` o folosesc pe cea din țara dvs. Vedeți [când un broker vă ignoră](/ro/guides/when-a-broker-ignores-you/).
+Autorității dvs. de protecție a datelor. Delistd listează 61 din întreaga lume, iar `delistd export` și `delistd complaint` o folosesc pe cea din țara dvs. Vedeți [când un broker vă ignoră](/ro/guides/when-a-broker-ignores-you/).
 
 ### Pot avea încredere într-un răspuns care spune că datele mele au fost șterse?
 

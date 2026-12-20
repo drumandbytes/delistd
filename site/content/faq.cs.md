@@ -69,7 +69,7 @@ Rozhraní je ve 35 jazycích. Dopisy podle GDPR odcházejí v jazyce zprostředk
 
 ### Komu si mám stěžovat, když mě zprostředkovatel ignoruje?
 
-Svému úřadu pro ochranu osobních údajů. Delistd jich uvádí 58 z celého světa a příkazy `delistd export` a `delistd complaint` použijí ten pro vaši zemi. Viz [Když vás zprostředkovatel ignoruje](/cs/guides/when-a-broker-ignores-you/).
+Svému úřadu pro ochranu osobních údajů. Delistd jich uvádí 61 z celého světa a příkazy `delistd export` a `delistd complaint` použijí ten pro vaši zemi. Viz [Když vás zprostředkovatel ignoruje](/cs/guides/when-a-broker-ignores-you/).
 
 ### Mohu věřit odpovědi, že moje data byla smazána?
 

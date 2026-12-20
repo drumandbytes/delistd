@@ -69,7 +69,7 @@ Giao diện có 35 ngôn ngữ. Thư GDPR được gửi bằng ngôn ngữ củ
 
 ### Tôi khiếu nại với ai nếu nhà môi giới phớt lờ tôi?
 
-Cơ quan bảo vệ dữ liệu của bạn. Delistd liệt kê 58 cơ quan trên toàn thế giới, và `delistd export` cùng `delistd complaint` dùng cơ quan của quốc gia bạn. Xem [khi nhà môi giới phớt lờ bạn](/vi/guides/when-a-broker-ignores-you/).
+Cơ quan bảo vệ dữ liệu của bạn. Delistd liệt kê 61 cơ quan trên toàn thế giới, và `delistd export` cùng `delistd complaint` dùng cơ quan của quốc gia bạn. Xem [khi nhà môi giới phớt lờ bạn](/vi/guides/when-a-broker-ignores-you/).
 
 ### Tôi có thể tin một phản hồi nói rằng dữ liệu của tôi đã bị xóa không?
 

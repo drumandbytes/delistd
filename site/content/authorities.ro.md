@@ -4,7 +4,7 @@ description: "Unde puteți depune o plângere, în întreaga lume, dacă un brok
 layout: authorities
 ---
 
-Lista cuprinde 58 de autorități: 30 din UE/SEE, cea din Regatul Unit, cinci din America de Nord (inclusiv California și Colorado) și 22 din alte părți.
+Lista cuprinde 61 de autorități: 30 din UE/SEE, cea din Regatul Unit, cinci din America de Nord (inclusiv California și Colorado) și 25 din alte părți.
 
 Dacă un broker depășește termenul legal sau refuză fără un temei valabil,
 puteți escalada cazul la autoritatea de reglementare din țara dvs.

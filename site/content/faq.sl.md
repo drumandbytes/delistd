@@ -69,7 +69,7 @@ Vmesnik je na voljo v 35 jezikih. Pisma po GDPR se pošljejo v jeziku posrednika
 
 ### Komu se pritožim, če me posrednik ignorira?
 
-Svojemu organu za varstvo podatkov. Delistd jih po svetu navaja 58, `delistd export` in `delistd complaint` pa uporabita organ za vašo državo. Glejte [ko vas posrednik ignorira](/sl/guides/when-a-broker-ignores-you/).
+Svojemu organu za varstvo podatkov. Delistd jih po svetu navaja 61, `delistd export` in `delistd complaint` pa uporabita organ za vašo državo. Glejte [ko vas posrednik ignorira](/sl/guides/when-a-broker-ignores-you/).
 
 ### Ali lahko zaupam odgovoru, da so bili moji podatki izbrisani?
 

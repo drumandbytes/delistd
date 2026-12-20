@@ -4,7 +4,7 @@ description: "Ke mana Anda dapat mengadu di seluruh dunia jika broker data menga
 layout: authorities
 ---
 
-Daftar ini memuat 58 otoritas: 30 di UE/EEA, Inggris, lima di Amerika Utara (termasuk California dan Colorado), dan 22 di tempat lain.
+Daftar ini memuat 61 otoritas: 30 di UE/EEA, Inggris, lima di Amerika Utara (termasuk California dan Colorado), dan 25 di tempat lain.
 
 Jika broker melewati tenggat yang ditetapkan undang-undang atau menolak tanpa
 dasar yang sah, Anda dapat mengeskalasi ke regulator di negara Anda.

@@ -4,7 +4,7 @@ description: "Dónde reclamar, en todo el mundo, si un corredor de datos ignora 
 layout: authorities
 ---
 
-La lista contiene 58 autoridades: 30 en la UE/EEE, la del Reino Unido, cinco en Norteamérica (incluidas California y Colorado) y 22 en otros lugares.
+La lista contiene 61 autoridades: 30 en la UE/EEE, la del Reino Unido, cinco en Norteamérica (incluidas California y Colorado) y 25 en otros lugares.
 
 Si un corredor deja pasar el plazo legal o se niega sin una base válida, puede
 acudir al regulador de su país. `delistd export` indica el que corresponde al
