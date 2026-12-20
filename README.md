@@ -38,7 +38,7 @@ Brokers such as Spokeo, BeenVerified and Whitepages sell this data usually witho
 
 <a href="https://alternativeto.net/software/delistd/about/?utm_source=badge&utm_medium=referral" target="_blank"><img src="https://alternativeto.net/static/badges/badge-wide-color.svg" alt="delistd | AlternativeTo" width="320"></a>
 
-**Not technical? Start with the [step-by-step setup guide](docs/getting-started.md)**: downloading Delistd, a Gmail app password, the setup wizard, and a fix for every common error.
+Not technical? Start with the [step-by-step setup guide](docs/getting-started.md): it covers downloading Delistd, a Gmail app password, the setup wizard, and a fix for every common error.
 
 > Formerly Eraser. Upgrading from 2.x? The `eraser` command, `ERASER_*` variables and `ghcr.io/drumandbytes/eraser` image are gone in 3.0; your data is unchanged. See [docs/upgrading-to-3.0.md](docs/upgrading-to-3.0.md).
 

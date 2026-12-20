@@ -57,7 +57,7 @@ Nei. Það sendir beiðnir til gagnamiðlaranna á listanum sínum. Það leitar
 
 ### Hve margir gagnamiðlarar eru á listanum?
 
-Yfir 1.300: 1.346 færslur í útgáfu 3.2. 1.069 eru með netfang sem Delistd sendir á. 277 eru án netfangs: 228 þeirra eru með afskráningareyðublað sem þú fyllir út sjálf(ur) og 49 hafa enga virka leið í dag. Um 230 færslur geyma aðeins gögn eins lands og þeim er sleppt fyrir prófíla í öðrum löndum. Minni, handyfirfarinn listi með 81 gagnamiðlara fæst með `send --list verified`. [Skráin yfir gagnamiðlara](/is/brokers/) sýnir þá alla.
+Yfir 1.300: 1.371 færslur í útgáfu 3.7. 1.093 eru með netfang sem Delistd sendir á. 278 eru án netfangs: 229 þeirra eru með afskráningareyðublað sem þú fyllir út sjálf(ur) og 49 hafa enga virka leið í dag. Um 260 færslur geyma aðeins gögn eins lands og þeim er sleppt fyrir prófíla í öðrum löndum. Minni, handyfirfarinn listi með 81 gagnamiðlara fæst með `send --list verified`. [Skráin yfir gagnamiðlara](/is/brokers/) sýnir þá alla.
 
 ### Hvaða bréf er sent?
 

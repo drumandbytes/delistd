@@ -57,7 +57,7 @@ No. It sends requests to the brokers in its list. It does not search the web for
 
 ### How many brokers are in the list?
 
-Over 1,300: 1,346 entries at version 3.2. 1,069 have an email address Delistd sends to. 277 have none: 228 of those have an opt-out form you complete yourself, and 49 have no working route today. About 230 entries hold one country's data and are skipped for profiles in other countries. A smaller hand-checked list of 81 brokers is available through `send --list verified`. The [broker directory](/brokers/) shows every one.
+Over 1,300: 1,371 entries at version 3.7. 1,093 have an email address Delistd sends to. 278 have none: 229 of those have an opt-out form you complete yourself, and 49 have no working route today. About 260 entries hold one country's data and are skipped for profiles in other countries. A smaller hand-checked list of 81 brokers is available through `send --list verified`. The [broker directory](/brokers/) shows every one.
 
 ### Which letter is sent?
 

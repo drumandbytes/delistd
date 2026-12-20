@@ -119,7 +119,7 @@ creates it on first use (safe when several containers start at once) and reuses
 it afterwards. Recreating the container or upgrading the image keeps the same
 key.
 
-This means the key sits in the same volume as the config it unlocks: a copied
+The key sits in the same volume as the config it unlocks, so a copied
 `config.yaml` alone is still useless, but a copy of the whole volume can be
 decrypted. For protection against that, set a passphrase
 (`docker compose run --rm delistd passphrase set`). The trade-off is the same as

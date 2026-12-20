@@ -139,7 +139,7 @@ form state live only for the current browser session.
 
 ## Evidence, interruptions, and privacy
 
-Submission completes the **task**, not the data removal. An email send means
+Submitting completes the task. It does not remove any data. An email send means
 SMTP accepted a message. A form receipt means the request was accepted. Existing
 pipeline records move to **Awaiting response** after form acceptance, never automatically to
 **Confirmed** from a form click. The existing reply classifier still handles

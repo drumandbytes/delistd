@@ -31,7 +31,7 @@ Delistd costs nothing.
 
 ## What the number means
 
-"400+ data brokers & people-search sites" is the page's own description of its list. Delistd's list is public: 1,346 brokers, 1,069 with an email address it sends to and 228 more with a form. The two figures count different things.
+"400+ data brokers & people-search sites" is the page's own description of its list. Delistd's list is public: 1,371 brokers, 1,093 with an email address it sends to and 229 more with a form. The two figures count different things.
 
 ## Where your details go
 

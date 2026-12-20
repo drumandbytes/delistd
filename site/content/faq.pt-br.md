@@ -57,7 +57,7 @@ Não. Ele envia pedidos aos brokers da sua lista. Não pesquisa seus dados na we
 
 ### Quantos brokers há na lista?
 
-Mais de 1.300: 1.346 entradas na versão 3.2. 1.069 têm um endereço de e-mail para o qual o Delistd envia. 277 não têm nenhum: 228 deles têm um formulário de exclusão que você mesmo preenche, e 49 não têm hoje nenhum caminho que funcione. Cerca de 230 entradas guardam dados de um único país e são ignoradas para perfis de outros países. Uma lista menor, conferida manualmente, com 81 brokers está disponível por meio de `send --list verified`. O [diretório de brokers](/pt-br/brokers/) mostra todos.
+Mais de 1.300: 1.371 entradas na versão 3.7. 1.093 têm um endereço de e-mail para o qual o Delistd envia. 278 não têm nenhum: 229 deles têm um formulário de exclusão que você mesmo preenche, e 49 não têm hoje nenhum caminho que funcione. Cerca de 260 entradas guardam dados de um único país e são ignoradas para perfis de outros países. Uma lista menor, conferida manualmente, com 81 brokers está disponível por meio de `send --list verified`. O [diretório de brokers](/pt-br/brokers/) mostra todos.
 
 ### Qual carta é enviada?
 

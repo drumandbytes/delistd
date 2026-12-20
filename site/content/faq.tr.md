@@ -57,7 +57,7 @@ Hayır. Listesindeki aracılara talep gönderir. Bilgilerinizi web'de aramaz ve 
 
 ### Listede kaç aracı var?
 
-1.300'ün üzerinde: 3.2 sürümünde 1.346 kayıt. 1.069'unun Delistd'in gönderim yaptığı bir e-posta adresi var. 277'sinin yok: bunlardan 228'inin sizin kendiniz doldurduğunuz bir kaldırma formu var, 49'unun ise bugün çalışan bir yolu yok. Yaklaşık 230 kayıt tek bir ülkenin verisini tutar ve başka ülkelerdeki profiller için atlanır. Daha küçük, elle denetlenmiş 81 aracılık bir liste `send --list verified` ile kullanılabilir. [Aracı dizini](/tr/brokers/) hepsini gösterir.
+1.300'ün üzerinde: 3.7 sürümünde 1.371 kayıt. 1.093'unun Delistd'in gönderim yaptığı bir e-posta adresi var. 278'sinin yok: bunlardan 229'inin sizin kendiniz doldurduğunuz bir kaldırma formu var, 49'unun ise bugün çalışan bir yolu yok. Yaklaşık 260 kayıt tek bir ülkenin verisini tutar ve başka ülkelerdeki profiller için atlanır. Daha küçük, elle denetlenmiş 81 aracılık bir liste `send --list verified` ile kullanılabilir. [Aracı dizini](/tr/brokers/) hepsini gösterir.
 
 ### Hangi mektup gönderilir?
 
