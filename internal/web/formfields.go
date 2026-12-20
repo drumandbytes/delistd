@@ -95,6 +95,9 @@ func profileForm(p config.Profile, errs map[string]string) []formBlock {
 	phone.Attrs = `maxlength="30" pattern="[0-9+()\-. /]{6,30}" title="6 to 15 digits; spaces, + ( ) - . are fine"`
 	dob := field("date_of_birth", "Date of Birth", "date", p.DateOfBirth, "", "bday")
 	dob.Attrs = `min="1900-01-01"`
+	nationalID := field("national_id", "Turkish ID or passport number", "text", p.NationalID, "", "off")
+	nationalID.Hint = "Only the Turkish KVKK letter prints it. Leave it empty to send it only if the company asks."
+	nationalID.Attrs = `maxlength="30"`
 	prev := list("previous_addresses", "Previous Addresses", "456 Old Street, San Francisco, CA", p.PreviousAddresses, "From roughly the last 5-7 years. A partial address still helps.")
 
 	return []formBlock{
@@ -120,6 +123,7 @@ func profileForm(p config.Profile, errs map[string]string) []formBlock {
 			{Fields: []formField{list("additional_emails", "Other Email Addresses", "old.address@example.com", p.AdditionalEmails, "")}},
 			{Fields: []formField{list("additional_phones", "Other Phone Numbers", "+1 (555) 987-6543", p.AdditionalPhones, "")}},
 			{Fields: []formField{prev}},
+			{Fields: []formField{nationalID}},
 		}},
 	}
 }

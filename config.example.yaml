@@ -19,6 +19,7 @@ profiles:
     country: US             # ISO 3166-1 alpha-2
     phone: "+1-555-123-4567"
     date_of_birth: "1990-01-15"   # YYYY-MM-DD
+    # national_id: ""   # Turkish ID or passport number; only the Turkish KVKK letter prints it
 
     # Other identities a broker may have indexed you under:
     # name_variants:        # a version without diacritics, a maiden name, a nickname

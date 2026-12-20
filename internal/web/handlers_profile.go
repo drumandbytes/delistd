@@ -66,6 +66,7 @@ func buildProfileFromForm(r *http.Request) (config.Profile, map[string]string) {
 		Phone:      strings.TrimSpace(r.FormValue("phone")),
 
 		DateOfBirth:       strings.TrimSpace(r.FormValue("date_of_birth")),
+		NationalID:        strings.TrimSpace(r.FormValue("national_id")),
 		NameVariants:      formLines(r, "name_variants"),
 		AdditionalEmails:  formLines(r, "additional_emails"),
 		AdditionalPhones:  formLines(r, "additional_phones"),
@@ -133,6 +134,7 @@ func applyProfileForm(p, form config.Profile) config.Profile {
 	p.Address, p.City, p.State, p.ZipCode, p.Country, p.Phone = form.Address, form.City, form.State, form.ZipCode, form.Country, form.Phone
 	p.DateOfBirth, p.NameVariants, p.AdditionalEmails = form.DateOfBirth, form.NameVariants, form.AdditionalEmails
 	p.AdditionalPhones, p.PreviousAddresses = form.AdditionalPhones, form.PreviousAddresses
+	p.NationalID = form.NationalID
 	if form.AdvertisingIDs != nil { // nil: the form had no such field
 		p.AdvertisingIDs = form.AdvertisingIDs
 	}
