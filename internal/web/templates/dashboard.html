@@ -60,6 +60,7 @@
                 </div>
                 <ul class="flex-1 ledger-rows">
                     {{range .Coverage}}<li><span>{{.Label}}</span><span class="num">{{.Value}}</span></li>{{end}}
+                    {{if or .ListedAgain .NotFoundChecked}}<li><span>Listed again</span><span class="num">{{.ListedAgain}}</span></li><li><span>Not found when checked</span><span class="num">{{.NotFoundChecked}}</span></li>{{end}}
                 </ul>
             </div>
         </div>

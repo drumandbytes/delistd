@@ -1,0 +1,31 @@
+{{- /* Copyright the Delistd contributors. SPDX-License-Identifier: MIT */ -}}
+{{- /* "Check if listed" block for one broker (CanCheck only). Fills
+       #check-<id> and, with the mobile id, #check-mobile-<id>. The search link
+       is built per render and never stored or fetched; the person opens it in
+       their own browser. Marks post to the listing-check route. */ -}}
+{{if .CanCheck}}
+{{if .ListedAgain}}<span class="badge badge-error">Listed again</span>{{end}}
+{{if .LastCheck}}<p class="check-last note-xs">{{if eq .LastCheck "listed"}}Checked {{.LastCheckDate}}: still listed{{else if eq .LastCheck "not_found"}}Checked {{.LastCheckDate}}: not found{{else}}Checked {{.LastCheckDate}}: not sure{{end}}</p>{{end}}
+<details class="check">
+    <summary class="btn btn-ghost btn-sm">Check if listed</summary>
+    <div class="check-body">
+        <p class="note-xs" data-t>Opens <span translate="no">{{.Name}}</span>'s own search page in a new tab. Delistd sends nothing to them.</p>
+        <p class="note-xs">Searching tells the broker you looked. Your name is in the link and in your browser history.</p>
+        {{if eq .CheckKind "search"}}
+        <a href="{{.CheckLink}}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Check if listed {{icon "external-link" "w-3 h-3"}}</a>
+        {{else}}
+        <p class="note-xs">No search link for this broker. Open its site and search by hand.</p>
+        <a href="{{.CheckLink}}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Open site {{icon "external-link" "w-3 h-3"}}</a>
+        {{end}}
+        <form class="check-form" hx-post="/api/brokers/{{.ID}}/listing-check" hx-target="#check-{{.ID}}" hx-swap="innerHTML">
+            <input type="text" name="note" maxlength="200" class="input" placeholder="Add a note (optional)" aria-label="Add a note (optional)">
+            <p class="note-xs">Marking "still listed" shortens the wait before this broker can be sent again to 31 days. Nothing is sent until you choose to.</p>
+            <div class="flex flex-wrap gap-2">
+                <button type="submit" name="result" value="listed" class="btn btn-secondary btn-sm">Still listed</button>
+                <button type="submit" name="result" value="not_found" class="btn btn-secondary btn-sm">Not found</button>
+                <button type="submit" name="result" value="unsure" class="btn btn-secondary btn-sm">Not sure</button>
+            </div>
+        </form>
+    </div>
+</details>
+{{end}}
