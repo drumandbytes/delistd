@@ -368,7 +368,7 @@
  "Marks the reply reviewed and moves the broker's request to the matching stage.": "Atzīmē atbildi kā pārskatītu un pārvieto brokera pieprasījumu uz atbilstošo posmu.",
  "Match the system theme": "Atbilst sistēmas motīvam",
  "Message": "Ziņojums",
- "Microsoft no longer accepts passwords for Outlook.com, Hotmail and Live. Sign in with a short code instead. Personal accounts only, not Microsoft {} work accounts. Microsoft will call the Delistd app an \"unverified\" publisher on its approval page; that is expected.": "Microsoft vairs nepieņem paroles Outlook.com, Hotmail un Live kontiem. Tā vietā pierakstieties ar īsu kodu. Tikai personīgie konti, nevis Microsoft {} darba konti. Microsoft apstiprinājuma lapā Delistd lietotni nosauks par „nepārbaudītu” izdevēju; tas ir gaidāms.",
+ "Microsoft no longer accepts passwords for Outlook.com, Hotmail and Live. Sign in with a short code instead. Personal accounts only, not Microsoft {} work accounts. Microsoft's approval page shows the Delistd app as published by Drumandbytes OÜ (verified). An app you registered yourself shows as \"unverified\"; that is expected.": "Microsoft vairs nepieņem paroles Outlook.com, Hotmail un Live kontiem. Tā vietā pierakstieties ar īsu kodu. Tikai personīgie konti, nevis Microsoft {} darba konti. Microsoft apstiprinājuma lapā Delistd lietotne ir parādīta kā Drumandbytes OÜ izdota (pārbaudīta). Pašu reģistrēta lietotne tiek rādīta kā „nepārbaudīta”; tas ir gaidāms.",
  "Microsoft only allows sign-in through a registered app. It's free and takes about {} minutes.": "Microsoft ļauj pierakstīties tikai ar reģistrētu lietotni. Tas ir bez maksas un aizņem apmēram {} minūtes.",
  "Middle Name": "Otrais vārds",
  "Missing email only": "Tikai bez e-pasta",

@@ -368,7 +368,7 @@
  "Marks the reply reviewed and moves the broker's request to the matching stage.": "응답을 검토 완료로 표시하고 브로커의 요청을 해당 단계로 이동합니다.",
  "Match the system theme": "시스템 테마와 동일하게",
  "Message": "메시지",
- "Microsoft no longer accepts passwords for Outlook.com, Hotmail and Live. Sign in with a short code instead. Personal accounts only, not Microsoft {} work accounts. Microsoft will call the Delistd app an \"unverified\" publisher on its approval page; that is expected.": "Microsoft는 더 이상 Outlook.com, Hotmail, Live의 비밀번호를 허용하지 않습니다. 대신 짧은 코드로 로그인하세요. 개인 계정만 해당하며 Microsoft {} 업무용 계정은 지원하지 않습니다. Microsoft는 승인 페이지에서 Delistd 앱의 게시자를 “확인되지 않음”으로 표시하지만, 정상입니다.",
+ "Microsoft no longer accepts passwords for Outlook.com, Hotmail and Live. Sign in with a short code instead. Personal accounts only, not Microsoft {} work accounts. Microsoft's approval page shows the Delistd app as published by Drumandbytes OÜ (verified). An app you registered yourself shows as \"unverified\"; that is expected.": "Microsoft는 더 이상 Outlook.com, Hotmail, Live의 비밀번호를 허용하지 않습니다. 대신 짧은 코드로 로그인하세요. 개인 계정만 해당하며 Microsoft {} 업무용 계정은 지원하지 않습니다. Microsoft 승인 페이지에는 Delistd 앱이 Drumandbytes OÜ에서 게시한 앱(확인됨)으로 표시됩니다. 직접 등록한 앱은 “확인되지 않음”으로 표시되지만, 정상입니다.",
  "Microsoft only allows sign-in through a registered app. It's free and takes about {} minutes.": "Microsoft는 등록된 앱을 통해서만 로그인을 허용합니다. 무료이며 약 {}분 걸립니다.",
  "Middle Name": "중간 이름",
  "Missing email only": "이메일 누락 항목만",

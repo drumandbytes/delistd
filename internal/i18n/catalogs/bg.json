@@ -368,7 +368,7 @@
  "Marks the reply reviewed and moves the broker's request to the matching stage.": "Отбелязва отговора като прегледан и премества заявката на брокера към съответния етап.",
  "Match the system theme": "Следвайте системната тема",
  "Message": "Съобщение",
- "Microsoft no longer accepts passwords for Outlook.com, Hotmail and Live. Sign in with a short code instead. Personal accounts only, not Microsoft {} work accounts. Microsoft will call the Delistd app an \"unverified\" publisher on its approval page; that is expected.": "Microsoft вече не приема пароли за Outlook.com, Hotmail и Live. Влезте с кратък код. Само за лични акаунти, не за работни акаунти на Microsoft {}. Microsoft ще нарече приложението Delistd „непроверен“ издател на страницата си за одобрение; това е нормално.",
+ "Microsoft no longer accepts passwords for Outlook.com, Hotmail and Live. Sign in with a short code instead. Personal accounts only, not Microsoft {} work accounts. Microsoft's approval page shows the Delistd app as published by Drumandbytes OÜ (verified). An app you registered yourself shows as \"unverified\"; that is expected.": "Microsoft вече не приема пароли за Outlook.com, Hotmail и Live. Влезте с кратък код. Само за лични акаунти, не за работни акаунти на Microsoft {}. На страницата за одобрение Microsoft показва приложението Delistd като публикувано от Drumandbytes OÜ (проверено). Приложение, което сте регистрирали сами, се показва като „непроверено“; това е нормално.",
  "Microsoft only allows sign-in through a registered app. It's free and takes about {} minutes.": "Microsoft позволява вход само чрез регистрирано приложение. Безплатно е и отнема около {} минути.",
  "Middle Name": "Презиме",
  "Missing email only": "Само липсващ имейл",

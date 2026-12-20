@@ -368,7 +368,7 @@
  "Marks the reply reviewed and moves the broker's request to the matching stage.": "将回复标记为已复核，并把经纪商的请求移到对应阶段。",
  "Match the system theme": "跟随系统主题",
  "Message": "邮件内容",
- "Microsoft no longer accepts passwords for Outlook.com, Hotmail and Live. Sign in with a short code instead. Personal accounts only, not Microsoft {} work accounts. Microsoft will call the Delistd app an \"unverified\" publisher on its approval page; that is expected.": "Microsoft 已不再接受 Outlook.com、Hotmail 和 Live 的密码登录，请改用短代码登录。仅限个人账户，不适用于 Microsoft {} 工作账户。Microsoft 会在其授权页面上将 Delistd 应用显示为“未经验证”的发布者，这属于正常现象。",
+ "Microsoft no longer accepts passwords for Outlook.com, Hotmail and Live. Sign in with a short code instead. Personal accounts only, not Microsoft {} work accounts. Microsoft's approval page shows the Delistd app as published by Drumandbytes OÜ (verified). An app you registered yourself shows as \"unverified\"; that is expected.": "Microsoft 已不再接受 Outlook.com、Hotmail 和 Live 的密码登录，请改用短代码登录。仅限个人账户，不适用于 Microsoft {} 工作账户。Microsoft 的授权页面会将 Delistd 应用显示为由 Drumandbytes OÜ 发布（已验证）。您自行注册的应用则显示为“未经验证”，这属于正常现象。",
  "Microsoft only allows sign-in through a registered app. It's free and takes about {} minutes.": "Microsoft 只允许通过已注册的应用登录。注册免费，大约需要 {} 分钟。",
  "Middle Name": "中间名",
  "Missing email only": "仅缺少邮箱的",

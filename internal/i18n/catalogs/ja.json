@@ -368,7 +368,7 @@
  "Marks the reply reviewed and moves the broker's request to the matching stage.": "返信を確認済みにし、ブローカーのリクエストを対応する段階に移します。",
  "Match the system theme": "システムのテーマに合わせる",
  "Message": "メッセージ",
- "Microsoft no longer accepts passwords for Outlook.com, Hotmail and Live. Sign in with a short code instead. Personal accounts only, not Microsoft {} work accounts. Microsoft will call the Delistd app an \"unverified\" publisher on its approval page; that is expected.": "Microsoft は Outlook.com、Hotmail、Live のパスワードを受け付けなくなりました。代わりに短いコードでサインインしてください。対象は個人アカウントのみで、Microsoft {} の職場アカウントは対象外です。Microsoft は承認ページで Delistd アプリを「未確認」の発行元と表示しますが、これは想定どおりです。",
+ "Microsoft no longer accepts passwords for Outlook.com, Hotmail and Live. Sign in with a short code instead. Personal accounts only, not Microsoft {} work accounts. Microsoft's approval page shows the Delistd app as published by Drumandbytes OÜ (verified). An app you registered yourself shows as \"unverified\"; that is expected.": "Microsoft は Outlook.com、Hotmail、Live のパスワードを受け付けなくなりました。代わりに短いコードでサインインしてください。対象は個人アカウントのみで、Microsoft {} の職場アカウントは対象外です。Microsoft の承認ページには、Delistd アプリが Drumandbytes OÜ によって公開されたもの（確認済み）として表示されます。ご自身で登録したアプリは「未確認」と表示されますが、これは想定どおりです。",
  "Microsoft only allows sign-in through a registered app. It's free and takes about {} minutes.": "Microsoft は登録済みアプリ経由のサインインのみを許可しています。無料で、所要時間は約{}分です。",
  "Middle Name": "ミドルネーム",
  "Missing email only": "メールアドレスがないものだけ",

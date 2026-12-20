@@ -368,7 +368,7 @@
  "Marks the reply reviewed and moves the broker's request to the matching stage.": "Pažymi atsakymą kaip peržiūrėtą ir perkelia tarpininko prašymą į atitinkamą etapą.",
  "Match the system theme": "Atitikti sistemos temą",
  "Message": "Žinutė",
- "Microsoft no longer accepts passwords for Outlook.com, Hotmail and Live. Sign in with a short code instead. Personal accounts only, not Microsoft {} work accounts. Microsoft will call the Delistd app an \"unverified\" publisher on its approval page; that is expected.": "Microsoft nebepriima slaptažodžių Outlook.com, Hotmail ir Live paskyroms. Prisijunkite trumpu kodu. Tik asmeninės paskyros, ne Microsoft {} darbo paskyros. Microsoft patvirtinimo puslapyje Delistd programą vadins „nepatvirtinta“ leidėja; tai normalu.",
+ "Microsoft no longer accepts passwords for Outlook.com, Hotmail and Live. Sign in with a short code instead. Personal accounts only, not Microsoft {} work accounts. Microsoft's approval page shows the Delistd app as published by Drumandbytes OÜ (verified). An app you registered yourself shows as \"unverified\"; that is expected.": "Microsoft nebepriima slaptažodžių Outlook.com, Hotmail ir Live paskyroms. Prisijunkite trumpu kodu. Tik asmeninės paskyros, ne Microsoft {} darbo paskyros. Microsoft patvirtinimo puslapyje Delistd programa rodoma kaip Drumandbytes OÜ paskelbta (patvirtinta). Pačių užregistruota programa rodoma kaip „nepatvirtinta“; tai normalu.",
  "Microsoft only allows sign-in through a registered app. It's free and takes about {} minutes.": "Microsoft leidžia prisijungti tik per registruotą programą. Tai nemokama ir užtrunka apie {} min.",
  "Middle Name": "Antras vardas",
  "Missing email only": "Tik be el. pašto",
