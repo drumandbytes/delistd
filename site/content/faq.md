@@ -65,11 +65,11 @@ The one for your country: the GDPR letter for the EU, EEA and UK, with your chos
 
 ### Which languages does it support?
 
-The interface comes in 35 languages. GDPR letters go out in the broker's language where a translation exists (14 languages including English), and complaint letters are written in 24. See [languages](/languages/).
+The interface comes in 35 languages. GDPR letters go out in the broker's language where a translation exists (24 languages including English), and complaint letters are written in 24. See [languages](/languages/).
 
 ### Who do I complain to if a broker ignores me?
 
-Your data protection authority. Delistd lists 50 worldwide, and `delistd export` and `delistd complaint` use the one for your country. See [when a broker ignores you](/guides/when-a-broker-ignores-you/).
+Your data protection authority. Delistd lists 58 worldwide, and `delistd export` and `delistd complaint` use the one for your country. See [when a broker ignores you](/guides/when-a-broker-ignores-you/).
 
 ### Can I trust a reply that says my data was deleted?
 

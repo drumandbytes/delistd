@@ -33,6 +33,6 @@ US state laws increasingly have one.
 ## Device / advertising IDs
 
 For brokers tagged **device-id-only**, the useful action isn't an email; it's
-resetting the advertising identifier on your phone (iOS: Settings → Privacy →
-Tracking / Apple Advertising; Android: Settings → Privacy → Ads) and opting out
+resetting the advertising identifier on your phone (iOS: Settings → Privacy &
+Security → Tracking / Apple Advertising; Android: Settings → Privacy → Ads) and opting out
 of ad personalisation. Those pages have the detail.

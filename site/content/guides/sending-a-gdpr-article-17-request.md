@@ -28,8 +28,8 @@ A short email is enough. It needs to:
    **Article 17 of the GDPR** and want all personal data concerning you deleted.
 3. **Ask for written confirmation** once it is done.
 4. Optionally, cite **Article 19**: the broker must also tell every party it
-   sold or shared your data with to erase it, and must name those recipients if
-   you ask.
+   sold or shared your data with about the erasure (unless that is impossible or
+   takes disproportionate effort), and must name those recipients if you ask.
 
 You do not have to give a reason. "The data is no longer necessary for the
 purpose it was collected" and "I object to the processing" (Article 17(1)(a) and

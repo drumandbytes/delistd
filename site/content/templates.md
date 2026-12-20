@@ -1,8 +1,7 @@
 ---
 title: "Request letters and authorities"
-description: "The removal letters Delistd sends (GDPR, CCPA, Colorado Privacy Act, generic and four local-law letters), the deadline each one cites, and the 50 authorities you can complain to."
+description: "The removal letters Delistd sends (GDPR, CCPA, Colorado Privacy Act, generic and eighteen local-law letters), the deadline each one cites, and the 58 authorities you can complain to."
 ---
-
 Delistd sends one of these letters from your own mailbox. The `gdpr` letter is the default. A request remembers the letter it was sent with, so the evidence report later cites the right law and deadline.
 
 | Letter | Law | Deadline used in the evidence report |
@@ -16,14 +15,27 @@ Delistd sends one of these letters from your own mailbox. The `gdpr` letter is t
 | LFPDPPP | Mexico, ARCO rights | 30 days requested |
 | LPDP | Argentina, Ley 25.326 | 30 days requested |
 | POPIA | South Africa, sections 11 and 24 | 30 days requested |
+| APPI | Japan, arts. 35 and 36 | 30 days requested |
+| PIPA | South Korea, arts. 35 to 37 | 10 days under the Enforcement Decree |
+| KVKK | Turkey, arts. 7, 11 and 13 | 30 days |
+| 152-FZ | Russia, arts. 14 and 21 | 3 to 30 days by case |
+| PIPL | mainland China, arts. 44, 47 and 50 | 30 days requested |
+| PDPA | Taiwan, arts. 11 and 13 | 30 days, extendable by 30 |
+| PDPA 2010 | Malaysia, s. 38 withdrawal of consent (the Act has no erasure right) | 30 days requested |
+| PDPL (UAE) | United Arab Emirates, Decree-Law 45/2021 arts. 15 and 19 | 30 days requested |
+| Law 151/2020 | Egypt, arts. 2 and 32 | 6 working days |
+| PDPA 2012 | Singapore, s. 16 withdrawal of consent (the Act has no erasure right) | 30 days requested |
+| UU PDP | Indonesia, arts. 8, 43 and 44 | 30 days requested |
+| PDP Law | Vietnam, arts. 4 and 14 | 30 days requested |
+| PDPL | Saudi Arabia, arts. 4, 5 and 18, Regulations arts. 3 and 8 | 30 days, extendable by 30 |
 | Custom | text you write yourself | 30 days requested |
 
 The deadline runs from the first send after a broker's last substantive reply. Automatic resends repeat the request and do not restart it, and neither does a follow-up letter, and a month that runs past the end of a shorter month stops at its last day.
 
-With the `followup` option on (off by default), a GDPR or UK GDPR request that got no reply at all is followed up once after the deadline with a short letter that names the original request, asks for an answer within 14 days and reserves the right to complain, instead of repeating the request. The GDPR follow-up exists in the same 14 languages as the GDPR letter.
+With the `followup` option on (off by default), a GDPR or UK GDPR request that got no reply at all is followed up once after the deadline with a short letter that names the original request, asks for an answer within 14 days and reserves the right to complain, instead of repeating the request. The GDPR follow-up exists in the same 24 languages as the GDPR letter.
 
-EU and EEA residents use the GDPR letter. A profile in the United Kingdom, Brazil, Mexico, Argentina or South Africa sends its own country's letter automatically, unless you choose to keep the GDPR one. The Colorado letter is picked in Settings. None of the letters has been reviewed by a local lawyer, and none is legal advice.
+EU and EEA residents use the GDPR letter. A profile in the United Kingdom, Brazil, Mexico, Argentina, South Africa, Japan, South Korea, Turkey, Russia, mainland China, Taiwan, Malaysia, Indonesia, Vietnam, Saudi Arabia, the United Arab Emirates, Egypt or Singapore sends its own country's letter automatically, unless you choose to keep the GDPR one. The Colorado letter is picked in Settings. None of the letters has been reviewed by a local lawyer, and none is legal advice.
 
 ## Authorities
 
-If a broker misses the deadline or refuses without a valid reason, you can complain to the regulator. Delistd's list has 50 authorities: 30 EU/EEA supervisory authorities, the UK Information Commission (ICO), the US federal FTC, California, Colorado, the other US states, Canada, and 14 more from Switzerland to Thailand. `delistd export` names the one for your country and `delistd complaint` drafts the letter. See the [authorities page](/authorities/), [when a broker ignores you](/guides/when-a-broker-ignores-you/) and the [templates documentation](https://github.com/drumandbytes/delistd/blob/main/docs/templates.md).
+If a broker misses the deadline or refuses without a valid reason, you can complain to the regulator. Delistd's list has 58 authorities: 30 EU/EEA supervisory authorities, the UK Information Commission (ICO), the US federal FTC, California, Colorado, the other US states, Canada, and 22 more from Switzerland to Thailand. `delistd export` names the one for your country and `delistd complaint` drafts the letter. See the [authorities page](/authorities/), [when a broker ignores you](/guides/when-a-broker-ignores-you/) and the [templates documentation](https://github.com/drumandbytes/delistd/blob/main/docs/templates.md).
