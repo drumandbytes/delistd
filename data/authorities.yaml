@@ -639,17 +639,20 @@ authorities:
     website: https://www.komdigi.go.id
     notes: >-
       The independent data protection agency required by article 58 of the
-      Law has not been established yet (the presidential regulation was
-      reported as submitted to the President in November 2026). Until it
-      exists, Komdigi's Directorate General of Digital Space Supervision
-      performs the supervisory function and runs a PDP complaint service, but
-      no public complaint form or address for it could be confirmed. Once the
-      agency exists, Government Regulation 33/2026 (in force 16 January 2027)
-      article 27 lets you report a controller that did not act on a rights
-      request, and article 189 asks for a written complaint naming yourself,
-      the controller, the provision breached and evidence. Contact the
-      controller first, in writing, with proof of identity attached
-      (article 24 of the Regulation).
+      Law had not been established as of December 2026 (the presidential
+      regulation was reported as submitted to the President in November
+      2026). Until it exists, Komdigi's Directorate General of Digital Space
+      Supervision performs the supervisory function and is reported to take
+      personal data protection complaints, but no public complaint form or
+      address could be confirmed. Government Regulation 33/2026 comes into
+      force on 16 January 2027. Once the agency exists, its article 27 lets
+      you report a controller that did not act on a rights request, and
+      article 189 asks for a written complaint that identifies you and the
+      controller, states the alleged breach and the provision breached, and
+      gives evidence. Send your request to the controller first. From
+      16 January 2027 the Regulation expects a recorded request (article 20)
+      with proof of identity attached (article 24); the Delistd letter offers
+      proof of identity on request and attaches none.
   - country: Taiwan
     code: TW
     region: Rest of world
@@ -658,15 +661,16 @@ authorities:
     acronym: PDPC (preparatory)
     website: https://www.pdpc.gov.tw
     notes: >-
-      Taiwan has no operating data protection authority yet. The PDPA names a
+      As of December 2026 Taiwan has no operating data protection authority. The PDPA names a
       Personal Data Protection Commission as competent authority (article 1-1),
       but that provision is not in force and the Commission is still a
       preparatory office. Until it starts, a private company's breach of the
       PDPA (including ignoring a deletion request, articles 11 and 13) is
       handled by the central authority in charge of its industry or by the
-      municipal or county government (articles 22, 25 and 48 of the text in
-      force). Complain there; the preparatory office takes letters through the
-      public-opinion mailbox on pdpc.gov.tw. A civil action for damages is
+      special municipality, county or city government (articles 22, 25 and 48 of the text in
+      force). Complain to that authority or government. The preparatory office
+      has a general public-opinion mailbox on pdpc.gov.tw, but nothing
+      confirms that it handles individual complaints. A civil action for damages is
       possible under article 29. The exact complaint procedure was not
       confirmed on an official page.
   - country: Hong Kong
@@ -677,12 +681,16 @@ authorities:
     acronym: PCPD
     website: https://www.pcpd.org.hk
     notes: >-
-      Ordinance section 37: a complaint to the Commissioner must be in writing
-      in Chinese or English (form OPS001 for general complaints). The PCPD asks
-      you to raise the matter with the company first, and verifies your
-      identity; it may refuse a complaint made anonymously, or about something
-      you have known for more than two years (section 39). A company with no
-      control from Hong Kong may be outside its reach. The Ordinance has no
-      right to erasure: for direct marketing you can require a company to stop
-      (section 35G) and to stop passing your data on (section 35L); access
+      Under section 37 of the Ordinance a complaint to the Commissioner is
+      made in writing, in Chinese or English; the PCPD offers form OPS001 for
+      general complaints. The PCPD asks you to raise the matter with the
+      company first, and verifies your identity; it may refuse a complaint
+      made anonymously, or about something you have known about for more than
+      two years (section 39). If you were neither resident nor present in Hong
+      Kong at the time, a company that does not control the data in or from
+      Hong Kong may be outside its reach (section 39(1)(d)). The Ordinance has
+      no general right to erasure. You can require a company to stop using
+      your data in direct marketing (section 35G) and, where it has told you
+      it passes your data on for that purpose, to stop doing so (section
+      35L); a company must erase data it no longer needs (section 26); access
       requests have a 40-day deadline (section 19).
