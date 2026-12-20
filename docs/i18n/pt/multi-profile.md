@@ -2,7 +2,7 @@
 
 # Vários perfis
 
-Uma instalação pode enviar e acompanhar pedidos de remoção para mais de uma identidade (um cônjuge, um familiar) a partir da mesma configuração, lista de brokers e caixa de entrada, mantendo separados o histórico, o estado do pipeline e as tarefas de envio de cada perfil. A maioria das instalações só precisa do perfil que o `delistd init` cria; tudo o que se segue passa a importar quando executa `delistd profile add`.
+Uma instalação pode enviar e acompanhar pedidos de remoção para mais de uma identidade (um cônjuge, um familiar) a partir da mesma configuração, lista de corretores de dados (data brokers) e caixa de entrada, mantendo separados o histórico, o estado do pipeline e as tarefas de envio de cada perfil. A maioria das instalações só precisa do perfil que o `delistd init` cria; tudo o que se segue passa a importar quando executa `delistd profile add`.
 
 Uma instalação com um só perfil não precisa de alterações. O `config.Load` move um bloco `profile:` de nível superior antigo (anterior à 0.11) para `profiles:` como `id: default` e guarda o original como `config.yaml.1x.bak`. No histórico, foi acrescentada uma coluna `profile_id TEXT NOT NULL DEFAULT 'default'` a `removal_requests`, `broker_responses` e `pending_tasks`, que preenche retroativamente todas as linhas antigas; `TestMigrationBackfillsExistingRowsToDefaultProfile` verifica-o.
 
@@ -18,13 +18,13 @@ profiles:
 
 - `GetProfiles()` é a lista resolvida (um `default` vazio antes da configuração); `PrimaryProfile()` é a entrada `default`, ou então a primeira, e é a que o `init` edita.
 - `GetProfile(id)` resolve um: um `id` vazio com um só perfil é esse perfil, um `id` vazio com vários é um erro que lista os IDs (é por isso que `--profile` é "obrigatório se ambíguo"), e um `id` não vazio corresponde sem distinguir maiúsculas de minúsculas ou dá erro.
-- `Validate()` verifica todos os perfis (IDs únicos sem distinção de maiúsculas, nome e email obrigatórios).
+- `Validate()` verifica todos os perfis (IDs únicos sem distinção de maiúsculas, nome e e-mail obrigatórios).
 
 O código está em `internal/config/profiles.go` e `mail.go`.
 
-### Contas de email por perfil
+### Contas de e-mail por perfil
 
-Por predefinição, todos os perfis partilham os blocos `email:` (SMTP) e `inbox:` (IMAP) de nível superior. Um perfil pode definir antes o seu próprio bloco `mail:`, para que os pedidos de cada pessoa não se acumulem num único endereço, o que reduz os limites de envio por broker e facilita a atribuição das respostas ([#75](https://github.com/drumandbytes/delistd/issues/75)):
+Por predefinição, todos os perfis partilham os blocos `email:` (SMTP) e `inbox:` (IMAP) de nível superior. Um perfil pode definir antes o seu próprio bloco `mail:`, para que os pedidos de cada pessoa não se acumulem num único endereço, o que reduz os limites de envio por corretor e facilita a atribuição das respostas ([#75](https://github.com/drumandbytes/delistd/issues/75)):
 
 ```yaml
 profiles:
@@ -49,9 +49,9 @@ Qualquer dos campos é opcional: um perfil pode enviar a partir da sua própria 
 
 Quase todos os métodos de `history.Store` recebem um `profileID` e filtram por ele. Um é deliberadamente global, `GetAllBrokerResponses`, porque atua sobre a única caixa de entrada partilhada.
 
-**Caixa de entrada partilhada.** Uma caixa de correio partilhada por vários perfis contém em conjunto todas as suas respostas, pelo que uma resposta é atribuída ao perfil que realmente enviou o email a esse broker, e não ao perfil que estiver ativo na sessão que faz a análise. `Store.ResolveProfileForReply(brokerID, refs)` procura primeiro a linha de `removal_requests` cujo `Message-ID` a resposta cita (`In-Reply-To` e depois `References`, sem distinguir maiúsculas de minúsculas e ignorando os parênteses angulares). Só quando nenhuma corresponde recorre a `ResolveProfileForBroker`, o pedido mais recente a esse broker entre todos os perfis (depois `default`). `inbox.RecordReply` chama-o por cada email antes de guardar a resposta classificada. Dois perfis que escreveram ao mesmo broker recebem assim cada um a sua resposta, quando esta cita a respetiva mensagem.
+**Caixa de entrada partilhada.** Uma caixa de correio partilhada por vários perfis contém em conjunto todas as suas respostas, pelo que uma resposta é atribuída ao perfil que realmente enviou o e-mail a esse corretor, e não ao perfil que estiver ativo na sessão que faz a análise. `Store.ResolveProfileForReply(brokerID, refs)` procura primeiro a linha de `removal_requests` cujo `Message-ID` a resposta cita (`In-Reply-To` e depois `References`, sem distinguir maiúsculas de minúsculas e ignorando os parênteses angulares). Só quando nenhuma corresponde recorre a `ResolveProfileForBroker`, o pedido mais recente a esse corretor entre todos os perfis (depois `default`). `inbox.RecordReply` chama-o por cada e-mail antes de guardar a resposta classificada. Dois perfis que escreveram ao mesmo corretor recebem assim cada um a sua resposta, quando esta cita a respetiva mensagem.
 
-**Limite diário partilhado.** O limite de envio do fornecedor pertence à conta, por isso `options.daily_send_limit` é contado por caixa de correio: `Config.MailboxProfileIDs` lista todos os perfis que enviam pelo mesmo host SMTP e nome de utilizador (sem distinguir maiúsculas de minúsculas), e o `send` conta as últimas 24 horas de envios de todos eles. Um perfil com a sua própria conta `mail.email` conta apenas consigo. Os emails de eliminação de conta contam para o mesmo total. Os perfis que partilham uma conta partilham, portanto, um limite, e não um cada.
+**Limite diário partilhado.** O limite de envio do fornecedor pertence à conta, por isso `options.daily_send_limit` é contado por caixa de correio: `Config.MailboxProfileIDs` lista todos os perfis que enviam pelo mesmo host SMTP e nome de utilizador (sem distinguir maiúsculas de minúsculas), e o `send` conta as últimas 24 horas de envios de todos eles. Um perfil com a sua própria conta `mail.email` conta apenas consigo. Os e-mails de eliminação de conta contam para o mesmo total. Os perfis que partilham uma conta partilham, portanto, um limite, e não um cada.
 
 ## CLI
 

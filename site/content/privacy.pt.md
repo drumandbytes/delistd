@@ -9,15 +9,15 @@ Sob este nome existem três realidades diferentes, com respostas muito distintas
 
 ## A ferramenta
 
-O Delistd corre no seu próprio computador. O seu perfil, os brokers que contactou e
+O Delistd corre no seu próprio computador. O seu perfil, os corretores que contactou e
 todas as respostas que recebeu ficam numa base de dados local nesse computador. Os
-pedidos de remoção seguem diretamente da sua conta de email para o broker.
+pedidos de remoção seguem diretamente da sua conta de email para o corretor.
 
 Nada nos é enviado. Não há conta, nem sincronização, nem telemetria, nem nenhum
 servidor nosso pelo caminho. Não poderíamos dizer-lhe quantas pessoas usam o Delistd, nem
-a que brokers escreveram, porque nunca recebemos nada disso.
+a que corretores escreveram, porque nunca recebemos nada disso.
 
-Isto não é uma promessa sobre as nossas intenções; é uma propriedade da forma como a
+Isto decorre da forma como a
 ferramenta foi construída, e pode verificá-lo no código-fonte.
 
 ### O que sai do seu computador
@@ -61,7 +61,7 @@ Um subcontratante intervém na entrega desta página:
 
 ## Configuração e suporte pagos
 
-A ferramenta e este website nunca veem as suas credenciais nem as respostas dos brokers. Se pedir um orçamento à [Drumandbytes OÜ](/pt/support/) ou pagar por ajuda na configuração, trata-se de uma relação distinta, e a Drumandbytes OÜ (Estónia, dados abaixo) é a responsável pelo tratamento do que ela envolve.
+A ferramenta e este website nunca veem as suas credenciais nem as respostas dos corretores. Se pedir um orçamento à [Drumandbytes OÜ](/pt/support/) ou pagar por ajuda na configuração, trata-se de uma relação distinta, e a Drumandbytes OÜ (Estónia, dados abaixo) é a responsável pelo tratamento do que ela envolve.
 
 O que recolhemos de si: o seu nome e endereço de email, o que nos indica sobre a sua configuração (sistema operativo, país, fornecedor de email), o horário escolhido e os dados de faturação de uma fatura. Tem de nos fornecer estes dados para podermos fazer o orçamento e o trabalho.
 
@@ -71,7 +71,7 @@ O que recolhemos de si: o seu nome e endereço de email, o que nos indica sobre 
 | Correspondência com clientes | Para o apoiar e tratar de qualquer reclamação | Até três anos após o trabalho, sendo depois eliminada |
 | Dados de faturação numa fatura | Para lhe faturar e cumprir as nossas obrigações contabilísticas | Sete anos, conforme exige a Lei da Contabilidade da Estónia |
 
-As sessões de configuração em direto não são gravadas. Durante uma sessão podemos ver o seu ecrã, que pode mostrar o seu perfil ou as respostas dos brokers, mas não guardamos nada disso. Escreve a palavra-passe da sua caixa de correio no seu próprio computador; nunca a recebemos, nem a anotamos, nem mantemos qualquer acesso ao seu equipamento depois.
+As sessões de configuração em direto não são gravadas. Durante uma sessão podemos ver o seu ecrã, que pode mostrar o seu perfil ou as respostas dos corretores, mas não guardamos nada disso. Escreve a palavra-passe da sua caixa de correio no seu próprio computador; nunca a recebemos, nem a anotamos, nem mantemos qualquer acesso ao seu equipamento depois.
 
 Quem mais trata os dados: recorremos a alguns prestadores para o assegurar, e eles agem segundo as nossas instruções:
 
@@ -101,7 +101,7 @@ das contagens agregadas e do que os subcontratantes acima conservarem nos seus p
 Por isso, não há nada seu que possamos exportar ou eliminar.
 
 Se nos escreveu ou foi cliente, pode perguntar-nos o que detemos, pedir que
-seja retificado ou eliminado, pedir que restrinjamos a sua utilização, recebê-lo num formato
+seja retificado ou apagado, pedir que limitemos o seu tratamento, recebê-lo num formato
 utilizável ou opor-se à sua utilização. A eliminação não abrange as faturas que somos obrigados a conservar
 por lei. Quando nos baseamos no seu consentimento, pode retirá-lo a qualquer momento. Escreva para
 <privacy@drumandbytes.com> e respondemos no prazo de um mês.
@@ -118,6 +118,6 @@ página, incluindo qualquer um dos direitos acima.
 Pode também levantar qualquer questão publicamente como uma
 [issue no GitHub](https://github.com/drumandbytes/delistd/issues/new).
 
-Se considerar que nos enganámos, pode apresentar queixa à Inspeção de Proteção de Dados da Estónia
+Se considerar que nos enganámos, pode apresentar reclamação à Inspeção de Proteção de Dados da Estónia
 (Andmekaitse Inspektsioon, <https://www.aki.ee>) ou, se estiver noutro ponto da UE ou do EEE, à
 sua autoridade nacional de proteção de dados; veja [Autoridades de privacidade](/pt/authorities/).
