@@ -43,7 +43,7 @@ The file is YAML. Unknown keys are ignored, so a newer config still loads on an 
 
 | Key | Meaning |
 |---|---|
-| `profiles[]` | One entry per person. `id` (stable, stored in history; `default` for the first), `first_name`, `middle_name`, `last_name`, `email`, `address`, `city`, `state`, `zip_code`, `country` (ISO 3166-1 alpha-2), `phone`, `date_of_birth`, `national_id` (Turkish ID or passport number, printed only in the Turkish KVKK letter; `--national-id` or the web profile form; never in minimal letters), and the lists `additional_emails`, `name_variants`, `previous_addresses`, `additional_phones` for records indexed under an old identity |
+| `profiles[]` | One entry per person. `id` (stable, stored in history; `default` for the first), `first_name`, `middle_name`, `last_name`, `email`, `address`, `city`, `state`, `zip_code`, `country` (ISO 3166-1 alpha-2), `phone`, `date_of_birth`, `national_id` (Turkish ID or passport number, printed only in the Turkish KVKK letter; `--national-id` or the web profile form; never in minimal letters), `nationality` (the same: KVKK letters only, `--nationality`, never in minimal letters), and the lists `additional_emails`, `name_variants`, `previous_addresses`, `additional_phones` for records indexed under an old identity |
 | `profiles[].mail` | Optional per-profile `email` and/or `inbox` blocks that replace the shared ones ([multi-profile.md](multi-profile.md#per-profile-email-accounts)) |
 | `passphrase_protected` | Set by `delistd passphrase set`; mail passwords then need the passphrase |
 | `email.from` | Sender address |
