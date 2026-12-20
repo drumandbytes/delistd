@@ -1,4 +1,4 @@
 ---
 title: "Imenik posrednika"
-description: "Svi posrednici podacima kojima Delistd može poslati zahtjev za brisanje, s vodičima za odjavu korak po korak za posrednike za pretraživanje osoba, provjeru prošlosti i kreditne podatke."
+description: "Svi posrednici podataka kojima Delistd može poslati zahtjev za brisanje, s vodičima za odjavu korak po korak za stranice za pretragu osoba, tvrtke za provjeru podataka o osobama i kreditne urede."
 ---

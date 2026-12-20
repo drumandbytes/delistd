@@ -12,10 +12,10 @@ Veliko izdanje, jer obje točke u nastavku postaju dio [ugovora o stabilnosti](h
 **Popis posrednika kao podatkovno izdanje.** Danas je popis YAML datoteka koja se preuzima s glavne grane. Plan:
 
 - Popis posrednika, popis za brisanje računa i popis tijela za zaštitu podataka objavljivat će se kao datirana, verzionirana, potpisana izdanja. YAML ostaje izvor koji uređuju suradnici; CI iz njega gradi kompaktan paket.
-- Ažuriranje postaje „preuzmi novo izdanje“ s napomenom što se promijenilo i više ne zahtijeva novu verziju aplikacije.
+- Ažuriranje postaje „preuzmite novo izdanje” s napomenom što se promijenilo i više ne zahtijeva novu verziju aplikacije.
 - Neobvezna obavijest da je izašao novi popis. Zadano je isključena i pita jednom. Uključivanje znači da aplikacija preuzima jednu malu datoteku najviše jednom dnevno, a [stranica o privatnosti](/hr/privacy/) to će navesti. Bez toga se ništa ne kontaktira dok ne pritisnete gumb za ažuriranje.
 
-**MCP poslužitelj više nije eksperimentalan.** `delistd mcp` postaje stabilan kad nazivi alata i argumenti ostanu nepromijenjeni kroz nekoliko manjih izdanja. Do tada je izvan ugovora.
+**MCP poslužitelj izlazi iz eksperimentalne faze.** `delistd mcp` postaje stabilan kad nazivi alata i argumenti ostanu nepromijenjeni kroz nekoliko manjih izdanja. Do tada je izvan ugovora.
 
 ## Nije planirano
 

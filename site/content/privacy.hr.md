@@ -13,7 +13,7 @@ Delistd radi na vašem vlastitom računalu. Vaš profil, posrednici kojima ste p
 
 Ništa se ne šalje nama. Nema računa, sinkronizacije ni telemetrije, a nijedan naš poslužitelj nije na putu. Ne bismo vam mogli reći koliko ljudi koristi Delistd niti kojim su posrednicima pisali jer ništa od toga nikad ne primamo.
 
-To nije obećanje o našim namjerama; to je svojstvo načina na koji je alat izgrađen i možete to provjeriti u izvornom kodu.
+To proizlazi iz načina na koji je alat izgrađen i možete to provjeriti u izvornom kodu.
 
 ### Što napušta vaše računalo
 
@@ -22,10 +22,10 @@ Ovo su jedine veze koje Delistd uspostavlja. Svaka je vidljiva u izvornom kodu.
 | Kamo | Što prima | Kada |
 | --- | --- | --- |
 | Vaš pružatelj e-pošte | Zahtjevi za brisanje koje šaljete (SMTP) i prijava za čitanje odgovora (IMAP) | Kada šaljete ili tražite odgovore |
-| Brokeri podataka | Sam zahtjev: vaše ime i podaci koje ste unijeli, e-poštom iz vašeg sandučića. Obrasci za odjavu i poveznice za potvrdu otvaraju se na web-stranici brokera | Kada šaljete, ispunjavate obrazac ili potvrđujete poveznicu |
-| GitHub (`raw.githubusercontent.com`) | Preuzimanje javnog popisa brokera. Nijedan vaš podatak; zahtjev navodi samo `delistd-update-brokers` | Samo kada pokrenete `update-brokers` ili pritisnete gumb u Postavkama |
+| Posrednici podataka | Sam zahtjev: vaše ime i podaci koje ste unijeli, e-poštom iz vašeg sandučića. Obrasci za odjavu i poveznice za potvrdu otvaraju se na web-stranici posrednika | Kada šaljete, ispunjavate obrazac ili potvrđujete poveznicu |
+| GitHub (`raw.githubusercontent.com`) | Preuzimanje javnog popisa posrednika. Nijedan vaš podatak; zahtjev navodi samo `delistd-update-brokers` | Samo kada pokrenete `update-brokers` ili pritisnete gumb u Postavkama |
 | Microsoft | Prijava, za račune Outlook.com, Hotmail i Live | Pri prijavi i kada se token obnavlja |
-| Vaš AI asistent | Ono što alati vraćaju, ako pokrenete `delistd mcp` i odobrite seriju | Samo dok `delistd mcp` radi |
+| Vaš AI asistent | Ono što alati vraćaju, ako pokrenete `delistd mcp` i odobrite skupinu | Samo dok `delistd mcp` radi |
 
 Ništa se drugo ne kontaktira. Delistd ne provjerava ima li novih verzija, ne učitava fontove ni skripte s drugih stranica i ne šalje izvješća o rušenju. [Model sigurnosti i privatnosti](https://github.com/drumandbytes/delistd/blob/main/docs/security.md) navodi gdje se svaka od ovih točaka provodi u kodu.
 
@@ -37,8 +37,8 @@ Microsoft za račune Outlook.com, Hotmail i Live prihvaća samo OAuth. Ako koris
 
 Stranica se sastoji od statičnih stranica koje poslužuje Cloudflare Pages. Cloudflare stoji ispred nje i vodi dvije vrste zbirnih brojeva:
 
-- Prikazi stranica (Cloudflare Web Analytics): koje se stranice posjećuju, otprilike koliko puta, i referenti.
-- Preporuke: koja je stranica ili poveznica poslala posjet: naziv stranice koja upućuje (ili kratka oznaka koju dodajemo vlastitim poveznicama) i putanja stranice, bez upitnog niza. Čuva se tri mjeseca.
+- Prikazi stranica (Cloudflare Web Analytics): koje se stranice posjećuju, otprilike koliko puta, i stranice s kojih posjeti dolaze.
+- Upućivanja: koja je stranica ili poveznica dovela posjet: naziv stranice koja upućuje (ili kratka oznaka koju dodajemo vlastitim poveznicama) i putanja stranice, bez upitnog niza. Čuva se tri mjeseca.
 
 Nijedno ne postavlja kolačiće, ne koristi međustranični identifikator niti pohranjuje vašu IP adresu. Nemamo načina da vas u njima izdvojimo, zbog čega nema ni natpisa o kolačićima koji biste morali klikom odobriti.
 
@@ -109,6 +109,6 @@ stranici, uključujući bilo koje od gore navedenih prava.
 Sve možete iznijeti i javno kao
 [GitHub issue](https://github.com/drumandbytes/delistd/issues/new).
 
-Ako smatrate da smo pogriješili, možete se žaliti estonskoj Inspekciji za zaštitu
+Ako smatrate da smo pogriješili, možete podnijeti pritužbu estonskoj Inspekciji za zaštitu
 podataka (Andmekaitse Inspektsioon, <https://www.aki.ee>) ili, ako ste drugdje u
 EU-u ili EGP-u, svom nacionalnom tijelu za zaštitu podataka; vidi [Tijela za zaštitu privatnosti](/hr/authorities/).

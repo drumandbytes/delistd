@@ -4,4 +4,4 @@ description: "Kako postići da vas posrednici podataka izbrišu, po zakonu, ruč
 ---
 
 Kratki, praktični vodiči za ostvarivanje prava na brisanje. Stranice za pojedine
-posrednike nalaze se u [imeniku posrednika](/brokers/).
+posrednike nalaze se u [imeniku posrednika](/hr/brokers/).

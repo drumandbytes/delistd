@@ -15,7 +15,7 @@ Sesija utvrđenog opsega, obavljena na daljinu uz vas za tipkovnicom, na vašem 
 - Instalacija Delistda i popunjavanje vašeg profila.
 - Slanje prve serije posrednicima koji se odnose na mjesto u kojem živite.
 - Pokazat ćemo vam kako čitati odgovore posrednika i postupati sa stavkama koje "zahtijevaju radnju": poveznice za potvrdu, provjere identiteta i pitanja.
-- Postavljanje neprekidnog ponovnog slanja, tako da se posrednicima koji vas ponovno unesu u baze piše iznova.
+- Postavljanje automatskog ponovnog slanja bez nadzora, tako da se posrednicima koji vas ponovno unesu u baze piše iznova.
 - Jedna naknadna poruka za sve što vam nije bilo jasno.
 
 Opseg je utvrđen. Trajanje nije: radimo vašim tempom. Ako se pokaže da vaše postavljanje traži više od ovoga, zaustavimo se i ponudimo cijenu za dodatno prije nego što to učinimo.
@@ -24,7 +24,7 @@ Trebate računalo (macOS, Linux ili Windows) i račun e-pošte koji ste voljni p
 
 ### Što ostaje kod vas
 
-Zadržavate sve vjerodajnice i sve svoje podatke. Lozinku sandučića upisujete sami na svom računalu, a poslije nemamo nikakav udaljeni pristup. Ne hostiramo vašu kopiju, ne pohranjujemo vaše podatke niti vidimo vaše odgovore. To je smisao ovakvog rada i zato ne nudimo hostiranu verziju.
+Zadržavate sve vjerodajnice i sve svoje podatke. Lozinku sandučića upisujete sami na svom računalu, a poslije nemamo nikakav udaljeni pristup. Ne hostiramo vašu kopiju, ne pohranjujemo vaše podatke niti vidimo vaše odgovore. Zato i ne nudimo hostiranu verziju.
 
 ### Što ne obećavamo
 
@@ -46,9 +46,9 @@ Konačnu cijenu dobivate pisanim putem prije plaćanja.
 
 ## Ostanite pokriveni
 
-Uklanjanje nije jednokratan posao. Posrednici ljude ponovno unose u baze, pojavljuju se novi, a odgovori stižu još dugo nakon što prva serija ode. Većini ljudi ne smeta toliko sam posao koliko neznanje treba li nešto od njih.
+Posrednici ljude ponovno unose u baze, pojavljuju se novi, a odgovori stižu i nakon prve serije. Najteže je znati traži li nešto vašu pažnju.
 
-Razdoblje podrške skida taj teret s vas. Dogovaramo trajanje i ritam koji vam odgovaraju, na primjer nekoliko mjeseci s redovitom sesijom svaki mjesec. Na tim sesijama zajedno prolazimo odgovore, rješavamo sve što traži odluku i održavamo vaše postavke i isključenja ažurnima, tako da uvijek znate što se dogodilo i što vas, ako išta, čeka. Kad razdoblje završi, možete ga obnoviti, promijeniti ili nastaviti sami. Alat i vaši podaci vaši su u svakom slučaju.
+Razdoblje podrške skida taj teret s vas. Dogovaramo trajanje i ritam koji vam odgovaraju, na primjer nekoliko mjeseci s redovitom sesijom svaki mjesec. Na tim sesijama zajedno prolazimo odgovore, rješavamo sve što traži odluku i održavamo vaše postavke i isključenja ažurnima, tako da vidite što se dogodilo i što čeka. Kad razdoblje završi, možete ga obnoviti, promijeniti ili nastaviti sami. Alat i vaši podaci vaši su u svakom slučaju.
 
 ## Za organizacije
 
@@ -64,4 +64,4 @@ Pišite na [{{< param supportEmail >}}](mailto:{{< param supportEmail >}}) i nav
 
 U odgovoru dobivate ponudu s konačnom cijenom prije plaćanja ili iskreno *"s ovim vam ne možemo pomoći"*. Organizacijama se ponuda daje prema dogovoru. [Uvjeti plaćenog postavljanja](/support/terms/) pokrivaju opseg, promjenu termina i pravo na odustanak.
 
-Prijave pogrešaka i zahtjevi za značajke besplatni su i javni: [otvorite issue na GitHubu](https://github.com/drumandbytes/delistd/issues/new). Pitanja prije odluke odgovorena su u [čestim pitanjima](/hr/faq/). Ako vam je Delistd koristan, zvjezdica na [GitHubu](https://github.com/drumandbytes/delistd) pomaže mu da stigne do ljudi kojima je potreban.
+Prijave pogrešaka i zahtjevi za značajke besplatni su i javni: [otvorite issue na GitHubu](https://github.com/drumandbytes/delistd/issues/new). Pitanja prije odluke odgovorena su u [čestim pitanjima](/hr/faq/).

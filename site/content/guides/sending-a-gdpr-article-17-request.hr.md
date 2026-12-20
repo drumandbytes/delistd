@@ -1,6 +1,6 @@
 ---
 title: "Slanje zahtjeva prema članku 17. GDPR-a"
-description: "Slanje zahtjeva za brisanje prema članku 17. GDPR-a: što napisati, kome poslati, kako posrednici moraju odgovoriti i koje izuzetke zakonito mogu navesti."
+description: "Slanje zahtjeva za brisanje prema članku 17. GDPR-a: što napisati, kome poslati, kako posrednici moraju odgovoriti i koje iznimke zakonito mogu navesti."
 ---
 
 Ako živite u EU-u ili EGP-u, **članak 17. GDPR-a** daje vam pravo da tvrtka
@@ -31,17 +31,17 @@ Dovoljna je kratka e-poruka. Ona treba:
    prodao ili s kojima je podijelio vaše podatke priopćiti da ih izbrišu, a ako
    to zatražite, mora imenovati te primatelje.
 
-Ne morate navesti razlog. "Podaci više nisu nužni za svrhu za koju su prikupljeni"
-i "prigovaram obradi" (članak 17. stavak 1. točke (a) i (c)) prema zadanim se
-postavkama primjenjuju na posrednika.
+Ne morate navesti razlog. "Podaci više nisu nužni u odnosu na svrhe za koje su
+prikupljeni" i "ulažem prigovor na obradu" (članak 17. stavak 1. točke (a) i (c))
+u pravilu se oba primjenjuju na posrednika.
 
 Delistdov predložak `gdpr` pokriva sve ovo. Za slanje vlastitim sredstvima
-pokrenite `delistd draft <broker-id>` (ili otvorite stranicu **Email** u web-sučelju)
+pokrenite `delistd draft <broker-id>` (ili otvorite stranicu **E-pošta** u web-sučelju)
 i zalijepite rezultat u svoj klijent e-pošte.
 
 ## Kome poslati
 
-Na adresu posrednika za privatnost ili zaštitu podataka. [Imenik posrednika](/brokers/)
+Na adresu posrednika za privatnost ili zaštitu podataka. [Imenik posrednika](/hr/brokers/)
 navodi adresu koju Delistd ima za svakog od njih; ako posrednik zahtjeve prima
 samo putem web-obrasca ili posebnog portala, umjesto toga prikazuje se ta
 poveznica. Korištenje njihova obrasca je u redu; zakonski rok je isti.
@@ -64,12 +64,13 @@ odgovorite na razmjeran zahtjev za provjeru.
   brisanju rijetko kad treba toliko.
 - Odgovor znači sadržajan odgovor, "gotovo" ili obrazloženo odbijanje, a ne
   automatsku potvrdu primitka.
-- Ako odbiju, u cijelosti ili djelomično, moraju vam reći **zašto**, na koji se
-  izuzetak pozivaju te da se možete žaliti nadzornom tijelu i obratiti sudu.
+- Ako odbiju, u cijelosti ili djelomično, moraju vam reći **zašto**, na koju se
+  iznimku pozivaju te da možete podnijeti pritužbu nadzornom tijelu i obratiti
+  se sudu.
 - Ne smiju naplatiti naknadu osim ako je zahtjev "očito neutemeljen ili
   pretjeran"; jedan običan zahtjev za brisanje nije ni jedno ni drugo.
 
-## Izuzeci koje posrednik zakonito može navesti
+## Iznimke koje posrednik zakonito može navesti
 
 Članak 17. stavak 3. dopušta voditelju obrade da zadrži *određene* podatke unatoč
 vašem zahtjevu ako su i dalje nužni za:
@@ -80,8 +81,8 @@ vašem zahtjevu ako su i dalje nužni za:
   statistiku;
 - postavljanje, ostvarivanje ili obranu pravnih zahtjeva.
 
-Kod posrednika podataka oni gotovo nikada ne pokrivaju sam marketinški profil ni
-profil za pretraživanje osoba. Ako se netko pozove na njih, zatražite da navede na
+Kod posrednika podataka one gotovo nikada ne pokrivaju sam marketinški profil ni
+profil za pretragu osoba. Ako se netko pozove na neku od njih, zatražite da navede na
 koje se točno podatke odnose i da izbriše ostale.
 
 ## "O vama ne držimo nikakve podatke"
@@ -96,8 +97,8 @@ podudari. Taj pisani odgovor "nema podataka" sam je po sebi koristan dokaz.
 
 - **Članak 15. (pristup)**: zatražite koje podatke drže i s kim su ih podijelili,
   prije zahtjeva za brisanje ili uz njega.
-- **Članak 21. (prigovor)**: obradi za izravni marketing možete prigovoriti
-  bezuvjetno, a voditelj obrade mora prestati; nema izuzetka.
+- **Članak 21. (prigovor)**: na obradu za potrebe izravnog marketinga možete
+  uložiti prigovor bezuvjetno, a voditelj obrade mora prestati; nema iznimke.
 
 ## Ako vas ignoriraju
 

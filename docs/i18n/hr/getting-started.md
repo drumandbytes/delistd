@@ -34,7 +34,7 @@ Delistd može poslati e-poruke umjesto vas ili vam ih predati da ih sami pošalj
 | Trud po posredniku | Nikakav, potpuno automatski | Svaku e-poruku otvarate, pregledavate i šaljete ručno |
 | Pogodno za | Većinu ljudi | Ljude koji nijednom alatu neće dati pristup e-pošti |
 
-Ako odaberete "šaljete ih sami", preskočite na [Korak 5](#korak-5-pokrenite-čarobnjak-za-postavljanje) i na stranici e-pošte odaberite opciju **Skip**. Kako to funkcionira, pogledajte u [Ručno slanje](#ručno-slanje).
+Ako odaberete "šaljete ih sami", preskočite na [Korak 5](#korak-5-pokrenite-čarobnjak-za-postavljanje) i na stranici e-pošte odaberite opciju **Preskočite**. Kako to funkcionira, pogledajte u [Ručno slanje](#ručno-slanje).
 
 ## Korak 2: Nabavite lozinku za aplikaciju (Gmail)
 
@@ -93,55 +93,55 @@ Ako se preglednik ne otvori sam, otvorite **<http://localhost:8080>**. Ova adres
 
 Stranica vas vodi kroz tri zaslona.
 
-**1. Dobrodošlica.** Kliknite **Get Started**. Ako više volite drugi jezik, birač u podnožju stranice mijenja cijelo sučelje (35 jezika, vidi [languages.md](languages.md)); odabir se pamti u vašem pregledniku.
+**1. Dobrodošlica.** Kliknite **Započnite**. Ako više volite drugi jezik, birač u podnožju stranice mijenja cijelo sučelje (35 jezika, vidi [languages.md](languages.md)); odabir se pamti u vašem pregledniku.
 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-hr-dark.webp">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-hr-light.webp" alt="Zaslon Your Information" width="420">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-hr-light.webp" alt="Zaslon „Vaši podaci“" width="420">
 </picture>
 
 **2. Vaši podaci.** Unesite svoje ime, e-adresu i, idealno, adresu i zemlju. Posrednici pomoću njih povezuju zahtjeve sa zapisima, pa što su točniji, to se više zapisa pronađe. Ovo ostaje na vašem računalu. Neobavezna polja (telefon, datum rođenja, prijašnja imena) pomažu, ali nisu obavezna.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-hr-dark.webp">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-hr-light.webp" alt="Zaslon Connect Your Email s odabranim Gmailom" width="420">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-hr-light.webp" alt="Zaslon „Povežite svoju e-poštu“ s odabranim Gmailom" width="420">
 </picture>
 
 **3. Povežite svoju e-poštu.**
 
-- **Email provider:** odaberite **Gmail** (ili svog). Postavke poslužitelja popunjavaju se automatski. Zanemarite padajući izbornik **Server settings**.
-- **Email address:** vaša Gmail adresa.
-- **App password:** zalijepite kôd od 16 znakova iz Koraka 2.
+- **Pružatelj e-pošte:** odaberite **Gmail** (ili svog). Postavke poslužitelja popunjavaju se automatski. Zanemarite padajući izbornik **Postavke poslužitelja**.
+- **Adresa e-pošte:** vaša Gmail adresa.
+- **Lozinka aplikacije:** zalijepite kôd od 16 znakova iz Koraka 2.
 - Kliknite **Continue**.
 
-Da biste umjesto toga slali ručno, kliknite **Skip — I'll send the emails myself** ispod gumba Continue i ostavite polja praznima.
+Da biste umjesto toga slali ručno, kliknite **Preskočite – poruke ću poslati ručno** ispod gumba **Nastavite** i ostavite polja praznima.
 
 Delistd zatim nudi slanje **probne e-poruke** vama samima. Kliknite je, provjerite sandučić (i mapu neželjene pošte) i nastavite. Ako probna poruka ne uspije, pogledajte [Rješavanje problema](#rješavanje-problema).
 
 ## Korak 6: Pošaljite prve zahtjeve
 
-1. Otvorite **Brokers** u gornjem izborniku.
-2. Kliknite **Send to All**. Delistd šalje do 450 e-poruka dnevno (malo ispod Gmailova ograničenja) i nastavlja pri sljedećem pokretanju dok se ne kontaktira svaki posrednik.
-3. Pustite ga nekoliko dana. **Dashboard** prikazuje tko je odgovorio i što treba vas.
+1. Otvorite **Posrednici** u gornjem izborniku.
+2. Kliknite **Pošaljite svima**. Delistd šalje do 450 e-poruka dnevno (malo ispod Gmailova ograničenja) i nastavlja pri sljedećem pokretanju dok se ne kontaktira svaki posrednik.
+3. Pustite ga nekoliko dana. **Nadzorna ploča** prikazuje tko je odgovorio i što treba vas.
 
-Send to All šalje e-poruke posrednicima koji zahtjeve primaju e-poštom (više od 1000 od više od 1300 s popisa). Ostali primaju samo obrazac za odjavu na vlastitoj stranici; stranica **Brokers** ih označava i povezuje na obrazac, a vi ih ispunjavate sami.
+Pošaljite svima šalje e-poruke posrednicima koji zahtjeve primaju e-poštom (više od 1000 od više od 1300 s popisa). Ostali primaju samo obrazac za odjavu na vlastitoj stranici; stranica **Posrednici** ih označava i povezuje na obrazac, a vi ih ispunjavate sami.
 
-Neki posrednici odgovaraju poveznicom na koju treba kliknuti ili obrascem koji treba ispuniti. Delistd ih navodi na stranici **Pipeline**, pa vidite što treba vas. [Odgovori posrednika](broker-replies.md) objašnjavaju što znači koja vrsta odgovora.
+Neki posrednici odgovaraju poveznicom na koju treba kliknuti ili obrascem koji treba ispuniti. Delistd ih navodi na stranici **Tijek**, pa vidite što treba vas. [Odgovori posrednika](broker-replies.md) objašnjavaju što znači koja vrsta odgovora.
 
-Vaša zemlja određuje pismo. Profili iz EU-a i EGP-a šalju GDPR pismo, i to na jeziku posrednika ako prijevod postoji. Brazil, Meksiko, Argentina, Južnoafrička Republika i Ujedinjena Kraljevina dobivaju pismo napisano za njihov vlastiti zakon (pismo prema UK GDPR-u je na engleskom), a stanovnici Colorada mogu u **Settings** odabrati pismo prema Colorado Privacy Act. [templates.md](templates.md) sadrži popis.
+Vaša zemlja određuje pismo. Profili iz EU-a i EGP-a šalju GDPR pismo, i to na jeziku posrednika ako prijevod postoji. Brazil, Meksiko, Argentina, Južnoafrička Republika i Ujedinjena Kraljevina dobivaju pismo napisano za njihov vlastiti zakon (pismo prema UK GDPR-u je na engleskom), a stanovnici Colorada mogu u **Postavkama** odabrati pismo prema Colorado Privacy Act. [templates.md](templates.md) sadrži popis.
 
-Posrednici ljude s vremenom ponovno unose u baze, pa ponavljajte svakih nekoliko tjedana. Da Delistd to radi automatski, otvorite **Settings > Automation** i instalirajte raspored.
+Posrednici ljude s vremenom ponovno unose u baze, pa ponavljajte svakih nekoliko tjedana. Da Delistd to radi automatski, otvorite **Postavke > Automatizacija** i instalirajte raspored.
 
 ## Ručno slanje
 
-Kad je odabrana opcija Skip, Delistd nikad ništa ne šalje. Na stranici **Brokers** svaki posrednik ima poveznicu **Email** koja prikazuje poruku spremnu za slanje s gumbom **Open in mail app**. Pošaljite je iz svoje uobičajene aplikacije za poštu, zatim pritisnite **Mark sent** da Delistd to prati. Sporije je za više od 1300 posrednika, pa ga mnogi koriste za šačicu važnih, a ostalo prepuste Delistdu.
+Kad je odabrana opcija Skip, Delistd nikad ništa ne šalje. Na stranici **Posrednici** svaki posrednik ima poveznicu **E-pošta** koja prikazuje poruku spremnu za slanje s gumbom **Otvorite u aplikaciji za poštu**. Pošaljite je iz svoje uobičajene aplikacije za poštu, zatim pritisnite **Označite kao poslano** da Delistd to prati. Sporije je za više od 1300 posrednika, pa ga mnogi koriste za šačicu važnih, a ostalo prepuste Delistdu.
 
 ## Rješavanje problema
 
 **Stranica "App passwords" kaže da nije dostupna.** Google je skriva kad je 2-Step Verification isključena, za račune u Advanced Protection i za mnoge poslovne ili školske (Google Workspace) račune kod kojih ju je administrator isključio. Rješenje: uključite 2-Step Verification, upotrijebite osobnu Gmail adresu ili upotrijebite opciju Skip i šaljite ručno.
 
-**Probna poruka ne uspijeva uz "authentication failed" ili "username and password not accepted".** Lozinka za aplikaciju pogrešno je upisana ili opozvana. Izradite novu u Koraku 2 i ponovno je zalijepite pod **Settings**. Upotrijebite lozinku za aplikaciju, a ne svoju Google lozinku.
+**Probna poruka ne uspijeva uz "authentication failed" ili "username and password not accepted".** Lozinka za aplikaciju pogrešno je upisana ili opozvana. Izradite novu u Koraku 2 i ponovno je zalijepite pod **Postavke**. Upotrijebite lozinku za aplikaciju, a ne svoju Google lozinku.
 
 **Slanje staje uz "says the sending limit was reached".** Vaš pružatelj e-pošte za sada vas je ograničio (dnevno ograničenje ili previše uzastopnih pokušaja prijave). Postavke su u redu: ne izrađujte ponovno lozinku za aplikaciju. Ograničenja se obično poništavaju u roku od 24 sata, a Delistd nastavlja gdje je stao pri sljedećem pokretanju. Ako se stalno događa, snizite `daily_send_limit` ispod ograničenja svog pružatelja.
 
@@ -155,15 +155,15 @@ xattr -dr com.apple.quarantine ./delistd
 
 **`localhost:8080` se ne učitava.** Provjerite je li crni prozor ili prozor Terminala iz Koraka 4 još otvoren. Ako drugi program koristi port 8080, pokrenite `delistd serve -p 3000` i posjetite `http://localhost:3000`.
 
-**Zatvorio sam prozor i Delistd se zaustavio.** Pokrenite ga ponovno kao u Koraku 4. Vaše postavke i povijest su spremljene i vraćaju se.
+**Zatvorio/la sam prozor i Delistd se zaustavio.** Pokrenite ga ponovno kao u Koraku 4. Vaše postavke i povijest su spremljene i vraćaju se.
 
-**Radije ne bih ostavljao prozor otvorenim.** Upotrijebite **Settings > Automation** da vaše računalo pokreće Delistd po rasporedu u pozadini.
+**Radije ne bih ostavljao prozor otvorenim.** Upotrijebite **Postavke > Automatizacija** da vaše računalo pokreće Delistd po rasporedu u pozadini.
 
 Još uvijek zapinjete? [Otvorite issue](https://github.com/drumandbytes/delistd/issues/new) i recite koji je korak zakazao i što je zaslon prikazivao. Nikad ne lijepite lozinku za aplikaciju u issue.
 
 ## Što dalje
 
-- Kartica **Accounts** navodi gdje izbrisati račun na društvenim mrežama, u trgovinama, na stranicama za upoznavanje i drugim uslugama koje ne primaju e-poruke za uklanjanje: [account-checklist.md](account-checklist.md)
+- Kartica **Računi** navodi gdje izbrisati račun na društvenim mrežama, u trgovinama, na stranicama za upoznavanje i drugim uslugama koje ne primaju e-poruke za uklanjanje: [account-checklist.md](account-checklist.md)
 - [security.md](security.md): gdje se pohranjuju vaši podaci i lozinke te što Delistd s njima čini, a što ne
 - [broker-replies.md](broker-replies.md): što učiniti sa svakom vrstom odgovora
 - [multi-profile.md](multi-profile.md): slanje i za partnera ili člana obitelji
