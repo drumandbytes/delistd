@@ -26,7 +26,7 @@ Delistd sends one of these letters from your own mailbox. The `gdpr` letter is t
 | Law 151/2020 | Egypt, arts. 2 and 32 | 6 working days |
 | PDPA 2012 | Singapore, s. 16 withdrawal of consent (the Act has no erasure right) | 30 days requested |
 | UU PDP | Indonesia, arts. 8, 43 and 44 | 30 days requested |
-| PDP Law | Vietnam, arts. 4 and 14 | 30 days requested |
+| PDP Law | Vietnam, arts. 4 and 14 | 2 working days to reply, 20 days to act, 30 with third parties (Decree 356/2025). The Law reaches foreign controllers only for Vietnamese citizens with an ID certificate |
 | PDPL | Saudi Arabia, arts. 4, 5 and 18, Regulations arts. 3 and 8 | 30 days, extendable by 30 |
 | Custom | text you write yourself | 30 days requested |
 
