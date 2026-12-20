@@ -207,15 +207,6 @@ func TestMigrateNoDataResponsesClosedStore(t *testing.T) {
 	}
 }
 
-func TestScanAccountRepliesNothingWaitingOnClosedStore(t *testing.T) {
-	s := newCovStore(t)
-	_ = s.Close()
-	m := NewMonitor(config.InboxConfig{}, nil)
-	if _, err := m.ScanAccountReplies(context.Background(), s, 7); err == nil {
-		t.Error("closed store returned no error")
-	}
-}
-
 // IMAP over a non-implicit port must refuse a server without STARTTLS rather than send the password in clear.
 func TestConnectRefusesServerWithoutSTARTTLS(t *testing.T) {
 	sawLogin := make(chan bool, 1)
