@@ -7,6 +7,7 @@ import (
 	"archive/zip"
 	"encoding/json"
 	"fmt"
+	"io"
 	"net/http"
 	"strconv"
 	"time"
@@ -406,7 +407,17 @@ func (s *Server) handleComplaintsZip(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "No broker is past the response deadline without a substantive reply.", http.StatusNotFound)
 		return
 	}
+	warning := complaint.Warning(&report)
 	serveZip(w, "delistd-complaints.zip", func(zw *zip.Writer) error {
+		if warning != "" {
+			fw, err := zw.Create("READ-ME-FIRST.txt")
+			if err != nil {
+				return err
+			}
+			if _, err := io.WriteString(fw, warning+"\n"); err != nil {
+				return err
+			}
+		}
 		for _, f := range files {
 			fw, err := zw.Create(f.Name)
 			if err != nil {

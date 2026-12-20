@@ -68,11 +68,7 @@ func TestAckNoticeValidationAndRedirect(t *testing.T) {
 	if rec := post(t, s, "/api/notices/ack", url.Values{"id": {"law-nope"}}); rec.Code != http.StatusBadRequest {
 		t.Errorf("unknown law: %d", rec.Code)
 	}
-	var id string
-	for k := range lawNames {
-		id = "law-" + k
-		break
-	}
+	id := "law-" + config.LocalLaws[0].ID
 	if rec := post(t, s, "/api/notices/ack", url.Values{"id": {id[len("law-"):]}}); rec.Code != http.StatusBadRequest {
 		t.Errorf("missing law- prefix: %d", rec.Code)
 	}

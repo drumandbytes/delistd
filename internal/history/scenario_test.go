@@ -235,8 +235,9 @@ func scenario(t *testing.T, s *Store) []logEntry {
 }
 
 // stamps the store writes itself (created_at, expiry...) are replaced by a
-// fixed word, so the log does not change with the clock
-var nowStamp = regexp.MustCompile(`"` + regexp.QuoteMeta(time.Now().UTC().Format("2006-01-02")) + `T[^"]*"`)
+// fixed word, so the log does not change with the clock. The batch approval
+// expires an hour ahead, so after 23:00 UTC its date is tomorrow's.
+var nowStamp = regexp.MustCompile(`"(` + regexp.QuoteMeta(time.Now().UTC().Format("2006-01-02")) + `|` + regexp.QuoteMeta(time.Now().UTC().Add(24*time.Hour).Format("2006-01-02")) + `)T[^"]*"`)
 
 func TestStoreMatchesScenario(t *testing.T) {
 	time.Local = time.UTC
