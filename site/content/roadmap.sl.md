@@ -15,7 +15,7 @@ Večja izdaja, ker bosta obe točki spodaj postali del [pogodbe o stabilnosti](h
 - Posodobitev postane „prenesi novo izdajo“ z opombo o spremembah in ne potrebuje več nove različice aplikacije.
 - Neobvezno obvestilo, da je izšel nov seznam. Privzeto je izklopljeno in vpraša enkrat. Vklop pomeni, da aplikacija prenese eno majhno datoteko največ enkrat na dan, [stran o zasebnosti](/sl/privacy/) pa bo to navedla. Brez njega se nič ne kontaktira, dokler ne pritisnete gumba za posodobitev.
 
-**Strežnik MCP ni več eksperimentalen.** `delistd mcp` postane stabilen, ko imena orodij in argumenti ostanejo nespremenjeni skozi več manjših izdaj. Do takrat je zunaj pogodbe.
+**Strežnik MCP ni več eksperimentalen.** `delistd mcp` postane stabilen, ko ga zaklene test in zdrži eno izdajo: test vmesnika in test prenosljivosti shem utrdita imena orodij, argumente in sheme, naloga CI pa ga preveri z drugim odjemalcem. Do takrat je zunaj pogodbe.
 
 ## Ni v načrtu
 

@@ -15,7 +15,7 @@ Uma versão principal, porque os dois pontos abaixo passam a fazer parte do [con
 - Atualizar passa a ser “baixar o novo lançamento”, com uma nota do que mudou, e não exige mais uma nova versão do app.
 - Um aviso opcional de que saiu uma lista nova. Vem desativado e pergunta uma única vez. Ativá-lo significa que o app baixa um arquivo pequeno no máximo uma vez por dia, e a [página de privacidade](/pt-br/privacy/) vai informar isso. Sem ele, nada é contatado a menos que você clique no botão de atualizar.
 
-**O servidor MCP deixa de ser experimental.** O `delistd mcp` fica estável quando os nomes e argumentos de suas ferramentas passarem várias versões menores sem mudança. Até lá, fica fora do contrato.
+**O servidor MCP deixa de ser experimental.** O `delistd mcp` fica estável quando estiver travado por um teste e tiver resistido a uma versão: um teste de superfície e um teste de portabilidade de esquemas fixam os nomes das ferramentas, os argumentos e os esquemas, e um job de CI o verifica com um segundo cliente. Até lá, fica fora do contrato.
 
 ## Não planejado
 

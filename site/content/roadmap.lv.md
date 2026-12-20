@@ -15,7 +15,7 @@ Lielais izdevums, jo abi punkti zemāk kļūst par daļu no [stabilitātes līgu
 - Atjaunināšana kļūst par “lejupielādējiet jauno izdevumu” ar piezīmi par izmaiņām, un tai vairs nevajag jaunu lietotnes versiju.
 - Izvēles paziņojums, ka iznācis jauns saraksts. Pēc noklusējuma tas ir izslēgts un pajautā vienu reizi. Ieslēdzot lietotne lejupielādē vienu nelielu failu ne biežāk kā reizi dienā, un [privātuma lapa](/lv/privacy/) to norādīs. Bez tā nekas netiek kontaktēts, kamēr nenospiežat atjaunināšanas pogu.
 
-**MCP serveris vairs nav eksperimentāls.** `delistd mcp` kļūs stabils, kad rīku nosaukumi un argumenti vairākus mazākos izdevumus paliks nemainīgi. Līdz tam tas ir ārpus līguma.
+**MCP serveris vairs nav eksperimentāls.** `delistd mcp` kļūs stabils, kad to bloķēs tests un tas izturēs vienu izdevumu: virsmas tests un shēmu pārnesamības tests fiksē rīku nosaukumus, argumentus un shēmas, un CI uzdevums to pārbauda ar otru klientu. Līdz tam tas ir ārpus līguma.
 
 ## Nav plānots
 

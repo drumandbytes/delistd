@@ -15,7 +15,7 @@ Suurväljalase, sest mõlemast allolevast punktist saab [stabiilsuslepingu](http
 - Uuendamisest saab „tõmba uus väljalase“ koos märkusega muutuste kohta ning see ei vaja enam uut rakenduseversiooni.
 - Valikuline teade, et ilmus uus loend. See on vaikimisi väljas ja küsib ühe korra. Sisselülitamine tähendab, et rakendus tõmbab ühe väikese faili kõige rohkem kord päevas ja [privaatsuslehel](/et/privacy/) on see kirjas. Ilma selleta ei võeta kellegagi ühendust, kui te uuendamisnuppu ei vajuta.
 
-**MCP server ei ole enam eksperimentaalne.** `delistd mcp` muutub stabiilseks, kui tööriistade nimed ja argumendid on püsinud muutumatuna mitu väiksemat väljalaset. Seni on see lepingust väljas.
+**MCP server ei ole enam eksperimentaalne.** `delistd mcp` muutub stabiilseks, kui see on testiga lukustatud ja on vastu pidanud ühe väljalaske: pinnatest ja skeemide teisaldatavuse test fikseerivad tööriistade nimed, argumendid ja skeemid ning CI-ülesanne kontrollib seda teise kliendiga. Seni on see lepingust väljas.
 
 ## Ei ole kavas
 

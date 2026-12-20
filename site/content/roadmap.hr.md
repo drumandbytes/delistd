@@ -15,7 +15,7 @@ Veliko izdanje, jer obje točke u nastavku postaju dio [ugovora o stabilnosti](h
 - Ažuriranje postaje „preuzmite novo izdanje” s napomenom što se promijenilo i više ne zahtijeva novu verziju aplikacije.
 - Neobvezna obavijest da je izašao novi popis. Zadano je isključena i pita jednom. Uključivanje znači da aplikacija preuzima jednu malu datoteku najviše jednom dnevno, a [stranica o privatnosti](/hr/privacy/) to će navesti. Bez toga se ništa ne kontaktira dok ne pritisnete gumb za ažuriranje.
 
-**MCP poslužitelj izlazi iz eksperimentalne faze.** `delistd mcp` postaje stabilan kad nazivi alata i argumenti ostanu nepromijenjeni kroz nekoliko manjih izdanja. Do tada je izvan ugovora.
+**MCP poslužitelj izlazi iz eksperimentalne faze.** `delistd mcp` postaje stabilan kad je zaključan testom i izdrži jedno izdanje: test sučelja i test prenosivosti shema učvršćuju nazive alata, argumente i sheme, a CI zadatak ga provjerava drugim klijentom. Do tada je izvan ugovora.
 
 ## Nije planirano
 

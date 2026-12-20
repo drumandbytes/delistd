@@ -15,7 +15,7 @@ En större version, eftersom båda punkterna nedan blir en del av [stabilitetsko
 - Att uppdatera blir ”hämta den nya utgåvan”, med en anteckning om vad som har ändrats, och kräver ingen ny appversion längre.
 - En valfri avisering om att en ny lista finns. Den är avstängd som standard och frågar en gång. Slår du på den hämtar appen en liten fil högst en gång per dag, och [integritetssidan](/sv/privacy/) kommer att säga det. Utan den kontaktas inget om du inte trycker på uppdateringsknappen.
 
-**MCP-servern inte längre experimentell.** `delistd mcp` blir stabil när verktygsnamn och argument har varit oförändrade under flera mindre versioner. Tills dess står den utanför kontraktet.
+**MCP-servern inte längre experimentell.** `delistd mcp` blir stabil när den är låst av ett test och har hållit genom en version: ett yttest och ett test av schemaportabilitet låser verktygsnamn, argument och scheman, och ett CI-jobb kontrollerar den med en andra klient. Tills dess står den utanför kontraktet.
 
 ## Inte planerat
 

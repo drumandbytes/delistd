@@ -15,7 +15,7 @@ En stor utgivelse, fordi begge punktene under blir en del av [stabilitetskontrak
 - Oppdatering blir til «hent den nye utgivelsen», med et notat om hva som har endret seg, og krever ikke lenger en ny appversjon.
 - Et valgfritt varsel om at det finnes en ny liste. Det er av som standard og spør én gang. Slår du det på, henter appen en liten fil høyst én gang i døgnet, og [personvernsiden](/no/privacy/) vil si det. Uten det kontaktes ingenting med mindre du trykker på oppdateringsknappen.
 
-**MCP-serveren ikke lenger eksperimentell.** `delistd mcp` blir stabil når verktøynavn og argumenter har vært uendret gjennom flere mindre utgivelser. Til da står den utenfor kontrakten.
+**MCP-serveren ikke lenger eksperimentell.** `delistd mcp` blir stabil når den er låst av en test og har holdt gjennom én utgivelse: en overflatetest og en test av skjemaenes portabilitet fastlåser verktøynavn, argumenter og skjemaer, og en CI-jobb kontrollerer den med en annen klient. Til da står den utenfor kontrakten.
 
 ## Ikke planlagt
 

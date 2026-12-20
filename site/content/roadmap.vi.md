@@ -15,7 +15,7 @@ Một bản phát hành chính, vì cả hai mục dưới đây sẽ trở thà
 - Cập nhật trở thành “tải bản phát hành mới”, kèm ghi chú những gì đã đổi, và không còn cần phiên bản ứng dụng mới.
 - Một thông báo tùy chọn khi có danh sách mới. Mặc định tắt và chỉ hỏi một lần. Bật lên nghĩa là ứng dụng tải một tệp nhỏ nhiều nhất một lần mỗi ngày, và [trang quyền riêng tư](/vi/privacy/) sẽ nói rõ điều đó. Nếu không bật, sẽ không có gì được liên hệ trừ khi bạn nhấn nút cập nhật.
 
-**Máy chủ MCP không còn thử nghiệm.** `delistd mcp` sẽ ổn định khi tên công cụ và đối số không đổi qua vài bản phát hành nhỏ. Cho đến lúc đó nó nằm ngoài cam kết.
+**Máy chủ MCP không còn thử nghiệm.** `delistd mcp` sẽ ổn định khi được khóa bằng một bài kiểm thử và đã trụ qua một bản phát hành: một kiểm thử bề mặt và một kiểm thử tính di động của lược đồ cố định tên công cụ, đối số và lược đồ, và một job CI kiểm tra nó bằng một máy khách thứ hai. Cho đến lúc đó nó nằm ngoài cam kết.
 
 ## Không có kế hoạch
 

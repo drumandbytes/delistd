@@ -15,7 +15,7 @@ Főverzió, mert az alábbi két pont a [stabilitási szerződés](https://githu
 - A frissítés annyi lesz: „töltse le az új kiadást”, a változások leírásával, és nem kell hozzá új alkalmazásverzió.
 - Választható értesítés arról, hogy új lista jelent meg. Alapból ki van kapcsolva, és egyszer rákérdez. Bekapcsolva az alkalmazás legfeljebb naponta egyszer letölt egy kis fájlt, és az [adatvédelmi oldal](/hu/privacy/) ezt ki fogja mondani. Nélküle az alkalmazás sehová sem kapcsolódik, amíg Ön meg nem nyomja a frissítés gombot.
 
-**Az MCP-kiszolgáló kikerül a kísérleti állapotból.** A `delistd mcp` stabil lesz, ha az eszközök nevei és argumentumai több kisebb kiadáson át változatlanok maradnak. Addig a szerződésen kívül marad.
+**Az MCP-kiszolgáló kikerül a kísérleti állapotból.** A `delistd mcp` stabil lesz, ha egy teszt rögzíti, és kitart egy kiadáson át: egy felületi teszt és egy sémahordozhatósági teszt rögzíti az eszközök nevét, argumentumait és sémáit, egy CI-feladat pedig egy második klienssel ellenőrzi. Addig a szerződésen kívül marad.
 
 ## Nem tervezett
 

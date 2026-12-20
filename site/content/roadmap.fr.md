@@ -15,7 +15,7 @@ Une version majeure, car les deux points ci-dessous entrent dans le [contrat de 
 - La mise à jour devient « récupérer la nouvelle version », avec un résumé de ce qui a changé, sans nouvelle version de l'application.
 - Une notification facultative quand une nouvelle liste est publiée. Elle est désactivée par défaut et ne demande qu'une fois. L'activer signifie que l'application récupère un petit fichier au plus une fois par jour, et la [page de confidentialité](/fr/privacy/) le dira. Sans elle, rien n'est contacté tant que vous n'appuyez pas sur le bouton de mise à jour.
 
-**Le serveur MCP sort du statut expérimental.** `delistd mcp` devient stable quand les noms et arguments de ses outils sont restés inchangés pendant plusieurs versions mineures. D'ici là, il reste hors du contrat.
+**Le serveur MCP sort du statut expérimental.** `delistd mcp` devient stable quand il est verrouillé par un test et a tenu une version : un test de surface et un test de portabilité des schémas figent les noms des outils, les arguments et les schémas, et une tâche CI le vérifie avec un second client. D'ici là, il reste hors du contrat.
 
 ## Non prévu
 

@@ -15,7 +15,7 @@ Ein Hauptrelease, weil beide Punkte unten Teil des [Stabilitätsvertrags](https:
 - Aktualisieren heißt dann „das neue Release holen“, mit einem Hinweis, was sich geändert hat, und braucht keine neue App-Version mehr.
 - Ein optionaler Hinweis, dass eine neue Liste erschienen ist. Er ist standardmäßig aus und fragt einmal nach. Wer ihn einschaltet, lässt die App höchstens einmal täglich eine kleine Datei abrufen; die [Datenschutzseite](/de/privacy/) wird das sagen. Ohne ihn wird nichts kontaktiert, solange Sie nicht auf die Aktualisieren-Schaltfläche drücken.
 
-**MCP-Server verlässt den experimentellen Status.** `delistd mcp` wird stabil, sobald Toolnamen und Argumente mehrere Minor-Releases lang unverändert geblieben sind. Bis dahin bleibt er außerhalb des Vertrags.
+**MCP-Server verlässt den experimentellen Status.** `delistd mcp` wird stabil, sobald er durch einen Test festgeschrieben ist und ein Release überstanden hat: ein Oberflächentest und ein Schema-Portabilitätstest legen Toolnamen, Argumente und Schemas fest, und ein CI-Job prüft ihn mit einem zweiten Client. Bis dahin bleibt er außerhalb des Vertrags.
 
 ## Nicht geplant
 
