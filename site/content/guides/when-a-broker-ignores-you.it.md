@@ -1,6 +1,6 @@
 ---
 title: "Quando un broker la ignora"
-description: "Quando un data broker ignora la sua richiesta: termini, prove da conservare e come presentare reclamo a un’autorità di controllo, con cosa aspettarsi."
+description: "Quando un data broker ignora la sua richiesta: termini, prove da conservare e come proporre reclamo a un’autorità di controllo, con cosa aspettarsi."
 ---
 
 La maggior parte dei broker si adegua appena riceve una richiesta: bastano la richiesta stessa e la responsabilità che ne deriva. Alcuni no, e questo è il percorso di escalation.
@@ -12,12 +12,12 @@ La maggior parte dei broker si adegua appena riceve una richiesta: bastano la ri
   i motivi, entro il primo mese.
 - GDPR del Regno Unito: lo stesso, un mese, prorogabile di due.
 - CCPA (California): 45 giorni, prorogabili una sola volta fino a un totale di
-  90 con preavviso.
+  90 previa comunicazione.
 - Altre leggi statali USA: in genere 45 giorni (alcune 30), spesso con una
   proroga.
 
-Un automatico «abbiamo ricevuto la sua email» non è una risposta. Il termine è
-scaduto quando il periodo trascorre senza una risposta nel merito, senza
+Un messaggio automatico del tipo «abbiamo ricevuto la sua email» non è una risposta. Il termine è
+scaduto quando il periodo trascorre senza una risposta di merito, senza
 conferma di cancellazione e senza un rifiuto motivato.
 
 ## 2. Conservi le prove
@@ -25,7 +25,7 @@ conferma di cancellazione e senza un rifiuto motivato.
 Esegua `delistd export`. Produce un unico documento per ogni broker: cosa è
 stato inviato e quando, una copia della richiesta, ogni risposta con la sua
 data, la fase attuale della pipeline e un elenco esplicito dei titolari che sono
-**oltre il termine senza una risposta nel merito**. `--format html` si stampa
+**oltre il termine senza una risposta di merito**. Il termine decorre dal primo invio successivo all'ultima risposta di merito del broker; i reinvii automatici non lo fanno ripartire. `--format html` si stampa
 bene in PDF, da allegare a un reclamo.
 
 Un reclamo è più solido se può mostrare:
@@ -43,22 +43,22 @@ del suo provider di posta; conservi anche quella.
 
 ## 3. Scelga l'autorità di controllo giusta
 
-Ai sensi dell'articolo 77 del GDPR può presentare reclamo all'autorità per la
+Ai sensi dell'articolo 77 del GDPR può proporre reclamo all'autorità per la
 protezione dei dati del Paese UE/SEE in cui risiede, in cui lavora o in cui si è
 verificata la violazione, a sua scelta. La [pagina delle autorità](/it/authorities/)
 le elenca tutte; `delistd export` indica anche quella del suo Paese.
 
-- Broker transfrontalieri: presenta comunque il reclamo alla sua autorità
+- Broker transfrontalieri: propone comunque il reclamo alla sua autorità
   *locale*. Per un'azienda che opera in più Paesi UE, quell'autorità si
   coordina con l'autorità «capofila» del broker secondo il meccanismo dello
-  sportello unico; non deve scoprire quale sia né presentare reclamo all'estero.
+  sportello unico; non deve scoprire quale sia né proporre reclamo all'estero.
 - Germania: per un reclamo contro un'azienda privata, ci si rivolge
   all'autorità di controllo del proprio Land, non al BfDI federale. Il sito del
   BfDI rimanda all'elenco delle 16 autorità dei Länder.
-- Regno Unito: presenti reclamo all'ICO su
+- Regno Unito: proponga reclamo all'ICO su
   [ico.org.uk/make-a-complaint](https://ico.org.uk/make-a-complaint/).
 
-## 4. Presenti il reclamo
+## 4. Proponga il reclamo
 
 Ogni autorità accetta reclami gratuitamente, per lo più tramite un modulo
 online. Includa:
@@ -110,7 +110,7 @@ rappresentative ai sensi dell'articolo 80.
   cancellazione a tutti i data broker registrati tramite la piattaforma DROP
   dello Stato ([privacy.ca.gov/drop](https://privacy.ca.gov/drop/)). I broker
   devono elaborare le richieste dal 1° agosto 2026 e hanno 90 giorni per
-  cancellare dopo aver trovato la corrispondenza. La usi per prima, poi insegua i
+  cancellare dopo aver trovato la corrispondenza. La usi per prima, poi solleciti i
   singoli broker che la ignorano.
 
 ---

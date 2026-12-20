@@ -15,7 +15,7 @@ Sì. Lo strumento, l'elenco dei broker e la documentazione sono rilasciati con l
 
 ### Dove vanno i miei dati?
 
-I suoi dati restano sul suo computer. Le richieste partono dal suo account di posta e arrivano ai broker, che è lo scopo dello strumento. Nulla arriva al progetto Delistd: nessun account, nessuna sincronizzazione, nessuna telemetria. La [pagina sulla privacy](/it/privacy/) contiene i dettagli.
+I suoi dati restano sul suo computer. Le richieste partono dal suo account di posta e arrivano ai broker. Nulla arriva al progetto Delistd: nessun account, nessuna sincronizzazione, nessuna telemetria. La [pagina sulla privacy](/it/privacy/) contiene i dettagli.
 
 ### Servono competenze tecniche?
 
@@ -43,15 +43,65 @@ Allora usi l'opzione «inviare da sé». Delistd prepara ogni email e lei la inv
 
 ### I broker cancelleranno tutto?
 
-Non tutti, e nessuno può prometterlo. Alcuni agiscono in fretta, altri chiedono un modulo o un documento d'identità, altri non rispondono mai. Delistd registra cosa ha risposto ciascuno e invia di nuovo la richiesta a intervalli regolari, perché i broker reinseriscono le persone. Se un broker ignora la scadenza, il rapporto di esportazione è la sua prova per un reclamo all'autorità per la protezione dei dati. Veda [quando un broker la ignora](/it/guides/when-a-broker-ignores-you/).
+Non tutti, e nessuno può prometterlo. Alcuni agiscono in fretta, altri chiedono un modulo o un documento d'identità, altri non rispondono mai. Delistd registra cosa ha risposto ciascuno e invia di nuovo la richiesta a intervalli regolari, perché i broker reinseriscono le persone. Se un broker ignora il termine, il rapporto di esportazione è la sua prova per un reclamo all'autorità per la protezione dei dati. Veda [quando un broker la ignora](/it/guides/when-a-broker-ignores-you/).
 
 ### Quanto tempo ci vuole?
 
-Ai sensi del GDPR un broker deve rispondere entro un mese, termine prorogabile nei casi complessi. La legge californiana concede 45 giorni. Le risposte arrivano nell'arco di settimane, quindi il primo invio è l'inizio, non la fine.
+Ai sensi del GDPR un broker deve rispondere entro un mese, termine prorogabile nei casi complessi. La legge californiana concede 45 giorni. Le risposte arrivano nell'arco di settimane, quindi metta in conto di dover inviare di nuovo.
 
 ### Delistd trova dove si trovano i miei dati?
 
 No. Invia richieste ai broker del suo elenco. Non cerca i suoi dati sul web e non può verificare che un broker abbia davvero cancellato qualcosa: può solo registrare ciò che ha dichiarato.
+
+## L'elenco e le lettere
+
+### Quanti broker ci sono nell'elenco?
+
+Più di 1.300: 1.346 voci alla versione 3.2. 1.069 hanno un indirizzo email a cui Delistd scrive. 277 non ne hanno: 228 di queste hanno un modulo di opt-out che compila lei, e 49 oggi non hanno alcun canale funzionante. Circa 230 voci detengono i dati di un solo Paese e vengono saltate per i profili di altri Paesi. Un elenco più piccolo, controllato a mano, di 81 broker è disponibile con `send --list verified`. L'[elenco dei broker](/it/brokers/) li mostra tutti.
+
+### Quale lettera viene inviata?
+
+Quella del suo Paese: la lettera GDPR per UE, SEE e Regno Unito, altrimenti il modello che ha scelto. California e Colorado hanno la propria (CCPA e Colorado Privacy Act), e Brasile, Messico, Argentina e Sudafrica ricevono una lettera basata sulla propria legge. Veda [lettere e autorità](/templates/).
+
+### Quali lingue sono supportate?
+
+L'interfaccia è disponibile in 35 lingue. Le lettere GDPR partono nella lingua del broker quando esiste una traduzione (24 lingue, inglese compreso), e le lettere di reclamo sono redatte in 24 lingue. Veda [lingue](/languages/).
+
+### A chi propongo reclamo se un broker mi ignora?
+
+Alla sua autorità per la protezione dei dati. Delistd ne elenca 58 in tutto il mondo, e `delistd export` e `delistd complaint` usano quella del suo Paese. Veda [quando un broker la ignora](/it/guides/when-a-broker-ignores-you/).
+
+### Posso fidarmi di una risposta che dice che i miei dati sono stati cancellati?
+
+Solo nella misura in cui il mittente può essere verificato. Una risposta che dichiara l'avvenuta cancellazione o «nessun dato conservato» modifica lo stato della richiesta solo se il server di posta ricevente ha garantito per il mittente o se la risposta cita il suo messaggio. Altrimenti Delistd la conserva, la segnala perché lei la legga e lascia lo stato invariato. Inoltre non può confermare che un broker abbia davvero cancellato qualcosa.
+
+### C'è un limite al numero di email inviate?
+
+Sì. 450 per ogni periodo mobile di 24 ore per impostazione predefinita, contate per l'intera casella: due profili che inviano dallo stesso account condividono il limite. I broker ancora nel periodo di attesa vengono saltati (31 giorni se non hanno risposto, 180 se hanno confermato la cancellazione o non detengono dati), e rieseguendo `delistd send` si riprende da dove ci si era fermati.
+
+### Perché un aggiornamento dell'elenco è stato rifiutato?
+
+Un aggiornamento dell'elenco dei broker in cui più del 20% delle voci ha cambiato indirizzo email, link di opt-out o sito web, oppure è stato aggiunto o rimosso, viene rifiutato, perché è l'elenco a decidere dove vengono spediti i suoi dati personali. Se se lo aspetta (vale anche per un aggiornamento legittimo di grandi dimensioni), esegua `delistd update-brokers --force`; il pulsante dell'interfaccia web non forza mai l'aggiornamento.
+
+## Account che elimina lei
+
+### Delistd elimina il mio account Facebook, Amazon o Spotify?
+
+No. Questi servizi non accettano email di rimozione. La [checklist degli account](/accounts/) comprende 1.589 servizi, con la pagina in cui si elimina l'account o si chiede la cancellazione dei propri dati, per categoria e per Paese. Ogni link lo apre lei.
+
+### Può scrivere a un servizio al posto mio?
+
+Per dieci servizi la cui pagina indica di inviare la richiesta via email, sì, ma solo se lo attiva (Impostazioni, Checklist degli account), solo per gli account che ha segnato come suoi e solo dopo che ha letto e inviato la bozza. L'indirizzo è quello fissato nella checklist, un servizio riceve al massimo un'email ogni 25 giorni e l'automazione non le invia mai. Le risposte vengono associate all'account e mostrate lì.
+
+### Che cosa succede a quelle risposte nella mia casella?
+
+Lo decide lei: archiviarle nella cartella Delistd (impostazione predefinita), segnarle come lette, etichettarle in Gmail lasciandole nella posta in arrivo, oppure lasciarle dove sono.
+
+## Sicurezza
+
+### È sicuro lasciare in esecuzione l'interfaccia web?
+
+Ascolta solo su localhost e non ha un login, quindi la lasci così. Le password di posta sono cifrate con una chiave legata al suo computer e possono essere protette da una passphrase. La [pagina sulla sicurezza](/it/security/) spiega che cosa viene conservato e a che cosa serve ciascun controllo.
 
 ## Sessioni di configurazione a pagamento
 
@@ -74,6 +124,6 @@ Riceve un preventivo con il prezzo finale, poi concordiamo una data via email e 
 
 ### Offrite una versione in hosting?
 
-No, ed è una scelta deliberata. Una copia in hosting significherebbe custodire le credenziali della sua casella e i suoi dati personali. Farlo sul suo computer lascia entrambi a lei.
+No. Una copia in hosting significherebbe custodire le credenziali della sua casella e i suoi dati personali, quindi Delistd funziona sul suo computer.
 
-Manca qualcosa in questa pagina, o vuole dirci in poche parole come le è andata con Delistd? Usi il [modulo di feedback su GitHub](https://github.com/drumandbytes/delistd/issues/new?template=feedback.yml), oppure scriva a [{{< param supportEmail >}}](mailto:{{< param supportEmail >}}) se non usa GitHub. Se Delistd le è stato utile, una stella su [GitHub](https://github.com/drumandbytes/delistd) o una condivisione aiuta a farlo conoscere a più persone.
+Manca qualcosa in questa pagina, o vuole dirci in poche parole come le è andata con Delistd? Usi il [modulo di feedback su GitHub](https://github.com/drumandbytes/delistd/issues/new?template=feedback.yml), oppure scriva a [{{< param supportEmail >}}](mailto:{{< param supportEmail >}}) se non usa GitHub.

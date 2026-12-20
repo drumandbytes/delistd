@@ -30,13 +30,14 @@ Basta una breve email. Deve:
    cancellazione ai sensi dell'**articolo 17 del GDPR** e vuole che tutti i dati
    personali che la riguardano vengano cancellati.
 3. **Chiedere una conferma scritta** a cancellazione avvenuta.
-4. Facoltativamente, citare l'**articolo 19**: il broker deve anche comunicare a
-   tutti i soggetti a cui ha venduto o ceduto i suoi dati di cancellarli e, se
-   lo chiede, deve indicare chi sono questi destinatari.
+4. Facoltativamente, citare l'**articolo 19**: il broker deve anche comunicare
+   la cancellazione a tutti i soggetti a cui ha venduto o ceduto i suoi dati
+   (salvo che ciò si riveli impossibile o implichi uno sforzo sproporzionato)
+   e, se lo chiede, deve indicare chi sono questi destinatari.
 
 Non è tenuto a fornire alcun motivo. «I dati non sono più necessari rispetto
 alle finalità per cui sono stati raccolti» e «mi oppongo al trattamento»
-(articolo 17, paragrafo 1, lettere a e c) valgono entrambi, per impostazione
+(articolo 17, paragrafo 1, lettere a) e c)) valgono entrambi, per impostazione
 predefinita, nei confronti di un broker.
 
 Il modello `gdpr` di Delistd copre tutto questo. Per inviarlo da sé, esegua
@@ -45,7 +46,7 @@ web) e incolli il risultato nel suo client di posta.
 
 ## A chi inviarla
 
-All'indirizzo privacy o di protezione dei dati del broker. L'[elenco dei broker](/brokers/)
+All'indirizzo privacy o di protezione dei dati del broker. L'[elenco dei broker](/it/brokers/)
 indica l'indirizzo che Delistd ha registrato per ciascuno; se un broker accetta
 richieste solo tramite un modulo web o un portale dedicato, viene mostrato
 invece quel link. Usare il loro modulo va bene; il termine di legge è lo stesso.
@@ -106,7 +107,7 @@ risposta scritta «nessun dato» è già di per sé una prova utile.
 - **Articolo 15 (accesso)**: chieda quali dati detengono e con chi li hanno
   condivisi, prima di una richiesta di cancellazione o insieme a essa.
 - **Articolo 21 (opposizione)**: per il trattamento a fini di marketing diretto
-  può opporsi in modo assoluto, e il titolare deve cessare; non esiste alcuna
+  può opporsi in modo assoluto, e il titolare deve cessare il trattamento; non esiste alcuna
   deroga.
 
 ## Se la ignorano

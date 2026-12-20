@@ -3,7 +3,7 @@ title: "Opt-out dai data broker pubblicitari"
 description: "La lunga coda di broker di adtech e di arricchimento dati che comprano e vendono gli ID dei suoi dispositivi e i suoi recapiti, e perché una sola email ben scritta basta per la maggior parte."
 ---
 
-La maggior parte delle aziende nell'[elenco dei broker](/brokers/) non sono siti
+La maggior parte delle aziende nell'[elenco dei broker](/it/brokers/) non sono siti
 di ricerca di persone; sono **broker pubblicitari e di arricchimento dati**:
 acquistano, arricchiscono e rivendono profili di marketing (interessi,
 intenzione di acquisto, posizione approssimativa, caratteristiche del nucleo
@@ -38,6 +38,6 @@ più spesso una.
 
 Per i broker contrassegnati **device-id-only**, l'azione utile non è un'email: è
 reimpostare l'identificatore pubblicitario sul suo telefono (iOS: Impostazioni →
-Privacy → Tracciamento / Pubblicità di Apple; Android: Impostazioni → Privacy →
+Privacy e sicurezza → Tracciamento / Pubblicità Apple; Android: Impostazioni → Privacy →
 Annunci) e rifiutare la personalizzazione degli annunci. Quelle pagine hanno i
 dettagli.
