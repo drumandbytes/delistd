@@ -203,7 +203,6 @@
  "Days to look back": "Antal dagar att gå tillbaka",
  "Default Template": "Standardmall",
  "Delete": "Ta bort",
- "Delete ALL send history (sent + failed + pending records)? This cannot be undone. Your broker database and settings are not affected.": "Radera ALL sändningshistorik (skickade + misslyckade + väntande poster)? Detta kan inte ångras. Din datamäklardatabas och dina inställningar påverkas inte.",
  "Delete all failed records? This cannot be undone.": "Radera alla misslyckade poster? Detta kan inte ångras.",
  "Delete {} for this profile? This cannot be undone. Your broker database and settings are not affected.": "Ta bort {} för den här profilen? Detta kan inte ångras. Din datamäklardatabas och dina inställningar påverkas inte.",
  "Deleted": "Raderat",

@@ -203,7 +203,6 @@
  "Days to look back": "За сколько дней проверять",
  "Default Template": "Шаблон по умолчанию",
  "Delete": "Удалить",
- "Delete ALL send history (sent + failed + pending records)? This cannot be undone. Your broker database and settings are not affected.": "Удалить ВСЮ историю отправок (отправленные, неудачные и ожидающие записи)? Это нельзя отменить. База брокеров и настройки не затрагиваются.",
  "Delete all failed records? This cannot be undone.": "Удалить все неудачные записи? Это нельзя отменить.",
  "Delete {} for this profile? This cannot be undone. Your broker database and settings are not affected.": "Удалить {} для этого профиля? Это действие нельзя отменить. База брокеров и настройки не затрагиваются.",
  "Deleted": "Удалено",

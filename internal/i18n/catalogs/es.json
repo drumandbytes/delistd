@@ -203,7 +203,6 @@
  "Days to look back": "Días hacia atrás",
  "Default Template": "Plantilla predeterminada",
  "Delete": "Eliminar",
- "Delete ALL send history (sent + failed + pending records)? This cannot be undone. Your broker database and settings are not affected.": "¿Eliminar TODO el historial de envíos (registros enviados + fallidos + pendientes)? Esta acción no se puede deshacer. Su base de datos de corredores y su configuración no se ven afectadas.",
  "Delete all failed records? This cannot be undone.": "¿Eliminar todos los registros fallidos? Esta acción no se puede deshacer.",
  "Delete {} for this profile? This cannot be undone. Your broker database and settings are not affected.": "¿Eliminar {} de este perfil? Esta acción no se puede deshacer. Su base de datos de corredores y sus ajustes no se ven afectados.",
  "Deleted": "Eliminada",

@@ -203,7 +203,6 @@
  "Days to look back": "Mitu päeva tagasi vaadata",
  "Default Template": "Vaikemall",
  "Delete": "Kustuta",
- "Delete ALL send history (sent + failed + pending records)? This cannot be undone. Your broker database and settings are not affected.": "Kustutada KOGU saatmisajalugu (saadetud, ebaõnnestunud ja ootel kirjed)? Seda ei saa tagasi võtta. Teie andmevahendajate andmebaas ja seaded jäävad puutumata.",
  "Delete all failed records? This cannot be undone.": "Kustutada kõik ebaõnnestunud kirjed? Seda ei saa tagasi võtta.",
  "Delete {} for this profile? This cannot be undone. Your broker database and settings are not affected.": "Kas kustutada {} selle profiili jaoks? Seda ei saa tagasi võtta. Teie andmevahendajate andmebaasi ja seadeid see ei mõjuta.",
  "Deleted": "Kustutatud",

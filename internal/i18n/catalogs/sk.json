@@ -203,7 +203,6 @@
  "Days to look back": "Počet dní spätne",
  "Default Template": "Predvolená šablóna",
  "Delete": "Odstrániť",
- "Delete ALL send history (sent + failed + pending records)? This cannot be undone. Your broker database and settings are not affected.": "Odstrániť VŠETKU históriu odosielania (odoslané + neúspešné + čakajúce záznamy)? Túto akciu nemožno vrátiť. Vaša databáza sprostredkovateľov a nastavenia zostanú nedotknuté.",
  "Delete all failed records? This cannot be undone.": "Odstrániť všetky neúspešné záznamy? Túto akciu nemožno vrátiť.",
  "Delete {} for this profile? This cannot be undone. Your broker database and settings are not affected.": "Odstrániť {} pre tento profil? Túto akciu nemožno vrátiť. Vaša databáza sprostredkovateľov a nastavenia zostanú nedotknuté.",
  "Deleted": "Odstránené",

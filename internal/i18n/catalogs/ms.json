@@ -203,7 +203,6 @@
  "Days to look back": "Bilangan hari untuk disemak ke belakang",
  "Default Template": "Templat Lalai",
  "Delete": "Padam",
- "Delete ALL send history (sent + failed + pending records)? This cannot be undone. Your broker database and settings are not affected.": "Padam SEMUA sejarah penghantaran (rekod dihantar + gagal + belum selesai)? Tindakan ini tidak boleh dibuat asal. Pangkalan data broker dan tetapan anda tidak terjejas.",
  "Delete all failed records? This cannot be undone.": "Padam semua rekod yang gagal? Tindakan ini tidak boleh dibuat asal.",
  "Delete {} for this profile? This cannot be undone. Your broker database and settings are not affected.": "Padam {} untuk profil ini? Ini tidak boleh dibuat asal. Pangkalan data broker dan tetapan anda tidak terjejas.",
  "Deleted": "Dipadam",

@@ -203,7 +203,6 @@
  "Days to look back": "Dias a verificar",
  "Default Template": "Modelo predefinido",
  "Delete": "Eliminar",
- "Delete ALL send history (sent + failed + pending records)? This cannot be undone. Your broker database and settings are not affected.": "Eliminar TODO o histórico de envios (registos enviados + falhados + pendentes)? Esta ação não pode ser anulada. A sua base de dados de corretores e as definições não são afetadas.",
  "Delete all failed records? This cannot be undone.": "Eliminar todos os registos falhados? Esta ação não pode ser anulada.",
  "Delete {} for this profile? This cannot be undone. Your broker database and settings are not affected.": "Eliminar {} deste perfil? Esta ação não pode ser anulada. A sua base de dados de corretores e as definições não são afetadas.",
  "Deleted": "Eliminado",

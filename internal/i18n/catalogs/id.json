@@ -203,7 +203,6 @@
  "Days to look back": "Jumlah hari ke belakang",
  "Default Template": "Templat Default",
  "Delete": "Hapus",
- "Delete ALL send history (sent + failed + pending records)? This cannot be undone. Your broker database and settings are not affected.": "Hapus SEMUA riwayat pengiriman (catatan terkirim + gagal + tertunda)? Tindakan ini tidak dapat dibatalkan. Basis data broker dan pengaturan Anda tidak terpengaruh.",
  "Delete all failed records? This cannot be undone.": "Hapus semua catatan yang gagal? Tindakan ini tidak dapat dibatalkan.",
  "Delete {} for this profile? This cannot be undone. Your broker database and settings are not affected.": "Hapus {} untuk profil ini? Tindakan ini tidak dapat dibatalkan. Basis data broker dan pengaturan Anda tidak terpengaruh.",
  "Deleted": "Dihapus",

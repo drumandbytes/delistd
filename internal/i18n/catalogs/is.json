@@ -203,7 +203,6 @@
  "Days to look back": "Fjöldi daga aftur í tímann",
  "Default Template": "Sjálfgefið sniðmát",
  "Delete": "Eyða",
- "Delete ALL send history (sent + failed + pending records)? This cannot be undone. Your broker database and settings are not affected.": "Eyða ALLRI sendingarsögu (sendar, misheppnaðar og óafgreiddar færslur)? Ekki er hægt að afturkalla þetta. Gagnagrunnur gagnamiðlara og stillingar þínar haldast óbreyttar.",
  "Delete all failed records? This cannot be undone.": "Eyða öllum misheppnuðum skrám? Ekki er hægt að afturkalla þetta.",
  "Delete {} for this profile? This cannot be undone. Your broker database and settings are not affected.": "Eyða {} fyrir þennan prófíl? Þetta er ekki hægt að afturkalla. Gagnagrunnur gagnamiðlara og stillingar verða ekki fyrir áhrifum.",
  "Deleted": "Eytt",

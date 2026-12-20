@@ -203,7 +203,6 @@
  "Days to look back": "Broj dana unatrag",
  "Default Template": "Zadani predložak",
  "Delete": "Izbrišite",
- "Delete ALL send history (sent + failed + pending records)? This cannot be undone. Your broker database and settings are not affected.": "Izbrisati SVU povijest slanja (poslane + neuspjele + zapise na čekanju)? Ovo se ne može poništiti. Vaša baza posrednika i postavke nisu zahvaćene.",
  "Delete all failed records? This cannot be undone.": "Izbrisati sve neuspjele zapise? Ovo se ne može poništiti.",
  "Delete {} for this profile? This cannot be undone. Your broker database and settings are not affected.": "Izbrisati {} za ovaj profil? Ovo se ne može poništiti. Vaša baza posrednika i postavke nisu zahvaćene.",
  "Deleted": "Izbrisano",

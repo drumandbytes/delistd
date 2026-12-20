@@ -203,7 +203,6 @@
  "Days to look back": "回溯天数",
  "Default Template": "默认模板",
  "Delete": "删除",
- "Delete ALL send history (sent + failed + pending records)? This cannot be undone. Your broker database and settings are not affected.": "删除所有发送历史（已发送、失败和待处理的记录）？此操作无法撤销。您的经纪商数据库和设置不受影响。",
  "Delete all failed records? This cannot be undone.": "删除所有失败记录？此操作无法撤销。",
  "Delete {} for this profile? This cannot be undone. Your broker database and settings are not affected.": "为此档案删除{}？此操作无法撤销。您的数据经纪商数据库和设置不受影响。",
  "Deleted": "已删除",

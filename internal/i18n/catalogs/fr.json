@@ -203,7 +203,6 @@
  "Days to look back": "Nombre de jours à remonter",
  "Default Template": "Modèle par défaut",
  "Delete": "Supprimer",
- "Delete ALL send history (sent + failed + pending records)? This cannot be undone. Your broker database and settings are not affected.": "Supprimer TOUT l'historique d'envoi (enregistrements envoyés + échoués + en attente) ? Cette action est irréversible. Votre base de courtiers et vos paramètres ne sont pas affectés.",
  "Delete all failed records? This cannot be undone.": "Supprimer tous les enregistrements échoués ? Cette action est irréversible.",
  "Delete {} for this profile? This cannot be undone. Your broker database and settings are not affected.": "Supprimer {} pour ce profil ? Cette action est irréversible. Votre base de courtiers et vos paramètres ne sont pas affectés.",
  "Deleted": "Supprimé",

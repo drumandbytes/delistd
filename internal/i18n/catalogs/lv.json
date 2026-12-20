@@ -203,7 +203,6 @@
  "Days to look back": "Cik dienu atpakaļ skatīties",
  "Default Template": "Noklusējuma veidne",
  "Delete": "Dzēst",
- "Delete ALL send history (sent + failed + pending records)? This cannot be undone. Your broker database and settings are not affected.": "Dzēst VISU sūtīšanas vēsturi (nosūtītos, neizdevušos un gaidošos ierakstus)? To nevar atsaukt. Jūsu brokeru datubāze un iestatījumi netiek skarti.",
  "Delete all failed records? This cannot be undone.": "Dzēst visus neizdevušos ierakstus? To nevar atsaukt.",
  "Delete {} for this profile? This cannot be undone. Your broker database and settings are not affected.": "Dzēst {} šim profilam? To nevar atsaukt. Jūsu brokeru datubāze un iestatījumi netiek skarti.",
  "Deleted": "Dzēsts",
