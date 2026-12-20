@@ -26,7 +26,7 @@ Một bản phát hành chính, vì cả hai mục dưới đây sẽ trở thà
 
 - **Một hệ thống thiết kế.** Một bộ thành phần và token được ghi chép, một trang hướng dẫn phong cách hiển thị từng thành phần ở mọi trạng thái, và kiểm tra khả năng truy cập trong CI. Giao diện đã có sẵn các phần này; việc này sẽ ghi lại và giữ chúng nhất quán.
 - **Tùy chọn giao diện.** Thêm lựa chọn về cách giao diện trông và hoạt động. Cụ thể là gì vẫn còn bỏ ngỏ; hãy cho chúng tôi biết trong Discussions.
-- **Mac App Store, iPhone và iPad.** Đang tìm hiểu. Một ứng dụng Mac chạy trong sandbox bao quanh giao diện web có thể hạn chế tự động hóa trình duyệt và các lần chạy theo lịch. iPhone và iPad khó hơn: iOS không cho ứng dụng chạy nền như cách Delistd theo dõi hộp thư của bạn, nên đó sẽ là một ứng dụng khác chứ không phải bản chuyển đổi. Hiện tại đây là nghiên cứu. Bản tải xuống có chữ ký và được công chứng (notarized) ngoài cửa hàng sẽ đến trước; bản thân cửa hàng vẫn chỉ là nghiên cứu.
+- **Mac App Store, iPhone và iPad.** Hiện tại đây là nghiên cứu. Một ứng dụng Mac chạy trong sandbox bao quanh giao diện web có thể hạn chế tự động hóa trình duyệt và các lần chạy theo lịch. iPhone và iPad khó hơn: iOS không cho ứng dụng chạy nền như cách Delistd theo dõi hộp thư của bạn. Bản tải xuống có chữ ký và được công chứng (notarized) ngoài cửa hàng sẽ đến trước.
 
 ## Mới phát hành
 

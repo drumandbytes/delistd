@@ -26,7 +26,7 @@ Pääversio, koska molemmista alla olevista tulee osa [vakaussopimusta](https://
 
 - **Suunnittelujärjestelmä.** Dokumentoitu joukko komponentteja ja tokeneita, tyyliopassivu, joka näyttää jokaisen kaikissa tiloissa, ja saavutettavuustarkistus CI:ssä. Käyttöliittymässä on jo palaset; tämä kirjaisi ne ylös ja pitäisi ne yhdenmukaisina.
 - **Käyttöliittymäasetukset.** Lisää valintoja siitä, miltä käyttöliittymä näyttää ja miten se toimii. Mitkä, on auki; kerro meille Discussions-palstalla.
-- **Mac App Store, iPhone ja iPad.** Selvityksessä. Hiekkalaatikossa toimiva Mac-sovellus verkkokäyttöliittymän ympärillä voisi rajoittaa selainautomaatiota ja ajastettuja ajoja. iPhone ja iPad ovat vaikeampia: iOS ei anna sovelluksen pyöriä taustalla niin kuin Delistd seuraa postilaatikkoasi, joten se olisi eri sovellus eikä siirros. Toistaiseksi tämä on tutkimusta. Allekirjoitetut ja notarisoidut lataukset Storen ulkopuolella tulevat ensin; itse Store pysyy tutkimuksena.
+- **Mac App Store, iPhone ja iPad.** Toistaiseksi tämä on tutkimusta. Hiekkalaatikossa toimiva Mac-sovellus verkkokäyttöliittymän ympärillä voisi rajoittaa selainautomaatiota ja ajastettuja ajoja. iPhone ja iPad ovat vaikeampia: iOS ei anna sovelluksen pyöriä taustalla niin kuin Delistd seuraa postilaatikkoasi. Allekirjoitetut ja notarisoidut lataukset Storen ulkopuolella tulevat ensin.
 
 ## Äskettäin julkaistu
 

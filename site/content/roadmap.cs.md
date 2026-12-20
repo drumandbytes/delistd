@@ -26,7 +26,7 @@ Hlavní vydání, protože oba body níže se stanou součástí [smlouvy o stab
 
 - **Návrhový systém.** Zdokumentovaná sada komponent a tokenů, stránka stylového průvodce, která ukáže každou ve všech stavech, a kontrola přístupnosti v CI. Rozhraní už má potřebné díly; tohle by je sepsalo a udrželo jednotné.
 - **Předvolby rozhraní.** Více voleb, jak rozhraní vypadá a chová se. Které, je otevřené; napište nám v Discussions.
-- **Mac App Store, iPhone a iPad.** Zkoumá se. Mac aplikace v izolovaném prostředí kolem webového rozhraní může omezit automatizaci prohlížeče a plánovaná spuštění. iPhone a iPad jsou těžší: iOS nedovolí aplikaci běžet na pozadí tak, jak Delistd hlídá vaši schránku, takže by šlo o jinou aplikaci, ne o port. Zatím je to výzkum. Nejdřív přijdou podepsané a notarizované stahování mimo Store; samotný Store zůstává výzkumem.
+- **Mac App Store, iPhone a iPad.** Zatím je to výzkum. Mac aplikace v izolovaném prostředí kolem webového rozhraní může omezit automatizaci prohlížeče a plánovaná spuštění. iPhone a iPad jsou těžší: iOS nedovolí aplikaci běžet na pozadí tak, jak Delistd hlídá vaši schránku. Nejdřív přijdou podepsané a notarizované stahování mimo Store.
 
 ## Nedávno vydáno
 

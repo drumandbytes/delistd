@@ -26,7 +26,7 @@ Een grote release, omdat beide punten hieronder onderdeel worden van het [stabil
 
 - **Een designsysteem.** Een gedocumenteerde set componenten en tokens, een stijlgidspagina die elk onderdeel in elke toestand toont, en een toegankelijkheidscontrole in de CI. De interface heeft de onderdelen al; dit zou ze vastleggen en consistent houden.
 - **Interfacevoorkeuren.** Meer keuzes over hoe de interface eruitziet en zich gedraagt. Welke is nog open; vertel het ons in de Discussions.
-- **Mac App Store, iPhone en iPad.** Wordt onderzocht. Een Mac-app in een sandbox rond de webinterface kan browserautomatisering en geplande runs beperken. iPhone en iPad zijn lastiger: iOS laat een app niet op de achtergrond draaien zoals Delistd uw inbox in de gaten houdt, dus het zou een andere app zijn, geen port. Voorlopig is het onderzoek. Ondertekende en genotariseerde downloads buiten de Store komen eerst; de Store zelf blijft onderzoek.
+- **Mac App Store, iPhone en iPad.** Voorlopig is het onderzoek. Een Mac-app in een sandbox rond de webinterface kan browserautomatisering en geplande runs beperken. iPhone en iPad zijn lastiger: iOS laat een app niet op de achtergrond draaien zoals Delistd uw inbox in de gaten houdt. Ondertekende en genotariseerde downloads buiten de Store komen eerst.
 
 ## Recent uitgebracht
 

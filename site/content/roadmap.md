@@ -26,7 +26,7 @@ A major release, because both items below become part of the [stability contract
 
 - **A design system.** A documented set of components and tokens, a style guide page that shows each one in every state, and an accessibility check in CI. The interface already has the pieces; this would write them down and keep them consistent.
 - **Interface preferences.** More choices about how the interface looks and behaves. Which ones is open; tell us in Discussions.
-- **Mac App Store, iPhone and iPad.** Exploring. A sandboxed Mac app around the web interface may restrict browser automation and scheduled runs. iPhone and iPad are harder: iOS does not let an app run in the background the way Delistd watches your inbox, so it would be a different app, not a port. This is research for now. Signed and notarized downloads outside the Store come first; the Store itself stays research.
+- **Mac App Store, iPhone and iPad.** Research for now. A sandboxed Mac app around the web interface may restrict browser automation and scheduled runs. iPhone and iPad are harder: iOS does not let an app run in the background the way Delistd watches your inbox. Signed and notarized downloads outside the Store come first.
 
 ## Recently shipped
 

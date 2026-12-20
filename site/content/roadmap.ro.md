@@ -26,7 +26,7 @@ O versiune majoră, deoarece ambele puncte de mai jos devin parte din [contractu
 
 - **Un sistem de design.** Un set documentat de componente și tokenuri, o pagină de ghid de stil care le arată pe fiecare în toate stările și o verificare de accesibilitate în CI. Interfața are deja piesele; asta le-ar scrie și le-ar ține coerente.
 - **Preferințe de interfață.** Mai multe alegeri despre cum arată și se comportă interfața. Care anume, rămâne de stabilit; spuneți-ne în Discussions.
-- **Mac App Store, iPhone și iPad.** În explorare. O aplicație Mac în sandbox în jurul interfeței web ar putea limita automatizarea browserului și rulările programate. iPhone și iPad sunt mai grele: iOS nu lasă o aplicație să ruleze în fundal așa cum Delistd vă urmărește căsuța, deci ar fi altă aplicație, nu un port. Deocamdată este cercetare. Mai întâi vin descărcările semnate și notarizate în afara magazinului; magazinul în sine rămâne cercetare.
+- **Mac App Store, iPhone și iPad.** Deocamdată este cercetare. O aplicație Mac în sandbox în jurul interfeței web ar putea limita automatizarea browserului și rulările programate. iPhone și iPad sunt mai grele: iOS nu lasă o aplicație să ruleze în fundal așa cum Delistd vă urmărește căsuța. Mai întâi vin descărcările semnate și notarizate în afara magazinului.
 
 ## Apărut recent
 

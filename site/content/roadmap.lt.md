@@ -26,7 +26,7 @@ Pagrindinis leidimas, nes abu punktai žemiau tampa [stabilumo sutarties](https:
 
 - **Dizaino sistema.** Dokumentuotas komponentų ir žetonų rinkinys, stiliaus vadovo puslapis, rodantis kiekvieną visomis būsenomis, ir prieinamumo patikra CI. Sąsaja jau turi šias dalis; tai jas užrašytų ir išlaikytų vienodas.
 - **Sąsajos nuostatos.** Daugiau pasirinkimų, kaip sąsaja atrodo ir elgiasi. Kokių, dar atvira; pasakykite mums Discussions.
-- **Mac App Store, iPhone ir iPad.** Tiriama. Smėlio dėžėje veikianti Mac programa aplink žiniatinklio sąsają gali apriboti naršyklės automatizavimą ir suplanuotus paleidimus. iPhone ir iPad sudėtingesni: iOS neleidžia programai veikti fone taip, kaip Delistd stebi jūsų pašto dėžutę, todėl tai būtų kita programa, o ne perkėlimas. Kol kas tai tyrimas. Pirmiausia ateina pasirašyti ir notarizuoti atsisiuntimai ne per parduotuvę; pati parduotuvė lieka tyrimu.
+- **Mac App Store, iPhone ir iPad.** Kol kas tai tyrimas. Smėlio dėžėje veikianti Mac programa aplink žiniatinklio sąsają gali apriboti naršyklės automatizavimą ir suplanuotus paleidimus. iPhone ir iPad sudėtingesni: iOS neleidžia programai veikti fone taip, kaip Delistd stebi jūsų pašto dėžutę. Pirmiausia ateina pasirašyti ir notarizuoti atsisiuntimai ne per parduotuvę.
 
 ## Neseniai išleista
 

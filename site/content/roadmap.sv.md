@@ -26,7 +26,7 @@ En större version, eftersom båda punkterna nedan blir en del av [stabilitetsko
 
 - **Ett designsystem.** En dokumenterad uppsättning komponenter och tokens, en stilguidesida som visar var och en i alla tillstånd och en tillgänglighetskontroll i CI. Gränssnittet har redan delarna; det här skulle skriva ner dem och hålla dem enhetliga.
 - **Gränssnittsinställningar.** Fler val om hur gränssnittet ser ut och beter sig. Vilka är öppet; berätta i Discussions.
-- **Mac App Store, iPhone och iPad.** Undersöks. En sandlådad Mac-app runt webbgränssnittet kan begränsa webbläsarautomation och schemalagda körningar. iPhone och iPad är svårare: iOS låter inte en app köra i bakgrunden så som Delistd bevakar din inkorg, så det skulle bli en annan app, inte en portning. Än så länge är det research. Signerade och notariserade nedladdningar utanför Store kommer först; själva Store förblir research.
+- **Mac App Store, iPhone och iPad.** Än så länge är det research. En sandlådad Mac-app runt webbgränssnittet kan begränsa webbläsarautomation och schemalagda körningar. iPhone och iPad är svårare: iOS låter inte en app köra i bakgrunden så som Delistd bevakar din inkorg. Signerade och notariserade nedladdningar utanför Store kommer först.
 
 ## Nyligen släppt
 

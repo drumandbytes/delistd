@@ -26,7 +26,7 @@ Una versión mayor, porque los dos puntos siguientes pasan a formar parte del [c
 
 - **Un sistema de diseño.** Un conjunto documentado de componentes y tokens, una página de guía de estilo que muestre cada uno en todos sus estados y una verificación de accesibilidad en la CI. La interfaz ya tiene las piezas; esto las dejaría por escrito y coherentes.
 - **Preferencias de la interfaz.** Más opciones sobre cómo se ve y se comporta la interfaz. Cuáles está por definirse; cuéntanos en Discussions.
-- **Mac App Store, iPhone y iPad.** En exploración. Una app de Mac en entorno aislado alrededor de la interfaz web podría limitar la automatización del navegador y las ejecuciones programadas. iPhone y iPad son más difíciles: iOS no deja que una app corra en segundo plano como Delistd vigila tu bandeja, así que sería otra app, no un port. Por ahora es investigación. Primero van las descargas firmadas y notarizadas fuera de la tienda; la tienda en sí sigue siendo investigación.
+- **Mac App Store, iPhone y iPad.** Por ahora es investigación. Una app de Mac en entorno aislado alrededor de la interfaz web podría limitar la automatización del navegador y las ejecuciones programadas. iPhone y iPad son más difíciles: iOS no deja que una app corra en segundo plano como Delistd vigila tu bandeja. Primero van las descargas firmadas y notarizadas fuera de la tienda.
 
 ## Publicado recientemente
 

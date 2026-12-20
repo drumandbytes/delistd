@@ -26,7 +26,7 @@ En stor utgivelse, fordi begge punktene under blir en del av [stabilitetskontrak
 
 - **Et designsystem.** Et dokumentert sett med komponenter og tokens, en stilguideside som viser hver enkelt i alle tilstander, og en tilgjengelighetssjekk i CI. Grensesnittet har allerede delene; dette ville skrive dem ned og holde dem helhetlige.
 - **Grensesnittinnstillinger.** Flere valg for hvordan grensesnittet ser ut og oppfører seg. Hvilke er åpent; si fra i Discussions.
-- **Mac App Store, iPhone og iPad.** Undersøkes. En sandkasset Mac-app rundt nettgrensesnittet kan begrense nettleserautomatisering og planlagte kjøringer. iPhone og iPad er vanskeligere: iOS lar ikke en app kjøre i bakgrunnen slik Delistd overvåker innboksen din, så det ville blitt en annen app, ikke en portering. Foreløpig undersøker vi bare. Signerte og notariserte nedlastinger utenfor Store kommer først; selve Store forblir research.
+- **Mac App Store, iPhone og iPad.** Foreløpig undersøker vi bare. En sandkasset Mac-app rundt nettgrensesnittet kan begrense nettleserautomatisering og planlagte kjøringer. iPhone og iPad er vanskeligere: iOS lar ikke en app kjøre i bakgrunnen slik Delistd overvåker innboksen din. Signerte og notariserte nedlastinger utenfor Store kommer først.
 
 ## Nylig utgitt
 

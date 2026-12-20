@@ -26,7 +26,7 @@ En stor udgivelse, fordi begge punkter nedenfor bliver en del af [stabilitetskon
 
 - **Et designsystem.** Et dokumenteret sæt komponenter og tokens, en stilguideside, der viser hver enkelt i alle tilstande, og en tilgængelighedskontrol i CI. Brugerfladen har allerede delene; det her ville skrive dem ned og holde dem ensartede.
 - **Præferencer for brugerfladen.** Flere valg om, hvordan brugerfladen ser ud og opfører sig. Hvilke er åbent; fortæl os det i Discussions.
-- **Mac App Store, iPhone og iPad.** Undersøges. En sandboxet Mac-app omkring webgrænsefladen kan begrænse browserautomatisering og planlagte kørsler. iPhone og iPad er sværere: iOS lader ikke en app køre i baggrunden, sådan som Delistd overvåger din indbakke, så det ville blive en anden app, ikke en portering. Foreløbig er det research. Signerede og notariserede downloads uden for Store kommer først; selve Store forbliver research.
+- **Mac App Store, iPhone og iPad.** Foreløbig er det research. En sandboxet Mac-app omkring webgrænsefladen kan begrænse browserautomatisering og planlagte kørsler. iPhone og iPad er sværere: iOS lader ikke en app køre i baggrunden, sådan som Delistd overvåger din indbakke. Signerede og notariserede downloads uden for Store kommer først.
 
 ## Nyligt udgivet
 

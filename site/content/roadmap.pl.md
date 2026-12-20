@@ -26,7 +26,7 @@ Wydanie główne, bo oba punkty poniżej staną się częścią [kontraktu stabi
 
 - **System projektowy.** Udokumentowany zestaw komponentów i tokenów, strona przewodnika stylu pokazująca każdy w każdym stanie oraz kontrola dostępności w CI. Interfejs ma już te elementy; to by je spisało i utrzymało spójne.
 - **Preferencje interfejsu.** Więcej wyborów dotyczących wyglądu i zachowania interfejsu. Jakich, to otwarte; prosimy o opinie w Discussions.
-- **Mac App Store, iPhone i iPad.** W trakcie badania. Aplikacja na Maca w piaskownicy wokół interfejsu webowego może ograniczać automatyzację przeglądarki i zaplanowane uruchomienia. iPhone i iPad są trudniejsze: iOS nie pozwala aplikacji działać w tle tak, jak Delistd pilnuje skrzynki, więc byłaby to inna aplikacja, a nie port. Na razie to badania. Najpierw podpisane i notaryzowane pliki do pobrania poza sklepem; sam sklep pozostaje badaniem.
+- **Mac App Store, iPhone i iPad.** Na razie to badania. Aplikacja na Maca w piaskownicy wokół interfejsu webowego może ograniczać automatyzację przeglądarki i zaplanowane uruchomienia. iPhone i iPad są trudniejsze: iOS nie pozwala aplikacji działać w tle tak, jak Delistd pilnuje skrzynki. Najpierw podpisane i notaryzowane pliki do pobrania poza sklepem.
 
 ## Niedawno wydane
 

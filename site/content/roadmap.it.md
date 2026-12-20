@@ -26,7 +26,7 @@ Una versione maggiore, perché i due punti qui sotto entrano nel [contratto di s
 
 - **Un design system.** Un insieme documentato di componenti e token, una pagina di guida di stile che li mostra in ogni stato e un controllo di accessibilità nella CI. L'interfaccia ha già i pezzi; questo li metterebbe per iscritto e li terrebbe coerenti.
 - **Preferenze dell'interfaccia.** Più scelte su come l'interfaccia appare e si comporta. Quali è ancora aperto; ce lo dica nelle Discussions.
-- **Mac App Store, iPhone e iPad.** In esplorazione. Un'app Mac in sandbox attorno all'interfaccia web potrebbe limitare l'automazione del browser e le esecuzioni pianificate. iPhone e iPad sono più difficili: iOS non lascia che un'app giri in background come Delistd controlla la sua casella, quindi sarebbe un'app diversa, non un porting. Per ora è ricerca. Prima vengono i download firmati e notarizzati fuori dallo Store; lo Store in sé resta ricerca.
+- **Mac App Store, iPhone e iPad.** Per ora è ricerca. Un'app Mac in sandbox attorno all'interfaccia web potrebbe limitare l'automazione del browser e le esecuzioni pianificate. iPhone e iPad sono più difficili: iOS non lascia che un'app giri in background come Delistd controlla la sua casella. Prima vengono i download firmati e notarizzati fuori dallo Store.
 
 ## Uscito di recente
 

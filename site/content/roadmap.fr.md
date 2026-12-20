@@ -26,7 +26,7 @@ Une version majeure, car les deux points ci-dessous entrent dans le [contrat de 
 
 - **Un système de design.** Un ensemble documenté de composants et de jetons, une page de guide de style qui montre chacun dans tous ses états, et un contrôle d'accessibilité dans la CI. L'interface a déjà les pièces ; il s'agirait de les écrire et de les garder cohérentes.
 - **Préférences d'interface.** Plus de choix sur l'apparence et le comportement de l'interface. Lesquels reste ouvert ; dites-le-nous dans les Discussions.
-- **Mac App Store, iPhone et iPad.** En exploration. Une app Mac en bac à sable autour de l'interface web pourrait limiter l'automatisation du navigateur et les exécutions planifiées. L'iPhone et l'iPad sont plus difficiles : iOS ne laisse pas une app tourner en arrière-plan comme Delistd surveille votre boîte, ce serait donc une autre app, pas un portage. Pour l'instant, c'est de la recherche. Les téléchargements signés et notarisés hors du Store passent en premier ; le Store lui-même reste de la recherche.
+- **Mac App Store, iPhone et iPad.** Pour l'instant, c'est de la recherche. Une app Mac en bac à sable autour de l'interface web pourrait limiter l'automatisation du navigateur et les exécutions planifiées. L'iPhone et l'iPad sont plus difficiles : iOS ne laisse pas une app tourner en arrière-plan comme Delistd surveille votre boîte. Les téléchargements signés et notarisés hors du Store passent en premier.
 
 ## Sorti récemment
 

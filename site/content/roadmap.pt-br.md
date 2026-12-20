@@ -26,7 +26,7 @@ Uma versão principal, porque os dois pontos abaixo passam a fazer parte do [con
 
 - **Um design system.** Um conjunto documentado de componentes e tokens, uma página de guia de estilo que mostre cada um em todos os estados e uma verificação de acessibilidade na CI. A interface já tem as peças; isso as deixaria escritas e consistentes.
 - **Preferências da interface.** Mais opções sobre a aparência e o comportamento da interface. Quais ainda está em aberto; conte-nos nas Discussions.
-- **Mac App Store, iPhone e iPad.** Em exploração. Um app de Mac em sandbox em volta da interface web pode limitar a automação do navegador e as execuções agendadas. iPhone e iPad são mais difíceis: o iOS não deixa um app rodar em segundo plano como o Delistd monitora sua caixa de entrada, então seria outro app, não uma adaptação. Por enquanto é pesquisa. Primeiro vêm os downloads assinados e notarizados fora da loja; a loja em si continua sendo pesquisa.
+- **Mac App Store, iPhone e iPad.** Por enquanto é pesquisa. Um app de Mac em sandbox em volta da interface web pode limitar a automação do navegador e as execuções agendadas. iPhone e iPad são mais difíceis: o iOS não deixa um app rodar em segundo plano como o Delistd monitora sua caixa de entrada. Primeiro vêm os downloads assinados e notarizados fora da loja.
 
 ## Publicado recentemente
 

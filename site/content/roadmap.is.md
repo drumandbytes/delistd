@@ -26,7 +26,7 @@ Stór útgáfa, því báðir liðirnir hér að neðan verða hluti af [stöðu
 
 - **Hönnunarkerfi.** Skjalfest safn íhluta og tákna (tokens), stílleiðbeiningasíða sem sýnir hvern íhlut í öllum ástöndum og aðgengisathugun í CI. Viðmótið á þegar hlutina; þetta myndi skrá þá og halda þeim samræmdum.
 - **Stillingar viðmóts.** Fleiri valkostir um útlit og hegðun viðmótsins. Hverjir það verða er opið; segðu okkur í Discussions.
-- **Mac App Store, iPhone og iPad.** Í skoðun. Mac-forrit í einangruðu umhverfi (sandbox) utan um vefviðmótið gæti takmarkað sjálfvirkni vafra og tímasettar keyrslur. iPhone og iPad eru erfiðari: iOS leyfir ekki forriti að keyra í bakgrunni eins og Delistd fylgist með pósthólfinu þínu, svo þetta yrði annað forrit en ekki flutningur. Enn sem komið er er þetta rannsókn. Undirritaðar og notariseraðar niðurhalsskrár utan verslunarinnar koma fyrst; verslunin sjálf er áfram rannsókn.
+- **Mac App Store, iPhone og iPad.** Enn sem komið er er þetta rannsókn. Mac-forrit í einangruðu umhverfi (sandbox) utan um vefviðmótið gæti takmarkað sjálfvirkni vafra og tímasettar keyrslur. iPhone og iPad eru erfiðari: iOS leyfir ekki forriti að keyra í bakgrunni eins og Delistd fylgist með pósthólfinu þínu. Undirritaðar og notariseraðar niðurhalsskrár utan verslunarinnar koma fyrst.
 
 ## Nýlega gefið út
 
