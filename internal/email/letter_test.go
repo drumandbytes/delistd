@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"github.com/drumandbytes/delistd/internal/broker"
+	"github.com/drumandbytes/delistd/internal/config"
 	"github.com/drumandbytes/delistd/internal/history"
 )
 
@@ -82,5 +83,35 @@ func TestChooseLetter(t *testing.T) {
 	}
 	if got := ChooseLetter(nil, true, "gdpr", "p", b, now); got.Template != "gdpr" {
 		t.Errorf("nil store: %q", got.Template)
+	}
+}
+
+// Batch.Letter must hand ChooseLetter the batch's own settings: the follow-up
+// switch, store and profile, so the preview and the send pick the same letter.
+func TestBatchLetterUsesItsFollowUpSettings(t *testing.T) {
+	store, err := history.NewStore(filepath.Join(t.TempDir(), "history.db"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = store.Close() }()
+	sent := time.Now().Add(-45 * 24 * time.Hour)
+	if err := store.Add(&history.Record{ProfileID: "p", BrokerID: "acme", BrokerName: "Acme", Template: "gdpr", Status: history.StatusSent, SentAt: sent}); err != nil {
+		t.Fatal(err)
+	}
+	b := broker.Broker{ID: "acme", Name: "Acme"}
+	for _, tc := range []struct {
+		name     string
+		followUp bool
+		profile  string
+		want     string
+	}{
+		{"follow-up on", true, "p", "gdpr-followup"},
+		{"follow-up off", false, "p", "gdpr"},
+		{"another profile never wrote to the broker", true, "q", "gdpr"},
+	} {
+		batch := &Batch{Store: store, FollowUp: tc.followUp, Template: "gdpr", Profile: config.NamedProfile{ID: tc.profile}}
+		if got := batch.Letter(b).Template; got != tc.want {
+			t.Errorf("%s: letter %q, want %q", tc.name, got, tc.want)
+		}
 	}
 }
