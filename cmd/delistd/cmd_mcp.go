@@ -61,7 +61,7 @@ func mcpCmd() *cobra.Command {
 // stdinIsTerminal is a var so tests can stand in for a person at a terminal.
 var stdinIsTerminal = osStdinIsTerminal
 
-// osStdinIsTerminal is a real TTY check: ModeCharDevice would also pass /dev/null and NUL.
+// osStdinIsTerminal is a real TTY check; ModeCharDevice also passes /dev/null and NUL.
 func osStdinIsTerminal() bool { return term.IsTerminal(int(os.Stdin.Fd())) }
 
 func mcpApproveCmd() *cobra.Command {

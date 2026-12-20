@@ -164,7 +164,7 @@ Many services (social media, shopping, dating, travel) don't take a removal emai
 | Where your details are kept | With the service | With the service | On your machine only |
 | Coverage | 420+ broker sites | Automated plus manual custom removals | 1,300+ brokers worldwide in a published list you can extend (about 1,100 with an email address it sends to) |
 
-A paid service saves you time and handles replies and ID checks for you; Delistd gives you control and costs nothing. Prices read on 3 December 2026 from each service's own pricing page (Incogni shows euros, DeleteMe the US dollar price); the [full comparison](https://delistd.dev/compare/?ref=delistd-readme) has the details, sources and when a paid service is the better choice.
+A paid service saves you time and handles replies and ID checks; Delistd is free and you stay in control. Prices read on 3 December 2026 from each service's own pricing page (Incogni shows euros, DeleteMe the US dollar price); the [full comparison](https://delistd.dev/compare/?ref=delistd-readme) has the details, sources and when a paid service is the better choice.
 
 ## More
 

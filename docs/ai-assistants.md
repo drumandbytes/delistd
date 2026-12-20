@@ -48,7 +48,7 @@ Not returned by any tool: SMTP and IMAP passwords, browser cookies, and values t
 
 ### Through `delistd mcp`
 
-The tool list is in [mcp.md](mcp.md#tools), with the names that changed from `send_request` and `plan_id` ([renamed](mcp.md#upgrading-the-mcp-interface): update any per-tool approval entry that still says `send_request`). In short:
+The tool list is in [mcp.md](mcp.md#tools). `send_request` is now `send_email` and `plan_id` is `batch_id` ([upgrade notes](mcp.md#upgrading-the-mcp-interface)); update any per-tool approval entry that still says `send_request`.
 
 | Group | Tools | Gate |
 |---|---|---|
@@ -128,7 +128,7 @@ Extra arguments go in `args`: `"--profile", "<id>"`, `"--config", "/absolute/pat
 2. **Set the guard rails** from Safeguards: a low `daily_send_limit`, and `dry_run` or `send_mode: manual` for the first real runs.
 3. **Read before acting.** Have the assistant list status, tasks and replies. Ask it to quote the exact text it bases each conclusion on.
 4. **Preview.** `prepare_batch` with explicit task and broker IDs. Read the profile fields, destinations and every email draft. Wrong broker, wrong profile or wrong letter: say so and prepare again.
-5. **Approve it yourself**, in the web UI or in your terminal with `delistd mcp approve <id>`. Not through the assistant.
+5. **Approve it yourself**, in the web UI or in your terminal with `delistd mcp approve <id>`.
 6. **Work the batch.** The assistant calls `begin_batch`, then sends or fills. Watch the browser; handle CAPTCHAs and logins yourself.
 7. **Check the evidence it records** against the screenshot or the page. A click is not a success.
 8. **Review replies afterwards.** Replies come back over days. Read each yourself, or use the prompts below and check the assistant's reading. Act on the ones that need you ([broker-replies.md](broker-replies.md)).

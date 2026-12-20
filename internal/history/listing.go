@@ -11,10 +11,10 @@ import (
 	"unicode"
 )
 
-// Listing checks are the person's own observations of whether a broker still
-// lists them, made in their own browser. They are an append-only log (the
-// export wants "listed in March, gone in June"); the latest row wins. They stay
-// in history.db because they reveal where the person's data is.
+// Listing checks are the person's own "still listed?" observations, made in
+// their browser. Append-only (export wants "listed in March, gone in June");
+// latest row wins. Kept in history.db because they reveal where the person's
+// data is.
 const (
 	CheckListed   = "listed"
 	CheckNotFound = "not_found"
@@ -70,7 +70,7 @@ func (s *Store) AddListingCheck(profileID, brokerID, result, note string) error 
 	return err
 }
 
-// ListingChecks is the whole log of one profile, oldest first; brokerID limits it to one broker.
+// ListingChecks returns one profile's log, oldest first; brokerID narrows it.
 func (s *Store) ListingChecks(profileID, brokerID string) ([]ListingCheck, error) {
 	q, args := `SELECT broker_id, result, checked_at, note FROM listing_checks WHERE profile_id = ?`, []any{normalizeProfileID(profileID)}
 	if brokerID != "" {

@@ -57,14 +57,14 @@ func CheckRegions(w io.Writer, regions []string) {
 }
 
 const (
-	// GlobalRegions is for a region list that mixes "global" with others.
+	// GlobalRegions: region list mixing "global" with others.
 	GlobalRegions = "The region list (options.regions or --region) has \"global\" together with other regions. Today that reaches every broker; in Delistd 4.0 \"global\" stops matching every broker, so [eu, global] will behave like [eu]. Remove \"global\" if you meant only EU. Global brokers are already included for any region set."
-	// LegacyDataDir is for a data directory still named ~/.eraser.
+	// LegacyDataDir: data directory still named ~/.eraser.
 	LegacyDataDir = "Your data is in ~/.eraser. Delistd 4.0 only looks in ~/.delistd, so move it before upgrading: mv ~/.eraser ~/.delistd"
-	// LegacyKey is for a password that could not be re-sealed under the current key.
+	// LegacyKey: password that could not be re-sealed under the current key.
 	LegacyKey = "A stored mail password is still sealed with the old Eraser key and could not be re-saved (config read-only, locked or passphrase-protected). Delistd 4.0 can no longer read it: re-enter the password with `delistd init` or in Settings."
-	// Config1x is for a 1.x config file that was converted on this load.
+	// Config1x: 1.x config file converted on this load.
 	Config1x = "Delistd 4.0 stops converting 1.x config files. This one is converted now; open any other 1.x copy (a backup or another machine) with this version first."
-	// Config1xUnsaved is for a 1.x config that is converted in memory only.
+	// Config1xUnsaved: 1.x config converted in memory only.
 	Config1xUnsaved = "This config file is still in the 1.x format. Delistd 4.0 stops converting it; this version rewrites it the next time a command that sends mail loads it."
 )

@@ -13,7 +13,7 @@ import (
 // AIProviderCategory is the broker category gated by options.ai_providers.
 const AIProviderCategory = "ai-provider"
 
-// checkCategories are the brokers that have a person-name search page.
+// checkCategories have a person-name search page.
 var checkCategories = []string{"people-search", "background-check"}
 
 // HasNameSearch reports whether the broker has a person-name search page the
@@ -71,10 +71,9 @@ func (b Broker) searchURLProblem() string {
 	return ""
 }
 
-// SearchLink fills the broker's search_url from f, escaping each value (path
-// escaping before a "?", query escaping after). ok is false when the broker has
-// no template or a placeholder it uses has no value, so the caller falls back
-// to the website. Nothing is stored or fetched: the link is built to be shown.
+// SearchLink fills search_url from f; path-escapes before "?", query-escapes
+// after. ok is false when there is no template or a used placeholder is empty
+// (caller falls back to the website). The link is only built, never fetched.
 func (b Broker) SearchLink(f SearchFields) (link string, ok bool) {
 	if b.SearchURL == "" || b.searchURLProblem() != "" {
 		return "", false

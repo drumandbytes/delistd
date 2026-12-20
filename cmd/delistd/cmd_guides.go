@@ -286,7 +286,7 @@ func runGuides(dataDir string) error {
 		default:
 			g.RouteKind = "none"
 		}
-		if g.Window != "other" && !emailtmpl.IsAIProvider(b) { // the AI letter is English only; a national-law-only broker has nothing to say in an EU language
+		if g.Window != "other" && !emailtmpl.IsAIProvider(b) { // AI letter is English only; national-law-only brokers get no EU-language guide
 			g.Langs = guideLangs(b)
 		}
 		for _, lang := range g.Langs {

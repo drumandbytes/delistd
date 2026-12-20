@@ -12,10 +12,9 @@ import (
 	"github.com/drumandbytes/delistd/internal/history"
 )
 
-// handleAPIListingCheck is `delistd listed mark` for one broker: it records
-// what the person saw when they searched in their own browser. It makes no
-// request to the broker and logs neither the link nor the name. The response
-// re-renders the row's check block (plus the mobile one, out of band).
+// handleAPIListingCheck is the web twin of `delistd listed mark`. Never contacts
+// the broker; logs neither link nor name. Re-renders the row's check block and
+// the mobile one (out of band).
 func (s *Server) handleAPIListingCheck(w http.ResponseWriter, r *http.Request) {
 	brokerID := chi.URLParam(r, "brokerID")
 	b := s.brokers().FindByID(brokerID)

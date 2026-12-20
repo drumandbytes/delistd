@@ -302,8 +302,8 @@ func (s *Service) listBrokers(_ context.Context, in listInput) (map[string]any, 
 	return paged("brokers", out, len(bs), b), nil
 }
 
-// brokerOut is the part of a broker the interface promises. It is not broker.Broker:
-// that struct has no JSON tags and carries research fields that change freely.
+// brokerOut is the stable part of a broker; broker.Broker has no JSON tags and
+// research fields that change freely.
 type brokerOut struct {
 	ID        string   `json:"id"`
 	Name      string   `json:"name"`
