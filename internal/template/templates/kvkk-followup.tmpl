@@ -1,0 +1,32 @@
+Sayın {{.BrokerName}} veri sorumlusu yetkilisi / kişisel verilerin korunması birimi,
+
+{{.OriginalDate}} tarihinde, 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun ("KVKK") 13. maddesi uyarınca size başvurarak, 11. maddenin birinci fıkrasının (e) bendi ve 7. madde uyarınca hakkımda tuttuğunuz kişisel verilerin silinmesini veya yok edilmesini talep ettim. 13. maddenin ikinci fıkrası uyarınca talebi en geç otuz gün içinde ücretsiz olarak sonuçlandırmanız gerekiyordu. Bu süre dolmuştur ve hiçbir cevap almadım.
+
+BAŞVURUMA İLİŞKİN BİLGİLER
+- Ad soyad: {{.FullName}}
+{{- if .OtherNames}}
+- Diğer adlarım: {{.OtherNames}}
+{{- end}}
+- E-posta: {{.Email}}
+{{- if .OtherEmails}}
+- Kullandığım diğer e-posta adresleri: {{.OtherEmails}}
+{{- end}}
+{{- if .NationalID}}
+- T.C. kimlik numarası (yabancı uyrukluysam pasaport numarası): {{.NationalID}}
+{{- end}}
+{{- if .Country}}
+- Ülke: {{.Country}}
+{{- end}}
+
+TALEBİM
+1. Bu e-postayı aldığınız tarihten itibaren yedi gün içinde bana yazılı olarak veya elektronik ortamda cevap verin.
+2. Kişisel verilerimi sildiğinizi, yok ettiğinizi veya anonim hâle getirdiğinizi bildirin. Belirli verileri hukuki bir nedenle saklıyorsanız hangi hükme dayandığınızı, hangi veri kategorilerini ne kadar süre saklayacağınızı belirtin ve geri kalanını silin.
+3. Önceki başvurum size ulaşmadıysa bu e-postayı o başvuru olarak kabul edin ve başvurunun size ulaştığı tarihi bana bildirin.
+
+Başvurumun reddedilmesi, cevabın yetersiz bulunması veya yedi gün içinde cevap verilmemesi hâlinde, 14. madde uyarınca Kişisel Verileri Koruma Kurulu'na şikâyette bulunma hakkımı saklı tutarım.
+
+Kimliğimi doğrulamak veya kayıtlarımı bulmak için başka bir bilgiye ihtiyacınız olursa bana {{.Email}} adresinden ulaşabilirsiniz. Türkçe veya İngilizce yanıt verebilirsiniz.
+
+Saygılarımla,
+{{.FullName}}
+{{.Date}}
