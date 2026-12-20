@@ -233,6 +233,33 @@ This feature is experimental. Known limits:
   must stay under the catalog entry's form path.
 - **You still handle the hard parts.** CAPTCHA, login, identity checks and
   embedded forms need you.
+- **Google GenAI Python SDK crashes on the tool schemas.** `mcp_to_gemini_tool`
+  in google-genai 3.12.0 (tested) raises `AttributeError: 'bool' object has no
+  attribute 'items'` on any schema containing `additionalProperties: false`,
+  and every Delistd tool has it. The server keeps the keyword on purpose: it
+  makes the server reject mistyped argument names. Upstream tracks the bug
+  (googleapis/python-genai #2476). Until a release fixes it, strip the keyword
+  from your client-side copy of each tool before converting; the server and its
+  schemas are unchanged. Against `delistd mcp --demo` this converts all 16
+  tools and keeps `enum` and `required` (the SDK itself drops `minItems` and
+  `maxItems`). Whether the Gemini API accepts the result was not tested.
+  [examples/gemini_mcp_tools.py](../examples/gemini_mcp_tools.py) runs it:
+
+  ```python
+  def strip_additional_properties(node):
+      if isinstance(node, dict):
+          return {k: strip_additional_properties(v) for k, v in node.items() if k != "additionalProperties"}
+      if isinstance(node, list):
+          return [strip_additional_properties(v) for v in node]
+      return node
+
+  def to_gemini_tool(mcp_tool):
+      field = "input_schema" if hasattr(mcp_tool, "input_schema") else "inputSchema"  # mcp 2.x / 1.x
+      fixed = mcp_tool.model_copy(update={field: strip_additional_properties(getattr(mcp_tool, field))})
+      return _mcp_utils.mcp_to_gemini_tool(fixed)  # from google.genai import _mcp_utils
+  ```
+
+  `_mcp_utils` is a private module, so pin the SDK version.
 - **Receipts are judged in English only,** and a completed form means the request
   was accepted, not that the broker erased your data. Anything it can't confirm
   stays unknown for you to review.
