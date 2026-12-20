@@ -382,6 +382,7 @@
  "Name it anything. Supported account types: <a>Personal Microsoft accounts only</a>. Leave the redirect URI empty. Register.": "Andke sellele suvaline nimi. Toetatud kontotüübid: <a>Ainult isiklikud Microsofti kontod</a>. Jätke ümbersuunamise URI tühjaks. Registreerige.",
  "Name:": "Nimi:",
  "Narrow the list with search and filters before you send.": "Kitsendage nimekirja otsingu ja filtritega enne saatmist.",
+ "Nationality": "Kodakondsus",
  "Needs Review": "Vajab läbivaatust",
  "Needs inbox monitoring. Replies are read when you scan the inbox.": "Vajab postkasti jälgimist. Vastuseid loetakse postkasti skannimisel.",
  "Needs manual follow-up - no email on file": "Vajab käsitsi järelmeedet - e-posti aadressi pole",

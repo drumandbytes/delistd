@@ -382,6 +382,7 @@
  "Name it anything. Supported account types: <a>Personal Microsoft accounts only</a>. Leave the redirect URI empty. Register.": "Gefðu því hvaða nafn sem er. Studdar reikningsgerðir: <a>Aðeins persónulegir Microsoft-reikningar</a>. Skildu endurvísunarslóðina (redirect URI) eftir auða. Skráðu.",
  "Name:": "Nafn:",
  "Narrow the list with search and filters before you send.": "Þrengdu listann með leit og síum áður en þú sendir.",
+ "Nationality": "Ríkisfang",
  "Needs Review": "Þarfnast yfirferðar",
  "Needs inbox monitoring. Replies are read when you scan the inbox.": "Krefst vöktunar á innhólfi. Svör eru lesin þegar þú skannar innhólfið.",
  "Needs manual follow-up - no email on file": "Krefst handvirkrar eftirfylgni - ekkert netfang skráð",

@@ -382,6 +382,7 @@
  "Name it anything. Supported account types: <a>Personal Microsoft accounts only</a>. Leave the redirect URI empty. Register.": "İstediğiniz adı verin. Desteklenen hesap türleri: <a>Yalnızca kişisel Microsoft hesapları</a>. Yeniden yönlendirme URI'sini boş bırakın. Kaydedin.",
  "Name:": "Ad:",
  "Narrow the list with search and filters before you send.": "Göndermeden önce listeyi arama ve filtrelerle daraltın.",
+ "Nationality": "Uyruk",
  "Needs Review": "İnceleme Gerekli",
  "Needs inbox monitoring. Replies are read when you scan the inbox.": "Gelen kutusu izleme gerekir. Yanıtlar, gelen kutusunu taradığınızda okunur.",
  "Needs manual follow-up - no email on file": "Elle takip gerekiyor - kayıtlı e-posta yok",

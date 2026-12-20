@@ -382,6 +382,7 @@
  "Name it anything. Supported account types: <a>Personal Microsoft accounts only</a>. Leave the redirect URI empty. Register.": "Nimeä se miten haluat. Tuetut tilityypit: <a>Vain henkilökohtaiset Microsoft-tilit</a>. Jätä uudelleenohjauksen URI tyhjäksi. Rekisteröi.",
  "Name:": "Nimi:",
  "Narrow the list with search and filters before you send.": "Rajaa lista haulla ja suodattimilla ennen lähetystä.",
+ "Nationality": "Kansalaisuus",
  "Needs Review": "Vaatii tarkistuksen",
  "Needs inbox monitoring. Replies are read when you scan the inbox.": "Vaatii postilaatikon seurannan. Vastaukset luetaan, kun skannaat postilaatikon.",
  "Needs manual follow-up - no email on file": "Vaatii jatkotoimia käsin - sähköpostiosoitetta ei ole tiedossa",

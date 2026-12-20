@@ -382,6 +382,7 @@
  "Name it anything. Supported account types: <a>Personal Microsoft accounts only</a>. Leave the redirect URI empty. Register.": "名前は自由です。サポートされているアカウントの種類: <a>個人用 Microsoft アカウントのみ</a>。リダイレクト URI は空のままにします。登録します。",
  "Name:": "名前:",
  "Narrow the list with search and filters before you send.": "送信する前に、検索とフィルターで一覧を絞り込みます。",
+ "Nationality": "国籍",
  "Needs Review": "要確認",
  "Needs inbox monitoring. Replies are read when you scan the inbox.": "受信トレイの監視が必要です。返信は受信トレイをスキャンしたときに読み取られます。",
  "Needs manual follow-up - no email on file": "手動での対応が必要 - メールアドレスが登録されていません",

@@ -382,6 +382,7 @@
  "Name it anything. Supported account types: <a>Personal Microsoft accounts only</a>. Leave the redirect URI empty. Register.": "Pomenujte ju ľubovoľne. Podporované typy účtov: <a>Iba osobné účty Microsoft</a>. Identifikátor URI presmerovania nechajte prázdny. Zaregistrujte.",
  "Name:": "Meno:",
  "Narrow the list with search and filters before you send.": "Pred odoslaním zúžte zoznam vyhľadávaním a filtrami.",
+ "Nationality": "Štátna príslušnosť",
  "Needs Review": "Vyžaduje kontrolu",
  "Needs inbox monitoring. Replies are read when you scan the inbox.": "Vyžaduje sledovanie schránky. Odpovede sa čítajú pri skenovaní schránky.",
  "Needs manual follow-up - no email on file": "Treba vybaviť ručne - žiadny e-mail v evidencii",

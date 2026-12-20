@@ -382,6 +382,7 @@
  "Name it anything. Supported account types: <a>Personal Microsoft accounts only</a>. Leave the redirect URI empty. Register.": "Adjon neki tetszőleges nevet. Támogatott fióktípusok: <a>Csak személyes Microsoft-fiókok</a>. Az átirányítási URI maradjon üres. Regisztrálás.",
  "Name:": "Név:",
  "Narrow the list with search and filters before you send.": "Küldés előtt szűkítse a listát kereséssel és szűrőkkel.",
+ "Nationality": "Állampolgárság",
  "Needs Review": "Ellenőrzést igényel",
  "Needs inbox monitoring. Replies are read when you scan the inbox.": "Postafiók-figyelés szükséges. A válaszokat a postafiók beolvasásakor olvassa be a rendszer.",
  "Needs manual follow-up - no email on file": "Kézi utánkövetést igényel - nincs rögzített e-mail-cím",

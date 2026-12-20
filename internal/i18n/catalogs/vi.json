@@ -382,6 +382,7 @@
  "Name it anything. Supported account types: <a>Personal Microsoft accounts only</a>. Leave the redirect URI empty. Register.": "Đặt tên tùy ý. Loại tài khoản được hỗ trợ: <a>Chỉ tài khoản Microsoft cá nhân</a>. Để trống URI chuyển hướng. Đăng ký.",
  "Name:": "Tên:",
  "Narrow the list with search and filters before you send.": "Thu hẹp danh sách bằng tìm kiếm và bộ lọc trước khi gửi.",
+ "Nationality": "Quốc tịch",
  "Needs Review": "Cần xem xét",
  "Needs inbox monitoring. Replies are read when you scan the inbox.": "Cần theo dõi hộp thư đến. Phản hồi được đọc khi bạn quét hộp thư đến.",
  "Needs manual follow-up - no email on file": "Cần theo dõi thủ công - không có email",
