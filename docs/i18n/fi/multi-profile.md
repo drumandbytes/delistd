@@ -1,8 +1,8 @@
-<!-- description: Lähetä ja seuraa poistopyyntöjä useammalle kuin yhdelle henkilölle yhdestä Delistd-asennuksesta, kullakin profiililla täysin erillinen historia. -->
+<!-- description: Lähetä ja seuraa poistopyyntöjä useamman kuin yhden henkilön puolesta yhdestä Delistd-asennuksesta, kullakin profiililla täysin erillinen historia. -->
 
 # Useita profiileja
 
-Yksi asennus voi lähettää ja seurata poistopyyntöjä useammalle kuin yhdelle henkilöllisyydelle (puoliso, perheenjäsen) samasta asetustiedostosta, välittäjälistasta ja postilaatikosta, niin että kunkin profiilin historia, putken tila ja lähetystyöt pidetään erillään. Useimmat asennukset tarvitsevat vain profiilin, jonka `delistd init` luo; kaikki alla oleva on merkityksellistä vasta, kun ajat `delistd profile add`.
+Yksi asennus voi lähettää ja seurata poistopyyntöjä useammalle kuin yhdelle henkilöllisyydelle (puoliso, perheenjäsen) samasta asetustiedostosta, tietovälittäjälistasta ja postilaatikosta, niin että kunkin profiilin historia, putken tila ja lähetystyöt pidetään erillään. Useimmat asennukset tarvitsevat vain profiilin, jonka `delistd init` luo; kaikki alla oleva on merkityksellistä vasta, kun ajat `delistd profile add`.
 
 Yhden profiilin asennus ei tarvitse muutoksia. `config.Load` siirtää vanhan ylätason `profile:`-lohkon (ennen versiota 0.11) kohtaan `profiles:` muodossa `id: default` ja säilyttää alkuperäisen nimellä `config.yaml.1x.bak`. Historiaan lisättiin sarake `profile_id TEXT NOT NULL DEFAULT 'default'` tauluihin `removal_requests`, `broker_responses` ja `pending_tasks`, mikä täyttää kaikki vanhat rivit; `TestMigrationBackfillsExistingRowsToDefaultProfile` tarkistaa sen.
 

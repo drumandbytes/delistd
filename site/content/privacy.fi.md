@@ -9,7 +9,7 @@ Tämän nimen alla on kolme eri asiaa, joihin on hyvin erilaiset vastaukset: ty�
 
 ## Työkalu
 
-Delistd toimii omalla koneellasi. Profiilisi, välittäjät, joihin olet ottanut yhteyttä, ja
+Delistd toimii omalla koneellasi. Profiilisi, tietovälittäjät, joihin olet ottanut yhteyttä, ja
 jokainen saamasi vastaus pysyvät kyseisen koneen paikallisessa tietokannassa. Poistopyynnöt
 lähtevät suoraan sähköpostitililtäsi välittäjälle.
 
@@ -18,8 +18,8 @@ polulla ole yhtään palvelintamme. Emme voisi kertoa, kuinka moni käyttää De
 tai mille välittäjille he ovat kirjoittaneet, koska emme koskaan vastaanota mitään
 tästä.
 
-Kyse ei ole lupauksesta aikeistamme vaan siitä, miten työkalu on rakennettu, ja voit
-tarkistaa sen lähdekoodista.
+Tämä seuraa siitä, miten työkalu on rakennettu, ja voit tarkistaa sen
+lähdekoodista.
 
 ### Mitä poistuu koneeltasi
 
@@ -90,12 +90,12 @@ Jotkin näistä palveluntarjoajista voivat käsitellä tietoja ETA-alueen ulkopu
 ## Käsittelyn oikeusperuste
 
 Koosteinen, evästeetön analytiikka julkisella sivustolla: oikeutettu etu,
-GDPR:n 6(1)(f) artikla. Sen karkea tietäminen, kuinka moni löytää projektin, on
+GDPR:n 6 artiklan 1 kohdan f alakohta. Sen karkea tietäminen, kuinka moni löytää projektin, on
 oikeasuhteista, eikä se voi tunnistaa ketään.
 
 Maksullinen käyttöönotto ja tuki: sinun pyytämiesi toimien toteuttaminen ennen sopimusta
-ja sopimuksen täyttäminen (6(1)(b) artikla) sekä laskujen säilyttäminen, koska laki
-sitä edellyttää (6(1)(c) artikla).
+ja sopimuksen täyttäminen (6 artiklan 1 kohdan b alakohta) sekä laskujen säilyttäminen, koska laki
+sitä edellyttää (6 artiklan 1 kohdan c alakohta).
 
 ## Oikeutesi
 
@@ -104,9 +104,9 @@ tallenneta koosteisten lukujen lisäksi eikä sen lisäksi, mitä yllä mainitut
 käsittelijät pitävät omissa lokeissaan. Meillä ei siis ole mitään sinun tietojasi
 vietäväksi tai poistettavaksi.
 
-Jos olet kirjoittanut meille tai ollut asiakkaamme, voit pyytää tietää, mitä
+Jos olet kirjoittanut meille tai ollut asiakkaamme, voit pyytää tiedon siitä, mitä
 säilytämme, saada tiedot oikaistuiksi tai poistetuiksi, pyytää rajoittamaan niiden
-käyttöä, saada ne käyttökelpoisessa muodossa tai vastustaa niiden käyttöämme.
+käyttöä, saada ne käyttökelpoisessa muodossa tai vastustaa sitä, että käytämme niitä.
 Poisto ei ulotu laskuihin, jotka meidän on lain mukaan säilytettävä. Jos nojaamme
 suostumukseesi, voit peruuttaa sen milloin tahansa. Kirjoita osoitteeseen
 <privacy@drumandbytes.com>, ja vastaamme kuukauden kuluessa.

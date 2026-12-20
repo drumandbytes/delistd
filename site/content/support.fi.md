@@ -3,7 +3,7 @@ title: "Apua Delistdin käyttöönottoon"
 description: "Delistd on ilmainen. Jos haluat jonkun asentamaan sen kanssasi, Drumandbytes OÜ tarjoaa maksullista käyttöönotto- ja tukipalvelua yksityishenkilöille ja organisaatioille."
 ---
 
-Delistd on ilmainen ja pysyy ilmaisena: työkalu, välittäjälista ja dokumentaatio ovat MIT-lisensioituja eivätkä tarvitse meiltä mitään. Tämä sivu on niille, jotka eivät halua ottaa sitä käyttöön yksin. Maksaminen ei ole koskaan pakollista, eikä työkalusta pidätetä mitään asiakkaiden hyväksi.
+Delistd on ilmainen ja pysyy ilmaisena: työkalu, tietovälittäjälista ja dokumentaatio ovat MIT-lisensioituja eivätkä tarvitse meiltä mitään. Tämä sivu on niille, jotka eivät halua ottaa sitä käyttöön yksin. Maksaminen ei ole koskaan pakollista, eikä työkalusta pidätetä mitään asiakkaiden hyväksi.
 
 Palvelua tarjoaa Drumandbytes OÜ, projektin takana oleva yritys (Viro). Itse työkalu pysyy erillisenä avoimen lähdekoodin projektina.
 
@@ -14,7 +14,7 @@ Kiinteän laajuinen istunto, joka tehdään etänä ja jossa sinä olet näppäi
 - Luodaan poistopyynnöille oma postilaatikko, jotta pääpostilaatikkoasi ei tarvita lainkaan.
 - Asennetaan Delistd ja täytetään profiilisi.
 - Lähetetään ensimmäinen erä välittäjille, jotka koskevat asuinpaikkaasi.
-- Näytetään, miten luetaan välittäjien vastauksia ja hoidetaan "needs action" -kohteet: vahvistuslinkit, henkilöllisyystarkistukset ja kysymykset.
+- Näytetään, miten luetaan välittäjien vastauksia ja hoidetaan ”Toimia tarvitaan” -kohteet: vahvistuslinkit, henkilöllisyystarkistukset ja kysymykset.
 - Otetaan käyttöön valvomaton uudelleenlähetys, jotta välittäjille, jotka listaavat sinut uudelleen, kirjoitetaan taas.
 - Yksi seurantaviesti jälkikäteen kaikesta, mikä jäi epäselväksi.
 
@@ -24,7 +24,7 @@ Tarvitset tietokoneen (macOS, Linux tai Windows) ja sähköpostitilin, jonka hal
 
 ### Mitä jää sinulle
 
-Pidät kaikki tunnistetiedot ja kaikki tietosi. Postilaatikon salasanan syötät itse omalla koneellasi, eikä meillä ole etäyhteyttä jälkikäteen. Emme isännöi kopiotasi, tallenna tietojasi emmekä näe vastauksiasi. Se on tämän toimintatavan tarkoitus, ja siksi emme tarjoa isännöityä versiota.
+Pidät kaikki tunnistetiedot ja kaikki tietosi. Postilaatikon salasanan syötät itse omalla koneellasi, eikä meillä ole etäyhteyttä jälkikäteen. Emme isännöi kopiotasi, tallenna tietojasi emmekä näe vastauksiasi. Siksi emme myöskään tarjoa isännöityä versiota.
 
 ### Mitä emme lupaa
 
@@ -46,9 +46,9 @@ Saat lopullisen hinnan kirjallisena ennen maksamista.
 
 ## Pysyminen ajan tasalla
 
-Poisto ei ole kertaluonteinen työ. Välittäjät listaavat ihmisiä uudelleen, uusia ilmestyy, ja vastauksia saapuu pitkään ensimmäisen erän lähtemisen jälkeen. Useimpia ei haittaa työ itsessään vaan se, ettei tiedä, tarvitseeko jokin heitä.
+Välittäjät listaavat ihmisiä uudelleen, uusia ilmestyy, ja vastauksia saapuu vielä ensimmäisen erän jälkeen. Vaikeinta on tietää, vaatiiko jokin sinulta toimia.
 
-Tukijakso ottaa tämän pois harteiltasi. Sovimme sinulle sopivan pituuden ja rytmin, esimerkiksi muutaman kuukauden ja säännöllisen istunnon kerran kuussa. Näissä istunnoissa käymme vastaukset läpi yhdessä, hoidamme kaiken päätöstä vaativan ja pidämme asetuksesi ja poikkeuksesi ajan tasalla, jotta tiedät aina, mitä on tapahtunut ja mikä mahdollisesti odottaa sinua. Jakson päätyttyä voit uusia sen, muuttaa sitä tai jatkaa yksin. Työkalu ja tietosi ovat joka tapauksessa sinun.
+Tukijakso ottaa tämän pois harteiltasi. Sovimme sinulle sopivan pituuden ja rytmin, esimerkiksi muutaman kuukauden ja säännöllisen istunnon kerran kuussa. Näissä istunnoissa käymme vastaukset läpi yhdessä, hoidamme kaiken päätöstä vaativan ja pidämme asetuksesi ja poikkeuksesi ajan tasalla, jotta näet, mitä on tapahtunut ja mikä odottaa. Jakson päätyttyä voit uusia sen, muuttaa sitä tai jatkaa yksin. Työkalu ja tietosi ovat joka tapauksessa sinun.
 
 ## Organisaatioille
 
@@ -62,6 +62,6 @@ Kirjoita osoitteeseen [{{< param supportEmail >}}](mailto:{{< param supportEmail
 - Käyttöjärjestelmäsi (macOS, Linux, Windows tai kotipalvelin)
 - Maa tai alue, jossa asut
 
-Vastauksena saat tarjouksen lopullisella hinnalla ennen maksamista tai rehellisen *"tähän emme voi auttaa"*. Organisaatioille tarjous annetaan sopimuksen mukaan. [Maksullisen käyttöönoton ehdot](/support/terms/) kattavat laajuuden, uudelleenajoituksen ja peruuttamisoikeuden.
+Vastauksena saat tarjouksen lopullisella hinnalla ennen maksamista tai suoran vastauksen ”tässä emme voi auttaa”. Organisaatioille tarjous annetaan sopimuksen mukaan. [Maksullisen käyttöönoton ehdot](/support/terms/) kattavat laajuuden, uudelleenajoituksen ja peruuttamisoikeuden.
 
-Virheraportit ja ominaisuuspyynnöt ovat ilmaisia ja julkisia: [avaa issue GitHubissa](https://github.com/drumandbytes/delistd/issues/new). Ennen päätöstä heräävät kysymykset vastataan [UKK:ssa](/fi/faq/). Jos Delistd on sinulle hyödyllinen, tähti [GitHubissa](https://github.com/drumandbytes/delistd) auttaa sitä tavoittamaan ne, jotka sitä tarvitsevat.
+Virheraportit ja ominaisuuspyynnöt ovat ilmaisia ja julkisia: [avaa issue GitHubissa](https://github.com/drumandbytes/delistd/issues/new). Ennen päätöstä herääviin kysymyksiin vastataan [UKK:ssa](/fi/faq/).

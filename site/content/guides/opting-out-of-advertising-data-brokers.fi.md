@@ -1,13 +1,13 @@
 ---
 title: "Mainonnan tietovälittäjistä poisjääminen"
-description: "Mainonnan ja tietojen täydentämisen välittäjien pitkä häntä ostaa ja myy laitetunnisteitasi ja yhteystietojasi, ja miksi yksi hyvin kirjoitettu sähköposti riittää useimpiin niistä."
+description: "Mainonnan ja tietojen täydentämisen välittäjien pitkä häntä, joka ostaa ja myy laitetunnisteitasi ja yhteystietojasi, ja miksi yksi hyvin kirjoitettu sähköposti riittää useimpiin niistä."
 ---
 
-Useimmat [välittäjähakemiston](/brokers/) yrityksistä eivät ole
+Useimmat [tietovälittäjähakemiston](/fi/brokers/) yrityksistä eivät ole
 henkilöhakusivustoja vaan **mainonnan ja tietojen täydentämisen välittäjiä**: ne ostavat,
 rikastavat ja jälleenmyyvät markkinointiprofiileja (kiinnostuksen kohteita, ostoaikeita,
 likimääräistä sijaintia, kotitalouden ominaisuuksia) mainostajille ja muille
-data-yrityksille.
+datayrityksille.
 
 Niillä on harvoin sujuvaa "poista minut" -sivua. Silti samat lait koskevat niitä, ja sama
 sähköposti toimii lähes kaikille.
@@ -34,6 +34,6 @@ lakien piiriin kuuluvilla mainontayrityksillä sellainen on yhä useammin.
 ## Laite- ja mainostunnisteet
 
 Välittäjillä, joilla on tunniste **device-id-only**, hyödyllisin toimi ei ole sähköposti
-vaan puhelimen mainostunnisteen nollaaminen (iOS: Asetukset → Tietosuoja →
-Seuranta / Apple-mainonta; Android: Asetukset → Tietosuoja → Mainokset) ja
+vaan puhelimen mainostunnisteen nollaaminen (iOS: Asetukset → Tietosuoja ja suojaus →
+Seuranta / Applen mainonta; Android: Asetukset → Yksityisyys → Mainokset) ja
 mainosten personoinnista kieltäytyminen. Näillä sivuilla on tarkemmat ohjeet.
