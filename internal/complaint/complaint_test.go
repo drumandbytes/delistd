@@ -220,7 +220,7 @@ func TestWarningsNeedsAddress(t *testing.T) {
 
 func TestWarningKVKKWindow(t *testing.T) {
 	tr := &dpa.Authority{Code: "TR", Authority: "KVKK"}
-	if w := Warning(&evidence.EvidenceReport{Authority: tr}); !strings.Contains(w, "day 31") || !strings.Contains(w, "60 days") {
+	if w := Warning(&evidence.EvidenceReport{Authority: tr}); !strings.Contains(w, "day 31") || !strings.Contains(w, "60 days") || !strings.Contains(w, "within 30 days of the day you learned") {
 		t.Errorf("no KVKK window warning: %q", w)
 	}
 	trNeeds := &dpa.Authority{Code: "TR", Authority: "KVKK", NeedsAddress: true}
