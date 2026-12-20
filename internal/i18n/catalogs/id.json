@@ -840,14 +840,14 @@
  "Checked {}: not sure": "Diperiksa {}: tidak yakin",
  "Checked {}: still listed": "Diperiksa {}: masih terdaftar",
  "Listed again": "Terdaftar lagi",
- "Marking \"still listed\" shortens the wait before this broker can be sent again to {} days. Nothing is sent until you choose to.": "Jika Anda menandai “masih terdaftar”, jeda sebelum broker ini dapat dikirimi permintaan lagi dipersingkat menjadi {} hari. Tidak ada yang dikirim sampai Anda memutuskannya.",
+ "Marking \"still listed\" shortens the wait before this broker can be sent again to {} days. Nothing is sent until you choose to.": "Jika Anda menandai “masih terdaftar”, masa tunggu sebelum broker ini dapat dikirimi permintaan lagi dipersingkat menjadi {} hari. Tidak ada yang dikirim sampai Anda memutuskannya.",
  "No search link for this broker. Open its site and search by hand.": "Tidak ada tautan pencarian untuk broker ini. Buka situsnya dan cari secara manual.",
  "Not found": "Tidak ditemukan",
  "Not found when checked": "Tidak ditemukan saat diperiksa",
  "Not sure": "Tidak yakin",
  "Open site": "Buka situs",
  "Opens <a/>'s own search page in a new tab. Delistd sends nothing to them.": "Membuka halaman pencarian milik <a/> di tab baru. Delistd tidak mengirim apa pun kepada mereka.",
- "Searching tells the broker you looked. Your name is in the link and in your browser history.": "Pencarian memberi tahu broker bahwa Anda melihat. Nama Anda ada di tautan dan di riwayat peramban Anda.",
+ "Searching tells the broker you looked. Your name is in the link and in your browser history.": "Broker akan tahu bahwa Anda melakukan pencarian. Nama Anda ada di tautan dan di riwayat browser Anda.",
  "Still listed": "Masih terdaftar",
  "Still-listed checks": "Pemeriksaan “masih terdaftar”"
 }

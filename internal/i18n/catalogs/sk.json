@@ -835,7 +835,7 @@
  "(what you marked when you searched a broker yourself)": "(čo ste označili, keď ste u sprostredkovateľa hľadali sami)",
  "ALL still-listed checks": "VŠETKY kontroly „stále uvedené“",
  "Add a note (optional)": "Pridajte poznámku (voliteľné)",
- "Check if listed": "Skontrolovať, či ste uvedený",
+ "Check if listed": "Skontrolovať, či ste v zozname",
  "Checked {}: not found": "Skontrolované {}: nenájdené",
  "Checked {}: not sure": "Skontrolované {}: neisté",
  "Checked {}: still listed": "Skontrolované {}: stále uvedené",
@@ -846,7 +846,7 @@
  "Not found when checked": "Pri kontrole nenájdené",
  "Not sure": "Neisté",
  "Open site": "Otvoriť web",
- "Opens <a/>'s own search page in a new tab. Delistd sends nothing to them.": "Otvorí vlastnú vyhľadávaciu stránku <a/> na novej karte. Delistd im nič neposiela.",
+ "Opens <a/>'s own search page in a new tab. Delistd sends nothing to them.": "Otvorí vlastnú vyhľadávaciu stránku <a/> na novej karte. Delistd mu nič neposiela.",
  "Searching tells the broker you looked. Your name is in the link and in your browser history.": "Vyhľadávanie dá sprostredkovateľovi vedieť, že ste sa pozerali. Vaše meno je v odkaze a v histórii prehliadača.",
  "Still listed": "Stále uvedené",
  "Still-listed checks": "Kontroly „stále uvedené“"

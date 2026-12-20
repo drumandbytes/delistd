@@ -840,7 +840,7 @@
  "Checked {}: not sure": "Zkontrolováno {}: nejisté",
  "Checked {}: still listed": "Zkontrolováno {}: stále uvedeno",
  "Listed again": "Znovu uvedeno",
- "Marking \"still listed\" shortens the wait before this broker can be sent again to {} days. Nothing is sent until you choose to.": "Když označíte „stále uvedeno“, zkrátí se čekání, než bude možné tomuto zprostředkovateli znovu odeslat, na {} dní. Nic se neodešle, dokud se tak nerozhodnete.",
+ "Marking \"still listed\" shortens the wait before this broker can be sent again to {} days. Nothing is sent until you choose to.": "Když označíte „stále uvedeno“, zkrátí se na {} dní čekání, než bude možné tomuto zprostředkovateli znovu odeslat žádost. Nic se neodešle, dokud se tak nerozhodnete.",
  "No search link for this broker. Open its site and search by hand.": "Tento zprostředkovatel nemá odkaz pro vyhledávání. Otevřete jeho web a hledejte ručně.",
  "Not found": "Nenalezeno",
  "Not found when checked": "Při kontrole nenalezeno",

@@ -835,7 +835,7 @@
  "(what you marked when you searched a broker yourself)": "(ce que vous avez noté en cherchant vous-même chez un courtier)",
  "ALL still-listed checks": "TOUTES les vérifications « toujours listé »",
  "Add a note (optional)": "Ajouter une note (facultatif)",
- "Check if listed": "Vérifier si je suis listé",
+ "Check if listed": "Vérifier si j'y figure",
  "Checked {}: not found": "Vérifié le {} : introuvable",
  "Checked {}: not sure": "Vérifié le {} : incertain",
  "Checked {}: still listed": "Vérifié le {} : toujours listé",
@@ -846,8 +846,8 @@
  "Not found when checked": "Introuvable lors de la vérification",
  "Not sure": "Incertain",
  "Open site": "Ouvrir le site",
- "Opens <a/>'s own search page in a new tab. Delistd sends nothing to them.": "Ouvre la page de recherche de <a/> dans un nouvel onglet. Delistd ne lui envoie rien.",
- "Searching tells the broker you looked. Your name is in the link and in your browser history.": "Chercher indique au courtier que vous avez regardé. Votre nom figure dans le lien et dans l'historique de votre navigateur.",
+ "Opens <a/>'s own search page in a new tab. Delistd sends nothing to them.": "Ouvre la page de recherche du courtier <a/> dans un nouvel onglet. Delistd ne lui envoie rien.",
+ "Searching tells the broker you looked. Your name is in the link and in your browser history.": "Le courtier saura que vous avez fait cette recherche. Votre nom figure dans le lien et dans l'historique de votre navigateur.",
  "Still listed": "Toujours listé",
  "Still-listed checks": "Vérifications « toujours listé »"
 }

@@ -846,7 +846,7 @@
  "Not found when checked": "Hittades inte vid kontroll",
  "Not sure": "Osäker",
  "Open site": "Öppna webbplatsen",
- "Opens <a/>'s own search page in a new tab. Delistd sends nothing to them.": "Öppnar <a/>s egen söksida i en ny flik. Delistd skickar ingenting till dem.",
+ "Opens <a/>'s own search page in a new tab. Delistd sends nothing to them.": "Öppnar söksidan hos <a/> i en ny flik. Delistd skickar ingenting till mäklaren.",
  "Searching tells the broker you looked. Your name is in the link and in your browser history.": "Sökningen visar för mäklaren att du har tittat. Ditt namn finns i länken och i webbläsarens historik.",
  "Still listed": "Fortfarande listad",
  "Still-listed checks": "Kontroller av ”fortfarande listad”"
