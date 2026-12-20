@@ -249,3 +249,10 @@ func TestMalayComplaintPrintsPhone(t *testing.T) {
 		t.Errorf("Telefon line missing: %v", err)
 	}
 }
+
+func TestWarningJapanPhoneOnly(t *testing.T) {
+	r := &evidence.EvidenceReport{Authority: &dpa.Authority{Code: "JP", Authority: "PPC"}}
+	if w := Warning(r); !strings.Contains(w, "telephone only") {
+		t.Errorf("no phone-route warning for JP: %q", w)
+	}
+}

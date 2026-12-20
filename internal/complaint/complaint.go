@@ -142,9 +142,13 @@ func NewData(r *evidence.EvidenceReport, b evidence.BrokerEvidence, now time.Tim
 	return d
 }
 
-// Warning says what to fix before sending; today only a missing postal
-// address where the authority requires one. Empty means nothing to fix.
+// Warning says what to know or fix before sending: the Japanese PPC takes
+// complaints by phone only, and some authorities require a postal address.
+// Empty means nothing to say.
 func Warning(r *evidence.EvidenceReport) string {
+	if r.Authority != nil && r.Authority.Code == "JP" {
+		return "The Japanese PPC takes complaints about businesses by telephone only (03-6457-9849, in Japanese, weekdays 9:30-17:30) and does not accept them by email, post or in person. The Japanese file is a set of notes to read out on that call, not a letter to send."
+	}
 	if r.Authority == nil || !r.Authority.NeedsAddress || r.Subject.HasStreet {
 		return ""
 	}
