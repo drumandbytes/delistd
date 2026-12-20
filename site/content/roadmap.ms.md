@@ -26,7 +26,7 @@ Keluaran utama, kerana kedua-dua perkara di bawah menjadi sebahagian daripada [k
 
 - **Sistem reka bentuk.** Satu set komponen dan token yang didokumenkan, halaman panduan gaya yang menunjukkan setiap satu dalam setiap keadaan, dan semakan kebolehcapaian dalam CI. Antara muka sudah ada bahagian-bahagiannya; ini akan menuliskannya dan memastikan ia konsisten.
 - **Pilihan antara muka.** Lebih banyak pilihan tentang rupa dan kelakuan antara muka. Yang mana satu masih terbuka; beritahu kami di Discussions.
-- **Mac App Store, iPhone dan iPad.** Sedang diterokai. Aplikasi Mac dalam kotak pasir di sekeliling antara muka web mungkin menghadkan automasi pelayar dan larian berjadual. iPhone dan iPad lebih sukar: iOS tidak membenarkan aplikasi berjalan di latar belakang seperti cara Delistd memantau peti masuk anda, jadi ia akan menjadi aplikasi lain, bukan alihan. Buat masa ini ia penyelidikan. Muat turun bertandatangan dan dinotarikan di luar Store didahulukan; Store itu sendiri kekal sebagai penyelidikan.
+- **Mac App Store, iPhone dan iPad.** Buat masa ini ia penyelidikan. Aplikasi Mac dalam kotak pasir di sekeliling antara muka web mungkin menghadkan automasi pelayar dan larian berjadual. iPhone dan iPad lebih sukar: iOS tidak membenarkan aplikasi berjalan di latar belakang seperti cara Delistd memantau peti masuk anda. Muat turun bertandatangan dan dinotarikan di luar Store didahulukan.
 
 ## Baru dikeluarkan
 

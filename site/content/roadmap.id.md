@@ -26,7 +26,7 @@ Rilis mayor, karena kedua butir di bawah menjadi bagian dari [kontrak stabilitas
 
 - **Sistem desain.** Kumpulan komponen dan token yang terdokumentasi, halaman panduan gaya yang menampilkan setiap komponen di setiap kondisi, dan pemeriksaan aksesibilitas di CI. Antarmuka sudah punya bagian-bagiannya; ini akan menuliskannya dan menjaganya tetap konsisten.
 - **Preferensi antarmuka.** Lebih banyak pilihan tentang tampilan dan perilaku antarmuka. Pilihan apa saja masih terbuka; beri tahu kami di Discussions.
-- **Mac App Store, iPhone, dan iPad.** Sedang dijajaki. Aplikasi Mac ber-sandbox di sekitar antarmuka web dapat membatasi otomatisasi browser dan eksekusi terjadwal. iPhone dan iPad lebih sulit: iOS tidak mengizinkan aplikasi berjalan di latar belakang seperti Delistd memantau kotak masuk Anda, jadi itu akan menjadi aplikasi yang berbeda, bukan porting. Untuk sekarang ini masih riset. Unduhan bertanda tangan dan ternotarisasi di luar Store didahulukan; Store itu sendiri tetap riset.
+- **Mac App Store, iPhone, dan iPad.** Untuk sekarang ini masih riset. Aplikasi Mac ber-sandbox di sekitar antarmuka web dapat membatasi otomatisasi browser dan eksekusi terjadwal. iPhone dan iPad lebih sulit: iOS tidak mengizinkan aplikasi berjalan di latar belakang seperti Delistd memantau kotak masuk Anda. Unduhan bertanda tangan dan ternotarisasi di luar Store didahulukan.
 
 ## Baru dirilis
 

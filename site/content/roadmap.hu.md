@@ -26,7 +26,7 @@ Főverzió, mert az alábbi két pont a [stabilitási szerződés](https://githu
 
 - **Tervezési rendszer.** Dokumentált komponens- és tokenkészlet, egy stíluskalauz-oldal, amely mindegyiket minden állapotban megmutatja, és hozzáférhetőségi ellenőrzés a CI-ben. A felületnek megvannak már az elemei; ez leírná és egységesen tartaná őket.
 - **Felületi beállítások.** Több választási lehetőség a felület kinézetéről és viselkedéséről. Melyek, az nyitott; írja meg nekünk a Discussions oldalon.
-- **Mac App Store, iPhone és iPad.** Felmérés alatt. A webes felület köré épített, homokozóban futó Mac-alkalmazás korlátozhatja a böngészőautomatizálást és az ütemezett futtatásokat. Az iPhone és az iPad nehezebb: az iOS nem engedi, hogy egy alkalmazás a háttérben úgy figyelje a postafiókját, ahogy a Delistd, így ez másik alkalmazás lenne, nem átvitel. Egyelőre ez kutatás. Előbb az áruházon kívüli aláírt és hitelesített (notarized) letöltések jönnek; maga az áruház kutatás marad.
+- **Mac App Store, iPhone és iPad.** Egyelőre ez kutatás. A webes felület köré épített, homokozóban futó Mac-alkalmazás korlátozhatja a böngészőautomatizálást és az ütemezett futtatásokat. Az iPhone és az iPad nehezebb: az iOS nem engedi, hogy egy alkalmazás a háttérben úgy figyelje a postafiókját, ahogy a Delistd. Előbb az áruházon kívüli aláírt és hitelesített (notarized) letöltések jönnek.
 
 ## Nemrég megjelent
 

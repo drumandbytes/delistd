@@ -26,7 +26,7 @@ Ana sürüm, çünkü aşağıdaki iki madde de [kararlılık sözleşmesinin](h
 
 - **Bir tasarım sistemi.** Belgelenmiş bir bileşen ve token seti, her birini her durumda gösteren bir stil kılavuzu sayfası ve CI'da bir erişilebilirlik denetimi. Arayüzde parçalar zaten var; bu, onları yazıya döker ve tutarlı tutar.
 - **Arayüz tercihleri.** Arayüzün nasıl göründüğü ve davrandığı konusunda daha fazla seçenek. Hangileri olacağı henüz belli değil; Discussions'ta bize yazın.
-- **Mac App Store, iPhone ve iPad.** Araştırılıyor. Web arayüzünün etrafında korumalı alanda çalışan bir Mac uygulaması tarayıcı otomasyonunu ve zamanlanmış çalıştırmaları kısıtlayabilir. iPhone ve iPad daha zor: iOS, bir uygulamanın Delistd'in gelen kutunuzu izlediği gibi arka planda çalışmasına izin vermez, bu yüzden bu bir taşıma değil, farklı bir uygulama olurdu. Şimdilik bu bir araştırma. Mağaza dışındaki imzalı ve noter onaylı (notarized) indirmeler önce gelir; mağazanın kendisi araştırma olarak kalır.
+- **Mac App Store, iPhone ve iPad.** Şimdilik bu bir araştırma. Web arayüzünün etrafında korumalı alanda çalışan bir Mac uygulaması tarayıcı otomasyonunu ve zamanlanmış çalıştırmaları kısıtlayabilir. iPhone ve iPad daha zor: iOS, bir uygulamanın Delistd'in gelen kutunuzu izlediği gibi arka planda çalışmasına izin vermez. Mağaza dışındaki imzalı ve noter onaylı (notarized) indirmeler önce gelir.
 
 ## Yakın zamanda yayımlananlar
 

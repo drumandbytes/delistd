@@ -26,7 +26,7 @@ Lielais izdevums, jo abi punkti zemāk kļūst par daļu no [stabilitātes līgu
 
 - **Dizaina sistēma.** Dokumentēts komponentu un tokenu kopums, stila rokasgrāmatas lapa, kas parāda katru visos stāvokļos, un pieejamības pārbaude CI. Saskarnei jau ir šīs daļas; tas tās pierakstītu un uzturētu vienotas.
 - **Saskarnes preferences.** Vairāk izvēļu par to, kā saskarne izskatās un uzvedas. Kuras, vēl ir atklāts; pastāstiet mums Discussions.
-- **Mac App Store, iPhone un iPad.** Tiek pētīts. Smilškastē darbināma Mac lietotne ap tīmekļa saskarni var ierobežot pārlūka automatizāciju un plānotās palaišanas. iPhone un iPad ir grūtāk: iOS neļauj lietotnei darboties fonā tā, kā Delistd uzrauga jūsu pastkasti, tāpēc tā būtu cita lietotne, nevis portēšana. Pagaidām tas ir pētījums. Vispirms nāk parakstītas un notarizētas lejupielādes ārpus veikala; pats veikals paliek pētījums.
+- **Mac App Store, iPhone un iPad.** Pagaidām tas ir pētījums. Smilškastē darbināma Mac lietotne ap tīmekļa saskarni var ierobežot pārlūka automatizāciju un plānotās palaišanas. iPhone un iPad ir grūtāk: iOS neļauj lietotnei darboties fonā tā, kā Delistd uzrauga jūsu pastkasti. Vispirms nāk parakstītas un notarizētas lejupielādes ārpus veikala.
 
 ## Nesen izdots
 

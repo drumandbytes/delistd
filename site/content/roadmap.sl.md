@@ -26,7 +26,7 @@ Večja izdaja, ker bosta obe točki spodaj postali del [pogodbe o stabilnosti](h
 
 - **Oblikovalski sistem.** Dokumentiran nabor komponent in žetonov, stran s slogovnim vodnikom, ki vsako prikaže v vseh stanjih, in preverjanje dostopnosti v CI. Vmesnik ima dele že zdaj; to bi jih zapisalo in ohranjalo skladne.
 - **Nastavitve vmesnika.** Več izbir o videzu in obnašanju vmesnika. Katere, je odprto; povejte nam v Discussions.
-- **Mac App Store, iPhone in iPad.** Raziskujemo. Aplikacija za Mac v peskovniku okoli spletnega vmesnika lahko omeji avtomatizacijo brskalnika in načrtovane zagone. iPhone in iPad sta težja: iOS ne dovoli, da aplikacija teče v ozadju tako, kot Delistd spremlja vaš nabiralnik, zato bi bila to druga aplikacija, ne prenos. Zaenkrat je to raziskava. Najprej pridejo podpisani in notarizirani prenosi zunaj trgovine; sama trgovina ostaja raziskava.
+- **Mac App Store, iPhone in iPad.** Zaenkrat je to raziskava. Aplikacija za Mac v peskovniku okoli spletnega vmesnika lahko omeji avtomatizacijo brskalnika in načrtovane zagone. iPhone in iPad sta težja: iOS ne dovoli, da aplikacija teče v ozadju tako, kot Delistd spremlja vaš nabiralnik. Najprej pridejo podpisani in notarizirani prenosi zunaj trgovine.
 
 ## Nedavno izšlo
 

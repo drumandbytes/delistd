@@ -26,7 +26,7 @@ Suurväljalase, sest mõlemast allolevast punktist saab [stabiilsuslepingu](http
 
 - **Disainisüsteem.** Dokumenteeritud komponentide ja tokenite komplekt, stiilijuhise leht, mis näitab igaüht kõigis olekutes, ja ligipääsetavuse kontroll CI-s. Liidesel on osad juba olemas; see paneks need kirja ja hoiaks ühtsena.
 - **Liidese eelistused.** Rohkem valikuid selle kohta, kuidas liides välja näeb ja käitub. Millised, on lahtine; öelge meile Discussionsis.
-- **Mac App Store, iPhone ja iPad.** Uuritakse. Liivakastis töötav Maci rakendus veebiliidese ümber võib piirata brauseriautomaatikat ja ajastatud käivitusi. iPhone ja iPad on keerulisemad: iOS ei lase rakendusel taustal töötada nii, nagu Delistd teie postkasti jälgib, seega oleks see teine rakendus, mitte port. Praegu on see uurimistöö. Allkirjastatud ja notariseeritud allalaadimised väljaspool poodi tulevad esimesena; pood ise jääb uurimiseks.
+- **Mac App Store, iPhone ja iPad.** Praegu on see uurimistöö. Liivakastis töötav Maci rakendus veebiliidese ümber võib piirata brauseriautomaatikat ja ajastatud käivitusi. iPhone ja iPad on keerulisemad: iOS ei lase rakendusel taustal töötada nii, nagu Delistd teie postkasti jälgib. Allkirjastatud ja notariseeritud allalaadimised väljaspool poodi tulevad esimesena.
 
 ## Hiljuti ilmunud
 

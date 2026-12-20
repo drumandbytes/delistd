@@ -26,7 +26,7 @@ Ein Hauptrelease, weil beide Punkte unten Teil des [Stabilitätsvertrags](https:
 
 - **Ein Designsystem.** Eine dokumentierte Sammlung von Komponenten und Tokens, eine Styleguide-Seite, die jede Komponente in jedem Zustand zeigt, und eine Barrierefreiheitsprüfung in der CI. Die Oberfläche hat die Bausteine bereits; das würde sie festhalten und einheitlich halten.
 - **Oberflächeneinstellungen.** Mehr Auswahl dazu, wie die Oberfläche aussieht und sich verhält. Welche, ist offen; sagen Sie es uns in den Discussions.
-- **Mac App Store, iPhone und iPad.** Wird erkundet. Eine Mac-App in der Sandbox um die Weboberfläche könnte Browser-Automatisierung und geplante Läufe einschränken. iPhone und iPad sind schwieriger: iOS lässt eine App nicht so im Hintergrund laufen, wie Delistd Ihr Postfach beobachtet, es wäre also eine andere App und keine Portierung. Vorerst ist das Recherche. Signierte und notarisierte Downloads außerhalb des Stores kommen zuerst; der Store selbst bleibt Recherche.
+- **Mac App Store, iPhone und iPad.** Vorerst ist das Recherche. Eine Mac-App in der Sandbox um die Weboberfläche könnte Browser-Automatisierung und geplante Läufe einschränken. iPhone und iPad sind schwieriger: iOS lässt eine App nicht so im Hintergrund laufen, wie Delistd Ihr Postfach beobachtet. Signierte und notarisierte Downloads außerhalb des Stores kommen zuerst.
 
 ## Kürzlich veröffentlicht
 

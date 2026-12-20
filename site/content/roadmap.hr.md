@@ -26,7 +26,7 @@ Veliko izdanje, jer obje točke u nastavku postaju dio [ugovora o stabilnosti](h
 
 - **Dizajnerski sustav.** Dokumentiran skup komponenti i tokena, stranica sa stilskim vodičem koja prikazuje svaku u svim stanjima i provjera pristupačnosti u CI-ju. Sučelje već ima dijelove; ovo bi ih zapisalo i održavalo dosljednima.
 - **Postavke sučelja.** Više izbora o tome kako sučelje izgleda i ponaša se. Koji, još je otvoreno; recite nam u Discussions.
-- **Mac App Store, iPhone i iPad.** Istražuje se. Mac aplikacija u izoliranom okruženju oko web sučelja mogla bi ograničiti automatizaciju preglednika i zakazana pokretanja. iPhone i iPad su teži: iOS ne dopušta aplikaciji da radi u pozadini onako kako Delistd nadzire vaš sandučić, pa bi to bila druga aplikacija, a ne prijenos. Za sada je to istraživanje. Najprije dolaze potpisana i notarizirana preuzimanja izvan trgovine; sama trgovina ostaje istraživanje.
+- **Mac App Store, iPhone i iPad.** Za sada je to istraživanje. Mac aplikacija u izoliranom okruženju oko web sučelja mogla bi ograničiti automatizaciju preglednika i zakazana pokretanja. iPhone i iPad su teži: iOS ne dopušta aplikaciji da radi u pozadini onako kako Delistd nadzire vaš sandučić. Najprije dolaze potpisana i notarizirana preuzimanja izvan trgovine.
 
 ## Nedavno objavljeno
 
