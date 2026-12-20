@@ -833,7 +833,7 @@
  "Global is checked together with other regions, which today reaches every broker. In Delistd {}.{} global stops matching every broker, so EU plus global will behave like EU only. Uncheck global if you meant only EU. Global brokers are already included for any region set.": "„Global“ pažymėta kartu su kitais regionais šiuo metu apima visus tarpininkus. Delistd {}.{} „global“ nebeatitiks visų tarpininkų, todėl ES kartu su „global“ veiks kaip vien ES. Nuimkite „global“ žymėjimą, jei turėjote omenyje tik ES. Globalūs tarpininkai jau įtraukti bet kuriam regionų rinkiniui.",
  "Your data is in <a/>. Delistd {}.{} only looks in <b/>, so move it before upgrading: <c/>": "Jūsų duomenys yra <a/>. Delistd {}.{} ieško tik <b/>, todėl prieš atnaujindami juos perkelkite: <c/>",
  "(what you marked when you searched a broker yourself)": "(ką pažymėjote, kai patys ieškojote pas tarpininką)",
- "ALL still-listed checks": "VISI patikrinimai „vis dar įrašyta“",
+ "all still-listed checks": "visi patikrinimai „vis dar įrašyta“",
  "Add a note (optional)": "Pridėkite pastabą (neprivaloma)",
  "Check if listed": "Patikrinti, ar vis dar įrašyta",
  "Checked {}: not found": "Patikrinta {}: nerasta",

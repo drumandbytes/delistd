@@ -833,7 +833,7 @@
  "Global is checked together with other regions, which today reaches every broker. In Delistd {}.{} global stops matching every broker, so EU plus global will behave like EU only. Uncheck global if you meant only EU. Global brokers are already included for any region set.": "Alþjóðlegt valið ásamt öðrum svæðum nær í dag til allra gagnamiðlara. Í Delistd {}.{} samsvarar global ekki lengur öllum gagnamiðlurum, þannig að ESB plús global hegðar sér eins og ESB eitt og sér. Taktu hakið af global ef þú áttir aðeins við ESB. Alþjóðlegir gagnamiðlarar eru nú þegar með fyrir hvaða svæðisstillingu sem er.",
  "Your data is in <a/>. Delistd {}.{} only looks in <b/>, so move it before upgrading: <c/>": "Gögnin þín eru í <a/>. Delistd {}.{} leitar aðeins í <b/>, svo færðu þau áður en þú uppfærir: <c/>",
  "(what you marked when you searched a broker yourself)": "(það sem þú merktir eftir eigin leit hjá gagnamiðlara)",
- "ALL still-listed checks": "ALLAR athuganir „enn á skrá“",
+ "all still-listed checks": "allar athuganir „enn á skrá“",
  "Add a note (optional)": "Bæta við athugasemd (valfrjálst)",
  "Check if listed": "Athuga hvort þú ert á skrá",
  "Checked {}: not found": "Athugað {}: fannst ekki",

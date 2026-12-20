@@ -35,7 +35,7 @@
             result.innerHTML = '<div class="alert alert-error">' + esc(t('Select what to clear first.')) + '</div>';
             return;
         }
-        const names = {requests: t('ALL send history (sent + failed + pending records)'), accounts: t('ALL account checklist marks'), listing_checks: t('ALL still-listed checks')};
+        const names = {requests: t('ALL send history (sent + failed + pending records)'), accounts: t('ALL account checklist marks'), listing_checks: t('all still-listed checks')};
         if (!confirm(t('Delete {} for this profile? This cannot be undone. Your broker database and settings are not affected.', what.map((w) => names[w]).join(' + ')))) return;
         clear.disabled = true;
         clear.textContent = t('Clearing...');

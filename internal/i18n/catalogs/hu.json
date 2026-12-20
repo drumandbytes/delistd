@@ -833,7 +833,7 @@
  "Global is checked together with other regions, which today reaches every broker. In Delistd {}.{} global stops matching every broker, so EU plus global will behave like EU only. Uncheck global if you meant only EU. Global brokers are already included for any region set.": "A Globális jelölőnégyzet más régiókkal együtt bejelölve ma minden adatkereskedőre kiterjed. A Delistd {}.{} verziójában a global már nem illeszkedik minden adatkereskedőre, így az EU plusz global ugyanúgy működik majd, mint csak az EU. Törölje a global jelölését, ha csak az EU-ra gondolt. A globális adatkereskedők bármely régióbeállításnál eleve benne vannak.",
  "Your data is in <a/>. Delistd {}.{} only looks in <b/>, so move it before upgrading: <c/>": "Az Ön adatai itt vannak: <a/>. A Delistd {}.{} már csak ebben keres: <b/>, ezért a frissítés előtt helyezze át őket: <c/>",
  "(what you marked when you searched a broker yourself)": "(amit megjelölt, amikor saját maga keresett egy adatkereskedőnél)",
- "ALL still-listed checks": "MINDEN „még mindig szerepel” ellenőrzés",
+ "all still-listed checks": "minden „még mindig szerepel” ellenőrzés",
  "Add a note (optional)": "Megjegyzés hozzáadása (nem kötelező)",
  "Check if listed": "Ellenőrzés: szerepel-e még",
  "Checked {}: not found": "Ellenőrizve {}: nem található",

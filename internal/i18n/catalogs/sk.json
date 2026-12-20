@@ -833,7 +833,7 @@
  "Global is checked together with other regions, which today reaches every broker. In Delistd {}.{} global stops matching every broker, so EU plus global will behave like EU only. Uncheck global if you meant only EU. Global brokers are already included for any region set.": "Možnosť global je zaškrtnutá spolu s inými regiónmi, čo dnes zahŕňa všetkých sprostredkovateľov. V Delistd {}.{} global prestane zodpovedať všetkým sprostredkovateľom, takže EÚ plus global sa bude správať ako len EÚ. Ak ste mali na mysli iba EÚ, zrušte zaškrtnutie možnosti global. Globálni sprostredkovatelia sú už zahrnutí pre každú sadu regiónov.",
  "Your data is in <a/>. Delistd {}.{} only looks in <b/>, so move it before upgrading: <c/>": "Vaše dáta sú v <a/>. Delistd {}.{} hľadá iba v <b/>, preto ich pred aktualizáciou presuňte: <c/>",
  "(what you marked when you searched a broker yourself)": "(čo ste označili, keď ste u sprostredkovateľa hľadali sami)",
- "ALL still-listed checks": "VŠETKY kontroly „stále uvedené“",
+ "all still-listed checks": "všetky kontroly „stále uvedené“",
  "Add a note (optional)": "Pridajte poznámku (voliteľné)",
  "Check if listed": "Skontrolovať, či ste v zozname",
  "Checked {}: not found": "Skontrolované {}: nenájdené",

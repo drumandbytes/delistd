@@ -833,7 +833,7 @@
  "Global is checked together with other regions, which today reaches every broker. In Delistd {}.{} global stops matching every broker, so EU plus global will behave like EU only. Uncheck global if you meant only EU. Global brokers are already included for any region set.": "Global on valittu yhdessä muiden alueiden kanssa, mikä kattaa nykyisin kaikki tietovälittäjät. Versiossa Delistd {}.{} global ei enää kata kaikkia tietovälittäjiä, joten EU plus global toimii kuten pelkkä EU. Poistakaa globalin valinta, jos tarkoititte vain EU:ta. Globaalit tietovälittäjät sisältyvät jo mihin tahansa aluevalintaan.",
  "Your data is in <a/>. Delistd {}.{} only looks in <b/>, so move it before upgrading: <c/>": "Tietonne ovat kansiossa <a/>. Delistd {}.{} etsii vain kansiosta <b/>, joten siirtäkää ne ennen päivitystä: <c/>",
  "(what you marked when you searched a broker yourself)": "(mitä merkitsit, kun hait itse tietovälittäjän sivustolta)",
- "ALL still-listed checks": "KAIKKI ”edelleen listattu” -tarkistukset",
+ "all still-listed checks": "kaikki ”edelleen listattu” -tarkistukset",
  "Add a note (optional)": "Lisää muistiinpano (valinnainen)",
  "Check if listed": "Tarkista, oletko listattu",
  "Checked {}: not found": "Tarkistettu {}: ei löytynyt",

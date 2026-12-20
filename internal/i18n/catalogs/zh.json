@@ -833,7 +833,7 @@
  "Global is checked together with other regions, which today reaches every broker. In Delistd {}.{} global stops matching every broker, so EU plus global will behave like EU only. Uncheck global if you meant only EU. Global brokers are already included for any region set.": "global 与其他地区一同被勾选，目前这会覆盖所有经纪商。在 Delistd {}.{} 中，global 不再匹配所有经纪商，因此 EU 加 global 的效果将与仅 EU 相同。如果您只想选择 EU，请取消勾选 global。无论选择哪个地区组合，global 经纪商本来就已包含在内。",
  "Your data is in <a/>. Delistd {}.{} only looks in <b/>, so move it before upgrading: <c/>": "您的数据位于 <a/>。Delistd {}.{} 只会在 <b/> 中查找，因此请在升级前移动：<c/>",
  "(what you marked when you searched a broker yourself)": "（您亲自在经纪商处搜索时所做的标记）",
- "ALL still-listed checks": "全部“仍被列出”检查记录",
+ "all still-listed checks": "全部“仍被列出”检查记录",
  "Add a note (optional)": "添加备注（可选）",
  "Check if listed": "检查是否被列出",
  "Checked {}: not found": "{} 已检查：未找到",

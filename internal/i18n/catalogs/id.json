@@ -833,7 +833,7 @@
  "Global is checked together with other regions, which today reaches every broker. In Delistd {}.{} global stops matching every broker, so EU plus global will behave like EU only. Uncheck global if you meant only EU. Global brokers are already included for any region set.": "Global dicentang bersama wilayah lain, yang saat ini mencakup semua broker. Di Delistd {}.{}, global tidak lagi cocok dengan semua broker, sehingga EU plus global akan berperilaku seperti EU saja. Hapus centang global jika Anda hanya bermaksud EU. Broker global sudah disertakan untuk setiap pengaturan wilayah.",
  "Your data is in <a/>. Delistd {}.{} only looks in <b/>, so move it before upgrading: <c/>": "Data Anda ada di <a/>. Delistd {}.{} hanya mencari di <b/>, jadi pindahkan sebelum memperbarui: <c/>",
  "(what you marked when you searched a broker yourself)": "(yang Anda tandai saat mencari sendiri di sebuah broker)",
- "ALL still-listed checks": "SEMUA pemeriksaan “masih terdaftar”",
+ "all still-listed checks": "semua pemeriksaan “masih terdaftar”",
  "Add a note (optional)": "Tambahkan catatan (opsional)",
  "Check if listed": "Periksa apakah terdaftar",
  "Checked {}: not found": "Diperiksa {}: tidak ditemukan",

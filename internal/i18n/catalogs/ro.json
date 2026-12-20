@@ -833,7 +833,7 @@
  "Global is checked together with other regions, which today reaches every broker. In Delistd {}.{} global stops matching every broker, so EU plus global will behave like EU only. Uncheck global if you meant only EU. Global brokers are already included for any region set.": "Global este bifat împreună cu alte regiuni, ceea ce astăzi acoperă toți brokerii. În Delistd {}.{}, global nu va mai corespunde tuturor brokerilor, deci UE plus global se va comporta ca doar UE. Debifați global dacă ați dorit doar UE. Brokerii globali sunt deja incluși pentru orice set de regiuni.",
  "Your data is in <a/>. Delistd {}.{} only looks in <b/>, so move it before upgrading: <c/>": "Datele dvs. sunt în <a/>. Delistd {}.{} caută doar în <b/>, așadar mutați-le înainte de actualizare: <c/>",
  "(what you marked when you searched a broker yourself)": "(ce ați marcat când ați căutat chiar dumneavoastră la un broker)",
- "ALL still-listed checks": "TOATE verificările „încă listat”",
+ "all still-listed checks": "toate verificările „încă listat”",
  "Add a note (optional)": "Adăugați o notă (opțional)",
  "Check if listed": "Verificați dacă apăreți în listă",
  "Checked {}: not found": "Verificat la {}: negăsit",

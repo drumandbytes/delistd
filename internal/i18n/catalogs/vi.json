@@ -833,7 +833,7 @@
  "Global is checked together with other regions, which today reaches every broker. In Delistd {}.{} global stops matching every broker, so EU plus global will behave like EU only. Uncheck global if you meant only EU. Global brokers are already included for any region set.": "Global đang được chọn cùng với các khu vực khác, hiện nay điều này bao gồm mọi nhà môi giới. Trong Delistd {}.{}, global không còn khớp với mọi nhà môi giới, nên EU cộng global sẽ hoạt động như chỉ EU. Hãy bỏ chọn global nếu ý của bạn chỉ là EU. Các nhà môi giới global đã được bao gồm sẵn cho mọi tập khu vực.",
  "Your data is in <a/>. Delistd {}.{} only looks in <b/>, so move it before upgrading: <c/>": "Dữ liệu của bạn nằm trong <a/>. Delistd {}.{} chỉ tìm trong <b/>, vì vậy hãy di chuyển trước khi nâng cấp: <c/>",
  "(what you marked when you searched a broker yourself)": "(những gì bạn đã đánh dấu khi tự tìm kiếm tại một nhà môi giới)",
- "ALL still-listed checks": "TẤT CẢ lần kiểm tra “vẫn còn được liệt kê”",
+ "all still-listed checks": "tất cả lần kiểm tra “vẫn còn được liệt kê”",
  "Add a note (optional)": "Thêm ghi chú (không bắt buộc)",
  "Check if listed": "Kiểm tra xem có được liệt kê không",
  "Checked {}: not found": "Đã kiểm tra {}: không tìm thấy",

@@ -833,7 +833,7 @@
  "Global is checked together with other regions, which today reaches every broker. In Delistd {}.{} global stops matching every broker, so EU plus global will behave like EU only. Uncheck global if you meant only EU. Global brokers are already included for any region set.": "Global е отбелязано заедно с други региони, което днес обхваща всички брокери. В Delistd {}.{} global вече няма да съвпада с всички брокери, така че ЕС плюс global ще се държи като само ЕС. Махнете отметката от global, ако сте имали предвид само ЕС. Глобалните брокери вече са включени при всеки избор на региони.",
  "Your data is in <a/>. Delistd {}.{} only looks in <b/>, so move it before upgrading: <c/>": "Данните ви са в <a/>. Delistd {}.{} търси само в <b/>, затова ги преместете преди надграждането: <c/>",
  "(what you marked when you searched a broker yourself)": "(какво сте отбелязали, когато сте търсили сами при брокер)",
- "ALL still-listed checks": "ВСИЧКИ проверки „все още е в списъка“",
+ "all still-listed checks": "всички проверки „все още е в списъка“",
  "Add a note (optional)": "Добавете бележка (по избор)",
  "Check if listed": "Проверете дали сте в списъка",
  "Checked {}: not found": "Проверено на {}: не е намерено",
