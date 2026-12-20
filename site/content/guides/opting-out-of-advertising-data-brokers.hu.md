@@ -1,10 +1,10 @@
 ---
-title: "Kilépés a reklámcélú adatkereskedőktől"
+title: "Leiratkozás a reklámcélú adatkereskedőknél"
 description: "A hirdetéstechnológiai és adatkiegészítő adatkereskedők hosszú sora, amelyek eszközazonosítókat és elérhetőségeket vásárolnak és adnak el, és hogy miért fedi le a legtöbbjüket egyetlen jól megírt e-mail."
 ---
 
-Az [adatkereskedői jegyzék](/brokers/) cégeinek többsége nem
-embereket kereső oldal, hanem **reklámcélú és adatkiegészítő adatkereskedő**:
+Az [adatkereskedői jegyzék](/hu/brokers/) cégeinek többsége nem
+személykereső oldal, hanem **reklámcélú és adatkiegészítő adatkereskedő**:
 marketingprofilokat (érdeklődési kör, vásárlási szándék, hozzávetőleges
 tartózkodási hely, háztartási jellemzők) vásárolnak, gazdagítanak és adnak
 tovább hirdetőknek és más adatcégeknek.
@@ -26,7 +26,7 @@ gyakrabban van ilyen.
 
 ## Mire számítson
 
-- Sokan egyáltalán nem válaszolnak, de a cselekvési kötelezettségük ettől még
+- Sokan egyáltalán nem válaszolnak, de a intézkedési kötelezettségük ettől még
   fennáll.
 - Néhányan azt írják, hogy „nem ismerik fel” Önt, mert sütikkel vagy
   eszközazonosítókkal dolgoznak, nem névvel. Ha Önnél nincsenek meg a követő
@@ -39,6 +39,6 @@ gyakrabban van ilyen.
 
 A **device-id-only** címkéjű adatkereskedőknél nem az e-mail a hasznos lépés,
 hanem a telefon hirdetési azonosítójának visszaállítása (iOS: Beállítások →
-Adatvédelem → Követés / Apple-hirdetések; Android: Beállítások → Adatvédelem →
+Adatvédelem és biztonság → Követés / Apple-hirdetések; Android: Beállítások → Adatvédelem →
 Hirdetések), valamint a személyre szabott hirdetések letiltása. A részleteket
 ezek az oldalak ismertetik.

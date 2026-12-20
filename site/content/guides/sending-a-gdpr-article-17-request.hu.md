@@ -29,28 +29,28 @@ Egy rövid e-mail elég. A következőket kell tartalmaznia:
    kéri.
 3. **Írásbeli megerősítést kérjen**, amint megtörtént.
 4. Igény szerint hivatkozzon a **19. cikkre**: az adatkereskedőnek minden olyan
-   féllel is közölnie kell a törlést, akivel az Ön adatait megosztotta vagy
-   eladta, és kérésére meg kell neveznie ezeket a címzetteket.
+   címzettet is tájékoztatnia kell a törlésről, akinek az Ön adatait eladta, vagy
+   akivel megosztotta, és kérésére meg kell neveznie ezeket a címzetteket.
 
-Indokot nem kell megadnia. „Az adatokra már nincs szükség abból a célból, amelyre
+Indokot nem kell megadnia. „Az adatokra már nincs szükség abból a célból, amelyből
 gyűjtötték” és „tiltakozom az adatkezelés ellen” (a 17. cikk (1) bekezdésének a)
 és c) pontja) egyaránt alapértelmezésben vonatkozik az adatkereskedőkre.
 
 A Delistd `gdpr` sablonja mindezt lefedi. Ha maga küldené, futtassa a
 `delistd draft <broker-id>` parancsot (vagy nyissa meg a webes felület
-**Email** oldalát), és másolja az eredményt a levelezőprogramjába.
+**E-mail** oldalát), és másolja az eredményt a levelezőprogramjába.
 
 ## Kinek küldje
 
 Az adatkereskedő adatvédelmi vagy adatvédelmi tisztviselői címére. Az
-[adatkereskedői jegyzék](/brokers/) megadja az egyes adatkereskedőkhöz a
+[adatkereskedői jegyzék](/hu/brokers/) megadja az egyes adatkereskedőkhöz a
 Delistd által nyilvántartott címet; ahol az adatkereskedő csak webes űrlapon
 vagy külön portálon fogad kérelmet, ott ez a hivatkozás látható. Az űrlapjuk
 használata rendben van; a jogi határidő ugyanaz.
 
 ## Személyazonosság ellenőrzése
 
-Az adatkereskedő kérheti, hogy a cselekvés előtt igazolja a személyazonosságát
+Az adatkereskedő kérheti, hogy az intézkedés előtt igazolja a személyazonosságát
 (12. cikk (6) bekezdése), de a kérésnek **arányosnak** kell lennie. Elfogadható,
 ha megerősíti a náluk már meglévő e-mail-címet, vagy egyeztet néhány adatpontot
 a rekordjával. Az útlevél teljes másolata általában nem az; ha egyáltalán
@@ -71,7 +71,7 @@ azonosítási kérésre.
 - Ha teljesen vagy részben elutasítják, közölniük kell, **miért**, melyik
   kivételre hivatkoznak, és hogy Ön panaszt tehet a felügyeleti hatóságnál, és
   bírósághoz fordulhat.
-- Díjat nem számíthatnak fel, kivéve ha a kérelem „nyilvánvalóan megalapozatlan
+- Díjat nem számíthatnak fel, kivéve ha a kérelem „egyértelműen megalapozatlan
   vagy túlzó”; egyetlen, szokásos törlési kérelem egyik sem.
 
 ## Kivételek, amelyekre az adatkereskedő jogszerűen hivatkozhat
@@ -104,7 +104,7 @@ hasznos bizonyíték.
 - **15. cikk (hozzáférés)**: kérdezze meg, milyen adatokat tárolnak, és kikkel
   osztották meg, a törlési kérelem előtt vagy mellett.
 - **21. cikk (tiltakozás)**: a közvetlen üzletszerzési célú adatkezelés ellen
-  kifejezetten tiltakozhat, és az adatkezelőnek abba kell hagynia; erre nincs
+  feltétel nélkül tiltakozhat, és az adatkezelőnek abba kell hagynia; erre nincs
   kivétel.
 
 ## Ha figyelmen kívül hagyják
