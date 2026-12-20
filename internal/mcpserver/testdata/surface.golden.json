@@ -993,7 +993,7 @@
   },
   {
     "name": "prepare_batch",
-    "description": "Preview explicit tasks, destinations, profile fields and email drafts. Does not visit sites or send mail.",
+    "description": "Preview explicit tasks, destinations, profile fields and email drafts. Give at least one of task_ids or broker_ids, 1 to 100 items in all. Does not visit sites or send mail.",
     "annotations": {
       "destructiveHint": true,
       "idempotentHint": false,
@@ -1002,18 +1002,6 @@
     },
     "inputSchema": {
       "additionalProperties": false,
-      "anyOf": [
-        {
-          "required": [
-            "task_ids"
-          ]
-        },
-        {
-          "required": [
-            "broker_ids"
-          ]
-        }
-      ],
       "properties": {
         "broker_ids": {
           "description": "Explicit broker IDs to email; never implies all brokers",
@@ -1022,10 +1010,7 @@
           },
           "maxItems": 100,
           "minItems": 1,
-          "type": [
-            "null",
-            "array"
-          ]
+          "type": "array"
         },
         "task_ids": {
           "description": "Explicit task IDs returned by list_tasks; at most 100 with broker_ids",
@@ -1034,10 +1019,7 @@
           },
           "maxItems": 100,
           "minItems": 1,
-          "type": [
-            "null",
-            "array"
-          ]
+          "type": "array"
         }
       },
       "type": "object"
@@ -1227,7 +1209,7 @@
   },
   {
     "name": "retry_action",
-    "description": "Allow retry only after the user verified an uncertain action did not submit. The first call returns an approval_id; the user approves it in Delistd, then call again with approval_id.",
+    "description": "Give exactly one of task_id or broker_id. Allow retry only after the user verified an uncertain action did not submit. The first call returns an approval_id; the user approves it in Delistd, then call again with approval_id.",
     "annotations": {
       "destructiveHint": true,
       "idempotentHint": false,
@@ -1236,18 +1218,6 @@
     },
     "inputSchema": {
       "additionalProperties": false,
-      "oneOf": [
-        {
-          "required": [
-            "task_id"
-          ]
-        },
-        {
-          "required": [
-            "broker_id"
-          ]
-        }
-      ],
       "properties": {
         "action_key": {
           "type": "string"

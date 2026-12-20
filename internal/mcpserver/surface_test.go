@@ -174,7 +174,7 @@ func resolveSchema(t *testing.T, raw any) *jsonschema.Resolved {
 }
 
 // Sample arguments are checked against each tool's advertised input schema, as
-// a strict client (MCP Inspector, an IDE) would before calling.
+// a strict client (MCP Inspector, an IDE) would before calling; bad ones must fail.
 func TestInputSchemasAcceptSamples(t *testing.T) {
 	s := testService(t)
 	ctx := context.Background()
@@ -215,10 +215,10 @@ func TestInputSchemasAcceptSamples(t *testing.T) {
 		},
 	}
 	bad := map[string][]m{
-		"prepare_batch": {{}, {"task_ids": []any{}}, {"broker_ids": ids(101)}},
+		"prepare_batch": {{}, {"task_ids": []any{}}, {"broker_ids": ids(101)}, {"task_ids": ids(60), "broker_ids": ids(60)}},
 		"retry_action": {
-			{"batch_id": "b", "action_key": "k", "reason": "r"},
-			{"batch_id": "b", "task_id": "t", "broker_id": "x", "action_key": "k", "reason": "r"},
+			{"batch_id": "b", "action_key": "k", "reason": "a reason long enough"},
+			{"batch_id": "b", "task_id": "t", "broker_id": "x", "action_key": "k", "reason": "a reason long enough"},
 		},
 		"browser_action": {{"batch_id": "b", "task_id": "t", "snapshot_id": "s", "ref": "r", "action": "type"}},
 	}
@@ -232,9 +232,12 @@ func TestInputSchemasAcceptSamples(t *testing.T) {
 				t.Errorf("%s rejects valid arguments %v: %v", tool.Name, args, err)
 			}
 		}
+		// the schema carries no combinators, so bad combinations are refused by
+		// the schema's plain keywords or by the handler; either way, an error
 		for _, args := range bad[tool.Name] {
-			if err := in.Validate(args); err == nil {
-				t.Errorf("%s accepts invalid arguments %v", tool.Name, args)
+			res, err := cs.CallTool(ctx, &mcp.CallToolParams{Name: tool.Name, Arguments: args})
+			if err == nil && !res.IsError {
+				t.Errorf("%s accepted invalid arguments %v", tool.Name, args)
 			}
 		}
 	}
@@ -264,5 +267,68 @@ func TestNilPrefersEmptyArrays(t *testing.T) {
 	}
 	if err := r.Validate(v); err != nil {
 		t.Errorf("nil controls: %v (%s)", err, raw)
+	}
+}
+
+// Claude rejects a root oneOf/anyOf/allOf (HTTP 400 for the whole request), OpenAI
+// strict and Gemini reject a root anyOf, and Gemini dislikes type unions. Keep
+// every schema to plain keywords so every client accepts every tool.
+func TestSchemasArePortable(t *testing.T) {
+	s := testService(t)
+	ctx := context.Background()
+	a, b := mcp.NewInMemoryTransports()
+	ss, err := s.MCP.Connect(ctx, a, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = ss.Close() }()
+	cs, err := mcp.NewClient(&mcp.Implementation{Name: "test", Version: "1"}, nil).Connect(ctx, b, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = cs.Close() }()
+	list, err := cs.ListTools(ctx, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	rootOK := map[string]bool{"type": true, "properties": true, "required": true, "description": true, "additionalProperties": true, "$schema": true, "title": true}
+	var walk func(tool, where string, v any)
+	walk = func(tool, where string, v any) {
+		switch x := v.(type) {
+		case map[string]any:
+			for k, c := range x {
+				if k == "anyOf" || k == "oneOf" || k == "allOf" || k == "not" {
+					t.Errorf("%s %s uses %s", tool, where, k)
+				}
+				if k == "type" {
+					if _, isList := c.([]any); isList {
+						t.Errorf("%s %s has a type array %v", tool, where, c)
+					}
+				}
+				walk(tool, where+"."+k, c)
+			}
+		case []any:
+			for _, c := range x {
+				walk(tool, where, c)
+			}
+		}
+	}
+	for _, tool := range list.Tools {
+		for name, sc := range map[string]any{"inputSchema": tool.InputSchema, "outputSchema": tool.OutputSchema} {
+			raw, _ := json.Marshal(sc)
+			var v map[string]any
+			if err := json.Unmarshal(raw, &v); err != nil {
+				t.Fatal(err)
+			}
+			for k := range v {
+				if !rootOK[k] {
+					t.Errorf("%s %s has root key %q", tool.Name, name, k)
+				}
+			}
+			if v["type"] != "object" {
+				t.Errorf("%s %s root type is %v, want object", tool.Name, name, v["type"])
+			}
+			walk(tool.Name, name, v)
+		}
 	}
 }
