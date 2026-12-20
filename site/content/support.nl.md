@@ -24,7 +24,7 @@ U hebt een computer nodig (macOS, Linux of Windows) en een e-mailaccount dat u w
 
 ### Wat bij u blijft
 
-U behoudt alle inloggegevens en al uw gegevens. Het mailboxwachtwoord voert u zelf in op uw eigen computer, en daarna hebben wij geen toegang op afstand. Wij hosten uw kopie niet, bewaren uw gegevens niet en zien uw reacties niet. Dat is de bedoeling van deze werkwijze, en daarom bieden we geen gehoste versie aan.
+U behoudt alle inloggegevens en al uw gegevens. Het mailboxwachtwoord voert u zelf in op uw eigen computer, en daarna hebben wij geen toegang op afstand. Wij hosten uw kopie niet, bewaren uw gegevens niet en zien uw reacties niet. Daarom bieden we ook geen gehoste versie aan.
 
 ### Wat we niet beloven
 
@@ -46,9 +46,9 @@ U krijgt de eindprijs schriftelijk voordat u betaalt.
 
 ## Gedekt blijven
 
-Verwijderen is geen eenmalige klus. Brokers nemen mensen opnieuw op, er komen nieuwe bij en reacties blijven binnenkomen lang nadat de eerste reeks is verstuurd. De meeste mensen vinden het werk zelf niet erg, maar wel dat ze niet weten of er iets van hen nodig is.
+Brokers nemen mensen opnieuw op, er komen nieuwe bij en reacties blijven binnenkomen nadat de eerste reeks is verstuurd. Weten of er iets van u nodig is, is het moeilijke deel.
 
-Een ondersteuningsperiode neemt dat van u over. We spreken een duur en een ritme af die bij u passen, bijvoorbeeld een paar maanden met elke maand een vaste sessie. In die sessies lopen we de reacties samen door, behandelen we alles wat een beslissing vraagt en houden we uw instellingen en uitsluitingen actueel, zodat u altijd weet wat er is gebeurd en wat er, als er iets is, op u wacht. Als de periode afloopt, kunt u verlengen, aanpassen of alleen verdergaan. De tool en uw gegevens zijn in beide gevallen van u.
+Een ondersteuningsperiode neemt dat van u over. We spreken een duur en een ritme af die bij u passen, bijvoorbeeld een paar maanden met elke maand een vaste sessie. In die sessies lopen we de reacties samen door, behandelen we alles wat een beslissing vraagt en houden we uw instellingen en uitsluitingen actueel, zodat u kunt zien wat er is gebeurd en wat er op u wacht. Als de periode afloopt, kunt u verlengen, aanpassen of alleen verdergaan. De tool en uw gegevens zijn in beide gevallen van u.
 
 ## Voor organisaties
 
@@ -62,6 +62,6 @@ Schrijf naar [{{< param supportEmail >}}](mailto:{{< param supportEmail >}}) met
 - Uw besturingssysteem (macOS, Linux, Windows of een thuisserver)
 - Het land of de regio waar u woont
 
-Als antwoord krijgt u een offerte met de eindprijs voordat u betaalt, of een eerlijk *"hier kunnen wij u niet mee helpen"*. Organisaties krijgen een offerte naar afspraak. De [voorwaarden voor betaalde installatie](/support/terms/) regelen de inhoud, het verplaatsen van afspraken en het herroepingsrecht.
+Als antwoord krijgt u een offerte met de eindprijs voordat u betaalt, of een duidelijk "hier kunnen wij u niet mee helpen". Organisaties krijgen een offerte naar afspraak. De [voorwaarden voor betaalde installatie](/support/terms/) regelen de inhoud, het verplaatsen van afspraken en het herroepingsrecht.
 
-Bugmeldingen en functieverzoeken zijn gratis en openbaar: [open een issue op GitHub](https://github.com/drumandbytes/delistd/issues/new). Vragen voordat u beslist worden beantwoord in de [FAQ](/nl/faq/). Als Delistd nuttig voor u is, helpt een ster op [GitHub](https://github.com/drumandbytes/delistd) het de mensen te bereiken die het nodig hebben.
+Bugmeldingen en functieverzoeken zijn gratis en openbaar: [open een issue op GitHub](https://github.com/drumandbytes/delistd/issues/new). Vragen voordat u beslist worden beantwoord in de [FAQ](/nl/faq/).

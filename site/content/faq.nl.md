@@ -15,7 +15,7 @@ Ja. De tool, de brokerlijst en de documentatie vallen onder de MIT-licentie. [Be
 
 ### Waar gaan mijn gegevens naartoe?
 
-Uw gegevens blijven op uw computer. De verzoeken gaan van uw mailaccount naar de brokers, en dat is precies de bedoeling van de tool. Er gaat niets naar het Delistd-project: geen account, geen synchronisatie, geen telemetrie. De [privacypagina](/nl/privacy/) geeft de details.
+Uw gegevens blijven op uw computer. De verzoeken gaan van uw mailaccount naar de brokers. Er gaat niets naar het Delistd-project: geen account, geen synchronisatie, geen telemetrie. De [privacypagina](/nl/privacy/) geeft de details.
 
 ### Moet ik technisch zijn?
 
@@ -47,11 +47,61 @@ Niet allemaal, en niemand kan beloven dat ze het doen. Sommigen handelen snel, s
 
 ### Hoe lang duurt het?
 
-Onder de AVG moet een broker binnen een maand antwoorden, wat in complexe gevallen kan worden verlengd. De Californische wet staat 45 dagen toe. Reacties komen over weken binnen, dus de eerste verzending is het begin, niet het einde.
+Onder de AVG moet een broker binnen een maand antwoorden, wat in complexe gevallen kan worden verlengd. De Californische wet staat 45 dagen toe. Reacties komen over weken binnen, dus reken erop dat u opnieuw moet versturen.
 
 ### Vindt Delistd waar mijn gegevens staan?
 
 Nee. Het stuurt verzoeken naar de brokers in de lijst. Het zoekt niet op het web naar uw gegevens en kan niet controleren of een broker echt iets heeft verwijderd, alleen vastleggen wat ze zeiden.
+
+## De lijst en de brieven
+
+### Hoeveel brokers staan er in de lijst?
+
+Meer dan 1.300: 1.346 vermeldingen in versie 3.2. 1.069 hebben een e-mailadres waarnaar Delistd verstuurt. 277 hebben er geen: 228 daarvan hebben een opt-outformulier dat u zelf invult, en voor 49 is er op dit moment geen werkende route. Ongeveer 230 vermeldingen bevatten alleen gegevens uit één land en worden overgeslagen voor profielen in andere landen. Een kleinere, met de hand gecontroleerde lijst van 81 brokers is beschikbaar via `send --list verified`. De [brokerlijst](/nl/brokers/) toont ze allemaal.
+
+### Welke brief wordt verstuurd?
+
+De brief voor uw land: de AVG-brief voor de EU, de EER en het VK, en anders het sjabloon dat u hebt gekozen. Californië en Colorado hebben een eigen brief (CCPA en de Colorado Privacy Act), en Brazilië, Mexico, Argentinië en Zuid-Afrika krijgen een brief volgens hun eigen wet. Zie [brieven en autoriteiten](/templates/).
+
+### Welke talen worden ondersteund?
+
+De interface is er in 35 talen. AVG-brieven gaan uit in de taal van de broker als er een vertaling is (24 talen, Engels meegerekend), en klachtbrieven worden in 24 talen geschreven. Zie [talen](/languages/).
+
+### Bij wie dien ik een klacht in als een broker mij negeert?
+
+Bij uw gegevensbeschermingsautoriteit. Delistd kent er wereldwijd 58, en `delistd export` en `delistd complaint` gebruiken die van uw land. Zie [als een broker u negeert](/nl/guides/when-a-broker-ignores-you/).
+
+### Kan ik een antwoord vertrouwen waarin staat dat mijn gegevens zijn verwijderd?
+
+Alleen voor zover de afzender te controleren is. Een antwoord dat succes of "geen gegevens in bezit" meldt, mag uw status alleen wijzigen als de ontvangende mailserver voor de afzender instond of als het antwoord uw bericht citeert. Anders bewaart Delistd het, markeert het zodat u het kunt lezen en laat de status ongemoeid. Delistd kan ook niet bevestigen dat een broker werkelijk iets heeft verwijderd.
+
+### Is er een limiet aan het aantal e-mails dat wordt verstuurd?
+
+Ja. Standaard 450 per voortschrijdende 24 uur, geteld voor de hele mailbox, dus twee profielen die vanaf één account versturen delen die limiet. Brokers waarvan de wachttijd nog loopt, worden overgeslagen (31 dagen als ze niet hebben gereageerd, 180 als ze de verwijdering hebben bevestigd of geen gegevens hebben), en als u `delistd send` opnieuw uitvoert, gaat het verder waar het was gebleven.
+
+### Waarom is een update van de lijst geweigerd?
+
+Een update van de brokerlijst waarin meer dan 20% van de vermeldingen een ander e-mailadres, een andere opt-outlink of een andere website kreeg, of is toegevoegd of verwijderd, wordt geweigerd, omdat de lijst bepaalt waarheen uw persoonsgegevens worden gemaild. Verwacht u dit (een grote, legitieme update telt ook), voer dan `delistd update-brokers --force` uit; de knop in de webinterface forceert nooit.
+
+## Accounts die u zelf verwijdert
+
+### Verwijdert Delistd mijn Facebook-, Amazon- of Spotify-account?
+
+Nee. Die diensten accepteren geen verwijderverzoeken per e-mail. De [accountchecklist](/accounts/) bevat 1.589 diensten met de pagina waar u het account verwijdert of om wissing van uw gegevens vraagt, per categorie en land. U opent elke link zelf.
+
+### Kan Delistd een dienst voor mij mailen?
+
+Voor tien diensten waarvan de eigen pagina zegt dat u een verzoek moet mailen: ja, maar alleen als u het inschakelt (Instellingen, Accountchecklist), alleen voor accounts die u als de uwe hebt gemarkeerd, en pas nadat u het concept hebt gelezen en verstuurd. Het adres ligt vast in de checklist, een dienst krijgt hoogstens één e-mail per 25 dagen, en de automatisering verstuurt deze e-mails nooit. Antwoorden worden aan het account gekoppeld en daar getoond.
+
+### Wat gebeurt er met die antwoorden in mijn inbox?
+
+U kiest: ze naar de map Delistd verplaatsen (de standaard), ze als gelezen markeren, ze in Gmail een label geven en in de inbox laten, of ze met rust laten.
+
+## Beveiliging
+
+### Is het veilig om de webinterface te laten draaien?
+
+De webinterface luistert alleen op localhost en heeft geen login, dus laat dat zo. E-mailwachtwoorden worden versleuteld met een sleutel die aan uw computer is gekoppeld en kunnen achter een wachtwoordzin worden vergrendeld. De [beveiligingspagina](/nl/security/) legt uit wat er wordt opgeslagen en wat elke controle doet.
 
 ## Betaalde installatiesessies
 
@@ -74,6 +124,6 @@ U krijgt een offerte met de eindprijs, daarna spreken we per e-mail een moment a
 
 ### Bieden jullie een gehoste versie aan?
 
-Nee, en dat is bewust. Een gehoste kopie zou betekenen dat wij de inloggegevens van uw mailbox en uw persoonlijke gegevens bewaren. Door het op uw eigen computer te doen blijven beide bij u.
+Nee. Een gehoste kopie zou betekenen dat wij de inloggegevens van uw mailbox en uw persoonlijke gegevens bewaren; daarom draait Delistd op uw eigen computer.
 
-Mist u iets op deze pagina, of wilt u een paar woorden kwijt over hoe Delistd voor u werkte? Gebruik het [feedbackformulier op GitHub](https://github.com/drumandbytes/delistd/issues/new?template=feedback.yml), of schrijf naar [{{< param supportEmail >}}](mailto:{{< param supportEmail >}}) als u GitHub niet gebruikt. Als Delistd nuttig voor u is geweest, helpt een ster op [GitHub](https://github.com/drumandbytes/delistd) of het delen ervan om meer mensen te bereiken.
+Mist u iets op deze pagina, of wilt u een paar woorden kwijt over hoe Delistd voor u werkte? Gebruik het [feedbackformulier op GitHub](https://github.com/drumandbytes/delistd/issues/new?template=feedback.yml), of schrijf naar [{{< param supportEmail >}}](mailto:{{< param supportEmail >}}) als u GitHub niet gebruikt.

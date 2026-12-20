@@ -17,7 +17,7 @@ Delistd draait op uw eigen computer. Deze pagina legt uit wat het bewaart, wat h
 
 ## Wat wordt opgeslagen
 
-Uw profiel, instellingen en geschiedenis zijn bestanden in `~/.delistd`. Het configuratiebestand is alleen voor u leesbaar. E-mailwachtwoorden worden versleuteld met een sleutel die aan uw machine en gebruiker is gekoppeld, zodat een gekopieerd bestand elders niet werkt. U kunt een wachtzin toevoegen; daarna zijn de wachtwoorden zonder die wachtzin niet te ontsleutelen en is er geen herstel als u hem vergeet. Uw vinkjes op de checklist voor het verwijderen van accounts staan in de geschiedenisdatabase en nooit in het configuratiebestand.
+Uw profiel, instellingen en geschiedenis zijn bestanden in `~/.delistd`. Het configuratiebestand is alleen voor u leesbaar. E-mailwachtwoorden worden versleuteld met een sleutel die aan uw machine en gebruiker is gekoppeld, zodat een gekopieerd bestand elders niet werkt. U kunt een wachtwoordzin toevoegen; daarna zijn de wachtwoorden zonder die wachtwoordzin niet te ontsleutelen en is er geen herstel als u hem vergeet. Uw vinkjes op de checklist voor het verwijderen van accounts staan in de geschiedenisdatabase en nooit in het configuratiebestand.
 
 ## De webinterface
 

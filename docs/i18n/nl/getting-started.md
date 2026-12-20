@@ -7,8 +7,8 @@ Deze handleiding is voor mensen die nog nooit een opdrachtregel of een zelfgehos
 Delistd draait op uw eigen computer en heeft geen server van ons. Waar uw gegevens naartoe gaan:
 
 - **Uw e-mailprovider** (Gmail enzovoort): ontvangt de e-mails die Delistd verstuurt en laat Delistd met uw app-wachtwoord de reacties lezen.
-- **De databrokers**: ontvangen uw verwijderverzoeken, die uw naam en alle gegevens bevatten die u hebt ingevuld. Dat is de bedoeling van de tool. Opt-outformulieren en bevestigingslinks openen ook websites van brokers.
-- **GitHub**: alleen als u op "brokerlijst bijwerken" klikt (of `delistd update-brokers` uitvoert); Delistd downloadt dan een openbaar bestand. Er worden geen gegevens van u meegestuurd.
+- **De databrokers**: ontvangen uw verwijderverzoeken, die uw naam en alle gegevens bevatten die u hebt ingevuld. Opt-outformulieren en bevestigingslinks openen ook websites van brokers.
+- **GitHub**: alleen als u op **Databrokerlijst bijwerken** klikt (of `delistd update-brokers` uitvoert); Delistd downloadt dan een openbaar bestand. Er worden geen gegevens van u meegestuurd.
 - **Uw AI-agent**: alleen als u de experimentele [MCP-functie](mcp.md) inschakelt.
 
 Er gaat niets naar het Delistd-project, en er is geen tracking of telemetrie.
@@ -21,7 +21,7 @@ U hebt nodig:
 - Een e-mailadres waarvandaan u graag verstuurt (Gmail, iCloud, Fastmail en andere werken). Delistd verstuurt elk verwijderverzoek daarvandaan, zodat de reacties van brokers in uw inbox terechtkomen.
 - Uw naam en, als u wilt dat brokers u betrouwbaar vinden, uw postadres.
 
-U hoeft **niet** te kunnen programmeren.
+U hoeft niet te kunnen programmeren.
 
 ## Stap 1: Kies hoe e-mails worden verstuurd
 
@@ -38,7 +38,7 @@ Kiest u "zelf versturen", ga dan door naar [Stap 5](#stap-5-doorloop-de-installa
 
 ## Stap 2: Een app-wachtwoord aanmaken (Gmail)
 
-Veel mensen vragen: "Moet ik mijn Google-wachtwoord invoeren?" Nee. Delistd vraagt om een **app-wachtwoord**, een apart wachtwoord van 16 tekens dat Google voor één app aanmaakt. Het kan alleen e-mail versturen en lezen, u kunt het op elk moment verwijderen en uw echte Google-wachtwoord blijft privé.
+Delistd vraagt niet om uw Google-wachtwoord. Het vraagt om een **app-wachtwoord**, een apart wachtwoord van 16 tekens dat Google voor één app aanmaakt. Het kan alleen e-mail versturen en lezen, u kunt het op elk moment verwijderen en uw echte Google-wachtwoord blijft privé.
 
 Delistd gebruikt geen "Inloggen met Google" (OAuth). Google eist daarvoor een app-beoordeling, die een zelfgehoste open-sourcetool redelijkerwijs niet kan doorstaan. Een app-wachtwoord is het ondersteunde alternatief.
 
@@ -105,17 +105,17 @@ De pagina leidt u door drie schermen.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-nl-dark.webp">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-nl-light.webp" alt="Scherm Uw e-mail koppelen met Gmail geselecteerd" width="420">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-nl-light.webp" alt="Scherm Koppel uw e-mail met Gmail geselecteerd" width="420">
 </picture>
 
-**3. Uw e-mail koppelen.**
+**3. Koppel uw e-mail.**
 
 - **E-mailprovider:** kies **Gmail** (of de uwe). De serverinstellingen worden automatisch ingevuld. Negeer de keuzelijst **Serverinstellingen**.
 - **E-mailadres:** uw Gmail-adres.
 - **App-wachtwoord:** plak de code van 16 tekens uit Stap 2.
 - Klik op **Doorgaan**.
 
-Wilt u in plaats daarvan met de hand versturen, klik dan onder de knop Doorgaan op **Overslaan — ik verstuur de e-mails zelf** en laat de velden leeg.
+Wilt u in plaats daarvan met de hand versturen, klik dan onder de knop Doorgaan op **Overslaan - ik verstuur de e-mails zelf** en laat de velden leeg.
 
 Delistd biedt dan aan een **testmail** naar uzelf te sturen. Klik erop, controleer uw inbox (en spammap) en ga verder. Mislukt de test, zie dan [Problemen oplossen](#problemen-oplossen).
 
@@ -131,11 +131,11 @@ Sommige brokers antwoorden met een link om op te klikken of een formulier om in 
 
 Uw land bepaalt de brief. Profielen in de EU en de EER sturen de AVG-brief, en in de taal van de broker als er een vertaling is. Brazilië, Mexico, Argentinië, Zuid-Afrika en het VK krijgen een brief die voor hun eigen wetgeving is geschreven (de UK GDPR-brief is in het Engels), en inwoners van Colorado kunnen onder **Instellingen** de Colorado Privacy Act-brief kiezen. [templates.md](templates.md) heeft de lijst.
 
-Brokers nemen mensen na verloop van tijd opnieuw op, dus herhaal dit om de paar weken. Wilt u dat Delistd dat automatisch doet, open dan **Instellingen > Automatisering** en installeer het schema.
+Brokers nemen mensen na verloop van tijd opnieuw op, dus herhaal dit om de paar weken. Wilt u dat Delistd dat automatisch doet, open dan **Instellingen → Automatisering** en installeer het schema.
 
 ## Met de hand versturen
 
-Met de optie Overslaan verstuurt Delistd nooit iets. Op de pagina **Databrokers** heeft elke broker een link **E-mail** die het verzendklare bericht toont met een knop **Openen in mail-app**. Verstuur het vanuit uw gewone mailprogramma en druk dan op **Markeren als verzonden**, zodat Delistd het bijhoudt. Bij 1.300+ brokers gaat dat trager, daarom gebruiken veel mensen het voor een handvol belangrijke en laten ze Delistd de rest versturen.
+Met de optie Overslaan verstuurt Delistd nooit iets. Op de pagina **Databrokers** heeft elke broker een link **E-mail** die het verzendklare bericht toont met een knop **Openen in mailprogramma**. Verstuur het vanuit uw gewone mailprogramma en druk dan op **Markeren als verzonden**, zodat Delistd het bijhoudt. Bij 1.300+ brokers gaat dat trager, daarom gebruiken veel mensen het voor een handvol belangrijke en laten ze Delistd de rest versturen.
 
 ## Problemen oplossen
 
@@ -157,7 +157,7 @@ xattr -dr com.apple.quarantine ./delistd
 
 **Ik heb het venster gesloten en Delistd stopte.** Start het opnieuw zoals in Stap 4. Uw instellingen en geschiedenis zijn opgeslagen en komen terug.
 
-**Ik laat liever geen venster open staan.** Gebruik **Instellingen > Automatisering** om uw computer Delistd volgens een schema op de achtergrond te laten draaien.
+**Ik laat liever geen venster open staan.** Gebruik **Instellingen → Automatisering** om uw computer Delistd volgens een schema op de achtergrond te laten draaien.
 
 Komt u er nog niet uit? [Open een issue](https://github.com/drumandbytes/delistd/issues/new) en vermeld welke stap mislukte en wat het scherm toonde. Plak uw app-wachtwoord nooit in een issue.
 
