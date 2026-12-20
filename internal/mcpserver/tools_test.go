@@ -99,18 +99,18 @@ func TestRecordResultOutcomes(t *testing.T) {
 			t.Errorf("%s: accepted", name)
 		}
 	}
-	out, err := record(s, id, "needs_user", "A login form appeared")
+	_, err := record(s, id, "needs_user", "A login form appeared")
 	if err != nil {
 		t.Fatal(err)
 	}
-	task, _ := s.store.GetPendingTaskByID(out["ui_task_id"].(int64), "alice")
+	task, _ := s.store.GetPendingTaskByID(s.pages["broker:one"].storedID, "alice")
 	if !task.NeedsReview() || task.ReviewReason != "needs_user" || task.Actor != "mcp:" {
 		t.Fatalf("needs_user task = %+v", task)
 	}
 	if _, err := record(s, id, "unknown", "The page just went blank"); err != nil {
 		t.Fatal(err)
 	}
-	task, _ = s.store.GetPendingTaskByID(out["ui_task_id"].(int64), "alice")
+	task, _ = s.store.GetPendingTaskByID(s.pages["broker:one"].storedID, "alice")
 	if task.ReviewReason != "outcome_unknown" {
 		t.Fatalf("unknown outcome should wait for review: %+v", task)
 	}
@@ -120,11 +120,11 @@ func TestRecordResultOutcomes(t *testing.T) {
 	if _, err := s.act(ctx, actionInput{BatchID: id, TaskID: "broker:one", SnapshotID: "before", Ref: "e1", Action: "click"}); err != nil {
 		t.Fatal(err)
 	}
-	out, err = record(s, id, "progress", "Step 2: confirm your email")
+	_, err = record(s, id, "progress", "Step 2: confirm your email")
 	if err != nil {
 		t.Fatalf("progress: %v", err)
 	}
-	task, _ = s.store.GetPendingTaskByID(out["ui_task_id"].(int64), "alice")
+	task, _ = s.store.GetPendingTaskByID(s.pages["broker:one"].storedID, "alice")
 	if task.Status != "pending" || task.NeedsReview() {
 		t.Fatalf("progress should keep the task open and out of review: %+v", task)
 	}
