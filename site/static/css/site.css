@@ -45,12 +45,12 @@ a:active { text-decoration-thickness: 3px; }
 .topbar nav a { font-size: var(--text-md); font-weight: 500; color: var(--color-ink-2); text-decoration: none; min-height: 24px; display: inline-flex; align-items: center; }
 .topbar nav a:hover { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 0.3em; }
 .topbar nav a.active { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
-.findbar { display: inline-flex; align-items: center; min-width: 0; flex: 0 1 15rem; overflow: hidden; white-space: nowrap; min-height: 44px; padding: 0 var(--space-md); border: var(--rule-hair) solid var(--color-muted); border-radius: var(--radius-pill); color: var(--color-muted); font-size: var(--text-sm); text-decoration: none; background: var(--color-cotton); }
+.findbar { display: inline-flex; align-items: center; flex: 0 1 15rem; min-width: 7rem; overflow: hidden; white-space: nowrap; min-height: 44px; padding: 0 var(--space-md); border: var(--rule-hair) solid var(--color-muted); border-radius: var(--radius-pill); color: var(--color-muted); font-size: var(--text-sm); text-decoration: none; background: var(--color-cotton); }
 .findbar > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .findbar:hover { border-color: var(--color-ink); color: var(--color-ink); }
 .topbar .btn { min-height: 44px; }
 .topbar .container { position: relative; }
-.topbar nav { align-items: center; flex-wrap: nowrap; }
+.topbar nav { align-items: center; flex-wrap: wrap; min-width: 0; }
 .topbar nav a, .menu summary { white-space: nowrap; }
 .topbar nav summary.active { text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; text-underline-offset: 0.3em; color: var(--color-ink); }
 
