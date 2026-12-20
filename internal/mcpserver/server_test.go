@@ -360,7 +360,7 @@ func TestEmailUnknownRetryAndBounceRecovery(t *testing.T) {
 }
 
 func TestDemoIsolation(t *testing.T) {
-	s, cleanup, err := NewDemo(true, os.Getenv("DELISTD_TEST_CHROME"))
+	s, cleanup, err := NewDemo(true, testenv.ChromePath())
 	if err != nil {
 		t.Fatal(err)
 	}
