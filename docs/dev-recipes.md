@@ -40,12 +40,12 @@ Acting on a broker's reply is the same edit, chosen by reply type: [broker-repli
 
 A new request letter (for example another country's law). Use an existing one as the model: `cpa` for a US state, `lgpd` for a local-law letter.
 
-1. Write the letter in `internal/template/templates/<name>.tmpl` with the same optional-field blocks as the others (`{{if}}` around optional fields). State only what you have verified in the statute; phrase uncertain points as requests, never as law.
-2. `internal/template/template.go`: add its subject to `subjects`.
+1. Write the letter in `internal/template/templates/<name>.tmpl` with the same optional-field blocks as the others (`{{if}}` around optional fields; a local-law letter gets the identity block from `{{template "details" (details . ...labels)}}`, see `detailsBlock` in `internal/template/template.go`). State only what you have verified in the statute; phrase uncertain points as requests, never as law.
+2. `internal/template/template.go`: add its subject to `subjects` (a local-law letter takes it from its `LocalLaws` row instead).
 3. `internal/web/handlers_settings.go`: add the name to `requestTemplates` (the Settings dropdown).
-4. `internal/evidence/evidence.go`: add a case to `legalBasisFor` with the citation and the deadline the export should use. Check the later `switch` cases there that group templates by regulator (`ccpa`, `cpa`).
+4. `internal/evidence/evidence.go`: for a local-law letter put the citation in its `LocalLaws` row (see step 6); otherwise add a case to `legalBasisFor` with the citation and the deadline the export should use. Check the later `switch` cases there that group templates by regulator (`ccpa`, `cpa`).
 5. A new authority goes in `data/authorities.yaml` (`country`, `code`, `region`, `authority`, `acronym`, `website`, `law` for non-GDPR). `internal/dpa` reads it, and `site/build.sh` copies it to the site. Run `go test ./internal/dpa` (add the new `code` to `TestForCountry` if it's a lookup you rely on).
-6. A local-law letter for a country (replaces `gdpr` automatically): also `localLaw` in `internal/config/locallaw.go`, `localAuthority` and a `complaint.<name>.tmpl` in `internal/complaint`, and `lawNames` in `internal/web/lawnotice.go` ([architecture.md](architecture.md#templates)).
+6. A local-law letter for a country (replaces `gdpr` automatically): also one row in `LocalLaws` in `internal/config/locallaw.go` (country, language, name, authority, subject, basis) and a `complaint.<name>.tmpl` in `internal/complaint` ([architecture.md](architecture.md#templates)).
 7. User-facing text naming the templates: `config.Options.Template` comment in `internal/config/options.go`, the `init` prompt in `cmd/delistd/cmd_init.go`, `config.example.yaml`, [templates.md](templates.md), [commands.md](commands.md), [configuration.md](configuration.md), the site page `site/content/templates.md`.
 8. Tests: add the name to the loops in `internal/template/smoke_test.go` and `errors_test.go`, add a render test beside `cpa_test.go`, an evidence case in `internal/evidence/evidence_test.go`, an options case in `internal/config/options_test.go`, and a settings case in `internal/web/handlers_settings_test.go`.
 9. The Settings page changed, so refresh the web snapshot and i18n keys (next recipe).

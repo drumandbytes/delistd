@@ -98,6 +98,14 @@ func goFragments() []string {
 		`<strong>3 new reply(ies) to your account deletion emails.</strong> See them under Accounts, My accounts.`,
 		`<strong>No broker emails found.</strong> No emails from known data brokers in the last 7 days.`,
 		`<strong>Reclassification failed:</strong>`, `<strong>No responses to reclassify.</strong>`,
+		// unmatched.go: list, the box to file one, the answers
+		`<strong>No unmatched replies found.</strong> Nothing in the last 30 days looks like a reply that Delistd could not place.`,
+		`<div class="alert alert-info"><strong>3 unmatched reply(ies).</strong><p>Delistd could not tell which broker these answer. Read one, then type the broker and file it: a reply you file counts as coming from that broker.</p></div>`,
+		`<form><input class="input" placeholder="Broker"><button class="btn" type="submit">File under this broker</button></form>`,
+		`<strong>Pick a broker for this reply.</strong>`,
+		`<strong>That reply is no longer in the unmatched list.</strong> It may already be filed. Run the list again.`,
+		`<strong>Could not file the reply:</strong>`,
+		`<span class="text-success text-sm"><strong>Filed under 1.</strong> Classified as 1.</span>`,
 	}
 	for _, a := range inboxActions {
 		out = append(out, "<p>"+a.Label+"</p><p>"+a.Tip+"</p>")

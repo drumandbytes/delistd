@@ -486,8 +486,8 @@ func (s *Server) renderSettings(w http.ResponseWriter, r *http.Request, extra ma
 	}
 	if cfg != nil {
 		data["OptionsBefore"], data["OptionsAfter"] = optionFields(cfg)
-		if l := config.LocalLawTemplate(s.activeProfile(r).Country); l != "" {
-			data["LocalLaw"] = lawNames[l]
+		if l, ok := config.LookupLaw(config.LocalLawTemplate(s.activeProfile(r).Country)); ok {
+			data["LocalLaw"] = l.Name
 		}
 	}
 	for k, v := range extra {

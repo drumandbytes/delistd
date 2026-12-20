@@ -184,6 +184,25 @@ func TestHandleComplaintsZip(t *testing.T) {
 	}
 }
 
+func TestHandleComplaintsZipWarnsWithoutAddress(t *testing.T) {
+	s := parityServer(t)
+	s.getConfig().Profiles[0].Country = "RO"
+	s.getConfig().Profiles[0].Address = ""
+	rec := httptest.NewRecorder()
+	s.handleComplaintsZip(rec, httptest.NewRequest(http.MethodGet, "/export/complaints.zip", nil))
+	zr, err := zip.NewReader(bytes.NewReader(rec.Body.Bytes()), int64(rec.Body.Len()))
+	if err != nil || rec.Code != http.StatusOK {
+		t.Fatalf("%d, %v", rec.Code, err)
+	}
+	found := false
+	for _, f := range zr.File {
+		found = found || f.Name == "READ-ME-FIRST.txt"
+	}
+	if !found {
+		t.Errorf("no READ-ME-FIRST.txt in %d files", len(zr.File))
+	}
+}
+
 func TestHandleComplaintsZipNeedsGDPRAuthority(t *testing.T) {
 	s := parityServer(t)
 	s.getConfig().Profiles[0].Country = "US"

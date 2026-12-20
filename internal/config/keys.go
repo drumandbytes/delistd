@@ -17,7 +17,13 @@ import (
 
 // BuiltinTemplates are the request templates that ship with Delistd
 // (internal/template/templates); options.template also accepts "custom".
-var BuiltinTemplates = []string{"gdpr", "ccpa", "cpa", "generic", "lgpd", "lfpdppp", "lpdp", "popia", "ukgdpr"}
+var BuiltinTemplates = func() []string {
+	t := []string{"gdpr", "ccpa", "cpa", "generic"}
+	for _, l := range LocalLaws {
+		t = append(t, l.ID)
+	}
+	return t
+}()
 
 // KeyType says how a registry key's value is written on the command line.
 type KeyType string

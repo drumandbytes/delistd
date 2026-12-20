@@ -97,6 +97,9 @@ func runComplaint(ids []string, lang, outDir string) error {
 	if err := os.MkdirAll(outDir, 0o700); err != nil {
 		return err
 	}
+	if w := complaint.Warning(&report); w != "" {
+		fmt.Println("Warning: " + w)
+	}
 	fmt.Printf("Complaints to %s (%s)\n", files[0].Authority, lang)
 	for _, f := range files {
 		path := filepath.Join(outDir, f.Name)
