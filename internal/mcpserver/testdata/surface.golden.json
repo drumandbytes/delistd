@@ -134,10 +134,7 @@
                     "items": {
                       "type": "string"
                     },
-                    "type": [
-                      "null",
-                      "array"
-                    ]
+                    "type": "array"
                   },
                   "ref": {
                     "type": "string"
@@ -165,10 +162,7 @@
                 ],
                 "type": "object"
               },
-              "type": [
-                "null",
-                "array"
-              ]
+              "type": "array"
             },
             "needs_user": {
               "type": "string"
@@ -198,10 +192,7 @@
               "items": {
                 "type": "string"
               },
-              "type": [
-                "null",
-                "array"
-              ]
+              "type": "array"
             }
           },
           "required": [
@@ -211,10 +202,7 @@
             "text",
             "controls"
           ],
-          "type": [
-            "null",
-            "object"
-          ]
+          "type": "object"
         },
         "problem": {
           "description": "Why the page could not be opened",
@@ -414,10 +402,7 @@
             ],
             "type": "object"
           },
-          "type": [
-            "null",
-            "array"
-          ]
+          "type": "array"
         },
         "reply": {
           "additionalProperties": false,
@@ -446,10 +431,7 @@
             "truncated",
             "untrusted"
           ],
-          "type": [
-            "null",
-            "object"
-          ]
+          "type": "object"
         },
         "task": {
           "additionalProperties": false,
@@ -539,10 +521,7 @@
                 "items": {
                   "type": "string"
                 },
-                "type": [
-                  "null",
-                  "array"
-                ]
+                "type": "array"
               },
               "has_email": {
                 "type": "boolean"
@@ -574,10 +553,7 @@
             ],
             "type": "object"
           },
-          "type": [
-            "null",
-            "array"
-          ]
+          "type": "array"
         },
         "next_offset": {
           "description": "Offset of the next page; absent on the last page",
@@ -668,10 +644,7 @@
             ],
             "type": "object"
           },
-          "type": [
-            "null",
-            "array"
-          ]
+          "type": "array"
         },
         "total": {
           "type": "integer"
@@ -738,10 +711,7 @@
             ],
             "type": "object"
           },
-          "type": [
-            "null",
-            "array"
-          ]
+          "type": "array"
         }
       },
       "required": [
@@ -800,10 +770,7 @@
                     "items": {
                       "type": "string"
                     },
-                    "type": [
-                      "null",
-                      "array"
-                    ]
+                    "type": "array"
                   },
                   "ref": {
                     "type": "string"
@@ -831,10 +798,7 @@
                 ],
                 "type": "object"
               },
-              "type": [
-                "null",
-                "array"
-              ]
+              "type": "array"
             },
             "needs_user": {
               "type": "string"
@@ -864,10 +828,7 @@
               "items": {
                 "type": "string"
               },
-              "type": [
-                "null",
-                "array"
-              ]
+              "type": "array"
             }
           },
           "required": [
@@ -877,10 +838,7 @@
             "text",
             "controls"
           ],
-          "type": [
-            "null",
-            "object"
-          ]
+          "type": "object"
         },
         "problem": {
           "description": "Why the page could not be opened",
@@ -947,10 +905,7 @@
                     "items": {
                       "type": "string"
                     },
-                    "type": [
-                      "null",
-                      "array"
-                    ]
+                    "type": "array"
                   },
                   "ref": {
                     "type": "string"
@@ -978,10 +933,7 @@
                 ],
                 "type": "object"
               },
-              "type": [
-                "null",
-                "array"
-              ]
+              "type": "array"
             },
             "needs_user": {
               "type": "string"
@@ -1011,10 +963,7 @@
               "items": {
                 "type": "string"
               },
-              "type": [
-                "null",
-                "array"
-              ]
+              "type": "array"
             }
           },
           "required": [
@@ -1024,10 +973,7 @@
             "text",
             "controls"
           ],
-          "type": [
-            "null",
-            "object"
-          ]
+          "type": "object"
         },
         "problem": {
           "description": "Why the page could not be opened",
@@ -1134,10 +1080,7 @@
             ],
             "type": "object"
           },
-          "type": [
-            "null",
-            "array"
-          ]
+          "type": "array"
         },
         "expires_in_minutes": {
           "type": "integer"
@@ -1198,10 +1141,7 @@
             ],
             "type": "object"
           },
-          "type": [
-            "null",
-            "array"
-          ]
+          "type": "array"
         }
       },
       "required": [
@@ -1452,10 +1392,7 @@
             ],
             "type": "object"
           },
-          "type": [
-            "null",
-            "array"
-          ]
+          "type": "array"
         },
         "note": {
           "type": "string"

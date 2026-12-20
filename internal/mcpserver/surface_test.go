@@ -13,6 +13,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/drumandbytes/delistd/internal/browser"
 	"github.com/google/jsonschema-go/jsonschema"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 )
@@ -236,5 +237,32 @@ func TestInputSchemasAcceptSamples(t *testing.T) {
 				t.Errorf("%s accepts invalid arguments %v", tool.Name, args)
 			}
 		}
+	}
+}
+
+// No advertised schema may use a ["null", X] union: handlers return empty
+// collections, and strict clients reject the union.
+func TestOutputSchemasHaveNoNullUnions(t *testing.T) {
+	for tool, typ := range outputTypes {
+		raw, _ := json.Marshal(outputSchema(tool, typ))
+		if bytes.Contains(raw, []byte(`"null"`)) {
+			t.Errorf("%s output schema contains a null type: %s", tool, raw)
+		}
+	}
+}
+
+// A page snapshot with nil controls (and the empty lists elsewhere) must come
+// out as [], which the array-only schema requires.
+func TestNilPrefersEmptyArrays(t *testing.T) {
+	tp := &taskPage{task: Task{ID: "t"}, page: &browser.Snapshot{ID: "s"}}
+	raw, _ := json.Marshal(pageOutput(tp))
+	var v any
+	_ = json.Unmarshal(raw, &v)
+	r, err := outputSchema("open_task", outputTypes["open_task"]).Resolve(&jsonschema.ResolveOptions{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := r.Validate(v); err != nil {
+		t.Errorf("nil controls: %v (%s)", err, raw)
 	}
 }
