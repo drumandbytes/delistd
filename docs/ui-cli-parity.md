@@ -12,6 +12,7 @@ The web UI is available in 35 languages (footer picker, else the browser's langu
 | Profiles (add, edit, delete) | `profile add\|edit\|remove`, a flag for every field and for the profile's own mail account | Settings, Profiles |
 | Country (stored as ISO code) | prompts accept a name or code | dropdown |
 | Account deletion checklist, with "I have it" / "deleted" marks per profile, for any country | `social` (`--mark`, `--mine`, `--country`) | Accounts tab (country picker, "Checked ... from ..." line) |
+| Check whether a broker you contacted still lists you: a search link opened in your own browser, then your own mark (listed, not found, unsure) | `listed`, `listed mark <broker> --listed\|--not-found\|--unsure` | Brokers page, "Check if listed" (not built yet) |
 | Account deletion email for services that take requests by email (opt-in), with replies matched in a scan | `social <name> --email [--send]` | Accounts tab, "Write the deletion email" |
 | Browse brokers, with country scope | `list-brokers` (hides out-of-scope for `--profile`; `--all-countries`) | Brokers (badges, "N hidden", "Include other countries") |
 | Send removal requests | `send` (`--dry-run`, `--ignore-daily-limit`, `--broker`, `--exclude`, `--status`, `--resend`, `--manual`) | Send, Send to All, Preview Send to All, the daily-limit checkbox; a broker named by id is sent to even outside the profile's country |
@@ -72,5 +73,6 @@ The language picker is in the footer on every page. There is also `/healthz` for
 | `monitor --watch` | CLI only | A long-lived live watch. The web UI scans on demand and the scheduler scans every hour |
 | `auto --every` | CLI only | A custom foreground-loop interval. The web UI offers the intervals that divide a day (`schedule.interval_hours`) |
 | `send --list` | CLI only | A one-run list override. Settings (`options.broker_list`) gives the same capability |
+| `listed --format json` | CLI only | Machine-readable form of the same list; the Brokers page is the readable one |
 | `status --limit` | CLI only | The History page shows the newest 1000 requests, the export holds the whole history |
 | The CLI's own output language | CLI only | English only; letters follow the broker's and the authority's language on both surfaces |
