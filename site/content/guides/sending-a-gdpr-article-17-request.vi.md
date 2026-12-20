@@ -23,13 +23,11 @@ Một email ngắn là đủ. Email cần:
 
 1. **Xác định bạn**: họ tên đầy đủ, email và (để họ tìm được hồ sơ) địa chỉ bưu
    chính, cùng mọi tên, email hoặc địa chỉ cũ mà nhà môi giới có thể đã dùng để
-   lập chỉ mục bạn.
+   lưu hồ sơ về bạn.
 2. **Nêu yêu cầu**: rằng bạn đang thực hiện quyền được xóa theo **Điều 17 GDPR**
    và muốn xóa toàn bộ dữ liệu cá nhân liên quan đến bạn.
 3. **Yêu cầu xác nhận bằng văn bản** khi việc xóa hoàn tất.
-4. Tùy chọn, viện dẫn **Điều 19**: nhà môi giới cũng phải thông báo cho mọi bên mà
-   họ đã bán hoặc chia sẻ dữ liệu của bạn để các bên đó xóa, và phải nêu tên
-   những bên nhận đó nếu bạn yêu cầu.
+4. Tùy chọn, viện dẫn **Điều 19**: nhà môi giới cũng phải thông báo về việc xóa cho mọi bên mà họ đã bán hoặc chia sẻ dữ liệu của bạn (trừ khi điều đó là không thể hoặc đòi hỏi nỗ lực không tương xứng), và phải nêu tên những bên nhận đó nếu bạn yêu cầu.
 
 Bạn không cần nêu lý do. “Dữ liệu không còn cần thiết cho mục đích mà nó được thu
 thập” và “Tôi phản đối việc xử lý” (Điều 17(1)(a) và (c)) đều mặc định áp dụng với
@@ -42,7 +40,7 @@ kết quả vào ứng dụng thư của bạn.
 ## Gửi cho ai
 
 Địa chỉ về quyền riêng tư hoặc bảo vệ dữ liệu của nhà môi giới. [Danh bạ nhà môi
-giới](/brokers/) liệt kê địa chỉ mà Delistd đang lưu cho từng bên; nếu nhà môi
+giới](/vi/brokers/) liệt kê địa chỉ mà Delistd đang lưu cho từng bên; nếu nhà môi
 giới chỉ nhận yêu cầu qua biểu mẫu web hoặc một cổng riêng, thì liên kết đó được
 hiển thị thay thế. Dùng biểu mẫu của họ cũng được; thời hạn pháp lý là như nhau.
 
@@ -52,8 +50,7 @@ Nhà môi giới có thể yêu cầu bạn xác nhận danh tính trước khi 
 nhưng yêu cầu đó phải **tương xứng**. Xác nhận địa chỉ email mà họ đã có, hoặc đối
 chiếu vài dữ liệu trong hồ sơ của bạn, là hợp lý. Bản sao đầy đủ hộ chiếu thường
 thì không; nếu bạn có gửi giấy tờ tùy thân, hãy che ảnh, số giấy tờ và mọi trường
-không cần thiết để đối chiếu với hồ sơ của bạn. Đồng hồ một tháng chỉ tạm dừng
-trong khoảng thời gian bạn thực sự cần để trả lời một yêu cầu xác minh tương xứng.
+không cần thiết để đối chiếu với hồ sơ của bạn. Thời hạn một tháng chỉ tạm ngừng tính trong khoảng thời gian bạn thực sự cần để trả lời một yêu cầu xác minh tương xứng.
 
 ## Điều gì xảy ra tiếp theo
 

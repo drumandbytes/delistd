@@ -2,14 +2,14 @@
 
 # Bắt đầu từng bước
 
-Hướng dẫn này dành cho những người chưa từng dùng dòng lệnh hay một công cụ tự lưu trữ. Mất khoảng 15 phút. Nếu bị kẹt, hãy chuyển đến [Khắc phục sự cố](#khắc-phục-sự-cố).
+Hướng dẫn này dành cho những người chưa từng dùng dòng lệnh hay một công cụ tự cài trên máy của mình. Mất khoảng 15 phút. Nếu bị kẹt, hãy chuyển đến [Khắc phục sự cố](#khắc-phục-sự-cố).
 
 Delistd chạy trên máy tính của chính bạn và không có máy chủ của chúng tôi. Dữ liệu của bạn đi đâu:
 
 - **Nhà cung cấp email của bạn** (Gmail, v.v.): nhận các email mà Delistd gửi và cho phép nó đọc phản hồi, bằng mật khẩu ứng dụng của bạn.
-- **Các nhà môi giới dữ liệu**: nhận các yêu cầu xóa của bạn, trong đó có tên và mọi thông tin bạn đã nhập. Đó chính là mục đích của công cụ. Các biểu mẫu từ chối và liên kết xác nhận cũng mở các trang web của nhà môi giới.
-- **GitHub**: chỉ khi bạn nhấp “cập nhật danh sách nhà môi giới” (hoặc chạy `delistd update-brokers`), và khi đó Delistd tải một tệp công khai. Không có thông tin nào của bạn được gửi đi.
-- **Tác tử AI của bạn**: chỉ khi bạn bật [tính năng MCP](mcp.md) thử nghiệm.
+- **Các nhà môi giới dữ liệu**: nhận các yêu cầu xóa của bạn, trong đó có tên và mọi thông tin bạn đã nhập. Các biểu mẫu từ chối và liên kết xác nhận cũng mở các trang web của nhà môi giới.
+- **GitHub**: chỉ khi bạn nhấp “Cập nhật danh sách nhà môi giới” (hoặc chạy `delistd update-brokers`), và khi đó Delistd tải một tệp công khai. Không có thông tin nào của bạn được gửi đi.
+- **Tác nhân AI của bạn**: chỉ khi bạn bật [tính năng MCP](mcp.md) thử nghiệm.
 
 Không có gì được gửi đến dự án Delistd, và không có theo dõi hay telemetry.
 
@@ -19,7 +19,7 @@ Bạn cần:
 
 - Một máy tính chạy macOS, Windows hoặc Linux. Delistd không phải ứng dụng điện thoại.
 - Một địa chỉ email mà bạn sẵn lòng dùng để gửi (Gmail, iCloud, Fastmail và các dịch vụ khác đều dùng được). Delistd gửi từng yêu cầu xóa từ địa chỉ này, nên phản hồi của các nhà môi giới sẽ đến hộp thư của bạn.
-- Tên của bạn và, nếu bạn muốn các nhà môi giới tìm thấy bạn đáng tin cậy, địa chỉ bưu chính của bạn.
+- Tên của bạn và, nếu bạn muốn các nhà môi giới tìm đúng hồ sơ của bạn, địa chỉ bưu chính của bạn.
 
 Bạn **không** cần biết lập trình.
 
@@ -38,12 +38,12 @@ Nếu bạn chọn “tự gửi”, hãy chuyển tiếp đến [Bước 5](#b�
 
 ## Bước 2: Lấy mật khẩu ứng dụng (Gmail)
 
-Nhiều người hỏi: “Tôi có phải nhập mật khẩu Google của mình không?” Không. Delistd yêu cầu một **mật khẩu ứng dụng**, một mật khẩu riêng gồm 16 ký tự do Google tạo cho một ứng dụng. Nó chỉ có thể gửi và đọc thư, bạn có thể xóa nó bất cứ lúc nào, và mật khẩu Google thật của bạn vẫn được giữ kín.
+Delistd không hỏi mật khẩu Google của bạn. Nó yêu cầu một **mật khẩu ứng dụng**, một mật khẩu riêng gồm 16 ký tự do Google tạo cho một ứng dụng. Nó chỉ có thể gửi và đọc thư, bạn có thể xóa nó bất cứ lúc nào, và mật khẩu Google thật của bạn vẫn được giữ kín.
 
-Delistd không dùng “Sign in with Google” (OAuth). Google yêu cầu một cuộc thẩm định ứng dụng cho việc đó, điều mà một công cụ mã nguồn mở tự lưu trữ không thể hợp lý đáp ứng. Mật khẩu ứng dụng là giải pháp thay thế được hỗ trợ.
+Delistd không dùng “Sign in with Google” (OAuth). Google yêu cầu một cuộc thẩm định ứng dụng cho việc đó, điều mà một công cụ mã nguồn mở tự cài trên máy khó có thể đáp ứng. Mật khẩu ứng dụng là giải pháp thay thế được hỗ trợ.
 
 1. Truy cập [myaccount.google.com/security](https://myaccount.google.com/security) và đăng nhập.
-2. Tìm **2-Step Verification**. Nếu nó ghi **Off**, hãy bật lên và làm theo hướng dẫn (số điện thoại hoặc ứng dụng xác thực đều được). Không có nó thì không dùng được mật khẩu ứng dụng.
+2. Tìm **Xác minh 2 bước**. Nếu nó ghi **Off**, hãy bật lên và làm theo hướng dẫn (số điện thoại hoặc ứng dụng xác thực đều được). Không có nó thì không dùng được mật khẩu ứng dụng.
 3. Mở [myaccount.google.com/apppasswords](https://myaccount.google.com/apppasswords). Nếu trang báo rằng cài đặt “isn't available for your account”, hãy xem [Khắc phục sự cố](#khắc-phục-sự-cố).
 4. Nhập một tên như `Delistd` và nhấp **Create**.
 5. Google hiển thị mật khẩu 16 ký tự trong một khung màu vàng, như `abcd efgh ijkl mnop`. Hãy sao chép ngay bây giờ. Google sẽ không hiển thị lại. Khoảng trắng không quan trọng khi bạn dán vào Delistd.
@@ -115,7 +115,7 @@ Trang này dẫn bạn qua ba màn hình.
 - **Mật khẩu ứng dụng:** dán mã 16 ký tự từ Bước 2.
 - Nhấp **Tiếp tục**.
 
-Để tự gửi thủ công, hãy nhấp **Bỏ qua — Tôi tự gửi email** bên dưới nút Tiếp tục và để trống các trường.
+Để tự gửi thủ công, hãy nhấp **Bỏ qua - tôi sẽ tự gửi email** bên dưới nút Tiếp tục và để trống các trường.
 
 Sau đó Delistd đề nghị gửi một **email thử** cho chính bạn. Hãy nhấp vào đó, kiểm tra hộp thư đến (và thư mục thư rác) rồi tiếp tục. Nếu thử nghiệm thất bại, hãy xem [Khắc phục sự cố](#khắc-phục-sự-cố).
 
@@ -131,7 +131,7 @@ Một số nhà môi giới trả lời bằng một liên kết để nhấp ho
 
 Quốc gia của bạn quyết định bức thư. Hồ sơ EU và EEA gửi thư GDPR, bằng ngôn ngữ của nhà môi giới nếu có bản dịch. Brazil, Mexico, Argentina, Nam Phi và Vương quốc Anh nhận một bức thư viết theo luật của chính họ (thư UK GDPR bằng tiếng Anh), và cư dân Colorado có thể chọn thư theo Colorado Privacy Act trong **Cài đặt**. [templates.md](templates.md) có danh sách đầy đủ.
 
-Các nhà môi giới đưa người ta trở lại danh sách theo thời gian, vì vậy hãy lặp lại mỗi vài tuần. Để Delistd tự động làm việc đó, hãy mở **Cài đặt > Tự động hóa** và cài đặt lịch.
+Các nhà môi giới đưa người ta trở lại danh sách theo thời gian, vì vậy hãy lặp lại mỗi vài tuần. Để Delistd tự động làm việc đó, hãy mở **Cài đặt → Tự động hóa** và cài đặt lịch.
 
 ## Tự gửi thủ công
 
@@ -139,7 +139,7 @@ Khi chọn tùy chọn Bỏ qua, Delistd không bao giờ gửi bất cứ thứ
 
 ## Khắc phục sự cố
 
-**Trang “App passwords” báo không khả dụng.** Google ẩn nó khi 2-Step Verification đang tắt, với các tài khoản thuộc Advanced Protection, và với nhiều tài khoản cơ quan hoặc trường học (Google Workspace) mà quản trị viên đã tắt. Cách khắc phục: bật 2-Step Verification, hoặc dùng một địa chỉ Gmail cá nhân, hoặc dùng tùy chọn Bỏ qua và tự gửi thủ công.
+**Trang “Mật khẩu ứng dụng” báo không khả dụng.** Google ẩn nó khi Xác minh 2 bước đang tắt, với các tài khoản thuộc Advanced Protection, và với nhiều tài khoản cơ quan hoặc trường học (Google Workspace) mà quản trị viên đã tắt. Cách khắc phục: bật Xác minh 2 bước, hoặc dùng một địa chỉ Gmail cá nhân, hoặc dùng tùy chọn Bỏ qua và tự gửi thủ công.
 
 **Email thử thất bại với “authentication failed” hoặc “username and password not accepted”.** Mật khẩu ứng dụng đã gõ sai hoặc đã bị thu hồi. Hãy tạo một mật khẩu mới ở Bước 2 và dán lại trong **Cài đặt**. Hãy dùng mật khẩu ứng dụng, không phải mật khẩu Google của bạn.
 
@@ -157,7 +157,7 @@ xattr -dr com.apple.quarantine ./delistd
 
 **Tôi đã đóng cửa sổ và Delistd dừng.** Hãy khởi động lại như ở Bước 4. Cài đặt và lịch sử của bạn đã được lưu và sẽ trở lại.
 
-**Tôi không muốn để một cửa sổ mở.** Hãy dùng **Cài đặt > Tự động hóa** để máy tính chạy Delistd theo lịch ở chế độ nền.
+**Tôi không muốn để một cửa sổ mở.** Hãy dùng **Cài đặt → Tự động hóa** để máy tính chạy Delistd theo lịch ở chế độ nền.
 
 Vẫn bị kẹt? [Mở một issue](https://github.com/drumandbytes/delistd/issues/new) và cho biết bước nào thất bại và màn hình hiển thị gì. Đừng bao giờ dán mật khẩu ứng dụng của bạn vào một issue.
 
@@ -167,5 +167,5 @@ Vẫn bị kẹt? [Mở một issue](https://github.com/drumandbytes/delistd/iss
 - [security.md](security.md): dữ liệu và mật khẩu của bạn được lưu ở đâu, và Delistd sẽ và sẽ không làm gì với chúng
 
 - [broker-replies.md](broker-replies.md): việc cần làm với từng loại phản hồi
-- [multi-profile.md](multi-profile.md): gửi cho đối tác hoặc người thân nữa
+- [multi-profile.md](multi-profile.md): gửi thay cho cả vợ/chồng hoặc người thân
 - [commands.md](commands.md): tham chiếu đầy đủ về lệnh và cài đặt khi bạn muốn kiểm soát nhiều hơn

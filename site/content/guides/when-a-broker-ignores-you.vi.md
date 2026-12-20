@@ -3,29 +3,28 @@ title: "Khi nhà môi giới phớt lờ bạn"
 description: "Khi một nhà môi giới dữ liệu phớt lờ yêu cầu của bạn: thời hạn, bằng chứng cần giữ và cách khiếu nại lên cơ quan giám sát, cùng những điều cần mong đợi."
 ---
 
-Hầu hết các nhà môi giới tuân thủ ngay khi yêu cầu đến nơi: bản thân yêu cầu, cùng trách nhiệm pháp lý mà nó tạo ra, đã đủ tác dụng. Một số thì không, và đây là lộ trình leo thang.
+Hầu hết các nhà môi giới tuân thủ ngay khi yêu cầu đến nơi: bản thân yêu cầu, cùng trách nhiệm pháp lý mà nó tạo ra, đã đủ tác dụng. Một số thì không; khi đó hãy làm theo các bước dưới đây.
 
 ## 1. Nắm rõ thời hạn
 
 - GDPR (EU/EEA): một tháng kể từ ngày bên kiểm soát nhận được yêu cầu.
   Có thể gia hạn thêm tối đa hai tháng, chỉ khi họ đã thông báo cho bạn, kèm lý
   do, trong tháng đầu tiên.
-- GDPR của Vương quốc Anh: tương tự, một tháng, có thể gia hạn thêm hai tháng.
+- UK GDPR: tương tự, một tháng, có thể gia hạn thêm hai tháng.
 - CCPA (California): 45 ngày, có thể gia hạn một lần lên tổng cộng 90 ngày nếu có
   thông báo.
 - Các luật khác của các bang Mỹ: thường là 45 ngày (một số là 30), thường kèm một
   lần gia hạn.
 
 Một tin nhắn tự động kiểu “chúng tôi đã nhận được email của bạn” không phải là
-phản hồi. Thời hạn bị bỏ lỡ khi khoảng thời gian trôi qua mà không có câu trả lời
-thực chất, không có xác nhận đã xóa và không có lời từ chối kèm lý do.
+phản hồi. Nhà môi giới bị coi là quá hạn khi hết thời gian đó mà không có câu trả lời thực chất, không có xác nhận đã xóa và không có lời từ chối kèm lý do.
 
 ## 2. Giữ bằng chứng
 
 Chạy `delistd export`. Lệnh này tạo một tài liệu duy nhất cho mỗi nhà môi giới: đã
 gửi gì và khi nào, bản sao của yêu cầu, mọi phản hồi cùng ngày nhận, giai đoạn
 hiện tại trong quy trình, và một danh sách rõ ràng các bên kiểm soát **đã quá hạn
-mà không có phản hồi thực chất**. `--format html` in ra PDF gọn gàng để đính kèm
+mà không có phản hồi thực chất**. Thời hạn được tính từ lần gửi đầu tiên sau phản hồi thực chất gần nhất của nhà môi giới; các lần tự động gửi lại không làm thời hạn bắt đầu lại. `--format html` in ra PDF gọn gàng để đính kèm
 vào đơn khiếu nại.
 
 Đơn khiếu nại sẽ mạnh hơn nếu bạn chứng minh được:
@@ -34,7 +33,7 @@ vào đơn khiếu nại.
 - bằng chứng yêu cầu đã được gửi đến (thư không bị trả lại, hoặc một phản hồi trích
   dẫn nó);
 - mọi xác nhận hoặc phản hồi một phần, kèm ngày tháng;
-- ngày thời hạn đã trôi qua;
+- ngày hết hạn;
 - với lời từ chối: lý do họ nêu, để bạn có thể chỉ ra vì sao lý do đó không đứng
   vững.
 

@@ -10,10 +10,10 @@ Delistd chạy trên máy tính của chính bạn. Trang này nêu những gì 
 ## Điều gì rời khỏi máy tính của bạn
 
 - Email yêu cầu xóa được gửi từ tài khoản email của bạn đến các nhà môi giới. Delistd đọc phản hồi bằng cách đăng nhập vào hộp thư của chính bạn.
-- Biểu mẫu từ chối nhận và liên kết xác nhận được mở trên trang web của chính nhà môi giới.
+- Biểu mẫu từ chối và liên kết xác nhận được mở trên trang web của chính nhà môi giới.
 - GitHub nhận một yêu cầu lấy danh sách nhà môi giới công khai khi bạn yêu cầu cập nhật. Không có thông tin nào của bạn được gửi đi.
 - Tài khoản Outlook.com đăng nhập trực tiếp với Microsoft.
-- Không có gì được gửi đến dự án Delistd. Không có tài khoản, đồng bộ hóa hay đo từ xa.
+- Không có gì được gửi đến dự án Delistd. Không có tài khoản, đồng bộ hay telemetry.
 
 ## Điều gì được lưu trữ
 
@@ -32,7 +32,7 @@ Nó chỉ lắng nghe trên localhost và không có đăng nhập. Nó từ ch�
 
 ## Danh sách nhà môi giới
 
-Danh sách quyết định dữ liệu của bạn được gửi email đến đâu. Bản cập nhật được kiểm tra trước khi thay thế bất cứ thứ gì, và Delistd từ chối bản cập nhật trong đó hơn 20% nhà môi giới hiện có đã đổi địa chỉ email, liên kết từ chối nhận hoặc trang web (hoặc được thêm hay bị xóa), trừ khi bạn dùng `--force`. Sau khi bạn nâng cấp Delistd, danh sách tích hợp trong phiên bản mới được ưu tiên hơn bản tải cũ cho đến khi bạn cập nhật lại.
+Danh sách quyết định dữ liệu của bạn được gửi email đến đâu. Bản cập nhật được kiểm tra trước khi thay thế bất cứ thứ gì, và Delistd từ chối bản cập nhật trong đó hơn 20% nhà môi giới hiện có đã đổi địa chỉ email, liên kết từ chối hoặc trang web (hoặc được thêm hay bị xóa), trừ khi bạn dùng `--force`. Sau khi bạn nâng cấp Delistd, danh sách tích hợp trong phiên bản mới được ưu tiên hơn bản tải cũ cho đến khi bạn cập nhật lại.
 
 ## Giới hạn gửi
 
