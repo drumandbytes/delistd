@@ -10,6 +10,7 @@ import (
 	"io"
 	"net/http"
 	"strconv"
+	"strings"
 	"time"
 
 	"github.com/drumandbytes/delistd/internal/complaint"
@@ -407,7 +408,12 @@ func (s *Server) handleComplaintsZip(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "No broker is past the response deadline without a substantive reply.", http.StatusNotFound)
 		return
 	}
-	warning := complaint.Warning(&report)
+	lang := requestLang(r)
+	var parts []string
+	for _, w := range complaint.Warnings(&report) {
+		parts = append(parts, translateText(lang, w))
+	}
+	warning := strings.Join(parts, "\n\n")
 	serveZip(w, "delistd-complaints.zip", func(zw *zip.Writer) error {
 		if warning != "" {
 			fw, err := zw.Create("READ-ME-FIRST.txt")
