@@ -4,8 +4,10 @@ description: "Hvor du kan klage, i hele verden, hvis en datamegler ignorerer ell
 layout: authorities
 ---
 
+Listen har 58 myndigheter: 30 i EU/EØS, Storbritannia, fem i Nord-Amerika (inkludert California og Colorado) og 22 andre steder.
+
 Hvis en megler overskrider den lovfestede fristen eller avslår uten gyldig
-grunnlag, kan du trappe opp til tilsynsmyndigheten i landet ditt. `delistd export`
+grunnlag, kan du ta saken videre til tilsynsmyndigheten i landet ditt. `delistd export`
 nevner den som gjelder for landet til profilen din, og lister meglerne som har
 oversittet fristen.
 

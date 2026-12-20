@@ -14,12 +14,12 @@ alle svarene du har mottatt blir i en lokal database på den maskinen.
 Forespørslene om sletting går rett fra e-postkontoen din til megleren.
 
 Ingenting sendes til oss. Det finnes ingen konto, ingen synkronisering, ingen
-telemetri og ingen server av oss på veien. Vi kunne ikke fortalt deg hvor mange
+telemetri og ingen av våre servere på veien. Vi kunne ikke fortalt deg hvor mange
 som bruker Delistd, eller hvilke meglere de har skrevet til, fordi vi aldri
 mottar noe av det.
 
-Det er ikke et løfte om hva vi har tenkt; det er en egenskap ved hvordan
-verktøyet er bygget, og du kan kontrollere det i kildekoden.
+Dette følger av hvordan verktøyet er bygget, og du kan kontrollere det i
+kildekoden.
 
 ### Hva som forlater maskinen din
 
@@ -27,8 +27,8 @@ Dette er de eneste tilkoblingene Delistd oppretter. Hver av dem kan sees i kilde
 
 | Til | Hva den får | Når |
 | --- | --- | --- |
-| E-postleverandøren din | Slettekravene du sender (SMTP), og en pålogging for å lese svarene (IMAP) | Når du sender eller søker etter svar |
-| Datameglerne | Selve forespørselen: navnet ditt og opplysningene du har skrevet inn, på e-post fra din egen postboks. Opt-out-skjemaer og bekreftelseslenker åpnes på meglerens eget nettsted | Når du sender, fyller ut et skjema eller bekrefter en lenke |
+| E-postleverandøren din | Slettingsforespørslene du sender (SMTP), og en pålogging for å lese svarene (IMAP) | Når du sender eller søker etter svar |
+| Datameglerne | Selve forespørselen: navnet ditt og opplysningene du har skrevet inn, på e-post fra din egen postboks. Reservasjonsskjemaer og bekreftelseslenker åpnes på meglerens eget nettsted | Når du sender, fyller ut et skjema eller bekrefter en lenke |
 | GitHub (`raw.githubusercontent.com`) | En nedlasting av den offentlige meglerlisten. Ingen av opplysningene dine; forespørselen sier bare `delistd-update-brokers` | Bare når du kjører `update-brokers` eller trykker på knappen i Innstillinger |
 | Microsoft | Påloggingen, for Outlook.com-, Hotmail- og Live-kontoer | Ved pålogging og når tokenet fornyes |
 | AI-assistenten din | Det verktøyene returnerer, hvis du kjører `delistd mcp` og godkjenner en batch | Bare mens `delistd mcp` kjører |
@@ -97,18 +97,18 @@ Noen av disse leverandørene kan behandle opplysninger utenfor EØS. Når de gj�
 ## Behandlingsgrunnlag
 
 Samlet analyse uten informasjonskapsler på et offentlig nettsted: berettiget
-interesse, GDPR artikkel 6(1)(f). Å vite omtrent hvor mange som finner prosjektet
+interesse, artikkel 6 nr. 1 bokstav f i GDPR. Å vite omtrent hvor mange som finner prosjektet
 er forholdsmessig, og det kan ikke identifisere noen.
 
 Betalt oppsett og støtte: å ta skritt du ber om før en avtale og å oppfylle den
-(artikkel 6(1)(b)), og å oppbevare fakturaer fordi loven krever det
-(artikkel 6(1)(c)).
+(artikkel 6 nr. 1 bokstav b), og å oppbevare fakturaer fordi loven krever det
+(artikkel 6 nr. 1 bokstav c).
 
 ## Rettighetene dine
 
 Vi har ingen personopplysninger om deg fra dette nettstedet; ingenting lagres
 utover de samlede tallene og det databehandlerne ovenfor oppbevarer i sine egne
-logger. Det er altså ingenting av deg vi kan eksportere eller slette.
+logger. Det er altså ingenting av ditt vi kan eksportere eller slette.
 
 Hvis du har skrevet til oss eller vært kunde, kan du be om å få vite hva vi har,
 få det rettet eller slettet, be oss begrense bruken, motta det i et brukbart

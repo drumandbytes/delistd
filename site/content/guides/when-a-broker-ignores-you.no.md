@@ -3,7 +3,7 @@ title: "Når en megler ignorerer deg"
 description: "Når en datamegler ignorerer forespørselen din: frister, bevis du bør ta vare på, og hvordan du klager til en tilsynsmyndighet, med hva du kan vente."
 ---
 
-De fleste meglere etterkommer forespørselen når den først er mottatt: selve forespørselen, og ansvaret den medfører, gjør jobben. Noen gjør det ikke, og dette er opptrappingsveien.
+De fleste meglere etterkommer forespørselen når den først er mottatt: selve forespørselen, og ansvaret den medfører, gjør jobben. Noen gjør det ikke, og da er dette veien videre.
 
 ## 1. Kjenn fristen
 
@@ -11,7 +11,7 @@ De fleste meglere etterkommer forespørselen når den først er mottatt: selve f
   forespørselen. Kan forlenges med inntil to måneder til, bare hvis de har sagt
   fra om det, med begrunnelse, i løpet av den første måneden.
 - UK GDPR: det samme, én måned, med mulighet for to måneders forlengelse.
-- CCPA (California): 45 dager, kan forlenges én gang til til sammen 90 med
+- CCPA (California): 45 dager, kan forlenges én gang, til i alt 90 dager, med
   varsel.
 - Andre amerikanske delstatslover: vanligvis 45 dager (noen 30), ofte med én
   forlengelse.
@@ -25,13 +25,13 @@ begrunnet avslag.
 Kjør `delistd export`. Det lager ett enkelt dokument per megler: hva som ble sendt
 og når, en kopi av forespørselen, hvert svar og datoen for det, nåværende trinn i
 løpet, og en uttrykkelig liste over de behandlingsansvarlige som er **forbi fristen
-uten reelt svar. `--format html` skrives ut pent til PDF som vedlegg til en
+uten reelt svar**. Fristen løper fra den første sendingen etter meglerens siste reelle svar; automatiske nye sendinger starter den ikke på nytt. `--format html` skrives ut pent til PDF som vedlegg til en
 klage.
 
 En klage står sterkere hvis du kan vise:
 
 - den opprinnelige forespørselen (dato, mottaker, full tekst);
-- bevis for at den ble levert (ingen avvisning, eller et svar som siterer den);
+- bevis for at den ble levert (ingen returmelding, eller et svar som siterer den);
 - eventuelle kvitteringer eller delvise svar, med datoer;
 - datoen fristen gikk ut;
 - for et avslag: den oppgitte grunnen, slik at du kan si hvorfor den ikke holder.
@@ -72,8 +72,7 @@ Du trenger ikke advokat, og du trenger ikke ha lidd noen bestemt skade.
 ## 5. Hva du kan vente
 
 - Myndigheten må underrette deg om fremdriften innen tre måneder, og du kan
-  bringe saken inn for domstolene (artikkel 78) hvis den blir stille eller
-  avviser saken uten god grunn.
+  bringe saken inn for domstolene (artikkel 78) hvis den ikke svarer eller avviser saken uten god grunn.
 - Utfallet spenner fra et brev til megleren (ofte nok i seg selv), via et
   bindende pålegg om sletting, til et gebyr.
 - De fleste myndigheter er trege; saker kan ta fra ett til flere år. Men en åpen
@@ -82,7 +81,7 @@ Du trenger ikke advokat, og du trenger ikke ha lidd noen bestemt skade.
 
 ## 6. Erstatning
 
-Artikkel 82 i GDPR gir rett til erstatning for materiell *eller* immateriell
+Artikkel 82 i GDPR gir rett til erstatning for materiell *eller* ikke-materiell
 skade (også ubehag) forårsaket av en overtredelse. Krav går gjennom de vanlige
 sivile domstolene i landet ditt, ofte via en forenklet prosedyre for småkrav.
 Beløpene som tilkjennes for én enkelt ignorert forespørsel om sletting er
@@ -92,12 +91,13 @@ beskjedne, men muligheten finnes.
 
 [noyb.eu](https://noyb.eu) publiserer ferdige klagemaler, og tar noen ganger opp
 prinsipielle saker direkte. Noen land lar også forbruker- eller
-personvernorganisasjoner reise gruppesøksmål etter artikkel 80.
+personvernorganisasjoner opptre på vegne av registrerte etter artikkel 80.
 
 ## 8. USA
 
-- California: meld fra om et foretak som ikke svarer til California Privacy
-  Protection Agency (CPPA) eller delstatens riksadvokat (Attorney General).
+- California: meld fra til California Privacy Protection
+  Agency (CPPA) eller delstatens justisminister (Attorney General) om et foretak
+  som ikke svarer.
 - Andre delstater: klager går til delstatens Attorney General; det finnes
   vanligvis ingen privat søksmålsrett ved manglende sletting.
 - Californias DELETE Act: innbyggere kan sende én enkelt slettingsforespørsel til

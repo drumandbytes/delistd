@@ -15,7 +15,7 @@ Ja. Verktøyet, meglerlisten og dokumentasjonen har MIT-lisens. [Betalt oppsetts
 
 ### Hvor havner dataene mine?
 
-Opplysningene dine blir på din egen datamaskin. Forespørslene går fra e-postkontoen din til meglerne, og det er hele poenget med verktøyet. Ingenting går til Delistd-prosjektet: ingen konto, ingen synkronisering, ingen telemetri. [Personvernsiden](/no/privacy/) har detaljene.
+Opplysningene dine blir på din egen datamaskin. Forespørslene går fra e-postkontoen din til meglerne. Ingenting går til Delistd-prosjektet: ingen konto, ingen synkronisering, ingen telemetri. [Personvernsiden](/no/privacy/) har detaljene.
 
 ### Må jeg være teknisk anlagt?
 
@@ -47,11 +47,61 @@ Ikke alle, og ingen kan love at de gjør det. Noen handler raskt, noen ber om et
 
 ### Hvor lang tid tar det?
 
-Etter GDPR må en megler svare innen en måned, og fristen kan forlenges i kompliserte saker. Californias lov gir 45 dager. Svarene kommer over flere uker, så den første utsendelsen er starten, ikke slutten.
+Etter GDPR må en megler svare innen en måned, og fristen kan forlenges i kompliserte saker. Californias lov gir 45 dager. Svarene kommer over flere uker, så regn med å sende på nytt.
 
 ### Finner Delistd ut hvor dataene mine er?
 
 Nei. Verktøyet sender forespørsler til meglerne i listen sin. Det søker ikke på nettet etter opplysningene dine og kan ikke bekrefte at en megler faktisk har slettet noe, bare registrere hva de har sagt.
+
+## Listen og brevene
+
+### Hvor mange meglere er det i listen?
+
+Over 1 300: 1 346 oppføringer i versjon 3.2. 1 069 har en e-postadresse som Delistd sender til. 277 har ingen: 228 av dem har et reservasjonsskjema du fyller ut selv, og 49 har ingen fungerende vei i dag. Omtrent 230 oppføringer har bare data fra ett land og hoppes over for profiler i andre land. En mindre, håndkontrollert liste med 81 meglere er tilgjengelig med `send --list verified`. [Megleroversikten](/no/brokers/) viser dem alle.
+
+### Hvilket brev sendes?
+
+Det som gjelder for landet ditt: GDPR-brevet for EU, EØS og Storbritannia, ellers malen du har valgt. California og Colorado har egne (CCPA og Colorado Privacy Act), og Brasil, Mexico, Argentina og Sør-Afrika får et brev etter sin egen lov. Se [brev og myndigheter](/templates/).
+
+### Hvilke språk støttes?
+
+Grensesnittet finnes på 35 språk. GDPR-brev sendes på meglerens språk der det finnes en oversettelse (24 språk, inkludert engelsk), og klagebrev skrives på 24. Se [språk](/languages/).
+
+### Hvem klager jeg til hvis en megler ignorerer meg?
+
+Personvernmyndigheten din. Delistd har med 58 i hele verden, og `delistd export` og `delistd complaint` bruker den som gjelder for landet ditt. Se [når en megler ignorerer deg](/no/guides/when-a-broker-ignores-you/).
+
+### Kan jeg stole på et svar som sier at dataene mine er slettet?
+
+Bare så langt avsenderen kan kontrolleres. Et svar som hevder at alt er gjort, eller at megleren ikke har data, endrer statusen din bare hvis mottakerens e-postserver stod inne for avsenderen, eller svaret siterer meldingen din. Ellers beholder Delistd det, merker det så du kan lese det, og lar statusen stå. Delistd kan heller ikke bekrefte at en megler faktisk har slettet noe.
+
+### Er det en grense for hvor mange e-poster som sendes?
+
+Ja. 450 per rullerende 24 timer som standard, regnet for hele postkassen, så to profiler som sender fra samme konto deler grensen. Meglere som fortsatt er innenfor ventetiden, hoppes over (31 dager hvis de ikke har svart, 180 hvis de har bekreftet sletting eller ikke har data), og hvis du kjører `delistd send` på nytt, fortsetter det der det stoppet.
+
+### Hvorfor ble en listeoppdatering avvist?
+
+En oppdatering av meglerlisten der mer enn 20 % av oppføringene har fått ny e-postadresse, ny reservasjonslenke eller nytt nettsted, eller er lagt til eller fjernet, avvises, fordi listen bestemmer hvor personopplysningene dine sendes. Hvis du venter en slik oppdatering (en stor, legitim oppdatering teller), kjør `delistd update-brokers --force`; knappen i nettgrensesnittet tvinger den aldri gjennom.
+
+## Kontoer du sletter selv
+
+### Sletter Delistd Facebook-, Amazon- eller Spotify-kontoen min?
+
+Nei. Disse tjenestene tar ikke imot slettingsforespørsler på e-post. [Kontosjekklisten](/accounts/) har 1 589 tjenester med siden der du sletter kontoen eller ber om at dataene dine slettes, sortert etter kategori og land. Du åpner hver lenke selv.
+
+### Kan det sende e-post til en tjeneste for meg?
+
+For ti tjenester som selv oppgir på siden sin at du skal sende en forespørsel på e-post: ja, men bare hvis du slår det på (Innstillinger, Kontosjekkliste), bare for kontoer du har merket som dine, og bare etter at du har lest og sendt utkastet. Adressen er fastlagt i sjekklisten, en tjeneste får høyst én e-post per 25 dager, og automatisering sender dem aldri. Svarene knyttes til kontoen og vises der.
+
+### Hva skjer med disse svarene i innboksen min?
+
+Du velger selv: legg dem i Delistd-mappen (standard), marker dem som lest, gi dem en etikett i Gmail og la dem ligge i innboksen, eller la dem være.
+
+## Sikkerhet
+
+### Er det trygt å la nettgrensesnittet stå på?
+
+Det lytter bare på localhost og har ingen innlogging, så la det være slik. E-postpassord krypteres med en nøkkel knyttet til maskinen din og kan låses bak en passfrase. [Sikkerhetssiden](/no/security/) forklarer hva som lagres og hva hver kontroll gjør.
 
 ## Betalte oppsettsøkter
 
@@ -74,6 +124,6 @@ Du får et tilbud med endelig pris, så avtaler vi et tidspunkt på e-post, og d
 
 ### Tilbyr dere en driftet versjon?
 
-Nei, og det er bevisst. En driftet kopi ville bety at vi oppbevarer innloggingsopplysningene til e-postkontoen din og personopplysningene dine. Når du kjører det på din egen maskin, har du begge deler hos deg selv.
+Nei. En driftet kopi ville bety at vi oppbevarer innloggingsopplysningene til e-postkontoen din og personopplysningene dine, så Delistd kjører på din egen maskin.
 
-Mangler noe på denne siden, eller vil du si noen ord om hvordan Delistd fungerte for deg? Bruk [tilbakemeldingsskjemaet på GitHub](https://github.com/drumandbytes/delistd/issues/new?template=feedback.yml), eller skriv til [{{< param supportEmail >}}](mailto:{{< param supportEmail >}}) hvis du ikke bruker GitHub. Hvis Delistd har vært nyttig, hjelper en stjerne på [GitHub](https://github.com/drumandbytes/delistd) eller en deling at det når flere.
+Mangler noe på denne siden, eller vil du si noen ord om hvordan Delistd fungerte for deg? Bruk [tilbakemeldingsskjemaet på GitHub](https://github.com/drumandbytes/delistd/issues/new?template=feedback.yml), eller skriv til [{{< param supportEmail >}}](mailto:{{< param supportEmail >}}) hvis du ikke bruker GitHub.
