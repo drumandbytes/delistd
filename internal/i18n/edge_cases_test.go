@@ -4,6 +4,8 @@
 package i18n
 
 import (
+	"encoding/json"
+	"os"
 	"strings"
 	"testing"
 )
@@ -123,5 +125,33 @@ func TestRTLIsolatesTemplateTokensAndLTRIsUntouched(t *testing.T) {
 	})
 	if got := string(Translate("zz", []byte(doc))); strings.Contains(got, "bdi") {
 		t.Errorf("ltr language got isolation markup: %s", got)
+	}
+}
+
+// The History page keys are shared by every country; for Japan the output
+// is a phone memo, so ja must not call it a 申立書 (petition document).
+func TestJapaneseHistoryKeysAreNeutral(t *testing.T) {
+	b, err := os.ReadFile("catalogs/ja.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var m map[string]string
+	if err := json.Unmarshal(b, &m); err != nil {
+		t.Fatal(err)
+	}
+	for _, k := range []string{
+		"Complaint letters",
+		"Download complaint letters",
+		"Each letter is a GDPR Article {} complaint to {}. Without a language chosen below, it is written in {}.",
+	} {
+		v, ok := m[k]
+		if !ok || strings.Contains(v, "申立書") {
+			t.Errorf("%q = %q", k, v)
+		}
+	}
+	for k, v := range m {
+		if strings.HasSuffix(k, "can get a letter.") && strings.Contains(v, "申立書") {
+			t.Errorf("%q = %q", k, v)
+		}
 	}
 }
