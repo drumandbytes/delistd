@@ -43,7 +43,7 @@ profiles:
 
 Kumbki väli on valikuline: profiil võib saata oma kontolt ja jagada siiski vaikimisi sisendkausta, või vastupidi. Ainult saatmiseks mõeldud pakkujad (Amazon SES) saavad ainult `email`, mistõttu nende vastused langevad tagasi jagatud sisendkausta.
 
-`EmailForProfile(p)` ja `InboxForProfile(p)` tagastavad kehtiva konto (tühistus, vastasel juhul jagatud plokk); iga saatmistee läheb läbi `EmailForProfile`. `ConfiguredInboxes()` loetleb kõik erinevad lubatud sisendkaustad üle profiilide, aadressi järgi dubleerimata: `delistd monitor` skaneerib igaüht (samaaegselt ainult `--watch` korral; iga sisendkausta skaneerimisel on 5-minutiline ajalimiit), samas kui veebiliidese skaneerimine, uuesti skaneerimine ja uuesti klassifitseerimine katavad ainult aktiivse profiili sisendkausta, seega käivitage `monitor` kõigi jaoks. `delistd profile add|edit` ja veebi profiilivormid (`partials/mail-account.html`, `mailform.go`) määravad tühistuse samade eelseadetega nagu seadistus.
+`EmailForProfile(p)` ja `InboxForProfile(p)` tagastavad kehtiva konto (profiili oma plokk, selle puudumisel jagatud plokk); iga saatmistee läheb läbi `EmailForProfile`. `ConfiguredInboxes()` loetleb kõik erinevad lubatud sisendkaustad üle profiilide, aadressi järgi dubleerimata: `delistd monitor` skaneerib igaüht (samaaegselt ainult `--watch` korral; iga sisendkausta skaneerimisel on 5-minutiline ajalimiit), samas kui veebiliidese skaneerimine, uuesti skaneerimine ja uuesti klassifitseerimine katavad ainult aktiivse profiili sisendkausta, seega käivitage `monitor` kõigi jaoks. `delistd profile add|edit` ja veebi profiilivormid (`partials/mail-account.html`, `mailform.go`) määravad profiili oma konto samade eelseadetega nagu seadistus.
 
 ## Ajaloo ulatus
 

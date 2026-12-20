@@ -1,11 +1,11 @@
 ---
-title: "Reklaamialastest andmevahendajatest loobumine"
+title: "Reklaamiandmete vahendajate andmetöötlusest loobumine"
 description: "Reklaamitehnoloogia ja andmete täiendamise vahendajate pikk saba, kes ostavad ja müüvad teie seadme ID-sid ja kontaktandmeid, ning miks üks hästi kirjutatud e-kiri katab enamiku neist."
 ---
 
-Enamik [vahendajate kataloogis](/brokers/) olevatest ettevõtetest ei ole
-inimeste otsingusaidid, vaid **reklaami- ja andmetäiendusvahendajad**: nad
-ostavad, rikastavad ja edasimüüvad turundusprofiile (huvid, ostukavatsus,
+Enamik [vahendajate kataloogis](/et/brokers/) olevatest ettevõtetest ei ole
+isikuotsingu saidid, vaid **reklaami- ja andmete täiendamise vahendajad**: nad
+ostavad, rikastavad ja müüvad edasi turundusprofiile (huvid, ostukavatsus,
 ligikaudne asukoht, leibkonna tunnused) reklaamijatele ja teistele
 andmeettevõtetele.
 
@@ -35,6 +35,5 @@ olemas.
 ## Seadme- / reklaami-ID-d
 
 **device-id-only** märgisega vahendajate puhul ei ole kasulik tegevus e-kiri,
-vaid telefoni reklaamitunnuse lähtestamine (iOS: Settings → Privacy →
-Tracking / Apple Advertising; Android: Settings → Privacy → Ads) ja
+vaid telefoni reklaamitunnuse lähtestamine (iOS: Settings → Privacy & Security → Tracking / Apple Advertising; Android: Seaded → Privaatsus → Reklaamid) ja
 reklaamide isikupärastamisest loobumine. Üksikasjad leiate nendelt lehtedelt.

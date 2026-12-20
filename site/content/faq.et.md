@@ -7,7 +7,7 @@ description: "Selged vastused Delistdi kohta: mida see teeb, mida see teilt vaja
 
 ### Mida Delistd teeb?
 
-See saadab teie enda e-posti kontolt oma nimekirjas olevatele andmevahendajatele andmete kustutamise taotlusi, sõnastatuna vastavalt sellele, kus te elate (GDPR-i artikkel 17 ELi, Ühendkuningriigi ja EMP jaoks; CCPA Californiale). See loeb vastused, sorteerib need ja ütleb teile, millised vajavad teilt midagi. Ta peab arvestust selle kohta, mis ja millal saadeti.
+See saadab teie enda e-posti kontolt oma nimekirjas olevatele andmevahendajatele andmete kustutamise taotlusi, sõnastatuna vastavalt sellele, kus te elate (GDPR-i artikkel 17 ELi, Ühendkuningriigi ja EMP jaoks; CCPA Californiale). See loeb vastused, sorteerib need ja ütleb teile, millised vajavad teilt midagi. See peab arvestust selle kohta, mis ja millal saadeti.
 
 ### Kas see on tõesti tasuta?
 
@@ -15,7 +15,7 @@ Jah. Tööriist, vahendajate nimekiri ja dokumentatsioon on MIT-litsentsiga. [Ta
 
 ### Kuhu mu andmed lähevad?
 
-Teie andmed jäävad teie arvutisse. Taotlused lähevad teie postikontolt vahendajatele, mis ongi tööriista mõte. Delistdi projektile ei lähe midagi: kontot ei ole, sünkroonimist ei ole, telemeetriat ei ole. [Privaatsuslehel](/et/privacy/) on üksikasjad.
+Teie andmed jäävad teie arvutisse. Taotlused lähevad teie postikontolt vahendajatele. Delistdi projektile ei lähe midagi: kontot ei ole, sünkroonimist ei ole, telemeetriat ei ole. [Privaatsuslehel](/et/privacy/) on üksikasjad.
 
 ### Kas pean olema tehniline?
 
@@ -47,11 +47,61 @@ Mitte kõik ja keegi ei saa lubada, et nad kustutavad. Mõned tegutsevad kiirest
 
 ### Kui kaua see võtab?
 
-GDPR-i alusel peab vahendaja vastama kuu jooksul, mida keerukatel juhtudel võib pikendada. California seadus lubab 45 päeva. Vastused saabuvad nädalate jooksul, seega on esimene saatmine algus, mitte lõpp.
+GDPR-i alusel peab vahendaja vastama kuu jooksul, mida keerukatel juhtudel võib pikendada. California seadus lubab 45 päeva. Vastused saabuvad nädalate jooksul, seega arvestage uuesti saatmisega.
 
 ### Kas Delistd leiab, kus mu andmed on?
 
 Ei. See saadab taotlusi oma nimekirjas olevatele vahendajatele. See ei otsi veebist teie andmeid ja ei saa kontrollida, et vahendaja tõesti midagi kustutas, vaid ainult salvestada, mida nad ütlesid.
+
+## Nimekiri ja kirjad
+
+### Mitu vahendajat nimekirjas on?
+
+Üle 1300: versioonis 3.2 on 1346 kirjet. 1069-l on e-posti aadress, kuhu Delistd saadab. 277-l aadressi ei ole: neist 228-l on loobumisvorm, mille täidate ise, ja 49-l ei ole täna töötavat teed. Umbes 230 kirjet hoiavad ühe riigi andmeid ja jäetakse teiste riikide profiilide puhul vahele. Väiksem käsitsi kontrollitud 81 vahendaja nimekiri on kättesaadav käsuga `send --list verified`. [Vahendajate kataloog](/et/brokers/) näitab neid kõiki.
+
+### Milline kiri saadetakse?
+
+Teie riigile vastav: GDPR-i kiri ELi, EMP ja Ühendkuningriigi jaoks, mujal teie valitud mall. Californial ja Coloradol on omad (CCPA ja Colorado privaatsusseadus) ning Brasiilia, Mehhiko, Argentina ja Lõuna-Aafrika saavad kirja oma seaduse alusel. Vaadake [kirju ja asutusi](/templates/).
+
+### Milliseid keeli see toetab?
+
+Liides on 35 keeles. GDPR-i kirjad saadetakse vahendaja keeles, kui tõlge olemas on (24 keelt, sealhulgas inglise keel), ja kaebuskirjad kirjutatakse 24 keeles. Vaadake [keeli](/languages/).
+
+### Kellele kaevata, kui vahendaja mind eirab?
+
+Oma andmekaitseasutusele. Delistd loetleb neid kogu maailmas 58 ning `delistd export` ja `delistd complaint` kasutavad teie riigi oma. Vaadake [Kui vahendaja teid eirab](/et/guides/when-a-broker-ignores-you/).
+
+### Kas võin usaldada vastust, mis ütleb, et mu andmed kustutati?
+
+Ainult niivõrd, kuivõrd saatjat saab kontrollida. Vastus, mis väidab edu või „andmeid ei hoita“, muudab teie olekut ainult siis, kui vastuvõttev meiliserver kinnitas saatja või vastus tsiteerib teie kirja. Muidu Delistd salvestab selle, märgib selle teile lugemiseks ja jätab oleku puutumata. See ei saa ka kinnitada, et vahendaja tõesti midagi kustutas.
+
+### Kas saadetavate kirjade arvul on piirang?
+
+Jah. Vaikimisi 450 libiseva 24 tunni jooksul, arvestatuna kogu postkasti kohta, seega jagavad kaks ühelt kontolt saatvat profiili seda. Vahendajad, kelle ooteaeg veel kestab, jäetakse vahele (31 päeva, kui nad ei ole vastanud, 180, kui nad kinnitasid kustutamist või ei hoia andmeid), ja `delistd send` uuesti käivitamine jätkab sealt, kus see pooleli jäi.
+
+### Miks nimekirja uuendus tagasi lükati?
+
+Vahendajate nimekirja uuendus, milles üle 20 % kirjetest muutis e-posti aadressi, loobumislinki või veebisaiti või need lisati või eemaldati, lükatakse tagasi, sest nimekiri määrab, kuhu teie isikuandmed postitatakse. Kui te seda ootate (suur õigustatud uuendus loeb), käivitage `delistd update-brokers --force`; veebinupp ei sunni kunagi peale.
+
+## Kontod, mida kustutate ise
+
+### Kas Delistd kustutab mu Facebooki, Amazoni või Spotify konto?
+
+Ei. Need teenused ei võta eemaldamiskirju vastu. [Kontode kontrollnimekirjas](/accounts/) on 1589 teenust koos lehega, kus konto kustutate või palute andmed kustutada, kategooria ja riigi kaupa. Iga lingi avate ise.
+
+### Kas see saab teenusele meili saata?
+
+Kümne teenuse puhul, mille oma leht ütleb taotlus e-postiga saata, jah, kuid ainult siis, kui selle sisse lülitate (Seaded, Kontode kontrollnimekiri), ainult kontode puhul, mille märkisite enda omaks, ja alles pärast mustandi lugemist ja saatmist. Aadress on kontrollnimekirjast fikseeritud, teenus saab 25 päeva jooksul kuni ühe kirja ning automatiseerimine neid kunagi ei saada. Vastused seotakse kontoga ja kuvatakse seal.
+
+### Mis nende vastustega minu postkastis juhtub?
+
+Valite ise: paigutage need kausta Delistd (vaikimisi), märkige loetuks, lisage Gmailis silt ja jätke sisendkausta või jätke need rahule.
+
+## Turvalisus
+
+### Kas veebiliidest on ohutu töötama jätta?
+
+See kuulab ainult localhosti ja sisselogimist ei ole, seega hoidke see nii. Postkasti paroolid krüpteeritakse teie masinaga seotud võtmega ja neid saab lukustada salasõnafraasi taha. [Turvalehel](/et/security/) on selgitatud, mis salvestatakse ja mida iga kontroll teeb.
 
 ## Tasulised seadistusseansid
 
@@ -74,6 +124,6 @@ Te saate pakkumise lõpliku hinnaga, seejärel lepime e-posti teel kokku aja ja 
 
 ### Kas te pakute majutatud versiooni?
 
-Ei, ja see on tahtlik. Majutatud koopia tähendaks teie postkasti sisselogimisandmete ja isikuandmete hoidmist. Oma masinas tegemine hoiab mõlemad teie juures.
+Ei. Majutatud koopia tähendaks teie postkasti sisselogimisandmete ja isikuandmete hoidmist, seega töötab see teie enda masinas.
 
-Midagi puudu sellelt lehelt või paar sõna selle kohta, kuidas Delistd teile toimis? Kasutage [GitHubi tagasisidevormi](https://github.com/drumandbytes/delistd/issues/new?template=feedback.yml) või kirjutage lihtsalt aadressil [{{< param supportEmail >}}](mailto:{{< param supportEmail >}}), kui te GitHubi ei kasuta. Kui Delistd on olnud kasulik, aitab täht [GitHubis](https://github.com/drumandbytes/delistd) või jagamine sel rohkemate inimesteni jõuda.
+Midagi puudu sellelt lehelt või paar sõna selle kohta, kuidas Delistd teile toimis? Kasutage [GitHubi tagasisidevormi](https://github.com/drumandbytes/delistd/issues/new?template=feedback.yml) või kirjutage lihtsalt aadressil [{{< param supportEmail >}}](mailto:{{< param supportEmail >}}), kui te GitHubi ei kasuta.

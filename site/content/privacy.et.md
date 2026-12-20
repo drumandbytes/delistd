@@ -13,7 +13,7 @@ Delistd töötab teie enda arvutis. Teie profiil, vahendajad, kellega olete ühe
 
 Meile ei saadeta midagi. Kontot ei ole, sünkroonimist ei ole, telemeetriat ei ole ja meie serverit teel ei ole. Me ei saaks teile öelda, kui palju inimesi Delistdi kasutab ega millistele vahendajatele nad on kirjutanud, sest me ei saa neist andmetest midagi kätte.
 
-See ei ole lubadus meie kavatsuste kohta; see on omadus, kuidas asi on ehitatud, ja te saate seda lähtekoodist kontrollida.
+See tuleneb sellest, kuidas tööriist on ehitatud, ja te saate seda lähtekoodist kontrollida.
 
 ### Mis lahkub teie masinast
 
@@ -42,7 +42,7 @@ Sait koosneb staatilistest lehtedest, mida serveerib Cloudflare Pages. Cloudflar
 
 Kumbki ei sea küpsiseid, ei kasuta saitideülest tunnust ega salvesta teie IP-aadressi. Meil ei ole võimalust teid nende seast esile tuua, mistõttu ei ole ka küpsisebännerit, mida läbi klõpsata.
 
-Selle lehe teenindamisel on kaasatud üks töötleja:
+Selle lehe teenindamisel on kaasatud üks volitatud töötleja:
 
 | Kes | Mida nad näevad | Miks |
 | --- | --- | --- |
@@ -69,7 +69,7 @@ Kes veel seda käsitleb: Selle korraldamiseks kasutame mõnda teenusepakkujat ja
 | Stripe | Teie makseandmed ja arve | Makse vastuvõtmine, kviitungid ja võimalikud maksud |
 | Meie e-posti pakkuja | Teie sõnumid meile ja meilt | Teile vastamine |
 
-Mõned neist pakkujatest võivad töödelda andmeid väljaspool EMPd. Kui nad seda teevad, tuginevad nad seaduse tunnustatud kaitsemeetmetele, näiteks piisavusotsusele või standardsetele lepingutingimustele. Me ei müü teie andmeid ega kasuta neid turunduseks ning me ei tee teie kohta automaatotsuseid.
+Mõned neist pakkujatest võivad töödelda andmeid väljaspool EMPd. Kui nad seda teevad, tuginevad nad seaduse tunnustatud kaitsemeetmetele, näiteks kaitse piisavuse otsusele või andmekaitse tüüpklauslitele. Me ei müü teie andmeid ega kasuta neid turunduseks ning me ei tee teie kohta automaatotsuseid.
 
 [Tasulise seadistuse tingimused](/support/terms/) katavad ülejäänu.
 
@@ -86,7 +86,7 @@ seda nõuab (artikli 6 lõike 1 punkt c).
 ## Teie õigused
 
 Me ei hoia selle veebisaidi kaudu teie kohta isikuandmeid; peale koondloendurite
-ja selle, mida ülalnimetatud töötlejad oma logides hoiavad, ei salvestata
+ja selle, mida ülalnimetatud volitatud töötlejad oma logides hoiavad, ei salvestata
 midagi. Seega ei ole meil teie andmetest midagi eksportida ega kustutada.
 
 Kui olete meile kirjutanud või olnud klient, võite küsida, mida me hoiame, lasta

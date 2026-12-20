@@ -1,4 +1,4 @@
-<!-- description: Mida Delistdi semantiline versioonimine 1.x-s lubab: seadistuse, CLI, andmete ja API pind, mis ei lähe väiksemate väljalasete vahel katki. -->
+<!-- description: Mida Delistdi semantiline versioonimine lubab: seadistuse, CLI, andmete ja API pind, mis ei lähe põhiversiooni sees katki. -->
 
 # Stabiilsus ja versioonimine
 
@@ -8,18 +8,18 @@ See leht defineerib, mida loetakse "toimivaks seadistuseks".
 
 ## Stabiilne: ei lähe põhiversiooni sees katki
 
-- **`config.yaml`**: iga võti skeemis lehtedel [configuration.md](configuration.md#every-key) ja [commands.md](commands.md#seadistus), sealhulgas `social.*`, `inbox.account_replies` ja `options.no_local_law`. Seadistus, mis töötab 3.0-s, laadib ja käitub samamoodi igas 3.x-s. Uued võtmed on valikulised ja vaikimisi vana käitumisega. Vanemad vormingud laaditakse endiselt ja kirjutatakse järgmisel salvestamisel ümber praegusesse kujusse:
+- **`config.yaml`**: iga võti skeemis lehtedel [configuration.md](configuration.md#every-key) ja [commands.md](commands.md#seadistus), sealhulgas `social.*`, `inbox.account_replies` ja `options.no_local_law`. Seadistus, mis töötab 3.0-s, laadib ja käitub samamoodi igas 3.x-s. Uued võtmed on valikulised ja vaikimisi vana käitumisega; `inbox.auth_server_id` on üks selline lisanduv võti. Vanemad vormingud laaditakse endiselt ja kirjutatakse järgmisel salvestamisel ümber praegusesse kujusse:
   - 1.x vormingud migreeritakse esimesel laadimisel (originaal säilitatakse nime all `config.yaml.1x.bak`): enne 0.11 olnud ülemise taseme `profile:` plokist saab `profiles: [{id: default}]` ja vabatekstilisest `country` väärtusest ISO kood
   - `email.provider` ei loeta enam; see langeb järgmisel salvestamisel välja
   - `smtp.use_tls` saab määrata selgesõnaliselt
   - eemaldatud võtmed, nagu `pipeline.auto_confirm`, ignoreeritakse
 - **CLI käsud ja lipud**, mida näitavad `delistd --help` ja `delistd <command> --help`:
   - Nimed, argumendid ja tähendus jäävad samaks.
-  - Väljumiskoodid: 0 tähendab edu ja nullist erinev tähendab ebaõnnestumist. Kaks lippu kasutavad neid tahtlikult: `update-brokers --check` väljub koodiga 1, kui uuendus on saadaval, ja `audit-brokers --fail-on-dead` väljub nullist erineva koodiga, kui vahendaja on surnud. `fill` ja `confirm` väljuvad nullist erineva koodiga, kui kõik käivituse kirjed ebaõnnestusid, ning `update-brokers` väljub nullist erineva koodiga, kui see keeldub nimekirjast, mis muudab üle 20 % e-posti aadressidest (`--force` rakendab selle).
+  - Väljumiskoodid: 0 tähendab edu ja nullist erinev tähendab ebaõnnestumist. Kaks lippu kasutavad neid tahtlikult: `update-brokers --check` väljub koodiga 1, kui uuendus on saadaval, ja `audit-brokers --fail-on-dead` väljub nullist erineva koodiga, kui vahendaja on surnud. `fill` ja `confirm` väljuvad nullist erineva koodiga, kui kõik käivituse kirjed ebaõnnestusid, ning `update-brokers` väljub nullist erineva koodiga, kui see keeldub nimekirjast, milles üle 20 % kirjetest muutis e-posti aadressi, `opt_out_url`-i, veebisaidi domeeni või id-d (`--force` rakendab selle).
   - Pensionile saadetud lipp töötab edasi, deprekeerimishoiatusega, kuni järgmise põhiversioonini. (`monitor --once` saadeti pensionile 1.x-s ja eemaldati 2.0-s; `auto --once` on teine, praegune lipp.)
-- **`history.db`**: uuendused migreeruvad esimesel käivitusel automaatselt ilma käsitsi sammuta. Vanemale versioonile tagasipöördumine pärast uuendust ei ole toetatud.
-- **`brokers.yaml` formaat** (`id`, `name`, `email`, `website`, `opt_out_url`, `region`, `category`, `notes` ning valikulised `countries` ja `language`): `update-brokers` mis tahes 3.x väljalaskel toob praeguse nimekirja harust `main`, seega võib formaat ainult lisada valikulisi välju. Teie enda `options.broker_file` nimekirjad jäävad kehtima.
-- **`delistd export --format json`** väljanimed: välju võib lisada, kunagi ei nimetata ümber ega eemaldata. Tööriistad, mis tõenditearuannet töötlevad, võivad neile loota. 1.3 lisas `pipeline_set_by` ning vastuse ja töövoo väärtuse `no_data_held`; tarbijad peaksid ignoreerima väärtusi, mida nad ei tunne.
+- **`history.db`**: uuendused migreeruvad esimesel käivitusel automaatselt ilma käsitsi sammuta. Veerge ainult lisatakse; `broker_responses.reviewed`, `broker_responses.unverified` ja `removal_requests.minimal` (0 ridadel, mis pärinevad ajast enne selle olemasolu) on sellised lisandused. Vanemale versioonile tagasipöördumine pärast uuendust ei ole toetatud.
+- **`brokers.yaml` formaat** (`id`, `name`, `email`, `website`, `opt_out_url`, `region`, `category`, `notes` ning valikulised `countries` ja `language`): `update-brokers` mis tahes 3.x väljalaskel toob praeguse nimekirja harust `main`, seega võib formaat ainult lisada valikulisi välju. `id` vastab mustrile `[A-Za-z0-9][A-Za-z0-9._-]*` (kaasasolevad on väiketähtedega); suurtähti sisaldava id mustandi ja ekraanipildi failinimi on väiketäheline id koos lühikese räsiga. Teie enda `options.broker_file` nimekirjad jäävad kehtima.
+- **`delistd export --format json`** väljanimed: välju võib lisada, kunagi ei nimetata ümber ega eemaldata. Tööriistad, mis tõenditearuannet töötlevad, võivad neile loota. 1.3 lisas `pipeline_set_by` ning vastuse ja töövoo väärtuse `no_data_held`; iga taotlus kannab välja `minimal` (kas kiri saadeti sättega `minimal_details`; vanematel ridadel false); tarbijad peaksid ignoreerima väärtusi, mida nad ei tunne.
 
 ## Ei kuulu katte alla: võib muutuda igas väljalaskes
 

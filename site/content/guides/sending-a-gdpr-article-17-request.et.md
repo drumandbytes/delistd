@@ -29,21 +29,22 @@ Piisab lühikesest e-kirjast. Selles peab olema:
    17** alusel ja soovite, et kõik teid puudutavad isikuandmed kustutataks.
 3. **Kirjaliku kinnituse nõue** pärast kustutamist.
 4. Soovi korral viide **artiklile 19**: vahendaja peab teavitama kustutamisest
-   ka kõiki osapooli, kellele ta teie andmeid müüs või jagas, ja peab nende
-   vastuvõtjate nimed teie soovil ütlema.
+   ka kõiki vastuvõtjaid, kellele ta teie andmeid müüs või jagas (välja arvatud
+   juhul, kui see osutub võimatuks või nõuab ebaproportsionaalseid jõupingutusi),
+   ja peab nende vastuvõtjate nimed teie soovil ütlema.
 
-Põhjust ei pea esitama. "Andmed ei ole enam vajalikud eesmärgil, milleks need
-koguti" ja "Ma esitan töötlemise vastu vastuväite" (artikli 17 lõike 1
+Põhjust ei pea esitama. "Andmeid ei ole enam vaja sellel eesmärgil, millega seoses need
+koguti" ja "Esitan töötlemise suhtes vastuväite" (artikli 17 lõike 1
 punktid a ja c) kehtivad andmevahendaja puhul vaikimisi mõlemad.
 
-Delistd `gdpr` mall katab kõik selle. Enda saatmiseks käivitage
-`delistd draft <broker-id>` (või avage veebiliideses leht **Email**) ja
-kleepige tulemus oma e-posti kliendisse.
+Delistd `gdpr` mall katab kõik selle. Kui soovite kirja ise saata, käivitage
+`delistd draft <broker-id>` (või avage veebiliideses leht **E-post**) ja
+kleepige tulemus oma meiliprogrammi.
 
 ## Kellele saata
 
 Vahendaja privaatsus- või andmekaitseaadressile. [Vahendajate
-kataloog](/brokers/) loetleb iga vahendaja kohta aadressi, mis Delistdil
+kataloog](/et/brokers/) loetleb iga vahendaja kohta aadressi, mis Delistdil
 olemas on; kui vahendaja võtab taotlusi vastu ainult veebivormi või
 spetsiaalse portaali kaudu, kuvatakse selle asemel link. Nende vormi
 kasutamine on täiesti korras; seaduslik tähtaeg on sama.
@@ -51,13 +52,13 @@ kasutamine on täiesti korras; seaduslik tähtaeg on sama.
 ## Isikusamasuse kontroll
 
 Vahendaja võib enne tegutsemist paluda teil oma isikut kinnitada (artikli 12
-lõige 6), kuid taotlus peab olema **proportsionaalne**. Nende käsutuses
+lõige 6), kuid see nõue peab olema **proportsionaalne**. Nende käsutuses
 oleva e-posti aadressi kinnitamine või mõne andmepunkti kokkulangevuse
 kontrollimine on mõistlik. Passi täiskoopia tavaliselt mitte; kui te üldse
 isikut tõendavat dokumenti saadate, katke kinni foto, dokumendi number ja
 kõik väljad, mida teie kirje tuvastamiseks vaja ei ole. Ühekuulise tähtaja
 kulgemine peatub ainult selleks ajaks, mis teil proportsionaalsele
-kontrollitaotlusele vastamiseks tegelikult kulub.
+isikusamasuse kontrolli nõudele vastamiseks tegelikult kulub.
 
 ## Mis edasi saab
 
@@ -71,8 +72,8 @@ kontrollitaotlusele vastamiseks tegelikult kulub.
 - Kui nad keelduvad täielikult või osaliselt, peavad nad ütlema **miks**,
   millisele erandile nad tuginevad ning et te võite esitada kaebuse
   järelevalveasutusele ja pöörduda kohtusse.
-- Nad ei tohi nõuda tasu, välja arvatud juhul, kui taotlus on "ilmselgelt
-  põhjendamatu või liigne"; üksik tavaline kustutamistaotlus ei ole ei üks ega
+- Nad ei tohi nõuda tasu, välja arvatud juhul, kui taotlus on "selgelt
+  põhjendamatu või ülemäärane"; üksik tavaline kustutamistaotlus ei ole ei üks ega
   teine.
 
 ## Erandid, mida vahendaja võib seaduslikult kasutada
@@ -80,31 +81,31 @@ kontrollitaotlusele vastamiseks tegelikult kulub.
 Artikli 17 lõige 3 lubab vastutaval töötlejal hoida *kindlaid* andmeid teie
 taotlusest hoolimata, kui need on endiselt vajalikud:
 
-- sõna- ja teabevabaduse õiguse kasutamiseks;
-- õigusliku kohustuse täitmiseks või avalikes huvides tehtava ülesande
+- sõna- ja teabevabaduse õiguse teostamiseks;
+- juriidilise kohustuse täitmiseks või avalikes huvides oleva ülesande
   täitmiseks;
 - avalikes huvides toimuvaks arhiveerimiseks, teadus- või ajaloouuringuteks
-  või statistikaks;
+  või statistilisel eesmärgil;
 - õigusnõuete koostamiseks, esitamiseks või kaitsmiseks.
 
 Andmevahendaja puhul ei kata need peaaegu kunagi turundus- või
-inimeseotsingu profiili ennast. Kui mõnele neist viidatakse, paluge neil
+isikuotsingu profiili ennast. Kui mõnele neist viidatakse, paluge neil
 täpselt nimetada, millistele andmetele see kehtib, ja ülejäänud kustutada.
 
 ## "Meil ei ole teie kohta andmeid"
 
-Mõned vahendajad, eriti reklaamifirmad, põhinevad oma kirjetega küpsistel või
-seadme tunnustel, mitte teie nimel, ning võivad vastata, et ei leia teid.
+Mõned vahendajad, eriti reklaamitehnoloogia ettevõtted, seovad oma kirjed küpsiste või
+seadmetunnustega, mitte teie nimega, ning võivad vastata, et ei leia teid.
 Paluge neil kirjalikult kinnitada, et teie nime, e-posti või postiaadressiga
 seotud andmeid ei hoita, ja kustutada kõik, mis hiljem kokku langeb. See
 kirjalik "andmeid pole" vastus on ise kasulik tõend.
 
 ## Seotud õigused
 
-- **Artikkel 15 (juurdepääs)**: küsige, milliseid andmeid nad hoiavad ja
+- **Artikkel 15 (õigus tutvuda andmetega)**: küsige, milliseid andmeid nad hoiavad ja
   kellega neid jagasid, enne kustutamistaotlust või sellega koos.
-- **Artikkel 21 (vastuväide)**: otseturunduse eesmärgil töötlemise vastu võite
-  lihtsalt vastu olla ja vastutav töötleja peab lõpetama; erandit ei ole.
+- **Artikkel 21 (vastuväide)**: otseturunduse eesmärgil toimuva töötlemise suhtes võite
+  esitada vastuväite ilma lisatingimusteta ja vastutav töötleja peab töötlemise lõpetama; erandit ei ole.
 
 ## Kui nad teid eiravad
 

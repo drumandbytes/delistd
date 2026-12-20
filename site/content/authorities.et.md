@@ -4,12 +4,14 @@ description: "Kuhu kaevata kogu maailmas, kui andmevahendaja eirab või lükkab 
 layout: authorities
 ---
 
+Nimekirjas on 58 asutust: 30 ELis/EMPs, Ühendkuningriigi oma, viis Põhja-Ameerikas (sealhulgas California ja Colorado) ning 22 mujal.
+
 Kui vahendaja ületab seadusjärgse tähtaja või keeldub ilma kehtiva aluseta,
 võite pöörduda oma riigi reguleerija poole. `delistd export` nimetab teie
 profiili riigi asutuse ja loetleb vahendajad, kes on tähtajaga hiljaks jäänud.
 
-- **EL / EMP**: GDPR-i artikli 77 alusel esitate kaebuse selle asutuse
-  poole, kus te elate, töötate või kus rikkumine toimus. Vaadake ka
+- **EL / EMP**: GDPR-i artikli 77 alusel esitate kaebuse järelevalveasutusele
+  seal, kus te elate, töötate või kus rikkumine toimus. Vaadake ka
   [Kui vahendaja teid eirab](/et/guides/when-a-broker-ignores-you/).
 - **Ameerika Ühendriigid**: FTC on föderaalne tagalatugi; Californias on
   CPPA; teistes osariikides tegeleb jõustamisega osariigi peaprokuröör.
