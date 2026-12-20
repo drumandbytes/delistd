@@ -125,9 +125,7 @@ func profileBrokers(cfg *config.Config, activeProfile config.NamedProfile) ([]br
 		return nil, fmt.Errorf("unknown broker ID(s): %s", strings.Join(unknown, ", "))
 	}
 
-	if deprecate.GlobalWithOthers(regions) {
-		deprecate.Warn(os.Stderr, "global-regions", deprecate.GlobalRegions)
-	}
+	deprecate.CheckRegions(os.Stderr, regions)
 	excluded := append(append([]string{}, cfg.Options.ExcludedBrokers...), excludedIDs...)
 	brokers := brokerDB.Select(brokerIDs, regions, categories, excluded, cfg.SkippedCategories(categories, brokerIDs))
 	// --region is an exact filter; without it options.regions scopes the list

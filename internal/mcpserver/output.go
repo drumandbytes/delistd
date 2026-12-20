@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"reflect"
 	"slices"
+	"strings"
 
 	"github.com/drumandbytes/delistd/internal/browser"
 	"github.com/drumandbytes/delistd/internal/history"
@@ -175,7 +176,7 @@ func outputSchema(tool string, v any) *jsonschema.Schema {
 	dropNull(sc)
 	for path, values := range outputEnums[tool] {
 		node := sc
-		for _, part := range splitPath(path) {
+		for _, part := range strings.Split(path, ".") {
 			if part == "items" {
 				node = node.Items
 			} else {
@@ -185,11 +186,15 @@ func outputSchema(tool string, v any) *jsonschema.Schema {
 				panic(fmt.Sprintf("output schema of %s has no %s", tool, path))
 			}
 		}
-		for _, v := range values {
-			node.Enum = append(node.Enum, v)
-		}
+		addEnum(node, values)
 	}
 	return sc
+}
+
+func addEnum(sc *jsonschema.Schema, values []string) {
+	for _, v := range values {
+		sc.Enum = append(sc.Enum, v)
+	}
 }
 
 // dropNull turns the ["null","array"] and ["null","object"] that Go nil
@@ -211,16 +216,4 @@ func dropNull(sc *jsonschema.Schema) {
 	for _, p := range sc.Properties {
 		dropNull(p)
 	}
-}
-
-func splitPath(p string) []string {
-	var out []string
-	start := 0
-	for i := 0; i <= len(p); i++ {
-		if i == len(p) || p[i] == '.' {
-			out = append(out, p[start:i])
-			start = i + 1
-		}
-	}
-	return out
 }

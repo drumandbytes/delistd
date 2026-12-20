@@ -6,6 +6,7 @@ package config
 import (
 	"strings"
 
+	"github.com/drumandbytes/delistd/internal/broker"
 	"github.com/drumandbytes/delistd/internal/country"
 )
 
@@ -70,7 +71,7 @@ func LocalLawTemplate(c string) string {
 }
 
 // AIProviderCategory is the broker category gated by options.ai_providers.
-const AIProviderCategory = "ai-provider"
+const AIProviderCategory = broker.AIProviderCategory
 
 // AIGate is the category to skip by default: ai-provider unless the user opted
 // in (options.ai_providers), asked for that category, or named brokers by ID.
@@ -89,7 +90,11 @@ func (c *Config) AIGate(categories, ids []string) []string {
 
 // SkippedCategories is options.excluded_categories plus the AI gate: what
 // every default broker list leaves out.
+// c may be nil, as for AIGate.
 func (c *Config) SkippedCategories(categories, ids []string) []string {
+	if c == nil {
+		return c.AIGate(categories, ids)
+	}
 	return append(append([]string{}, c.Options.ExcludedCategories...), c.AIGate(categories, ids)...)
 }
 

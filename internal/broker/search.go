@@ -6,8 +6,19 @@ package broker
 import (
 	"net/url"
 	"regexp"
+	"slices"
 	"strings"
 )
+
+// AIProviderCategory is the broker category gated by options.ai_providers.
+const AIProviderCategory = "ai-provider"
+
+// checkCategories are the brokers that have a person-name search page.
+var checkCategories = []string{"people-search", "background-check"}
+
+// HasNameSearch reports whether the broker has a person-name search page the
+// person can check by hand.
+func (b Broker) HasNameSearch() bool { return slices.Contains(checkCategories, b.Category) }
 
 // SearchFields are the profile values a search_url can use.
 type SearchFields struct{ First, Last, City, State, Country string }

@@ -6,7 +6,6 @@ package web
 import (
 	"errors"
 	"net/http"
-	"slices"
 
 	"github.com/go-chi/chi/v5"
 
@@ -36,7 +35,7 @@ func (s *Server) handleAPIListingCheck(w http.ResponseWriter, r *http.Request) {
 	}
 	id := s.activeProfile(r).ID
 	st, err := s.historyStore.GetBrokerStatus(id, b.ID)
-	if err != nil || st.TotalSent == 0 || !slices.Contains(checkCategories, b.Category) {
+	if err != nil || st.TotalSent == 0 || !b.HasNameSearch() {
 		http.Error(w, "Checks are only for people-search brokers you contacted", http.StatusBadRequest)
 		return
 	}

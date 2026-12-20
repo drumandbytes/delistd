@@ -29,12 +29,9 @@ func TestGlobalWithOthers(t *testing.T) {
 func TestWarnOncePerKey(t *testing.T) {
 	Reset()
 	var b bytes.Buffer
-	if !Warn(&b, "k", "hello") || Warn(&b, "k", "hello") {
-		t.Fatal("same key must print once")
-	}
-	if !Warn(&b, "other", "x") {
-		t.Fatal("a different key prints")
-	}
+	Warn(&b, "k", "hello")
+	Warn(&b, "k", "hello")
+	Warn(&b, "other", "x")
 	if b.String() != "NOTE: hello\nNOTE: x\n" {
 		t.Errorf("output = %q", b.String())
 	}

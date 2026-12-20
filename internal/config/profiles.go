@@ -7,6 +7,8 @@ import (
 	"fmt"
 	"regexp"
 	"strings"
+
+	"github.com/drumandbytes/delistd/internal/broker"
 )
 
 // NamedProfile is a person's identity plus the stable ID used by --profile,
@@ -112,6 +114,11 @@ func SlugifyProfileID(firstName, lastName string, existing []NamedProfile) strin
 		id = fmt.Sprintf("%s-%d", base, n)
 	}
 	return id
+}
+
+// SearchFields are the values a broker's search_url can use.
+func (p Profile) SearchFields() broker.SearchFields {
+	return broker.SearchFields{First: p.FirstName, Last: p.LastName, City: p.City, State: p.State, Country: p.Country}
 }
 
 type Profile struct {

@@ -7,7 +7,6 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
-	"slices"
 	"time"
 
 	"github.com/spf13/cobra"
@@ -16,9 +15,6 @@ import (
 	"github.com/drumandbytes/delistd/internal/config"
 	"github.com/drumandbytes/delistd/internal/history"
 )
-
-// checkCategories are the brokers that have a person-name search page.
-var checkCategories = []string{"people-search", "background-check"}
 
 type listedEntry struct {
 	BrokerID      string     `json:"broker_id"`
@@ -86,11 +82,10 @@ func runListed(w io.Writer, format string) error {
 		return err
 	}
 
-	p := np.Profile
-	fields := broker.SearchFields{First: p.FirstName, Last: p.LastName, City: p.City, State: p.State, Country: p.Country}
+	fields := np.SearchFields()
 	entries := []listedEntry{}
 	for _, b := range brokerDB.Brokers {
-		if _, contacted := statuses[b.ID]; !contacted || !slices.Contains(checkCategories, b.Category) {
+		if _, contacted := statuses[b.ID]; !contacted || !b.HasNameSearch() {
 			continue
 		}
 		e := listedEntry{BrokerID: b.ID, Name: b.Name, Link: b.Website, LinkKind: "website"}

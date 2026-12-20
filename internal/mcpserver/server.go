@@ -126,9 +126,7 @@ func inputSchema[I any](tool string) *jsonschema.Schema {
 	}
 	for name, values := range enums {
 		if prop := sc.Properties[name]; prop != nil {
-			for _, v := range values {
-				prop.Enum = append(prop.Enum, v)
-			}
+			addEnum(prop, values)
 		}
 	}
 	switch tool {

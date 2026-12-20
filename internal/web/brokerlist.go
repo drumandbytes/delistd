@@ -43,9 +43,6 @@ type BrokerWithStatus struct {
 	ListedAgain   bool // latest check is "listed" and newer than the last send
 }
 
-// checkCategories are the brokers that have a person-name search page.
-var checkCategories = []string{"people-search", "background-check"}
-
 // brokerQuery narrows the broker list. Text fields are matched
 // case-insensitively and may be empty.
 type brokerQuery struct {
@@ -80,7 +77,7 @@ func (s *Server) listBrokers(profileID string, q brokerQuery) []BrokerWithStatus
 		statuses, _ = s.historyStore.GetAllBrokerStatuses(profileID)
 	}
 
-	var excludedKeys, excludedCategories, regions map[string]bool // nil sets match nothing
+	var excludedKeys, regions map[string]bool // nil sets match nothing
 	var country string
 	var fields broker.SearchFields
 	manual := false
@@ -88,23 +85,15 @@ func (s *Server) listBrokers(profileID string, q brokerQuery) []BrokerWithStatus
 	if cfg := s.getConfig(); cfg != nil {
 		if p, err := cfg.GetProfile(profileID); err == nil {
 			country = p.Country
-			fields = broker.SearchFields{First: p.FirstName, Last: p.LastName, City: p.City, State: p.State, Country: p.Country}
+			fields = p.SearchFields()
 		}
 		excludedKeys = lowerSet(cfg.Options.ExcludedBrokers, false) // by ID or by name
-		excludedCategories = lowerSet(cfg.Options.ExcludedCategories, true)
 		regions = broker.Set(cfg.Options.Regions)
 		manual = cfg.IsManualSend()
 		recheck = cfg.Options.ResendRecheck()
 	}
 
-	if gate := s.getConfig().AIGate([]string{q.Category}, q.Only); len(gate) > 0 {
-		if excludedCategories == nil {
-			excludedCategories = map[string]bool{}
-		}
-		for _, c := range gate {
-			excludedCategories[c] = true
-		}
-	}
+	excludedCategories := lowerSet(s.getConfig().SkippedCategories([]string{q.Category}, q.Only), true)
 
 	search, category, region, status := clean(q.Search), clean(q.Category), clean(q.Region), clean(q.Status)
 	only, skip := broker.Set(q.Only), broker.Set(q.Skip)
@@ -149,7 +138,7 @@ func (s *Server) listBrokers(profileID string, q brokerQuery) []BrokerWithStatus
 		if !history.MatchesFilter(status, st, now, recheck) {
 			continue
 		}
-		if st != nil && st.TotalSent > 0 && slices.Contains(checkCategories, b.Category) {
+		if st != nil && st.TotalSent > 0 && b.HasNameSearch() {
 			row.CanCheck, row.CheckLink, row.CheckKind = true, b.Website, "website"
 			if l, ok := b.SearchLink(fields); ok {
 				row.CheckLink, row.CheckKind = l, "search"

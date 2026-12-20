@@ -18,15 +18,14 @@ var (
 )
 
 // Warn writes "NOTE: msg" to w the first time key is seen in this process.
-func Warn(w io.Writer, key, msg string) bool {
+func Warn(w io.Writer, key, msg string) {
 	mu.Lock()
 	defer mu.Unlock()
 	if seen[key] {
-		return false
+		return
 	}
 	seen[key] = true
 	_, _ = fmt.Fprintln(w, "NOTE:", msg)
-	return true
 }
 
 // Reset forgets what was printed (tests).
@@ -48,6 +47,13 @@ func GlobalWithOthers(regions []string) bool {
 		}
 	}
 	return hasGlobal && others
+}
+
+// CheckRegions warns once when regions mixes "global" with others.
+func CheckRegions(w io.Writer, regions []string) {
+	if GlobalWithOthers(regions) {
+		Warn(w, "global-regions", GlobalRegions)
+	}
 }
 
 const (
