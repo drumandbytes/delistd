@@ -833,7 +833,7 @@
  "Global is checked together with other regions, which today reaches every broker. In Delistd {}.{} global stops matching every broker, so EU plus global will behave like EU only. Uncheck global if you meant only EU. Global brokers are already included for any region set.": "Το global είναι επιλεγμένο μαζί με άλλες περιοχές, κάτι που σήμερα καλύπτει όλους τους μεσίτες. Στο Delistd {}.{} το global δεν θα ταιριάζει πλέον με όλους τους μεσίτες, οπότε ΕΕ συν global θα συμπεριφέρεται σαν μόνο ΕΕ. Καταργήστε την επιλογή global αν εννοούσατε μόνο την ΕΕ. Οι παγκόσμιοι μεσίτες περιλαμβάνονται ήδη για οποιονδήποτε συνδυασμό περιοχών.",
  "Your data is in <a/>. Delistd {}.{} only looks in <b/>, so move it before upgrading: <c/>": "Τα δεδομένα σας βρίσκονται στο <a/>. Το Delistd {}.{} ψάχνει μόνο στο <b/>, γι' αυτό μετακινήστε τα πριν από την αναβάθμιση: <c/>",
  "(what you marked when you searched a broker yourself)": "(όσα σημειώσατε όταν αναζητήσατε μόνοι σας σε έναν μεσίτη)",
- "ALL still-listed checks": "ΟΛΟΙ οι έλεγχοι «εμφανίζεστε ακόμη»",
+ "all still-listed checks": "όλοι οι έλεγχοι «εμφανίζεστε ακόμη»",
  "Add a note (optional)": "Προσθέστε σημείωση (προαιρετικό)",
  "Check if listed": "Έλεγχος αν εμφανίζεστε",
  "Checked {}: not found": "Έλεγχος στις {}: δεν βρέθηκε",

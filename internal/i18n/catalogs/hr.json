@@ -833,7 +833,7 @@
  "Global is checked together with other regions, which today reaches every broker. In Delistd {}.{} global stops matching every broker, so EU plus global will behave like EU only. Uncheck global if you meant only EU. Global brokers are already included for any region set.": "Globalno je označeno zajedno s drugim regijama, što danas obuhvaća sve posrednike. U Delistdu {}.{} globalno više neće obuhvaćati sve posrednike, pa će EU plus globalno raditi kao samo EU. Poništite oznaku globalno ako ste mislili samo na EU. Globalni posrednici već su uključeni za bilo koji skup regija.",
  "Your data is in <a/>. Delistd {}.{} only looks in <b/>, so move it before upgrading: <c/>": "Vaši podaci nalaze se u <a/>. Delistd {}.{} traži samo u <b/>, stoga ih premjestite prije nadogradnje: <c/>",
  "(what you marked when you searched a broker yourself)": "(što ste označili kada ste sami pretraživali kod posrednika)",
- "ALL still-listed checks": "SVE provjere „još uvijek navedeno”",
+ "all still-listed checks": "sve provjere „još uvijek navedeno”",
  "Add a note (optional)": "Dodajte bilješku (neobavezno)",
  "Check if listed": "Provjerite jeste li navedeni",
  "Checked {}: not found": "Provjereno {}: nije pronađeno",

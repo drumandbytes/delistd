@@ -833,7 +833,7 @@
  "Global is checked together with other regions, which today reaches every broker. In Delistd {}.{} global stops matching every broker, so EU plus global will behave like EU only. Uncheck global if you meant only EU. Global brokers are already included for any region set.": "„Global“ atzīmēts kopā ar citiem reģioniem šobrīd aptver visus brokerus. Delistd {}.{} „global“ vairs neatbilst visiem brokeriem, tāpēc ES kopā ar „global“ darbosies tāpat kā tikai ES. Noņemiet atzīmi no „global“, ja bijāt domājis tikai ES. Globālie brokeri jau ir iekļauti jebkurai reģionu kopai.",
  "Your data is in <a/>. Delistd {}.{} only looks in <b/>, so move it before upgrading: <c/>": "Jūsu dati atrodas <a/>. Delistd {}.{} meklē tikai <b/>, tāpēc pirms jaunināšanas pārvietojiet tos: <c/>",
  "(what you marked when you searched a broker yourself)": "(ko atzīmējāt, kad paši meklējāt pie brokera)",
- "ALL still-listed checks": "VISAS pārbaudes „joprojām atrodams”",
+ "all still-listed checks": "visas pārbaudes „joprojām atrodams”",
  "Add a note (optional)": "Pievienojiet piezīmi (neobligāti)",
  "Check if listed": "Pārbaudīt, vai ieraksts ir atrodams",
  "Checked {}: not found": "Pārbaudīts {}: nav atrasts",

@@ -833,7 +833,7 @@
  "Global is checked together with other regions, which today reaches every broker. In Delistd {}.{} global stops matching every broker, so EU plus global will behave like EU only. Uncheck global if you meant only EU. Global brokers are already included for any region set.": "يُحدَّد global مع مناطق أخرى، وهذا يشمل اليوم كل الوسطاء. في Delistd {}.{} لن يطابق global كل الوسطاء، فيصبح الاتحاد الأوروبي مع global مثل الاتحاد الأوروبي وحده. ألغِ تحديد global إذا كنتم تقصدون الاتحاد الأوروبي فقط. الوسطاء العالميون مشمولون أصلًا لأي مجموعة مناطق.",
  "Your data is in <a/>. Delistd {}.{} only looks in <b/>, so move it before upgrading: <c/>": "بياناتكم موجودة في <a/>. لا يبحث Delistd {}.{} إلا في <b/>، لذا انقلوها قبل الترقية: <c/>",
  "(what you marked when you searched a broker yourself)": "(ما وضعتَ عليه علامة عند البحث بنفسك لدى وسيط)",
- "ALL still-listed checks": "جميع عمليات التحقق من «لا يزال مدرجًا»",
+ "all still-listed checks": "جميع عمليات التحقق من «لا يزال مدرجًا»",
  "Add a note (optional)": "أضف ملاحظة (اختياري)",
  "Check if listed": "التحقق من الإدراج",
  "Checked {}: not found": "تم التحقق في {}: غير موجود",

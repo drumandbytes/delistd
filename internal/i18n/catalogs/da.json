@@ -833,7 +833,7 @@
  "Global is checked together with other regions, which today reaches every broker. In Delistd {}.{} global stops matching every broker, so EU plus global will behave like EU only. Uncheck global if you meant only EU. Global brokers are already included for any region set.": "Global er afkrydset sammen med andre regioner, hvilket i dag omfatter alle mæglere. I Delistd {}.{} matcher global ikke længere alle mæglere, så EU plus global opfører sig som kun EU. Fjern markeringen af global, hvis du kun mente EU. Globale mæglere er allerede med for ethvert valg af regioner.",
  "Your data is in <a/>. Delistd {}.{} only looks in <b/>, so move it before upgrading: <c/>": "Dine data ligger i <a/>. Delistd {}.{} leder kun i <b/>, så flyt dem, før du opgraderer: <c/>",
  "(what you marked when you searched a broker yourself)": "(hvad du markerede, da du selv søgte hos en mægler)",
- "ALL still-listed checks": "ALLE tjek af \"stadig opført\"",
+ "all still-listed checks": "alle tjek af \"stadig opført\"",
  "Add a note (optional)": "Tilføj en note (valgfrit)",
  "Check if listed": "Tjek, om du er opført",
  "Checked {}: not found": "Tjekket {}: ikke fundet",

@@ -833,7 +833,7 @@
  "Global is checked together with other regions, which today reaches every broker. In Delistd {}.{} global stops matching every broker, so EU plus global will behave like EU only. Uncheck global if you meant only EU. Global brokers are already included for any region set.": "전 세계를 다른 지역과 함께 선택하면 현재는 모든 브로커가 대상이 됩니다. Delistd {}.{}에서는 global이 모든 브로커와 일치하지 않게 되므로, EU와 global을 함께 선택하면 EU만 선택한 것과 똑같이 동작합니다. EU만 의도하셨다면 global 선택을 해제하세요. 전 세계 브로커는 어떤 지역 설정에서도 이미 포함되어 있습니다.",
  "Your data is in <a/>. Delistd {}.{} only looks in <b/>, so move it before upgrading: <c/>": "데이터가 <a/>에 있습니다. Delistd {}.{}는 <b/>만 확인하므로, 업그레이드하기 전에 옮기세요: <c/>",
  "(what you marked when you searched a broker yourself)": "(브로커 사이트에서 직접 검색했을 때 표시한 내용)",
- "ALL still-listed checks": "‘여전히 등록됨’ 확인 전체",
+ "all still-listed checks": "‘여전히 등록됨’ 확인 전체",
  "Add a note (optional)": "메모 추가(선택 사항)",
  "Check if listed": "등록되어 있는지 확인",
  "Checked {}: not found": "{} 확인: 찾지 못함",

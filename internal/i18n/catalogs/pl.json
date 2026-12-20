@@ -833,7 +833,7 @@
  "Global is checked together with other regions, which today reaches every broker. In Delistd {}.{} global stops matching every broker, so EU plus global will behave like EU only. Uncheck global if you meant only EU. Global brokers are already included for any region set.": "Zaznaczenie global razem z innymi regionami obejmuje dziś każdego brokera. W Delistd {}.{} global przestaje pasować do każdego brokera, więc UE plus global będzie działać jak samo UE. Odznacz global, jeśli chodziło Państwu tylko o UE. Brokerzy globalni są już uwzględnieni przy każdym zestawie regionów.",
  "Your data is in <a/>. Delistd {}.{} only looks in <b/>, so move it before upgrading: <c/>": "Państwa dane są w <a/>. Delistd {}.{} szuka tylko w <b/>, więc przed aktualizacją przenieście je: <c/>",
  "(what you marked when you searched a broker yourself)": "(co zaznaczono po samodzielnym wyszukaniu u brokera)",
- "ALL still-listed checks": "WSZYSTKIE sprawdzenia „nadal widnieje”",
+ "all still-listed checks": "wszystkie sprawdzenia „nadal widnieje”",
  "Add a note (optional)": "Dodaj notatkę (opcjonalnie)",
  "Check if listed": "Sprawdź, czy wpis widnieje",
  "Checked {}: not found": "Sprawdzono {}: nie znaleziono",

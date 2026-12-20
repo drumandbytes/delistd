@@ -833,7 +833,7 @@
  "Global is checked together with other regions, which today reaches every broker. In Delistd {}.{} global stops matching every broker, so EU plus global will behave like EU only. Uncheck global if you meant only EU. Global brokers are already included for any region set.": "Global, diğer bölgelerle birlikte işaretli; bu bugün her aracıya ulaşır. Delistd {}.{} sürümünde global artık her aracıyla eşleşmez, dolayısıyla EU artı global yalnızca EU gibi davranır. Yalnızca EU'yu kastettiyseniz global işaretini kaldırın. Global araçlar, herhangi bir bölge kümesi için zaten dahildir.",
  "Your data is in <a/>. Delistd {}.{} only looks in <b/>, so move it before upgrading: <c/>": "Verileriniz <a/> içinde. Delistd {}.{} yalnızca <b/> içine bakar; bu yüzden yükseltmeden önce taşıyın: <c/>",
  "(what you marked when you searched a broker yourself)": "(bir aracıda kendiniz arama yaptığınızda işaretledikleriniz)",
- "ALL still-listed checks": "TÜM “hâlâ listede” kontrolleri",
+ "all still-listed checks": "tüm “hâlâ listede” kontrolleri",
  "Add a note (optional)": "Not ekleyin (isteğe bağlı)",
  "Check if listed": "Listede olup olmadığınızı kontrol edin",
  "Checked {}: not found": "{} tarihinde kontrol edildi: bulunamadı",

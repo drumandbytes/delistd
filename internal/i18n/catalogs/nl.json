@@ -833,7 +833,7 @@
  "Global is checked together with other regions, which today reaches every broker. In Delistd {}.{} global stops matching every broker, so EU plus global will behave like EU only. Uncheck global if you meant only EU. Global brokers are already included for any region set.": "Global samen met andere regio's aangevinkt omvat nu elke databroker. In Delistd {}.{} komt global niet meer met elke databroker overeen, dus EU plus global gedraagt zich als alleen EU. Vink global uit als u alleen EU bedoelde. Globale databrokers zijn al inbegrepen bij elke regioset.",
  "Your data is in <a/>. Delistd {}.{} only looks in <b/>, so move it before upgrading: <c/>": "Uw gegevens staan in <a/>. Delistd {}.{} kijkt alleen in <b/>, dus verplaats ze vóór het upgraden: <c/>",
  "(what you marked when you searched a broker yourself)": "(wat u hebt gemarkeerd toen u zelf bij een broker zocht)",
- "ALL still-listed checks": "ALLE controles ‘nog vermeld’",
+ "all still-listed checks": "alle controles ‘nog vermeld’",
  "Add a note (optional)": "Voeg een notitie toe (optioneel)",
  "Check if listed": "Controleren of u vermeld staat",
  "Checked {}: not found": "Gecontroleerd op {}: niet gevonden",

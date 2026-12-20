@@ -833,7 +833,7 @@
  "Global is checked together with other regions, which today reaches every broker. In Delistd {}.{} global stops matching every broker, so EU plus global will behave like EU only. Uncheck global if you meant only EU. Global brokers are already included for any region set.": "Valik global on märgitud koos teiste piirkondadega, mis praegu hõlmab kõiki vahendajaid. Delistd {}.{} puhul global enam kõiki vahendajaid ei hõlma, nii et EL pluss global käitub nagu ainult EL. Eemaldage globali märge, kui mõtlesite ainult ELi. Globaalsed vahendajad on mis tahes piirkondade komplekti puhul juba kaasatud.",
  "Your data is in <a/>. Delistd {}.{} only looks in <b/>, so move it before upgrading: <c/>": "Teie andmed asuvad kaustas <a/>. Delistd {}.{} otsib ainult kaustast <b/>, seega teisaldage need enne uuendamist: <c/>",
  "(what you marked when you searched a broker yourself)": "(mida märkisite, kui otsisite ise vahendaja juurest)",
- "ALL still-listed checks": "KÕIK „endiselt kirjas“ kontrollid",
+ "all still-listed checks": "kõik „endiselt kirjas“ kontrollid",
  "Add a note (optional)": "Lisage märkus (valikuline)",
  "Check if listed": "Kontrolli, kas olete kirjas",
  "Checked {}: not found": "Kontrollitud {}: ei leitud",
