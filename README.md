@@ -48,7 +48,7 @@ Many brokers act on the email alone. Others reply with a confirmation link, an o
 
 - Most brokers comply. GDPR and CCPA oblige them, and many honour requests anyway.
 - It takes time. Brokers have 30-45 days depending on the law.
-- Repeat it. Brokers re-list you as they buy and sell data. Delistd re-sends 31 days after a request that got no answer, and 180 days after a broker confirmed deletion or said it holds nothing (`options.resend_after_days` changes that; `delistd schedule install` automates it). With `options.followup` on, a GDPR or UK GDPR request that got no reply at all is followed up with a short reminder after the deadline instead of repeating it.
+- Repeat it. Brokers re-list you as they buy and sell data. Delistd re-sends 31 days after a request that got no answer, and 180 days after a broker confirmed deletion or said it holds nothing (`options.resend_after_days` changes that; `delistd schedule install` automates it). With `options.followup` on, a GDPR, UK GDPR or Turkish KVKK request that got no reply at all is followed up with a short reminder after the deadline instead of repeating it (a KVKK profile gets the Turkish letter, 7 days to answer instead of 14).
 
 ## Install
 

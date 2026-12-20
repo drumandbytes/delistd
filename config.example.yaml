@@ -60,9 +60,9 @@ options:
   # minimal_details: true
 
   # When a broker has not replied at all and the legal deadline of your last
-  # GDPR or UK GDPR request has passed, send a short follow-up letter (answer
-  # within 14 days, else a complaint) instead of repeating the request. One
-  # follow-up per request. Off by default.
+  # GDPR, UK GDPR or Turkish KVKK request has passed, send a short follow-up
+  # letter (answer within 14 days, or 7 for a KVKK profile, else a complaint)
+  # instead of repeating the request. One follow-up per request. Off by default.
   # followup: true
 
   # Letter kinds that also carry the English text after a translated letter, so
