@@ -143,16 +143,24 @@ func NewData(r *evidence.EvidenceReport, b evidence.BrokerEvidence, now time.Tim
 }
 
 // Warning says what to know or fix before sending: the Japanese PPC takes
-// complaints by phone only, and some authorities require a postal address.
-// Empty means nothing to say.
+// complaints by phone only, some authorities require a postal address, and the
+// KVKK takes a complaint only between day 31 and day 60. Empty means nothing
+// to say.
 func Warning(r *evidence.EvidenceReport) string {
 	if r.Authority != nil && r.Authority.Code == "JP" {
 		return "The Japanese PPC takes complaints about businesses by telephone only (03-6457-9849, in Japanese, weekdays 9:30-17:30) and does not accept them by email, post or in person. The Japanese file is a set of notes to read out on that call, not a letter to send."
 	}
-	if r.Authority == nil || !r.Authority.NeedsAddress || r.Subject.HasStreet {
+	if r.Authority == nil {
 		return ""
 	}
-	return r.Authority.Authority + " does not take a complaint without your postal address, and your profile has none. Add it to the profile and generate the complaints again, or write it into the letters by hand before sending."
+	var parts []string
+	if r.Authority.NeedsAddress && !r.Subject.HasStreet {
+		parts = append(parts, r.Authority.Authority+" does not take a complaint without your postal address, and your profile has none. Add it to the profile and generate the complaints again, or write it into the letters by hand before sending.")
+	}
+	if r.Authority.Code == "TR" {
+		parts = append(parts, "The Personal Data Protection Board (KVKK article 14) takes a complaint only once the controller's 30 days have run out and no later than 60 days after your application, so file between day 31 and day 60. A request sent more than 60 days ago can no longer be complained about; send a new request first.")
+	}
+	return strings.Join(parts, "\n\n")
 }
 
 // Render fills the complaint template for lang, falling back to English.
