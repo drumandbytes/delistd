@@ -295,7 +295,7 @@ func (s *Service) listBrokers(_ context.Context, in listInput) (map[string]any, 
 	if err != nil {
 		return nil, err
 	}
-	bs := broker.ForCountry(db.Filter(cfg.Options.Regions, cfg.Options.ExcludedBrokers, cfg.Options.ExcludedCategories), p.Country)
+	bs := broker.ForCountry(db.Filter(cfg.Options.Regions, cfg.Options.ExcludedBrokers, cfg.SkippedCategories(nil, nil)), p.Country)
 	a, b := window(in, len(bs))
 	out := make([]brokerOut, 0, b-a)
 	for _, x := range bs[a:b] {

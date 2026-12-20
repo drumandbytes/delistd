@@ -207,6 +207,10 @@
                         <span>Add the English text to translated complaint letters <span class="block text-muted text-xs">A complaint written in the authority's language is followed by the same complaint in English.</span></span>
                     </label>
                     <label class="flex gap-2 items-start text-secondary">
+                        <input type="checkbox" name="ai_providers" value="1" class="mt-1"{{if .Config.Options.AIProviders}} checked{{end}}>
+                        <span>Include AI companies in the broker list <span class="block text-muted text-xs">Also sends a GDPR access, erasure and objection letter to the AI companies in the list, such as OpenAI and Anthropic. The letter is in English. Tick this only if you have used their services or are worried about them. A sent letter cannot be recalled.</span></span>
+                    </label>
+                    <label class="flex gap-2 items-start text-secondary">
                         <input type="checkbox" name="manual_send" value="1" class="mt-1"{{if .Config.IsManualSend}} checked{{end}}>
                         <span>I send the emails myself <span class="block text-muted text-xs">Delistd renders each email for you to send from your own mail client and you mark it sent. No email account needed; any saved one is kept.</span></span>
                     </label>

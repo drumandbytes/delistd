@@ -88,6 +88,8 @@ var Keys = []Key{
 	englishCopyKey(),
 	boolKey("options.followup", "Send a short follow-up letter, not a repeat, to a broker that never replied once its legal deadline has passed", func(c *Config) *bool { return &c.Options.FollowUp }),
 
+	boolKey("options.ai_providers", "Also send the GDPR letter to AI companies (category ai-provider), which are skipped by default", func(c *Config) *bool { return &c.Options.AIProviders }),
+
 	boolPtrKey("pipeline.browser_headless", "Run the automation browser without a window", func(c *Config) **bool { return &c.Pipeline.BrowserHeadless }, func(c *Config) bool { return c.Pipeline.Headless() }),
 	intKey("pipeline.browser_timeout_sec", "Seconds allowed per browser operation", func(c *Config) *int { return &c.Pipeline.BrowserTimeoutSec }, 1),
 	boolKey("schedule.enabled", "Let a running `delistd serve` run a cycle on the interval below", func(c *Config) *bool { return &c.Schedule.Enabled }),

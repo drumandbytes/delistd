@@ -3,7 +3,11 @@
 
 package config
 
-import "github.com/drumandbytes/delistd/internal/country"
+import (
+	"strings"
+
+	"github.com/drumandbytes/delistd/internal/country"
+)
 
 // LocalLaw is a request template written for one country's own data-protection
 // law. Its complaint letter is complaint.<ID>.tmpl when Authority is set.
@@ -63,6 +67,30 @@ func LocalLawTemplate(c string) string {
 		}
 	}
 	return ""
+}
+
+// AIProviderCategory is the broker category gated by options.ai_providers.
+const AIProviderCategory = "ai-provider"
+
+// AIGate is the category to skip by default: ai-provider unless the user opted
+// in (options.ai_providers), asked for that category, or named brokers by ID.
+// c may be nil (no config yet): the gate then applies.
+func (c *Config) AIGate(categories, ids []string) []string {
+	if (c != nil && c.Options.AIProviders) || len(ids) > 0 {
+		return nil
+	}
+	for _, cat := range categories {
+		if strings.EqualFold(cat, AIProviderCategory) {
+			return nil
+		}
+	}
+	return []string{AIProviderCategory}
+}
+
+// SkippedCategories is options.excluded_categories plus the AI gate: what
+// every default broker list leaves out.
+func (c *Config) SkippedCategories(categories, ids []string) []string {
+	return append(append([]string{}, c.Options.ExcludedCategories...), c.AIGate(categories, ids)...)
 }
 
 // RequestTemplate is the template to send for a profile in country: the

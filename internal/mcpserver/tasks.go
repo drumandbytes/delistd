@@ -88,7 +88,7 @@ func (s *Service) tasks(p config.NamedProfile, db *broker.BrokerDatabase) ([]Tas
 }
 
 func eligible(cfg *config.Config, db *broker.BrokerDatabase, id, country string) bool {
-	for _, b := range db.Filter(cfg.Options.Regions, cfg.Options.ExcludedBrokers, cfg.Options.ExcludedCategories) {
+	for _, b := range db.Filter(cfg.Options.Regions, cfg.Options.ExcludedBrokers, cfg.SkippedCategories(nil, nil)) {
 		if b.ID == id && b.AppliesTo(country) {
 			return true
 		}
@@ -101,7 +101,7 @@ func (s *Service) listTasks(_ context.Context, in listInput) (map[string]any, er
 	if err != nil {
 		return nil, err
 	}
-	all, err := s.tasks(p, db)
+	all, err := s.tasks(p, &broker.BrokerDatabase{Brokers: db.Filter(nil, nil, cfg.AIGate(nil, nil))}) // form tasks of gated brokers stay out
 	if err != nil {
 		return nil, err
 	}

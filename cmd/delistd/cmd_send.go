@@ -129,7 +129,7 @@ func profileBrokers(cfg *config.Config, activeProfile config.NamedProfile) ([]br
 		deprecate.Warn(os.Stderr, "global-regions", deprecate.GlobalRegions)
 	}
 	excluded := append(append([]string{}, cfg.Options.ExcludedBrokers...), excludedIDs...)
-	brokers := brokerDB.Select(brokerIDs, regions, categories, excluded, cfg.Options.ExcludedCategories)
+	brokers := brokerDB.Select(brokerIDs, regions, categories, excluded, cfg.SkippedCategories(categories, brokerIDs))
 	// --region is an exact filter; without it options.regions scopes the list
 	// the way the web UI does, so global brokers count for any region.
 	if len(regions) == 0 {

@@ -45,6 +45,10 @@ type Options struct {
 	// the local text when the letter is not written in English. Empty (the
 	// default) means none.
 	EnglishCopy []string `yaml:"english_copy,omitempty"`
+	// AIProviders opts in to the ai-provider brokers (OpenAI, Anthropic and
+	// the like). Off by default: most users never used these services and a
+	// sent letter cannot be recalled.
+	AIProviders bool `yaml:"ai_providers,omitempty"`
 	// NoticesSeen lists the one-off notices the user has dismissed.
 	NoticesSeen []string `yaml:"notices_seen,omitempty"`
 	// CustomTemplate is the body of the user-written "custom" template (Go

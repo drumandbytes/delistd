@@ -99,7 +99,7 @@ func runListBrokers(regions, categories []string, search string, missingEmail, a
 	hidden := 0
 
 	matched := make([]broker.Broker, 0, len(brokerDB.Brokers))
-	for _, b := range brokerDB.Select(nil, regions, categories, nil, nil) {
+	for _, b := range brokerDB.Select(nil, regions, categories, nil, cfg.AIGate(categories, nil)) {
 		if search != "" && !strings.Contains(strings.ToLower(b.Name), search) && !strings.Contains(strings.ToLower(b.ID), search) {
 			continue
 		}

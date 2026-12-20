@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"github.com/drumandbytes/delistd/internal/broker"
+	"github.com/drumandbytes/delistd/internal/config"
 	"github.com/drumandbytes/delistd/internal/history"
 )
 
@@ -79,6 +80,15 @@ func (s *Server) listBrokers(profileID string, q brokerQuery) []BrokerWithStatus
 		regions = broker.Set(cfg.Options.Regions)
 		manual = cfg.IsManualSend()
 		recheck = cfg.Options.ResendRecheck()
+	}
+
+	if gate := s.getConfig().AIGate([]string{q.Category}, q.Only); len(gate) > 0 {
+		if excludedCategories == nil {
+			excludedCategories = map[string]bool{}
+		}
+		for _, c := range gate {
+			excludedCategories[c] = true
+		}
 	}
 
 	search, category, region, status := clean(q.Search), clean(q.Category), clean(q.Region), clean(q.Status)
@@ -153,6 +163,20 @@ func (s *Server) countryHidden(profileID string) (n int, country string) {
 	return n, p.Country
 }
 
+// brokerTotal is the broker count the pages show: the whole list minus the
+// ai-provider brokers while options.ai_providers is off.
+func (s *Server) brokerTotal() int {
+	n := len(s.brokers().Brokers)
+	if len(s.getConfig().AIGate(nil, nil)) > 0 {
+		for _, b := range s.brokers().Brokers {
+			if strings.EqualFold(b.Category, config.AIProviderCategory) {
+				n--
+			}
+		}
+	}
+	return n
+}
+
 func (s *Server) uniqueValues(get func(broker.Broker) string) []string {
 	seen := map[string]bool{}
 	var out []string
@@ -174,7 +198,7 @@ func (s *Server) getUniqueRegions() []string {
 }
 
 func (s *Server) getStats(profileID string) Stats {
-	st := Stats{TotalBrokers: len(s.brokers().Brokers)}
+	st := Stats{TotalBrokers: s.brokerTotal()}
 	if s.historyStore != nil {
 		if _, sent, failed, err := s.historyStore.GetStats(profileID); err == nil {
 			st.Sent, st.Failed = sent, failed

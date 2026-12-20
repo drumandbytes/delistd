@@ -174,7 +174,7 @@ func (s *Server) handleBrokers(w http.ResponseWriter, r *http.Request) {
 		"MissingEmail":  q.MissingEmail,
 		"ShowExcluded":  q.ShowExcluded,
 		"AllCountries":  q.AllCountries,
-		"Total":         len(s.brokers().Brokers),
+		"Total":         s.brokerTotal(),
 		"Filtered":      len(all),
 		"CountryHidden": hidden,
 		"Country":       country,

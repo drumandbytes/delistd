@@ -399,6 +399,7 @@ func (s *Server) handleSettingsOptions(w http.ResponseWriter, r *http.Request) {
 	o.DryRun = r.FormValue("dry_run") != ""
 	o.MinimalDetails = r.FormValue("minimal_details") != ""
 	o.FollowUp = r.FormValue("followup") != ""
+	o.AIProviders = r.FormValue("ai_providers") != ""
 	if r.Form.Has("english_copy_form") { // a post from an older page leaves it alone
 		o.EnglishCopy = nil
 		for _, k := range config.EnglishCopyKinds {
@@ -473,7 +474,7 @@ func (s *Server) renderSettings(w http.ResponseWriter, r *http.Request, extra ma
 		"Config":      cfg,
 		"Automation":  s.automationView(),
 		"InboxForm":   inboxFormView(cfg),
-		"BrokerCount": len(s.brokers().Brokers),
+		"BrokerCount": s.brokerTotal(),
 		"OwnBrokers":  ownBrokerCount(),
 		"Templates":   requestTemplates,
 		"Regions":     regionChoices(cfg),

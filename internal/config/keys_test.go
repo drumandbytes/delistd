@@ -100,6 +100,7 @@ func TestKeysSetAndGet(t *testing.T) {
 		"options.no_local_law":         {"true", "true"},
 		"options.minimal_details":      {"true", "true"},
 		"options.followup":             {"true", "true"},
+		"options.ai_providers":         {"true", "true"},
 		"options.english_copy":         {"Complaint, removal", "removal,complaint"},
 		"social.enabled":               {"no", "false"},
 		"social.categories":            {"Dating, shopping", "dating,shopping"},
@@ -153,5 +154,34 @@ func TestKeysRejectBadValues(t *testing.T) {
 	on, _ := LookupKey("inbox.enabled")
 	if err := on.Set(cfg, "true"); err == nil || cfg.Inbox.Enabled {
 		t.Errorf("enabling an empty inbox: err=%v enabled=%v", err, cfg.Inbox.Enabled)
+	}
+}
+
+func TestAIGate(t *testing.T) {
+	var nilCfg *Config
+	off := &Config{Options: Options{ExcludedCategories: []string{"requires-id"}}}
+	on := &Config{Options: Options{AIProviders: true}}
+	for _, tc := range []struct {
+		name      string
+		c         *Config
+		cats, ids []string
+		wantGated bool
+	}{
+		{"no config", nilCfg, nil, nil, true},
+		{"default", off, nil, nil, true},
+		{"other category", off, []string{"marketing"}, nil, true},
+		{"explicit category", off, []string{"People-Search", "AI-Provider"}, nil, false},
+		{"explicit id", off, nil, []string{"openai"}, false},
+		{"opted in", on, nil, nil, false},
+	} {
+		if got := len(tc.c.AIGate(tc.cats, tc.ids)) > 0; got != tc.wantGated {
+			t.Errorf("%s: gated = %v, want %v", tc.name, got, tc.wantGated)
+		}
+	}
+	if got := off.SkippedCategories(nil, nil); len(got) != 2 || got[0] != "requires-id" || got[1] != "ai-provider" {
+		t.Errorf("SkippedCategories = %v", got)
+	}
+	if got := on.SkippedCategories(nil, nil); len(got) != 0 {
+		t.Errorf("opted in, SkippedCategories = %v", got)
 	}
 }
