@@ -25,9 +25,10 @@ brokers:
       email: ""
       website: https://www.whitepages.com
       opt_out_url: https://www.whitepages.com/suppression-requests
+      search_url: https://www.whitepages.com/name/{first}-{last}
       region: us
       category: people-search
-      notes: Email bounced on 2026-08-20; use the opt_out_url web form instead - no working email found for this broker. A second entry (Whitepages, Inc., legal@whitepages.com, https://www.whitepages.com/privacy/consumer-rights) was merged into this one on 2026-09-12 - same legal entity/site; the consumer-rights form is an alternate channel.
+      notes: Search link checked in a browser on 2026-12-20 (opens the name results page; multi-word names and the state form were not checked). Email bounced on 2026-08-20; use the opt_out_url web form instead - no working email found for this broker. A second entry (Whitepages, Inc., legal@whitepages.com, https://www.whitepages.com/privacy/consumer-rights) was merged into this one on 2026-09-12 - same legal entity/site; the consumer-rights form is an alternate channel.
     - id: intelius
       name: Intelius
       email: privacy@intelius.com
