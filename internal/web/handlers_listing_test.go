@@ -104,6 +104,23 @@ func TestListingCheckRoute(t *testing.T) {
 	}
 }
 
+// The date sits inside a translated sentence, so it is ISO 8601: the same in every language.
+func TestListingCheckDateIsISO(t *testing.T) {
+	s := listingServer(t)
+	sendRecord(t, s, "default", "spokeo", time.Now().Add(-40*24*time.Hour))
+	_ = s.historyStore.AddListingCheck("default", "spokeo", history.CheckListed, "")
+	day := time.Now().Format("2006-01-02")
+	for accept, want := range map[string]string{"": "Checked " + day + ": still listed", "de": "Geprüft am " + day + ": weiterhin gelistet"} {
+		req := loopbackRequest(http.MethodGet, "/brokers?status=all", nil)
+		req.Header.Set("Accept-Language", accept)
+		rec := httptest.NewRecorder()
+		s.setupRouter().ServeHTTP(rec, req)
+		if !strings.Contains(rec.Body.String(), want) {
+			t.Errorf("Accept-Language %q: missing %q", accept, want)
+		}
+	}
+}
+
 func TestListingCheckIsProfileScoped(t *testing.T) {
 	s := listingServer(t)
 	sendRecord(t, s, "default", "spokeo", time.Now().Add(-40*24*time.Hour))
