@@ -3,7 +3,7 @@ title: "Fravalg hos annonce-datamæglere"
 description: "Den lange hale af adtech- og databerigelsesmæglere, der køber og sælger dine enheds-id'er og kontaktoplysninger, og hvorfor én velskrevet e-mail dækker de fleste af dem."
 ---
 
-De fleste af virksomhederne i [mæglerregisteret](/brokers/) er ikke
+De fleste af virksomhederne i [mæglerregisteret](/da/brokers/) er ikke
 personsøgningssider; de er **annonce- og databerigelsesmæglere**: de køber,
 beriger og videresælger marketingprofiler (interesser, købsintention, omtrentlig
 placering, husstandsoplysninger) til annoncører og andre datavirksomheder.
@@ -32,9 +32,9 @@ en.
   knyttet til dit navn, men anmodningen tvinger dem stadig til at undersøge det.
 - Nogle få beder dig bruge en bestemt formular. Følg den.
 
-## Enheds- og annonce-id'er
+## Enheds- og reklame-id'er
 
 For mæglere mærket **device-id-only** er den nyttige handling ikke en e-mail;
-det er at nulstille annonce-id'et på din telefon (iOS: Indstillinger → Privatliv
-→ Tracking / Apple-annoncering; Android: Indstillinger → Privatliv → Annoncer)
+det er at nulstille reklame-id'et på din telefon (iOS: Indstillinger → Anonymitet & sikkerhed
+→ Sporing / Apple-reklamer; Android: Indstillinger → Privatliv → Annoncer)
 og fravælge personlige annoncer. Siderne for de enkelte mæglere har detaljerne.

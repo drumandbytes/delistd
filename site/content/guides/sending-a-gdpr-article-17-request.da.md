@@ -27,21 +27,22 @@ En kort e-mail er nok. Den skal:
 2. **Fremsætte anmodningen**: at du udøver din ret til sletning efter
    **artikel 17 i GDPR** og vil have alle personoplysninger om dig slettet.
 3. **Bede om skriftlig bekræftelse**, når det er gjort.
-4. Eventuelt henvise til **artikel 19**: mægleren skal også give alle, som den
-   har solgt eller delt dine oplysninger med, besked om at slette dem, og skal
-   navngive disse modtagere, hvis du beder om det.
+4. Eventuelt henvise til **artikel 19**: mægleren skal også underrette alle, som
+   den har solgt eller delt dine oplysninger med, om sletningen (medmindre det
+   viser sig umuligt eller er uforholdsmæssigt vanskeligt), og skal oplyse dig om
+   disse modtagere, hvis du beder om det.
 
 Du behøver ikke angive en grund. "Oplysningerne er ikke længere nødvendige til
 det formål, de blev indsamlet til" og "jeg gør indsigelse mod behandlingen"
 (artikel 17, stk. 1, litra a og c) gælder begge som udgangspunkt for en mægler.
 
 Delistds `gdpr`-skabelon dækker alt dette. Vil du sende den selv, så kør
-`delistd draft <broker-id>` (eller åbn siden **Email** i weblinjefladen) og
+`delistd draft <broker-id>` (eller åbn siden **Mail** i webgrænsefladen) og
 indsæt resultatet i dit mailprogram.
 
 ## Hvem du skal sende den til
 
-Mæglerens adresse for privatliv eller databeskyttelse. [Mæglerregisteret](/brokers/)
+Mæglerens adresse for privatliv eller databeskyttelse. [Mæglerregisteret](/da/brokers/)
 viser den adresse, Delistd har registreret for hver enkelt; hvis en mægler kun
 tager imod anmodninger via en webformular eller en dedikeret portal, vises det
 link i stedet. Det er fint at bruge deres formular; den lovbestemte frist er den
@@ -70,8 +71,8 @@ verifikationsanmodning.
 - Hvis de afviser, helt eller delvist, skal de fortælle dig **hvorfor**, hvilken
   undtagelse de støtter sig til, og at du kan klage til en tilsynsmyndighed og gå
   til domstolene.
-- De må ikke opkræve gebyr, medmindre anmodningen er "åbenbart ugrundet eller
-  uforholdsmæssig"; en enkelt, almindelig anmodning om sletning er ingen af
+- De må ikke opkræve gebyr, medmindre anmodningen er "åbenbart grundløs eller
+  overdreven"; en enkelt, almindelig anmodning om sletning er ingen af
   delene.
 
 ## Undtagelser, en mægler lovligt kan påberåbe sig

@@ -15,7 +15,7 @@ Ja. Værktøjet, mæglerlisten og dokumentationen er MIT-licenseret. [Betalt ops
 
 ### Hvor havner mine data?
 
-Dine oplysninger bliver på din computer. Anmodningerne går fra din mailkonto til mæglerne, hvilket er hele pointen med værktøjet. Intet sendes til Delistd-projektet: ingen konto, ingen synkronisering, ingen telemetri. [Privatlivssiden](/da/privacy/) har detaljerne.
+Dine oplysninger bliver på din computer. Anmodningerne går fra din mailkonto til mæglerne. Intet sendes til Delistd-projektet: ingen konto, ingen synkronisering, ingen telemetri. [Privatlivssiden](/da/privacy/) har detaljerne.
 
 ### Skal jeg være teknisk?
 
@@ -43,15 +43,65 @@ Så brug muligheden "send dem selv". Delistd forbereder hver e-mail, og du sende
 
 ### Sletter mæglerne alt?
 
-Ikke alle, og ingen kan love, at de gør det. Nogle handler hurtigt, nogle beder om en formular eller et id, nogle svarer aldrig. Delistd registrerer, hvad hver enkelt svarede, og sender igen efter en tidsplan, fordi mæglerne genindlæser folk på deres lister. Hvis en mægler ignorerer fristen, er eksportrapporten dit bevis i en klage til din databeskyttelsesmyndighed. Se [når en mægler ignorerer dig](/da/guides/when-a-broker-ignores-you/).
+Ikke alle, og ingen kan love, at de gør det. Nogle handler hurtigt, nogle beder om en formular eller legitimation, nogle svarer aldrig. Delistd registrerer, hvad hver enkelt svarede, og sender igen efter en tidsplan, fordi mæglerne lægger folk på deres lister igen. Hvis en mægler ignorerer fristen, er eksportrapporten dit bevis i en klage til din databeskyttelsesmyndighed. Se [når en mægler ignorerer dig](/da/guides/when-a-broker-ignores-you/).
 
 ### Hvor lang tid tager det?
 
-Efter GDPR skal en mægler svare inden for en måned, hvilket kan forlænges i komplekse sager. Californiens lov giver 45 dage. Svarene kommer over uger, så den første afsendelse er begyndelsen, ikke slutningen.
+Efter GDPR skal en mægler svare inden for en måned, hvilket kan forlænges i komplekse sager. Californiens lov giver 45 dage. Svarene kommer over uger, så regn med at skulle sende igen.
 
 ### Finder Delistd ud af, hvor mine data er?
 
 Nej. Det sender anmodninger til mæglerne på sin liste. Det søger ikke på nettet efter dine oplysninger og kan ikke kontrollere, at en mægler faktisk har slettet noget, kun registrere, hvad de sagde.
+
+## Listen og brevene
+
+### Hvor mange mæglere er der på listen?
+
+Over 1.300: 1.346 poster i version 3.2. 1.069 har en e-mailadresse, som Delistd sender til. 277 har ingen: 228 af dem har en fravalgsformular, du selv udfylder, og 49 har i dag ingen fungerende vej. Omkring 230 poster har kun data fra ét land og springes over for profiler i andre lande. En mindre, håndkontrolleret liste med 81 mæglere fås med `send --list verified`. [Mæglerregisteret](/da/brokers/) viser dem alle.
+
+### Hvilket brev sendes?
+
+Det, der gælder for dit land: GDPR-brevet for EU, EØS og Storbritannien, ellers den skabelon, du har valgt. Californien og Colorado har deres egne (CCPA og Colorado Privacy Act), og Brasilien, Mexico, Argentina og Sydafrika får et brev efter deres egen lov. Se [breve og myndigheder](/templates/).
+
+### Hvilke sprog understøtter det?
+
+Brugerfladen findes på 35 sprog. GDPR-breve sendes på mæglerens sprog, hvor der findes en oversættelse (24 sprog inklusive engelsk), og klagebreve skrives på 24. Se [sprog](/languages/).
+
+### Hvem klager jeg til, hvis en mægler ignorerer mig?
+
+Din databeskyttelsesmyndighed. Delistd har en liste med 58 i hele verden, og `delistd export` og `delistd complaint` bruger den for dit land. Se [når en mægler ignorerer dig](/da/guides/when-a-broker-ignores-you/).
+
+### Kan jeg stole på et svar, der siger, at mine data er slettet?
+
+Kun så langt afsenderen kan kontrolleres. Et svar, der melder succes eller "ingen data om dig", får kun lov til at ændre din status, hvis den modtagende mailserver har stået inde for afsenderen, eller svaret citerer din besked. Ellers gemmer Delistd det, markerer det, så du kan læse det, og lader status være. Det kan heller ikke bekræfte, at en mægler faktisk har slettet noget.
+
+### Er der en grænse for, hvor mange e-mails det sender?
+
+Ja. 450 pr. rullende 24 timer som standard, talt for hele postkassen, så to profiler, der sender fra samme konto, deler grænsen. Mæglere, der stadig er inden for deres ventetid, springes over (31 dage, hvis de ikke har svaret, 180, hvis de har bekræftet sletning eller ikke har nogen data), og når du kører `delistd send` igen, fortsætter det, hvor det stoppede.
+
+### Hvorfor blev en listeopdatering afvist?
+
+En opdatering af mæglerlisten, hvor mere end 20 % af posterne har ændret e-mailadresse, fravalgslink eller websted eller er blevet tilføjet eller fjernet, afvises, fordi listen afgør, hvor dine personoplysninger sendes hen. Hvis du forventer det (en stor, legitim opdatering tæller også), så kør `delistd update-brokers --force`; knappen i webgrænsefladen gennemtvinger aldrig.
+
+## Konti, du selv sletter
+
+### Sletter Delistd min Facebook-, Amazon- eller Spotify-konto?
+
+Nej. De tjenester tager ikke imod sletningsmails. [Kontotjeklisten](/accounts/) har 1.589 tjenester med den side, hvor du sletter kontoen eller beder om at få dine data slettet, efter kategori og land. Du åbner selv hvert link.
+
+### Kan det sende en e-mail til en tjeneste for mig?
+
+For ti tjenester, hvis egen side siger, at man skal sende en anmodning pr. e-mail, ja, men kun hvis du slår det til (Indstillinger, Konto-tjekliste), kun for konti, du har markeret som dine, og kun efter at du har læst og sendt udkastet. Adressen er fastlagt af tjeklisten, en tjeneste får højst én e-mail pr. 25 dage, og automatiseringen sender dem aldrig. Svar knyttes til kontoen og vises der.
+
+### Hvad sker der med de svar i min indbakke?
+
+Du vælger: læg dem i mappen Delistd (standard), markér dem som læst, giv dem en etiket i Gmail og lad dem blive i indbakken, eller lad dem være.
+
+## Sikkerhed
+
+### Er det sikkert at lade webgrænsefladen køre?
+
+Den lytter kun på localhost og har intet login, så lad det blive ved det. Mailadgangskoder krypteres med en nøgle, der er knyttet til din maskine, og kan låses bag en adgangssætning. [Sikkerhedssiden](/da/security/) forklarer, hvad der gemmes, og hvad hver kontrol gør.
 
 ## Betalte opsætningssessioner
 
@@ -74,6 +124,6 @@ Du får et tilbud med den endelige pris, derefter aftaler vi en tid pr. e-mail, 
 
 ### Tilbyder I en hostet version?
 
-Nej, og det er bevidst. En hostet kopi ville betyde, at vi opbevarede din postkasses loginoplysninger og dine personlige oplysninger. Når det foregår på din egen maskine, bliver begge dele hos dig.
+Nej. En hostet kopi ville betyde, at vi opbevarede din postkasses loginoplysninger og dine personlige oplysninger, så det kører på din egen maskine.
 
-Mangler der noget på denne side, eller har du et par ord om, hvordan Delistd virkede for dig? Brug [feedbackformularen på GitHub](https://github.com/drumandbytes/delistd/issues/new?template=feedback.yml), eller skriv blot til [{{< param supportEmail >}}](mailto:{{< param supportEmail >}}), hvis du ikke bruger GitHub. Hvis Delistd har været nyttigt, hjælper en stjerne på [GitHub](https://github.com/drumandbytes/delistd) eller en deling det med at nå ud til flere.
+Mangler der noget på denne side, eller har du et par ord om, hvordan Delistd virkede for dig? Brug [feedbackformularen på GitHub](https://github.com/drumandbytes/delistd/issues/new?template=feedback.yml), eller skriv blot til [{{< param supportEmail >}}](mailto:{{< param supportEmail >}}), hvis du ikke bruger GitHub.
