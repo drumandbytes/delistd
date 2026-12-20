@@ -154,7 +154,7 @@ func TestKVKKFollowUp(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, want := range []string{"2026-02-10", "2026-04-01", "6698", "13. madde", "14. madde", "Acme", "Ayşe Demir", "12345678901", "Türkiye"} {
+	for _, want := range []string{"2026-02-10", "2026-04-01", "6698", "13. madde", "14. madde", "Acme", "Ayşe Demir", "12345678901", "Türkiye", "talebimi", "kimlik veya pasaport numarası"} {
 		if !strings.Contains(m.Body, want) {
 			t.Errorf("missing %q:\n%s", want, m.Body)
 		}
@@ -162,9 +162,19 @@ func TestKVKKFollowUp(t *testing.T) {
 	if m.Template != "kvkk-followup" || m.Subject != subjects["kvkk-followup"] || strings.Contains(m.Body, "<no value>") {
 		t.Errorf("template %q subject %q", m.Template, m.Subject)
 	}
+	if strings.Contains(m.Body, "Adres:") {
+		t.Error("address line printed with no address set")
+	}
+	p.Address, p.City, p.ZipCode = "Atatürk Cd. 1", "Çankaya", "06420"
+	m, _ = e.RenderFollowUpAt("kvkk-followup", p, broker.Broker{Name: "Acme"}, time.Now(), time.Now(), false)
+	for _, want := range []string{"- Adres: Atatürk Cd. 1", "- İlçe/şehir: Çankaya", "- Posta kodu: 06420"} {
+		if !strings.Contains(m.Body, want) {
+			t.Errorf("missing %q:\n%s", want, m.Body)
+		}
+	}
 	p.NationalID = ""
 	m, _ = e.RenderFollowUpAt("kvkk-followup", p, broker.Broker{Name: "Acme"}, time.Now(), time.Now(), false)
-	if strings.Contains(m.Body, "kimlik numarası") {
+	if strings.Contains(m.Body, "kimlik veya pasaport") {
 		t.Error("ID line printed with no ID set")
 	}
 }
