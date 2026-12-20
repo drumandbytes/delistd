@@ -145,6 +145,9 @@ type Profile struct {
 	// number. Only the KVKK letters print it (Tebliğ art. 5(2)); minimal
 	// letters, the MCP tools and form autofill never carry it.
 	NationalID string `yaml:"national_id,omitempty"`
+	// Nationality is printed next to NationalID in the KVKK letters only (Tebliğ
+	// art. 5(2)(b): foreigners state it); never in minimal letters.
+	Nationality string `yaml:"nationality,omitempty"`
 	// AdvertisingIDs are mobile advertising IDs (MAID/IDFA/AAID), one per
 	// device. They are only ever sent in a reply to a broker that asked for
 	// one. Nothing in the request templates, form autofill or the MCP tools

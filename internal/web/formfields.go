@@ -98,6 +98,9 @@ func profileForm(p config.Profile, errs map[string]string) []formBlock {
 	nationalID := field("national_id", "Turkish ID or passport number", "text", p.NationalID, "", "off")
 	nationalID.Hint = "Only the Turkish KVKK letter prints it. Leave it empty to send it only if the company asks."
 	nationalID.Attrs = `maxlength="30"`
+	nationality := field("nationality", "Nationality", "text", p.Nationality, "", "off")
+	nationality.Hint = "Only the Turkish KVKK letter prints it. Leave it empty to send it only if the company asks."
+	nationality.Attrs = `maxlength="60"`
 	prev := list("previous_addresses", "Previous Addresses", "456 Old Street, San Francisco, CA", p.PreviousAddresses, "From roughly the last 5-7 years. A partial address still helps.")
 
 	return []formBlock{
@@ -124,6 +127,7 @@ func profileForm(p config.Profile, errs map[string]string) []formBlock {
 			{Fields: []formField{list("additional_phones", "Other Phone Numbers", "+1 (555) 987-6543", p.AdditionalPhones, "")}},
 			{Fields: []formField{prev}},
 			{Fields: []formField{nationalID}},
+			{Fields: []formField{nationality}},
 		}},
 	}
 }

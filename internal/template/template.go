@@ -102,6 +102,7 @@ type EmailData struct {
 	FullName    string
 	DateOfBirth string
 	NationalID  string // set only for the KVKK letters
+	Nationality string // set only for the KVKK letters
 
 	// contact details
 	Email          string
@@ -462,6 +463,7 @@ func newEmailData(name string, p config.Profile, b broker.Broker, now time.Time)
 		FullName:       p.FullName(),
 		DateOfBirth:    p.DateOfBirth,
 		NationalID:     p.NationalID,
+		Nationality:    p.Nationality,
 		Email:          p.Email,
 		OtherEmails:    strings.Join(p.AdditionalEmails, ", "),
 		Phone:          p.Phone,
