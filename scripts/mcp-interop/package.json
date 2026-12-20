@@ -1,0 +1,10 @@
+{
+  "name": "delistd-mcp-interop",
+  "private": true,
+  "type": "module",
+  "description": "second-client smoke test of `delistd mcp --demo`: the MCP Inspector CLI and the TypeScript SDK, both independent of the Go SDK the server is built on",
+  "dependencies": {
+    "@modelcontextprotocol/client": "2.5.0",
+    "@modelcontextprotocol/inspector": "2.20.0"
+  }
+}
