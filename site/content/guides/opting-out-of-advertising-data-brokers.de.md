@@ -3,11 +3,11 @@ title: "Opt-out bei Werbe-Datenbrokern"
 description: "Die lange Reihe von Adtech- und Data-Append-Brokern, die Ihre Geräte-IDs und Kontaktdaten kaufen und verkaufen, und warum eine gut formulierte E-Mail die meisten von ihnen abdeckt."
 ---
 
-Die meisten Unternehmen im [Broker-Verzeichnis](/brokers/) sind keine
-Personensuchseiten, sondern **Werbe- und Data-Append-Broker**: Sie kaufen,
-reichern an und verkaufen Marketingprofile (Interessen, Kaufabsicht,
-ungefährer Standort, Haushaltsmerkmale) an Werbetreibende und andere
-Datenunternehmen weiter.
+Die meisten Unternehmen im [Broker-Verzeichnis](/de/brokers/) sind keine
+Personensuchseiten, sondern **Werbe- und Data-Append-Broker**: Sie kaufen
+Marketingprofile (Interessen, Kaufabsicht, ungefährer Standort,
+Haushaltsmerkmale), reichern sie an und verkaufen sie an Werbetreibende und
+andere Datenunternehmen weiter.
 
 Eine schicke „Entfernen“-Seite haben sie selten. Aber es gelten dieselben
 Gesetze, und dieselbe E-Mail funktioniert bei fast allen.
@@ -38,6 +38,6 @@ US-Bundesstaatsgesetze fallen, haben zunehmend eine.
 
 Bei Brokern mit dem Etikett **device-id-only** hilft keine E-Mail, sondern das
 Zurücksetzen der Werbe-ID auf Ihrem Smartphone (iOS: Einstellungen →
-Datenschutz → Tracking / Apple-Werbung; Android: Einstellungen →
+Datenschutz & Sicherheit → Tracking / Apple-Werbung; Android: Einstellungen →
 Datenschutz → Werbung) und das Abschalten personalisierter Werbung. Die
 Details stehen auf diesen Seiten.

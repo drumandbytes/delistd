@@ -23,16 +23,17 @@ einer Vorschauseite angezeigt werden.
 
 Eine kurze E-Mail genügt. Sie muss:
 
-1. **Sie identifizieren**: vollständiger Name, E-Mail und (damit der Datensatz
+1. **Sie identifizieren**: vollständiger Name, E-Mail-Adresse und (damit der Datensatz
    gefunden wird) Postanschrift, dazu alle früheren Namen, E-Mail-Adressen oder
    Anschriften, unter denen ein Broker Sie erfasst haben könnte.
 2. **Den Antrag stellen**: dass Sie Ihr Recht auf Löschung nach **Artikel 17
    der DSGVO** ausüben und alle Sie betreffenden personenbezogenen Daten
    gelöscht haben möchten.
 3. **Eine schriftliche Bestätigung verlangen**, sobald die Löschung erfolgt ist.
-4. Optional **Artikel 19** nennen: Der Broker muss auch alle Stellen, an die er
-   Ihre Daten verkauft oder weitergegeben hat, zur Löschung auffordern und
-   diese Empfänger auf Nachfrage benennen.
+4. Optional **Artikel 19** nennen: Der Broker muss auch allen Stellen, an die er
+   Ihre Daten verkauft oder weitergegeben hat, die Löschung mitteilen (es sei
+   denn, das ist unmöglich oder mit einem unverhältnismäßigen Aufwand
+   verbunden) und diese Empfänger auf Nachfrage benennen.
 
 Einen Grund müssen Sie nicht angeben. „Die Daten sind für den Zweck, für den sie
 erhoben wurden, nicht mehr notwendig“ und „Ich widerspreche der Verarbeitung“
@@ -41,12 +42,12 @@ grundsätzlich zu.
 
 Die `gdpr`-Vorlage von Delistd deckt all das ab. Um sie selbst zu senden,
 führen Sie `delistd draft <broker-id>` aus (oder öffnen Sie die Seite
-**Email** in der Weboberfläche) und fügen das Ergebnis in Ihr Mailprogramm
+**E-Mail** in der Weboberfläche) und fügen das Ergebnis in Ihr Mailprogramm
 ein.
 
 ## An wen Sie sie senden
 
-An die Datenschutz-Adresse des Brokers. Das [Broker-Verzeichnis](/brokers/)
+An die Datenschutz-Adresse des Brokers. Das [Broker-Verzeichnis](/de/brokers/)
 nennt die Adresse, die Delistd für jeden hinterlegt hat; nimmt ein Broker
 Anfragen nur über ein Webformular oder ein eigenes Portal entgegen, wird
 stattdessen dieser Link angezeigt. Die Nutzung des Formulars ist in Ordnung;
@@ -71,12 +72,12 @@ Identitätsprüfung brauchen.
   zwei weitere Monate** verlängern, aber nur, wenn er Sie innerhalb des ersten
   Monats über die Verlängerung *und den Grund* informiert. Eine einfache
   Löschung ist selten komplex genug, um das zu rechtfertigen.
-- Eine Antwort ist eine inhaltliche Auskunft, „erledigt“ oder eine begründete
-  Ablehnung, keine automatische Eingangsbestätigung.
+- Als Antwort zählt nur eine inhaltliche Rückmeldung, also „erledigt“ oder eine
+  begründete Ablehnung, keine automatische Eingangsbestätigung.
 - Lehnt er ganz oder teilweise ab, muss er Ihnen mitteilen, **warum**, auf
   welche Ausnahme er sich beruft und dass Sie sich bei einer Aufsichtsbehörde
   beschweren und den Rechtsweg beschreiten können.
-- Er darf keine Gebühr verlangen, es sei denn, der Antrag ist „offenkundig
+- Er darf kein Entgelt verlangen, es sei denn, der Antrag ist „offenkundig
   unbegründet oder exzessiv“; ein einzelner, gewöhnlicher Löschantrag ist
   weder das eine noch das andere.
 
@@ -101,7 +102,7 @@ zu benennen, auf welche Daten sie sich bezieht, und den Rest zu löschen.
 Manche Broker, besonders Adtech-Firmen, führen ihre Datensätze über Cookies
 oder Geräte-IDs statt über Ihren Namen und antworten womöglich, sie könnten Sie
 nicht finden. Bitten Sie sie, schriftlich zu bestätigen, dass keine mit Ihrem
-Namen, Ihrer E-Mail oder Ihrer Postanschrift verknüpften Daten vorliegen, und
+Namen, Ihrer E-Mail-Adresse oder Ihrer Postanschrift verknüpften Daten vorliegen, und
 alles zu löschen, was später zuzuordnen ist. Diese schriftliche „Keine
 Daten“-Auskunft ist selbst ein nützlicher Beleg.
 
@@ -109,9 +110,9 @@ Daten“-Auskunft ist selbst ein nützlicher Beleg.
 
 - **Artikel 15 (Auskunft)**: Fragen Sie vor oder zusammen mit einem
   Löschantrag, welche Daten vorliegen und an wen sie weitergegeben wurden.
-- **Artikel 21 (Widerspruch)**: Gegen Verarbeitung zu Zwecken der
+- **Artikel 21 (Widerspruch)**: Der Verarbeitung für Zwecke der
   Direktwerbung können Sie ohne Weiteres widersprechen, und der Verantwortliche
-  muss aufhören; es gibt keine Ausnahme.
+  muss sie einstellen; es gibt keine Ausnahme.
 
 ## Wenn er Sie ignoriert
 

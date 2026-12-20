@@ -15,7 +15,7 @@ Ja. Das Tool, die Broker-Liste und die Dokumentation stehen unter der MIT-Lizenz
 
 ### Wohin gehen meine Daten?
 
-Ihre Angaben bleiben auf Ihrem Computer. Die Anfragen gehen von Ihrem Mail-Konto an die Broker, und genau das ist der Zweck des Tools. An das Delistd-Projekt geht nichts: kein Konto, keine Synchronisierung, keine Telemetrie. Die [Datenschutzseite](/de/privacy/) nennt die Einzelheiten.
+Ihre Angaben bleiben auf Ihrem Computer. Die Anfragen gehen von Ihrem Mail-Konto an die Broker. An das Delistd-Projekt geht nichts: kein Konto, keine Synchronisierung, keine Telemetrie. Die [Datenschutzseite](/de/privacy/) nennt die Einzelheiten.
 
 ### Muss ich technisch versiert sein?
 
@@ -47,11 +47,61 @@ Nicht alle, und niemand kann das versprechen. Manche handeln schnell, manche ver
 
 ### Wie lange dauert es?
 
-Nach der DSGVO muss ein Broker innerhalb eines Monats antworten; in komplexen Fällen kann die Frist verlängert werden. Das kalifornische Gesetz erlaubt 45 Tage. Antworten treffen über Wochen ein, der erste Versand ist also der Anfang, nicht das Ende.
+Nach der DSGVO muss ein Broker innerhalb eines Monats antworten; in komplexen Fällen kann die Frist verlängert werden. Das kalifornische Gesetz erlaubt 45 Tage. Antworten treffen über Wochen ein, rechnen Sie also damit, erneut zu senden.
 
 ### Findet Delistd heraus, wo meine Daten liegen?
 
 Nein. Es sendet Anfragen an die Broker auf seiner Liste. Es durchsucht das Web nicht nach Ihren Angaben und kann nicht überprüfen, ob ein Broker tatsächlich etwas gelöscht hat, sondern nur festhalten, was er gesagt hat.
+
+## Die Liste und die Schreiben
+
+### Wie viele Broker stehen auf der Liste?
+
+Mehr als 1.300: 1.346 Einträge in Version 3.2. 1.069 haben eine E-Mail-Adresse, an die Delistd sendet. 277 haben keine: 228 davon haben ein Opt-out-Formular, das Sie selbst ausfüllen, und für 49 gibt es derzeit keinen funktionierenden Weg. Rund 230 Einträge führen nur Daten aus einem einzigen Land und werden für Profile aus anderen Ländern übersprungen. Eine kleinere, von Hand geprüfte Liste mit 81 Brokern steht über `send --list verified` zur Verfügung. Das [Broker-Verzeichnis](/de/brokers/) zeigt alle.
+
+### Welches Schreiben wird gesendet?
+
+Das für Ihr Land: das DSGVO-Schreiben für die EU, den EWR und das Vereinigte Königreich, sonst die von Ihnen gewählte Vorlage. Kalifornien und Colorado haben eigene Schreiben (CCPA und Colorado Privacy Act), und Brasilien, Mexiko, Argentinien und Südafrika erhalten ein Schreiben nach ihrem eigenen Recht. Siehe [Schreiben und Behörden](/templates/).
+
+### Welche Sprachen werden unterstützt?
+
+Die Oberfläche gibt es in 35 Sprachen. DSGVO-Schreiben gehen in der Sprache des Brokers hinaus, sofern es eine Übersetzung gibt (24 Sprachen einschließlich Englisch), und Beschwerdeschreiben werden in 24 Sprachen verfasst. Siehe [Sprachen](/languages/).
+
+### Bei wem beschwere ich mich, wenn ein Broker mich ignoriert?
+
+Bei Ihrer Datenschutzaufsichtsbehörde. Delistd führt weltweit 58 auf, und `delistd export` und `delistd complaint` verwenden die für Ihr Land zuständige. Siehe [Wenn ein Broker Sie ignoriert](/de/guides/when-a-broker-ignores-you/).
+
+### Kann ich einer Antwort trauen, die besagt, dass meine Daten gelöscht wurden?
+
+Nur so weit, wie sich der Absender überprüfen lässt. Eine Antwort, die Erfolg oder „keine Daten gespeichert“ meldet, darf Ihren Status nur dann ändern, wenn der empfangende Mailserver für den Absender gebürgt hat oder die Antwort Ihre Nachricht zitiert. Andernfalls bewahrt Delistd sie auf, markiert sie, damit Sie sie lesen, und lässt den Status unverändert. Delistd kann außerdem nicht bestätigen, dass ein Broker tatsächlich etwas gelöscht hat.
+
+### Gibt es eine Grenze für die Zahl der gesendeten E-Mails?
+
+Ja. Standardmäßig 450 pro gleitende 24 Stunden, gezählt für das gesamte Postfach; zwei Profile, die von einem Konto aus senden, teilen sich das Limit also. Broker, deren Wartezeit noch läuft, werden übersprungen (31 Tage, wenn sie nicht geantwortet haben, 180 Tage, wenn sie die Löschung bestätigt haben oder keine Daten gespeichert haben), und ein erneutes `delistd send` macht dort weiter, wo es aufgehört hat.
+
+### Warum wurde ein Listen-Update abgelehnt?
+
+Ein Update der Broker-Liste, bei dem mehr als 20 % der Einträge ihre E-Mail-Adresse, ihren Opt-out-Link oder ihre Website geändert haben oder hinzugefügt oder entfernt wurden, wird abgelehnt, weil die Liste bestimmt, wohin Ihre personenbezogenen Daten gemailt werden. Wenn Sie das erwarten (auch ein großes legitimes Update zählt dazu), führen Sie `delistd update-brokers --force` aus; die Schaltfläche in der Weboberfläche erzwingt nie.
+
+## Konten, die Sie selbst löschen
+
+### Löscht Delistd mein Facebook-, Amazon- oder Spotify-Konto?
+
+Nein. Diese Dienste nehmen keine Löschanfragen per E-Mail an. Die [Konten-Checkliste](/accounts/) führt 1.589 Dienste mit der Seite auf, auf der Sie das Konto löschen oder die Löschung Ihrer Daten verlangen, nach Kategorie und Land. Sie öffnen jeden Link selbst.
+
+### Kann es für mich eine E-Mail an einen Dienst senden?
+
+Bei zehn Diensten, deren eigene Seite dazu auffordert, den Antrag per E-Mail zu stellen: ja, aber nur, wenn Sie es einschalten (Einstellungen, Konten-Checkliste), nur für Konten, die Sie als Ihre markiert haben, und erst, nachdem Sie den Entwurf gelesen und abgesendet haben. Die Adresse stammt fest aus der Checkliste, ein Dienst erhält höchstens eine E-Mail in 25 Tagen, und die Automatisierung sendet diese E-Mails nie. Antworten werden dem Konto zugeordnet und dort angezeigt.
+
+### Was passiert mit diesen Antworten in meinem Posteingang?
+
+Sie entscheiden: in den Ordner Delistd verschieben (die Voreinstellung), als gelesen markieren, in Gmail mit einem Label versehen und im Posteingang belassen oder gar nicht anfassen.
+
+## Sicherheit
+
+### Kann ich die Weboberfläche gefahrlos laufen lassen?
+
+Sie lauscht nur auf localhost und hat keine Anmeldung, belassen Sie es also dabei. E-Mail-Passwörter werden mit einem an Ihren Rechner gebundenen Schlüssel verschlüsselt und können zusätzlich mit einer Passphrase gesperrt werden. Die [Sicherheitsseite](/de/security/) erklärt, was gespeichert wird und was jede Prüfung bewirkt.
 
 ## Bezahlte Einrichtungssitzungen
 
@@ -74,6 +124,6 @@ Sie erhalten ein Angebot mit dem Endpreis, dann vereinbaren wir per E-Mail einen
 
 ### Bieten Sie eine gehostete Version an?
 
-Nein, und das ist Absicht. Eine gehostete Kopie würde bedeuten, dass wir die Zugangsdaten zu Ihrem Postfach und Ihre persönlichen Angaben verwahren. Wenn Sie es auf Ihrem eigenen Rechner ausführen, bleibt beides bei Ihnen.
+Nein. Eine gehostete Kopie würde bedeuten, dass wir die Zugangsdaten zu Ihrem Postfach und Ihre persönlichen Angaben verwahren, deshalb läuft Delistd auf Ihrem eigenen Rechner.
 
-Fehlt etwas auf dieser Seite, oder möchten Sie kurz berichten, wie Delistd für Sie funktioniert hat? Nutzen Sie das [Feedback-Formular auf GitHub](https://github.com/drumandbytes/delistd/issues/new?template=feedback.yml) oder schreiben Sie einfach an [{{< param supportEmail >}}](mailto:{{< param supportEmail >}}), wenn Sie GitHub nicht verwenden. Wenn Delistd Ihnen genützt hat, hilft ein Stern auf [GitHub](https://github.com/drumandbytes/delistd) oder eine Weiterempfehlung dabei, dass es mehr Menschen erreicht.
+Fehlt etwas auf dieser Seite, oder möchten Sie kurz berichten, wie Delistd für Sie funktioniert hat? Nutzen Sie das [Feedback-Formular auf GitHub](https://github.com/drumandbytes/delistd/issues/new?template=feedback.yml) oder schreiben Sie einfach an [{{< param supportEmail >}}](mailto:{{< param supportEmail >}}), wenn Sie GitHub nicht verwenden.
