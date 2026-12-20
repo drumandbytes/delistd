@@ -71,6 +71,8 @@ button:active, .btn:active { transform: translateY(1px); }
 /* ---- Buttons: 36px tall, 44px hit area via padding on touch ---- */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 36px; padding: 0 16px; font-family: var(--font-display); font-weight: 600; font-size: var(--fs-sm); line-height: 1; border-radius: var(--radius-control); border: 1px solid transparent; cursor: pointer; text-decoration: none; white-space: nowrap; transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
 @media (pointer: coarse) { .btn { min-height: 44px; } }
+/* A long translated label wraps on a phone instead of poking out of its box. */
+@media (max-width: 40rem) { .btn { white-space: normal; text-align: center; line-height: 1.25; padding-block: 8px; } }
 .btn-primary { background: var(--accent-solid); color: var(--accent-ink); }
 .btn-primary:hover { background: var(--accent-solid-hover); }
 .btn-secondary { background: var(--bg-surface); color: var(--text-primary); border-color: var(--border); box-shadow: var(--shadow); }
