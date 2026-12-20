@@ -55,7 +55,7 @@ profiles:
 
 ## 命令行
 
-全局 `--profile <id>` 标志经过 `resolveProfile(cfg)`，适用于 `send`、`status`、`monitor`、`pipeline`、`fill`、`confirm`、`mark-bounced`、`export`、`draft` 和 `mark-sent`。`profile list|add|edit|remove` 管理这些条目。对已有配置重新运行 `init`，会保留用 `profile add` 添加的档案，并使 `default` 条目与您刚刚重新输入的字段保持同步。
+全局 `--profile <id>` 参数经过 `resolveProfile(cfg)`，适用于 `send`、`status`、`monitor`、`pipeline`、`fill`、`confirm`、`mark-bounced`、`export`、`draft` 和 `mark-sent`。`profile list|add|edit|remove` 管理这些条目。对已有配置重新运行 `init`，会保留用 `profile add` 添加的档案，并使 `default` 条目与您刚刚重新输入的字段保持同步。
 
 ## 网页界面
 
