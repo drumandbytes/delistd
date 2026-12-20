@@ -24,7 +24,7 @@ Potrzebny jest komputer (macOS, Linux lub Windows) i konto e-mail, które ma by�
 
 ### Co zostaje przy Panu/Pani
 
-Zachowuje Pan/Pani wszystkie dane uwierzytelniające i wszystkie swoje dane. Hasło do skrzynki wpisuje się samodzielnie na własnym komputerze, a po sesji nie mamy zdalnego dostępu. Nie hostujemy kopii, nie przechowujemy danych i nie widzimy odpowiedzi. Na tym polega sens takiego sposobu działania i dlatego nie oferujemy wersji hostowanej.
+Zachowuje Pan/Pani wszystkie dane uwierzytelniające i wszystkie swoje dane. Hasło do skrzynki wpisuje się samodzielnie na własnym komputerze, a po sesji nie mamy zdalnego dostępu. Nie hostujemy kopii, nie przechowujemy danych i nie widzimy odpowiedzi. Dlatego też nie oferujemy wersji hostowanej.
 
 ### Czego nie obiecujemy
 
@@ -36,7 +36,7 @@ Standardowa konfiguracja kosztuje 39 €: jedna osoba, jeden komputer z systemem
 
 - Druga osoba na tym samym komputerze: 15 €
 - Niestandardowa skrzynka pocztowa (Proton Mail Bridge, mocno zabezpieczone konto służbowe): 15 €
-- Serwer domowy, NAS lub Docker: 69 €. Instalujemy go na własnym sprzęcie Pana/Pani, dostępnym tylko z jego/jej urządzeń, przez VPN, taki jak Tailscale, lub tunel SSH. Nie wystawiamy interfejsu webowego do publicznego internetu: zawiera dane osobowe i nie ma logowania, ponieważ jest przeznaczony do użytku lokalnego.
+- Serwer domowy, NAS lub Docker: 69 €. Instalujemy go na własnym sprzęcie Pana/Pani, dostępnym tylko z Pana/Pani urządzeń, przez VPN, taki jak Tailscale, lub tunel SSH. Nie wystawiamy interfejsu webowego do publicznego internetu: zawiera dane osobowe i nie ma logowania, ponieważ jest przeznaczony do użytku lokalnego.
 - Omówienie dowodów i skargi (raport z eksportu, pismo do organu ochrony danych): 29 €
 - Dodatkowa sesja później: 19 €
 - Krótki termin: terminy z co najmniej 24-godzinnym wyprzedzeniem nie kosztują nic ekstra. W przypadku wcześniejszych najpierw proszę do nas napisać; jeśli uda nam się Pana/Panią wcisnąć, dopłata wynosi 10 €, a rezerwacja następuje dopiero po naszym uzgodnieniu
@@ -46,9 +46,9 @@ Ostateczną cenę otrzymuje się na piśmie przed zapłatą.
 
 ## Utrzymanie ochrony
 
-Usuwanie danych nie jest jednorazowym zadaniem. Brokerzy znów umieszczają ludzi na listach, pojawiają się nowi, a odpowiedzi napływają długo po wysłaniu pierwszej partii. Większości osób nie przeszkadza sama praca, ale niewiedza, czy coś wymaga ich uwagi.
+Brokerzy znów umieszczają ludzi na listach, pojawiają się nowi, a odpowiedzi napływają także po wysłaniu pierwszej partii. Najtrudniej jest wiedzieć, czy coś wymaga Pana/Pani reakcji.
 
-Okres wsparcia zdejmuje to z głowy. Ustalamy długość i rytm, które odpowiadają Panu/Pani, na przykład kilka miesięcy z regularną sesją co miesiąc. Na tych sesjach wspólnie przeglądamy odpowiedzi, zajmujemy się wszystkim, co wymaga decyzji, i utrzymujemy aktualne ustawienia oraz wykluczenia, aby zawsze było wiadomo, co się wydarzyło i co, jeśli cokolwiek, czeka na Pana/Panią. Gdy okres się kończy, można go odnowić, zmienić albo kontynuować samodzielnie. Narzędzie i dane pozostają własnością Pana/Pani w każdym przypadku.
+Okres wsparcia zdejmuje to z głowy. Ustalamy długość i rytm, które odpowiadają Panu/Pani, na przykład kilka miesięcy z regularną sesją co miesiąc. Na tych sesjach wspólnie przeglądamy odpowiedzi, zajmujemy się wszystkim, co wymaga decyzji, i utrzymujemy aktualne ustawienia oraz wykluczenia, aby było widać, co się wydarzyło i co czeka na Pana/Panią. Gdy okres się kończy, można go odnowić, zmienić albo kontynuować samodzielnie. Narzędzie i dane pozostają własnością Pana/Pani w każdym przypadku.
 
 ## Dla organizacji
 
@@ -62,6 +62,6 @@ Proszę napisać na [{{< param supportEmail >}}](mailto:{{< param supportEmail >
 - System operacyjny (macOS, Linux, Windows lub serwer domowy)
 - Kraj lub region zamieszkania
 
-W odpowiedzi otrzyma Pan/Pani wycenę z ostateczną ceną przed zapłatą albo uczciwe *„w tym nie jesteśmy w stanie pomóc”*. Organizacje wyceniamy indywidualnie. [Regulamin płatnej konfiguracji](/support/terms/) obejmuje zakres, zmianę terminu i prawo odstąpienia od umowy.
+W odpowiedzi otrzyma Pan/Pani wycenę z ostateczną ceną przed zapłatą albo proste „w tym nie możemy pomóc”. Organizacje wyceniamy indywidualnie. [Regulamin płatnej konfiguracji](/support/terms/) obejmuje zakres, zmianę terminu i prawo odstąpienia od umowy.
 
-Zgłoszenia błędów i propozycje funkcji są bezpłatne i publiczne: [proszę otworzyć zgłoszenie na GitHubie](https://github.com/drumandbytes/delistd/issues/new). Na pytania przed podjęciem decyzji odpowiada [FAQ](/pl/faq/). Jeśli Delistd jest przydatny, gwiazdka na [GitHubie](https://github.com/drumandbytes/delistd) pomaga mu dotrzeć do osób, które go potrzebują.
+Zgłoszenia błędów i propozycje funkcji są bezpłatne i publiczne: [proszę otworzyć zgłoszenie na GitHubie](https://github.com/drumandbytes/delistd/issues/new). Na pytania przed podjęciem decyzji odpowiada [FAQ](/pl/faq/).

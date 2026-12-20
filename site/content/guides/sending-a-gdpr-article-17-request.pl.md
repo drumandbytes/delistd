@@ -29,24 +29,25 @@ Wystarczy krótki e-mail. Powinien:
    usunięte.
 3. **Zawierać prośbę o pisemne potwierdzenie** po wykonaniu.
 4. Opcjonalnie powołać się na **art. 19**: broker musi także poinformować
-   każdego, komu sprzedał lub udostępnił dane wnioskodawcy, o konieczności ich
-   usunięcia, a na jego prośbę musi wskazać tych odbiorców.
+   o usunięciu danych każdego, komu sprzedał lub udostępnił dane wnioskodawcy
+   (chyba że okaże się to niemożliwe lub będzie wymagać niewspółmiernie dużego
+   wysiłku), a na żądanie wnioskodawcy musi wskazać tych odbiorców.
 
 Nie trzeba podawać powodu. „Dane nie są już niezbędne do celów, w których
-zostały zebrane” oraz „sprzeciwiam się przetwarzaniu” (art. 17 ust. 1 lit. a i
+zostały zebrane” oraz „wnoszę sprzeciw wobec przetwarzania” (art. 17 ust. 1 lit. a i
 c) w przypadku brokera mają zastosowanie domyślnie.
 
 Szablon `gdpr` w Delistd obejmuje to wszystko. Aby wysłać go samodzielnie,
-należy uruchomić `delistd draft <broker-id>` (lub otworzyć stronę **Email** w interfejsie
+należy uruchomić `delistd draft <broker-id>` (lub otworzyć stronę **E-mail** w interfejsie
 webowym) i wkleić wynik do własnego klienta poczty.
 
 ## Do kogo wysłać
 
-Na adres brokera do spraw prywatności lub ochrony danych. [Katalog brokerów](/brokers/)
+Na adres brokera do spraw prywatności lub ochrony danych. [Katalog brokerów](/pl/brokers/)
 zawiera adres, który Delistd ma zapisany dla każdego z nich; jeśli broker
 przyjmuje wnioski wyłącznie przez formularz internetowy lub dedykowany portal,
 wyświetlany jest zamiast tego ten link. Skorzystanie z ich formularza jest
-w porządku; termin ustawowy jest taki sam.
+w porządku; termin wynikający z przepisów jest taki sam.
 
 ## Weryfikacja tożsamości
 
@@ -69,7 +70,7 @@ proporcjonalną prośbę o weryfikację.
 - Odpowiedź oznacza merytoryczną odpowiedź, „zrobione” lub uzasadnioną odmowę,
   a nie automatyczne potwierdzenie odbioru.
 - Jeśli odmówią, w całości lub w części, muszą poinformować wnioskodawcę **dlaczego**,
-  na jakie wyłączenie się powołują oraz że można złożyć skargę do organu
+  na jakie wyłączenie się powołują oraz że można wnieść skargę do organu
   nadzorczego i wystąpić do sądu.
 - Nie mogą pobierać opłaty, chyba że wniosek jest „ewidentnie nieuzasadniony
   lub nadmierny”; pojedynczy, zwykły wniosek o usunięcie danych nie jest ani
@@ -92,13 +93,13 @@ marketingowego lub profilu wyszukiwarki osób. Jeśli któreś z nich zostanie
 powołane, należy poprosić, aby dokładnie wskazali, których danych dotyczy, i usunęli
 resztę.
 
-## „Nie przechowujemy żadnych danych o Pani/Panu”
+## „Nie przechowujemy żadnych danych o Panu/Pani”
 
 Niektórzy brokerzy, zwłaszcza firmy adtechowe, opierają swoje rekordy na
 plikach cookie lub identyfikatorach urządzeń, a nie na nazwisku, i mogą
 odpowiedzieć, że nie mogą znaleźć danej osoby. Należy poprosić, aby potwierdzili na piśmie, że
 nie przechowują żadnych danych powiązanych z jej nazwiskiem, adresem e-mail
-lub adresem pocztowym, i usunęli wszystko, co się później z nimi zgodzi. Taka
+lub adresem pocztowym, i usunęli wszystko, co później zostanie z nimi powiązane. Taka
 pisemna odpowiedź „brak danych” jest sama w sobie przydatnym dowodem.
 
 ## Powiązane prawa

@@ -3,7 +3,7 @@ title: "Gdy broker ignoruje wniosek"
 description: "Gdy broker danych ignoruje wniosek o usunięcie danych: terminy, dowody do zachowania i jak złożyć skargę do organu nadzorczego, wraz z tym, czego się spodziewać."
 ---
 
-Większość brokerów stosuje się do wniosku, gdy tylko do nich dotrze: robi to sam wniosek i odpowiedzialność, którą tworzy. Niektórzy tego nie robią i oto ścieżka eskalacji.
+Większość brokerów stosuje się do wniosku, gdy tylko do nich dotrze: wystarcza sam wniosek i odpowiedzialność prawna, którą on rodzi. Niektórzy tego nie robią; poniżej opisano ścieżkę eskalacji.
 
 ## 1. Poznanie terminu
 
@@ -26,7 +26,7 @@ usunięcia i bez uzasadnionej odmowy.
 Należy uruchomić `delistd export`. Tworzy on jeden dokument na brokera: co i kiedy
 wysłano, kopię wniosku, każdą odpowiedź wraz z datą, bieżący etap procesu oraz
 jawną listę administratorów, którzy **przekroczyli termin i nie udzielili
-merytorycznej odpowiedzi**. `--format html` drukuje się czysto do PDF, który
+merytorycznej odpowiedzi**. Termin biegnie od pierwszej wysyłki po ostatniej merytorycznej odpowiedzi brokera; automatyczne ponowne wysłania nie rozpoczynają go od nowa. `--format html` drukuje się czysto do PDF, który
 można dołączyć do skargi.
 
 Skarga jest mocniejsza, jeśli można wykazać:
@@ -43,15 +43,15 @@ dostawcy poczty; należy zachować również je.
 
 ## 3. Wybór właściwego organu nadzorczego
 
-Na podstawie art. 77 RODO można złożyć skargę do organu ochrony danych kraju
+Na podstawie art. 77 RODO można wnieść skargę do organu ochrony danych kraju
 UE/EOG, w którym się mieszka, pracuje lub w którym doszło do naruszenia, według
 własnego wyboru. [Strona o organach](/pl/authorities/) wymienia je wszystkie;
 `delistd export` wskazuje też organ dla kraju profilu.
 
 - Brokerzy transgraniczni: skargę nadal składa się do swojego *lokalnego* organu.
   W przypadku firmy działającej w kilku krajach UE ten organ współpracuje
-  z „wiodącym” organem brokera w ramach mechanizmu one-stop-shop; nie trzeba
-  ustalać, który to jest, ani składać skargi za granicą.
+  z „wiodącym” organem nadzorczym brokera w ramach mechanizmu kompleksowej
+  współpracy; nie trzeba ustalać, który to jest, ani składać skargi za granicą.
 - Niemcy: w przypadku skargi na prywatną firmę należy zwrócić się do organu
   nadzorczego własnego kraju związkowego (Land), a nie do federalnego BfDI.
   Strona BfDI zawiera odnośnik do listy 16 organów krajów związkowych.
@@ -95,8 +95,8 @@ danych są skromne, ale taka możliwość istnieje.
 
 [noyb.eu](https://noyb.eu) publikuje gotowe do użycia wzory skarg, a czasem
 bezpośrednio podejmuje sprawy strategiczne. Niektóre kraje pozwalają też
-organizacjom konsumenckim lub zajmującym się prywatnością wnosić powództwa
-przedstawicielskie na podstawie art. 80.
+organizacjom konsumenckim lub zajmującym się prywatnością wnosić skargi
+i dochodzić praw w imieniu osób, których dane dotyczą, na podstawie art. 80.
 
 ## 8. Stany Zjednoczone
 

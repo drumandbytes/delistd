@@ -17,7 +17,7 @@ Delistd działa na Państwa własnym komputerze. Ta strona opisuje, co przechowu
 
 ## Co jest przechowywane
 
-Państwa profil, ustawienia i historia to pliki w `~/.delistd`. Plik konfiguracji jest czytelny tylko dla Państwa. Hasła do poczty są szyfrowane kluczem powiązanym z Państwa komputerem i użytkownikiem, więc skopiowany plik nie działa gdzie indziej. Mogą Państwo dodać hasło szyfrujące; wtedy haseł nie da się odszyfrować bez niego, a jeśli je Państwo zapomną, odzyskanie nie jest możliwe. Państwa oznaczenia na liście kontrolnej usuwania kont są zapisywane w bazie historii, nigdy w pliku konfiguracji.
+Państwa profil, ustawienia i historia to pliki w `~/.delistd`. Plik konfiguracji jest czytelny tylko dla Państwa. Hasła do poczty są szyfrowane kluczem powiązanym z Państwa komputerem i użytkownikiem, więc skopiowany plik nie działa gdzie indziej. Mogą Państwo dodać frazę dostępu; wtedy haseł nie da się odszyfrować bez niej, a jeśli ją Państwo zapomną, odzyskanie nie jest możliwe. Państwa oznaczenia na liście kontrolnej usuwania kont są zapisywane w bazie historii, nigdy w pliku konfiguracji.
 
 ## Interfejs webowy
 

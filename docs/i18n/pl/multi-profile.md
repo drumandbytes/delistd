@@ -66,4 +66,4 @@ Globalna flaga `--profile <id>` przechodzi przez `resolveProfile(cfg)` i dotyczy
 
 ## Dodawanie ścieżki danych dla profilu
 
-Nowa metoda `history.Store` albo ścieżka webowa lub CLI, która dotyka danych specyficznych dla użytkownika, przyjmuje `profileID` i filtruje według niego, tak jak istniejące. Jeśli dane pochodzą ze wspólnej skrzynki odbiorczej, ustal właściciela za pomocą `ResolveProfileForBroker`, zamiast używać aktywnego profilu.
+Nowa metoda `history.Store` albo ścieżka webowa lub CLI, która dotyka danych specyficznych dla użytkownika, przyjmuje `profileID` i filtruje według niego, tak jak istniejące. Jeśli dane pochodzą ze wspólnej skrzynki odbiorczej, należy ustalić właściciela za pomocą `ResolveProfileForBroker`, zamiast używać aktywnego profilu.

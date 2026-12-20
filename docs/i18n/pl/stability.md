@@ -1,4 +1,4 @@
-<!-- description: Co obiecuje wersjonowanie semantyczne Delistd w 1.x: konfiguracja, CLI, dane i API, które nie zmienią się w sposób łamiący zgodność między wydaniami minor. -->
+<!-- description: Co obiecuje wersjonowanie semantyczne Delistd: konfiguracja, CLI, dane i formaty, które nie zmienią się w sposób łamiący zgodność w ramach jednej wersji major. -->
 
 # Stabilność i wersjonowanie
 
@@ -8,24 +8,24 @@ Ta strona definiuje, co oznacza „działająca konfiguracja”.
 
 ## Stabilne: nie zmieni się w ramach wersji major
 
-- **`config.yaml`**: każdy klucz ze schematu w [configuration.md](configuration.md#every-key) oraz [commands.md](commands.md#configuration), w tym `social.*`, `inbox.account_replies` i `options.no_local_law`. Konfiguracja, która działa w 3.0, nadal się wczytuje i zachowuje tak samo w każdej wersji 3.x. Nowe klucze są opcjonalne i domyślnie zachowują dawne działanie. Starsze formaty nadal się wczytują i są przepisywane w bieżącym kształcie przy następnym zapisie:
+- **`config.yaml`**: każdy klucz ze schematu w [configuration.md](configuration.md#every-key) oraz [commands.md](commands.md#configuration), w tym `social.*`, `inbox.account_replies` i `options.no_local_law`. Konfiguracja, która działa w 3.0, nadal się wczytuje i zachowuje tak samo w każdej wersji 3.x. Nowe klucze są opcjonalne i domyślnie zachowują dawne działanie; jednym z takich dodanych kluczy jest `inbox.auth_server_id`. Starsze formaty nadal się wczytują i są przepisywane w bieżącym kształcie przy następnym zapisie:
   - formaty 1.x są migrowane przy pierwszym wczytaniu (oryginał jest zachowywany jako `config.yaml.1x.bak`): blok `profile:` z najwyższego poziomu sprzed 0.11 staje się `profiles: [{id: default}]`, a dowolny tekst w `country` staje się kodem ISO
   - `email.provider` nie jest już odczytywane; znika przy następnym zapisie
   - `smtp.use_tls` można ustawić jawnie
   - usunięte klucze, takie jak `pipeline.auto_confirm`, są ignorowane
 - **Polecenia i flagi CLI** pokazywane przez `delistd --help` i `delistd <command> --help`:
   - Nazwy, argumenty i znaczenie pozostają takie same.
-  - Kody wyjścia: 0 oznacza sukces, a niezerowy oznacza niepowodzenie. Dwie flagi używają ich celowo: `update-brokers --check` kończy z kodem 1, gdy dostępna jest aktualizacja, a `audit-brokers --fail-on-dead` kończy z kodem niezerowym, gdy broker jest martwy. `fill` i `confirm` kończą z kodem niezerowym, gdy nie powiódł się żaden element przebiegu, a `update-brokers` kończy z kodem niezerowym, gdy odrzuca listę zmieniającą ponad 20% adresów e-mail (`--force` ją stosuje).
+  - Kody wyjścia: 0 oznacza sukces, a niezerowy oznacza niepowodzenie. Dwie flagi używają ich celowo: `update-brokers --check` kończy z kodem 1, gdy dostępna jest aktualizacja, a `audit-brokers --fail-on-dead` kończy z kodem niezerowym, gdy broker jest martwy. `fill` i `confirm` kończą z kodem niezerowym, gdy nie powiódł się żaden element przebiegu, a `update-brokers` kończy z kodem niezerowym, gdy odrzuca listę, w której ponad 20% wpisów zmieniło adres e-mail, `opt_out_url`, domeny stron lub id (`--force` ją stosuje).
   - Wycofana flaga nadal działa, z ostrzeżeniem o wycofaniu, do następnej wersji major. (`monitor --once` wycofano w 1.x i usunięto w 2.0; `auto --once` to inna, aktualna flaga.)
-- **`history.db`**: aktualizacje migrują automatycznie przy pierwszym uruchomieniu bez ręcznego kroku. Powrót do starszej wersji po aktualizacji nie jest obsługiwany.
-- **Format `brokers.yaml`** (`id`, `name`, `email`, `website`, `opt_out_url`, `region`, `category`, `notes` oraz opcjonalne `countries` i `language`): `update-brokers` w dowolnym wydaniu 3.x pobiera bieżącą listę z `main`, więc format może jedynie zyskiwać opcjonalne pola. Własne listy `options.broker_file` pozostają ważne.
-- **Nazwy pól w `delistd export --format json`**: pola można dodawać, ale nigdy zmieniać ich nazw ani usuwać. Narzędzia przetwarzające raport z dowodami mogą na nich polegać. W 1.3 dodano `pipeline_set_by` oraz odpowiedź i wartość pipeline `no_data_held`; konsumenci powinni ignorować wartości, których nie znają.
+- **`history.db`**: aktualizacje migrują automatycznie przy pierwszym uruchomieniu bez ręcznego kroku. Kolumny są wyłącznie dodawane; takimi dodatkami są `broker_responses.reviewed`, `broker_responses.unverified` i `removal_requests.minimal` (0 dla wierszy sprzed jej wprowadzenia). Powrót do starszej wersji po aktualizacji nie jest obsługiwany.
+- **Format `brokers.yaml`** (`id`, `name`, `email`, `website`, `opt_out_url`, `region`, `category`, `notes` oraz opcjonalne `countries` i `language`): `update-brokers` w dowolnym wydaniu 3.x pobiera bieżącą listę z `main`, więc format może jedynie zyskiwać opcjonalne pola. `id` pasuje do `[A-Za-z0-9][A-Za-z0-9._-]*` (identyfikatory dostarczane z programem są pisane małymi literami); nazwa pliku wersji roboczej i zrzutu ekranu dla id z wielkimi literami to id zapisane małymi literami z dodanym krótkim skrótem (hash). Własne listy `options.broker_file` pozostają ważne.
+- **Nazwy pól w `delistd export --format json`**: pola można dodawać, ale nigdy zmieniać ich nazw ani usuwać. Narzędzia przetwarzające raport z dowodami mogą na nich polegać. W 1.3 dodano `pipeline_set_by` oraz odpowiedź i wartość pipeline `no_data_held`; każdy wniosek ma pole `minimal` (czy pismo wysłano z `minimal_details`; false dla starszych wierszy); konsumenci powinni ignorować wartości, których nie znają.
 
 ## Nieobjęte: może się zmienić w dowolnym wydaniu
 
 - Interfejs webowy: jego strony, trasy, endpointy HTMX i układ. To interfejs lokalny, a nie API.
 - Czytelne dla człowieka wyjście CLI: tabele, emoji i sformułowania. Do wszystkiego, co czytają maszyny, należy używać `export --format json`.
-- Sformułowania listów z wnioskiem o usunięcie danych i listów ze skargą oraz ich tłumaczenia, a także przetłumaczone teksty interfejsu webowego. Są ulepszane, w miarę jak odpowiedzi brokerów uczą nas, co działa.
+- Sformułowania pism z wnioskiem o usunięcie danych i pism skargowych oraz ich tłumaczenia, a także przetłumaczone teksty interfejsu webowego. Są ulepszane, w miarę jak odpowiedzi brokerów uczą nas, co działa.
 - `delistd mcp` (serwer MCP, nazwy jego narzędzi i argumenty oraz podpolecenia `approve`/`pending`). Jest eksperymentalny i poza kontraktem stabilności, dopóki nie zostanie tu uwzględniony.
 - Zawartość list brokerów, `data/social.yaml` (lista kontrolna usuwania kont), `data/authorities.yaml` i presetów dostawców poczty w konfiguracji. Presety jedynie wstępnie wypełniają pola, więc zmieniony preset nigdy nie zmienia zapisanej konfiguracji.
 - Ukryte polecenia, takie jak `guides`, generator stron witryny projektu.
