@@ -105,7 +105,7 @@ no artigo 80.
 - DELETE Act da Califórnia: os residentes podem enviar um único pedido de
   exclusão a todos os data brokers registrados por meio da plataforma DROP do
   estado ([privacy.ca.gov/drop](https://privacy.ca.gov/drop/)). Os brokers
-  têm de processar pedidos desde 1º de agosto de 2026 e dispõem de 90 dias para excluir
+  têm de processar pedidos desde 1º de agosto de 2026 e dispõem de 45 dias para excluir
   após a correspondência. Use-a primeiro e depois pressione os brokers
   individuais que ignorarem você.
 

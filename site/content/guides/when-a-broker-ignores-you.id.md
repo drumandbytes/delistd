@@ -111,7 +111,7 @@ berdasarkan Pasal 80.
 - California DELETE Act: warga dapat mengirim satu permintaan penghapusan ke
   setiap broker data terdaftar melalui platform DROP milik negara bagian
   ([privacy.ca.gov/drop](https://privacy.ca.gov/drop/)). Broker wajib memproses
-  permintaan sejak 1 Agustus 2026 dan memiliki waktu 90 hari untuk menghapus
+  permintaan sejak 1 Agustus 2026 dan memiliki waktu 45 hari untuk menghapus
   setelah pencocokan. Gunakan jalur ini lebih dulu, lalu kejar broker individual
   yang mengabaikan Anda.
 

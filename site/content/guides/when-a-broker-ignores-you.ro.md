@@ -110,7 +110,7 @@ reprezentative conform articolului 80.
 - California DELETE Act: rezidenții pot trimite o singură cerere de ștergere
   către fiecare broker de date înregistrat prin platforma DROP a statului
   ([privacy.ca.gov/drop](https://privacy.ca.gov/drop/)). Brokerii au trebuit să
-  proceseze cererile începând cu 1 august 2026 și au 90 de zile să șteargă după
+  proceseze cererile începând cu 1 august 2026 și au 45 de zile să șteargă după
   potrivire. Folosiți-o mai întâi, apoi urmăriți individual brokerii care vă
   ignoră.
 

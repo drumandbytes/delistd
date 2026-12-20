@@ -100,7 +100,7 @@ pengguna atau privasi membawa tindakan perwakilan di bawah Perkara 80.
 - California DELETE Act: penduduk boleh menghantar satu permintaan pemadaman kepada setiap
   broker data berdaftar melalui platform DROP negeri
   ([privacy.ca.gov/drop](https://privacy.ca.gov/drop/)). Broker perlu
-  memproses permintaan sejak 1 Ogos 2026 dan mempunyai 90 hari untuk memadam selepas
+  memproses permintaan sejak 1 Ogos 2026 dan mempunyai 45 hari untuk memadam selepas
   pemadanan. Gunakannya dahulu, kemudian kejar broker individu yang mengabaikan anda.
 
 ---

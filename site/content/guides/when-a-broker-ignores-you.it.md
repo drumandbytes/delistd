@@ -109,7 +109,7 @@ rappresentative ai sensi dell'articolo 80.
 - California DELETE Act: i residenti possono inviare un'unica richiesta di
   cancellazione a tutti i data broker registrati tramite la piattaforma DROP
   dello Stato ([privacy.ca.gov/drop](https://privacy.ca.gov/drop/)). I broker
-  devono elaborare le richieste dal 1° agosto 2026 e hanno 90 giorni per
+  devono elaborare le richieste dal 1° agosto 2026 e hanno 45 giorni per
   cancellare dopo aver trovato la corrispondenza. La usi per prima, poi solleciti i
   singoli broker che la ignorano.
 

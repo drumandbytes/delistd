@@ -104,7 +104,7 @@ chức bảo vệ người tiêu dùng hoặc quyền riêng tư khởi kiện �
 - Đạo luật DELETE của California: cư dân có thể gửi một yêu cầu xóa đến mọi nhà môi
   giới dữ liệu đã đăng ký thông qua nền tảng DROP của bang
   ([privacy.ca.gov/drop](https://privacy.ca.gov/drop/)). Các nhà môi giới phải xử
-  lý yêu cầu từ ngày 1 tháng 8 năm 2026 và có 90 ngày để xóa sau khi đối chiếu
+  lý yêu cầu từ ngày 1 tháng 8 năm 2026 và có 45 ngày để xóa sau khi đối chiếu
   khớp. Hãy dùng nó trước, rồi mới đeo bám từng nhà môi giới phớt lờ bạn.
 
 ---

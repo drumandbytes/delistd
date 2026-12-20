@@ -114,7 +114,7 @@ Personen Beschwerde einzureichen und deren Rechte wahrzunehmen (Artikel 80).
 - Kalifornischer DELETE Act: Einwohner können über die DROP-Plattform des
   Bundesstaates einen einzigen Löschantrag an alle registrierten Datenbroker
   senden ([privacy.ca.gov/drop](https://privacy.ca.gov/drop/)). Broker müssen
-  Anfragen seit dem 1. August 2026 bearbeiten und haben nach dem Abgleich 90
+  Anfragen seit dem 1. August 2026 bearbeiten und haben nach dem Abgleich 45
   Tage Zeit zur Löschung. Nutzen Sie das zuerst und gehen Sie dann einzelnen
   Brokern nach, die Sie ignorieren.
 

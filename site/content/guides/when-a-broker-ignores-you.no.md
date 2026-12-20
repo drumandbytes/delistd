@@ -103,7 +103,7 @@ personvernorganisasjoner opptre på vegne av registrerte etter artikkel 80.
 - Californias DELETE Act: innbyggere kan sende én enkelt slettingsforespørsel til
   alle registrerte datameglere gjennom delstatens DROP-plattform
   ([privacy.ca.gov/drop](https://privacy.ca.gov/drop/)). Meglerne har måttet
-  behandle forespørsler siden 1. august 2026 og har 90 dager på seg til å slette
+  behandle forespørsler siden 1. august 2026 og har 45 dager på seg til å slette
   etter treff. Bruk den først, og følg deretter opp enkeltmeglere som ignorerer
   deg.
 

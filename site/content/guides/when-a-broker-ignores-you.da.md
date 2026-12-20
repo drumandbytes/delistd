@@ -105,7 +105,7 @@ artikel 80.
 - Californiens DELETE Act: indbyggere kan sende én anmodning om sletning til
   alle registrerede datamæglere via delstatens DROP-platform
   ([privacy.ca.gov/drop](https://privacy.ca.gov/drop/)). Mæglerne har skullet
-  behandle anmodninger siden 1. august 2026 og har 90 dage til at slette efter
+  behandle anmodninger siden 1. august 2026 og har 45 dage til at slette efter
   matchning. Brug den først, og forfølg derefter de enkelte mæglere, der
   ignorerer dig.
 

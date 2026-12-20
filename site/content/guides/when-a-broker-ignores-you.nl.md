@@ -67,7 +67,7 @@ Artikel 82 AVG geeft recht op schadevergoeding voor materiële *of* immateriële
 
 - Californië: meld een niet-reagerend bedrijf bij de California Privacy Protection Agency (CPPA) of de Attorney General van de staat.
 - Andere staten: klachten gaan naar het kantoor van de Attorney General van de staat; als een bedrijf uw gegevens niet verwijdert, kunt u doorgaans niet zelf naar de rechter stappen (er is geen "private right of action").
-- Californische DELETE Act: inwoners kunnen via het DROP-platform van de staat één verwijderverzoek sturen naar elke geregistreerde databroker ([privacy.ca.gov/drop](https://privacy.ca.gov/drop/)). Brokers moeten verzoeken sinds 1 augustus 2026 verwerken en hebben na het koppelen 90 dagen om te verwijderen. Gebruik dit eerst en ga daarna achter individuele brokers aan die u negeren.
+- Californische DELETE Act: inwoners kunnen via het DROP-platform van de staat één verwijderverzoek sturen naar elke geregistreerde databroker ([privacy.ca.gov/drop](https://privacy.ca.gov/drop/)). Brokers moeten verzoeken sinds 1 augustus 2026 verwerken en hebben na het koppelen 45 dagen om te verwijderen. Gebruik dit eerst en ga daarna achter individuele brokers aan die u negeren.
 
 ---
 

@@ -115,7 +115,7 @@ conforme al artículo 80.
   supresión a todos los corredores de datos registrados a través de la
   plataforma DROP del estado ([privacy.ca.gov/drop](https://privacy.ca.gov/drop/)).
   Los corredores deben procesar las solicitudes desde el 1 de agosto de 2026 y
-  tienen 90 días para eliminar los datos tras la coincidencia. Úsela primero y
+  tienen 45 días para eliminar los datos tras la coincidencia. Úsela primero y
   después persiga a los corredores que le ignoren.
 
 ---

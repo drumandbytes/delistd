@@ -102,7 +102,7 @@ organizáciám alebo organizáciám na ochranu súkromia podávať zastupiteľsk
 - Kalifornský zákon DELETE Act: obyvatelia môžu poslať jednu žiadosť o
   vymazanie všetkým registrovaným sprostredkovateľom údajov cez štátnu platformu
   DROP ([privacy.ca.gov/drop](https://privacy.ca.gov/drop/)). Sprostredkovatelia
-  musia žiadosti spracúvať od 1. augusta 2026 a po zhode majú na vymazanie 90
+  musia žiadosti spracúvať od 1. augusta 2026 a po zhode majú na vymazanie 45
   dní. Použite ju ako prvú a potom naháňajte jednotlivých sprostredkovateľov,
   ktorí vás ignorujú.
 
