@@ -70,10 +70,10 @@ func TestSurfaceGolden(t *testing.T) {
 		t.Fatal(err)
 	}
 	if *updateSurface {
-		if err := os.MkdirAll("testdata", 0o755); err != nil {
+		if err := os.MkdirAll("testdata", 0o750); err != nil {
 			t.Fatal(err)
 		}
-		if err := os.WriteFile(surfaceGolden, got.Bytes(), 0o644); err != nil {
+		if err := os.WriteFile(surfaceGolden, got.Bytes(), 0o600); err != nil {
 			t.Fatal(err)
 		}
 		return
