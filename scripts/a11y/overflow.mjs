@@ -3,7 +3,7 @@
 
 // Layout check: for every language at 375 and 1280 px, the site home page and the
 // web UI's /settings and /accounts must have no horizontal page scroll, no text
-// clipped by an overflow:hidden box, no button label wider than its button, and
+// clipped by an overflow:hidden box, no site header wrapped onto two lines at 1280, no button label wider than its button, and
 // no template token ({{.X}}, {X}, [X]) outside <bdi> on a right-to-left page.
 // usage: node overflow.mjs <chrome> <site-url> <ui-url>      exit 1 on any finding
 //
@@ -23,6 +23,8 @@ const probe = () => {
   const name = (e) => e.tagName.toLowerCase() + [...e.classList].slice(0, 2).map((c) => "." + c).join("");
   const text = (e) => (e.textContent || "").trim().replace(/\s+/g, " ").slice(0, 50);
   if (de.scrollWidth > vw) out.push(`page scrolls sideways (${de.scrollWidth} > ${vw})`);
+  const bar = document.querySelector(".topbar .container");
+  if (bar && vw >= 1000 && bar.getBoundingClientRect().height > 70) out.push(`site header wraps onto a second line (${Math.round(bar.getBoundingClientRect().height)}px)`);
   for (const e of document.body.querySelectorAll("*")) {
     const cs = getComputedStyle(e);
     if (cs.display === "none" || cs.visibility === "hidden" || e.closest(".visually-hidden,.sr-only")) continue;
