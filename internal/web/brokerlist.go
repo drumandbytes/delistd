@@ -155,7 +155,7 @@ func (s *Server) listBrokers(profileID string, q brokerQuery) []BrokerWithStatus
 				row.CheckLink, row.CheckKind = l, "search"
 			}
 			if st.LastCheck != "" {
-				row.LastCheck, row.LastCheckDate = st.LastCheck, st.LastCheckAt.Format("Jan 2, 2006")
+				row.LastCheck, row.LastCheckDate = st.LastCheck, st.LastCheckAt.Format("2006-01-02")
 				row.ListedAgain = st.LastCheck == history.CheckListed && st.LastCheckAt.After(st.LastSent)
 			}
 		}
