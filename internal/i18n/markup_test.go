@@ -22,7 +22,7 @@ func TestRebuildRejectsBadTranslations(t *testing.T) {
 		{"repeated tag", "<a>x</a> <a>y</a>", false, ""},
 	}
 	for _, c := range cases {
-		got, ok := b.rebuild(c.tr)
+		got, ok := b.rebuild(c.tr, false)
 		if ok != c.ok || got != c.want {
 			t.Errorf("%s: rebuild(%q) = %q, %v; want %q, %v", c.name, c.tr, got, ok, c.want, c.ok)
 		}

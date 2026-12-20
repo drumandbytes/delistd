@@ -99,3 +99,29 @@ func TestNormalizeDates(t *testing.T) {
 		t.Errorf("unsupported language rewrote the date: %q %v", out, vals)
 	}
 }
+
+func TestRTLIsolatesTemplateTokensAndLTRIsUntouched(t *testing.T) {
+	tr := map[string]string{
+		"Fields: {{.FullName}} and {Name} in [Subject].": "الحقول: {{.FullName}} و {Name} في [Subject].",
+	}
+	doc := `<p>Fields: {{.FullName}} and {Name} in [Subject].</p>`
+	old, had := cache["ar"]
+	cache["ar"] = &catalog{exact: tr}
+	t.Cleanup(func() {
+		if had {
+			cache["ar"] = old
+		} else {
+			delete(cache, "ar")
+		}
+	})
+	want := `<p>الحقول: <bdi dir="ltr">{{.FullName}}</bdi> و <bdi dir="ltr">{Name}</bdi> في <bdi dir="ltr">[Subject]</bdi>.</p>`
+	if got := string(Translate("ar", []byte(doc))); got != want {
+		t.Errorf("rtl:\ngot  %s\nwant %s", got, want)
+	}
+	withCatalog(t, map[string]string{
+		"Fields: {{.FullName}} and {Name} in [Subject].": "Felder: {{.FullName}} und {Name} in [Subject].",
+	})
+	if got := string(Translate("zz", []byte(doc))); strings.Contains(got, "bdi") {
+		t.Errorf("ltr language got isolation markup: %s", got)
+	}
+}
