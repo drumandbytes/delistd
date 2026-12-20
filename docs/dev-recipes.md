@@ -22,7 +22,7 @@ Entries live in `data/brokers.yaml` (and the smaller `data/brokers-verified.yaml
    - Form-only: `email: ""` plus `opt_out_url:`. `send` skips it; it appears as a task.
    - One-country holder: add `countries: [XX]` (upper-case ISO code) only where the broker's own reply, policy or registry entry says so, and say where in `notes:`. Unscoped single-country bureaus get a request from every profile and complain.
    - `language: <iso639-1>` only if a `gdpr.<lang>` letter exists.
-   - Category: one of `people-search`, `marketing`, `background-check`, `financial-b2b`, `data-intermediary`, `device-id-only`, `requires-id`. `financial-b2b` is credit reference, fraud prevention, identity verification and B2B data (users can exclude it via `options.excluded_categories`); put a bureau's marketing route in a separate `marketing` entry and say in `notes` what a request can achieve.
+   - Category: one of `people-search`, `marketing`, `background-check`, `financial-b2b`, `data-intermediary`, `device-id-only`, `requires-id`, `ai-provider` (AI companies; ChooseLetter sends them the English `ai-provider` letter, not the profile's). `financial-b2b` is credit reference, fraud prevention, identity verification and B2B data (users can exclude it via `options.excluded_categories`); put a bureau's marketing route in a separate `marketing` entry and say in `notes` what a request can achieve.
 4. Put the file in canonical form, then validate:
    ```bash
    go test ./internal/broker -run TestEmbeddedListsCanonical -update
@@ -38,7 +38,7 @@ Acting on a broker's reply is the same edit, chosen by reply type: [broker-repli
 
 ## Add a letter template or an authority
 
-A new request letter (for example another country's law). Use an existing one as the model: `cpa` for a US state, `lgpd` for a local-law letter.
+A new request letter (for example another country's law). Use an existing one as the model: `cpa` for a US state, `lgpd` for a local-law letter. A letter tied to a broker category rather than to a profile's country (`ai-provider`) is chosen in `email.ChooseLetter` and needs no `requestTemplates` entry or `LocalLaws` row; it still needs the subject, an evidence case and the render/guard tests.
 
 1. Write the letter in `internal/template/templates/<name>.tmpl` with the same optional-field blocks as the others (`{{if}}` around optional fields; a local-law letter gets the identity block from `{{template "details" (details . ...labels)}}`, see `detailsBlock` in `internal/template/template.go`). State only what you have verified in the statute; phrase uncertain points as requests, never as law.
 2. `internal/template/template.go`: add its subject to `subjects` (a local-law letter takes it from its `LocalLaws` row instead).

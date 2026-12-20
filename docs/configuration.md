@@ -94,7 +94,7 @@ The broker database (`data/brokers.yaml`) is compiled into the binary; `delistd 
   opt_out_url: https://example.com/optout
   region: us            # us, eu or global
   countries: [DE]       # optional: only people connected to these countries
-  category: people-search   # people-search, marketing, background-check, financial-b2b, data-intermediary, device-id-only, requires-id
+  category: people-search   # people-search, marketing, background-check, financial-b2b, data-intermediary, device-id-only, requires-id, ai-provider
 ```
 
 `financial-b2b` covers credit reference, fraud prevention, identity verification and B2B company data, where erasure is usually refused (a request can still get you access or correction). To leave these out, set `options.excluded_categories: [financial-b2b]`.
