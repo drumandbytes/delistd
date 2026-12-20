@@ -92,6 +92,9 @@ func dropInvalidURLs(b *Broker) {
 	if !isValidURL(b.Website) {
 		b.Website = ""
 	}
+	if b.searchURLProblem() != "" {
+		b.SearchURL = ""
+	}
 	b.Sources = slices.DeleteFunc(b.Sources, func(u string) bool { return !isValidURL(u) })
 }
 
@@ -170,6 +173,9 @@ func (b Broker) Problems() []string {
 	}
 	if b.Researched != "" && !isoDate.MatchString(b.Researched) {
 		add("researched is not YYYY-MM-DD: %q", b.Researched)
+	}
+	if p := b.searchURLProblem(); p != "" {
+		add("search_url: %s: %q", p, b.SearchURL)
 	}
 	if !isValidURL(b.Website) {
 		add("website is not a valid http(s) URL: %q", b.Website)

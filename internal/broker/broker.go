@@ -24,6 +24,10 @@ type Broker struct {
 	Email     string `yaml:"email"`
 	Website   string `yaml:"website,omitempty"`
 	OptOutURL string `yaml:"opt_out_url,omitempty"`
+	// SearchURL is an https name-search page on the broker's own site, with
+	// {first} {last} {city} {state} {country} placeholders, for the "still
+	// listed?" check. Only set from a pattern read on the broker's own pages.
+	SearchURL string `yaml:"search_url,omitempty"`
 	Region    string `yaml:"region"`             // us, eu or global
 	Category  string `yaml:"category,omitempty"` // people-search, marketing, background-check, ...
 	Notes     string `yaml:"notes,omitempty"`
