@@ -324,6 +324,7 @@
  "If signing in later says the app lacks permission, add <a/>, <b/> and <c/> under <d>API permissions</d>.": "나중에 로그인할 때 앱에 권한이 없다고 나오면 <d>API 권한</d>에서 <a/>, <b/>, <c/>을(를) 추가하세요.",
  "Ignore the daily limit? Sending many emails in one run can get your email account suspended by your provider. Only continue if your provider allows this volume.": "일일 한도를 무시하시겠습니까? 한 번 실행으로 많은 이메일을 보내면 이메일 제공업체에서 계정을 정지할 수 있습니다. 제공업체가 이 발송량을 허용하는 경우에만 계속하세요.",
  "Ignore the daily send limit ({} a day)": "일일 전송 한도(하루 {}통) 무시",
+ "In California, use DROP first (privacy.ca.gov/drop): it is free and one request reaches every registered data broker. Delistd covers what DROP does not: brokers that are not registered, other states and companies that are not brokers.": "캘리포니아에서는 먼저 DROP(privacy.ca.gov/drop)을 이용하십시오. 무료이며, 한 번의 요청이 등록된 모든 데이터 브로커에게 전달됩니다. Delistd는 DROP이 다루지 않는 대상, 즉 등록하지 않은 브로커, 다른 주, 브로커가 아닌 기업을 다룹니다.",
  "In use": "사용 중",
  "Inbox Monitoring": "받은편지함 모니터링",
  "Inbox monitoring is not configured.": "받은편지함 모니터링이 설정되지 않았습니다.",

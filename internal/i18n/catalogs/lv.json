@@ -324,6 +324,7 @@
  "If signing in later says the app lacks permission, add <a/>, <b/> and <c/> under <d>API permissions</d>.": "Ja vēlāk pierakstoties tiek norādīts, ka lietotnei trūkst atļaujas, sadaļā <d>API atļaujas</d> pievienojiet <a/>, <b/> un <c/>.",
  "Ignore the daily limit? Sending many emails in one run can get your email account suspended by your provider. Only continue if your provider allows this volume.": "Ignorēt dienas limitu? Ja vienā reizē nosūtāt daudz e-pastu, jūsu pakalpojumu sniedzējs var apturēt e-pasta kontu. Turpiniet tikai tad, ja jūsu pakalpojumu sniedzējs atļauj šādu apjomu.",
  "Ignore the daily send limit ({} a day)": "Ignorēt dienas sūtīšanas limitu ({} dienā)",
+ "In California, use DROP first (privacy.ca.gov/drop): it is free and one request reaches every registered data broker. Delistd covers what DROP does not: brokers that are not registered, other states and companies that are not brokers.": "Kalifornijā vispirms izmantojiet DROP (privacy.ca.gov/drop): tas ir bezmaksas, un viens pieprasījums sasniedz katru reģistrēto datu starpnieku. Delistd aptver to, ko DROP neaptver: nereģistrētus starpniekus, citus štatus un uzņēmumus, kas nav datu starpnieki.",
  "In use": "Izmantots",
  "Inbox Monitoring": "Iesūtnes uzraudzība",
  "Inbox monitoring is not configured.": "Iesūtnes uzraudzība nav konfigurēta.",

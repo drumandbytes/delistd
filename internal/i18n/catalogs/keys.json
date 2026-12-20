@@ -326,6 +326,7 @@
  "If signing in later says the app lacks permission, add \u003ca/\u003e, \u003cb/\u003e and \u003cc/\u003e under \u003cd\u003eAPI permissions\u003c/d\u003e.",
  "Ignore the daily limit? Sending many emails in one run can get your email account suspended by your provider. Only continue if your provider allows this volume.",
  "Ignore the daily send limit ({} a day)",
+ "In California, use DROP first (privacy.ca.gov/drop): it is free and one request reaches every registered data broker. Delistd covers what DROP does not: brokers that are not registered, other states and companies that are not brokers.",
  "In use",
  "Inbox Monitoring",
  "Inbox monitoring is not configured.",

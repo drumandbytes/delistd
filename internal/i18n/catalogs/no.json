@@ -324,6 +324,7 @@
  "If signing in later says the app lacks permission, add <a/>, <b/> and <c/> under <d>API permissions</d>.": "Hvis påloggingen senere sier at appen mangler tillatelse, legg til <a/>, <b/> og <c/> under <d>API-tillatelser</d>.",
  "Ignore the daily limit? Sending many emails in one run can get your email account suspended by your provider. Only continue if your provider allows this volume.": "Se bort fra daglig grense? Hvis du sender mange e-poster i én kjøring, kan e-postkontoen din bli sperret av leverandøren. Fortsett bare hvis leverandøren din tillater dette volumet.",
  "Ignore the daily send limit ({} a day)": "Se bort fra daglig sendegrense ({} per dag)",
+ "In California, use DROP first (privacy.ca.gov/drop): it is free and one request reaches every registered data broker. Delistd covers what DROP does not: brokers that are not registered, other states and companies that are not brokers.": "I California bør De bruke DROP først (privacy.ca.gov/drop): det er gratis, og én forespørsel når alle registrerte datameglere. Delistd dekker det DROP ikke dekker: uregistrerte meglere, andre delstater og selskaper som ikke er meglere.",
  "In use": "I bruk",
  "Inbox Monitoring": "Innboksovervåking",
  "Inbox monitoring is not configured.": "Innboksovervåking er ikke konfigurert.",

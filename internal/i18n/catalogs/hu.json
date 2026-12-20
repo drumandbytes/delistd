@@ -324,6 +324,7 @@
  "If signing in later says the app lacks permission, add <a/>, <b/> and <c/> under <d>API permissions</d>.": "Ha a későbbi bejelentkezéskor az alkalmazás engedélyhiányt jelez, adja hozzá a következőket: <a/>, <b/> és <c/> az <d>API-engedélyek</d> alatt.",
  "Ignore the daily limit? Sending many emails in one run can get your email account suspended by your provider. Only continue if your provider allows this volume.": "Figyelmen kívül hagyja a napi korlátot? Ha egyetlen futtatásban sok e-mailt küld, a szolgáltatója felfüggesztheti az e-mail-fiókját. Csak akkor folytassa, ha a szolgáltatója engedélyezi ezt a mennyiséget.",
  "Ignore the daily send limit ({} a day)": "A napi küldési korlát figyelmen kívül hagyása (naponta {})",
+ "In California, use DROP first (privacy.ca.gov/drop): it is free and one request reaches every registered data broker. Delistd covers what DROP does not: brokers that are not registered, other states and companies that are not brokers.": "Kaliforniában először a DROP-ot használja (privacy.ca.gov/drop): ingyenes, és egyetlen kérelem eljut minden regisztrált adatkereskedőhöz. A Delistd azt fedi le, amit a DROP nem: a nem regisztrált adatkereskedőket, a többi államot és az olyan cégeket, amelyek nem adatkereskedők.",
  "In use": "Használatban",
  "Inbox Monitoring": "Postafiók-figyelés",
  "Inbox monitoring is not configured.": "A postafiók figyelése nincs beállítva.",

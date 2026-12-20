@@ -77,3 +77,15 @@ func TestSettingsShowsOwnAccountBadgeForProfileMailOverride(t *testing.T) {
 		t.Error("option fields lost their min attributes")
 	}
 }
+
+func TestSettingsPointsCaliforniaToDROP(t *testing.T) {
+	s := newTestServer(t, &config.Config{Profiles: []config.NamedProfile{{ID: "default", Profile: config.Profile{FirstName: "Test", LastName: "User", Email: "test@example.com"}}}})
+	w := httptest.NewRecorder()
+	s.handleSettings(w, httptest.NewRequest(http.MethodGet, "/settings", nil))
+	body := w.Body.String()
+	for _, want := range []string{"In California, use DROP first (privacy.ca.gov/drop)", "Delistd covers what DROP does not"} {
+		if !strings.Contains(body, want) {
+			t.Errorf("settings page lacks %q", want)
+		}
+	}
+}

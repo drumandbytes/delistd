@@ -324,6 +324,7 @@
  "If signing in later says the app lacks permission, add <a/>, <b/> and <c/> under <d>API permissions</d>.": "如果之后登录时提示应用缺少权限，请在<d>API 权限</d>下添加 <a/>、<b/> 和 <c/>。",
  "Ignore the daily limit? Sending many emails in one run can get your email account suspended by your provider. Only continue if your provider allows this volume.": "忽略每日上限？一次运行发送大量邮件可能导致您的邮箱账户被服务商暂停。仅当您的服务商允许这样的发送量时才继续。",
  "Ignore the daily send limit ({} a day)": "忽略每日发送上限（每天 {} 封）",
+ "In California, use DROP first (privacy.ca.gov/drop): it is free and one request reaches every registered data broker. Delistd covers what DROP does not: brokers that are not registered, other states and companies that are not brokers.": "在加利福尼亚州，请先使用 DROP（privacy.ca.gov/drop）：它免费，一次请求即可送达所有已注册的数据经纪商。Delistd 覆盖 DROP 不涵盖的部分：未注册的经纪商、其他州，以及并非经纪商的公司。",
  "In use": "使用中",
  "Inbox Monitoring": "收件箱监控",
  "Inbox monitoring is not configured.": "未配置收件箱监控。",

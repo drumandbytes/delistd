@@ -324,6 +324,7 @@
  "If signing in later says the app lacks permission, add <a/>, <b/> and <c/> under <d>API permissions</d>.": "Daha sonra oturum açarken uygulamanın izni olmadığı söylenirse, <d>API izinleri</d> altına <a/>, <b/> ve <c/> değerlerini ekleyin.",
  "Ignore the daily limit? Sending many emails in one run can get your email account suspended by your provider. Only continue if your provider allows this volume.": "Günlük sınır yok sayılsın mı? Tek seferde çok sayıda e-posta göndermek, e-posta hesabınızın sağlayıcınız tarafından askıya alınmasına yol açabilir. Yalnızca sağlayıcınız bu hacme izin veriyorsa devam edin.",
  "Ignore the daily send limit ({} a day)": "Günlük gönderim sınırını yok say (günde {})",
+ "In California, use DROP first (privacy.ca.gov/drop): it is free and one request reaches every registered data broker. Delistd covers what DROP does not: brokers that are not registered, other states and companies that are not brokers.": "Kaliforniya'da önce DROP'u kullanın (privacy.ca.gov/drop): ücretsizdir ve tek bir talep kayıtlı her veri aracısına ulaşır. Delistd, DROP'un kapsamadığı alanları kapsar: kayıtlı olmayan aracılar, diğer eyaletler ve aracı olmayan şirketler.",
  "In use": "Kullanımda",
  "Inbox Monitoring": "Gelen Kutusu İzleme",
  "Inbox monitoring is not configured.": "Gelen kutusu izleme yapılandırılmadı.",

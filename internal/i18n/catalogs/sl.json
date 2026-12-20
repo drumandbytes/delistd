@@ -324,6 +324,7 @@
  "If signing in later says the app lacks permission, add <a/>, <b/> and <c/> under <d>API permissions</d>.": "Če ob poznejši prijavi piše, da aplikacija nima dovoljenja, dodajte <a/>, <b/> in <c/> pod <d>Dovoljenja API</d>.",
  "Ignore the daily limit? Sending many emails in one run can get your email account suspended by your provider. Only continue if your provider allows this volume.": "Prezreti dnevno omejitev? Pošiljanje veliko e-poštnih sporočil v enem zagonu lahko privede do tega, da vaš ponudnik začasno onemogoči vaš e-poštni račun. Nadaljujte le, če vaš ponudnik dovoljuje tak obseg.",
  "Ignore the daily send limit ({} a day)": "Prezrite dnevno omejitev pošiljanja ({} na dan)",
+ "In California, use DROP first (privacy.ca.gov/drop): it is free and one request reaches every registered data broker. Delistd covers what DROP does not: brokers that are not registered, other states and companies that are not brokers.": "V Kaliforniji najprej uporabite DROP (privacy.ca.gov/drop): je brezplačen, ena zahteva pa doseže vsakega registriranega posrednika podatkov. Delistd pokriva tisto, česar DROP ne pokriva: neregistrirane posrednike, druge zvezne države in podjetja, ki niso posredniki.",
  "In use": "V uporabi",
  "Inbox Monitoring": "Spremljanje nabiralnika",
  "Inbox monitoring is not configured.": "Spremljanje nabiralnika ni nastavljen.",

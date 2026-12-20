@@ -324,6 +324,7 @@
  "If signing in later says the app lacks permission, add <a/>, <b/> and <c/> under <d>API permissions</d>.": "Si al iniciar sesión más tarde se indica que la aplicación no tiene permiso, agregue <a/>, <b/> y <c/> en <d>Permisos de API</d>.",
  "Ignore the daily limit? Sending many emails in one run can get your email account suspended by your provider. Only continue if your provider allows this volume.": "¿Ignorar el límite diario? Enviar muchos correos en una sola ejecución puede hacer que su proveedor suspenda su cuenta de correo. Continúe solo si su proveedor permite este volumen.",
  "Ignore the daily send limit ({} a day)": "Ignorar el límite diario de envíos ({} al día)",
+ "In California, use DROP first (privacy.ca.gov/drop): it is free and one request reaches every registered data broker. Delistd covers what DROP does not: brokers that are not registered, other states and companies that are not brokers.": "En California, utilice primero DROP (privacy.ca.gov/drop): es gratuito y una sola solicitud llega a todos los corredores de datos registrados. Delistd cubre lo que DROP no cubre: los corredores no registrados, otros estados y las empresas que no son corredores.",
  "In use": "En uso",
  "Inbox Monitoring": "Supervisión del buzón",
  "Inbox monitoring is not configured.": "La supervisión del buzón no está configurada.",
