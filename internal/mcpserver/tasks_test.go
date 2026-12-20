@@ -86,6 +86,14 @@ func TestListTasksBrokersStatusAndScanGuards(t *testing.T) {
 	if err != nil || brokers["total"].(int) != 2 || brokers["next_offset"].(int) != 1 {
 		t.Fatalf("brokers=%v err=%v", brokers, err)
 	}
+	if last, err := s.listBrokers(ctx, listInput{Offset: 1, Limit: 1}); err != nil || last["total"].(int) != 2 {
+		t.Fatalf("last page=%v err=%v", last, err)
+	} else if _, ok := last["next_offset"]; ok {
+		t.Fatalf("last page has next_offset: %v", last)
+	}
+	if _, ok := page["next_offset"]; ok {
+		t.Fatalf("page with the last task has next_offset: %v", page)
+	}
 	raw, _ := json.Marshal(brokers["brokers"])
 	var rows []map[string]any
 	if err := json.Unmarshal(raw, &rows); err != nil || len(rows) != 1 {
