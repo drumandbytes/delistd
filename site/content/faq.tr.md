@@ -61,7 +61,7 @@ Hayır. Listesindeki aracılara talep gönderir. Bilgilerinizi web'de aramaz ve 
 
 ### Hangi mektup gönderilir?
 
-Ülkenize ait olan: AB, AEA ve Birleşik Krallık için GDPR mektubu, diğer durumlarda seçtiğiniz şablon. Kaliforniya ve Colorado'nun kendi mektupları vardır (CCPA ve Colorado Privacy Act); yerel bir veri koruma yasası olan 18 ülkenin her biri (Brezilya, Meksika ve Arjantin'den Japonya, Türkiye, Suudi Arabistan ve Singapur'a kadar) ise kendi yasasına uygun bir mektup alır. Bkz. [mektuplar ve makamlar](/templates/).
+Ülkenize ait olan: AB, AEA ve Birleşik Krallık için GDPR mektubu, diğer durumlarda seçtiğiniz şablon. Kaliforniya ve Colorado'nun kendi mektupları vardır (CCPA ve Colorado Privacy Act); yerel bir veri koruma yasası olan 19 ülkenin her biri (Brezilya, Meksika ve Arjantin'den Japonya, Türkiye, Suudi Arabistan ve Singapur'a kadar) ise kendi yasasına uygun bir mektup alır. Bkz. [mektuplar ve makamlar](/templates/).
 
 ### Hangi dilleri destekliyor?
 

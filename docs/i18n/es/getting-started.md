@@ -129,7 +129,7 @@ Delistd le ofrece entonces enviarse un **correo de prueba**. Púlselo, revise su
 
 Algunos corredores responden con un enlace en el que pulsar o un formulario que rellenar. Delistd los enumera en la página **Flujo**, para que vea qué requiere su atención. [Respuestas de los corredores](broker-replies.md) explica qué significa cada tipo de respuesta.
 
-Su país decide la carta. Los perfiles de la UE y el EEE envían la carta del RGPD, y en el idioma del corredor cuando existe traducción. Los 18 países con una carta de ley local, desde el Reino Unido, Brasil y México hasta Turquía, Arabia Saudita y Singapur, reciben una carta redactada para su propia ley (la carta del UK GDPR está en inglés), y los residentes de Colorado pueden elegir la carta de la Colorado Privacy Act en **Ajustes**. [templates.md](templates.md) tiene la lista.
+Su país decide la carta. Los perfiles de la UE y el EEE envían la carta del RGPD, y en el idioma del corredor cuando existe traducción. Los 19 países con una carta de ley local, desde el Reino Unido, Brasil y México hasta Turquía, Arabia Saudita y Singapur, reciben una carta redactada para su propia ley (la carta del UK GDPR está en inglés), y los residentes de Colorado pueden elegir la carta de la Colorado Privacy Act en **Ajustes**. [templates.md](templates.md) tiene la lista.
 
 Los corredores vuelven a incluir a las personas con el tiempo, así que repita cada pocas semanas. Para que Delistd lo haga automáticamente, abra **Ajustes → Automatización** e instale la programación.
 

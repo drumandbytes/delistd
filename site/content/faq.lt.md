@@ -61,7 +61,7 @@ Daugiau nei 1 300: 3.2 versijoje yra 1 346 įrašai. 1 069 turi el. pašto adres
 
 ### Kuris laiškas siunčiamas?
 
-Tas, kuris skirtas jūsų šaliai: ES, EEE ir JK – BDAR laiškas, kitur – jūsų pasirinktas šablonas. Kalifornija ir Koloradas turi savo laiškus (CCPA ir Colorado Privacy Act), o kiekviena iš 18 šalių, turinčių vietos duomenų apsaugos įstatymą (nuo Brazilijos, Meksikos ir Argentinos iki Japonijos, Turkijos, Saudo Arabijos ir Singapūro), gauna laišką, parašytą pagal jų pačių įstatymą. Žr. [laiškai ir institucijos](/templates/).
+Tas, kuris skirtas jūsų šaliai: ES, EEE ir JK – BDAR laiškas, kitur – jūsų pasirinktas šablonas. Kalifornija ir Koloradas turi savo laiškus (CCPA ir Colorado Privacy Act), o kiekviena iš 19 šalių, turinčių vietos duomenų apsaugos įstatymą (nuo Brazilijos, Meksikos ir Argentinos iki Japonijos, Turkijos, Saudo Arabijos ir Singapūro), gauna laišką, parašytą pagal jų pačių įstatymą. Žr. [laiškai ir institucijos](/templates/).
 
 ### Kokias kalbas jis palaiko?
 

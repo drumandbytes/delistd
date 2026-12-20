@@ -129,7 +129,7 @@ O **Enviar a todos** envia e-mail aos brokers que aceitam pedidos por e-mail (ma
 
 Alguns brokers respondem com um link para clicar ou um formulário para preencher. O Delistd os lista na página **Fluxo**, para você ver o que precisa de você. As [respostas dos brokers](broker-replies.md) explicam o que significa cada tipo de resposta.
 
-Seu país determina a carta. Perfis da UE e do EEE enviam a carta do GDPR, e no idioma do broker quando existe tradução. Os 18 países com carta de lei local, do Reino Unido, Brasil e México à Turquia, Arábia Saudita e Singapura, recebem uma carta escrita para a própria lei (a carta do UK GDPR está em inglês), e moradores do Colorado podem escolher a carta do Colorado Privacy Act em **Configurações**. O [templates.md](templates.md) traz a lista.
+Seu país determina a carta. Perfis da UE e do EEE enviam a carta do GDPR, e no idioma do broker quando existe tradução. Os 19 países com carta de lei local, do Reino Unido, Brasil e México à Turquia, Arábia Saudita e Singapura, recebem uma carta escrita para a própria lei (a carta do UK GDPR está em inglês), e moradores do Colorado podem escolher a carta do Colorado Privacy Act em **Configurações**. O [templates.md](templates.md) traz a lista.
 
 Os brokers voltam a listar as pessoas com o tempo, por isso repita a cada poucas semanas. Para que o Delistd faça isso automaticamente, abra **Configurações > Automação** e instale o agendamento.
 

@@ -61,7 +61,7 @@ Più di 1.300: 1.346 voci alla versione 3.2. 1.069 hanno un indirizzo email a cu
 
 ### Quale lettera viene inviata?
 
-Quella del suo Paese: la lettera GDPR per UE, SEE e Regno Unito, altrimenti il modello che ha scelto. California e Colorado hanno la propria (CCPA e Colorado Privacy Act), e ciascuno dei 18 Paesi con una legge locale sulla protezione dei dati, dal Brasile, dal Messico e dall'Argentina fino a Giappone, Turchia, Arabia Saudita e Singapore, riceve una lettera basata sulla propria legge. Veda [lettere e autorità](/templates/).
+Quella del suo Paese: la lettera GDPR per UE, SEE e Regno Unito, altrimenti il modello che ha scelto. California e Colorado hanno la propria (CCPA e Colorado Privacy Act), e ciascuno dei 19 Paesi con una legge locale sulla protezione dei dati, dal Brasile, dal Messico e dall'Argentina fino a Giappone, Turchia, Arabia Saudita e Singapore, riceve una lettera basata sulla propria legge. Veda [lettere e autorità](/templates/).
 
 ### Quali lingue sono supportate?
 

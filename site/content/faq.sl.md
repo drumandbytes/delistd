@@ -61,7 +61,7 @@ Več kot 1300: 1346 vnosov v različici 3.2. 1069 jih ima e-poštni naslov, na k
 
 ### Katero pismo se pošlje?
 
-Tisto za vašo državo: pismo po GDPR za EU, EGP in Združeno kraljestvo, drugod pa predloga, ki jo izberete. Kalifornija in Kolorado imata svoji (CCPA in Colorado Privacy Act), vsaka od 18 držav z lokalnim zakonom o varstvu podatkov, od Brazilije, Mehike in Argentine do Japonske, Turčije, Saudove Arabije in Singapurja, pa dobi pismo po svojem zakonu. Glejte [pisma in organi](/templates/).
+Tisto za vašo državo: pismo po GDPR za EU, EGP in Združeno kraljestvo, drugod pa predloga, ki jo izberete. Kalifornija in Kolorado imata svoji (CCPA in Colorado Privacy Act), vsaka od 19 držav z lokalnim zakonom o varstvu podatkov, od Brazilije, Mehike in Argentine do Japonske, Turčije, Saudove Arabije in Singapurja, pa dobi pismo po svojem zakonu. Glejte [pisma in organi](/templates/).
 
 ### Katere jezike podpira?
 

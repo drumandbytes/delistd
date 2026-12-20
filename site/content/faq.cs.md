@@ -61,7 +61,7 @@ Přes 1 300: ve verzi 3.2 je to 1 346 záznamů. 1 069 má e-mailovou adresu, na
 
 ### Který dopis se odesílá?
 
-Ten pro vaši zemi: dopis podle GDPR pro EU, EHP a Spojené království, jinak šablona, kterou si zvolíte. Kalifornie a Colorado mají vlastní (CCPA a Colorado Privacy Act) a každá z 18 zemí s místním zákonem o ochraně údajů, od Brazílie, Mexika a Argentiny po Japonsko, Turecko, Saúdskou Arábii a Singapur, dostává dopis podle vlastního zákona. Viz [dopisy a úřady](/templates/).
+Ten pro vaši zemi: dopis podle GDPR pro EU, EHP a Spojené království, jinak šablona, kterou si zvolíte. Kalifornie a Colorado mají vlastní (CCPA a Colorado Privacy Act) a každá z 19 zemí s místním zákonem o ochraně údajů, od Brazílie, Mexika a Argentiny po Japonsko, Turecko, Saúdskou Arábii a Singapur, dostává dopis podle vlastního zákona. Viz [dopisy a úřady](/templates/).
 
 ### Které jazyky podporuje?
 

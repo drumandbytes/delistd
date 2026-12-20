@@ -61,7 +61,7 @@ Nej. Det skickar begäranden till mäklarna i sin lista. Det söker inte på web
 
 ### Vilket brev skickas?
 
-Det som gäller för ditt land: GDPR-brevet för EU, EES och Storbritannien, annars den mall du har valt. Kalifornien och Colorado har egna brev (CCPA och Colorado Privacy Act), och vart och ett av de 18 länderna med en lokal dataskyddslag, från Brasilien, Mexiko och Argentina till Japan, Turkiet, Saudiarabien och Singapore, får ett brev enligt sin egen lag. Se [brev och myndigheter](/templates/).
+Det som gäller för ditt land: GDPR-brevet för EU, EES och Storbritannien, annars den mall du har valt. Kalifornien och Colorado har egna brev (CCPA och Colorado Privacy Act), och vart och ett av de 19 länderna med en lokal dataskyddslag, från Brasilien, Mexiko och Argentina till Japan, Turkiet, Saudiarabien och Singapore, får ett brev enligt sin egen lag. Se [brev och myndigheter](/templates/).
 
 ### Vilka språk stöds?
 
