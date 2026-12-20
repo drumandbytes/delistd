@@ -13,7 +13,7 @@ Delistd działa na własnym komputerze Pana/Pani. Profil, brokerzy, z którymi s
 
 Do nas nie jest wysyłane nic. Nie ma konta, synchronizacji, telemetrii ani naszego serwera na ścieżce. Nie moglibyśmy powiedzieć, ilu ludzi używa Delistd ani do których brokerów pisali, ponieważ nigdy nic z tego nie otrzymujemy.
 
-To nie jest obietnica dotycząca naszych intencji, lecz właściwość sposobu, w jaki to zbudowano, i można to sprawdzić w kodzie źródłowym.
+Wynika to ze sposobu, w jaki zbudowano narzędzie, i można to sprawdzić w kodzie źródłowym.
 
 ### Co opuszcza Państwa komputer
 
@@ -38,7 +38,7 @@ Microsoft akceptuje wyłącznie OAuth w przypadku kont Outlook.com, Hotmail i Li
 Strona składa się ze statycznych stron serwowanych przez Cloudflare Pages. Cloudflare znajduje się przed nią i prowadzi dwa rodzaje zbiorczych liczników:
 
 - Odsłony stron (Cloudflare Web Analytics): które strony są odwiedzane, mniej więcej ile razy, i źródła odwiedzin.
-- Polecenia: która strona lub który link skierował odwiedziny: nazwa strony odsyłającej (lub krótki znacznik, który dodajemy do własnych linków) i ścieżka strony, bez ciągu zapytania. Przechowywane przez trzy miesiące.
+- Odesłania: która strona lub który link skierował odwiedziny: nazwa strony odsyłającej (lub krótki znacznik, który dodajemy do własnych linków) i ścieżka strony, bez ciągu zapytania. Przechowywane przez trzy miesiące.
 
 Żaden z nich nie ustawia plików cookie, nie używa identyfikatora międzywitrynowego ani nie zapisuje adresu IP. Nie ma sposobu, byśmy mogli kogokolwiek w nich wyróżnić, i dlatego nie ma banera cookie do przeklikania.
 
@@ -81,11 +81,11 @@ Płatna konfiguracja i wsparcie: podjęcie działań na żądanie osoby, której
 
 ## Prawa Pana/Pani
 
-Nie przechowujemy żadnych danych osobowych o osobach odwiedzających tę stronę; nic nie jest przechowywane poza zbiorczymi licznikami i tym, co wymienieni wyżej przetwarzający zachowują we własnych logach. Nie ma więc nic, co moglibyśmy wyeksportować lub usunąć.
+Nie przechowujemy żadnych danych osobowych o osobach odwiedzających tę stronę; nic nie jest przechowywane poza zbiorczymi licznikami i tym, co wymienione wyżej podmioty przetwarzające zachowują we własnych logach. Nie ma więc nic, co moglibyśmy wyeksportować lub usunąć.
 
-Jeśli Pan/Pani do nas pisał(a) lub był(a) klientem, może Pan/Pani zapytać, co przechowujemy, zażądać sprostowania lub usunięcia, zażądać ograniczenia sposobu, w jaki z tego korzystamy, otrzymać dane w użytecznym formacie lub sprzeciwić się ich wykorzystywaniu. Usunięcie nie obejmuje faktur, które musimy zachować z mocy prawa. Tam, gdzie opieramy się na zgodzie, można ją w każdej chwili wycofać. Proszę napisać na <privacy@drumandbytes.com>, a odpowiemy w ciągu miesiąca.
+Jeśli Pan/Pani do nas pisał(a) lub był(a) klientem, może Pan/Pani zapytać, co przechowujemy, zażądać sprostowania lub usunięcia, zażądać ograniczenia sposobu, w jaki z tego korzystamy, otrzymać dane w użytecznym formacie lub sprzeciwić się ich wykorzystywaniu. Usunięcie nie obejmuje faktur, które musimy zachować z mocy prawa. Tam, gdzie opieramy się na zgodzie, można ją w każdej chwili cofnąć. Proszę napisać na <privacy@drumandbytes.com>, a odpowiemy w ciągu miesiąca.
 
-Jeśli korzysta Pan/Pani z narzędzia, dane są na komputerze Pana/Pani, pod jego/jej kontrolą. Wystarczy usunąć bazę danych, a znikną.
+Jeśli korzysta Pan/Pani z narzędzia, dane są na komputerze Pana/Pani, pod Pana/Pani kontrolą. Wystarczy usunąć bazę danych, a znikną.
 
 ## Kto odpowiada
 
@@ -93,4 +93,4 @@ Delistd prowadzi Drumandbytes OÜ (kod rejestrowy 17599202), Uus-Sadama tn 21-20
 
 Można też zgłosić wszystko publicznie jako [zgłoszenie na GitHubie](https://github.com/drumandbytes/delistd/issues/new).
 
-Jeśli uważa Pan/Pani, że popełniliśmy tu błąd, może Pan/Pani złożyć skargę do estońskiego organu ochrony danych (Andmekaitse Inspektsioon, <https://www.aki.ee>) lub, jeśli przebywa Pan/Pani gdzie indziej w UE lub EOG, do krajowego organu ochrony danych; zobacz [Organy ochrony prywatności](/pl/authorities/).
+Jeśli uważa Pan/Pani, że popełniliśmy tu błąd, może Pan/Pani wnieść skargę do estońskiego organu ochrony danych (Andmekaitse Inspektsioon, <https://www.aki.ee>) lub, jeśli przebywa Pan/Pani gdzie indziej w UE lub EOG, do krajowego organu ochrony danych; zobacz [Organy ochrony prywatności](/pl/authorities/).

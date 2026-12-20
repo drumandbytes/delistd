@@ -4,4 +4,4 @@ description: "Jak skłonić brokerów danych do usunięcia danych Pana/Pani: na 
 ---
 
 Krótkie, praktyczne poradniki o korzystaniu z prawa do usunięcia danych.
-Strony poszczególnych brokerów znajduje się w [katalogu brokerów](/brokers/).
+Strony poszczególnych brokerów znajdują się w [katalogu brokerów](/pl/brokers/).

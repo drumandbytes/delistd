@@ -4,12 +4,14 @@ description: "Gdzie złożyć skargę na całym świecie, jeśli broker danych i
 layout: authorities
 ---
 
+Lista obejmuje 58 organów: 30 w UE/EOG, organ brytyjski, pięć w Ameryce Północnej (w tym w Kalifornii i Kolorado) oraz 22 w innych częściach świata.
+
 Jeśli broker przekroczy ustawowy termin lub odmówi bez ważnej podstawy, można
 zwrócić się do organu nadzorczego w swoim kraju. `delistd export` wskazuje organ
 właściwy dla kraju profilu i wymienia brokerów, którzy nie dotrzymali
 terminu.
 
-- **UE / EOG**: na podstawie art. 77 RODO skargę składa się do organu w miejscu
+- **UE / EOG**: na podstawie art. 77 RODO skargę wnosi się do organu w miejscu
   zamieszkania, pracy lub w miejscu, w którym doszło do naruszenia. Zobacz
   także [Gdy broker ignoruje wniosek](/pl/guides/when-a-broker-ignores-you/).
 - **Stany Zjednoczone**: FTC jest federalnym zabezpieczeniem; w Kalifornii

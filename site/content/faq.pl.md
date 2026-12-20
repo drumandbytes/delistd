@@ -15,7 +15,7 @@ Tak. Narzędzie, lista brokerów i dokumentacja są objęte licencją MIT. [Pła
 
 ### Dokąd trafiają moje dane?
 
-Dane zostają na komputerze użytkownika. Wnioski trafiają z jego poczty do brokerów, i na tym polega sens narzędzia. Nic nie jest wysyłane do projektu Delistd: bez konta, bez synchronizacji, bez telemetrii. Szczegóły znajdują się na [stronie o prywatności](/pl/privacy/).
+Dane zostają na komputerze użytkownika. Wnioski trafiają z jego poczty do brokerów. Nic nie jest wysyłane do projektu Delistd: bez konta, bez synchronizacji, bez telemetrii. Szczegóły znajdują się na [stronie o prywatności](/pl/privacy/).
 
 ### Czy muszę znać się na technice?
 
@@ -37,7 +37,7 @@ Można, ale osobny adres do wniosków o usunięcie danych trzyma odpowiedzi i ew
 
 ### Nie chcę dawać żadnemu narzędziu dostępu do mojej poczty.
 
-W takim razie proszę użyć opcji „wyślę je sam”. Delistd przygotowuje każdą wiadomość, a wysyła się ją z własnej aplikacji pocztowej, po czym oznacza jako wysłaną. Jest to wolniejsze, dlatego wiele osób część wniosków wysyła ręcznie, a resztę zostawia Delistd.
+W takim razie proszę użyć opcji „wysyłam samodzielnie”. Delistd przygotowuje każdą wiadomość, a wysyła się ją z własnej aplikacji pocztowej, po czym oznacza jako wysłaną. Jest to wolniejsze, dlatego wiele osób część wniosków wysyła ręcznie, a resztę zostawia Delistd.
 
 ## Czego się spodziewać
 
@@ -47,11 +47,61 @@ Nie wszyscy i nikt nie może tego obiecać. Jedni działają szybko, inni prosz�
 
 ### Jak długo to trwa?
 
-Zgodnie z RODO broker musi odpowiedzieć w ciągu miesiąca, a w złożonych przypadkach termin można przedłużyć. Prawo kalifornijskie przewiduje 45 dni. Odpowiedzi nadchodzą przez kilka tygodni, więc pierwsza wysyłka to początek, a nie koniec.
+Zgodnie z RODO broker musi odpowiedzieć w ciągu miesiąca, a w złożonych przypadkach termin można przedłużyć. Prawo kalifornijskie przewiduje 45 dni. Odpowiedzi nadchodzą przez kilka tygodni, więc należy się liczyć z ponownym wysyłaniem.
 
 ### Czy Delistd znajduje, gdzie są moje dane?
 
 Nie. Wysyła wnioski do brokerów ze swojej listy. Nie przeszukuje sieci pod kątem danych użytkownika i nie może zweryfikować, czy broker rzeczywiście cokolwiek usunął, a jedynie zapisać, co powiedział.
+
+## Lista i pisma
+
+### Ilu brokerów jest na liście?
+
+Ponad 1300: 1346 wpisów w wersji 3.2. 1069 ma adres e-mail, na który Delistd wysyła wnioski. 277 nie ma adresu: 228 z nich ma formularz rezygnacji, który wypełnia się samodzielnie, a 49 nie ma dziś żadnej działającej drogi kontaktu. Około 230 wpisów przechowuje dane tylko z jednego kraju i jest pomijanych dla profili z innych krajów. Mniejsza, ręcznie sprawdzona lista 81 brokerów jest dostępna przez `send --list verified`. Wszystkie wpisy pokazuje [katalog brokerów](/pl/brokers/).
+
+### Które pismo jest wysyłane?
+
+Właściwe dla kraju użytkownika: pismo RODO dla UE, EOG i Wielkiej Brytanii, a w pozostałych przypadkach wybrany szablon. Kalifornia i Kolorado mają własne pisma (CCPA i Colorado Privacy Act), a Brazylia, Meksyk, Argentyna i Republika Południowej Afryki dostają pismo oparte na własnym prawie. Zobacz [pisma i organy](/templates/).
+
+### Jakie języki są obsługiwane?
+
+Interfejs jest dostępny w 35 językach. Pisma RODO są wysyłane w języku brokera, jeśli istnieje tłumaczenie (24 języków, w tym angielski), a pisma skargowe są dostępne w 24 językach. Zobacz [języki](/languages/).
+
+### Do kogo wnieść skargę, jeśli broker mnie ignoruje?
+
+Do swojego organu ochrony danych (organu nadzorczego). Delistd ma na liście 58 organów z całego świata, a `delistd export` i `delistd complaint` używają organu właściwego dla kraju użytkownika. Zobacz [gdy broker ignoruje wniosek](/pl/guides/when-a-broker-ignores-you/).
+
+### Czy mogę ufać odpowiedzi, że moje dane zostały usunięte?
+
+Tylko w takim zakresie, w jakim da się sprawdzić nadawcę. Odpowiedź, która informuje o powodzeniu lub o tym, że broker nie przechowuje danych, zmienia status tylko wtedy, gdy odbierający serwer pocztowy poręczył za nadawcę albo odpowiedź cytuje wiadomość użytkownika. W przeciwnym razie Delistd ją zachowuje, oznacza do przeczytania i nie zmienia statusu. Nie może też potwierdzić, że broker rzeczywiście cokolwiek usunął.
+
+### Czy jest limit liczby wysyłanych e-maili?
+
+Tak. Domyślnie 450 w kroczącym oknie 24 godzin, liczone dla całej skrzynki, więc dwa profile wysyłające z jednego konta dzielą ten limit. Brokerzy, dla których nie minął jeszcze czas oczekiwania, są pomijani (31 dni, jeśli nie odpowiedzieli, 180, jeśli potwierdzili usunięcie lub nie przechowują danych), a ponowne uruchomienie `delistd send` kontynuuje od miejsca, w którym wysyłka się zatrzymała.
+
+### Dlaczego aktualizacja listy została odrzucona?
+
+Aktualizacja listy brokerów, w której ponad 20% wpisów zmieniło adres e-mail, link rezygnacji lub stronę internetową albo zostało dodanych lub usuniętych, jest odrzucana, ponieważ lista decyduje, dokąd wysyłane są dane osobowe użytkownika. Jeśli taka zmiana jest spodziewana (duża, uzasadniona aktualizacja też się liczy), należy uruchomić `delistd update-brokers --force`; przycisk w interfejsie webowym nigdy nie wymusza aktualizacji.
+
+## Konta usuwane samodzielnie
+
+### Czy Delistd usuwa moje konto na Facebooku, Amazonie lub Spotify?
+
+Nie. Te usługi nie przyjmują e-maili z wnioskiem o usunięcie. [Lista kontrolna kont](/accounts/) obejmuje 1589 usług wraz ze stroną, na której usuwa się konto lub wnosi o usunięcie danych, z podziałem na kategorie i kraje. Każdy link otwiera się samodzielnie.
+
+### Czy może napisać do usługi w moim imieniu?
+
+W przypadku dziesięciu usług, których własna strona każe wysłać wniosek e-mailem, tak, ale tylko po włączeniu tej opcji (Ustawienia, Lista kont), tylko dla kont oznaczonych jako własne i dopiero po przeczytaniu i wysłaniu wersji roboczej przez użytkownika. Adres jest ustalony na podstawie listy kontrolnej, usługa dostaje najwyżej jeden e-mail na 25 dni, a automatyzacja nigdy ich nie wysyła. Odpowiedzi są dopasowywane do konta i tam wyświetlane.
+
+### Co dzieje się z tymi odpowiedziami w mojej skrzynce?
+
+Do wyboru: przeniesienie do folderu Delistd (domyślnie), oznaczenie jako przeczytane, dodanie etykiety w Gmailu z pozostawieniem w skrzynce odbiorczej albo pozostawienie bez zmian.
+
+## Bezpieczeństwo
+
+### Czy interfejs webowy można bezpiecznie zostawić uruchomiony?
+
+Nasłuchuje tylko na localhost i nie ma logowania, więc należy to tak zostawić. Hasła do poczty są szyfrowane kluczem powiązanym z komputerem i można je dodatkowo zablokować frazą dostępu. [Strona o bezpieczeństwie](/pl/security/) wyjaśnia, co jest przechowywane i co robi każda kontrola.
 
 ## Płatne sesje konfiguracji
 
@@ -74,6 +124,6 @@ Otrzymuje Pan/Pani wycenę z ostateczną ceną, następnie ustalamy termin e-mai
 
 ### Czy Państwo oferują wersję hostowaną?
 
-Nie, i to celowo. Hostowana kopia oznaczałaby przechowywanie danych logowania do skrzynki użytkownika i jego danych osobowych. Działanie na własnym komputerze zostawia jedno i drugie przy użytkowniku.
+Nie. Hostowana kopia oznaczałaby przechowywanie danych logowania do skrzynki i danych osobowych użytkownika, dlatego Delistd działa na własnym komputerze użytkownika.
 
-Czegoś brakuje na tej stronie albo chce Pan/Pani napisać kilka słów o tym, jak sprawdził się Delistd? Proszę skorzystać z [formularza opinii na GitHubie](https://github.com/drumandbytes/delistd/issues/new?template=feedback.yml) lub napisać na [{{< param supportEmail >}}](mailto:{{< param supportEmail >}}), jeśli nie korzysta Pan/Pani z GitHuba. Jeśli Delistd okazał się pomocny, gwiazdka na [GitHubie](https://github.com/drumandbytes/delistd) lub polecenie go dalej pomaga mu dotrzeć do większej liczby osób.
+Czegoś brakuje na tej stronie albo chce Pan/Pani napisać kilka słów o tym, jak sprawdził się Delistd? Proszę skorzystać z [formularza opinii na GitHubie](https://github.com/drumandbytes/delistd/issues/new?template=feedback.yml) lub napisać na [{{< param supportEmail >}}](mailto:{{< param supportEmail >}}), jeśli nie korzysta Pan/Pani z GitHuba.
