@@ -7,6 +7,7 @@ import (
 	"os"
 	"path/filepath"
 	"runtime"
+	"slices"
 	"testing"
 )
 
@@ -55,5 +56,35 @@ func TestChromePathEmptyWhenThereIsNone(t *testing.T) {
 	}
 	if got := ChromePath(); got != "" {
 		t.Errorf("ChromePath() = %q, want none", got)
+	}
+}
+
+func TestCandidatePatterns(t *testing.T) {
+	env := map[string]string{
+		"ProgramFiles":      `C:\Program Files`,
+		"ProgramFiles(x86)": `C:\Program Files (x86)`,
+		"LocalAppData":      `C:\Users\u\AppData\Local`,
+	}
+	get := func(k string) string { return env[k] }
+	win := candidatePatterns("windows", `C:\Users\u`, get)
+	for _, root := range []string{env["ProgramFiles"], env["ProgramFiles(x86)"], env["LocalAppData"]} {
+		for _, rel := range [][]string{{"Google", "Chrome", "Application", "chrome.exe"}, {"Microsoft", "Edge", "Application", "msedge.exe"}} {
+			want := filepath.Join(append([]string{root}, rel...)...)
+			if !slices.Contains(win, want) {
+				t.Errorf("windows candidates lack %s", want)
+			}
+		}
+	}
+	if len(candidatePatterns("windows", "", func(string) string { return "" })) != 0 {
+		t.Error("windows candidates built from empty environment variables")
+	}
+	if got := candidatePatterns("darwin", "/h", get); len(got) != 3 || got[0] != "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" {
+		t.Errorf("darwin candidates = %v", got)
+	}
+	if got := candidatePatterns("linux", "/h", get); len(got) != 1 {
+		t.Errorf("linux candidates = %v", got)
+	}
+	if candidatePatterns("plan9", "/h", get) != nil {
+		t.Error("unknown OS should have no candidates")
 	}
 }
