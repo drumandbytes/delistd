@@ -56,6 +56,10 @@ func TestChooseLetter(t *testing.T) {
 		{"ccpa has no follow-up", "ccpa", true, func(t *testing.T, s *history.Store) { send(t, s, "ccpa", 60*day) }, "ccpa", 0},
 		{"generic has none", "generic", true, func(t *testing.T, s *history.Store) { send(t, s, "generic", 60*day) }, "generic", 0},
 		{"UK letter gets the UK follow-up", "ukgdpr", true, func(t *testing.T, s *history.Store) { send(t, s, "ukgdpr", 33*day) }, "ukgdpr-followup", 33 * day},
+		{"kvkk follow-up at day 52", "kvkk", true, func(t *testing.T, s *history.Store) { send(t, s, "kvkk", 52*day) }, "kvkk-followup", 52 * day},
+		{"kvkk follow-up at day 53", "kvkk", true, func(t *testing.T, s *history.Store) { send(t, s, "kvkk", 53*day) }, "kvkk-followup", 53 * day},
+		{"kvkk past day 53 sends a new request", "kvkk", true, func(t *testing.T, s *history.Store) { send(t, s, "kvkk", 54*day) }, "kvkk", 0},
+		{"kvkk past day 60 sends a new request", "kvkk", true, func(t *testing.T, s *history.Store) { send(t, s, "kvkk", 61*day) }, "kvkk", 0},
 		{"follow-up keys off the original, not the current setting", "ccpa", true, func(t *testing.T, s *history.Store) { send(t, s, "gdpr", 40*day) }, "gdpr-followup", 40 * day},
 	}
 	for _, c := range cases {

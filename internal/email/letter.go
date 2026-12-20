@@ -13,6 +13,13 @@ import (
 	"github.com/drumandbytes/delistd/internal/template"
 )
 
+// kvkkFollowUpMaxAge is how long after the original request a KVKK follow-up
+// is still sent. Art. 14 closes the Board complaint window 60 days after the
+// application; the follow-up gives 7 more days to answer, so past day 53 its
+// reserved complaint could be time-barred and a fresh request (new 30/60-day
+// clocks) goes out instead.
+const kvkkFollowUpMaxAge = 53 * 24 * time.Hour
+
 // Letter is what one send says: a template name and, for a follow-up, when
 // the request it refers to went out.
 type Letter struct {
@@ -26,7 +33,8 @@ type Letter struct {
 // any kind, stage "email sent" or "awaiting response"), is not itself a
 // follow-up, and its statutory deadline has passed. Anything else, or a
 // history error, gives the plain letter, which is what a send did before
-// follow-ups existed.
+// follow-ups existed. A kvkk follow-up is only picked up to kvkkFollowUpMaxAge
+// after the original request.
 func ChooseLetter(store *history.Store, followUp bool, tmpl, profileID string, b broker.Broker, now time.Time) Letter {
 	plain := Letter{Template: tmpl}
 	if !followUp || store == nil {
@@ -38,6 +46,9 @@ func ChooseLetter(store *history.Store, followUp bool, tmpl, profileID string, b
 	}
 	name := template.FollowUpName(orig.Template)
 	if name == "" || !now.After(evidence.DeadlineFor(orig.Template, orig.SentAt)) {
+		return plain
+	}
+	if name == "kvkk-followup" && now.Sub(orig.SentAt) > kvkkFollowUpMaxAge {
 		return plain
 	}
 	return Letter{Template: name, Original: orig.SentAt}
