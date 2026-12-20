@@ -143,3 +143,28 @@ func TestFollowUpHonorsMinimal(t *testing.T) {
 		t.Errorf("RenderFollowUpAt must ignore minimal: %v", err)
 	}
 }
+
+func TestKVKKFollowUp(t *testing.T) {
+	if got := FollowUpName("kvkk"); got != "kvkk-followup" {
+		t.Fatalf("FollowUpName(kvkk) = %q", got)
+	}
+	e, _ := NewEngine()
+	p := config.Profile{FirstName: "Ayşe", LastName: "Demir", Email: "ayse@example.com", Country: "TR", NationalID: "12345678901"}
+	m, err := e.RenderFollowUpAt("kvkk-followup", p, broker.Broker{Name: "Acme"}, time.Date(2026, 2, 10, 0, 0, 0, 0, time.UTC), time.Date(2026, 4, 1, 0, 0, 0, 0, time.UTC), false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, want := range []string{"2026-02-10", "2026-04-01", "6698", "13. madde", "14. madde", "Acme", "Ayşe Demir", "12345678901", "Türkiye"} {
+		if !strings.Contains(m.Body, want) {
+			t.Errorf("missing %q:\n%s", want, m.Body)
+		}
+	}
+	if m.Template != "kvkk-followup" || m.Subject != subjects["kvkk-followup"] || strings.Contains(m.Body, "<no value>") {
+		t.Errorf("template %q subject %q", m.Template, m.Subject)
+	}
+	p.NationalID = ""
+	m, _ = e.RenderFollowUpAt("kvkk-followup", p, broker.Broker{Name: "Acme"}, time.Now(), time.Now(), false)
+	if strings.Contains(m.Body, "kimlik numarası") {
+		t.Error("ID line printed with no ID set")
+	}
+}

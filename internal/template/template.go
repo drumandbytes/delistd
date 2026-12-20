@@ -34,6 +34,7 @@ var subjects = map[string]string{
 
 	"gdpr-followup":   "Follow-up: GDPR erasure request - no response within the legal deadline",
 	"ukgdpr-followup": "Follow-up: UK GDPR erasure request - no response within the legal deadline",
+	"kvkk-followup":   "Hatırlatma: KVKK kapsamında silme başvurusu - yasal süre içinde cevap alınamadı",
 	"ccpa":            "CCPA Data Deletion Request - Right to Delete Personal Information",
 
 	"cpa": "Colorado Privacy Act (CPA) Request - Deletion & Opt-Out of Sale of Personal Data",
@@ -410,7 +411,7 @@ func (e *Engine) renderOne(name string, profile config.Profile, b broker.Broker,
 		}
 	}
 	_, lang, _ := strings.Cut(localName, ".")
-	law, isLaw := config.LookupLaw(localName)
+	law, isLaw := config.LookupLaw(strings.TrimSuffix(localName, history.FollowUpSuffix))
 	if isLaw {
 		lang = law.Lang
 	}
@@ -428,7 +429,7 @@ func (e *Engine) renderOne(name string, profile config.Profile, b broker.Broker,
 	}
 
 	subject, ok := subjects[localName]
-	if isLaw {
+	if isLaw && !history.IsFollowUp(localName) {
 		subject, ok = law.Subject, true
 	}
 	switch {
