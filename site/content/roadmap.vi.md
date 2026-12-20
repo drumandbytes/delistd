@@ -19,7 +19,7 @@ Một bản phát hành chính, vì cả hai mục dưới đây sẽ trở thà
 
 ## Không có kế hoạch
 
-- **Bản được lưu trữ sẵn.** Không có tài khoản, đồng bộ hay telemetry, và dự án không bao giờ nhận dữ liệu của bạn. Một dịch vụ giữ thông tin của bạn sẽ phá vỡ điều đó, nên Delistd vẫn là thứ bạn tự chạy.
+- **Phiên bản chạy trên máy chủ của chúng tôi.** Không có tài khoản, đồng bộ hay telemetry, và dự án không bao giờ nhận dữ liệu của bạn. Một dịch vụ giữ thông tin của bạn sẽ phá vỡ điều đó, nên Delistd vẫn là thứ bạn tự chạy.
 - **Bất cứ thứ gì tự liên hệ với dự án.** Lần kiểm tra gửi ra ngoài tùy chọn duy nhất trong lộ trình là thông báo danh sách nhà môi giới ở trên, và nó tắt theo mặc định.
 
 ## Đang cân nhắc

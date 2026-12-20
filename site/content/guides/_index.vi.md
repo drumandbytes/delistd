@@ -4,4 +4,4 @@ description: "Cách buộc các nhà môi giới dữ liệu xóa thông tin c�
 ---
 
 Các hướng dẫn ngắn, thực tế về cách thực hiện quyền xóa dữ liệu của bạn. Các trang
-riêng cho từng nhà môi giới nằm trong [danh bạ nhà môi giới](/brokers/).
+riêng cho từng nhà môi giới nằm trong [danh bạ nhà môi giới](/vi/brokers/).

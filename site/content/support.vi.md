@@ -16,7 +16,7 @@ Một buổi có phạm vi cố định, thực hiện từ xa với bạn trự
 - Gửi đợt đầu tiên đến các nhà môi giới phù hợp với nơi bạn sống.
 - Hướng dẫn bạn đọc phản hồi của nhà môi giới và xử lý các mục “cần thao tác”: liên kết xác nhận, kiểm tra giấy tờ tùy thân và các câu hỏi.
 - Thiết lập việc gửi lại tự động, để các nhà môi giới đưa bạn trở lại danh sách sẽ lại nhận được thư.
-- Một tin nhắn theo dõi sau đó cho bất cứ điều gì bạn chưa hiểu.
+- Một lần trao đổi thêm qua tin nhắn sau buổi thiết lập, cho những gì bạn còn chưa rõ.
 
 Phạm vi là cố định. Thời gian thì không: chúng ta đi theo nhịp của bạn. Nếu việc thiết lập của bạn hóa ra cần nhiều hơn thế, chúng tôi dừng lại và báo giá phần bổ sung trước khi làm.
 
@@ -24,7 +24,7 @@ Bạn cần một máy tính (macOS, Linux hoặc Windows) và một tài khoả
 
 ### Những gì ở lại với bạn
 
-Bạn giữ mọi thông tin đăng nhập và toàn bộ dữ liệu của mình. Mật khẩu hộp thư do chính bạn nhập trên máy của mình, và chúng tôi không có quyền truy cập từ xa sau đó. Chúng tôi không lưu trữ bản sao của bạn, không lưu thông tin của bạn và không xem các phản hồi của bạn. Đó chính là lý do làm theo cách này, và cũng là lý do chúng tôi không cung cấp phiên bản lưu trữ trên máy chủ.
+Bạn giữ mọi thông tin đăng nhập và toàn bộ dữ liệu của mình. Mật khẩu hộp thư do chính bạn nhập trên máy của mình, và chúng tôi không có quyền truy cập từ xa sau đó. Chúng tôi không lưu trữ bản sao của bạn, không lưu thông tin của bạn và không xem các phản hồi của bạn. Đó cũng là lý do chúng tôi không cung cấp phiên bản chạy trên máy chủ của chúng tôi.
 
 ### Những gì chúng tôi không hứa
 
@@ -39,16 +39,16 @@ Gói thiết lập tiêu chuẩn là 39 €: một người, một máy tính Wi
 - Máy chủ gia đình, NAS hoặc Docker: 69 €. Được cài trên phần cứng của chính bạn và chỉ truy cập được từ các thiết bị của bạn, qua VPN như Tailscale hoặc đường hầm SSH. Chúng tôi không đặt giao diện web lên internet công cộng: nó chứa thông tin của bạn và không có đăng nhập, vì được xây dựng để dùng cục bộ.
 - Hướng dẫn về bằng chứng và khiếu nại (báo cáo xuất ra, viết cho cơ quan bảo vệ dữ liệu): 29 €
 - Một buổi bổ sung sau này: 19 €
-- Báo trước ngắn: các khung giờ trước ít nhất 24 giờ không mất thêm phí. Với bất cứ thứ gì sớm hơn, hãy viết thư cho chúng tôi trước; nếu chúng tôi sắp xếp được thì phụ phí là +10 €, chỉ được đặt lịch sau khi chúng ta đã thống nhất
+- Báo trước ngắn: các khung giờ trước ít nhất 24 giờ không mất thêm phí. Nếu cần lịch sớm hơn, hãy viết thư cho chúng tôi trước; nếu chúng tôi sắp xếp được thì phụ phí là +10 €, chỉ được đặt lịch sau khi chúng ta đã thống nhất
 - Ba tháng đồng hành định kỳ (xem bên dưới): 69 €
 
 Bạn nhận được giá cuối cùng bằng văn bản trước khi thanh toán.
 
 ## Được hỗ trợ liên tục
 
-Việc xóa dữ liệu không phải là công việc làm một lần. Các nhà môi giới đưa người ta trở lại danh sách, các nhà môi giới mới xuất hiện, và phản hồi vẫn tiếp tục đến rất lâu sau khi đợt đầu tiên đã được gửi đi. Hầu hết mọi người không ngại công việc này bằng việc không biết liệu có điều gì cần đến mình hay không.
+Các nhà môi giới đưa người ta trở lại danh sách, các nhà môi giới mới xuất hiện, và phản hồi vẫn tiếp tục đến sau đợt gửi đầu tiên. Phần khó là biết có việc gì cần đến bạn hay không.
 
-Một giai đoạn hỗ trợ sẽ gỡ gánh nặng đó khỏi bạn. Chúng ta thống nhất độ dài và nhịp độ phù hợp với bạn, ví dụ vài tháng với một buổi định kỳ mỗi tháng. Trong các buổi đó, chúng ta cùng xem qua các phản hồi, xử lý bất cứ điều gì cần quyết định, và giữ cho cài đặt và danh sách loại trừ của bạn luôn cập nhật, để bạn luôn biết điều gì đã xảy ra và điều gì, nếu có, đang chờ bạn. Khi giai đoạn kết thúc, bạn có thể gia hạn, thay đổi, hoặc tự tiếp tục. Dù thế nào, công cụ và dữ liệu vẫn là của bạn.
+Một giai đoạn hỗ trợ sẽ gỡ gánh nặng đó khỏi bạn. Chúng ta thống nhất độ dài và nhịp độ phù hợp với bạn, ví dụ vài tháng với một buổi định kỳ mỗi tháng. Trong các buổi đó, chúng ta cùng xem qua các phản hồi, xử lý bất cứ điều gì cần quyết định, và giữ cho cài đặt và danh sách loại trừ của bạn luôn cập nhật, để bạn thấy được điều gì đã xảy ra và điều gì đang chờ bạn. Khi giai đoạn kết thúc, bạn có thể gia hạn, thay đổi, hoặc tự tiếp tục. Dù thế nào, công cụ và dữ liệu vẫn là của bạn.
 
 ## Dành cho tổ chức
 
@@ -62,6 +62,6 @@ Hãy viết đến [{{< param supportEmail >}}](mailto:{{< param supportEmail >}
 - Hệ điều hành của bạn (macOS, Linux, Windows hoặc máy chủ gia đình)
 - Quốc gia hoặc khu vực bạn sống
 
-Bạn sẽ nhận được báo giá kèm giá cuối cùng trước khi thanh toán, hoặc một câu trả lời thẳng thắn *“đây không phải việc chúng tôi có thể giúp”*. Với tổ chức, báo giá theo thỏa thuận. [Điều khoản thiết lập có phí](/support/terms/) quy định phạm vi, việc dời lịch và quyền rút lại.
+Bạn sẽ nhận được báo giá kèm giá cuối cùng trước khi thanh toán, hoặc một câu trả lời thẳng “việc này chúng tôi không giúp được”. Với tổ chức, báo giá theo thỏa thuận. [Điều khoản thiết lập có phí](/support/terms/) quy định phạm vi, việc dời lịch và quyền rút lại.
 
-Báo lỗi và yêu cầu tính năng là miễn phí và công khai: [mở một issue trên GitHub](https://github.com/drumandbytes/delistd/issues/new). Các câu hỏi trước khi bạn quyết định được giải đáp trong [Hỏi và đáp](/vi/faq/). Nếu Delistd hữu ích với bạn, một ngôi sao trên [GitHub](https://github.com/drumandbytes/delistd) giúp nó đến được những người cần nó.
+Báo lỗi và yêu cầu tính năng là miễn phí và công khai: [mở một issue trên GitHub](https://github.com/drumandbytes/delistd/issues/new). Các câu hỏi trước khi bạn quyết định được giải đáp trong [Hỏi và đáp](/vi/faq/).

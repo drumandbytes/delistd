@@ -17,7 +17,7 @@ Không có gì được gửi cho chúng tôi. Không có tài khoản, không �
 có máy chủ nào của chúng tôi nằm trên đường đi. Chúng tôi không thể cho bạn biết có bao nhiêu người dùng Delistd, hay
 họ đã viết cho những nhà môi giới nào, vì chúng tôi không bao giờ nhận được bất kỳ thông tin nào trong số đó.
 
-Đó không phải là lời hứa về ý định của chúng tôi; đó là đặc tính của cách công cụ được xây dựng, và bạn có thể tự kiểm chứng trong mã nguồn.
+Điều này xuất phát từ cách công cụ được xây dựng, và bạn có thể tự kiểm chứng trong mã nguồn.
 
 ### Điều gì rời khỏi máy của bạn
 
@@ -26,7 +26,7 @@ họ đã viết cho những nhà môi giới nào, vì chúng tôi không bao g
 | Đến | Nhận được gì | Khi nào |
 | --- | --- | --- |
 | Nhà cung cấp email của bạn | Email yêu cầu xóa bạn gửi (SMTP) và một lần đăng nhập để đọc phản hồi (IMAP) | Khi bạn gửi hoặc kiểm tra phản hồi |
-| Các nhà môi giới dữ liệu | Chính yêu cầu: tên của bạn và thông tin bạn đã nhập, qua email từ hộp thư của chính bạn. Biểu mẫu từ chối nhận và liên kết xác nhận mở trên trang của nhà môi giới | Khi bạn gửi, điền biểu mẫu hoặc xác nhận liên kết |
+| Các nhà môi giới dữ liệu | Chính yêu cầu: tên của bạn và thông tin bạn đã nhập, qua email từ hộp thư của chính bạn. Biểu mẫu từ chối và liên kết xác nhận mở trên trang của nhà môi giới | Khi bạn gửi, điền biểu mẫu hoặc xác nhận liên kết |
 | GitHub (`raw.githubusercontent.com`) | Một lần tải danh sách nhà môi giới công khai. Không có thông tin nào của bạn; yêu cầu chỉ ghi `delistd-update-brokers` | Chỉ khi bạn chạy `update-brokers` hoặc nhấn nút trong Cài đặt |
 | Microsoft | Việc đăng nhập, cho tài khoản Outlook.com, Hotmail và Live | Khi đăng nhập và khi token được làm mới |
 | Trợ lý AI của bạn | Những gì các công cụ trả về, nếu bạn chạy `delistd mcp` và phê duyệt một lô | Chỉ khi `delistd mcp` đang chạy |

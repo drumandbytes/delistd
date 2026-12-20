@@ -15,7 +15,7 @@ Có. Công cụ, danh sách nhà môi giới và tài liệu đều được c�
 
 ### Dữ liệu của tôi đi đâu?
 
-Thông tin của bạn nằm trên máy tính của bạn. Các yêu cầu đi từ tài khoản thư của bạn đến các nhà môi giới, đó chính là mục đích của công cụ. Không có gì được gửi đến dự án Delistd: không tài khoản, không đồng bộ, không telemetry. [Trang quyền riêng tư](/vi/privacy/) có thông tin chi tiết.
+Thông tin của bạn nằm trên máy tính của bạn. Các yêu cầu đi từ tài khoản thư của bạn đến các nhà môi giới. Không có gì được gửi đến dự án Delistd: không tài khoản, không đồng bộ, không telemetry. [Trang quyền riêng tư](/vi/privacy/) có thông tin chi tiết.
 
 ### Tôi có cần biết kỹ thuật không?
 
@@ -47,11 +47,61 @@ Không phải tất cả, và không ai có thể hứa rằng họ sẽ làm v�
 
 ### Mất bao lâu?
 
-Theo GDPR, nhà môi giới phải trả lời trong vòng một tháng, có thể gia hạn trong các trường hợp phức tạp. Luật của California cho phép 45 ngày. Các phản hồi đến trong nhiều tuần, vì vậy lần gửi đầu tiên là sự khởi đầu, không phải kết thúc.
+Theo GDPR, nhà môi giới phải trả lời trong vòng một tháng, có thể gia hạn trong các trường hợp phức tạp. Luật của California cho phép 45 ngày. Các phản hồi đến rải rác trong nhiều tuần, vì vậy hãy chuẩn bị gửi lại.
 
 ### Delistd có tìm ra dữ liệu của tôi ở đâu không?
 
 Không. Nó gửi yêu cầu đến các nhà môi giới trong danh sách của nó. Nó không tìm kiếm thông tin của bạn trên web và không thể xác minh rằng nhà môi giới đã thật sự xóa gì, chỉ ghi lại những gì họ nói.
+
+## Danh sách và các thư yêu cầu
+
+### Danh sách có bao nhiêu nhà môi giới?
+
+Hơn 1.300: 1.346 mục ở phiên bản 3.2. 1.069 mục có địa chỉ email để Delistd gửi đến. 277 mục không có: 228 trong số đó có biểu mẫu từ chối để bạn tự hoàn tất, và 49 mục hiện chưa có đường liên hệ nào hoạt động. Khoảng 230 mục chỉ nắm giữ dữ liệu của một quốc gia và bị bỏ qua với các hồ sơ ở quốc gia khác. Một danh sách nhỏ hơn gồm 81 nhà môi giới đã được kiểm tra thủ công có sẵn qua `send --list verified`. [Danh bạ nhà môi giới](/vi/brokers/) liệt kê tất cả.
+
+### Thư nào được gửi đi?
+
+Thư dành cho quốc gia của bạn: thư GDPR cho EU, EEA và Vương quốc Anh, còn các nơi khác dùng mẫu thư bạn đã chọn. California và Colorado có mẫu riêng (CCPA và Đạo luật Quyền riêng tư Colorado), còn Brazil, Mexico, Argentina và Nam Phi nhận thư theo luật của chính nước mình. Xem [thư yêu cầu và cơ quan có thẩm quyền](/templates/).
+
+### Delistd hỗ trợ những ngôn ngữ nào?
+
+Giao diện có 35 ngôn ngữ. Thư GDPR được gửi bằng ngôn ngữ của nhà môi giới khi có bản dịch (24 ngôn ngữ, kể cả tiếng Anh), và thư khiếu nại được viết bằng 24 ngôn ngữ. Xem [ngôn ngữ](/languages/).
+
+### Tôi khiếu nại với ai nếu nhà môi giới phớt lờ tôi?
+
+Cơ quan bảo vệ dữ liệu của bạn. Delistd liệt kê 58 cơ quan trên toàn thế giới, và `delistd export` cùng `delistd complaint` dùng cơ quan của quốc gia bạn. Xem [khi nhà môi giới phớt lờ bạn](/vi/guides/when-a-broker-ignores-you/).
+
+### Tôi có thể tin một phản hồi nói rằng dữ liệu của tôi đã bị xóa không?
+
+Chỉ trong chừng mực người gửi có thể được kiểm chứng. Một phản hồi tuyên bố thành công hoặc "không nắm giữ dữ liệu" chỉ được tin để thay đổi trạng thái của bạn nếu máy chủ thư nhận đã xác nhận người gửi hoặc phản hồi có trích dẫn thư của bạn. Nếu không, Delistd giữ phản hồi đó, đánh dấu để bạn đọc và để nguyên trạng thái. Nó cũng không thể xác nhận rằng nhà môi giới đã thật sự xóa gì.
+
+### Có giới hạn số email nó gửi không?
+
+Có. Mặc định là 450 trong mỗi 24 giờ trượt, tính cho toàn bộ hộp thư, nên hai hồ sơ gửi từ cùng một tài khoản sẽ dùng chung hạn mức này. Các nhà môi giới vẫn đang trong thời gian chờ sẽ bị bỏ qua (31 ngày nếu họ chưa trả lời, 180 ngày nếu họ đã xác nhận xóa hoặc không nắm giữ dữ liệu), và chạy lại `delistd send` sẽ tiếp tục từ chỗ đã dừng.
+
+### Vì sao một bản cập nhật danh sách bị từ chối?
+
+Bản cập nhật danh sách nhà môi giới bị từ chối nếu hơn 20% số mục đổi địa chỉ email, liên kết từ chối hoặc website, hoặc được thêm vào hay bị xóa, vì danh sách quyết định nơi dữ liệu cá nhân của bạn được gửi đến. Nếu bạn đã lường trước điều đó (một bản cập nhật lớn nhưng hợp lệ cũng tính), hãy chạy `delistd update-brokers --force`; nút trên giao diện web không bao giờ ép cập nhật.
+
+## Các tài khoản bạn tự xóa
+
+### Delistd có xóa tài khoản Facebook, Amazon hay Spotify của tôi không?
+
+Không. Các dịch vụ đó không nhận email yêu cầu xóa. [Danh sách kiểm tra tài khoản](/accounts/) có 1.589 dịch vụ, kèm trang để bạn xóa tài khoản hoặc yêu cầu xóa dữ liệu của mình, theo danh mục và quốc gia. Bạn tự mở từng liên kết.
+
+### Nó có thể gửi email cho một dịch vụ thay tôi không?
+
+Có, với mười dịch vụ mà trang của chính họ yêu cầu gửi yêu cầu qua email, nhưng chỉ khi bạn bật tính năng này (Cài đặt, Danh sách kiểm tra tài khoản), chỉ với các tài khoản bạn đã đánh dấu là của mình, và chỉ sau khi bạn đọc và gửi bản nháp. Địa chỉ được cố định theo danh sách kiểm tra, mỗi dịch vụ nhận tối đa một email trong 25 ngày, và chế độ tự động không bao giờ gửi chúng. Các phản hồi được ghép với tài khoản và hiển thị tại đó.
+
+### Những phản hồi đó sẽ ra sao trong hộp thư của tôi?
+
+Bạn chọn: chuyển vào thư mục Delistd (mặc định), đánh dấu đã đọc, gắn nhãn trong Gmail và để lại trong hộp thư đến, hoặc không động đến.
+
+## Bảo mật
+
+### Có an toàn khi để giao diện web chạy liên tục không?
+
+Nó chỉ lắng nghe trên localhost và không có đăng nhập, vì vậy hãy giữ nguyên như thế. Mật khẩu email được mã hóa bằng một khóa gắn với máy của bạn và có thể được khóa sau một cụm mật khẩu. [Trang bảo mật](/vi/security/) giải thích những gì được lưu và mỗi bước kiểm tra làm gì.
 
 ## Các buổi thiết lập có phí
 
@@ -70,10 +120,10 @@ Trong buổi thiết lập, chúng tôi có thể thấy màn hình của bạn.
 
 ### Tôi đặt lịch, thanh toán và thay đổi lịch như thế nào?
 
-Bạn nhận được báo giá với giá cuối cùng, sau đó chúng ta thống nhất một khung giờ qua email và bạn thanh toán bằng thẻ. Các khung giờ được đưa ra trước ít nhất 24 giờ. Bất cứ thứ gì sớm hơn chỉ theo thỏa thuận, với phụ phí 10 €. Bạn có thể dời buổi thiết lập miễn phí nếu báo trước 24 giờ. Nội dung đầy đủ nằm trong [điều khoản](/support/terms/).
+Bạn nhận được báo giá với giá cuối cùng, sau đó chúng ta thống nhất một khung giờ qua email và bạn thanh toán bằng thẻ. Các khung giờ được đưa ra trước ít nhất 24 giờ. Lịch sớm hơn chỉ theo thỏa thuận, với phụ phí 10 €. Bạn có thể dời buổi thiết lập miễn phí nếu báo trước 24 giờ. Nội dung đầy đủ nằm trong [điều khoản](/support/terms/).
 
-### Các bạn có cung cấp phiên bản lưu trữ trên máy chủ không?
+### Các bạn có cung cấp phiên bản chạy trên máy chủ của các bạn không?
 
-Không, và đó là chủ ý. Một bản lưu trữ sẽ đồng nghĩa với việc nắm giữ thông tin đăng nhập hộp thư và thông tin cá nhân của bạn. Làm trên chính máy của bạn giữ cả hai ở lại với bạn.
+Không. Một bản chạy trên máy chủ của chúng tôi sẽ đồng nghĩa với việc chúng tôi nắm giữ thông tin đăng nhập hộp thư và thông tin cá nhân của bạn, nên Delistd chạy trên chính máy của bạn.
 
-Trang này còn thiếu điều gì, hay bạn muốn chia sẻ vài lời về trải nghiệm dùng Delistd? Hãy dùng [biểu mẫu phản hồi trên GitHub](https://github.com/drumandbytes/delistd/issues/new?template=feedback.yml), hoặc viết thẳng đến [{{< param supportEmail >}}](mailto:{{< param supportEmail >}}) nếu bạn không dùng GitHub. Nếu Delistd hữu ích với bạn, một ngôi sao trên [GitHub](https://github.com/drumandbytes/delistd) hoặc một lượt chia sẻ sẽ giúp nó đến được nhiều người hơn.
+Trang này còn thiếu điều gì, hay bạn muốn chia sẻ vài lời về trải nghiệm dùng Delistd? Hãy dùng [biểu mẫu phản hồi trên GitHub](https://github.com/drumandbytes/delistd/issues/new?template=feedback.yml), hoặc viết thẳng đến [{{< param supportEmail >}}](mailto:{{< param supportEmail >}}) nếu bạn không dùng GitHub.

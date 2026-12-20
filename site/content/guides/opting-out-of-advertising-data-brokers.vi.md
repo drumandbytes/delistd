@@ -1,11 +1,10 @@
 ---
-title: "Từ chối các nhà môi giới dữ liệu quảng cáo"
-description: "Đuôi dài các nhà môi giới adtech và bổ sung dữ liệu chuyên mua bán ID thiết bị và thông tin liên hệ của bạn, và lý do một email được viết tốt có thể bao phủ phần lớn trong số họ."
+title: "Yêu cầu các nhà môi giới dữ liệu quảng cáo gỡ dữ liệu của bạn"
+description: "Vô số nhà môi giới adtech và bổ sung dữ liệu ít tên tuổi chuyên mua bán ID thiết bị và thông tin liên hệ của bạn, và lý do một email viết cẩn thận dùng được cho phần lớn trong số họ."
 ---
 
-Phần lớn các công ty trong [danh bạ nhà môi giới](/brokers/) không phải là trang
-tìm kiếm người; họ là **nhà môi giới quảng cáo và bổ sung dữ liệu**: họ mua, làm
-giàu và bán lại hồ sơ tiếp thị (sở thích, ý định mua hàng, vị trí gần đúng, đặc
+Phần lớn các công ty trong [danh bạ nhà môi giới](/vi/brokers/) không phải là trang
+tìm kiếm người; họ là **nhà môi giới quảng cáo và bổ sung dữ liệu**: họ mua, bổ sung thông tin và bán lại hồ sơ tiếp thị (sở thích, ý định mua hàng, vị trí gần đúng, đặc
 điểm hộ gia đình) cho nhà quảng cáo và các công ty dữ liệu khác.
 
 Họ hiếm khi có trang “xóa tôi” bắt mắt. Nhưng cùng một bộ luật vẫn áp dụng, và
@@ -34,7 +33,6 @@ trang này.
 ## ID thiết bị / ID quảng cáo
 
 Với các nhà môi giới được gắn thẻ **device-id-only**, việc hữu ích không phải là
-gửi email; mà là đặt lại mã định danh quảng cáo trên điện thoại của bạn (iOS: Cài
-đặt → Quyền riêng tư → Theo dõi / Quảng cáo của Apple; Android: Cài đặt → Quyền
-riêng tư → Quảng cáo) và từ chối cá nhân hóa quảng cáo. Các trang đó có hướng dẫn
+gửi email; mà là đặt lại ID quảng cáo trên điện thoại của bạn (iOS: Cài đặt → Quyền riêng tư & Bảo mật → Theo dõi / Quảng cáo của Apple; Android: Cài đặt → Quyền
+riêng tư → Quảng cáo, nơi mã này gọi là “Mã nhận dạng cho quảng cáo”) và từ chối cá nhân hóa quảng cáo. Các trang đó có hướng dẫn
 chi tiết.

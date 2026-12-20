@@ -4,8 +4,10 @@ description: "Nơi khiếu nại trên toàn thế giới nếu một nhà môi 
 layout: authorities
 ---
 
+Danh sách có 58 cơ quan: 30 ở EU/EEA, Vương quốc Anh, năm ở Bắc Mỹ (kể cả California và Colorado) và 22 ở nơi khác.
+
 Nếu một nhà môi giới vượt quá thời hạn luật định hoặc từ chối mà không có cơ sở
-hợp lệ, bạn có thể leo thang lên cơ quan quản lý của quốc gia bạn. `delistd export`
+hợp lệ, bạn có thể khiếu nại lên cơ quan quản lý của quốc gia bạn. `delistd export`
 nêu tên cơ quan của quốc gia trong hồ sơ của bạn và liệt kê các nhà môi giới đã
 quá hạn.
 
