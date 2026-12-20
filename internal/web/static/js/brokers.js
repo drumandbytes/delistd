@@ -303,6 +303,23 @@
 
     window.addEventListener('delistd:job-update', (e) => onJobUpdate(e.detail));
 
+    // a search/filter re-render replaces the rows: keep "Check if listed"
+    // panels open for brokers that are still listed (no JS: they start closed)
+    let openChecks = [];
+    document.body.addEventListener('htmx:beforeSwap', (e) => {
+        if (e.detail.target.id !== 'broker-list') return;
+        openChecks = [...e.detail.target.querySelectorAll('.check-cell details[open]')]
+            .map((d) => d.closest('.check-cell').id);
+    });
+    document.body.addEventListener('htmx:afterSwap', (e) => {
+        if (e.detail.target.id !== 'broker-list') return;
+        for (const id of openChecks) {
+            const d = document.getElementById(id)?.querySelector('details');
+            if (d) d.open = true;
+        }
+        openChecks = [];
+    });
+
     // a row's Send refusal (cooldown, daily limit, a running send) is a 4xx
     // with a message: show it in the row instead of dropping it
     document.body.addEventListener('htmx:beforeSwap', (e) => {
