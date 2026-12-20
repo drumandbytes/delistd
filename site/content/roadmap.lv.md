@@ -26,10 +26,15 @@ Lielais izdevums, jo abi punkti zemāk kļūst par daļu no [stabilitātes līgu
 
 - **Dizaina sistēma.** Dokumentēts komponentu un tokenu kopums, stila rokasgrāmatas lapa, kas parāda katru visos stāvokļos, un pieejamības pārbaude CI. Saskarnei jau ir šīs daļas; tas tās pierakstītu un uzturētu vienotas.
 - **Saskarnes preferences.** Vairāk izvēļu par to, kā saskarne izskatās un uzvedas. Kuras, vēl ir atklāts; pastāstiet mums Discussions.
-- **Mac App Store, iPhone un iPad.** Tiek pētīts. Smilškastē darbināma Mac lietotne ap tīmekļa saskarni var ierobežot pārlūka automatizāciju un plānotās palaišanas. iPhone un iPad ir grūtāk: iOS neļauj lietotnei darboties fonā tā, kā Delistd uzrauga jūsu pastkasti, tāpēc tā būtu cita lietotne, nevis portēšana. Pagaidām tas ir pētījums.
+- **Mac App Store, iPhone un iPad.** Tiek pētīts. Smilškastē darbināma Mac lietotne ap tīmekļa saskarni var ierobežot pārlūka automatizāciju un plānotās palaišanas. iPhone un iPad ir grūtāk: iOS neļauj lietotnei darboties fonā tā, kā Delistd uzrauga jūsu pastkasti, tāpēc tā būtu cita lietotne, nevis portēšana. Pagaidām tas ir pētījums. Vispirms nāk parakstītas un notarizētas lejupielādes ārpus veikala; pats veikals paliek pētījums.
 
 ## Nesen izdots
 
+- Vēstules Apvienotajai Karalistei un Honkongai, lai katra no 19 valstīm ar vietējo datu aizsardzības likumu saņemtu vēstuli savam likumam (3.7).
+- Atgādinājuma vēstule, ja brokeris nav atbildējis līdz termiņam, tostarp turku KVKK versija, un iespēja nosūtīt tikai jūsu vārdu, e-pastu un valsti.
+- Atbildes no cita domēna vai no paša brokera apakšdomēna tiek piesaistītas pareizajam pieprasījumam. Atbildes, kas neatbilst nevienam, tiek uzskaitītas, lai jūs varētu vienu manuāli piesaistīt brokerim, lietotnē un caur MCP.
+- Vairāk Apvienotās Karalistes brokeru, vēl trīs iestādes (Indonēzija, Taivāna, Honkonga) un sūdzību brīdinājumi, piemēram, Turcijas un Japānas iesniegšanas noteikumi, jūsu valodā.
+- Izkārtojuma pārbaude CI, kas ielādē vietni un lietotni visās 35 valodās un neizdodas, ja teksts ir nogriezts vai pārsniedz malu.
 - Atbildes, kas prasa mobilo reklāmas ID, tiek atzīmētas, un varat atbildēt, nesūtot to nevienam citam (3.5).
 - Kontu dzēšanas kontrolsaraksts ar saiti uz katra pakalpojuma dzēšanas lapu.
 - [Interaktīva demonstrācija](/try/lv/) ar izdomātiem datiem 35 valodās.

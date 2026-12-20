@@ -26,10 +26,15 @@ En stor udgivelse, fordi begge punkter nedenfor bliver en del af [stabilitetskon
 
 - **Et designsystem.** Et dokumenteret sæt komponenter og tokens, en stilguideside, der viser hver enkelt i alle tilstande, og en tilgængelighedskontrol i CI. Brugerfladen har allerede delene; det her ville skrive dem ned og holde dem ensartede.
 - **Præferencer for brugerfladen.** Flere valg om, hvordan brugerfladen ser ud og opfører sig. Hvilke er åbent; fortæl os det i Discussions.
-- **Mac App Store, iPhone og iPad.** Undersøges. En sandboxet Mac-app omkring webgrænsefladen kan begrænse browserautomatisering og planlagte kørsler. iPhone og iPad er sværere: iOS lader ikke en app køre i baggrunden, sådan som Delistd overvåger din indbakke, så det ville blive en anden app, ikke en portering. Foreløbig er det research.
+- **Mac App Store, iPhone og iPad.** Undersøges. En sandboxet Mac-app omkring webgrænsefladen kan begrænse browserautomatisering og planlagte kørsler. iPhone og iPad er sværere: iOS lader ikke en app køre i baggrunden, sådan som Delistd overvåger din indbakke, så det ville blive en anden app, ikke en portering. Foreløbig er det research. Signerede og notariserede downloads uden for Store kommer først; selve Store forbliver research.
 
 ## Nyligt udgivet
 
+- Breve til Storbritannien og Hongkong, så hvert af de 19 lande med en lokal databeskyttelseslov får et brev til sin egen lov (3.7).
+- Et opfølgningsbrev, når en mægler ikke har svaret inden fristen, også som tyrkisk KVKK-version, og en mulighed for kun at sende dit navn, din e-mail og dit land.
+- Svar fra et andet domæne eller fra et underdomæne til mæglerens eget knyttes til den rigtige anmodning. Svar, der ikke passer til noget, vises på en liste, så du kan placere et under en mægler i hånden, i appen og gennem MCP.
+- Flere britiske mæglere, tre myndigheder mere (Indonesien, Taiwan, Hongkong) og klageadvarsler, som de tyrkiske og japanske indgivelsesregler, på dit eget sprog.
+- Et layouttjek i CI, der indlæser sitet og appen på alle 35 sprog og fejler ved afskåret eller overløbende tekst.
 - Svar, der beder om et mobilt reklame-id, markeres, og du kan svare uden at sende det til andre (3.5).
 - Tjeklisten til sletning af konti med et link til hver tjenestes egen sletteside.
 - En [interaktiv demo](/try/da/) med opdigtede data på 35 sprog.

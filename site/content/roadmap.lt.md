@@ -26,10 +26,15 @@ Pagrindinis leidimas, nes abu punktai žemiau tampa [stabilumo sutarties](https:
 
 - **Dizaino sistema.** Dokumentuotas komponentų ir žetonų rinkinys, stiliaus vadovo puslapis, rodantis kiekvieną visomis būsenomis, ir prieinamumo patikra CI. Sąsaja jau turi šias dalis; tai jas užrašytų ir išlaikytų vienodas.
 - **Sąsajos nuostatos.** Daugiau pasirinkimų, kaip sąsaja atrodo ir elgiasi. Kokių, dar atvira; pasakykite mums Discussions.
-- **Mac App Store, iPhone ir iPad.** Tiriama. Smėlio dėžėje veikianti Mac programa aplink žiniatinklio sąsają gali apriboti naršyklės automatizavimą ir suplanuotus paleidimus. iPhone ir iPad sudėtingesni: iOS neleidžia programai veikti fone taip, kaip Delistd stebi jūsų pašto dėžutę, todėl tai būtų kita programa, o ne perkėlimas. Kol kas tai tyrimas.
+- **Mac App Store, iPhone ir iPad.** Tiriama. Smėlio dėžėje veikianti Mac programa aplink žiniatinklio sąsają gali apriboti naršyklės automatizavimą ir suplanuotus paleidimus. iPhone ir iPad sudėtingesni: iOS neleidžia programai veikti fone taip, kaip Delistd stebi jūsų pašto dėžutę, todėl tai būtų kita programa, o ne perkėlimas. Kol kas tai tyrimas. Pirmiausia ateina pasirašyti ir notarizuoti atsisiuntimai ne per parduotuvę; pati parduotuvė lieka tyrimu.
 
 ## Neseniai išleista
 
+- Laiškai Jungtinei Karalystei ir Honkongui, kad kiekviena iš 19 šalių su vietiniu duomenų apsaugos įstatymu gautų laišką savo įstatymui (3.7).
+- Priminimo laiškas, kai tarpininkas iki termino neatsakė, įskaitant turkišką KVKK versiją, ir galimybė siųsti tik jūsų vardą, el. paštą ir šalį.
+- Atsakymai iš kito domeno arba iš paties tarpininko subdomeno priskiriami teisingam prašymui. Atsakymai, kurie niekam netinka, išvardijami, kad galėtumėte vieną rankiniu būdu priskirti tarpininkui, programoje ir per MCP.
+- Daugiau Jungtinės Karalystės tarpininkų, dar trys institucijos (Indonezija, Taivanas, Honkongas) ir skundų įspėjimai, pavyzdžiui, Turkijos ir Japonijos pateikimo taisyklės, jūsų kalba.
+- Išdėstymo patikra CI, kuri įkelia svetainę ir programą visomis 35 kalbomis ir nepavyksta, jei tekstas nukirstas ar išsiliejęs.
 - Atsakymai, prašantys mobiliojo reklamos ID, pažymimi, o atsakyti galite jo niekam kitam nesiųsdami (3.5).
 - Paskyrų ištrynimo kontrolinis sąrašas su nuoroda į kiekvienos paslaugos ištrynimo puslapį.
 - [Interaktyvi demonstracija](/try/lt/) su išgalvotais duomenimis, 35 kalbomis.

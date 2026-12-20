@@ -26,10 +26,15 @@ Uma versão principal, porque os dois pontos abaixo passam a fazer parte do [con
 
 - **Um design system.** Um conjunto documentado de componentes e tokens, uma página de guia de estilo que mostre cada um em todos os estados e uma verificação de acessibilidade na CI. A interface já tem as peças; isso as deixaria escritas e consistentes.
 - **Preferências da interface.** Mais opções sobre a aparência e o comportamento da interface. Quais ainda está em aberto; conte-nos nas Discussions.
-- **Mac App Store, iPhone e iPad.** Em exploração. Um app de Mac em sandbox em volta da interface web pode limitar a automação do navegador e as execuções agendadas. iPhone e iPad são mais difíceis: o iOS não deixa um app rodar em segundo plano como o Delistd monitora sua caixa de entrada, então seria outro app, não uma adaptação. Por enquanto é pesquisa.
+- **Mac App Store, iPhone e iPad.** Em exploração. Um app de Mac em sandbox em volta da interface web pode limitar a automação do navegador e as execuções agendadas. iPhone e iPad são mais difíceis: o iOS não deixa um app rodar em segundo plano como o Delistd monitora sua caixa de entrada, então seria outro app, não uma adaptação. Por enquanto é pesquisa. Primeiro vêm os downloads assinados e notarizados fora da loja; a loja em si continua sendo pesquisa.
 
 ## Publicado recentemente
 
+- Cartas para o Reino Unido e Hong Kong, para que cada um dos 19 países com uma lei local de proteção de dados receba uma carta para a sua própria lei (3.7).
+- Uma carta de acompanhamento quando um broker não respondeu até o prazo, incluindo uma versão turca para a KVKK, e uma opção para enviar apenas seu nome, e-mail e país.
+- Respostas de outro domínio, ou de um subdomínio do próprio broker, são associadas à solicitação certa. As respostas que não correspondem a nada ficam listadas, para que você arquive uma sob um broker manualmente, no app e pelo MCP.
+- Mais brokers do Reino Unido, mais três autoridades (Indonésia, Taiwan, Hong Kong) e avisos de reclamação, como as regras de envio da Turquia e do Japão, no seu idioma.
+- Uma verificação de layout na CI que carrega o site e o app nos 35 idiomas e falha se um texto ficar cortado ou transbordar.
 - As respostas que pedem um ID de publicidade móvel são sinalizadas, e você pode responder sem enviá-lo a mais ninguém (3.5).
 - O checklist para excluir contas, com um link para a página de exclusão de cada serviço.
 - Uma [demo interativa](/try/pt-br/) com dados fictícios, em 35 idiomas.

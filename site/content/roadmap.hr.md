@@ -26,10 +26,15 @@ Veliko izdanje, jer obje točke u nastavku postaju dio [ugovora o stabilnosti](h
 
 - **Dizajnerski sustav.** Dokumentiran skup komponenti i tokena, stranica sa stilskim vodičem koja prikazuje svaku u svim stanjima i provjera pristupačnosti u CI-ju. Sučelje već ima dijelove; ovo bi ih zapisalo i održavalo dosljednima.
 - **Postavke sučelja.** Više izbora o tome kako sučelje izgleda i ponaša se. Koji, još je otvoreno; recite nam u Discussions.
-- **Mac App Store, iPhone i iPad.** Istražuje se. Mac aplikacija u izoliranom okruženju oko web sučelja mogla bi ograničiti automatizaciju preglednika i zakazana pokretanja. iPhone i iPad su teži: iOS ne dopušta aplikaciji da radi u pozadini onako kako Delistd nadzire vaš sandučić, pa bi to bila druga aplikacija, a ne prijenos. Za sada je to istraživanje.
+- **Mac App Store, iPhone i iPad.** Istražuje se. Mac aplikacija u izoliranom okruženju oko web sučelja mogla bi ograničiti automatizaciju preglednika i zakazana pokretanja. iPhone i iPad su teži: iOS ne dopušta aplikaciji da radi u pozadini onako kako Delistd nadzire vaš sandučić, pa bi to bila druga aplikacija, a ne prijenos. Za sada je to istraživanje. Najprije dolaze potpisana i notarizirana preuzimanja izvan trgovine; sama trgovina ostaje istraživanje.
 
 ## Nedavno objavljeno
 
+- Pisma za Ujedinjeno Kraljevstvo i Hong Kong, tako da svaka od 19 zemalja s lokalnim zakonom o zaštiti podataka dobije pismo za svoj zakon (3.7).
+- Pismo podsjetnik kada posrednik nije odgovorio do roka, uključujući tursku verziju za KVKK, i mogućnost slanja samo vašeg imena, e-pošte i zemlje.
+- Odgovori s druge domene ili s poddomene samog posrednika povezuju se s pravim zahtjevom. Odgovori koji ne odgovaraju ničemu prikazuju se na popisu, pa ih možete ručno pridružiti posredniku, u aplikaciji i putem MCP-a.
+- Više britanskih posrednika, još tri tijela (Indonezija, Tajvan, Hong Kong) i upozorenja o pritužbama, na primjer turska i japanska pravila podnošenja, na vašem jeziku.
+- Provjera rasporeda u CI-ju koja učitava web-mjesto i aplikaciju na svih 35 jezika i pada kod odsječenog ili preljevnog teksta.
 - Odgovori koji traže mobilni oglasni ID označavaju se, a možete odgovoriti bez slanja bilo kome drugome (3.5).
 - Popis za brisanje računa s poveznicom na stranicu za brisanje svake usluge.
 - [Interaktivni demo](/try/hr/) s izmišljenim podacima, na 35 jezika.

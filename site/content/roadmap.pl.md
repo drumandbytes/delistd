@@ -26,10 +26,15 @@ Wydanie główne, bo oba punkty poniżej staną się częścią [kontraktu stabi
 
 - **System projektowy.** Udokumentowany zestaw komponentów i tokenów, strona przewodnika stylu pokazująca każdy w każdym stanie oraz kontrola dostępności w CI. Interfejs ma już te elementy; to by je spisało i utrzymało spójne.
 - **Preferencje interfejsu.** Więcej wyborów dotyczących wyglądu i zachowania interfejsu. Jakich, to otwarte; prosimy o opinie w Discussions.
-- **Mac App Store, iPhone i iPad.** W trakcie badania. Aplikacja na Maca w piaskownicy wokół interfejsu webowego może ograniczać automatyzację przeglądarki i zaplanowane uruchomienia. iPhone i iPad są trudniejsze: iOS nie pozwala aplikacji działać w tle tak, jak Delistd pilnuje skrzynki, więc byłaby to inna aplikacja, a nie port. Na razie to badania.
+- **Mac App Store, iPhone i iPad.** W trakcie badania. Aplikacja na Maca w piaskownicy wokół interfejsu webowego może ograniczać automatyzację przeglądarki i zaplanowane uruchomienia. iPhone i iPad są trudniejsze: iOS nie pozwala aplikacji działać w tle tak, jak Delistd pilnuje skrzynki, więc byłaby to inna aplikacja, a nie port. Na razie to badania. Najpierw podpisane i notaryzowane pliki do pobrania poza sklepem; sam sklep pozostaje badaniem.
 
 ## Niedawno wydane
 
+- Listy dla Wielkiej Brytanii i Hongkongu, dzięki czemu każdy z 19 krajów z lokalnym prawem o ochronie danych dostaje list dla własnej ustawy (3.7).
+- List ponaglający, gdy broker nie odpowiedział w terminie, także jako turecka wersja KVKK, oraz opcja wysyłania tylko Państwa imienia i nazwiska, adresu e-mail i kraju.
+- Odpowiedzi z innej domeny lub z subdomeny samego brokera są przypisywane do właściwego wniosku. Odpowiedzi, które do niczego nie pasują, są wyświetlane na liście, aby mogli Państwo ręcznie przypisać jedną do brokera, w aplikacji i przez MCP.
+- Więcej brytyjskich brokerów, trzy kolejne organy (Indonezja, Tajwan, Hongkong) oraz ostrzeżenia dotyczące skarg, takie jak tureckie i japońskie zasady składania, w Państwa języku.
+- Kontrola układu w CI, która ładuje stronę i aplikację we wszystkich 35 językach i kończy się błędem przy uciętym lub wystającym tekście.
 - Odpowiedzi proszące o mobilny identyfikator reklamowy są oznaczane, a odpowiedzieć można bez wysyłania go komukolwiek innemu (3.5).
 - Lista kontrolna usuwania kont z linkiem do strony usuwania każdej usługi.
 - [Interaktywne demo](/try/pl/) z fikcyjnymi danymi, w 35 językach.

@@ -26,10 +26,15 @@ Keluaran utama, kerana kedua-dua perkara di bawah menjadi sebahagian daripada [k
 
 - **Sistem reka bentuk.** Satu set komponen dan token yang didokumenkan, halaman panduan gaya yang menunjukkan setiap satu dalam setiap keadaan, dan semakan kebolehcapaian dalam CI. Antara muka sudah ada bahagian-bahagiannya; ini akan menuliskannya dan memastikan ia konsisten.
 - **Pilihan antara muka.** Lebih banyak pilihan tentang rupa dan kelakuan antara muka. Yang mana satu masih terbuka; beritahu kami di Discussions.
-- **Mac App Store, iPhone dan iPad.** Sedang diterokai. Aplikasi Mac dalam kotak pasir di sekeliling antara muka web mungkin menghadkan automasi pelayar dan larian berjadual. iPhone dan iPad lebih sukar: iOS tidak membenarkan aplikasi berjalan di latar belakang seperti cara Delistd memantau peti masuk anda, jadi ia akan menjadi aplikasi lain, bukan alihan. Buat masa ini ia penyelidikan.
+- **Mac App Store, iPhone dan iPad.** Sedang diterokai. Aplikasi Mac dalam kotak pasir di sekeliling antara muka web mungkin menghadkan automasi pelayar dan larian berjadual. iPhone dan iPad lebih sukar: iOS tidak membenarkan aplikasi berjalan di latar belakang seperti cara Delistd memantau peti masuk anda, jadi ia akan menjadi aplikasi lain, bukan alihan. Buat masa ini ia penyelidikan. Muat turun bertandatangan dan dinotarikan di luar Store didahulukan; Store itu sendiri kekal sebagai penyelidikan.
 
 ## Baru dikeluarkan
 
+- Surat untuk United Kingdom dan Hong Kong, supaya setiap satu daripada 19 negara yang mempunyai undang-undang perlindungan data tempatan mendapat surat untuk undang-undangnya sendiri (3.7).
+- Surat susulan apabila broker belum membalas menjelang tarikh akhir, termasuk versi KVKK Turki, dan pilihan untuk menghantar hanya nama, e-mel dan negara anda.
+- Balasan daripada domain lain, atau daripada subdomain milik broker itu sendiri, dipadankan dengan permintaan yang betul. Balasan yang tidak sepadan dengan apa-apa disenaraikan, supaya anda boleh memfailkan satu di bawah broker secara manual, dalam aplikasi dan melalui MCP.
+- Lebih banyak broker United Kingdom, tiga pihak berkuasa lagi (Indonesia, Taiwan, Hong Kong) dan amaran aduan, seperti peraturan pemfailan Turki dan Jepun, dalam bahasa anda.
+- Semakan susun atur dalam CI yang memuatkan laman web dan aplikasi dalam semua 35 bahasa dan gagal jika teks terpotong atau melimpah.
 - Balasan yang meminta ID pengiklanan mudah alih ditandakan, dan anda boleh membalas tanpa menghantarnya kepada sesiapa lain (3.5).
 - Senarai semak pemadaman akaun, dengan pautan ke halaman pemadaman setiap perkhidmatan.
 - [Demo interaktif](/try/ms/) dengan data rekaan, dalam 35 bahasa.

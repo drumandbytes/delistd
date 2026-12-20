@@ -26,10 +26,15 @@ Suurväljalase, sest mõlemast allolevast punktist saab [stabiilsuslepingu](http
 
 - **Disainisüsteem.** Dokumenteeritud komponentide ja tokenite komplekt, stiilijuhise leht, mis näitab igaüht kõigis olekutes, ja ligipääsetavuse kontroll CI-s. Liidesel on osad juba olemas; see paneks need kirja ja hoiaks ühtsena.
 - **Liidese eelistused.** Rohkem valikuid selle kohta, kuidas liides välja näeb ja käitub. Millised, on lahtine; öelge meile Discussionsis.
-- **Mac App Store, iPhone ja iPad.** Uuritakse. Liivakastis töötav Maci rakendus veebiliidese ümber võib piirata brauseriautomaatikat ja ajastatud käivitusi. iPhone ja iPad on keerulisemad: iOS ei lase rakendusel taustal töötada nii, nagu Delistd teie postkasti jälgib, seega oleks see teine rakendus, mitte port. Praegu on see uurimistöö.
+- **Mac App Store, iPhone ja iPad.** Uuritakse. Liivakastis töötav Maci rakendus veebiliidese ümber võib piirata brauseriautomaatikat ja ajastatud käivitusi. iPhone ja iPad on keerulisemad: iOS ei lase rakendusel taustal töötada nii, nagu Delistd teie postkasti jälgib, seega oleks see teine rakendus, mitte port. Praegu on see uurimistöö. Allkirjastatud ja notariseeritud allalaadimised väljaspool poodi tulevad esimesena; pood ise jääb uurimiseks.
 
 ## Hiljuti ilmunud
 
+- Kirjad Ühendkuningriigi ja Hongkongi jaoks, nii et kõik 19 riiki, kus on kohalik andmekaitseseadus, saavad kirja oma seaduse jaoks (3.7).
+- Meeldetuletuskiri, kui vahendaja pole tähtajaks vastanud, sealhulgas Türgi KVKK versioon, ning valik saata ainult teie nimi, e-post ja riik.
+- Vastused teiselt domeenilt või vahendaja enda alamdomeenilt seotakse õige taotlusega. Vastused, mis ei sobi kuhugi, kuvatakse loendis, et saaksite ühe käsitsi vahendaja alla paigutada, nii rakenduses kui MCP kaudu.
+- Rohkem Ühendkuningriigi vahendajaid, veel kolm asutust (Indoneesia, Taiwan, Hongkong) ja kaebusehoiatused, näiteks Türgi ja Jaapani esitamisreeglid, teie enda keeles.
+- CI-s asetuskontroll, mis laadib saidi ja rakenduse kõigis 35 keeles ning ebaõnnestub, kui tekst on ära lõigatud või ulatub üle serva.
 - Vastused, mis küsivad mobiilset reklaamitunnust, märgitakse ning saate vastata seda kellelegi teisele saatmata (3.5).
 - Kontode kustutamise kontrollnimekiri koos lingiga iga teenuse enda kustutuslehele.
 - [Interaktiivne demo](/try/et/) väljamõeldud andmetega, 35 keeles.

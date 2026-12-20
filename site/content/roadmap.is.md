@@ -26,10 +26,15 @@ Stór útgáfa, því báðir liðirnir hér að neðan verða hluti af [stöðu
 
 - **Hönnunarkerfi.** Skjalfest safn íhluta og tákna (tokens), stílleiðbeiningasíða sem sýnir hvern íhlut í öllum ástöndum og aðgengisathugun í CI. Viðmótið á þegar hlutina; þetta myndi skrá þá og halda þeim samræmdum.
 - **Stillingar viðmóts.** Fleiri valkostir um útlit og hegðun viðmótsins. Hverjir það verða er opið; segðu okkur í Discussions.
-- **Mac App Store, iPhone og iPad.** Í skoðun. Mac-forrit í einangruðu umhverfi (sandbox) utan um vefviðmótið gæti takmarkað sjálfvirkni vafra og tímasettar keyrslur. iPhone og iPad eru erfiðari: iOS leyfir ekki forriti að keyra í bakgrunni eins og Delistd fylgist með pósthólfinu þínu, svo þetta yrði annað forrit en ekki flutningur. Enn sem komið er er þetta rannsókn.
+- **Mac App Store, iPhone og iPad.** Í skoðun. Mac-forrit í einangruðu umhverfi (sandbox) utan um vefviðmótið gæti takmarkað sjálfvirkni vafra og tímasettar keyrslur. iPhone og iPad eru erfiðari: iOS leyfir ekki forriti að keyra í bakgrunni eins og Delistd fylgist með pósthólfinu þínu, svo þetta yrði annað forrit en ekki flutningur. Enn sem komið er er þetta rannsókn. Undirritaðar og notariseraðar niðurhalsskrár utan verslunarinnar koma fyrst; verslunin sjálf er áfram rannsókn.
 
 ## Nýlega gefið út
 
+- Bréf fyrir Bretland og Hong Kong, svo hvert þeirra 19 landa sem hafa staðbundin persónuverndarlög fái bréf fyrir sín eigin lög (3.7).
+- Ítrekunarbréf þegar gagnamiðlari hefur ekki svarað innan frests, þar á meðal tyrknesk KVKK-útgáfa, og valkostur um að senda aðeins nafn þitt, netfang og land.
+- Svör frá öðru léni, eða frá undirléni gagnamiðlarans sjálfs, eru tengd réttri beiðni. Svör sem passa við ekkert eru birt á lista svo þú getir skráð eitt undir gagnamiðlara handvirkt, í forritinu og í gegnum MCP.
+- Fleiri breskir gagnamiðlarar, þrjú yfirvöld til viðbótar (Indónesía, Taívan, Hong Kong) og kvörtunarviðvaranir, eins og tyrknesku og japönsku skilareglurnar, á þínu eigin tungumáli.
+- Útlitsathugun í CI sem hleður vefinn og forritið á öllum 35 tungumálunum og fellur ef texti er skorinn af eða flæðir yfir.
 - Svör sem biðja um auglýsingaauðkenni í farsíma eru merkt og þú getur svarað án þess að senda það til nokkurs annars (3.5).
 - Gátlistinn til að eyða aðgöngum, með tengli á eyðingarsíðu hverrar þjónustu.
 - [Gagnvirk sýnikennsla](/try/is/) með tilbúnum gögnum, á 35 tungumálum.
