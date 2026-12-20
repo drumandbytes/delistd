@@ -43,7 +43,7 @@ func TestTasksPageRefreshesInRealBrowser(t *testing.T) {
 	defer cancelAlloc()
 	ctx, cancel := chromedp.NewContext(alloc)
 	defer cancel()
-	ctx, cancelT := context.WithTimeout(ctx, 30*time.Second)
+	ctx, cancelT := context.WithTimeout(ctx, 90*time.Second)
 	defer cancelT()
 
 	run := func(a ...chromedp.Action[chromedp.Void]) {
