@@ -116,9 +116,7 @@ func load(path string, decrypt bool) (*Config, error) {
 	if legacyKey && !saved && !reencryptLegacy(path, raw, &cfg) {
 		deprecate.Warn(os.Stderr, "legacy-key", deprecate.LegacyKey)
 	}
-	if deprecate.GlobalWithOthers(cfg.Options.Regions) {
-		deprecate.Warn(os.Stderr, "global-regions", deprecate.GlobalRegions)
-	}
+	deprecate.CheckRegions(os.Stderr, cfg.Options.Regions)
 	cfg.applyInboxDefaults()
 	return &cfg, nil
 }

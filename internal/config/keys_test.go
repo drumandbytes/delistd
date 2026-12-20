@@ -185,3 +185,10 @@ func TestAIGate(t *testing.T) {
 		t.Errorf("opted in, SkippedCategories = %v", got)
 	}
 }
+
+func TestSkippedCategoriesNilConfig(t *testing.T) {
+	var c *Config
+	if got := c.SkippedCategories(nil, nil); len(got) != 1 || got[0] != AIProviderCategory {
+		t.Errorf("nil config skips %v, want just the AI gate", got)
+	}
+}
