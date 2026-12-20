@@ -13,7 +13,7 @@ The picker is in the footer of every page. Without a choice Delistd uses your br
 
 ## Removal letters: 24 languages
 
-The GDPR letter exists in English and in Czech, Danish, German, Spanish, Estonian, Finnish, French, Italian, Dutch, Norwegian, Polish, Portuguese, Slovak, Swedish, Bulgarian, Greek, Croatian, Hungarian, Lithuanian, Latvian, Romanian, Slovenian and Icelandic. Each broker entry in the list can name the language it works in, and the letter goes out in that language when a translation exists, otherwise in English. The language that was sent is stored with the request, so the evidence report shows the letter that really went out. The California, Colorado and generic letters are English. The Brazilian, Mexican, Argentine and South African letters are written in their country's language.
+The GDPR letter exists in English and in Czech, Danish, German, Spanish, Estonian, Finnish, French, Italian, Dutch, Norwegian, Polish, Portuguese, Slovak, Swedish, Bulgarian, Greek, Croatian, Hungarian, Lithuanian, Latvian, Romanian, Slovenian and Icelandic. Each broker entry in the list can name the language it works in, and the letter goes out in that language when a translation exists, otherwise in English. The language that was sent is stored with the request, so the evidence report shows the letter that really went out. The California, Colorado and generic letters are English. The other local-law letters are written in their country's language, except the UK, South African and Singapore ones, which are English.
 
 ## Complaint letters: 24 languages
 

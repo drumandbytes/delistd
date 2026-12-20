@@ -24,7 +24,7 @@ The `ccpa`, `cpa` and `generic` letters, custom templates and the website's guid
 
 ## Complaint letters
 
-`delistd complaint` (History, Complaint letters in the web UI) writes the Article 77 complaint in the language of the authority it goes to. There are 24 languages: English, Bulgarian, Croatian, Czech, Danish, Dutch, Estonian, Finnish, French, German, Greek, Hungarian, Icelandic, Italian, Latvian, Lithuanian, Norwegian, Polish, Portuguese, Romanian, Slovak, Slovenian, Spanish and Swedish. Belgium and Switzerland fall back to English because they are multilingual. `--lang xx` picks a language, `--lang en` forces English. Brazil, Mexico, Argentina and South Africa get a separate complaint letter chosen by the template the request used. Authorities may not accept every language: check the authority's site and send the English version if in doubt.
+`delistd complaint` (History, Complaint letters in the web UI) writes the Article 77 complaint in the language of the authority it goes to. There are 24 languages: English, Bulgarian, Croatian, Czech, Danish, Dutch, Estonian, Finnish, French, German, Greek, Hungarian, Icelandic, Italian, Latvian, Lithuanian, Norwegian, Polish, Portuguese, Romanian, Slovak, Slovenian, Spanish and Swedish. Belgium and Switzerland fall back to English because they are multilingual. `--lang xx` picks a language, `--lang en` forces English. A profile in Brazil, Mexico, Argentina, South Africa, Japan, South Korea, Turkey, Russia, mainland China, Malaysia, Vietnam, Saudi Arabia, the United Arab Emirates or Egypt has a separate complaint letter, chosen by the template the request used. Authorities may not accept every language: check the authority's site and send the English version if in doubt.
 
 ## The website and docs
 
