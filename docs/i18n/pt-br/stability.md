@@ -31,6 +31,14 @@ Esta página define o que conta como "uma configuração em funcionamento".
 - Os comandos ocultos, como `guides`, o gerador de páginas do site do projeto.
 - Os pacotes Go em `internal/`. O Delistd é um programa, não uma biblioteca.
 
+## O que vai deixar de existir no Delistd 4.0
+
+Estes itens ainda funcionam nas 3.x. O Delistd exibe um aviso sobre cada um, e só quando ele se aplica à sua configuração (a página Configurações mostra também o primeiro e o terceiro). Uma configuração que já está atualizada não vê nada.
+
+- **`global` junto de outras regiões** em `options.regions` ou `--region`, como `[eu, global]`. Hoje, `global` faz a lista corresponder a todos os brokers. Na 4.0 ele deixa de fazer isso, então `[eu, global]` se comporta como `[eu]`. Remova `global` se você queria apenas a UE; os brokers globais já estão incluídos para qualquer conjunto de regiões, e uma lista vazia continua significando todos.
+- **Arquivos de configuração 1.x e o antigo nome Eraser.** A 4.0 deixa de converter um `config.yaml` 1.x (qualquer carregamento 3.x já faz isso e mantém `config.yaml.1x.bak`), deixa de ler uma senha de e-mail selada com a antiga chave `eraser/config-secret/v1` e deixa de detectar um agendamento do sistema instalado com o nome Eraser. Um carregamento 3.x salva essa senha de novo com a chave atual por conta própria; se não puder (configuração somente leitura ou protegida por senha), digite a senha novamente em Configurações ou com `delistd init`. Substitua um agendamento antigo com `delistd schedule install`.
+- **O diretório de dados `~/.eraser`.** A 4.0 só procura em `~/.delistd`. Se o aviso disser que seus dados estão em `~/.eraser`, execute `mv ~/.eraser ~/.delistd`.
+
 ## A mudança de nome de Eraser para Delistd
 
 O projeto mudou de nome de Eraser para Delistd na 2.3. Todos os nomes antigos continuaram funcionando durante a 2.x. A 3.0 removeu o comando `eraser`, as variáveis de ambiente `ERASER_*` e a tag de imagem `ghcr.io/drumandbytes/eraser`; [upgrading-to-3.0.md](upgrading-to-3.0.md) lista o que alterar. Dois redirecionamentos permanecem: `eraser.drumandbytes.dev` para `delistd.dev` (caminho preservado) e o cask do Homebrew `eraser`, que o tap renomeia para `delistd`.

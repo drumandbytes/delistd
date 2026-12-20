@@ -32,6 +32,14 @@ Ova stranica definira što se smatra "postojećim postavljanjem".
 - Skrivene naredbe, poput `guides`, generatora stranica projektne web-stranice.
 - Go paketi pod `internal/`. Delistd je program, a ne biblioteka.
 
+## Uklanja se u Delistdu 4.0
+
+Ovo i dalje radi u 3.x. Delistd ispisuje napomenu o svakoj stavci, i to samo kada se odnosi na vaše postavljanje (stranica Postavke prikazuje i prvu i treću). Postavljanje koje je već ažurno ne vidi ništa.
+
+- **`global` uz druge regije** u `options.regions` ili `--region`, na primjer `[eu, global]`. Danas `global` čini da popis obuhvaća sve posrednike. U 4.0 to više ne čini, pa se `[eu, global]` ponaša kao `[eu]`. Uklonite `global` ako ste mislili samo na EU; globalni posrednici već su uključeni za bilo koji skup regija, a prazan popis i dalje znači sve.
+- **Konfiguracijske datoteke 1.x i stari naziv Eraser.** 4.0 prestaje pretvarati `config.yaml` iz 1.x (svako učitavanje u 3.x to već radi i čuva `config.yaml.1x.bak`), prestaje čitati lozinku e-pošte zapečaćenu starim ključem `eraser/config-secret/v1` i prestaje prepoznavati raspored operacijskog sustava instaliran pod nazivom Eraser. Učitavanje u 3.x samo ponovno sprema takvu lozinku pod trenutačnim ključem; ako to ne uspije (konfiguracija samo za čitanje ili zaštićena zaporkom), ponovno unesite lozinku u Postavkama ili naredbom `delistd init`. Stari raspored zamijenite naredbom `delistd schedule install`.
+- **Direktorij podataka `~/.eraser`.** 4.0 traži samo u `~/.delistd`. Ako napomena kaže da su vaši podaci u `~/.eraser`, pokrenite `mv ~/.eraser ~/.delistd`.
+
 ## Preimenovanje Eraser → Delistd
 
 Projekt je preimenovan iz Eraser u Delistd u verziji 2.3. Svako staro ime nastavilo je raditi kroz 2.x. Verzija 3.0 uklonila je naredbu `eraser`, varijable okoline `ERASER_*` i oznaku slike `ghcr.io/drumandbytes/eraser`; [upgrading-to-3.0.md](upgrading-to-3.0.md) navodi što treba promijeniti. Ostala su dva preusmjeravanja: `eraser.drumandbytes.dev` na `delistd.dev` (putanja se čuva) i Homebrew cask `eraser`, koji tap preimenuje u `delistd`.

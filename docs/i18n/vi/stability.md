@@ -32,6 +32,14 @@ Trang này định nghĩa thế nào được tính là “một thiết lập �
 - Các lệnh ẩn, chẳng hạn `guides`, trình tạo trang của trang web dự án.
 - Các gói Go dưới `internal/`. Delistd là một chương trình, không phải một thư viện.
 
+## Sẽ bị loại bỏ trong Delistd 4.0
+
+Những mục này vẫn hoạt động trong 3.x. Delistd in một ghi chú về từng mục, và chỉ khi nó áp dụng cho thiết lập của bạn (trang Cài đặt cũng hiển thị mục thứ nhất và thứ ba). Một thiết lập đã cập nhật sẽ không thấy gì.
+
+- **`global` đi cùng các khu vực khác** trong `options.regions` hoặc `--region`, chẳng hạn `[eu, global]`. Hiện nay `global` khiến danh sách khớp với mọi nhà môi giới. Trong 4.0 nó không còn làm vậy, nên `[eu, global]` hoạt động như `[eu]`. Hãy xóa `global` nếu ý của bạn chỉ là EU; các nhà môi giới global đã được bao gồm sẵn cho mọi tập khu vực, và một danh sách rỗng vẫn có nghĩa là tất cả mọi người.
+- **Tệp cấu hình 1.x và tên Eraser cũ.** 4.0 ngừng chuyển đổi `config.yaml` của 1.x (mọi lần tải trong 3.x đã làm việc này và giữ lại `config.yaml.1x.bak`), ngừng đọc mật khẩu email được niêm phong dưới khóa cũ `eraser/config-secret/v1`, và ngừng phát hiện lịch hệ điều hành được cài đặt dưới tên Eraser. Một lần tải trong 3.x tự lưu lại mật khẩu như vậy dưới khóa hiện tại; nếu không thể (cấu hình chỉ đọc hoặc được bảo vệ bằng cụm mật khẩu), hãy nhập lại mật khẩu trong Cài đặt hoặc bằng `delistd init`. Hãy thay lịch cũ bằng `delistd schedule install`.
+- **Thư mục dữ liệu `~/.eraser`.** 4.0 chỉ tìm trong `~/.delistd`. Nếu ghi chú cho biết dữ liệu của bạn nằm trong `~/.eraser`, hãy chạy `mv ~/.eraser ~/.delistd`.
+
 ## Việc đổi tên Eraser → Delistd
 
 Dự án được đổi tên từ Eraser thành Delistd ở bản 2.3. Mọi tên cũ vẫn hoạt động suốt 2.x. Bản 3.0 đã gỡ lệnh `eraser`, các biến môi trường `ERASER_*` và thẻ image `ghcr.io/drumandbytes/eraser`; [upgrading-to-3.0.md](upgrading-to-3.0.md) liệt kê những gì cần thay đổi. Còn lại hai chuyển hướng: `eraser.drumandbytes.dev` đến `delistd.dev` (giữ nguyên đường dẫn) và cask Homebrew `eraser`, mà tap đã đổi tên thành `delistd`.

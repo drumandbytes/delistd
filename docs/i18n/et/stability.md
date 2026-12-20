@@ -31,6 +31,14 @@ See leht defineerib, mida loetakse "toimivaks seadistuseks".
 - Peidetud käsud, nagu `guides`, projekti veebisaidi lehtede generaator.
 - Go paketid kataloogi `internal/` all. Delistd on programm, mitte teek.
 
+## Delistd 4.0-s kaob
+
+Need töötavad 3.x-s veel. Delistd kuvab iga kohta märkuse ja ainult siis, kui see teie seadistust puudutab (Seadete leht näitab esimest ja kolmandat samuti). Ajakohane seadistus ei näe midagi.
+
+- **`global` koos teiste piirkondadega** valikus `options.regions` või `--region`, nt `[eu, global]`. Praegu muudab `global` nimekirja nii, et see vastab kõigile vahendajatele. 4.0-s see enam nii ei tee, seega `[eu, global]` käitub nagu `[eu]`. Eemaldage `global`, kui mõtlesite ainult ELi; globaalsed vahendajad on mis tahes piirkondade komplekti puhul juba kaasatud ja tühi nimekiri tähendab endiselt kõiki.
+- **1.x seadistusfailid ja vana Eraseri nimi.** 4.0 lõpetab 1.x `config.yaml` teisendamise (iga 3.x laadimine teeb seda juba ja säilitab faili `config.yaml.1x.bak`), lõpetab vana võtme `eraser/config-secret/v1` all krüptitud e-posti parooli lugemise ning lõpetab Eraseri nime all paigaldatud OS-i ajastuse tuvastamise. 3.x laadimine salvestab sellise parooli ise praeguse võtmega uuesti; kui see ei õnnestu (kirjutuskaitstud või paroolifraasiga kaitstud seadistus), sisestage parool uuesti Seadetes või käsuga `delistd init`. Asendage vana ajastus käsuga `delistd schedule install`.
+- **Andmekaust `~/.eraser`.** 4.0 otsib ainult kaustast `~/.delistd`. Kui märkus ütleb, et teie andmed on kaustas `~/.eraser`, käivitage `mv ~/.eraser ~/.delistd`.
+
 ## Ümbernimetamine Eraser → Delistd
 
 Projekt nimetati 2.3-s Eraserist ümber Delistdiks. Iga vana nimi töötas edasi kogu 2.x vältel. 3.0 eemaldas käsu `eraser`, keskkonnamuutujad `ERASER_*` ja pildi sildi `ghcr.io/drumandbytes/eraser`; [upgrading-to-3.0.md](upgrading-to-3.0.md) loetleb, mida muuta. Alles on kaks ümbersuunamist: `eraser.drumandbytes.dev` aadressile `delistd.dev` (tee säilitatud) ja Homebrew cask `eraser`, mille tap nimetab ümber `delistd`-iks.

@@ -32,6 +32,14 @@ Delistd 遵循[语义化版本](https://semver.org/)。可能破坏现有可用�
 - 隐藏命令，例如 `guides`，即项目网站的页面生成器。
 - `internal/` 下的 Go 包。Delistd 是一个程序，而不是一个库。
 
+## 将在 Delistd 4.0 中移除
+
+以下各项在 3.x 中仍可使用。Delistd 会为每一项打印一条提示，并且只在它适用于您的设置时才打印（设置页面也会显示第一项和第三项）。已经是最新的设置不会看到任何提示。
+
+- **`global` 与其他地区并列**，出现在 `options.regions` 或 `--region` 中，例如 `[eu, global]`。目前 `global` 会让列表匹配所有经纪商。在 4.0 中它不再如此，因此 `[eu, global]` 的效果与 `[eu]` 相同。如果您只想选择 EU，请删除 `global`；无论选择哪个地区组合，global 经纪商本来就已包含在内，空列表仍表示所有人。
+- **1.x 配置文件和旧的 Eraser 名称。** 4.0 不再转换 1.x 的 `config.yaml`（3.x 中的每次加载已经会这样做，并保留 `config.yaml.1x.bak`），不再读取用旧的 `eraser/config-secret/v1` 密钥加密保存的邮箱密码，也不再检测以 Eraser 名称安装的系统计划任务。3.x 的加载会自动用当前密钥重新保存这样的密码；如果无法保存（配置为只读或受口令保护），请在设置中或通过 `delistd init` 重新输入密码。请用 `delistd schedule install` 替换旧的计划任务。
+- **`~/.eraser` 数据目录。** 4.0 只在 `~/.delistd` 中查找。如果提示说您的数据位于 `~/.eraser`，请运行 `mv ~/.eraser ~/.delistd`。
+
 ## 从 Eraser 到 Delistd 的更名
 
 该项目在 2.3 中从 Eraser 更名为 Delistd。每个旧名称在整个 2.x 期间都保持可用。3.0 移除了 `eraser` 命令、`ERASER_*` 环境变量和 `ghcr.io/drumandbytes/eraser` 镜像标签；[upgrading-to-3.0.md](upgrading-to-3.0.md) 列出了需要更改的内容。还保留了两个重定向：`eraser.drumandbytes.dev` 到 `delistd.dev`（保留路径），以及 `eraser` Homebrew cask，由 tap 将其重命名为 `delistd`。

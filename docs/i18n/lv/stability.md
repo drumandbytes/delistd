@@ -32,6 +32,14 @@ Delistd ievēro [semantisko versiju numerāciju](https://semver.org/). Izmaiņai
 - Slēptās komandas, piemēram, `guides`, projekta vietnes lapu ģenerators.
 - Go pakotnes zem `internal/`. Delistd ir programma, nevis bibliotēka.
 
+## Delistd 4.0 tiks noņemts
+
+Šīs lietas 3.x versijās vēl darbojas. Delistd par katru izdrukā piezīmi, un tikai tad, ja tas attiecas uz Jūsu iestatījumiem (iestatījumu lapa rāda arī pirmo un trešo). Ja iestatījumi jau ir aktuāli, neko neredzēsiet.
+
+- **`global` blakus citiem reģioniem** `options.regions` vai `--region`, piemēram, `[eu, global]`. Šobrīd `global` liek sarakstam atbilst visiem brokeriem. 4.0 versijā tā vairs nebūs, tāpēc `[eu, global]` darbosies kā `[eu]`. Noņemiet `global`, ja bijāt domājis tikai ES; globālie brokeri jau ir iekļauti jebkurai reģionu kopai, un tukšs saraksts joprojām nozīmē visus.
+- **1.x konfigurācijas faili un vecais Eraser nosaukums.** 4.0 vairs nepārveido 1.x `config.yaml` (jebkura 3.x ielāde to jau dara un saglabā `config.yaml.1x.bak`), vairs nelasa pasta paroli, kas aizzīmogota ar veco `eraser/config-secret/v1` atslēgu, un vairs neatpazīst OS grafiku, kas instalēts ar Eraser nosaukumu. 3.x ielāde šādu paroli pati atkārtoti saglabā ar pašreizējo atslēgu; ja tas neizdodas (konfigurācija tikai lasāma vai aizsargāta ar paroles frāzi), ievadiet paroli vēlreiz iestatījumos vai ar `delistd init`. Veco grafiku aizstājiet ar `delistd schedule install`.
+- **Datu direktorija `~/.eraser`.** 4.0 meklē tikai `~/.delistd`. Ja piezīmē teikts, ka Jūsu dati atrodas `~/.eraser`, izpildiet `mv ~/.eraser ~/.delistd`.
+
 ## Pārdēvēšana no Eraser uz Delistd
 
 Projekts tika pārdēvēts no Eraser uz Delistd versijā 2.3. Visi vecie nosaukumi turpināja darboties visā 2.x. 3.0 noņēma komandu `eraser`, vides mainīgos `ERASER_*` un `ghcr.io/drumandbytes/eraser` attēla birku; [upgrading-to-3.0.md](upgrading-to-3.0.md) uzskaita, ko mainīt. Palikuši divi novirzījumi: `eraser.drumandbytes.dev` uz `delistd.dev` (ceļš saglabāts) un Homebrew cask `eraser`, ko tap pārdēvē par `delistd`.

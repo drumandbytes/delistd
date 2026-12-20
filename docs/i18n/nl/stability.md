@@ -31,6 +31,14 @@ Deze pagina definieert wat telt als "een werkende installatie".
 - Verborgen opdrachten, zoals `guides`, de paginagenerator van de projectwebsite.
 - Go-pakketten onder `internal/`. Delistd is een programma, geen bibliotheek.
 
+## Verdwijnt in Delistd 4.0
+
+Deze dingen werken nog in 3.x. Delistd toont bij elk ervan een melding, en alleen wanneer die voor uw installatie geldt (de pagina Instellingen toont ook de eerste en de derde). Een installatie die al actueel is, ziet niets.
+
+- **`global` naast andere regio's** in `options.regions` of `--region`, zoals `[eu, global]`. Nu laat `global` de lijst met elke databroker overeenkomen. In 4.0 doet het dat niet meer, dus `[eu, global]` gedraagt zich als `[eu]`. Verwijder `global` als u alleen EU bedoelde; globale databrokers zijn al inbegrepen bij elke regioset, en een lege lijst betekent nog steeds iedereen.
+- **1.x-configuratiebestanden en de oude naam Eraser.** 4.0 converteert een 1.x-`config.yaml` niet meer (elke 3.x-laadactie doet dat al en bewaart `config.yaml.1x.bak`), leest geen mailwachtwoord meer dat onder de oude sleutel `eraser/config-secret/v1` is verzegeld, en detecteert geen OS-planning meer die onder de naam Eraser is geïnstalleerd. Een 3.x-laadactie slaat zo'n wachtwoord zelf opnieuw op onder de huidige sleutel; lukt dat niet (alleen-lezen of met wachtwoordzin beveiligde configuratie), voer het wachtwoord dan opnieuw in bij Instellingen of met `delistd init`. Vervang een oude planning met `delistd schedule install`.
+- **De gegevensmap `~/.eraser`.** 4.0 kijkt alleen in `~/.delistd`. Als de melding zegt dat uw gegevens in `~/.eraser` staan, voer dan `mv ~/.eraser ~/.delistd` uit.
+
 ## De hernoeming van Eraser naar Delistd
 
 Het project is in 2.3 van Eraser naar Delistd hernoemd. Elke oude naam bleef werken gedurende 2.x. 3.0 verwijderde de opdracht `eraser`, de omgevingsvariabelen `ERASER_*` en de imagetag `ghcr.io/drumandbytes/eraser`; [upgrading-to-3.0.md](upgrading-to-3.0.md) noemt wat u moet wijzigen. Twee doorverwijzingen blijven: `eraser.drumandbytes.dev` naar `delistd.dev` (pad behouden) en de Homebrew-cask `eraser`, die de tap hernoemt naar `delistd`.

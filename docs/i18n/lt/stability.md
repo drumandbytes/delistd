@@ -32,6 +32,14 @@ Delistd laikosi [semantinio versijavimo](https://semver.org/). Pakeitimui, galin
 - Paslėptos komandos, pvz., `guides`, projekto svetainės puslapių generatorius.
 - Go paketai po `internal/`. Delistd yra programa, o ne biblioteka.
 
+## Išnyks Delistd 4.0
+
+Šios funkcijos 3.x versijose dar veikia. Delistd apie kiekvieną išveda pranešimą, ir tik tada, kai tai taikoma Jūsų sąrankai (nustatymų puslapis rodo ir pirmąją bei trečiąją). Jei sąranka jau atnaujinta, nieko nematysite.
+
+- **`global` šalia kitų regionų** `options.regions` arba `--region`, pavyzdžiui, `[eu, global]`. Šiuo metu `global` priverčia sąrašą atitikti visus tarpininkus. 4.0 versijoje to nebebus, todėl `[eu, global]` veiks kaip `[eu]`. Pašalinkite `global`, jei turėjote omenyje tik ES; globalūs tarpininkai jau įtraukti bet kuriam regionų rinkiniui, o tuščias sąrašas ir toliau reiškia visus.
+- **1.x konfigūracijos failai ir senasis Eraser pavadinimas.** 4.0 nebekonvertuoja 1.x `config.yaml` (bet kuris 3.x įkėlimas tai jau padaro ir palieka `config.yaml.1x.bak`), nebeskaito pašto slaptažodžio, užšifruoto senuoju `eraser/config-secret/v1` raktu, ir nebeaptinka OS tvarkaraščio, įdiegto Eraser pavadinimu. 3.x įkėlimas pats iš naujo išsaugo tokį slaptažodį dabartiniu raktu; jei nepavyksta (konfigūracija tik skaitoma arba apsaugota slaptafraze), iš naujo įveskite slaptažodį nustatymuose arba per `delistd init`. Seną tvarkaraštį pakeiskite per `delistd schedule install`.
+- **Duomenų katalogas `~/.eraser`.** 4.0 žiūri tik į `~/.delistd`. Jei pranešime sakoma, kad Jūsų duomenys yra `~/.eraser`, vykdykite `mv ~/.eraser ~/.delistd`.
+
 ## Pervadinimas Eraser → Delistd
 
 Projektas pervadintas iš Eraser į Delistd versijoje 2.3. Visi seni pavadinimai veikė per visą 2.x. 3.0 pašalino komandą `eraser`, aplinkos kintamuosius `ERASER_*` ir vaizdo žymą `ghcr.io/drumandbytes/eraser`; [upgrading-to-3.0.md](upgrading-to-3.0.md) išvardija, ką pakeisti. Liko du nukreipimai: `eraser.drumandbytes.dev` į `delistd.dev` (kelias išsaugomas) ir Homebrew cask `eraser`, kurį tap pervadina į `delistd`.

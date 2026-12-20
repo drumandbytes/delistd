@@ -32,6 +32,14 @@ Halaman ini mentakrifkan apa yang dikira sebagai "persediaan yang berfungsi".
 - Perintah tersembunyi, seperti `guides`, penjana halaman laman web projek.
 - Pakej Go di bawah `internal/`. Delistd ialah program, bukan perpustakaan.
 
+## Akan dihentikan dalam Delistd 4.0
+
+Perkara ini masih berfungsi dalam 3.x. Delistd mencetak nota tentang setiap satu, dan hanya apabila ia berkaitan dengan persediaan anda (halaman Tetapan turut menunjukkan yang pertama dan ketiga). Persediaan yang sudah terkini tidak akan melihat apa-apa.
+
+- **`global` di sebelah wilayah lain** dalam `options.regions` atau `--region`, seperti `[eu, global]`. Pada masa ini `global` menjadikan senarai sepadan dengan setiap broker. Dalam 4.0 ia tidak lagi berbuat demikian, jadi `[eu, global]` berkelakuan seperti `[eu]`. Buang `global` jika anda hanya maksudkan EU; broker global sudah disertakan untuk sebarang set wilayah, dan senarai kosong masih bermaksud semua orang.
+- **Fail konfigurasi 1.x dan nama Eraser yang lama.** 4.0 tidak lagi menukar `config.yaml` 1.x (sebarang pemuatan 3.x sudah melakukannya dan menyimpan `config.yaml.1x.bak`), tidak lagi membaca kata laluan mel yang dimeterai di bawah kunci lama `eraser/config-secret/v1`, dan tidak lagi mengesan jadual OS yang dipasang di bawah nama Eraser. Pemuatan 3.x menyimpan semula kata laluan sedemikian di bawah kunci semasa dengan sendirinya; jika tidak boleh (konfigurasi baca sahaja atau dilindungi frasa laluan), masukkan semula kata laluan dalam Tetapan atau dengan `delistd init`. Gantikan jadual lama dengan `delistd schedule install`.
+- **Direktori data `~/.eraser`.** 4.0 hanya mencari dalam `~/.delistd`. Jika nota menyatakan data anda berada di `~/.eraser`, jalankan `mv ~/.eraser ~/.delistd`.
+
 ## Penamaan semula Eraser → Delistd
 
 Projek ini dinamakan semula daripada Eraser kepada Delistd dalam 2.3. Setiap nama lama terus berfungsi sepanjang 2.x. 3.0 mengalih keluar perintah `eraser`, pemboleh ubah persekitaran `ERASER_*` dan teg imej `ghcr.io/drumandbytes/eraser`; [upgrading-to-3.0.md](upgrading-to-3.0.md) menyenaraikan apa yang perlu diubah. Dua ubah hala kekal: `eraser.drumandbytes.dev` ke `delistd.dev` (laluan dikekalkan) dan cask Homebrew `eraser`, yang dinamakan semula oleh tap kepada `delistd`.

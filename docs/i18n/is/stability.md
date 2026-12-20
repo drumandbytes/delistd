@@ -32,6 +32,14 @@ Delistd fylgir [semantic versioning](https://semver.org/). Breyting sem gæti br
 - Faldar skipanir, svo sem `guides`, síðugerðarforrit vefs verkefnisins.
 - Go-pakkar undir `internal/`. Delistd er forrit, ekki forritasafn.
 
+## Hverfur í Delistd 4.0
+
+Þetta virkar enn í 3.x. Delistd birtir athugasemd um hvert atriði, og aðeins þegar það á við uppsetningu þína (stillingasíðan sýnir líka fyrsta og þriðja atriðið). Uppsetning sem er þegar uppfærð sér ekkert.
+
+- **`global` við hliðina á öðrum svæðum** í `options.regions` eða `--region`, til dæmis `[eu, global]`. Í dag lætur `global` listann samsvara öllum gagnamiðlurum. Í 4.0 hættir það, svo `[eu, global]` hegðar sér eins og `[eu]`. Fjarlægðu `global` ef þú áttir aðeins við ESB; alþjóðlegir gagnamiðlarar eru nú þegar með fyrir hvaða svæðisstillingu sem er, og tómur listi þýðir áfram alla.
+- **1.x-stillingaskrár og gamla Eraser-nafnið.** 4.0 hættir að umbreyta 1.x `config.yaml` (sérhver hleðsla í 3.x gerir það nú þegar og geymir `config.yaml.1x.bak`), hættir að lesa tölvupóstlykilorð sem er innsiglað með gamla lyklinum `eraser/config-secret/v1` og hættir að greina tímasetningu stýrikerfis sem sett var upp undir Eraser-nafninu. Hleðsla í 3.x vistar slíkt lykilorð sjálfkrafa aftur undir núverandi lykli; ef það tekst ekki (stillingar skrifvarðar eða varðar með aðgangssetningu) skaltu slá lykilorðið inn aftur í stillingunum eða með `delistd init`. Skiptu gamalli tímasetningu út með `delistd schedule install`.
+- **Gagnamappan `~/.eraser`.** 4.0 leitar aðeins í `~/.delistd`. Ef athugasemdin segir að gögnin þín séu í `~/.eraser` skaltu keyra `mv ~/.eraser ~/.delistd`.
+
 ## Endurnefningin Eraser → Delistd
 
 Verkefnið var endurnefnt úr Eraser í Delistd í 2.3. Öll gömlu nöfnin héldu áfram að virka út 2.x. 3.0 fjarlægði `eraser`-skipunina, `ERASER_*`-umhverfisbreyturnar og `ghcr.io/drumandbytes/eraser`-myndmerkið; [upgrading-to-3.0.md](upgrading-to-3.0.md) telur upp hvað þarf að breyta. Tvær tilvísanir eru eftir: `eraser.drumandbytes.dev` á `delistd.dev` (slóð varðveitt) og `eraser` Homebrew-cask, sem tap-ið endurnefnir í `delistd`.

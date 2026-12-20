@@ -31,6 +31,14 @@ Tato stránka definuje, co se považuje za „funkční nastavení“.
 - Skryté příkazy, například `guides`, generátor stránek webu projektu.
 - Balíčky Go pod `internal/`. Delistd je program, ne knihovna.
 
+## Co v Delistd 4.0 zaniká
+
+Tyto věci v 3.x stále fungují. Delistd o každé z nich vypíše upozornění, a to jen tehdy, když se týká vašeho nastavení (stránka Nastavení ukazuje také první a třetí). Nastavení, které je už aktuální, nic nezobrazí.
+
+- **`global` vedle dalších regionů** v `options.regions` nebo `--region`, například `[eu, global]`. Dnes `global` způsobí, že seznam odpovídá všem zprostředkovatelům. Ve verzi 4.0 to přestane platit, takže `[eu, global]` se bude chovat jako `[eu]`. Odeberte `global`, pokud jste měli na mysli jen EU; globální zprostředkovatelé jsou už zahrnuti při jakékoli volbě regionů a prázdný seznam stále znamená všechny.
+- **Konfigurační soubory 1.x a starý název Eraser.** Verze 4.0 přestane převádět `config.yaml` z 1.x (každé načtení v 3.x to už dělá a ponechá `config.yaml.1x.bak`), přestane číst heslo k poště zapečetěné starým klíčem `eraser/config-secret/v1` a přestane rozpoznávat plán operačního systému nainstalovaný pod názvem Eraser. Načtení v 3.x takové heslo samo znovu uloží pod aktuálním klíčem; pokud to nejde (konfigurace jen pro čtení nebo chráněná přístupovou frází), zadejte heslo znovu v Nastavení nebo pomocí `delistd init`. Starý plán nahraďte příkazem `delistd schedule install`.
+- **Datový adresář `~/.eraser`.** Verze 4.0 hledá jen v `~/.delistd`. Pokud upozornění říká, že vaše data jsou v `~/.eraser`, spusťte `mv ~/.eraser ~/.delistd`.
+
 ## Přejmenování Eraser → Delistd
 
 Projekt byl ve verzi 2.3 přejmenován z Eraser na Delistd. Všechny staré názvy fungovaly po celou řadu 2.x. Verze 3.0 odstranila příkaz `eraser`, proměnné prostředí `ERASER_*` a značku obrazu `ghcr.io/drumandbytes/eraser`; [upgrading-to-3.0.md](upgrading-to-3.0.md) uvádí, co změnit. Zůstávají dvě přesměrování: `eraser.drumandbytes.dev` na `delistd.dev` (s ponechanou cestou) a cask Homebrew `eraser`, který tap přejmenovává na `delistd`.

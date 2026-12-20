@@ -31,6 +31,14 @@ Táto stránka definuje, čo sa považuje za „funkčné nastavenie“.
 - Skryté príkazy, napríklad `guides`, generátor stránok webu projektu.
 - Balíky Go v `internal/`. Delistd je program, nie knižnica.
 
+## Čo zaniká v Delistd 4.0
+
+V 3.x to stále funguje. Delistd o každej položke vypíše poznámku, a to iba vtedy, keď sa týka Vášho nastavenia (stránka Nastavenia zobrazuje aj prvú a tretiu). Nastavenie, ktoré je už aktuálne, nevidí nič.
+
+- **`global` popri iných regiónoch** v `options.regions` alebo `--region`, napríklad `[eu, global]`. Dnes `global` spôsobí, že zoznam zodpovedá všetkým sprostredkovateľom. V 4.0 to prestane platiť, takže `[eu, global]` sa bude správať ako `[eu]`. Odstráňte `global`, ak ste mali na mysli iba EÚ; globálni sprostredkovatelia sú už zahrnutí pre každú sadu regiónov a prázdny zoznam stále znamená všetkých.
+- **Konfiguračné súbory 1.x a starý názov Eraser.** 4.0 prestane konvertovať `config.yaml` z verzie 1.x (každé načítanie v 3.x to už robí a ponechá `config.yaml.1x.bak`), prestane čítať heslo k e-mailu zapečatené starým kľúčom `eraser/config-secret/v1` a prestane rozpoznávať plán operačného systému nainštalovaný pod názvom Eraser. Načítanie v 3.x takéto heslo samo znova uloží pod aktuálnym kľúčom; ak sa to nedá (konfigurácia len na čítanie alebo chránená prístupovou frázou), zadajte heslo znova v Nastaveniach alebo pomocou `delistd init`. Starý plán nahraďte príkazom `delistd schedule install`.
+- **Dátový adresár `~/.eraser`.** 4.0 hľadá iba v `~/.delistd`. Ak poznámka hovorí, že Vaše dáta sú v `~/.eraser`, spustite `mv ~/.eraser ~/.delistd`.
+
 ## Premenovanie Eraser → Delistd
 
 Projekt bol v 2.3 premenovaný z Eraser na Delistd. Každý starý názov fungoval počas celej 2.x. Verzia 3.0 odstránila príkaz `eraser`, premenné prostredia `ERASER_*` a značku obrazu `ghcr.io/drumandbytes/eraser`; [upgrading-to-3.0.md](upgrading-to-3.0.md) uvádza, čo zmeniť. Zostávajú dve presmerovania: `eraser.drumandbytes.dev` na `delistd.dev` (cesta sa zachová) a cask Homebrew `eraser`, ktorý tap premenúva na `delistd`.

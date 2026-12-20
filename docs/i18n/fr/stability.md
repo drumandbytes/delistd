@@ -31,6 +31,14 @@ Cette page définit ce qu'est une « installation fonctionnelle ».
 - Les commandes cachées, comme `guides`, le générateur de pages du site web du projet.
 - Les paquets Go sous `internal/`. Delistd est un programme, pas une bibliothèque.
 
+## Ce qui disparaît dans Delistd 4.0
+
+Ces éléments fonctionnent encore en 3.x. Delistd affiche une note pour chacun, et seulement lorsqu'il concerne votre installation (la page Paramètres affiche aussi le premier et le troisième). Une installation déjà à jour ne voit rien.
+
+- **`global` à côté d'autres régions** dans `options.regions` ou `--region`, par exemple `[eu, global]`. Aujourd'hui, `global` fait correspondre la liste à tous les courtiers. En 4.0, ce n'est plus le cas : `[eu, global]` se comporte comme `[eu]`. Retirez `global` si vous ne visiez que l'UE ; les courtiers globaux sont déjà inclus pour n'importe quel ensemble de régions, et une liste vide signifie toujours tout le monde.
+- **Les fichiers de config 1.x et l'ancien nom Eraser.** 4.0 cesse de convertir un `config.yaml` 1.x (tout chargement en 3.x le fait déjà et conserve `config.yaml.1x.bak`), cesse de lire un mot de passe de messagerie scellé sous l'ancienne clé `eraser/config-secret/v1` et cesse de détecter une planification du système installée sous le nom Eraser. Un chargement en 3.x réenregistre seul un tel mot de passe sous la clé actuelle ; s'il n'y parvient pas (config en lecture seule ou protégée par phrase secrète), saisissez de nouveau le mot de passe dans les Paramètres ou avec `delistd init`. Remplacez une ancienne planification avec `delistd schedule install`.
+- **Le répertoire de données `~/.eraser`.** 4.0 ne cherche que dans `~/.delistd`. Si la note indique que vos données se trouvent dans `~/.eraser`, exécutez `mv ~/.eraser ~/.delistd`.
+
 ## Le renommage Eraser → Delistd
 
 Le projet a été renommé d'Eraser en Delistd en 2.3. Tous les anciens noms ont continué de fonctionner tout au long de la 2.x. La 3.0 a supprimé la commande `eraser`, les variables d'environnement `ERASER_*` et l'étiquette d'image `ghcr.io/drumandbytes/eraser` ; [upgrading-to-3.0.md](upgrading-to-3.0.md) liste ce qu'il faut changer. Deux redirections subsistent : `eraser.drumandbytes.dev` vers `delistd.dev` (chemin conservé) et le cask Homebrew `eraser`, que le tap renomme en `delistd`.

@@ -30,6 +30,14 @@ This page defines what counts as "a working setup".
 - Hidden commands, such as `guides`, the project website's page generator.
 - Go packages under `internal/`. Delistd is a program, not a library.
 
+## Going away in Delistd 4.0
+
+These still work in 3.x. Delistd prints a note about each one, and only when it applies to your setup (the Settings page shows the first and third too). A setup that is already current sees nothing.
+
+- **`global` next to other regions** in `options.regions` or `--region`, such as `[eu, global]`. Today `global` makes the list match every broker. In 4.0 it stops doing that, so `[eu, global]` behaves like `[eu]`. Remove `global` if you meant only EU; global brokers are already included for any region set, and an empty list still means everyone.
+- **1.x config files and the old Eraser name.** 4.0 stops converting a 1.x `config.yaml` (any 3.x load already does it and keeps `config.yaml.1x.bak`), stops reading a mail password sealed under the old `eraser/config-secret/v1` key, and stops detecting an OS schedule installed under the Eraser name. A 3.x load re-saves such a password under the current key on its own; if it can't (read-only or passphrase-protected config), re-enter the password in Settings or with `delistd init`. Replace an old schedule with `delistd schedule install`.
+- **The `~/.eraser` data directory.** 4.0 only looks in `~/.delistd`. If the note says your data is in `~/.eraser`, run `mv ~/.eraser ~/.delistd`.
+
 ## The Eraser → Delistd rename
 
 The project was renamed from Eraser to Delistd in 2.3. Every old name kept working through 2.x. 3.0 removed the `eraser` command, the `ERASER_*` environment variables and the `ghcr.io/drumandbytes/eraser` image tag; [upgrading-to-3.0.md](upgrading-to-3.0.md) lists what to change. Two redirects remain: `eraser.drumandbytes.dev` to `delistd.dev` (path preserved) and the `eraser` Homebrew cask, which the tap renames to `delistd`.

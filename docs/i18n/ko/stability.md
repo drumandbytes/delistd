@@ -32,6 +32,14 @@ Delistd는 [유의적 버전](https://semver.org/)을 따릅니다. 잘 작동�
 - 프로젝트 웹사이트의 페이지 생성기인 `guides` 같은 숨겨진 명령.
 - `internal/` 아래의 Go 패키지. Delistd는 라이브러리가 아니라 프로그램입니다.
 
+## Delistd 4.0에서 사라지는 것
+
+아래 항목은 3.x에서는 아직 작동합니다. Delistd는 항목마다 안내를 표시하며, 사용자의 설정에 해당할 때만 표시합니다(설정 페이지에서는 첫 번째와 세 번째도 보여 줍니다). 이미 최신인 설정에서는 아무것도 표시되지 않습니다.
+
+- **다른 지역과 함께 쓴 `global`**: `options.regions` 또는 `--region`에서 `[eu, global]`처럼 지정한 경우. 현재는 `global`이 있으면 목록이 모든 브로커와 일치합니다. 4.0에서는 그렇지 않게 되어 `[eu, global]`이 `[eu]`와 똑같이 동작합니다. EU만 의도하셨다면 `global`을 제거하세요. 전 세계 브로커는 어떤 지역 설정에서도 이미 포함되어 있으며, 빈 목록은 계속 모든 대상을 뜻합니다.
+- **1.x 설정 파일과 이전 이름 Eraser.** 4.0은 1.x `config.yaml` 변환(3.x에서 로드하면 이미 변환되며 `config.yaml.1x.bak`을 남깁니다), 이전 `eraser/config-secret/v1` 키로 봉인된 메일 비밀번호 읽기, Eraser 이름으로 설치된 OS 예약 감지를 더 이상 하지 않습니다. 3.x에서 로드하면 이런 비밀번호는 현재 키로 자동으로 다시 저장됩니다. 저장할 수 없는 경우(읽기 전용이거나 암호로 보호된 설정)에는 설정 페이지에서 또는 `delistd init`으로 비밀번호를 다시 입력하세요. 이전 예약은 `delistd schedule install`로 교체하세요.
+- **`~/.eraser` 데이터 디렉터리.** 4.0은 `~/.delistd`만 확인합니다. 안내에 데이터가 `~/.eraser`에 있다고 나오면 `mv ~/.eraser ~/.delistd`를 실행하세요.
+
 ## Eraser → Delistd 이름 변경
 
 프로젝트는 2.3에서 Eraser에서 Delistd로 이름이 바뀌었습니다. 이전 이름은 모두 2.x 동안 계속 작동했습니다. 3.0에서 `eraser` 명령, `ERASER_*` 환경 변수, `ghcr.io/drumandbytes/eraser` 이미지 태그가 제거되었으며, 바꿔야 할 내용은 [upgrading-to-3.0.md](upgrading-to-3.0.md)에 나와 있습니다. 두 개의 리디렉션이 남아 있습니다. `eraser.drumandbytes.dev`에서 `delistd.dev`로(경로 유지), 그리고 탭이 `delistd`로 이름을 바꾸는 `eraser` Homebrew cask입니다.
