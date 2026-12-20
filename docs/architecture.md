@@ -35,7 +35,7 @@ data/              brokers.yaml (1,346 entries at 3.2: 1,069 with an email, 277 
                    by country; embedded via embed.go), brokers-verified.yaml (81), authorities.yaml (50),
                    social.yaml (account deletion checklist, 1,589 services)
 scripts/           covgate (CI coverage gate), docs-versions, import-registries,
-                   stylesnap (CSS regression tool), a11y/ (axe scan)
+                   a11y/ (axe scan)
 site/              the Hugo site (delistd.dev)
 docs/              reference docs; EU-NOTES.md has the GDPR notes
 ```
@@ -155,11 +155,6 @@ uses without a rule, and on a rule nothing uses. `utilities.css` is linked *afte
 `app.css` on purpose: same-specificity rules are decided by source order, and a utility
 like `.w-auto` has to win over a component class like `.input { width: 100% }`.
 
-Before a CSS or template refactor, record the computed style of every element on every
-page with `go run ./scripts/stylesnap` (see its header for the three commands), then
-record again afterwards and `-compare` the two: it lists exactly which properties changed
-on how many elements, which is how a dropped rule shows up. It needs Chrome and a running
-`delistd serve` on demo data, so it is a local tool, not a CI step.
 
 ### Authorities
 `data/authorities.yaml` (61 entries, `internal/dpa`): 30 EU/EEA supervisory authorities, the UK Information Commission (ICO), five North America entries (FTC, California, Colorado, other states, Canada) and 25 elsewhere. `dpa.ForCountry` accepts an ISO code or a country name; `evidence.Build` and `complaint` use it, and the website renders the table from a copy made by `site/build.sh`.
