@@ -22,7 +22,7 @@ go test ./...
 
 [docs/architecture.md](docs/architecture.md), [docs/commands.md](docs/commands.md) and [docs/code-patterns.md](docs/code-patterns.md) cover the layout, the commands, and the conventions and gotchas worth reading before touching sending, the reply classifier, the history store or the web UI.
 
-Web UI styling has no toolchain and no inline styles; two tests keep templates and stylesheets in step ([architecture.md](docs/architecture.md#web-ui-static-assets)). Before a CSS or template refactor, record the pages with `go run ./scripts/stylesnap` and compare afterwards, so a dropped rule shows up as a changed property instead of a surprise.
+Web UI styling has no toolchain and no inline styles; two tests keep templates and stylesheets in step ([architecture.md](docs/architecture.md#web-ui-static-assets)).
 
 ### Screenshots
 
