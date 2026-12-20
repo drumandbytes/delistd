@@ -769,7 +769,7 @@
  "Welcome, {}! Delistd is ready to protect your privacy.": "欢迎，{}！Delistd 已准备好保护您的隐私。",
  "What happens next:": "接下来会发生什么：",
  "What to do:": "该怎么做：",
- "When the template above is gdpr, profiles in the United Kingdom, Brazil, Mexico, Argentina, South Africa, Japan, South Korea, Turkey, Russia, mainland China, Taiwan, Malaysia, Indonesia, Vietnam, Saudi Arabia, the United Arab Emirates, Egypt and Singapore send the letter written for their own law (the UK GDPR for the United Kingdom). Untick to keep the GDPR letter.": "当上方模板为 gdpr 时，英国、巴西、墨西哥、阿根廷、南非、日本、韩国、土耳其、俄罗斯、中国大陆、台湾、马来西亚、印度尼西亚、越南、沙特阿拉伯、阿拉伯联合酋长国、埃及和新加坡的档案会发送依据本国法律撰写的信函（英国为 UK GDPR）。取消勾选可保留 GDPR 信函。",
+ "When the template above is gdpr, profiles in the United Kingdom, Brazil, Mexico, Argentina, South Africa, Japan, South Korea, Turkey, Russia, mainland China, Taiwan, Hong Kong, Malaysia, Indonesia, Vietnam, Saudi Arabia, the United Arab Emirates, Egypt and Singapore send the letter written for their own law (the UK GDPR for the United Kingdom). Untick to keep the GDPR letter.": "当上方模板为 gdpr 时，英国、巴西、墨西哥、阿根廷、南非、日本、韩国、土耳其、俄罗斯、中国大陆、台湾、香港、马来西亚、印度尼西亚、越南、沙特阿拉伯、阿拉伯联合酋长国、埃及和新加坡的档案会发送依据本国法律撰写的信函（英国为 UK GDPR）。取消勾选可保留 GDPR 信函。",
  "Where processed replies move to when archiving is on. It is created if it doesn't exist.": "启用归档后，已处理的回复移到的位置。文件夹不存在时会自动创建。",
  "Write the deletion email": "撰写删除邮件",
  "Yes, show it": "是，显示",

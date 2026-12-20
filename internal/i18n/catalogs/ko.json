@@ -769,7 +769,7 @@
  "Welcome, {}! Delistd is ready to protect your privacy.": "{}님, 환영합니다! Delistd가 개인정보 보호를 도울 준비가 되었습니다.",
  "What happens next:": "다음 단계:",
  "What to do:": "해야 할 일:",
- "When the template above is gdpr, profiles in the United Kingdom, Brazil, Mexico, Argentina, South Africa, Japan, South Korea, Turkey, Russia, mainland China, Taiwan, Malaysia, Indonesia, Vietnam, Saudi Arabia, the United Arab Emirates, Egypt and Singapore send the letter written for their own law (the UK GDPR for the United Kingdom). Untick to keep the GDPR letter.": "위 템플릿이 gdpr인 경우, 영국, 브라질, 멕시코, 아르헨티나, 남아프리카공화국, 일본, 대한민국, 튀르키예, 러시아, 중국 본토, 대만, 말레이시아, 인도네시아, 베트남, 사우디아라비아, 아랍에미리트, 이집트, 싱가포르의 프로필은 각국의 법에 따라 작성된 서한을 보냅니다(영국은 UK GDPR). GDPR 서한을 유지하려면 선택을 해제하세요.",
+ "When the template above is gdpr, profiles in the United Kingdom, Brazil, Mexico, Argentina, South Africa, Japan, South Korea, Turkey, Russia, mainland China, Taiwan, Hong Kong, Malaysia, Indonesia, Vietnam, Saudi Arabia, the United Arab Emirates, Egypt and Singapore send the letter written for their own law (the UK GDPR for the United Kingdom). Untick to keep the GDPR letter.": "위 템플릿이 gdpr인 경우, 영국, 브라질, 멕시코, 아르헨티나, 남아프리카공화국, 일본, 대한민국, 튀르키예, 러시아, 중국 본토, 대만, 홍콩, 말레이시아, 인도네시아, 베트남, 사우디아라비아, 아랍에미리트, 이집트, 싱가포르의 프로필은 각국의 법에 따라 작성된 서한을 보냅니다(영국은 UK GDPR). GDPR 서한을 유지하려면 선택을 해제하세요.",
  "Where processed replies move to when archiving is on. It is created if it doesn't exist.": "보관을 켰을 때 처리한 답변을 옮길 폴더입니다. 없으면 새로 만들어집니다.",
  "Write the deletion email": "삭제 이메일 작성",
  "Yes, show it": "예, 표시",
