@@ -261,6 +261,8 @@ main:focus { outline: none; }
 /* responsive */
 @media (max-width: 75rem) {
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-xl); }
+  .topbar .container { gap: var(--space-lg); }
+  .topbar nav { column-gap: var(--space-md); }
 }
 @media (max-width: 60rem) {
   .hero { min-height: 0; padding-block: var(--space-xl); }
