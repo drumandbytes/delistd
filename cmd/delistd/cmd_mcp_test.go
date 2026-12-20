@@ -4,6 +4,7 @@
 package main
 
 import (
+	"os"
 	"strings"
 	"testing"
 	"time"
@@ -73,5 +74,33 @@ func TestMCPServerStartsAndStopsOnEmptyStdin(t *testing.T) {
 	case <-done:
 	case <-time.After(20 * time.Second):
 		t.Fatal("delistd mcp did not stop when stdin closed")
+	}
+}
+
+// /dev/null is a character device, so a ModeCharDevice check would let an agent
+// run `mcp approve <id> </dev/null`.
+func TestMCPApproveRefusesNonTerminalStdin(t *testing.T) {
+	devnull, err := os.Open(os.DevNull)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = devnull.Close() }()
+	pr, pw, err := os.Pipe()
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = pr.Close(); _ = pw.Close() }()
+	orig := os.Stdin
+	t.Cleanup(func() { os.Stdin = orig })
+	for name, f := range map[string]*os.File{"pipe": pr, "devnull": devnull} {
+		os.Stdin = f
+		if osStdinIsTerminal() {
+			t.Errorf("%s reported as a terminal", name)
+		}
+	}
+	e := newCLIEnv(t, manualConfig)
+	os.Stdin = devnull
+	if _, err := e.run(t, "", "mcp", "approve", "plan-1"); err == nil || !strings.Contains(err.Error(), "terminal") {
+		t.Fatalf("approve with /dev/null stdin: %v", err)
 	}
 }
