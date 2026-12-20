@@ -4,4 +4,4 @@ description: "Sådan får du datamæglere til at slette dig, juridisk, manuelt e
 ---
 
 Korte, praktiske vejledninger i at udøve din ret til sletning. Siderne for de
-enkelte mæglere findes i [mæglerregisteret](/brokers/).
+enkelte mæglere findes i [mæglerregisteret](/da/brokers/).

@@ -6,9 +6,9 @@ Denne vejledning er til folk, der aldrig har brugt en kommandolinje eller et sel
 
 Delistd kører på din egen computer og har ingen server hos os. Hvor dine data havner:
 
-- **Din e-mailudbyder** (Gmail osv.): modtager de e-mails, Delistd sender, og lader det læse svar ved hjælp af din app-adgangskode.
-- **Datamæglerne**: modtager dine anmodninger om sletning, som indeholder dit navn og de oplysninger, du har indtastet. Det er hele pointen med værktøjet. Fravalgsformularer og bekræftelseslinks åbner også mæglernes websteder.
-- **GitHub**: kun hvis du klikker på "update broker list" (eller kører `delistd update-brokers`), og så henter Delistd en offentlig fil. Ingen af dine oplysninger sendes.
+- **Din mailudbyder** (Gmail osv.): modtager de mails, Delistd sender, og lader det læse svar ved hjælp af din app-adgangskode.
+- **Datamæglerne**: modtager dine anmodninger om sletning, som indeholder dit navn og de oplysninger, du har indtastet. Afmeldingsformularer og bekræftelseslinks åbner også mæglernes websteder.
+- **GitHub**: kun hvis du klikker på „Opdatér mæglerlisten“ (eller kører `delistd update-brokers`), og så henter Delistd en offentlig fil. Ingen af dine oplysninger sendes.
 - **Din AI-agent**: kun hvis du slår den eksperimentelle [MCP-funktion](mcp.md) til.
 
 Intet sendes til Delistd-projektet, og der er ingen sporing eller telemetri.
@@ -18,27 +18,27 @@ Intet sendes til Delistd-projektet, og der er ingen sporing eller telemetri.
 Du skal bruge:
 
 - En computer med macOS, Windows eller Linux. Delistd er ikke en telefon-app.
-- En e-mailadresse, du gerne vil sende fra (Gmail, iCloud, Fastmail og andre virker). Delistd sender hver anmodning om sletning derfra, så mæglernes svar lander i din indbakke.
+- En mailadresse, du gerne vil sende fra (Gmail, iCloud, Fastmail og andre virker). Delistd sender hver anmodning om sletning derfra, så mæglernes svar lander i din indbakke.
 - Dit navn og, hvis du vil have mæglerne til at finde dig pålideligt, din postadresse.
 
 Du behøver **ikke** kunne programmere.
 
-## Trin 1: Beslut, hvordan e-mails sendes
+## Trin 1: Beslut, hvordan mails sendes
 
-Delistd kan sende e-mails for dig eller give dem til dig, så du selv sender dem. Vælg nu, for det afgør, hvad du skal indtaste senere.
+Delistd kan sende mails for dig eller give dem til dig, så du selv sender dem. Vælg nu, for det afgør, hvad du skal indtaste senere.
 
 | | Delistd sender dem | Du sender dem selv |
 |---|---|---|
 | Opsætning | Ét ekstra trin: opret en app-adgangskode (nedenfor) | Intet at sætte op |
 | Adgangskode givet til Delistd | En app-adgangskode, ikke din rigtige | Ingen |
-| Indsats pr. mægler | Ingen, fuldt automatisk | Åbn, gennemgå og send hver e-mail manuelt |
-| Velegnet til | De fleste | Folk, der ikke vil give noget værktøj adgang til e-mail |
+| Indsats pr. mægler | Ingen, fuldt automatisk | Åbn, gennemgå og send hver mail manuelt |
+| Velegnet til | De fleste | Folk, der ikke vil give noget værktøj adgang til mail |
 
-Hvis du vælger "send dem selv", så spring frem til [Trin 5](#trin-5-brug-setup-guiden) og vælg indstillingen **Skip** på e-mailsiden. Se [Send manuelt](#send-manuelt) for, hvordan det fungerer.
+Hvis du vælger "send dem selv", så spring frem til [Trin 5](#trin-5-brug-setup-guiden) og vælg indstillingen **Spring over** på mailsiden. Se [Send manuelt](#send-manuelt) for, hvordan det fungerer.
 
 ## Trin 2: Hent en app-adgangskode (Gmail)
 
-Mange spørger: "Skal jeg indtaste min Google-adgangskode?" Nej. Delistd beder om en **app-adgangskode**, en separat adgangskode på 16 tegn, som Google genererer til én app. Den kan kun sende og læse mail, du kan slette den når som helst, og din rigtige Google-adgangskode forbliver privat.
+Delistd beder ikke om din Google-adgangskode. Det beder om en **app-adgangskode**, en separat adgangskode på 16 tegn, som Google genererer til én app. Den kan kun sende og læse mail, du kan slette den når som helst, og din rigtige Google-adgangskode forbliver privat.
 
 Delistd bruger ikke "Log ind med Google" (OAuth). Google kræver en app-gennemgang til det, som et selvhostet open source-værktøj rimeligvis ikke kan bestå. En app-adgangskode er det understøttede alternativ.
 
@@ -93,57 +93,57 @@ Hvis din browser ikke åbner af sig selv, så åbn **<http://localhost:8080>**. 
 
 Siden fører dig gennem tre skærmbilleder.
 
-**1. Welcome.** Klik på **Get Started**. Foretrækker du et andet sprog, skifter vælgeren i sidens sidefod hele grænsefladen (35 sprog, se [languages.md](languages.md)); valget huskes i din browser.
+**1. Velkommen.** Klik på **Kom i gang**. Foretrækker du et andet sprog, skifter vælgeren i sidens sidefod hele grænsefladen (35 sprog, se [languages.md](languages.md)); valget huskes i din browser.
 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-da-dark.webp">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-da-light.webp" alt="Skærmbilledet Your Information" width="420">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-da-light.webp" alt="Skærmbilledet Dine oplysninger" width="420">
 </picture>
 
-**2. Your Information.** Indtast dit navn, din e-mailadresse og helst din adresse og dit land. Mæglerne matcher anmodninger med poster ud fra disse, så jo mere præcise de er, desto flere poster bliver fundet. Det bliver på din computer. Valgfrie felter (telefon, fødselsdato, tidligere navne) hjælper, men er ikke påkrævet.
+**2. Dine oplysninger.** Indtast dit navn, din mailadresse og helst din adresse og dit land. Mæglerne matcher anmodninger med poster ud fra disse, så jo mere præcise de er, desto flere poster bliver fundet. Det bliver på din computer. Valgfrie felter (telefon, fødselsdato, tidligere navne) hjælper, men er ikke påkrævet.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-da-dark.webp">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-da-light.webp" alt="Skærmbilledet Connect Your Email med Gmail valgt" width="420">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-da-light.webp" alt="Skærmbilledet Tilslut din mail med Gmail valgt" width="420">
 </picture>
 
-**3. Connect Your Email.**
+**3. Tilslut din mail.**
 
-- **Email provider:** vælg **Gmail** (eller din). Serverindstillingerne udfyldes automatisk. Ignorer rullemenuen **Server settings**.
-- **Email address:** din Gmail-adresse.
-- **App password:** indsæt koden på 16 tegn fra Trin 2.
-- Klik på **Continue**.
+- **Mailudbyder:** vælg **Gmail** (eller din). Serverindstillingerne udfyldes automatisk. Ignorer rullemenuen **Serverindstillinger**.
+- **Mailadresse:** din Gmail-adresse.
+- **App-adgangskode:** indsæt koden på 16 tegn fra Trin 2.
+- Klik på **Fortsæt**.
 
-Vil du sende manuelt i stedet, så klik på **Skip — I'll send the emails myself** under knappen Continue og lad felterne stå tomme.
+Vil du sende manuelt i stedet, så klik på **Spring over – jeg sender mailene selv** under knappen Fortsæt og lad felterne stå tomme.
 
 Delistd tilbyder derefter at sende en **testmail** til dig selv. Klik på den, tjek din indbakke (og spam-mappen), og fortsæt. Hvis testen fejler, så se [Fejlfinding](#fejlfinding).
 
 ## Trin 6: Send dine første anmodninger
 
-1. Åbn **Brokers** i topmenuen.
-2. Klik på **Send to All**. Delistd sender op til 450 e-mails om dagen (lige under Gmails grænse) og fortsætter ved næste kørsel, indtil alle mæglere er kontaktet.
-3. Lad det være i nogle dage. **Dashboard** viser, hvem der har svaret, og hvad der kræver dig.
+1. Åbn **Mæglere** i topmenuen.
+2. Klik på **Send til alle**. Delistd sender op til 450 mails om dagen (lige under Gmails grænse) og fortsætter ved næste kørsel, indtil alle mæglere er kontaktet.
+3. Lad det være i nogle dage. **Oversigt** viser, hvem der har svaret, og hvad der kræver dig.
 
-Send to All sender e-mail til de mæglere, der tager imod anmodninger pr. e-mail (over 1.000 af de 1.300+ på listen). De øvrige tager kun imod en fravalgsformular på deres eget websted; siden Brokers markerer dem og linker til formularen, og dem udfylder du selv.
+Send til alle sender mail til de mæglere, der tager imod anmodninger pr. mail (over 1.000 af de 1.300+ på listen). De øvrige tager kun imod en afmeldingsformular på deres eget websted; siden Mæglere markerer dem og linker til formularen, og dem udfylder du selv.
 
 Nogle mæglere svarer med et link, du skal klikke på, eller en formular, du skal udfylde. Delistd lister dem på siden **Pipeline**, så du kan se, hvad der kræver dig. [Mæglersvar](broker-replies.md) forklarer, hvad hver svartype betyder.
 
-Dit land afgør brevet. EU- og EØS-profiler sender GDPR-brevet, og på mæglerens sprog, hvor der findes en oversættelse. Brasilien, Mexico, Argentina, Sydafrika og Storbritannien får et brev skrevet til deres egen lov (UK GDPR-brevet er på engelsk), og beboere i Colorado kan under **Settings** vælge brevet efter Colorado Privacy Act. [templates.md](templates.md) har listen.
+Dit land afgør brevet. EU- og EØS-profiler sender GDPR-brevet, og på mæglerens sprog, hvor der findes en oversættelse. Brasilien, Mexico, Argentina, Sydafrika og Storbritannien får et brev skrevet til deres egen lov (UK GDPR-brevet er på engelsk), og beboere i Colorado kan under **Indstillinger** vælge brevet efter Colorado Privacy Act. [templates.md](templates.md) har listen.
 
-Mæglere genindlæser folk over tid, så gentag hver få uger. Vil du have Delistd til at gøre det automatisk, så åbn **Settings > Automation** og installer tidsplanen.
+Mæglere lægger folk på deres lister igen med tiden, så gentag med få ugers mellemrum. Vil du have Delistd til at gøre det automatisk, så åbn **Indstillinger → Automatisering** og installer tidsplanen.
 
 ## Send manuelt
 
-Når indstillingen Skip er valgt, sender Delistd aldrig noget. På siden **Brokers** har hver mægler et **Email**-link, der viser den færdige besked med en knap **Open in mail app**. Send den fra dit sædvanlige mailprogram, og tryk derefter på **Mark sent**, så Delistd holder styr på den. Det går langsommere med over 1.300 mæglere, så mange bruger det til en håndfuld vigtige og lader Delistd sende resten.
+Når indstillingen Spring over er valgt, sender Delistd aldrig noget. På siden **Mæglere** har hver mægler et **Mail**-link, der viser den færdige besked med en knap **Åbn i mailapp**. Send den fra dit sædvanlige mailprogram, og tryk derefter på **Markér som sendt**, så Delistd holder styr på den. Det går langsommere med over 1.300 mæglere, så mange bruger det til en håndfuld vigtige og lader Delistd sende resten.
 
 ## Fejlfinding
 
-**Siden "App passwords" siger, at den ikke er tilgængelig.** Google skjuler den, når 2-trinsbekræftelse er slået fra, for konti med Advanced Protection og for mange arbejds- eller skolekonti (Google Workspace), hvor administratoren har slået den fra. Løsning: slå 2-trinsbekræftelse til, eller brug en personlig Gmail-adresse, eller brug indstillingen Skip og send manuelt.
+**Siden "App passwords" siger, at den ikke er tilgængelig.** Google skjuler den, når 2-trinsbekræftelse er slået fra, for konti med Advanced Protection og for mange arbejds- eller skolekonti (Google Workspace), hvor administratoren har slået den fra. Løsning: slå 2-trinsbekræftelse til, eller brug en personlig Gmail-adresse, eller brug indstillingen Spring over og send manuelt.
 
-**Testmailen fejler med "authentication failed" eller "username and password not accepted".** App-adgangskoden blev tastet forkert eller er tilbagekaldt. Opret en ny i Trin 2 og indsæt den igen under **Settings**. Brug app-adgangskoden, ikke din Google-adgangskode.
+**Testmailen fejler med "authentication failed" eller "username and password not accepted".** App-adgangskoden blev tastet forkert eller er tilbagekaldt. Opret en ny i Trin 2 og indsæt den igen under **Indstillinger**. Brug app-adgangskoden, ikke din Google-adgangskode.
 
-**Afsendelsen stopper med "says the sending limit was reached".** Din e-mailudbyder har sat en grænse for dig for en stund (en daglig grænse eller for mange loginforsøg i træk). Indstillingerne er i orden: opret ikke app-adgangskoden igen. Grænser nulstilles normalt inden for 24 timer, og Delistd genoptager, hvor det slap, næste gang det kører. Hvis det bliver ved, så sæt `daily_send_limit` lavere end din udbyders grænse.
+**Afsendelsen stopper med "says the sending limit was reached".** Din mailudbyder har sat en grænse for dig for en stund (en daglig grænse eller for mange loginforsøg i træk). Indstillingerne er i orden: opret ikke app-adgangskoden igen. Grænser nulstilles normalt inden for 24 timer, og Delistd genoptager, hvor det slap, næste gang det kører. Hvis det bliver ved, så sæt `daily_send_limit` lavere end din udbyders grænse.
 
 **Testmailen kommer aldrig frem.** Tjek spam. Tjek derefter din Gmail-mappe **Sendt**: hvis den ligger der, virkede afsendelsen.
 
@@ -157,13 +157,13 @@ xattr -dr com.apple.quarantine ./delistd
 
 **Jeg lukkede vinduet, og Delistd stoppede.** Start det igen som i Trin 4. Dine indstillinger og din historik er gemt og kommer tilbage.
 
-**Jeg vil helst ikke lade et vindue stå åbent.** Brug **Settings > Automation** til at få din computer til at køre Delistd efter en tidsplan i baggrunden.
+**Jeg vil helst ikke lade et vindue stå åbent.** Brug **Indstillinger → Automatisering** til at få din computer til at køre Delistd efter en tidsplan i baggrunden.
 
 Går du stadig i stå? [Opret en issue](https://github.com/drumandbytes/delistd/issues/new) og skriv, hvilket trin der fejlede, og hvad skærmen viste. Indsæt aldrig din app-adgangskode i en issue.
 
 ## Hvad så
 
-- Fanen **Accounts** viser, hvor du sletter din konto på sociale medier, i butikker, på datingsider og andre tjenester, der ikke tager imod fjernelsesmails: [account-checklist.md](account-checklist.md)
+- Fanen **Konti** viser, hvor du sletter din konto på sociale medier, i butikker, på datingsider og andre tjenester, der ikke tager imod fjernelsesmails: [account-checklist.md](account-checklist.md)
 - [security.md](security.md): hvor dine data og adgangskoder opbevares, og hvad Delistd vil og ikke vil gøre med dem
 - [broker-replies.md](broker-replies.md): hvad du gør med hver slags svar
 - [multi-profile.md](multi-profile.md): at sende for en partner eller et familiemedlem også

@@ -18,7 +18,7 @@ ingen server hos os på vejen. Vi kunne ikke fortælle dig, hvor mange der bruge
 Delistd, eller hvilke mæglere de har skrevet til, fordi vi aldrig modtager noget
 af det.
 
-Det er ikke et løfte om vores hensigter; det er en egenskab ved, hvordan
+Det følger af, hvordan
 værktøjet er bygget, og du kan efterprøve det i kildekoden.
 
 ### Hvad der forlader din maskine
@@ -27,9 +27,9 @@ Det er de eneste forbindelser, Delistd opretter. Hver enkelt kan ses i kildekode
 
 | Til | Hvad den får | Hvornår |
 | --- | --- | --- |
-| Din mailudbyder | De sletteanmodninger, du sender (SMTP), og et login til at læse svarene (IMAP) | Når du sender eller søger efter svar |
-| Databrokerne | Selve anmodningen: dit navn og de oplysninger, du har indtastet, pr. mail fra din egen postkasse. Opt-out-formularer og bekræftelseslinks åbnes på brokerens eget websted | Når du sender, udfylder en formular eller bekræfter et link |
-| GitHub (`raw.githubusercontent.com`) | Et download af den offentlige brokerliste. Ingen af dine oplysninger; anmodningen siger kun `delistd-update-brokers` | Kun når du kører `update-brokers` eller trykker på knappen i Indstillinger |
+| Din mailudbyder | De sletningsanmodninger, du sender (SMTP), og et login til at læse svarene (IMAP) | Når du sender eller søger efter svar |
+| Datamæglerne | Selve anmodningen: dit navn og de oplysninger, du har indtastet, pr. mail fra din egen postkasse. Opt-out-formularer og bekræftelseslinks åbnes på mæglerens eget websted | Når du sender, udfylder en formular eller bekræfter et link |
+| GitHub (`raw.githubusercontent.com`) | Et download af den offentlige mæglerliste. Ingen af dine oplysninger; anmodningen siger kun `delistd-update-brokers` | Kun når du kører `update-brokers` eller trykker på knappen i Indstillinger |
 | Microsoft | Login, for Outlook.com-, Hotmail- og Live-konti | Ved login og når tokenet fornyes |
 | Din AI-assistent | Hvad værktøjerne returnerer, hvis du kører `delistd mcp` og godkender en batch | Kun mens `delistd mcp` kører |
 

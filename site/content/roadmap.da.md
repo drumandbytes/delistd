@@ -9,9 +9,9 @@ Det her er en liste over hensigter uden datoer, og intet af det er et løfte. De
 
 En stor udgivelse, fordi begge punkter nedenfor bliver en del af [stabilitetskontrakten](https://github.com/drumandbytes/delistd/blob/main/docs/stability.md).
 
-**Formidlerlisten som dataudgivelse.** I dag er listen en YAML-fil, der hentes fra hovedgrenen. Planen:
+**Mæglerlisten som dataudgivelse.** I dag er listen en YAML-fil, der hentes fra hovedgrenen. Planen:
 
-- Formidlerlisten, tjeklisten til sletning af konti og listen over databeskyttelsesmyndigheder udgives som daterede, versionerede, signerede udgivelser. YAML forbliver kilden, som bidragydere redigerer; CI bygger en kompakt pakke ud af den.
+- Mæglerlisten, tjeklisten til sletning af konti og listen over databeskyttelsesmyndigheder udgives som daterede, versionerede, signerede udgivelser. YAML forbliver kilden, som bidragydere redigerer; CI bygger en kompakt pakke ud af den.
 - Opdatering bliver til “hent den nye udgivelse”, med en note om, hvad der er ændret, og kræver ikke længere en ny appversion.
 - En valgfri besked om, at der er en ny liste. Den er slået fra som standard og spørger én gang. Slår du den til, henter appen en lille fil højst én gang om dagen, og [privatlivssiden](/da/privacy/) kommer til at sige det. Uden den kontaktes intet, medmindre du trykker på opdateringsknappen.
 
@@ -20,7 +20,7 @@ En stor udgivelse, fordi begge punkter nedenfor bliver en del af [stabilitetskon
 ## Ikke planlagt
 
 - **En hostet version.** Der er ingen konto, synkronisering eller telemetri, og projektet modtager aldrig dine data. En tjeneste, der opbevarede dine oplysninger, ville bryde med det, så Delistd forbliver noget, du kører selv.
-- **Alt, der kontakter projektet af sig selv.** Den eneste valgfrie udgående kontrol på køreplanen er meddelelsen om formidlerlisten ovenfor, og den er slået fra som standard.
+- **Alt, der kontakter projektet af sig selv.** Den eneste valgfrie udgående kontrol på køreplanen er meddelelsen om mæglerlisten ovenfor, og den er slået fra som standard.
 
 ## Overvejes
 

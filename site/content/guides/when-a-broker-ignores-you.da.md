@@ -24,8 +24,9 @@ sletning og uden en begrundet afvisning.
 Kør `delistd export`. Det laver ét dokument pr. mægler: hvad der blev sendt og
 hvornår, en kopi af anmodningen, hvert svar og dets dato, det nuværende trin i
 forløbet og en udtrykkelig liste over de dataansvarlige, der er **forbi fristen
-uden en reel besvarelse**. `--format html` kan udskrives pænt til PDF og
-vedhæftes en klage.
+uden en reel besvarelse**. Fristen løber fra den første afsendelse efter mæglerens
+seneste reelle svar; automatiske gensendelser starter den ikke forfra.
+`--format html` kan udskrives pænt til PDF og vedhæftes en klage.
 
 En klage står stærkere, hvis du kan vise:
 
@@ -49,7 +50,7 @@ sted, efter eget valg. [Siden om myndigheder](/da/authorities/) lister dem alle;
 
 - Grænseoverskridende mæglere: du indgiver stadig klagen til din *lokale*
   myndighed. For en virksomhed, der opererer i flere EU-lande, samarbejder den
-  myndighed med mæglerens "ledende" myndighed efter one-stop-shop-ordningen; du
+  myndighed med mæglerens "ledende" tilsynsmyndighed efter one-stop-shop-mekanismen; du
   behøver ikke finde ud af, hvilken det er, eller klage i udlandet.
 - Tyskland: ved en klage over en privat virksomhed skal du gå til tilsynsmyndigheden
   i din egen delstat (Land), ikke den føderale BfDI. BfDI's websted linker til
@@ -66,13 +67,13 @@ Alle myndigheder tager imod klager gratis, de fleste via en onlineformular. Medt
 - hvad du bad om og hvornår, og at du støttede dig til artikel 17;
 - hvad de gjorde eller ikke gjorde, med datoer;
 - PDF'en fra `delistd export` og dine mailoptegnelser som bilag;
-- hvad du ønsker: en afgørelse om, at de skal slette dine data og bekræfte det.
+- hvad du ønsker: et påbud om, at de skal slette dine personoplysninger og bekræfte det.
 
 Du behøver ingen advokat, og du behøver ikke have lidt en bestemt skade.
 
 ## 5. Hvad du kan forvente
 
-- Myndigheden skal underrette dig om fremdriften inden for tre måneder, og du kan
+- Myndigheden skal underrette dig om klagens forløb inden for tre måneder, og du kan
   indbringe den for domstolene (artikel 78), hvis den bliver tavs eller afviser
   sagen uden god grund.
 - Udfaldene spænder fra et brev til mægleren (ofte nok i sig selv) over et
