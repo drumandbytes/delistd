@@ -166,12 +166,13 @@ func Translate(lang string, doc []byte) []byte {
 		return doc
 	}
 	c := load(lang)
+	rtl := rtlLangs[lang]
 	var out strings.Builder
 	walk(doc, func(raw, key string, isText bool, tok *xhtml.Token, blk *block) {
 		switch {
 		case blk != nil:
 			if tr, ok := c.lookup(lang, key); ok {
-				if h, ok := blk.rebuild(tr); ok {
+				if h, ok := blk.rebuild(tr, rtl); ok {
 					lead := raw[:len(raw)-len(strings.TrimLeft(raw, " \t\r\n"))]
 					trail := raw[len(strings.TrimRight(raw, " \t\r\n")):]
 					out.WriteString(lead + h + trail)
@@ -182,7 +183,7 @@ func Translate(lang string, doc []byte) []byte {
 			if tr, ok := c.lookup(lang, key); ok {
 				lead := raw[:len(raw)-len(strings.TrimLeft(raw, " \t\r\n"))]
 				trail := raw[len(strings.TrimRight(raw, " \t\r\n")):]
-				out.WriteString(lead + html.EscapeString(tr) + trail)
+				out.WriteString(lead + escape(tr, rtl) + trail)
 				return
 			}
 		case tok != nil:
@@ -243,6 +244,22 @@ var letters = regexp.MustCompile(`\p{L}{2}`)
 
 func hasLetters(s string) bool { return letters.MatchString(s) }
 
+// rtlLangs are the languages the layout renders right to left.
+var rtlLangs = map[string]bool{"ar": true}
+
+var ltrToken = regexp.MustCompile(`\{\{[^{}]*\}\}|\{[A-Za-z_][\w.]*\}|\[[A-Za-z_][\w.:-]*\]`)
+
+// escape HTML-escapes s. In a right-to-left page it also isolates template
+// tokens such as {{.FullName}} in <bdi dir="ltr">, so the brackets keep their
+// order instead of mirroring.
+func escape(s string, rtl bool) string {
+	e := html.EscapeString(s)
+	if !rtl {
+		return e
+	}
+	return ltrToken.ReplaceAllString(e, `<bdi dir="ltr">$0</bdi>`)
+}
+
 // block is an element marked data-t: its inner HTML is translated as one
 // sentence. Inline elements inside appear in the key as <a>, <b>, ... in order
 // of appearance (</a> closes them, <a/> is a void one), so a translation can
@@ -256,12 +273,12 @@ var blockTag = regexp.MustCompile(`</?[a-z]/?>`)
 
 // rebuild turns a translated key back into HTML. It fails if the translation
 // drops, repeats or invents a tag.
-func (b *block) rebuild(tr string) (string, bool) {
+func (b *block) rebuild(tr string, rtl bool) (string, bool) {
 	var out strings.Builder
 	used := map[string]int{}
 	last := 0
 	for _, loc := range blockTag.FindAllStringIndex(tr, -1) {
-		out.WriteString(html.EscapeString(html.UnescapeString(tr[last:loc[0]])))
+		out.WriteString(escape(html.UnescapeString(tr[last:loc[0]]), rtl))
 		last = loc[1]
 		tag := tr[loc[0]:loc[1]]
 		letter := strings.Trim(tag, "</>")
@@ -281,7 +298,7 @@ func (b *block) rebuild(tr string) (string, bool) {
 			out.WriteString(st)
 		}
 	}
-	out.WriteString(html.EscapeString(html.UnescapeString(tr[last:])))
+	out.WriteString(escape(html.UnescapeString(tr[last:]), rtl))
 	for l := range b.starts {
 		if used[l] != 1 {
 			return "", false
