@@ -31,6 +31,14 @@ Ta strona definiuje, co oznacza „działająca konfiguracja”.
 - Ukryte polecenia, takie jak `guides`, generator stron witryny projektu.
 - Pakiety Go w `internal/`. Delistd jest programem, a nie biblioteką.
 
+## Zniknie w Delistd 4.0
+
+Te elementy nadal działają w 3.x. Delistd wypisuje uwagę o każdym z nich, i to tylko wtedy, gdy dotyczy Państwa konfiguracji (strona Ustawienia pokazuje także pierwszy i trzeci). Konfiguracja, która jest już aktualna, nie zobaczy niczego.
+
+- **`global` obok innych regionów** w `options.regions` lub `--region`, na przykład `[eu, global]`. Obecnie `global` sprawia, że lista pasuje do każdego brokera. W 4.0 przestaje to robić, więc `[eu, global]` zachowuje się jak `[eu]`. Usuńcie Państwo `global`, jeśli chodziło tylko o UE; brokerzy globalni są już uwzględnieni przy każdym zestawie regionów, a pusta lista nadal oznacza wszystkich.
+- **Pliki konfiguracji 1.x i dawna nazwa Eraser.** 4.0 przestaje konwertować `config.yaml` w formacie 1.x (każde wczytanie w 3.x już to robi i zachowuje `config.yaml.1x.bak`), przestaje odczytywać hasło poczty zapieczętowane starym kluczem `eraser/config-secret/v1` i przestaje wykrywać harmonogram systemu zainstalowany pod nazwą Eraser. Wczytanie w 3.x samo zapisuje takie hasło ponownie pod bieżącym kluczem; jeśli się nie da (konfiguracja tylko do odczytu lub chroniona frazą hasła), wpiszcie Państwo hasło ponownie w Ustawieniach lub przez `delistd init`. Stary harmonogram zastąpcie poleceniem `delistd schedule install`.
+- **Katalog danych `~/.eraser`.** 4.0 szuka tylko w `~/.delistd`. Jeśli uwaga mówi, że Państwa dane są w `~/.eraser`, uruchomcie Państwo `mv ~/.eraser ~/.delistd`.
+
 ## Zmiana nazwy Eraser → Delistd
 
 Projekt zmienił nazwę z Eraser na Delistd w 2.3. Wszystkie stare nazwy działały przez całe 2.x. W 3.0 usunięto polecenie `eraser`, zmienne środowiskowe `ERASER_*` oraz tag obrazu `ghcr.io/drumandbytes/eraser`; [upgrading-to-3.0.md](upgrading-to-3.0.md) wymienia, co zmienić. Pozostają dwa przekierowania: `eraser.drumandbytes.dev` do `delistd.dev` (ze ścieżką zachowaną) oraz cask Homebrew `eraser`, który tap przemianowuje na `delistd`.

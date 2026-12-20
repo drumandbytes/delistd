@@ -32,6 +32,14 @@ Această pagină definește ce înseamnă „o configurație funcțională”.
 - Comenzile ascunse, precum `guides`, generatorul de pagini al site-ului proiectului.
 - Pachetele Go din `internal/`. Delistd este un program, nu o bibliotecă.
 
+## Ce dispare în Delistd 4.0
+
+Acestea încă funcționează în 3.x. Delistd afișează o notă pentru fiecare, și doar când se aplică configurației dvs. (pagina Setări le arată și pe prima și pe a treia). O configurație deja actualizată nu vede nimic.
+
+- **`global` alături de alte regiuni** în `options.regions` sau `--region`, de exemplu `[eu, global]`. Astăzi, `global` face ca lista să corespundă tuturor brokerilor. În 4.0 nu o mai face, deci `[eu, global]` se comportă ca `[eu]`. Eliminați `global` dacă ați dorit doar UE; brokerii globali sunt deja incluși pentru orice set de regiuni, iar o listă goală înseamnă în continuare toți.
+- **Fișierele de configurare 1.x și vechiul nume Eraser.** 4.0 nu mai convertește un `config.yaml` 1.x (orice încărcare 3.x o face deja și păstrează `config.yaml.1x.bak`), nu mai citește o parolă de e-mail sigilată cu vechea cheie `eraser/config-secret/v1` și nu mai detectează o programare a sistemului instalată sub numele Eraser. O încărcare 3.x salvează din nou o astfel de parolă cu cheia curentă, de la sine; dacă nu poate (configurație doar în citire sau protejată cu frază de acces), introduceți din nou parola în Setări sau cu `delistd init`. Înlocuiți o programare veche cu `delistd schedule install`.
+- **Directorul de date `~/.eraser`.** 4.0 caută doar în `~/.delistd`. Dacă nota spune că datele dvs. sunt în `~/.eraser`, rulați `mv ~/.eraser ~/.delistd`.
+
 ## Redenumirea Eraser → Delistd
 
 Proiectul a fost redenumit din Eraser în Delistd în 2.3. Fiecare nume vechi a continuat să funcționeze pe parcursul 2.x. Versiunea 3.0 a eliminat comanda `eraser`, variabilele de mediu `ERASER_*` și eticheta de imagine `ghcr.io/drumandbytes/eraser`; [upgrading-to-3.0.md](upgrading-to-3.0.md) listează ce trebuie schimbat. Rămân două redirecționări: `eraser.drumandbytes.dev` către `delistd.dev` (calea păstrată) și cask-ul Homebrew `eraser`, pe care tap-ul îl redenumește în `delistd`.

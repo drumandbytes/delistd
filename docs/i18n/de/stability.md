@@ -31,6 +31,14 @@ Diese Seite definiert, was als „funktionierendes Setup“ gilt.
 - Versteckte Befehle, etwa `guides`, der Seitengenerator der Projektwebsite.
 - Go-Pakete unter `internal/`. Delistd ist ein Programm, keine Bibliothek.
 
+## Was in Delistd 4.0 wegfällt
+
+Diese Dinge funktionieren in 3.x noch. Delistd gibt zu jedem einen Hinweis aus, und zwar nur, wenn er auf Ihr Setup zutrifft (die Seite Einstellungen zeigt den ersten und den dritten ebenfalls). Ein Setup, das bereits aktuell ist, sieht nichts.
+
+- **`global` neben anderen Regionen** in `options.regions` oder `--region`, etwa `[eu, global]`. Heute sorgt `global` dafür, dass die Liste auf jeden Broker zutrifft. In 4.0 hört das auf, sodass sich `[eu, global]` wie `[eu]` verhält. Entfernen Sie `global`, wenn Sie nur die EU gemeint haben; globale Broker sind bei jeder Regionenauswahl ohnehin enthalten, und eine leere Liste bedeutet weiterhin alle.
+- **1.x-Konfigurationsdateien und der alte Name Eraser.** 4.0 konvertiert keine 1.x-`config.yaml` mehr (jedes Laden in 3.x tut das bereits und behält `config.yaml.1x.bak`), liest kein Mail-Passwort mehr, das unter dem alten Schlüssel `eraser/config-secret/v1` versiegelt wurde, und erkennt keinen unter dem Namen Eraser installierten Betriebssystem-Zeitplan mehr. Ein Laden in 3.x speichert ein solches Passwort selbstständig unter dem aktuellen Schlüssel neu; wenn das nicht geht (schreibgeschützte oder passphrasengeschützte Konfiguration), geben Sie das Passwort in den Einstellungen oder mit `delistd init` erneut ein. Ersetzen Sie einen alten Zeitplan mit `delistd schedule install`.
+- **Das Datenverzeichnis `~/.eraser`.** 4.0 sucht nur in `~/.delistd`. Wenn der Hinweis sagt, dass Ihre Daten in `~/.eraser` liegen, führen Sie `mv ~/.eraser ~/.delistd` aus.
+
 ## Die Umbenennung von Eraser zu Delistd
 
 Das Projekt wurde in 2.3 von Eraser in Delistd umbenannt. Jeder alte Name funktionierte durch 2.x weiter. 3.0 entfernte den Befehl `eraser`, die Umgebungsvariablen `ERASER_*` und das Image-Tag `ghcr.io/drumandbytes/eraser`; [upgrading-to-3.0.md](upgrading-to-3.0.md) listet auf, was zu ändern ist. Zwei Weiterleitungen bleiben bestehen: `eraser.drumandbytes.dev` auf `delistd.dev` (Pfad bleibt erhalten) und der Homebrew-Cask `eraser`, den der Tap in `delistd` umbenennt.

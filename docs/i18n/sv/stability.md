@@ -31,6 +31,14 @@ Den här sidan definierar vad som räknas som "en fungerande uppsättning".
 - Dolda kommandon, som `guides`, projektwebbplatsens sidgenerator.
 - Go-paket under `internal/`. Delistd är ett program, inte ett bibliotek.
 
+## Försvinner i Delistd 4.0
+
+Dessa fungerar fortfarande i 3.x. Delistd skriver ut en notis om var och en, och bara när den gäller din uppsättning (sidan Inställningar visar även den första och den tredje). En uppsättning som redan är aktuell ser ingenting.
+
+- **`global` bredvid andra regioner** i `options.regions` eller `--region`, till exempel `[eu, global]`. I dag gör `global` att listan matchar alla mäklare. I 4.0 upphör det, så `[eu, global]` fungerar som `[eu]`. Ta bort `global` om du bara menade EU; globala mäklare ingår redan för varje regionuppsättning, och en tom lista betyder fortfarande alla.
+- **Konfigurationsfiler från 1.x och det gamla Eraser-namnet.** 4.0 slutar konvertera en `config.yaml` från 1.x (varje inläsning i 3.x gör det redan och behåller `config.yaml.1x.bak`), slutar läsa ett e-postlösenord som förseglats under den gamla nyckeln `eraser/config-secret/v1` och slutar upptäcka ett OS-schema som installerats under namnet Eraser. En inläsning i 3.x sparar om ett sådant lösenord under den aktuella nyckeln på egen hand; om den inte kan (skrivskyddad eller lösenordsskyddad konfiguration), ange lösenordet igen i Inställningar eller med `delistd init`. Ersätt ett gammalt schema med `delistd schedule install`.
+- **Datakatalogen `~/.eraser`.** 4.0 letar bara i `~/.delistd`. Om notisen säger att dina data finns i `~/.eraser`, kör `mv ~/.eraser ~/.delistd`.
+
 ## Namnbytet från Eraser till Delistd
 
 Projektet bytte namn från Eraser till Delistd i 2.3. Varje gammalt namn fortsatte fungera under hela 2.x. 3.0 tog bort kommandot `eraser`, miljövariablerna `ERASER_*` och bildtaggen `ghcr.io/drumandbytes/eraser`; [upgrading-to-3.0.md](upgrading-to-3.0.md) listar vad som ska ändras. Två omdirigeringar finns kvar: `eraser.drumandbytes.dev` till `delistd.dev` (sökvägen bevaras) och Homebrew-caskens `eraser`, som tappen byter namn till `delistd`.

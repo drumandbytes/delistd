@@ -32,6 +32,14 @@ Ta stran opredeljuje, kaj šteje za »delujočo nastavitev«.
 - Skriti ukazi, kot je `guides`, generator strani projektne spletne strani.
 - Paketi Go pod `internal/`. Delistd je program, ne knjižnica.
 
+## Kaj izgine v Delistd 4.0
+
+V 3.x to še deluje. Delistd za vsako postavko izpiše obvestilo, in to samo, kadar velja za vašo nastavitev (stran Nastavitve prikaže tudi prvo in tretjo). Nastavitev, ki je že posodobljena, ne vidi ničesar.
+
+- **`global` poleg drugih regij** v `options.regions` ali `--region`, na primer `[eu, global]`. Danes `global` povzroči, da seznam ustreza vsem posrednikom. V 4.0 tega ne bo več počel, zato se bo `[eu, global]` obnašal kot `[eu]`. Odstranite `global`, če ste mislili samo EU; globalni posredniki so že vključeni za vsak nabor regij, prazen seznam pa še vedno pomeni vse.
+- **Konfiguracijske datoteke 1.x in staro ime Eraser.** 4.0 preneha pretvarjati `config.yaml` iz različice 1.x (vsako nalaganje v 3.x to že naredi in ohrani `config.yaml.1x.bak`), preneha brati e-poštno geslo, zapečateno s starim ključem `eraser/config-secret/v1`, in preneha zaznavati razpored operacijskega sistema, nameščen pod imenom Eraser. Nalaganje v 3.x tako geslo samo znova shrani s trenutnim ključem; če tega ne more (konfiguracija samo za branje ali zaščitena z geslom), geslo znova vnesite v Nastavitvah ali z `delistd init`. Star razpored zamenjajte z `delistd schedule install`.
+- **Podatkovna mapa `~/.eraser`.** 4.0 išče samo v `~/.delistd`. Če obvestilo pravi, da so vaši podatki v `~/.eraser`, zaženite `mv ~/.eraser ~/.delistd`.
+
 ## Preimenovanje Eraser → Delistd
 
 Projekt je bil v 2.3 preimenovan iz Eraser v Delistd. Vsako staro ime je delovalo skozi 2.x. 3.0 je odstranil ukaz `eraser`, spremenljivke okolja `ERASER_*` in oznako slike `ghcr.io/drumandbytes/eraser`; [upgrading-to-3.0.md](upgrading-to-3.0.md) navaja, kaj spremeniti. Ostaneta dve preusmeritvi: `eraser.drumandbytes.dev` na `delistd.dev` (pot ohranjena) in cask Homebrew `eraser`, ki ga tap preimenuje v `delistd`.

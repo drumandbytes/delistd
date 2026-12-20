@@ -32,6 +32,14 @@ Bu sayfa, “çalışan bir kurulum”un ne sayıldığını tanımlar.
 - Proje web sitesinin sayfa üreticisi `guides` gibi gizli komutlar.
 - `internal/` altındaki Go paketleri. Delistd bir programdır, kütüphane değildir.
 
+## Delistd 4.0'da kalkacaklar
+
+Bunlar 3.x'te hâlâ çalışır. Delistd her biri için bir not yazdırır ve bunu yalnızca kurulumunuz için geçerliyse yapar (Ayarlar sayfası birincisini ve üçüncüsünü de gösterir). Zaten güncel olan bir kurulum hiçbir şey görmez.
+
+- **Diğer bölgelerin yanında `global`**: `options.regions` veya `--region` içinde, örneğin `[eu, global]`. Bugün `global`, listenin her aracıyla eşleşmesini sağlar. 4.0'da bunu yapmayı bırakır; böylece `[eu, global]`, `[eu]` gibi davranır. Yalnızca EU'yu kastettiyseniz `global` değerini kaldırın; global araçlar herhangi bir bölge kümesi için zaten dahildir ve boş bir liste hâlâ herkes anlamına gelir.
+- **1.x yapılandırma dosyaları ve eski Eraser adı.** 4.0, 1.x `config.yaml` dosyasını dönüştürmeyi bırakır (3.x'teki her yükleme bunu zaten yapar ve `config.yaml.1x.bak` dosyasını saklar), eski `eraser/config-secret/v1` anahtarıyla mühürlenmiş bir e-posta parolasını okumayı bırakır ve Eraser adıyla kurulmuş bir işletim sistemi zamanlamasını algılamayı bırakır. 3.x'teki bir yükleme, böyle bir parolayı kendiliğinden güncel anahtarla yeniden kaydeder; yapamazsa (salt okunur veya parola korumalı yapılandırma), parolayı Ayarlar'da ya da `delistd init` ile yeniden girin. Eski bir zamanlamayı `delistd schedule install` ile değiştirin.
+- **`~/.eraser` veri dizini.** 4.0 yalnızca `~/.delistd` içine bakar. Not verilerinizin `~/.eraser` içinde olduğunu söylüyorsa `mv ~/.eraser ~/.delistd` komutunu çalıştırın.
+
 ## Eraser → Delistd yeniden adlandırması
 
 Proje 2.3'te Eraser'dan Delistd'e yeniden adlandırıldı. Eski adların hepsi 2.x boyunca çalışmaya devam etti. 3.0, `eraser` komutunu, `ERASER_*` ortam değişkenlerini ve `ghcr.io/drumandbytes/eraser` görüntü etiketini kaldırdı; neyi değiştirmeniz gerektiğini [upgrading-to-3.0.md](upgrading-to-3.0.md) listeler. İki yönlendirme kalır: `eraser.drumandbytes.dev` → `delistd.dev` (yol korunur) ve tap'in `delistd` olarak yeniden adlandırdığı `eraser` Homebrew cask'i.

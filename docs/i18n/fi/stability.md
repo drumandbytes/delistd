@@ -31,6 +31,14 @@ Tämä sivu määrittelee, mitä "toimivalla käyttöönotolla" tarkoitetaan.
 - Piilotetut komennot, kuten `guides`, projektin verkkosivuston sivugeneraattori.
 - Go-paketit hakemiston `internal/` alla. Delistd on ohjelma, ei kirjasto.
 
+## Poistuu Delistd 4.0:ssa
+
+Nämä toimivat vielä 3.x-versioissa. Delistd tulostaa jokaisesta huomautuksen, ja vain silloin, kun se koskee käyttöönottoanne (Asetukset-sivu näyttää myös ensimmäisen ja kolmannen). Ajan tasalla oleva käyttöönotto ei näe mitään.
+
+- **`global` muiden alueiden rinnalla** kohdassa `options.regions` tai `--region`, esimerkiksi `[eu, global]`. Nykyisin `global` saa luettelon vastaamaan kaikkia tietovälittäjiä. Versiossa 4.0 se ei enää tee niin, joten `[eu, global]` toimii kuten `[eu]`. Poistakaa `global`, jos tarkoititte vain EU:ta; globaalit tietovälittäjät sisältyvät jo mihin tahansa aluevalintaan, ja tyhjä luettelo tarkoittaa edelleen kaikkia.
+- **1.x-asetustiedostot ja vanha Eraser-nimi.** Versio 4.0 lopettaa 1.x-tiedoston `config.yaml` muuntamisen (jokainen 3.x-lataus tekee sen jo ja säilyttää tiedoston `config.yaml.1x.bak`), lopettaa vanhalla avaimella `eraser/config-secret/v1` suojatun sähköpostisalasanan lukemisen ja lopettaa Eraser-nimellä asennetun käyttöjärjestelmän ajastuksen tunnistamisen. 3.x-lataus tallentaa tällaisen salasanan itse uudelleen nykyisellä avaimella; jos se ei onnistu (vain luku -tilassa tai tunnuslauseella suojattu asetustiedosto), syöttäkää salasana uudelleen Asetuksissa tai komennolla `delistd init`. Korvatkaa vanha ajastus komennolla `delistd schedule install`.
+- **Datakansio `~/.eraser`.** Versio 4.0 etsii vain kansiosta `~/.delistd`. Jos huomautus kertoo tietojenne olevan kansiossa `~/.eraser`, suorittakaa `mv ~/.eraser ~/.delistd`.
+
 ## Eraser → Delistd -uudelleennimeäminen
 
 Projekti nimettiin uudelleen Eraserista Delistdiksi versiossa 2.3. Jokainen vanha nimi toimi edelleen koko 2.x:n ajan. Versio 3.0 poisti komennon `eraser`, ympäristömuuttujat `ERASER_*` ja image-tagin `ghcr.io/drumandbytes/eraser`; [upgrading-to-3.0.md](upgrading-to-3.0.md) listaa, mitä muuttaa. Kaksi uudelleenohjausta säilyy: `eraser.drumandbytes.dev` osoitteeseen `delistd.dev` (polku säilyy) ja Homebrew-cask `eraser`, jonka tap nimeää uudelleen muotoon `delistd`.

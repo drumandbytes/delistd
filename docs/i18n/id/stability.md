@@ -32,6 +32,14 @@ Halaman ini mendefinisikan apa yang dimaksud dengan “penyiapan yang berfungsi�
 - Perintah tersembunyi, seperti `guides`, generator halaman situs web proyek.
 - Paket Go di bawah `internal/`. Delistd adalah program, bukan pustaka.
 
+## Akan dihapus di Delistd 4.0
+
+Hal-hal ini masih berfungsi di 3.x. Delistd menampilkan catatan untuk masing-masing, dan hanya jika berlaku pada penyiapan Anda (halaman Pengaturan juga menampilkan yang pertama dan ketiga). Penyiapan yang sudah terkini tidak melihat apa pun.
+
+- **`global` di samping wilayah lain** dalam `options.regions` atau `--region`, misalnya `[eu, global]`. Saat ini `global` membuat daftar cocok dengan semua broker. Di 4.0 hal itu tidak lagi berlaku, sehingga `[eu, global]` berperilaku seperti `[eu]`. Hapus `global` jika Anda hanya bermaksud EU; broker global sudah disertakan untuk setiap pengaturan wilayah, dan daftar kosong tetap berarti semua orang.
+- **File konfigurasi 1.x dan nama lama Eraser.** 4.0 tidak lagi mengonversi `config.yaml` 1.x (setiap pemuatan 3.x sudah melakukannya dan menyimpan `config.yaml.1x.bak`), tidak lagi membaca kata sandi email yang disegel dengan kunci lama `eraser/config-secret/v1`, dan tidak lagi mendeteksi jadwal OS yang dipasang dengan nama Eraser. Pemuatan 3.x menyimpan ulang kata sandi semacam itu dengan kunci saat ini secara otomatis; jika tidak bisa (konfigurasi hanya-baca atau dilindungi frasa sandi), masukkan ulang kata sandi di Pengaturan atau dengan `delistd init`. Ganti jadwal lama dengan `delistd schedule install`.
+- **Direktori data `~/.eraser`.** 4.0 hanya mencari di `~/.delistd`. Jika catatan menyebutkan data Anda ada di `~/.eraser`, jalankan `mv ~/.eraser ~/.delistd`.
+
 ## Perubahan nama Eraser → Delistd
 
 Proyek ini diganti namanya dari Eraser menjadi Delistd di 2.3. Setiap nama lama tetap berfungsi sepanjang 2.x. Versi 3.0 menghapus perintah `eraser`, variabel lingkungan `ERASER_*`, dan tag image `ghcr.io/drumandbytes/eraser`; [upgrading-to-3.0.md](upgrading-to-3.0.md) mencantumkan apa yang perlu diubah. Dua pengalihan tetap ada: `eraser.drumandbytes.dev` ke `delistd.dev` (path dipertahankan) dan cask Homebrew `eraser`, yang diganti namanya oleh tap menjadi `delistd`.

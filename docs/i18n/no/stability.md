@@ -32,6 +32,14 @@ Denne siden definerer hva som regnes som «et fungerende oppsett».
 - Skjulte kommandoer, som `guides`, sidegeneratoren til prosjektets nettsted.
 - Go-pakker under `internal/`. Delistd er et program, ikke et bibliotek.
 
+## Fjernes i Delistd 4.0
+
+Disse tingene fungerer fortsatt i 3.x. Delistd skriver ut et varsel om hver av dem, og bare når det gjelder oppsettet ditt (Innstillinger-siden viser også det første og det tredje). Et oppsett som allerede er oppdatert, ser ingenting.
+
+- **`global` ved siden av andre regioner** i `options.regions` eller `--region`, for eksempel `[eu, global]`. I dag får `global` listen til å samsvare med alle datameglere. I 4.0 gjør den ikke det lenger, så `[eu, global]` oppfører seg som `[eu]`. Fjern `global` hvis du bare mente EU; globale datameglere er allerede inkludert for ethvert regionsett, og en tom liste betyr fortsatt alle.
+- **1.x-konfigurasjonsfiler og det gamle Eraser-navnet.** 4.0 slutter å konvertere en 1.x-`config.yaml` (enhver 3.x-lasting gjør det allerede og beholder `config.yaml.1x.bak`), slutter å lese et e-postpassord forseglet under den gamle nøkkelen `eraser/config-secret/v1`, og slutter å oppdage en OS-tidsplan installert under Eraser-navnet. En 3.x-lasting lagrer et slikt passord på nytt under gjeldende nøkkel av seg selv; hvis den ikke kan (skrivebeskyttet eller passordfrasebeskyttet konfigurasjon), skriv inn passordet på nytt i Innstillinger eller med `delistd init`. Erstatt en gammel tidsplan med `delistd schedule install`.
+- **Datamappen `~/.eraser`.** 4.0 ser bare i `~/.delistd`. Hvis varselet sier at dataene dine ligger i `~/.eraser`, kjør `mv ~/.eraser ~/.delistd`.
+
 ## Omdøpingen Eraser → Delistd
 
 Prosjektet ble omdøpt fra Eraser til Delistd i 2.3. Alle gamle navn fortsatte å virke gjennom hele 2.x. 3.0 fjernet kommandoen `eraser`, miljøvariablene `ERASER_*` og image-taggen `ghcr.io/drumandbytes/eraser`; [upgrading-to-3.0.md](upgrading-to-3.0.md) lister hva du må endre. To viderekoblinger består: `eraser.drumandbytes.dev` til `delistd.dev` (stien bevares) og Homebrew-cask'en `eraser`, som tapen omdøper til `delistd`.

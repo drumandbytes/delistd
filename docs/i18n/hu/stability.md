@@ -32,6 +32,14 @@ Ez az oldal meghatározza, mi számít „működő beállításnak”.
 - Rejtett parancsok, például a `guides`, a projekt weboldalának oldalgenerátora.
 - Az `internal/` alatti Go-csomagok. A Delistd program, nem könyvtár.
 
+## Megszűnik a Delistd 4.0-ban
+
+Ezek a 3.x-ben még működnek. A Delistd mindegyikről megjegyzést ír ki, de csak akkor, ha az az Ön beállításaira vonatkozik (a Beállítások oldal az elsőt és a harmadikat is mutatja). A már naprakész beállítás semmit sem jelez.
+
+- **A `global` más régiók mellett** az `options.regions` kulcsban vagy a `--region` kapcsolóban, például `[eu, global]`. Ma a `global` miatt a lista minden adatkereskedőre illeszkedik. A 4.0-ban ez megszűnik, így az `[eu, global]` ugyanúgy viselkedik, mint az `[eu]`. Távolítsa el a `global` értéket, ha csak az EU-ra gondolt; a globális adatkereskedők bármely régióbeállításnál eleve benne vannak, az üres lista pedig továbbra is mindenkit jelent.
+- **Az 1.x konfigurációs fájlok és a régi Eraser név.** A 4.0 nem alakít át többé 1.x `config.yaml` fájlt (bármely 3.x-betöltés ezt már megteszi, és megőrzi a `config.yaml.1x.bak` fájlt), nem olvassa a régi `eraser/config-secret/v1` kulcs alatt lezárt e-mail-jelszót, és nem ismeri fel az Eraser név alatt telepített operációs rendszeri ütemezést. A 3.x-betöltés az ilyen jelszót magától újra elmenti a jelenlegi kulcs alatt; ha nem tudja (csak olvasható vagy jelmondattal védett konfiguráció), adja meg újra a jelszót a Beállításokban vagy a `delistd init` paranccsal. A régi ütemezést a `delistd schedule install` paranccsal cserélheti le.
+- **A `~/.eraser` adatkönyvtár.** A 4.0 már csak a `~/.delistd` könyvtárban keres. Ha a megjegyzés szerint az adatai a `~/.eraser` könyvtárban vannak, futtassa: `mv ~/.eraser ~/.delistd`.
+
 ## Az Eraser → Delistd átnevezés
 
 A projektet a 2.3-ban nevezték át Eraserről Delistdre. Minden régi név a 2.x során tovább működött. A 3.0 eltávolította az `eraser` parancsot, az `ERASER_*` környezeti változókat és a `ghcr.io/drumandbytes/eraser` kép-címkét; az [upgrading-to-3.0.md](upgrading-to-3.0.md) felsorolja, mit kell megváltoztatni. Két átirányítás maradt: az `eraser.drumandbytes.dev` a `delistd.dev` címre (az útvonal megőrzésével), valamint az `eraser` Homebrew-cask, amelyet a tap `delistd` névre nevez át.
