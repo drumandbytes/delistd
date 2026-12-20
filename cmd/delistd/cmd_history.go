@@ -48,13 +48,14 @@ func historyCmd() *cobra.Command {
 		Use:   "clear",
 		Short: "Delete send history and/or the account checklist marks",
 		Long: `Delete this profile's send history (--what requests, the default) and/or its
-account checklist marks (--what accounts). Deleting history means every broker
+account checklist marks (--what accounts) and/or its "still listed?" checks
+(--what listing_checks). Deleting history means every broker
 looks unsent again, so 'delistd send' will mail them all.`,
 		Args: cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
 			for _, w := range what {
-				if w != "requests" && w != "accounts" {
-					return fmt.Errorf("--what takes requests and/or accounts, not %q", w)
+				if w != "requests" && w != "accounts" && w != "listing_checks" {
+					return fmt.Errorf("--what takes requests, accounts and/or listing_checks, not %q", w)
 				}
 			}
 			return withProfileStore(func(_ *config.Config, profileID string, store *history.Store) error {
@@ -76,11 +77,18 @@ looks unsent again, so 'delistd send' will mail them all.`,
 					}
 					fmt.Printf("Deleted %d account mark(s)\n", n)
 				}
+				if slices.Contains(what, "listing_checks") {
+					n, err := store.DeleteListingChecks(profileID)
+					if err != nil {
+						return err
+					}
+					fmt.Printf("Deleted %d listing check(s)\n", n)
+				}
 				return nil
 			})
 		},
 	}
-	clearCmd.Flags().StringSliceVar(&what, "what", []string{"requests"}, "what to delete: requests, accounts or both (comma separated)")
+	clearCmd.Flags().StringSliceVar(&what, "what", []string{"requests"}, "what to delete: requests, accounts, listing_checks (comma separated)")
 	cmd.PersistentFlags().BoolVar(&yes, "yes", false, "do not ask for confirmation")
 	cmd.AddCommand(failed, clearCmd)
 	return cmd

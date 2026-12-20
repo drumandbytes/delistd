@@ -120,6 +120,10 @@ type BrokerStatus struct {
 	TotalSent int            // number of requests, not only successful ones
 	// FollowedUp is set when the latest request was a follow-up letter.
 	FollowedUp bool `json:",omitempty"`
+	// LastCheck is the person's newest listing check (CheckListed, ...), ""
+	// when there is none.
+	LastCheck   string    `json:",omitempty"`
+	LastCheckAt time.Time `json:"-"`
 }
 
 // FormWithStatus is an opt-out form found in a reply and how far it has got.

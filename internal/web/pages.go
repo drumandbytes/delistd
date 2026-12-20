@@ -352,7 +352,13 @@ func (s *Server) buildEvidence(profile config.NamedProfile, since, now time.Time
 	if err != nil {
 		return evidence.EvidenceReport{}, "Failed to read responses: " + err.Error()
 	}
-	return evidence.Build(profile.Profile, requests, responses, s.brokers(), s.tmplEngine, since, now), ""
+	checks, err := store.ListingChecks(profile.ID, "")
+	if err != nil {
+		return evidence.EvidenceReport{}, "Failed to read listing checks: " + err.Error()
+	}
+	report := evidence.Build(profile.Profile, requests, responses, s.brokers(), s.tmplEngine, since, now)
+	report.ListingChecks = checks
+	return report, ""
 }
 
 // complaintChoice is a broker the History page's complaint form can pick.

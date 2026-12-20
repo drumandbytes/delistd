@@ -542,3 +542,29 @@ func TestBuildFollowUpKeepsOriginalDeadline(t *testing.T) {
 		t.Errorf("DeadlineFor(gdpr-followup.de) = %v", got)
 	}
 }
+
+func TestListingChecksFieldIsAdditiveJSON(t *testing.T) {
+	now := time.Now()
+	rep := Build(testProfile(), nil, nil, testBrokerDB(), testEngine(t), time.Time{}, now)
+	data, err := json.Marshal(rep)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var m map[string]json.RawMessage
+	if err := json.Unmarshal(data, &m); err != nil {
+		t.Fatal(err)
+	}
+	for _, k := range []string{"generated_at", "profile_id", "data_subject", "brokers", "summary", "listing_checks"} {
+		if _, ok := m[k]; !ok {
+			t.Errorf("export lacks %q", k)
+		}
+	}
+	if string(m["listing_checks"]) != "[]" {
+		t.Errorf("listing_checks = %s, want []", m["listing_checks"])
+	}
+	rep.ListingChecks = []history.ListingCheck{{BrokerID: "acme", Result: history.CheckListed, CheckedAt: now, Note: "n"}}
+	data, _ = json.Marshal(rep)
+	if !strings.Contains(string(data), `"listing_checks":[{"broker_id":"acme","result":"listed","checked_at":`) {
+		t.Errorf("shape: %s", data)
+	}
+}

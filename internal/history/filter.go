@@ -29,6 +29,8 @@ func MatchesFilter(filter string, st *BrokerStatus, now time.Time, recheck time.
 // answer: it gets the deadline wait, not the long re-check. A bounce or failed
 // stage keeps the short ResendCooldown so a bad address is retried soon.
 //
+// A listed check newer than the last send shortens any wait but the bounce one to AwaitingWait.
+//
 // A broker still silent after a follow-up gets the long re-check too, not
 // another letter after a month: the next step is a complaint to the authority.
 func resendWait(st *BrokerStatus, recheck time.Duration) time.Duration {
@@ -37,6 +39,11 @@ func resendWait(st *BrokerStatus, recheck time.Duration) time.Duration {
 			return recheck
 		}
 		return ConfirmedRecheck
+	}
+	// The person saw themselves listed after this send: the broker's answer did
+	// not hold, so wait only the deadline period, not the long re-check.
+	if st.LastCheck == CheckListed && st.LastCheckAt.After(st.LastSent) && st.Pipeline != PipelineFailed {
+		return AwaitingWait
 	}
 	if st.FollowedUp && st.Pipeline != PipelineFailed {
 		return long()

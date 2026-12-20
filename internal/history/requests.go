@@ -408,7 +408,13 @@ func (s *Store) GetAllBrokerStatuses(profileID string) (map[string]BrokerStatus,
 		bs.FollowedUp = IsFollowUp(tmpl.String)
 		out[bs.BrokerID] = bs
 	}
-	return out, rows.Err()
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	if err := s.applyLatestChecks(profileID, out); err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 // GetBrokerStatus is GetAllBrokerStatuses for one broker, so the web UI can
@@ -427,6 +433,11 @@ func (s *Store) GetBrokerStatus(profileID, brokerID string) (BrokerStatus, error
 	}
 	bs.Pipeline = PipelineStatus(pipeline.String)
 	bs.FollowedUp = IsFollowUp(tmpl.String)
+	if checks, err := s.ListingChecks(profileID, brokerID); err != nil {
+		return bs, err
+	} else if n := len(checks); n > 0 {
+		bs.LastCheck, bs.LastCheckAt = checks[n-1].Result, checks[n-1].CheckedAt
+	}
 	return bs, nil
 }
 

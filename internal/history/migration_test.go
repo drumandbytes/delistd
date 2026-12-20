@@ -71,6 +71,9 @@ func TestOldSchemaUpgradesAllTablesAndIsIdempotent(t *testing.T) {
 	if err := s.SetAccountMark(DefaultProfileID, "facebook", AccountHave); err != nil {
 		t.Errorf("account marks table missing after upgrade: %v", err)
 	}
+	if err := s.AddListingCheck(DefaultProfileID, "acme", CheckListed, ""); err != nil {
+		t.Errorf("listing_checks table missing after upgrade: %v", err)
+	}
 	_ = s.Close()
 
 	s, err = NewStore(path)
