@@ -49,6 +49,10 @@ func TestChromePathEmptyWhenThereIsNone(t *testing.T) {
 	SetHome(t, t.TempDir())
 	t.Setenv("DELISTD_TEST_CHROME", "")
 	t.Setenv("PATH", "")
+	// Windows runners ship Chrome under Program Files; point every root at an empty dir.
+	for _, k := range []string{"ProgramFiles", "ProgramFiles(x86)", "LocalAppData"} {
+		t.Setenv(k, t.TempDir())
+	}
 	if runtime.GOOS == "darwin" {
 		if _, err := os.Stat("/Applications/Google Chrome.app"); err == nil {
 			t.Skip("Chrome is installed in /Applications")
