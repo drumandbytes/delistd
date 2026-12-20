@@ -11,7 +11,7 @@ Una versión mayor, porque los dos puntos siguientes pasan a formar parte del [c
 
 **La lista de corredores como publicación de datos.** Hoy la lista es un archivo YAML que se descarga de la rama principal. El plan:
 
-- La lista de corredores, la lista para borrar cuentas y la lista de autoridades de protección de datos se publican como versiones fechadas, numeradas y firmadas. El YAML sigue siendo la fuente que editan los colaboradores; la CI lo compila en un paquete compacto.
+- La lista de corredores, la lista de eliminación de cuentas y la lista de autoridades de protección de datos se publican como versiones fechadas, numeradas y firmadas. El YAML sigue siendo la fuente que editan los colaboradores; la CI lo compila en un paquete compacto.
 - Actualizar pasa a ser «descargar la nueva versión», con una nota de lo que cambió, y ya no requiere una nueva versión de la aplicación.
 - Un aviso opcional de que hay una lista nueva. Viene desactivado y pregunta una sola vez. Activarlo significa que la aplicación descarga un archivo pequeño como máximo una vez al día, y la [página de privacidad](/es-419/privacy/) lo va a indicar. Sin él, no se contacta nada a menos que presiones el botón de actualizar.
 
@@ -31,5 +31,5 @@ Una versión mayor, porque los dos puntos siguientes pasan a formar parte del [c
 ## Publicado recientemente
 
 - Las respuestas que piden un identificador publicitario móvil se marcan, y puedes responder sin enviarlo a nadie más (3.5).
-- La lista para borrar cuentas, con un enlace a la página de eliminación de cada servicio.
+- La lista de eliminación de cuentas, con un enlace a la página de eliminación de cada servicio.
 - Una [demo interactiva](/try/es-419/) con datos ficticios, en 35 idiomas.

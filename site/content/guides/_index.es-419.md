@@ -4,4 +4,4 @@ description: "Cómo conseguir que los corredores de datos le eliminen, por vía 
 ---
 
 Guías breves y prácticas para ejercer su derecho de supresión. Las páginas de cada
-corredor están en el [directorio de corredores](/brokers/).
+corredor están en el [directorio de corredores](/es-419/brokers/).

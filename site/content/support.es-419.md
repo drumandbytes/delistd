@@ -24,7 +24,7 @@ Necesita una computadora (macOS, Linux o Windows) y una cuenta de correo que le 
 
 ### Lo que se queda con usted
 
-Usted conserva todas las credenciales y todos sus datos. La contraseña del buzón la escribe usted en su propia computadora, y después no tenemos ningún acceso remoto. No alojamos su copia, no almacenamos sus datos ni vemos sus respuestas. Ese es el objetivo de hacerlo así, y por eso no ofrecemos una versión alojada.
+Usted conserva todas las credenciales y todos sus datos. La contraseña del buzón la escribe usted en su propia computadora, y después no tenemos ningún acceso remoto. No alojamos su copia, no almacenamos sus datos ni vemos sus respuestas. Por eso tampoco ofrecemos una versión alojada.
 
 ### Lo que no prometemos
 
@@ -46,9 +46,9 @@ Recibe el precio final por escrito antes de pagar.
 
 ## Seguir cubierto
 
-La supresión no es un trabajo puntual. Los corredores vuelven a incluir a las personas, aparecen otros nuevos y las respuestas siguen llegando mucho después de enviar el primer lote. A la mayoría de la gente no le molesta tanto el trabajo como no saber si algo requiere su atención.
+Los corredores vuelven a incluir a las personas, aparecen otros nuevos y las respuestas siguen llegando después del primer lote. Lo difícil es saber si algo requiere su atención.
 
-Un periodo de soporte se lo quita de encima. Acordamos una duración y un ritmo que le convengan, por ejemplo unos meses con una sesión periódica cada mes. En esas sesiones repasamos juntos las respuestas, resolvemos lo que requiera una decisión y mantenemos al día su configuración y sus exclusiones, de modo que siempre sepa qué ha ocurrido y qué, en su caso, le está esperando. Cuando termina el periodo puede renovarlo, cambiarlo o seguir por su cuenta. La herramienta y sus datos son suyos en cualquier caso.
+Un periodo de soporte se lo quita de encima. Acordamos una duración y un ritmo que le convengan, por ejemplo unos meses con una sesión periódica cada mes. En esas sesiones repasamos juntos las respuestas, resolvemos lo que requiera una decisión y mantenemos al día su configuración y sus exclusiones, de modo que pueda ver qué ha ocurrido y qué está pendiente. Cuando termina el periodo puede renovarlo, cambiarlo o seguir por su cuenta. La herramienta y sus datos son suyos en cualquier caso.
 
 ## Para organizaciones
 
@@ -64,4 +64,4 @@ Escriba a [{{< param supportEmail >}}](mailto:{{< param supportEmail >}}) indica
 
 Recibirá en respuesta un presupuesto con el precio final antes de pagar, o un sincero *«con esto no podemos ayudarle»*. A las organizaciones se les presupuesta según lo acordado. Las [condiciones de la configuración de pago](/support/terms/) cubren el alcance, el cambio de fecha y el derecho de desistimiento.
 
-Los informes de errores y las solicitudes de funciones son gratuitos y públicos: [abra una incidencia en GitHub](https://github.com/drumandbytes/delistd/issues/new). Las dudas previas a su decisión se responden en las [preguntas frecuentes](/es-419/faq/). Si Delistd le resulta útil, una estrella en [GitHub](https://github.com/drumandbytes/delistd) ayuda a que llegue a quienes lo necesitan.
+Los informes de errores y las solicitudes de funciones son gratuitos y públicos: [abra una incidencia en GitHub](https://github.com/drumandbytes/delistd/issues/new). Las dudas previas a su decisión se responden en las [preguntas frecuentes](/es-419/faq/).
