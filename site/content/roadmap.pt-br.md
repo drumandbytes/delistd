@@ -9,9 +9,9 @@ Esta é uma lista de intenções sem datas, e nada nela é uma promessa. Ela cob
 
 Uma versão principal, porque os dois pontos abaixo passam a fazer parte do [contrato de estabilidade](https://github.com/drumandbytes/delistd/blob/main/docs/stability.md).
 
-**A lista de corretores como lançamento de dados.** Hoje a lista é um arquivo YAML baixado do ramo principal. O plano:
+**A lista de brokers como lançamento de dados.** Hoje a lista é um arquivo YAML baixado do ramo principal. O plano:
 
-- A lista de corretores, o checklist para excluir contas e a lista de autoridades de proteção de dados são publicados como lançamentos datados, versionados e assinados. O YAML continua sendo a fonte que os colaboradores editam; a CI o compila em um pacote compacto.
+- A lista de brokers, o checklist para excluir contas e a lista de autoridades de proteção de dados são publicados como lançamentos datados, versionados e assinados. O YAML continua sendo a fonte que os colaboradores editam; a CI o compila em um pacote compacto.
 - Atualizar passa a ser “baixar o novo lançamento”, com uma nota do que mudou, e não exige mais uma nova versão do app.
 - Um aviso opcional de que saiu uma lista nova. Vem desativado e pergunta uma única vez. Ativá-lo significa que o app baixa um arquivo pequeno no máximo uma vez por dia, e a [página de privacidade](/pt-br/privacy/) vai informar isso. Sem ele, nada é contatado a menos que você clique no botão de atualizar.
 
@@ -20,12 +20,12 @@ Uma versão principal, porque os dois pontos abaixo passam a fazer parte do [con
 ## Não planejado
 
 - **Uma versão hospedada.** Não há conta, sincronização nem telemetria, e o projeto nunca recebe seus dados. Um serviço que guardasse seus dados quebraria isso, então o Delistd continua sendo algo que você mesmo executa.
-- **Qualquer coisa que entre em contato com o projeto por conta própria.** A única verificação de saída opcional no roteiro é o aviso da lista de corretores acima, e ele vem desativado por padrão.
+- **Qualquer coisa que entre em contato com o projeto por conta própria.** A única verificação de saída opcional no roteiro é o aviso da lista de brokers acima, e ele vem desativado por padrão.
 
 ## Em avaliação
 
 - **Um design system.** Um conjunto documentado de componentes e tokens, uma página de guia de estilo que mostre cada um em todos os estados e uma verificação de acessibilidade na CI. A interface já tem as peças; isso as deixaria escritas e consistentes.
-- **Preferências da interface.** Mais opções sobre a aparência e o comportamento da interface. Quais ainda está em aberto; conte para a gente nas Discussions.
+- **Preferências da interface.** Mais opções sobre a aparência e o comportamento da interface. Quais ainda está em aberto; conte-nos nas Discussions.
 - **Mac App Store, iPhone e iPad.** Em exploração. Um app de Mac em sandbox em volta da interface web pode limitar a automação do navegador e as execuções agendadas. iPhone e iPad são mais difíceis: o iOS não deixa um app rodar em segundo plano como o Delistd monitora sua caixa de entrada, então seria outro app, não uma adaptação. Por enquanto é pesquisa.
 
 ## Publicado recentemente

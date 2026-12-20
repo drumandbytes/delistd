@@ -8,7 +8,7 @@ A maioria dos brokers cumpre assim que o pedido chega: o próprio pedido, e a re
 ## 1. Conheça o prazo
 
 - GDPR (UE/EEE): um mês a contar do dia em que o controlador
-  recebeu o pedido. Prorrogável por mais dois meses apenas se eles tiverem
+  recebeu o pedido. Prorrogável por até mais dois meses apenas se eles tiverem
   informado você disso, com os motivos, durante o primeiro mês.
 - GDPR do Reino Unido: o mesmo, um mês, prorrogável por dois.
 - CCPA (Califórnia): 45 dias, prorrogáveis uma vez até um total de 90 mediante
@@ -25,7 +25,7 @@ do apagamento e sem recusa fundamentada.
 Execute `delistd export`. Ele produz um único documento por broker: o que foi enviado
 e quando, uma cópia do pedido, cada resposta e sua data, a fase atual do
 processo e uma lista explícita dos controladores que estão **fora do prazo sem
-nenhuma resposta substantiva**. O `--format html` imprime sem problemas para PDF, para anexar
+nenhuma resposta substantiva**. O prazo conta a partir do primeiro envio após a última resposta substantiva do broker; os reenvios automáticos não o reiniciam. O `--format html` imprime sem problemas para PDF, para anexar
 a uma reclamação.
 
 Uma reclamação é mais sólida se você puder demonstrar:

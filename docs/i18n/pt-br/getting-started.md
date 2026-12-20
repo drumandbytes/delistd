@@ -7,8 +7,8 @@ Este guia é para quem nunca usou uma linha de comando nem uma ferramenta hosped
 O Delistd roda no seu próprio computador e não tem nenhum servidor nosso. Para onde vão os seus dados:
 
 - **Seu provedor de e-mail** (Gmail etc.): recebe os e-mails que o Delistd envia e permite que você leia as respostas, por meio da sua senha de app.
-- **Os data brokers**: recebem os seus pedidos de remoção, que contêm o seu nome e os dados que você informou. É esse o objetivo da ferramenta. Os formulários de opt-out e os links de confirmação também abrem sites dos brokers.
-- **GitHub**: apenas se você clicar em "update broker list" (ou executar `delistd update-brokers`), e nesse caso o Delistd baixa um arquivo público. Nenhum dado seu é enviado.
+- **Os data brokers**: recebem os seus pedidos de remoção, que contêm o seu nome e os dados que você informou. Os formulários de opt-out e os links de confirmação também abrem sites dos brokers.
+- **GitHub**: apenas se você clicar em "Atualizar lista de brokers" (ou executar `delistd update-brokers`), e nesse caso o Delistd baixa um arquivo público. Nenhum dado seu é enviado.
 - **Seu agente de IA**: apenas se você ativar o recurso experimental [MCP](mcp.md).
 
 Nada vai para o projeto Delistd, e não há nenhum rastreamento nem telemetria.
@@ -34,7 +34,7 @@ O Delistd pode enviar os e-mails por você ou entregá-los a você para que os e
 | Esforço por broker | Nenhum, totalmente automático | Abrir, revisar e enviar cada e-mail manualmente |
 | Indicado para | A maioria das pessoas | Quem não quer dar a nenhuma ferramenta acesso ao e-mail |
 
-Se você escolher "enviar eu mesmo", pule para o [Passo 5](#passo-5-execute-o-assistente-de-configuração) e selecione a opção **Skip** na página de e-mail. Veja [Envio manual](#envio-manual) para saber como funciona.
+Se você escolher "enviar por conta própria", pule para o [Passo 5](#passo-5-execute-o-assistente-de-configuração) e selecione a opção **Pular** na página de e-mail. Veja [Envio manual](#envio-manual) para saber como funciona.
 
 ## Passo 2: Obtenha uma senha de app (Gmail)
 
@@ -93,55 +93,55 @@ Se o navegador não abrir sozinho, abra **<http://localhost:8080>**. Esse endere
 
 A página guia você por três telas.
 
-**1. Welcome.** Clique em **Get Started**. Se preferir outro idioma, o seletor no rodapé da página troca toda a interface (35 idiomas, veja [languages.md](languages.md)); a escolha fica salva no seu navegador.
+**1. Bem-vindo.** Clique em **Começar**. Se preferir outro idioma, o seletor no rodapé da página troca toda a interface (35 idiomas, veja [languages.md](languages.md)); a escolha fica salva no seu navegador.
 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-pt-br-dark.webp">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-pt-br-light.webp" alt="Tela Your Information" width="420">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-pt-br-light.webp" alt="Tela Suas informações" width="420">
 </picture>
 
-**2. Your Information.** Informe seu nome, endereço de e-mail e, idealmente, seu endereço e país. Os brokers usam esses dados para associar os pedidos aos registros, e por isso, quanto mais precisos forem, mais registros são encontrados. Isso fica no seu computador. Os campos opcionais (telefone, data de nascimento, nomes anteriores) ajudam, mas não são obrigatórios.
+**2. Suas informações.** Informe seu nome, endereço de e-mail e, idealmente, seu endereço e país. Os brokers usam esses dados para associar os pedidos aos registros, e por isso, quanto mais precisos forem, mais registros são encontrados. Isso fica no seu computador. Os campos opcionais (telefone, data de nascimento, nomes anteriores) ajudam, mas não são obrigatórios.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-pt-br-dark.webp">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-pt-br-light.webp" alt="Tela Connect Your Email com o Gmail selecionado" width="420">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-pt-br-light.webp" alt="Tela Conecte seu e-mail com o Gmail selecionado" width="420">
 </picture>
 
-**3. Connect Your Email.**
+**3. Conecte seu e-mail.**
 
-- **Email provider:** escolha **Gmail** (ou o seu). As configurações do servidor são preenchidas automaticamente. Ignore o menu **Server settings**.
-- **Email address:** seu endereço do Gmail.
-- **App password:** cole o código de 16 caracteres do Passo 2.
-- Clique em **Continue**.
+- **Provedor de e-mail:** escolha **Gmail** (ou o seu). As configurações do servidor são preenchidas automaticamente. Ignore o menu **Configurações do servidor**.
+- **Endereço de e-mail:** seu endereço do Gmail.
+- **Senha de aplicativo:** cole o código de 16 caracteres do Passo 2.
+- Clique em **Continuar**.
 
-Para enviar manualmente, clique em **Skip — I'll send the emails myself**, abaixo do botão Continue, e deixe os campos vazios.
+Para enviar manualmente, clique em **Pular — vou enviar os e-mails por conta própria**, abaixo do botão Continuar, e deixe os campos vazios.
 
 O Delistd então oferece o envio de um **e-mail de teste** para você. Clique nessa opção, confira sua caixa de entrada (e a pasta de spam) e continue. Se o teste falhar, veja a [Solução de problemas](#resolução-de-problemas).
 
 ## Passo 6: Envie os primeiros pedidos
 
 1. Abra **Brokers** no menu superior.
-2. Clique em **Send to All**. O Delistd envia até 450 e-mails por dia (um pouco abaixo do limite do Gmail) e continua na execução seguinte até todos os brokers terem sido contatados.
-3. Deixe-o em paz por alguns dias. O **Dashboard** mostra quem respondeu e o que precisa de você.
+2. Clique em **Enviar a todos**. O Delistd envia até 450 e-mails por dia (um pouco abaixo do limite do Gmail) e continua na execução seguinte até todos os brokers terem sido contatados.
+3. Deixe-o em paz por alguns dias. O **Painel** mostra quem respondeu e o que precisa de você.
 
-O **Send to All** envia e-mail aos brokers que aceitam pedidos por e-mail (mais de 1000 dos mais de 1300 da lista). Os demais só aceitam um formulário de opt-out no próprio site; a página **Brokers** os marca e aponta o formulário, que você mesmo preenche.
+O **Enviar a todos** envia e-mail aos brokers que aceitam pedidos por e-mail (mais de 1000 dos mais de 1300 da lista). Os demais só aceitam um formulário de opt-out no próprio site; a página **Brokers** os marca e aponta o formulário, que você mesmo preenche.
 
-Alguns brokers respondem com um link para clicar ou um formulário para preencher. O Delistd os lista na página **Pipeline**, para você ver o que precisa de você. As [respostas dos brokers](broker-replies.md) explicam o que significa cada tipo de resposta.
+Alguns brokers respondem com um link para clicar ou um formulário para preencher. O Delistd os lista na página **Fluxo**, para você ver o que precisa de você. As [respostas dos brokers](broker-replies.md) explicam o que significa cada tipo de resposta.
 
-Seu país determina a carta. Perfis da UE e do EEE enviam a carta do GDPR, e no idioma do broker quando existe tradução. Brasil, México, Argentina, África do Sul e Reino Unido recebem uma carta escrita para a própria lei (a carta do UK GDPR está em inglês), e moradores do Colorado podem escolher a carta do Colorado Privacy Act em **Settings**. O [templates.md](templates.md) traz a lista.
+Seu país determina a carta. Perfis da UE e do EEE enviam a carta do GDPR, e no idioma do broker quando existe tradução. Brasil, México, Argentina, África do Sul e Reino Unido recebem uma carta escrita para a própria lei (a carta do UK GDPR está em inglês), e moradores do Colorado podem escolher a carta do Colorado Privacy Act em **Configurações**. O [templates.md](templates.md) traz a lista.
 
-Os brokers voltam a listar as pessoas com o tempo, por isso repita a cada poucas semanas. Para que o Delistd faça isso automaticamente, abra **Settings > Automation** e instale o agendamento.
+Os brokers voltam a listar as pessoas com o tempo, por isso repita a cada poucas semanas. Para que o Delistd faça isso automaticamente, abra **Configurações > Automação** e instale o agendamento.
 
 ## Envio manual
 
-Com a opção Skip escolhida, o Delistd nunca envia nada. Na página **Brokers**, cada broker tem um link **Email** que mostra a mensagem pronta para enviar, com um botão **Open in mail app**. Envie-a a partir do seu aplicativo de e-mail de costume e depois pressione **Mark sent** para que o Delistd a registre. É mais lento com mais de 1300 brokers, por isso muita gente usa isso para um punhado de brokers importantes e deixa o Delistd enviar o restante.
+Com a opção Pular escolhida, o Delistd nunca envia nada. Na página **Brokers**, cada broker tem um link **E-mail** que mostra a mensagem pronta para enviar, com um botão **Abrir no aplicativo de e-mail**. Envie-a a partir do seu aplicativo de e-mail de costume e depois pressione **Marcar como enviado** para que o Delistd a registre. É mais lento com mais de 1300 brokers, por isso muita gente usa isso para um punhado de brokers importantes e deixa o Delistd enviar o restante.
 
 ## Solução de problemas
 
-**A página "App passwords" diz que não está disponível.** O Google a oculta quando a Verificação em duas etapas está desativada, em contas com Proteção Avançada e em muitas contas de trabalho ou escola (Google Workspace) em que o administrador a desativou. Solução: ative a Verificação em duas etapas, ou use um endereço pessoal do Gmail, ou use a opção Skip e envie manualmente.
+**A página "App passwords" diz que não está disponível.** O Google a oculta quando a Verificação em duas etapas está desativada, em contas com Proteção Avançada e em muitas contas de trabalho ou escola (Google Workspace) em que o administrador a desativou. Solução: ative a Verificação em duas etapas, ou use um endereço pessoal do Gmail, ou use a opção Pular e envie manualmente.
 
-**O e-mail de teste falha com "authentication failed" ou "username and password not accepted".** A senha de app foi digitada errado ou revogada. Crie uma nova no Passo 2 e cole-a de novo em **Settings**. Use a senha de app, não a sua senha do Google.
+**O e-mail de teste falha com "authentication failed" ou "username and password not accepted".** A senha de app foi digitada errado ou revogada. Crie uma nova no Passo 2 e cole-a de novo em **Configurações**. Use a senha de app, não a sua senha do Google.
 
 **O envio para com "says the sending limit was reached".** Seu provedor de e-mail impôs um limite por enquanto (um limite diário, ou tentativas de login demais seguidas). As configurações estão corretas: não crie a senha de app de novo. Os limites costumam ser zerados em 24 horas e o Delistd retoma de onde parou na execução seguinte. Se continuar acontecendo, reduza `daily_send_limit` para abaixo do limite do seu provedor.
 
@@ -157,13 +157,13 @@ xattr -dr com.apple.quarantine ./delistd
 
 **Fechei a janela e o Delistd parou.** Inicie-o de novo como no Passo 4. Suas configurações e seu histórico estão salvos e voltam.
 
-**Prefiro não deixar uma janela aberta.** Use **Settings > Automation** para que o seu computador execute o Delistd de acordo com um agendamento, em segundo plano.
+**Prefiro não deixar uma janela aberta.** Use **Configurações > Automação** para que o seu computador execute o Delistd de acordo com um agendamento, em segundo plano.
 
 Continua travado? [Abra uma issue](https://github.com/drumandbytes/delistd/issues/new) e diga em qual passo falhou e o que a tela mostrava. Nunca cole a sua senha de app em uma issue.
 
 ## E agora
 
-- A aba **Accounts** lista onde excluir sua conta em redes sociais, lojas, apps de relacionamento e outros serviços que não aceitam e-mails de remoção: [account-checklist.md](account-checklist.md)
+- A aba **Contas** lista onde excluir sua conta em redes sociais, lojas, apps de relacionamento e outros serviços que não aceitam e-mails de remoção: [account-checklist.md](account-checklist.md)
 - [security.md](security.md): onde seus dados e senhas ficam guardados, e o que o Delistd fará e não fará com eles
 - [broker-replies.md](broker-replies.md): o que fazer com cada tipo de resposta
 - [multi-profile.md](multi-profile.md): enviar também em nome de um parceiro ou familiar

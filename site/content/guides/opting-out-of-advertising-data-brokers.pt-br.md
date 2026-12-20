@@ -3,7 +3,7 @@ title: "Como sair dos data brokers de publicidade"
 description: "A longa cauda de brokers de publicidade e de enriquecimento de dados que compram e vendem os identificadores do seu dispositivo e os seus contatos, e por que um único e-mail bem redigido cobre a maioria deles."
 ---
 
-A maioria das empresas do [diretório de brokers](/brokers/) não são sites de
+A maioria das empresas do [diretório de brokers](/pt-br/brokers/) não são sites de
 busca de pessoas; são **brokers de publicidade e de enriquecimento de
 dados**: eles compram, enriquecem e revendem perfis de marketing (interesses,
 intenção de compra, localização aproximada, atributos do domicílio) para

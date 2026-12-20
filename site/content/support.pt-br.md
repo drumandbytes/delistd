@@ -24,7 +24,7 @@ Você precisa de um computador (macOS, Linux ou Windows) e de uma conta de e-mai
 
 ### O que fica com você
 
-Você mantém todas as credenciais e todos os seus dados. A senha da caixa de e-mail é digitada por você no seu próprio computador, e depois não temos nenhum acesso remoto. Não hospedamos uma cópia sua, não guardamos seus dados nem vemos suas respostas. Esse é o objetivo de fazer assim, e é por isso que não oferecemos uma versão hospedada.
+Você mantém todas as credenciais e todos os seus dados. A senha da caixa de e-mail é digitada por você no seu próprio computador, e depois não temos nenhum acesso remoto. Não hospedamos uma cópia sua, não guardamos seus dados nem vemos suas respostas. É também por isso que não oferecemos uma versão hospedada.
 
 ### O que não prometemos
 
@@ -46,9 +46,9 @@ Você recebe o preço final por escrito antes de pagar.
 
 ## Mantendo-se acompanhado
 
-A remoção não é um trabalho pontual. Os brokers voltam a listar as pessoas, surgem novos e as respostas continuam chegando muito depois de o primeiro lote ter sido enviado. A maioria das pessoas não se incomoda tanto com o trabalho quanto com não saber se alguma coisa precisa delas.
+Os brokers voltam a listar as pessoas, surgem novos e as respostas continuam chegando depois do primeiro lote. O difícil é saber se alguma coisa precisa de você.
 
-Um período de suporte tira isso das suas mãos. Combinamos uma duração e um ritmo que sirvam para você, por exemplo alguns meses com uma sessão regular por mês. Nessas sessões analisamos as respostas em conjunto, tratamos de tudo o que exija uma decisão e mantemos suas configurações e exclusões atualizadas, para que você saiba sempre o que aconteceu e o que, se for o caso, ainda o aguarda. No fim do período você pode renová-lo, alterá-lo ou continuar sozinho. A ferramenta e seus dados são seus, em qualquer dos casos.
+Um período de suporte tira isso das suas mãos. Combinamos uma duração e um ritmo que sirvam para você, por exemplo alguns meses com uma sessão regular por mês. Nessas sessões analisamos as respostas em conjunto, tratamos de tudo o que exija uma decisão e mantemos suas configurações e exclusões atualizadas, para que você possa ver o que aconteceu e o que está esperando. No fim do período você pode renová-lo, alterá-lo ou continuar sozinho. A ferramenta e seus dados são seus, em qualquer dos casos.
 
 ## Para organizações
 
@@ -62,6 +62,6 @@ Escreva para [{{< param supportEmail >}}](mailto:{{< param supportEmail >}}) inf
 - Seu sistema operacional (macOS, Linux, Windows ou um servidor doméstico)
 - O país ou a região onde você mora
 
-Você recebe em resposta um orçamento com o preço final antes de pagar ou um honesto *"não é algo em que possamos ajudar"*. As organizações recebem orçamentos conforme combinado. Os [termos da configuração paga](/support/terms/) cobrem o escopo, o reagendamento e o direito de arrependimento.
+Você recebe um orçamento com o preço final antes de pagar, ou um simples "não podemos ajudar com isso" em resposta. As organizações recebem orçamentos conforme combinado. Os [termos da configuração paga](/support/terms/) cobrem o escopo, o reagendamento e o direito de arrependimento.
 
-Os relatórios de erros e os pedidos de funcionalidades são gratuitos e públicos: [abra uma issue no GitHub](https://github.com/drumandbytes/delistd/issues/new). As perguntas antes de decidir são respondidas nas [perguntas frequentes](/pt-br/faq/). Se o Delistd for útil para você, uma estrela no [GitHub](https://github.com/drumandbytes/delistd) ajuda o projeto a chegar a quem precisa dele.
+Os relatórios de erros e os pedidos de funcionalidades são gratuitos e públicos: [abra uma issue no GitHub](https://github.com/drumandbytes/delistd/issues/new). As perguntas antes de decidir são respondidas nas [perguntas frequentes](/pt-br/faq/).

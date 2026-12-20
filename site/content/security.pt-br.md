@@ -1,6 +1,6 @@
 ---
 title: "Modelo de segurança e privacidade"
-description: "O que o Delistd guarda, o que sai do seu computador, como as senhas de e-mail são protegidas e as verificações aplicadas às respostas dos corretores, aos links e às atualizações da lista."
+description: "O que o Delistd guarda, o que sai do seu computador, como as senhas de e-mail são protegidas e as verificações aplicadas às respostas dos brokers, aos links e às atualizações da lista."
 ---
 
 Esta é uma tradução por conveniência; a versão em inglês é a que prevalece.
@@ -9,9 +9,9 @@ O Delistd roda no seu próprio computador. Esta página explica o que ele guarda
 
 ## O que sai do seu computador
 
-- Os e-mails de pedido de exclusão saem da sua conta de e-mail para os corretores. O Delistd lê as respostas com um login na sua própria caixa de entrada.
-- Os formulários de exclusão e os links de confirmação abrem no próprio site do corretor.
-- O GitHub recebe uma solicitação da lista pública de corretores quando você pede uma atualização. Nenhum dado seu é enviado.
+- Os e-mails de pedido de exclusão saem da sua conta de e-mail para os brokers. O Delistd lê as respostas com um login na sua própria caixa de entrada.
+- Os formulários de exclusão e os links de confirmação abrem no próprio site do broker.
+- O GitHub recebe uma solicitação da lista pública de brokers quando você pede uma atualização. Nenhum dado seu é enviado.
 - As contas do Outlook.com fazem login diretamente na Microsoft.
 - Nada é enviado ao projeto Delistd. Não há conta, sincronização nem telemetria.
 
@@ -26,13 +26,13 @@ Ela só escuta em localhost e não tem login. Rejeita solicitações para outros
 ## As respostas não são confiáveis
 
 - Uma resposta que diz «feito» ou «não temos dados sobre você» só altera o status de uma solicitação quando o servidor de e-mail receptor garantiu o remetente (um resultado DMARC ou DKIM aprovado) ou a resposta cita a mensagem que você enviou. Caso contrário, ela é guardada para você ler e sinalizada para revisão.
-- Um aviso de devolução sem essa prova nunca é usado para remover automaticamente o endereço de um corretor.
+- Um aviso de devolução sem essa prova nunca é usado para remover automaticamente o endereço de um broker.
 - Com vários perfis na mesma caixa de entrada, uma resposta é arquivada no perfil cuja mensagem ela cita.
-- Os links de confirmação só são abertos se usarem `https`, apontarem para o domínio do próprio corretor remetente e permanecerem nele em cada redirecionamento. Os formulários só são preenchidos nas páginas `https` do próprio corretor.
+- Os links de confirmação só são abertos se usarem `https`, apontarem para o domínio do próprio broker remetente e permanecerem nele em cada redirecionamento. Os formulários só são preenchidos nas páginas `https` do próprio broker.
 
-## A lista de corretores
+## A lista de brokers
 
-A lista decide para onde seus dados são enviados por e-mail. Uma atualização é validada antes de substituir qualquer coisa, e o Delistd recusa uma atualização em que mais de 20% dos corretores existentes tenham mudado o endereço de e-mail, o link de exclusão ou o site (ou tenham sido adicionados ou removidos), a menos que você use `--force`. Depois de atualizar o Delistd, a lista incluída na nova versão prevalece sobre um download mais antigo até você atualizar de novo.
+A lista decide para onde seus dados são enviados por e-mail. Uma atualização é validada antes de substituir qualquer coisa, e o Delistd recusa uma atualização em que mais de 20% dos brokers existentes tenham mudado o endereço de e-mail, o link de exclusão ou o site (ou tenham sido adicionados ou removidos), a menos que você use `--force`. Depois de atualizar o Delistd, a lista incluída na nova versão prevalece sobre um download mais antigo até você atualizar de novo.
 
 ## Limites de envio
 

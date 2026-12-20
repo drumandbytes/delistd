@@ -30,21 +30,22 @@ Basta um e-mail curto. Você precisa:
    base no **artigo 17 do GDPR** e que quer que todos os dados pessoais
    que lhe dizem respeito sejam excluídos.
 3. **Pedir confirmação por escrito** assim que estiver concluído.
-4. Opcionalmente, invocar o **artigo 19**: o broker tem de informar também
-   todas as partes a quem vendeu ou compartilhou seus dados para que os
-   apaguem e, se você pedir, tem de indicar quem são esses destinatários.
+4. Opcionalmente, invocar o **artigo 19**: o broker tem de comunicar também
+   o apagamento a todas as partes a quem vendeu ou compartilhou seus dados
+   (a menos que isso seja impossível ou implique um esforço desproporcional)
+   e, se você pedir, tem de indicar quem são esses destinatários.
 
 Você não precisa apresentar um motivo. "Os dados deixaram de ser necessários
 para a finalidade para a qual foram coletados" e "Eu me oponho ao tratamento"
 (artigo 17, n.º 1, alíneas a) e c)) se aplicam, ambos, a um broker por padrão.
 
 O modelo `gdpr` do Delistd cobre tudo isso. Para enviá-lo você mesmo, execute
-`delistd draft <broker-id>` (ou abra a página **Email** na interface web) e cole
+`delistd draft <broker-id>` (ou abra a página **E-mail** na interface web) e cole
 o resultado no seu cliente de e-mail.
 
 ## A quem enviar
 
-Ao endereço de privacidade ou de proteção de dados do broker. O [diretório de brokers](/brokers/)
+Ao endereço de privacidade ou de proteção de dados do broker. O [diretório de brokers](/pt-br/brokers/)
 indica o endereço que o Delistd tem registrado para cada um; quando um broker só
 aceita pedidos por meio de um formulário web ou de um portal dedicado, é esse
 link que aparece. Usar o formulário deles é aceitável; o prazo legal é
@@ -64,7 +65,7 @@ verificação proporcional.
 ## O que acontece a seguir
 
 - O controlador tem **um mês** a contar do recebimento para
-  responder. Pode prorrogar esse prazo por **mais dois meses** em caso de pedidos
+  responder. Pode prorrogar esse prazo por **até mais dois meses** em caso de pedidos
   realmente complexos ou numerosos, mas só se informar você da prorrogação *e do
   motivo* durante o primeiro mês. Uma simples exclusão raramente é complexa
   o suficiente para justificá-la.
