@@ -84,7 +84,7 @@ button:active, .btn:active { transform: translateY(1px); }
 .btn:disabled, .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; transform: none; }
 
 /* ---- Forms: 40px, a visible 3:1 edge ---- */
-.input, .form-input { width: 100%; min-height: 40px; padding: 8px 12px; background: var(--bg-surface); border: 1px solid var(--text-muted); border-radius: var(--radius-control); color: var(--text-primary); font-size: var(--fs-sm); transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out); }
+.input, .form-input { width: 100%; max-width: 100%; min-height: 40px; padding: 8px 12px; background: var(--bg-surface); border: 1px solid var(--text-muted); border-radius: var(--radius-control); color: var(--text-primary); font-size: var(--fs-sm); transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out); }
 select.input, select.form-input { appearance: none; -webkit-appearance: none; padding-inline-end: 32px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; background-size: 16px; }
 .input:focus, .form-input:focus { outline: none; border-color: var(--focus); box-shadow: 0 0 0 3px var(--accent-muted); }
 .input::placeholder, .form-input::placeholder { color: var(--text-muted); }
