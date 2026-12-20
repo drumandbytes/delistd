@@ -3,7 +3,7 @@ title: "Model keamanan dan privasi"
 description: "Apa yang disimpan Delistd, apa yang keluar dari komputer Anda, bagaimana kata sandi email dilindungi, dan pemeriksaan yang berlaku untuk balasan broker, tautan, dan pembaruan daftar."
 ---
 
-Ini adalah terjemahan untuk memudahkan; versi bahasa Inggris yang berlaku mengikat.
+Ini terjemahan untuk memudahkan pembaca; yang mengikat adalah versi bahasa Inggris.
 
 Delistd berjalan di komputer Anda sendiri. Halaman ini menjelaskan apa yang disimpannya, apa yang dikirimkannya, dan bagaimana ia memperlakukan masukan yang tidak dapat dipercaya. Pemeriksaan yang dijelaskan ada di dalam kode.
 
@@ -26,7 +26,7 @@ Antarmuka ini hanya mendengarkan di localhost dan tidak memiliki login. Ia menol
 ## Balasan tidak dipercaya
 
 - Balasan yang berbunyi "selesai" atau "kami tidak menyimpan data tentang Anda" hanya mengubah status permintaan jika server email penerima menjamin pengirimnya (hasil DMARC atau DKIM lolos) atau balasan mengutip pesan yang Anda kirim. Jika tidak, balasan itu disimpan agar Anda dapat membacanya dan ditandai untuk ditinjau.
-- Pemberitahuan pantulan tanpa bukti semacam itu tidak pernah digunakan untuk menghapus alamat broker secara otomatis.
+- Pemberitahuan email terpental tanpa bukti semacam itu tidak pernah digunakan untuk menghapus alamat broker secara otomatis.
 - Dengan beberapa profil pada satu kotak surat, balasan dicatat di bawah profil yang pesannya dikutip.
 - Tautan konfirmasi hanya dibuka jika menggunakan `https`, mengarah ke domain broker pengirim, dan tetap berada di sana pada setiap pengalihan. Formulir hanya diisi di halaman `https` milik broker itu sendiri.
 

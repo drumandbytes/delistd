@@ -1,5 +1,5 @@
 ---
 title: "Delistd"
-description: "Delistd mengirim permintaan penghapusan GDPR atau CCPA ke lebih dari 1.000 data broker dari kotak surat Anda sendiri, lalu melacak setiap balasan. Gratis dan sumber terbuka."
+description: "Kirim permintaan penghapusan data GDPR dan CCPA ke 1.000+ broker data di seluruh dunia dari komputer Anda sendiri. Sumber terbuka, local-first, dan gratis: tanpa akun dan tanpa telemetri."
 hero: "Data Anda diperjualbelikan. Anda berhak memintanya kembali."
 ---

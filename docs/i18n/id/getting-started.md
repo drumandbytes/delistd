@@ -7,8 +7,8 @@ Panduan ini ditujukan bagi orang yang belum pernah memakai baris perintah atau a
 Delistd berjalan di komputer Anda sendiri dan tidak memiliki server milik kami. Ke mana data Anda pergi:
 
 - **Penyedia email Anda** (Gmail, dll.): menerima email yang dikirim Delistd dan mengizinkannya membaca balasan, menggunakan kata sandi aplikasi Anda.
-- **Para data broker**: menerima permintaan penghapusan Anda, yang berisi nama Anda dan detail apa pun yang Anda masukkan. Itulah tujuan alat ini. Formulir opt-out dan tautan konfirmasi juga membuka situs web broker.
-- **GitHub**: hanya jika Anda mengklik “perbarui daftar broker” (atau menjalankan `delistd update-brokers`), dan saat itu Delistd mengunduh berkas publik. Tidak ada data Anda yang dikirim.
+- **Para broker data**: menerima permintaan penghapusan Anda, yang berisi nama Anda dan detail apa pun yang Anda masukkan. Itulah tujuan alat ini. Formulir opt-out dan tautan konfirmasi juga membuka situs web broker.
+- **GitHub**: hanya jika Anda mengklik “Perbarui daftar broker” (atau menjalankan `delistd update-brokers`), dan saat itu Delistd mengunduh berkas publik. Tidak ada data Anda yang dikirim.
 - **Agen AI Anda**: hanya jika Anda mengaktifkan [fitur MCP](mcp.md) yang masih eksperimental.
 
 Tidak ada yang dikirim ke proyek Delistd, dan tidak ada pelacakan maupun telemetri.
@@ -108,7 +108,7 @@ Halaman ini memandu Anda melalui tiga layar.
   <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-id-light.webp" alt="Layar Hubungkan Email Anda dengan Gmail terpilih" width="420">
 </picture>
 
-**3. Hubungkan email Anda.**
+**3. Hubungkan Email Anda.**
 
 - **Penyedia email:** pilih **Gmail** (atau penyedia Anda). Pengaturan server terisi otomatis. Abaikan menu tarik-turun **Pengaturan server**.
 - **Alamat email:** alamat Gmail Anda.
@@ -131,7 +131,7 @@ Sebagian broker menjawab dengan tautan untuk diklik atau formulir untuk diisi. D
 
 Negara Anda menentukan suratnya. Profil UE dan EEA mengirim surat GDPR, dalam bahasa broker bila terjemahannya ada. Brasil, Meksiko, Argentina, Afrika Selatan, dan Inggris mendapat surat yang ditulis untuk hukum masing-masing (surat UK GDPR berbahasa Inggris), dan penduduk Colorado dapat memilih surat Colorado Privacy Act di bawah **Pengaturan**. [templates.md](templates.md) memuat daftarnya.
 
-Broker mendaftarkan ulang orang dari waktu ke waktu, jadi ulangi setiap beberapa minggu. Agar Delistd melakukannya secara otomatis, buka **Pengaturan > Otomatisasi** dan pasang jadwalnya.
+Broker mendaftarkan ulang orang dari waktu ke waktu, jadi ulangi setiap beberapa minggu. Agar Delistd melakukannya secara otomatis, buka **Pengaturan → Otomatisasi** dan pasang jadwalnya.
 
 ## Mengirim secara manual
 
@@ -157,7 +157,7 @@ xattr -dr com.apple.quarantine ./delistd
 
 **Saya menutup jendela dan Delistd berhenti.** Jalankan lagi seperti di Langkah 4. Pengaturan dan riwayat Anda tersimpan dan kembali muncul.
 
-**Saya tidak ingin membiarkan jendela terbuka.** Gunakan **Pengaturan > Otomatisasi** agar komputer Anda menjalankan Delistd sesuai jadwal di latar belakang.
+**Saya tidak ingin membiarkan jendela terbuka.** Gunakan **Pengaturan → Otomatisasi** agar komputer Anda menjalankan Delistd sesuai jadwal di latar belakang.
 
 Masih buntu? [Buka issue](https://github.com/drumandbytes/delistd/issues/new) dan sebutkan langkah mana yang gagal dan apa yang ditampilkan layar. Jangan pernah menempelkan kata sandi aplikasi Anda ke issue.
 

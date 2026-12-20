@@ -1,16 +1,16 @@
 ---
 title: "Ketika broker mengabaikan Anda"
-description: "Ketika data broker mengabaikan permintaan Anda: tenggat waktu, bukti yang perlu disimpan, dan cara mengadu ke otoritas pengawas, beserta apa yang bisa diharapkan."
+description: "Ketika broker data mengabaikan permintaan Anda: tenggat waktu, bukti yang perlu disimpan, dan cara mengadu ke otoritas pengawas, beserta apa yang bisa diharapkan."
 ---
 
-Sebagian besar broker patuh begitu permintaan masuk: permintaan itu sendiri, beserta tanggung jawab hukum yang ditimbulkannya, yang bekerja. Sebagian lain tidak, dan inilah jalur eskalasinya.
+Sebagian besar broker patuh begitu permintaan masuk: permintaan itu sendiri, beserta tanggung jawab hukum yang ditimbulkannya, sudah cukup ampuh. Sebagian lain tidak, dan inilah jalur eskalasinya.
 
 ## 1. Ketahui tenggatnya
 
 - GDPR (UE/EEA): satu bulan sejak hari pengendali menerima permintaan.
   Dapat diperpanjang hingga dua bulan lagi hanya jika mereka memberi tahu
   Anda, disertai alasan, dalam bulan pertama.
-- GDPR Inggris: sama, satu bulan, dapat diperpanjang dua bulan.
+- UK GDPR: sama, satu bulan, dapat diperpanjang dua bulan.
 - CCPA (California): 45 hari, dapat diperpanjang satu kali hingga total 90
   hari dengan pemberitahuan.
 - Undang-undang negara bagian AS lainnya: biasanya 45 hari (sebagian 30), sering
@@ -25,7 +25,7 @@ tanpa konfirmasi penghapusan, dan tanpa penolakan yang disertai alasan.
 Jalankan `delistd export`. Perintah ini menghasilkan satu dokumen per broker:
 apa yang dikirim dan kapan, salinan permintaan, setiap balasan beserta
 tanggalnya, tahap alur saat ini, dan daftar tegas pengendali yang **melewati
-tenggat tanpa tanggapan substantif**. `--format html` tercetak dengan rapi ke
+tenggat tanpa balasan substantif**. Tenggat dihitung sejak pengiriman pertama setelah balasan substantif terakhir dari broker; pengiriman ulang otomatis tidak mengulang hitungannya. `--format html` tercetak dengan rapi ke
 PDF untuk dilampirkan pada pengaduan.
 
 Pengaduan lebih kuat jika Anda dapat menunjukkan:
@@ -109,7 +109,7 @@ berdasarkan Pasal 80.
 - Negara bagian lain: pengaduan ditujukan ke kantor Jaksa Agung negara bagian;
   umumnya tidak ada hak gugat pribadi atas kegagalan penghapusan.
 - California DELETE Act: warga dapat mengirim satu permintaan penghapusan ke
-  setiap data broker terdaftar melalui platform DROP milik negara bagian
+  setiap broker data terdaftar melalui platform DROP milik negara bagian
   ([privacy.ca.gov/drop](https://privacy.ca.gov/drop/)). Broker wajib memproses
   permintaan sejak 1 Agustus 2026 dan memiliki waktu 90 hari untuk menghapus
   setelah pencocokan. Gunakan jalur ini lebih dulu, lalu kejar broker individual

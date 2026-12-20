@@ -3,7 +3,7 @@ title: "Privasi"
 description: "Apa yang dikumpulkan situs web ini (tanpa cookie, hanya jumlah kunjungan agregat), apa yang tidak dikumpulkan oleh alat Delistd di komputer Anda (tidak ada data tentang penggunaan Anda yang sampai ke kami), dan apa yang disimpan Drumandbytes OÜ saat Anda meminta bantuan penyiapan berbayar."
 ---
 
-Ini adalah terjemahan untuk memudahkan; versi bahasa Inggris yang berlaku mengikat.
+Ini terjemahan untuk memudahkan pembaca; yang mengikat adalah versi bahasa Inggris.
 
 Tiga hal berbeda berada di bawah nama ini, dan jawabannya sangat berbeda: alat dan situs web ini, yang hampir tidak mengumpulkan apa pun, serta layanan penyiapan berbayar opsional, yang memang menyimpan sebagian data Anda.
 
@@ -13,16 +13,16 @@ Delistd berjalan di komputer Anda sendiri. Profil Anda, broker yang telah Anda h
 
 Tidak ada yang dikirim kepada kami. Tidak ada akun, sinkronisasi, telemetri, maupun server milik kami di jalurnya. Kami tidak dapat memberi tahu Anda berapa banyak orang yang memakai Delistd, atau broker mana yang telah mereka hubungi, karena kami tidak pernah menerima data semacam itu.
 
-Itu bukan janji tentang niat kami; itu sifat dari cara alat ini dibuat, dan Anda dapat memeriksanya di kode sumbernya.
+Hal ini mengikuti dari cara alat ini dibuat, dan Anda dapat memeriksanya di kode sumbernya.
 
-### Apa yang keluar dari mesin Anda
+### Apa yang keluar dari komputer Anda
 
 Inilah satu-satunya koneksi yang dibuat Delistd. Masing-masing terlihat di kode sumber.
 
 | Ke | Apa yang diterima | Kapan |
 | --- | --- | --- |
 | Penyedia email Anda | Email penghapusan yang Anda kirim (SMTP), dan login untuk membaca balasan (IMAP) | Saat Anda mengirim atau memeriksa balasan |
-| Para data broker | Permintaan itu sendiri: nama Anda dan data yang Anda masukkan, lewat email dari kotak surat Anda sendiri. Formulir opt-out dan tautan konfirmasi terbuka di situs broker | Saat Anda mengirim, mengisi formulir, atau mengonfirmasi tautan |
+| Para broker data | Permintaan itu sendiri: nama Anda dan data yang Anda masukkan, lewat email dari kotak surat Anda sendiri. Formulir opt-out dan tautan konfirmasi terbuka di situs broker | Saat Anda mengirim, mengisi formulir, atau mengonfirmasi tautan |
 | GitHub (`raw.githubusercontent.com`) | Unduhan daftar broker publik. Tidak ada data Anda; permintaan hanya menyebut `delistd-update-brokers` | Hanya saat Anda menjalankan `update-brokers` atau menekan tombol di Pengaturan |
 | Microsoft | Login, untuk akun Outlook.com, Hotmail, dan Live | Saat login dan saat token diperbarui |
 | Asisten AI Anda | Apa yang dikembalikan alat, jika Anda menjalankan `delistd mcp` dan menyetujui sebuah batch | Hanya selama `delistd mcp` berjalan |
@@ -75,7 +75,7 @@ Sebagian penyedia ini mungkin memproses data di luar EEA. Jika demikian, mereka 
 
 ## Dasar hukum
 
-Analitik agregat tanpa cookie pada situs publik: kepentingan yang sah, GDPR Pasal 6(1)(f). Mengetahui kira-kira berapa banyak orang yang menemukan proyek ini adalah hal yang proporsional, dan tidak dapat mengidentifikasi siapa pun.
+Analitik agregat tanpa cookie pada situs publik: kepentingan yang sah, Pasal 6(1) GDPR(f). Mengetahui kira-kira berapa banyak orang yang menemukan proyek ini adalah hal yang proporsional, dan tidak dapat mengidentifikasi siapa pun.
 
 Penyiapan dan dukungan berbayar: mengambil langkah yang Anda minta sebelum kontrak dan melaksanakannya (Pasal 6(1)(b)), serta menyimpan faktur karena hukum mewajibkannya (Pasal 6(1)(c)).
 
