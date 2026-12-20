@@ -144,7 +144,7 @@ func NewData(r *evidence.EvidenceReport, b evidence.BrokerEvidence, now time.Tim
 
 // Warning says what to know or fix before sending: the Japanese PPC takes
 // complaints by phone only, some authorities require a postal address, and the
-// KVKK takes a complaint only between day 31 and day 60. Empty means nothing
+// KVKK takes a complaint within 30 days of the controller's answer and 60 days of the application. Empty means nothing
 // to say.
 func Warning(r *evidence.EvidenceReport) string {
 	if r.Authority != nil && r.Authority.Code == "JP" {
@@ -158,7 +158,7 @@ func Warning(r *evidence.EvidenceReport) string {
 		parts = append(parts, r.Authority.Authority+" does not take a complaint without your postal address, and your profile has none. Add it to the profile and generate the complaints again, or write it into the letters by hand before sending.")
 	}
 	if r.Authority.Code == "TR" {
-		parts = append(parts, "The Personal Data Protection Board (KVKK article 14) takes a complaint only once the controller's 30 days have run out and no later than 60 days after your application, so file between day 31 and day 60. A request sent more than 60 days ago can no longer be complained about; send a new request first.")
+		parts = append(parts, "The Personal Data Protection Board (KVKK article 14) takes a complaint within 30 days of the day you learned the controller's answer, and in any case no later than 60 days after your application. If the controller never answered, wait until its 30 days have run out and file between day 31 and day 60. A request sent more than 60 days ago can no longer be complained about; send a new request first.")
 	}
 	return strings.Join(parts, "\n\n")
 }
