@@ -125,8 +125,8 @@ func decryptSecret(s string) (string, error) {
 	return plain, err
 }
 
-// decryptSecretFlag is decryptSecret that also reports a value that only the
-// pre-rename key opened.
+// decryptSecretFlag is like decryptSecret, plus whether only the pre-rename key
+// opened it.
 func decryptSecretFlag(s string) (plain string, legacy bool, err error) {
 	if !strings.HasPrefix(s, secretPrefix) {
 		return s, false, nil

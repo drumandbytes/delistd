@@ -160,11 +160,10 @@ jobs:
       - run: scripts/a11y/run.sh
       - run: scripts/a11y/overflow.sh
 
-  # A second MCP client (the official Inspector CLI plus the TypeScript SDK, both
-  # independent of the Go SDK the server uses) against `delistd mcp --demo`:
-  # tools/list equals the golden file, the demo calls work and an unapproved
-  # batch cannot start. Deterministic: pinned versions and lockfile, fake data,
-  # one fresh server per call, per-call timeouts, no sleeps; only npm ci is retried.
+  # second MCP client (Inspector CLI + TS SDK, independent of the Go SDK) against
+  # `delistd mcp --demo`: tools/list matches the golden file, demo calls work, an
+  # unapproved batch can't start. Pinned versions, fake data, fresh server per
+  # call; only npm ci is retried.
   mcp-interop:
     name: MCP interop
     needs: changes

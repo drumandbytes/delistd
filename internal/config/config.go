@@ -281,9 +281,8 @@ func (c *Config) Validate() error {
 }
 
 // reencryptLegacy re-saves a config whose passwords opened only with the
-// pre-rename key, so they are sealed under the current one. It reports whether
-// that happened; a read-only, busy, changed or passphrase-protected config is
-// left alone.
+// pre-rename key. Returns whether it did; read-only, busy, changed or
+// passphrase-protected configs are left alone.
 func reencryptLegacy(path string, orig []byte, cfg *Config) bool {
 	if cfg.PassphraseProtected {
 		return false

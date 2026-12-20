@@ -14,11 +14,9 @@ import (
 	"github.com/google/jsonschema-go/jsonschema"
 )
 
-// The types below describe what each tool returns. They only produce the
-// output schema in tools/list; handlers still build maps, and the SDK checks
-// every result against the schema, so a field added or renamed in a handler
-// fails the call until the type here and surface.golden.json follow.
-// Fields without omitempty are always present.
+// Schema-only types for tools/list; handlers still build maps. The SDK validates
+// every result against them, so a handler field change fails the call until
+// this type and surface.golden.json are updated. No omitempty = always present.
 
 type statusOut struct {
 	ProfileID       string                         `json:"profile_id"`
@@ -145,7 +143,7 @@ type retryOut struct {
 	ApproveWith      string `json:"approve_with,omitempty"`
 }
 
-// outputTypes names the result type of each tool; register looks it up.
+// outputTypes maps tool name to result type.
 var outputTypes = map[string]any{
 	"get_status": statusOut{}, "list_brokers": listBrokersOut{}, "list_tasks": listTasksOut{}, "get_task": getTaskOut{},
 	"prepare_batch": prepareOut{}, "begin_batch": beginOut{}, "end_batch": endOut{}, "scan_inbox": scanOut{},
