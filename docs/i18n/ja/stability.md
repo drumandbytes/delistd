@@ -19,7 +19,7 @@ Delistd は[セマンティックバージョニング](https://semver.org/)に�
   - 終了コード: 0 は成功、0 以外は失敗を意味します。2つのフラグはこれを意図的に使います。`update-brokers --check` は更新がある場合に 1 で終了し、`audit-brokers --fail-on-dead` はブローカーが無効な場合に 0 以外で終了します。 `fill` と `confirm` は、実行中のすべての項目が失敗した場合に 0 以外で終了し、`update-brokers` は、エントリの 20% を超えてメールアドレス、`opt_out_url`、ウェブサイトのドメイン、または id が変更された一覧を拒否した場合に 0 以外で終了します(`--force` で適用できます)。
   - 廃止されたフラグは、次のメジャーバージョンまで、非推奨の警告付きで動作し続けます。(`monitor --once` は 1.x で廃止され、2.0 で削除されました。`auto --once` は別の、現在のフラグです。)
 - **`history.db`**: アップグレードは、初回の実行時に手動の手順なしで自動的に移行されます。列は追加されるだけで、`broker_responses.reviewed`、`broker_responses.unverified`、`removal_requests.minimal`(それ以前の行では 0)はそのような追加です。アップグレード後に古いバージョンへダウングレードすることはサポートされていません。
-- **`brokers.yaml` の形式**(`id`、`name`、`email`、`website`、`opt_out_url`、`region`、`category`、`notes`、および任意の `countries` と `language`): どの 3.x リリースでも、`update-brokers` は `main` から現在の一覧を取得するため、形式に追加できるのは任意のフィールドのみです。`id` は `[A-Za-z0-9][A-Za-z0-9._-]*` に一致します(同梱のものは小文字です)。大文字を含む id の下書きとスクリーンショットのファイル名は、小文字にした id に短いハッシュを付けたものになります。ご自身の `options.broker_file` の一覧は引き続き有効です。
+- **`brokers.yaml` の形式**(`id`、`name`、`email`、`website`、`opt_out_url`、`region`、`category`、`notes`、および任意の `countries`、`language` と `search_url`): どの 3.x リリースでも、`update-brokers` は `main` から現在の一覧を取得するため、形式に追加できるのは任意のフィールドのみです。`id` は `[A-Za-z0-9][A-Za-z0-9._-]*` に一致します(同梱のものは小文字です)。大文字を含む id の下書きとスクリーンショットのファイル名は、小文字にした id に短いハッシュを付けたものになります。ご自身の `options.broker_file` の一覧は引き続き有効です。
 - **`delistd export --format json`** のフィールド名: フィールドは追加されることはあっても、名前の変更や削除はされません。証拠レポートを処理するツールは、これらを前提にできます。1.3 では `pipeline_set_by` と、`no_data_held` の返信およびパイプラインの値が追加されました。各リクエストには `minimal`(その書面が `minimal_details` で送信されたかどうか。古い行では false)が含まれます。利用側は、知らない値を無視してください。
 
 ## 対象外: どのリリースでも変更される可能性があるもの

@@ -19,7 +19,7 @@ Delistd 遵循[语义化版本](https://semver.org/)。可能破坏现有可用�
   - 退出码：0 表示成功，非零表示失败。有两个参数刻意利用了退出码：`update-brokers --check` 在有可用更新时以 1 退出，`audit-brokers --fail-on-dead` 在有经纪商失效时以非零退出。当一次运行中的每一项都失败时，`fill` 和 `confirm` 以非零退出；`update-brokers` 在拒绝一份其中超过 20% 的条目更改了邮箱、`opt_out_url`、网站域名或 id 的列表时以非零退出（`--force` 会应用它）。
   - 被淘汰的参数会继续可用并给出弃用警告，直到下一个主版本。（`monitor --once` 在 1.x 中被淘汰并在 2.0 中移除；`auto --once` 是另一个现行的参数。）
 - **`history.db`**：升级会在首次运行时自动迁移，无需手动步骤。列只会增加；`broker_responses.reviewed`、`broker_responses.unverified` 和 `removal_requests.minimal`（此前的行为 0）就是这样的新增。升级后降级到旧版本不受支持。
-- **`brokers.yaml` 格式**（`id`、`name`、`email`、`website`、`opt_out_url`、`region`、`category`、`notes`，以及可选的 `countries` 和 `language`）：任何 3.x 版本上的 `update-brokers` 都会从 `main` 获取当前列表，因此该格式只能新增可选字段。`id` 匹配 `[A-Za-z0-9][A-Za-z0-9._-]*`（内置的都是小写）；含大写字母的 id，其草稿和截图文件名是小写化的 id 加一个简短的哈希。您自己的 `options.broker_file` 列表仍然有效。
+- **`brokers.yaml` 格式**（`id`、`name`、`email`、`website`、`opt_out_url`、`region`、`category`、`notes`，以及可选的 `countries`、`language` 和 `search_url`）：任何 3.x 版本上的 `update-brokers` 都会从 `main` 获取当前列表，因此该格式只能新增可选字段。`id` 匹配 `[A-Za-z0-9][A-Za-z0-9._-]*`（内置的都是小写）；含大写字母的 id，其草稿和截图文件名是小写化的 id 加一个简短的哈希。您自己的 `options.broker_file` 列表仍然有效。
 - **`delistd export --format json`** 的字段名：字段可以新增，但绝不会被重命名或移除。处理证据报告的工具可以依赖它们。1.3 新增了 `pipeline_set_by` 以及 `no_data_held` 回复和流程值；每个请求带有 `minimal`（该信函是否以 `minimal_details` 发出；较旧的行为 false）；使用方应忽略自己不认识的值。
 
 ## 不在保证范围内：任何版本都可能更改
