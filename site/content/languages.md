@@ -1,6 +1,6 @@
 ---
 title: "Languages"
-description: "Delistd's web interface comes in 35 languages. GDPR removal letters go out in 14 and complaint letters in 24, so a broker or authority can read the request in its own language."
+description: "Delistd's web interface comes in 35 languages. GDPR removal letters go out in 24 (English included) and complaint letters in 24, so a broker or authority can read the request in its own language."
 ---
 
 Delistd has four kinds of text, and each has its own language rules. Every translation is an AI draft that no native speaker has reviewed, so check the wording before you rely on it.
@@ -11,9 +11,9 @@ English, Arabic, Bulgarian, Croatian, Czech, Danish, Dutch, Estonian, Finnish, F
 
 The picker is in the footer of every page. Without a choice Delistd uses your browser's language, then English. The command line is English only.
 
-## Removal letters: 14 languages
+## Removal letters: 24 languages
 
-The GDPR letter exists in English and in Danish, German, Spanish, Estonian, Finnish, French, Italian, Dutch, Norwegian, Polish, Portuguese, Slovak and Swedish. Each broker entry in the list can name the language it works in, and the letter goes out in that language when a translation exists, otherwise in English. The language that was sent is stored with the request, so the evidence report shows the letter that really went out. The California, Colorado and generic letters are English. The Brazilian, Mexican, Argentine and South African letters are written in their country's language.
+The GDPR letter exists in English and in Czech, Danish, German, Spanish, Estonian, Finnish, French, Italian, Dutch, Norwegian, Polish, Portuguese, Slovak, Swedish, Bulgarian, Greek, Croatian, Hungarian, Lithuanian, Latvian, Romanian, Slovenian and Icelandic. Each broker entry in the list can name the language it works in, and the letter goes out in that language when a translation exists, otherwise in English. The language that was sent is stored with the request, so the evidence report shows the letter that really went out. The California, Colorado and generic letters are English. The Brazilian, Mexican, Argentine and South African letters are written in their country's language.
 
 ## Complaint letters: 24 languages
 
