@@ -195,7 +195,7 @@ func runSocialList(categories []string, code string) error {
 	total := len(here) + len(elsewhere)
 	pick := func(list []social.Platform) []social.Platform {
 		return slices.DeleteFunc(slices.Clone(list), func(p social.Platform) bool {
-			return len(categories) > 0 && !containsFold(categories, p.Category)
+			return len(categories) > 0 && !slices.ContainsFunc(categories, func(c string) bool { return strings.EqualFold(c, p.Category) })
 		})
 	}
 	here, elsewhere = pick(here), pick(elsewhere)
@@ -259,15 +259,6 @@ func runSocialShow(q, code string) error {
 	}
 	fmt.Printf("\nChecked %s from: %s\n", p.Researched, strings.Join(p.Sources, ", "))
 	return nil
-}
-
-func containsFold(list []string, s string) bool {
-	for _, v := range list {
-		if strings.EqualFold(v, s) {
-			return true
-		}
-	}
-	return false
 }
 
 // runSocialMarks is `--mark` (set one platform's status) and `--mine` (list
