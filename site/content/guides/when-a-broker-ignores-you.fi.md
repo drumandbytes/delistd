@@ -104,7 +104,7 @@ tietosuojajärjestöt voivat 80 artiklan nojalla tehdä valituksen tai nostaa ka
 - Kalifornian DELETE Act: asukkaat voivat lähettää yhden poistopyynnön kaikille
   rekisteröidyille tietovälittäjille osavaltion DROP-alustan kautta
   ([privacy.ca.gov/drop](https://privacy.ca.gov/drop/)). Välittäjien on pitänyt
-  käsitellä pyynnöt 1. elokuuta 2026 alkaen, ja niillä on 90 päivää aikaa poistaa
+  käsitellä pyynnöt 1. elokuuta 2026 alkaen, ja niillä on 45 päivää aikaa poistaa
   tiedot täsmäytyksen jälkeen. Käytä sitä ensin ja jahtaa sitten yksittäisiä
   välittäjiä, jotka sivuuttavat sinut.
 

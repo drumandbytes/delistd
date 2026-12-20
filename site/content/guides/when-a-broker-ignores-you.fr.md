@@ -100,7 +100,7 @@ consommateurs ou de protection de la vie privée d'engager des actions représen
 - DELETE Act californien : les résidents peuvent envoyer une demande de suppression unique à l'ensemble
   des courtiers en données enregistrés via la plateforme DROP de l'État
   ([privacy.ca.gov/drop](https://privacy.ca.gov/drop/)). Les courtiers doivent traiter
-  les demandes depuis le 1er août 2026 et disposent de 90 jours pour supprimer après
+  les demandes depuis le 1er août 2026 et disposent de 45 jours pour supprimer après
   rapprochement. Utilisez-la en premier, puis relancez les courtiers qui vous ignorent un par un.
 
 ---

@@ -102,7 +102,7 @@ gizlilik kuruluşlarının 80. madde uyarınca temsili davalar açmasına izin v
   kayıtlı veri aracılarına tek bir silme talebi gönderebilir
   ([privacy.ca.gov/drop](https://privacy.ca.gov/drop/)). Aracılar talepleri
   1 Ağustos 2026'dan beri işlemek zorundadır ve eşleştirmeden sonra silmek için
-  90 günleri vardır. Önce bunu kullanın, sonra sizi yok sayan tek tek aracıların
+  45 günleri vardır. Önce bunu kullanın, sonra sizi yok sayan tek tek aracıların
   peşine düşün.
 
 ---

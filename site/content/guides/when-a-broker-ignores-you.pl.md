@@ -108,7 +108,7 @@ i dochodzić praw w imieniu osób, których dane dotyczą, na podstawie art. 80.
 - Kalifornijska ustawa DELETE Act: mieszkańcy mogą wysłać jeden wniosek
   o usunięcie danych do każdego zarejestrowanego brokera danych za pośrednictwem
   stanowej platformy DROP ([privacy.ca.gov/drop](https://privacy.ca.gov/drop/)).
-  Brokerzy muszą przetwarzać wnioski od 1 sierpnia 2026 r. i mają 90 dni na
+  Brokerzy muszą przetwarzać wnioski od 1 sierpnia 2026 r. i mają 45 dni na
   usunięcie danych po ich dopasowaniu. Warto skorzystać z niej najpierw, a potem
   ścigać pojedynczych brokerów, którzy ignorują wniosek.
 

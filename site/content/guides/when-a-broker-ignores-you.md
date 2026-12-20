@@ -100,7 +100,7 @@ privacy organisations to bring representative actions under Article 80.
 - California DELETE Act: residents can send one deletion request to every
   registered data broker through the state's DROP platform
   ([privacy.ca.gov/drop](https://privacy.ca.gov/drop/)). Brokers have had to
-  process requests since 1 August 2026 and have 90 days to delete after
+  process requests since 1 August 2026 and have 45 days to delete after
   matching. Use it first, then chase individual brokers that ignore you.
 
 ---

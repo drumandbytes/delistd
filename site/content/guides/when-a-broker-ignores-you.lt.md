@@ -99,7 +99,7 @@ privatumo organizacijoms taip pat leidžiama atstovauti duomenų subjektams, pat
 - Kalifornijos DELETE Act: gyventojai gali vienu ištrynimo prašymu kreiptis į kiekvieną
   registruotą duomenų tarpininką per valstijos DROP platformą
   ([privacy.ca.gov/drop](https://privacy.ca.gov/drop/)). Tarpininkai prašymus privalo
-  tvarkyti nuo 2026 m. rugpjūčio 1 d. ir turi 90 dienų ištrinti po
+  tvarkyti nuo 2026 m. rugpjūčio 1 d. ir turi 45 dienų ištrinti po
   atitikties nustatymo. Pirmiausia naudokite ją, o tada vaikykitės atskirų tarpininkų, kurie jūsų nepaiso.
 
 ---

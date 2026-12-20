@@ -107,7 +107,7 @@ sūdzību vai celt prasību saskaņā ar 80. pantu.
   pieprasījumu visiem reģistrētajiem datu brokeriem ar štata DROP platformu
   ([privacy.ca.gov/drop](https://privacy.ca.gov/drop/)). Brokeriem
   pieprasījumi bija jāapstrādā kopš 2026. gada 1. augusta, un pēc atbilstības
-  konstatēšanas dzēšanai ir 90 dienas. Izmantojiet to vispirms, pēc tam
+  konstatēšanas dzēšanai ir 45 dienas. Izmantojiet to vispirms, pēc tam
   mudiniet atsevišķus brokerus, kas jūs ignorē.
 
 ---

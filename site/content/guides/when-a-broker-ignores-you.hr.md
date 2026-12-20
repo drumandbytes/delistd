@@ -102,7 +102,7 @@ zaštitu potrošača ili privatnosti da podnose predstavničke tužbe prema čla
 - Kalifornijski DELETE Act: stanovnici mogu poslati jedan zahtjev za brisanje svim
   registriranim posrednicima podataka putem državne platforme DROP
   ([privacy.ca.gov/drop](https://privacy.ca.gov/drop/)). Posrednici su dužni
-  obrađivati zahtjeve od 1. kolovoza 2026. i imaju 90 dana za brisanje nakon
+  obrađivati zahtjeve od 1. kolovoza 2026. i imaju 45 dana za brisanje nakon
   podudaranja. Prvo upotrijebite to, a zatim se zasebno obratite posrednicima koji
   vas ignoriraju.
 

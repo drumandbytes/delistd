@@ -105,7 +105,7 @@ do artigo 80.º.
 - DELETE Act da Califórnia: os residentes podem enviar um único pedido de
   eliminação a todos os corretores de dados registados através da plataforma DROP do
   estado ([privacy.ca.gov/drop](https://privacy.ca.gov/drop/)). Os corretores
-  têm de processar pedidos desde 1 de agosto de 2026 e dispõem de 90 dias para eliminar
+  têm de processar pedidos desde 1 de agosto de 2026 e dispõem de 45 dias para eliminar
   após a correspondência. Utilize-a primeiro e depois pressione os corretores
   individuais que o ignorem.
 

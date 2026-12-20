@@ -104,7 +104,7 @@ tožbe po 80. členu.
 - Kalifornijski DELETE Act: prebivalci lahko vsem registriranim posrednikom
   podatkov pošljejo eno zahtevo za izbris prek državne platforme DROP
   ([privacy.ca.gov/drop](https://privacy.ca.gov/drop/)). Posredniki morajo
-  zahteve obdelovati od 1. avgusta 2026 in imajo po ujemanju 90 dni za izbris.
+  zahteve obdelovati od 1. avgusta 2026 in imajo po ujemanju 45 dni za izbris.
   Uporabite jo najprej, nato pa lovite posamezne posrednike, ki vas ignorirajo.
 
 ---

@@ -104,7 +104,7 @@ integritetsorganisationer föra talan för registrerades räkning enligt artikel
 - Kaliforniens DELETE Act: invånare kan skicka en enda raderingsbegäran till
   varje registrerad datamäklare via delstatens DROP-plattform
   ([privacy.ca.gov/drop](https://privacy.ca.gov/drop/)). Mäklare har sedan
-  1 augusti 2026 varit skyldiga att behandla begäranden och har 90 dagar på sig
+  1 augusti 2026 varit skyldiga att behandla begäranden och har 45 dagar på sig
   att radera efter matchning. Använd den först, och jaga sedan enskilda mäklare
   som ignorerar dig.
 

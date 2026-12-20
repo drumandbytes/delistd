@@ -107,7 +107,7 @@ keresetet indítsanak a 80. cikk alapján.
   bejegyzett adatkereskedőnek az állam DROP platformján keresztül
   ([privacy.ca.gov/drop](https://privacy.ca.gov/drop/)). Az adatkereskedőknek
   2026. augusztus 1. óta kell feldolgozniuk a kérelmeket, és az egyeztetést
-  követően 90 napjuk van a törlésre. Használja ezt először, utána keresse meg
+  követően 45 napjuk van a törlésre. Használja ezt először, utána keresse meg
   külön azokat az adatkereskedőket, amelyek nem válaszolnak.
 
 ---

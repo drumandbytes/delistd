@@ -99,7 +99,7 @@ nebo organizacím na ochranu soukromí podávat zastupitelské žaloby podle čl
 - Kalifornský zákon DELETE Act: obyvatelé mohou poslat jednu žádost o výmaz
   každému registrovanému zprostředkovateli dat přes státní platformu DROP
   ([privacy.ca.gov/drop](https://privacy.ca.gov/drop/)). Zprostředkovatelé
-  musejí žádosti zpracovávat od 1. srpna 2026 a po přiřazení mají 90 dní na
+  musejí žádosti zpracovávat od 1. srpna 2026 a po přiřazení mají 45 dní na
   smazání. Využijte ji jako první a pak se věnujte jednotlivým zprostředkovatelům,
   kteří vás ignorují.
 

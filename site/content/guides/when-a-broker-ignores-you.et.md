@@ -107,7 +107,7 @@ alusel.
 - California DELETE Act: elanikud võivad saata ühe kustutamistaotluse kõigile
   registreeritud andmevahendajatele osariigi DROP platvormi kaudu
   ([privacy.ca.gov/drop](https://privacy.ca.gov/drop/)). Vahendajad on
-  pidanud taotlusi töötlema alates 1. augustist 2026 ja neil on 90 päeva
+  pidanud taotlusi töötlema alates 1. augustist 2026 ja neil on 45 päeva
   kustutamiseks pärast kokkulangevuse leidmist. Kasutage seda esimesena ning
   võtke seejärel eraldi ette vahendajad, kes teid eiravad.
 

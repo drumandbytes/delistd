@@ -101,7 +101,7 @@ neytenda- eða persónuverndarsamtökum að höfða hópmál samkvæmt 80. gr.
 - DELETE-lög Kaliforníu: íbúar geta sent eina beiðni um eyðingu til allra
   skráðra gagnamiðlara í gegnum DROP-vettvang ríkisins
   ([privacy.ca.gov/drop](https://privacy.ca.gov/drop/)). Gagnamiðlarar hafa þurft
-  að afgreiða beiðnir frá 1. ágúst 2026 og hafa 90 daga til að eyða eftir að
+  að afgreiða beiðnir frá 1. ágúst 2026 og hafa 45 daga til að eyða eftir að
   samsvörun finnst. Notaðu þetta fyrst og eltu svo uppi einstaka gagnamiðlara sem hunsa þig.
 
 ---
