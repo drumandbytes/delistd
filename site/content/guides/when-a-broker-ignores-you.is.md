@@ -1,6 +1,6 @@
 ---
 title: "Þegar gagnamiðlari hunsar þig"
-description: "Þegar gagnamiðlari hunsar beiðni þína: frestir, sönnunargögn sem þarf að geyma og hvernig á að kvarta til eftirlitsstofnunar, ásamt því við hverju má búast."
+description: "Þegar gagnamiðlari hunsar beiðni þína: frestir, sönnunargögn sem þarf að geyma og hvernig á að kvarta til eftirlitsyfirvalds, ásamt því við hverju má búast."
 ---
 
 Flestir gagnamiðlarar fara að beiðni um leið og hún berst: beiðnin sjálf, og sú ábyrgð sem hún skapar, vinnur verkið. Sumir gera það ekki, og þetta er stigmögnunarleiðin.
@@ -23,7 +23,7 @@ rökstuddrar höfnunar.
 Keyrðu `delistd export`. Það býr til eitt skjal fyrir hvern gagnamiðlara: hvað var sent
 og hvenær, afrit af beiðninni, hvert svar og dagsetningu þess, núverandi stig í ferlinu
 og skýran lista yfir ábyrgðaraðila sem eru **komnir fram yfir frest
-án efnislegs svars**. `--format html` prentast vel í PDF til að hengja
+án efnislegs svars**. Fresturinn reiknast frá fyrstu sendingu eftir síðasta efnislega svar gagnamiðlarans; sjálfvirk endursending endurræsir hann ekki. `--format html` prentast vel í PDF til að hengja
 við kvörtun.
 
 Kvörtun er sterkari ef þú getur sýnt fram á:
@@ -37,18 +37,18 @@ Kvörtun er sterkari ef þú getur sýnt fram á:
 `delistd export` safnar öllu þessu saman nema hráu afhendingarkvittuninni frá
 póstþjónustunni þinni; geymdu hana líka.
 
-## 3. Veldu rétta eftirlitsstofnun
+## 3. Veldu rétta eftirlitsyfirvaldið
 
-Samkvæmt 77. gr. GDPR geturðu lagt fram kvörtun hjá persónuverndarstofnun þess
+Samkvæmt 77. gr. GDPR geturðu lagt fram kvörtun hjá eftirlitsyfirvaldi þess
 ríkis innan ESB/EES þar sem þú býrð, þar sem þú vinnur eða þar sem
-brotið átti sér stað, að eigin vali. [Síðan um eftirlitsstofnanir](/is/authorities/)
+brotið átti sér stað, að eigin vali. [Síðan um eftirlitsyfirvöld](/is/authorities/)
 telur þær allar upp; `delistd export` nefnir einnig þá sem á við um þitt land.
 
 - Gagnamiðlarar yfir landamæri: þú leggur samt fram kvörtun hjá *þinni* stofnun. Ef
   fyrirtæki starfar í mörgum ESB-ríkjum samræmir sú stofnun sig við
-  „forystustofnun“ gagnamiðlarans samkvæmt einsmóttökukerfinu; þú þarft ekki
+  „forystueftirlitsyfirvald“ gagnamiðlarans samkvæmt einsmóttökukerfinu; þú þarft ekki
   að finna út hver hún er né leggja fram kvörtun erlendis.
-- Þýskaland: fyrir kvörtun gegn einkafyrirtæki skaltu leita til eftirlitsstofnunar
+- Þýskaland: fyrir kvörtun gegn einkafyrirtæki skaltu leita til eftirlitsyfirvalds
   þíns eigin sambandsríkis (Land), ekki sambandsstofnunarinnar BfDI. Vefur
   BfDI tengir í lista yfir stofnanir sambandsríkjanna 16.
 - Bretland: kvartaðu til ICO á

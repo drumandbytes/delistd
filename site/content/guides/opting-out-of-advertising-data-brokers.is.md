@@ -1,10 +1,10 @@
 ---
-title: "Afþökkun hjá gagnamiðlurum auglýsingagagna"
+title: "Afskráning hjá gagnamiðlurum auglýsingagagna"
 description: "Langa halarófan af auglýsinga- og gagnaviðbótarmiðlurum sem kaupa og selja auglýsingaauðkenni tækjanna þinna og samskiptaupplýsingar, og hvers vegna eitt vel skrifað bréf nær til flestra þeirra."
 ---
 
-Flest fyrirtækin í [skránni yfir gagnamiðlara](/brokers/) eru ekki
-einstaklingaleitarsíður; þau eru **auglýsinga- og gagnaviðbótarmiðlarar**: þau kaupa,
+Flest fyrirtækin í [skránni yfir gagnamiðlara](/is/brokers/) eru ekki
+mannaleitarsíður; þau eru **auglýsinga- og gagnaviðbótarmiðlarar**: þau kaupa,
 auðga og endurselja markaðssnið (áhugamál, kauphug, áætlaða staðsetningu,
 eiginleika heimilis) til auglýsenda og annarra gagnafyrirtækja.
 

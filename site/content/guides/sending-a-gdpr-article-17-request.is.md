@@ -13,7 +13,7 @@ utan ESB, svo lengi sem það vinnur með upplýsingar um fólk í ESB.
 
 Allt sem auðkennir þig eða hægt er að rekja til þín: nafn, heimilisföng
 (núverandi og fyrri), símanúmer, netföng, fæðingardagur, ættingjar og
-tengdir aðilar, atvinnu- og eignaskrár og hvers kyns snið eða einkunn sem
+tengdir aðilar, atvinnu- og eignaskrár og hvers kyns persónusnið eða einkunn sem
 gagnamiðlari hefur búið til úr þeim. Þú átt rétt á að **öllu** sé eytt, ekki
 bara reitunum sem sjást á forskoðunarsíðu.
 
@@ -31,18 +31,18 @@ Stuttur tölvupóstur nægir. Hann þarf að:
    sem hann seldi eða deildi gögnunum þínum með að eyða þeim, og verður að nefna
    viðtakendurna ef þú biður um það.
 
-Þú þarft ekki að gefa upp ástæðu. „Upplýsingarnar eru ekki lengur nauðsynlegar
-í þeim tilgangi sem þeim var safnað“ og „ég mótmæli vinnslunni“ (a- og
+Þú þarft ekki að gefa upp ástæðu. „Persónuupplýsingarnar eru ekki lengur nauðsynlegar
+í þeim tilgangi sem lá að baki söfnun þeirra“ og „ég andmæli vinnslunni“ (a- og
 c-liður 1. mgr. 17. gr.) eiga hvort tveggja við um gagnamiðlara að jafnaði.
 
 Sniðmát Delistd, `gdpr`, nær yfir allt þetta. Til að senda það sjálf(ur) keyrirðu
-`delistd draft <broker-id>` (eða opnar síðuna **Email** í vefviðmótinu) og
+`delistd draft <broker-id>` (eða opnar síðuna **Tölvupóstur** í vefviðmótinu) og
 límir niðurstöðuna í póstforritið þitt.
 
 ## Hverjum á að senda
 
 Á persónuverndar- eða gagnaverndarnetfang gagnamiðlarans. [Skráin yfir
-gagnamiðlara](/brokers/) sýnir netfangið sem Delistd hefur skráð fyrir hvern og
+gagnamiðlara](/is/brokers/) sýnir netfangið sem Delistd hefur skráð fyrir hvern og
 einn; ef gagnamiðlari tekur aðeins við beiðnum í gegnum vefeyðublað eða sérstaka
 gátt er sá tengill sýndur í staðinn. Það er í lagi að nota eyðublaðið þeirra;
 lögbundinn frestur er sá sami.
@@ -69,8 +69,8 @@ staðfestingu.
   móttökustaðfestingu.
 - Ef þeir hafna, að öllu leyti eða að hluta, verða þeir að segja þér **hvers
   vegna**, á hvaða undanþágu þeir byggja og að þú getir kvartað til
-  eftirlitsstofnunar og leitað til dómstóla.
-- Þeir mega ekki taka gjald nema beiðnin sé „bersýnilega tilefnislaus eða
+  eftirlitsyfirvalds og leitað til dómstóla.
+- Þeir mega ekki taka gjald nema beiðnin sé „augljóslega tilefnislaus eða
   óhófleg“; ein, venjuleg beiðni um eyðingu er hvorugt.
 
 ## Undanþágur sem gagnamiðlari má lögum samkvæmt bera fyrir sig
@@ -79,13 +79,13 @@ staðfestingu.
 beiðni þína, þegar þau eru enn nauðsynleg vegna:
 
 - þess að nýta réttinn til tjáningar- og upplýsingafrelsis;
-- þess að uppfylla lagaskyldu, eða verkefni sem unnið er í þágu almennings;
-- skjalavistunar í þágu almennings, vísinda- eða sagnfræðirannsókna eða
+- þess að uppfylla lagaskyldu, eða verkefni sem unnið er í þágu almannahagsmuna;
+- skjalavistunar í þágu almannahagsmuna, vísinda- eða sagnfræðirannsókna eða
   tölfræði;
 - þess að stofna, hafa uppi eða verja réttarkröfur.
 
-Hjá gagnamiðlara ná þær nánast aldrei yfir markaðs- eða einstaklingaleitarsniðið
-sjálft. Ef á þær er borið skaltu biðja þá um að tilgreina nákvæmlega hvaða
+Hjá gagnamiðlara ná þær nánast aldrei yfir markaðs- eða mannaleitarsniðið
+sjálft. Ef gagnamiðlari ber þær fyrir sig skaltu biðja hann um að tilgreina nákvæmlega hvaða
 gögn það á við um og að eyða restinni.
 
 ## „Við höfum engin gögn um þig“
