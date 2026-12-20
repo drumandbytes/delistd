@@ -112,7 +112,7 @@ func (s *Service) listTasks(_ context.Context, in listInput) (map[string]any, er
 		}
 	}
 	a, b := window(in, len(filtered))
-	return map[string]any{"tasks": filtered[a:b], "total": len(filtered), "next_offset": b}, nil
+	return paged("tasks", filtered[a:b], len(filtered), b), nil
 }
 
 func (s *Service) resolveTask(p config.NamedProfile, db *broker.BrokerDatabase, id string) (Task, error) {

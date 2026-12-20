@@ -222,6 +222,15 @@ func window(in listInput, size int) (int, int) {
 	return start, min(start+limit, size)
 }
 
+// paged builds a list result. next_offset is left out on the last page.
+func paged(key string, items any, total, end int) map[string]any {
+	out := map[string]any{key: items, "total": total}
+	if end < total {
+		out["next_offset"] = end
+	}
+	return out
+}
+
 func (s *Service) status(_ context.Context, _ emptyInput) (map[string]any, error) {
 	cfg, p, _, err := s.load()
 	if err != nil {
@@ -249,7 +258,7 @@ func (s *Service) listBrokers(_ context.Context, in listInput) (map[string]any, 
 	for _, x := range bs[a:b] {
 		out = append(out, brokerOut{ID: x.ID, Name: x.Name, HasEmail: x.Email != "", Website: x.Website, OptOutURL: x.OptOutURL, Region: x.Region, Category: x.Category, Countries: x.Countries, Language: x.Language})
 	}
-	return map[string]any{"brokers": out, "total": len(bs), "next_offset": b}, nil
+	return paged("brokers", out, len(bs), b), nil
 }
 
 // brokerOut is the part of a broker the interface promises. It is not broker.Broker:
