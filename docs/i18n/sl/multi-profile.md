@@ -2,7 +2,7 @@
 
 # Več profilov
 
-Ena namestitev lahko pošilja in spremlja zahteve za izbris za več kot eno identiteto (zakonca, družinskega člana) iz iste konfiguracije, seznama posrednikov in predala, pri čemer so zgodovina, stanje cevovoda in opravila pošiljanja vsakega profila ločeni. Večina namestitev potrebuje le profil, ki ga ustvari `delistd init`; vse spodaj je pomembno, ko zaženete `delistd profile add`.
+Ena namestitev lahko pošilja in spremlja zahteve za izbris za več kot eno identiteto (zakonca, družinskega člana) iz iste konfiguracije, seznama posrednikov in nabiralnika, pri čemer so zgodovina, stanje poteka in opravila pošiljanja vsakega profila ločeni. Večina namestitev potrebuje le profil, ki ga ustvari `delistd init`; vse spodaj je pomembno, ko zaženete `delistd profile add`.
 
 Namestitev z enim profilom ne potrebuje sprememb. `config.Load` starejši blok `profile:` na najvišji ravni (pred 0.11) premakne v `profiles:` kot `id: default` in original ohrani kot `config.yaml.1x.bak`. V zgodovini je bil stolpec `profile_id TEXT NOT NULL DEFAULT 'default'` dodan v `removal_requests`, `broker_responses` in `pending_tasks`, kar zapolni vse stare vrstice; to preverja `TestMigrationBackfillsExistingRowsToDefaultProfile`.
 
@@ -41,17 +41,17 @@ profiles:
         password: app-password
 ```
 
-Vsako polje je neobvezno: profil lahko pošilja iz lastnega računa in še vedno deli privzeti predal ali obratno. Ponudniki samo za pošiljanje (Amazon SES) dobijo samo `email`, zato se njihovi odgovori vrnejo v skupni predal.
+Vsako polje je neobvezno: profil lahko pošilja iz lastnega računa in še vedno deli privzeti nabiralnik ali obratno. Ponudniki samo za pošiljanje (Amazon SES) dobijo samo `email`, zato se njihovi odgovori vrnejo v skupni nabiralnik.
 
-`EmailForProfile(p)` in `InboxForProfile(p)` vrneta učinkoviti račun (preglasitev, sicer skupni blok); vsaka pot pošiljanja gre prek `EmailForProfile`. `ConfiguredInboxes()` našteje vsak ločen omogočen predal čez profile, brez dvojnikov po naslovu: `delistd monitor` pregleda vsakega (sočasno samo pri `--watch`; vsak predal ima časovno omejitev pregleda 5 minut), medtem ko pregled, ponovni pregled in ponovna klasifikacija v spletnem vmesniku zajamejo samo predal aktivnega profila, zato za vse zaženite `monitor`. `delistd profile add|edit` in spletni obrazci profila (`partials/mail-account.html`, `mailform.go`) nastavijo preglasitev z enakimi prednastavitvami kot nastavitev.
+`EmailForProfile(p)` in `InboxForProfile(p)` vrneta dejansko uporabljeni račun (preglasitev, sicer skupni blok); vsaka pot pošiljanja gre prek `EmailForProfile`. `ConfiguredInboxes()` našteje vsak ločen omogočen nabiralnik čez profile, brez dvojnikov po naslovu: `delistd monitor` pregleda vsakega (sočasno samo pri `--watch`; vsak nabiralnik ima časovno omejitev pregleda 5 minut), medtem ko pregled, ponovni pregled in ponovna klasifikacija v spletnem vmesniku zajamejo samo nabiralnik aktivnega profila, zato za vse zaženite `monitor`. `delistd profile add|edit` in spletni obrazci profila (`partials/mail-account.html`, `mailform.go`) nastavijo preglasitev z enakimi prednastavitvami kot nastavitev.
 
 ## Omejevanje zgodovine na profil
 
-Skoraj vsaka metoda `history.Store` sprejme `profileID` in filtrira po njem. Ena je namenoma globalna, `GetAllBrokerResponses`, ker deluje na en skupni predal.
+Skoraj vsaka metoda `history.Store` sprejme `profileID` in filtrira po njem. Ena je namenoma globalna, `GetAllBrokerResponses`, ker deluje na en skupni nabiralnik.
 
-**Skupni predal.** Poštni predal, ki si ga deli več profilov, nosi vse njihove odgovore skupaj, zato se odgovor pripiše profilu, ki je temu posredniku res pisal, ne profilu, ki je aktiven v seji, ki pregleduje. `Store.ResolveProfileForReply(brokerID, refs)` najprej poišče vrstico `removal_requests`, katere `Message-ID` odgovor citira (`In-Reply-To`, nato `References`, brez razlikovanja velikih in malih črk in brez ostrih oklepajev). Šele ko se nobena ne ujema, se zateče k `ResolveProfileForBroker`, najnovejši zahtevi temu posredniku med vsemi profili (nato `default`). `inbox.RecordReply` ga pokliče za vsako e-pošto, preden shrani klasificiran odgovor. Dva profila, ki sta pisala istemu posredniku, tako vsak dobi svoj odgovor, kadar ta citira njuno sporočilo.
+**Skupni nabiralnik.** Nabiralnik, ki si ga deli več profilov, nosi vse njihove odgovore skupaj, zato se odgovor pripiše profilu, ki je temu posredniku res pisal, ne profilu, ki je aktiven v seji, ki pregleduje. `Store.ResolveProfileForReply(brokerID, refs)` najprej poišče vrstico `removal_requests`, katere `Message-ID` odgovor citira (`In-Reply-To`, nato `References`, brez razlikovanja velikih in malih črk in brez ostrih oklepajev). Šele ko se nobena ne ujema, se zateče k `ResolveProfileForBroker`, najnovejši zahtevi temu posredniku med vsemi profili (nato `default`). `inbox.RecordReply` ga pokliče za vsako e-pošto, preden shrani klasificiran odgovor. Dva profila, ki sta pisala istemu posredniku, tako vsak dobi svoj odgovor, kadar ta citira njuno sporočilo.
 
-**Skupna dnevna omejitev.** Omejitev pošiljanja ponudnika pripada računu, zato se `options.daily_send_limit` šteje na poštni predal: `Config.MailboxProfileIDs` našteje vse profile, ki pošiljajo prek istega gostitelja SMTP in uporabniškega imena (brez razlikovanja velikih in malih črk), `send` pa šteje pošiljke vseh v zadnjih 24 urah. Profil z lastnim računom `mail.email` šteje le sebe. E-pošte za izbris računa štejejo v isti seštevek. Profili, ki si delijo račun, si tako delijo eno omejitev, ne vsak svoje.
+**Skupna dnevna omejitev.** Omejitev pošiljanja ponudnika pripada računu, zato se `options.daily_send_limit` šteje na nabiralnik: `Config.MailboxProfileIDs` našteje vse profile, ki pošiljajo prek istega gostitelja SMTP in uporabniškega imena (brez razlikovanja velikih in malih črk), `send` pa šteje pošiljke vseh v zadnjih 24 urah. Profil z lastnim računom `mail.email` šteje le sebe. E-pošte za izbris računa štejejo v isti seštevek. Profili, ki si delijo račun, si tako delijo eno omejitev, ne vsak svoje.
 
 ## CLI
 
@@ -66,4 +66,4 @@ Globalna zastavica `--profile <id>` gre skozi `resolveProfile(cfg)` in velja za 
 
 ## Dodajanje poti podatkov po profilih
 
-Nova metoda `history.Store` ali spletna ali CLI pot, ki se dotika uporabniku lastnih podatkov, sprejme `profileID` in filtrira po njem, kot obstoječe. Če podatki prihajajo iz skupnega predala, lastnika razrešite z `ResolveProfileForBroker`, namesto da uporabite aktivni profil.
+Nova metoda `history.Store` ali spletna ali CLI pot, ki se dotika uporabniku lastnih podatkov, sprejme `profileID` in filtrira po njem, kot obstoječe. Če podatki prihajajo iz skupnega nabiralnika, lastnika razrešite z `ResolveProfileForBroker`, namesto da uporabite aktivni profil.

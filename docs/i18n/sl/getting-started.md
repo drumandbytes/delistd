@@ -7,8 +7,8 @@ Ta vodnik je namenjen ljudem, ki še nikoli niso uporabljali ukazne vrstice ali 
 Delistd teče na vašem računalniku in nima našega strežnika. Kam gredo vaši podatki:
 
 - **Vaš ponudnik e-pošte** (Gmail itd.): prejme e-pošto, ki jo pošlje Delistd, in mu omogoča branje odgovorov z vašim geslom za aplikacijo.
-- **Posredniki podatkov**: prejmejo vaše zahteve za izbris, ki vsebujejo vaše ime in vse podatke, ki ste jih vnesli. To je smisel orodja. Obrazci za odjavo in potrditvene povezave odprejo tudi spletne strani posrednikov.
-- **GitHub**: samo če kliknete »update broker list« (ali zaženete `delistd update-brokers`), in tedaj Delistd prenese javno datoteko. Nobeni vaši podatki se ne pošljejo.
+- **Posredniki podatkov**: prejmejo vaše zahteve za izbris, ki vsebujejo vaše ime in vse podatke, ki ste jih vnesli. Obrazci za odjavo in potrditvene povezave odprejo tudi spletne strani posrednikov.
+- **GitHub**: samo če kliknete »Posodobite seznam posrednikov« (ali zaženete `delistd update-brokers`), in tedaj Delistd prenese javno datoteko. Nobeni vaši podatki se ne pošljejo.
 - **Vaš agent z umetno inteligenco**: samo če vklopite eksperimentalno [funkcijo MCP](mcp.md).
 
 Nič ne gre projektu Delistd in ni sledenja ali telemetrije.
@@ -18,10 +18,10 @@ Nič ne gre projektu Delistd in ni sledenja ali telemetrije.
 Potrebujete:
 
 - Računalnik z macOS, Windows ali Linux. Delistd ni mobilna aplikacija.
-- E-poštni naslov, s katerega z veseljem pošiljate (Gmail, iCloud, Fastmail in drugi delujejo). Delistd z njega pošlje vsako zahtevo za izbris, zato odgovori posrednikov pristanejo v vašem predalu.
+- E-poštni naslov, s katerega z veseljem pošiljate (Gmail, iCloud, Fastmail in drugi delujejo). Delistd z njega pošlje vsako zahtevo za izbris, zato odgovori posrednikov pristanejo v vašem nabiralniku.
 - Svoje ime in, če želite, da vas posredniki zanesljivo najdejo, poštni naslov.
 
-Programirati **ne** znate.
+Znanja programiranja ne potrebujete.
 
 ## Korak 1: Odločite se, kako se pošilja e-pošta
 
@@ -34,11 +34,11 @@ Delistd lahko e-pošto pošlje namesto vas ali pa vam jo preda, da jo pošljete 
 | Trud na posrednika | Nobenega, popolnoma samodejno | Vsako e-pošto odprete, pregledate in pošljete ročno |
 | Primerno za | Večino ljudi | Ljudi, ki nobenemu orodju ne dajo dostopa do e-pošte |
 
-Če izberete »pošljite sami«, preskočite na [Korak 5](#korak-5-zaženite-čarovnika-za-nastavitev) in na strani za e-pošto izberite možnost **Skip**. Kako to deluje, preberite v razdelku [Ročno pošiljanje](#ročno-pošiljanje).
+Če izberete »pošljite sami«, preskočite na [Korak 5](#korak-5-zaženite-čarovnika-za-nastavitev) in na strani za e-pošto izberite možnost **Preskočite**. Kako to deluje, preberite v razdelku [Ročno pošiljanje](#ročno-pošiljanje).
 
 ## Korak 2: Pridobite geslo za aplikacijo (Gmail)
 
-Mnogi vprašajo: »Ali moram vnesti svoje geslo za Google?« Ne. Delistd zahteva **geslo za aplikacijo**, ločeno 16-mestno geslo, ki ga Google ustvari za eno aplikacijo. Z njim je mogoče le pošiljati in brati pošto, izbrišete ga lahko kadar koli, vaše pravo geslo za Google pa ostane zasebno.
+Delistd ne zahteva vašega gesla za Google. Zahteva **geslo za aplikacijo**, ločeno 16-mestno geslo, ki ga Google ustvari za eno aplikacijo. Z njim je mogoče le pošiljati in brati pošto, izbrišete ga lahko kadar koli, vaše pravo geslo za Google pa ostane zasebno.
 
 Delistd ne uporablja »Sign in with Google« (OAuth). Google za to zahteva pregled aplikacije, ki ga samogostovano odprtokodno orodje ne more razumno opraviti. Geslo za aplikacijo je podprta alternativa.
 
@@ -87,65 +87,65 @@ Windows ob prvem zagonu morda prikaže modri zaslon »Windows protected your PC�
 
 **Linux (prenesena datoteka):** odprite terminal v mapi z datoteko in zaženite `./delistd`.
 
-Če se brskalnik ne odpre sam, odprite **<http://localhost:8080>**. Ta naslov deluje samo na vašem računalniku. Za drug vhod zaženite `delistd serve -p 3000`.
+Če se brskalnik ne odpre sam, odprite **<http://localhost:8080>**. Ta naslov deluje samo na vašem računalniku. Za druga vrata zaženite `delistd serve -p 3000`.
 
 ## Korak 5: Zaženite čarovnika za nastavitev
 
 Stran vas vodi skozi tri zaslone.
 
-**1. Welcome.** Kliknite **Get Started**. Če želite drug jezik, izbirnik v nogi strani zamenja ves vmesnik (35 jezikov, glejte [languages.md](languages.md)); izbira se zapomni v vašem brskalniku.
+**1. Dobrodošli.** Kliknite **Začnite**. Če želite drug jezik, izbirnik v nogi strani zamenja ves vmesnik (35 jezikov, glejte [languages.md](languages.md)); izbira se zapomni v vašem brskalniku.
 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-sl-dark.webp">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-sl-light.webp" alt="Zaslon Your Information" width="420">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-sl-light.webp" alt="Zaslon Vaši podatki" width="420">
 </picture>
 
-**2. Your Information.** Vnesite ime, e-poštni naslov in po možnosti naslov ter državo. Posredniki z njimi povežejo zahteve z zapisi, zato več zapisov najdejo, čim natančnejši so. To ostane na vašem računalniku. Neobvezna polja (telefon, datum rojstva, prejšnja imena) pomagajo, a niso obvezna.
+**2. Vaši podatki.** Vnesite ime, e-poštni naslov in po možnosti naslov ter državo. Posredniki z njimi povežejo zahteve z zapisi, zato več zapisov najdejo, čim natančnejši so. To ostane na vašem računalniku. Neobvezna polja (telefon, datum rojstva, prejšnja imena) pomagajo, a niso obvezna.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-sl-dark.webp">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-sl-light.webp" alt="Zaslon Connect Your Email z izbranim Gmailom" width="420">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-sl-light.webp" alt="Zaslon Povežite svojo e-pošto z izbranim Gmailom" width="420">
 </picture>
 
-**3. Connect Your Email.**
+**3. Povežite svojo e-pošto.**
 
-- **Email provider:** izberite **Gmail** (ali svojega). Nastavitve strežnika se izpolnijo samodejno. Spustni meni **Server settings** prezrite.
-- **Email address:** vaš naslov Gmail.
-- **App password:** prilepite 16-mestno kodo iz 2. koraka.
-- Kliknite **Continue**.
+- **Ponudnik e-pošte:** izberite **Gmail** (ali svojega). Nastavitve strežnika se izpolnijo samodejno. Spustni meni **Nastavitve strežnika** prezrite.
+- **E-poštni naslov:** vaš naslov Gmail.
+- **Geslo za aplikacijo:** prilepite 16-mestno kodo iz 2. koraka.
+- Kliknite **Nadaljujte**.
 
-Če želite pošiljati ročno, kliknite **Skip — I'll send the emails myself** pod gumbom Continue in polja pustite prazna.
+Če želite pošiljati ročno, kliknite **Preskočite — e-pošto pošljem ročno** pod gumbom Nadaljujte in polja pustite prazna.
 
-Delistd vam nato ponudi, da sebi pošlje **testno e-pošto**. Kliknite jo, preverite predal (in mapo z nezaželeno pošto) ter nadaljujte. Če test ne uspe, glejte [Odpravljanje težav](#odpravljanje-težav).
+Delistd vam nato ponudi, da sebi pošlje **preizkusno e-pošto**. Kliknite jo, preverite nabiralnik (in mapo z nezaželeno pošto) ter nadaljujte. Če test ne uspe, glejte [Odpravljanje težav](#odpravljanje-težav).
 
 ## Korak 6: Pošljite prve zahteve
 
-1. V zgornjem meniju odprite **Brokers**.
-2. Kliknite **Send to All**. Delistd pošlje do 450 e-poštnih sporočil na dan (tik pod Gmailovo omejitvijo) in ob naslednjem zagonu nadaljuje, dokler ni kontaktiran vsak posrednik.
-3. Pustite ga nekaj dni pri miru. **Dashboard** prikaže, kdo je odgovoril in kaj potrebuje vas.
+1. V zgornjem meniju odprite **Posredniki**.
+2. Kliknite **Pošljite vsem**. Delistd pošlje do 450 e-poštnih sporočil na dan (tik pod Gmailovo omejitvijo) in ob naslednjem zagonu nadaljuje, dokler ni kontaktiran vsak posrednik.
+3. Pustite ga nekaj dni pri miru. **Nadzorna plošča** prikaže, kdo je odgovoril in kaj čaka na vas.
 
-**Send to All** piše posrednikom, ki sprejemajo zahteve po e-pošti (več kot 1000 od več kot 1300 na seznamu). Drugi sprejemajo le obrazec za odjavo na svojem spletnem mestu; stran **Brokers** jih označi in poveže na obrazec, ki ga izpolnite sami.
+**Pošljite vsem** piše posrednikom, ki sprejemajo zahteve po e-pošti (več kot 1000 od več kot 1300 na seznamu). Drugi sprejemajo le obrazec za odjavo na svojem spletnem mestu; stran **Posredniki** jih označi in poveže na obrazec, ki ga izpolnite sami.
 
-Nekateri posredniki odgovorijo s povezavo, na katero morate klikniti, ali obrazcem, ki ga morate izpolniti. Delistd jih našteje na strani **Pipeline**, tako da vidite, kaj potrebuje vas. [Odgovori posrednikov](broker-replies.md) razloži, kaj pomeni posamezna vrsta odgovora.
+Nekateri posredniki odgovorijo s povezavo, na katero morate klikniti, ali obrazcem, ki ga morate izpolniti. Delistd jih našteje na strani **Potek**, tako da vidite, kaj čaka na vas. [Odgovori posrednikov](broker-replies.md) razloži, kaj pomeni posamezna vrsta odgovora.
 
-Pismo določa vaša država. Profili iz EU in EGP pošljejo pismo po GDPR, in sicer v jeziku posrednika, kjer prevod obstaja. Brazilija, Mehika, Argentina, Južna Afrika in Združeno kraljestvo dobijo pismo, napisano za njihovo lastno zakonodajo (pismo po UK GDPR je v angleščini), prebivalci Colorada pa lahko v **Settings** izberejo pismo po Colorado Privacy Act. Seznam je v [templates.md](templates.md).
+Pismo določa vaša država. Profili iz EU in EGP pošljejo pismo po GDPR, in sicer v jeziku posrednika, kjer prevod obstaja. Brazilija, Mehika, Argentina, Južna Afrika in Združeno kraljestvo dobijo pismo, napisano za njihovo lastno zakonodajo (pismo po UK GDPR je v angleščini), prebivalci Colorada pa lahko v **Nastavitve** izberejo pismo po Colorado Privacy Act. Seznam je v [templates.md](templates.md).
 
-Posredniki ljudi sčasoma znova uvrstijo, zato ponavljajte vsakih nekaj tednov. Če želite, da to počne Delistd samodejno, odprite **Settings > Automation** in namestite urnik.
+Posredniki ljudi sčasoma znova uvrstijo, zato ponavljajte vsakih nekaj tednov. Če želite, da to počne Delistd samodejno, odprite **Nastavitve > Avtomatizacija** in namestite urnik.
 
 ## Ročno pošiljanje
 
-Z izbrano možnostjo Skip Delistd nikoli ničesar ne pošlje. Na strani **Brokers** ima vsak posrednik povezavo **Email**, ki prikaže pripravljeno sporočilo z gumbom **Open in mail app**. Pošljite ga iz svoje običajne poštne aplikacije, nato pritisnite **Mark sent**, da ga Delistd spremlja. Pri več kot 1300 posrednikih je počasneje, zato jo mnogi uporabijo za peščico pomembnih in ostale prepustijo Delistdu.
+Z izbrano možnostjo Preskočite Delistd nikoli ničesar ne pošlje. Na strani **Posredniki** ima vsak posrednik povezavo **E-pošta**, ki prikaže pripravljeno sporočilo z gumbom **Odprite v poštni aplikaciji**. Pošljite ga iz svoje običajne poštne aplikacije, nato pritisnite **Označite kot poslano**, da ga Delistd spremlja. Pri več kot 1300 posrednikih je počasneje, zato jo mnogi uporabijo za peščico pomembnih in ostale prepustijo Delistdu.
 
 ## Odpravljanje težav
 
-**Stran »App passwords« pravi, da ni na voljo.** Google jo skrije, ko je 2-Step Verification izklopljena, za račune z Advanced Protection in za mnoge službene ali šolske račune (Google Workspace), kjer jo je skrbnik izklopil. Rešitev: vklopite 2-Step Verification, uporabite osebni naslov Gmail ali uporabite možnost Skip in pošiljajte ročno.
+**Stran »App passwords« pravi, da ni na voljo.** Google jo skrije, ko je 2-Step Verification izklopljena, za račune z Advanced Protection in za mnoge službene ali šolske račune (Google Workspace), kjer jo je skrbnik izklopil. Rešitev: vklopite 2-Step Verification, uporabite osebni naslov Gmail ali uporabite možnost Preskočite in pošiljajte ročno.
 
-**Testna e-pošta spodleti z »authentication failed« ali »username and password not accepted«.** Geslo za aplikacijo je bilo napačno vpisano ali preklicano. Ustvarite novega v 2. koraku in ga znova prilepite pod **Settings**. Uporabite geslo za aplikacijo, ne gesla za Google.
+**Preizkusna e-pošta spodleti z »authentication failed« ali »username and password not accepted«.** Geslo za aplikacijo je bilo napačno vpisano ali preklicano. Ustvarite novega v 2. koraku in ga znova prilepite pod **Nastavitve**. Uporabite geslo za aplikacijo, ne gesla za Google.
 
 **Pošiljanje se ustavi z »says the sending limit was reached«.** Vaš ponudnik e-pošte vas je za zdaj omejil (dnevna omejitev ali preveč zaporednih poskusov prijave). Nastavitve so v redu: gesla za aplikacijo ne ustvarjajte znova. Omejitve se običajno ponastavijo v 24 urah in Delistd ob naslednjem zagonu nadaljuje, kjer se je ustavil. Če se to ponavlja, znižajte `daily_send_limit` pod omejitev svojega ponudnika.
 
-**Testna e-pošta nikoli ne prispe.** Preverite nezaželeno pošto. Nato preverite Gmailovo mapo **Sent**: če je tam, je pošiljanje delovalo.
+**Preizkusna e-pošta nikoli ne prispe.** Preverite nezaželeno pošto. Nato preverite Gmailovo mapo **Sent**: če je tam, je pošiljanje delovalo.
 
 **macOS: »can't be opened because Apple cannot check it for malicious software«.** Datoteka ni podpisana. Z desnim klikom izberite **Open** in nato znova **Open**, ali pa to enkrat zaženite v Terminalu iz mape z datoteko:
 
@@ -157,13 +157,13 @@ xattr -dr com.apple.quarantine ./delistd
 
 **Zaprl sem okno in Delistd se je ustavil.** Znova ga zaženite kot v 4. koraku. Vaše nastavitve in zgodovina so shranjene in se vrnejo.
 
-**Rajši ne bi pustil odprtega okna.** Uporabite **Settings > Automation**, da vaš računalnik Delistd v ozadju zaganja po urniku.
+**Rajši ne bi pustil odprtega okna.** Uporabite **Nastavitve > Avtomatizacija**, da vaš računalnik Delistd v ozadju zaganja po urniku.
 
 Še vedno obtičite? [Odprite issue](https://github.com/drumandbytes/delistd/issues/new) in napišite, kateri korak je spodletel in kaj je prikazoval zaslon. Gesla za aplikacijo nikoli ne prilepite v issue.
 
 ## Kaj sledi
 
-- Zavihek **Accounts** našteje, kje izbrisati račun na družbenih omrežjih, v spletnih trgovinah, zmenkarskih in drugih storitvah, ki ne sprejemajo e-pošte za odstranitev: [account-checklist.md](account-checklist.md)
+- Zavihek **Računi** našteje, kje izbrisati račun na družbenih omrežjih, v spletnih trgovinah, zmenkarskih in drugih storitvah, ki ne sprejemajo e-pošte za odstranitev: [account-checklist.md](account-checklist.md)
 - [security.md](security.md): kje so shranjeni vaši podatki in gesla ter kaj bo in česa ne bo Delistd storil z njimi
 - [broker-replies.md](broker-replies.md): kaj storiti z vsako vrsto odgovora
 - [multi-profile.md](multi-profile.md): pošiljanje tudi za partnerja ali sorodnika

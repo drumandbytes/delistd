@@ -1,4 +1,4 @@
-<!-- description: Kaj Delistdovo semantično različicenje obljublja v 1.x: konfiguracija, CLI, podatki in površina API, ki se med manjšimi izdajami ne bodo pokvarili. -->
+<!-- description: Kaj Delistdovo semantično različicenje obljublja znotraj glavne različice: konfiguracija, CLI, podatki in izvoz JSON, ki se med manjšimi izdajami ne bodo pokvarili. -->
 
 # Stabilnost in različicenje
 
@@ -8,18 +8,19 @@ Ta stran opredeljuje, kaj šteje za »delujočo nastavitev«.
 
 ## Stabilno: se ne pokvari znotraj glavne različice
 
-- **`config.yaml`**: vsak ključ v shemi v [configuration.md](configuration.md#every-key) in [commands.md](commands.md#konfiguracija), vključno z `social.*`, `inbox.account_replies` in `options.no_local_law`. Konfiguracija, ki deluje na 3.0, se na vsaki 3.x še naprej nalaga in obnaša enako. Novi ključi so neobvezni in privzeto ohranijo staro vedenje. Starejše oblike se še vedno naložijo in se ob naslednjem shranjevanju prepišejo v trenutno obliko:
+- **`config.yaml`**: vsak ključ v shemi v [configuration.md](configuration.md#every-key) in [commands.md](commands.md#konfiguracija), vključno z `social.*`, `inbox.account_replies` in `options.no_local_law`. Konfiguracija, ki deluje na 3.0, se na vsaki 3.x še naprej nalaga in obnaša enako. Novi ključi so neobvezni in privzeto ohranijo staro vedenje; `inbox.auth_server_id` je tak dodan ključ. Starejše oblike se še vedno naložijo in se ob naslednjem shranjevanju prepišejo v trenutno obliko:
   - oblike 1.x se preselijo ob prvem nalaganju (original se ohrani kot `config.yaml.1x.bak`): blok `profile:` na najvišji ravni iz pred 0.11 postane `profiles: [{id: default}]`, `country` v prostem besedilu pa koda ISO
   - `email.provider` se ne bere več; ob naslednjem shranjevanju izgine
   - `smtp.use_tls` je mogoče nastaviti izrecno
+  - `options.english_copy` (neobvezen seznam, dodan): če ga ni ali je prazen, ostanejo pisma kot prej, samo v lokalnem besedilu
   - odstranjeni ključi, kot je `pipeline.auto_confirm`, se ignorirajo
 - **Ukazi in zastavice CLI**, ki jih prikažeta `delistd --help` in `delistd <command> --help`:
   - Imena, argumenti in pomen ostanejo enaki.
-  - Izhodne kode: 0 pomeni uspeh, neničelna neuspeh. Dve zastavici ju uporabljata namenoma: `update-brokers --check` konča z 1, ko je na voljo posodobitev, `audit-brokers --fail-on-dead` pa konča z neničelno kodo, ko je posrednik mrtev. `fill` in `confirm` se končata z neničelno kodo, ko je spodletel vsak element zagona, `update-brokers` pa se konča z neničelno kodo, ko zavrne seznam, ki spremeni več kot 20 % e-poštnih naslovov (`--force` ga uveljavi).
+  - Izhodne kode: 0 pomeni uspeh, neničelna neuspeh. Dve zastavici ju uporabljata namenoma: `update-brokers --check` konča z 1, ko je na voljo posodobitev, `audit-brokers --fail-on-dead` pa konča z neničelno kodo, ko je posrednik mrtev. `fill` in `confirm` se končata z neničelno kodo, ko je spodletel vsak element zagona, `update-brokers` pa se konča z neničelno kodo, ko zavrne seznam, v katerem je več kot 20 % vnosov spremenilo e-poštni naslov, `opt_out_url`, domeno spletnega mesta ali id (`--force` ga uveljavi).
   - Umaknjena zastavica še naprej deluje, z opozorilom o opuščanju, do naslednje glavne različice. (`monitor --once` je bila umaknjena v 1.x in odstranjena v 2.0; `auto --once` je drugačna, trenutna zastavica.)
-- **`history.db`**: nadgradnje se ob prvem zagonu preselijo samodejno, brez ročnega koraka. Vrnitev na starejšo različico po nadgradnji ni podprta.
-- **Oblika `brokers.yaml`** (`id`, `name`, `email`, `website`, `opt_out_url`, `region`, `category`, `notes` ter neobvezna `countries` in `language`): `update-brokers` na kateri koli izdaji 3.x prenese trenutni seznam iz `main`, zato sme oblika pridobiti le neobvezna polja. Vaši lastni seznami `options.broker_file` ostanejo veljavni.
-- **Imena polj `delistd export --format json`**: polja se lahko dodajo, nikoli preimenujejo ali odstranijo. Orodja, ki obdelujejo poročilo o dokazih, se lahko zanesejo nanje. 1.3 je dodal `pipeline_set_by` ter odgovor in vrednost cevovoda `no_data_held`; uporabniki naj ignorirajo vrednosti, ki jih ne poznajo.
+- **`history.db`**: nadgradnje se ob prvem zagonu preselijo samodejno, brez ročnega koraka. Stolpci se samo dodajajo; `broker_responses.reviewed`, `broker_responses.unverified` in `removal_requests.minimal` (0 za vrstice iz časa pred njim) so taki dodatki. Vrnitev na starejšo različico po nadgradnji ni podprta.
+- **Oblika `brokers.yaml`** (`id`, `name`, `email`, `website`, `opt_out_url`, `region`, `category`, `notes` ter neobvezna `countries` in `language`): `update-brokers` na kateri koli izdaji 3.x prenese trenutni seznam iz `main`, zato sme oblika pridobiti le neobvezna polja. `id` ustreza vzorcu `[A-Za-z0-9][A-Za-z0-9._-]*` (priloženi so z malimi črkami); ime datoteke osnutka in posnetka zaslona za id z velikimi črkami je id z malimi črkami in kratko zgoščeno vrednostjo. Vaši lastni seznami `options.broker_file` ostanejo veljavni.
+- **Imena polj `delistd export --format json`**: polja se lahko dodajo, nikoli preimenujejo ali odstranijo. Orodja, ki obdelujejo poročilo o dokazih, se lahko zanesejo nanje. 1.3 je dodal `pipeline_set_by` ter odgovor in vrednost poteka `no_data_held`; vsaka zahteva nosi `minimal` (ali je bilo pismo poslano z `minimal_details`; false za starejše vrstice); programi, ki izvoz berejo, naj ignorirajo vrednosti, ki jih ne poznajo.
 
 ## Ni zajeto: se lahko spremeni v kateri koli izdaji
 
