@@ -1,9 +1,9 @@
 ---
-title: "När en broker ignorerar dig"
-description: "När en databroker ignorerar din begäran: tidsfrister, vilket underlag du ska spara och hur du klagar hos en tillsynsmyndighet, med vad du kan vänta dig."
+title: "När en mäklare ignorerar dig"
+description: "När en datamäklare ignorerar din begäran: tidsfrister, vilket underlag du ska spara och hur du klagar hos en tillsynsmyndighet, med vad du kan vänta dig."
 ---
 
-De flesta brokers följer begäran när den väl landat: själva begäran, och det ansvar den medför, gör jobbet. Vissa gör det inte, och här är eskaleringsvägen.
+De flesta mäklare följer begäran när den väl landat: själva begäran, och det ansvar den medför, gör jobbet. Vissa gör det inte, och här är eskaleringsvägen.
 
 ## 1. Känn till tidsfristen
 
@@ -17,21 +17,22 @@ De flesta brokers följer begäran när den väl landat: själva begäran, och d
   förlängning.
 
 En automatisk "vi har fått ditt mejl" är inget svar. Tidsfristen är överskriden
-när perioden löper ut utan ett sakligt svar, utan bekräftelse på radering och
+när perioden löper ut utan ett svar i sak, utan bekräftelse på radering och
 utan ett motiverat avslag.
 
 ## 2. Spara underlaget
 
-Kör `delistd export`. Det skapar ett enda dokument per broker: vad som skickades
+Kör `delistd export`. Det skapar ett enda dokument per mäklare: vad som skickades
 och när, en kopia av begäran, varje svar och dess datum, aktuellt steg i
 processen och en uttrycklig lista över de personuppgiftsansvariga som är **förbi
-tidsfristen utan sakligt svar. `--format html` skrivs ut rent till PDF för
-att bifogas ett klagomål.
+tidsfristen utan svar i sak**. Tidsfristen löper från det första utskicket efter
+mäklarens senaste svar i sak; automatiska omutskick startar inte om den.
+`--format html` skrivs ut rent till PDF för att bifogas ett klagomål.
 
 Ett klagomål blir starkare om du kan visa:
 
 - den ursprungliga begäran (datum, mottagare, hela texten);
-- bevis för att den levererats (ingen studsad retur, eller ett svar som citerar den);
+- bevis för att den levererats (att mejlet inte studsade, eller ett svar som citerar den);
 - eventuella bekräftelser eller delsvar, med datum;
 - datumet då tidsfristen löpte ut;
 - vid ett avslag: deras angivna skäl, så att du kan förklara varför det inte håller.
@@ -46,9 +47,9 @@ i det EU/EES-land där du bor, där du arbetar eller där överträdelsen skedde
 väljer. [Sidan om myndigheter](/sv/authorities/) listar alla; `delistd export`
 anger också den som gäller för ditt land.
 
-- Gränsöverskridande brokers: du klagar ändå hos din *lokala* myndighet. För ett
-  företag som verkar i flera EU-länder samordnar den myndigheten med brokerns
-  "ansvariga" myndighet enligt mekanismen med en enda kontaktpunkt; du behöver
+- Gränsöverskridande mäklare: du klagar ändå hos din *lokala* myndighet. För ett
+  företag som verkar i flera EU-länder samordnar den myndigheten med mäklarens
+  "ansvariga" myndighet enligt mekanismen för en enda kontaktpunkt; du behöver
   inte lista ut vilken det är eller klaga utomlands.
 - Tyskland: för ett klagomål mot ett privat företag, vänd dig till
   tillsynsmyndigheten i din egen delstat (Land), inte den federala BfDI.
@@ -60,8 +61,8 @@ anger också den som gäller för ditt land.
 
 Varje myndighet tar emot klagomål gratis, de flesta via ett webbformulär. Ta med:
 
-- din identifiering och dina kontaktuppgifter;
-- brokerns namn och (om känd) adress;
+- uppgifter som identifierar dig och dina kontaktuppgifter;
+- mäklarens namn och (om känd) adress;
 - vad du begärde och när, och att du åberopade artikel 17;
 - vad de gjorde eller inte gjorde, med datum;
 - `delistd export`-PDF:en och dina e-postloggar som bilagor;
@@ -72,12 +73,12 @@ Du behöver ingen advokat, och du behöver inte ha lidit någon specifik skada.
 ## 5. Vad du kan vänta dig
 
 - Myndigheten måste informera dig om hur ärendet går inom tre månader, och du kan
-  överklaga till domstol (artikel 78) om den förblir tyst eller avvisar ärendet
+  vända dig till domstol (artikel 78) om den förblir tyst eller avvisar ärendet
   utan goda skäl.
-- Utfallen sträcker sig från ett brev till brokern (ofta nog i sig), till ett
+- Utfallen sträcker sig från ett brev till mäklaren (ofta nog i sig), till ett
   bindande föreläggande om radering, till en sanktionsavgift.
 - De flesta myndigheter är långsamma; ärenden kan ta från ett till flera år. Men
-  ett öppet klagomål är i sig ett tryck på företaget, och många brokers löser den
+  ett öppet klagomål är i sig ett tryck på företaget, och många mäklare löser den
   enskilda begäran så fort myndigheten tar kontakt.
 
 ## 6. Skadestånd
@@ -92,7 +93,7 @@ måttliga, men möjligheten finns.
 
 [noyb.eu](https://noyb.eu) publicerar färdiga klagomålsmallar och tar ibland
 strategiska fall direkt. I vissa länder kan även konsument- eller
-integritetsorganisationer väcka representativa talan enligt artikel 80.
+integritetsorganisationer föra talan för registrerades räkning enligt artikel 80.
 
 ## 8. USA
 
@@ -101,10 +102,10 @@ integritetsorganisationer väcka representativa talan enligt artikel 80.
 - Andra delstater: klagomål går till delstatens Attorney General; det finns
   i allmänhet ingen privat talerätt när en radering uteblir.
 - Kaliforniens DELETE Act: invånare kan skicka en enda raderingsbegäran till
-  varje registrerad databroker via delstatens DROP-plattform
-  ([privacy.ca.gov/drop](https://privacy.ca.gov/drop/)). Brokers har sedan
+  varje registrerad datamäklare via delstatens DROP-plattform
+  ([privacy.ca.gov/drop](https://privacy.ca.gov/drop/)). Mäklare har sedan
   1 augusti 2026 varit skyldiga att behandla begäranden och har 90 dagar på sig
-  att radera efter matchning. Använd den först, och jaga sedan enskilda brokers
+  att radera efter matchning. Använd den först, och jaga sedan enskilda mäklare
   som ignorerar dig.
 
 ---

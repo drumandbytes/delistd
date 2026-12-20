@@ -3,7 +3,7 @@ title: "Hjälp att installera Delistd"
 description: "Delistd är gratis. Vill du hellre ha någon som installerar det tillsammans med dig erbjuder Drumandbytes OÜ betald installation och support för privatpersoner och organisationer."
 ---
 
-Delistd är gratis och förblir gratis: verktyget, broker-listan och dokumentationen har MIT-licens och kräver ingenting av oss. Den här sidan är till för dem som hellre inte installerar det på egen hand. Du behöver aldrig betala, och inget i verktyget är undanhållet för kunder.
+Delistd är gratis och förblir gratis: verktyget, mäklarlistan och dokumentationen har MIT-licens och kräver ingenting av oss. Den här sidan är till för dem som hellre inte installerar det på egen hand. Du behöver aldrig betala, och inget i verktyget är undanhållet för kunder.
 
 Tjänsten erbjuds av Drumandbytes OÜ, företaget bakom projektet (Estland). Själva verktyget förblir ett separat projekt med öppen källkod.
 
@@ -13,9 +13,9 @@ En session med fast omfattning, genomförd på distans med dig vid tangentbordet
 
 - Skapa en särskild brevlåda för raderingsbegäranden, så att din huvudinkorg aldrig berörs.
 - Installera Delistd och fyll i din profil.
-- Skicka den första omgången till de brokers som gäller där du bor.
-- Visa hur du läser brokersvar och hanterar punkterna under "kräver åtgärd": bekräftelselänkar, ID-kontroller och frågor.
-- Ställ in automatisk omsändning, så att brokers som lägger upp dig igen får ett nytt brev.
+- Skicka den första omgången till de datamäklare som gäller där du bor.
+- Visa hur du läser mäklarsvar och hanterar punkterna under "Åtgärd krävs": bekräftelselänkar, ID-kontroller och frågor.
+- Ställ in automatisk omsändning, så att mäklare som lägger upp dig igen får ett nytt brev.
 - Ett uppföljande meddelande efteråt för sådant som var oklart.
 
 Omfattningen är fast. Tiden är det inte: vi går i din takt. Om din installation visar sig kräva mer än så stannar vi och offererar tillägget innan vi gör det.
@@ -24,11 +24,11 @@ Du behöver en dator (macOS, Linux eller Windows) och ett e-postkonto som du gä
 
 ### Vad som stannar hos dig
 
-Du behåller alla inloggningsuppgifter och alla dina uppgifter. Brevlådans lösenord skriver du själv in på din egen dator, och vi har ingen fjärråtkomst efteråt. Vi kör inte din kopia åt dig, lagrar inte dina uppgifter och ser inte dina svar. Det är poängen med att göra det på det här sättet, och därför erbjuder vi ingen molnbaserad version.
+Du behåller alla inloggningsuppgifter och alla dina uppgifter. Brevlådans lösenord skriver du själv in på din egen dator, och vi har ingen fjärråtkomst efteråt. Vi kör inte din kopia åt dig, lagrar inte dina uppgifter och ser inte dina svar. Det är också därför vi inte erbjuder någon molnbaserad version.
 
 ### Vad vi inte lovar
 
-Brokerna bestämmer själva hur de svarar. Delistd skickar begäranden, spårar svaren och sparar underlaget, men ingen kan garantera att en broker raderar dina uppgifter. Se [hur Delistd står sig mot betalda raderingstjänster](/compare/) för avvägningarna.
+Mäklarna bestämmer själva hur de svarar. Delistd skickar begäranden, spårar svaren och sparar underlaget, men ingen kan garantera att en mäklare raderar dina uppgifter. Se [hur Delistd står sig mot betalda raderingstjänster](/compare/) för avvägningarna.
 
 ## Priser för privatpersoner
 
@@ -46,13 +46,13 @@ Du får slutpriset skriftligt innan du betalar.
 
 ## Fortsatt stöd
 
-Radering är inget engångsjobb. Brokers lägger upp människor igen, nya dyker upp, och svar fortsätter att komma långt efter att den första omgången skickats. De flesta ser inte själva arbetet som det jobbiga, utan att inte veta om något väntar på dem.
+Mäklare lägger upp människor igen, nya dyker upp, och svar fortsätter att komma efter den första omgången. Det svåra är att veta om något kräver dig.
 
-En supportperiod tar det av dina axlar. Vi kommer överens om en längd och en rytm som passar dig, till exempel några månader med en regelbunden session varje månad. Under sessionerna går vi igenom svaren tillsammans, hanterar allt som kräver ett beslut och håller dina inställningar och undantag aktuella, så att du alltid vet vad som hänt och vad som eventuellt väntar på dig. När perioden tar slut kan du förnya den, ändra den eller fortsätta på egen hand. Verktyget och dina uppgifter är dina i vilket fall.
+En supportperiod tar det av dina axlar. Vi kommer överens om en längd och en rytm som passar dig, till exempel några månader med en regelbunden session varje månad. Under sessionerna går vi igenom svaren tillsammans, hanterar allt som kräver ett beslut och håller dina inställningar och undantag aktuella, så att du ser vad som har hänt och vad som väntar. När perioden tar slut kan du förnya den, ändra den eller fortsätta på egen hand. Verktyget och dina uppgifter är dina i vilket fall.
 
 ## För organisationer
 
-För team som vill få personal, chefer eller kunder borttagna från broker-listor: introduktion av flera profiler, en genomgång av hur brevlådor och åtkomst är uppsatta, hjälp med exporten av underlag till era compliance-medarbetare, arbete med broker-listor för era regioner och en supportkontakt med överenskomna svarstider. Samma regel gäller: ni kör det, vi rådgör.
+För team som vill få personal, chefer eller kunder borttagna från mäklarlistor: introduktion av flera profiler, en genomgång av hur brevlådor och åtkomst är uppsatta, hjälp med exporten av underlag till era compliance-medarbetare, arbete med mäklarlistor för era regioner och en supportkontakt med överenskomna svarstider. Samma regel gäller: ni kör det, vi ger råd.
 
 ## Hör av dig
 
@@ -62,6 +62,6 @@ Skriv till [{{< param supportEmail >}}](mailto:{{< param supportEmail >}}) och a
 - Ditt operativsystem (macOS, Linux, Windows eller en hemserver)
 - Landet eller regionen där du bor
 
-Som svar får du en offert med slutpriset innan du betalar, eller ett ärligt *"det här kan vi inte hjälpa till med"*. Organisationer offereras enligt överenskommelse. [Villkoren för betald installation](/support/terms/) reglerar omfattning, ombokning och ångerrätt.
+Som svar får du en offert med slutpriset innan du betalar, eller ett rakt "det här kan vi inte hjälpa till med". Organisationer offereras enligt överenskommelse. [Villkoren för betald installation](/support/terms/) reglerar omfattning, ombokning och ångerrätt.
 
-Felrapporter och funktionsönskemål är gratis och offentliga: [öppna ett ärende på GitHub](https://github.com/drumandbytes/delistd/issues/new). Frågor innan du bestämmer dig besvaras i [vanliga frågor](/sv/faq/). Om Delistd är till nytta för dig hjälper en stjärna på [GitHub](https://github.com/drumandbytes/delistd) det att nå dem som behöver det.
+Felrapporter och funktionsönskemål är gratis och offentliga: [öppna ett ärende på GitHub](https://github.com/drumandbytes/delistd/issues/new). Frågor innan du bestämmer dig besvaras i [vanliga frågor](/sv/faq/).
