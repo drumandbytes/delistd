@@ -24,7 +24,7 @@ Kodenya ada di `internal/config/profiles.go` dan `mail.go`.
 
 ### Akun email per profil
 
-Secara default setiap profil berbagi blok `email:` (SMTP) dan `inbox:` (IMAP) tingkat atas. Sebuah profil dapat menetapkan blok `mail:` sendiri, sehingga permintaan setiap orang tidak menumpuk pada satu alamat, yang menurunkan batas pengiriman per broker dan membuat balasan lebih mudah dikaitkan ([#75](https://github.com/drumandbytes/delistd/issues/75)):
+Secara bawaan setiap profil berbagi blok `email:` (SMTP) dan `inbox:` (IMAP) tingkat atas. Sebuah profil dapat menetapkan blok `mail:` sendiri, sehingga permintaan setiap orang tidak menumpuk pada satu alamat, yang menurunkan batas pengiriman per broker dan membuat balasan lebih mudah dikaitkan ([#75](https://github.com/drumandbytes/delistd/issues/75)):
 
 ```yaml
 profiles:
@@ -41,7 +41,7 @@ profiles:
         password: app-password
 ```
 
-Kedua kolom bersifat opsional: sebuah profil dapat mengirim dari akunnya sendiri dan tetap berbagi kotak masuk default, atau sebaliknya. Penyedia khusus kirim (Amazon SES) hanya mendapat `email`, sehingga balasannya kembali ke kotak masuk bersama.
+Kedua kolom bersifat opsional: sebuah profil dapat mengirim dari akunnya sendiri dan tetap berbagi kotak masuk bawaan, atau sebaliknya. Penyedia khusus kirim (Amazon SES) hanya mendapat `email`, sehingga balasannya kembali ke kotak masuk bersama.
 
 `EmailForProfile(p)` dan `InboxForProfile(p)` mengembalikan akun yang berlaku (override, atau jika tidak ada, blok bersama); setiap jalur pengiriman melewati `EmailForProfile`. `ConfiguredInboxes()` mendaftar setiap kotak masuk aktif yang berbeda di semua profil, dihapus duplikatnya berdasarkan alamat: `delistd monitor` memindai masing-masing (bersamaan hanya dengan `--watch`; setiap kotak masuk dibatasi batas waktu pemindaian 5 menit), sedangkan pemindaian, pemindaian ulang, dan reklasifikasi di antarmuka web hanya mencakup kotak masuk profil aktif, jadi jalankan `monitor` untuk semuanya. `delistd profile add|edit` dan formulir profil web (`partials/mail-account.html`, `mailform.go`) menetapkan override dengan preset yang sama seperti penyiapan.
 

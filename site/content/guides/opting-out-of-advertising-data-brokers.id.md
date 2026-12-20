@@ -1,9 +1,9 @@
 ---
-title: "Opt-out dari data broker periklanan"
+title: "Opt-out dari broker data periklanan"
 description: "Deretan panjang broker adtech dan data-append yang membeli dan menjual ID perangkat serta detail kontak Anda, dan mengapa satu email yang ditulis dengan baik mencakup sebagian besar dari mereka."
 ---
 
-Sebagian besar perusahaan di [direktori broker](/brokers/) bukan situs pencarian
+Sebagian besar perusahaan di [direktori broker](/id/brokers/) bukan situs pencarian
 orang; mereka adalah **broker periklanan dan data-append**: mereka membeli,
 memperkaya, dan menjual kembali profil pemasaran (minat, niat membeli, perkiraan
 lokasi, atribut rumah tangga) kepada pengiklan dan perusahaan data lain.
@@ -36,6 +36,6 @@ menyediakannya.
 ## ID perangkat / iklan
 
 Untuk broker yang bertanda **device-id-only**, tindakan yang berguna bukanlah
-email; melainkan mengatur ulang pengenal iklan di ponsel Anda (iOS: Pengaturan →
-Privasi → Pelacakan / Apple Advertising; Android: Pengaturan → Privasi → Iklan)
+email; melainkan mengatur ulang ID iklan (pengenal iklan) di ponsel Anda (iOS: Pengaturan →
+Privasi & Keamanan → Pelacakan / Pengiklanan Apple; Android: Pengaturan → Privasi → Iklan)
 dan menolak personalisasi iklan. Halaman-halaman itu memuat detailnya.

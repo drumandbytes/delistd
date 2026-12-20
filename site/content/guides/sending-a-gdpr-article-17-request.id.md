@@ -1,6 +1,6 @@
 ---
-title: "Mengirim permintaan GDPR Pasal 17"
-description: "Mengirim permintaan penghapusan GDPR Pasal 17: apa yang perlu ditulis, kepada siapa dikirim, bagaimana broker wajib menanggapi, dan pengecualian yang dapat mereka ajukan secara sah."
+title: "Mengirim permintaan Pasal 17 GDPR"
+description: "Mengirim permintaan penghapusan Pasal 17 GDPR: apa yang perlu ditulis, kepada siapa dikirim, bagaimana broker wajib menanggapi, dan pengecualian yang dapat mereka ajukan secara sah."
 ---
 
 Jika Anda tinggal di UE atau EEA, **Pasal 17 GDPR** memberi Anda hak untuk
@@ -28,9 +28,10 @@ Email singkat sudah cukup. Email itu perlu:
 2. **Menyatakan permintaan**: bahwa Anda menjalankan hak penghapusan berdasarkan
    **Pasal 17 GDPR** dan ingin seluruh data pribadi tentang Anda dihapus.
 3. **Meminta konfirmasi tertulis** setelah penghapusan selesai.
-4. Secara opsional, mengutip **Pasal 19**: broker juga wajib memberi tahu setiap
-   pihak yang menerima data Anda dari mereka (melalui penjualan atau pembagian)
-   agar menghapusnya, dan wajib menyebutkan para penerima itu jika Anda
+4. Secara opsional, mengutip **Pasal 19**: broker juga wajib memberitahukan penghapusan itu
+   kepada setiap pihak yang menerima data Anda dari mereka melalui penjualan atau
+   pembagian (kecuali hal itu mustahil atau memerlukan upaya yang tidak
+   proporsional), dan wajib menyebutkan para penerima itu jika Anda
    memintanya.
 
 Anda tidak perlu memberikan alasan. “Data tidak lagi diperlukan untuk tujuan
@@ -43,7 +44,7 @@ tempel hasilnya ke klien email Anda.
 
 ## Kepada siapa mengirimnya
 
-Ke alamat privasi atau perlindungan data milik broker. [Direktori broker](/brokers/)
+Ke alamat privasi atau perlindungan data milik broker. [Direktori broker](/id/brokers/)
 mencantumkan alamat yang dimiliki Delistd untuk masing-masing broker; jika
 sebuah broker hanya menerima permintaan lewat formulir web atau portal khusus,
 tautan itulah yang ditampilkan. Memakai formulir mereka tidak masalah; tenggat
@@ -88,7 +89,7 @@ mengajukan permintaan, jika data itu masih diperlukan untuk:
   statistik;
 - penetapan, pelaksanaan, atau pembelaan klaim hukum.
 
-Bagi data broker, pengecualian ini hampir tidak pernah mencakup profil
+Bagi broker data, pengecualian ini hampir tidak pernah mencakup profil
 pemasaran atau pencarian orang itu sendiri. Jika salah satunya diajukan,
 mintalah mereka menyebutkan dengan tepat data mana yang dimaksud dan
 menghapus sisanya.

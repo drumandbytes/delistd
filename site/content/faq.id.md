@@ -7,7 +7,7 @@ description: "Jawaban lugas tentang Delistd: apa yang dilakukannya, apa yang dib
 
 ### Apa yang dilakukan Delistd?
 
-Delistd mengirim permintaan penghapusan data ke data broker dalam daftarnya, dari akun email Anda sendiri, dengan redaksi yang disesuaikan dengan tempat tinggal Anda (GDPR Pasal 17 untuk UE, Inggris, dan EEA; CCPA untuk California). Delistd membaca balasan, memilahnya, dan memberi tahu mana yang memerlukan sesuatu dari Anda. Delistd juga menyimpan catatan tentang apa yang dikirim dan kapan.
+Delistd mengirim permintaan penghapusan data ke broker data dalam daftarnya, dari akun email Anda sendiri, dengan redaksi yang disesuaikan dengan tempat tinggal Anda (Pasal 17 GDPR untuk UE, Inggris, dan EEA; CCPA untuk California). Delistd membaca balasan, memilahnya, dan memberi tahu mana yang memerlukan sesuatu dari Anda. Delistd juga menyimpan catatan tentang apa yang dikirim dan kapan.
 
 ### Apakah benar-benar gratis?
 
@@ -15,7 +15,7 @@ Ya. Alatnya, daftar broker, dan dokumentasinya berlisensi MIT. [Bantuan penyiapa
 
 ### Ke mana data saya pergi?
 
-Data Anda tetap berada di komputer Anda. Permintaan dikirim dari akun email Anda ke para broker, dan itulah tujuan alat ini. Tidak ada yang dikirim ke proyek Delistd: tanpa akun, tanpa sinkronisasi, tanpa telemetri. [Halaman privasi](/id/privacy/) memuat rinciannya.
+Data Anda tetap berada di komputer Anda. Permintaan dikirim dari akun email Anda ke para broker. Tidak ada yang dikirim ke proyek Delistd: tanpa akun, tanpa sinkronisasi, tanpa telemetri. [Halaman privasi](/id/privacy/) memuat rinciannya.
 
 ### Apakah saya harus paham teknis?
 
@@ -33,7 +33,7 @@ Kata sandi aplikasi adalah kata sandi terpisah sepanjang 16 karakter yang dibuat
 
 ### Haruskah saya memakai alamat email utama?
 
-Boleh, tetapi alamat khusus untuk permintaan penghapusan menjaga balasan dan spam baru tetap jauh dari kotak masuk utama Anda. Kami menyarankan membuat satu, dan kami membuatnya bersama Anda dalam sesi penyiapan jika Anda mau.
+Boleh, tetapi alamat khusus untuk permintaan penghapusan menjaga balasan dan spam baru tetap jauh dari kotak masuk utama Anda. Kami menyarankan alamat khusus, dan kami membuatnya bersama Anda dalam sesi penyiapan jika Anda mau.
 
 ### Saya tidak ingin memberi alat apa pun akses ke email saya.
 
@@ -47,11 +47,61 @@ Tidak semuanya, dan tidak ada yang bisa menjanjikan bahwa mereka akan melakukann
 
 ### Berapa lama prosesnya?
 
-Berdasarkan GDPR, broker wajib menjawab dalam satu bulan, yang dapat diperpanjang pada kasus yang kompleks. Undang-undang California memberi waktu 45 hari. Balasan datang selama berminggu-minggu, jadi pengiriman pertama adalah awal, bukan akhir.
+Berdasarkan GDPR, broker wajib menjawab dalam satu bulan, yang dapat diperpanjang pada kasus yang kompleks. Undang-undang California memberi waktu 45 hari. Balasan datang selama berminggu-minggu, jadi perkirakan Anda perlu mengirim ulang.
 
 ### Apakah Delistd menemukan di mana data saya berada?
 
 Tidak. Delistd mengirim permintaan ke broker dalam daftarnya. Delistd tidak menelusuri web untuk mencari data Anda dan tidak dapat memverifikasi bahwa suatu broker benar-benar menghapus sesuatu, hanya mencatat apa yang mereka katakan.
+
+## Daftar dan surat
+
+### Berapa banyak broker dalam daftar?
+
+Lebih dari 1.300: 1.346 entri pada versi 3.2. Sebanyak 1.069 memiliki alamat email yang dituju Delistd. Sebanyak 277 tidak memilikinya: 228 di antaranya memiliki formulir opt-out yang Anda isi sendiri, dan 49 tidak memiliki jalur yang berfungsi saat ini. Sekitar 230 entri hanya menyimpan data satu negara dan dilewati untuk profil di negara lain. Daftar yang lebih kecil dan diperiksa secara manual berisi 81 broker, tersedia lewat `send --list verified`. [Direktori broker](/id/brokers/) menampilkan semuanya.
+
+### Surat mana yang dikirim?
+
+Surat untuk negara Anda: surat GDPR untuk UE, EEA, dan Inggris, dengan templat pilihan Anda untuk negara lain. California dan Colorado memiliki surat sendiri (CCPA dan Colorado Privacy Act), sedangkan Brasil, Meksiko, Argentina, dan Afrika Selatan mendapat surat untuk undang-undang masing-masing. Lihat [surat dan otoritas](/templates/).
+
+### Bahasa apa saja yang didukung?
+
+Antarmukanya tersedia dalam 35 bahasa. Surat GDPR dikirim dalam bahasa broker bila terjemahannya tersedia (24 bahasa termasuk bahasa Inggris), dan surat pengaduan ditulis dalam 24 bahasa. Lihat [bahasa](/languages/).
+
+### Kepada siapa saya mengadu jika broker mengabaikan saya?
+
+Otoritas perlindungan data Anda. Delistd mencantumkan 58 otoritas di seluruh dunia, dan `delistd export` serta `delistd complaint` memakai otoritas untuk negara Anda. Lihat [ketika broker mengabaikan Anda](/id/guides/when-a-broker-ignores-you/).
+
+### Bisakah saya memercayai balasan yang menyatakan data saya sudah dihapus?
+
+Hanya sejauh pengirimnya dapat diperiksa. Balasan yang mengklaim berhasil atau "tidak menyimpan data" hanya dipercaya untuk mengubah status Anda jika server email penerima menjamin pengirimnya atau balasan itu mengutip pesan Anda. Jika tidak, Delistd menyimpannya, menandainya agar Anda baca, dan tidak mengubah statusnya. Delistd juga tidak dapat memastikan bahwa suatu broker benar-benar menghapus sesuatu.
+
+### Apakah ada batas jumlah email yang dikirim?
+
+Ya. Secara bawaan 450 per 24 jam bergulir, dihitung untuk seluruh kotak surat, sehingga dua profil yang mengirim dari satu akun berbagi batas itu. Broker yang masih dalam masa tunggu dilewati (31 hari jika belum membalas, 180 hari jika mengonfirmasi penghapusan atau tidak menyimpan data), dan menjalankan ulang `delistd send` melanjutkan dari tempat terakhir berhenti.
+
+### Mengapa pembaruan daftar ditolak?
+
+Pembaruan daftar broker yang lebih dari 20% entrinya berubah alamat email, tautan opt-out, atau situs webnya, atau ditambahkan atau dihapus, akan ditolak, karena daftar itulah yang menentukan ke mana data pribadi Anda dikirim lewat email. Jika Anda memang mengharapkannya (pembaruan besar yang sah juga terhitung), jalankan `delistd update-brokers --force`; tombol di antarmuka web tidak pernah memaksakan pembaruan.
+
+## Akun yang Anda hapus sendiri
+
+### Apakah Delistd menghapus akun Facebook, Amazon, atau Spotify saya?
+
+Tidak. Layanan-layanan itu tidak menerima email penghapusan. [Daftar periksa akun](/accounts/) memuat 1.589 layanan beserta halaman tempat Anda menghapus akun atau meminta data Anda dihapus, menurut kategori dan negara. Anda membuka setiap tautan sendiri.
+
+### Bisakah Delistd mengirim email ke suatu layanan untuk saya?
+
+Untuk sepuluh layanan yang halamannya sendiri menyuruh mengirim permintaan lewat email, bisa, tetapi hanya jika Anda mengaktifkannya (Pengaturan, Daftar periksa akun), hanya untuk akun yang Anda tandai sebagai milik Anda, dan hanya setelah Anda membaca dan mengirim drafnya. Alamatnya diambil dari daftar periksa dan tidak dapat diubah, satu layanan paling banyak mendapat satu email per 25 hari, dan otomatisasi tidak pernah mengirimnya. Balasan dicocokkan dengan akunnya dan ditampilkan di sana.
+
+### Apa yang terjadi pada balasan-balasan itu di kotak masuk saya?
+
+Anda yang memilih: menyimpannya di folder Delistd (bawaan), menandainya sudah dibaca, memberinya label di Gmail dan membiarkannya di kotak masuk, atau membiarkannya saja.
+
+## Keamanan
+
+### Apakah antarmuka web aman dibiarkan berjalan?
+
+Antarmuka ini hanya mendengarkan di localhost dan tidak memiliki login, jadi biarkan tetap begitu. Kata sandi email dienkripsi dengan kunci yang terikat pada komputer Anda dan dapat dikunci dengan frasa sandi. [Halaman keamanan](/id/security/) menjelaskan apa yang disimpan dan fungsi tiap pemeriksaan.
 
 ## Sesi penyiapan berbayar
 
@@ -74,6 +124,6 @@ Anda menerima penawaran dengan harga akhir, lalu kita menyepakati jadwal lewat e
 
 ### Apakah Anda menawarkan versi hosting?
 
-Tidak, dan itu disengaja. Salinan yang di-hosting berarti menyimpan kredensial kotak surat dan data pribadi Anda. Menjalankannya di komputer Anda sendiri membuat keduanya tetap bersama Anda.
+Tidak. Salinan yang di-hosting berarti menyimpan kredensial kotak surat dan data pribadi Anda, sehingga Delistd berjalan di komputer Anda sendiri.
 
-Ada yang kurang di halaman ini, atau ingin berbagi sedikit tentang pengalaman Anda dengan Delistd? Gunakan [formulir umpan balik di GitHub](https://github.com/drumandbytes/delistd/issues/new?template=feedback.yml), atau tulis saja ke [{{< param supportEmail >}}](mailto:{{< param supportEmail >}}) jika Anda tidak memakai GitHub. Jika Delistd bermanfaat, bintang di [GitHub](https://github.com/drumandbytes/delistd) atau membagikannya membantu menjangkau lebih banyak orang.
+Ada yang kurang di halaman ini, atau ingin berbagi sedikit tentang pengalaman Anda dengan Delistd? Gunakan [formulir umpan balik di GitHub](https://github.com/drumandbytes/delistd/issues/new?template=feedback.yml), atau tulis saja ke [{{< param supportEmail >}}](mailto:{{< param supportEmail >}}) jika Anda tidak memakai GitHub.

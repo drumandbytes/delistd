@@ -1,8 +1,8 @@
-<!-- description: Cara menangani balasan data broker atas permintaan penghapusan Anda: konfirmasi, pemeriksaan identitas, penolakan, dan apa yang diklasifikasikan Delistd secara otomatis. -->
+<!-- description: Cara menangani balasan broker data atas permintaan penghapusan Anda: konfirmasi, pemeriksaan identitas, penolakan, dan apa yang diklasifikasikan Delistd secara otomatis. -->
 
 # Menangani balasan broker
 
-Apa yang harus dilakukan saat data broker menjawab permintaan penghapusan. Sebagian besar balasan tidak memerlukan
+Apa yang harus dilakukan saat broker data menjawab permintaan penghapusan. Sebagian besar balasan tidak memerlukan
 perubahan di repo; yang memerlukannya adalah fakta tingkat broker, yang dicatat di `data/brokers.yaml`.
 
 ## Bagaimana balasan sampai kepada Anda
@@ -17,7 +17,21 @@ riwayat SQLite; bukan di repo ini. Hanya fakta tentang *broker itu sendiri* yang
 `data/brokers.yaml`. Lihat [EU-NOTES.md](../EU-NOTES.md) untuk alasan mengapa tidak ada
 berkas status tinjauan di sini.
 
-**Pengirim tidak terverifikasi.** Header `From` dapat dipalsukan, jadi balasan yang terbaca sebagai berhasil atau "tidak ada data" hanya dipercaya bila server penerima menjamin pengirimnya (`dmarc=pass`, atau `dkim=pass` untuk domain pengirim) atau balasan itu mengutip `Message-ID` dari email yang dikirim Delistd ke broker tersebut. Jika tidak, balasan disimpan, ditandai "needs review" dengan tingkat keyakinan dibatasi 0,5, dan tidak memajukan tahap alur; halaman Alur menampilkannya agar Anda baca. Surat tanpa header `Authentication-Results` dihitung tidak terverifikasi, bukan dipalsukan. Pemberitahuan pantulan menjalani pemeriksaan yang sama: yang untuk alamat broker sungguhan tanpa hasil DMARC atau DKIM yang lolos dilaporkan sebagai tidak terverifikasi dan tidak pernah dibersihkan otomatis.
+**Pengirim tidak terverifikasi.** Header `From` dapat dipalsukan, jadi balasan yang terbaca sebagai berhasil atau “Tidak menyimpan data” hanya dipercaya bila server penerima menjamin pengirimnya (`dmarc=pass`, atau `dkim=pass` untuk domain pengirim) atau balasan itu mengutip `Message-ID` dari email yang dikirim Delistd ke broker tersebut. Jika tidak, balasan ditahan: disimpan dengan tanda “Perlu ditinjau” dan tingkat keyakinan dibatasi 0,5, tanpa mengubah status permintaan; halaman Alur menampilkannya agar Anda baca. Header `Authentication-Results` hanya dipercaya bila authserv-id-nya cocok dengan domain host kotak masuk, penyedia yang dikenal, atau `inbox.auth_server_id`, dan DKIM harus ditandatangani oleh domain pengirim (`header.d`; `header.i` hanya sebagai cadangan; penyelarasan relaxed). Email tanpa header tepercaya dihitung tidak terverifikasi, bukan dipalsukan. “Tandai Sudah Ditinjau” menghapus tanda dan, untuk balasan berhasil atau tanpa data, menerapkan statusnya; balasan yang sudah ditinjau tidak ditandai lagi oleh pemindaian ulang atau `monitor --reclassify`. Pemberitahuan email terpental menjalani pemeriksaan yang sama, dan email terpental yang mengutip `Message-ID` yang dikirim Delistd juga dianggap terverifikasi; email terpental lain untuk alamat broker sungguhan dilaporkan sebagai tidak terverifikasi dan hanya dibersihkan dengan `cleanup-bounces --include-unverified`.
+
+**Menetapkan sendiri jenis balasan.** Bila pengklasifikasi tidak dapat menentukan arti sebuah balasan ("We do not hold any personal data about you", "The data related to the details you provided has been deleted"), bukalah dari Perlu ditinjau dan gunakan “Tentukan jenis sendiri” di halaman tinjauan: Selesai, Tidak menyimpan data, Formulir diperlukan, Konfirmasi diperlukan, atau Ditolak. Jenis disimpan dengan keyakinan penuh, tanda dihapus, pemindaian ulang atau `delistd monitor --reclassify` membiarkannya, dan permintaan terbaru broker berpindah ke tahap yang sesuai, sama seperti bila balasan itu datang dengan klasifikasi tersebut (balasan yang lebih lama daripada pengiriman terbaru tidak mengubah tahap). CLI melakukan hal yang sama dengan `delistd pipeline replies --needs-review` untuk mendaftarkannya dan `delistd pipeline review <id> [--type t]` untuk menyelesaikan satu.
+
+**Surat tindak lanjut.** Dengan `options.followup` aktif, broker yang sama sekali tidak membalas setelah tenggat menerima surat tindak lanjut (`gdpr-followup`, `ukgdpr-followup`) pada pengiriman berikutnya; surat itu muncul di riwayat dan laporan bukti dengan nama templat tersebut. Balasan apa pun, termasuk email terpental atau yang belum terklasifikasi, membuat pengiriman berikutnya kembali menjadi permintaan biasa, jadi klasifikasikan balasan sebelum siklus berikutnya. Broker yang masih diam setelah tindak lanjutnya tidak ditanya lagi sampai `resend_after_days`; susun pengaduan dengan `delistd complaint` sebagai gantinya.
+
+**Surat minimal.** Dengan `options.minimal_details` aktif, surat hanya memuat nama, email, dan negara, jadi bersiaplah menerima lebih banyak balasan "we need more information to find you". Jawab itu secara manual dengan detail tambahan yang diminta broker; itu kompromi yang disengaja, bukan kesalahan broker.
+
+**Balasan dari domain lain.** Balasan dicocokkan dengan broker lewat domain pengirimnya terlebih dahulu, lalu lewat subdomainnya (`mg.mailer.intelius.com` untuk `intelius.com`). Induk terindeks yang terdekat menang, dan platform bersama seperti `hubspot.com` tidak memiliki subdomain.
+
+Platform privasi atau helpdesk (OneTrust, Zendesk, Jira) yang menjawab dari domainnya sendiri dicocokkan lewat `Message-ID` yang dikutipnya di `In-Reply-To` atau `References`: broker adalah yang permintaannya membawa id itu. Id yang dikutip adalah cara balasan ditemukan, jadi balasan berhasil atau “Tidak menyimpan data” dari pengirim semacam itu tetap memerlukan hasil `dmarc` atau `dkim` yang lolos, atau ditahan untuk ditinjau.
+
+Bila tidak ada yang cocok, `delistd monitor --unmatched` mendaftar email terbaru yang tampak seperti balasan (domain platform privasi atau subjek bernuansa privasi), dan `delistd monitor --attach <message-id> --broker <id>` memasukkan satu ke broker yang Anda sebut. Di halaman Alur, padanannya adalah Balasan Tak Cocok, lalu Arsipkan di bawah broker ini. Anda yang membacanya, jadi dianggap terjamin, dan `Message-ID`-nya sendiri disimpan agar balasan berikutnya dari platform dalam utas itu cocok dengan sendirinya. Tidak ada yang disimpan sampai Anda melampirkannya.
+
+Masih tidak cocok: balasan dari domain lain yang tidak mengutip apa pun dari kami (banyak sistem tiket mengirim tanda terima pertamanya sebagai utas baru), dan balasan untuk permintaan tanpa `Message-ID` tersimpan, seperti yang ditandai terkirim secara manual.
 
 **Profil mana yang menerima balasan.** Bila beberapa profil berbagi kotak surat, balasan dicatat pada profil yang emailnya membawa `Message-ID` yang dikutip (`In-Reply-To` atau `References`). Balasan yang tidak mengutip apa pun masuk ke profil yang paling baru mengirim email ke broker itu.
 
@@ -32,13 +46,14 @@ Klasifikasi sesuai dengan `ResponseType` di `internal/inbox/response.go`.
 
 | Isi balasan | Jenis | Tindakan |
 |---|---|---|
-| Penghapusan selesai / disupresi / “kami tidak lagi menyimpan data Anda” | `success` | tidak ada: arsipkan email |
+| Penghapusan selesai / dimasukkan ke daftar supresi / “kami tidak lagi menyimpan data Anda” | `success` | tidak ada: arsipkan email |
 | “Tidak ada catatan / tidak ada kecocokan untuk Anda” dari broker yang asli | `no_data_held` (Tidak menyimpan data) | tidak ada: mereka tetap broker sungguhan, pengambilan data ulang di kemudian hari mungkin mencantumkan Anda lagi |
-| “Kami bukan data broker” / “hanya B2B, di luar cakupan” | `rejected` | hapus entri dari `data/brokers.yaml`, lalu periksa batas bawah jumlah (di bawah) |
+| “Kami bukan broker data” / “hanya B2B, di luar cakupan” | `rejected` | hapus entri dari `data/brokers.yaml`, lalu periksa batas bawah jumlah (di bawah) |
 | “Kami tidak memproses ini lewat email - gunakan formulir / portal web kami” | `form_required` | atur `email: ""`, atur/segarkan `opt_out_url` ke formulir yang mereka sebutkan, tambahkan baris `notes:` bertanggal |
 | “Kami hanya menyimpan data untuk negara X; berhenti mengirimi kami permintaan dari tempat lain” | - | atur `countries: [XX]` (kode ISO) dan tambahkan baris `notes:` bertanggal; hapus entrinya jika mereka meminta penghapusan |
 | Tidak mau bertindak tanpa dokumen identitas pemerintah | - | atur `category: requires-id`, tambahkan baris `notes:` bertanggal (pengguna mengecualikan kategori ini secara massal) |
 | Tautan konfirmasi / identitas untuk diklik | `confirmation_required` | klik (atau jalankan `delistd confirm`): tidak ada perubahan data. `confirm` hanya membuka tautan `https` di domain milik broker itu sendiri |
+| Menyebut "We hold only mobile advertising IDs; send your MAID / IDFA / AAID" | apa saja (tanda, bukan jenis) | Ditandai “Meminta ID iklan”. Jawab dengan `delistd pipeline reply-adid <id> [--label phone] --send` atau kotak “Balas dengan ID iklan” di halaman tinjauan. ID berasal dari `advertising_ids` profil dan dikirim sekali, ke alamat milik broker itu sendiri. Jangan pernah memasukkannya ke templat permintaan atau `notes:`. Balasan yang tersimpan sebelumnya mendapat tanda setelah `delistd monitor --reclassify` |
 | Terpental / alamat mati | `bounced` | `delistd mark-bounced <id>`, atau atur `email: ""` + catatan bertanggal secara manual. Jangan pernah menghapus broker sungguhan karena email terpental: `MarkEmailUnreachable` di `internal/broker/broker.go` ada agar catatannya tetap tersimpan untuk alamat yang berfungsi di kemudian hari |
 | Menolak berdasarkan pengecualian undang-undang yang sah (FCRA / GLBA / DPPA), jalan buntu sungguhan | `rejected` | atur `email: ""`, tambahkan baris `notes:` bertanggal yang menyebut dasarnya; pertahankan barisnya (lihat entri `goodhire`) |
 
