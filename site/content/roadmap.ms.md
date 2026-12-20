@@ -11,7 +11,7 @@ Keluaran utama, kerana kedua-dua perkara di bawah menjadi sebahagian daripada [k
 
 **Senarai broker sebagai keluaran data.** Hari ini senarai itu ialah fail YAML yang diambil daripada cabang utama. Rancangannya:
 
-- Senarai broker, senarai semak memadam akaun dan senarai pihak berkuasa perlindungan data diterbitkan sebagai keluaran bertarikh, berversi dan bertandatangan. YAML kekal sebagai sumber yang disunting penyumbang; CI menyusunnya menjadi satu pakej padat.
+- Senarai broker, senarai semak pemadaman akaun dan senarai pihak berkuasa perlindungan data diterbitkan sebagai keluaran bertarikh, berversi dan bertandatangan. YAML kekal sebagai sumber yang disunting penyumbang; CI menyusunnya menjadi satu pakej padat.
 - Kemas kini menjadi “ambil keluaran baharu”, dengan nota tentang apa yang berubah, dan tidak lagi memerlukan versi aplikasi baharu.
 - Pemberitahuan pilihan bahawa senarai baharu telah keluar. Ia dimatikan secara lalai dan bertanya sekali. Jika dihidupkan, aplikasi mengambil satu fail kecil paling kerap sekali sehari, dan [halaman privasi](/ms/privacy/) akan menyatakannya. Tanpanya, tiada apa dihubungi melainkan anda menekan butang kemas kini.
 
@@ -20,7 +20,7 @@ Keluaran utama, kerana kedua-dua perkara di bawah menjadi sebahagian daripada [k
 ## Tidak dirancang
 
 - **Versi yang dihoskan.** Tiada akaun, penyegerakan atau telemetri, dan projek ini tidak pernah menerima data anda. Perkhidmatan yang menyimpan butiran anda akan melanggar perkara itu, jadi Delistd kekal sesuatu yang anda jalankan sendiri.
-- **Apa-apa yang menghubungi projek dengan sendirinya.** Satu-satunya semakan keluar pilihan dalam pelan hala tuju ialah pemberitahuan senarai broker di atas, dan ia dimatikan secara lalai.
+- **Apa-apa yang menghubungi projek dengan sendirinya.** Satu-satunya semakan keluar pilihan dalam peta jalan ini ialah pemberitahuan senarai broker di atas, dan ia dimatikan secara lalai.
 
 ## Dalam pertimbangan
 
@@ -31,5 +31,5 @@ Keluaran utama, kerana kedua-dua perkara di bawah menjadi sebahagian daripada [k
 ## Baru dikeluarkan
 
 - Balasan yang meminta ID pengiklanan mudah alih ditandakan, dan anda boleh membalas tanpa menghantarnya kepada sesiapa lain (3.5).
-- Senarai semak memadam akaun, dengan pautan ke halaman pemadaman setiap perkhidmatan.
+- Senarai semak pemadaman akaun, dengan pautan ke halaman pemadaman setiap perkhidmatan.
 - [Demo interaktif](/try/ms/) dengan data rekaan, dalam 35 bahasa.

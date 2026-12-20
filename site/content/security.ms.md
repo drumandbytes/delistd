@@ -10,7 +10,7 @@ Delistd berjalan pada komputer anda sendiri. Halaman ini menerangkan apa yang di
 ## Apa yang keluar dari komputer anda
 
 - E-mel permintaan pemadaman dihantar dari akaun e-mel anda kepada broker. Delistd membaca balasan dengan log masuk ke peti mel anda sendiri.
-- Borang opt-out dan pautan pengesahan dibuka di laman web broker itu sendiri.
+- Borang tarik diri dan pautan pengesahan dibuka di laman web broker itu sendiri.
 - GitHub menerima permintaan untuk senarai broker awam apabila anda meminta kemas kini. Tiada butiran anda dihantar.
 - Akaun Outlook.com log masuk terus dengan Microsoft.
 - Tiada apa-apa dihantar kepada projek Delistd. Tiada akaun, penyegerakan atau telemetri.
@@ -26,13 +26,13 @@ Ia hanya mendengar pada localhost dan tiada log masuk. Ia menolak permintaan unt
 ## Balasan tidak dipercayai
 
 - Balasan yang berbunyi "selesai" atau "kami tidak menyimpan data tentang anda" hanya mengubah status permintaan apabila pelayan mel penerima menjamin penghantarnya (keputusan DMARC atau DKIM lulus) atau balasan memetik mesej yang anda hantar. Jika tidak, ia disimpan untuk anda baca dan ditandakan untuk semakan.
-- Notis lantunan tanpa bukti sedemikian tidak pernah digunakan untuk mengalihkan alamat broker secara automatik.
+- Notis lantunan tanpa bukti sedemikian tidak pernah digunakan untuk mengosongkan alamat broker secara automatik.
 - Dengan beberapa profil pada satu peti mel, balasan difailkan di bawah profil yang mesejnya dipetik.
 - Pautan pengesahan hanya dibuka jika menggunakan `https`, menuju ke domain broker penghantar dan kekal di situ pada setiap pengubahan hala. Borang hanya diisi pada halaman `https` broker itu sendiri.
 
 ## Senarai broker
 
-Senarai menentukan ke mana data anda dihantar melalui e-mel. Kemas kini disahkan sebelum menggantikan apa-apa, dan Delistd menolak kemas kini yang lebih 20% broker sedia ada telah menukar alamat e-mel, pautan opt-out atau laman web mereka (atau ditambah atau dialih keluar), melainkan anda menggunakan `--force`. Selepas anda menaik taraf Delistd, senarai yang terbina dalam versi baharu diutamakan berbanding muat turun yang lebih lama sehingga anda mengemas kini semula.
+Senarai menentukan ke mana data anda dihantar melalui e-mel. Kemas kini disahkan sebelum menggantikan apa-apa, dan Delistd menolak kemas kini yang lebih 20% broker sedia ada telah menukar alamat e-mel, pautan tarik diri atau laman web mereka (atau ditambah atau dialih keluar), melainkan anda menggunakan `--force`. Selepas anda menaik taraf Delistd, senarai yang terbina dalam versi baharu diutamakan berbanding muat turun yang lebih lama sehingga anda mengemas kini semula.
 
 ## Had penghantaran
 

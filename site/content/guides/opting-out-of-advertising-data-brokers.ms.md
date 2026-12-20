@@ -1,9 +1,9 @@
 ---
-title: "Menyahaktifkan diri daripada broker data pengiklanan"
-description: "Ekor panjang broker adtech dan penambahan data yang membeli dan menjual ID peranti serta butiran hubungan anda, dan mengapa satu e-mel yang ditulis dengan baik meliputi kebanyakannya."
+title: "Menarik diri daripada broker data pengiklanan"
+description: "Sebilangan besar broker adtech dan penambahan data yang kurang dikenali, yang membeli dan menjual ID peranti serta butiran hubungan anda, dan mengapa satu e-mel yang ditulis dengan baik meliputi kebanyakannya."
 ---
 
-Kebanyakan syarikat dalam [direktori broker](/brokers/) bukan laman carian
+Kebanyakan syarikat dalam [direktori broker](/ms/brokers/) bukan laman carian
 orang; mereka ialah **broker pengiklanan dan penambahan data**: mereka membeli, memperkaya dan
 menjual semula profil pemasaran (minat, niat membeli, lokasi anggaran,
 atribut isi rumah) kepada pengiklan dan syarikat data lain.
@@ -17,9 +17,9 @@ Hantar kepada setiap satu permintaan pemadaman GDPR (EU/EEA) atau permintaan pem
 CCPA (California). Delistd melakukan ini secara pukal: itulah tujuan `delistd send`, atau
 anda boleh menghantarnya secara manual dengan `delistd draft` / `delistd send --manual`.
 
-Bagi broker yang Delistd tiada e-mel berfungsi direkodkan, semak
-laman web syarikat itu untuk halaman privasi atau "pilihan privasi anda"; firma adtech yang termasuk dalam skop
-undang-undang negeri AS semakin ramai yang mempunyainya.
+Bagi broker yang tidak mempunyai e-mel berfungsi dalam rekod Delistd, semak
+laman web syarikat itu untuk halaman privasi atau "pilihan privasi anda"; semakin banyak firma adtech yang termasuk dalam skop
+undang-undang negeri AS mempunyainya.
 
 ## Apa yang boleh dijangka
 
@@ -33,6 +33,5 @@ undang-undang negeri AS semakin ramai yang mempunyainya.
 ## ID peranti / pengiklanan
 
 Bagi broker yang ditandakan **device-id-only**, tindakan yang berguna bukan e-mel; ia ialah
-menetapkan semula pengecam pengiklanan pada telefon anda (iOS: Settings → Privacy →
-Tracking / Apple Advertising; Android: Settings → Privacy → Ads) dan menyahaktifkan
-pemperibadian iklan. Halaman tersebut mempunyai butirannya.
+menetapkan semula ID pengiklanan pada telefon anda (iOS: Settings → Privacy & Security → Tracking / Apple Advertising; Android: Tetapan → Privasi → Iklan) dan menarik diri daripada
+pemeribadian iklan. Halaman tersebut mempunyai butirannya.

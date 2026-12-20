@@ -1,8 +1,8 @@
-<!-- description: Hantar dan jejak permintaan penyingkiran untuk lebih daripada seorang daripada satu pemasangan Delistd, dengan sejarah yang sepenuhnya berasingan bagi setiap profil. -->
+<!-- description: Hantar dan jejak permintaan pemadaman untuk lebih daripada seorang daripada satu pemasangan Delistd, dengan sejarah yang sepenuhnya berasingan bagi setiap profil. -->
 
 # Berbilang profil
 
-Satu pemasangan boleh menghantar dan menjejak permintaan penyingkiran untuk lebih daripada satu identiti (pasangan, ahli keluarga) daripada konfigurasi, senarai broker dan peti masuk yang sama, dengan sejarah, status saluran paip dan tugas penghantaran setiap profil dipisahkan. Kebanyakan pemasangan hanya memerlukan profil yang dicipta `delistd init`; semua di bawah ini penting sebaik sahaja anda menjalankan `delistd profile add`.
+Satu pemasangan boleh menghantar dan menjejak permintaan pemadaman untuk lebih daripada satu identiti (pasangan, ahli keluarga) daripada konfigurasi, senarai broker dan peti masuk yang sama, dengan sejarah, status aliran kerja dan tugas penghantaran setiap profil dipisahkan. Kebanyakan pemasangan hanya memerlukan profil yang dicipta `delistd init`; semua di bawah ini penting sebaik sahaja anda menjalankan `delistd profile add`.
 
 Pemasangan satu profil tidak memerlukan sebarang perubahan. `config.Load` memindahkan blok `profile:` peringkat atas yang lama (pra-0.11) ke dalam `profiles:` sebagai `id: default` dan menyimpan yang asal sebagai `config.yaml.1x.bak`. Dalam sejarah, lajur `profile_id TEXT NOT NULL DEFAULT 'default'` ditambah pada `removal_requests`, `broker_responses` dan `pending_tasks`, yang mengisi semula setiap baris lama; `TestMigrationBackfillsExistingRowsToDefaultProfile` menyemaknya.
 
@@ -41,7 +41,7 @@ profiles:
         password: app-password
 ```
 
-Kedua-dua medan adalah pilihan: profil boleh menghantar daripada akaunnya sendiri dan masih berkongsi peti masuk lalai, atau sebaliknya. Pembekal hantar sahaja (Amazon SES) hanya mendapat `email`, jadi balasan mereka kembali kepada peti masuk kongsi.
+Kedua-dua medan adalah pilihan: profil boleh menghantar daripada akaunnya sendiri dan masih berkongsi peti masuk lalai, atau sebaliknya. Penyedia hantar sahaja (Amazon SES) hanya mendapat `email`, jadi balasan mereka kembali kepada peti masuk kongsi.
 
 `EmailForProfile(p)` dan `InboxForProfile(p)` mengembalikan akaun yang berkesan (penggantian, jika tiada maka blok kongsi); setiap laluan penghantaran melalui `EmailForProfile`. `ConfiguredInboxes()` menyenaraikan setiap peti masuk berbeza yang didayakan merentas profil, dinyahduplikasi mengikut alamat: `delistd monitor` mengimbas setiap satu (serentak hanya di bawah `--watch`; setiap peti masuk dihadkan oleh tamat masa imbasan 5 minit), manakala imbasan, imbas semula dan klasifikasi semula UI web hanya meliputi peti masuk profil aktif, jadi jalankan `monitor` untuk kesemuanya. `delistd profile add|edit` dan borang profil web (`partials/mail-account.html`, `mailform.go`) menetapkan penggantian dengan pratetap yang sama seperti persediaan.
 
@@ -51,7 +51,7 @@ Hampir setiap kaedah `history.Store` menerima `profileID` dan menapis mengikutny
 
 **Peti masuk kongsi.** Peti mel yang dikongsi beberapa profil membawa semua balasan mereka bersama-sama, jadi balasan dikaitkan dengan profil yang sebenarnya menghantar e-mel kepada broker itu, bukan dengan profil mana yang aktif dalam sesi yang melakukan imbasan. `Store.ResolveProfileForReply(brokerID, refs)` mula-mula mencari baris `removal_requests` yang `Message-ID`-nya dipetik oleh balasan (`In-Reply-To`, kemudian `References`, tidak peka huruf besar-kecil, kurungan sudut diabaikan). Hanya apabila tiada yang sepadan ia kembali kepada `ResolveProfileForBroker`, permintaan terkini kepada broker itu merentas semua profil (kemudian `default`). `inbox.RecordReply` memanggilnya bagi setiap e-mel sebelum menyimpan balasan yang telah dikelaskan. Dua profil yang menulis kepada broker yang sama oleh itu masing-masing mendapat balasan sendiri apabila ia memetik mesej mereka.
 
-**Had harian kongsi.** Had penghantaran pembekal dimiliki oleh akaun, jadi `options.daily_send_limit` dikira bagi setiap peti mel: `Config.MailboxProfileIDs` menyenaraikan setiap profil yang menghantar melalui hos SMTP dan nama pengguna yang sama (tidak peka huruf besar-kecil), dan `send` mengira penghantaran 24 jam terakhir daripada kesemuanya. Profil dengan akaun `mail.email` sendiri hanya mengira dirinya. E-mel pemadaman akaun dikira dalam jumlah yang sama. Profil yang berkongsi satu akaun oleh itu berkongsi satu had, bukan satu setiap seorang.
+**Had harian kongsi.** Had penghantaran penyedia dimiliki oleh akaun, jadi `options.daily_send_limit` dikira bagi setiap peti mel: `Config.MailboxProfileIDs` menyenaraikan setiap profil yang menghantar melalui hos SMTP dan nama pengguna yang sama (tidak peka huruf besar-kecil), dan `send` mengira penghantaran 24 jam terakhir daripada kesemuanya. Profil dengan akaun `mail.email` sendiri hanya mengira dirinya. E-mel pemadaman akaun dikira dalam jumlah yang sama. Profil yang berkongsi satu akaun oleh itu berkongsi satu had, bukan satu setiap seorang.
 
 ## CLI
 
