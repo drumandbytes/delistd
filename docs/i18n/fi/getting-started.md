@@ -7,7 +7,7 @@ Tämä opas on tarkoitettu ihmisille, jotka eivät ole koskaan käyttäneet kome
 Delistd toimii omalla tietokoneellasi, eikä meillä ole palvelinta. Minne tietosi menevät:
 
 - **Sähköpostipalveluntarjoajasi** (Gmail jne.): vastaanottaa Delistdin lähettämät sähköpostit ja antaa sen lukea vastaukset sovelluskohtaisella salasanallasi.
-- **Tietovälittäjät**: vastaanottavat poistopyyntösi, jotka sisältävät nimesi ja kaikki antamasi tiedot. Se on työkalun tarkoitus. Opt-out-lomakkeet ja vahvistuslinkit avaavat myös välittäjien verkkosivuja.
+- **Tietovälittäjät**: vastaanottavat poistopyyntösi, jotka sisältävät nimesi ja kaikki antamasi tiedot. Opt-out-lomakkeet ja vahvistuslinkit avaavat myös välittäjien verkkosivuja.
 - **GitHub**: vain jos napsautat "update broker list" (tai ajat `delistd update-brokers`), ja silloinkin Delistd lataa vain julkisen tiedoston. Tietojasi ei lähetetä.
 - **Tekoälyagenttisi**: vain jos otat käyttöön kokeellisen [MCP-ominaisuuden](mcp.md).
 
@@ -21,7 +21,7 @@ Tarvitset:
 - Sähköpostiosoitteen, josta olet valmis lähettämään (Gmail, iCloud, Fastmail ja muut käyvät). Delistd lähettää jokaisen poistopyynnön siitä, joten välittäjien vastaukset saapuvat postilaatikkoosi.
 - Nimesi ja, jos haluat välittäjien löytävän sinut luotettavasti, postiosoitteesi.
 
-Sinun **ei** tarvitse osata koodata.
+Sinun ei tarvitse osata koodata.
 
 ## Vaihe 1: Päätä, miten sähköpostit lähetetään
 
@@ -34,11 +34,11 @@ Delistd voi lähettää sähköpostit puolestasi tai antaa ne sinulle lähetett�
 | Vaiva välittäjää kohti | Ei lainkaan, täysin automaattinen | Avaa, tarkista ja lähetä jokainen sähköposti käsin |
 | Sopii | Useimmille | Ihmisille, jotka eivät anna millekään työkalulle pääsyä sähköpostiinsa |
 
-Jos valitset "lähetän itse", siirry [Vaiheeseen 5](#vaihe-5-aja-asennusvelho) ja valitse sähköpostisivulla vaihtoehto **Skip**. Katso [Käsin lähettäminen](#käsin-lähettäminen), miten se toimii.
+Jos valitset "lähetän itse", siirry [Vaiheeseen 5](#vaihe-5-aja-asennusvelho) ja valitse sähköpostisivulla vaihtoehto **Ohita**. Katso [Käsin lähettäminen](#käsin-lähettäminen), miten se toimii.
 
 ## Vaihe 2: Hanki sovelluskohtainen salasana (Gmail)
 
-Moni kysyy: "Pitääkö minun syöttää Google-salasanani?" Ei. Delistd pyytää **sovelluskohtaista salasanaa**, erillistä 16-merkkistä salasanaa, jonka Google luo yhtä sovellusta varten. Sillä voi vain lähettää ja lukea sähköpostia, voit poistaa sen milloin tahansa, ja varsinainen Google-salasanasi pysyy yksityisenä.
+Delistd ei kysy Google-salasanaasi. Se pyytää **sovelluskohtaista salasanaa**, erillistä 16-merkkistä salasanaa, jonka Google luo yhtä sovellusta varten. Sillä voi vain lähettää ja lukea sähköpostia, voit poistaa sen milloin tahansa, ja varsinainen Google-salasanasi pysyy yksityisenä.
 
 Delistd ei käytä "Kirjaudu Googlella" -toimintoa (OAuth). Google vaatii siihen sovellustarkastuksen, jota itse ylläpidettävä avoimen lähdekoodin työkalu ei kohtuudella voi läpäistä. Sovelluskohtainen salasana on tuettu vaihtoehto.
 
@@ -93,55 +93,55 @@ Jos selaimesi ei avaudu itsestään, avaa **<http://localhost:8080>**. Tämä os
 
 Sivu opastaa sinut kolmen näytön läpi.
 
-**1. Welcome.** Napsauta **Get Started**. Jos haluat käyttää jotakin toista kieltä, sivun alatunnisteen valitsin vaihtaa koko käyttöliittymän kielen (35 kieltä, katso [languages.md](languages.md)); valinta muistetaan selaimessasi.
+**1. Tervetuloa.** Napsauta **Aloita**. Jos haluat käyttää jotakin toista kieltä, sivun alatunnisteen valitsin vaihtaa koko käyttöliittymän kielen (35 kieltä, katso [languages.md](languages.md)); valinta muistetaan selaimessasi.
 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-fi-dark.webp">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-fi-light.webp" alt="Your Information screen" width="420">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-fi-light.webp" alt="Näyttö ”Tietosi”" width="420">
 </picture>
 
-**2. Your Information.** Syötä nimesi, sähköpostiosoitteesi ja mieluiten osoitteesi ja maasi. Välittäjät yhdistävät pyynnöt tietueisiin näiden avulla, joten mitä tarkempia ne ovat, sitä useampia tietueita löytyy. Tiedot pysyvät tietokoneellasi. Valinnaiset kentät (puhelin, syntymäaika, entiset nimet) auttavat mutta eivät ole pakollisia.
+**2. Tietosi.** Syötä nimesi, sähköpostiosoitteesi ja mieluiten osoitteesi ja maasi. Välittäjät yhdistävät pyynnöt tietueisiin näiden avulla, joten mitä tarkempia ne ovat, sitä useampia tietueita löytyy. Tiedot pysyvät tietokoneellasi. Valinnaiset kentät (puhelin, syntymäaika, entiset nimet) auttavat mutta eivät ole pakollisia.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-fi-dark.webp">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-fi-light.webp" alt="Connect Your Email screen with Gmail selected" width="420">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-fi-light.webp" alt="Näyttö ”Yhdistä sähköpostisi”, Gmail valittuna" width="420">
 </picture>
 
-**3. Connect Your Email.**
+**3. Yhdistä sähköpostisi.**
 
-- **Email provider:** valitse **Gmail** (tai omasi). Palvelinasetukset täyttyvät automaattisesti. Älä välitä **Server settings** -pudotusvalikosta.
-- **Email address:** Gmail-osoitteesi.
-- **App password:** liitä Vaiheessa 2 saamasi 16-merkkinen koodi.
-- Napsauta **Continue**.
+- **Sähköpostipalvelu:** valitse **Gmail** (tai omasi). Palvelinasetukset täyttyvät automaattisesti. Älä välitä **Palvelinasetukset** -pudotusvalikosta.
+- **Sähköpostiosoite:** Gmail-osoitteesi.
+- **Sovellussalasana:** liitä Vaiheessa 2 saamasi 16-merkkinen koodi.
+- Napsauta **Jatka**.
 
-Jos haluat lähettää käsin, napsauta Continue-painikkeen alla olevaa **Skip — I'll send the emails myself** ja jätä kentät tyhjiksi.
+Jos haluat lähettää käsin, napsauta Jatka-painikkeen alla olevaa **Ohita – lähetän viestit itse** ja jätä kentät tyhjiksi.
 
 Delistd tarjoaa sitten **testisähköpostin** lähettämistä itsellesi. Napsauta sitä, tarkista postilaatikkosi (ja roskapostikansio) ja jatka. Jos testi epäonnistuu, katso [Vianmääritys](#vianmääritys).
 
 ## Vaihe 6: Lähetä ensimmäiset pyyntösi
 
-1. Avaa ylävalikosta **Brokers**.
-2. Napsauta **Send to All**. Delistd lähettää enintään 450 sähköpostia päivässä (hieman Gmailin rajan alle) ja jatkaa seuraavalla ajokerralla, kunnes kaikkiin välittäjiin on otettu yhteyttä.
-3. Anna sen olla muutama päivä. **Dashboard** näyttää, ketkä ovat vastanneet ja mikä vaatii sinua.
+1. Avaa ylävalikosta **Tietovälittäjät**.
+2. Napsauta **Lähetä kaikille**. Delistd lähettää enintään 450 sähköpostia päivässä (hieman Gmailin rajan alle) ja jatkaa seuraavalla ajokerralla, kunnes kaikkiin välittäjiin on otettu yhteyttä.
+3. Anna sen olla muutama päivä. **Kojelauta** näyttää, ketkä ovat vastanneet ja mikä vaatii sinua.
 
-Send to All lähettää sähköpostia välittäjille, jotka ottavat pyyntöjä vastaan sähköpostitse (yli 1 000 listan yli 1 300 välittäjästä). Loput hyväksyvät vain opt-out-lomakkeen omalla sivustollaan; **Brokers**-sivu merkitsee ne ja linkittää lomakkeen, ja täytät ne itse.
+**Lähetä kaikille** lähettää sähköpostia välittäjille, jotka ottavat pyyntöjä vastaan sähköpostitse (yli 1 000 listan yli 1 300 välittäjästä). Loput hyväksyvät vain opt-out-lomakkeen omalla sivustollaan; **Tietovälittäjät**-sivu merkitsee ne ja linkittää lomakkeen, ja täytät ne itse.
 
-Jotkut välittäjät vastaavat napsautettavalla linkillä tai täytettävällä lomakkeella. Delistd listaa nämä **Pipeline**-sivulle, jotta näet, mikä vaatii sinua. [Välittäjien vastaukset](broker-replies.md) selittää, mitä kukin vastaustyyppi tarkoittaa.
+Jotkut välittäjät vastaavat napsautettavalla linkillä tai täytettävällä lomakkeella. Delistd listaa nämä **Putki**-sivulle, jotta näet, mikä vaatii sinua. [Välittäjien vastaukset](broker-replies.md) selittää, mitä kukin vastaustyyppi tarkoittaa.
 
-Maasi ratkaisee, mikä kirje lähetetään. EU- ja ETA-profiilit lähettävät GDPR-kirjeen, ja välittäjän kielellä, jos käännös on olemassa. Brasilia, Meksiko, Argentiina, Etelä-Afrikka ja Iso-Britannia saavat oman lakinsa mukaan laaditun kirjeen (UK GDPR -kirje on englanniksi), ja Coloradon asukkaat voivat valita Colorado Privacy Act -kirjeen kohdasta **Settings**. [templates.md](templates.md) sisältää luettelon.
+Maasi ratkaisee, mikä kirje lähetetään. EU- ja ETA-profiilit lähettävät GDPR-kirjeen, ja välittäjän kielellä, jos käännös on olemassa. Brasilia, Meksiko, Argentiina, Etelä-Afrikka ja Iso-Britannia saavat oman lakinsa mukaan laaditun kirjeen (UK GDPR -kirje on englanniksi), ja Coloradon asukkaat voivat valita Colorado Privacy Act -kirjeen kohdasta **Asetukset**. [templates.md](templates.md) sisältää luettelon.
 
-Välittäjät listaavat ihmisiä uudelleen ajan myötä, joten toista muutaman viikon välein. Jos haluat Delistdin tekevän sen automaattisesti, avaa **Settings > Automation** ja asenna ajastus.
+Välittäjät listaavat ihmisiä uudelleen ajan myötä, joten toista muutaman viikon välein. Jos haluat Delistdin tekevän sen automaattisesti, avaa **Asetukset → Automaatio** ja asenna ajastus.
 
 ## Käsin lähettäminen
 
-Kun Skip-vaihtoehto on valittu, Delistd ei koskaan lähetä mitään. **Brokers**-sivulla jokaisella välittäjällä on **Email**-linkki, joka näyttää lähetysvalmiin viestin ja **Open in mail app** -painikkeen. Lähetä se tavallisesta sähköpostisovelluksestasi ja paina sitten **Mark sent**, jotta Delistd seuraa sitä. Se on hitaampaa yli 1 300 välittäjälle, joten moni käyttää sitä muutamalle tärkeälle ja antaa Delistdin lähettää loput.
+Kun Ohita-vaihtoehto on valittu, Delistd ei koskaan lähetä mitään. **Tietovälittäjät**-sivulla jokaisella välittäjällä on **Sähköposti**-linkki, joka näyttää lähetysvalmiin viestin ja **Avaa sähköpostisovelluksessa** -painikkeen. Lähetä se tavallisesta sähköpostisovelluksestasi ja paina sitten **Merkitse lähetetyksi**, jotta Delistd seuraa sitä. Se on hitaampaa yli 1 300 välittäjälle, joten moni käyttää sitä muutamalle tärkeälle ja antaa Delistdin lähettää loput.
 
 ## Vianmääritys
 
 **"App passwords" -sivu kertoo, ettei se ole käytettävissä.** Google piilottaa sen, kun 2-vaiheinen vahvistus on pois päältä, Advanced Protection -tileillä sekä monilla työ- tai koulutileillä (Google Workspace), joilla järjestelmänvalvoja on poistanut sen käytöstä. Ratkaisu: ota 2-vaiheinen vahvistus käyttöön, tai käytä henkilökohtaista Gmail-osoitetta, tai käytä Skip-vaihtoehtoa ja lähetä käsin.
 
-**Testisähköposti epäonnistuu viestillä "authentication failed" tai "username and password not accepted".** Sovelluskohtainen salasana on kirjoitettu väärin tai peruutettu. Luo uusi Vaiheessa 2 ja liitä se uudelleen kohdassa **Settings**. Käytä sovelluskohtaista salasanaa, ei Google-salasanaasi.
+**Testisähköposti epäonnistuu viestillä "authentication failed" tai "username and password not accepted".** Sovelluskohtainen salasana on kirjoitettu väärin tai peruutettu. Luo uusi Vaiheessa 2 ja liitä se uudelleen kohdassa **Asetukset**. Käytä sovelluskohtaista salasanaa, ei Google-salasanaasi.
 
 **Lähetys pysähtyy viestiin "says the sending limit was reached".** Sähköpostipalveluntarjoajasi on rajoittanut sinua toistaiseksi (päivittäinen raja tai liian monta peräkkäistä kirjautumisyritystä). Asetukset ovat kunnossa: älä luo sovelluskohtaista salasanaa uudelleen. Rajat nollautuvat yleensä 24 tunnissa, ja Delistd jatkaa siitä, mihin jäi, seuraavalla ajokerralla. Jos ongelma toistuu, laske `daily_send_limit` palveluntarjoajasi rajan alapuolelle.
 
@@ -157,14 +157,14 @@ xattr -dr com.apple.quarantine ./delistd
 
 **Suljin ikkunan ja Delistd pysähtyi.** Käynnistä se uudelleen kuten Vaiheessa 4. Asetuksesi ja historiasi on tallennettu ja palaavat.
 
-**En halua pitää ikkunaa auki.** Käytä **Settings > Automation** -kohtaa, jotta tietokoneesi ajaa Delistdiä aikataulun mukaan taustalla.
+**En halua pitää ikkunaa auki.** Käytä **Asetukset → Automaatio** -kohtaa, jotta tietokoneesi ajaa Delistdiä aikataulun mukaan taustalla.
 
 Edelleen jumissa? [Avaa issue](https://github.com/drumandbytes/delistd/issues/new) ja kerro, mikä vaihe epäonnistui ja mitä näytöllä näkyi. Älä koskaan liitä sovelluskohtaista salasanaasi issueen.
 
 ## Mitä seuraavaksi
 
-- **Accounts**-välilehti listaa, mistä voit poistaa tilisi sosiaalisesta mediasta, verkkokaupoista, treffipalveluista ja muista palveluista, jotka eivät ota vastaan poistosähköposteja: [account-checklist.md](account-checklist.md)
+- **Tilit**-välilehti listaa, mistä voit poistaa tilisi sosiaalisesta mediasta, verkkokaupoista, treffipalveluista ja muista palveluista, jotka eivät ota vastaan poistosähköposteja: [account-checklist.md](account-checklist.md)
 - [security.md](security.md): missä tietosi ja salasanasi säilytetään ja mitä Delistd tekee tai ei tee niillä
 - [broker-replies.md](broker-replies.md): mitä tehdä kunkin vastaustyypin kanssa
-- [multi-profile.md](multi-profile.md): lähettäminen myös puolisolle tai sukulaiselle
+- [multi-profile.md](multi-profile.md): lähettäminen myös puolison tai sukulaisen puolesta
 - [commands.md](commands.md): täydellinen komento- ja asetusviite, kun haluat enemmän hallintaa

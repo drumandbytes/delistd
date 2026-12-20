@@ -9,7 +9,7 @@ Tämä on luettelo aikomuksista ilman päivämääriä, eikä mikään niistä o
 
 Pääversio, koska molemmista alla olevista tulee osa [vakaussopimusta](https://github.com/drumandbytes/delistd/blob/main/docs/stability.md).
 
-**Välittäjälista dataversiona.** Nyt lista on YAML-tiedosto, joka haetaan päähaarasta. Suunnitelma:
+**Tietovälittäjälista dataversiona.** Nyt lista on YAML-tiedosto, joka haetaan päähaarasta. Suunnitelma:
 
 - Välittäjälista, tilien poiston tarkistuslista ja tietosuojaviranomaisten luettelo julkaistaan päivättyinä, versioituina ja allekirjoitettuina julkaisuina. YAML pysyy lähteenä, jota avustajat muokkaavat; CI kokoaa siitä pienen paketin.
 - Päivittäminen tarkoittaa ”hae uusi julkaisu”, ja mukana on muistiinpano muutoksista. Se ei enää vaadi uutta sovellusversiota.

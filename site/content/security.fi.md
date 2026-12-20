@@ -9,7 +9,7 @@ Delistd toimii omalla tietokoneellasi. Tällä sivulla kerrotaan, mitä se säil
 
 ## Mitä poistuu tietokoneeltasi
 
-- Poistopyynnöt lähtevät sähköpostitililtäsi välittäjille. Delistd lukee vastaukset omaan postilaatikkoosi kirjautumalla.
+- Poistopyynnöt lähtevät sähköpostitililtäsi tietovälittäjille. Delistd lukee vastaukset omaan postilaatikkoosi kirjautumalla.
 - Opt-out-lomakkeet ja vahvistuslinkit avautuvat välittäjän omalla verkkosivustolla.
 - GitHub saa pyynnön julkisesta välittäjäluettelosta, kun pyydät päivitystä. Mitään tietojasi ei lähetetä.
 - Outlook.com-tilit kirjautuvat suoraan Microsoftiin.

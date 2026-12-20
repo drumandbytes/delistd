@@ -4,12 +4,14 @@ description: "Mihin valittaa maailmanlaajuisesti, jos tietovälittäjä sivuutta
 layout: authorities
 ---
 
-Jos välittäjä ylittää lakisääteisen määräajan tai kieltäytyy ilman pätevää perustetta,
+Luettelossa on 58 viranomaista: 30 EU:ssa ja ETA:ssa, Yhdistyneen kuningaskunnan viranomainen, viisi Pohjois-Amerikassa (mukaan lukien Kalifornia ja Colorado) ja 22 muualla.
+
+Jos tietovälittäjä ylittää lakisääteisen määräajan tai kieltäytyy ilman pätevää perustetta,
 voit viedä asian oman maasi valvontaviranomaiselle. `delistd export` nimeää
 profiilisi maan viranomaisen ja listaa myöhässä olevat välittäjät.
 
 - **EU / ETA**: GDPR:n 77 artiklan nojalla voit valittaa viranomaiselle siellä, missä
-  asut, missä työskentelet tai missä rikkomus tapahtui. Katso myös
+  asut, missä työskentelet tai missä väitetty rikkominen on tapahtunut. Katso myös
   [Kun välittäjä sivuuttaa sinut](/fi/guides/when-a-broker-ignores-you/).
 - **Yhdysvallat**: FTC on liittovaltion tason takaaja; Kaliforniassa on CPPA;
   muissa osavaltioissa lainvalvonta kuuluu osavaltion oikeusministerille (Attorney General).
