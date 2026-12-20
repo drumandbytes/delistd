@@ -3,12 +3,12 @@ title: "Cuando un corredor le ignora"
 description: "Qué hacer cuando un corredor de datos ignora su solicitud: plazos, las pruebas que conviene conservar y cómo reclamar ante una autoridad de control, con lo que cabe esperar."
 ---
 
-La mayoría de los corredores cumplen en cuanto llega una solicitud: la propia solicitud, y la responsabilidad que genera, hace el trabajo. Algunos no lo hacen, y este es el camino de escalada.
+La mayoría de los corredores cumplen en cuanto llega una solicitud: la propia solicitud, y la responsabilidad que genera, hace el trabajo. Algunos no lo hacen, y estos son los pasos que puede dar entonces.
 
 ## 1. Conozca el plazo
 
 - RGPD (UE/EEE): un mes desde el día en que el responsable recibió la solicitud.
-  Prorrogable dos meses más solo si se lo comunicaron, con los motivos,
+  Prorrogable hasta dos meses más solo si se lo comunicaron, con los motivos,
   dentro del primer mes.
 - RGPD del Reino Unido: lo mismo, un mes, prorrogable dos.
 - CCPA (California): 45 días, prorrogables una vez hasta un total de 90 con
@@ -16,8 +16,8 @@ La mayoría de los corredores cumplen en cuanto llega una solicitud: la propia s
 - Otras leyes estatales de EE. UU.: normalmente 45 días (algunas 30), a menudo
   con una prórroga.
 
-Un automático «hemos recibido su correo» no es una respuesta. El plazo se
-incumple cuando transcurre el periodo sin una respuesta sustantiva, sin
+Un «hemos recibido su correo» automático no es una respuesta. El plazo se
+incumple cuando transcurre el periodo sin una respuesta sustancial, sin
 confirmación de la supresión y sin una denegación motivada.
 
 ## 2. Conserve las pruebas
@@ -25,8 +25,10 @@ confirmación de la supresión y sin una denegación motivada.
 Ejecute `delistd export`. Genera un único documento por corredor: qué se envió y
 cuándo, una copia de la solicitud, cada respuesta y su fecha, la fase actual del
 proceso y una lista explícita de los responsables que están **fuera de plazo y
-sin respuesta sustantiva**. `--format html` se imprime limpiamente a PDF para
-adjuntarlo a una reclamación.
+sin respuesta sustancial**. El plazo cuenta desde el primer envío posterior a la
+última respuesta sustancial del corredor; los reenvíos automáticos no lo
+reinician. `--format html` se imprime limpiamente a PDF para adjuntarlo a una
+reclamación.
 
 Una reclamación es más sólida si puede demostrar:
 
@@ -74,8 +76,9 @@ No necesita abogado ni haber sufrido un perjuicio concreto.
 
 ## 5. Qué esperar
 
-- La autoridad debe informarle del avance en un plazo de tres meses, y puede
-  recurrir ante los tribunales (artículo 78) si guarda silencio o archiva el caso
+- La autoridad debe informarle sobre el curso de la reclamación en un plazo de
+  tres meses, y usted puede acudir a los tribunales contra ella (artículo 78) si
+  guarda silencio o archiva el caso
   sin una buena razón.
 - Los resultados van desde una carta al corredor (a menudo suficiente por sí
   sola), pasando por una orden vinculante de supresión, hasta una multa.
@@ -86,10 +89,10 @@ No necesita abogado ni haber sufrido un perjuicio concreto.
 
 ## 6. Indemnización
 
-El artículo 82 del RGPD reconoce el derecho a indemnización por daños materiales
-*o* inmateriales (incluida la angustia) causados por una infracción. Las
-reclamaciones se tramitan ante los tribunales civiles ordinarios de su país, a
-menudo por un procedimiento de reclamaciones de escasa cuantía. Las cantidades
+El artículo 82 del RGPD reconoce el derecho a indemnización por daños y
+perjuicios materiales *o* inmateriales (incluida la angustia) causados por una
+infracción. Las demandas se presentan ante los tribunales civiles ordinarios de
+su país, a menudo por un procedimiento de escasa cuantía. Las cantidades
 concedidas por una sola solicitud de supresión ignorada son modestas, pero la
 opción existe.
 
@@ -102,7 +105,7 @@ conforme al artículo 80.
 
 ## 8. Estados Unidos
 
-- California: denuncie a una empresa que no responde ante la Agencia de
+- California: si una empresa no responde, denúnciela ante la Agencia de
   Protección de la Privacidad de California (CPPA) o ante la fiscalía general del
   estado.
 - Otros estados: las reclamaciones van a la oficina de la fiscalía general del

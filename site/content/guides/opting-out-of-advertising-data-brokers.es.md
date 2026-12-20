@@ -3,7 +3,7 @@ title: "Cómo excluirse de los corredores de datos publicitarios"
 description: "La larga cola de corredores de adtech y de enriquecimiento de datos que compran y venden sus identificadores de dispositivo y datos de contacto, y por qué un único correo bien redactado cubre a la mayoría."
 ---
 
-La mayoría de las empresas del [directorio de corredores](/brokers/) no son
+La mayoría de las empresas del [directorio de corredores](/es/brokers/) no son
 sitios de búsqueda de personas, sino **corredores de publicidad y de
 enriquecimiento de datos**: compran, enriquecen y revenden perfiles de marketing
 (intereses, intención de compra, ubicación aproximada, atributos del hogar) a
@@ -37,6 +37,6 @@ de adtech sujetas a las leyes estatales de EE. UU. cada vez la tienen más a men
 
 En los corredores etiquetados como **device-id-only**, lo útil no es un correo,
 sino restablecer el identificador de publicidad de su teléfono (iOS: Ajustes →
-Privacidad → Seguimiento / Publicidad de Apple; Android: Ajustes → Privacidad →
+Privacidad y seguridad → Rastreo / Publicidad de Apple; Android: Ajustes → Privacidad →
 Anuncios) y desactivar la personalización de anuncios. Esas páginas incluyen los
 detalles.

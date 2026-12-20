@@ -17,8 +17,7 @@ No se nos envía nada. No hay cuenta, ni sincronización, ni telemetría, ni nin
 servidor nuestro en el camino. No podríamos decirle cuántas personas usan Delistd ni
 a qué corredores han escrito, porque nunca recibimos nada de eso.
 
-Eso no es una promesa sobre nuestras intenciones; es una propiedad de cómo está
-construido, y puede comprobarlo en el código fuente.
+Esto se deriva de cómo está construida la herramienta, y puede comprobarlo en el código fuente.
 
 ### Qué sale de su equipo
 
@@ -26,9 +25,9 @@ Estas son las únicas conexiones que realiza Delistd. Cada una se puede comproba
 
 | A | Qué recibe | Cuándo |
 | --- | --- | --- |
-| Su proveedor de correo | Los correos de eliminación que envía (SMTP) y un inicio de sesión para leer las respuestas (IMAP) | Cuando envía o busca respuestas |
-| Los brokers de datos | La solicitud en sí: su nombre y los datos que introdujo, por correo desde su propio buzón. Los formularios de baja y los enlaces de confirmación se abren en el sitio del broker | Cuando envía, rellena un formulario o confirma un enlace |
-| GitHub (`raw.githubusercontent.com`) | Una descarga de la lista pública de brokers. Ninguno de sus datos; la petición solo indica `delistd-update-brokers` | Solo cuando ejecuta `update-brokers` o pulsa el botón en Ajustes |
+| Su proveedor de correo | Los correos de supresión que envía (SMTP) y un inicio de sesión para leer las respuestas (IMAP) | Cuando envía o busca respuestas |
+| Los corredores de datos | La solicitud en sí: su nombre y los datos que introdujo, por correo desde su propio buzón. Los formularios de baja y los enlaces de confirmación se abren en el sitio del corredor | Cuando envía, rellena un formulario o confirma un enlace |
+| GitHub (`raw.githubusercontent.com`) | Una descarga de la lista pública de corredores. Ninguno de sus datos; la petición solo indica `delistd-update-brokers` | Solo cuando ejecuta `update-brokers` o pulsa el botón en Ajustes |
 | Microsoft | El inicio de sesión, para cuentas de Outlook.com, Hotmail y Live | Al iniciar sesión y cuando se renueva el token |
 | Su asistente de IA | Lo que devuelven las herramientas, si ejecuta `delistd mcp` y aprueba un lote | Solo mientras `delistd mcp` está en ejecución |
 

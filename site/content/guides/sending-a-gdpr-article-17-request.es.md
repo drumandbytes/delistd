@@ -29,22 +29,23 @@ Basta con un correo breve. Debe:
    **artículo 17 del RGPD** y quiere que se eliminen todos los datos personales
    que le conciernen.
 3. **Pedir confirmación por escrito** cuando esté hecho.
-4. Opcionalmente, citar el **artículo 19**: el corredor también debe comunicar a
-   todos los destinatarios a los que vendió o cedió sus datos que los supriman, y
-   debe nombrar a esos destinatarios si usted lo pide.
+4. Opcionalmente, citar el **artículo 19**: el corredor también debe comunicar la
+   supresión a cada uno de los destinatarios a los que vendió o cedió sus datos
+   (salvo que sea imposible o exija un esfuerzo desproporcionado), y debe
+   informarle acerca de esos destinatarios si usted lo solicita.
 
 No tiene que dar ningún motivo. «Los datos ya no son necesarios para los fines
 para los que se recogieron» y «me opongo al tratamiento» (artículo 17, apartado 1,
-letras a y c) se aplican por defecto a un corredor.
+letras a) y c)) se aplican por defecto a un corredor.
 
 La plantilla `gdpr` de Delistd lo recoge todo. Para enviarla usted mismo, ejecute
-`delistd draft <broker-id>` (o abra la página **Email** de la interfaz web) y
+`delistd draft <broker-id>` (o abra la página **Correo electrónico** de la interfaz web) y
 pegue el resultado en su cliente de correo.
 
 ## A quién enviarla
 
 A la dirección de privacidad o de protección de datos del corredor. El
-[directorio de corredores](/brokers/) muestra la dirección que Delistd tiene
+[directorio de corredores](/es/brokers/) muestra la dirección que Delistd tiene
 registrada para cada uno; cuando un corredor solo admite solicitudes mediante un
 formulario web o un portal específico, se muestra ese enlace en su lugar. Usar su
 formulario es válido; el plazo legal es el mismo.
@@ -66,12 +67,12 @@ realmente tarde usted en responder a una petición de verificación proporcionad
   complejas o numerosas, pero solo si le informa de la prórroga *y de su motivo*
   durante el primer mes. Una supresión sencilla rara vez es lo bastante compleja
   para justificarlo.
-- Una respuesta es una contestación sustantiva, «hecho» o una denegación
+- Una respuesta es una contestación sustancial, «hecho» o una denegación
   motivada, no un acuse de recibo automático.
 - Si la deniegan, total o parcialmente, deben decirle **por qué**, qué excepción
   invocan y que puede presentar una reclamación ante una autoridad de control y
   acudir a los tribunales.
-- No pueden cobrar ninguna tasa salvo que la solicitud sea «manifiestamente
+- No pueden cobrar ningún canon salvo que la solicitud sea «manifiestamente
   infundada o excesiva»; una única solicitud de supresión ordinaria no es ninguna
   de las dos cosas.
 

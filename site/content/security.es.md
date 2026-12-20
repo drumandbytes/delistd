@@ -1,6 +1,6 @@
 ---
 title: "Modelo de seguridad y privacidad"
-description: "Qué guarda Delistd, qué sale de su ordenador, cómo se protegen las contraseñas de correo y las comprobaciones que se aplican a las respuestas de los brokers, los enlaces y las actualizaciones de la lista."
+description: "Qué guarda Delistd, qué sale de su ordenador, cómo se protegen las contraseñas de correo y las comprobaciones que se aplican a las respuestas de los corredores, los enlaces y las actualizaciones de la lista."
 ---
 
 Esta es una traducción por comodidad; la versión en inglés es la que prevalece.
@@ -9,9 +9,9 @@ Delistd se ejecuta en su propio ordenador. Esta página explica qué conserva, q
 
 ## Qué sale de su ordenador
 
-- Los correos de solicitud de eliminación salen de su cuenta de correo hacia los brokers. Delistd lee las respuestas con un inicio de sesión en su propio buzón.
-- Los formularios de baja y los enlaces de confirmación se abren en el propio sitio web del broker.
-- GitHub recibe una petición de la lista pública de brokers cuando usted solicita una actualización. No se envía ningún dato suyo.
+- Los correos de solicitud de eliminación salen de su cuenta de correo hacia los corredores. Delistd lee las respuestas con un inicio de sesión en su propio buzón.
+- Los formularios de baja y los enlaces de confirmación se abren en el propio sitio web del corredor.
+- GitHub recibe una petición de la lista pública de corredores cuando usted solicita una actualización. No se envía ningún dato suyo.
 - Las cuentas de Outlook.com inician sesión directamente con Microsoft.
 - No se envía nada al proyecto Delistd. No hay cuenta, sincronización ni telemetría.
 
@@ -26,13 +26,13 @@ Solo escucha en localhost y no tiene inicio de sesión. Rechaza las peticiones d
 ## Las respuestas no son de fiar
 
 - Una respuesta que dice «hecho» o «no tenemos datos suyos» solo cambia el estado de una solicitud cuando el servidor de correo receptor avaló al remitente (un resultado DMARC o DKIM correcto) o la respuesta cita el mensaje que usted envió. En caso contrario se guarda para que la lea y se marca para revisión.
-- Un aviso de rebote sin esa prueba nunca se usa para eliminar automáticamente la dirección de un broker.
+- Un aviso de rebote sin esa prueba nunca se usa para eliminar automáticamente la dirección de un corredor.
 - Con varios perfiles en un mismo buzón, una respuesta se archiva en el perfil cuyo mensaje cita.
-- Los enlaces de confirmación solo se abren si usan `https`, apuntan al dominio del propio broker remitente y permanecen en él en cada redirección. Los formularios solo se rellenan en las páginas `https` del propio broker.
+- Los enlaces de confirmación solo se abren si usan `https`, apuntan al dominio del propio corredor remitente y permanecen en él en cada redirección. Los formularios solo se rellenan en las páginas `https` del propio corredor.
 
-## La lista de brokers
+## La lista de corredores
 
-La lista decide a dónde se envían sus datos por correo. Una actualización se valida antes de reemplazar nada, y Delistd rechaza una actualización en la que más del 20 % de los brokers existentes hayan cambiado su dirección de correo, enlace de baja o sitio web (o se hayan añadido o eliminado), salvo que use `--force`. Tras actualizar Delistd, la lista incluida en la nueva versión prevalece sobre una descarga anterior hasta que vuelva a actualizar.
+La lista decide a dónde se envían sus datos por correo. Una actualización se valida antes de reemplazar nada, y Delistd rechaza una actualización en la que más del 20 % de los corredores existentes hayan cambiado su dirección de correo, enlace de baja o sitio web (o se hayan añadido o eliminado), salvo que use `--force`. Tras actualizar Delistd, la lista incluida en la nueva versión prevalece sobre una descarga anterior hasta que vuelva a actualizar.
 
 ## Límites de envío
 
