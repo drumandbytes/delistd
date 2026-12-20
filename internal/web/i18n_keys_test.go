@@ -185,7 +185,7 @@ func TestUpdateI18nKeys(t *testing.T) {
 
 var (
 	identRe   = regexp.MustCompile(`^[a-z0-9_./@, -]+$`)
-	keepWords = map[string]bool{"from": true, "of": true, "and": true, "or": true, "under": true, "brokers": true, "all still-listed checks": true}
+	keepWords = map[string]bool{"from": true, "of": true, "and": true, "or": true, "under": true, "brokers": true, "all still-listed checks": true, "all account checklist marks": true}
 	// seeded data and values that are not interface text
 	testData = map[string]bool{"Jane": true, "Doe": true, "NY": true, "New York": true, "Acme Data GmbH": true, "Welcome back, Test": true,
 		"Test default": true, "Test default (default)": true, "Test spouse": true, "Test spouse (spouse)": true, "Data removal evidence report - Test default": true,
