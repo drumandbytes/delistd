@@ -8,7 +8,6 @@ import (
 	"fmt"
 	"io"
 	"slices"
-	"strings"
 	"time"
 
 	"github.com/spf13/cobra"
@@ -169,7 +168,7 @@ do not put anything in it you would not want in an evidence file.`,
 				if st.TotalSent == 0 {
 					return fmt.Errorf("%s was never contacted for this profile; checks are only for brokers you wrote to", b.ID)
 				}
-				if err := store.AddListingCheck(profileID, b.ID, result, strings.TrimSpace(note)); err != nil {
+				if err := store.AddListingCheck(profileID, b.ID, result, note); err != nil {
 					return err
 				}
 				_, _ = fmt.Fprintf(cmd.OutOrStdout(), "%s: %s\n", b.Name, result)

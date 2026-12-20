@@ -117,4 +117,12 @@ func TestListedMarkAndJSON(t *testing.T) {
 	// a listed mark newer than the send makes the confirmed-or-waiting broker eligible; the text view shows the mark
 	out, _ = e.run(t, "", "--profile", "default", "listed")
 	mustContain(t, out, "[listed ")
+	// the store strips control characters from a CLI note
+	if _, err := e.run(t, "", "--profile", "default", "listed", "mark", "finder", "--unsure", "--note", "a\nb\x1b[31mc"); err != nil {
+		t.Fatal(err)
+	}
+	out, _ = e.run(t, "", "--profile", "default", "listed", "--format", "json")
+	if strings.Contains(out, `\u001b`) || strings.Contains(out, `\n`) || !strings.Contains(out, "ab[31mc") {
+		t.Errorf("note not sanitized: %q", out)
+	}
 }
