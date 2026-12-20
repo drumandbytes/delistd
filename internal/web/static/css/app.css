@@ -258,7 +258,7 @@ main:focus { outline: none; }
 }
 
 /* ---- Text and layout shorthands used across the pages ---- */
-.note { font-size: var(--fs-sm); line-height: 1.25rem; color: var(--text-muted); }
+.note { overflow-wrap: anywhere; font-size: var(--fs-sm); line-height: 1.25rem; color: var(--text-muted); }
 .note-xs { font-size: var(--fs-xs); line-height: 1rem; color: var(--text-muted); }
 .note-secondary { font-size: var(--fs-sm); line-height: 1.25rem; color: var(--text-secondary); }
 .emph { font-weight: 500; color: var(--text-primary); }
