@@ -1,0 +1,29 @@
+Dear {{.BrokerName}} privacy team,
+
+I am writing to exercise my rights under the General Data Protection Regulation (GDPR): the right of access (Article 15), erasure (Article 17), objection (Article 21) and notification to recipients (Article 19). If the UK GDPR applies to me, I make the same requests under it. I make them to the extent the law applies to the personal data you process about me.
+
+DATA SUBJECT DETAILS
+{{template "details" (details . "Name: " "Also known as: " "Email: " "Other email addresses I have used: " "Phone: " "Other phone numbers: " "Address: " "City: " "State or region: " "Postal code: " "Country: " "Previous addresses: " "Date of birth: ")}}
+
+If I have an account with you, it may be registered under a different email address from the one I am writing from. If you need me to confirm that the account is mine, tell me how and I will do it; please do not treat this request as incomplete because the sending address differs.
+
+WHAT I ASK YOU TO DO
+1. Access (Article 15): confirm whether you process personal data about me and, if you do, give me a copy of it with the information listed in Article 15(1): the purposes, the categories of data, the recipients, how long you keep it and where it came from if you did not collect it from me. Please cover:
+   - my account and profile data;
+   - my chat or conversation history, including the prompts and outputs linked to me;
+   - content I uploaded or shared with you;
+   - any personal data about me in data you use, or have used, to train, fine-tune, evaluate or improve your models, to the extent you hold it in a form that identifies me or can be linked to me.
+2. Erasure (Article 17): erase the personal data you hold about me, including the categories listed above. Where you say that personal data about me cannot be removed from a trained model, tell me what you hold, in what form, and what you can do to stop it being output or further used.
+3. Objection (Article 21): I object to the processing of my personal data for training and developing AI models, including where you rely on legitimate interests (Article 6(1)(f)). The grounds relating to my particular situation are that I do not want my personal data, including anything I wrote or uploaded, used to build or improve AI models. Please stop that processing. If you believe you have compelling legitimate grounds that override my interests, tell me what they are. I also object to any use of my data for direct marketing.
+4. Notification (Article 19): unless this proves impossible or involves disproportionate effort, tell each recipient to whom you have disclosed my personal data about this erasure and objection, and tell me who those recipients are.
+5. Confirm in writing what you have done and what you have refused.
+
+Erasure is not absolute. If you rely on an exception in Article 17(3), or on an exemption in national law, to keep any of my personal data, tell me which provision, what data and for how long, and erase the rest.
+
+Article 12(3) requires you to answer without undue delay and in any event within one month of receiving this request. If you need to extend that period, please tell me within the first month and give your reasons. If I do not receive a satisfactory answer, I may lodge a complaint with a supervisory authority under Article 77, including the authority responsible for your main establishment in the EU.
+
+If you need more information to verify my identity or find my records, reply to {{.Email}}. I ask only that you request what is necessary for that purpose.
+
+Yours faithfully,
+{{.FullName}}
+{{.Date}}
