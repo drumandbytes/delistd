@@ -2,7 +2,7 @@
 
 # Keli profiliai
 
-Vienas diegimas gali siųsti ir sekti pašalinimo prašymus daugiau nei vienai tapatybei (sutuoktiniui, šeimos nariui) naudodamas tą pačią konfigūraciją, brokerių sąrašą ir gautuosius, o kiekvieno profilio istorija, proceso būsena ir siuntimo užduotys išlieka atskiros. Daugumai diegimų pakanka profilio, kurį sukuria `delistd init`; viskas, kas aprašyta toliau, svarbu tik tada, kai paleidžiate `delistd profile add`.
+Vienas diegimas gali siųsti ir sekti pašalinimo prašymus daugiau nei vienai tapatybei (sutuoktiniui, šeimos nariui) naudodamas tą pačią konfigūraciją, tarpininkų sąrašą ir gautuosius, o kiekvieno profilio istorija, proceso būsena ir siuntimo užduotys išlieka atskiros. Daugumai diegimų pakanka profilio, kurį sukuria `delistd init`; viskas, kas aprašyta toliau, svarbu tik tada, kai paleidžiate `delistd profile add`.
 
 Vieno profilio diegimui jokių pakeitimų nereikia. `config.Load` perkelia senąjį viršutinio lygio bloką `profile:` (iki 0.11) į `profiles:` kaip `id: default` ir originalą pasilieka kaip `config.yaml.1x.bak`. Istorijoje lentelėms `removal_requests`, `broker_responses` ir `pending_tasks` pridėtas stulpelis `profile_id TEXT NOT NULL DEFAULT 'default'`, kuris užpildo kiekvieną senąją eilutę; tai tikrina `TestMigrationBackfillsExistingRowsToDefaultProfile`.
 
@@ -24,7 +24,7 @@ Kodas yra `internal/config/profiles.go` ir `mail.go`.
 
 ### Atskiros el. pašto paskyros kiekvienam profiliui
 
-Pagal numatytuosius nustatymus visi profiliai dalijasi viršutinio lygio blokais `email:` (SMTP) ir `inbox:` (IMAP). Vietoj to profilis gali nustatyti savo bloką `mail:`, kad kiekvieno asmens prašymai nesikauptų viename adrese, o tai sumažina siuntimo ribas vienam brokeriui ir palengvina atsakymų priskyrimą ([#75](https://github.com/drumandbytes/delistd/issues/75)):
+Pagal numatytuosius nustatymus visi profiliai dalijasi viršutinio lygio blokais `email:` (SMTP) ir `inbox:` (IMAP). Vietoj to profilis gali nustatyti savo bloką `mail:`, kad kiekvieno asmens prašymai nesikauptų viename adrese, o tai sumažina siuntimo ribas vienam tarpininkui ir palengvina atsakymų priskyrimą ([#75](https://github.com/drumandbytes/delistd/issues/75)):
 
 ```yaml
 profiles:
@@ -49,7 +49,7 @@ Bet kuris laukas neprivalomas: profilis gali siųsti iš savo paskyros ir vis ti
 
 Beveik kiekvienas `history.Store` metodas priima `profileID` ir pagal jį filtruoja. Vienas sąmoningai globalus – `GetAllBrokerResponses`, nes jis veikia vienus bendrus gautuosius.
 
-**Bendri gautieji.** Keleto profilių bendrai naudojama pašto dėžutė gauna visų jų atsakymus kartu, todėl atsakymas priskiriamas profiliui, kuris tikrai rašė tam brokeriui, o ne profiliui, kuris yra aktyvus peržiūrą atliekančioje sesijoje. `Store.ResolveProfileForReply(brokerID, refs)` pirmiausia ieško `removal_requests` eilutės, kurios `Message-ID` cituoja atsakymas (`In-Reply-To`, paskui `References`, neatsižvelgiant į raidžių dydį, kampiniai skliaustai ignoruojami). Tik kai nė viena neatitinka, grįžtama prie `ResolveProfileForBroker`, t. y. naujausio prašymo tam brokeriui visuose profiliuose (paskui `default`). `inbox.RecordReply` kviečia ją kiekvienam laiškui prieš išsaugodama suklasifikuotą atsakymą. Todėl du profiliai, rašę tam pačiam brokeriui, kiekvienas gauna savo atsakymą, kai šis cituoja jų laišką.
+**Bendri gautieji.** Keleto profilių bendrai naudojama pašto dėžutė gauna visų jų atsakymus kartu, todėl atsakymas priskiriamas profiliui, kuris tikrai rašė tam tarpininkui, o ne profiliui, kuris yra aktyvus peržiūrą atliekančioje sesijoje. `Store.ResolveProfileForReply(brokerID, refs)` pirmiausia ieško `removal_requests` eilutės, kurios `Message-ID` cituoja atsakymas (`In-Reply-To`, paskui `References`, neatsižvelgiant į raidžių dydį, kampiniai skliaustai ignoruojami). Tik kai nė viena neatitinka, grįžtama prie `ResolveProfileForBroker`, t. y. naujausio prašymo tam tarpininkui visuose profiliuose (paskui `default`). `inbox.RecordReply` kviečia ją kiekvienam laiškui prieš išsaugodama suklasifikuotą atsakymą. Todėl du profiliai, rašę tam pačiam tarpininkui, kiekvienas gauna savo atsakymą, kai šis cituoja jų laišką.
 
 **Bendra dienos riba.** Teikėjo siuntimo riba priklauso paskyrai, todėl `options.daily_send_limit` skaičiuojama pagal pašto dėžutę: `Config.MailboxProfileIDs` išvardija kiekvieną profilį, siunčiantį per tą patį SMTP hostą ir naudotojo vardą (neatsižvelgiant į raidžių dydį), o `send` skaičiuoja per paskutines 24 valandas visų jų išsiųstus laiškus. Profilis su savo `mail.email` paskyra skaičiuoja tik save. Paskyros ištrynimo laiškai įskaičiuojami į tą pačią sumą. Todėl profiliai, naudojantys vieną paskyrą, dalijasi viena riba, o ne turi po vieną.
 
