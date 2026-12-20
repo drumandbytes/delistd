@@ -61,7 +61,7 @@ Más de 1.300: 1.346 entradas en la versión 3.2. 1.069 tienen una dirección de
 
 ### ¿Qué carta se envía?
 
-La de su país: la carta del RGPD para la UE, el EEE y el Reino Unido, y la plantilla que usted haya elegido en los demás casos. California y Colorado tienen las suyas (la CCPA y la Colorado Privacy Act), y Brasil, México, Argentina y Sudáfrica reciben una carta conforme a su propia ley. Véase [cartas y autoridades](/templates/).
+La de su país: la carta del RGPD para la UE, el EEE y el Reino Unido, y la plantilla que usted haya elegido en los demás casos. California y Colorado tienen las suyas (la CCPA y la Colorado Privacy Act), y cada uno de los 18 países con una ley local de protección de datos, desde Brasil, México y Argentina hasta Japón, Turquía, Arabia Saudita y Singapur, recibe una carta conforme a su propia ley. Véase [cartas y autoridades](/templates/).
 
 ### ¿Qué idiomas admite?
 

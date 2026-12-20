@@ -61,7 +61,7 @@ Yfir 1.300: 1.346 færslur í útgáfu 3.2. 1.069 eru með netfang sem Delistd s
 
 ### Hvaða bréf er sent?
 
-Bréfið sem á við um landið þitt: GDPR-bréfið fyrir ESB, EES og Bretland, annars sniðmátið sem þú velur. Kalifornía og Colorado eiga sín eigin bréf (CCPA og Colorado Privacy Act) og Brasilía, Mexíkó, Argentína og Suður-Afríka fá bréf samkvæmt eigin lögum. Sjá [bréf og eftirlitsyfirvöld](/templates/).
+Bréfið sem á við um landið þitt: GDPR-bréfið fyrir ESB, EES og Bretland, annars sniðmátið sem þú velur. Kalifornía og Colorado eiga sín eigin bréf (CCPA og Colorado Privacy Act) og hvert þeirra 18 landa sem hafa eigin persónuverndarlög, frá Brasilíu, Mexíkó og Argentínu til Japans, Tyrklands, Sádi-Arabíu og Singapúr, fær bréf samkvæmt eigin lögum. Sjá [bréf og eftirlitsyfirvöld](/templates/).
 
 ### Hvaða tungumál eru studd?
 

@@ -129,7 +129,7 @@ Skicka till alla mejlar de mäklare som tar emot begäranden via e-post (över 1
 
 Vissa mäklare svarar med en länk att klicka på eller ett formulär att fylla i. Delistd listar dessa på sidan **Flöde**, så att du ser vad som kräver dig. [Mäklarsvar](broker-replies.md) förklarar vad varje svarstyp betyder.
 
-Ditt land avgör brevet. Profiler i EU och EES skickar GDPR-brevet, på mäklarens språk där en översättning finns. Brasilien, Mexiko, Argentina, Sydafrika och Storbritannien får ett brev skrivet för sin egen lag (UK GDPR-brevet är på engelska), och invånare i Colorado kan välja brevet enligt Colorado Privacy Act under **Inställningar**. [templates.md](templates.md) har listan.
+Ditt land avgör brevet. Profiler i EU och EES skickar GDPR-brevet, på mäklarens språk där en översättning finns. De 18 länderna med ett brev enligt lokal lag, från Storbritannien, Brasilien och Mexiko till Turkiet, Saudiarabien och Singapore, får ett brev skrivet för sin egen lag (UK GDPR-brevet är på engelska), och invånare i Colorado kan välja brevet enligt Colorado Privacy Act under **Inställningar**. [templates.md](templates.md) har listan.
 
 Mäklare lägger upp människor igen med tiden, så upprepa med några veckors mellanrum. För att Delistd ska göra det automatiskt, öppna **Inställningar → Automatisering** och installera schemat.
 

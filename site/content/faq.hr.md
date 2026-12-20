@@ -61,7 +61,7 @@ Više od 1300: 1346 unosa u verziji 3.2. Njih 1069 ima e-adresu na koju Delistd 
 
 ### Koje se pismo šalje?
 
-Ono za vašu zemlju: pismo prema GDPR-u za EU, EGP i UK, a inače predložak koji odaberete. Kalifornija i Colorado imaju vlastita pisma (CCPA i Colorado Privacy Act), a Brazil, Meksiko, Argentina i Južnoafrička Republika dobivaju pismo prema vlastitom zakonu. Pogledajte [pisma i tijela](/templates/).
+Ono za vašu zemlju: pismo prema GDPR-u za EU, EGP i UK, a inače predložak koji odaberete. Kalifornija i Colorado imaju vlastita pisma (CCPA i Colorado Privacy Act), a svaka od 18 zemalja s lokalnim zakonom o zaštiti podataka, od Brazila, Meksika i Argentine do Japana, Turske, Saudijske Arabije i Singapura, dobiva pismo prema vlastitom zakonu. Pogledajte [pisma i tijela](/templates/).
 
 ### Koje jezike podržava?
 

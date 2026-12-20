@@ -61,7 +61,7 @@ Peste 1.300: 1.346 de intrări la versiunea 3.2. 1.069 au o adresă de e-mail la
 
 ### Ce scrisoare se trimite?
 
-Cea pentru țara dvs.: scrisoarea GDPR pentru UE, SEE și Regatul Unit, iar în rest șablonul ales de dvs. California și Colorado au scrisori proprii (CCPA și Colorado Privacy Act), iar Brazilia, Mexic, Argentina și Africa de Sud primesc o scrisoare redactată conform propriei legi. Vedeți [scrisori și autorități](/templates/).
+Cea pentru țara dvs.: scrisoarea GDPR pentru UE, SEE și Regatul Unit, iar în rest șablonul ales de dvs. California și Colorado au scrisori proprii (CCPA și Colorado Privacy Act), iar fiecare dintre cele 18 țări cu o lege locală privind protecția datelor, de la Brazilia, Mexic și Argentina până la Japonia, Turcia, Arabia Saudită și Singapore, primește o scrisoare redactată conform propriei legi. Vedeți [scrisori și autorități](/templates/).
 
 ### Ce limbi sunt acceptate?
 

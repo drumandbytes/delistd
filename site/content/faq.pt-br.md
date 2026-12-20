@@ -61,7 +61,7 @@ Mais de 1.300: 1.346 entradas na versão 3.2. 1.069 têm um endereço de e-mail 
 
 ### Qual carta é enviada?
 
-A do seu país: a carta do GDPR para a UE, o EEE e o Reino Unido, e o modelo que você escolher nos demais casos. A Califórnia e o Colorado têm as suas (CCPA e Colorado Privacy Act), e o Brasil, o México, a Argentina e a África do Sul recebem uma carta redigida conforme a própria lei. Veja [cartas e autoridades](/templates/).
+A do seu país: a carta do GDPR para a UE, o EEE e o Reino Unido, e o modelo que você escolher nos demais casos. A Califórnia e o Colorado têm as suas (CCPA e Colorado Privacy Act), e cada um dos 18 países com uma lei local de proteção de dados, do Brasil, México e Argentina ao Japão, Turquia, Arábia Saudita e Singapura, recebe uma carta redigida conforme a própria lei. Veja [cartas e autoridades](/templates/).
 
 ### Quais idiomas são suportados?
 
