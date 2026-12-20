@@ -36,3 +36,9 @@ func TestOf(t *testing.T) {
 		t.Errorf("both = %q", got)
 	}
 }
+
+func TestIsLegacy(t *testing.T) {
+	if !IsLegacy("/home/a/.eraser") || IsLegacy("/home/a/.delistd") {
+		t.Error("only the .eraser directory is legacy")
+	}
+}

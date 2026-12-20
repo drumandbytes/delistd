@@ -68,7 +68,6 @@
  "Also list brokers that only handle countries other than your profile's. Send to All ignores this.": "Hiển thị cả các nhà môi giới chỉ xử lý các quốc gia khác với quốc gia trong hồ sơ của bạn. “Gửi cho tất cả” bỏ qua tùy chọn này.",
  "Amazon SES (send only)": "Amazon SES (chỉ gửi)",
  "An AI agent prepared these batches. Nothing is sent or opened until you approve one here, or run <a/>. Each approval works once, for {} minutes.": "Một tác nhân AI đã chuẩn bị các lô này. Sẽ không có gì được gửi hoặc mở cho đến khi bạn phê duyệt một lô tại đây hoặc chạy <a/>. Mỗi lần phê duyệt chỉ dùng được một lần, trong {} phút.",
- "An OS schedule installed under the old Eraser name is still set up, but the <a/> command is gone in {}.{}, so it no longer runs. Use <b>Schedule with my OS</b> below to replace it.": "Một lịch trình hệ điều hành được cài đặt dưới tên cũ Eraser vẫn còn, nhưng lệnh <a/> đã bị gỡ ở phiên bản {}.{}, nên nó không còn chạy. Hãy dùng <b>Lên lịch bằng hệ điều hành</b> bên dưới để thay thế.",
  "An extra gate on your stored mail passwords": "Một lớp bảo vệ bổ sung cho mật khẩu email đã lưu của bạn",
  "App password": "Mật khẩu ứng dụng",
  "App, Bridge or SMTP password": "Mật khẩu ứng dụng, Bridge hoặc SMTP",
@@ -826,5 +825,8 @@
  "{}% of brokers contacted": "{}% nhà môi giới đã liên hệ",
  "{},{}+ Data Brokers": "{}.{}+ nhà môi giới dữ liệu",
  "· {} hidden - they only handle countries other than <a/>": "· {} bị ẩn - họ chỉ xử lý các quốc gia khác ngoài <a/>",
- "← Back to Action Needed": "← Quay lại Cần xử lý"
+ "← Back to Action Needed": "← Quay lại Cần xử lý",
+ "An OS schedule installed under the old Eraser name is still set up, but the <a/> command is gone in {}.{}, so it no longer runs. Use <b>Schedule with my OS</b> below to replace it. Delistd {}.{} stops detecting it.": "Một lịch trình hệ điều hành được cài đặt dưới tên cũ Eraser vẫn còn, nhưng lệnh <a/> đã bị gỡ ở phiên bản {}.{}, nên nó không còn chạy. Hãy dùng <b>Lên lịch bằng hệ điều hành</b> bên dưới để thay thế. Delistd {}.{} không còn phát hiện được nó.",
+ "Global is checked together with other regions, which today reaches every broker. In Delistd {}.{} global stops matching every broker, so EU plus global will behave like EU only. Uncheck global if you meant only EU. Global brokers are already included for any region set.": "Global đang được chọn cùng với các khu vực khác, hiện nay điều này bao gồm mọi nhà môi giới. Trong Delistd {}.{}, global không còn khớp với mọi nhà môi giới, nên EU cộng global sẽ hoạt động như chỉ EU. Hãy bỏ chọn global nếu ý của bạn chỉ là EU. Các nhà môi giới global đã được bao gồm sẵn cho mọi tập khu vực.",
+ "Your data is in <a/>. Delistd {}.{} only looks in <b/>, so move it before upgrading: <c/>": "Dữ liệu của bạn nằm trong <a/>. Delistd {}.{} chỉ tìm trong <b/>, vì vậy hãy di chuyển trước khi nâng cấp: <c/>"
 }

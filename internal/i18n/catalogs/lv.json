@@ -68,7 +68,6 @@
  "Also list brokers that only handle countries other than your profile's. Send to All ignores this.": "Rādīt arī brokerus, kas apstrādā tikai citas valstis, nevis jūsu profila valsti. „Sūtīt visiem” to neņem vērā.",
  "Amazon SES (send only)": "Amazon SES (tikai sūtīšana)",
  "An AI agent prepared these batches. Nothing is sent or opened until you approve one here, or run <a/>. Each approval works once, for {} minutes.": "AI aģents sagatavoja šīs partijas. Nekas netiek nosūtīts vai atvērts, kamēr šeit neapstiprināsiet kādu no tām vai nepalaidīsiet <a/>. Katrs apstiprinājums darbojas vienu reizi, {} min.",
- "An OS schedule installed under the old Eraser name is still set up, but the <a/> command is gone in {}.{}, so it no longer runs. Use <b>Schedule with my OS</b> below to replace it.": "Ar veco nosaukumu Eraser instalētais OS plānojums joprojām ir iestatīts, taču komanda <a/> versijā {}.{} ir noņemta, tāpēc tas vairs nedarbojas. Izmantojiet tālāk esošo <b>Plānot ar manu OS</b>, lai to aizstātu.",
  "An extra gate on your stored mail passwords": "Papildu aizsardzība jūsu saglabātajām pasta parolēm",
  "App password": "Lietotnes parole",
  "App, Bridge or SMTP password": "Lietotnes, Bridge vai SMTP parole",
@@ -826,5 +825,8 @@
  "{}% of brokers contacted": "{}% brokeru uzrunāti",
  "{},{}+ Data Brokers": "{} {}+ datu brokeri",
  "· {} hidden - they only handle countries other than <a/>": "· {} paslēpti - tie apstrādā tikai citas valstis, nevis <a/>",
- "← Back to Action Needed": "← Atpakaļ uz Nepieciešamo darbību"
+ "← Back to Action Needed": "← Atpakaļ uz Nepieciešamo darbību",
+ "An OS schedule installed under the old Eraser name is still set up, but the <a/> command is gone in {}.{}, so it no longer runs. Use <b>Schedule with my OS</b> below to replace it. Delistd {}.{} stops detecting it.": "Ar veco nosaukumu Eraser instalētais OS plānojums joprojām ir iestatīts, taču komanda <a/> versijā {}.{} ir noņemta, tāpēc tas vairs nedarbojas. Izmantojiet tālāk esošo <b>Plānot ar manu OS</b>, lai to aizstātu. Delistd {}.{} to vairs neatpazīs.",
+ "Global is checked together with other regions, which today reaches every broker. In Delistd {}.{} global stops matching every broker, so EU plus global will behave like EU only. Uncheck global if you meant only EU. Global brokers are already included for any region set.": "„Global“ atzīmēts kopā ar citiem reģioniem šobrīd aptver visus brokerus. Delistd {}.{} „global“ vairs neatbilst visiem brokeriem, tāpēc ES kopā ar „global“ darbosies tāpat kā tikai ES. Noņemiet atzīmi no „global“, ja bijāt domājis tikai ES. Globālie brokeri jau ir iekļauti jebkurai reģionu kopai.",
+ "Your data is in <a/>. Delistd {}.{} only looks in <b/>, so move it before upgrading: <c/>": "Jūsu dati atrodas <a/>. Delistd {}.{} meklē tikai <b/>, tāpēc pirms jaunināšanas pārvietojiet tos: <c/>"
 }

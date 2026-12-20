@@ -15,6 +15,8 @@ import (
 
 	"github.com/drumandbytes/delistd/internal/broker"
 	"github.com/drumandbytes/delistd/internal/config"
+	"github.com/drumandbytes/delistd/internal/datadir"
+	"github.com/drumandbytes/delistd/internal/deprecate"
 	"github.com/drumandbytes/delistd/internal/schedule"
 	"github.com/spf13/cobra"
 )
@@ -83,6 +85,9 @@ SMTP provider (Gmail, Proton Mail Bridge, Fastmail and others).`,
 	}
 	// One-time note when a pre-3.0 OS schedule is still installed (schedule/legacy.go).
 	rootCmd.PersistentPreRun = func(cmd *cobra.Command, args []string) {
+		if datadir.IsLegacy(filepath.Dir(resolveConfigPath())) {
+			deprecate.Warn(cmd.ErrOrStderr(), "legacy-datadir", deprecate.LegacyDataDir)
+		}
 		for c := cmd; c != nil; c = c.Parent() {
 			if c.Name() == "schedule" { // `schedule install|remove|status` deal with it themselves
 				return

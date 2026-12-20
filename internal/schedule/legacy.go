@@ -14,7 +14,7 @@ import (
 // root command, and the Automation card's legacy line.)
 
 // LegacyNotice is what to tell someone whose OS job still runs `eraser`.
-const LegacyNotice = "An OS schedule installed under the old Eraser name is still set up, but the `eraser` command is gone in 3.0, so it no longer runs. Replace it with `delistd schedule install`."
+const LegacyNotice = "An OS schedule installed under the old Eraser name is still set up, but the `eraser` command is gone in 3.0, so it no longer runs. Replace it with `delistd schedule install`; Delistd 4.0 stops detecting it."
 
 // LegacyInstalled reports whether a job is installed under the pre-3.0 names.
 func LegacyInstalled() bool {

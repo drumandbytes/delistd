@@ -68,7 +68,6 @@
  "Also list brokers that only handle countries other than your profile's. Send to All ignores this.": "A profilja országától eltérő országokat kezelő adatkereskedőket is listázza. A Küldés mindenkinek ezt figyelmen kívül hagyja.",
  "Amazon SES (send only)": "Amazon SES (csak küldés)",
  "An AI agent prepared these batches. Nothing is sent or opened until you approve one here, or run <a/>. Each approval works once, for {} minutes.": "Egy MI-ügynök előkészítette ezeket a kötegeket. A rendszer semmit nem küld el és nem nyit meg, amíg itt nem hagy jóvá egyet, vagy nem futtatja a következőt: <a/>. Minden jóváhagyás egyszer érvényes, {} percig.",
- "An OS schedule installed under the old Eraser name is still set up, but the <a/> command is gone in {}.{}, so it no longer runs. Use <b>Schedule with my OS</b> below to replace it.": "A régi Eraser néven telepített operációsrendszer-ütemezés még be van állítva, de a(z) <a/> parancs a(z) {}.{} verzióban megszűnt, ezért már nem fut. A cseréhez használja lent az <b>Ütemezés az operációs rendszerrel</b> lehetőséget.",
  "An extra gate on your stored mail passwords": "Extra védelem a tárolt levelezési jelszavaihoz",
  "App password": "Alkalmazásjelszó",
  "App, Bridge or SMTP password": "Alkalmazás-, Bridge- vagy SMTP-jelszó",
@@ -826,5 +825,8 @@
  "{}% of brokers contacted": "Az adatkereskedők {}%-át megkeresték",
  "{},{}+ Data Brokers": "{}{}+ adatkereskedő",
  "· {} hidden - they only handle countries other than <a/>": "· {} rejtve - csak a(z) <a/> országtól eltérő országokat kezelik",
- "← Back to Action Needed": "← Vissza a Teendő szükséges oldalra"
+ "← Back to Action Needed": "← Vissza a Teendő szükséges oldalra",
+ "An OS schedule installed under the old Eraser name is still set up, but the <a/> command is gone in {}.{}, so it no longer runs. Use <b>Schedule with my OS</b> below to replace it. Delistd {}.{} stops detecting it.": "A régi Eraser néven telepített operációsrendszer-ütemezés még be van állítva, de a(z) <a/> parancs a(z) {}.{} verzióban megszűnt, ezért már nem fut. A cseréhez használja lent az <b>Ütemezés az operációs rendszerrel</b> lehetőséget. A Delistd {}.{} már nem ismeri fel.",
+ "Global is checked together with other regions, which today reaches every broker. In Delistd {}.{} global stops matching every broker, so EU plus global will behave like EU only. Uncheck global if you meant only EU. Global brokers are already included for any region set.": "A Globális jelölőnégyzet más régiókkal együtt bejelölve ma minden adatkereskedőre kiterjed. A Delistd {}.{} verziójában a global már nem illeszkedik minden adatkereskedőre, így az EU plusz global ugyanúgy működik majd, mint csak az EU. Törölje a global jelölését, ha csak az EU-ra gondolt. A globális adatkereskedők bármely régióbeállításnál eleve benne vannak.",
+ "Your data is in <a/>. Delistd {}.{} only looks in <b/>, so move it before upgrading: <c/>": "Az Ön adatai itt vannak: <a/>. A Delistd {}.{} már csak ebben keres: <b/>, ezért a frissítés előtt helyezze át őket: <c/>"
 }

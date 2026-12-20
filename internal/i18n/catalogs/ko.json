@@ -68,7 +68,6 @@
  "Also list brokers that only handle countries other than your profile's. Send to All ignores this.": "프로필 국가가 아닌 다른 국가만 처리하는 브로커도 함께 표시합니다. ‘모두에게 전송’은 이 설정을 무시합니다.",
  "Amazon SES (send only)": "Amazon SES (전송 전용)",
  "An AI agent prepared these batches. Nothing is sent or opened until you approve one here, or run <a/>. Each approval works once, for {} minutes.": "AI 에이전트가 이 배치들을 준비했습니다. 여기서 승인하거나 <a/>을(를) 실행하기 전에는 아무것도 전송되거나 열리지 않습니다. 각 승인은 한 번만 유효하며 {}분간 지속됩니다.",
- "An OS schedule installed under the old Eraser name is still set up, but the <a/> command is gone in {}.{}, so it no longer runs. Use <b>Schedule with my OS</b> below to replace it.": "이전 이름인 Eraser로 설치된 OS 예약이 아직 남아 있지만 <a/> 명령은 {}.{}에서 사라져 더 이상 실행되지 않습니다. 아래의 <b>내 OS로 예약</b>을 사용해 교체하세요.",
  "An extra gate on your stored mail passwords": "저장된 메일 비밀번호를 위한 추가 보호 장치",
  "App password": "앱 비밀번호",
  "App, Bridge or SMTP password": "앱, Bridge 또는 SMTP 비밀번호",
@@ -826,5 +825,8 @@
  "{}% of brokers contacted": "연락한 브로커 {}%",
  "{},{}+ Data Brokers": "데이터 브로커 {},{}곳 이상",
  "· {} hidden - they only handle countries other than <a/>": "· {}개 숨김 - <a/> 이외의 국가만 처리합니다",
- "← Back to Action Needed": "← 조치 필요로 돌아가기"
+ "← Back to Action Needed": "← 조치 필요로 돌아가기",
+ "An OS schedule installed under the old Eraser name is still set up, but the <a/> command is gone in {}.{}, so it no longer runs. Use <b>Schedule with my OS</b> below to replace it. Delistd {}.{} stops detecting it.": "이전 이름인 Eraser로 설치된 OS 예약이 아직 남아 있지만 <a/> 명령은 {}.{}에서 사라져 더 이상 실행되지 않습니다. 아래의 <b>내 OS로 예약</b>을 사용해 교체하세요. Delistd {}.{}에서는 이를 더 이상 감지하지 않습니다.",
+ "Global is checked together with other regions, which today reaches every broker. In Delistd {}.{} global stops matching every broker, so EU plus global will behave like EU only. Uncheck global if you meant only EU. Global brokers are already included for any region set.": "전 세계를 다른 지역과 함께 선택하면 현재는 모든 브로커가 대상이 됩니다. Delistd {}.{}에서는 global이 모든 브로커와 일치하지 않게 되므로, EU와 global을 함께 선택하면 EU만 선택한 것과 똑같이 동작합니다. EU만 의도하셨다면 global 선택을 해제하세요. 전 세계 브로커는 어떤 지역 설정에서도 이미 포함되어 있습니다.",
+ "Your data is in <a/>. Delistd {}.{} only looks in <b/>, so move it before upgrading: <c/>": "데이터가 <a/>에 있습니다. Delistd {}.{}는 <b/>만 확인하므로, 업그레이드하기 전에 옮기세요: <c/>"
 }

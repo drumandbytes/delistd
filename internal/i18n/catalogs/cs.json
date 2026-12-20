@@ -68,7 +68,6 @@
  "Also list brokers that only handle countries other than your profile's. Send to All ignores this.": "Zobrazit také zprostředkovatele, kteří zpracovávají pouze jiné země, než je země vašeho profilu. „Odeslat všem“ to ignoruje.",
  "Amazon SES (send only)": "Amazon SES (pouze odesílání)",
  "An AI agent prepared these batches. Nothing is sent or opened until you approve one here, or run <a/>. Each approval works once, for {} minutes.": "Tyto dávky připravil AI agent. Nic se neodešle ani neotevře, dokud zde jednu neschválíte nebo nespustíte <a/>. Každé schválení platí jednou, po dobu {} minut.",
- "An OS schedule installed under the old Eraser name is still set up, but the <a/> command is gone in {}.{}, so it no longer runs. Use <b>Schedule with my OS</b> below to replace it.": "Plán operačního systému nainstalovaný pod starým názvem Eraser je stále nastaven, ale příkaz <a/> už ve verzi {}.{} neexistuje, takže se už nespouští. Nahraďte ho pomocí <b>Naplánovat v mém OS</b> níže.",
  "An extra gate on your stored mail passwords": "Další pojistka pro uložená hesla k poště",
  "App password": "Heslo aplikace",
  "App, Bridge or SMTP password": "Heslo aplikace, Bridge nebo SMTP",
@@ -826,5 +825,8 @@
  "{}% of brokers contacted": "{} % oslovených zprostředkovatelů",
  "{},{}+ Data Brokers": "{},{}+ zprostředkovatelů dat",
  "· {} hidden - they only handle countries other than <a/>": "· {} skryto - zpracovávají pouze jiné země než <a/>",
- "← Back to Action Needed": "← Zpět na Vyžaduje akci"
+ "← Back to Action Needed": "← Zpět na Vyžaduje akci",
+ "An OS schedule installed under the old Eraser name is still set up, but the <a/> command is gone in {}.{}, so it no longer runs. Use <b>Schedule with my OS</b> below to replace it. Delistd {}.{} stops detecting it.": "Plán operačního systému nainstalovaný pod starým názvem Eraser je stále nastaven, ale příkaz <a/> už ve verzi {}.{} neexistuje, takže se už nespouští. Nahraďte ho pomocí <b>Naplánovat v mém OS</b> níže. Delistd {}.{} ho přestane rozpoznávat.",
+ "Global is checked together with other regions, which today reaches every broker. In Delistd {}.{} global stops matching every broker, so EU plus global will behave like EU only. Uncheck global if you meant only EU. Global brokers are already included for any region set.": "Global je zaškrtnuto spolu s dalšími regiony, což dnes zahrnuje všechny zprostředkovatele. V Delistd {}.{} už global nebude odpovídat všem zprostředkovatelům, takže EU plus global se bude chovat jako samotná EU. Zrušte zaškrtnutí global, pokud jste měli na mysli jen EU. Globální zprostředkovatelé jsou už zahrnuti při jakékoli volbě regionů.",
+ "Your data is in <a/>. Delistd {}.{} only looks in <b/>, so move it before upgrading: <c/>": "Vaše data jsou v <a/>. Delistd {}.{} hledá jen v <b/>, proto je před aktualizací přesuňte: <c/>"
 }

@@ -12,6 +12,7 @@ import (
 	"github.com/drumandbytes/delistd/internal/broker"
 	"github.com/drumandbytes/delistd/internal/config"
 	"github.com/drumandbytes/delistd/internal/country"
+	"github.com/drumandbytes/delistd/internal/deprecate"
 	"github.com/spf13/cobra"
 )
 
@@ -80,6 +81,9 @@ func runListBrokers(regions, categories []string, search string, missingEmail, a
 		return fmt.Errorf("failed to load brokers: %w", err)
 	}
 
+	if deprecate.GlobalWithOthers(regions) {
+		deprecate.Warn(os.Stderr, "global-regions", deprecate.GlobalRegions)
+	}
 	search = strings.ToLower(strings.TrimSpace(search))
 
 	// Like the web list, hide brokers that only handle other countries than

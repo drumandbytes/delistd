@@ -68,7 +68,6 @@
  "Also list brokers that only handle countries other than your profile's. Send to All ignores this.": "Pokaż także brokerów obsługujących tylko inne kraje niż kraj w Pana/Pani profilu. Wyślij do wszystkich pomija to ustawienie.",
  "Amazon SES (send only)": "Amazon SES (tylko wysyłanie)",
  "An AI agent prepared these batches. Nothing is sent or opened until you approve one here, or run <a/>. Each approval works once, for {} minutes.": "Agent AI przygotował te partie. Nic nie zostanie wysłane ani otwarte, dopóki Pan/Pani nie zatwierdzi jednej tutaj lub nie uruchomi <a/>. Każde zatwierdzenie działa jednorazowo przez {} min.",
- "An OS schedule installed under the old Eraser name is still set up, but the <a/> command is gone in {}.{}, so it no longer runs. Use <b>Schedule with my OS</b> below to replace it.": "Harmonogram systemowy zainstalowany pod starą nazwą Eraser nadal jest ustawiony, ale polecenia <a/> nie ma już w wersji {}.{}, więc nie jest uruchamiany. Aby go zastąpić, należy użyć poniżej opcji <b>Harmonogram w moim systemie</b>.",
  "An extra gate on your stored mail passwords": "Dodatkowa bariera dla zapisanych haseł pocztowych",
  "App password": "Hasło aplikacji",
  "App, Bridge or SMTP password": "Hasło aplikacji, Bridge lub SMTP",
@@ -826,5 +825,8 @@
  "{}% of brokers contacted": "{}% skontaktowanych brokerów",
  "{},{}+ Data Brokers": "{}{}+ brokerów danych",
  "· {} hidden - they only handle countries other than <a/>": "· {} ukryto – obsługują tylko kraje inne niż <a/>",
- "← Back to Action Needed": "← Wróć do Wymaganych działań"
+ "← Back to Action Needed": "← Wróć do Wymaganych działań",
+ "An OS schedule installed under the old Eraser name is still set up, but the <a/> command is gone in {}.{}, so it no longer runs. Use <b>Schedule with my OS</b> below to replace it. Delistd {}.{} stops detecting it.": "Harmonogram systemowy zainstalowany pod starą nazwą Eraser nadal jest ustawiony, ale polecenia <a/> nie ma już w wersji {}.{}, więc nie jest uruchamiany. Aby go zastąpić, należy użyć poniżej opcji <b>Harmonogram w moim systemie</b>. Delistd {}.{} już go nie wykrywa.",
+ "Global is checked together with other regions, which today reaches every broker. In Delistd {}.{} global stops matching every broker, so EU plus global will behave like EU only. Uncheck global if you meant only EU. Global brokers are already included for any region set.": "Zaznaczenie global razem z innymi regionami obejmuje dziś każdego brokera. W Delistd {}.{} global przestaje pasować do każdego brokera, więc UE plus global będzie działać jak samo UE. Odznacz global, jeśli chodziło Państwu tylko o UE. Brokerzy globalni są już uwzględnieni przy każdym zestawie regionów.",
+ "Your data is in <a/>. Delistd {}.{} only looks in <b/>, so move it before upgrading: <c/>": "Państwa dane są w <a/>. Delistd {}.{} szuka tylko w <b/>, więc przed aktualizacją przenieście je: <c/>"
 }

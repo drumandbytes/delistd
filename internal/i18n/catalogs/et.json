@@ -68,7 +68,6 @@
  "Also list brokers that only handle countries other than your profile's. Send to All ignores this.": "Näidake ka vahendajaid, kes tegelevad ainult teie profiili omast erinevate riikidega. Saada kõigile ei võta seda arvesse.",
  "Amazon SES (send only)": "Amazon SES (ainult saatmine)",
  "An AI agent prepared these batches. Nothing is sent or opened until you approve one here, or run <a/>. Each approval works once, for {} minutes.": "Tehisintellekti agent koostas need partiid. Midagi ei saadeta ega avata enne, kui kinnitate siin ühe või käivitate <a/>. Iga kinnitus toimib ühe korra, {} minutit.",
- "An OS schedule installed under the old Eraser name is still set up, but the <a/> command is gone in {}.{}, so it no longer runs. Use <b>Schedule with my OS</b> below to replace it.": "Vana Eraseri nime all paigaldatud operatsioonisüsteemi ajastus on endiselt olemas, kuid käsku <a/> versioonis {}.{} enam pole, seega see ei tööta. Asendage see allpool valikuga <b>Ajasta oma operatsioonisüsteemiga</b>.",
  "An extra gate on your stored mail passwords": "Lisakaitse teie salvestatud meiliparoolidele",
  "App password": "Rakenduse parool",
  "App, Bridge or SMTP password": "Rakenduse, Bridge'i või SMTP parool",
@@ -826,5 +825,8 @@
  "{}% of brokers contacted": "{}% andmevahendajatest kontakteeritud",
  "{},{}+ Data Brokers": "{},{}+ andmevahendajat",
  "· {} hidden - they only handle countries other than <a/>": "· {} peidetud - need tegelevad ainult teiste riikidega kui <a/>",
- "← Back to Action Needed": "← Tagasi lehele „Vajab tegevust“"
+ "← Back to Action Needed": "← Tagasi lehele „Vajab tegevust“",
+ "An OS schedule installed under the old Eraser name is still set up, but the <a/> command is gone in {}.{}, so it no longer runs. Use <b>Schedule with my OS</b> below to replace it. Delistd {}.{} stops detecting it.": "Vana Eraseri nime all paigaldatud operatsioonisüsteemi ajastus on endiselt olemas, kuid käsku <a/> versioonis {}.{} enam pole, seega see ei tööta. Asendage see allpool valikuga <b>Ajasta oma operatsioonisüsteemiga</b>. Delistd {}.{} seda enam ei tuvasta.",
+ "Global is checked together with other regions, which today reaches every broker. In Delistd {}.{} global stops matching every broker, so EU plus global will behave like EU only. Uncheck global if you meant only EU. Global brokers are already included for any region set.": "Valik global on märgitud koos teiste piirkondadega, mis praegu hõlmab kõiki vahendajaid. Delistd {}.{} puhul global enam kõiki vahendajaid ei hõlma, nii et EL pluss global käitub nagu ainult EL. Eemaldage globali märge, kui mõtlesite ainult ELi. Globaalsed vahendajad on mis tahes piirkondade komplekti puhul juba kaasatud.",
+ "Your data is in <a/>. Delistd {}.{} only looks in <b/>, so move it before upgrading: <c/>": "Teie andmed asuvad kaustas <a/>. Delistd {}.{} otsib ainult kaustast <b/>, seega teisaldage need enne uuendamist: <c/>"
 }

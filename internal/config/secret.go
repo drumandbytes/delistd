@@ -121,25 +121,33 @@ func encryptSecret(plain string) string {
 
 // decryptSecret returns plaintext values (legacy configs) unchanged.
 func decryptSecret(s string) (string, error) {
+	plain, _, err := decryptSecretFlag(s)
+	return plain, err
+}
+
+// decryptSecretFlag is decryptSecret that also reports a value that only the
+// pre-rename key opened.
+func decryptSecretFlag(s string) (plain string, legacy bool, err error) {
 	if !strings.HasPrefix(s, secretPrefix) {
-		return s, nil
+		return s, false, nil
 	}
 	raw, err := base64.StdEncoding.DecodeString(strings.TrimPrefix(s, secretPrefix))
 	if err != nil {
-		return "", fmt.Errorf("corrupt encrypted password: %w", err)
+		return "", false, fmt.Errorf("corrupt encrypted password: %w", err)
 	}
 	gcm := machineKey()
 	if len(raw) < gcm.NonceSize() {
-		return "", errors.New("corrupt encrypted password")
+		return "", false, errors.New("corrupt encrypted password")
 	}
-	plain, err := gcm.Open(nil, raw[:gcm.NonceSize()], raw[gcm.NonceSize():], nil)
+	opened, err := gcm.Open(nil, raw[:gcm.NonceSize()], raw[gcm.NonceSize():], nil)
 	if err != nil {
-		plain, err = legacyMachineKey().Open(nil, raw[:gcm.NonceSize()], raw[gcm.NonceSize():], nil)
+		legacy = true
+		opened, err = legacyMachineKey().Open(nil, raw[:gcm.NonceSize()], raw[gcm.NonceSize():], nil)
 	}
 	if err != nil {
-		return "", errors.New("can't decrypt the stored password on this machine")
+		return "", false, errors.New("can't decrypt the stored password on this machine")
 	}
-	return string(plain), nil
+	return string(opened), legacy, nil
 }
 
 // eachSecret calls fn on every stored password: the shared SMTP and inbox ones

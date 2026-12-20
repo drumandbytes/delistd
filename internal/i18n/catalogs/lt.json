@@ -68,7 +68,6 @@
  "Also list brokers that only handle countries other than your profile's. Send to All ignores this.": "Rodyti ir tarpininkus, kurie tvarko tik kitas šalis nei jūsų profilio šalis. „Siųsti visiems“ į tai neatsižvelgia.",
  "Amazon SES (send only)": "Amazon SES (tik siuntimui)",
  "An AI agent prepared these batches. Nothing is sent or opened until you approve one here, or run <a/>. Each approval works once, for {} minutes.": "DI agentas paruošė šias partijas. Niekas nesiunčiama ir neatidaroma, kol čia nepatvirtinsite vienos iš jų arba nepaleisite <a/>. Kiekvienas patvirtinimas galioja vieną kartą, {} min.",
- "An OS schedule installed under the old Eraser name is still set up, but the <a/> command is gone in {}.{}, so it no longer runs. Use <b>Schedule with my OS</b> below to replace it.": "Operacinės sistemos tvarkaraštis, įdiegtas pagal seną pavadinimą Eraser, vis dar nustatytas, bet komanda <a/> pašalinta versijoje {}.{}, todėl jis nebeveikia. Naudokite <b>Planuoti per mano OS</b> žemiau, kad jį pakeistumėte.",
  "An extra gate on your stored mail passwords": "Papildoma apsauga jūsų saugomiems pašto slaptažodžiams",
  "App password": "Programos slaptažodis",
  "App, Bridge or SMTP password": "Programos, Bridge arba SMTP slaptažodis",
@@ -826,5 +825,8 @@
  "{}% of brokers contacted": "Susisiekta su {}% tarpininkų",
  "{},{}+ Data Brokers": "{} {}+ duomenų tarpininkų",
  "· {} hidden - they only handle countries other than <a/>": "· paslėpta: {} - jie tvarko tik kitas šalis nei <a/>",
- "← Back to Action Needed": "← Atgal į Reikia veiksmų"
+ "← Back to Action Needed": "← Atgal į Reikia veiksmų",
+ "An OS schedule installed under the old Eraser name is still set up, but the <a/> command is gone in {}.{}, so it no longer runs. Use <b>Schedule with my OS</b> below to replace it. Delistd {}.{} stops detecting it.": "Operacinės sistemos tvarkaraštis, įdiegtas pagal seną pavadinimą Eraser, vis dar nustatytas, bet komanda <a/> pašalinta versijoje {}.{}, todėl jis nebeveikia. Naudokite <b>Planuoti per mano OS</b> žemiau, kad jį pakeistumėte. Delistd {}.{} jo nebeaptiks.",
+ "Global is checked together with other regions, which today reaches every broker. In Delistd {}.{} global stops matching every broker, so EU plus global will behave like EU only. Uncheck global if you meant only EU. Global brokers are already included for any region set.": "„Global“ pažymėta kartu su kitais regionais šiuo metu apima visus tarpininkus. Delistd {}.{} „global“ nebeatitiks visų tarpininkų, todėl ES kartu su „global“ veiks kaip vien ES. Nuimkite „global“ žymėjimą, jei turėjote omenyje tik ES. Globalūs tarpininkai jau įtraukti bet kuriam regionų rinkiniui.",
+ "Your data is in <a/>. Delistd {}.{} only looks in <b/>, so move it before upgrading: <c/>": "Jūsų duomenys yra <a/>. Delistd {}.{} ieško tik <b/>, todėl prieš atnaujindami juos perkelkite: <c/>"
 }

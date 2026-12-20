@@ -68,7 +68,6 @@
  "Also list brokers that only handle countries other than your profile's. Send to All ignores this.": "Vis også mæglere, der kun håndterer andre lande end din profils. Send til alle ignorerer dette.",
  "Amazon SES (send only)": "Amazon SES (kun afsendelse)",
  "An AI agent prepared these batches. Nothing is sent or opened until you approve one here, or run <a/>. Each approval works once, for {} minutes.": "En AI-agent har forberedt disse batches. Intet sendes eller åbnes, før du godkender en her, eller kører <a/>. Hver godkendelse virker én gang i {} minutter.",
- "An OS schedule installed under the old Eraser name is still set up, but the <a/> command is gone in {}.{}, so it no longer runs. Use <b>Schedule with my OS</b> below to replace it.": "En OS-tidsplan, der er installeret under det gamle navn Eraser, er stadig sat op, men kommandoen <a/> findes ikke længere i {}.{}, så den kører ikke mere. Brug <b>Planlæg med mit OS</b> nedenfor til at erstatte den.",
  "An extra gate on your stored mail passwords": "Et ekstra lag beskyttelse for dine gemte mailadgangskoder",
  "App password": "App-adgangskode",
  "App, Bridge or SMTP password": "App-, Bridge- eller SMTP-adgangskode",
@@ -826,5 +825,8 @@
  "{}% of brokers contacted": "{}% af mæglerne kontaktet",
  "{},{}+ Data Brokers": "{}.{}+ datamæglere",
  "· {} hidden - they only handle countries other than <a/>": "· {} skjult - de håndterer kun andre lande end <a/>",
- "← Back to Action Needed": "← Tilbage til Handling påkrævet"
+ "← Back to Action Needed": "← Tilbage til Handling påkrævet",
+ "An OS schedule installed under the old Eraser name is still set up, but the <a/> command is gone in {}.{}, so it no longer runs. Use <b>Schedule with my OS</b> below to replace it. Delistd {}.{} stops detecting it.": "En OS-tidsplan, der er installeret under det gamle navn Eraser, er stadig sat op, men kommandoen <a/> findes ikke længere i {}.{}, så den kører ikke mere. Brug <b>Planlæg med mit OS</b> nedenfor til at erstatte den. Delistd {}.{} holder op med at registrere den.",
+ "Global is checked together with other regions, which today reaches every broker. In Delistd {}.{} global stops matching every broker, so EU plus global will behave like EU only. Uncheck global if you meant only EU. Global brokers are already included for any region set.": "Global er afkrydset sammen med andre regioner, hvilket i dag omfatter alle mæglere. I Delistd {}.{} matcher global ikke længere alle mæglere, så EU plus global opfører sig som kun EU. Fjern markeringen af global, hvis du kun mente EU. Globale mæglere er allerede med for ethvert valg af regioner.",
+ "Your data is in <a/>. Delistd {}.{} only looks in <b/>, so move it before upgrading: <c/>": "Dine data ligger i <a/>. Delistd {}.{} leder kun i <b/>, så flyt dem, før du opgraderer: <c/>"
 }

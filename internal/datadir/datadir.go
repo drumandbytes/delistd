@@ -24,6 +24,9 @@ func Of(home string) string {
 	return next
 }
 
+// IsLegacy reports whether dir is the pre-rename ~/.eraser.
+func IsLegacy(dir string) bool { return filepath.Base(dir) == ".eraser" }
+
 func has(dir string) bool {
 	for _, f := range []string{"config.yaml", "history.db"} {
 		if _, err := os.Stat(filepath.Join(dir, f)); err == nil {
