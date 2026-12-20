@@ -5,6 +5,7 @@ package web
 
 import (
 	"bytes"
+	"html"
 	"net/http"
 	"net/url"
 	"sort"
@@ -172,4 +173,10 @@ func localPath(s string) string {
 		return ""
 	}
 	return s
+}
+
+// translateText runs one plain-text string through the catalog for lang.
+func translateText(lang, s string) string {
+	out := string(i18n.Translate(lang, []byte("<p>"+html.EscapeString(s)+"</p>")))
+	return html.UnescapeString(strings.TrimSuffix(strings.TrimPrefix(out, "<p>"), "</p>"))
 }

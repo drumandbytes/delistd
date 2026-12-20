@@ -328,3 +328,66 @@ func TestHandleComplaintsZipEnglishCopy(t *testing.T) {
 		t.Error("complaint copy not added when switched on")
 	}
 }
+
+// complaintReadMe downloads the zip for a profile in country; localLaw, when
+// set, is the template of a newer request, which switches the letter to that law.
+func complaintReadMe(t *testing.T, country, address, localLaw, cookie string) string {
+	t.Helper()
+	s := parityServer(t)
+	if localLaw != "" {
+		if err := s.historyStore.Add(&history.Record{ProfileID: "default", BrokerID: "acme", BrokerName: "Acme Data",
+			Email: "privacy@acme.example", Template: localLaw, Status: history.StatusSent, SentAt: time.Now().AddDate(0, -1, 0)}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	s.getConfig().Profiles[0].Country = country
+	s.getConfig().Profiles[0].Address = address
+	req := httptest.NewRequest(http.MethodGet, "/export/complaints.zip", nil)
+	if cookie != "" {
+		req.AddCookie(&http.Cookie{Name: langCookie, Value: cookie})
+	}
+	rec := httptest.NewRecorder()
+	s.handleComplaintsZip(rec, req)
+	zr, err := zip.NewReader(bytes.NewReader(rec.Body.Bytes()), int64(rec.Body.Len()))
+	if err != nil || rec.Code != http.StatusOK {
+		t.Fatalf("%d, %v: %s", rec.Code, err, rec.Body.String())
+	}
+	for _, f := range zr.File {
+		if f.Name == "READ-ME-FIRST.txt" {
+			rc, _ := f.Open()
+			defer rc.Close()
+			b, _ := io.ReadAll(rc)
+			return string(b)
+		}
+	}
+	t.Fatal("no READ-ME-FIRST.txt")
+	return ""
+}
+
+func TestComplaintsZipWarningTranslated(t *testing.T) {
+	en := complaintReadMe(t, "RO", "", "", "")
+	if !strings.Contains(en, "does not take a complaint without your postal address") {
+		t.Fatalf("English changed: %q", en)
+	}
+	de := complaintReadMe(t, "RO", "", "", "de")
+	if strings.Contains(de, "does not take") || !strings.Contains(de, "Autoritatea") || !strings.Contains(de, "Sie") {
+		t.Errorf("not German: %q", de)
+	}
+}
+
+func TestComplaintsZipWarningJoinedTranslated(t *testing.T) {
+	tr := complaintReadMe(t, "TR", "", "kvkk", "de")
+	if strings.Contains(tr, "takes a complaint") || strings.Contains(tr, "postal address") || !strings.Contains(tr, "Postanschrift") {
+		t.Errorf("untranslated part: %q", tr)
+	}
+	if !strings.Contains(tr, "\n\n") || !strings.Contains(tr, "KVKK") || !strings.Contains(tr, "31") || !strings.Contains(tr, "60") {
+		t.Errorf("joined/numbers wrong: %q", tr)
+	}
+}
+
+func TestComplaintsZipWarningJapanTranslated(t *testing.T) {
+	ja := complaintReadMe(t, "JP", "", "appi", "fr")
+	if strings.Contains(ja, "telephone only") || !strings.Contains(ja, "03-6457-9849") || !strings.Contains(ja, "9:30 à 17:30") {
+		t.Errorf("Japan warning: %q", ja)
+	}
+}

@@ -142,16 +142,18 @@ func NewData(r *evidence.EvidenceReport, b evidence.BrokerEvidence, now time.Tim
 	return d
 }
 
-// Warning says what to know or fix before sending: the Japanese PPC takes
+// Warnings says what to know or fix before sending: the Japanese PPC takes
 // complaints by phone only, some authorities require a postal address, and the
-// KVKK takes a complaint within 30 days of the controller's answer and 60 days of the application. Empty means nothing
-// to say.
-func Warning(r *evidence.EvidenceReport) string {
+// KVKK takes a complaint within 30 days of the controller's answer and 60 days
+// of the application. Empty means nothing to say. The strings are English
+// catalog keys (the authority name is the one free slot), so the web UI can
+// translate each part.
+func Warnings(r *evidence.EvidenceReport) []string {
 	if r.Authority != nil && r.Authority.Code == "JP" {
-		return "The Japanese PPC takes complaints about businesses by telephone only (03-6457-9849, in Japanese, weekdays 9:30-17:30) and does not accept them by email, post or in person. The Japanese file is a set of notes to read out on that call, not a letter to send."
+		return []string{"The Japanese PPC takes complaints about businesses by telephone only (03-6457-9849, in Japanese, weekdays 9:30-17:30) and does not accept them by email, post or in person. The Japanese file is a set of notes to read out on that call, not a letter to send."}
 	}
 	if r.Authority == nil {
-		return ""
+		return nil
 	}
 	var parts []string
 	if r.Authority.NeedsAddress && !r.Subject.HasStreet {
@@ -160,8 +162,11 @@ func Warning(r *evidence.EvidenceReport) string {
 	if r.Authority.Code == "TR" {
 		parts = append(parts, "The Personal Data Protection Board (KVKK article 14) takes a complaint within 30 days of the day you learned the controller's answer, and in any case no later than 60 days after your application. If the controller never answered, wait until its 30 days have run out and file between day 31 and day 60. A request sent more than 60 days ago can no longer be complained about; send a new request first.")
 	}
-	return strings.Join(parts, "\n\n")
+	return parts
 }
+
+// Warning is Warnings joined by blank lines, in English.
+func Warning(r *evidence.EvidenceReport) string { return strings.Join(Warnings(r), "\n\n") }
 
 // Render fills the complaint template for lang, falling back to English.
 func Render(lang string, d Data) (string, error) {

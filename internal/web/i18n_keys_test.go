@@ -104,6 +104,10 @@ func goFragments() []string {
 		`<form><input class="input" placeholder="Broker"><button class="btn" type="submit">File under this broker</button></form>`,
 		`<strong>Pick a broker for this reply.</strong>`,
 		`<strong>That reply is no longer in the unmatched list.</strong> It may already be filed. Run the list again.`,
+		// complaint.Warnings, the zip's READ-ME-FIRST.txt (plain text, translated per part)
+		"<p>{} does not take a complaint without your postal address, and your profile has none. Add it to the profile and generate the complaints again, or write it into the letters by hand before sending.</p>",
+		"<p>The Personal Data Protection Board (KVKK article 14) takes a complaint within 30 days of the day you learned the controller's answer, and in any case no later than 60 days after your application. If the controller never answered, wait until its 30 days have run out and file between day 31 and day 60. A request sent more than 60 days ago can no longer be complained about; send a new request first.</p>",
+		"<p>The Japanese PPC takes complaints about businesses by telephone only (03-6457-9849, in Japanese, weekdays 9:30-17:30) and does not accept them by email, post or in person. The Japanese file is a set of notes to read out on that call, not a letter to send.</p>",
 		`<strong>Could not file the reply:</strong>`,
 		`<span class="text-success text-sm"><strong>Filed under 1.</strong> Classified as 1.</span>`,
 	}
