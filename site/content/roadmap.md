@@ -15,7 +15,7 @@ A major release, because both items below become part of the [stability contract
 - Updating becomes “pull the new release”, with a note of what changed, and it no longer needs a new app version.
 - An optional notice that a new list is out. It is off by default and asks once. Turning it on means the app fetches one small file at most once a day, and the [privacy page](/privacy/) will say so. Without it, nothing is contacted unless you press the update button.
 
-**MCP server out of experimental.** `delistd mcp` becomes stable once its tool names and arguments have gone several minor releases without a change. Until then it stays outside the contract.
+**MCP server out of experimental.** `delistd mcp` becomes stable once it is locked by a test and has held through a release: a surface test and a schema-portability test pin its tool names, arguments and schemas, and a CI job checks it with a second client. Until then it stays outside the contract.
 
 ## Not planned
 

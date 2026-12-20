@@ -15,7 +15,7 @@ Una versione maggiore, perché i due punti qui sotto entrano nel [contratto di s
 - Aggiornare diventa «scaricare il nuovo rilascio», con una nota su cosa è cambiato, senza bisogno di una nuova versione dell'app.
 - Un avviso facoltativo quando esce un nuovo elenco. È disattivato per impostazione predefinita e chiede una sola volta. Attivarlo significa che l'app scarica un piccolo file al massimo una volta al giorno, e la [pagina sulla privacy](/it/privacy/) lo dirà. Senza, non viene contattato nulla finché non preme il pulsante di aggiornamento.
 
-**Il server MCP esce dalla fase sperimentale.** `delistd mcp` diventa stabile quando nomi e argomenti dei suoi strumenti restano invariati per diverse versioni minori. Fino ad allora resta fuori dal contratto.
+**Il server MCP esce dalla fase sperimentale.** `delistd mcp` diventa stabile quando è bloccato da un test e ha retto per una versione: un test di superficie e un test di portabilità degli schemi fissano i nomi degli strumenti, gli argomenti e gli schemi, e un job di CI lo verifica con un secondo client. Fino ad allora resta fuori dal contratto.
 
 ## Non previsto
 

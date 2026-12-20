@@ -15,7 +15,7 @@ Rilis mayor, karena kedua butir di bawah menjadi bagian dari [kontrak stabilitas
 - Pembaruan menjadi “ambil rilis baru”, disertai catatan apa yang berubah, dan tidak lagi memerlukan versi aplikasi baru.
 - Pemberitahuan opsional bahwa ada daftar baru. Nonaktif secara bawaan dan hanya bertanya sekali. Jika diaktifkan, aplikasi mengambil satu berkas kecil paling sering sekali sehari, dan [halaman privasi](/id/privacy/) akan menyebutkannya. Tanpa itu, tidak ada yang dihubungi kecuali Anda menekan tombol pembaruan.
 
-**Server MCP tidak lagi eksperimental.** `delistd mcp` menjadi stabil setelah nama alat dan argumennya tidak berubah selama beberapa rilis minor. Sampai saat itu, ia berada di luar kontrak.
+**Server MCP tidak lagi eksperimental.** `delistd mcp` menjadi stabil setelah dikunci oleh pengujian dan bertahan melalui satu rilis: uji permukaan dan uji portabilitas skema mengunci nama alat, argumen, dan skema, dan satu job CI memeriksanya dengan klien kedua. Sampai saat itu, ia berada di luar kontrak.
 
 ## Tidak direncanakan
 

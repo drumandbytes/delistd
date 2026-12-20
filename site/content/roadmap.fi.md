@@ -15,7 +15,7 @@ Pääversio, koska molemmista alla olevista tulee osa [vakaussopimusta](https://
 - Päivittäminen tarkoittaa ”hae uusi julkaisu”, ja mukana on muistiinpano muutoksista. Se ei enää vaadi uutta sovellusversiota.
 - Valinnainen ilmoitus uudesta listasta. Se on oletuksena pois päältä ja kysyy kerran. Kun sen kytkee päälle, sovellus hakee yhden pienen tiedoston korkeintaan kerran päivässä, ja [tietosuojasivu](/fi/privacy/) kertoo asiasta. Ilman sitä mitään ei kontaktoida, ellet paina päivityspainiketta.
 
-**MCP-palvelin ei enää kokeellinen.** `delistd mcp` vakiintuu, kun työkalujen nimet ja argumentit ovat pysyneet muuttumattomina useamman pienen julkaisun ajan. Siihen asti se on sopimuksen ulkopuolella.
+**MCP-palvelin ei enää kokeellinen.** `delistd mcp` vakiintuu, kun testi on lukinnut sen ja se on kestänyt yhden julkaisun: pintatesti ja skeemojen siirrettävyystesti lukitsevat työkalujen nimet, argumentit ja skeemat, ja CI-työ tarkistaa sen toisella asiakkaalla. Siihen asti se on sopimuksen ulkopuolella.
 
 ## Ei suunnitelmissa
 

@@ -15,7 +15,7 @@ Stór útgáfa, því báðir liðirnir hér að neðan verða hluti af [stöðu
 - Uppfærsla verður „sæktu nýju útgáfuna“ með athugasemd um hvað breyttist og þarf ekki lengur nýja appútgáfu.
 - Valfrjáls tilkynning um að nýr listi sé kominn út. Hún er sjálfgefið slökkt og spyr einu sinni. Ef kveikt er á henni sækir appið eina litla skrá í mesta lagi einu sinni á dag og [persónuverndarsíðan](/is/privacy/) mun segja frá því. Án hennar er ekkert haft samband nema þú ýtir á uppfærsluhnappinn.
 
-**MCP-þjónninn hættir að vera tilraunakenndur.** `delistd mcp` verður stöðugur þegar nöfn verkfæra og stikar hafa haldist óbreytt í nokkrum minni útgáfum. Þangað til er hann utan samningsins.
+**MCP-þjónninn hættir að vera tilraunakenndur.** `delistd mcp` verður stöðugur þegar próf hefur læst honum og hann hefur haldið í gegnum eina útgáfu: yfirborðspróf og flytjanleikapróf skema festa nöfn verkfæra, stika og skema, og CI-verk athugar hann með öðrum biðlara. Þangað til er hann utan samningsins.
 
 ## Ekki á döfinni
 

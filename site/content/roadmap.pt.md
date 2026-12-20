@@ -15,7 +15,7 @@ Uma versão principal, porque os dois pontos abaixo passam a fazer parte do [con
 - Atualizar passa a ser «obter o novo lançamento», com uma nota do que mudou, e já não precisa de uma nova versão da aplicação.
 - Um aviso opcional de que saiu uma lista nova. Vem desativado e pergunta uma só vez. Ativá-lo significa que a aplicação obtém um ficheiro pequeno no máximo uma vez por dia, e a [página de privacidade](/pt/privacy/) vai dizê-lo. Sem ele, nada é contactado a menos que prima o botão de atualizar.
 
-**O servidor MCP deixa de ser experimental.** `delistd mcp` fica estável quando os nomes e argumentos das suas ferramentas passarem várias versões menores sem alteração. Até lá fica fora do contrato.
+**O servidor MCP deixa de ser experimental.** `delistd mcp` fica estável quando estiver bloqueado por um teste e tiver resistido a uma versão: um teste de superfície e um teste de portabilidade de esquemas fixam os nomes das ferramentas, os argumentos e os esquemas, e uma tarefa de CI verifica-o com um segundo cliente. Até lá fica fora do contrato.
 
 ## Não planeado
 

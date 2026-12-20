@@ -15,7 +15,7 @@ Wydanie główne, bo oba punkty poniżej staną się częścią [kontraktu stabi
 - Aktualizacja oznacza „pobierz nowe wydanie” z notatką o zmianach i nie wymaga już nowej wersji aplikacji.
 - Opcjonalne powiadomienie, że jest nowa lista. Domyślnie wyłączone, pyta raz. Włączenie oznacza, że aplikacja pobiera jeden mały plik najwyżej raz dziennie, a [strona prywatności](/pl/privacy/) to opisze. Bez niego nic nie jest kontaktowane, dopóki nie zostanie kliknięty przycisk aktualizacji.
 
-**Serwer MCP przestaje być eksperymentalny.** `delistd mcp` stanie się stabilny, gdy nazwy narzędzi i argumenty przetrwają kilka wydań minor bez zmian. Do tego czasu pozostaje poza kontraktem.
+**Serwer MCP przestaje być eksperymentalny.** `delistd mcp` stanie się stabilny, gdy będzie zablokowany testem i przetrwa jedno wydanie: test powierzchni i test przenośności schematów utrwalają nazwy narzędzi, argumenty i schematy, a zadanie CI sprawdza go drugim klientem. Do tego czasu pozostaje poza kontraktem.
 
 ## Nie planujemy
 

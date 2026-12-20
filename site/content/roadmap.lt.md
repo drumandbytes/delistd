@@ -15,7 +15,7 @@ Pagrindinis leidimas, nes abu punktai žemiau tampa [stabilumo sutarties](https:
 - Atnaujinimas tampa „atsisiųskite naują leidimą“ su pastaba, kas pasikeitė, ir nebereikalauja naujos programos versijos.
 - Neprivalomas pranešimas, kad pasirodė naujas sąrašas. Pagal numatytuosius nustatymus išjungtas ir paklausia vieną kartą. Įjungus programa atsisiunčia vieną mažą failą ne dažniau kaip kartą per dieną, o [privatumo puslapis](/lt/privacy/) tai nurodys. Be jo su niekuo nesisiekiama, kol nepaspaudžiate atnaujinimo mygtuko.
 
-**MCP serveris nebe eksperimentinis.** `delistd mcp` taps stabilus, kai įrankių pavadinimai ir argumentai kelis mažesnius leidimus išliks nepakitę. Iki tol jis lieka už sutarties ribų.
+**MCP serveris nebe eksperimentinis.** `delistd mcp` taps stabilus, kai jį užrakina testas ir jis išlaiko vieną leidimą: sąsajos testas ir schemų perkeliamumo testas užfiksuoja įrankių pavadinimus, argumentus ir schemas, o CI užduotis tikrina jį antruoju klientu. Iki tol jis lieka už sutarties ribų.
 
 ## Neplanuojama
 

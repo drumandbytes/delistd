@@ -15,7 +15,7 @@ O versiune majoră, deoarece ambele puncte de mai jos devin parte din [contractu
 - Actualizarea devine „descarcă noua lansare”, cu o notă despre ce s-a schimbat, și nu mai cere o nouă versiune a aplicației.
 - O notificare opțională că a apărut o listă nouă. Este dezactivată implicit și întreabă o singură dată. Activarea înseamnă că aplicația descarcă un fișier mic cel mult o dată pe zi, iar [pagina de confidențialitate](/ro/privacy/) va spune asta. Fără ea, nu se contactează nimic decât dacă apăsați butonul de actualizare.
 
-**Serverul MCP nu mai este experimental.** `delistd mcp` devine stabil după ce numele instrumentelor și argumentele rămân neschimbate prin mai multe versiuni minore. Până atunci rămâne în afara contractului.
+**Serverul MCP nu mai este experimental.** `delistd mcp` devine stabil după ce este blocat de un test și a rezistat unei versiuni: un test de suprafață și un test de portabilitate a schemelor fixează numele instrumentelor, argumentele și schemele, iar un job CI îl verifică cu un al doilea client. Până atunci rămâne în afara contractului.
 
 ## Nu este planificat
 

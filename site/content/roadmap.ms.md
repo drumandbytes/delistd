@@ -15,7 +15,7 @@ Keluaran utama, kerana kedua-dua perkara di bawah menjadi sebahagian daripada [k
 - Kemas kini menjadi “ambil keluaran baharu”, dengan nota tentang apa yang berubah, dan tidak lagi memerlukan versi aplikasi baharu.
 - Pemberitahuan pilihan bahawa senarai baharu telah keluar. Ia dimatikan secara lalai dan bertanya sekali. Jika dihidupkan, aplikasi mengambil satu fail kecil paling kerap sekali sehari, dan [halaman privasi](/ms/privacy/) akan menyatakannya. Tanpanya, tiada apa dihubungi melainkan anda menekan butang kemas kini.
 
-**Pelayan MCP tidak lagi eksperimen.** `delistd mcp` menjadi stabil apabila nama alat dan hujahnya tidak berubah merentas beberapa keluaran kecil. Sehingga itu, ia kekal di luar kontrak.
+**Pelayan MCP tidak lagi eksperimen.** `delistd mcp` menjadi stabil apabila dikunci oleh ujian dan bertahan melalui satu keluaran: ujian permukaan dan ujian kebolehpindahan skema mengunci nama alat, hujah dan skema, dan satu tugas CI memeriksanya dengan klien kedua. Sehingga itu, ia kekal di luar kontrak.
 
 ## Tidak dirancang
 

@@ -15,7 +15,7 @@ Een grote release, omdat beide punten hieronder onderdeel worden van het [stabil
 - Bijwerken wordt “de nieuwe release ophalen”, met een notitie over wat er veranderd is, en vraagt geen nieuwe appversie meer.
 - Een optionele melding dat er een nieuwe lijst is. Standaard staat die uit en er wordt één keer gevraagd. Aanzetten betekent dat de app hooguit één keer per dag een klein bestand ophaalt, en de [privacypagina](/nl/privacy/) zal dat vermelden. Zonder melding wordt er niets benaderd tenzij u op de updateknop drukt.
 
-**De MCP-server niet langer experimenteel.** `delistd mcp` wordt stabiel zodra de toolnamen en argumenten meerdere kleine releases ongewijzigd zijn gebleven. Tot die tijd valt hij buiten het contract.
+**De MCP-server niet langer experimenteel.** `delistd mcp` wordt stabiel zodra hij door een test is vastgelegd en een release heeft doorstaan: een oppervlaktetest en een schema-portabiliteitstest leggen de toolnamen, argumenten en schema's vast, en een CI-job controleert hem met een tweede client. Tot die tijd valt hij buiten het contract.
 
 ## Niet gepland
 

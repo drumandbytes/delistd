@@ -15,7 +15,7 @@ Hlavní vydání, protože oba body níže se stanou součástí [smlouvy o stab
 - Aktualizace bude „stáhnout nové vydání“ s poznámkou, co se změnilo, a už nebude potřebovat novou verzi aplikace.
 - Volitelné upozornění, že vyšel nový seznam. Je ve výchozím stavu vypnuté a zeptá se jednou. Zapnutí znamená, že aplikace stáhne jeden malý soubor nejvýše jednou denně, a [stránka o soukromí](/cs/privacy/) to uvede. Bez něj se nic nekontaktuje, dokud nestisknete tlačítko aktualizace.
 
-**Server MCP opustí experimentální fázi.** `delistd mcp` se stane stabilním, až názvy nástrojů a argumenty vydrží několik menších vydání beze změny. Do té doby zůstává mimo smlouvu.
+**Server MCP opustí experimentální fázi.** `delistd mcp` se stane stabilním, až bude zamčený testem a vydrží jedno vydání: test rozhraní a test přenositelnosti schémat pevně určují názvy nástrojů, argumenty a schémata a úloha CI ho ověřuje druhým klientem. Do té doby zůstává mimo smlouvu.
 
 ## Neplánuje se
 

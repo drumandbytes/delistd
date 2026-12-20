@@ -15,7 +15,7 @@ Ana sürüm, çünkü aşağıdaki iki madde de [kararlılık sözleşmesinin](h
 - Güncelleme “yeni sürümü indir” olur, neyin değiştiğine dair bir notla gelir ve artık yeni bir uygulama sürümü gerektirmez.
 - Yeni bir liste çıktığını bildiren isteğe bağlı bir bildirim. Varsayılan olarak kapalıdır ve bir kez sorar. Açarsanız uygulama günde en fazla bir kez küçük bir dosya indirir ve [gizlilik sayfası](/tr/privacy/) bunu belirtir. Bildirim olmadan, güncelleme düğmesine basmadıkça hiçbir yere bağlanılmaz.
 
-**MCP sunucusu deneysel olmaktan çıkıyor.** `delistd mcp`, araç adları ve argümanları birkaç küçük sürüm boyunca değişmeden kaldığında kararlı olur. O zamana kadar sözleşmenin dışında kalır.
+**MCP sunucusu deneysel olmaktan çıkıyor.** `delistd mcp`, bir testle kilitlendiğinde ve bir sürüm boyunca dayandığında kararlı olur: bir yüzey testi ve bir şema taşınabilirlik testi araç adlarını, argümanları ve şemaları sabitler, bir CI işi de onu ikinci bir istemciyle denetler. O zamana kadar sözleşmenin dışında kalır.
 
 ## Planlanmayanlar
 
