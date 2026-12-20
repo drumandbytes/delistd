@@ -28,29 +28,30 @@ Stačí krátky e-mail. Musí:
    GDPR** a žiadate vymazanie všetkých osobných údajov, ktoré sa vás týkajú.
 3. **Žiadať písomné potvrdenie**, keď bude vymazanie hotové.
 4. Voliteľne uviesť **článok 19**: sprostredkovateľ musí o vymazaní informovať
-   aj všetky strany, ktorým vaše údaje predal alebo poskytol, a ak o to
-   požiadate, musí tieto subjekty uviesť.
+   každého príjemcu, ktorému vaše údaje poskytol, pokiaľ sa to neukáže ako
+   nemožné alebo si to nevyžaduje neprimerané úsilie, a ak o to požiadate,
+   musí týchto príjemcov uviesť.
 
-Dôvod uvádzať nemusíte. „Údaje už nie sú potrebné na účel, na ktorý sa
-získali“ a „namietam proti spracúvaniu“ (článok 17 ods. 1 písm. a) a c))
+Dôvod uvádzať nemusíte. „Údaje už nie sú potrebné na účely, na ktoré sa
+získavali“ a „namietam proti spracúvaniu“ (článok 17 ods. 1 písm. a) a c))
 platia pre sprostredkovateľa štandardne.
 
-Šablóna `gdpr` v Delistd pokrýva všetko vyššie. Ak ho chcete poslať sami,
-spustite `delistd draft <broker-id>` (alebo otvorte stránku **Email** vo
+Šablóna `gdpr` v Delistd pokrýva všetko uvedené vyššie. Ak chcete žiadosť poslať sami,
+spustite `delistd draft <broker-id>` (alebo otvorte stránku **E-mail** vo
 webovom rozhraní) a výsledok vložte do svojho poštového klienta.
 
-## Komu ho poslať
+## Komu ju poslať
 
 Na adresu sprostredkovateľa pre ochranu súkromia alebo osobných údajov.
-[Adresár sprostredkovateľov](/brokers/) uvádza adresu, ktorú má Delistd pri
+[Adresár sprostredkovateľov](/sk/brokers/) uvádza adresu, ktorú má Delistd pri
 každom z nich; ak sprostredkovateľ prijíma žiadosti len cez webový formulár
 alebo samostatný portál, zobrazí sa namiesto toho tento odkaz. Použiť ich
 formulár je v poriadku; zákonná lehota je rovnaká.
 
 ## Overenie totožnosti
 
-Sprostredkovateľ vás môže požiadať o potvrdenie totožnosti pred konaním
-(článok 12 ods. 6), ale žiadosť musí byť **primeraná**. Potvrdenie e-mailovej
+Sprostredkovateľ vás môže požiadať o potvrdenie totožnosti skôr, než začne
+konať (článok 12 ods. 6), ale takáto žiadosť musí byť **primeraná**. Potvrdenie e-mailovej
 adresy, ktorú už má, alebo zhoda niekoľkých údajov z vášho záznamu je
 rozumná. Úplná kópia pasu zvyčajne nie; ak už doklad totožnosti posielate,
 začierňte fotografiu, číslo dokladu a všetky polia, ktoré nie sú potrebné na
@@ -66,8 +67,8 @@ ktorý vám skutočne trvá odpovedať na primeranú žiadosť o overenie.
 - Odpoveďou sa rozumie vecná odpoveď, „hotovo“ alebo odôvodnené odmietnutie,
   nie automatické potvrdenie prijatia.
 - Ak žiadosť odmietnu, celkom či sčasti, musia vám povedať **prečo**, akú
-  výnimku uplatňujú a že sa môžete obrátiť na dozorný orgán a na súd.
-- Nesmú si účtovať poplatok, pokiaľ žiadosť nie je „zjavne nedôvodná alebo
+  výnimku uplatňujú a že môžete podať sťažnosť dozornému orgánu a obrátiť sa na súd.
+- Nesmú si účtovať poplatok, pokiaľ žiadosť nie je „zjavne neopodstatnená alebo
   neprimeraná“; jedna bežná žiadosť o vymazanie nie je ani jedno.
 
 ## Výnimky, ktoré môže sprostredkovateľ zákonne uplatniť
@@ -76,13 +77,13 @@ ktorý vám skutočne trvá odpovedať na primeranú žiadosť o overenie.
 vašej žiadosti, ak sú ešte potrebné na:
 
 - uplatnenie práva na slobodu prejavu a práva na informácie;
-- splnenie zákonnej povinnosti alebo úlohy vykonávanej vo verejnom záujme;
-- archivačné účely vo verejnom záujme, na vedecký alebo historický výskum či
-  na štatistické účely;
-- určenie, výkon alebo obhajobu právnych nárokov.
+- splnenie zákonnej povinnosti alebo úlohy realizovanej vo verejnom záujme;
+- účely archivácie vo verejnom záujme, účely vedeckého alebo historického
+  výskumu či štatistické účely;
+- preukazovanie, uplatňovanie alebo obhajovanie právnych nárokov.
 
 V prípade sprostredkovateľa údajov tieto výnimky takmer nikdy nepokrývajú
-samotný marketingový profil alebo profil z vyhľadávača osôb. Ak sa niektorá
+samotný marketingový profil alebo profil zo stránky na vyhľadávanie osôb. Ak sa niektorá
 uplatní, požiadajte ho, aby presne uviedol, ktorých údajov sa týka, a aby
 ostatné vymazal.
 

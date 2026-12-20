@@ -13,7 +13,7 @@ Delistd beží na vašom vlastnom počítači. Váš profil, sprostredkovatelia,
 
 Nám sa neodosiela nič. Neexistuje žiadny účet, žiadna synchronizácia, žiadna telemetria a v ceste nie je žiadny náš server. Nevedeli by sme vám povedať, koľko ľudí Delistd používa ani ktorým sprostredkovateľom písali, pretože nič z toho nikdy nedostávame.
 
-Nie je to sľub o našich zámeroch; je to vlastnosť toho, ako je to postavené, a môžete si to overiť v zdrojovom kóde.
+Vyplýva to z toho, ako je nástroj postavený, a môžete si to overiť v zdrojovom kóde.
 
 ### Čo opúšťa váš počítač
 
@@ -21,8 +21,8 @@ Toto sú jediné spojenia, ktoré Delistd nadväzuje. Každé je vidieť v zdroj
 
 | Kam | Čo dostane | Kedy |
 | --- | --- | --- |
-| Váš poskytovateľ e-mailu | Žiadosti o vymazanie, ktoré odosielate (SMTP), a prihlásenie na čítanie odpovedí (IMAP) | Keď odosielate alebo hľadáte odpovede |
-| Dátoví sprostredkovatelia | Samotná žiadosť: vaše meno a údaje, ktoré ste zadali, e-mailom z vašej vlastnej schránky. Formuláre na odhlásenie a potvrdzovacie odkazy sa otvárajú na webe sprostredkovateľa | Keď odosielate, vypĺňate formulár alebo potvrdzujete odkaz |
+| Váš poskytovateľ e-mailu | Žiadosti o odstránenie, ktoré odosielate (SMTP), a prihlásenie na čítanie odpovedí (IMAP) | Keď odosielate alebo hľadáte odpovede |
+| Sprostredkovatelia údajov | Samotná žiadosť: vaše meno a údaje, ktoré ste zadali, e-mailom z vašej vlastnej schránky. Formuláre na odhlásenie a potvrdzovacie odkazy sa otvárajú na webe sprostredkovateľa | Keď odosielate, vypĺňate formulár alebo potvrdzujete odkaz |
 | GitHub (`raw.githubusercontent.com`) | Stiahnutie verejného zoznamu sprostredkovateľov. Žiadne vaše údaje; požiadavka uvádza iba `delistd-update-brokers` | Iba keď spustíte `update-brokers` alebo stlačíte tlačidlo v Nastaveniach |
 | Microsoft | Prihlásenie pre účty Outlook.com, Hotmail a Live | Pri prihlásení a pri obnove tokenu |
 | Váš AI asistent | Čo vracajú nástroje, ak spustíte `delistd mcp` a schválite dávku | Iba kým beží `delistd mcp` |
@@ -48,7 +48,7 @@ Ani jedno nenastavuje cookies, nepoužíva identifikátor naprieč webmi ani
 neukladá vašu IP adresu. Nemáme spôsob, ako vás v nich jednotlivo označiť, čo
 je aj dôvod, prečo tu nie je cookie lišta, cez ktorú by ste museli klikať.
 
-Pri poskytovaní tejto stránky sa podieľa jeden sprostredkovateľ:
+Na poskytovaní tejto stránky sa podieľa jeden sprostredkovateľ v zmysle GDPR (subjekt, ktorý spracúva údaje v našom mene, nie sprostredkovateľ údajov):
 
 | Kto | Čo vidí | Prečo |
 | --- | --- | --- |
@@ -92,7 +92,7 @@ faktúr, pretože to vyžaduje zákon (článok 6 ods. 1 písm. c)).
 ## Vaše práva
 
 O vás z tohto webu nemáme žiadne osobné údaje; neukladá sa nič okrem
-súhrnných počtov a toho, čo si ponechajú vyššie uvedení sprostredkovatelia vo
+súhrnných počtov a toho, čo si ponechá vyššie uvedený sprostredkovateľ v zmysle GDPR vo
 svojich vlastných záznamoch. Nemáme teda čo z vašich údajov exportovať ani
 vymazať.
 

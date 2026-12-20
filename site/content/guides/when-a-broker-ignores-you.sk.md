@@ -10,7 +10,7 @@ Väčšina sprostredkovateľov vyhovie, hneď ako žiadosť dorazí: prácu urob
 - GDPR (EÚ/EHP): jeden mesiac odo dňa, keď prevádzkovateľ žiadosť dostal.
   Predĺžiteľná najviac o ďalšie dva mesiace, len ak vás o tom s uvedením
   dôvodov informoval v rámci prvého mesiaca.
-- Britské UK GDPR: rovnako, jeden mesiac, predĺžiteľný o dva.
+- UK GDPR: rovnako, jeden mesiac, predĺžiteľný o dva.
 - CCPA (Kalifornia): 45 dní, jedenkrát predĺžiteľné na celkovo 90 s
   oznámením.
 - Zákony ostatných amerických štátov: zvyčajne 45 dní (niekde 30), často s
@@ -25,7 +25,7 @@ odmietnutia.
 Spustite `delistd export`. Vytvorí jeden dokument na sprostredkovateľa: čo sa
 odoslalo a kedy, kópiu žiadosti, každú odpoveď a jej dátum, aktuálnu fázu
 spracovania a výslovný zoznam prevádzkovateľov, ktorí sú **po lehote bez vecnej
-odpovede**. `--format html` sa dá čisto vytlačiť do PDF a priložiť k sťažnosti.
+odpovede**. Lehota plynie od prvého odoslania po poslednej vecnej odpovedi sprostredkovateľa; automatické opätovné odoslania ju nespúšťajú odznova. `--format html` sa dá čisto vytlačiť do PDF a priložiť k sťažnosti.
 
 Sťažnosť je silnejšia, ak dokážete preukázať:
 
@@ -36,7 +36,7 @@ Sťažnosť je silnejšia, ak dokážete preukázať:
 - pri odmietnutí: uvedený dôvod, aby ste mohli vysvetliť, prečo neobstojí.
 
 `delistd export` zostaví všetko okrem surového potvrdenia o doručení od vášho
-poskytovateľa pošty; uchovajte aj to.
+poskytovateľa e-mailu; uchovajte aj to.
 
 ## 3. Vyberte správny dozorný orgán
 
@@ -64,14 +64,14 @@ Každý úrad prijíma sťažnosti bezplatne, väčšina cez online formulár. U
 - názov sprostredkovateľa a (ak ju poznáte) jeho adresu;
 - čo ste žiadali a kedy a že ste sa odvolávali na článok 17;
 - čo urobili alebo neurobili, s dátumami;
-- PDF z `delistd export` a svoje poštové záznamy ako prílohy;
+- PDF z `delistd export` a svoje e-mailové záznamy ako prílohy;
 - čo chcete: príkaz, aby vaše údaje vymazali a potvrdili to.
 
 Právnika nepotrebujete a nemusíte preukázať konkrétnu ujmu.
 
 ## 5. Čo očakávať
 
-- Úrad vás musí do troch mesiacov informovať o postupe a ak mlčí alebo prípad
+- Úrad vás musí do troch mesiacov informovať o pokroku a ak mlčí alebo prípad
   zamietne bez dobrého dôvodu, môžete ho napadnúť na súde (článok 78).
 - Výsledky siahajú od listu sprostredkovateľovi (často samo osebe stačí) cez
   záväzný príkaz na vymazanie až po pokutu.
@@ -79,9 +79,9 @@ Právnika nepotrebujete a nemusíte preukázať konkrétnu ujmu.
   sťažnosť je však sama o sebe tlakom na spoločnosť a mnohí sprostredkovatelia
   individuálnu žiadosť vybavia hneď, ako úrad nadviaže kontakt.
 
-## 6. Odškodnenie
+## 6. Náhrada škody
 
-Článok 82 GDPR dáva právo na odškodnenie za majetkovú *aj* nemajetkovú ujmu
+Článok 82 GDPR dáva právo na náhradu škody za majetkovú *aj* nemajetkovú ujmu
 (vrátane duševnej tiesne) spôsobenú porušením. Nároky sa uplatňujú cez bežné
 občianske súdy vašej krajiny, často v zjednodušenom konaní. Sumy priznané za
 jednu ignorovanú žiadosť o vymazanie sú skromné, no možnosť existuje.

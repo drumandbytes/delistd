@@ -11,11 +11,11 @@ Hlavné vydanie, pretože oba body nižšie sa stanú súčasťou [zmluvy o stab
 
 **Zoznam sprostredkovateľov ako dátové vydanie.** Dnes je zoznam súbor YAML sťahovaný z hlavnej vetvy. Plán:
 
-- Zoznam sprostredkovateľov, kontrolný zoznam na mazanie účtov a zoznam úradov na ochranu osobných údajov sa budú vydávať ako datované, verziované a podpísané vydania. YAML zostane zdrojom, ktorý upravujú prispievatelia; CI z neho zostaví kompaktný balík.
+- Zoznam sprostredkovateľov, kontrolný zoznam na zmazanie účtov a zoznam úradov na ochranu osobných údajov sa budú vydávať ako datované, verziované a podpísané vydania. YAML zostane zdrojom, ktorý upravujú prispievatelia; CI z neho zostaví kompaktný balík.
 - Aktualizácia bude „stiahnuť nové vydanie“ s poznámkou, čo sa zmenilo, a už nebude potrebovať novú verziu aplikácie.
 - Voliteľné upozornenie, že vyšiel nový zoznam. Je predvolene vypnuté a opýta sa raz. Zapnutie znamená, že aplikácia stiahne jeden malý súbor najviac raz denne, a [stránka o súkromí](/sk/privacy/) to uvedie. Bez neho sa nič nekontaktuje, kým nestlačíte tlačidlo aktualizácie.
 
-**Server MCP už nie je experimentálny.** `delistd mcp` sa stane stabilným, keď názvy nástrojov a argumenty vydržia niekoľko menších vydaní bez zmeny. Dovtedy zostáva mimo zmluvy.
+**Server MCP opustí experimentálnu fázu.** `delistd mcp` sa stane stabilným, keď názvy nástrojov a argumenty vydržia niekoľko menších vydaní bez zmeny. Dovtedy zostáva mimo zmluvy.
 
 ## Neplánuje sa
 
@@ -31,5 +31,5 @@ Hlavné vydanie, pretože oba body nižšie sa stanú súčasťou [zmluvy o stab
 ## Nedávno vydané
 
 - Odpovede žiadajúce mobilné reklamné ID sa označujú a môžete odpovedať bez toho, aby ste ho poslali komukoľvek inému (3.5).
-- Kontrolný zoznam na mazanie účtov s odkazom na stránku na vymazanie každej služby.
+- Kontrolný zoznam na zmazanie účtov s odkazom na vlastnú stránku každej služby na zmazanie účtu.
 - [Interaktívna ukážka](/try/sk/) s vymyslenými údajmi, v 35 jazykoch.

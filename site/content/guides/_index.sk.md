@@ -4,4 +4,4 @@ description: "Ako dosiahnuť, aby vás sprostredkovatelia údajov vymazali: zák
 ---
 
 Stručné praktické návody, ako uplatniť svoje právo na vymazanie. Stránky
-jednotlivých sprostredkovateľov nájdete v [adresári sprostredkovateľov](/brokers/).
+jednotlivých sprostredkovateľov nájdete v [adresári sprostredkovateľov](/sk/brokers/).
