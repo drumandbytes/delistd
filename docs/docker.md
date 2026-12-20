@@ -200,7 +200,7 @@ Use one of these instead:
 
 - **In-app scheduler**: keep `docker compose up -d` running and click
   Settings → Automation → "Run while this app is open" (`schedule.enabled: true`).
-  `serve` runs a cycle every 6 hours; `restart: unless-stopped` in
+  `serve` runs a cycle every `schedule.interval_hours` hours (6 by default); `restart: unless-stopped` in
   `compose.yaml` keeps it running across reboots.
 - **Host cron**: `docker compose -f /path/to/delistd/compose.yaml run --rm delistd auto --once`.
 

@@ -131,7 +131,7 @@ kubectl exec deploy/delistd -c delistd -- /usr/local/bin/delistd fill --pending
   file locking. Use block storage (a `ReadWriteOnce` disk). Don't put it on
   NFS or SMB.
 - **Scheduling.** Turn on Settings → Automation → "Run while this app is open"
-  in the web UI: with one replica the pod runs a cycle every 6 hours. A
+  in the web UI: with one replica the pod runs a cycle every `schedule.interval_hours` hours (6 by default). A
   `CronJob` running `delistd auto --once` would need the same volume, which a
   `ReadWriteOnce` claim can't share with the running pod (unless both land on
   one node), and it can't unlock a passphrase-protected config.
