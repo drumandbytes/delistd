@@ -68,7 +68,6 @@
  "Also list brokers that only handle countries other than your profile's. Send to All ignores this.": "Εμφάνιση και των μεσιτών που χειρίζονται μόνο άλλες χώρες από αυτήν του προφίλ σας. Το «Αποστολή σε όλους» το αγνοεί.",
  "Amazon SES (send only)": "Amazon SES (μόνο αποστολή)",
  "An AI agent prepared these batches. Nothing is sent or opened until you approve one here, or run <a/>. Each approval works once, for {} minutes.": "Ένας πράκτορας AI ετοίμασε αυτές τις παρτίδες. Τίποτα δεν στέλνεται ή ανοίγει μέχρι να εγκρίνετε μία εδώ ή να εκτελέσετε <a/>. Κάθε έγκριση ισχύει μία φορά, για {} λεπτά.",
- "An OS schedule installed under the old Eraser name is still set up, but the <a/> command is gone in {}.{}, so it no longer runs. Use <b>Schedule with my OS</b> below to replace it.": "Ένας προγραμματισμός του λειτουργικού που εγκαταστάθηκε με το παλιό όνομα Eraser είναι ακόμη ενεργός, αλλά η εντολή <a/> δεν υπάρχει πλέον στο {}.{}, οπότε δεν εκτελείται πια. Χρησιμοποιήστε το <b>Προγραμματισμός από το λειτουργικό μου</b> παρακάτω για να τον αντικαταστήσετε.",
  "An extra gate on your stored mail passwords": "Ένα επιπλέον επίπεδο προστασίας για τους αποθηκευμένους κωδικούς αλληλογραφίας σας",
  "App password": "Κωδικός εφαρμογής",
  "App, Bridge or SMTP password": "Κωδικός εφαρμογής, Bridge ή SMTP",
@@ -826,5 +825,8 @@
  "{}% of brokers contacted": "Έγινε επικοινωνία με το {}% των μεσιτών",
  "{},{}+ Data Brokers": "{}.{}+ μεσίτες δεδομένων",
  "· {} hidden - they only handle countries other than <a/>": "· {} κρυφοί - χειρίζονται μόνο χώρες εκτός από <a/>",
- "← Back to Action Needed": "← Πίσω στις απαιτούμενες ενέργειες"
+ "← Back to Action Needed": "← Πίσω στις απαιτούμενες ενέργειες",
+ "An OS schedule installed under the old Eraser name is still set up, but the <a/> command is gone in {}.{}, so it no longer runs. Use <b>Schedule with my OS</b> below to replace it. Delistd {}.{} stops detecting it.": "Ένας προγραμματισμός του λειτουργικού που εγκαταστάθηκε με το παλιό όνομα Eraser είναι ακόμη ενεργός, αλλά η εντολή <a/> δεν υπάρχει πλέον στο {}.{}, οπότε δεν εκτελείται πια. Χρησιμοποιήστε το <b>Προγραμματισμός από το λειτουργικό μου</b> παρακάτω για να τον αντικαταστήσετε. Το Delistd {}.{} δεν θα τον εντοπίζει πλέον.",
+ "Global is checked together with other regions, which today reaches every broker. In Delistd {}.{} global stops matching every broker, so EU plus global will behave like EU only. Uncheck global if you meant only EU. Global brokers are already included for any region set.": "Το global είναι επιλεγμένο μαζί με άλλες περιοχές, κάτι που σήμερα καλύπτει όλους τους μεσίτες. Στο Delistd {}.{} το global δεν θα ταιριάζει πλέον με όλους τους μεσίτες, οπότε ΕΕ συν global θα συμπεριφέρεται σαν μόνο ΕΕ. Καταργήστε την επιλογή global αν εννοούσατε μόνο την ΕΕ. Οι παγκόσμιοι μεσίτες περιλαμβάνονται ήδη για οποιονδήποτε συνδυασμό περιοχών.",
+ "Your data is in <a/>. Delistd {}.{} only looks in <b/>, so move it before upgrading: <c/>": "Τα δεδομένα σας βρίσκονται στο <a/>. Το Delistd {}.{} ψάχνει μόνο στο <b/>, γι' αυτό μετακινήστε τα πριν από την αναβάθμιση: <c/>"
 }

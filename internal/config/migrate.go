@@ -13,6 +13,7 @@ import (
 	"gopkg.in/yaml.v3"
 
 	"github.com/drumandbytes/delistd/internal/country"
+	"github.com/drumandbytes/delistd/internal/deprecate"
 	"github.com/drumandbytes/delistd/internal/fsutil"
 )
 
@@ -63,13 +64,13 @@ func maskPasswords(doc []byte) []byte {
 // holds the lock, and the lock is not reentrant, so a busy lock means "skip
 // the write, the next Load retries", never a wait. Under the lock the file is
 // re-read: if another process changed it since, this copy is stale.
-func migrateFrom1x(path string, orig []byte, cfg *Config, plaintextSecrets, persist bool) {
-	changed := plaintextSecrets
+func migrateFrom1x(path string, orig []byte, cfg *Config, plaintextSecrets, persist bool) (saved bool) {
+	changed, layout := plaintextSecrets, false
 	var legacy struct {
 		Profile Profile `yaml:"profile"`
 	}
 	if len(cfg.Profiles) == 0 && yaml.Unmarshal(orig, &legacy) == nil && !reflect.ValueOf(legacy.Profile).IsZero() {
-		cfg.Profiles, changed = []NamedProfile{{ID: DefaultProfileID, Profile: legacy.Profile}}, true
+		cfg.Profiles, changed, layout = []NamedProfile{{ID: DefaultProfileID, Profile: legacy.Profile}}, true, true
 	}
 	for i := range cfg.Profiles {
 		p := &cfg.Profiles[i]
@@ -82,35 +83,42 @@ func migrateFrom1x(path string, orig []byte, cfg *Config, plaintextSecrets, pers
 			continue
 		}
 		if code != p.Country {
-			p.Country, changed = code, true
+			p.Country, changed, layout = code, true, true
 		}
 	}
+	if layout && !persist {
+		deprecate.Warn(os.Stderr, "config-1x", deprecate.Config1xUnsaved)
+	}
 	if !changed || !persist {
-		return
+		return false
 	}
 	release, ok, err := fsutil.TryLock(lockPath(path))
 	if err != nil || !ok {
-		return
+		return false
 	}
 	defer release()
 	if cur, err := os.ReadFile(path); err != nil || !bytes.Equal(cur, orig) {
-		return
+		return false
 	}
 	bak := path + ".1x.bak"
 	if _, err := os.Stat(bak); err != nil {
 		masked := maskPasswords(orig)
 		if masked == nil {
 			fmt.Fprintf(os.Stderr, "WARNING: could not back up config before migrating it from 1.x; leaving it unchanged\n")
-			return
+			return false
 		}
 		if err := os.WriteFile(bak, masked, 0600); err != nil {
 			fmt.Fprintf(os.Stderr, "WARNING: could not back up config before migrating it from 1.x: %v\n", err)
-			return
+			return false
 		}
 	}
 	if err := Save(path, cfg); err != nil {
 		fmt.Fprintf(os.Stderr, "WARNING: could not save the migrated config: %v\n", err)
-		return
+		return false
 	}
 	fmt.Fprintf(os.Stderr, "Upgraded %s from 1.x (country codes, encrypted passwords). The original is kept as %s with passwords blanked.\n", filepath.Base(path), filepath.Base(bak))
+	if layout {
+		deprecate.Warn(os.Stderr, "config-1x", deprecate.Config1x)
+	}
+	return true
 }

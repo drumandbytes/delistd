@@ -4,6 +4,7 @@
 package config
 
 import (
+	"bytes"
 	"errors"
 	"fmt"
 	"io/fs"
@@ -16,6 +17,7 @@ import (
 	"gopkg.in/yaml.v3"
 
 	"github.com/drumandbytes/delistd/internal/datadir"
+	"github.com/drumandbytes/delistd/internal/deprecate"
 	"github.com/drumandbytes/delistd/internal/fsutil"
 )
 
@@ -109,8 +111,14 @@ func load(path string, decrypt bool) (*Config, error) {
 	}
 
 	cfg.applyDefaults()
-	plaintext := cfg.decryptPasswords(decrypt)
-	migrateFrom1x(path, raw, &cfg, plaintext, decrypt)
+	plaintext, legacyKey := cfg.decryptPasswords(decrypt)
+	saved := migrateFrom1x(path, raw, &cfg, plaintext, decrypt)
+	if legacyKey && !saved && !reencryptLegacy(path, raw, &cfg) {
+		deprecate.Warn(os.Stderr, "legacy-key", deprecate.LegacyKey)
+	}
+	if deprecate.GlobalWithOthers(cfg.Options.Regions) {
+		deprecate.Warn(os.Stderr, "global-regions", deprecate.GlobalRegions)
+	}
 	cfg.applyInboxDefaults()
 	return &cfg, nil
 }
@@ -136,16 +144,17 @@ func (c *Config) applyDefaults() {
 
 // decryptPasswords turns each stored password into plaintext in memory (when
 // decrypt is set; one that can't be decrypted stays encrypted) and reports whether any was stored unencrypted (a legacy
-// file, to be re-saved encrypted). Passphrase-protected values stay as they
+// file, to be re-saved encrypted) or any was sealed with the pre-rename key. Passphrase-protected values stay as they
 // are until Reveal.
-func (c *Config) decryptPasswords(decrypt bool) (foundPlaintext bool) {
+func (c *Config) decryptPasswords(decrypt bool) (foundPlaintext, foundLegacyKey bool) {
 	c.eachSecret(func(p *string) {
 		switch {
 		case *p != "" && !isEncrypted(*p):
 			foundPlaintext = true
 		case !decrypt, strings.HasPrefix(*p, secretPrefixV2):
 		default:
-			plain, err := decryptSecret(*p)
+			plain, legacy, err := decryptSecretFlag(*p)
+			foundLegacyKey = foundLegacyKey || legacy
 			if err != nil {
 				// keep the ciphertext: blanking it would let the next Save
 				// erase the password for good (say the machine ID read failed
@@ -156,7 +165,7 @@ func (c *Config) decryptPasswords(decrypt bool) (foundPlaintext bool) {
 			*p = plain
 		}
 	})
-	return foundPlaintext
+	return foundPlaintext, foundLegacyKey
 }
 
 // applyInboxDefaults fills the server settings of the shared inbox and of each
@@ -271,4 +280,28 @@ func (c *Config) Validate() error {
 		return nil // nothing is sent, so no mail account is needed
 	}
 	return validateEmailConfig(c.Email)
+}
+
+// reencryptLegacy re-saves a config whose passwords opened only with the
+// pre-rename key, so they are sealed under the current one. It reports whether
+// that happened; a read-only, busy, changed or passphrase-protected config is
+// left alone.
+func reencryptLegacy(path string, orig []byte, cfg *Config) bool {
+	if cfg.PassphraseProtected {
+		return false
+	}
+	f, err := os.OpenFile(path, os.O_WRONLY, 0)
+	if err != nil {
+		return false
+	}
+	_ = f.Close()
+	release, ok, err := fsutil.TryLock(lockPath(path))
+	if err != nil || !ok {
+		return false
+	}
+	defer release()
+	if cur, err := os.ReadFile(path); err != nil || !bytes.Equal(cur, orig) {
+		return false
+	}
+	return Save(path, cfg) == nil
 }

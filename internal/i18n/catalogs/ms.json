@@ -68,7 +68,6 @@
  "Also list brokers that only handle countries other than your profile's. Send to All ignores this.": "Senaraikan juga broker yang hanya mengendalikan negara selain negara profil anda. Hantar kepada Semua tidak mengambil kira ini.",
  "Amazon SES (send only)": "Amazon SES (hantar sahaja)",
  "An AI agent prepared these batches. Nothing is sent or opened until you approve one here, or run <a/>. Each approval works once, for {} minutes.": "Ejen AI menyediakan kelompok ini. Tiada apa-apa dihantar atau dibuka sehingga anda meluluskan satu di sini, atau menjalankan <a/>. Setiap kelulusan hanya sah sekali, selama {} minit.",
- "An OS schedule installed under the old Eraser name is still set up, but the <a/> command is gone in {}.{}, so it no longer runs. Use <b>Schedule with my OS</b> below to replace it.": "Jadual OS yang dipasang di bawah nama lama Eraser masih ditetapkan, tetapi arahan <a/> telah dibuang dalam {}.{}, jadi ia tidak lagi berjalan. Gunakan <b>Jadualkan dengan OS saya</b> di bawah untuk menggantikannya.",
  "An extra gate on your stored mail passwords": "Lapisan tambahan untuk kata laluan e-mel anda yang disimpan",
  "App password": "Kata laluan apl",
  "App, Bridge or SMTP password": "Kata laluan apl, Bridge atau SMTP",
@@ -826,5 +825,8 @@
  "{}% of brokers contacted": "{}% broker dihubungi",
  "{},{}+ Data Brokers": "{},{}+ Broker Data",
  "· {} hidden - they only handle countries other than <a/>": "· {} disembunyikan - ia hanya mengendalikan negara selain <a/>",
- "← Back to Action Needed": "← Kembali ke Tindakan Diperlukan"
+ "← Back to Action Needed": "← Kembali ke Tindakan Diperlukan",
+ "An OS schedule installed under the old Eraser name is still set up, but the <a/> command is gone in {}.{}, so it no longer runs. Use <b>Schedule with my OS</b> below to replace it. Delistd {}.{} stops detecting it.": "Jadual OS yang dipasang di bawah nama lama Eraser masih ditetapkan, tetapi arahan <a/> telah dibuang dalam {}.{}, jadi ia tidak lagi berjalan. Gunakan <b>Jadualkan dengan OS saya</b> di bawah untuk menggantikannya. Delistd {}.{} tidak lagi mengesannya.",
+ "Global is checked together with other regions, which today reaches every broker. In Delistd {}.{} global stops matching every broker, so EU plus global will behave like EU only. Uncheck global if you meant only EU. Global brokers are already included for any region set.": "Global yang ditandai bersama wilayah lain kini merangkumi setiap broker. Dalam Delistd {}.{}, global tidak lagi sepadan dengan setiap broker, jadi EU ditambah global akan berkelakuan seperti EU sahaja. Nyahtanda global jika anda hanya maksudkan EU. Broker global sudah disertakan untuk sebarang set wilayah.",
+ "Your data is in <a/>. Delistd {}.{} only looks in <b/>, so move it before upgrading: <c/>": "Data anda berada di <a/>. Delistd {}.{} hanya mencari di <b/>, jadi alihkannya sebelum menaik taraf: <c/>"
 }

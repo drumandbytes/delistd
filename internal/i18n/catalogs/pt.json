@@ -68,7 +68,6 @@
  "Also list brokers that only handle countries other than your profile's. Send to All ignores this.": "Liste também corretores que tratam apenas de países diferentes dos do seu perfil. Enviar a todos ignora esta opção.",
  "Amazon SES (send only)": "Amazon SES (apenas envio)",
  "An AI agent prepared these batches. Nothing is sent or opened until you approve one here, or run <a/>. Each approval works once, for {} minutes.": "Um agente de IA preparou estes lotes. Nada é enviado ou aberto até aprovar um aqui, ou executar <a/>. Cada aprovação funciona uma só vez, durante {} minutos.",
- "An OS schedule installed under the old Eraser name is still set up, but the <a/> command is gone in {}.{}, so it no longer runs. Use <b>Schedule with my OS</b> below to replace it.": "Uma agenda do SO instalada com o nome antigo Eraser ainda está configurada, mas o comando <a/> deixou de existir na versão {}.{}, pelo que já não é executada. Use <b>Agendar com o meu SO</b> abaixo para a substituir.",
  "An extra gate on your stored mail passwords": "Uma barreira extra para as palavras-passe do seu correio guardadas",
  "App password": "Palavra-passe da aplicação",
  "App, Bridge or SMTP password": "Palavra-passe da aplicação, do Bridge ou SMTP",
@@ -826,5 +825,8 @@
  "{}% of brokers contacted": "{}% dos corretores contactados",
  "{},{}+ Data Brokers": "{}{} corretores de dados",
  "· {} hidden - they only handle countries other than <a/>": "· {} ocultos – só tratam de países diferentes de <a/>",
- "← Back to Action Needed": "← Voltar a Ação necessária"
+ "← Back to Action Needed": "← Voltar a Ação necessária",
+ "An OS schedule installed under the old Eraser name is still set up, but the <a/> command is gone in {}.{}, so it no longer runs. Use <b>Schedule with my OS</b> below to replace it. Delistd {}.{} stops detecting it.": "Uma agenda do SO instalada com o nome antigo Eraser ainda está configurada, mas o comando <a/> deixou de existir na versão {}.{}, pelo que já não é executada. Use <b>Agendar com o meu SO</b> abaixo para a substituir. O Delistd {}.{} deixa de o detetar.",
+ "Global is checked together with other regions, which today reaches every broker. In Delistd {}.{} global stops matching every broker, so EU plus global will behave like EU only. Uncheck global if you meant only EU. Global brokers are already included for any region set.": "O global está selecionado em conjunto com outras regiões, o que hoje abrange todos os corretores. No Delistd {}.{}, o global deixa de corresponder a todos os corretores, pelo que UE mais global passará a comportar-se como apenas UE. Desmarque o global se pretendia apenas a UE. Os corretores globais já estão incluídos para qualquer conjunto de regiões.",
+ "Your data is in <a/>. Delistd {}.{} only looks in <b/>, so move it before upgrading: <c/>": "Os seus dados estão em <a/>. O Delistd {}.{} só procura em <b/>, pelo que deve movê-los antes de atualizar: <c/>"
 }

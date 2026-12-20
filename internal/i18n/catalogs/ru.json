@@ -68,7 +68,6 @@
  "Also list brokers that only handle countries other than your profile's. Send to All ignores this.": "Показывать также брокеров, которые работают только со странами, отличными от страны вашего профиля. Для «Отправить всем» этот параметр не действует.",
  "Amazon SES (send only)": "Amazon SES (только отправка)",
  "An AI agent prepared these batches. Nothing is sent or opened until you approve one here, or run <a/>. Each approval works once, for {} minutes.": "Эти пакеты подготовил ИИ-агент. Ничего не отправляется и не открывается, пока вы не одобрите пакет здесь или не выполните <a/>. Каждое одобрение действует один раз, {} мин.",
- "An OS schedule installed under the old Eraser name is still set up, but the <a/> command is gone in {}.{}, so it no longer runs. Use <b>Schedule with my OS</b> below to replace it.": "Расписание ОС, установленное под старым названием Eraser, всё ещё настроено, но команды <a/> в версии {}.{} больше нет, поэтому оно не запускается. Замените его с помощью <b>Расписание в моей ОС</b> ниже.",
  "An extra gate on your stored mail passwords": "Дополнительная защита сохранённых паролей к почте",
  "App password": "Пароль приложения",
  "App, Bridge or SMTP password": "Пароль приложения, Bridge или SMTP",
@@ -826,5 +825,8 @@
  "{}% of brokers contacted": "Уведомлено {}% брокеров",
  "{},{}+ Data Brokers": "{}{}+ брокеров данных",
  "· {} hidden - they only handle countries other than <a/>": "· скрыто: {} - они принимают запросы только из других стран (не <a/>)",
- "← Back to Action Needed": "← Назад к разделу «Требуется действие»"
+ "← Back to Action Needed": "← Назад к разделу «Требуется действие»",
+ "An OS schedule installed under the old Eraser name is still set up, but the <a/> command is gone in {}.{}, so it no longer runs. Use <b>Schedule with my OS</b> below to replace it. Delistd {}.{} stops detecting it.": "Расписание ОС, установленное под старым названием Eraser, всё ещё настроено, но команды <a/> в версии {}.{} больше нет, поэтому оно не запускается. Замените его с помощью <b>Расписание в моей ОС</b> ниже. Delistd {}.{} перестанет его обнаруживать.",
+ "Global is checked together with other regions, which today reaches every broker. In Delistd {}.{} global stops matching every broker, so EU plus global will behave like EU only. Uncheck global if you meant only EU. Global brokers are already included for any region set.": "Параметр «global» выбран вместе с другими регионами, и сегодня это охватывает всех брокеров. В Delistd {}.{} «global» перестанет соответствовать всем брокерам, поэтому ЕС плюс global будет работать как только ЕС. Снимите отметку с global, если Вы имели в виду только ЕС. Глобальные брокеры уже включены для любого набора регионов.",
+ "Your data is in <a/>. Delistd {}.{} only looks in <b/>, so move it before upgrading: <c/>": "Ваши данные находятся в <a/>. Delistd {}.{} ищет только в <b/>, поэтому перенесите их перед обновлением: <c/>"
 }

@@ -68,7 +68,6 @@
  "Also list brokers that only handle countries other than your profile's. Send to All ignores this.": "Affichez aussi les courtiers qui ne traitent que des pays autres que celui de votre profil. Envoyer à tous n'en tient pas compte.",
  "Amazon SES (send only)": "Amazon SES (envoi uniquement)",
  "An AI agent prepared these batches. Nothing is sent or opened until you approve one here, or run <a/>. Each approval works once, for {} minutes.": "Un agent IA a préparé ces lots. Rien n'est envoyé ni ouvert tant que vous n'en approuvez pas un ici, ou que vous n'exécutez pas <a/>. Chaque approbation n'est valable qu'une fois, pendant {} minutes.",
- "An OS schedule installed under the old Eraser name is still set up, but the <a/> command is gone in {}.{}, so it no longer runs. Use <b>Schedule with my OS</b> below to replace it.": "Une planification du système installée sous l'ancien nom Eraser est toujours active, mais la commande <a/> n'existe plus dans {}.{}, elle ne s'exécute donc plus. Utilisez <b>Planifier avec mon système</b> ci-dessous pour la remplacer.",
  "An extra gate on your stored mail passwords": "Une protection supplémentaire pour vos mots de passe de messagerie enregistrés",
  "App password": "Mot de passe d'application",
  "App, Bridge or SMTP password": "Mot de passe d'application, de Bridge ou SMTP",
@@ -826,5 +825,8 @@
  "{}% of brokers contacted": "{} % des courtiers contactés",
  "{},{}+ Data Brokers": "Plus de {} {} courtiers en données",
  "· {} hidden - they only handle countries other than <a/>": "· {} masqués - ils ne traitent que des pays autres que <a/>",
- "← Back to Action Needed": "← Retour à Action requise"
+ "← Back to Action Needed": "← Retour à Action requise",
+ "An OS schedule installed under the old Eraser name is still set up, but the <a/> command is gone in {}.{}, so it no longer runs. Use <b>Schedule with my OS</b> below to replace it. Delistd {}.{} stops detecting it.": "Une planification du système installée sous l'ancien nom Eraser est toujours active, mais la commande <a/> n'existe plus dans {}.{}, elle ne s'exécute donc plus. Utilisez <b>Planifier avec mon système</b> ci-dessous pour la remplacer. Delistd {}.{} ne la détectera plus.",
+ "Global is checked together with other regions, which today reaches every broker. In Delistd {}.{} global stops matching every broker, so EU plus global will behave like EU only. Uncheck global if you meant only EU. Global brokers are already included for any region set.": "Global est coché avec d'autres régions, ce qui couvre aujourd'hui tous les courtiers. Dans Delistd {}.{}, global ne correspondra plus à tous les courtiers : UE plus global se comportera comme UE seule. Décochez global si vous ne visiez que l'UE. Les courtiers globaux sont déjà inclus pour n'importe quel ensemble de régions.",
+ "Your data is in <a/>. Delistd {}.{} only looks in <b/>, so move it before upgrading: <c/>": "Vos données se trouvent dans <a/>. Delistd {}.{} ne cherche que dans <b/> ; déplacez-les avant la mise à jour : <c/>"
 }

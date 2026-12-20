@@ -68,7 +68,6 @@
  "Also list brokers that only handle countries other than your profile's. Send to All ignores this.": "اعرض أيضًا الوسطاء الذين يتعاملون فقط مع دول غير دولة ملفك الشخصي. لا يتأثر «إرسال إلى الجميع» بهذا الخيار.",
  "Amazon SES (send only)": "Amazon SES (للإرسال فقط)",
  "An AI agent prepared these batches. Nothing is sent or opened until you approve one here, or run <a/>. Each approval works once, for {} minutes.": "أعدّ وكيل ذكاء اصطناعي هذه الدفعات. لا يُرسَل أو يُفتح أي شيء حتى توافق على إحداها هنا أو تشغّل <a/>. تعمل كل موافقة مرة واحدة فقط، ولمدة {} دقيقة.",
- "An OS schedule installed under the old Eraser name is still set up, but the <a/> command is gone in {}.{}, so it no longer runs. Use <b>Schedule with my OS</b> below to replace it.": "لا تزال جدولة نظام التشغيل المثبّتة باسم Eraser القديم قائمة، لكن الأمر <a/> لم يعد موجودًا في {}.{}، لذا لم يعد يعمل. استخدم <b>الجدولة عبر نظام التشغيل</b> أدناه لاستبدالها.",
  "An extra gate on your stored mail passwords": "بوابة إضافية لكلمات مرور بريدك المخزّنة",
  "App password": "كلمة مرور التطبيق",
  "App, Bridge or SMTP password": "كلمة مرور التطبيق أو Bridge أو SMTP",
@@ -826,5 +825,8 @@
  "{}% of brokers contacted": "{}% من الوسطاء تم التواصل معهم",
  "{},{}+ Data Brokers": "أكثر من {},{} وسيط بيانات",
  "· {} hidden - they only handle countries other than <a/>": "· {} مخفي - يتعاملون فقط مع دول غير <a/>",
- "← Back to Action Needed": "← العودة إلى إجراء مطلوب"
+ "← Back to Action Needed": "← العودة إلى إجراء مطلوب",
+ "An OS schedule installed under the old Eraser name is still set up, but the <a/> command is gone in {}.{}, so it no longer runs. Use <b>Schedule with my OS</b> below to replace it. Delistd {}.{} stops detecting it.": "لا تزال جدولة نظام التشغيل المثبّتة باسم Eraser القديم قائمة، لكن الأمر <a/> لم يعد موجودًا في {}.{}، لذا لم يعد يعمل. استخدم <b>الجدولة عبر نظام التشغيل</b> أدناه لاستبدالها. لن يعود Delistd {}.{} يكتشفها.",
+ "Global is checked together with other regions, which today reaches every broker. In Delistd {}.{} global stops matching every broker, so EU plus global will behave like EU only. Uncheck global if you meant only EU. Global brokers are already included for any region set.": "يُحدَّد global مع مناطق أخرى، وهذا يشمل اليوم كل الوسطاء. في Delistd {}.{} لن يطابق global كل الوسطاء، فيصبح الاتحاد الأوروبي مع global مثل الاتحاد الأوروبي وحده. ألغِ تحديد global إذا كنتم تقصدون الاتحاد الأوروبي فقط. الوسطاء العالميون مشمولون أصلًا لأي مجموعة مناطق.",
+ "Your data is in <a/>. Delistd {}.{} only looks in <b/>, so move it before upgrading: <c/>": "بياناتكم موجودة في <a/>. لا يبحث Delistd {}.{} إلا في <b/>، لذا انقلوها قبل الترقية: <c/>"
 }

@@ -68,7 +68,6 @@
  "Also list brokers that only handle countries other than your profile's. Send to All ignores this.": "同时列出只处理您档案所属国家以外其他国家的经纪商。“发送给全部”会忽略此项。",
  "Amazon SES (send only)": "Amazon SES（仅发送）",
  "An AI agent prepared these batches. Nothing is sent or opened until you approve one here, or run <a/>. Each approval works once, for {} minutes.": "这些批次由 AI 代理准备。在您于此处批准某一批次或运行 <a/> 之前，不会发送或打开任何内容。每次批准仅一次有效，有效期 {} 分钟。",
- "An OS schedule installed under the old Eraser name is still set up, but the <a/> command is gone in {}.{}, so it no longer runs. Use <b>Schedule with my OS</b> below to replace it.": "以旧名称 Eraser 安装的系统定时任务仍然存在，但 <a/> 命令在 {}.{} 中已被移除，因此它不再运行。请使用下方的<b>由我的操作系统定时运行</b>来替换它。",
  "An extra gate on your stored mail passwords": "为已保存的邮箱密码增加一道保护",
  "App password": "应用专用密码",
  "App, Bridge or SMTP password": "应用专用密码、Bridge 密码或 SMTP 密码",
@@ -826,5 +825,8 @@
  "{}% of brokers contacted": "已联系 {}% 的经纪商",
  "{},{}+ Data Brokers": "{},{}+ 家数据经纪商",
  "· {} hidden - they only handle countries other than <a/>": "· 已隐藏 {} 个 - 它们只处理 <a/> 以外的国家/地区",
- "← Back to Action Needed": "← 返回需要处理"
+ "← Back to Action Needed": "← 返回需要处理",
+ "An OS schedule installed under the old Eraser name is still set up, but the <a/> command is gone in {}.{}, so it no longer runs. Use <b>Schedule with my OS</b> below to replace it. Delistd {}.{} stops detecting it.": "以旧名称 Eraser 安装的系统定时任务仍然存在，但 <a/> 命令在 {}.{} 中已被移除，因此它不再运行。请使用下方的<b>由我的操作系统定时运行</b>来替换它。 Delistd {}.{} 将不再检测到它。",
+ "Global is checked together with other regions, which today reaches every broker. In Delistd {}.{} global stops matching every broker, so EU plus global will behave like EU only. Uncheck global if you meant only EU. Global brokers are already included for any region set.": "global 与其他地区一同被勾选，目前这会覆盖所有经纪商。在 Delistd {}.{} 中，global 不再匹配所有经纪商，因此 EU 加 global 的效果将与仅 EU 相同。如果您只想选择 EU，请取消勾选 global。无论选择哪个地区组合，global 经纪商本来就已包含在内。",
+ "Your data is in <a/>. Delistd {}.{} only looks in <b/>, so move it before upgrading: <c/>": "您的数据位于 <a/>。Delistd {}.{} 只会在 <b/> 中查找，因此请在升级前移动：<c/>"
 }

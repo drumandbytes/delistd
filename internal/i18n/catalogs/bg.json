@@ -68,7 +68,6 @@
  "Also list brokers that only handle countries other than your profile's. Send to All ignores this.": "Показвайте и брокери, които обработват само други държави освен тази на вашия профил. „Изпратете до всички“ не отчита това.",
  "Amazon SES (send only)": "Amazon SES (само изпращане)",
  "An AI agent prepared these batches. Nothing is sent or opened until you approve one here, or run <a/>. Each approval works once, for {} minutes.": "AI агент е подготвил тези пакети. Нищо не се изпраща или отваря, докато не одобрите един тук или не изпълните <a/>. Всяко одобрение важи веднъж, за {} минути.",
- "An OS schedule installed under the old Eraser name is still set up, but the <a/> command is gone in {}.{}, so it no longer runs. Use <b>Schedule with my OS</b> below to replace it.": "План на ОС, инсталиран под старото име Eraser, все още е настроен, но командата <a/> вече не съществува във версия {}.{}, затова не се изпълнява. Използвайте <b>Планирайте чрез ОС</b> по-долу, за да го замените.",
  "An extra gate on your stored mail passwords": "Допълнителна защита за запазените ви пароли за пощата",
  "App password": "Парола за приложение",
  "App, Bridge or SMTP password": "Парола за приложение, Bridge или SMTP",
@@ -826,5 +825,8 @@
  "{}% of brokers contacted": "Изпратена е заявка до {}% от брокерите",
  "{},{}+ Data Brokers": "{} {}+ брокери на данни",
  "· {} hidden - they only handle countries other than <a/>": "· {} скрити - те обработват само държави, различни от <a/>",
- "← Back to Action Needed": "← Обратно към „Нужно действие“"
+ "← Back to Action Needed": "← Обратно към „Нужно действие“",
+ "An OS schedule installed under the old Eraser name is still set up, but the <a/> command is gone in {}.{}, so it no longer runs. Use <b>Schedule with my OS</b> below to replace it. Delistd {}.{} stops detecting it.": "План на ОС, инсталиран под старото име Eraser, все още е настроен, но командата <a/> вече не съществува във версия {}.{}, затова не се изпълнява. Използвайте <b>Планирайте чрез ОС</b> по-долу, за да го замените. Delistd {}.{} вече няма да го открива.",
+ "Global is checked together with other regions, which today reaches every broker. In Delistd {}.{} global stops matching every broker, so EU plus global will behave like EU only. Uncheck global if you meant only EU. Global brokers are already included for any region set.": "Global е отбелязано заедно с други региони, което днес обхваща всички брокери. В Delistd {}.{} global вече няма да съвпада с всички брокери, така че ЕС плюс global ще се държи като само ЕС. Махнете отметката от global, ако сте имали предвид само ЕС. Глобалните брокери вече са включени при всеки избор на региони.",
+ "Your data is in <a/>. Delistd {}.{} only looks in <b/>, so move it before upgrading: <c/>": "Данните ви са в <a/>. Delistd {}.{} търси само в <b/>, затова ги преместете преди надграждането: <c/>"
 }

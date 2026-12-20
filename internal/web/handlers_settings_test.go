@@ -509,3 +509,37 @@ func TestSettingsEnglishCopyDrivesTheDraftPreview(t *testing.T) {
 		t.Errorf("combined letter missing from the draft:\n%s", got)
 	}
 }
+
+func TestSettingsGlobalRegionsNote(t *testing.T) {
+	page := func(regions []string) string {
+		cfg := testConfig()
+		cfg.Options.Regions = regions
+		return do(t, newTestServer(t, cfg), http.MethodGet, "/settings", false).Body.String()
+	}
+	const global = "stops matching every broker"
+	if b := page([]string{"eu", "global"}); !strings.Contains(b, global) {
+		t.Error("eu+global should show the note")
+	}
+	for _, r := range [][]string{nil, {"global"}, {"eu"}} {
+		if strings.Contains(page(r), global) {
+			t.Errorf("regions %v must not show the note", r)
+		}
+	}
+}
+
+func TestSettingsEraserDirNote(t *testing.T) {
+	page := func(dataDir string) string {
+		s := newTestServer(t, testConfig())
+		if dataDir != "" {
+			s.dataDir = dataDir
+		}
+		return do(t, s, http.MethodGet, "/settings", false).Body.String()
+	}
+	const eraser = "Your data is in"
+	if !strings.Contains(page(filepath.Join(t.TempDir(), ".eraser")), eraser) {
+		t.Error("~/.eraser should show the note")
+	}
+	if strings.Contains(page(""), eraser) {
+		t.Error("a current data dir must not show the note")
+	}
+}

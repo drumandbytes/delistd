@@ -68,7 +68,6 @@
  "Also list brokers that only handle countries other than your profile's. Send to All ignores this.": "プロファイルの国以外のみを扱うブローカーも一覧に表示します。「すべてに送信」ではこの設定は無視されます。",
  "Amazon SES (send only)": "Amazon SES(送信専用)",
  "An AI agent prepared these batches. Nothing is sent or opened until you approve one here, or run <a/>. Each approval works once, for {} minutes.": "AI エージェントがこれらのバッチを準備しました。ここで承認するか <a/> を実行するまで、何も送信も開封もされません。各承認は 1 回のみ有効で、有効時間は {} 分です。",
- "An OS schedule installed under the old Eraser name is still set up, but the <a/> command is gone in {}.{}, so it no longer runs. Use <b>Schedule with my OS</b> below to replace it.": "旧名称 Eraser でインストールされた OS のスケジュールはまだ設定されていますが、<a/> コマンドは {}.{} で廃止されたため、実行されません。下の<b>OS でスケジュールする</b>で置き換えてください。",
  "An extra gate on your stored mail passwords": "保存されたメールパスワードの追加の保護",
  "App password": "アプリパスワード",
  "App, Bridge or SMTP password": "アプリ、Bridge または SMTP のパスワード",
@@ -826,5 +825,8 @@
  "{}% of brokers contacted": "連絡済みのブローカー {}%",
  "{},{}+ Data Brokers": "{},{}社以上のデータブローカー",
  "· {} hidden - they only handle countries other than <a/>": "· {} 件を非表示 - <a/> 以外の国のみを扱っています",
- "← Back to Action Needed": "← 「要対応」に戻る"
+ "← Back to Action Needed": "← 「要対応」に戻る",
+ "An OS schedule installed under the old Eraser name is still set up, but the <a/> command is gone in {}.{}, so it no longer runs. Use <b>Schedule with my OS</b> below to replace it. Delistd {}.{} stops detecting it.": "旧名称 Eraser でインストールされた OS のスケジュールはまだ設定されていますが、<a/> コマンドは {}.{} で廃止されたため、実行されません。下の<b>OS でスケジュールする</b>で置き換えてください。 Delistd {}.{} ではこれを検出しなくなります。",
+ "Global is checked together with other regions, which today reaches every broker. In Delistd {}.{} global stops matching every broker, so EU plus global will behave like EU only. Uncheck global if you meant only EU. Global brokers are already included for any region set.": "global を他のリージョンと一緒にチェックすると、現在はすべてのブローカーが対象になります。Delistd {}.{} では global がすべてのブローカーに一致しなくなるため、EU と global の組み合わせは EU のみの場合と同じ動作になります。EU だけを意図していた場合は global のチェックを外してください。グローバルのブローカーは、どのリージョン設定でもすでに含まれています。",
+ "Your data is in <a/>. Delistd {}.{} only looks in <b/>, so move it before upgrading: <c/>": "データは <a/> にあります。Delistd {}.{} は <b/> しか検索しないため、アップグレードする前に移動してください: <c/>"
 }

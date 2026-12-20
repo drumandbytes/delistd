@@ -68,7 +68,6 @@
  "Also list brokers that only handle countries other than your profile's. Send to All ignores this.": "Prikažite i posrednike koji obrađuju samo druge države od države vašeg profila. Pošaljite svima to zanemaruje.",
  "Amazon SES (send only)": "Amazon SES (samo slanje)",
  "An AI agent prepared these batches. Nothing is sent or opened until you approve one here, or run <a/>. Each approval works once, for {} minutes.": "AI agent pripremio je ove skupine. Ništa se ne šalje niti otvara dok jednu od njih ne odobrite ovdje ili ne pokrenete <a/>. Svako odobrenje vrijedi jednom, {} min.",
- "An OS schedule installed under the old Eraser name is still set up, but the <a/> command is gone in {}.{}, so it no longer runs. Use <b>Schedule with my OS</b> below to replace it.": "OS-ov raspored instaliran pod starim nazivom Eraser i dalje postoji, ali naredba <a/> više ne postoji u verziji {}.{}, pa se ne izvršava. Upotrijebite <b>Zakažite putem mog OS-a</b> u nastavku da ga zamijenite.",
  "An extra gate on your stored mail passwords": "Dodatna zaštita vaših spremljenih lozinki za e-poštu",
  "App password": "Lozinka aplikacije",
  "App, Bridge or SMTP password": "Lozinka aplikacije, Bridgea ili SMTP-a",
@@ -826,5 +825,8 @@
  "{}% of brokers contacted": "{}% kontaktiranih posrednika",
  "{},{}+ Data Brokers": "{}.{}+ posrednika podataka",
  "· {} hidden - they only handle countries other than <a/>": "· {} skriveno - obrađuju samo druge zemlje, ne državu <a/>",
- "← Back to Action Needed": "← Natrag na Potrebnu radnju"
+ "← Back to Action Needed": "← Natrag na Potrebnu radnju",
+ "An OS schedule installed under the old Eraser name is still set up, but the <a/> command is gone in {}.{}, so it no longer runs. Use <b>Schedule with my OS</b> below to replace it. Delistd {}.{} stops detecting it.": "OS-ov raspored instaliran pod starim nazivom Eraser i dalje postoji, ali naredba <a/> više ne postoji u verziji {}.{}, pa se ne izvršava. Upotrijebite <b>Zakažite putem mog OS-a</b> u nastavku da ga zamijenite. Delistd {}.{} ga više neće prepoznavati.",
+ "Global is checked together with other regions, which today reaches every broker. In Delistd {}.{} global stops matching every broker, so EU plus global will behave like EU only. Uncheck global if you meant only EU. Global brokers are already included for any region set.": "Globalno je označeno zajedno s drugim regijama, što danas obuhvaća sve posrednike. U Delistdu {}.{} globalno više neće obuhvaćati sve posrednike, pa će EU plus globalno raditi kao samo EU. Poništite oznaku globalno ako ste mislili samo na EU. Globalni posrednici već su uključeni za bilo koji skup regija.",
+ "Your data is in <a/>. Delistd {}.{} only looks in <b/>, so move it before upgrading: <c/>": "Vaši podaci nalaze se u <a/>. Delistd {}.{} traži samo u <b/>, stoga ih premjestite prije nadogradnje: <c/>"
 }

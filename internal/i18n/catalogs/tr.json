@@ -68,7 +68,6 @@
  "Also list brokers that only handle countries other than your profile's. Send to All ignores this.": "Yalnızca profilinizdekinden farklı ülkelerle ilgilenen aracıları da listeleyin. Tümüne Gönderin bunu yok sayar.",
  "Amazon SES (send only)": "Amazon SES (yalnızca gönderim)",
  "An AI agent prepared these batches. Nothing is sent or opened until you approve one here, or run <a/>. Each approval works once, for {} minutes.": "Bu toplu işlemleri bir yapay zekâ ajanı hazırladı. Birini burada onaylayana veya <a/> komutunu çalıştırana kadar hiçbir şey gönderilmez ya da açılmaz. Her onay yalnızca bir kez, {} dakika boyunca geçerlidir.",
- "An OS schedule installed under the old Eraser name is still set up, but the <a/> command is gone in {}.{}, so it no longer runs. Use <b>Schedule with my OS</b> below to replace it.": "Eski Eraser adıyla kurulmuş bir işletim sistemi zamanlaması hâlâ duruyor, ancak <a/> komutu {}.{} sürümünde kaldırıldığı için artık çalışmıyor. Değiştirmek için aşağıdaki <b>İşletim sistemimle zamanlayın</b> seçeneğini kullanın.",
  "An extra gate on your stored mail passwords": "Kayıtlı posta parolalarınız için ek bir kapı",
  "App password": "Uygulama parolası",
  "App, Bridge or SMTP password": "Uygulama, Bridge veya SMTP parolası",
@@ -826,5 +825,8 @@
  "{}% of brokers contacted": "Aracıların %{} kadarına ulaşıldı",
  "{},{}+ Data Brokers": "{}.{}+ Veri Aracısı",
  "· {} hidden - they only handle countries other than <a/>": "· {} gizli – yalnızca <a/> dışındaki ülkelerle ilgilenirler",
- "← Back to Action Needed": "← Eylem Gerekli'ye Dönün"
+ "← Back to Action Needed": "← Eylem Gerekli'ye Dönün",
+ "An OS schedule installed under the old Eraser name is still set up, but the <a/> command is gone in {}.{}, so it no longer runs. Use <b>Schedule with my OS</b> below to replace it. Delistd {}.{} stops detecting it.": "Eski Eraser adıyla kurulmuş bir işletim sistemi zamanlaması hâlâ duruyor, ancak <a/> komutu {}.{} sürümünde kaldırıldığı için artık çalışmıyor. Değiştirmek için aşağıdaki <b>İşletim sistemimle zamanlayın</b> seçeneğini kullanın. Delistd {}.{} bunu artık algılamaz.",
+ "Global is checked together with other regions, which today reaches every broker. In Delistd {}.{} global stops matching every broker, so EU plus global will behave like EU only. Uncheck global if you meant only EU. Global brokers are already included for any region set.": "Global, diğer bölgelerle birlikte işaretli; bu bugün her aracıya ulaşır. Delistd {}.{} sürümünde global artık her aracıyla eşleşmez, dolayısıyla EU artı global yalnızca EU gibi davranır. Yalnızca EU'yu kastettiyseniz global işaretini kaldırın. Global araçlar, herhangi bir bölge kümesi için zaten dahildir.",
+ "Your data is in <a/>. Delistd {}.{} only looks in <b/>, so move it before upgrading: <c/>": "Verileriniz <a/> içinde. Delistd {}.{} yalnızca <b/> içine bakar; bu yüzden yükseltmeden önce taşıyın: <c/>"
 }

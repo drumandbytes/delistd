@@ -68,7 +68,6 @@
  "Also list brokers that only handle countries other than your profile's. Send to All ignores this.": "Birta einnig gagnamiðlara sem sinna aðeins öðrum löndum en landi prófílsins þíns. Senda til allra hunsar þetta.",
  "Amazon SES (send only)": "Amazon SES (aðeins sending)",
  "An AI agent prepared these batches. Nothing is sent or opened until you approve one here, or run <a/>. Each approval works once, for {} minutes.": "Gervigreindarfulltrúi útbjó þessar lotur. Ekkert er sent eða opnað fyrr en þú samþykkir lotu hér, eða keyrir <a/>. Hvert samþykki gildir einu sinni, í {} mínútur.",
- "An OS schedule installed under the old Eraser name is still set up, but the <a/> command is gone in {}.{}, so it no longer runs. Use <b>Schedule with my OS</b> below to replace it.": "Tímasetning stýrikerfis sem var sett upp undir gamla nafninu Eraser er enn til staðar, en skipunin <a/> er horfin í {}.{}, svo hún keyrir ekki lengur. Notaðu <b>Tímasetja með stýrikerfinu mínu</b> hér að neðan til að skipta henni út.",
  "An extra gate on your stored mail passwords": "Aukalás á vistuð tölvupóstlykilorð þín",
  "App password": "Forritslykilorð",
  "App, Bridge or SMTP password": "Forrits-, Bridge- eða SMTP-lykilorð",
@@ -826,5 +825,8 @@
  "{}% of brokers contacted": "Haft samband við {}% gagnamiðlara",
  "{},{}+ Data Brokers": "{}.{}+ gagnamiðlarar",
  "· {} hidden - they only handle countries other than <a/>": "· {} faldir - þeir sinna aðeins öðrum löndum en <a/>",
- "← Back to Action Needed": "← Til baka í Aðgerða þörf"
+ "← Back to Action Needed": "← Til baka í Aðgerða þörf",
+ "An OS schedule installed under the old Eraser name is still set up, but the <a/> command is gone in {}.{}, so it no longer runs. Use <b>Schedule with my OS</b> below to replace it. Delistd {}.{} stops detecting it.": "Tímasetning stýrikerfis sem var sett upp undir gamla nafninu Eraser er enn til staðar, en skipunin <a/> er horfin í {}.{}, svo hún keyrir ekki lengur. Notaðu <b>Tímasetja með stýrikerfinu mínu</b> hér að neðan til að skipta henni út. Delistd {}.{} greinir hana ekki lengur.",
+ "Global is checked together with other regions, which today reaches every broker. In Delistd {}.{} global stops matching every broker, so EU plus global will behave like EU only. Uncheck global if you meant only EU. Global brokers are already included for any region set.": "Alþjóðlegt valið ásamt öðrum svæðum nær í dag til allra gagnamiðlara. Í Delistd {}.{} samsvarar global ekki lengur öllum gagnamiðlurum, þannig að ESB plús global hegðar sér eins og ESB eitt og sér. Taktu hakið af global ef þú áttir aðeins við ESB. Alþjóðlegir gagnamiðlarar eru nú þegar með fyrir hvaða svæðisstillingu sem er.",
+ "Your data is in <a/>. Delistd {}.{} only looks in <b/>, so move it before upgrading: <c/>": "Gögnin þín eru í <a/>. Delistd {}.{} leitar aðeins í <b/>, svo færðu þau áður en þú uppfærir: <c/>"
 }
