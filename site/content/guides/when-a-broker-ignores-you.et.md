@@ -1,6 +1,6 @@
 ---
 title: "Kui vahendaja teid eirab"
-description: "Kui andmevahendaja eirab teie taotlust: tähtajad, hoitavad tõendid ja kuidas järelevalveasutusele kaevata, ning mida oodata."
+description: "Kui andmevahendaja eirab teie taotlust: tähtajad, tõendid, mida alles hoida, kuidas esitada kaebus järelevalveasutusele ja mida oodata."
 ---
 
 Enamik vahendajaid täidab taotluse, kui see on kohale jõudnud: töö teevad ära taotlus ise ja vastutus, mille see tekitab. Mõned ei tee, ja see on eskaleerimise tee.
@@ -25,13 +25,13 @@ keeldumiseta.
 Käivitage `delistd export`. See koostab iga vahendaja kohta ühe dokumendi:
 mis saadeti ja millal, taotluse koopia, iga vastus ja selle kuupäev, praegune
 töövoo etapp ning selge nimekiri vastutavatest töötlejatest, kes on **tähtajast
-mööda ja ilma sisulise vastuseta**. `--format html` prindib puhtalt PDF-iks,
+mööda ja ilma sisulise vastuseta**. Tähtaega arvestatakse esimesest saatmisest pärast vahendaja viimast sisulist vastust; automaatsed kordussaatmised seda uuesti ei käivita. `--format html` prindib puhtalt PDF-iks,
 mille saab kaebusele lisada.
 
 Kaebus on tugevam, kui saate näidata:
 
 - algset taotlust (kuupäev, adressaat, täistekst);
-- tõendit, et see jõudis kohale (mittetagasi põrganud kiri või vastus, mis seda
+- tõendit, et see jõudis kohale (kiri ei põrganud tagasi, või vastus, mis seda
   tsiteerib);
 - igasugust kättesaamiskinnitust või osalist vastust kuupäevadega;
 - kuupäeva, mil tähtaeg möödus;
@@ -62,11 +62,11 @@ on teie. [Andmekaitseasutuste leht](/et/authorities/) loetleb need kõik;
 
 Iga asutus võtab kaebusi vastu tasuta, enamik veebivormi kaudu. Lisage:
 
-- oma andmed ja kontaktid;
+- oma isiku- ja kontaktandmed;
 - vahendaja nimi ja (kui teada) aadress;
 - mida te küsisite ja millal ning et tuginesite artiklile 17;
 - mida nad tegid või ei teinud, kuupäevadega;
-- `delistd export` PDF ja oma e-posti andmed manusena;
+- `delistd export` PDF ja oma e-kirjavahetus manustena;
 - mida te soovite: korraldust, et nad teie andmed kustutaksid ja seda
   kinnitaksid.
 
@@ -74,13 +74,13 @@ Advokaati ei ole vaja ja te ei pea olema kannatanud konkreetset kahju.
 
 ## 5. Mida oodata
 
-- Asutus peab teile edusammudest teatama kolme kuu jooksul ja te võite
-  selle kohtus vaidlustada (artikkel 78), kui ta vaikib või jätab asja
-  ilma põhjendatud aluseta lahendamata.
+- Asutus peab teid kaebuse menetlemise käigust teavitama kolme kuu jooksul ja te võite
+  pöörduda tema vastu kohtusse (artikkel 78), kui ta vaikib või jätab kaebuse
+  mõjuva põhjuseta käsitlemata.
 - Tulemused ulatuvad kirjast vahendajale (sageli üksi piisav) siduva
   kustutamiskorralduseni ja trahvini.
 - Enamik asutusi on aeglased; juhtumid võivad võtta ühest mitme aastani.
-  Kuid pooleli kaebus on ettevõttele ise surveks ja paljud vahendajad
+  Kuid menetluses olev kaebus on ettevõttele juba iseenesest surve ja paljud vahendajad
   lahendavad üksiku taotluse, niipea kui asutus ühendust võtab.
 
 ## 6. Hüvitis
@@ -109,8 +109,8 @@ alusel.
   ([privacy.ca.gov/drop](https://privacy.ca.gov/drop/)). Vahendajad on
   pidanud taotlusi töötlema alates 1. augustist 2026 ja neil on 90 päeva
   kustutamiseks pärast kokkulangevuse leidmist. Kasutage seda esimesena ning
-  tagaajage seejärel üksikuid vahendajaid, kes teid eiravad.
+  võtke seejärel eraldi ette vahendajad, kes teid eiravad.
 
 ---
 
-*Miski sellest ei ole õigusnõu. Te vastutate selle eest, mida igale asutusele esitate.*
+*Miski sellest ei ole õigusnõu. Te vastutate ise selle eest, mida ükskõik millisele asutusele esitate.*

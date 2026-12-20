@@ -17,13 +17,13 @@ Delistd töötab teie enda arvutis. See leht selgitab, mida see hoiab, mida saad
 
 ## Mis salvestatakse
 
-Teie profiil, seaded ja ajalugu on failid kaustas `~/.delistd`. Seadistusfaili saate lugeda ainult teie. E-posti paroolid krüptitakse teie masinaga ja kasutajaga seotud võtmega, nii et kopeeritud fail mujal ei tööta. Võite lisada paroolifraasi; pärast seda ei saa paroole ilma selleta dekrüptida ja kui selle unustate, taastamist ei ole. Teie märked kontode kustutamise kontrollnimekirjas hoitakse ajaloo andmebaasis, mitte kunagi seadistusfailis.
+Teie profiil, seaded ja ajalugu on failid kaustas `~/.delistd`. Seadistusfaili saate lugeda ainult teie. E-posti paroolid krüpteeritakse teie masinaga ja kasutajaga seotud võtmega, nii et kopeeritud fail mujal ei tööta. Võite lisada salasõnafraasi; pärast seda ei saa paroole ilma selleta dekrüpteerida ja kui selle unustate, taastamist ei ole. Teie märked kontode kustutamise kontrollnimekirjas hoitakse ajaloo andmebaasis, mitte kunagi seadistusfailis.
 
 ## Veebiliides
 
 See kuulab ainult localhosti ja sisselogimist ei ole. See lükkab tagasi päringud teistele hostinimedele ja teiste veebisaitide algatatud päringud. Kui käitate seda konteineris, avaldage port ainult aadressil `127.0.0.1`.
 
-## Vastustesse ei usaldata
+## Vastuseid ei usaldata
 
 - Vastus, mis kõlab nagu „tehtud“ või „meil pole teie kohta andmeid“, muudab taotluse olekut ainult siis, kui vastuvõttev meiliserver kinnitas saatja (õnnestunud DMARC- või DKIM-tulemus) või vastus tsiteerib teie saadetud sõnumit. Vastasel juhul see säilitatakse lugemiseks ja märgitakse ülevaatamiseks.
 - Sellise tõenduseta tagasipõrketeadet ei kasutata kunagi vahendaja aadressi automaatseks eemaldamiseks.

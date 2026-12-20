@@ -7,8 +7,8 @@ See juhend on mõeldud inimestele, kes ei ole kunagi käsurida ega ise majutatav
 Delistd töötab teie enda arvutis ja meil ei ole selle jaoks serverit. Kuhu teie andmed lähevad:
 
 - **Teie e-posti pakkuja** (Gmail jne): saab Delistdi saadetud kirjad ja lubab sel teie rakenduse parooliga vastuseid lugeda.
-- **Andmevahendajad**: saavad teie kustutamistaotlused, mis sisaldavad teie nime ja kõiki teie sisestatud andmeid. Selles ongi tööriista mõte. Loobumisvormid ja kinnituslingid avavad samuti vahendajate veebisaite.
-- **GitHub**: ainult siis, kui klõpsate "update broker list" (või käivitate `delistd update-brokers`), ja siis laadib Delistd alla avaliku faili. Teie andmeid ei saadeta.
+- **Andmevahendajad**: saavad teie kustutamistaotlused, mis sisaldavad teie nime ja kõiki teie sisestatud andmeid. Loobumisvormid ja kinnituslingid avavad samuti vahendajate veebisaite.
+- **GitHub**: ainult siis, kui klõpsate „Uuenda andmevahendajate nimekirja“ (või käivitate `delistd update-brokers`), ja siis laadib Delistd alla avaliku faili. Teie andmeid ei saadeta.
 - **Teie tehisintellekti agent**: ainult siis, kui lülitate sisse eksperimentaalse [MCP funktsiooni](mcp.md).
 
 Delistdi projektile ei lähe midagi ning jälgimist ega telemeetriat ei ole.
@@ -21,7 +21,7 @@ Vajate:
 - E-posti aadressi, millelt olete nõus saatma (Gmail, iCloud, Fastmail ja teised töötavad). Delistd saadab iga kustutamistaotluse sealt, nii et vahendajate vastused jõuavad teie sisendkausta.
 - Oma nime ja, kui soovite, et vahendajad teid usaldusväärselt leiaksid, oma postiaadressi.
 
-Te **ei pea** oskama programmeerida.
+Te ei pea oskama programmeerida.
 
 ## Samm 1: Otsustage, kuidas e-kirjad saadetakse
 
@@ -34,11 +34,11 @@ Delistd võib e-kirjad teie eest saata või anda need teile endale saatmiseks. V
 | Vaev vahendaja kohta | Puudub, täisautomaatne | Avage, vaadake üle ja saatke iga kiri käsitsi |
 | Sobib | Enamikule inimestest | Inimestele, kes ei anna ühelegi tööriistale e-posti juurdepääsu |
 
-Kui valite "saadan ise", liikuge edasi [Sammu 5](#samm-5-käivitage-seadistusviisard) juurde ja valige e-posti lehel valik **Skip**. Kuidas see töötab, vaadake jaotisest [Käsitsi saatmine](#käsitsi-saatmine).
+Kui valite "saadan ise", liikuge edasi [Sammu 5](#samm-5-käivitage-seadistusviisard) juurde ja valige e-posti lehel valik **Jäta vahele**. Kuidas see töötab, vaadake jaotisest [Käsitsi saatmine](#käsitsi-saatmine).
 
 ## Samm 2: Hankige rakenduse parool (Gmail)
 
-Paljud küsivad: "Kas ma pean sisestama oma Google'i parooli?" Ei. Delistd küsib **rakenduse parooli**, eraldi 16-märgilist parooli, mille Google loob ühe rakenduse jaoks. See saab ainult kirju saata ja lugeda, te võite selle igal ajal kustutada ning teie tegelik Google'i parool jääb privaatseks.
+Delistd ei küsi teie Google'i parooli. See küsib **rakenduse parooli**, eraldi 16-märgilist parooli, mille Google loob ühe rakenduse jaoks. See saab ainult kirju saata ja lugeda, te võite selle igal ajal kustutada ning teie tegelik Google'i parool jääb privaatseks.
 
 Delistd ei kasuta "Sign in with Google" (OAuth). Google nõuab selleks rakenduse ülevaatust, mida ise majutatav avatud lähtekoodiga tööriist ei saa mõistlikult läbida. Rakenduse parool on toetatud alternatiiv.
 
@@ -93,55 +93,55 @@ Kui brauser ei avane ise, avage **<http://localhost:8080>**. See aadress tööta
 
 Leht juhatab teid läbi kolme ekraani.
 
-**1. Welcome.** Klõpsake **Get Started**. Kui eelistate mõnda teist keelt, vahetab lehe jaluse valija kogu liidese keelt (35 keelt, vt [languages.md](languages.md)); valik jäetakse teie brauseris meelde.
+**1. Tere tulemast.** Klõpsake **Alusta**. Kui eelistate mõnda teist keelt, vahetab lehe jaluse valija kogu liidese keelt (35 keelt, vt [languages.md](languages.md)); valik jäetakse teie brauseris meelde.
 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-et-dark.webp">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-et-light.webp" alt="Ekraan Your Information" width="420">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-et-light.webp" alt="Ekraan „Teie andmed“" width="420">
 </picture>
 
-**2. Your Information.** Sisestage oma nimi, e-posti aadress ja ideaalis ka aadress ja riik. Vahendajad seovad taotlused kirjetega nende järgi, seega mida täpsemad need on, seda rohkem kirjeid leitakse. See jääb teie arvutisse. Valikulised väljad (telefon, sünniaeg, varasemad nimed) aitavad, kuid ei ole kohustuslikud.
+**2. Teie andmed.** Sisestage oma nimi, e-posti aadress ja ideaalis ka aadress ja riik. Vahendajad seovad taotlused kirjetega nende järgi, seega mida täpsemad need on, seda rohkem kirjeid leitakse. See jääb teie arvutisse. Valikulised väljad (telefon, sünniaeg, varasemad nimed) aitavad, kuid ei ole kohustuslikud.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-et-dark.webp">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-et-light.webp" alt="Ekraan Connect Your Email, kus on valitud Gmail" width="420">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-et-light.webp" alt="Ekraan „Ühendage oma e-post“, kus on valitud Gmail" width="420">
 </picture>
 
-**3. Connect Your Email.**
+**3. Ühendage oma e-post.**
 
-- **Email provider:** valige **Gmail** (või oma pakkuja). Serveri sätted täituvad automaatselt. Ignoreerige rippmenüüd **Server settings**.
-- **Email address:** teie Gmaili aadress.
-- **App password:** kleepige 16-märgiline kood Sammust 2.
-- Klõpsake **Continue**.
+- **E-posti teenusepakkuja:** valige **Gmail** (või oma pakkuja). Serveri sätted täituvad automaatselt. Ignoreerige rippmenüüd **Serveri seaded**.
+- **E-posti aadress:** teie Gmaili aadress.
+- **Rakenduse parool:** kleepige 16-märgiline kood Sammust 2.
+- Klõpsake **Jätka**.
 
-Käsitsi saatmiseks klõpsake hoopis nupu Continue all valikut **Skip — I'll send the emails myself** ja jätke väljad tühjaks.
+Käsitsi saatmiseks klõpsake hoopis nupu **Jätka** all valikut **Jäta vahele – saadan kirjad ise** ja jätke väljad tühjaks.
 
 Seejärel pakub Delistd saata endale **testkirja**. Klõpsake seda, vaadake oma sisendkaust (ja rämpsposti kaust) üle ning jätkake. Kui test ebaõnnestub, vaadake [Tõrkeotsingut](#tõrkeotsing).
 
 ## Samm 6: Saatke oma esimesed taotlused
 
-1. Avage ülemisest menüüst **Brokers**.
-2. Klõpsake **Send to All**. Delistd saadab kuni 450 kirja päevas (veidi alla Gmaili piiri) ja jätkab järgmisel käivitusel, kuni kõigi vahendajatega on ühendust võetud.
-3. Jätke see mõneks päevaks rahule. **Dashboard** näitab, kes on vastanud ja mis vajab teid.
+1. Avage ülemisest menüüst **Andmevahendajad**.
+2. Klõpsake **Saada kõigile**. Delistd saadab kuni 450 kirja päevas (veidi alla Gmaili piiri) ja jätkab järgmisel käivitusel, kuni kõigi vahendajatega on ühendust võetud.
+3. Jätke see mõneks päevaks rahule. **Töölaud** näitab, kes on vastanud ja mis vajab teid.
 
-Send to All saadab e-kirju vahendajatele, kes võtavad taotlusi vastu e-posti teel (üle 1000 nimekirja enam kui 1300 vahendajast). Ülejäänud võtavad vastu ainult loobumisvormi oma saidil; leht **Brokers** märgib need ja lingib vormi, ning täidate need ise.
+„Saada kõigile“ saadab e-kirju vahendajatele, kes võtavad taotlusi vastu e-posti teel (üle 1000 nimekirja enam kui 1300 vahendajast). Ülejäänud võtavad vastu ainult loobumisvormi oma saidil; leht **Andmevahendajad** märgib need ja lingib vormi, ning täidate need ise.
 
-Mõned vahendajad vastavad lingiga, mida klõpsata, või vormiga, mida täita. Delistd loetleb need lehel **Pipeline**, et näeksite, mis vajab teid. [Vahendajate vastused](broker-replies.md) selgitab, mida iga vastuse tüüp tähendab.
+Mõned vahendajad vastavad lingiga, mida klõpsata, või vormiga, mida täita. Delistd loetleb need lehel **Töövoog**, et näeksite, mis vajab teid. [Vahendajate vastused](broker-replies.md) selgitab, mida iga vastuse tüüp tähendab.
 
-Teie riik määrab kirja. EL-i ja EMP profiilid saadavad GDPR-i kirja, ning vahendaja keeles, kui tõlge on olemas. Brasiilia, Mehhiko, Argentina, Lõuna-Aafrika ja Ühendkuningriik saavad oma seaduse jaoks koostatud kirja (UK GDPR-i kiri on inglise keeles) ning Colorado elanikud saavad valida Colorado Privacy Act'i kirja jaotises **Settings**. [templates.md](templates.md) sisaldab nimekirja.
+Teie riik määrab kirja. EL-i ja EMP profiilid saadavad GDPR-i kirja, ning vahendaja keeles, kui tõlge on olemas. Brasiilia, Mehhiko, Argentina, Lõuna-Aafrika ja Ühendkuningriik saavad oma seaduse jaoks koostatud kirja (UK GDPR-i kiri on inglise keeles) ning Colorado elanikud saavad valida Colorado Privacy Act'i kirja jaotises **Seaded**. [templates.md](templates.md) sisaldab nimekirja.
 
-Vahendajad lisavad inimesi aja jooksul uuesti nimekirja, seega korrake iga paari nädala järel. Et Delistd teeks seda automaatselt, avage **Settings > Automation** ja installige ajakava.
+Vahendajad lisavad inimesi aja jooksul uuesti nimekirja, seega korrake iga paari nädala järel. Et Delistd teeks seda automaatselt, avage **Seaded > Automatiseerimine** ja installige ajakava.
 
 ## Käsitsi saatmine
 
-Valitud Skip-valiku korral ei saada Delistd kunagi midagi. Lehel **Brokers** on igal vahendajal link **Email**, mis näitab saatmisvalmis sõnumit koos nupuga **Open in mail app**. Saatke see oma tavalisest meilirakendusest, seejärel vajutage **Mark sent**, et Delistd seda jälgiks. 1300+ vahendaja puhul on see aeglasem, mistõttu paljud kasutavad seda käputäie olulisemate jaoks ja lasevad Delistdil ülejäänud saata.
+Valiku **Jäta vahele** korral ei saada Delistd kunagi midagi. Lehel **Andmevahendajad** on igal vahendajal link **E-post**, mis näitab saatmisvalmis sõnumit koos nupuga **Ava meilirakenduses**. Saatke see oma tavalisest meilirakendusest, seejärel vajutage **Märgi saadetuks**, et Delistd seda jälgiks. 1300+ vahendaja puhul on see aeglasem, mistõttu paljud kasutavad seda käputäie olulisemate jaoks ja lasevad Delistdil ülejäänud saata.
 
 ## Tõrkeotsing
 
-**Leht "App passwords" ütleb, et see ei ole saadaval.** Google peidab selle, kui 2-Step Verification on väljas, Advanced Protection kontode puhul ning paljude töö- või koolikontode (Google Workspace) puhul, kus administraator on selle välja lülitanud. Lahendus: lülitage 2-Step Verification sisse või kasutage isiklikku Gmaili aadressi või kasutage valikut Skip ja saatke käsitsi.
+**Leht "App passwords" ütleb, et see ei ole saadaval.** Google peidab selle, kui 2-Step Verification on väljas, Advanced Protection kontode puhul ning paljude töö- või koolikontode (Google Workspace) puhul, kus administraator on selle välja lülitanud. Lahendus: lülitage 2-Step Verification sisse või kasutage isiklikku Gmaili aadressi või kasutage valikut **Jäta vahele** ja saatke käsitsi.
 
-**Testkiri ebaõnnestub teatega "authentication failed" või "username and password not accepted".** Rakenduse parool sisestati valesti või on tühistatud. Looge Sammus 2 uus ja kleepige see uuesti jaotises **Settings**. Kasutage rakenduse parooli, mitte oma Google'i parooli.
+**Testkiri ebaõnnestub teatega "authentication failed" või "username and password not accepted".** Rakenduse parool sisestati valesti või on tühistatud. Looge Sammus 2 uus ja kleepige see uuesti jaotises **Seaded**. Kasutage rakenduse parooli, mitte oma Google'i parooli.
 
 **Saatmine peatub teatega "says the sending limit was reached".** Teie e-posti pakkuja on teid praeguseks piiranud (päevapiir või liiga palju järjestikuseid sisselogimiskatseid). Sätted on korras: ärge looge rakenduse parooli uuesti. Piirangud lähtestuvad tavaliselt 24 tunni jooksul ja Delistd jätkab järgmisel käivitusel sealt, kus pooleli jäi. Kui see kordub, vähendage `daily_send_limit` väärtust pakkuja piirist allapoole.
 
@@ -157,13 +157,13 @@ xattr -dr com.apple.quarantine ./delistd
 
 **Sulgesin akna ja Delistd peatus.** Käivitage see uuesti nagu Sammus 4. Teie sätted ja ajalugu on salvestatud ja tulevad tagasi.
 
-**Ma ei taha akent lahti hoida.** Kasutage **Settings > Automation**, et teie arvuti käivitaks Delistdi ajakava järgi taustal.
+**Ma ei taha akent lahti hoida.** Kasutage **Seaded > Automatiseerimine**, et teie arvuti käivitaks Delistdi ajakava järgi taustal.
 
 Ikka hätta jäänud? [Avage issue](https://github.com/drumandbytes/delistd/issues/new) ja öelge, milline samm ebaõnnestus ja mida ekraan näitas. Ärge kunagi kleepige oma rakenduse parooli issue'sse.
 
 ## Mis edasi
 
-- Vahekaart **Accounts** loetleb, kust oma konto kustutada sotsiaalmeedias, e-poodides, tutvumisteenustes ja muudes teenustes, mis kustutamiskirju vastu ei võta: [account-checklist.md](account-checklist.md)
+- Vahekaart **Kontod** loetleb, kust oma konto kustutada sotsiaalmeedias, e-poodides, tutvumisteenustes ja muudes teenustes, mis kustutamiskirju vastu ei võta: [account-checklist.md](account-checklist.md)
 - [security.md](security.md): kus teie andmeid ja paroole hoitakse ning mida Delistd nendega teeb ja mida mitte
 - [broker-replies.md](broker-replies.md): mida iga vastuse liigiga teha
 - [multi-profile.md](multi-profile.md): saatmine ka partneri või sugulase eest

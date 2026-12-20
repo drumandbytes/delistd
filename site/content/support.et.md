@@ -24,7 +24,7 @@ Vajate arvutit (macOS, Linux või Windows) ja e-posti kontot, mida olete nõus k
 
 ### Mis jääb teie juurde
 
-Te hoiate kõiki sisselogimisandmeid ja kõiki oma andmeid. Postkasti parooli sisestate teie ise oma masinas ning meil ei ole pärast seda kaugjuurdepääsu. Me ei majuta teie koopiat, ei salvesta teie andmeid ega näe teie vastuseid. Selles ongi selle viisi mõte ja seetõttu me majutatud versiooni ei paku.
+Te hoiate kõiki sisselogimisandmeid ja kõiki oma andmeid. Postkasti parooli sisestate teie ise oma masinas ning meil ei ole pärast seda kaugjuurdepääsu. Me ei majuta teie koopiat, ei salvesta teie andmeid ega näe teie vastuseid. Seetõttu me ka majutatud versiooni ei paku.
 
 ### Mida me ei luba
 
@@ -46,9 +46,9 @@ Lõpliku hinna saate kirjalikult enne maksmist.
 
 ## Kaetuks jäämine
 
-Kustutamine ei ole ühekordne töö. Vahendajad lisavad inimesi uuesti nimekirja, uusi tekib ja vastuseid saabub veel kaua pärast esimese partii saatmist. Enamikule inimestest ei ole töö niivõrd probleem kui teadmatus, kas miski vajab nende tähelepanu.
+Vahendajad lisavad inimesi uuesti nimekirja, uusi tekib ja vastuseid saabub veel pärast esimese partii saatmist. Raske on teada, kas miski vajab teie tähelepanu.
 
-Tugiperiood võtab selle teie õlgadelt. Lepime kokku teile sobiva pikkuse ja rütmi, näiteks mõned kuud iga kuu regulaarse seansiga. Neis seanssides vaatame vastused koos läbi, tegeleme kõigega, mis vajab otsust, ja hoiame teie seaded ja välistused ajakohasena, nii et te teate alati, mis on juhtunud ja mis, kui üldse, teid ootab. Perioodi lõppedes võite selle uuendada, muuta või üksi edasi minna. Tööriist ja teie andmed on nii või naa teie omad.
+Tugiperiood võtab selle teie õlgadelt. Lepime kokku teile sobiva pikkuse ja rütmi, näiteks mõned kuud iga kuu regulaarse seansiga. Neis seanssides vaatame vastused koos läbi, tegeleme kõigega, mis vajab otsust, ja hoiame teie seaded ja välistused ajakohasena, nii et näete, mis on juhtunud ja mis ootab. Perioodi lõppedes võite selle uuendada, muuta või üksi edasi minna. Tööriist ja teie andmed on nii või naa teie omad.
 
 ## Organisatsioonidele
 
@@ -62,6 +62,6 @@ Kirjutage aadressil [{{< param supportEmail >}}](mailto:{{< param supportEmail >
 - Teie operatsioonisüsteem (macOS, Linux, Windows või koduserver)
 - Riik või piirkond, kus te elate
 
-Vastuseks saate pakkumise lõpliku hinnaga enne maksmist või ausa *"selles me aidata ei saa"*. Organisatsioonidele tehakse pakkumine kokkuleppel. [Tasulise seadistuse tingimused](/support/terms/) katavad mahu, ümberplaneerimise ja taganemisõiguse.
+Vastuseks saate pakkumise lõpliku hinnaga enne maksmist või lihtsa vastuse „selles me aidata ei saa“. Organisatsioonidele tehakse pakkumine kokkuleppel. [Tasulise seadistuse tingimused](/support/terms/) katavad mahu, ümberplaneerimise ja taganemisõiguse.
 
-Veateated ja funktsioonisoovid on tasuta ja avalikud: [avage issue GitHubis](https://github.com/drumandbytes/delistd/issues/new). Küsimustele enne otsustamist vastatakse [KKK-s](/et/faq/). Kui Delistd on teile kasulik, aitab täht [GitHubis](https://github.com/drumandbytes/delistd) sel jõuda inimesteni, kes seda vajavad.
+Veateated ja funktsioonisoovid on tasuta ja avalikud: [avage issue GitHubis](https://github.com/drumandbytes/delistd/issues/new). Küsimustele enne otsustamist vastatakse [KKK-s](/et/faq/).
