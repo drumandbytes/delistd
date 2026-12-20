@@ -25,7 +25,7 @@
 | `uupdp` | Indonesia, UU PDP arts. 8, 43 and 44 (Indonesian) | no statutory period; 30 days requested |
 | `pdplvn` | Vietnam, Law 91/2025/QH15 arts. 4 and 14 (Vietnamese) | Decree 356/2025 art. 5(4): reply in 2 working days, act in 20 days, 30 days if processors or third parties must also erase; reaches foreign controllers only for Vietnamese citizens holding an ID certificate |
 | `pdplae` | UAE, Federal Decree-Law 45/2021 arts. 15 and 19 (Arabic) | no statutory period; 30 days requested |
-| `pdpohk` | Hong Kong, PDPO (Cap. 486) s. 35G direct-marketing opt-out, s. 35L third-party provision, s. 26 and DPP 2(2) erasure of data no longer needed, plus a data access request (ss. 18-19) (English); the Ordinance has no right to erasure | 40 days for the access request (s. 19(1)); none for ss. 35G and 35L |
+| `pdpohk` | Hong Kong, PDPO (Cap. 486) s. 35G direct-marketing opt-out, s. 35L stop providing data to others for direct marketing, s. 26 and DPP 2(2) erasure of data no longer required, plus a data access request (ss. 18-19) (English); the Ordinance has no general right to erasure | 40 days for the access request (s. 19(1)); none for ss. 35G and 35L |
 | `pdpasg` | Singapore, PDPA 2012 s. 16 withdrawal of consent, organisation must cease collecting, using and disclosing, plus s. 25 retention (English); the Act has no erasure right | no statutory period; 30 days requested |
 | `pdpleg` | Egypt, Law 151/2020 arts. 2(2)-(3) and 32 (Arabic) | 6 working days (art. 32) |
 | `pdplsa` | Saudi Arabia, PDPL arts. 4, 5 and 18 with Implementing Regulations arts. 3 and 8 (Arabic) | 30 days, extendable by 30 (Regulations art. 3) |
