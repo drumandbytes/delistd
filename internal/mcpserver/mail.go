@@ -83,13 +83,13 @@ func (s *Service) send(ctx context.Context, in sendInput) (map[string]any, error
 		return nil, fmt.Errorf("broker is outside the approved email batch")
 	}
 	if s.demo != nil {
-		return map[string]any{"demo": true, "sent": false, "note": "The demo does not send email."}, nil
+		return map[string]any{"sent": false, "outcome": "demo", "note": "The demo does not send email."}, nil
 	}
 	if p.Config.IsManualSend() {
-		return nil, fmt.Errorf("manual send mode is enabled; use Delistd's existing draft/email UI")
+		return map[string]any{"sent": false, "outcome": "skipped", "reason": "manual_send", "note": "Manual send mode is enabled; use Delistd's existing draft/email UI."}, nil
 	}
 	if p.Config.Options.DryRun {
-		return map[string]any{"dry_run": true, "sent": false}, nil
+		return map[string]any{"sent": false, "outcome": "dry_run"}, nil
 	}
 	// same lock as scheduled cycles and other MCP senders
 	release, ok, err := schedule.TryLock(filepath.Dir(s.opts.ConfigPath))
@@ -105,14 +105,14 @@ func (s *Service) send(ctx context.Context, in sendInput) (map[string]any, error
 		return nil, err
 	}
 	if _, lost := s.store.UnrecordedSendSince("broker", p.Profile.ID, b.ID); lost || (!last[b.ID].IsZero() && time.Since(last[b.ID]) < history.ResendCooldown) {
-		return map[string]any{"sent": false, "skipped": "cooldown"}, nil
+		return map[string]any{"sent": false, "outcome": "skipped", "reason": "cooldown"}, nil
 	}
 	count, err := s.store.CountSentSinceProfiles(p.Config.MailboxProfileIDs(p.Profile), time.Now().Add(-24*time.Hour))
 	if err != nil {
 		return nil, err
 	}
 	if count >= p.Config.Options.DailySendLimit {
-		return map[string]any{"sent": false, "skipped": "daily limit"}, nil
+		return map[string]any{"sent": false, "outcome": "skipped", "reason": "daily_limit"}, nil
 	}
 	if wait := time.Until(p.LastSend.Add(time.Duration(p.Config.Options.RateLimitMs) * time.Millisecond)); wait > 0 {
 		select {
@@ -144,7 +144,7 @@ func (s *Service) send(ctx context.Context, in sendInput) (map[string]any, error
 		if readErr != nil {
 			return nil, readErr
 		}
-		return map[string]any{"sent": false, "needs_user": err.Error(), "attempts": attempts}, nil
+		return map[string]any{"sent": false, "outcome": "needs_user", "problem": err.Error(), "attempts": attempts}, nil
 	}
 	record, err := email.SendRemoval(ctx, sender, engine, email.ChooseLetter(s.store, p.Config.Options.FollowUp, p.Config.RequestTemplate(p.Profile.Country), p.Profile.ID, b, time.Now()), p.Profile, ec.From, b)
 	p.LastSend = time.Now()

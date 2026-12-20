@@ -81,7 +81,7 @@ func TestSendRelayRejectionIsReportedAsUnknownNotSent(t *testing.T) {
 	}
 	// a failed send must not start the 25-day cooldown
 	again, err := s.send(context.Background(), sendInput{id, "one"})
-	if err != nil || again["skipped"] == "cooldown" {
+	if err != nil || again["reason"] == "cooldown" {
 		t.Fatalf("failure started a cooldown: %+v %v", again, err)
 	}
 }

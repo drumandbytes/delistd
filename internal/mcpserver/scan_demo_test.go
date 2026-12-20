@@ -57,7 +57,7 @@ func TestDemoSendNeverSends(t *testing.T) {
 	id := beginTestBatch(t, s, prepareInput{BrokerIDs: []string{"one"}})
 	s.demo = &demoState{}
 	out, err := s.send(context.Background(), sendInput{id, "one"})
-	if err != nil || out["demo"] != true || out["sent"] != false {
+	if err != nil || out["outcome"] != "demo" || out["sent"] != false {
 		t.Fatalf("demo send: %+v, %v", out, err)
 	}
 	if len(relay.Recipients()) != 0 {

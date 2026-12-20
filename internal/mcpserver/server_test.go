@@ -144,7 +144,7 @@ func TestMCPTransportDiscoverySchemasAndCredentialRedaction(t *testing.T) {
 			t.Fatal("batch authorization incorrectly read-only")
 		}
 	}
-	for _, name := range []string{"list_tasks", "prepare_batch", "begin_batch", "open_task", "browser_action", "record_result", "send_request", "get_screenshot", "list_unmatched_replies"} {
+	for _, name := range []string{"list_tasks", "prepare_batch", "begin_batch", "open_task", "browser_action", "record_result", "send_email", "get_screenshot", "list_unmatched_replies"} {
 		if !found[name] {
 			t.Errorf("missing %s", name)
 		}
@@ -306,11 +306,11 @@ func TestSMTPSendCooldownAndDailyCap(t *testing.T) {
 		t.Fatalf("send: %+v %v", first, err)
 	}
 	again, err := s.send(context.Background(), sendInput{id, "one"})
-	if err != nil || again["skipped"] != "cooldown" {
+	if err != nil || again["outcome"] != "skipped" || again["reason"] != "cooldown" {
 		t.Fatalf("cooldown: %+v %v", again, err)
 	}
 	second, err := s.send(context.Background(), sendInput{id, "two"})
-	if err != nil || second["skipped"] != "daily limit" {
+	if err != nil || second["outcome"] != "skipped" || second["reason"] != "daily_limit" {
 		t.Fatalf("cap: %+v %v", second, err)
 	}
 	if len(relay.Recipients()) != 1 {

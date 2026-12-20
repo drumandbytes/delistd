@@ -100,14 +100,14 @@ func TestSendGuardRails(t *testing.T) {
 	if _, err := s.send(ctx, sendInput{BatchID: id, BrokerID: "two"}); err == nil || !strings.Contains(err.Error(), "outside") {
 		t.Fatalf("broker outside the batch: %v", err)
 	}
-	if _, err := s.send(ctx, sendInput{BatchID: id, BrokerID: "one"}); err == nil || !strings.Contains(err.Error(), "manual") {
-		t.Fatalf("manual mode: %v", err)
+	if out, err := s.send(ctx, sendInput{BatchID: id, BrokerID: "one"}); err != nil || out["sent"] != false || out["outcome"] != "skipped" || out["reason"] != "manual_send" {
+		t.Fatalf("manual mode: %v %v", out, err)
 	}
 
 	setMode("auto", true)
 	id = beginTestBatch(t, s, prepareInput{BrokerIDs: []string{"one"}})
 	out, err := s.send(ctx, sendInput{BatchID: id, BrokerID: "one"})
-	if err != nil || out["dry_run"] != true || out["sent"] != false {
+	if err != nil || out["outcome"] != "dry_run" || out["sent"] != false {
 		t.Fatalf("dry run: %v %v", out, err)
 	}
 
