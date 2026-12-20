@@ -5,6 +5,7 @@ package history
 
 import (
 	"database/sql"
+	"net/url"
 	"os"
 	"path/filepath"
 	"strings"
@@ -119,8 +120,13 @@ func TestNewStoreRejectsGarbageDatabaseFile(t *testing.T) {
 }
 
 func TestDSNForEscapesQueryCharacters(t *testing.T) {
+	abs, err := filepath.Abs(filepath.Join("rel", "a?b#c.db"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	u := &url.URL{Scheme: "file", OmitHost: true, Path: "/" + strings.TrimPrefix(filepath.ToSlash(abs), "/")}
 	got := dsnFor(filepath.Join("rel", "a?b#c.db"))
-	if !strings.HasPrefix(got, "file:/rel/a%3Fb%23c.db?") {
+	if !strings.HasPrefix(got, u.String()+"?") || !strings.Contains(got, "a%3Fb%23c.db?") {
 		t.Errorf("dsn = %q", got)
 	}
 	for _, p := range []string{"journal_mode(WAL)", "busy_timeout(5000)", "_txlock=immediate"} {
@@ -138,4 +144,46 @@ func TestDefaultDBPathWithoutHomeFallsBackToCWD(t *testing.T) {
 	if got := DefaultDBPath(); got != "history.db" {
 		t.Errorf("DefaultDBPath = %q, want history.db", got)
 	}
+}
+
+func TestNewStoreRelativePath(t *testing.T) {
+	dir := t.TempDir()
+	t.Chdir(dir)
+	s, err := NewStore(filepath.Join("sub", "history.db"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := s.db.Exec("CREATE TABLE IF NOT EXISTS rel_probe (v TEXT)"); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := s.db.Exec("INSERT INTO rel_probe VALUES ('x')"); err != nil {
+		t.Fatal(err)
+	}
+	var v string
+	if err := s.db.QueryRow("SELECT v FROM rel_probe").Scan(&v); err != nil || v != "x" {
+		t.Fatalf("read back %q, %v", v, err)
+	}
+	_ = s.Close()
+	if _, err := os.Stat(filepath.Join(dir, "sub", "history.db")); err != nil {
+		t.Errorf("db not in cwd: %v", err)
+	}
+	if _, err := os.Stat(filepath.Join(string(filepath.Separator), "sub", "history.db")); err == nil {
+		t.Error("db created at filesystem root")
+	}
+}
+
+func TestDSNForRelativeEqualsAbs(t *testing.T) {
+	t.Chdir(t.TempDir())
+	if a, b := dsnFor("x.db"), dsnFor(mustAbs(t, "x.db")); a != b {
+		t.Errorf("relative %q != abs %q", a, b)
+	}
+}
+
+func mustAbs(t *testing.T, p string) string {
+	t.Helper()
+	a, err := filepath.Abs(p)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return a
 }

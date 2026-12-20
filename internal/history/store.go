@@ -64,6 +64,11 @@ func NewStore(dbPath string) (*Store, error) {
 // writes later fails at once with SQLITE_BUSY when another process committed
 // in between, where busy_timeout would have waited.
 func dsnFor(dbPath string) string {
+	// A relative path must be anchored to the cwd; the "/" prefix below is
+	// only for Windows drive letters and would turn it into a root path.
+	if abs, err := filepath.Abs(dbPath); err == nil {
+		dbPath = abs
+	}
 	p := filepath.ToSlash(dbPath)
 	if !strings.HasPrefix(p, "/") {
 		p = "/" + p

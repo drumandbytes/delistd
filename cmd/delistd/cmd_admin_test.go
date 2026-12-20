@@ -277,3 +277,18 @@ func TestPromptCountry(t *testing.T) {
 		t.Errorf("unresolvable current should clear, got %q", got)
 	}
 }
+
+func TestStatusWithRelativeConfigPath(t *testing.T) {
+	e := newCLIEnv(t, manualConfig)
+	t.Chdir(filepath.Dir(e.cfgPath))
+	out, err := runCLI(t, "", "--config", "config.yaml", "--brokers", e.brokersPath, "--profile", "default", "status")
+	if err != nil {
+		t.Fatalf("status with relative --config: %v", err)
+	}
+	if out == "" {
+		t.Error("no output")
+	}
+	if _, err := os.Stat(filepath.Join(filepath.Dir(e.cfgPath), "history.db")); err != nil {
+		t.Errorf("history.db not next to the config: %v", err)
+	}
+}
