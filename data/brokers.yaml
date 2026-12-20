@@ -13055,12 +13055,14 @@ brokers:
       opt_out_url: https://www.facebook.com/help/contact/6359191084165019
       region: global
       category: ai-provider
-      notes: 'Meta publishes a form to object to your data being used for generative AI; it requires a Facebook or Instagram login, so Delistd cannot submit it. No Data Protection Officer address was verified (2026-12-20): https://www.facebook.com/privacy/genai/'
+      notes: 'The controller is Meta Platforms Ireland Limited (FAO Privacy Operations, Merrion Road, Dublin 4). Its Data Protection Officer contact is a web form, not an email: https://help.meta.com/support/privacy/. The form to object to your data being used for generative AI needs a Facebook login, so Delistd cannot submit it. No response time was found (2026-12-20): https://www.facebook.com/privacy/policy/'
       parent: Meta Platforms, Inc.
       holds: Public posts and content used to train Meta AI
       verification: Login to a Meta account required
       sources:
         - https://www.facebook.com/privacy/genai/
+        - https://www.facebook.com/privacy/policy/
+        - https://help.meta.com/support/privacy/
       researched: "2026-12-20"
     - id: google-gemini
       name: Google Ireland Limited (Gemini)
@@ -13122,4 +13124,43 @@ brokers:
       response_time: Without undue delay and at least within one month
       sources:
         - http://stability.ai/privacypolicy
+      researched: "2026-12-20"
+    - id: xai-grok
+      name: SpaceX Super Intelligence LLC (xAI, Grok)
+      email: privacy@x.ai
+      website: https://x.ai
+      opt_out_url: https://x.ai/privacy-portal/
+      region: global
+      category: ai-provider
+      notes: 'Its privacy policy names privacy@x.ai as the Data Protection Officer and says the controller is SpaceX Super Intelligence LLC (formerly X.AI LLC). EU representative: Lionheart Squared (Europe) Ltd, 2 Pembroke House, Upper Pembroke Street 28-32, Dublin, D02 EK84, xai@lionheartsquared.eu. The privacy portal needs access to your account email. No response time was found (2026-12-20): https://x.ai/legal/privacy-policy'
+      holds: Account data and Grok conversations
+      verification: The privacy portal needs access to the email address of your account
+      sources:
+        - https://x.ai/legal/privacy-policy
+        - https://x.ai/legal/europe-privacy-policy-addendum
+      researched: "2026-12-20"
+    - id: midjourney
+      name: Midjourney, Inc.
+      email: privacy@midjourney.com
+      website: https://www.midjourney.com
+      opt_out_url: https://www.midjourney.com/account
+      region: global
+      category: ai-provider
+      notes: 'Its privacy policy (updated 2026-09-03) says to email privacy@midjourney.com. No EU or UK representative or Data Protection Officer is named, so the request goes to the US controller. Account deletion is self-service at the opt-out link. No GDPR response time was found (2026-12-20): https://docs.midjourney.com/docs/privacy-policy'
+      holds: Account data and images and prompts you created
+      sources:
+        - https://docs.midjourney.com/docs/privacy-policy
+      researched: "2026-12-20"
+    - id: perplexity
+      name: Perplexity AI, Inc.
+      email: ""
+      website: https://www.perplexity.ai
+      opt_out_url: https://perplexity.typeform.com/datarequest
+      region: global
+      category: ai-provider
+      notes: 'Its privacy policy (updated 2026-10-23) sends data requests to a web form; no privacy email is given. VeraSafe is its EU and UK representative and Data Protection Officer (experts@verasafe.com; VeraSafe Ireland Ltd., Unit 3D North Point House, Cork, T23AT2P). Self-service export and deletion: https://www.perplexity.ai/account/details. No response time was found (2026-12-20): https://www.perplexity.ai/hub/legal/privacy-policy'
+      holds: Account data and search threads
+      verification: Form on the opt-out link
+      sources:
+        - https://www.perplexity.ai/hub/legal/privacy-policy
       researched: "2026-12-20"
