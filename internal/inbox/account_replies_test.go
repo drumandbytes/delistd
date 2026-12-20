@@ -4,7 +4,6 @@
 package inbox
 
 import (
-	"context"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -43,19 +42,6 @@ func TestLoadAccountMatcherErrorsOnClosedStore(t *testing.T) {
 	_ = s.Close()
 	if m, err := loadAccountMatcher(s, 7); err == nil || m != nil {
 		t.Errorf("closed store: %v, %v", m, err)
-	}
-	mon := NewMonitor(config.InboxConfig{}, nil)
-	if n, err := mon.ScanAccountReplies(context.Background(), s, 7); err == nil || n != 0 {
-		t.Errorf("ScanAccountReplies on closed store: %d, %v", n, err)
-	}
-}
-
-func TestScanAccountRepliesFetchErrorWhenNotConnected(t *testing.T) {
-	s := accountStore(t)
-	sentKick(t, s)
-	m := NewMonitor(config.InboxConfig{}, nil)
-	if n, err := m.ScanAccountReplies(context.Background(), s, 7); err == nil || n != 0 {
-		t.Errorf("want fetch error, got %d, %v", n, err)
 	}
 }
 

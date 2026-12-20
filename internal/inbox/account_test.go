@@ -13,6 +13,12 @@ import (
 	"github.com/drumandbytes/delistd/internal/history"
 )
 
+// scanAccountReplies runs the real scan and returns its account-reply count.
+func scanAccountReplies(m *Monitor, store *history.Store) (int, error) {
+	res, err := m.ScanAndStore(context.Background(), store, ScanOptions{Days: 7})
+	return res.AccountReplies, err
+}
+
 func TestAccountMatcher(t *testing.T) {
 	sent := time.Now().Add(-time.Hour)
 	m := newAccountMatcher([]history.AccountRequest{
@@ -75,7 +81,7 @@ func TestScanAccountRepliesLeavesAddressOnlyNewsletterInPlace(t *testing.T) {
 	defer func() { _ = store.Close() }()
 	_ = store.AddAccountRequest(&history.AccountRequest{ProfileID: "jane", PlatformID: "kick", To: "support@kick.com", Subject: "s", Body: "b",
 		Method: history.AccountMailSMTP, Status: "sent", SentAt: time.Now().Add(-time.Hour)})
-	if n, err := m.ScanAccountReplies(context.Background(), store, 7); err != nil || n != 0 {
+	if n, err := scanAccountReplies(m, store); err != nil || n != 0 {
 		t.Fatalf("scan: %d, %v", n, err)
 	}
 	if f.Count(t, "INBOX") != before || f.Count(t, "Delistd") != 0 {
@@ -96,7 +102,7 @@ func TestScanAccountRepliesGuessNeverStoresSuccess(t *testing.T) {
 	defer func() { _ = store.Close() }()
 	_ = store.AddAccountRequest(&history.AccountRequest{ProfileID: "jane", PlatformID: "kick", To: "support@kick.com", Subject: "s", Body: "b",
 		Method: history.AccountMailSMTP, Status: "sent", SentAt: time.Now().Add(-time.Hour)})
-	if n, _ := m.ScanAccountReplies(context.Background(), store, 7); n != 0 {
+	if n, _ := scanAccountReplies(m, store); n != 0 {
 		t.Errorf("stored %d guessed replies", n)
 	}
 	if f.Count(t, "INBOX") != before {
@@ -118,7 +124,7 @@ func TestScanAccountRepliesLeavesDomainGuessesInPlace(t *testing.T) {
 	defer func() { _ = store.Close() }()
 	_ = store.AddAccountRequest(&history.AccountRequest{ProfileID: "jane", PlatformID: "kick", To: "support@kick.com", Subject: "s", Body: "b",
 		Method: history.AccountMailSMTP, Status: "sent", SentAt: time.Now().Add(-time.Hour)})
-	if n, err := m.ScanAccountReplies(context.Background(), store, 7); err != nil || n != 0 {
+	if n, err := scanAccountReplies(m, store); err != nil || n != 0 {
 		t.Fatalf("scan: %d, %v", n, err)
 	}
 	if f.Count(t, "INBOX") != before || f.Count(t, "Delistd") != 0 {
@@ -142,7 +148,7 @@ func TestScanAccountReplies(t *testing.T) {
 			}
 			defer func() { _ = store.Close() }()
 
-			if n, err := m.ScanAccountReplies(context.Background(), store, 7); err != nil || n != 0 {
+			if n, err := scanAccountReplies(m, store); err != nil || n != 0 {
 				t.Fatalf("with nothing sent: %d, %v", n, err)
 			}
 			if f.Count(t, "INBOX") != before {
@@ -154,7 +160,7 @@ func TestScanAccountReplies(t *testing.T) {
 			if err := store.AddAccountRequest(req); err != nil {
 				t.Fatal(err)
 			}
-			n, err := m.ScanAccountReplies(context.Background(), store, 7)
+			n, err := scanAccountReplies(m, store)
 			if err != nil || n != 1 {
 				t.Fatalf("scan: %d, %v", n, err)
 			}
@@ -172,7 +178,7 @@ func TestScanAccountReplies(t *testing.T) {
 			if f.Count(t, "INBOX") != wantInbox {
 				t.Errorf("INBOX %d, want %d", f.Count(t, "INBOX"), wantInbox)
 			}
-			if n, _ := m.ScanAccountReplies(context.Background(), store, 7); n != 0 {
+			if n, _ := scanAccountReplies(m, store); n != 0 {
 				t.Errorf("rescan stored %d replies again", n)
 			}
 		})

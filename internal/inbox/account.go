@@ -4,7 +4,6 @@
 package inbox
 
 import (
-	"context"
 	"crypto/sha256"
 	"encoding/hex"
 	"fmt"
@@ -106,22 +105,6 @@ func (m *accountMatcher) matchHow(e Email) (r history.AccountRequest, kind match
 // the person to look, none claims the account is gone.
 var uncertainTypes = map[ResponseType]bool{
 	ResponseConfirmationRequired: true, ResponseFormRequired: true, ResponseRejected: true, ResponseBounced: true,
-}
-
-// ScanAccountReplies stores replies to account deletion emails and handles them per inbox.account_replies (archive folder by default, mark read, label or leave).
-// It does nothing, and sends no IMAP command, when no request is waiting.
-// It returns the number of new replies. ScanAndStore does the same work off its
-// own fetch; this one fetches for itself.
-func (m *Monitor) ScanAccountReplies(ctx context.Context, store *history.Store, days int) (int, error) {
-	matcher, err := loadAccountMatcher(store, days)
-	if err != nil || matcher == nil {
-		return 0, err
-	}
-	emails, err := m.fetchMatching(ctx, m.config.Folder, days, matcher.matches)
-	if err != nil {
-		return 0, err
-	}
-	return m.recordAccountReplies(store, matcher, emails), nil
 }
 
 // loadAccountMatcher is nil when no account request is waiting.
