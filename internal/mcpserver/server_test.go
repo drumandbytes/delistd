@@ -388,7 +388,7 @@ func TestFailedOpenReleasesThePageAndSlot(t *testing.T) {
 	s.newPage = func(browser.BrowserConfig, *config.Profile, browser.URLPolicy) (pageSession, error) { return fake, nil }
 	id := beginTestBatch(t, s, prepareInput{TaskIDs: []string{"broker:one"}})
 	out, err := s.openTask(context.Background(), openInput{BatchID: id, TaskID: "broker:one"})
-	if err != nil || out["needs_user"] == nil {
+	if err != nil || out["problem"] == nil {
 		t.Fatalf("open: %v %v", out, err)
 	}
 	if !fake.closed || len(s.pages) != 0 {
