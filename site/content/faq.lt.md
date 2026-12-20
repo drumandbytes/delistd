@@ -57,7 +57,7 @@ Ne. Jis siunčia prašymus savo sąraše esantiems tarpininkams. Jis neieško j�
 
 ### Kiek tarpininkų yra sąraše?
 
-Daugiau nei 1 300: 3.2 versijoje yra 1 346 įrašai. 1 069 turi el. pašto adresą, kuriuo Delistd siunčia prašymus. 277 jo neturi: 228 iš jų turi atsisakymo formą, kurią užpildote patys, o 49 šiuo metu neturi jokio veikiančio būdo. Apie 230 įrašų tvarko tik vienos šalies duomenis ir kitų šalių profiliams praleidžiami. Mažesnį, rankiniu būdu patikrintą 81 tarpininko sąrašą galima pasirinkti su `send --list verified`. Visi jie rodomi [tarpininkų kataloge](/lt/brokers/).
+Daugiau nei 1 300: 3.7 versijoje yra 1 371 įrašai. 1 093 turi el. pašto adresą, kuriuo Delistd siunčia prašymus. 278 jo neturi: 229 iš jų turi atsisakymo formą, kurią užpildote patys, o 49 šiuo metu neturi jokio veikiančio būdo. Apie 260 įrašų tvarko tik vienos šalies duomenis ir kitų šalių profiliams praleidžiami. Mažesnį, rankiniu būdu patikrintą 81 tarpininko sąrašą galima pasirinkti su `send --list verified`. Visi jie rodomi [tarpininkų kataloge](/lt/brokers/).
 
 ### Kuris laiškas siunčiamas?
 

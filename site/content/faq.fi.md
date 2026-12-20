@@ -57,7 +57,7 @@ Ei. Se lähettää pyyntöjä listansa välittäjille. Se ei etsi tietojasi verk
 
 ### Montako tietovälittäjää listassa on?
 
-Yli 1 300: versiossa 3.2 merkintöjä on 1 346. Niistä 1 069:llä on sähköpostiosoite, johon Delistd lähettää. 277:llä sitä ei ole: näistä 228:lla on opt-out-lomake, jonka täytät itse, ja 49:lle ei tällä hetkellä ole toimivaa reittiä. Noin 230 merkintää sisältää vain yhden maan tietoja, ja ne ohitetaan muiden maiden profiileilla. Pienempi, käsin tarkistettu 81 välittäjän lista on käytettävissä komennolla `send --list verified`. [Välittäjähakemisto](/fi/brokers/) näyttää ne kaikki.
+Yli 1 300: versiossa 3.7 merkintöjä on 1 371. Niistä 1 093:llä on sähköpostiosoite, johon Delistd lähettää. 278:llä sitä ei ole: näistä 229:lla on opt-out-lomake, jonka täytät itse, ja 49:lle ei tällä hetkellä ole toimivaa reittiä. Noin 260 merkintää sisältää vain yhden maan tietoja, ja ne ohitetaan muiden maiden profiileilla. Pienempi, käsin tarkistettu 81 välittäjän lista on käytettävissä komennolla `send --list verified`. [Välittäjähakemisto](/fi/brokers/) näyttää ne kaikki.
 
 ### Mikä kirje lähetetään?
 

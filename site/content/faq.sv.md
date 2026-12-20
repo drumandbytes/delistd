@@ -57,7 +57,7 @@ Nej. Det skickar begäranden till mäklarna i sin lista. Det söker inte på web
 
 ### Hur många mäklare finns i listan?
 
-Över 1 300: 1 346 poster i version 3.2. 1 069 har en e-postadress som Delistd skickar till. 277 saknar e-postadress: 228 av dem har ett opt-out-formulär som du fyller i själv, och 49 har i dag ingen fungerande väg. Omkring 230 poster har uppgifter om ett enda land och hoppas över för profiler i andra länder. En mindre, handkontrollerad lista med 81 mäklare finns via `send --list verified`. [Datamäklarkatalogen](/sv/brokers/) visar alla.
+Över 1 300: 1 371 poster i version 3.7. 1 093 har en e-postadress som Delistd skickar till. 278 saknar e-postadress: 229 av dem har ett opt-out-formulär som du fyller i själv, och 49 har i dag ingen fungerande väg. Omkring 260 poster har uppgifter om ett enda land och hoppas över för profiler i andra länder. En mindre, handkontrollerad lista med 81 mäklare finns via `send --list verified`. [Datamäklarkatalogen](/sv/brokers/) visar alla.
 
 ### Vilket brev skickas?
 

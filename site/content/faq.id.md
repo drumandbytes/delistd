@@ -57,7 +57,7 @@ Tidak. Delistd mengirim permintaan ke broker dalam daftarnya. Delistd tidak mene
 
 ### Berapa banyak broker dalam daftar?
 
-Lebih dari 1.300: 1.346 entri pada versi 3.2. Sebanyak 1.069 memiliki alamat email yang dituju Delistd. Sebanyak 277 tidak memilikinya: 228 di antaranya memiliki formulir opt-out yang Anda isi sendiri, dan 49 tidak memiliki jalur yang berfungsi saat ini. Sekitar 230 entri hanya menyimpan data satu negara dan dilewati untuk profil di negara lain. Daftar yang lebih kecil dan diperiksa secara manual berisi 81 broker, tersedia lewat `send --list verified`. [Direktori broker](/id/brokers/) menampilkan semuanya.
+Lebih dari 1.300: 1.371 entri pada versi 3.7. Sebanyak 1.093 memiliki alamat email yang dituju Delistd. Sebanyak 278 tidak memilikinya: 229 di antaranya memiliki formulir opt-out yang Anda isi sendiri, dan 49 tidak memiliki jalur yang berfungsi saat ini. Sekitar 260 entri hanya menyimpan data satu negara dan dilewati untuk profil di negara lain. Daftar yang lebih kecil dan diperiksa secara manual berisi 81 broker, tersedia lewat `send --list verified`. [Direktori broker](/id/brokers/) menampilkan semuanya.
 
 ### Surat mana yang dikirim?
 

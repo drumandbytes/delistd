@@ -65,7 +65,7 @@ The UI is English in the templates and translated afterwards from `internal/i18n
    go test ./internal/web -run TestUpdateI18nKeys -update-i18n-keys
    ```
    This rewrites `internal/i18n/catalogs/keys.json`.
-3. Translate each new key into every catalog (34 languages besides English: the files in `internal/i18n/catalogs/`, named in `i18n.Names`). Keep the placeholders (`{}`) and any markup identical to the English key. They are AI drafts without native review; say so in the PR if you machine-translate.
+3. Translate each new key into every catalog (34 languages besides English, 35 with English: the files in `internal/i18n/catalogs/`, named in `i18n.Names`). Keep the placeholders (`{}`) and any markup identical to the English key. They are AI drafts without native review; say so in the PR if you machine-translate.
 4. Check: `go test ./internal/i18n` (`TestCatalogsComplete` lists every missing or malformed entry) and `go test ./internal/web -run TestKeysCoverTemplateText`.
 5. The rendered pages are pinned by a snapshot. If the diff is the change you meant:
    ```bash

@@ -57,7 +57,7 @@ Nei. Verktøyet sender forespørsler til meglerne i listen sin. Det søker ikke 
 
 ### Hvor mange meglere er det i listen?
 
-Over 1 300: 1 346 oppføringer i versjon 3.2. 1 069 har en e-postadresse som Delistd sender til. 277 har ingen: 228 av dem har et reservasjonsskjema du fyller ut selv, og 49 har ingen fungerende vei i dag. Omtrent 230 oppføringer har bare data fra ett land og hoppes over for profiler i andre land. En mindre, håndkontrollert liste med 81 meglere er tilgjengelig med `send --list verified`. [Megleroversikten](/no/brokers/) viser dem alle.
+Over 1 300: 1 371 oppføringer i versjon 3.7. 1 093 har en e-postadresse som Delistd sender til. 278 har ingen: 229 av dem har et reservasjonsskjema du fyller ut selv, og 49 har ingen fungerende vei i dag. Omtrent 260 oppføringer har bare data fra ett land og hoppes over for profiler i andre land. En mindre, håndkontrollert liste med 81 meglere er tilgjengelig med `send --list verified`. [Megleroversikten](/no/brokers/) viser dem alle.
 
 ### Hvilket brev sendes?
 

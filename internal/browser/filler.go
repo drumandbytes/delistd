@@ -32,7 +32,7 @@ type FormFiller struct {
 type FillResult struct {
 	FilledFields  []string
 	MissingFields []string // profile fields with no value to enter
-	Errors        []string // real failures such as a timeout, not just "no such field on this page"
+	Errors        []string // real failures (timeout, etc.); a missing field on the page is not an error
 }
 
 // FieldMapping is one profile field and how to find its input on a page.

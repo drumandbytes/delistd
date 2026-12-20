@@ -57,7 +57,7 @@ Tidak. Ia menghantar permintaan kepada broker dalam senarainya. Ia tidak mencari
 
 ### Berapa banyak broker dalam senarai?
 
-Lebih 1,300: 1,346 entri pada versi 3.2. 1,069 mempunyai alamat e-mel yang menjadi tujuan penghantaran Delistd. 277 tidak mempunyainya: 228 daripadanya mempunyai borang tarik diri yang anda lengkapkan sendiri, dan 49 tidak mempunyai laluan yang berfungsi pada masa ini. Kira-kira 230 entri memegang data satu negara dan dilangkau untuk profil di negara lain. Senarai yang lebih kecil dan disemak sendiri, iaitu 81 broker, tersedia melalui `send --list verified`. [Direktori broker](/ms/brokers/) menunjukkan setiap satu.
+Lebih 1,300: 1,371 entri pada versi 3.7. 1,093 mempunyai alamat e-mel yang menjadi tujuan penghantaran Delistd. 278 tidak mempunyainya: 229 daripadanya mempunyai borang tarik diri yang anda lengkapkan sendiri, dan 49 tidak mempunyai laluan yang berfungsi pada masa ini. Kira-kira 260 entri memegang data satu negara dan dilangkau untuk profil di negara lain. Senarai yang lebih kecil dan disemak sendiri, iaitu 81 broker, tersedia melalui `send --list verified`. [Direktori broker](/ms/brokers/) menunjukkan setiap satu.
 
 ### Surat yang manakah dihantar?
 

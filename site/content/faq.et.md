@@ -57,7 +57,7 @@ Ei. See saadab taotlusi oma nimekirjas olevatele vahendajatele. See ei otsi veeb
 
 ### Mitu vahendajat nimekirjas on?
 
-Üle 1300: versioonis 3.2 on 1346 kirjet. 1069-l on e-posti aadress, kuhu Delistd saadab. 277-l aadressi ei ole: neist 228-l on loobumisvorm, mille täidate ise, ja 49-l ei ole täna töötavat teed. Umbes 230 kirjet hoiavad ühe riigi andmeid ja jäetakse teiste riikide profiilide puhul vahele. Väiksem käsitsi kontrollitud 81 vahendaja nimekiri on kättesaadav käsuga `send --list verified`. [Vahendajate kataloog](/et/brokers/) näitab neid kõiki.
+Üle 1300: versioonis 3.7 on 1371 kirjet. 1093-l on e-posti aadress, kuhu Delistd saadab. 278-l aadressi ei ole: neist 229-l on loobumisvorm, mille täidate ise, ja 49-l ei ole täna töötavat teed. Umbes 260 kirjet hoiavad ühe riigi andmeid ja jäetakse teiste riikide profiilide puhul vahele. Väiksem käsitsi kontrollitud 81 vahendaja nimekiri on kättesaadav käsuga `send --list verified`. [Vahendajate kataloog](/et/brokers/) näitab neid kõiki.
 
 ### Milline kiri saadetakse?
 

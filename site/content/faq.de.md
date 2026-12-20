@@ -57,7 +57,7 @@ Nein. Es sendet Anfragen an die Broker auf seiner Liste. Es durchsucht das Web n
 
 ### Wie viele Broker stehen auf der Liste?
 
-Mehr als 1.300: 1.346 Einträge in Version 3.2. 1.069 haben eine E-Mail-Adresse, an die Delistd sendet. 277 haben keine: 228 davon haben ein Opt-out-Formular, das Sie selbst ausfüllen, und für 49 gibt es derzeit keinen funktionierenden Weg. Rund 230 Einträge führen nur Daten aus einem einzigen Land und werden für Profile aus anderen Ländern übersprungen. Eine kleinere, von Hand geprüfte Liste mit 81 Brokern steht über `send --list verified` zur Verfügung. Das [Broker-Verzeichnis](/de/brokers/) zeigt alle.
+Mehr als 1.300: 1.371 Einträge in Version 3.7. 1.093 haben eine E-Mail-Adresse, an die Delistd sendet. 278 haben keine: 229 davon haben ein Opt-out-Formular, das Sie selbst ausfüllen, und für 49 gibt es derzeit keinen funktionierenden Weg. Rund 260 Einträge führen nur Daten aus einem einzigen Land und werden für Profile aus anderen Ländern übersprungen. Eine kleinere, von Hand geprüfte Liste mit 81 Brokern steht über `send --list verified` zur Verfügung. Das [Broker-Verzeichnis](/de/brokers/) zeigt alle.
 
 ### Welches Schreiben wird gesendet?
 

@@ -31,8 +31,8 @@ internal/
                    data; templates/ and static/ are embedded
   bounces, country, dpa, datadir, fsutil, reclassify   small helpers
   imaptest, smtptest, testenv                          test-only servers and helpers
-data/              brokers.yaml (1,346 entries at 3.2: 1,069 with an email, 277 form-only, 230 scoped
-                   by country; embedded via embed.go), brokers-verified.yaml (81), authorities.yaml (50),
+data/              brokers.yaml (1,371 entries at 3.7: 1,093 with an email, 278 form-only, 258 scoped
+                   by country; embedded via embed.go), brokers-verified.yaml (81), authorities.yaml (61),
                    social.yaml (account deletion checklist, 1,589 services)
 scripts/           covgate (CI coverage gate), docs-versions, import-registries,
                    stylesnap (CSS regression tool), a11y/ (axe scan)

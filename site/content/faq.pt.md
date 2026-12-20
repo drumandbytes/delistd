@@ -57,7 +57,7 @@ Não. Envia pedidos aos corretores da sua lista. Não pesquisa na web os seus da
 
 ### Quantos corretores há na lista?
 
-Mais de 1300: 1346 entradas na versão 3.2. 1069 têm um endereço de e-mail para o qual o Delistd envia. 277 não têm nenhum: 228 destes têm um formulário de exclusão que é preenchido pelo próprio utilizador, e 49 não têm hoje nenhuma via que funcione. Cerca de 230 entradas guardam dados de um só país e são ignoradas para perfis de outros países. Uma lista mais pequena, verificada à mão, com 81 corretores está disponível através de `send --list verified`. O [diretório de corretores](/pt/brokers/) mostra todos.
+Mais de 1300: 1371 entradas na versão 3.7. 1093 têm um endereço de e-mail para o qual o Delistd envia. 278 não têm nenhum: 229 destes têm um formulário de exclusão que é preenchido pelo próprio utilizador, e 49 não têm hoje nenhuma via que funcione. Cerca de 260 entradas guardam dados de um só país e são ignoradas para perfis de outros países. Uma lista mais pequena, verificada à mão, com 81 corretores está disponível através de `send --list verified`. O [diretório de corretores](/pt/brokers/) mostra todos.
 
 ### Que carta é enviada?
 

@@ -57,7 +57,7 @@ Ne. Zahteve pošilja posrednikom s svojega seznama. Ne išče vaših podatkov po
 
 ### Koliko posrednikov je na seznamu?
 
-Več kot 1300: 1346 vnosov v različici 3.2. 1069 jih ima e-poštni naslov, na katerega Delistd pošilja. 277 ga nima: 228 od teh ima obrazec za odjavo, ki ga izpolnite sami, za 49 pa danes ni delujoče poti. Približno 230 vnosov hrani podatke ene same države in se pri profilih iz drugih držav preskoči. Manjši, ročno preverjen seznam 81 posrednikov je na voljo z `send --list verified`. Vse prikazuje [imenik posrednikov](/sl/brokers/).
+Več kot 1300: 1371 vnosov v različici 3.7. 1093 jih ima e-poštni naslov, na katerega Delistd pošilja. 278 ga nima: 229 od teh ima obrazec za odjavo, ki ga izpolnite sami, za 49 pa danes ni delujoče poti. Približno 260 vnosov hrani podatke ene same države in se pri profilih iz drugih držav preskoči. Manjši, ročno preverjen seznam 81 posrednikov je na voljo z `send --list verified`. Vse prikazuje [imenik posrednikov](/sl/brokers/).
 
 ### Katero pismo se pošlje?
 

@@ -57,7 +57,7 @@ Nu. Trimite cereri către brokerii din lista sa. Nu caută pe web datele dvs. ș
 
 ### Câți brokeri sunt în listă?
 
-Peste 1.300: 1.346 de intrări la versiunea 3.2. 1.069 au o adresă de e-mail la care Delistd trimite. 277 nu au niciuna: 228 dintre acestea au un formular de renunțare pe care îl completați dvs., iar 49 nu au astăzi nicio cale funcțională. Aproximativ 230 de intrări dețin datele unei singure țări și sunt omise pentru profilurile din alte țări. O listă mai mică, verificată manual, de 81 de brokeri este disponibilă prin `send --list verified`. [Directorul de brokeri](/ro/brokers/) îi arată pe toți.
+Peste 1.300: 1.371 de intrări la versiunea 3.7. 1.093 au o adresă de e-mail la care Delistd trimite. 278 nu au niciuna: 229 dintre acestea au un formular de renunțare pe care îl completați dvs., iar 49 nu au astăzi nicio cale funcțională. Aproximativ 260 de intrări dețin datele unei singure țări și sunt omise pentru profilurile din alte țări. O listă mai mică, verificată manual, de 81 de brokeri este disponibilă prin `send --list verified`. [Directorul de brokeri](/ro/brokers/) îi arată pe toți.
 
 ### Ce scrisoare se trimite?
 

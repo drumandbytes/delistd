@@ -57,7 +57,7 @@ Nie. Wysyła wnioski do brokerów ze swojej listy. Nie przeszukuje sieci pod ką
 
 ### Ilu brokerów jest na liście?
 
-Ponad 1300: 1346 wpisów w wersji 3.2. 1069 ma adres e-mail, na który Delistd wysyła wnioski. 277 nie ma adresu: 228 z nich ma formularz rezygnacji, który wypełnia się samodzielnie, a 49 nie ma dziś żadnej działającej drogi kontaktu. Około 230 wpisów przechowuje dane tylko z jednego kraju i jest pomijanych dla profili z innych krajów. Mniejsza, ręcznie sprawdzona lista 81 brokerów jest dostępna przez `send --list verified`. Wszystkie wpisy pokazuje [katalog brokerów](/pl/brokers/).
+Ponad 1300: 1371 wpisów w wersji 3.7. 1093 ma adres e-mail, na który Delistd wysyła wnioski. 278 nie ma adresu: 229 z nich ma formularz rezygnacji, który wypełnia się samodzielnie, a 49 nie ma dziś żadnej działającej drogi kontaktu. Około 260 wpisów przechowuje dane tylko z jednego kraju i jest pomijanych dla profili z innych krajów. Mniejsza, ręcznie sprawdzona lista 81 brokerów jest dostępna przez `send --list verified`. Wszystkie wpisy pokazuje [katalog brokerów](/pl/brokers/).
 
 ### Które pismo jest wysyłane?
 

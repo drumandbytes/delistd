@@ -57,7 +57,7 @@ No. Envía solicitudes a los corredores de su lista. No busca sus datos en la we
 
 ### ¿Cuántos corredores hay en la lista?
 
-Más de 1.300: 1.346 entradas en la versión 3.2. 1.069 tienen una dirección de correo a la que Delistd envía. 277 no tienen ninguna: 228 de ellas tienen un formulario de exclusión que usted completa por su cuenta, y 49 no tienen hoy ninguna vía que funcione. Unas 230 entradas solo conservan datos de un país y se omiten para los perfiles de otros países. Hay una lista más pequeña, comprobada a mano, de 81 corredores, disponible con `send --list verified`. El [directorio de corredores](/es/brokers/) los muestra todos.
+Más de 1.300: 1.371 entradas en la versión 3.7. 1.093 tienen una dirección de correo a la que Delistd envía. 278 no tienen ninguna: 229 de ellas tienen un formulario de exclusión que usted completa por su cuenta, y 49 no tienen hoy ninguna vía que funcione. Unas 260 entradas solo conservan datos de un país y se omiten para los perfiles de otros países. Hay una lista más pequeña, comprobada a mano, de 81 corredores, disponible con `send --list verified`. El [directorio de corredores](/es/brokers/) los muestra todos.
 
 ### ¿Qué carta se envía?
 
