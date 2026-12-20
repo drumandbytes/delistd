@@ -15,6 +15,7 @@ import (
 	"github.com/drumandbytes/delistd/internal/mcpserver"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 	"github.com/spf13/cobra"
+	"golang.org/x/term"
 )
 
 func mcpCmd() *cobra.Command {
@@ -58,10 +59,10 @@ func mcpCmd() *cobra.Command {
 }
 
 // stdinIsTerminal is a var so tests can stand in for a person at a terminal.
-var stdinIsTerminal = func() bool {
-	fi, err := os.Stdin.Stat()
-	return err == nil && fi.Mode()&os.ModeCharDevice != 0
-}
+var stdinIsTerminal = osStdinIsTerminal
+
+// osStdinIsTerminal is a real TTY check: ModeCharDevice would also pass /dev/null and NUL.
+func osStdinIsTerminal() bool { return term.IsTerminal(int(os.Stdin.Fd())) }
 
 func mcpApproveCmd() *cobra.Command {
 	return &cobra.Command{
