@@ -66,7 +66,7 @@ func osStdinIsTerminal() bool { return term.IsTerminal(int(os.Stdin.Fd())) }
 
 func mcpApproveCmd() *cobra.Command {
 	return &cobra.Command{
-		Use: "approve <plan_id>", Short: "Approve a previewed MCP batch (once, for 15 minutes)",
+		Use: "approve <id>", Short: "Approve a previewed MCP batch (once, for 15 minutes)",
 		Args: cobra.ExactArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			// an agent with a shell runs commands without a terminal

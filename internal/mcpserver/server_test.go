@@ -107,8 +107,8 @@ func beginTestBatch(t *testing.T, s *Service, in prepareInput) string {
 	if err != nil {
 		t.Fatal(err)
 	}
-	approveTestPlan(t, s, preview["plan_id"].(string))
-	b, err := s.begin(context.Background(), beginInput{PlanID: preview["plan_id"].(string)})
+	approveTestPlan(t, s, preview["batch_id"].(string))
+	b, err := s.begin(context.Background(), beginInput{BatchID: preview["batch_id"].(string)})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -207,7 +207,7 @@ func TestBatchScopeExpiryAndConfigChanges(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	pid := preview["plan_id"].(string)
+	pid := preview["batch_id"].(string)
 	s.plans[pid].Created = time.Now().Add(-16 * time.Minute)
 	if _, err := s.begin(ctx, beginInput{pid}); err == nil {
 		t.Fatal("unapproved preview began")

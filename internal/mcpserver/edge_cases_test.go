@@ -139,14 +139,14 @@ func TestPrepareDeduplicatesAndBeginExpires(t *testing.T) {
 	if n := len(out["emails"].([]map[string]any)); n != 1 {
 		t.Errorf("emails = %d, want 1", n)
 	}
-	planID := out["plan_id"].(string)
+	planID := out["batch_id"].(string)
 	// unapproved
-	if _, err := s.begin(ctx, beginInput{PlanID: planID}); err == nil {
+	if _, err := s.begin(ctx, beginInput{BatchID: planID}); err == nil {
 		t.Fatal("begin without approval")
 	}
 	approveTestPlan(t, s, planID)
 	s.plans[planID].Created = time.Now().Add(-16 * time.Minute)
-	if _, err := s.begin(ctx, beginInput{PlanID: planID}); err == nil || !strings.Contains(err.Error(), "expired") {
+	if _, err := s.begin(ctx, beginInput{BatchID: planID}); err == nil || !strings.Contains(err.Error(), "expired") {
 		t.Fatalf("expired plan: %v", err)
 	}
 	if s.active != nil {
