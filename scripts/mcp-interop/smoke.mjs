@@ -25,11 +25,11 @@ const env = { ...process.env, HOME: home, USERPROFILE: home, MCP_CATALOG_PATH: j
 const server = [bin, "mcp", "--demo", "--headless"];
 
 function cli(...extra) {
-  const r = spawnSync(join(here, "node_modules/.bin/inspector"), ["--cli", ...server, ...extra], { env, encoding: "utf8", timeout: TIMEOUT, killSignal: "SIGKILL" });
+  const r = spawnSync(join(here, "node_modules/.bin/inspector"), ["--cli", ...(extra.includes("tools/list") ? ["--strict"] : []), ...server, ...extra], { env, encoding: "utf8", timeout: TIMEOUT, killSignal: "SIGKILL" });
   if (r.error) throw r.error;
-  const m = /Schema portability: (\d+) errors?, (\d+) warnings?/.exec(r.stderr);
-  if (m) console.log(`  inspector schema portability: ${m[1]} errors, ${m[2]} warnings`);
-  return { ...r, errors: m ? Number(m[1]) : 0 };
+  // --strict prints each schema lint finding as "Warning|Error: tool "x"", then "Path:" and "Issue:"
+  const findings = [...r.stderr.matchAll(/^(Warning|Error): tool "(.+)"\n  Path: (.+)\n  Issue: (.+)$/gm)].map((m) => `${m[1]} ${m[2]} ${m[3]}: ${m[4]}`);
+  return { ...r, findings };
 }
 const call = (name, ...args) => cli("--method", "tools/call", "--tool-name", name, ...args.flatMap((a) => ["--tool-arg", a]));
 const payload = (r) => JSON.parse(JSON.parse(r.stdout).content[0].text);
@@ -40,7 +40,11 @@ const step = (s) => console.log(`${++n}. ${s}`);
 step("tools/list matches the golden names and input schemas");
 const list = cli("--method", "tools/list");
 assert.equal(list.status, 0, list.stderr);
-assert.equal(list.errors, 0, "Inspector reports schema errors");
+// Inspector's schema lint must be clean: errors always fail, and so do warnings
+// (today they are all nullable-array portability issues, fixed in mcpserver.portable).
+console.log(`  inspector schema findings: ${list.findings.length}`);
+for (const f of list.findings) console.log(`  ${f}`);
+assert.deepEqual(list.findings, [], "Inspector schema lint is not clean");
 const got = JSON.parse(list.stdout).tools.sort(byName);
 const want = [...golden].sort(byName);
 assert.deepEqual(got.map((t) => t.name), want.map((t) => t.name));
