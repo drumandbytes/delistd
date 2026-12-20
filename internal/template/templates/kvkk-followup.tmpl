@@ -1,6 +1,6 @@
 Sayın {{.BrokerName}} veri sorumlusu yetkilisi / kişisel verilerin korunması birimi,
 
-{{.OriginalDate}} tarihinde, 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun ("KVKK") 13. maddesi uyarınca size başvurarak, 11. maddenin birinci fıkrasının (e) bendi ve 7. madde uyarınca hakkımda tuttuğunuz kişisel verilerin silinmesini veya yok edilmesini talep ettim. 13. maddenin ikinci fıkrası uyarınca talebi en geç otuz gün içinde ücretsiz olarak sonuçlandırmanız gerekiyordu. Bu süre dolmuştur ve hiçbir cevap almadım.
+{{.OriginalDate}} tarihinde, 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun ("KVKK") 13. maddesi uyarınca size başvurarak, 11. maddenin birinci fıkrasının (e) bendi ve 7. madde uyarınca hakkımda tuttuğunuz kişisel verilerin silinmesini veya yok edilmesini talep ettim. 13. maddenin ikinci fıkrası uyarınca talebimi en geç otuz gün içinde ücretsiz olarak sonuçlandırmanız gerekiyordu. Bu süre dolmuş olup tarafıma hiçbir cevap verilmemiştir.
 
 BAŞVURUMA İLİŞKİN BİLGİLER
 - Ad soyad: {{.FullName}}
@@ -12,7 +12,19 @@ BAŞVURUMA İLİŞKİN BİLGİLER
 - Kullandığım diğer e-posta adresleri: {{.OtherEmails}}
 {{- end}}
 {{- if .NationalID}}
-- T.C. kimlik numarası (yabancı uyrukluysam pasaport numarası): {{.NationalID}}
+- T.C. kimlik veya pasaport numarası: {{.NationalID}}
+{{- end}}
+{{- if .Address}}
+- Adres: {{.Address}}
+{{- end}}
+{{- if .City}}
+- İlçe/şehir: {{.City}}
+{{- end}}
+{{- if .State}}
+- İl: {{.State}}
+{{- end}}
+{{- if .ZipCode}}
+- Posta kodu: {{.ZipCode}}
 {{- end}}
 {{- if .Country}}
 - Ülke: {{.Country}}
