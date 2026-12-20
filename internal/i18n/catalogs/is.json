@@ -324,6 +324,7 @@
  "If signing in later says the app lacks permission, add <a/>, <b/> and <c/> under <d>API permissions</d>.": "Ef innskráning síðar segir að forritið skorti heimild skaltu bæta við <a/>, <b/> og <c/> undir <d>API-heimildir</d>.",
  "Ignore the daily limit? Sending many emails in one run can get your email account suspended by your provider. Only continue if your provider allows this volume.": "Hunsa daglega hámarkið? Ef margir tölvupóstar eru sendir í einni keyrslu getur þjónustuveitan lokað tölvupóstreikningnum þínum. Haltu aðeins áfram ef þjónustuveitan leyfir þetta magn.",
  "Ignore the daily send limit ({} a day)": "Hunsa daglegt sendingarhámark ({} á dag)",
+ "In California, use DROP first (privacy.ca.gov/drop): it is free and one request reaches every registered data broker. Delistd covers what DROP does not: brokers that are not registered, other states and companies that are not brokers.": "Í Kaliforníu skuluð þér nota DROP fyrst (privacy.ca.gov/drop): það er ókeypis og ein beiðni nær til allra skráðra gagnamiðlara. Delistd nær yfir það sem DROP nær ekki yfir: óskráða miðlara, önnur ríki og fyrirtæki sem eru ekki gagnamiðlarar.",
  "In use": "Í notkun",
  "Inbox Monitoring": "Vöktun innhólfs",
  "Inbox monitoring is not configured.": "Vöktun pósthólfs er ekki stillt.",

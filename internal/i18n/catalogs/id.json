@@ -324,6 +324,7 @@
  "If signing in later says the app lacks permission, add <a/>, <b/> and <c/> under <d>API permissions</d>.": "Jika saat masuk nanti muncul pesan bahwa aplikasi tidak memiliki izin, tambahkan <a/>, <b/>, dan <c/> di bawah <d>Izin API</d>.",
  "Ignore the daily limit? Sending many emails in one run can get your email account suspended by your provider. Only continue if your provider allows this volume.": "Abaikan batas harian? Mengirim banyak email dalam satu proses dapat menyebabkan akun email Anda ditangguhkan oleh penyedia. Lanjutkan hanya jika penyedia Anda mengizinkan volume ini.",
  "Ignore the daily send limit ({} a day)": "Abaikan batas pengiriman harian ({} per hari)",
+ "In California, use DROP first (privacy.ca.gov/drop): it is free and one request reaches every registered data broker. Delistd covers what DROP does not: brokers that are not registered, other states and companies that are not brokers.": "Di California, gunakan DROP terlebih dahulu (privacy.ca.gov/drop): layanan ini gratis, dan satu permintaan menjangkau setiap pialang data terdaftar. Delistd mencakup apa yang tidak dicakup DROP: pialang yang tidak terdaftar, negara bagian lain, dan perusahaan yang bukan pialang.",
  "In use": "Sedang digunakan",
  "Inbox Monitoring": "Pemantauan Kotak Masuk",
  "Inbox monitoring is not configured.": "Pemantauan kotak masuk belum dikonfigurasi.",

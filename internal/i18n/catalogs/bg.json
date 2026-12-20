@@ -324,6 +324,7 @@
  "If signing in later says the app lacks permission, add <a/>, <b/> and <c/> under <d>API permissions</d>.": "Ако при по-късно влизане се покаже, че приложението няма разрешение, добавете <a/>, <b/> и <c/> под <d>Разрешения за API</d>.",
  "Ignore the daily limit? Sending many emails in one run can get your email account suspended by your provider. Only continue if your provider allows this volume.": "Да се игнорира ли дневният лимит? Изпращането на много имейли наведнъж може да доведе до спиране на имейл акаунта ви от доставчика. Продължете само ако доставчикът ви позволява такъв обем.",
  "Ignore the daily send limit ({} a day)": "Игнорирайте дневния лимит за изпращане ({} на ден)",
+ "In California, use DROP first (privacy.ca.gov/drop): it is free and one request reaches every registered data broker. Delistd covers what DROP does not: brokers that are not registered, other states and companies that are not brokers.": "В Калифорния първо използвайте DROP (privacy.ca.gov/drop): той е безплатен и едно искане стига до всеки регистриран брокер на данни. Delistd покрива онова, което DROP не покрива: нерегистрирани брокери, други щати и компании, които не са брокери.",
  "In use": "В употреба",
  "Inbox Monitoring": "Следене на входящата поща",
  "Inbox monitoring is not configured.": "Следенето на входящата поща не е настроено.",

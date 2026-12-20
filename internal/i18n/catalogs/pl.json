@@ -324,6 +324,7 @@
  "If signing in later says the app lacks permission, add <a/>, <b/> and <c/> under <d>API permissions</d>.": "Jeśli późniejsze logowanie zgłosi brak uprawnień aplikacji, należy dodać <a/>, <b/> i <c/> w sekcji <d>Uprawnienia API</d>.",
  "Ignore the daily limit? Sending many emails in one run can get your email account suspended by your provider. Only continue if your provider allows this volume.": "Zignorować dzienny limit? Wysłanie wielu e-maili w jednym przebiegu może spowodować zawieszenie konta e-mail przez dostawcę. Należy kontynuować tylko wtedy, gdy dostawca dopuszcza taki wolumen.",
  "Ignore the daily send limit ({} a day)": "Ignoruj dzienny limit wysyłki ({} dziennie)",
+ "In California, use DROP first (privacy.ca.gov/drop): it is free and one request reaches every registered data broker. Delistd covers what DROP does not: brokers that are not registered, other states and companies that are not brokers.": "W Kalifornii proszę najpierw skorzystać z DROP (privacy.ca.gov/drop): jest bezpłatny, a jeden wniosek trafia do każdego zarejestrowanego brokera danych. Delistd obejmuje to, czego DROP nie obejmuje: niezarejestrowanych brokerów, inne stany i firmy, które nie są brokerami.",
  "In use": "W użyciu",
  "Inbox Monitoring": "Monitorowanie skrzynki",
  "Inbox monitoring is not configured.": "Monitorowanie skrzynki nie jest skonfigurowane.",

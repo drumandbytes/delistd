@@ -324,6 +324,7 @@
  "If signing in later says the app lacks permission, add <a/>, <b/> and <c/> under <d>API permissions</d>.": "Nếu sau này đăng nhập báo ứng dụng thiếu quyền, hãy thêm <a/>, <b/> và <c/> trong mục <d>Quyền API</d>.",
  "Ignore the daily limit? Sending many emails in one run can get your email account suspended by your provider. Only continue if your provider allows this volume.": "Bỏ qua giới hạn hằng ngày? Gửi nhiều email trong một lần chạy có thể khiến nhà cung cấp tạm khóa tài khoản email của bạn. Chỉ tiếp tục nếu nhà cung cấp của bạn cho phép khối lượng này.",
  "Ignore the daily send limit ({} a day)": "Bỏ qua giới hạn gửi hằng ngày ({} mỗi ngày)",
+ "In California, use DROP first (privacy.ca.gov/drop): it is free and one request reaches every registered data broker. Delistd covers what DROP does not: brokers that are not registered, other states and companies that are not brokers.": "Tại California, quý vị hãy dùng DROP trước (privacy.ca.gov/drop): dịch vụ này miễn phí và một yêu cầu sẽ đến mọi nhà môi giới dữ liệu đã đăng ký. Delistd bao quát những gì DROP không bao quát: các nhà môi giới chưa đăng ký, các tiểu bang khác và những công ty không phải nhà môi giới.",
  "In use": "Đang dùng",
  "Inbox Monitoring": "Theo dõi hộp thư đến",
  "Inbox monitoring is not configured.": "Chưa cấu hình theo dõi hộp thư đến.",

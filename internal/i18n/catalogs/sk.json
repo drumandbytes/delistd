@@ -324,6 +324,7 @@
  "If signing in later says the app lacks permission, add <a/>, <b/> and <c/> under <d>API permissions</d>.": "Ak pri neskoršom prihlásení aplikácia hlási chýbajúce povolenie, pridajte <a/>, <b/> a <c/> v časti <d>Povolenia rozhrania API</d>.",
  "Ignore the daily limit? Sending many emails in one run can get your email account suspended by your provider. Only continue if your provider allows this volume.": "Ignorovať denný limit? Odoslanie mnohých e-mailov v jednom behu môže viesť k pozastaveniu vášho e-mailového účtu poskytovateľom. Pokračujte, iba ak váš poskytovateľ takýto objem umožňuje.",
  "Ignore the daily send limit ({} a day)": "Ignorovať denný limit odosielania ({} denne)",
+ "In California, use DROP first (privacy.ca.gov/drop): it is free and one request reaches every registered data broker. Delistd covers what DROP does not: brokers that are not registered, other states and companies that are not brokers.": "V Kalifornii najprv použite DROP (privacy.ca.gov/drop): je bezplatný a jedna žiadosť sa dostane ku každému registrovanému sprostredkovateľovi údajov. Delistd pokrýva to, čo DROP nepokrýva: neregistrovaných sprostredkovateľov, iné štáty a firmy, ktoré nie sú sprostredkovateľmi.",
  "In use": "Používa sa",
  "Inbox Monitoring": "Sledovanie schránky",
  "Inbox monitoring is not configured.": "Sledovanie schránky nie je nastavené.",

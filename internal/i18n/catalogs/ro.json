@@ -324,6 +324,7 @@
  "If signing in later says the app lacks permission, add <a/>, <b/> and <c/> under <d>API permissions</d>.": "Dacă la o autentificare ulterioară apare mesajul că aplicația nu are permisiune, adăugați <a/>, <b/> și <c/> la <d>Permisiuni API</d>.",
  "Ignore the daily limit? Sending many emails in one run can get your email account suspended by your provider. Only continue if your provider allows this volume.": "Ignorați limita zilnică? Trimiterea multor e-mailuri într-o singură rulare poate duce la suspendarea contului dumneavoastră de e-mail de către furnizor. Continuați doar dacă furnizorul dumneavoastră permite acest volum.",
  "Ignore the daily send limit ({} a day)": "Ignorați limita zilnică de trimitere ({} pe zi)",
+ "In California, use DROP first (privacy.ca.gov/drop): it is free and one request reaches every registered data broker. Delistd covers what DROP does not: brokers that are not registered, other states and companies that are not brokers.": "În California, folosiți mai întâi DROP (privacy.ca.gov/drop): este gratuit, iar o singură cerere ajunge la fiecare broker de date înregistrat. Delistd acoperă ceea ce DROP nu acoperă: brokerii neînregistrați, alte state și companiile care nu sunt brokeri.",
  "In use": "În uz",
  "Inbox Monitoring": "Monitorizare inbox",
  "Inbox monitoring is not configured.": "Monitorizarea inboxului nu este configurată.",

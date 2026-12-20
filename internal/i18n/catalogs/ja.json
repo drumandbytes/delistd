@@ -324,6 +324,7 @@
  "If signing in later says the app lacks permission, add <a/>, <b/> and <c/> under <d>API permissions</d>.": "後でサインインしたときにアプリに権限がないと表示された場合は、<d>API のアクセス許可</d>に <a/>、<b/>、<c/> を追加してください。",
  "Ignore the daily limit? Sending many emails in one run can get your email account suspended by your provider. Only continue if your provider allows this volume.": "1日の上限を無視しますか?1回の実行で大量のメールを送信すると、プロバイダーによりメールアカウントが停止される可能性があります。プロバイダーがこの送信量を許可している場合にのみ、続行してください。",
  "Ignore the daily send limit ({} a day)": "1日の送信上限({}通/日)を無視する",
+ "In California, use DROP first (privacy.ca.gov/drop): it is free and one request reaches every registered data broker. Delistd covers what DROP does not: brokers that are not registered, other states and companies that are not brokers.": "カリフォルニア州にお住まいの場合は、まず DROP（privacy.ca.gov/drop）をご利用ください。無料で、1 回の申請で登録済みのすべてのデータブローカーに届きます。Delistd は DROP が対象としないもの、つまり未登録のブローカー、他の州、ブローカーではない企業をカバーします。",
  "In use": "使用中",
  "Inbox Monitoring": "受信トレイの監視",
  "Inbox monitoring is not configured.": "受信トレイの監視が設定されていません。",

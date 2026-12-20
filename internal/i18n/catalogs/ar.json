@@ -324,6 +324,7 @@
  "If signing in later says the app lacks permission, add <a/>, <b/> and <c/> under <d>API permissions</d>.": "إذا ظهر لاحقًا عند تسجيل الدخول أن التطبيق يفتقر إلى الإذن، فأضف <a/> و<b/> و<c/> ضمن <d>أذونات API</d>.",
  "Ignore the daily limit? Sending many emails in one run can get your email account suspended by your provider. Only continue if your provider allows this volume.": "هل تريد تجاهل الحد اليومي؟ قد يؤدي إرسال عدد كبير من الرسائل في دفعة واحدة إلى تعليق حساب بريدك من قبل مزوّدك. تابع فقط إذا كان مزوّدك يسمح بهذا الحجم.",
  "Ignore the daily send limit ({} a day)": "تجاهل حد الإرسال اليومي ({} في اليوم)",
+ "In California, use DROP first (privacy.ca.gov/drop): it is free and one request reaches every registered data broker. Delistd covers what DROP does not: brokers that are not registered, other states and companies that are not brokers.": "في كاليفورنيا، استخدموا DROP أولًا (privacy.ca.gov/drop): فهو مجاني، وطلب واحد يصل إلى كل وسيط بيانات مسجَّل. ويغطي Delistd ما لا يغطيه DROP: الوسطاء غير المسجّلين، والولايات الأخرى، والشركات التي ليست وسطاء بيانات.",
  "In use": "قيد الاستخدام",
  "Inbox Monitoring": "مراقبة صندوق الوارد",
  "Inbox monitoring is not configured.": "مراقبة صندوق الوارد غير مُعدّة.",

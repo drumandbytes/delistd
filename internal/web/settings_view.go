@@ -17,6 +17,7 @@ type optField struct {
 	Label, ID, Name, Kind, Type, Value, Placeholder, Class string
 	Attrs                                                  template.HTMLAttr // other attributes, as written
 	Hint                                                   template.HTML
+	Hint2                                                  string
 	Options                                                []selectOption
 }
 
@@ -39,7 +40,8 @@ func optionFields(cfg *config.Config) (before []optField, after []optField) {
 	}
 	before = []optField{
 		{Label: "Default Template", ID: "opt-template", Name: "template", Kind: "select", Options: templates,
-			Hint: "gdpr goes out in the broker's own language when a translation exists, otherwise in English. ccpa, cpa (Colorado), generic and custom are always English."},
+			Hint:  "gdpr goes out in the broker's own language when a translation exists, otherwise in English. ccpa, cpa (Colorado), generic and custom are always English.",
+			Hint2: "In California, use DROP first (privacy.ca.gov/drop): it is free and one request reaches every registered data broker. Delistd covers what DROP does not: brokers that are not registered, other states and companies that are not brokers."},
 		{Label: "Custom template text", ID: "opt-custom", Name: "custom_template", Kind: "textarea", Value: o.CustomTemplate, Class: "font-mono text-xs",
 			Placeholder: "Subject: Data erasure request\n\nTo {{.BrokerName}},\n...\n{{.FullName}}",
 			Hint: template.HTML(`Used when the template above is "custom". An optional first line <code>Subject: ...</code> sets the subject. Fields: ` + //nolint:gosec // literal markup, no user input

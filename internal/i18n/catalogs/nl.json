@@ -324,6 +324,7 @@
  "If signing in later says the app lacks permission, add <a/>, <b/> and <c/> under <d>API permissions</d>.": "Als inloggen later meldt dat de app geen toestemming heeft, voeg dan <a/>, <b/> en <c/> toe onder <d>API-machtigingen</d>.",
  "Ignore the daily limit? Sending many emails in one run can get your email account suspended by your provider. Only continue if your provider allows this volume.": "De dagelijkse limiet negeren? Veel e-mails in één keer versturen kan ertoe leiden dat uw aanbieder uw e-mailaccount opschort. Ga alleen door als uw aanbieder dit volume toestaat.",
  "Ignore the daily send limit ({} a day)": "De dagelijkse verzendlimiet negeren ({} per dag)",
+ "In California, use DROP first (privacy.ca.gov/drop): it is free and one request reaches every registered data broker. Delistd covers what DROP does not: brokers that are not registered, other states and companies that are not brokers.": "Gebruik in Californië eerst DROP (privacy.ca.gov/drop): het is gratis en één verzoek bereikt elke geregistreerde databroker. Delistd dekt wat DROP niet dekt: niet-geregistreerde brokers, andere staten en bedrijven die geen broker zijn.",
  "In use": "In gebruik",
  "Inbox Monitoring": "Inboxbewaking",
  "Inbox monitoring is not configured.": "Inboxbewaking is niet geconfigureerd.",
