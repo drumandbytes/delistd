@@ -4,4 +4,4 @@ description: "Come far cancellare i suoi dati ai data broker, per legge, a mano 
 ---
 
 Guide brevi e pratiche per esercitare i suoi diritti di cancellazione. Le pagine
-dei singoli broker si trovano nell'[elenco dei broker](/brokers/).
+dei singoli broker si trovano nell'[elenco dei broker](/it/brokers/).

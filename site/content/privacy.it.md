@@ -18,20 +18,20 @@ telemetria e nessun nostro server nel percorso. Non potremmo dirle quante
 persone usano Delistd, né a quali broker hanno scritto, perché non riceviamo
 nulla di tutto ciò.
 
-Non è una promessa sulle nostre intenzioni; è una proprietà di come è costruito
-lo strumento, e può verificarla nel codice sorgente.
+Deriva da come è costruito lo strumento, e può verificarlo nel codice
+sorgente.
 
-### Che cosa lascia il Suo computer
+### Che cosa lascia il suo computer
 
 Queste sono le uniche connessioni che Delistd stabilisce. Ciascuna è visibile nel codice sorgente.
 
 | A | Che cosa riceve | Quando |
 | --- | --- | --- |
-| Il Suo provider di posta | Le email di cancellazione che Lei invia (SMTP) e un accesso per leggere le risposte (IMAP) | Quando invia o cerca risposte |
-| I data broker | La richiesta stessa: il Suo nome e i dati che ha inserito, via email dalla Sua casella. I moduli di opt-out e i link di conferma si aprono sul sito del broker | Quando invia, compila un modulo o conferma un link |
-| GitHub (`raw.githubusercontent.com`) | Un download dell'elenco pubblico dei broker. Nessuno dei Suoi dati; la richiesta indica solo `delistd-update-brokers` | Solo quando esegue `update-brokers` o preme il pulsante nelle Impostazioni |
+| Il suo provider di posta | Le email di cancellazione che lei invia (SMTP) e un accesso per leggere le risposte (IMAP) | Quando invia o cerca risposte |
+| I data broker | La richiesta stessa: il suo nome e i dati che ha inserito, via email dalla sua casella. I moduli di opt-out e i link di conferma si aprono sul sito del broker | Quando invia, compila un modulo o conferma un link |
+| GitHub (`raw.githubusercontent.com`) | Un download dell'elenco pubblico dei broker. Nessuno dei suoi dati; la richiesta indica solo `delistd-update-brokers` | Solo quando esegue `update-brokers` o preme il pulsante nelle Impostazioni |
 | Microsoft | L'accesso, per gli account Outlook.com, Hotmail e Live | All'accesso e quando il token viene rinnovato |
-| Il Suo assistente IA | Ciò che restituiscono gli strumenti, se esegue `delistd mcp` e approva un lotto | Solo mentre `delistd mcp` è in esecuzione |
+| Il suo assistente IA | Ciò che restituiscono gli strumenti, se esegue `delistd mcp` e approva un batch | Solo mentre `delistd mcp` è in esecuzione |
 
 Non viene contattato nient'altro. Delistd non controlla la presenza di nuove versioni, non carica font o script da altri siti e non invia segnalazioni di crash. Il [modello di sicurezza e privacy](https://github.com/drumandbytes/delistd/blob/main/docs/security.md) indica dove ciascuno di questi punti è applicato nel codice.
 
@@ -46,7 +46,7 @@ trova davanti ad esso e conserva due tipi di conteggi aggregati:
 
 - Visualizzazioni di pagina (Cloudflare Web Analytics): quali pagine vengono
   visitate, all'incirca quante volte, e i referrer.
-- Segnalazioni: quale sito o link ha inviato una visita: il nome del sito di
+- Provenienze: quale sito o link ha inviato una visita: il nome del sito di
   provenienza (o una breve etichetta che aggiungiamo ai nostri link) e il
   percorso della pagina, senza la query string. Conservate per tre mesi.
 
@@ -81,14 +81,14 @@ Chi altro se ne occupa: ci avvaliamo di alcuni fornitori per gestire il servizio
 | Stripe | I suoi dati di pagamento e la fattura | Incassare il pagamento, ricevute ed eventuali imposte |
 | Il nostro provider di posta | I suoi messaggi da e verso di noi | Risponderle |
 
-Alcuni di questi fornitori possono trattare dati fuori dal SEE. In tal caso si basano su garanzie riconosciute dalla legge, come una decisione di adeguatezza o clausole contrattuali standard. Non vendiamo i suoi dati né li usiamo per il marketing, e non prendiamo alcuna decisione automatizzata che la riguardi.
+Alcuni di questi fornitori possono trattare dati fuori dal SEE. In tal caso si basano su garanzie riconosciute dalla legge, come una decisione di adeguatezza o clausole contrattuali tipo. Non vendiamo i suoi dati né li usiamo per il marketing, e non prendiamo alcuna decisione automatizzata che la riguardi.
 
 Le [condizioni per la configurazione a pagamento](/support/terms/) disciplinano il resto.
 
 ## Base giuridica
 
 Analisi aggregate, senza cookie, su un sito pubblico: legittimo interesse,
-articolo 6, paragrafo 1, lettera f, del GDPR. Sapere all'incirca quante persone
+articolo 6, paragrafo 1, lettera f), del GDPR. Sapere all'incirca quante persone
 trovano il progetto è proporzionato, e non può identificare nessuno.
 
 Configurazione e assistenza a pagamento: adottare le misure da lei richieste
@@ -122,6 +122,6 @@ riguardi questa pagina, compreso ciascuno dei diritti sopra elencati.
 Può anche sollevare qualsiasi questione pubblicamente come
 [issue su GitHub](https://github.com/drumandbytes/delistd/issues/new).
 
-Se ritiene che ci siamo sbagliati, può presentare reclamo all'Ispettorato estone
+Se ritiene che ci siamo sbagliati, può proporre reclamo all'Ispettorato estone
 per la protezione dei dati (Andmekaitse Inspektsioon, <https://www.aki.ee>) o, se
 si trova altrove nell'UE o nel SEE, alla sua autorità nazionale per la protezione dei dati; veda [Autorità per la privacy](/it/authorities/).

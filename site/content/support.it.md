@@ -24,7 +24,7 @@ Serve un computer (macOS, Linux o Windows) e un account email che è disposto a 
 
 ### Cosa resta a lei
 
-Conserva tutte le credenziali e tutti i suoi dati. La password della casella la digita lei sul suo computer, e dopo non abbiamo alcun accesso remoto. Non ospitiamo la sua copia, non conserviamo i suoi dati e non vediamo le sue risposte. È proprio questo il senso di procedere così, ed è il motivo per cui non offriamo una versione in hosting.
+Conserva tutte le credenziali e tutti i suoi dati. La password della casella la digita lei sul suo computer, e dopo non abbiamo alcun accesso remoto. Non ospitiamo la sua copia, non conserviamo i suoi dati e non vediamo le sue risposte. È anche il motivo per cui non offriamo una versione in hosting.
 
 ### Cosa non promettiamo
 
@@ -40,15 +40,15 @@ La configurazione standard costa 39 €: una persona, un computer Windows, macOS
 - Guida alle prove e al reclamo (il rapporto di esportazione, scrivere a un'autorità per la protezione dei dati): 29 €
 - Una sessione aggiuntiva in seguito: 19 €
 - Breve preavviso: le date con almeno 24 ore di anticipo non costano nulla in più. Per qualsiasi cosa prima, ci scriva prima; se riusciamo a inserirla il supplemento è di 10 €, confermato solo dopo averlo concordato
-- Tre mesi di check-in (vedi sotto): 69 €
+- Tre mesi di check-in (veda sotto): 69 €
 
 Riceve il prezzo finale per iscritto prima di pagare.
 
 ## Restare coperti
 
-La rimozione non è un lavoro una tantum. I broker reinseriscono le persone, ne compaiono di nuovi e le risposte continuano ad arrivare molto tempo dopo l'invio del primo gruppo. A molti non pesa tanto il lavoro quanto non sapere se qualcosa richiede il loro intervento.
+I broker reinseriscono le persone, ne compaiono di nuovi e le risposte continuano ad arrivare dopo l'invio del primo gruppo. La parte difficile è sapere se qualcosa richiede il suo intervento.
 
-Un periodo di assistenza la solleva da questo. Concordiamo una durata e un ritmo adatti a lei, per esempio alcuni mesi con una sessione regolare ogni mese. In queste sessioni esaminiamo insieme le risposte, gestiamo tutto ciò che richiede una decisione e teniamo aggiornati le sue impostazioni e le esclusioni, così sa sempre cosa è successo e cosa, se c'è, la attende. Al termine del periodo può rinnovarlo, modificarlo o proseguire da solo. Lo strumento e i suoi dati restano comunque suoi.
+Un periodo di assistenza la solleva da questo. Concordiamo una durata e un ritmo adatti a lei, per esempio alcuni mesi con una sessione regolare ogni mese. In queste sessioni esaminiamo insieme le risposte, gestiamo tutto ciò che richiede una decisione e teniamo aggiornati le sue impostazioni e le esclusioni, così può vedere cosa è successo e cosa la attende. Al termine del periodo può rinnovarlo, modificarlo o proseguire da solo. Lo strumento e i suoi dati restano comunque suoi.
 
 ## Per le organizzazioni
 
@@ -62,6 +62,6 @@ Scriva a [{{< param supportEmail >}}](mailto:{{< param supportEmail >}}) indican
 - Il suo sistema operativo (macOS, Linux, Windows o un home server)
 - Il Paese o la regione in cui vive
 
-In risposta riceve un preventivo con il prezzo finale prima di pagare, oppure un onesto *«questo non è qualcosa per cui possiamo aiutarla»*. Le organizzazioni ricevono un preventivo come concordato. Le [condizioni per la configurazione a pagamento](/support/terms/) riguardano la portata, lo spostamento delle date e il diritto di recesso.
+In risposta riceve un preventivo con il prezzo finale prima di pagare, oppure un semplice «in questo non possiamo aiutarla». Le organizzazioni ricevono un preventivo come concordato. Le [condizioni per la configurazione a pagamento](/support/terms/) riguardano la portata, lo spostamento delle date e il diritto di recesso.
 
-Segnalazioni di bug e richieste di funzionalità sono gratuite e pubbliche: [apra una issue su GitHub](https://github.com/drumandbytes/delistd/issues/new). Alle domande prima di decidere si risponde nelle [FAQ](/it/faq/). Se Delistd le è utile, una stella su [GitHub](https://github.com/drumandbytes/delistd) aiuta a farlo conoscere a chi ne ha bisogno.
+Segnalazioni di bug e richieste di funzionalità sono gratuite e pubbliche: [apra una issue su GitHub](https://github.com/drumandbytes/delistd/issues/new). Alle domande prima di decidere si risponde nelle [FAQ](/it/faq/).

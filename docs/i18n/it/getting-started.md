@@ -7,8 +7,8 @@ Questa guida è pensata per chi non ha mai usato una riga di comando o uno strum
 Delistd funziona sul suo computer e non ha alcun nostro server. Ecco dove vanno i suoi dati:
 
 - **Il suo provider di posta** (Gmail, ecc.): riceve le email inviate da Delistd e gli permette di leggere le risposte, tramite la sua password per app.
-- **I data broker**: ricevono le sue richieste di cancellazione, che contengono il suo nome e gli eventuali dati inseriti. È lo scopo dello strumento. Anche i moduli di opt-out e i link di conferma aprono siti web dei broker.
-- **GitHub**: solo se fa clic su «aggiorna l'elenco dei broker» (o esegue `delistd update-brokers`); in quel caso Delistd scarica un file pubblico. Nessuno dei suoi dati viene inviato.
+- **I data broker**: ricevono le sue richieste di cancellazione, che contengono il suo nome e gli eventuali dati inseriti. Anche i moduli di opt-out e i link di conferma aprono siti web dei broker.
+- **GitHub**: solo se fa clic su «Aggiorna l'elenco dei broker» (o esegue `delistd update-brokers`); in quel caso Delistd scarica un file pubblico. Nessuno dei suoi dati viene inviato.
 - **Il suo agente IA**: solo se attiva la [funzione MCP](mcp.md) sperimentale.
 
 Nulla arriva al progetto Delistd, e non c'è alcun tracciamento né telemetria.
@@ -38,7 +38,7 @@ Se sceglie «le invio io», passi direttamente al [Passo 5](#passo-5-esegua-la-p
 
 ## Passo 2: Ottenga una password per app (Gmail)
 
-Molti chiedono: «Devo inserire la mia password di Google?» No. Delistd chiede una **password per app**, una password separata di 16 caratteri che Google genera per una singola app. Può soltanto inviare e leggere la posta, può essere eliminata in qualsiasi momento, e la sua vera password di Google resta privata.
+Delistd non chiede la sua password di Google. Chiede una **password per app**, una password separata di 16 caratteri che Google genera per una singola app. Può soltanto inviare e leggere la posta, può essere eliminata in qualsiasi momento, e la sua vera password di Google resta privata.
 
 Delistd non usa «Accedi con Google» (OAuth). Google richiede per questo una revisione dell'app, che uno strumento open source self-hosted non può ragionevolmente superare. La password per app è l'alternativa supportata.
 
@@ -93,19 +93,19 @@ Se il browser non si apre da solo, apra **<http://localhost:8080>**. Questo indi
 
 La pagina la accompagna attraverso tre schermate.
 
-**1. Benvenuto.** Faccia clic su **Inizia**. Se preferisce un'altra lingua, il selettore nel piè di pagina cambia l'intera interfaccia (35 lingue, vedi [languages.md](languages.md)); la scelta viene ricordata nel browser.
+**1. Benvenuto.** Faccia clic su **Inizia**. Se preferisce un'altra lingua, il selettore nel piè di pagina cambia l'intera interfaccia (35 lingue, veda [languages.md](languages.md)); la scelta viene ricordata nel browser.
 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-it-dark.webp">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-it-light.webp" alt="Schermata Le sue informazioni" width="420">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-it-light.webp" alt="Schermata I suoi dati" width="420">
 </picture>
 
-**2. Le sue informazioni.** Inserisca nome, indirizzo email e, idealmente, indirizzo e Paese. I broker usano questi dati per associare le richieste ai record, quindi più sono accurati, più record vengono trovati. Restano sul suo computer. I campi facoltativi (telefono, data di nascita, nomi precedenti) aiutano ma non sono obbligatori.
+**2. I suoi dati.** Inserisca nome, indirizzo email e, idealmente, indirizzo e Paese. I broker usano questi dati per associare le richieste ai record, quindi più sono accurati, più record vengono trovati. Restano sul suo computer. I campi facoltativi (telefono, data di nascita, nomi precedenti) aiutano ma non sono obbligatori.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-it-dark.webp">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-it-light.webp" alt="Schermata Colleghi la Sua email con Gmail selezionato" width="420">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-it-light.webp" alt="Schermata Colleghi la sua email con Gmail selezionato" width="420">
 </picture>
 
 **3. Colleghi la sua email.**
@@ -115,7 +115,7 @@ La pagina la accompagna attraverso tre schermate.
 - **Password per app:** incolli il codice di 16 caratteri del Passo 2.
 - Faccia clic su **Continua**.
 
-Per inviare a mano, faccia clic su **Salta — invierò io le email** sotto il pulsante Continua e lasci vuoti i campi.
+Per inviare a mano, faccia clic su **Salta: invierò io le email** sotto il pulsante Continua e lasci vuoti i campi.
 
 Delistd propone poi di inviare un'**email di prova** a lei stesso. Ci faccia clic, controlli la posta in arrivo (e la cartella spam) e proceda. Se la prova fallisce, veda [Risoluzione dei problemi](#risoluzione-dei-problemi).
 
@@ -123,7 +123,7 @@ Delistd propone poi di inviare un'**email di prova** a lei stesso. Ci faccia cli
 
 1. Apra **Broker** nel menu in alto.
 2. Faccia clic su **Invia a tutti**. Delistd invia fino a 450 email al giorno (appena sotto il limite di Gmail) e prosegue alla successiva esecuzione finché tutti i broker non sono stati contattati.
-3. Lo lasci lavorare per qualche giorno. La **Dashboard** mostra chi ha risposto e cosa richiede il suo intervento.
+3. Lo lasci lavorare per qualche giorno. Il **Pannello** mostra chi ha risposto e cosa richiede il suo intervento.
 
 Invia a tutti scrive via email ai broker che accettano richieste per email (oltre 1.000 dei 1.300+ dell'elenco). Gli altri accettano solo un modulo di opt-out sul proprio sito; la pagina **Broker** li segnala e collega il modulo, e lo compila lei stesso.
 
