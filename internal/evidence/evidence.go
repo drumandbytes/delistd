@@ -109,6 +109,8 @@ func legalBasisFor(templateName string) string {
 	switch baseTemplate(templateName) {
 	case "gdpr":
 		return "GDPR Article 17 (Right to Erasure). The controller must respond within one month (Article 12(3))."
+	case "ai-provider":
+		return "GDPR Articles 15 (access), 17 (erasure) and 21 (objection to AI training). The controller must respond within one month (Article 12(3))."
 	case "ccpa":
 		return "CCPA / California Civil Code § 1798.105 (Right to Delete). The business must respond within 45 days (§ 1798.130)."
 	case "cpa":
@@ -153,7 +155,7 @@ func deadlineFor(templateName string, sentAt time.Time) time.Time {
 	switch baseTemplate(templateName) {
 	case "ccpa", "cpa":
 		return sentAt.AddDate(0, 0, 45)
-	case "gdpr", "ukgdpr":
+	case "gdpr", "ukgdpr", "ai-provider":
 		return addMonthClamped(sentAt)
 	case "pdpohk": // the data access request period, PDPO s. 19(1)
 		return sentAt.AddDate(0, 0, 40)

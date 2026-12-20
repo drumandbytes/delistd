@@ -255,7 +255,11 @@ func runGuides(dataDir string) error {
 		}
 		en := b
 		en.Language = "" // the English page shows the English letter
-		if gdpr, err := engine.Render("gdpr", pp, en); err == nil && gdprOK {
+		letterName := "gdpr"
+		if emailtmpl.IsAIProvider(b) {
+			letterName, ccpaOK = emailtmpl.AIProviderName, false
+		}
+		if gdpr, err := engine.Render(letterName, pp, en); err == nil && gdprOK {
 			g.GDPR = gdpr.Body
 		}
 		if ccpa, err := engine.Render("ccpa", pp, b); err == nil && ccpaOK {
@@ -282,7 +286,7 @@ func runGuides(dataDir string) error {
 		default:
 			g.RouteKind = "none"
 		}
-		if g.Window != "other" { // a national-law-only broker has nothing to say in an EU language
+		if g.Window != "other" && !emailtmpl.IsAIProvider(b) { // the AI letter is English only; a national-law-only broker has nothing to say in an EU language
 			g.Langs = guideLangs(b)
 		}
 		for _, lang := range g.Langs {

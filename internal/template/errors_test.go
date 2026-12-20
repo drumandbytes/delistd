@@ -18,11 +18,12 @@ func TestRenderSubjectsAndUnknownTemplate(t *testing.T) {
 	p := config.Profile{FirstName: "Jane", LastName: "Doe", Email: "jane@example.com"}
 	b := broker.Broker{Name: "Acme"}
 	for name, want := range map[string]string{
-		"gdpr":    "GDPR Data Erasure Request - Article 17 Right to Erasure",
-		"ukgdpr":  "UK GDPR Data Erasure Request - Article 17 Right to Erasure",
-		"ccpa":    "CCPA Data Deletion Request - Right to Delete Personal Information",
-		"cpa":     "Colorado Privacy Act (CPA) Request - Deletion & Opt-Out of Sale of Personal Data",
-		"generic": "Personal Data Removal Request",
+		"gdpr":        "GDPR Data Erasure Request - Article 17 Right to Erasure",
+		"ukgdpr":      "UK GDPR Data Erasure Request - Article 17 Right to Erasure",
+		"ccpa":        "CCPA Data Deletion Request - Right to Delete Personal Information",
+		"cpa":         "Colorado Privacy Act (CPA) Request - Deletion & Opt-Out of Sale of Personal Data",
+		"generic":     "Personal Data Removal Request",
+		"ai-provider": "GDPR Access, Erasure and Objection Request - Personal Data in AI Services",
 	} {
 		email, err := e.Render(name, p, b)
 		if err != nil || email.Subject != want || email.Body == "" {

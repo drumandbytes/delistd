@@ -115,3 +115,20 @@ func TestBatchLetterUsesItsFollowUpSettings(t *testing.T) {
 		}
 	}
 }
+
+func TestChooseLetterAIProvider(t *testing.T) {
+	now := time.Date(2026, 6, 20, 12, 0, 0, 0, time.UTC)
+	ai := broker.Broker{ID: "anthropic", Name: "Anthropic", Category: "ai-provider", Language: "de"}
+	for _, tmpl := range []string{"gdpr", "ukgdpr", "kvkk", "ccpa", "generic"} {
+		if got := ChooseLetter(nil, true, tmpl, "p", ai, now).Template; got != "ai-provider" {
+			t.Errorf("configured %q: letter %q, want ai-provider", tmpl, got)
+		}
+	}
+	if got := ChooseLetter(nil, true, "custom", "p", ai, now).Template; got != "custom" {
+		t.Errorf("a custom template must win, got %q", got)
+	}
+	ai.Category = "marketing"
+	if got := ChooseLetter(nil, true, "gdpr", "p", ai, now).Template; got != "gdpr" {
+		t.Errorf("non-AI broker: %q", got)
+	}
+}

@@ -52,3 +52,13 @@ func TestDeadlineForHongKongIsFortyDays(t *testing.T) {
 		t.Errorf("deadlineFor(pdpohk) = %v", got)
 	}
 }
+
+func TestDeadlineForAIProviderIsOneMonth(t *testing.T) {
+	sent := time.Date(2026, 1, 31, 12, 0, 0, 0, time.UTC)
+	if got := deadlineFor("ai-provider", sent); !got.Equal(time.Date(2026, 2, 28, 12, 0, 0, 0, time.UTC)) {
+		t.Errorf("deadlineFor(ai-provider) = %v", got)
+	}
+	if !strings.Contains(legalBasisFor("ai-provider"), "21 (objection") {
+		t.Error("legal basis does not cite Article 21")
+	}
+}

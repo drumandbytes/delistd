@@ -220,3 +220,24 @@ func TestGuidesLetterScope(t *testing.T) {
 		t.Errorf("unscoped broker should keep both letters and no scope: %+v", a)
 	}
 }
+
+func TestGuidesAIProviderLetterEnglishOnly(t *testing.T) {
+	useBrokers(t, `brokers:
+  - id: some-ai
+    name: Some AI
+    email: privacy@some-ai.example
+    region: global
+    category: ai-provider
+`)
+	out := t.TempDir()
+	if err := runGuides(out); err != nil {
+		t.Fatalf("runGuides: %v", err)
+	}
+	g, ok := readGuides(t, out)["some-ai"]
+	if !ok {
+		t.Fatal("ai-provider is a curated category and must get a guide")
+	}
+	if !strings.Contains(g.GDPR, "Article 21") || !strings.Contains(g.GDPR, "AI") || g.CCPA != "" || len(g.Langs) != 0 {
+		t.Errorf("want the English AI letter only: gdpr=%q ccpa=%q langs=%v", g.GDPR, g.CCPA, g.Langs)
+	}
+}

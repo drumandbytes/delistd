@@ -28,7 +28,9 @@ type Letter struct {
 }
 
 // ChooseLetter is the one place that decides between the configured request
-// letter (tmpl) and a follow-up. With followUp on, it picks the follow-up of
+// letter (tmpl) and a follow-up. An AI provider always gets the English
+// ai-provider letter, whatever the profile's country or language, unless the
+// user's own custom template is configured. With followUp on, it picks the follow-up of
 // the broker's last request when that request is still unanswered (no reply of
 // any kind, stage "email sent" or "awaiting response"), is not itself a
 // follow-up, and its statutory deadline has passed. Anything else, or a
@@ -36,6 +38,9 @@ type Letter struct {
 // follow-ups existed. A kvkk follow-up is only picked up to kvkkFollowUpMaxAge
 // after the original request.
 func ChooseLetter(store *history.Store, followUp bool, tmpl, profileID string, b broker.Broker, now time.Time) Letter {
+	if template.IsAIProvider(b) && tmpl != template.CustomName {
+		tmpl = template.AIProviderName
+	}
 	plain := Letter{Template: tmpl}
 	if !followUp || store == nil {
 		return plain

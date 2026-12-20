@@ -30,7 +30,8 @@ const CustomName = "custom"
 
 // subjects maps a built-in template to its subject line; anything else gets defaultSubject.
 var subjects = map[string]string{
-	"gdpr": "GDPR Data Erasure Request - Article 17 Right to Erasure",
+	"gdpr":        "GDPR Data Erasure Request - Article 17 Right to Erasure",
+	"ai-provider": "GDPR Access, Erasure and Objection Request - Personal Data in AI Services",
 
 	"gdpr-followup":   "Follow-up: GDPR erasure request - no response within the legal deadline",
 	"ukgdpr-followup": "Follow-up: UK GDPR erasure request - no response within the legal deadline",
@@ -90,6 +91,12 @@ func FollowUpName(original string) string {
 	}
 	return name
 }
+
+// AIProviderName is the English letter sent to brokers of category ai-provider.
+const AIProviderName = "ai-provider"
+
+// IsAIProvider reports whether b is an AI provider, which gets AIProviderName.
+func IsAIProvider(b broker.Broker) bool { return strings.EqualFold(b.Category, "ai-provider") }
 
 const defaultSubject = "Personal Data Removal Request"
 
