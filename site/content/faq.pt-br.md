@@ -15,7 +15,7 @@ Sim. A ferramenta, a lista de brokers e a documentação têm licença MIT. A [a
 
 ### Para onde vão meus dados?
 
-Seus dados ficam no seu computador. Os pedidos seguem da sua conta de e-mail para os brokers, que é justamente o objetivo da ferramenta. Nada vai para o projeto Delistd: sem conta, sem sincronização, sem telemetria. A [página de privacidade](/pt-br/privacy/) traz os detalhes.
+Seus dados ficam no seu computador. Os pedidos seguem da sua conta de e-mail para os brokers. Nada vai para o projeto Delistd: sem conta, sem sincronização, sem telemetria. A [página de privacidade](/pt-br/privacy/) traz os detalhes.
 
 ### Preciso de conhecimentos técnicos?
 
@@ -37,7 +37,7 @@ Pode, mas um endereço dedicado aos pedidos de remoção mantém as respostas e 
 
 ### Não quero dar a nenhuma ferramenta acesso ao meu e-mail.
 
-Então use a opção "enviar eu mesmo". O Delistd prepara cada e-mail e você o envia do seu próprio aplicativo de e-mail; depois ele o marca como enviado. É mais lento, e por isso muitas pessoas enviam alguns manualmente e deixam o Delistd enviar o restante.
+Então use a opção "Eu mesmo envio os e-mails". O Delistd prepara cada e-mail; você o envia do seu próprio aplicativo de e-mail e depois o marca como enviado. É mais lento, e por isso muitas pessoas enviam alguns manualmente e deixam o Delistd enviar o restante.
 
 ## O que esperar
 
@@ -47,11 +47,61 @@ Nem todos, e ninguém pode prometer que farão isso. Alguns agem rápido, outros
 
 ### Quanto tempo leva?
 
-Pelo GDPR, um broker tem de responder em até um mês, prazo que pode ser prorrogado em casos complexos. A lei da Califórnia permite 45 dias. As respostas chegam ao longo de semanas, então o primeiro envio é o começo, não o fim.
+Pelo GDPR, um broker tem de responder em até um mês, prazo que pode ser prorrogado em casos complexos. A lei da Califórnia permite 45 dias. As respostas chegam ao longo de semanas, então conte com novos envios.
 
 ### O Delistd descobre onde estão meus dados?
 
 Não. Ele envia pedidos aos brokers da sua lista. Não pesquisa seus dados na web e não consegue verificar se um broker realmente excluiu alguma coisa, apenas registrar o que ele disse.
+
+## A lista e as cartas
+
+### Quantos brokers há na lista?
+
+Mais de 1.300: 1.346 entradas na versão 3.2. 1.069 têm um endereço de e-mail para o qual o Delistd envia. 277 não têm nenhum: 228 deles têm um formulário de exclusão que você mesmo preenche, e 49 não têm hoje nenhum caminho que funcione. Cerca de 230 entradas guardam dados de um único país e são ignoradas para perfis de outros países. Uma lista menor, conferida manualmente, com 81 brokers está disponível por meio de `send --list verified`. O [diretório de brokers](/pt-br/brokers/) mostra todos.
+
+### Qual carta é enviada?
+
+A do seu país: a carta do GDPR para a UE, o EEE e o Reino Unido, e o modelo que você escolher nos demais casos. A Califórnia e o Colorado têm as suas (CCPA e Colorado Privacy Act), e o Brasil, o México, a Argentina e a África do Sul recebem uma carta redigida conforme a própria lei. Veja [cartas e autoridades](/templates/).
+
+### Quais idiomas são suportados?
+
+A interface existe em 35 idiomas. As cartas do GDPR seguem no idioma do broker quando existe tradução (24 idiomas, incluindo o inglês), e as cartas de reclamação são redigidas em 24. Veja [idiomas](/languages/).
+
+### A quem eu reclamo se um broker me ignorar?
+
+À sua autoridade de proteção de dados. O Delistd lista 58 no mundo todo, e `delistd export` e `delistd complaint` usam a do seu país. Veja [quando um broker ignora você](/pt-br/guides/when-a-broker-ignores-you/).
+
+### Posso confiar em uma resposta que diz que meus dados foram excluídos?
+
+Só na medida em que o remetente possa ser verificado. Uma resposta que afirma sucesso ou "sem dados" só é considerada confiável para alterar o seu status se o servidor de e-mail receptor tiver atestado o remetente ou se a resposta citar a sua mensagem. Caso contrário, o Delistd a guarda, sinaliza para você ler e deixa o status como estava. Ele também não consegue confirmar que um broker realmente excluiu alguma coisa.
+
+### Há um limite para o número de e-mails enviados?
+
+Sim. Por padrão, 450 a cada período móvel de 24 horas, contados para toda a caixa de e-mail, então dois perfis que enviam da mesma conta compartilham esse limite. Os brokers que ainda estão dentro do período de espera são ignorados (31 dias se não responderam, 180 se confirmaram a exclusão ou não têm dados), e executar `delistd send` de novo continua de onde parou.
+
+### Por que uma atualização da lista foi recusada?
+
+Uma atualização da lista de brokers em que mais de 20% das entradas tenham mudado o endereço de e-mail, o link de exclusão ou o site, ou tenham sido adicionadas ou removidas, é recusada, porque a lista decide para onde seus dados pessoais são enviados. Se isso for esperado (uma grande atualização legítima também conta), execute `delistd update-brokers --force`; o botão da interface web nunca força.
+
+## Contas que você mesmo exclui
+
+### O Delistd exclui minha conta do Facebook, da Amazon ou do Spotify?
+
+Não. Esses serviços não aceitam e-mails de remoção. A [lista de contas](/accounts/) tem 1.589 serviços com a página onde você exclui a conta ou pede a eliminação dos seus dados, por categoria e por país. Você mesmo abre cada link.
+
+### Ele pode enviar um e-mail a um serviço por mim?
+
+Para dez serviços cuja própria página diz para enviar o pedido por e-mail, sim, mas só se você ativar isso (Configurações, Lista de contas), só para contas que você marcou como suas e só depois de ler e enviar o rascunho. O endereço é fixo e vem da lista, um serviço recebe no máximo um e-mail a cada 25 dias, e a automação nunca os envia. As respostas são associadas à conta e exibidas ali.
+
+### O que acontece com essas respostas na minha caixa de entrada?
+
+Você escolhe: movê-las para a pasta Delistd (o padrão), marcá-las como lidas, aplicar um marcador no Gmail e deixá-las na caixa de entrada, ou deixá-las como estão.
+
+## Segurança
+
+### É seguro deixar a interface web rodando?
+
+Ela só escuta em localhost e não tem login, então mantenha assim. As senhas de e-mail são criptografadas com uma chave ligada à sua máquina e podem ser protegidas por uma frase secreta. A [página de segurança](/pt-br/security/) explica o que é guardado e o que cada verificação faz.
 
 ## Sessões de configuração pagas
 
@@ -74,6 +124,6 @@ Você recebe um orçamento com o preço final, depois combinamos um horário por
 
 ### Vocês oferecem uma versão hospedada?
 
-Não, e isso é deliberado. Uma cópia hospedada implicaria guardar as credenciais da sua caixa de e-mail e seus dados pessoais. Fazer tudo no seu próprio computador mantém ambos com você.
+Não. Uma cópia hospedada implicaria guardar as credenciais da sua caixa de e-mail e seus dados pessoais, por isso o Delistd roda no seu próprio computador.
 
-Falta alguma coisa nesta página, ou você quer deixar umas palavras sobre como o Delistd funcionou para você? Use o [formulário de feedback no GitHub](https://github.com/drumandbytes/delistd/issues/new?template=feedback.yml) ou escreva simplesmente para [{{< param supportEmail >}}](mailto:{{< param supportEmail >}}) se você não usa o GitHub. Se o Delistd foi útil para você, uma estrela no [GitHub](https://github.com/drumandbytes/delistd) ou um compartilhamento ajuda o projeto a chegar a mais pessoas.
+Falta alguma coisa nesta página, ou você quer deixar umas palavras sobre como o Delistd funcionou para você? Use o [formulário de feedback no GitHub](https://github.com/drumandbytes/delistd/issues/new?template=feedback.yml) ou escreva simplesmente para [{{< param supportEmail >}}](mailto:{{< param supportEmail >}}) se você não usa o GitHub.

@@ -4,4 +4,4 @@ description: "Como fazer os data brokers excluírem seus dados, pela via legal, 
 ---
 
 Guias curtos e práticos para exercer o seu direito ao apagamento. As páginas de
-cada broker estão no [diretório de brokers](/brokers/).
+cada broker estão no [diretório de brokers](/pt-br/brokers/).

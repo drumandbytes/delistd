@@ -17,7 +17,7 @@ Nada é enviado para nós. Não há conta, nem sincronização, nem telemetria, 
 servidor nosso no caminho. Não poderíamos dizer quantas pessoas usam o Delistd, nem
 a quais brokers elas escreveram, porque nunca recebemos nada disso.
 
-Isso não é uma promessa sobre as nossas intenções; é uma propriedade da forma como a
+Isso decorre da forma como a
 ferramenta foi construída, e você pode verificar isso no código-fonte.
 
 ### O que sai da sua máquina
@@ -27,8 +27,8 @@ Estas são as únicas conexões que o Delistd faz. Cada uma é visível no códi
 | Para | O que recebe | Quando |
 | --- | --- | --- |
 | Seu provedor de e-mail | Os e-mails de exclusão que você envia (SMTP) e um login para ler as respostas (IMAP) | Quando você envia ou procura respostas |
-| Os corretores de dados | O próprio pedido: seu nome e os dados que você informou, por e-mail a partir da sua própria caixa de entrada. Os formulários de exclusão e os links de confirmação abrem no site do corretor | Quando você envia, preenche um formulário ou confirma um link |
-| GitHub (`raw.githubusercontent.com`) | Um download da lista pública de corretores. Nenhum dado seu; a solicitação só informa `delistd-update-brokers` | Somente quando você executa `update-brokers` ou aperta o botão em Configurações |
+| Os brokers de dados | O próprio pedido: seu nome e os dados que você informou, por e-mail a partir da sua própria caixa de entrada. Os formulários de exclusão e os links de confirmação abrem no site do broker | Quando você envia, preenche um formulário ou confirma um link |
+| GitHub (`raw.githubusercontent.com`) | Um download da lista pública de brokers. Nenhum dado seu; a solicitação só informa `delistd-update-brokers` | Somente quando você executa `update-brokers` ou aperta o botão em Configurações |
 | Microsoft | O login, para contas Outlook.com, Hotmail e Live | No login e quando o token é renovado |
 | Seu assistente de IA | O que as ferramentas retornam, se você executar `delistd mcp` e aprovar um lote | Somente enquanto `delistd mcp` estiver em execução |
 
