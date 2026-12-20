@@ -10,14 +10,14 @@ Delistd kendi bilgisayarınızda çalışır. Bu sayfa neyi sakladığını, ney
 ## Bilgisayarınızdan neler çıkar
 
 - Silme talepleri e-posta hesabınızdan aracılara gider. Delistd yanıtları kendi posta kutunuza oturum açarak okur.
-- Vazgeçme formları ve onay bağlantıları aracının kendi web sitesinde açılır.
+- Kaldırma formları ve onay bağlantıları aracının kendi web sitesinde açılır.
 - Güncelleme istediğinizde GitHub herkese açık aracı listesi için bir istek alır. Hiçbir bilginiz gönderilmez.
 - Outlook.com hesapları doğrudan Microsoft ile oturum açar.
 - Delistd projesine hiçbir şey gönderilmez. Hesap, eşitleme veya telemetri yoktur.
 
 ## Neler saklanır
 
-Profiliniz, ayarlarınız ve geçmişiniz `~/.delistd` altındaki dosyalardır. Yapılandırma dosyasını yalnızca siz okuyabilirsiniz. E-posta parolaları makinenize ve kullanıcınıza bağlı bir anahtarla şifrelenir, bu nedenle kopyalanan bir dosya başka yerde çalışmaz. Bir parola cümlesi ekleyebilirsiniz; bundan sonra parolalar o olmadan çözülemez ve unutursanız kurtarma yoktur. Hesap silme kontrol listesindeki işaretlemeleriniz geçmiş veritabanında tutulur, yapılandırma dosyasında asla.
+Profiliniz, ayarlarınız ve geçmişiniz `~/.delistd` altındaki dosyalardır. Yapılandırma dosyasını yalnızca siz okuyabilirsiniz. E-posta parolaları makinenize ve kullanıcınıza bağlı bir anahtarla şifrelenir, bu nedenle kopyalanan bir dosya başka yerde çalışmaz. Bir parola ifadesi ekleyebilirsiniz; bundan sonra parolalar o olmadan çözülemez ve unutursanız kurtarma yoktur. Hesap silme kontrol listesindeki işaretlemeleriniz geçmiş veritabanında tutulur, yapılandırma dosyasında asla.
 
 ## Web arayüzü
 
@@ -25,14 +25,14 @@ Yalnızca localhost'u dinler ve oturum açma yoktur. Başka ana makine adlarına
 
 ## Yanıtlara güvenilmez
 
-- „Tamamlandı“ veya „hakkınızda verimiz yok“ gibi okunan bir yanıt, bir talebin durumunu yalnızca alıcı posta sunucusu göndericiyi doğruladığında (başarılı bir DMARC veya DKIM sonucu) ya da yanıt sizin gönderdiğiniz iletiyi alıntıladığında değiştirir. Aksi halde okumanız için saklanır ve inceleme için işaretlenir.
+- “Tamamlandı” veya “hakkınızda veri tutmuyoruz” anlamına gelen bir yanıt, bir talebin durumunu yalnızca alıcı posta sunucusu göndericiyi doğruladığında (başarılı bir DMARC veya DKIM sonucu) ya da yanıt sizin gönderdiğiniz iletiyi alıntıladığında değiştirir. Aksi halde okumanız için saklanır ve inceleme için işaretlenir.
 - Böyle bir kanıtı olmayan bir geri dönme bildirimi, bir aracının adresini otomatik olarak kaldırmak için asla kullanılmaz.
 - Tek bir posta kutusunda birden fazla profil varsa yanıt, iletisini alıntıladığı profilin altına kaydedilir.
 - Onay bağlantıları yalnızca `https` kullanıyorsa, gönderen aracının kendi alan adına işaret ediyorsa ve her yönlendirmede orada kalıyorsa açılır. Formlar yalnızca aracının kendi `https` sayfalarında doldurulur.
 
 ## Aracı listesi
 
-Liste, verilerinizin nereye e-postalanacağına karar verir. Bir güncelleme herhangi bir şeyin yerine geçmeden önce doğrulanır ve Delistd, mevcut aracıların %20'sinden fazlasının e-posta adresini, vazgeçme bağlantısını veya web sitesini değiştirdiği (veya eklendiği ya da kaldırıldığı) bir güncellemeyi, siz `--force` vermedikçe reddeder. Delistd'i yükselttikten sonra, yeni sürüme gömülü liste, siz yeniden güncelleyene kadar daha eski bir indirmeye göre önceliklidir.
+Liste, verilerinizin nereye e-postalanacağına karar verir. Bir güncelleme herhangi bir şeyin yerine geçmeden önce doğrulanır ve Delistd, mevcut aracıların %20'sinden fazlasının e-posta adresini, kaldırma bağlantısını veya web sitesini değiştirdiği (veya eklendiği ya da kaldırıldığı) bir güncellemeyi, siz `--force` vermedikçe reddeder. Delistd'i yükselttikten sonra, yeni sürüme gömülü liste, siz yeniden güncelleyene kadar daha eski bir indirmeye göre önceliklidir.
 
 ## Gönderim sınırları
 

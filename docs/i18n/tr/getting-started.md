@@ -8,7 +8,7 @@ Delistd kendi bilgisayarınızda çalışır ve bize ait bir sunucusu yoktur. Ve
 
 - **E-posta sağlayıcınız** (Gmail vb.): Delistd'in gönderdiği e-postaları alır ve uygulama parolanızı kullanarak yanıtları okumasına izin verir.
 - **Veri aracıları**: adınızı ve girdiğiniz diğer bilgileri içeren silme taleplerinizi alır. Aracın amacı budur. Kaldırma formları ve onay bağlantıları da aracıların web sitelerini açar.
-- **GitHub**: yalnızca “aracı listesini güncelle”ye tıklarsanız (veya `delistd update-brokers` çalıştırırsanız) ve o zaman Delistd herkese açık bir dosya indirir. Bilgilerinizden hiçbiri gönderilmez.
+- **GitHub**: yalnızca “Aracı listesini güncelleyin”e tıkladığınızda (veya `delistd update-brokers` çalıştırdığınızda); Delistd o zaman herkese açık bir dosya indirir. Bilgilerinizden hiçbiri gönderilmez.
 - **Yapay zekâ ajanınız**: yalnızca deneysel [MCP özelliğini](mcp.md) açarsanız.
 
 Delistd projesine hiçbir şey gitmez; izleme veya telemetri yoktur.
@@ -18,7 +18,7 @@ Delistd projesine hiçbir şey gitmez; izleme veya telemetri yoktur.
 Şunlara ihtiyacınız var:
 
 - macOS, Windows veya Linux çalıştıran bir bilgisayar. Delistd bir telefon uygulaması değildir.
-- Gönderim yapmaktan memnun olacağınız bir e-posta adresi (Gmail, iCloud, Fastmail ve diğerleri çalışır). Delistd her silme talebini bu adresten gönderir; böylece aracıların yanıtları gelen kutunuza düşer.
+- Gönderim için kullanmak istediğiniz bir e-posta adresi (Gmail, iCloud, Fastmail ve diğerleri çalışır). Delistd her silme talebini bu adresten gönderir; böylece aracıların yanıtları gelen kutunuza düşer.
 - Adınız ve aracıların sizi güvenilir biçimde bulmasını istiyorsanız posta adresiniz.
 
 Kod yazmayı bilmeniz **gerekmez**.
@@ -34,11 +34,11 @@ Delistd e-postaları sizin yerinize gönderebilir ya da kendiniz göndermeniz i�
 | Aracı başına çaba | Yok, tamamen otomatik | Her e-postayı elle açın, gözden geçirin ve gönderin |
 | Kimlere uygun | Çoğu kişiye | Hiçbir araca e-posta erişimi vermek istemeyenlere |
 
-“Kendiniz gönderirsiniz”i seçerseniz, [Adım 5](#adım-5-kurulum-sihirbazını-çalıştırın)'e geçin ve e-posta sayfasında **Atla** seçeneğini seçin. Bunun nasıl çalıştığı için bkz. [Elle gönderme](#elle-gönderme).
+“Kendiniz gönderirsiniz”i seçerseniz, [Adım 5](#adım-5-kurulum-sihirbazını-çalıştırın)'e geçin ve e-posta sayfasında **Atlayın** seçeneğini seçin. Bunun nasıl çalıştığı için bkz. [Elle gönderme](#elle-gönderme).
 
 ## Adım 2: Bir uygulama parolası alın (Gmail)
 
-Birçok kişi şunu sorar: “Google parolamı girmem gerekiyor mu?” Hayır. Delistd bir **uygulama parolası** ister; bu, Google'ın tek bir uygulama için oluşturduğu, ayrı ve 16 karakterlik bir paroladır. Yalnızca posta gönderip okuyabilir, istediğiniz zaman silebilirsiniz ve gerçek Google parolanız gizli kalır.
+Birçok kişi şunu sorar: “Google parolamı girmem gerekiyor mu?” Hayır. Delistd bir **uygulama parolası** ister; bu, Google'ın tek bir uygulama için oluşturduğu, ayrı ve 16 karakterlik bir paroladır (Google'ın Türkçe arayüzünde “Uygulama şifresi”). Yalnızca posta gönderip okuyabilir, istediğiniz zaman silebilirsiniz ve gerçek Google parolanız gizli kalır.
 
 Delistd “Google ile oturum aç”ı (OAuth) kullanmaz. Google bunun için bir uygulama incelemesi ister; kendi sunucusunda barındırılan, açık kaynaklı bir aracın bunu makul biçimde geçmesi mümkün değildir. Uygulama parolası desteklenen alternatiftir.
 
@@ -93,7 +93,7 @@ Tarayıcınız kendiliğinden açılmazsa **<http://localhost:8080>** adresini a
 
 Sayfa sizi üç ekranda yönlendirir.
 
-**1. Hoş geldiniz.** **Başlayın**'a tıklayın. Başka bir dili tercih ederseniz sayfa altbilgisindeki dil seçici tüm arayüzü değiştirir (35 dil, bkz. [languages.md](languages.md)); seçiminiz tarayıcınızda hatırlanır.
+**1. Hoş Geldiniz.** **Başlayın**'a tıklayın. Başka bir dili tercih ederseniz sayfa altbilgisindeki dil seçici tüm arayüzü değiştirir (35 dil, bkz. [languages.md](languages.md)); seçiminiz tarayıcınızda hatırlanır.
 
 
 <picture>
@@ -105,45 +105,45 @@ Sayfa sizi üç ekranda yönlendirir.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-tr-dark.webp">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-tr-light.webp" alt="Gmail seçili E-postanızı Bağlayın ekranı" width="420">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-tr-light.webp" alt="Gmail seçiliyken “E-postanızı bağlayın” ekranı" width="420">
 </picture>
 
-**3. E-postanızı Bağlayın.**
+**3. E-postanızı bağlayın.**
 
 - **E-posta sağlayıcısı:** **Gmail**'i (veya sizinkini) seçin. Sunucu ayarları otomatik dolar. **Sunucu ayarları** açılır menüsünü yok sayın.
 - **E-posta adresi:** Gmail adresiniz.
 - **Uygulama parolası:** Adım 2'deki 16 karakterlik kodu yapıştırın.
 - **Devam**'a tıklayın.
 
-Bunun yerine elle göndermek için, Devam düğmesinin altındaki **Atla — E-postaları kendim göndereceğim**'e tıklayın ve alanları boş bırakın.
+Bunun yerine elle göndermek için, Devam düğmesinin altındaki **Atlayın - e-postaları kendim göndereceğim**'e tıklayın ve alanları boş bırakın.
 
 Delistd ardından kendinize bir **test e-postası** göndermeyi önerir. Tıklayın, gelen kutunuzu (ve spam klasörünüzü) kontrol edin ve devam edin. Test başarısız olursa [Sorun giderme](#sorun-giderme) bölümüne bakın.
 
 ## Adım 6: İlk taleplerinizi gönderin
 
 1. Üst menüden **Aracılar**'ı açın.
-2. **Tümüne Gönder**'e tıklayın. Delistd günde en fazla 450 e-posta gönderir (Gmail'in sınırının hemen altında) ve her aracıya ulaşılana kadar bir sonraki çalıştırmada devam eder.
-3. Birkaç gün kendi haline bırakın. **Gösterge Paneli**, kimin yanıt verdiğini ve neyin size ihtiyaç duyduğunu gösterir.
+2. **Tümüne Gönderin**'e tıklayın. Delistd günde en fazla 450 e-posta gönderir (Gmail'in sınırının hemen altında) ve her aracıya ulaşılana kadar bir sonraki çalıştırmada devam eder.
+3. Birkaç gün kendi haline bırakın. **Gösterge Paneli**, kimin yanıt verdiğini ve nelerin sizden işlem beklediğini gösterir.
 
-Tümüne Gönder, e-postayla talep kabul eden aracılara e-posta gönderir (listedeki 1.300'den fazla aracının 1.000'den fazlası). Geri kalanlar yalnızca kendi sitelerindeki bir kaldırma formunu kabul eder; **Aracılar** sayfası onları işaretler ve formun bağlantısını verir, bunları kendiniz tamamlarsınız.
+Tümüne Gönderin, e-postayla talep kabul eden aracılara e-posta gönderir (listedeki 1.300'den fazla aracının 1.000'den fazlası). Geri kalanlar yalnızca kendi sitelerindeki bir kaldırma formunu kabul eder; **Aracılar** sayfası onları işaretler ve formun bağlantısını verir, bunları kendiniz tamamlarsınız.
 
-Bazı aracılar tıklanacak bir bağlantı veya doldurulacak bir formla yanıt verir. Delistd bunları **Hat** sayfasında listeler; böylece neyin size ihtiyaç duyduğunu görebilirsiniz. [Aracı yanıtları](broker-replies.md) her yanıt türünün ne anlama geldiğini açıklar.
+Bazı aracılar tıklanacak bir bağlantı veya doldurulacak bir formla yanıt verir. Delistd bunları **Hat** sayfasında listeler; böylece nelerin sizden işlem beklediğini görebilirsiniz. [Aracı yanıtları](broker-replies.md) her yanıt türünün ne anlama geldiğini açıklar.
 
 Mektubu ülkeniz belirler. AB ve AEA profilleri GDPR mektubunu gönderir; çevirisi varsa aracının dilinde. Brezilya, Meksika, Arjantin, Güney Afrika ve Birleşik Krallık kendi yasaları için yazılmış bir mektup alır (UK GDPR mektubu İngilizcedir); Colorado sakinleri **Ayarlar** altından Colorado Privacy Act mektubunu seçebilir. Liste için bkz. [templates.md](templates.md).
 
-Aracılar zamanla kişileri yeniden listeler; bu yüzden birkaç haftada bir tekrarlayın. Delistd'in bunu otomatik yapmasını istiyorsanız **Ayarlar > Otomasyon**'u açın ve zamanlamayı kurun.
+Aracılar zamanla kişileri yeniden listeler; bu yüzden birkaç haftada bir tekrarlayın. Delistd'in bunu otomatik yapmasını istiyorsanız **Ayarlar → Otomasyon**'u açın ve zamanlamayı kurun.
 
 ## Elle gönderme
 
-Atla seçeneği seçiliyken Delistd hiçbir şey göndermez. **Aracılar** sayfasında her aracının, gönderime hazır iletiyi **Posta uygulamasında aç** düğmesiyle gösteren bir **E-posta** bağlantısı vardır. Normal posta uygulamanızdan gönderin, ardından Delistd'in izlemesi için **Gönderildi işaretle**'ye basın. 1.300'den fazla aracı için daha yavaştır; bu yüzden birçok kişi bunu önemli birkaçı için kullanır ve gerisini Delistd'e bırakır.
+Atlayın seçeneği seçiliyken Delistd hiçbir şey göndermez. **Aracılar** sayfasında her aracının, gönderime hazır iletiyi **Posta uygulamasında açın** düğmesiyle gösteren bir **E-posta** bağlantısı vardır. Normal posta uygulamanızdan gönderin, ardından Delistd'in izlemesi için **Gönderildi olarak işaretleyin**'e basın. 1.300'den fazla aracı için daha yavaştır; bu yüzden birçok kişi bunu önemli birkaçı için kullanır ve gerisini Delistd'e bırakır.
 
 ## Sorun giderme
 
-**“Uygulama parolaları” sayfası kullanılamadığını söylüyor.** Google, 2 Adımlı Doğrulama kapalıyken, Gelişmiş Koruma'daki hesaplarda ve yöneticinin kapattığı birçok iş veya okul (Google Workspace) hesabında bunu gizler. Çözüm: 2 Adımlı Doğrulama'yı açın, ya da kişisel bir Gmail adresi kullanın, ya da Atla seçeneğini kullanıp elle gönderin.
+**“Uygulama şifreleri” (uygulama parolaları) sayfası kullanılamadığını söylüyor.** Google, 2 Adımlı Doğrulama kapalıyken, Gelişmiş Koruma'daki hesaplarda ve yöneticinin kapattığı birçok iş veya okul (Google Workspace) hesabında bunu gizler. Çözüm: 2 Adımlı Doğrulama'yı açın, ya da kişisel bir Gmail adresi kullanın, ya da Atlayın seçeneğini kullanıp elle gönderin.
 
 **Test e-postası “authentication failed” veya “username and password not accepted” ile başarısız oluyor.** Uygulama parolası yanlış yazılmış ya da iptal edilmiş. Adım 2'de yeni bir tane oluşturun ve **Ayarlar** altına yeniden yapıştırın. Google parolanızı değil, uygulama parolasını kullanın.
 
-**Gönderim “says the sending limit was reached” ile duruyor.** E-posta sağlayıcınız sizi şimdilik sınırladı (günlük bir sınır ya da art arda çok fazla oturum açma denemesi). Ayarlar sorunsuz: uygulama parolasını yeniden oluşturmayın. Sınırlar genellikle 24 saat içinde sıfırlanır ve Delistd bir sonraki çalıştırıldığında kaldığı yerden devam eder. Sürekli oluyorsa `daily_send_limit` değerini sağlayıcınızın sınırının altına indirin.
+**Gönderim, gönderim sınırına ulaşıldığını söyleyerek duruyor.** E-posta sağlayıcınız sizi şimdilik sınırladı (günlük bir sınır ya da art arda çok fazla oturum açma denemesi). Ayarlar sorunsuz: uygulama parolasını yeniden oluşturmayın. Sınırlar genellikle 24 saat içinde sıfırlanır ve Delistd bir sonraki çalıştırıldığında kaldığı yerden devam eder. Sürekli oluyorsa `daily_send_limit` değerini sağlayıcınızın sınırının altına indirin.
 
 **Test e-postası hiç gelmiyor.** Spam'i kontrol edin. Ardından Gmail **Gönderilmiş** klasörünüze bakın: orada ise gönderim çalışmıştır.
 
@@ -157,7 +157,7 @@ xattr -dr com.apple.quarantine ./delistd
 
 **Pencereyi kapattım ve Delistd durdu.** Adım 4'teki gibi yeniden başlatın. Ayarlarınız ve geçmişiniz kaydedilmiştir ve geri gelir.
 
-**Açık bir pencere bırakmak istemiyorum.** Bilgisayarınızın Delistd'i arka planda bir zamanlamayla çalıştırması için **Ayarlar > Otomasyon**'u kullanın.
+**Açık bir pencere bırakmak istemiyorum.** Bilgisayarınızın Delistd'i arka planda bir zamanlamayla çalıştırması için **Ayarlar → Otomasyon**'u kullanın.
 
 Hâlâ takıldınız mı? [Bir issue açın](https://github.com/drumandbytes/delistd/issues/new) ve hangi adımın başarısız olduğunu ve ekranın ne gösterdiğini yazın. Uygulama parolanızı asla bir issue'ya yapıştırmayın.
 

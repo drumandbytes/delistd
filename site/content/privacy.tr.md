@@ -13,7 +13,7 @@ Delistd kendi makinenizde çalışır. Profiliniz, iletişime geçtiğiniz arac�
 
 Bize hiçbir şey gönderilmez. Hesap yok, eşitleme yok, telemetri yok ve yolda bize ait bir sunucu yok. Delistd'i kaç kişinin kullandığını ya da hangi aracılara yazdıklarını söyleyemeyiz, çünkü bunların hiçbirini almayız.
 
-Bu, niyetlerimize dair bir söz değil; işin nasıl inşa edildiğinin bir özelliğidir ve kaynak kodunda kendiniz kontrol edebilirsiniz.
+Bu, aracın yapısından kaynaklanır; kaynak kodunda kendiniz kontrol edebilirsiniz.
 
 ### Makinenizden neler çıkar
 
@@ -22,16 +22,16 @@ Delistd'in kurduğu tek bağlantılar bunlardır. Her biri kaynak kodunda görü
 | Nereye | Ne alır | Ne zaman |
 | --- | --- | --- |
 | E-posta sağlayıcınız | Gönderdiğiniz silme talepleri (SMTP) ve yanıtları okumak için bir oturum açma (IMAP) | Gönderdiğinizde veya yanıt aradığınızda |
-| Veri aracıları | Talebin kendisi: adınız ve girdiğiniz bilgiler, kendi posta kutunuzdan e-posta ile. Vazgeçme formları ve onay bağlantıları aracının sitesinde açılır | Gönderdiğinizde, form doldurduğunuzda veya bir bağlantıyı onayladığınızda |
+| Veri aracıları | Talebin kendisi: adınız ve girdiğiniz bilgiler, kendi posta kutunuzdan e-posta ile. Kaldırma formları ve onay bağlantıları aracının sitesinde açılır | Gönderdiğinizde, form doldurduğunuzda veya bir bağlantıyı onayladığınızda |
 | GitHub (`raw.githubusercontent.com`) | Herkese açık aracı listesinin indirilmesi. Bilgilerinizden hiçbiri yok; istek yalnızca `delistd-update-brokers` der | Yalnızca `update-brokers` çalıştırdığınızda veya Ayarlar'daki düğmeye bastığınızda |
 | Microsoft | Outlook.com, Hotmail ve Live hesapları için oturum açma | Oturum açarken ve belirteç yenilendiğinde |
-| Yapay zekâ asistanınız | `delistd mcp` çalıştırıp bir toplu işi onaylarsanız araçların döndürdükleri | Yalnızca `delistd mcp` çalışırken |
+| Yapay zekâ asistanınız | `delistd mcp` çalıştırıp bir toplu işlemi onaylarsanız araçların döndürdükleri | Yalnızca `delistd mcp` çalışırken |
 
 Başka hiçbir yerle iletişim kurulmaz. Delistd yeni sürüm denetlemez, başka sitelerden yazı tipi veya betik yüklemez ve çökme raporu göndermez. [Güvenlik ve gizlilik modeli](https://github.com/drumandbytes/delistd/blob/main/docs/security.md), bunların her birinin kodda nerede uygulandığını listeler.
 
 ### Outlook.com'a oturum açma
 
-Microsoft, Outlook.com, Hotmail ve Live hesapları için yalnızca OAuth kabul eder. Bu oturum açmayı kullanırsanız, Delistd'i Microsoft'un kendi sayfasında onaylarsınız ve bilgisayarınız doğrudan Microsoft ile konuşur. Oturum açma bilgisi (bir yenileme belirteci) bilgisayarınızda, bir parola gibi şifrelenerek saklanır ve yalnızca taleplerinizi göndermek ve yanıtları okumak için kullanılır. Drumandbytes, “Delistd” uygulamasını Microsoft'a kaydetti ancak hiçbir belirteç, posta veya kimin oturum açtığına dair liste almaz. Hesabınızın sağlayıcısı olarak Microsoft, oturum açmayı kendi gizlilik koşulları uyarınca işler. Microsoft, onay sayfasında uygulamayı doğrulanmış bir yayıncıdan (Drumandbytes OÜ) olarak gösterir. Delistd'in erişimini Microsoft hesabınızın uygulama izinlerinden istediğiniz zaman iptal edebilirsiniz.
+Microsoft, Outlook.com, Hotmail ve Live hesapları için yalnızca OAuth kabul eder. Bu oturum açmayı kullanırsanız, Delistd'i Microsoft'un kendi sayfasında onaylarsınız ve bilgisayarınız doğrudan Microsoft ile konuşur. Oturum açma bilgisi (bir yenileme belirteci) bilgisayarınızda, bir parola gibi şifrelenerek saklanır ve yalnızca taleplerinizi göndermek ve yanıtları okumak için kullanılır. Drumandbytes, “Delistd” uygulamasını Microsoft'a kaydetti ancak hiçbir belirteç, posta veya kimin oturum açtığına dair liste almaz. Hesabınızın sağlayıcısı olarak Microsoft, oturum açmayı kendi gizlilik koşulları uyarınca işler. Microsoft'un onay sayfası uygulamayı doğrulanmış bir yayıncıya (Drumandbytes OÜ) ait olarak gösterir. Delistd'in erişimini Microsoft hesabınızın uygulama izinlerinden istediğiniz zaman iptal edebilirsiniz.
 
 ## Bu web sitesi
 
@@ -48,7 +48,7 @@ Hiçbiri çerez bırakmaz, siteler arası tanımlayıcı kullanmaz veya IP adres
 saklamaz. Bunlarda sizi ayırt etmemizin bir yolu yoktur; tıklanacak bir çerez
 başlığının olmamasının nedeni de budur.
 
-Bu sayfanın size sunulmasında bir işleyici yer alır:
+Bu sayfanın size sunulmasında bir veri işleyen yer alır:
 
 | Kim | Ne görür | Neden |
 | --- | --- | --- |
@@ -66,7 +66,7 @@ Sizden topladıklarımız: adınız ve e-posta adresiniz, kurulumunuz hakkında 
 | Müşterilerle yazışmalar | Size destek olmak ve olası taleplerle ilgilenmek | İşten sonra üç yıla kadar, sonra silinir |
 | Faturadaki ödeme bilgileri | Sizi faturalandırmak ve muhasebe yükümlülüklerimizi yerine getirmek | Yedi yıl, Estonya Muhasebe Kanunu'nun gerektirdiği şekilde |
 
-Canlı kurulum oturumları kaydedilmez. Oturum sırasında ekranınızı görebiliriz; bu ekran profilinizi veya aracı yanıtlarını gösterebilir, ancak hiçbirini saklamayız. Posta kutusu parolanızı kendi bilgisayarınızda yazarsınız; biz onu asla almaz, not etmez ve sonrasında makinenize hiçbir erişim tutmayız.
+Canlı kurulum oturumları kaydedilmez. Oturum sırasında ekranınızı görebiliriz; bu ekran profilinizi veya aracı yanıtlarını gösterebilir, ancak hiçbirini saklamayız. Posta kutusu parolanızı kendi bilgisayarınızda yazarsınız; biz onu asla almaz, not etmeyiz ve sonrasında makinenize hiçbir erişimimiz kalmaz.
 
 Başka kimler işler: Bunu yürütmek için birkaç sağlayıcı kullanıyoruz ve onlar bizim talimatlarımızla hareket ediyor:
 
@@ -92,7 +92,7 @@ saklamak (madde 6(1)(c)).
 ## Haklarınız
 
 Bu web sitesinden size ilişkin hiçbir kişisel veri tutmayız; toplu sayımlar ve
-yukarıdaki işleyicilerin kendi günlüklerinde tuttukları dışında hiçbir şey
+yukarıdaki veri işleyenlerin kendi günlüklerinde tuttukları dışında hiçbir şey
 saklanmaz. Dolayısıyla dışa aktarılacak veya silinecek size ait bir şey yoktur.
 
 Bize yazdıysanız veya müşteri olduysanız, ne tuttuğumuzu sorabilir, düzeltilmesini

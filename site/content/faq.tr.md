@@ -11,11 +11,11 @@ Listesindeki veri aracılarına, kendi e-posta hesabınızdan, yaşadığınız 
 
 ### Gerçekten ücretsiz mi?
 
-Evet. Araç, aracı listesi ve belgeler MIT lisanslıdır. [Ücretli kurulum yardımı](/tr/support/), işi tek başına yapmak istemeyenler için vardır ve araçta müşterilere saklanan hiçbir şey yoktur.
+Evet. Araç, aracı listesi ve belgeler MIT lisanslıdır. [Ücretli kurulum yardımı](/tr/support/), işi tek başına yapmak istemeyenler için vardır ve araçtaki hiçbir özellik yalnızca müşterilere ayrılmış değildir.
 
 ### Verilerim nereye gidiyor?
 
-Bilgileriniz bilgisayarınızda kalır. Talepler posta hesabınızdan aracılara gider; aracın amacı da budur. Delistd projesine hiçbir şey gitmez: hesap yok, eşitleme yok, telemetri yok. [Gizlilik sayfasında](/tr/privacy/) ayrıntılar var.
+Bilgileriniz bilgisayarınızda kalır. Talepler posta hesabınızdan aracılara gider. Delistd projesine hiçbir şey gitmez: hesap yok, eşitleme yok, telemetri yok. [Gizlilik sayfasında](/tr/privacy/) ayrıntılar var.
 
 ### Teknik biri olmam gerekiyor mu?
 
@@ -29,7 +29,7 @@ macOS, Windows veya Linux çalıştıran bir bilgisayar (telefon uygulaması de�
 
 ### Neden normal parolam değil de uygulama parolası?
 
-Uygulama parolası, sağlayıcınızın tek bir uygulama için oluşturduğu, ayrı ve 16 karakterlik bir parolasıdır. Yalnızca posta gönderip okuyabilir ve istediğiniz zaman silebilirsiniz. Gerçek parolanız Delistd'e asla verilmez. Gmail, iCloud ve Fastmail bu şekilde çalışır; Outlook.com, Hotmail ve Live bir Microsoft oturum açma kullanır; Proton Mail için Bridge uygulaması gerekir.
+Uygulama parolası, sağlayıcınızın tek bir uygulama için oluşturduğu, ayrı ve 16 karakterlik bir paroladır. Yalnızca posta gönderip okuyabilir ve istediğiniz zaman silebilirsiniz. Gerçek parolanız Delistd'e asla verilmez. Gmail, iCloud ve Fastmail bu şekilde çalışır; Outlook.com, Hotmail ve Live, Microsoft ile oturum açmayı kullanır; Proton Mail için Bridge uygulaması gerekir.
 
 ### Ana e-posta adresimi mı kullanmalıyım?
 
@@ -47,18 +47,68 @@ Hepsi değil ve kimse sileceklerinin sözünü veremez. Bazıları hızlı davra
 
 ### Ne kadar sürer?
 
-GDPR uyarınca bir aracı bir ay içinde yanıt vermek zorundadır; karmaşık durumlarda bu süre uzatılabilir. Kaliforniya yasası 45 gün tanır. Yanıtlar haftalar içinde gelir; yani ilk gönderim sonun değil, başlangıcın ta kendisidir.
+GDPR uyarınca bir aracı bir ay içinde yanıt vermek zorundadır; karmaşık durumlarda bu süre uzatılabilir. Kaliforniya yasası 45 gün tanır. Yanıtlar haftalara yayılarak gelir; bu yüzden yeniden göndermeniz gerekeceğini hesaba katın.
 
 ### Delistd verilerimin nerede olduğunu buluyor mu?
 
 Hayır. Listesindeki aracılara talep gönderir. Bilgilerinizi web'de aramaz ve bir aracının gerçekten bir şey silip silmediğini doğrulayamaz; yalnızca onların söylediğini kaydeder.
+
+## Liste ve mektuplar
+
+### Listede kaç aracı var?
+
+1.300'ün üzerinde: 3.2 sürümünde 1.346 kayıt. 1.069'unun Delistd'in gönderim yaptığı bir e-posta adresi var. 277'sinin yok: bunlardan 228'inin sizin kendiniz doldurduğunuz bir kaldırma formu var, 49'unun ise bugün çalışan bir yolu yok. Yaklaşık 230 kayıt tek bir ülkenin verisini tutar ve başka ülkelerdeki profiller için atlanır. Daha küçük, elle denetlenmiş 81 aracılık bir liste `send --list verified` ile kullanılabilir. [Aracı dizini](/tr/brokers/) hepsini gösterir.
+
+### Hangi mektup gönderilir?
+
+Ülkenize ait olan: AB, AEA ve Birleşik Krallık için GDPR mektubu, diğer durumlarda seçtiğiniz şablon. Kaliforniya ve Colorado'nun kendi mektupları vardır (CCPA ve Colorado Privacy Act); Brezilya, Meksika, Arjantin ve Güney Afrika ise kendi yasalarına uygun bir mektup alır. Bkz. [mektuplar ve makamlar](/templates/).
+
+### Hangi dilleri destekliyor?
+
+Arayüz 35 dilde sunulur. GDPR mektupları, çevirisi bulunan yerlerde aracının dilinde gönderilir (İngilizce dahil 24 dil); şikâyet mektupları da 24 dilde yazılır. Bkz. [diller](/languages/).
+
+### Bir aracı beni yok sayarsa kime şikâyet ederim?
+
+Veri koruma makamınıza. Delistd dünya genelinde 58 makamı listeler; `delistd export` ve `delistd complaint` ülkenize ait olanı kullanır. Bkz. [bir aracı sizi yok saydığında](/tr/guides/when-a-broker-ignores-you/).
+
+### Verilerinizin silindiğini söyleyen bir yanıta güvenebilir miyim?
+
+Yalnızca göndericinin doğrulanabildiği ölçüde. Başarı veya “veri tutulmuyor” bildiren bir yanıtın durumunuzu değiştirmesine, ancak alıcı posta sunucusu göndericiyi doğruladıysa ya da yanıt sizin mesajınızı alıntılıyorsa güvenilir. Aksi halde Delistd yanıtı saklar, okumanız için işaretler ve durumu olduğu gibi bırakır. Ayrıca bir aracının gerçekten bir şey silip silmediğini de doğrulayamaz.
+
+### Gönderdiği e-posta sayısında bir sınır var mı?
+
+Evet. Varsayılan olarak kayan 24 saat içinde 450; sayım tüm posta kutusu için yapılır, yani tek hesaptan gönderen iki profil bu sınırı paylaşır. Bekleme süresi içindeki aracılar atlanır (yanıt vermemişlerse 31 gün, silmeyi onaylamışlarsa veya veri tutmuyorlarsa 180 gün) ve `delistd send` komutunu yeniden çalıştırmak kaldığı yerden devam eder.
+
+### Bir liste güncellemesi neden reddedildi?
+
+Kayıtların %20'sinden fazlasının e-posta adresi, kaldırma bağlantısı veya web sitesi değişen ya da eklenen veya kaldırılan bir aracı listesi güncellemesi reddedilir, çünkü kişisel verilerinizin nereye postalanacağını liste belirler. Bunu bekliyorsanız (büyük ama meşru bir güncelleme de buna girer) `delistd update-brokers --force` komutunu çalıştırın; web düğmesi asla zorlamaz.
+
+## Kendi sildiğiniz hesaplar
+
+### Delistd Facebook, Amazon veya Spotify hesabımı siler mi?
+
+Hayır. Bu hizmetler silme taleplerini e-postayla kabul etmez. [Hesap kontrol listesinde](/accounts/), hesabı sildiğiniz veya verilerinizin silinmesini istediğiniz sayfayla birlikte, kategori ve ülkeye göre 1.589 hizmet vardır. Her bağlantıyı kendiniz açarsınız.
+
+### Bir hizmete benim yerime e-posta gönderebilir mi?
+
+Kendi sayfası talebin e-postayla yapılmasını söyleyen on hizmet için evet; ancak yalnızca siz etkinleştirirseniz (Ayarlar, Hesap kontrol listesi), yalnızca kendinize ait olarak işaretlediğiniz hesaplar için ve yalnızca taslağı okuyup kendiniz gönderdikten sonra. Adres kontrol listesinden sabitlenmiştir, bir hizmete 25 günde en fazla bir e-posta gider ve otomasyon bunları asla göndermez. Yanıtlar hesapla eşleştirilir ve orada gösterilir.
+
+### Gelen kutumdaki bu yanıtlara ne olur?
+
+Siz seçersiniz: Delistd klasörüne taşıma (varsayılan), okundu olarak işaretleme, Gmail'de etiketleyip gelen kutusunda bırakma veya hiç dokunmama.
+
+## Güvenlik
+
+### Web arayüzünü açık bırakmak güvenli mi?
+
+Yalnızca localhost'u dinler ve oturum açma yoktur; böyle kalmasını sağlayın. Posta parolaları makinenize bağlı bir anahtarla şifrelenir ve bir parola ifadesiyle kilitlenebilir. [Güvenlik sayfası](/tr/security/) nelerin saklandığını ve her denetimin ne yaptığını açıklar.
 
 ## Ücretli kurulum oturumları
 
 ### Oturum için neyi hazır bulundurmam gerekir?
 
 - Yazılım kurabileceğiniz bir bilgisayar (macOS, Linux veya Windows).
-- Silme taleplerine ayırmaktan memnun olacağınız bir e-posta hesabı veya birlikte yeni bir tane oluştururuz.
+- Silme taleplerine ayırabileceğiniz bir e-posta hesabı; yoksa birlikte yeni bir tane oluştururuz.
 - E-posta sağlayıcınız oturum açarken kod gönderiyorsa telefonunuz.
 - Adınız ve aracıların kullanmasını istediğiniz posta adresi.
 
@@ -66,7 +116,7 @@ Kimlik belgesine veya herhangi bir teknik bilgiye ihtiyacınız yok.
 
 ### Neleri görüyorsunuz ve neleri saklıyorsunuz?
 
-Oturum sırasında ekranınızı görebiliriz. Hiçbir şey kaydedilmez. Posta kutusu parolanızı kendi makinenizde kendiniz yazarsınız; biz onu asla almayız ve sonrasında hiçbir erişim tutmayız.
+Oturum sırasında ekranınızı görebiliriz. Hiçbir şey kaydedilmez. Posta kutusu parolanızı kendi makinenizde kendiniz yazarsınız; biz onu asla almayız ve sonrasında hiçbir erişimimiz kalmaz.
 
 ### Nasıl rezervasyon yapar, ödeme yapar ve rezervasyonu değiştiririm?
 
@@ -74,6 +124,6 @@ Nihai fiyatı içeren bir teklif alırsınız, ardından e-postayla bir zaman di
 
 ### Barındırılan bir sürüm sunuyor musunuz?
 
-Hayır ve bu bilinçli bir tercih. Barındırılan bir kopya, posta kutusu kimlik bilgilerinizi ve kişisel bilgilerinizi bizde tutmak anlamına gelirdi. İşi kendi makinenizde yapmak ikisini de sizde tutar.
+Hayır. Barındırılan bir kopya, posta kutusu kimlik bilgilerinizi ve kişisel bilgilerinizi tutmak anlamına gelirdi; bu yüzden Delistd kendi makinenizde çalışır.
 
-Bu sayfada eksik bir şey mi var ya da Delistd'in sizin için nasıl çalıştığı hakkında birkaç söz mü söylemek istiyorsunuz? [GitHub'daki geri bildirim formunu](https://github.com/drumandbytes/delistd/issues/new?template=feedback.yml) kullanın veya GitHub kullanmıyorsanız doğrudan [{{< param supportEmail >}}](mailto:{{< param supportEmail >}}) adresine yazın. Delistd işinize yaradıysa, [GitHub](https://github.com/drumandbytes/delistd) üzerinde bir yıldız ya da bir paylaşım daha fazla kişiye ulaşmasına yardımcı olur.
+Bu sayfada eksik bir şey mi var ya da Delistd'in sizin için nasıl çalıştığı hakkında birkaç söz mü söylemek istiyorsunuz? [GitHub'daki geri bildirim formunu](https://github.com/drumandbytes/delistd/issues/new?template=feedback.yml) kullanın veya GitHub kullanmıyorsanız doğrudan [{{< param supportEmail >}}](mailto:{{< param supportEmail >}}) adresine yazın.
