@@ -245,7 +245,25 @@ func (s *Service) listBrokers(_ context.Context, in listInput) (map[string]any, 
 	}
 	bs := broker.ForCountry(db.Filter(cfg.Options.Regions, cfg.Options.ExcludedBrokers, cfg.Options.ExcludedCategories), p.Country)
 	a, b := window(in, len(bs))
-	return map[string]any{"brokers": bs[a:b], "total": len(bs), "next_offset": b}, nil
+	out := make([]brokerOut, 0, b-a)
+	for _, x := range bs[a:b] {
+		out = append(out, brokerOut{ID: x.ID, Name: x.Name, HasEmail: x.Email != "", Website: x.Website, OptOutURL: x.OptOutURL, Region: x.Region, Category: x.Category, Countries: x.Countries, Language: x.Language})
+	}
+	return map[string]any{"brokers": out, "total": len(bs), "next_offset": b}, nil
+}
+
+// brokerOut is the part of a broker the interface promises. It is not broker.Broker:
+// that struct has no JSON tags and carries research fields that change freely.
+type brokerOut struct {
+	ID        string   `json:"id"`
+	Name      string   `json:"name"`
+	HasEmail  bool     `json:"has_email"`
+	Website   string   `json:"website,omitempty"`
+	OptOutURL string   `json:"opt_out_url,omitempty"`
+	Region    string   `json:"region"`
+	Category  string   `json:"category,omitempty"`
+	Countries []string `json:"countries,omitempty"`
+	Language  string   `json:"language,omitempty"`
 }
 
 func (s *Service) screenshotDir() string {
