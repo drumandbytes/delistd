@@ -48,7 +48,7 @@ Not returned by any tool: SMTP and IMAP passwords, browser cookies, and values t
 
 ### Through `delistd mcp`
 
-The tool list is in [mcp.md](mcp.md#tools), with the names that changed from `send_request` and `plan_id` ([renamed](mcp.md#renamed-in-the-release-after-37): update any per-tool approval entry that still says `send_request`). In short:
+The tool list is in [mcp.md](mcp.md#tools), with the names that changed from `send_request` and `plan_id` ([renamed](mcp.md#upgrading-the-mcp-interface): update any per-tool approval entry that still says `send_request`). In short:
 
 | Group | Tools | Gate |
 |---|---|---|
