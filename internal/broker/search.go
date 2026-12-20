@@ -1,0 +1,92 @@
+// Copyright the Delistd contributors.
+// SPDX-License-Identifier: MIT
+
+package broker
+
+import (
+	"net/url"
+	"regexp"
+	"strings"
+)
+
+// SearchFields are the profile values a search_url can use.
+type SearchFields struct{ First, Last, City, State, Country string }
+
+var placeholderRE = regexp.MustCompile(`\{[^{}]*\}`)
+
+func (f SearchFields) value(name string) (string, bool) {
+	switch name {
+	case "{first}":
+		return f.First, true
+	case "{last}":
+		return f.Last, true
+	case "{city}":
+		return f.City, true
+	case "{state}":
+		return f.State, true
+	case "{country}":
+		return f.Country, true
+	}
+	return "", false
+}
+
+// searchURLProblem explains why a search_url template is unusable, or "".
+// https only, no credentials, known placeholders only, and a host in the
+// broker's own domain family (the site or a subdomain of it).
+func (b Broker) searchURLProblem() string {
+	if b.SearchURL == "" {
+		return ""
+	}
+	for _, p := range placeholderRE.FindAllString(b.SearchURL, -1) {
+		if _, ok := (SearchFields{}).value(p); !ok {
+			return "unknown placeholder " + p
+		}
+	}
+	rest := placeholderRE.ReplaceAllString(b.SearchURL, "x")
+	if strings.ContainsAny(rest, "{}") {
+		return "unbalanced braces"
+	}
+	u, err := url.Parse(rest)
+	if err != nil || u.Scheme != "https" || u.Host == "" {
+		return "not a valid https URL"
+	}
+	if u.User != nil {
+		return "contains credentials"
+	}
+	d, host := b.Domain(), strings.ToLower(u.Hostname())
+	if d == "" || (host != d && !strings.HasSuffix(host, "."+d)) {
+		return "host " + host + " is not the broker's website domain"
+	}
+	return ""
+}
+
+// SearchLink fills the broker's search_url from f, escaping each value (path
+// escaping before a "?", query escaping after). ok is false when the broker has
+// no template or a placeholder it uses has no value, so the caller falls back
+// to the website. Nothing is stored or fetched: the link is built to be shown.
+func (b Broker) SearchLink(f SearchFields) (link string, ok bool) {
+	if b.SearchURL == "" || b.searchURLProblem() != "" {
+		return "", false
+	}
+	path, query, hasQuery := strings.Cut(b.SearchURL, "?")
+	fill := func(s string, esc func(string) string) (string, bool) {
+		missing := false
+		out := placeholderRE.ReplaceAllStringFunc(s, func(p string) string {
+			v, _ := f.value(p)
+			if v = strings.TrimSpace(v); v == "" {
+				missing = true
+			}
+			return esc(v)
+		})
+		return out, !missing
+	}
+	path, ok1 := fill(path, url.PathEscape)
+	if !ok1 {
+		return "", false
+	}
+	if !hasQuery {
+		return path, true
+	}
+	query, ok2 := fill(query, url.QueryEscape)
+	return path + "?" + query, ok2
+}
