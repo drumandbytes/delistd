@@ -69,7 +69,7 @@ description: "أجوبة واضحة عن Delistd: ماذا يفعل، وما ا�
 
 ### إلى من أتقدّم بالشكوى إذا تجاهلني وسيط؟
 
-إلى سلطة حماية البيانات لديك. يسرد Delistd 58 سلطة حول العالم، ويستخدم الأمران `delistd export` و`delistd complaint` السلطة الخاصة ببلدك. راجع [عندما يتجاهلك وسيط](/ar/guides/when-a-broker-ignores-you/).
+إلى سلطة حماية البيانات لديك. يسرد Delistd 61 سلطة حول العالم، ويستخدم الأمران `delistd export` و`delistd complaint` السلطة الخاصة ببلدك. راجع [عندما يتجاهلك وسيط](/ar/guides/when-a-broker-ignores-you/).
 
 ### هل أثق برد يقول إن بياناتي حُذفت؟
 

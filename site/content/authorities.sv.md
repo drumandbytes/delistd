@@ -4,7 +4,7 @@ description: "Var du klagar, i hela världen, om en datamäklare ignorerar eller
 layout: authorities
 ---
 
-Listan har 58 myndigheter: 30 i EU/EES, Storbritannien, fem i Nordamerika (inklusive Kalifornien och Colorado) och 22 i övriga världen.
+Listan har 61 myndigheter: 30 i EU/EES, Storbritannien, fem i Nordamerika (inklusive Kalifornien och Colorado) och 25 i övriga världen.
 
 Om en mäklare överskrider den lagstadgade tidsfristen eller nekar utan giltig
 grund kan du vända dig till tillsynsmyndigheten i ditt land. `delistd export`

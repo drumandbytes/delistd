@@ -69,7 +69,7 @@ Grensesnittet finnes på 35 språk. GDPR-brev sendes på meglerens språk der de
 
 ### Hvem klager jeg til hvis en megler ignorerer meg?
 
-Personvernmyndigheten din. Delistd har med 58 i hele verden, og `delistd export` og `delistd complaint` bruker den som gjelder for landet ditt. Se [når en megler ignorerer deg](/no/guides/when-a-broker-ignores-you/).
+Personvernmyndigheten din. Delistd har med 61 i hele verden, og `delistd export` og `delistd complaint` bruker den som gjelder for landet ditt. Se [når en megler ignorerer deg](/no/guides/when-a-broker-ignores-you/).
 
 ### Kan jeg stole på et svar som sier at dataene mine er slettet?
 

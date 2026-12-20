@@ -4,7 +4,7 @@ description: "Kur skųstis visame pasaulyje, jei duomenų tarpininkas nepaiso ar
 layout: authorities
 ---
 
-Sąraše yra 58 institucijos: 30 ES/EEE, JK, penkios Šiaurės Amerikoje (įskaitant Kaliforniją ir Koloradą) ir 22 kitur.
+Sąraše yra 61 institucijos: 30 ES/EEE, JK, penkios Šiaurės Amerikoje (įskaitant Kaliforniją ir Koloradą) ir 25 kitur.
 
 Jei tarpininkas praleidžia įstatymo nustatytą terminą arba atsisako be teisėto pagrindo,
 galite kreiptis į savo šalies reguliuotoją. `delistd export` nurodo

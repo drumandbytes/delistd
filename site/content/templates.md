@@ -1,6 +1,6 @@
 ---
 title: "Request letters and authorities"
-description: "The removal letters Delistd sends (GDPR, CCPA, Colorado Privacy Act, generic and eighteen local-law letters), the deadline each one cites, and the 58 authorities you can complain to."
+description: "The removal letters Delistd sends (GDPR, CCPA, Colorado Privacy Act, generic and nineteen local-law letters), the deadline each one cites, and the 61 authorities you can complain to."
 ---
 Delistd sends one of these letters from your own mailbox. The `gdpr` letter is the default. A request remembers the letter it was sent with, so the evidence report later cites the right law and deadline.
 
@@ -25,6 +25,7 @@ Delistd sends one of these letters from your own mailbox. The `gdpr` letter is t
 | PDPL (UAE) | United Arab Emirates, Decree-Law 45/2021 arts. 15 and 19 | 30 days requested |
 | Law 151/2020 | Egypt, arts. 2 and 32 | 6 working days |
 | PDPA 2012 | Singapore, s. 16 withdrawal of consent (the Act has no erasure right) | 30 days requested |
+| PDPO | Hong Kong, ss. 35G, 35L, 26 and 18 (direct-marketing opt-out and data access request; the Ordinance has no erasure right) | 40 days for the access request |
 | UU PDP | Indonesia, arts. 8, 43 and 44 | 30 days requested |
 | PDP Law | Vietnam, arts. 4 and 14 | 2 working days to reply, 20 days to act, 30 with third parties (Decree 356/2025). The Law reaches foreign controllers only for Vietnamese citizens with an ID certificate |
 | PDPL | Saudi Arabia, arts. 4, 5 and 18, Regulations arts. 3 and 8 | 30 days, extendable by 30 |
@@ -34,8 +35,8 @@ The deadline runs from the first send after a broker's last substantive reply. A
 
 With the `followup` option on (off by default), a GDPR or UK GDPR request that got no reply at all is followed up once after the deadline with a short letter that names the original request, asks for an answer within 14 days and reserves the right to complain, instead of repeating the request. The GDPR follow-up exists in the same 24 languages as the GDPR letter.
 
-EU and EEA residents use the GDPR letter. A profile in the United Kingdom, Brazil, Mexico, Argentina, South Africa, Japan, South Korea, Turkey, Russia, mainland China, Taiwan, Malaysia, Indonesia, Vietnam, Saudi Arabia, the United Arab Emirates, Egypt or Singapore sends its own country's letter automatically, unless you choose to keep the GDPR one. The Colorado letter is picked in Settings. None of the letters has been reviewed by a local lawyer, and none is legal advice.
+EU and EEA residents use the GDPR letter. A profile in the United Kingdom, Brazil, Mexico, Argentina, South Africa, Japan, South Korea, Turkey, Russia, mainland China, Taiwan, Hong Kong, Malaysia, Indonesia, Vietnam, Saudi Arabia, the United Arab Emirates, Egypt or Singapore sends its own country's letter automatically, unless you choose to keep the GDPR one. The Colorado letter is picked in Settings. None of the letters has been reviewed by a local lawyer, and none is legal advice.
 
 ## Authorities
 
-If a broker misses the deadline or refuses without a valid reason, you can complain to the regulator. Delistd's list has 58 authorities: 30 EU/EEA supervisory authorities, the UK Information Commission (ICO), the US federal FTC, California, Colorado, the other US states, Canada, and 22 more from Switzerland to Thailand. `delistd export` names the one for your country and `delistd complaint` drafts the letter. See the [authorities page](/authorities/), [when a broker ignores you](/guides/when-a-broker-ignores-you/) and the [templates documentation](https://github.com/drumandbytes/delistd/blob/main/docs/templates.md).
+If a broker misses the deadline or refuses without a valid reason, you can complain to the regulator. Delistd's list has 61 authorities: 30 EU/EEA supervisory authorities, the UK Information Commission (ICO), the US federal FTC, California, Colorado, the other US states, Canada, and 25 more from Switzerland to Thailand. `delistd export` names the one for your country and `delistd complaint` drafts the letter. See the [authorities page](/authorities/), [when a broker ignores you](/guides/when-a-broker-ignores-you/) and the [templates documentation](https://github.com/drumandbytes/delistd/blob/main/docs/templates.md).

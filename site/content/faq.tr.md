@@ -69,7 +69,7 @@ Arayüz 35 dilde sunulur. GDPR mektupları, çevirisi bulunan yerlerde aracını
 
 ### Bir aracı beni yok sayarsa kime şikâyet ederim?
 
-Veri koruma makamınıza. Delistd dünya genelinde 58 makamı listeler; `delistd export` ve `delistd complaint` ülkenize ait olanı kullanır. Bkz. [bir aracı sizi yok saydığında](/tr/guides/when-a-broker-ignores-you/).
+Veri koruma makamınıza. Delistd dünya genelinde 61 makamı listeler; `delistd export` ve `delistd complaint` ülkenize ait olanı kullanır. Bkz. [bir aracı sizi yok saydığında](/tr/guides/when-a-broker-ignores-you/).
 
 ### Verilerinizin silindiğini söyleyen bir yanıta güvenebilir miyim?
 

@@ -69,7 +69,7 @@ Sučelje je dostupno na 35 jezika. Pisma prema GDPR-u šalju se na jeziku posred
 
 ### Kome se žalim ako me posrednik ignorira?
 
-Svom tijelu za zaštitu podataka. Delistd ih navodi 58 širom svijeta, a `delistd export` i `delistd complaint` koriste ono za vašu zemlju. Pogledajte [kada vas posrednik ignorira](/hr/guides/when-a-broker-ignores-you/).
+Svom tijelu za zaštitu podataka. Delistd ih navodi 61 širom svijeta, a `delistd export` i `delistd complaint` koriste ono za vašu zemlju. Pogledajte [kada vas posrednik ignorira](/hr/guides/when-a-broker-ignores-you/).
 
 ### Mogu li vjerovati odgovoru koji kaže da su moji podaci izbrisani?
 

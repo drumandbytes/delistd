@@ -69,7 +69,7 @@ Gränssnittet finns på 35 språk. GDPR-brev skickas på mäklarens språk där 
 
 ### Vem klagar jag hos om en mäklare ignorerar mig?
 
-Din dataskyddsmyndighet. Delistd listar 58 i hela världen, och `delistd export` och `delistd complaint` använder den som gäller för ditt land. Se [när en mäklare ignorerar dig](/sv/guides/when-a-broker-ignores-you/).
+Din dataskyddsmyndighet. Delistd listar 61 i hela världen, och `delistd export` och `delistd complaint` använder den som gäller för ditt land. Se [när en mäklare ignorerar dig](/sv/guides/when-a-broker-ignores-you/).
 
 ### Kan jag lita på ett svar som säger att mina uppgifter har raderats?
 

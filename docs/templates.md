@@ -25,6 +25,7 @@
 | `uupdp` | Indonesia, UU PDP arts. 8, 43 and 44 (Indonesian) | no statutory period; 30 days requested |
 | `pdplvn` | Vietnam, Law 91/2025/QH15 arts. 4 and 14 (Vietnamese) | Decree 356/2025 art. 5(4): reply in 2 working days, act in 20 days, 30 days if processors or third parties must also erase; reaches foreign controllers only for Vietnamese citizens holding an ID certificate |
 | `pdplae` | UAE, Federal Decree-Law 45/2021 arts. 15 and 19 (Arabic) | no statutory period; 30 days requested |
+| `pdpohk` | Hong Kong, PDPO (Cap. 486) s. 35G direct-marketing opt-out, s. 35L third-party provision, s. 26 and DPP 2(2) erasure of data no longer needed, plus a data access request (ss. 18-19) (English); the Ordinance has no right to erasure | 40 days for the access request (s. 19(1)); none for ss. 35G and 35L |
 | `pdpasg` | Singapore, PDPA 2012 s. 16 withdrawal of consent, organisation must cease collecting, using and disclosing, plus s. 25 retention (English); the Act has no erasure right | no statutory period; 30 days requested |
 | `pdpleg` | Egypt, Law 151/2020 arts. 2(2)-(3) and 32 (Arabic) | 6 working days (art. 32) |
 | `pdplsa` | Saudi Arabia, PDPL arts. 4, 5 and 18 with Implementing Regulations arts. 3 and 8 (Arabic) | 30 days, extendable by 30 (Regulations art. 3) |
@@ -52,7 +53,7 @@ Which to pick: EU and EEA residents use `gdpr`, UK residents get `ukgdpr` automa
 
 ## Authorities
 
-`data/authorities.yaml` lists 58 privacy and data-protection authorities: 30 EU/EEA supervisory authorities (from the EDPB members list), the UK Information Commission (ICO), five North America entries (US federal FTC, California CPPA, Colorado Attorney General, other US states, Canada OPC) and 22 more across the rest of the world (Switzerland, Australia, New Zealand, Brazil, Japan, South Korea, Singapore, South Africa, Argentina, India, Israel, Kenya, Nigeria, Thailand, Turkey, Russia, mainland China, Malaysia, Vietnam, the United Arab Emirates, Saudi Arabia, Egypt). Each entry has the authority's name, acronym, its own website and, outside the EU, the law that applies.
+`data/authorities.yaml` lists 61 privacy and data-protection authorities: 30 EU/EEA supervisory authorities (from the EDPB members list), the UK Information Commission (ICO), five North America entries (US federal FTC, California CPPA, Colorado Attorney General, other US states, Canada OPC) and 25 more across the rest of the world (Switzerland, Australia, New Zealand, Brazil, Japan, South Korea, Singapore, South Africa, Argentina, India, Israel, Kenya, Nigeria, Thailand, Turkey, Russia, mainland China, Taiwan, Hong Kong, Indonesia, Malaysia, Vietnam, the United Arab Emirates, Saudi Arabia, Egypt). Each entry has the authority's name, acronym, its own website and, outside the EU, the law that applies.
 
 Where it is used:
 

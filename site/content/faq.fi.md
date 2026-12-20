@@ -69,7 +69,7 @@ Käyttöliittymä on saatavilla 35 kielellä. GDPR-kirjeet lähtevät välittäj
 
 ### Kenelle valitan, jos tietovälittäjä sivuuttaa minut?
 
-Tietosuojaviranomaiselle. Delistd luettelee niitä 58 eri puolilta maailmaa, ja `delistd export` ja `delistd complaint` käyttävät maasi viranomaista. Katso [kun välittäjä sivuuttaa sinut](/fi/guides/when-a-broker-ignores-you/).
+Tietosuojaviranomaiselle. Delistd luettelee niitä 61 eri puolilta maailmaa, ja `delistd export` ja `delistd complaint` käyttävät maasi viranomaista. Katso [kun välittäjä sivuuttaa sinut](/fi/guides/when-a-broker-ignores-you/).
 
 ### Voinko luottaa vastaukseen, jonka mukaan tietoni on poistettu?
 

@@ -69,7 +69,7 @@ A interface existe em 35 idiomas. As cartas do RGPD seguem no idioma do corretor
 
 ### A quem apresento reclamação se um corretor me ignorar?
 
-À sua autoridade de proteção de dados. O Delistd lista 58 em todo o mundo, e `delistd export` e `delistd complaint` usam a do seu país. Veja [quando um corretor o ignora](/pt/guides/when-a-broker-ignores-you/).
+À sua autoridade de proteção de dados. O Delistd lista 61 em todo o mundo, e `delistd export` e `delistd complaint` usam a do seu país. Veja [quando um corretor o ignora](/pt/guides/when-a-broker-ignores-you/).
 
 ### Posso confiar numa resposta que diz que os meus dados foram eliminados?
 

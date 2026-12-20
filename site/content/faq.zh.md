@@ -69,7 +69,7 @@ description: "对 Delistd 的直白解答：它做什么、需要您提供什么
 
 ### 经纪商置之不理时，我应向谁投诉？
 
-向您的数据保护机构投诉。Delistd 列出了全球 58 个，`delistd export` 和 `delistd complaint` 会使用您所在国家的那一个。参见[经纪商置之不理时](/zh/guides/when-a-broker-ignores-you/)。
+向您的数据保护机构投诉。Delistd 列出了全球 61 个，`delistd export` 和 `delistd complaint` 会使用您所在国家的那一个。参见[经纪商置之不理时](/zh/guides/when-a-broker-ignores-you/)。
 
 ### 声称已删除我的数据的回复可信吗？
 

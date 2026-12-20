@@ -4,7 +4,7 @@ description: "Hvor du kan klage, i hele verden, hvis en datamægler ignorerer el
 layout: authorities
 ---
 
-Listen har 58 myndigheder: 30 i EU/EØS, Storbritannien, fem i Nordamerika (herunder Californien og Colorado) og 22 andre steder.
+Listen har 61 myndigheder: 30 i EU/EØS, Storbritannien, fem i Nordamerika (herunder Californien og Colorado) og 25 andre steder.
 
 Hvis en mægler overskrider den lovbestemte frist eller afviser uden gyldigt
 grundlag, kan du gå videre til tilsynsmyndigheden i dit land. `delistd export`

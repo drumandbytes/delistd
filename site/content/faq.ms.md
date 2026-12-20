@@ -69,7 +69,7 @@ Antara muka tersedia dalam 35 bahasa. Surat GDPR dihantar dalam bahasa broker ji
 
 ### Kepada siapa saya mengadu jika broker mengabaikan saya?
 
-Pihak berkuasa perlindungan data anda. Delistd menyenaraikan 58 di seluruh dunia, dan `delistd export` serta `delistd complaint` menggunakan yang untuk negara anda. Lihat [apabila broker mengabaikan anda](/ms/guides/when-a-broker-ignores-you/).
+Pihak berkuasa perlindungan data anda. Delistd menyenaraikan 61 di seluruh dunia, dan `delistd export` serta `delistd complaint` menggunakan yang untuk negara anda. Lihat [apabila broker mengabaikan anda](/ms/guides/when-a-broker-ignores-you/).
 
 ### Bolehkah saya mempercayai balasan yang mengatakan data saya telah dipadam?
 

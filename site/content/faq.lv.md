@@ -69,7 +69,7 @@ Saskarne ir pieejama 35 valodās. VDAR vēstules tiek sūtītas brokera valodā,
 
 ### Kam sūdzēties, ja brokeris mani ignorē?
 
-Savai datu aizsardzības iestādei. Delistd sarakstā ir 58 iestādes visā pasaulē, un `delistd export` un `delistd complaint` izmanto jūsu valsts iestādi. Skatiet [kad brokeris jūs ignorē](/lv/guides/when-a-broker-ignores-you/).
+Savai datu aizsardzības iestādei. Delistd sarakstā ir 61 iestādes visā pasaulē, un `delistd export` un `delistd complaint` izmanto jūsu valsts iestādi. Skatiet [kad brokeris jūs ignorē](/lv/guides/when-a-broker-ignores-you/).
 
 ### Vai var uzticēties atbildei, kurā teikts, ka mani dati ir dzēsti?
 

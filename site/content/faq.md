@@ -69,7 +69,7 @@ The interface comes in 35 languages. GDPR letters go out in the broker's languag
 
 ### Who do I complain to if a broker ignores me?
 
-Your data protection authority. Delistd lists 58 worldwide, and `delistd export` and `delistd complaint` use the one for your country. See [when a broker ignores you](/guides/when-a-broker-ignores-you/).
+Your data protection authority. Delistd lists 61 worldwide, and `delistd export` and `delistd complaint` use the one for your country. See [when a broker ignores you](/guides/when-a-broker-ignores-you/).
 
 ### Can I trust a reply that says my data was deleted?
 

@@ -69,7 +69,7 @@ Sąsaja pateikiama 35 kalbomis. BDAR laiškai siunčiami tarpininko kalba, jei y
 
 ### Kam skųstis, jei tarpininkas manęs nepaiso?
 
-Savo duomenų apsaugos priežiūros institucijai. Delistd sąraše jų yra 58 visame pasaulyje, o `delistd export` ir `delistd complaint` naudoja jūsų šalies instituciją. Žr. [kai tarpininkas jūsų nepaiso](/lt/guides/when-a-broker-ignores-you/).
+Savo duomenų apsaugos priežiūros institucijai. Delistd sąraše jų yra 61 visame pasaulyje, o `delistd export` ir `delistd complaint` naudoja jūsų šalies instituciją. Žr. [kai tarpininkas jūsų nepaiso](/lt/guides/when-a-broker-ignores-you/).
 
 ### Ar galiu pasitikėti atsakymu, kuriame sakoma, kad mano duomenys ištrinti?
 

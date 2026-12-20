@@ -69,7 +69,7 @@ La interfaz está disponible en 35 idiomas. Las cartas del RGPD se envían en el
 
 ### ¿Ante quién reclamo si un corredor me ignora?
 
-Ante su autoridad de protección de datos. Delistd recoge 58 en todo el mundo, y `delistd export` y `delistd complaint` usan la de su país. Véase [cuando un corredor le ignora](/es/guides/when-a-broker-ignores-you/).
+Ante su autoridad de protección de datos. Delistd recoge 61 en todo el mundo, y `delistd export` y `delistd complaint` usan la de su país. Véase [cuando un corredor le ignora](/es/guides/when-a-broker-ignores-you/).
 
 ### ¿Puedo fiarme de una respuesta que dice que mis datos se han eliminado?
 

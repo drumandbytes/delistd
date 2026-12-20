@@ -4,7 +4,7 @@ description: "Kam se na světě stěžovat, pokud zprostředkovatel dat ignoruje
 layout: authorities
 ---
 
-Seznam obsahuje 58 úřadů: 30 v EU/EHP, Spojené království, pět v Severní Americe (včetně Kalifornie a Colorada) a 22 jinde.
+Seznam obsahuje 61 úřadů: 30 v EU/EHP, Spojené království, pět v Severní Americe (včetně Kalifornie a Colorada) a 25 jinde.
 
 Pokud zprostředkovatel nedodrží zákonnou lhůtu nebo žádost odmítne bez
 platného důvodu, můžete se obrátit na regulátora ve své zemi. Příkaz

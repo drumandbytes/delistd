@@ -69,7 +69,7 @@ De interface is er in 35 talen. AVG-brieven gaan uit in de taal van de broker al
 
 ### Bij wie dien ik een klacht in als een broker mij negeert?
 
-Bij uw gegevensbeschermingsautoriteit. Delistd kent er wereldwijd 58, en `delistd export` en `delistd complaint` gebruiken die van uw land. Zie [als een broker u negeert](/nl/guides/when-a-broker-ignores-you/).
+Bij uw gegevensbeschermingsautoriteit. Delistd kent er wereldwijd 61, en `delistd export` en `delistd complaint` gebruiken die van uw land. Zie [als een broker u negeert](/nl/guides/when-a-broker-ignores-you/).
 
 ### Kan ik een antwoord vertrouwen waarin staat dat mijn gegevens zijn verwijderd?
 

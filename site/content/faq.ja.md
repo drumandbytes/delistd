@@ -69,7 +69,7 @@ GDPR では、ブローカーは1か月以内に回答する必要があり、�
 
 ### ブローカーに無視された場合、どこに苦情を申し立てればよいですか?
 
-お住まいの国のデータ保護機関です。Delistd は世界の 58 機関を一覧にしており、`delistd export` と `delistd complaint` はお住まいの国のものを使います。[ブローカーに無視されたとき](/ja/guides/when-a-broker-ignores-you/)をご覧ください。
+お住まいの国のデータ保護機関です。Delistd は世界の 61 機関を一覧にしており、`delistd export` と `delistd complaint` はお住まいの国のものを使います。[ブローカーに無視されたとき](/ja/guides/when-a-broker-ignores-you/)をご覧ください。
 
 ### 「データを削除した」という返信は信用できますか?
 

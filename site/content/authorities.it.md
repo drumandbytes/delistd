@@ -4,7 +4,7 @@ description: "Dove proporre reclamo, in tutto il mondo, se un data broker ignora
 layout: authorities
 ---
 
-L'elenco comprende 58 autorità: 30 nell'UE/SEE, il Regno Unito, cinque in Nord America (comprese California e Colorado) e 22 nel resto del mondo.
+L'elenco comprende 61 autorità: 30 nell'UE/SEE, il Regno Unito, cinque in Nord America (comprese California e Colorado) e 25 nel resto del mondo.
 
 Se un broker supera il termine di legge o rifiuta senza un valido fondamento,
 può rivolgersi all'autorità di controllo del suo Paese. `delistd export` indica

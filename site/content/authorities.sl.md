@@ -4,7 +4,7 @@ description: "Kam se pritožiti po svetu, če posrednik podatkov prezre ali zavr
 layout: authorities
 ---
 
-Seznam obsega 58 organov: 30 v EU/EGP, organ Združenega kraljestva, pet v Severni Ameriki (vključno s Kalifornijo in Koloradom) in 22 drugod.
+Seznam obsega 61 organov: 30 v EU/EGP, organ Združenega kraljestva, pet v Severni Ameriki (vključno s Kalifornijo in Koloradom) in 25 drugod.
 
 Če posrednik prekorači zakonski rok ali zavrne brez veljavne podlage, se lahko
 obrnete na regulatorja v svoji državi. `delistd export` navede regulatorja za

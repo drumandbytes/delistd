@@ -69,7 +69,7 @@ L'interfaccia è disponibile in 35 lingue. Le lettere GDPR partono nella lingua 
 
 ### A chi propongo reclamo se un broker mi ignora?
 
-Alla sua autorità per la protezione dei dati. Delistd ne elenca 58 in tutto il mondo, e `delistd export` e `delistd complaint` usano quella del suo Paese. Veda [quando un broker la ignora](/it/guides/when-a-broker-ignores-you/).
+Alla sua autorità per la protezione dei dati. Delistd ne elenca 61 in tutto il mondo, e `delistd export` e `delistd complaint` usano quella del suo Paese. Veda [quando un broker la ignora](/it/guides/when-a-broker-ignores-you/).
 
 ### Posso fidarmi di una risposta che dice che i miei dati sono stati cancellati?
 
