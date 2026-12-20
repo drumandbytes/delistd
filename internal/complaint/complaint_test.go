@@ -242,3 +242,10 @@ func TestStripEnglishGloss(t *testing.T) {
 		}
 	}
 }
+
+func TestMalayComplaintPrintsPhone(t *testing.T) {
+	got, err := Render("pdpams", Data{FullName: "A", Email: "a@x.test", Phone: "+60 3 0000 0000"})
+	if err != nil || !strings.Contains(got, "- Telefon: +60 3 0000 0000") {
+		t.Errorf("Telefon line missing: %v", err)
+	}
+}

@@ -6,6 +6,9 @@ Di bawah seksyen 104 Akta Perlindungan Data Peribadi 2010 (Akta 709), saya membu
 PENGADU
 - Nama: {{.FullName}}
 - E-mel: {{.Email}}
+{{- if .Phone}}
+- Telefon: {{.Phone}}
+{{- end}}
 {{- if .Address}}
 - Alamat: {{.Address}}
 {{- end}}
