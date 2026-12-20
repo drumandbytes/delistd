@@ -24,7 +24,7 @@ Du trenger en datamaskin (macOS, Linux eller Windows) og en e-postkonto du gjern
 
 ### Hva som blir hos deg
 
-Du beholder alle innloggingsopplysninger og alle dataene dine. Passordet til e-postkontoen skriver du inn selv, på din egen maskin, og vi har ingen fjerntilgang etterpå. Vi drifter ikke kopien din, lagrer ikke opplysningene dine og ser ikke svarene du får. Det er poenget med å gjøre det på denne måten, og det er grunnen til at vi ikke tilbyr en driftet versjon.
+Du beholder alle innloggingsopplysninger og alle dataene dine. Passordet til e-postkontoen skriver du inn selv, på din egen maskin, og vi har ingen fjerntilgang etterpå. Vi drifter ikke kopien din, lagrer ikke opplysningene dine og ser ikke svarene du får. Det er også grunnen til at vi ikke tilbyr en driftet versjon.
 
 ### Hva vi ikke lover
 
@@ -36,7 +36,7 @@ Standardoppsettet koster 39 €: én person, én Windows-, macOS- eller Linux-da
 
 - En ekstra person på samme datamaskin: 15 €
 - En uvanlig e-postkonto (Proton Mail Bridge, en strengt sikret jobbkonto): 15 €
-- Hjemmeserver, NAS eller Docker: 69 €. Det installeres på din egen maskinvare og er bare tilgjengelig fra dine egne enheter, gjennom et VPN som Tailscale eller en SSH-tunnel. Vi legger ikke webgrensesnittet ut på det åpne internett: det inneholder opplysningene dine og har ingen innlogging, fordi det er bygget for lokal bruk.
+- Hjemmeserver, NAS eller Docker: 69 €. Det installeres på din egen maskinvare og er bare tilgjengelig fra dine egne enheter, gjennom et VPN som Tailscale eller en SSH-tunnel. Vi legger ikke nettgrensesnittet ut på det åpne internett: det inneholder opplysningene dine og har ingen innlogging, fordi det er bygget for lokal bruk.
 - Gjennomgang av bevis og klage (eksportrapporten, å skrive til en personvernmyndighet): 29 €
 - En ekstra økt senere: 19 €
 - Kort varsel: tidspunkter minst 24 timer i forveien koster ikke noe ekstra. For alt som er raskere, må du skrive til oss først; hvis vi får plass til deg er det +10 €, og det bestilles først når vi har avtalt det
@@ -48,7 +48,7 @@ Du får den endelige prisen skriftlig før du betaler.
 
 Sletting er ikke en engangsjobb. Meglere legger folk inn igjen, nye dukker opp, og svar fortsetter å komme lenge etter at den første runden er sendt. De fleste har ikke så mye imot arbeidet som mot å ikke vite om noe krever noe av dem.
 
-En støtteperiode tar det av dine hender. Vi avtaler en lengde og en rytme som passer deg, for eksempel noen måneder med en fast økt hver måned. I øktene går vi gjennom svarene sammen, tar oss av alt som krever en beslutning, og holder innstillingene og unntakene dine oppdatert, slik at du alltid vet hva som har skjedd og hva, om noe, som venter på deg. Når perioden er over, kan du fornye den, endre den eller fortsette alene. Verktøyet og dataene dine er dine uansett.
+En støtteperiode tar det av dine hender. Vi avtaler en lengde og en rytme som passer deg, for eksempel noen måneder med en fast økt hver måned. I øktene går vi gjennom svarene sammen, tar oss av alt som krever en beslutning, og holder innstillingene og unntakene dine oppdatert, slik at du kan se hva som har skjedd og hva som venter. Når perioden er over, kan du fornye den, endre den eller fortsette alene. Verktøyet og dataene dine er dine uansett.
 
 ## For organisasjoner
 
@@ -62,6 +62,6 @@ Skriv til [{{< param supportEmail >}}](mailto:{{< param supportEmail >}}) med:
 - Operativsystemet ditt (macOS, Linux, Windows eller en hjemmeserver)
 - Landet eller regionen du bor i
 
-Du får et tilbud med endelig pris før du betaler, eller et ærlig *«dette kan vi ikke hjelpe med»*, som svar. Organisasjoner får tilbud etter avtale. [Vilkårene for betalt oppsett](/support/terms/) dekker omfang, flytting av tidspunkt og angreretten.
+Du får et tilbud med endelig pris før du betaler, eller et enkelt «dette kan vi ikke hjelpe med» til svar. Organisasjoner får tilbud etter avtale. [Vilkårene for betalt oppsett](/support/terms/) dekker omfang, flytting av tidspunkt og angreretten.
 
-Feilrapporter og ønsker om nye funksjoner er gratis og offentlige: [opprett en sak på GitHub](https://github.com/drumandbytes/delistd/issues/new). Spørsmål før du bestemmer deg besvares i [spørsmål og svar](/no/faq/). Hvis Delistd er nyttig for deg, hjelper en stjerne på [GitHub](https://github.com/drumandbytes/delistd) det å nå dem som trenger det.
+Feilrapporter og ønsker om nye funksjoner er gratis og offentlige: [opprett en sak på GitHub](https://github.com/drumandbytes/delistd/issues/new). Spørsmål før du bestemmer deg besvares i [spørsmål og svar](/no/faq/).

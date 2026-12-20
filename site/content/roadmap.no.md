@@ -9,9 +9,9 @@ Dette er en liste over hensikter uten datoer, og ingenting av det er et løfte. 
 
 En stor utgivelse, fordi begge punktene under blir en del av [stabilitetskontrakten](https://github.com/drumandbytes/delistd/blob/main/docs/stability.md).
 
-**Formidlerlisten som datautgivelse.** I dag er listen en YAML-fil som hentes fra hovedgrenen. Planen:
+**Meglerlisten som datautgivelse.** I dag er listen en YAML-fil som hentes fra hovedgrenen. Planen:
 
-- Formidlerlisten, sjekklisten for sletting av kontoer og listen over datatilsynsmyndigheter utgis som daterte, versjonerte, signerte utgivelser. YAML er fortsatt kilden bidragsytere redigerer; CI bygger en kompakt pakke av den.
+- Meglerlisten, sjekklisten for sletting av kontoer og listen over personvernmyndigheter utgis som daterte, versjonerte, signerte utgivelser. YAML er fortsatt kilden bidragsytere redigerer; CI bygger en kompakt pakke av den.
 - Oppdatering blir til «hent den nye utgivelsen», med et notat om hva som har endret seg, og krever ikke lenger en ny appversjon.
 - Et valgfritt varsel om at det finnes en ny liste. Det er av som standard og spør én gang. Slår du det på, henter appen en liten fil høyst én gang i døgnet, og [personvernsiden](/no/privacy/) vil si det. Uten det kontaktes ingenting med mindre du trykker på oppdateringsknappen.
 
@@ -19,17 +19,17 @@ En stor utgivelse, fordi begge punktene under blir en del av [stabilitetskontrak
 
 ## Ikke planlagt
 
-- **En vertsbasert versjon.** Det finnes ingen konto, synkronisering eller telemetri, og prosjektet mottar aldri dataene dine. En tjeneste som lagret opplysningene dine, ville brutt med det, så Delistd forblir noe du kjører selv.
-- **Alt som tar kontakt med prosjektet på egen hånd.** Den eneste valgfrie utgående sjekken på veikartet er varselet om formidlerlisten ovenfor, og det er slått av som standard.
+- **En driftet versjon.** Det finnes ingen konto, synkronisering eller telemetri, og prosjektet mottar aldri dataene dine. En tjeneste som lagret opplysningene dine, ville brutt med det, så Delistd forblir noe du kjører selv.
+- **Alt som tar kontakt med prosjektet på egen hånd.** Den eneste valgfrie utgående sjekken på veikartet er varselet om meglerlisten ovenfor, og det er slått av som standard.
 
 ## Vurderes
 
-- **Et designsystem.** Et dokumentert sett med komponenter og tokens, en stilguidside som viser hver enkelt i alle tilstander, og en tilgjengelighetssjekk i CI. Grensesnittet har allerede delene; dette ville skrive dem ned og holde dem helhetlige.
+- **Et designsystem.** Et dokumentert sett med komponenter og tokens, en stilguideside som viser hver enkelt i alle tilstander, og en tilgjengelighetssjekk i CI. Grensesnittet har allerede delene; dette ville skrive dem ned og holde dem helhetlige.
 - **Grensesnittinnstillinger.** Flere valg for hvordan grensesnittet ser ut og oppfører seg. Hvilke er åpent; si fra i Discussions.
-- **Mac App Store, iPhone og iPad.** Undersøkes. En sandkasset Mac-app rundt nettgrensesnittet kan begrense nettleserautomatisering og planlagte kjøringer. iPhone og iPad er vanskeligere: iOS lar ikke en app kjøre i bakgrunnen slik Delistd overvåker innboksen din, så det ville blitt en annen app, ikke en portering. Foreløpig er det research.
+- **Mac App Store, iPhone og iPad.** Undersøkes. En sandkasset Mac-app rundt nettgrensesnittet kan begrense nettleserautomatisering og planlagte kjøringer. iPhone og iPad er vanskeligere: iOS lar ikke en app kjøre i bakgrunnen slik Delistd overvåker innboksen din, så det ville blitt en annen app, ikke en portering. Foreløpig undersøker vi bare.
 
 ## Nylig utgitt
 
-- Svar som ber om en mobil annonse-ID flagges, og du kan svare uten å sende den til andre (3.5).
+- Svar som ber om en mobil annonserings-ID flagges, og du kan svare uten å sende den til andre (3.5).
 - Sjekklisten for sletting av kontoer, med lenke til hver tjenestes egen slettside.
 - En [interaktiv demo](/try/no/) med oppdiktede data, på 35 språk.

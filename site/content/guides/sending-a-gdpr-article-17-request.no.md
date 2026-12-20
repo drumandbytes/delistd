@@ -28,20 +28,20 @@ En kort e-post er nok. Den må:
    **artikkel 17 i GDPR** og vil ha alle personopplysninger om deg slettet.
 3. **Be om skriftlig bekreftelse** når det er gjort.
 4. Eventuelt vise til **artikkel 19**: megleren må også gi beskjed til alle
-   parter den har solgt eller delt opplysningene dine med, om at de skal slettes,
-   og må oppgi hvem mottakerne er hvis du ber om det.
+   parter den har solgt eller delt opplysningene dine med, om slettingen (med
+   mindre det er umulig eller krever uforholdsmessig stor innsats), og må oppgi hvem mottakerne er hvis du ber om det.
 
 Du trenger ikke oppgi noen grunn. «Opplysningene er ikke lenger nødvendige for
 formålet de ble samlet inn for» og «jeg protesterer mot behandlingen» (artikkel
-17(1)(a) og (c)) gjelder begge som utgangspunkt for en megler.
+17 nr. 1 bokstav a og c) gjelder begge som utgangspunkt for en megler.
 
 Delistds `gdpr`-mal dekker alt dette. For å sende den selv kjører du
-`delistd draft <broker-id>` (eller åpner siden **Email** i webgrensesnittet) og
+`delistd draft <broker-id>` (eller åpner siden **E-post** i nettgrensesnittet) og
 limer resultatet inn i e-postprogrammet ditt.
 
 ## Hvem du sender den til
 
-Meglerens personvern- eller databeskyttelsesadresse. [Meglerkatalogen](/brokers/)
+Meglerens personvern- eller databeskyttelsesadresse. [Meglerkatalogen](/no/brokers/)
 viser adressen Delistd har registrert for hver enkelt; der en megler bare tar
 imot forespørsler via et nettskjema eller en egen portal, vises den lenken i
 stedet. Det er helt greit å bruke skjemaet deres; den lovfestede fristen er den
@@ -49,7 +49,7 @@ samme.
 
 ## Bekreftelse av identitet
 
-En megler kan be deg bekrefte identiteten din før den handler (artikkel 12(6)),
+En megler kan be deg bekrefte identiteten din før den handler (artikkel 12 nr. 6),
 men kravet må være **forholdsmessig**. Å bekrefte e-postadressen de allerede har,
 eller å sammenligne noen få opplysninger fra oppføringen din, er rimelig. En full
 kopi av passet er vanligvis ikke det; hvis du sender legitimasjon i det hele
@@ -69,12 +69,11 @@ tar deg å svare på en forholdsmessig forespørsel om bekreftelse.
 - Hvis de avslår, helt eller delvis, må de fortelle deg **hvorfor**, hvilket
   unntak de støtter seg på, og at du kan klage til en tilsynsmyndighet og gå til
   domstolene.
-- De kan ikke ta gebyr med mindre forespørselen er «åpenbart grunnløs eller
-  uforholdsmessig»; én vanlig forespørsel om sletting er ingen av delene.
+- De kan ikke ta gebyr med mindre forespørselen er «åpenbart grunnløs eller overdreven»; én vanlig forespørsel om sletting er ingen av delene.
 
 ## Unntak en megler lovlig kan påberope seg
 
-Artikkel 17(3) lar en behandlingsansvarlig beholde *bestemte* opplysninger til
+Artikkel 17 nr. 3 lar en behandlingsansvarlig beholde *bestemte* opplysninger til
 tross for forespørselen din, der det fortsatt er nødvendig for:
 
 - å utøve retten til ytrings- og informasjonsfrihet;
@@ -101,7 +100,7 @@ nyttig dokumentasjon.
 
 - **Artikkel 15 (innsyn)**: be om å få vite hvilke opplysninger de har og hvem de
   har delt dem med, før eller sammen med en forespørsel om sletting.
-- **Artikkel 21 (innsigelse)**: mot behandling til direkte markedsføring kan du
+- **Artikkel 21 (rett til å protestere)**: mot behandling til direkte markedsføring kan du
   protestere uten videre, og den behandlingsansvarlige må slutte; det finnes
   ikke noe unntak.
 

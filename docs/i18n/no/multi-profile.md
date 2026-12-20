@@ -43,7 +43,7 @@ profiles:
 
 Begge feltene er valgfrie: en profil kan sende fra sin egen konto og likevel dele standardinnboksen, eller omvendt. Leverandører som bare kan sende (Amazon SES) får bare `email`, slik at svarene deres går til den delte innboksen.
 
-`EmailForProfile(p)` og `InboxForProfile(p)` returnerer den gjeldende kontoen (overstyringen, ellers den delte blokken); alle sendeveier går gjennom `EmailForProfile`. `ConfiguredInboxes()` lister hver enkelt aktivert innboks på tvers av profiler, dedupliserte etter adresse: `delistd monitor` skanner hver av dem (samtidig bare med `--watch`; hver innboks begrenses av en skanntidsgrense på 5 minutter), mens webgrensesnittets skanning, ny skanning og ny klassifisering bare dekker innboksen til den aktive profilen, så kjør `monitor` for å få med alle. `delistd profile add|edit` og profilskjemaene i weben (`partials/mail-account.html`, `mailform.go`) setter overstyringen med de samme forhåndsinnstillingene som oppsettet.
+`EmailForProfile(p)` og `InboxForProfile(p)` returnerer den gjeldende kontoen (overstyringen, ellers den delte blokken); alle sendeveier går gjennom `EmailForProfile`. `ConfiguredInboxes()` lister hver enkelt aktivert innboks på tvers av profiler, dedupliserte etter adresse: `delistd monitor` skanner hver av dem (samtidig bare med `--watch`; hver innboks begrenses av en skanntidsgrense på 5 minutter), mens nettgrensesnittets skanning, ny skanning og ny klassifisering bare dekker innboksen til den aktive profilen, så kjør `monitor` for å få med alle. `delistd profile add|edit` og profilskjemaene i nettgrensesnittet (`partials/mail-account.html`, `mailform.go`) setter overstyringen med de samme forhåndsinnstillingene som oppsettet.
 
 ## Avgrensing av historikk
 
@@ -57,7 +57,7 @@ Nesten hver `history.Store`-metode tar en `profileID` og filtrerer etter den. É
 
 Det globale flagget `--profile <id>` går gjennom `resolveProfile(cfg)` og gjelder for `send`, `status`, `monitor`, `pipeline`, `fill`, `confirm`, `mark-bounced`, `export`, `draft` og `mark-sent`. `profile list|add|edit|remove` styrer oppføringene. Å kjøre `init` på nytt på en eksisterende konfigurasjon beholder profilene som er lagt til med `profile add`, og holder en `default`-oppføring i takt med feltene du nettopp skrev inn på nytt.
 
-## Webgrensesnitt
+## Nettgrensesnitt
 
 - Den aktive profilen er en vanlig informasjonskapsel, `delistd_profile`, ikke `SessionStore`, som bare finnes for oppsettsveiviseren. `Server.activeProfile(r)` validerer den mot de konfigurerte profilene og faller tilbake til den første.
 - `POST /api/profile` (`handleAPISwitchProfile`) validerer `profile_id`, setter informasjonskapselen og omdirigerer til en `redirect`-verdi med samme opprinnelse.

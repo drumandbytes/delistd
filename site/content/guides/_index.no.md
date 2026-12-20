@@ -4,4 +4,4 @@ description: "Slik får du datameglere til å slette deg, etter loven, manuelt e
 ---
 
 Korte, praktiske veiledninger om hvordan du bruker retten din til sletting. Sidene
-for hver enkelt megler finner du i [meglerkatalogen](/brokers/).
+for hver enkelt megler finner du i [meglerkatalogen](/no/brokers/).

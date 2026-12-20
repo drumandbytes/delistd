@@ -9,8 +9,8 @@ Delistd kjører på din egen datamaskin. Denne siden forklarer hva det lagrer, h
 
 ## Hva som forlater datamaskinen din
 
-- Slettekravene sendes fra e-postkontoen din til meglerne. Delistd leser svar med en pålogging til din egen postboks.
-- Opt-out-skjemaer og bekreftelseslenker åpnes på meglerens eget nettsted.
+- Slettingsforespørslene sendes fra e-postkontoen din til meglerne. Delistd leser svar med en pålogging til din egen postboks.
+- Reservasjonsskjemaer og bekreftelseslenker åpnes på meglerens eget nettsted.
 - GitHub mottar en forespørsel om den offentlige meglerlisten når du ber om en oppdatering. Ingen av opplysningene dine sendes.
 - Outlook.com-kontoer logger inn direkte hos Microsoft.
 - Ingenting sendes til Delistd-prosjektet. Det finnes ingen konto, synkronisering eller telemetri.
@@ -19,7 +19,7 @@ Delistd kjører på din egen datamaskin. Denne siden forklarer hva det lagrer, h
 
 Profilen, innstillingene og historikken din er filer under `~/.delistd`. Konfigurasjonsfilen kan bare leses av deg. E-postpassord krypteres med en nøkkel som er knyttet til maskinen og brukeren din, så en kopiert fil virker ikke andre steder. Du kan legge til en passfrase; deretter kan passordene ikke dekrypteres uten den, og det finnes ingen gjenoppretting hvis du glemmer den. Avmerkingene dine på sjekklisten for sletting av kontoer lagres i historikkdatabasen og aldri i konfigurasjonsfilen.
 
-## Webgrensesnittet
+## Nettgrensesnittet
 
 Det lytter bare på localhost og har ingen pålogging. Det avviser forespørsler til andre vertsnavn og forespørsler som er startet av andre nettsteder. Kjører du det i en container, publiser porten bare på `127.0.0.1`.
 
@@ -32,7 +32,7 @@ Det lytter bare på localhost og har ingen pålogging. Det avviser forespørsler
 
 ## Meglerlisten
 
-Listen avgjør hvor dataene dine sendes. En oppdatering valideres før den erstatter noe, og Delistd avviser en oppdatering der mer enn 20 % av de eksisterende meglerne har endret e-postadresse, opt-out-lenke eller nettsted (eller er lagt til eller fjernet), med mindre du oppgir `--force`. Etter en oppgradering av Delistd har listen som er innebygd i den nye versjonen, forrang over en eldre nedlasting til du oppdaterer igjen.
+Listen avgjør hvor dataene dine sendes. En oppdatering valideres før den erstatter noe, og Delistd avviser en oppdatering der mer enn 20 % av de eksisterende meglerne har endret e-postadresse, reservasjonslenke eller nettsted (eller er lagt til eller fjernet), med mindre du oppgir `--force`. Etter en oppgradering av Delistd har listen som er innebygd i den nye versjonen, forrang over en eldre nedlasting til du oppdaterer igjen.
 
 ## Sendegrenser
 
