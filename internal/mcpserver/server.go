@@ -214,7 +214,7 @@ type retryInput struct {
 	TaskID    string `json:"task_id,omitempty" jsonschema:"An approved task; provide task_id or broker_id"`
 	BrokerID  string `json:"broker_id,omitempty" jsonschema:"An approved email recipient; provide task_id or broker_id"`
 	ActionKey string `json:"action_key"`
-	Reason    string `json:"reason" jsonschema:"User's explicit verification that the previous action was not submitted"`
+	Reason    string `json:"reason" jsonschema:"Why you believe the previous action did not submit; the user reads this when approving the retry"`
 	// ApprovalID comes from the first retry_action call, once a person approved it.
 	ApprovalID string `json:"approval_id,omitempty" jsonschema:"From a first retry_action call, after the user approved it in Delistd"`
 }

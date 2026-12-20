@@ -1296,7 +1296,7 @@
           "type": "string"
         },
         "reason": {
-          "description": "User's explicit verification that the previous action was not submitted",
+          "description": "Why you believe the previous action did not submit; the user reads this when approving the retry",
           "type": "string"
         },
         "task_id": {
