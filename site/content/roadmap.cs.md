@@ -1,9 +1,9 @@
 ---
 title: "Plán vývoje"
-description: "Na čem Delistd pracuje dál, co se zvažuje a co už vyšlo. Témata bez dat."
+description: "Na čem Delistd pracuje dál, co se zvažuje a co už vyšlo. Témata bez termínů."
 ---
 
-Toto je seznam záměrů bez dat a nic z něj není slib. Zahrnuje to, co projekt hodlá dělat a co dělat nechce, zhruba na příští rok. Co už vyšlo, je v [seznamu změn](/changelog/). Nápady a hlasy uvítáme v [Discussions](https://github.com/drumandbytes/delistd/discussions).
+Toto je seznam záměrů bez termínů a nic z něj není slib. Zahrnuje to, co projekt hodlá dělat a co dělat nechce, zhruba na příští rok. Co už vyšlo, je v [seznamu změn](/changelog/). Nápady a hlasy uvítáme v [Discussions](https://github.com/drumandbytes/delistd/discussions).
 
 ## Další: verze 4.0
 
@@ -15,7 +15,7 @@ Hlavní vydání, protože oba body níže se stanou součástí [smlouvy o stab
 - Aktualizace bude „stáhnout nové vydání“ s poznámkou, co se změnilo, a už nebude potřebovat novou verzi aplikace.
 - Volitelné upozornění, že vyšel nový seznam. Je ve výchozím stavu vypnuté a zeptá se jednou. Zapnutí znamená, že aplikace stáhne jeden malý soubor nejvýše jednou denně, a [stránka o soukromí](/cs/privacy/) to uvede. Bez něj se nic nekontaktuje, dokud nestisknete tlačítko aktualizace.
 
-**Server MCP už není experimentální.** `delistd mcp` se stane stabilním, až názvy nástrojů a argumenty vydrží několik menších vydání beze změny. Do té doby zůstává mimo smlouvu.
+**Server MCP opustí experimentální fázi.** `delistd mcp` se stane stabilním, až názvy nástrojů a argumenty vydrží několik menších vydání beze změny. Do té doby zůstává mimo smlouvu.
 
 ## Neplánuje se
 

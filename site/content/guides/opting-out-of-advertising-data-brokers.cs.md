@@ -1,9 +1,9 @@
 ---
 title: "Odhlášení z reklamních zprostředkovatelů dat"
-description: "Dlouhý ocas reklamních a obohacujících zprostředkovatelů dat, kteří nakupují a prodávají identifikátory vašich zařízení a kontaktní údaje, a proč většinu z nich pokryje jeden dobře napsaný e-mail."
+description: "Dlouhá řada menších reklamních zprostředkovatelů a zprostředkovatelů obohacování dat, kteří nakupují a prodávají identifikátory vašich zařízení a kontaktní údaje, a proč většinu z nich pokryje jeden dobře napsaný e-mail."
 ---
 
-Většina firem v [adresáři zprostředkovatelů](/brokers/) nejsou weby na
+Většina firem v [adresáři zprostředkovatelů](/cs/brokers/) nejsou weby na
 vyhledávání osob; jsou to **reklamní zprostředkovatelé a zprostředkovatelé
 obohacování dat**: nakupují, obohacují a dále prodávají marketingové profily
 (zájmy, nákupní záměr, přibližnou polohu, vlastnosti domácnosti) inzerentům
@@ -14,7 +14,7 @@ e-mail zabere u téměř všech.
 
 ## Postup
 
-Každému pošlete žádost o výmaz podle GDPR (EU/EHP) nebo žádost o smazání podle
+Každému pošlete žádost o výmaz podle GDPR (EU/EHP) nebo podle
 CCPA (Kalifornie). Delistd to dělá hromadně: k tomu slouží `delistd send`, nebo
 je můžete odeslat ručně pomocí `delistd draft` / `delistd send --manual`.
 
@@ -36,5 +36,5 @@ firmy spadající pod zákony amerických států ji mívají stále častěji.
 
 U zprostředkovatelů označených **device-id-only** není užitečným krokem e-mail,
 ale resetování reklamního identifikátoru v telefonu (iOS: Nastavení →
-Soukromí → Sledování / Reklamy Apple; Android: Nastavení → Soukromí → Reklamy)
+Soukromí a zabezpečení → Sledování / Reklamy Apple; Android: Nastavení → Ochrana soukromí → Reklamy)
 a odhlášení z personalizace reklam. Podrobnosti najdete na těchto stránkách.

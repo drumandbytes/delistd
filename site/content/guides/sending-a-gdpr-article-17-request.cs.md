@@ -27,29 +27,30 @@ Stačí krátký e-mail. Musí:
 2. **Uvést žádost**: že uplatňujete právo na výmaz podle **článku 17 GDPR**
    a chcete, aby byly všechny osobní údaje, které se vás týkají, vymazány.
 3. **Požádat o písemné potvrzení**, jakmile bude hotovo.
-4. Volitelně se odvolat na **článek 19**: zprostředkovatel musí také sdělit
-   každému, komu vaše údaje prodal nebo je poskytl, aby je vymazal, a pokud
-   o to požádáte, musí tyto příjemce jmenovat.
+4. Volitelně se odvolat na **článek 19**: zprostředkovatel musí také oznámit
+   výmaz každému příjemci, jemuž vaše údaje prodal nebo je zpřístupnil (pokud to
+   není nemožné nebo nevyžaduje nepřiměřené úsilí), a pokud o to požádáte, musí
+   tyto příjemce uvést.
 
-Důvod uvádět nemusíte. „Údaje již nejsou potřebné pro účel, pro který byly
+Důvod uvádět nemusíte. „Údaje již nejsou potřebné pro účely, pro které byly
 shromážděny“ a „vznáším námitku proti zpracování“ (čl. 17 odst. 1 písm. a)
 a c)) se na zprostředkovatele dat uplatní ve výchozím stavu.
 
 Šablona `gdpr` v Delistd pokrývá všechno z toho. Chcete-li ji odeslat sami,
-spusťte `delistd draft <broker-id>` (nebo otevřete stránku **Email** ve webovém
+spusťte `delistd draft <broker-id>` (nebo otevřete stránku **E-mail** ve webovém
 rozhraní) a výsledek vložte do svého poštovního klienta.
 
 ## Komu ji poslat
 
 Na adresu zprostředkovatele pro ochranu soukromí nebo osobních údajů.
-[Adresář zprostředkovatelů](/brokers/) uvádí adresu, kterou má Delistd u každého
+[Adresář zprostředkovatelů](/cs/brokers/) uvádí adresu, kterou má Delistd u každého
 z nich; pokud zprostředkovatel přijímá žádosti jen přes webový formulář nebo
 vyhrazený portál, zobrazí se místo toho tento odkaz. Použít jejich formulář je
 v pořádku; zákonná lhůta je stejná.
 
 ## Ověření totožnosti
 
-Zprostředkovatel vás může před jednáním požádat o potvrzení totožnosti (čl. 12
+Zprostředkovatel vás může před vyřízením žádosti požádat o potvrzení totožnosti (čl. 12
 odst. 6), ale požadavek musí být **přiměřený**. Potvrdit e-mailovou adresu, kterou
 již má, nebo shodu několika údajů z vašeho záznamu je rozumné. Plná kopie pasu
 obvykle ne; pokud doklad vůbec posíláte, začerněte fotografii, číslo dokladu
@@ -59,8 +60,8 @@ o ověření.
 
 ## Co se stane potom
 
-- Správce má na odpověď **jeden měsíc** od přijetí. Ve skutečně složitých nebo
-  početných případech ji může prodloužit o **další dva měsíce**, ale jen pokud
+- Správce má na odpověď **jeden měsíc** od obdržení žádosti. U skutečně složitých
+  nebo početných žádostí může tuto lhůtu prodloužit o **další dva měsíce**, ale jen pokud
   vás o prodloužení *a jeho důvodu* informuje během prvního měsíce. Prosté
   smazání je zřídka natolik složité, aby to ospravedlnilo.
 - Odpovědí se rozumí věcná odpověď, „hotovo“ nebo odůvodněné odmítnutí, nikoli
@@ -75,7 +76,7 @@ o ověření.
 Článek 17 odst. 3 umožňuje správci ponechat *určité* údaje navzdory vaší žádosti,
 pokud jsou stále nezbytné pro:
 
-- výkon práva na svobodu projevu a informací;
+- výkon práva na svobodu projevu a informace;
 - splnění právní povinnosti nebo úkolu ve veřejném zájmu;
 - archivaci ve veřejném zájmu, vědecký nebo historický výzkum či statistiku;
 - určení, výkon nebo obhajobu právních nároků.
@@ -88,16 +89,16 @@ uplatněna, požádejte, aby přesně uvedl, kterých údajů se týká, a zbyte
 
 Někteří zprostředkovatelé, zejména reklamní firmy, vedou záznamy podle cookies
 nebo identifikátorů zařízení, ne podle vašeho jména, a mohou odpovědět, že vás
-nemohou najít. Požádejte je, aby písemně potvrdili, že o vašem jménu, e-mailu
-nebo poštovní adrese nevedou žádná data, a aby vymazali vše, co později bude
-odpovídat. Taková písemná odpověď „žádná data“ je sama o sobě užitečným důkazem.
+nemohou najít. Požádejte je, aby písemně potvrdili, že nevedou žádná data
+spojená s vaším jménem, e-mailem nebo poštovní adresou, a aby vymazali vše, co
+jim bude později odpovídat. Taková písemná odpověď „žádná data“ je sama o sobě užitečným důkazem.
 
 ## Související práva
 
 - **Článek 15 (přístup)**: zeptejte se, jaká data o vás mají a komu je
-  poskytli, před žádostí o výmaz nebo spolu s ní.
-- **Článek 21 (námitka)**: proti zpracování pro přímý marketing můžete vznést
-  námitku přímo a správce musí přestat; žádná výjimka neexistuje.
+  zpřístupnili, před žádostí o výmaz nebo spolu s ní.
+- **Článek 21 (námitka)**: proti zpracování pro účely přímého marketingu můžete
+  vznést námitku bez dalšího a správce musí zpracování ukončit; žádná výjimka neexistuje.
 
 ## Pokud vás ignorují
 

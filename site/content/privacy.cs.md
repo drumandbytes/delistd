@@ -13,7 +13,7 @@ Delistd běží na vašem vlastním počítači. Váš profil, zprostředkovatel
 
 Nic se nám neodesílá. Neexistuje účet, synchronizace ani telemetrie a v cestě není žádný náš server. Nemohli bychom vám říct, kolik lidí Delistd používá ani které zprostředkovatele oslovili, protože nic z toho nikdy nedostáváme.
 
-Není to slib o našich záměrech; je to vlastnost toho, jak je to postaveno, a můžete si to ověřit ve zdrojovém kódu.
+Vyplývá to z toho, jak je nástroj postaven, a můžete si to ověřit ve zdrojovém kódu.
 
 ### Co opouští váš počítač
 
@@ -22,8 +22,8 @@ Toto jsou jediná spojení, která Delistd navazuje. Každé je vidět ve zdrojo
 | Kam | Co dostane | Kdy |
 | --- | --- | --- |
 | Váš poskytovatel e-mailu | Žádosti o výmaz, které odesíláte (SMTP), a přihlášení ke čtení odpovědí (IMAP) | Když odesíláte nebo hledáte odpovědi |
-| Datoví makléři | Samotná žádost: vaše jméno a údaje, které jste zadali, e-mailem z vaší vlastní schránky. Formuláře pro odhlášení a potvrzovací odkazy se otevírají na webu makléře | Když odesíláte, vyplňujete formulář nebo potvrzujete odkaz |
-| GitHub (`raw.githubusercontent.com`) | Stažení veřejného seznamu makléřů. Žádné vaše údaje; požadavek uvádí jen `delistd-update-brokers` | Jen když spustíte `update-brokers` nebo stisknete tlačítko v Nastavení |
+| Zprostředkovatelé dat | Samotná žádost: vaše jméno a údaje, které jste zadali, e-mailem z vaší vlastní schránky. Formuláře pro odhlášení a potvrzovací odkazy se otevírají na webu zprostředkovatele | Když odesíláte, vyplňujete formulář nebo potvrzujete odkaz |
+| GitHub (`raw.githubusercontent.com`) | Stažení veřejného seznamu zprostředkovatelů. Žádné vaše údaje; požadavek uvádí jen `delistd-update-brokers` | Jen když spustíte `update-brokers` nebo stisknete tlačítko v Nastavení |
 | Microsoft | Přihlášení u účtů Outlook.com, Hotmail a Live | Při přihlášení a při obnově tokenu |
 | Váš AI asistent | Co vracejí nástroje, pokud spustíte `delistd mcp` a schválíte dávku | Jen dokud běží `delistd mcp` |
 
@@ -115,5 +115,5 @@ Cokoli můžete také vznést veřejně jako
 [issue na GitHubu](https://github.com/drumandbytes/delistd/issues/new).
 
 Pokud se domníváte, že jsme to pochopili špatně, můžete si stěžovat u estonského
-úřadu na ochranu osobních údajů (Andmekaitse Inspektsioon, <https://www.aki.ee>) nebo,
-pokud jste jinde v EU či EHP, u svého národního úřadu na ochranu osobních údajů; viz [Úřady na ochranu soukromí](/cs/authorities/).
+úřadu pro ochranu osobních údajů (Andmekaitse Inspektsioon, <https://www.aki.ee>) nebo,
+pokud jste jinde v EU či EHP, u svého národního úřadu pro ochranu osobních údajů; viz [Úřady pro ochranu soukromí](/cs/authorities/).

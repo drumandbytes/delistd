@@ -1,8 +1,10 @@
 ---
-title: "Úřady na ochranu soukromí"
+title: "Úřady pro ochranu soukromí"
 description: "Kam se na světě stěžovat, pokud zprostředkovatel dat ignoruje nebo odmítne žádost o výmaz: úřady pro ochranu osobních údajů v EU/EHP, britský ICO, americké regulační orgány a další."
 layout: authorities
 ---
+
+Seznam obsahuje 58 úřadů: 30 v EU/EHP, Spojené království, pět v Severní Americe (včetně Kalifornie a Colorada) a 22 jinde.
 
 Pokud zprostředkovatel nedodrží zákonnou lhůtu nebo žádost odmítne bez
 platného důvodu, můžete se obrátit na regulátora ve své zemi. Příkaz

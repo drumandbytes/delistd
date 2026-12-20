@@ -3,7 +3,7 @@ title: "Když vás zprostředkovatel ignoruje"
 description: "Když zprostředkovatel dat ignoruje vaši žádost: lhůty, důkazy, které si uchovat, a jak podat stížnost u dozorového úřadu, včetně toho, co čekat."
 ---
 
-Většina zprostředkovatelů žádost splní, jakmile jim dojde: práci odvede samotná žádost a odpovědnost, kterou zakládá. Někteří ne, a tohle je postup eskalace.
+Většina zprostředkovatelů žádosti vyhoví, jakmile ji obdrží: práci odvede samotná žádost a odpovědnost, kterou zakládá. Někteří ne, a tohle je postup eskalace.
 
 ## 1. Znejte lhůtu
 
@@ -23,6 +23,7 @@ uplyne, aniž by přišla věcná odpověď, potvrzení výmazu nebo odůvodněn
 Spusťte `delistd export`. Vytvoří jediný dokument pro každého zprostředkovatele:
 co bylo odesláno a kdy, kopii žádosti, každou odpověď a její datum, aktuální fázi
 zpracování a výslovný seznam správců, kteří jsou **po lhůtě bez věcné odpovědi**.
+Lhůta běží od prvního odeslání po poslední věcné odpovědi zprostředkovatele; automatická opakovaná odeslání ji znovu nespouštějí.
 `--format html` se čistě vytiskne do PDF, které můžete přiložit ke stížnosti.
 
 Stížnost je silnější, pokud doložíte:
@@ -38,19 +39,19 @@ poskytovatele pošty; uchovejte i ji.
 
 ## 3. Vyberte správný dozorový úřad
 
-Podle článku 77 GDPR můžete podat stížnost u úřadu na ochranu osobních údajů
+Podle článku 77 GDPR můžete podat stížnost u úřadu pro ochranu osobních údajů
 země EU/EHP, kde žijete, kde pracujete nebo kde k porušení došlo, podle vlastní
 volby. [Stránka úřadů](/cs/authorities/) je uvádí všechny; `delistd export`
 také jmenuje úřad pro vaši zemi.
 
 - Přeshraniční zprostředkovatelé: stále podáváte stížnost u *místního* úřadu.
-  U firmy působící v několika zemích EU se tento úřad koordinuje s „hlavním“
-  úřadem zprostředkovatele v rámci mechanismu jednotného kontaktního místa;
+  U firmy působící v několika zemích EU se tento úřad koordinuje s vedoucím
+  dozorovým úřadem zprostředkovatele v rámci mechanismu jediného kontaktního místa;
   nemusíte zjišťovat, který to je, ani podávat stížnost v zahraničí.
 - Německo: u stížnosti proti soukromé firmě se obraťte na dozorový úřad své
   vlastní spolkové země (Land), ne na spolkový BfDI. Web BfDI odkazuje na seznam
   16 zemských úřadů.
-- Spojené království: stěžujte si u ICO na
+- Spojené království: stížnost podejte u ICO na
   [ico.org.uk/make-a-complaint](https://ico.org.uk/make-a-complaint/).
 
 ## 4. Podejte stížnost
@@ -68,8 +69,8 @@ Nepotřebujete právníka a nemusíte prokazovat konkrétní újmu.
 
 ## 5. Co čekat
 
-- Úřad vás musí do tří měsíců informovat o průběhu a pokud mlčí nebo případ
-  bez řádného důvodu odloží, můžete se u soudu domáhat nápravy (článek 78).
+- Úřad vás musí do tří měsíců informovat o pokroku v řešení stížnosti, a pokud mlčí
+  nebo případ bez řádného důvodu odloží, můžete se domáhat soudní ochrany (článek 78).
 - Výsledky sahají od dopisu zprostředkovateli (často sám o sobě stačí), přes
   závazný příkaz k výmazu až po pokutu.
 - Většina úřadů je pomalá; případy mohou trvat rok až několik let. Otevřená
@@ -86,8 +87,8 @@ ignorovanou žádost o výmaz jsou skromné, ale možnost existuje.
 ## 7. noyb a kolektivní cesty
 
 [noyb.eu](https://noyb.eu) zveřejňuje hotové vzory stížností a někdy přebírá
-strategické případy přímo. Některé země také umožňují spotřebitelským nebo
-privacy organizacím podávat zastupitelské žaloby podle článku 80.
+strategické případy přímo. Některé země také umožňují spotřebitelským organizacím
+nebo organizacím na ochranu soukromí podávat zastupitelské žaloby podle článku 80.
 
 ## 8. Spojené státy
 
