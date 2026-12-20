@@ -63,7 +63,7 @@ func TestPrepareLimitsUnusedPreviews(t *testing.T) {
 func TestBeginRefusesUnknownAndSecondBatch(t *testing.T) {
 	s := testService(t)
 	ctx := context.Background()
-	if _, err := s.begin(ctx, beginInput{PlanID: "unknown"}); err == nil {
+	if _, err := s.begin(ctx, beginInput{BatchID: "unknown"}); err == nil {
 		t.Fatal("began an unknown plan")
 	}
 	id := beginTestBatch(t, s, prepareInput{BrokerIDs: []string{"one"}})
@@ -74,8 +74,8 @@ func TestBeginRefusesUnknownAndSecondBatch(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	approveTestPlan(t, s, preview["plan_id"].(string))
-	if _, err := s.begin(ctx, beginInput{PlanID: preview["plan_id"].(string)}); err == nil {
+	approveTestPlan(t, s, preview["batch_id"].(string))
+	if _, err := s.begin(ctx, beginInput{BatchID: preview["batch_id"].(string)}); err == nil {
 		t.Fatal("began a second batch while one was active")
 	}
 }

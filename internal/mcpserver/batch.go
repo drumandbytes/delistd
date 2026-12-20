@@ -96,7 +96,7 @@ func (s *Service) prepare(_ context.Context, in prepareInput) (map[string]any, e
 	if len(s.plans) >= 20 {
 		return nil, fmt.Errorf("too many unused previews; end the batch or restart the MCP server")
 	}
-	out := map[string]any{"plan_id": plan.ID, "profile_id": p.ID, "profile_fields": profileFields(p.Profile), "tasks": tasks, "emails": drafts, "expires_in_minutes": 15, "requires_user_approval": true, "approve_with": "Approve in Delistd's web UI (Automation page) or run: delistd mcp approve " + plan.ID}
+	out := map[string]any{"batch_id": plan.ID, "profile_id": p.ID, "profile_fields": profileFields(p.Profile), "tasks": tasks, "emails": drafts, "expires_in_minutes": 15, "requires_user_approval": true, "approve_with": "Approve in Delistd's web UI (Automation page) or run: delistd mcp approve " + plan.ID}
 	plan.PreviewDigest = digest(out)
 	if err := s.store.CreateBatchApproval(history.BatchApproval{PlanID: plan.ID, ProfileID: p.ID, Digest: plan.PreviewDigest, Preview: digestPreview(out), ExpiresAt: plan.Created.Add(15 * time.Minute)}); err != nil {
 		return nil, fmt.Errorf("store batch preview: %w", err)
@@ -109,7 +109,7 @@ func (s *Service) begin(_ context.Context, in beginInput) (map[string]any, error
 	if s.active != nil {
 		return nil, fmt.Errorf("end the current batch first")
 	}
-	p := s.plans[in.PlanID]
+	p := s.plans[in.BatchID]
 	if p == nil || time.Since(p.Created) > 15*time.Minute {
 		return nil, fmt.Errorf("preview expired; prepare a new batch")
 	}
@@ -120,7 +120,7 @@ func (s *Service) begin(_ context.Context, in beginInput) (map[string]any, error
 		return nil, fmt.Errorf("batch is not approved: approve it in Delistd's web UI or run delistd mcp approve %s", p.ID)
 	}
 	s.active = p
-	delete(s.plans, in.PlanID)
+	delete(s.plans, in.BatchID)
 	return map[string]any{"batch_id": p.ID, "profile_id": p.Profile.ID, "task_count": len(p.Tasks), "email_count": len(p.Brokers)}, nil
 }
 
