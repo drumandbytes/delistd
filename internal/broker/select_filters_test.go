@@ -36,7 +36,7 @@ func TestSelectFiltersAreIndependent(t *testing.T) {
 		{"id with no match", []string{"zzz"}, nil, nil, nil, nil, nil},
 	} {
 		got := ids(db.Select(tc.ids, tc.regions, tc.cats, tc.ex, tc.exCat))
-		if !slices.Equal(got, tc.want) && !(len(got) == 0 && len(tc.want) == 0) {
+		if !slices.Equal(got, tc.want) && (len(got) != 0 || len(tc.want) != 0) {
 			t.Errorf("%s: got %v, want %v", tc.name, got, tc.want)
 		}
 	}
