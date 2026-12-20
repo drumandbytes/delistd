@@ -13,9 +13,9 @@ Une version majeure, car les deux points ci-dessous entrent dans le [contrat de 
 
 - La liste des courtiers, la liste de suppression de comptes et la liste des autorités de protection des données sont publiées en versions datées, numérotées et signées. Le YAML reste la source que les contributeurs modifient ; la CI en tire un lot compact.
 - La mise à jour devient « récupérer la nouvelle version », avec un résumé de ce qui a changé, sans nouvelle version de l'application.
-- Un avertissement facultatif quand une nouvelle liste est publiée. Il est désactivé par défaut et ne demande qu'une fois. L'activer signifie que l'application récupère un petit fichier au plus une fois par jour, et la [page de confidentialité](/fr/privacy/) le dira. Sans lui, rien n'est contacté tant que vous n'appuyez pas sur le bouton de mise à jour.
+- Une notification facultative quand une nouvelle liste est publiée. Elle est désactivée par défaut et ne demande qu'une fois. L'activer signifie que l'application récupère un petit fichier au plus une fois par jour, et la [page de confidentialité](/fr/privacy/) le dira. Sans elle, rien n'est contacté tant que vous n'appuyez pas sur le bouton de mise à jour.
 
-**Le serveur MCP n'est plus expérimental.** `delistd mcp` devient stable quand les noms et arguments de ses outils sont restés inchangés pendant plusieurs versions mineures. D'ici là, il reste hors du contrat.
+**Le serveur MCP sort du statut expérimental.** `delistd mcp` devient stable quand les noms et arguments de ses outils sont restés inchangés pendant plusieurs versions mineures. D'ici là, il reste hors du contrat.
 
 ## Non prévu
 

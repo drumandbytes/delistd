@@ -15,7 +15,7 @@ Oui. L'outil, la liste des courtiers et la documentation sont sous licence MIT. 
 
 ### Où vont mes données ?
 
-Vos informations restent sur votre ordinateur. Les demandes partent de votre messagerie vers les courtiers, ce qui est le but de l'outil. Rien n'est envoyé au projet Delistd : ni compte, ni synchronisation, ni télémétrie. La [page de confidentialité](/fr/privacy/) donne les détails.
+Vos informations restent sur votre ordinateur. Les demandes partent de votre messagerie vers les courtiers. Rien n'est envoyé au projet Delistd : ni compte, ni synchronisation, ni télémétrie. La [page de confidentialité](/fr/privacy/) donne les détails.
 
 ### Faut-il être technicien ?
 
@@ -47,11 +47,61 @@ Pas tous, et personne ne peut le promettre. Certains agissent vite, d'autres dem
 
 ### Combien de temps cela prend-il ?
 
-Selon le RGPD, un courtier doit répondre dans un délai d'un mois, qui peut être prolongé dans les cas complexes. La loi californienne prévoit 45 jours. Les réponses arrivent sur plusieurs semaines : le premier envoi est un début, pas une fin.
+Selon le RGPD, un courtier doit répondre dans un délai d'un mois, qui peut être prolongé dans les cas complexes. La loi californienne prévoit 45 jours. Les réponses arrivent sur plusieurs semaines ; attendez-vous donc à renvoyer des demandes.
 
 ### Delistd trouve-t-il où se trouvent mes données ?
 
 Non. Il envoie des demandes aux courtiers de sa liste. Il ne cherche pas vos informations sur le web et ne peut pas vérifier qu'un courtier a réellement tout supprimé, seulement consigner ce qu'il a répondu.
+
+## La liste et les lettres
+
+### Combien de courtiers la liste contient-elle ?
+
+Plus de 1 300 : 1 346 entrées à la version 3.2. 1 069 ont une adresse e-mail à laquelle Delistd envoie les demandes. 277 n'en ont pas : 228 d'entre elles ont un formulaire de désinscription que vous remplissez vous-même, et 49 n'ont aujourd'hui aucune voie qui fonctionne. Environ 230 entrées ne détiennent les données que d'un seul pays et sont ignorées pour les profils d'autres pays. Une liste plus petite de 81 courtiers, vérifiée à la main, est disponible avec `send --list verified`. L'[annuaire des courtiers](/fr/brokers/) les présente tous.
+
+### Quelle lettre est envoyée ?
+
+Celle de votre pays : la lettre RGPD pour l'UE, l'EEE et le Royaume-Uni, et sinon le modèle que vous avez choisi. La Californie et le Colorado ont la leur (CCPA et Colorado Privacy Act), et le Brésil, le Mexique, l'Argentine et l'Afrique du Sud reçoivent une lettre fondée sur leur propre loi. Voir [lettres et autorités](/templates/).
+
+### Quelles langues sont prises en charge ?
+
+L'interface existe en 35 langues. Les lettres RGPD partent dans la langue du courtier lorsqu'une traduction existe (24 langues, anglais compris), et les lettres de réclamation sont rédigées en 24 langues. Voir [langues](/languages/).
+
+### Auprès de qui introduire une réclamation si un courtier m'ignore ?
+
+Auprès de votre autorité de protection des données. Delistd en répertorie 58 dans le monde, et `delistd export` et `delistd complaint` utilisent celle de votre pays. Voir [quand un courtier vous ignore](/fr/guides/when-a-broker-ignores-you/).
+
+### Puis-je me fier à une réponse indiquant que mes données ont été supprimées ?
+
+Seulement dans la mesure où l'expéditeur peut être vérifié. Une réponse qui annonce un succès ou « aucune donnée détenue » ne modifie votre statut que si le serveur de messagerie destinataire s'est porté garant de l'expéditeur ou si la réponse cite votre message. Sinon, Delistd la conserve, la signale pour que vous la lisiez et laisse le statut inchangé. Il ne peut pas non plus confirmer qu'un courtier a réellement supprimé quoi que ce soit.
+
+### Le nombre d'e-mails envoyés est-il limité ?
+
+Oui. 450 par période glissante de 24 heures par défaut, comptés pour toute la boîte aux lettres : deux profils qui envoient depuis un même compte se partagent donc cette limite. Les courtiers dont le délai d'attente n'est pas écoulé sont ignorés (31 jours s'ils n'ont pas répondu, 180 s'ils ont confirmé la suppression ou ne détiennent aucune donnée), et relancer `delistd send` reprend là où il s'était arrêté.
+
+### Pourquoi une mise à jour de la liste a-t-elle été refusée ?
+
+Une mise à jour de la liste des courtiers dans laquelle plus de 20 % des entrées ont changé d'adresse e-mail, de lien de désinscription ou de site web, ou ont été ajoutées ou supprimées, est refusée, car la liste détermine où vos données personnelles sont envoyées. Si vous vous y attendez (une mise à jour légitime de grande ampleur compte aussi), exécutez `delistd update-brokers --force` ; le bouton de l'interface web ne force jamais.
+
+## Les comptes que vous supprimez vous-même
+
+### Delistd supprime-t-il mon compte Facebook, Amazon ou Spotify ?
+
+Non. Ces services n'acceptent pas les demandes de suppression par e-mail. La [liste de suppression de comptes](/accounts/) recense 1 589 services avec la page où vous supprimez le compte ou demandez l'effacement de vos données, par catégorie et par pays. Vous ouvrez chaque lien vous-même.
+
+### Peut-il écrire à un service à ma place ?
+
+Pour dix services dont la propre page indique d'envoyer la demande par e-mail, oui, mais seulement si vous l'activez (Paramètres, Liste des comptes), seulement pour les comptes que vous avez marqués comme les vôtres, et seulement après avoir lu et envoyé le brouillon. L'adresse est fixée par la liste, un service reçoit au plus un e-mail tous les 25 jours, et l'automatisation ne les envoie jamais. Les réponses sont rattachées au compte et affichées à cet endroit.
+
+### Que deviennent ces réponses dans ma boîte de réception ?
+
+C'est vous qui choisissez : les déplacer vers le dossier Delistd (par défaut), les marquer comme lues, leur ajouter un libellé dans Gmail et les laisser dans la boîte de réception, ou ne pas y toucher.
+
+## Sécurité
+
+### Peut-on laisser l'interface web tourner sans risque ?
+
+Elle n'écoute que sur localhost et n'a pas d'écran de connexion ; laissez-la donc ainsi. Les mots de passe de messagerie sont chiffrés avec une clé liée à votre machine et peuvent être verrouillés par une phrase secrète. La [page sur la sécurité](/fr/security/) explique ce qui est conservé et ce que fait chaque contrôle.
 
 ## Séances d'installation payantes
 
@@ -74,6 +124,6 @@ Vous recevez un devis avec le prix final, puis nous convenons d'un créneau par 
 
 ### Proposez-vous une version hébergée ?
 
-Non, et c'est volontaire. Une copie hébergée supposerait de conserver les identifiants de votre messagerie et vos informations personnelles. Le faire sur votre propre machine garde les deux chez vous.
+Non. Une copie hébergée supposerait de conserver les identifiants de votre messagerie et vos informations personnelles ; l'outil s'exécute donc sur votre propre machine.
 
-Il manque quelque chose sur cette page, ou vous souhaitez dire en quelques mots comment Delistd a fonctionné pour vous ? Utilisez le [formulaire de retour sur GitHub](https://github.com/drumandbytes/delistd/issues/new?template=feedback.yml), ou écrivez simplement à [{{< param supportEmail >}}](mailto:{{< param supportEmail >}}) si vous n'utilisez pas GitHub. Si Delistd vous a été utile, une étoile sur [GitHub](https://github.com/drumandbytes/delistd) ou un partage l'aide à toucher plus de monde.
+Il manque quelque chose sur cette page, ou vous souhaitez dire en quelques mots comment Delistd a fonctionné pour vous ? Utilisez le [formulaire de retour sur GitHub](https://github.com/drumandbytes/delistd/issues/new?template=feedback.yml), ou écrivez simplement à [{{< param supportEmail >}}](mailto:{{< param supportEmail >}}) si vous n'utilisez pas GitHub.

@@ -17,7 +17,7 @@ Rien ne nous est envoyé. Il n'y a ni compte, ni synchronisation, ni télémétr
 serveur à nous sur le trajet. Nous ne pourrions pas vous dire combien de personnes utilisent Delistd, ni
 à quels courtiers elles ont écrit, car nous ne recevons rien de tout cela.
 
-Ce n'est pas une promesse sur nos intentions ; c'est une propriété de la façon dont l'outil
+Cela découle de la façon dont l'outil
 est conçu, et vous pouvez le vérifier dans le code source.
 
 ### Ce qui quitte votre machine
@@ -28,7 +28,7 @@ Ce sont les seules connexions que Delistd établit. Chacune est visible dans le 
 | --- | --- | --- |
 | Votre fournisseur de messagerie | Les e-mails de suppression que vous envoyez (SMTP) et une connexion pour lire les réponses (IMAP) | Lorsque vous envoyez ou recherchez des réponses |
 | Les courtiers en données | La demande elle-même : votre nom et les informations saisies, par e-mail depuis votre propre boîte aux lettres. Les formulaires de désinscription et les liens de confirmation s'ouvrent sur le site du courtier | Lorsque vous envoyez, remplissez un formulaire ou confirmez un lien |
-| GitHub (`raw.githubusercontent.com`) | Un téléchargement de la liste publique des courtiers. Aucune de vos informations ; la requête indique seulement `delistd-update-brokers` | Uniquement lorsque vous lancez `update-brokers` ou cliquez sur le bouton dans les Réglages |
+| GitHub (`raw.githubusercontent.com`) | Un téléchargement de la liste publique des courtiers. Aucune de vos informations ; la requête indique seulement `delistd-update-brokers` | Uniquement lorsque vous lancez `update-brokers` ou cliquez sur le bouton dans les Paramètres |
 | Microsoft | La connexion, pour les comptes Outlook.com, Hotmail et Live | À la connexion et lors du renouvellement du jeton |
 | Votre assistant IA | Ce que renvoient les outils, si vous lancez `delistd mcp` et approuvez un lot | Uniquement tant que `delistd mcp` est en cours d'exécution |
 

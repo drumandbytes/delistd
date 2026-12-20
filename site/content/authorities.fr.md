@@ -8,7 +8,9 @@ Si un courtier dépasse le délai légal ou refuse sans motif valable, vous
 pouvez saisir l'autorité de contrôle de votre pays. `delistd export` indique
 celle qui correspond au pays de votre profil et liste les courtiers en retard.
 
-- **UE / EEE** : au titre de l'article 77 du RGPD, vous déposez plainte auprès de l'autorité
+La liste compte 58 autorités : 30 dans l'UE/EEE, le Royaume-Uni, cinq en Amérique du Nord (dont la Californie et le Colorado) et 22 ailleurs.
+
+- **UE / EEE** : au titre de l'article 77 du RGPD, vous introduisez une réclamation auprès de l'autorité
   de l'endroit où vous vivez, où vous travaillez ou où la violation a eu lieu. Voir aussi
   [Quand un courtier vous ignore](/fr/guides/when-a-broker-ignores-you/).
 - **États-Unis** : la FTC est le recours fédéral ; la Californie dispose de la CPPA ;

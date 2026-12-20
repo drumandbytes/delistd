@@ -21,7 +21,7 @@ Votre profil, vos réglages et votre historique sont des fichiers dans `~/.delis
 
 ## L'interface web
 
-Elle n'écoute que sur localhost et n'a pas de connexion. Elle rejette les requêtes destinées à d'autres noms d'hôte et celles lancées par d'autres sites web. Si vous l'exécutez dans un conteneur, publiez le port uniquement sur `127.0.0.1`.
+Elle n'écoute que sur localhost et n'a pas d'écran de connexion. Elle rejette les requêtes destinées à d'autres noms d'hôte et celles lancées par d'autres sites web. Si vous l'exécutez dans un conteneur, publiez le port uniquement sur `127.0.0.1`.
 
 ## Les réponses ne sont pas fiables
 

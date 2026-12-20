@@ -3,7 +3,7 @@ title: "Se désinscrire des courtiers en données publicitaires"
 description: "La longue traîne des courtiers en adtech et en enrichissement de données qui achètent et vendent vos identifiants d'appareil et vos coordonnées, et pourquoi un seul e-mail bien rédigé suffit pour la plupart d'entre eux."
 ---
 
-La plupart des entreprises de l'[annuaire des courtiers](/brokers/) ne sont pas des sites
+La plupart des entreprises de l'[annuaire des courtiers](/fr/brokers/) ne sont pas des sites
 de recherche de personnes ; ce sont des **courtiers en données publicitaires et d'enrichissement** : ils achètent, enrichissent et
 revendent des profils marketing (centres d'intérêt, intention d'achat, localisation approximative,
 caractéristiques du foyer) à des annonceurs et à d'autres entreprises de données.
@@ -33,6 +33,6 @@ les lois des États américains en ont de plus en plus.
 ## Identifiants d'appareil / publicitaires
 
 Pour les courtiers marqués **device-id-only**, l'action utile n'est pas un e-mail ; c'est la
-réinitialisation de l'identifiant publicitaire de votre téléphone (iOS : Réglages → Confidentialité → 
+réinitialisation de l'identifiant publicitaire de votre téléphone (iOS : Réglages → Confidentialité et sécurité →
 Suivi / Publicité Apple ; Android : Paramètres → Confidentialité → Annonces) et la désactivation
 de la personnalisation des annonces. Ces pages donnent le détail.
