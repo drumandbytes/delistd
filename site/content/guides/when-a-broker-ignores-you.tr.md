@@ -3,7 +3,7 @@ title: "Bir aracı sizi yok saydığında"
 description: "Bir veri aracısı talebinizi yok saydığında: süreler, saklanacak kanıtlar ve bir denetim makamına nasıl şikâyet edileceği, nelerin beklenmesi gerektiğiyle birlikte."
 ---
 
-Çoğu aracı, talep eline ulaştığında uyar: işi talebin kendisi ve yarattığı sorumluluk görür. Bazıları uymaz; işte yükseltme yolu budur.
+Çoğu aracı, talep eline ulaştığında uyar: işi talebin kendisi ve yarattığı sorumluluk görür. Bazıları uymaz; o durumda izlenecek yol şudur.
 
 ## 1. Süreyi bilin
 
@@ -23,7 +23,7 @@ onayı ve gerekçeli bir ret olmadan geçtiğinde aşılmış olur.
 `delistd export` komutunu çalıştırın. Aracı başına tek bir belge üretir: neyin ne
 zaman gönderildiği, talebin bir kopyası, her yanıt ve tarihi, mevcut hat aşaması
 ve **süresi geçmiş olup esaslı yanıt vermemiş** veri sorumlularının açık bir
-listesi. `--format html`, bir şikâyete eklemek üzere PDF olarak temiz biçimde
+listesi. Süre, aracının son esaslı yanıtından sonraki ilk gönderimden başlar; otomatik yeniden gönderimler onu yeniden başlatmaz. `--format html`, bir şikâyete eklemek üzere PDF olarak temiz biçimde
 yazdırılır.
 
 Şunları gösterebiliyorsanız şikâyet daha güçlü olur:
@@ -71,11 +71,11 @@ Avukata ihtiyacınız yoktur ve belirli bir zarara uğramış olmanız gerekmez.
 ## 5. Neler beklemeli
 
 - Makam, ilerleme hakkında sizi üç ay içinde bilgilendirmek zorundadır ve sessiz
-  kalırsa ya da davayı haklı bir neden olmadan reddederse buna mahkemede
-  (78. madde) itiraz edebilirsiniz.
+  kalırsa ya da şikâyeti haklı bir neden olmadan reddederse bunu mahkemeye
+  (78. madde) taşıyabilirsiniz.
 - Sonuçlar, aracıya yazılan bir mektuptan (çoğu zaman tek başına yeterlidir)
   silme yönünde bağlayıcı bir karara ve bir para cezasına kadar değişir.
-- Çoğu makam yavaştır; davalar bir ile birkaç yıl sürebilir. Ancak açık bir şikâyet
+- Çoğu makam yavaştır; dosyalar bir ile birkaç yıl sürebilir. Ancak açık bir şikâyet
   başlı başına şirket üzerinde baskıdır ve birçok aracı, makam iletişime geçer
   geçmez bireysel talebi çözer.
 
@@ -96,8 +96,8 @@ gizlilik kuruluşlarının 80. madde uyarınca temsili davalar açmasına izin v
 
 - Kaliforniya: yanıt vermeyen bir işletmeyi California Privacy
   Protection Agency'ye (CPPA) veya eyalet başsavcılığına bildirin.
-- Diğer eyaletler: şikâyetler eyalet başsavcılığına gider; silme başarısızlığı
-  için genellikle özel dava hakkı yoktur.
+- Diğer eyaletler: şikâyetler eyalet başsavcılığına gider; silme yükümlülüğünün
+  yerine getirilmemesi nedeniyle genellikle bireysel dava hakkı yoktur.
 - Kaliforniya DELETE Act: sakinler, eyaletin DROP platformu aracılığıyla tüm
   kayıtlı veri aracılarına tek bir silme talebi gönderebilir
   ([privacy.ca.gov/drop](https://privacy.ca.gov/drop/)). Aracılar talepleri

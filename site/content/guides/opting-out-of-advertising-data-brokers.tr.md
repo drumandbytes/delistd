@@ -3,7 +3,7 @@ title: "Reklam veri aracılarından çıkma"
 description: "Cihaz kimliklerinizi ve iletişim bilgilerinizi alıp satan reklam teknolojisi ve veri zenginleştirme aracılarının uzun kuyruğu ve iyi yazılmış tek bir e-postanın neden çoğunu kapsadığı."
 ---
 
-[Aracı dizinindeki](/brokers/) şirketlerin çoğu kişi arama siteleri değildir;
+[Aracı dizinindeki](/tr/brokers/) şirketlerin çoğu kişi arama siteleri değildir;
 bunlar **reklam ve veri zenginleştirme aracılarıdır**: pazarlama profillerini
 (ilgi alanları, satın alma niyeti, yaklaşık konum, hane özellikleri) satın alır,
 zenginleştirir ve reklam verenlere ile diğer veri şirketlerine yeniden satarlar.
@@ -35,6 +35,6 @@ fazlasında böyle bir sayfa bulunuyor.
 ## Cihaz / reklam kimlikleri
 
 **device-id-only** olarak etiketlenen aracılar için yararlı eylem bir e-posta
-değildir; telefonunuzdaki reklam tanımlayıcısını sıfırlamak (iOS: Ayarlar →
-Gizlilik → İzleme / Apple Reklamcılığı; Android: Ayarlar → Gizlilik → Reklamlar)
+değildir; telefonunuzdaki reklam kimliğini sıfırlamak (iOS: Ayarlar →
+Gizlilik ve Güvenlik → Takip / Apple'ın Sunduğu Reklamlar; Android: Ayarlar → Gizlilik → Reklamlar)
 ve reklam kişiselleştirmesinden çıkmaktır. Ayrıntılar bu sayfalardadır.

@@ -3,7 +3,7 @@ title: "Delistd kurulumunda yardım"
 description: "Delistd ücretsizdir. Kurulumu sizinle birlikte yapacak biri isterseniz, Drumandbytes OÜ bireyler ve kuruluşlar için ücretli kurulum ve destek sunar."
 ---
 
-Delistd ücretsizdir ve ücretsiz kalacaktır: araç, aracı listesi ve belgeler MIT lisanslıdır ve bizden hiçbir şey gerektirmez. Bu sayfa, kurulumu tek başına yapmak istemeyenler içindir. Ödeme hiçbir zaman zorunlu değildir ve araçta müşterilere saklanan hiçbir şey yoktur.
+Delistd ücretsizdir ve ücretsiz kalacaktır: araç, aracı listesi ve belgeler MIT lisanslıdır ve bizden hiçbir şey gerektirmez. Bu sayfa, kurulumu tek başına yapmak istemeyenler içindir. Ödeme hiçbir zaman zorunlu değildir ve araçtaki hiçbir özellik yalnızca müşterilere ayrılmış değildir.
 
 Hizmeti, projenin arkasındaki şirket olan Drumandbytes OÜ (Estonya) sunar. Aracın kendisi ayrı bir açık kaynak proje olarak kalır.
 
@@ -20,11 +20,11 @@ Kapsamı sabit, uzaktan, klavyenin başında siz olmak üzere kendi bilgisayarı
 
 Kapsam sabittir. Süre değildir: sizin hızınızda ilerleriz. Kurulumunuz bundan fazlasını gerektirirse durur ve yapmadan önce ek ücreti teklif ederiz.
 
-Bir bilgisayara (macOS, Linux veya Windows) ve silme taleplerine ayırmaktan memnun olacağınız bir e-posta hesabına ihtiyacınız var (ya da birlikte yeni bir tane oluştururuz).
+Bir bilgisayara (macOS, Linux veya Windows) ve silme taleplerine ayırabileceğiniz bir e-posta hesabına ihtiyacınız var (ya da birlikte yeni bir tane oluştururuz).
 
 ### Sizde kalanlar
 
-Tüm kimlik bilgileri ve verilerinizin tamamı sizde kalır. Posta kutusu parolasını kendi makinenizde siz girersiniz ve sonrasında uzaktan erişimimiz olmaz. Kopyanızı barındırmayız, bilgilerinizi saklamayız, yanıtlarınızı görmeyiz. Bu şekilde yapmanın amacı budur ve barındırılan bir sürüm sunmamamızın nedeni de budur.
+Tüm kimlik bilgileri ve verilerinizin tamamı sizde kalır. Posta kutusu parolasını kendi makinenizde siz girersiniz ve sonrasında uzaktan erişimimiz olmaz. Kopyanızı barındırmayız, bilgilerinizi saklamayız, yanıtlarınızı görmeyiz. Barındırılan bir sürüm sunmamamızın nedeni de budur.
 
 ### Vaat etmediklerimiz
 
@@ -46,7 +46,7 @@ Standart kurulum 39 €'dur: bir kişi, bir Windows, macOS veya Linux bilgisayar
 
 ## Kapsamda kalmak
 
-Silme tek seferlik bir iş değildir. Aracılar kişileri yeniden listeler, yenileri ortaya çıkar ve yanıtlar ilk toplu gönderim yapıldıktan çok sonra da gelmeye devam eder. Çoğu kişi işin kendisinden çok, bir şeyin kendisine ihtiyaç duyup duymadığını bilmemekten rahatsız olur.
+Aracılar kişileri yeniden listeler, yenileri ortaya çıkar ve yanıtlar ilk toplu gönderimden sonra da gelmeye devam eder. İşin zor yanı, bir şeyin sizden işlem bekleyip beklemediğini bilmektir.
 
 Bir destek dönemi bunu omuzlarınızdan alır. Size uygun bir süre ve ritim belirleriz; örneğin birkaç ay boyunca her ay düzenli bir oturum. Bu oturumlarda yanıtları birlikte gözden geçiririz, karar gerektiren her şeyi ele alırız ve ayarlarınızı ile hariç tutmalarınızı güncel tutarız; böylece neyin olduğunu ve varsa sizi neyin beklediğini her zaman bilirsiniz. Dönem bittiğinde yenileyebilir, değiştirebilir ya da tek başınıza devam edebilirsiniz. Araç ve verileriniz her iki durumda da sizindir.
 
@@ -64,4 +64,4 @@ Bir destek dönemi bunu omuzlarınızdan alır. Size uygun bir süre ve ritim be
 
 Yanıt olarak, ödeme yapmadan önce nihai fiyatı içeren bir teklif ya da dürüst bir *“bu konuda yardımcı olamayız”* alırsınız. Kuruluşlara anlaşıldığı şekilde teklif verilir. [Ücretli kurulum koşulları](/support/terms/) kapsamı, yeniden planlamayı ve cayma hakkını düzenler.
 
-Hata bildirimleri ve özellik istekleri ücretsiz ve herkese açıktır: [GitHub'da bir issue açın](https://github.com/drumandbytes/delistd/issues/new). Karar vermeden önceki sorular [SSS](/tr/faq/) sayfasında yanıtlanır. Delistd size yararlıysa, [GitHub](https://github.com/drumandbytes/delistd) üzerinde bir yıldız, ona ihtiyacı olan kişilere ulaşmasına yardımcı olur.
+Hata bildirimleri ve özellik istekleri ücretsiz ve herkese açıktır: [GitHub'da bir issue açın](https://github.com/drumandbytes/delistd/issues/new). Karar vermeden önceki sorular [SSS](/tr/faq/) sayfasında yanıtlanır.

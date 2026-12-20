@@ -28,8 +28,9 @@ Kısa bir e-posta yeterlidir. Şunları içermelidir:
    kullandığınızı ve hakkınızdaki tüm kişisel verilerin silinmesini istediğinizi.
 3. İş bittiğinde **yazılı onay isteyin**.
 4. İsteğe bağlı olarak **19. maddeyi** anın: aracı, verilerinizi sattığı veya
-   paylaştığı her tarafa da silmelerini bildirmek zorundadır ve siz isterseniz bu
-   alıcıları adıyla belirtmelidir.
+   paylaştığı her tarafa da silme konusunu bildirmek zorundadır (bu imkânsız olmadıkça veya
+   orantısız bir çaba gerektirmedikçe) ve siz isterseniz bu alıcıları
+   adıyla belirtmelidir.
 
 Gerekçe göstermek zorunda değilsiniz. “Veriler toplanma amacı bakımından artık
 gerekli değil” ve “işlemeye itiraz ediyorum” (17(1)(a) ve (c)) gerekçelerinin
@@ -41,15 +42,15 @@ sayfasını açın) ve sonucu posta istemcinize yapıştırın.
 
 ## Kime gönderilmeli
 
-Aracının gizlilik veya veri koruma adresine. [Aracı dizini](/brokers/), Delistd'in
+Aracının gizlilik veya veri koruma adresine. [Aracı dizini](/tr/brokers/), Delistd'in
 her biri için kayıtlı tuttuğu adresi listeler; bir aracı talepleri yalnızca bir
 web formu veya özel bir portal aracılığıyla kabul ediyorsa, onun yerine o bağlantı
 gösterilir. Formlarını kullanmak sorun değildir; yasal süre aynıdır.
 
 ## Kimlik doğrulama
 
-Bir aracı, harekete geçmeden önce kimliğinizi doğrulamanızı isteyebilir (12(6).
-madde), ancak talebin **orantılı** olması gerekir. Zaten ellerinde bulunan
+Bir aracı, harekete geçmeden önce kimliğinizi doğrulamanızı isteyebilir (madde
+12(6)), ancak talebin **orantılı** olması gerekir. Zaten ellerinde bulunan
 e-posta adresini doğrulamak ya da dosyanızdaki birkaç veri noktasını eşleştirmek
 makuldür. Pasaportunuzun tam bir kopyası genellikle makul değildir; kimlik
 gönderecekseniz fotoğrafı, belge numarasını ve kaydınızı eşleştirmek için
@@ -58,7 +59,7 @@ talebine yanıt vermenizin gerçekten gerektirdiği süre kadar durur.
 
 ## Sonra ne olur
 
-- Veri sorumlusunun alımdan itibaren yanıt vermesi için **bir ay** vardır. Gerçekten
+- Veri sorumlusunun, talebi aldığı tarihten itibaren yanıt vermek için **bir ayı** vardır. Gerçekten
   karmaşık veya çok sayıdaki talepler için bunu **iki ay daha** uzatabilir, ancak
   yalnızca uzatmayı *ve gerekçesini* ilk ay içinde size bildirirse. Sade bir silme
   nadiren buna gerekçe olacak kadar karmaşıktır.
@@ -72,7 +73,7 @@ talebine yanıt vermenizin gerçekten gerektirdiği süre kadar durur.
 
 ## Bir aracının yasal olarak ileri sürebileceği istisnalar
 
-17(3). madde, bir veri sorumlusunun talebinize rağmen *belirli* verileri
+Madde 17(3), bir veri sorumlusunun talebinize rağmen *belirli* verileri
 tutmasına, şu amaçlar için hâlâ gerekli olması halinde izin verir:
 
 - ifade ve bilgi edinme özgürlüğü hakkının kullanılması;

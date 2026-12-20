@@ -4,6 +4,8 @@ description: "Bir veri aracısı silme talebinizi yok sayarsa veya reddederse d�
 layout: authorities
 ---
 
+Listede 58 makam var: 30'u AB/AEA'da, biri Birleşik Krallık'ta, beşi (Kaliforniya ve Colorado dahil) Kuzey Amerika'da ve 22'si başka yerlerde.
+
 Bir aracı yasal süreyi aşarsa veya geçerli bir dayanak olmadan reddederse,
 ülkenizin düzenleyici kurumuna başvurabilirsiniz. `delistd export`, profilinizin
 ülkesi için ilgili kurumu belirtir ve süresi geçmiş aracıları listeler.
@@ -11,7 +13,7 @@ Bir aracı yasal süreyi aşarsa veya geçerli bir dayanak olmadan reddederse,
 - **AB / AEA**: GDPR 77. madde uyarınca yaşadığınız, çalıştığınız veya ihlalin
   gerçekleştiği yerdeki makama şikâyette bulunursunuz. Ayrıca bkz.
   [Bir aracı sizi yok sayarsa](/tr/guides/when-a-broker-ignores-you/).
-- **Amerika Birleşik Devletleri**: FTC federal güvence mercisidir; Kaliforniya'da
+- **Amerika Birleşik Devletleri**: FTC federal düzeyde son başvuru merciidir; Kaliforniya'da
   CPPA vardır; diğer eyaletlerde uygulamayı eyalet başsavcılığı yürütür.
 - Diğer ülkeler: ulusal veri koruma makamı.
 
