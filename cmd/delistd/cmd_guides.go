@@ -29,6 +29,7 @@ var curatedCategories = map[string]bool{
 	"background-check": true,
 	"financial-b2b":    true,
 	"requires-id":      true,
+	"ai-provider":      true,
 	"device-id-only":   true,
 }
 

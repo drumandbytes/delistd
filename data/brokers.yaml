@@ -12962,3 +12962,164 @@ brokers:
       sources:
         - https://myoffers.co.uk/privacy-statement/
       researched: "2026-12-17"
+    - id: anthropic
+      name: Anthropic Ireland, Limited
+      email: privacy@anthropic.com
+      website: https://www.anthropic.com
+      region: global
+      category: ai-provider
+      notes: 'Its privacy policy says to email privacy@anthropic.com to exercise rights and lists dpo@anthropic.com as its Data Protection Officer; no form is referenced. Data controls in the product: claude.ai settings, Privacy. Write from the email address of your Claude account if you have one (2026-12-20): https://www.anthropic.com/legal/privacy'
+      parent: Anthropic PBC
+      hq: Dublin, Ireland (EEA, UK and Switzerland); United States elsewhere
+      holds: Account data, conversations and content you submitted to Claude
+      verification: May ask you to write from the email address of your account to confirm it is yours
+      response_time: Within one calendar month, extendable by up to two more months
+      sources:
+        - https://www.anthropic.com/legal/privacy
+      researched: "2026-12-20"
+    - id: openai
+      name: OpenAI Ireland Limited
+      email: dsar@openai.com
+      website: https://openai.com
+      opt_out_url: https://privacy.openai.com/
+      region: global
+      category: ai-provider
+      notes: 'Its EU privacy policy says: "If you are unable to exercise your rights through your account, please submit your request through privacy.openai.com" or dsar@openai.com, and names dpo@openai.com as Data Protection Officer for matters related to personal data processing. Delistd sends to dsar@ only. Write from the email address of your ChatGPT account if you have one. No response deadline is stated; deletion is described as within 30 days (2026-12-20): https://openai.com/policies/eu-privacy-policy/'
+      parent: OpenAI, L.L.C.
+      hq: Dublin, Ireland (EEA, UK and Switzerland); United States elsewhere
+      holds: Account data, ChatGPT conversations and content you submitted
+      verification: May ask you to write from the email address of your account to confirm it is yours
+      sources:
+        - https://openai.com/policies/eu-privacy-policy/
+      researched: "2026-12-20"
+    - id: hugging-face
+      name: Hugging Face SAS
+      email: privacy@huggingface.co
+      website: https://huggingface.co
+      region: global
+      category: ai-provider
+      notes: 'Its privacy policy gives privacy@huggingface.co for data protection queries and says erasure is requested in writing; it names the CNIL as supervisory authority. No form and no stated deadline (2026-12-20): https://huggingface.co/privacy'
+      parent: Hugging Face, Inc.
+      hq: Paris, France (EU main establishment)
+      holds: Account data and content you published on the Hub
+      verification: May ask you to write from the email address of your account to confirm it is yours
+      sources:
+        - https://huggingface.co/privacy
+      researched: "2026-12-20"
+    - id: cohere
+      name: Cohere Inc.
+      email: privacy@cohere.com
+      website: https://cohere.com
+      region: global
+      category: ai-provider
+      notes: 'Its privacy policy gives privacy@cohere.com for rights requests and no form. It is mainly a business and API vendor, so few individuals hold data there (2026-12-20): https://cohere.com/privacy'
+      hq: Toronto, Canada
+      holds: Account and API customer data
+      verification: May ask you to write from the email address of your account to confirm it is yours
+      response_time: Within one month, or up to three months if the request is complex
+      sources:
+        - https://cohere.com/privacy
+      researched: "2026-12-20"
+    - id: deepseek
+      name: Hangzhou DeepSeek Artificial Intelligence Co., Ltd.
+      email: privacy@deepseek.com
+      website: https://www.deepseek.com
+      opt_out_url: https://app.prighter.com/portal/deepseek
+      region: global
+      category: ai-provider
+      notes: 'Its privacy policy gives privacy@deepseek.com and names Prighter as its EU and UK representative (rep_deepseek@prighter.com, subject "Data Subject Request"; portal on the opt-out link). No form is required and no deadline is stated. The policy describes an opt-out of model training (2026-12-20): https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html'
+      hq: Hangzhou, China
+      holds: Account data and conversations you submitted
+      verification: May ask you to write from the email address of your account to confirm it is yours
+      sources:
+        - https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html
+      researched: "2026-12-20"
+    - id: mistral-ai
+      name: Mistral AI
+      email: ""
+      website: https://mistral.ai
+      opt_out_url: https://help.mistral.ai/en/articles/347639-how-can-i-exercise-my-gdpr-rights
+      region: global
+      category: ai-provider
+      notes: 'Its help centre says to use the dedicated contact form for GDPR rights and to use the email address you used to create your account; it names no email address or Data Protection Officer. Deleting your account erases it; the training opt-out is explained at https://help.mistral.ai/en/articles/455207-can-i-opt-out-of-my-input-or-output-data-being-used-for-training (2026-12-20): https://help.mistral.ai/en/articles/347639-how-can-i-exercise-my-gdpr-rights'
+      hq: Paris, France
+      holds: Account data and Le Chat conversations
+      verification: Form on the help article; use the email address of your account
+      sources:
+        - https://help.mistral.ai/en/articles/347639-how-can-i-exercise-my-gdpr-rights
+      researched: "2026-12-20"
+    - id: meta-ai
+      name: Meta Platforms Ireland Limited (Meta AI)
+      email: ""
+      website: https://www.facebook.com/privacy/genai/
+      opt_out_url: https://www.facebook.com/help/contact/6359191084165019
+      region: global
+      category: ai-provider
+      notes: 'Meta publishes a form to object to your data being used for generative AI; it requires a Facebook or Instagram login, so Delistd cannot submit it. No Data Protection Officer address was verified (2026-12-20): https://www.facebook.com/privacy/genai/'
+      parent: Meta Platforms, Inc.
+      holds: Public posts and content used to train Meta AI
+      verification: Login to a Meta account required
+      sources:
+        - https://www.facebook.com/privacy/genai/
+      researched: "2026-12-20"
+    - id: google-gemini
+      name: Google Ireland Limited (Gemini)
+      email: ""
+      website: https://policies.google.com/privacy
+      opt_out_url: https://support.google.com/policies/troubleshooter/7575787
+      region: global
+      category: ai-provider
+      notes: 'Its privacy policy points to the data protection office contact form; no email address is offered. Self-service: https://takeout.google.com and https://myaccount.google.com/delete-services-or-account (2026-12-20): https://policies.google.com/privacy'
+      parent: Google LLC
+      hq: Dublin, Ireland
+      holds: Account data and Gemini activity
+      verification: Google account sign-in for self-service tools
+      sources:
+        - https://policies.google.com/privacy
+      researched: "2026-12-20"
+    - id: microsoft-copilot
+      name: Microsoft Ireland Operations Limited (Copilot)
+      email: ""
+      website: https://www.microsoft.com/en-us/privacy/privacystatement
+      opt_out_url: https://go.microsoft.com/fwlink/?linkid=2126612
+      region: global
+      category: ai-provider
+      notes: 'Its privacy statement offers a web form and a postal address for the Data Protection Officer (Microsoft Ireland Operations Limited, One Microsoft Place, South County Business Park, Leopardstown, Dublin 18); no email address is given. Copilot history can be viewed and deleted at https://account.microsoft.com/privacy (2026-12-20): https://www.microsoft.com/en-us/privacy/privacystatement'
+      parent: Microsoft Corporation
+      hq: Dublin, Ireland
+      holds: Account data and Copilot activity
+      verification: Microsoft account sign-in for the privacy dashboard
+      response_time: No longer than 30 days
+      sources:
+        - https://www.microsoft.com/en-us/privacy/privacystatement
+      researched: "2026-12-20"
+    - id: linkedin-ai
+      name: LinkedIn Ireland Unlimited Company (AI training)
+      email: ""
+      website: https://www.linkedin.com
+      opt_out_url: https://www.linkedin.com/help/linkedin/ask/TSO-DPO
+      region: global
+      category: ai-provider
+      notes: 'Its privacy policy names a web form for the Data Protection Officer and offers no email address. Rights pages: delete https://www.linkedin.com/help/linkedin/answer/a1342613/, object https://www.linkedin.com/help/linkedin/answer/a1338610, access https://www.linkedin.com/help/linkedin/answer/a1339364/ (2026-12-20): https://www.linkedin.com/legal/privacy-policy'
+      parent: Microsoft Corporation
+      hq: Dublin, Ireland
+      holds: Profile data and posts
+      verification: LinkedIn account sign-in
+      sources:
+        - https://www.linkedin.com/legal/privacy-policy
+      researched: "2026-12-20"
+    - id: stability-ai
+      name: Stability AI Ltd
+      email: ""
+      website: https://stability.ai
+      opt_out_url: https://kb.stability.ai/knowledge-base/kb-tickets/new
+      region: global
+      category: ai-provider
+      notes: 'Its privacy policy says to use the online ticket form for requests and gives privacy@stability.ai for appeals; the training opt-out is at https://stability.ai/privacy-center#optout (2026-12-20): http://stability.ai/privacypolicy'
+      hq: London, United Kingdom
+      holds: Account data and content you submitted
+      verification: Ticket form
+      response_time: Without undue delay and at least within one month
+      sources:
+        - http://stability.ai/privacypolicy
+      researched: "2026-12-20"
