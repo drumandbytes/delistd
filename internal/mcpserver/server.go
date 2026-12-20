@@ -10,9 +10,11 @@ import (
 	"crypto/sha256"
 	"encoding/json"
 	"fmt"
+	"maps"
 	"net/http"
 	"os"
 	"path/filepath"
+	"slices"
 	"sync"
 	"time"
 
@@ -20,6 +22,7 @@ import (
 	"github.com/drumandbytes/delistd/internal/browser"
 	"github.com/drumandbytes/delistd/internal/config"
 	"github.com/drumandbytes/delistd/internal/history"
+	"github.com/google/jsonschema-go/jsonschema"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 )
 
@@ -102,9 +105,38 @@ func digest(v any) string {
 	return fmt.Sprintf("%x", sha256.Sum256(b))
 }
 
+// enums holds the allowed values of the input arguments that are closed sets, by
+// argument name, so clients can validate them. Values may be added, never removed.
+var enums = map[string][]string{
+	"action":        {"fill", "click"},
+	"outcome":       {"progress", "submitted", "needs_user", "unknown"},
+	"profile_field": profileFieldNames(),
+}
+
+func profileFieldNames() []string {
+	names := slices.Collect(maps.Keys(profileFields(config.Profile{})))
+	slices.Sort(names)
+	return names
+}
+
+func inputSchema[I any](tool string) *jsonschema.Schema {
+	sc, err := jsonschema.For[I](nil)
+	if err != nil {
+		panic(fmt.Sprintf("input schema of %s: %v", tool, err))
+	}
+	for name, values := range enums {
+		if prop := sc.Properties[name]; prop != nil {
+			for _, v := range values {
+				prop.Enum = append(prop.Enum, v)
+			}
+		}
+	}
+	return sc
+}
+
 func register[I any](s *Service, name, description string, read, external bool, fn func(context.Context, I) (map[string]any, error)) {
 	destructive := !read
-	mcp.AddTool(s.MCP, &mcp.Tool{Name: name, Description: description, Annotations: &mcp.ToolAnnotations{
+	mcp.AddTool(s.MCP, &mcp.Tool{Name: name, Description: description, InputSchema: inputSchema[I](name), Annotations: &mcp.ToolAnnotations{
 		ReadOnlyHint: read, DestructiveHint: &destructive, OpenWorldHint: &external,
 	}}, func(ctx context.Context, req *mcp.CallToolRequest, in I) (*mcp.CallToolResult, map[string]any, error) {
 		s.mu.Lock()
@@ -162,15 +194,15 @@ type actionInput struct {
 	TaskID       string `json:"task_id"`
 	SnapshotID   string `json:"snapshot_id"`
 	Ref          string `json:"ref" jsonschema:"Control reference from the latest snapshot"`
-	Action       string `json:"action" jsonschema:"fill or click; clicks may submit a form"`
-	ProfileField string `json:"profile_field,omitempty" jsonschema:"For fill: configured profile field, e.g. email or first_name"`
+	Action       string `json:"action" jsonschema:"Clicks may submit a form"`
+	ProfileField string `json:"profile_field,omitempty" jsonschema:"For fill: the configured profile field to type"`
 	Value        string `json:"value,omitempty" jsonschema:"For fill: a selection or request text, never credentials"`
 }
 type resultInput struct {
 	BatchID    string `json:"batch_id"`
 	TaskID     string `json:"task_id"`
 	SnapshotID string `json:"snapshot_id"`
-	Outcome    string `json:"outcome" jsonschema:"progress, submitted, needs_user, or unknown; submitted means request accepted, not data erased"`
+	Outcome    string `json:"outcome" jsonschema:"submitted means the request was accepted, not that data was erased"`
 	Evidence   string `json:"evidence" jsonschema:"Exact text visible in the latest page snapshot supporting the outcome"`
 }
 type sendInput struct {
