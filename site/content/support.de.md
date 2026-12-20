@@ -24,7 +24,7 @@ Sie brauchen einen Computer (macOS, Linux oder Windows) und ein E-Mail-Konto, da
 
 ### Was bei Ihnen bleibt
 
-Sie behalten alle Zugangsdaten und alle Ihre Daten. Das Postfachpasswort geben Sie selbst auf Ihrem eigenen Rechner ein, und wir haben danach keinen Fernzugriff. Wir hosten Ihre Kopie nicht, speichern Ihre Angaben nicht und sehen Ihre Antworten nicht. Genau darum geht es bei dieser Vorgehensweise, und deshalb bieten wir keine gehostete Version an.
+Sie behalten alle Zugangsdaten und alle Ihre Daten. Das Postfachpasswort geben Sie selbst auf Ihrem eigenen Rechner ein, und wir haben danach keinen Fernzugriff. Wir hosten Ihre Kopie nicht, speichern Ihre Angaben nicht und sehen Ihre Antworten nicht. Deshalb bieten wir auch keine gehostete Version an.
 
 ### Was wir nicht versprechen
 
@@ -46,7 +46,7 @@ Den Endpreis erhalten Sie schriftlich, bevor Sie zahlen.
 
 ## Dauerhaft abgesichert
 
-Löschung ist keine einmalige Aufgabe. Broker führen Personen immer wieder neu auf, neue kommen hinzu, und Antworten treffen noch lange nach dem ersten Versand ein. Die meisten stört weniger die Arbeit als die Ungewissheit, ob etwas von ihnen verlangt wird.
+Löschung ist keine einmalige Aufgabe. Broker führen Personen immer wieder neu auf, neue kommen hinzu, und Antworten treffen noch nach dem ersten Schwung ein. Schwierig ist vor allem, zu erkennen, ob etwas von Ihnen verlangt wird.
 
 Ein Begleitzeitraum nimmt Ihnen das ab. Wir vereinbaren eine Dauer und einen Rhythmus, die zu Ihnen passen, zum Beispiel einige Monate mit einer regelmäßigen Sitzung pro Monat. In diesen Sitzungen gehen wir die Antworten gemeinsam durch, kümmern uns um alles, was eine Entscheidung braucht, und halten Ihre Einstellungen und Ausschlüsse aktuell, damit Sie immer wissen, was passiert ist und was gegebenenfalls auf Sie wartet. Wenn der Zeitraum endet, können Sie ihn verlängern, ändern oder allein weitermachen. Das Tool und Ihre Daten gehören in jedem Fall Ihnen.
 
@@ -64,4 +64,4 @@ Schreiben Sie an [{{< param supportEmail >}}](mailto:{{< param supportEmail >}})
 
 Als Antwort erhalten Sie ein Angebot mit dem Endpreis, bevor Sie zahlen, oder ein ehrliches *„Dabei können wir nicht helfen“*. Organisationen erhalten Angebote nach Vereinbarung. Die [Bedingungen für die bezahlte Einrichtung](/support/terms/) regeln Umfang, Terminverschiebung und Widerrufsrecht.
 
-Fehlerberichte und Funktionswünsche sind kostenlos und öffentlich: [Eröffnen Sie ein Issue auf GitHub](https://github.com/drumandbytes/delistd/issues/new). Fragen vor Ihrer Entscheidung beantwortet die [FAQ](/de/faq/). Wenn Delistd Ihnen nützt, hilft ein Stern auf [GitHub](https://github.com/drumandbytes/delistd) dabei, dass es die Menschen erreicht, die es brauchen.
+Fehlerberichte und Funktionswünsche sind kostenlos und öffentlich: [Eröffnen Sie ein Issue auf GitHub](https://github.com/drumandbytes/delistd/issues/new). Fragen vor Ihrer Entscheidung beantwortet die [FAQ](/de/faq/).

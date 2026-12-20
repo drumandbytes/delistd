@@ -7,8 +7,8 @@ Diese Anleitung richtet sich an Menschen, die noch nie eine Kommandozeile oder e
 Delistd läuft auf Ihrem eigenen Computer und hat keinen Server von uns. Wohin Ihre Daten gehen:
 
 - **Ihr E-Mail-Anbieter** (Gmail usw.): erhält die E-Mails, die Delistd sendet, und lässt es Antworten lesen, mithilfe Ihres App-Passworts.
-- **Die Datenbroker**: erhalten Ihre Löschanfragen, die Ihren Namen und alle von Ihnen eingegebenen Angaben enthalten. Das ist der Zweck des Tools. Opt-out-Formulare und Bestätigungslinks öffnen ebenfalls Websites der Broker.
-- **GitHub**: nur, wenn Sie auf „update broker list“ klicken (oder `delistd update-brokers` ausführen), und dann lädt Delistd eine öffentliche Datei herunter. Ihre Angaben werden dabei nicht gesendet.
+- **Die Datenbroker**: erhalten Ihre Löschanfragen, die Ihren Namen und alle von Ihnen eingegebenen Angaben enthalten. Opt-out-Formulare und Bestätigungslinks öffnen ebenfalls Websites der Broker.
+- **GitHub**: nur, wenn Sie auf „Broker-Liste aktualisieren“ klicken (oder `delistd update-brokers` ausführen), und dann lädt Delistd eine öffentliche Datei herunter. Ihre Angaben werden dabei nicht gesendet.
 - **Ihr KI-Agent**: nur, wenn Sie die experimentelle [MCP-Funktion](mcp.md) einschalten.
 
 An das Delistd-Projekt geht nichts, und es gibt kein Tracking und keine Telemetrie.
@@ -34,11 +34,11 @@ Delistd kann die E-Mails für Sie senden oder sie Ihnen zum eigenen Senden über
 | Aufwand pro Broker | Keiner, vollautomatisch | Jede E-Mail von Hand öffnen, prüfen und senden |
 | Geeignet für | Die meisten Menschen | Menschen, die keinem Tool E-Mail-Zugriff geben wollen |
 
-Wenn Sie „selbst senden“ wählen, springen Sie weiter zu [Schritt 5](#schritt-5-einrichtungsassistent-starten) und wählen auf der E-Mail-Seite die Option **Skip**. Wie das funktioniert, steht unter [Manuell senden](#manuell-senden).
+Wenn Sie „selbst senden“ wählen, springen Sie weiter zu [Schritt 5](#schritt-5-einrichtungsassistent-starten) und wählen auf der E-Mail-Seite die Option **Überspringen**. Wie das funktioniert, steht unter [Manuell senden](#manuell-senden).
 
 ## Schritt 2: Ein App-Passwort besorgen (Gmail)
 
-Viele fragen: „Muss ich mein Google-Passwort eingeben?“ Nein. Delistd verlangt ein **App-Passwort**, ein eigenes, 16-stelliges Passwort, das Google für genau eine App erzeugt. Es kann nur E-Mails senden und lesen, Sie können es jederzeit löschen, und Ihr echtes Google-Passwort bleibt privat.
+Delistd fragt nicht nach Ihrem Google-Passwort. Es verlangt ein **App-Passwort**, ein eigenes, 16-stelliges Passwort, das Google für genau eine App erzeugt. Es kann nur E-Mails senden und lesen, Sie können es jederzeit löschen, und Ihr echtes Google-Passwort bleibt privat.
 
 Delistd nutzt nicht „Mit Google anmelden“ (OAuth). Google verlangt dafür eine App-Prüfung, die ein selbst gehostetes Open-Source-Tool realistischerweise nicht bestehen kann. Ein App-Passwort ist die unterstützte Alternative.
 
@@ -93,55 +93,55 @@ Windows zeigt beim ersten Mal womöglich einen blauen Bildschirm „Der Computer
 
 Die Seite führt Sie durch drei Bildschirme.
 
-**1. Welcome.** Klicken Sie auf **Get Started**. Wenn Sie lieber eine andere Sprache nutzen, schaltet die Auswahl im Seitenfuß die ganze Oberfläche um (35 Sprachen, siehe [languages.md](languages.md)); die Wahl wird in Ihrem Browser gespeichert.
+**1. Willkommen.** Klicken Sie auf **Loslegen**. Wenn Sie lieber eine andere Sprache nutzen, schaltet die Auswahl im Seitenfuß die ganze Oberfläche um (35 Sprachen, siehe [languages.md](languages.md)); die Wahl wird in Ihrem Browser gespeichert.
 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-de-dark.webp">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-de-light.webp" alt="Bildschirm „Your Information“" width="420">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-de-light.webp" alt="Bildschirm „Ihre Angaben“" width="420">
 </picture>
 
-**2. Your Information.** Geben Sie Ihren Namen, Ihre E-Mail-Adresse und idealerweise Ihre Anschrift und Ihr Land ein. Broker ordnen Anfragen damit Datensätzen zu; je genauer die Angaben, desto mehr Datensätze werden gefunden. Das bleibt auf Ihrem Computer. Optionale Felder (Telefon, Geburtsdatum, frühere Namen) helfen, sind aber nicht erforderlich.
+**2. Ihre Angaben.** Geben Sie Ihren Namen, Ihre E-Mail-Adresse und idealerweise Ihre Anschrift und Ihr Land ein. Broker ordnen Anfragen damit Datensätzen zu; je genauer die Angaben, desto mehr Datensätze werden gefunden. Das bleibt auf Ihrem Computer. Optionale Felder (Telefon, Geburtsdatum, frühere Namen) helfen, sind aber nicht erforderlich.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-de-dark.webp">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-de-light.webp" alt="Bildschirm „Connect Your Email“ mit ausgewähltem Gmail" width="420">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-de-light.webp" alt="Bildschirm „E-Mail verbinden“ mit ausgewähltem Gmail" width="420">
 </picture>
 
-**3. Connect Your Email.**
+**3. E-Mail verbinden.**
 
-- **Email provider:** Wählen Sie **Gmail** (oder Ihren Anbieter). Die Servereinstellungen werden automatisch ausgefüllt. Ignorieren Sie das Aufklappmenü **Server settings**.
-- **Email address:** Ihre Gmail-Adresse.
-- **App password:** Fügen Sie den 16-stelligen Code aus Schritt 2 ein.
-- Klicken Sie auf **Continue**.
+- **E-Mail-Anbieter:** Wählen Sie **Gmail** (oder Ihren Anbieter). Die Servereinstellungen werden automatisch ausgefüllt. Ignorieren Sie das Aufklappmenü **Servereinstellungen**.
+- **E-Mail-Adresse:** Ihre Gmail-Adresse.
+- **App-Passwort:** Fügen Sie den 16-stelligen Code aus Schritt 2 ein.
+- Klicken Sie auf **Weiter**.
 
-Um stattdessen von Hand zu senden, klicken Sie unter der Schaltfläche Continue auf **Skip — I'll send the emails myself** und lassen die Felder leer.
+Um stattdessen von Hand zu senden, klicken Sie unter der Schaltfläche „Weiter“ auf **Überspringen – ich sende die E-Mails selbst** und lassen die Felder leer.
 
 Delistd bietet Ihnen dann an, eine **Test-E-Mail** an Sie selbst zu senden. Klicken Sie darauf, prüfen Sie Ihren Posteingang (und den Spam-Ordner) und fahren Sie fort. Schlägt der Test fehl, lesen Sie die [Fehlerbehebung](#fehlerbehebung).
 
 ## Schritt 6: Die ersten Anfragen senden
 
-1. Öffnen Sie **Brokers** im oberen Menü.
-2. Klicken Sie auf **Send to All**. Delistd sendet bis zu 450 E-Mails pro Tag (knapp unter dem Limit von Gmail) und macht beim nächsten Lauf weiter, bis jeder Broker kontaktiert wurde.
-3. Lassen Sie es einige Tage in Ruhe. Das **Dashboard** zeigt, wer geantwortet hat und was Sie erledigen müssen.
+1. Öffnen Sie **Broker** im oberen Menü.
+2. Klicken Sie auf **An alle senden**. Delistd sendet bis zu 450 E-Mails pro Tag (knapp unter dem Limit von Gmail) und macht beim nächsten Lauf weiter, bis jeder Broker kontaktiert wurde.
+3. Lassen Sie es einige Tage in Ruhe. Die **Übersicht** zeigt, wer geantwortet hat und was Sie erledigen müssen.
 
-Send to All sendet E-Mails an die Broker, die Anfragen per E-Mail annehmen (über 1.000 der 1.300+ in der Liste). Die übrigen nehmen nur ein Opt-out-Formular auf ihrer eigenen Website an; die Seite Brokers markiert sie und verlinkt das Formular, und Sie füllen sie selbst aus.
+„An alle senden“ sendet E-Mails an die Broker, die Anfragen per E-Mail annehmen (über 1.000 der 1.300+ in der Liste). Die übrigen nehmen nur ein Opt-out-Formular auf ihrer eigenen Website an; die Seite Broker markiert sie und verlinkt das Formular, und Sie füllen sie selbst aus.
 
 Manche Broker antworten mit einem Link zum Anklicken oder einem Formular zum Ausfüllen. Delistd listet diese auf der Seite **Pipeline** auf, sodass Sie sehen, wo etwas von Ihnen verlangt wird. [Broker-Antworten](broker-replies.md) erklärt, was jede Antwortart bedeutet.
 
-Ihr Land bestimmt das Schreiben. Profile aus der EU und dem EWR senden das DSGVO-Schreiben, und wo eine Übersetzung existiert, in der Sprache des Brokers. Brasilien, Mexiko, Argentinien, Südafrika und das Vereinigte Königreich erhalten ein Schreiben nach ihrem eigenen Recht (das UK-GDPR-Schreiben ist auf Englisch), und Einwohner von Colorado können unter **Settings** das Schreiben nach dem Colorado Privacy Act wählen. [templates.md](templates.md) hat die Liste.
+Ihr Land bestimmt das Schreiben. Profile aus der EU und dem EWR senden das DSGVO-Schreiben, und wo eine Übersetzung existiert, in der Sprache des Brokers. Brasilien, Mexiko, Argentinien, Südafrika und das Vereinigte Königreich erhalten ein Schreiben nach ihrem eigenen Recht (das UK-GDPR-Schreiben ist auf Englisch), und Einwohner von Colorado können unter **Einstellungen** das Schreiben nach dem Colorado Privacy Act wählen. [templates.md](templates.md) hat die Liste.
 
-Broker führen Personen mit der Zeit erneut auf, wiederholen Sie den Versand also alle paar Wochen. Damit Delistd das automatisch erledigt, öffnen Sie **Settings > Automation** und installieren den Zeitplan.
+Broker führen Personen mit der Zeit erneut auf, wiederholen Sie den Versand also alle paar Wochen. Damit Delistd das automatisch erledigt, öffnen Sie **Einstellungen → Automatisierung** und installieren den Zeitplan.
 
 ## Manuell senden
 
-Wenn die Option Skip gewählt ist, sendet Delistd nie etwas. Auf der Seite **Brokers** hat jeder Broker einen Link **Email**, der die versandfertige Nachricht mit einer Schaltfläche **Open in mail app** zeigt. Senden Sie sie aus Ihrer gewohnten Mail-App und klicken Sie dann auf **Mark sent**, damit Delistd sie nachverfolgt. Bei mehr als 1.300 Brokern ist das langsamer, weshalb viele es für eine Handvoll wichtiger Broker nutzen und den Rest von Delistd senden lassen.
+Wenn die Option „Überspringen“ gewählt ist, sendet Delistd nie etwas. Auf der Seite **Broker** hat jeder Broker einen Link **E-Mail**, der die versandfertige Nachricht mit einer Schaltfläche **Im Mailprogramm öffnen** zeigt. Senden Sie sie aus Ihrer gewohnten Mail-App und klicken Sie dann auf **Als gesendet markieren**, damit Delistd sie nachverfolgt. Bei mehr als 1.300 Brokern ist das langsamer, weshalb viele es für eine Handvoll wichtiger Broker nutzen und den Rest von Delistd senden lassen.
 
 ## Fehlerbehebung
 
-**Die Seite „App passwords“ meldet, dass sie nicht verfügbar ist.** Google blendet sie aus, wenn die Bestätigung in zwei Schritten ausgeschaltet ist, bei Konten mit erweitertem Schutz und bei vielen Arbeits- oder Schulkonten (Google Workspace), bei denen der Administrator sie abgeschaltet hat. Lösung: Schalten Sie die Bestätigung in zwei Schritten ein, nutzen Sie eine private Gmail-Adresse oder wählen Sie die Option Skip und senden Sie von Hand.
+**Die Seite „App passwords“ meldet, dass sie nicht verfügbar ist.** Google blendet sie aus, wenn die Bestätigung in zwei Schritten ausgeschaltet ist, bei Konten mit erweitertem Schutz und bei vielen Arbeits- oder Schulkonten (Google Workspace), bei denen der Administrator sie abgeschaltet hat. Lösung: Schalten Sie die Bestätigung in zwei Schritten ein, nutzen Sie eine private Gmail-Adresse oder wählen Sie die Option „Überspringen“ und senden Sie von Hand.
 
-**Die Test-E-Mail schlägt mit „authentication failed“ oder „username and password not accepted“ fehl.** Das App-Passwort wurde falsch eingegeben oder widerrufen. Erstellen Sie in Schritt 2 ein neues und fügen Sie es unter **Settings** erneut ein. Verwenden Sie das App-Passwort, nicht Ihr Google-Passwort.
+**Die Test-E-Mail schlägt mit „authentication failed“ oder „username and password not accepted“ fehl.** Das App-Passwort wurde falsch eingegeben oder widerrufen. Erstellen Sie in Schritt 2 ein neues und fügen Sie es unter **Einstellungen** erneut ein. Verwenden Sie das App-Passwort, nicht Ihr Google-Passwort.
 
 **Das Senden bricht mit „says the sending limit was reached“ ab.** Ihr E-Mail-Anbieter hat Sie vorerst gedrosselt (ein Tageslimit oder zu viele Anmeldeversuche hintereinander). Die Einstellungen sind in Ordnung: Erstellen Sie das App-Passwort nicht neu. Solche Begrenzungen werden meist innerhalb von 24 Stunden zurückgesetzt, und Delistd macht beim nächsten Lauf dort weiter, wo es aufgehört hat. Tritt es immer wieder auf, senken Sie `daily_send_limit` unter die Grenze Ihres Anbieters.
 
@@ -157,13 +157,13 @@ xattr -dr com.apple.quarantine ./delistd
 
 **Ich habe das Fenster geschlossen, und Delistd wurde gestoppt.** Starten Sie es erneut wie in Schritt 4. Ihre Einstellungen und Ihr Verlauf sind gespeichert und kommen zurück.
 
-**Ich möchte kein Fenster offen lassen.** Nutzen Sie **Settings > Automation**, damit Ihr Computer Delistd nach Zeitplan im Hintergrund ausführt.
+**Ich möchte kein Fenster offen lassen.** Nutzen Sie **Einstellungen → Automatisierung**, damit Ihr Computer Delistd nach Zeitplan im Hintergrund ausführt.
 
 Immer noch festgefahren? [Eröffnen Sie ein Issue](https://github.com/drumandbytes/delistd/issues/new) und nennen Sie, welcher Schritt fehlgeschlagen ist und was der Bildschirm zeigte. Fügen Sie Ihr App-Passwort niemals in ein Issue ein.
 
 ## Wie es weitergeht
 
-- Der Tab **Accounts** listet auf, wo Sie Ihr Konto bei sozialen Medien, Shops, Dating-Diensten und anderen Anbietern löschen, die keine Löschanfragen per E-Mail annehmen: [account-checklist.md](account-checklist.md)
+- Der Tab **Konten** listet auf, wo Sie Ihr Konto bei sozialen Medien, Shops, Dating-Diensten und anderen Anbietern löschen, die keine Löschanfragen per E-Mail annehmen: [account-checklist.md](account-checklist.md)
 - [security.md](security.md): wo Ihre Daten und Passwörter gespeichert werden und was Delistd damit tut und nicht tut
 - [broker-replies.md](broker-replies.md): was Sie mit jeder Art von Antwort tun
 - [multi-profile.md](multi-profile.md): auch für einen Partner oder Verwandten senden

@@ -25,7 +25,7 @@ Löschbestätigung und ohne begründete Ablehnung verstreicht.
 Führen Sie `delistd export` aus. Es erzeugt pro Broker ein einzelnes Dokument:
 was wann gesendet wurde, eine Kopie der Anfrage, jede Antwort mit Datum, die
 aktuelle Pipeline-Stufe und eine ausdrückliche Liste der Verantwortlichen, die
-**die Frist überschritten haben, ohne inhaltlich zu antworten.** `--format html`
+**die Frist überschritten haben, ohne inhaltlich zu antworten**. Die Frist läuft ab dem ersten Versand an jeden Broker nach dessen letzter inhaltlicher Antwort (ein späterer automatischer erneuter Versand setzt sie nicht zurück). `--format html`
 lässt sich sauber als PDF drucken, um es einer Beschwerde beizufügen.
 
 Eine Beschwerde ist stärker, wenn Sie Folgendes belegen können:
@@ -33,7 +33,7 @@ Eine Beschwerde ist stärker, wenn Sie Folgendes belegen können:
 - die ursprüngliche Anfrage (Datum, Empfänger, vollständiger Text);
 - den Nachweis der Zustellung (keine Unzustellbarkeitsmeldung oder eine Antwort,
   die sie zitiert);
-- jede Eingangsbestätigung oder Teilantwort, mit Daten;
+- jede Eingangsbestätigung oder Teilantwort, jeweils mit Datum;
 - das Datum, an dem die Frist verstrichen ist;
 - bei einer Ablehnung: die angegebene Begründung, damit Sie darlegen können,
   warum sie nicht trägt.
@@ -54,8 +54,8 @@ listet alle auf; `delistd export` nennt zudem die für Ihr Land zuständige.
   „federführenden“ Behörde des Brokers ab; Sie müssen nicht herausfinden, welche
   das ist, oder im Ausland Beschwerde einlegen.
 - Deutschland: Bei einer Beschwerde gegen ein privates Unternehmen wenden Sie
-  sich an die Aufsichtsbehörde Ihres eigenen Bundeslandes, nicht an den
-  Bundesbeauftragten (BfDI). Die BfDI-Website verlinkt die Liste der 16
+  sich an die Aufsichtsbehörde Ihres eigenen Bundeslandes, nicht an die
+  Bundesbeauftragte (BfDI). Die BfDI-Website verlinkt die Liste der 16
   Landesbehörden.
 - UK: Beschweren Sie sich bei der ICO unter
   [ico.org.uk/make-a-complaint](https://ico.org.uk/make-a-complaint/).
@@ -68,7 +68,7 @@ Online-Formular. Geben Sie an:
 - Ihre Identifikations- und Kontaktdaten;
 - den Namen und (falls bekannt) die Anschrift des Brokers;
 - was Sie wann verlangt haben und dass Sie sich auf Artikel 17 gestützt haben;
-- was er getan oder nicht getan hat, mit Daten;
+- was er getan oder nicht getan hat, jeweils mit Datum;
 - das PDF von `delistd export` und Ihre Mail-Unterlagen als Anhang;
 - was Sie wollen: eine Anordnung, Ihre Daten zu löschen und dies zu bestätigen.
 
@@ -78,10 +78,11 @@ haben.
 ## 5. Was Sie erwarten können
 
 - Die Behörde muss Sie innerhalb von drei Monaten über den Stand informieren,
-  und Sie können sie gerichtlich angreifen (Artikel 78), wenn sie schweigt oder
-  den Fall ohne guten Grund abweist.
+  und Sie können einen gerichtlichen Rechtsbehelf gegen sie einlegen
+  (Artikel 78), wenn sie sich nicht mit der Beschwerde befasst oder den Fall
+  ohne guten Grund abweist.
 - Die Ergebnisse reichen von einem Schreiben an den Broker (oft schon
-  ausreichend) über eine verbindliche Löschanordnung bis zu einem Bußgeld.
+  ausreichend) über eine verbindliche Löschanordnung bis zu einer Geldbuße.
 - Die meisten Behörden sind langsam; Verfahren können ein bis mehrere Jahre
   dauern. Aber eine offene Beschwerde setzt das Unternehmen schon für sich
   unter Druck, und viele Broker erledigen die einzelne Anfrage, sobald die
@@ -100,8 +101,8 @@ Löschantrag sind bescheiden, aber die Möglichkeit besteht.
 
 [noyb.eu](https://noyb.eu) veröffentlicht gebrauchsfertige Beschwerdevorlagen
 und übernimmt gelegentlich strategische Fälle direkt. Manche Länder erlauben
-auch Verbraucher- oder Datenschutzorganisationen, Verbandsklagen nach
-Artikel 80 zu erheben.
+auch Verbraucher- oder Datenschutzorganisationen, im Namen betroffener
+Personen Beschwerde einzureichen und deren Rechte wahrzunehmen (Artikel 80).
 
 ## 8. Vereinigte Staaten
 

@@ -19,8 +19,7 @@ Telemetrie und keinen Server von uns auf dem Weg. Wir könnten Ihnen nicht
 sagen, wie viele Menschen Delistd nutzen oder welche Broker sie angeschrieben
 haben, weil wir nichts davon je erhalten.
 
-Das ist kein Versprechen über unsere Absichten, sondern eine Eigenschaft der
-Bauweise, und Sie können es im Quellcode nachprüfen.
+Das folgt aus der Bauweise des Tools, und Sie können es im Quellcode nachprüfen.
 
 ### Was Ihren Rechner verlässt
 
