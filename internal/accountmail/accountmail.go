@@ -24,11 +24,6 @@ import (
 // Cooldown stops a second email to the same service soon after the first.
 const Cooldown = 25 * 24 * time.Hour
 
-// Sender is the part of email.SMTPSender that sending needs.
-type Sender interface {
-	Send(ctx context.Context, msg email.Message) email.Result
-}
-
 // mu serializes check-then-record, so two clicks (or the CLI and the web UI)
 // can't both pass the cooldown before either is stored.
 // ponytail: one process-wide lock, held across the SMTP call; per-profile if sends ever queue up.
@@ -101,7 +96,7 @@ func Person(np config.NamedProfile, login string) social.Person {
 // recipient can't be changed) and records the request, sent or failed.
 // A failed send is returned as an error and also stored. A send that went out
 // but could not be recorded returns the record and email.ErrSentNotRecorded.
-func Send(ctx context.Context, cfg *config.Config, store *history.Store, sender Sender, np config.NamedProfile, p social.Platform, subject, body string) (*history.AccountRequest, error) {
+func Send(ctx context.Context, cfg *config.Config, store *history.Store, sender email.Sender, np config.NamedProfile, p social.Platform, subject, body string) (*history.AccountRequest, error) {
 	if cfg.Options.DryRun {
 		return nil, errors.New("sending is disabled while options.dry_run is true")
 	}
