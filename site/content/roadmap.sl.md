@@ -26,10 +26,15 @@ Večja izdaja, ker bosta obe točki spodaj postali del [pogodbe o stabilnosti](h
 
 - **Oblikovalski sistem.** Dokumentiran nabor komponent in žetonov, stran s slogovnim vodnikom, ki vsako prikaže v vseh stanjih, in preverjanje dostopnosti v CI. Vmesnik ima dele že zdaj; to bi jih zapisalo in ohranjalo skladne.
 - **Nastavitve vmesnika.** Več izbir o videzu in obnašanju vmesnika. Katere, je odprto; povejte nam v Discussions.
-- **Mac App Store, iPhone in iPad.** Raziskujemo. Aplikacija za Mac v peskovniku okoli spletnega vmesnika lahko omeji avtomatizacijo brskalnika in načrtovane zagone. iPhone in iPad sta težja: iOS ne dovoli, da aplikacija teče v ozadju tako, kot Delistd spremlja vaš nabiralnik, zato bi bila to druga aplikacija, ne prenos. Zaenkrat je to raziskava.
+- **Mac App Store, iPhone in iPad.** Raziskujemo. Aplikacija za Mac v peskovniku okoli spletnega vmesnika lahko omeji avtomatizacijo brskalnika in načrtovane zagone. iPhone in iPad sta težja: iOS ne dovoli, da aplikacija teče v ozadju tako, kot Delistd spremlja vaš nabiralnik, zato bi bila to druga aplikacija, ne prenos. Zaenkrat je to raziskava. Najprej pridejo podpisani in notarizirani prenosi zunaj trgovine; sama trgovina ostaja raziskava.
 
 ## Nedavno izšlo
 
+- Pisma za Združeno kraljestvo in Hongkong, tako da vsaka od 19 držav z lokalnim zakonom o varstvu podatkov dobi pismo za svoj zakon (3.7).
+- Opomnik, ko posrednik do roka ni odgovoril, tudi v turški različici za KVKK, in možnost pošiljanja samo vašega imena, e-pošte in države.
+- Odgovori iz druge domene ali iz poddomene posrednika samega se povežejo s pravo zahtevo. Odgovori, ki ne ustrezajo ničemur, so navedeni na seznamu, da jih lahko ročno uvrstite k posredniku, v aplikaciji in prek MCP.
+- Več britanskih posrednikov, še trije organi (Indonezija, Tajvan, Hongkong) in opozorila o pritožbah, na primer turška in japonska pravila vložitve, v vašem jeziku.
+- Preverjanje postavitve v CI, ki naloži spletno mesto in aplikacijo v vseh 35 jezikih in spodleti pri odrezanem ali prelivajočem se besedilu.
 - Odgovori, ki zahtevajo mobilni oglaševalski ID, so označeni, odgovorite pa lahko, ne da bi ga poslali komurkoli drugemu (3.5).
 - Kontrolni seznam za brisanje računov s povezavo na stran za izbris vsake storitve.
 - [Interaktivni demo](/try/sl/) z izmišljenimi podatki v 35 jezikih.

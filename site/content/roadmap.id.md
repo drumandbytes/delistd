@@ -26,10 +26,15 @@ Rilis mayor, karena kedua butir di bawah menjadi bagian dari [kontrak stabilitas
 
 - **Sistem desain.** Kumpulan komponen dan token yang terdokumentasi, halaman panduan gaya yang menampilkan setiap komponen di setiap kondisi, dan pemeriksaan aksesibilitas di CI. Antarmuka sudah punya bagian-bagiannya; ini akan menuliskannya dan menjaganya tetap konsisten.
 - **Preferensi antarmuka.** Lebih banyak pilihan tentang tampilan dan perilaku antarmuka. Pilihan apa saja masih terbuka; beri tahu kami di Discussions.
-- **Mac App Store, iPhone, dan iPad.** Sedang dijajaki. Aplikasi Mac ber-sandbox di sekitar antarmuka web dapat membatasi otomatisasi browser dan eksekusi terjadwal. iPhone dan iPad lebih sulit: iOS tidak mengizinkan aplikasi berjalan di latar belakang seperti Delistd memantau kotak masuk Anda, jadi itu akan menjadi aplikasi yang berbeda, bukan porting. Untuk sekarang ini masih riset.
+- **Mac App Store, iPhone, dan iPad.** Sedang dijajaki. Aplikasi Mac ber-sandbox di sekitar antarmuka web dapat membatasi otomatisasi browser dan eksekusi terjadwal. iPhone dan iPad lebih sulit: iOS tidak mengizinkan aplikasi berjalan di latar belakang seperti Delistd memantau kotak masuk Anda, jadi itu akan menjadi aplikasi yang berbeda, bukan porting. Untuk sekarang ini masih riset. Unduhan bertanda tangan dan ternotarisasi di luar Store didahulukan; Store itu sendiri tetap riset.
 
 ## Baru dirilis
 
+- Surat untuk Inggris Raya dan Hong Kong, sehingga masing-masing dari 19 negara dengan undang-undang pelindungan data lokal mendapat surat untuk undang-undangnya sendiri (3.7).
+- Surat tindak lanjut ketika broker belum membalas hingga batas waktu, termasuk versi KVKK Turki, dan opsi untuk mengirim hanya nama, email, dan negara Anda.
+- Balasan dari domain lain, atau dari subdomain milik broker itu sendiri, dicocokkan dengan permintaan yang tepat. Balasan yang tidak cocok dengan apa pun dicantumkan dalam daftar, sehingga Anda dapat memasukkannya ke sebuah broker secara manual, di aplikasi dan lewat MCP.
+- Lebih banyak broker Inggris Raya, tiga otoritas lagi (Indonesia, Taiwan, Hong Kong), dan peringatan pengaduan, seperti aturan pengajuan Turki dan Jepang, dalam bahasa Anda.
+- Pemeriksaan tata letak di CI yang memuat situs dan aplikasi dalam semua 35 bahasa dan gagal jika teks terpotong atau meluap.
 - Balasan yang meminta ID iklan seluler ditandai, dan Anda bisa membalas tanpa mengirimkannya ke pihak lain (3.5).
 - Daftar periksa penghapusan akun, dengan tautan ke halaman penghapusan setiap layanan.
 - [Demo interaktif](/try/id/) dengan data fiktif, dalam 35 bahasa.

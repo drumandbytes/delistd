@@ -26,10 +26,15 @@ O versiune majoră, deoarece ambele puncte de mai jos devin parte din [contractu
 
 - **Un sistem de design.** Un set documentat de componente și tokenuri, o pagină de ghid de stil care le arată pe fiecare în toate stările și o verificare de accesibilitate în CI. Interfața are deja piesele; asta le-ar scrie și le-ar ține coerente.
 - **Preferințe de interfață.** Mai multe alegeri despre cum arată și se comportă interfața. Care anume, rămâne de stabilit; spuneți-ne în Discussions.
-- **Mac App Store, iPhone și iPad.** În explorare. O aplicație Mac în sandbox în jurul interfeței web ar putea limita automatizarea browserului și rulările programate. iPhone și iPad sunt mai grele: iOS nu lasă o aplicație să ruleze în fundal așa cum Delistd vă urmărește căsuța, deci ar fi altă aplicație, nu un port. Deocamdată este cercetare.
+- **Mac App Store, iPhone și iPad.** În explorare. O aplicație Mac în sandbox în jurul interfeței web ar putea limita automatizarea browserului și rulările programate. iPhone și iPad sunt mai grele: iOS nu lasă o aplicație să ruleze în fundal așa cum Delistd vă urmărește căsuța, deci ar fi altă aplicație, nu un port. Deocamdată este cercetare. Mai întâi vin descărcările semnate și notarizate în afara magazinului; magazinul în sine rămâne cercetare.
 
 ## Apărut recent
 
+- Scrisori pentru Regatul Unit și Hong Kong, astfel încât fiecare dintre cele 19 țări cu o lege locală de protecție a datelor primește o scrisoare pentru propria lege (3.7).
+- O scrisoare de revenire când un broker nu a răspuns până la termen, inclusiv o versiune turcă pentru KVKK, și o opțiune de a trimite doar numele, e-mailul și țara dumneavoastră.
+- Răspunsurile de la un alt domeniu sau de la un subdomeniu al brokerului însuși sunt asociate cererii potrivite. Răspunsurile care nu se potrivesc cu nimic sunt listate, ca să puteți atașa unul manual unui broker, în aplicație și prin MCP.
+- Mai mulți brokeri britanici, încă trei autorități (Indonezia, Taiwan, Hong Kong) și avertismente despre plângeri, cum sunt regulile turcești și japoneze de depunere, în limba dumneavoastră.
+- O verificare a aspectului în CI care încarcă site-ul și aplicația în toate cele 35 de limbi și eșuează la text tăiat sau care depășește marginea.
 - Răspunsurile care cer un ID publicitar mobil sunt semnalate, iar dvs. puteți răspunde fără să îl trimiteți altcuiva (3.5).
 - Lista pentru ștergerea conturilor, cu un link către pagina de ștergere a fiecărui serviciu.
 - O [demonstrație interactivă](/try/ro/) cu date fictive, în 35 de limbi.

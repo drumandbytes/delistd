@@ -26,10 +26,15 @@ Uma versão principal, porque os dois pontos abaixo passam a fazer parte do [con
 
 - **Um sistema de design.** Um conjunto documentado de componentes e tokens, uma página de guia de estilo que mostre cada um em todos os estados e uma verificação de acessibilidade na CI. A interface já tem as peças; isto deixá-las-ia escritas e coerentes.
 - **Preferências da interface.** Mais escolhas sobre o aspeto e o comportamento da interface. Quais ainda está em aberto; diga-nos nas Discussions.
-- **Mac App Store, iPhone e iPad.** Em exploração. Uma app de Mac em ambiente isolado em torno da interface web pode limitar a automatização do navegador e as execuções agendadas. iPhone e iPad são mais difíceis: o iOS não deixa uma app correr em segundo plano como o Delistd vigia a sua caixa de correio, por isso seria outra app, não uma adaptação. Por agora é investigação.
+- **Mac App Store, iPhone e iPad.** Em exploração. Uma app de Mac em ambiente isolado em torno da interface web pode limitar a automatização do navegador e as execuções agendadas. iPhone e iPad são mais difíceis: o iOS não deixa uma app correr em segundo plano como o Delistd vigia a sua caixa de correio, por isso seria outra app, não uma adaptação. Por agora é investigação. Primeiro vêm as transferências assinadas e notarizadas fora da loja; a loja em si continua a ser investigação.
 
 ## Publicado recentemente
 
+- Cartas para o Reino Unido e Hong Kong, para que cada um dos 19 países com uma lei local de proteção de dados receba uma carta para a sua própria lei (3.7).
+- Uma carta de seguimento quando um corretor não respondeu até ao prazo, incluindo uma versão turca para a KVKK, e uma opção para enviar apenas o seu nome, e-mail e país.
+- As respostas de outro domínio, ou de um subdomínio do próprio corretor, são associadas ao pedido certo. As respostas que não correspondem a nada ficam listadas, para que possa arquivar uma num corretor à mão, na app e através do MCP.
+- Mais corretores do Reino Unido, mais três autoridades (Indonésia, Taiwan, Hong Kong) e avisos de queixa, como as regras de apresentação turcas e japonesas, na sua língua.
+- Uma verificação de disposição na CI que carrega o site e a app nas 35 línguas e falha se um texto ficar cortado ou transbordar.
 - As respostas que pedem um identificador publicitário móvel são assinaladas, e pode responder sem o enviar a mais ninguém (3.5).
 - A lista para eliminar contas, com uma ligação para a página de eliminação de cada serviço.
 - Uma [demonstração interativa](/try/pt/) com dados fictícios, em 35 idiomas.

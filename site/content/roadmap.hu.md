@@ -26,10 +26,15 @@ Főverzió, mert az alábbi két pont a [stabilitási szerződés](https://githu
 
 - **Tervezési rendszer.** Dokumentált komponens- és tokenkészlet, egy stíluskalauz-oldal, amely mindegyiket minden állapotban megmutatja, és hozzáférhetőségi ellenőrzés a CI-ben. A felületnek megvannak már az elemei; ez leírná és egységesen tartaná őket.
 - **Felületi beállítások.** Több választási lehetőség a felület kinézetéről és viselkedéséről. Melyek, az nyitott; írja meg nekünk a Discussions oldalon.
-- **Mac App Store, iPhone és iPad.** Felmérés alatt. A webes felület köré épített, homokozóban futó Mac-alkalmazás korlátozhatja a böngészőautomatizálást és az ütemezett futtatásokat. Az iPhone és az iPad nehezebb: az iOS nem engedi, hogy egy alkalmazás a háttérben úgy figyelje a postafiókját, ahogy a Delistd, így ez másik alkalmazás lenne, nem átvitel. Egyelőre ez kutatás.
+- **Mac App Store, iPhone és iPad.** Felmérés alatt. A webes felület köré épített, homokozóban futó Mac-alkalmazás korlátozhatja a böngészőautomatizálást és az ütemezett futtatásokat. Az iPhone és az iPad nehezebb: az iOS nem engedi, hogy egy alkalmazás a háttérben úgy figyelje a postafiókját, ahogy a Delistd, így ez másik alkalmazás lenne, nem átvitel. Egyelőre ez kutatás. Előbb az áruházon kívüli aláírt és hitelesített (notarized) letöltések jönnek; maga az áruház kutatás marad.
 
 ## Nemrég megjelent
 
+- Levelek az Egyesült Királyságnak és Hongkongnak, így a helyi adatvédelmi törvénnyel rendelkező 19 ország mindegyike a saját törvényéhez kap levelet (3.7).
+- Emlékeztető levél, ha egy adatkereskedő a határidőig nem válaszolt, köztük a török KVKK-változat, és lehetőség arra, hogy csak a nevét, e-mail-címét és országát küldje el.
+- A más domainről vagy az adatkereskedő saját aldomainjéről érkező válaszokat a program a megfelelő kérelemhez rendeli. A semmihez sem illő válaszok listában jelennek meg, így egyet kézzel egy adatkereskedőhöz sorolhat, az alkalmazásban és MCP-n keresztül.
+- További brit adatkereskedők, három újabb hatóság (Indonézia, Tajvan, Hongkong) és panaszokra vonatkozó figyelmeztetések, például a török és a japán benyújtási szabályok, az Ön nyelvén.
+- CI-beli elrendezésellenőrzés, amely mind a 35 nyelven betölti a webhelyet és az alkalmazást, és hibával leáll, ha egy szöveg levágott vagy túlcsordul.
 - A mobil hirdetési azonosítót kérő válaszokat a rendszer megjelöli, és úgy válaszolhat, hogy az azonosítót senki másnak nem küldi el (3.5).
 - A fiókok törlésének ellenőrzőlistája, minden szolgáltatás saját törlőoldalára mutató hivatkozással.
 - [Interaktív demó](/try/hu/) kitalált adatokkal, 35 nyelven.

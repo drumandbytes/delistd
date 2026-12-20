@@ -26,10 +26,15 @@ Một bản phát hành chính, vì cả hai mục dưới đây sẽ trở thà
 
 - **Một hệ thống thiết kế.** Một bộ thành phần và token được ghi chép, một trang hướng dẫn phong cách hiển thị từng thành phần ở mọi trạng thái, và kiểm tra khả năng truy cập trong CI. Giao diện đã có sẵn các phần này; việc này sẽ ghi lại và giữ chúng nhất quán.
 - **Tùy chọn giao diện.** Thêm lựa chọn về cách giao diện trông và hoạt động. Cụ thể là gì vẫn còn bỏ ngỏ; hãy cho chúng tôi biết trong Discussions.
-- **Mac App Store, iPhone và iPad.** Đang tìm hiểu. Một ứng dụng Mac chạy trong sandbox bao quanh giao diện web có thể hạn chế tự động hóa trình duyệt và các lần chạy theo lịch. iPhone và iPad khó hơn: iOS không cho ứng dụng chạy nền như cách Delistd theo dõi hộp thư của bạn, nên đó sẽ là một ứng dụng khác chứ không phải bản chuyển đổi. Hiện tại đây là nghiên cứu.
+- **Mac App Store, iPhone và iPad.** Đang tìm hiểu. Một ứng dụng Mac chạy trong sandbox bao quanh giao diện web có thể hạn chế tự động hóa trình duyệt và các lần chạy theo lịch. iPhone và iPad khó hơn: iOS không cho ứng dụng chạy nền như cách Delistd theo dõi hộp thư của bạn, nên đó sẽ là một ứng dụng khác chứ không phải bản chuyển đổi. Hiện tại đây là nghiên cứu. Bản tải xuống có chữ ký và được công chứng (notarized) ngoài cửa hàng sẽ đến trước; bản thân cửa hàng vẫn chỉ là nghiên cứu.
 
 ## Mới phát hành
 
+- Thư cho Vương quốc Anh và Hồng Kông, để mỗi nước trong 19 nước có luật bảo vệ dữ liệu riêng nhận được thư theo đúng luật của mình (3.7).
+- Thư nhắc khi một nhà môi giới chưa trả lời đến hạn, gồm cả bản KVKK tiếng Thổ Nhĩ Kỳ, và tùy chọn chỉ gửi tên, email và quốc gia của bạn.
+- Phản hồi từ tên miền khác, hoặc từ tên miền phụ của chính nhà môi giới, được ghép với đúng yêu cầu. Phản hồi không khớp với yêu cầu nào được liệt kê để bạn tự gắn một phản hồi vào một nhà môi giới, trong ứng dụng và qua MCP.
+- Thêm nhà môi giới ở Vương quốc Anh, thêm ba cơ quan (Indonesia, Đài Loan, Hồng Kông) và cảnh báo về khiếu nại, như quy tắc nộp đơn của Thổ Nhĩ Kỳ và Nhật Bản, bằng ngôn ngữ của bạn.
+- Kiểm tra bố cục trong CI, tải trang web và ứng dụng ở cả 35 ngôn ngữ và báo lỗi khi văn bản bị cắt hoặc tràn.
 - Các phản hồi yêu cầu ID quảng cáo di động được gắn cờ, và bạn có thể trả lời mà không gửi nó cho ai khác (3.5).
 - Danh sách kiểm tra xóa tài khoản, kèm liên kết tới trang xóa của từng dịch vụ.
 - [Bản demo tương tác](/try/vi/) với dữ liệu hư cấu, bằng 35 ngôn ngữ.

@@ -26,10 +26,15 @@ Een grote release, omdat beide punten hieronder onderdeel worden van het [stabil
 
 - **Een designsysteem.** Een gedocumenteerde set componenten en tokens, een stijlgidspagina die elk onderdeel in elke toestand toont, en een toegankelijkheidscontrole in de CI. De interface heeft de onderdelen al; dit zou ze vastleggen en consistent houden.
 - **Interfacevoorkeuren.** Meer keuzes over hoe de interface eruitziet en zich gedraagt. Welke is nog open; vertel het ons in de Discussions.
-- **Mac App Store, iPhone en iPad.** Wordt onderzocht. Een Mac-app in een sandbox rond de webinterface kan browserautomatisering en geplande runs beperken. iPhone en iPad zijn lastiger: iOS laat een app niet op de achtergrond draaien zoals Delistd uw inbox in de gaten houdt, dus het zou een andere app zijn, geen port. Voorlopig is het onderzoek.
+- **Mac App Store, iPhone en iPad.** Wordt onderzocht. Een Mac-app in een sandbox rond de webinterface kan browserautomatisering en geplande runs beperken. iPhone en iPad zijn lastiger: iOS laat een app niet op de achtergrond draaien zoals Delistd uw inbox in de gaten houdt, dus het zou een andere app zijn, geen port. Voorlopig is het onderzoek. Ondertekende en genotariseerde downloads buiten de Store komen eerst; de Store zelf blijft onderzoek.
 
 ## Recent uitgebracht
 
+- Brieven voor het Verenigd Koninkrijk en Hongkong, zodat elk van de 19 landen met een lokale gegevensbeschermingswet een brief voor de eigen wet krijgt (3.7).
+- Een herinneringsbrief wanneer een broker de termijn heeft laten verstrijken zonder te antwoorden, ook als Turkse KVKK-versie, en een optie om alleen uw naam, e-mailadres en land te versturen.
+- Antwoorden van een ander domein, of van een subdomein van de broker zelf, worden aan het juiste verzoek gekoppeld. Antwoorden die nergens bij passen worden getoond, zodat u er met de hand een bij een broker kunt onderbrengen, in de app en via MCP.
+- Meer Britse brokers, drie extra autoriteiten (Indonesië, Taiwan, Hongkong) en klachtwaarschuwingen, zoals de Turkse en Japanse indieningsregels, in uw eigen taal.
+- Een lay-outcontrole in de CI die de site en de app in alle 35 talen laadt en faalt bij afgekapte of overlopende tekst.
 - Antwoorden die om een mobiel advertentie-ID vragen worden gemarkeerd, en u kunt antwoorden zonder het naar iemand anders te sturen (3.5).
 - De checklist voor het verwijderen van accounts, met een link naar de verwijderpagina van elke dienst.
 - Een [interactieve demo](/try/nl/) met verzonnen gegevens, in 35 talen.

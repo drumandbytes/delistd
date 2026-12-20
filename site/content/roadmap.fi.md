@@ -26,10 +26,15 @@ Pääversio, koska molemmista alla olevista tulee osa [vakaussopimusta](https://
 
 - **Suunnittelujärjestelmä.** Dokumentoitu joukko komponentteja ja tokeneita, tyyliopassivu, joka näyttää jokaisen kaikissa tiloissa, ja saavutettavuustarkistus CI:ssä. Käyttöliittymässä on jo palaset; tämä kirjaisi ne ylös ja pitäisi ne yhdenmukaisina.
 - **Käyttöliittymäasetukset.** Lisää valintoja siitä, miltä käyttöliittymä näyttää ja miten se toimii. Mitkä, on auki; kerro meille Discussions-palstalla.
-- **Mac App Store, iPhone ja iPad.** Selvityksessä. Hiekkalaatikossa toimiva Mac-sovellus verkkokäyttöliittymän ympärillä voisi rajoittaa selainautomaatiota ja ajastettuja ajoja. iPhone ja iPad ovat vaikeampia: iOS ei anna sovelluksen pyöriä taustalla niin kuin Delistd seuraa postilaatikkoasi, joten se olisi eri sovellus eikä siirros. Toistaiseksi tämä on tutkimusta.
+- **Mac App Store, iPhone ja iPad.** Selvityksessä. Hiekkalaatikossa toimiva Mac-sovellus verkkokäyttöliittymän ympärillä voisi rajoittaa selainautomaatiota ja ajastettuja ajoja. iPhone ja iPad ovat vaikeampia: iOS ei anna sovelluksen pyöriä taustalla niin kuin Delistd seuraa postilaatikkoasi, joten se olisi eri sovellus eikä siirros. Toistaiseksi tämä on tutkimusta. Allekirjoitetut ja notarisoidut lataukset Storen ulkopuolella tulevat ensin; itse Store pysyy tutkimuksena.
 
 ## Äskettäin julkaistu
 
+- Kirjeet Yhdistyneelle kuningaskunnalle ja Hongkongille, jotta jokainen 19 maasta, joilla on paikallinen tietosuojalaki, saa kirjeen omaa lakiaan varten (3.7).
+- Muistutuskirje, kun välittäjä ei ole vastannut määräaikaan mennessä, myös turkkilaisena KVKK-versiona, sekä valinta lähettää vain nimesi, sähköpostiosoitteesi ja maasi.
+- Toisesta verkkotunnuksesta tai välittäjän oman verkkotunnuksen aliverkkotunnuksesta tulevat vastaukset yhdistetään oikeaan pyyntöön. Vastaukset, jotka eivät täsmää mihinkään, listataan, jotta voit liittää yhden välittäjälle käsin, sovelluksessa ja MCP:n kautta.
+- Lisää brittiläisiä välittäjiä, kolme viranomaista lisää (Indonesia, Taiwan, Hongkong) sekä valituksen varoitukset, kuten Turkin ja Japanin jättösäännöt, omalla kielelläsi.
+- CI:n ulkoasutarkistus, joka lataa sivuston ja sovelluksen kaikilla 35 kielellä ja epäonnistuu, jos teksti katkeaa tai ylittää reunan.
 - Vastaukset, jotka pyytävät mobiilimainostunnusta, merkitään, ja voit vastata lähettämättä sitä kenellekään muulle (3.5).
 - Tilien poiston tarkistuslista, jossa on linkki jokaisen palvelun omalle poistosivulle.
 - [Interaktiivinen demo](/try/fi/) kuvitteellisilla tiedoilla, 35 kielellä.

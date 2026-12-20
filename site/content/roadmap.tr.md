@@ -26,10 +26,15 @@ Ana sürüm, çünkü aşağıdaki iki madde de [kararlılık sözleşmesinin](h
 
 - **Bir tasarım sistemi.** Belgelenmiş bir bileşen ve token seti, her birini her durumda gösteren bir stil kılavuzu sayfası ve CI'da bir erişilebilirlik denetimi. Arayüzde parçalar zaten var; bu, onları yazıya döker ve tutarlı tutar.
 - **Arayüz tercihleri.** Arayüzün nasıl göründüğü ve davrandığı konusunda daha fazla seçenek. Hangileri olacağı henüz belli değil; Discussions'ta bize yazın.
-- **Mac App Store, iPhone ve iPad.** Araştırılıyor. Web arayüzünün etrafında korumalı alanda çalışan bir Mac uygulaması tarayıcı otomasyonunu ve zamanlanmış çalıştırmaları kısıtlayabilir. iPhone ve iPad daha zor: iOS, bir uygulamanın Delistd'in gelen kutunuzu izlediği gibi arka planda çalışmasına izin vermez, bu yüzden bu bir taşıma değil, farklı bir uygulama olurdu. Şimdilik bu bir araştırma.
+- **Mac App Store, iPhone ve iPad.** Araştırılıyor. Web arayüzünün etrafında korumalı alanda çalışan bir Mac uygulaması tarayıcı otomasyonunu ve zamanlanmış çalıştırmaları kısıtlayabilir. iPhone ve iPad daha zor: iOS, bir uygulamanın Delistd'in gelen kutunuzu izlediği gibi arka planda çalışmasına izin vermez, bu yüzden bu bir taşıma değil, farklı bir uygulama olurdu. Şimdilik bu bir araştırma. Mağaza dışındaki imzalı ve noter onaylı (notarized) indirmeler önce gelir; mağazanın kendisi araştırma olarak kalır.
 
 ## Yakın zamanda yayımlananlar
 
+- Birleşik Krallık ve Hong Kong için mektuplar; böylece yerel veri koruma yasası olan 19 ülkenin her biri kendi yasası için bir mektup alır (3.7).
+- Bir aracı süre sonuna kadar yanıt vermediğinde gönderilen takip mektubu, buna bir Türkçe KVKK sürümü de dahil, ve yalnızca adınızı, e-postanızı ve ülkenizi gönderme seçeneği.
+- Başka bir alan adından ya da aracının kendi alt alan adından gelen yanıtlar doğru talebe eşlenir. Hiçbirine uymayan yanıtlar listelenir; böylece birini elle bir aracıya bağlayabilirsiniz, uygulamada ve MCP üzerinden.
+- Daha fazla Birleşik Krallık aracısı, üç yeni makam daha (Endonezya, Tayvan, Hong Kong) ve Türkiye ile Japonya'nın başvuru kuralları gibi şikâyet uyarıları, kendi dilinizde.
+- CI'da siteyi ve uygulamayı 35 dilin hepsinde yükleyen ve metin kesilirse ya da taşarsa başarısız olan bir yerleşim denetimi.
 - Mobil reklam kimliği isteyen yanıtlar işaretlenir ve kimseye göndermeden yanıtlayabilirsiniz (3.5).
 - Hesap silme kontrol listesi, her hizmetin kendi silme sayfasına bir bağlantıyla.
 - Kurgusal verilerle [etkileşimli bir demo](/try/tr/), 35 dilde.

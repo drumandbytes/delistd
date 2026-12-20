@@ -26,10 +26,15 @@ Ein Hauptrelease, weil beide Punkte unten Teil des [Stabilitätsvertrags](https:
 
 - **Ein Designsystem.** Eine dokumentierte Sammlung von Komponenten und Tokens, eine Styleguide-Seite, die jede Komponente in jedem Zustand zeigt, und eine Barrierefreiheitsprüfung in der CI. Die Oberfläche hat die Bausteine bereits; das würde sie festhalten und einheitlich halten.
 - **Oberflächeneinstellungen.** Mehr Auswahl dazu, wie die Oberfläche aussieht und sich verhält. Welche, ist offen; sagen Sie es uns in den Discussions.
-- **Mac App Store, iPhone und iPad.** Wird erkundet. Eine Mac-App in der Sandbox um die Weboberfläche könnte Browser-Automatisierung und geplante Läufe einschränken. iPhone und iPad sind schwieriger: iOS lässt eine App nicht so im Hintergrund laufen, wie Delistd Ihr Postfach beobachtet, es wäre also eine andere App und keine Portierung. Vorerst ist das Recherche.
+- **Mac App Store, iPhone und iPad.** Wird erkundet. Eine Mac-App in der Sandbox um die Weboberfläche könnte Browser-Automatisierung und geplante Läufe einschränken. iPhone und iPad sind schwieriger: iOS lässt eine App nicht so im Hintergrund laufen, wie Delistd Ihr Postfach beobachtet, es wäre also eine andere App und keine Portierung. Vorerst ist das Recherche. Signierte und notarisierte Downloads außerhalb des Stores kommen zuerst; der Store selbst bleibt Recherche.
 
 ## Kürzlich veröffentlicht
 
+- Briefe für das Vereinigte Königreich und Hongkong, sodass jedes der 19 Länder mit einem lokalen Datenschutzgesetz einen Brief für sein eigenes Gesetz erhält (3.7).
+- Ein Nachfassbrief, wenn ein Broker bis zur Frist nicht geantwortet hat, auch als türkische KVKK-Fassung, und eine Option, nur Name, E-Mail und Land zu senden.
+- Antworten von einer anderen Domain oder von einer Subdomain des Brokers werden der richtigen Anfrage zugeordnet. Antworten ohne Zuordnung werden aufgelistet, sodass Sie sie von Hand einem Broker zuordnen können, in der App und über MCP.
+- Mehr Broker aus dem Vereinigten Königreich, drei weitere Behörden (Indonesien, Taiwan, Hongkong) und Beschwerdehinweise, etwa zu den türkischen und japanischen Einreichungsregeln, in Ihrer Sprache.
+- Eine Layoutprüfung in der CI, die die Website und die App in allen 35 Sprachen lädt und bei abgeschnittenem oder überlaufendem Text fehlschlägt.
 - Antworten, die nach einer mobilen Werbe-ID fragen, werden markiert, und Sie können antworten, ohne sie an jemand anderen zu senden (3.5).
 - Die Checkliste zum Löschen von Konten, mit einem Link zur Löschseite jedes Dienstes.
 - Eine [interaktive Demo](/try/de/) mit erfundenen Daten, in 35 Sprachen.

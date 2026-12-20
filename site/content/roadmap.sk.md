@@ -26,10 +26,15 @@ Hlavné vydanie, pretože oba body nižšie sa stanú súčasťou [zmluvy o stab
 
 - **Dizajnový systém.** Zdokumentovaná sada komponentov a tokenov, stránka so štýlovým sprievodcom, ktorá ukáže každý vo všetkých stavoch, a kontrola prístupnosti v CI. Rozhranie už má potrebné diely; toto by ich zapísalo a udržalo jednotné.
 - **Predvoľby rozhrania.** Viac volieb, ako rozhranie vyzerá a správa sa. Ktoré, je otvorené; napíšte nám v Discussions.
-- **Mac App Store, iPhone a iPad.** Skúma sa. Mac aplikácia v izolovanom prostredí okolo webového rozhrania môže obmedziť automatizáciu prehliadača a plánované spustenia. iPhone a iPad sú ťažšie: iOS nedovolí aplikácii bežať na pozadí tak, ako Delistd stráži vašu schránku, takže by šlo o inú aplikáciu, nie o port. Zatiaľ je to výskum.
+- **Mac App Store, iPhone a iPad.** Skúma sa. Mac aplikácia v izolovanom prostredí okolo webového rozhrania môže obmedziť automatizáciu prehliadača a plánované spustenia. iPhone a iPad sú ťažšie: iOS nedovolí aplikácii bežať na pozadí tak, ako Delistd stráži vašu schránku, takže by šlo o inú aplikáciu, nie o port. Zatiaľ je to výskum. Najprv prídu podpísané a notarizované stiahnutia mimo Store; samotný Store zostáva výskumom.
 
 ## Nedávno vydané
 
+- Listy pre Spojené kráľovstvo a Hongkong, aby každá z 19 krajín s miestnym zákonom o ochrane údajov dostala list pre svoj vlastný zákon (3.7).
+- Upomínací list, keď sprostredkovateľ do lehoty neodpovedal, vrátane tureckej verzie pre KVKK, a voľba odoslať iba vaše meno, e-mail a krajinu.
+- Odpovede z inej domény alebo zo subdomény samotného sprostredkovateľa sa priradia k správnej žiadosti. Odpovede, ktoré nikam nepatria, sa vypíšu, takže môžete jednu ručne priradiť k sprostredkovateľovi, v aplikácii aj cez MCP.
+- Viac britských sprostredkovateľov, ďalšie tri úrady (Indonézia, Taiwan, Hongkong) a upozornenia k sťažnostiam, napríklad turecké a japonské pravidlá podania, vo vašom jazyku.
+- Kontrola rozloženia v CI, ktorá načíta web aj aplikáciu vo všetkých 35 jazykoch a zlyhá pri orezanom alebo pretekajúcom texte.
 - Odpovede žiadajúce mobilné reklamné ID sa označujú a môžete odpovedať bez toho, aby ste ho poslali komukoľvek inému (3.5).
 - Kontrolný zoznam na zmazanie účtov s odkazom na vlastnú stránku každej služby na zmazanie účtu.
 - [Interaktívna ukážka](/try/sk/) s vymyslenými údajmi, v 35 jazykoch.

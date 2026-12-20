@@ -26,10 +26,15 @@ Une version majeure, car les deux points ci-dessous entrent dans le [contrat de 
 
 - **Un système de design.** Un ensemble documenté de composants et de jetons, une page de guide de style qui montre chacun dans tous ses états, et un contrôle d'accessibilité dans la CI. L'interface a déjà les pièces ; il s'agirait de les écrire et de les garder cohérentes.
 - **Préférences d'interface.** Plus de choix sur l'apparence et le comportement de l'interface. Lesquels reste ouvert ; dites-le-nous dans les Discussions.
-- **Mac App Store, iPhone et iPad.** En exploration. Une app Mac en bac à sable autour de l'interface web pourrait limiter l'automatisation du navigateur et les exécutions planifiées. L'iPhone et l'iPad sont plus difficiles : iOS ne laisse pas une app tourner en arrière-plan comme Delistd surveille votre boîte, ce serait donc une autre app, pas un portage. Pour l'instant, c'est de la recherche.
+- **Mac App Store, iPhone et iPad.** En exploration. Une app Mac en bac à sable autour de l'interface web pourrait limiter l'automatisation du navigateur et les exécutions planifiées. L'iPhone et l'iPad sont plus difficiles : iOS ne laisse pas une app tourner en arrière-plan comme Delistd surveille votre boîte, ce serait donc une autre app, pas un portage. Pour l'instant, c'est de la recherche. Les téléchargements signés et notarisés hors du Store passent en premier ; le Store lui-même reste de la recherche.
 
 ## Sorti récemment
 
+- Des lettres pour le Royaume-Uni et Hong Kong : chacun des 19 pays dotés d'une loi locale de protection des données reçoit ainsi une lettre pour sa propre loi (3.7).
+- Une lettre de relance quand un courtier n'a pas répondu à l'échéance, y compris une version turque pour la KVKK, et une option pour n'envoyer que votre nom, votre e-mail et votre pays.
+- Les réponses venant d'un autre domaine, ou d'un sous-domaine de celui du courtier, sont rattachées à la bonne demande. Les réponses qui ne correspondent à rien sont listées, pour que vous puissiez en classer une sous un courtier à la main, dans l'app et via MCP.
+- Plus de courtiers britanniques, trois autorités de plus (Indonésie, Taïwan, Hong Kong) et des avertissements de plainte, comme les règles de dépôt turques et japonaises, dans votre langue.
+- Un contrôle de mise en page dans la CI qui charge le site et l'app dans les 35 langues et échoue si un texte est coupé ou déborde.
 - Les réponses qui demandent un identifiant publicitaire mobile sont signalées, et vous pouvez répondre sans l'envoyer à qui que ce soit d'autre (3.5).
 - La liste de suppression de comptes, avec un lien vers la page de suppression de chaque service.
 - Une [démo interactive](/try/fr/) avec des données fictives, en 35 langues.
