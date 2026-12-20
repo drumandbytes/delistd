@@ -6,7 +6,9 @@ package history
 import (
 	"database/sql"
 	"fmt"
+	"strings"
 	"time"
+	"unicode"
 )
 
 // Listing checks are the person's own observations of whether a broker still
@@ -21,6 +23,9 @@ const (
 	// MaxCheckNote is the longest note, in characters.
 	MaxCheckNote = 200
 )
+
+// ErrNoteTooLong is returned by AddListingCheck for a note over MaxCheckNote characters.
+var ErrNoteTooLong = fmt.Errorf("note is longer than %d characters", MaxCheckNote)
 
 // ListingCheck is one row of the log.
 type ListingCheck struct {
@@ -45,14 +50,20 @@ func (s *Store) migrateListingChecks() error {
 	return err
 }
 
-// AddListingCheck appends a result for one broker. The note is trimmed and
-// limited to MaxCheckNote characters.
+// AddListingCheck appends a result for one broker. The note is stripped of
+// control characters, trimmed and limited to MaxCheckNote characters.
 func (s *Store) AddListingCheck(profileID, brokerID, result, note string) error {
 	if !IsCheckResult(result) {
 		return fmt.Errorf("unknown listing result %q", result)
 	}
-	if r := []rune(note); len(r) > MaxCheckNote {
-		return fmt.Errorf("note is longer than %d characters", MaxCheckNote)
+	note = strings.TrimSpace(strings.Map(func(c rune) rune {
+		if unicode.IsControl(c) {
+			return -1
+		}
+		return c
+	}, note))
+	if len([]rune(note)) > MaxCheckNote {
+		return ErrNoteTooLong
 	}
 	_, err := s.exec(`INSERT INTO listing_checks (profile_id, broker_id, result, checked_at, note) VALUES (?, ?, ?, ?, ?)`,
 		normalizeProfileID(profileID), brokerID, result, time.Now().UTC(), note)

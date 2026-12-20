@@ -4,10 +4,9 @@
 package web
 
 import (
+	"errors"
 	"net/http"
 	"slices"
-	"strings"
-	"unicode"
 
 	"github.com/go-chi/chi/v5"
 
@@ -35,23 +34,17 @@ func (s *Server) handleAPIListingCheck(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Unknown result", http.StatusBadRequest)
 		return
 	}
-	note := strings.TrimSpace(strings.Map(func(c rune) rune {
-		if unicode.IsControl(c) {
-			return -1
-		}
-		return c
-	}, r.FormValue("note")))
-	if len([]rune(note)) > history.MaxCheckNote {
-		http.Error(w, "Note is too long", http.StatusBadRequest)
-		return
-	}
 	id := s.activeProfile(r).ID
 	st, err := s.historyStore.GetBrokerStatus(id, b.ID)
 	if err != nil || st.TotalSent == 0 || !slices.Contains(checkCategories, b.Category) {
 		http.Error(w, "Checks are only for people-search brokers you contacted", http.StatusBadRequest)
 		return
 	}
-	if err := s.historyStore.AddListingCheck(id, b.ID, result, note); err != nil {
+	if err := s.historyStore.AddListingCheck(id, b.ID, result, r.FormValue("note")); err != nil {
+		if errors.Is(err, history.ErrNoteTooLong) {
+			http.Error(w, "Note is too long", http.StatusBadRequest)
+			return
+		}
 		http.Error(w, "Failed to record: "+err.Error(), http.StatusInternalServerError)
 		return
 	}

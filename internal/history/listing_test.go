@@ -4,6 +4,8 @@
 package history
 
 import (
+	"encoding/json"
+	"errors"
 	"strings"
 	"testing"
 	"time"
@@ -42,6 +44,26 @@ func TestListingChecksValidation(t *testing.T) {
 	}
 	if err := s.AddListingCheck("", "acme", CheckListed, strings.Repeat("é", MaxCheckNote)); err != nil {
 		t.Errorf("note of exactly %d characters: %v", MaxCheckNote, err)
+	}
+}
+
+func TestListingCheckNoteSanitized(t *testing.T) {
+	s := newTestStore(t)
+	if err := s.AddListingCheck("", "acme", CheckListed, " a\nb\x1b[31mc\t "); err != nil {
+		t.Fatal(err)
+	}
+	if err := s.AddListingCheck("", "acme", CheckListed, strings.Repeat("x", MaxCheckNote)+"\n"); err != nil {
+		t.Errorf("control characters must not count toward the limit: %v", err)
+	}
+	if err := s.AddListingCheck("", "acme", CheckListed, strings.Repeat("x", MaxCheckNote+1)); !errors.Is(err, ErrNoteTooLong) {
+		t.Errorf("over-long note: got %v, want ErrNoteTooLong", err)
+	}
+	all, err := s.ListingChecks("", "acme")
+	if err != nil || len(all) != 2 || all[0].Note != "ab[31mc" {
+		t.Fatalf("stored = %+v, %v", all, err)
+	}
+	if b, _ := json.Marshal(all[0]); strings.ContainsAny(string(b), "\x1b") || strings.Contains(string(b), `\u001b`) {
+		t.Errorf("export JSON carries a control character: %s", b)
 	}
 }
 
