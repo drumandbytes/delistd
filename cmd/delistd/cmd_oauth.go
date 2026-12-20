@@ -4,6 +4,7 @@
 package main
 
 import (
+	"cmp"
 	"context"
 	"errors"
 	"fmt"
@@ -87,12 +88,12 @@ func runOAuthLogin(ctx context.Context, out io.Writer, path, clientID, email str
 		return fmt.Errorf("failed to load config (run `delistd init` first): %w", err)
 	}
 	if clientID == "" {
-		clientID = firstNonEmpty(cfg.Email.SMTP.ClientID, cfg.Inbox.ClientID)
+		clientID = cmp.Or(cfg.Email.SMTP.ClientID, cfg.Inbox.ClientID)
 	}
 	if config.OAuthClientID(clientID) == "" {
 		return fmt.Errorf("a client id is required: pass --client-id (see docs/outlook.md for how to register the app)")
 	}
-	email = strings.TrimSpace(firstNonEmpty(email, cfg.Email.From))
+	email = strings.TrimSpace(cmp.Or(email, cfg.Email.From))
 	if email == "" {
 		return fmt.Errorf("no address to sign in: pass --email")
 	}
@@ -128,13 +129,4 @@ func runOAuthLogin(ctx context.Context, out io.Writer, path, clientID, email str
 	}
 	_, _ = fmt.Fprintf(out, "Signed in as %s. Sending and the inbox now use this sign-in.\n", email)
 	return nil
-}
-
-func firstNonEmpty(vals ...string) string {
-	for _, v := range vals {
-		if v != "" {
-			return v
-		}
-	}
-	return ""
 }
