@@ -8,6 +8,8 @@ Ja brokeris pārkāpj likumā noteikto termiņu vai atsakās bez pamatota
 iemesla, varat vērsties pie savas valsts regulatora. `delistd export` norāda
 jūsu profila valsts iestādi un uzskaita brokerus, kuru termiņš ir nokavēts.
 
+Sarakstā ir 58 iestādes: 30 ES/EEZ, Apvienotās Karalistes iestāde, piecas Ziemeļamerikā (tostarp Kalifornijā un Kolorādo) un 22 citur.
+
 - **ES / EEZ**: saskaņā ar VDAR 77. pantu sūdzību varat iesniegt iestādē tur,
   kur dzīvojat, kur strādājat vai kur noticis pārkāpums. Skatiet arī
   [Kad brokeris jūs ignorē](/lv/guides/when-a-broker-ignores-you/).

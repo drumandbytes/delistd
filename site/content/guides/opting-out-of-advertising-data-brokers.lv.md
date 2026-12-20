@@ -3,7 +3,7 @@ title: "Atteikšanās no reklāmas datu brokeriem"
 description: "Reklāmtehnoloģiju un datu papildināšanas brokeru garā aste, kas pērk un pārdod jūsu ierīču ID un kontaktinformāciju, un kāpēc viens labi uzrakstīts e-pasts aptver lielāko daļu no tiem."
 ---
 
-Lielākā daļa [brokeru katalogā](/brokers/) iekļauto uzņēmumu nav cilvēku
+Lielākā daļa [brokeru katalogā](/lv/brokers/) iekļauto uzņēmumu nav cilvēku
 meklēšanas vietnes; tie ir **reklāmas un datu papildināšanas brokeri**: tie
 pērk, bagātina un tālāk pārdod mārketinga profilus (intereses, pirkšanas
 nolūku, aptuveno atrašanās vietu, mājsaimniecības raksturojumu) reklāmdevējiem
@@ -35,6 +35,6 @@ kuriem attiecas ASV štatu likumi, tāda arvien biežāk ir.
 ## Ierīču / reklāmas ID
 
 Brokeriem, kas atzīmēti kā **device-id-only**, noderīgākā darbība nav e-pasts;
-tā ir reklāmas identifikatora atiestatīšana tālrunī (iOS: Settings → Privacy →
-Tracking / Apple Advertising; Android: Settings → Privacy → Ads) un atteikšanās
+tā ir reklāmas identifikatora atiestatīšana tālrunī (iOS: Settings → Privacy &
+Security → Tracking / Apple Advertising; Android: Iestatījumi → Konfidencialitāte → Reklāmas) un atteikšanās
 no reklāmu personalizēšanas. Sīkāka informācija ir šajās lapās.
