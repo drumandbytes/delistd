@@ -61,7 +61,7 @@ Yli 1 300: versiossa 3.2 merkintöjä on 1 346. Niistä 1 069:llä on sähköpos
 
 ### Mikä kirje lähetetään?
 
-Maasi mukainen: GDPR-kirje EU:ssa, ETA:ssa ja Yhdistyneessä kuningaskunnassa, muualla valitsemasi pohja. Kalifornialla ja Coloradolla on omat kirjeensä (CCPA ja Colorado Privacy Act), ja Brasilia, Meksiko, Argentiina ja Etelä-Afrikka saavat oman lakinsa mukaisen kirjeen. Katso [kirjeet ja viranomaiset](/templates/).
+Maasi mukainen: GDPR-kirje EU:ssa, ETA:ssa ja Yhdistyneessä kuningaskunnassa, muualla valitsemasi pohja. Kalifornialla ja Coloradolla on omat kirjeensä (CCPA ja Colorado Privacy Act), ja jokainen niistä 18 maasta, joilla on oma tietosuojalaki, Brasiliasta, Meksikosta ja Argentiinasta Japaniin, Turkkiin, Saudi-Arabiaan ja Singaporeen, saa oman lakinsa mukaisen kirjeen. Katso [kirjeet ja viranomaiset](/templates/).
 
 ### Mitä kieliä tuetaan?
 
