@@ -9,16 +9,16 @@ Tre olika saker finns under det här namnet, och svaren skiljer sig mycket åt: 
 
 ## Verktyget
 
-Delistd körs på din egen dator. Din profil, de brokers du kontaktat och varje
+Delistd körs på din egen dator. Din profil, de datamäklare du kontaktat och varje
 svar du fått stannar i en lokal databas på den datorn. Raderingsbegäranden går
-direkt från ditt e-postkonto till brokern.
+direkt från ditt e-postkonto till datamäklaren.
 
 Ingenting skickas till oss. Det finns inget konto, ingen synkronisering, ingen
 telemetri och ingen server från oss i kedjan. Vi kan inte säga hur många som
-använder Delistd eller vilka brokers de har skrivit till, eftersom vi aldrig
+använder Delistd eller vilka datamäklare de har skrivit till, eftersom vi aldrig
 får något av det.
 
-Det är inget löfte om våra avsikter; det är en egenskap hos hur verktyget är
+Det följer av hur verktyget är
 byggt, och du kan kontrollera det i källkoden.
 
 ### Vad som lämnar din maskin
@@ -62,7 +62,7 @@ Ett personuppgiftsbiträde är inblandat när du får den här sidan levererad:
 
 ## Betald installation och support
 
-Verktyget och den här webbplatsen ser aldrig dina inloggningsuppgifter eller dina brokersvar. Om du ber [Drumandbytes OÜ](/sv/support/) om en offert, eller betalar för installationshjälp, är det ett separat förhållande, och Drumandbytes OÜ (Estland, uppgifter nedan) är personuppgiftsansvarig för det som det innebär.
+Verktyget och den här webbplatsen ser aldrig dina inloggningsuppgifter eller dina svar från datamäklare. Om du ber [Drumandbytes OÜ](/sv/support/) om en offert, eller betalar för installationshjälp, är det ett separat förhållande, och Drumandbytes OÜ (Estland, uppgifter nedan) är personuppgiftsansvarig för det som det innebär.
 
 Vad vi samlar in från dig: ditt namn och din e-postadress, det du berättar om din uppsättning (operativsystem, land, e-postleverantör), din valda tid och faktureringsuppgifterna på en faktura. Du behöver lämna dem för att vi ska kunna offerera och utföra arbetet.
 
@@ -72,7 +72,7 @@ Vad vi samlar in från dig: ditt namn och din e-postadress, det du berättar om 
 | Korrespondens med kunder | För att ge dig support och hantera eventuella krav | Upp till tre år efter arbetet, därefter raderas den |
 | Faktureringsuppgifter på en faktura | För att fakturera dig och uppfylla våra bokföringsskyldigheter | Sju år, enligt vad den estniska bokföringslagen kräver |
 
-Live-sessioner spelas inte in. Under en session kan vi se din skärm, som kan visa din profil eller brokersvar, men vi sparar inget av det. Du skriver brevlådans lösenord på din egen dator; vi får det aldrig, skriver inte ned det och behåller ingen åtkomst till din maskin efteråt.
+Live-sessioner spelas inte in. Under en session kan vi se din skärm, som kan visa din profil eller svar från datamäklare, men vi sparar inget av det. Du skriver brevlådans lösenord på din egen dator; vi får det aldrig, skriver inte ned det och behåller ingen åtkomst till din maskin efteråt.
 
 Vilka andra som hanterar uppgifterna: Vi använder några leverantörer för detta, och de agerar enligt våra instruktioner:
 

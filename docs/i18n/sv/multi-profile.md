@@ -2,7 +2,7 @@
 
 # Flera profiler
 
-En installation kan skicka och spåra raderingsbegäranden för mer än en identitet (en make eller maka, en familjemedlem) från samma konfiguration, broker-lista och inkorg, där varje profils historik, pipeline-status och utskicksjobb hålls åtskilda. De flesta installationer behöver bara den profil som `delistd init` skapar; allt nedan spelar roll först när du kör `delistd profile add`.
+En installation kan skicka och spåra raderingsbegäranden för mer än en identitet (en make eller maka, en familjemedlem) från samma konfiguration, datamäklarlista och inkorg, där varje profils historik, pipeline-status och utskicksjobb hålls åtskilda. De flesta installationer behöver bara den profil som `delistd init` skapar; allt nedan spelar roll först när du kör `delistd profile add`.
 
 En installation med en enda profil behöver inga ändringar. `config.Load` flyttar ett äldre `profile:`-block på högsta nivån (före 0.11) till `profiles:` som `id: default` och behåller originalet som `config.yaml.1x.bak`. I historiken lades kolumnen `profile_id TEXT NOT NULL DEFAULT 'default'` till i `removal_requests`, `broker_responses` och `pending_tasks`, vilket fyller i alla gamla rader; `TestMigrationBackfillsExistingRowsToDefaultProfile` kontrollerar det.
 
@@ -24,7 +24,7 @@ Koden finns i `internal/config/profiles.go` och `mail.go`.
 
 ### E-postkonton per profil
 
-Som standard delar varje profil blocken `email:` (SMTP) och `inbox:` (IMAP) på högsta nivån. En profil kan i stället ange ett eget `mail:`-block, så att varje persons begäranden inte hopar sig på en enda adress, vilket sänker gränserna per broker och gör svar lättare att tillskriva ([#75](https://github.com/drumandbytes/delistd/issues/75)):
+Som standard delar varje profil blocken `email:` (SMTP) och `inbox:` (IMAP) på högsta nivån. En profil kan i stället ange ett eget `mail:`-block, så att varje persons begäranden inte hopar sig på en enda adress, vilket sänker gränserna per mäklare och gör svar lättare att tillskriva ([#75](https://github.com/drumandbytes/delistd/issues/75)):
 
 ```yaml
 profiles:
@@ -49,7 +49,7 @@ Vartdera fältet är valfritt: en profil kan skicka från sitt eget konto och ä
 
 Nästan varje `history.Store`-metod tar ett `profileID` och filtrerar på det. En är medvetet global, `GetAllBrokerResponses`, eftersom den verkar på den enda delade inkorgen.
 
-**Delad inkorg.** En brevlåda som delas av flera profiler bär alla deras svar tillsammans, så ett svar tillskrivs den profil som faktiskt mejlade den brokern, inte den profil som är aktiv i sessionen som gör skanningen. `Store.ResolveProfileForReply(brokerID, refs)` letar först efter den `removal_requests`-rad vars `Message-ID` svaret citerar (`In-Reply-To`, sedan `References`, skiftlägesokänsligt, vinkelparenteser ignoreras). Bara när ingen matchar faller den tillbaka på `ResolveProfileForBroker`, den senaste begäran till den brokern över alla profiler (sedan `default`). `inbox.RecordReply` anropar den per mejl innan det klassificerade svaret lagras. Två profiler som skrivit till samma broker får därför var sitt svar när det citerar deras meddelande.
+**Delad inkorg.** En brevlåda som delas av flera profiler bär alla deras svar tillsammans, så ett svar tillskrivs den profil som faktiskt mejlade den mäklaren, inte den profil som är aktiv i sessionen som gör skanningen. `Store.ResolveProfileForReply(brokerID, refs)` letar först efter den `removal_requests`-rad vars `Message-ID` svaret citerar (`In-Reply-To`, sedan `References`, skiftlägesokänsligt, vinkelparenteser ignoreras). Bara när ingen matchar faller den tillbaka på `ResolveProfileForBroker`, den senaste begäran till den mäklaren över alla profiler (sedan `default`). `inbox.RecordReply` anropar den per mejl innan det klassificerade svaret lagras. Två profiler som skrivit till samma mäklare får därför var sitt svar när det citerar deras meddelande.
 
 **Delad dagsgräns.** Leverantörens utskicksgräns tillhör kontot, så `options.daily_send_limit` räknas per brevlåda: `Config.MailboxProfileIDs` listar varje profil som skickar via samma SMTP-värd och användarnamn (skiftlägesokänsligt), och `send` räknar de senaste 24 timmarnas utskick från alla dessa. En profil med eget `mail.email`-konto räknar bara sig själv. Mejl om kontoradering räknas in i samma summa. Profiler som delar ett konto delar därför en gräns, inte en var.
 
