@@ -4,11 +4,12 @@
 package testenv
 
 import (
+	"cmp"
 	"os"
 	"os/exec"
 	"path/filepath"
 	"runtime"
-	"sort"
+	"slices"
 )
 
 // ChromePath finds a Chrome or Chromium for the browser tests: $DELISTD_TEST_CHROME,
@@ -40,7 +41,7 @@ func ChromePath() string {
 	}
 	for _, pat := range patterns {
 		matches, _ := filepath.Glob(pat)
-		sort.Sort(sort.Reverse(sort.StringSlice(matches))) // newest Playwright build first
+		slices.SortFunc(matches, func(a, b string) int { return cmp.Compare(b, a) }) // newest Playwright build first
 		for _, m := range matches {
 			if st, err := os.Stat(m); err == nil && !st.IsDir() {
 				return m

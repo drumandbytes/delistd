@@ -10,7 +10,7 @@ import (
 	"fmt"
 	"github.com/drumandbytes/delistd/internal/country"
 	"html/template"
-	"sort"
+	"slices"
 	"strings"
 	"time"
 
@@ -281,7 +281,7 @@ func Build(
 		be.PipelineSetBy = latestActor
 
 		resp := responsesByBroker[brokerID]
-		sort.SliceStable(resp, func(i, j int) bool { return resp[i].ReceivedAt.Before(resp[j].ReceivedAt) })
+		slices.SortStableFunc(resp, func(a, b history.BrokerResponse) int { return a.ReceivedAt.Compare(b.ReceivedAt) })
 		var lastAnswer time.Time // newest substantive reply
 		for _, r := range resp {
 			be.Responses = append(be.Responses, ResponseEvidence{
@@ -304,7 +304,7 @@ func Build(
 			// The clock runs from the first send after the last substantive reply
 			// (the first send overall if none): an automatic resend after the
 			// cooldown repeats the request, it does not grant a fresh deadline.
-			sort.SliceStable(sends, func(i, j int) bool { return sends[i].SentAt.Before(sends[j].SentAt) })
+			slices.SortStableFunc(sends, func(a, b history.Record) int { return a.SentAt.Compare(b.SentAt) })
 			anchor, answered := sends[0], false
 			if !lastAnswer.IsZero() {
 				answered = true
