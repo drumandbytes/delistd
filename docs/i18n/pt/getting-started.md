@@ -129,7 +129,7 @@ O **Enviar a todos** envia e-mail aos corretores que aceitam pedidos por e-mail 
 
 Alguns corretores respondem com uma ligação para clicar ou um formulário para preencher. O Delistd lista-os na página **Fluxo**, para que possa ver o que precisa de si. As [respostas dos corretores](broker-replies.md) explicam o que significa cada tipo de resposta.
 
-O seu país determina a carta. Os perfis da UE e do EEE enviam a carta RGPD, e no idioma do corretor quando existe tradução. Os 18 países com carta de lei local, do Reino Unido, Brasil e México à Turquia, Arábia Saudita e Singapura, recebem uma carta escrita para a sua própria lei (a carta do UK GDPR está em inglês), e os residentes no Colorado podem escolher a carta do Colorado Privacy Act em **Definições**. O [templates.md](templates.md) tem a lista.
+O seu país determina a carta. Os perfis da UE e do EEE enviam a carta RGPD, e no idioma do corretor quando existe tradução. Os 19 países com carta de lei local, do Reino Unido, Brasil e México à Turquia, Arábia Saudita e Singapura, recebem uma carta escrita para a sua própria lei (a carta do UK GDPR está em inglês), e os residentes no Colorado podem escolher a carta do Colorado Privacy Act em **Definições**. O [templates.md](templates.md) tem a lista.
 
 Os corretores voltam a listar as pessoas com o tempo, por isso repita a cada poucas semanas. Para que o Delistd o faça automaticamente, abra **Definições → Automação** e instale a agenda.
 

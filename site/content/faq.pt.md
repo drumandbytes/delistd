@@ -61,7 +61,7 @@ Mais de 1300: 1346 entradas na versão 3.2. 1069 têm um endereço de e-mail par
 
 ### Que carta é enviada?
 
-A do seu país: a carta do RGPD para a UE, o EEE e o Reino Unido, e o modelo que escolher nos restantes casos. A Califórnia e o Colorado têm as suas (CCPA e Colorado Privacy Act), e cada um dos 18 países com uma lei local de proteção de dados, do Brasil, México e Argentina ao Japão, Turquia, Arábia Saudita e Singapura, recebe uma carta redigida segundo a sua própria lei. Veja [cartas e autoridades](/templates/).
+A do seu país: a carta do RGPD para a UE, o EEE e o Reino Unido, e o modelo que escolher nos restantes casos. A Califórnia e o Colorado têm as suas (CCPA e Colorado Privacy Act), e cada um dos 19 países com uma lei local de proteção de dados, do Brasil, México e Argentina ao Japão, Turquia, Arábia Saudita e Singapura, recebe uma carta redigida segundo a sua própria lei. Veja [cartas e autoridades](/templates/).
 
 ### Que idiomas são suportados?
 

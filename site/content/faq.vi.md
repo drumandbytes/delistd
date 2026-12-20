@@ -61,7 +61,7 @@ Hơn 1.300: 1.346 mục ở phiên bản 3.2. 1.069 mục có địa chỉ email
 
 ### Thư nào được gửi đi?
 
-Thư dành cho quốc gia của bạn: thư GDPR cho EU, EEA và Vương quốc Anh, còn các nơi khác dùng mẫu thư bạn đã chọn. California và Colorado có mẫu riêng (CCPA và Đạo luật Quyền riêng tư Colorado), còn mỗi quốc gia trong 18 quốc gia có luật bảo vệ dữ liệu riêng, từ Brazil, Mexico và Argentina đến Nhật Bản, Thổ Nhĩ Kỳ, Ả Rập Xê Út và Singapore, nhận thư theo luật của chính nước mình. Xem [thư yêu cầu và cơ quan có thẩm quyền](/templates/).
+Thư dành cho quốc gia của bạn: thư GDPR cho EU, EEA và Vương quốc Anh, còn các nơi khác dùng mẫu thư bạn đã chọn. California và Colorado có mẫu riêng (CCPA và Đạo luật Quyền riêng tư Colorado), còn mỗi quốc gia trong 19 quốc gia có luật bảo vệ dữ liệu riêng, từ Brazil, Mexico và Argentina đến Nhật Bản, Thổ Nhĩ Kỳ, Ả Rập Xê Út và Singapore, nhận thư theo luật của chính nước mình. Xem [thư yêu cầu và cơ quan có thẩm quyền](/templates/).
 
 ### Delistd hỗ trợ những ngôn ngữ nào?
 
