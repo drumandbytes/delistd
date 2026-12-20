@@ -15,7 +15,7 @@ Sí. La herramienta, la lista de corredores y la documentación tienen licencia 
 
 ### ¿Adónde van mis datos?
 
-Sus datos permanecen en su computadora. Las solicitudes van de su cuenta de correo a los corredores, que es el objetivo de la herramienta. Nada llega al proyecto Delistd: ni cuenta, ni sincronización, ni telemetría. La [página de privacidad](/es-419/privacy/) da los detalles.
+Sus datos permanecen en su computadora. Las solicitudes van de su cuenta de correo a los corredores. Nada llega al proyecto Delistd: ni cuenta, ni sincronización, ni telemetría. La [página de privacidad](/es-419/privacy/) da los detalles.
 
 ### ¿Necesito conocimientos técnicos?
 
@@ -25,7 +25,7 @@ No. La [guía paso a paso](/docs/) está escrita para personas que nunca han usa
 
 ### ¿Qué necesito?
 
-Un computadora con macOS, Windows o Linux (no es una aplicación para el celular), una dirección de correo desde la que enviar y su nombre y, a ser posible, su dirección postal, porque los corredores usan esos datos para localizar sus registros.
+Una computadora con macOS, Windows o Linux (no es una aplicación para el celular), una dirección de correo desde la que enviar y su nombre y, a ser posible, su dirección postal, porque los corredores usan esos datos para localizar sus registros.
 
 ### ¿Por qué una contraseña de aplicación y no mi contraseña habitual?
 
@@ -47,17 +47,67 @@ No todos, y nadie puede prometer que lo harán. Algunos actúan con rapidez, otr
 
 ### ¿Cuánto tarda?
 
-Según el RGPD, un corredor debe responder en un mes, plazo que puede ampliarse en casos complejos. La ley de California permite 45 días. Las respuestas llegan a lo largo de semanas, así que el primer envío es el comienzo, no el final.
+Según el RGPD, un corredor debe responder en un mes, plazo que puede ampliarse en casos complejos. La ley de California permite 45 días. Las respuestas llegan a lo largo de semanas, así que cuente con tener que reenviar.
 
 ### ¿Delistd encuentra dónde están mis datos?
 
 No. Envía solicitudes a los corredores de su lista. No busca sus datos en la web y no puede comprobar que un corredor haya eliminado realmente algo, solo registrar lo que dijo.
 
+## La lista y las cartas
+
+### ¿Cuántos corredores hay en la lista?
+
+Más de 1.300: 1.346 entradas en la versión 3.2. 1.069 tienen una dirección de correo a la que Delistd envía. 277 no tienen ninguna: 228 de ellas tienen un formulario de exclusión que usted completa por su cuenta, y 49 no tienen hoy ninguna vía que funcione. Unas 230 entradas solo conservan datos de un país y se omiten para los perfiles de otros países. Hay una lista más pequeña, comprobada a mano, de 81 corredores, disponible con `send --list verified`. El [directorio de corredores](/es-419/brokers/) los muestra todos.
+
+### ¿Qué carta se envía?
+
+La de su país: la carta del RGPD para la UE, el EEE y el Reino Unido, y la plantilla que usted haya elegido en los demás casos. California y Colorado tienen las suyas (la CCPA y la Colorado Privacy Act), y Brasil, México, Argentina y Sudáfrica reciben una carta conforme a su propia ley. Véase [cartas y autoridades](/templates/).
+
+### ¿Qué idiomas admite?
+
+La interfaz está disponible en 35 idiomas. Las cartas del RGPD se envían en el idioma del corredor cuando existe traducción (24 idiomas, incluido el inglés), y las cartas de reclamación se redactan en 24. Véase [idiomas](/languages/).
+
+### ¿Ante quién reclamo si un corredor me ignora?
+
+Ante su autoridad de protección de datos. Delistd recoge 58 en todo el mundo, y `delistd export` y `delistd complaint` usan la de su país. Véase [cuando un corredor lo ignora](/es-419/guides/when-a-broker-ignores-you/).
+
+### ¿Puedo fiarme de una respuesta que dice que mis datos se han eliminado?
+
+Solo en la medida en que se pueda comprobar el remitente. Una respuesta que afirma que la solicitud se ha atendido o que «no se conservan datos» solo cambia su estado si el servidor de correo receptor avaló al remitente o si la respuesta cita su mensaje. En caso contrario, Delistd la guarda, la marca para que usted la lea y deja el estado como estaba. Tampoco puede confirmar que un corredor haya eliminado realmente algo.
+
+### ¿Hay un límite de correos enviados?
+
+Sí. 450 por cada periodo móvil de 24 horas de forma predeterminada, contados para todo el buzón, de modo que dos perfiles que envían desde una misma cuenta lo comparten. Los corredores que siguen dentro de su periodo de espera se omiten (31 días si no han respondido, 180 si confirmaron la eliminación o no conservan datos), y al volver a ejecutar `delistd send` se continúa donde se quedó.
+
+### ¿Por qué se rechazó una actualización de la lista?
+
+Se rechaza una actualización de la lista de corredores en la que más del 20 % de las entradas hayan cambiado de dirección de correo, de enlace de exclusión o de sitio web, o se hayan añadido o eliminado, porque la lista decide adónde se envían por correo sus datos personales. Si es lo esperado (una actualización legítima de gran tamaño también cuenta), ejecute `delistd update-brokers --force`; el botón de la interfaz web nunca fuerza la actualización.
+
+## Cuentas que elimina usted mismo
+
+### ¿Delistd elimina mi cuenta de Facebook, Amazon o Spotify?
+
+No. Esos servicios no aceptan solicitudes de supresión por correo. La [lista de eliminación de cuentas](/accounts/) recoge 1.589 servicios con la página en la que se elimina la cuenta o se pide la supresión de sus datos, por categoría y país. Usted abre cada enlace por su cuenta.
+
+### ¿Puede escribir a un servicio por mí?
+
+Para diez servicios cuya propia página indica que se envíe la solicitud por correo, sí, pero solo si lo activa (Ajustes, Lista de cuentas), solo para las cuentas que haya marcado como suyas y solo después de que usted lea y envíe el borrador. La dirección es fija y procede de la lista, un servicio recibe como máximo un correo cada 25 días y la automatización nunca los envía. Las respuestas se asocian a la cuenta y se muestran allí.
+
+### ¿Qué ocurre con esas respuestas en mi bandeja de entrada?
+
+Usted elige: archivarlas en la carpeta Delistd (la opción predeterminada), marcarlas como leídas, etiquetarlas en Gmail y dejarlas en la bandeja de entrada, o dejarlas como están.
+
+## Seguridad
+
+### ¿Es seguro dejar la interfaz web en ejecución?
+
+Solo escucha en localhost y no tiene inicio de sesión, así que manténgala así. Las contraseñas de correo se cifran con una clave ligada a su equipo y pueden protegerse además con una frase de contraseña. La [página de seguridad](/es-419/security/) explica qué se guarda y qué hace cada comprobación.
+
 ## Sesiones de configuración de pago
 
 ### ¿Qué debo tener preparado para una sesión?
 
-- Un computadora en el que pueda instalar software (macOS, Linux o Windows).
+- Una computadora en la que pueda instalar software (macOS, Linux o Windows).
 - Una cuenta de correo que le parezca bien dedicar a las solicitudes de supresión, o la creamos juntos.
 - Su teléfono, si su proveedor de correo envía un código al iniciar sesión.
 - Su nombre y la dirección postal que quiere que usen los corredores.
@@ -74,6 +124,6 @@ Recibe un presupuesto con el precio final, acordamos un horario por correo y pag
 
 ### ¿Ofrecen una versión alojada?
 
-No, y es deliberado. Una copia alojada supondría custodiar las credenciales de su buzón y sus datos personales. Hacerlo en su propia computadora mantiene ambas cosas con usted.
+No. Una copia alojada supondría custodiar las credenciales de su buzón y sus datos personales, por eso se ejecuta en su propia computadora.
 
-¿Falta algo en esta página, o quiere contarnos brevemente cómo le ha funcionado Delistd? Use el [formulario de comentarios en GitHub](https://github.com/drumandbytes/delistd/issues/new?template=feedback.yml), o escriba a [{{< param supportEmail >}}](mailto:{{< param supportEmail >}}) si no usa GitHub. Si Delistd le ha sido útil, una estrella en [GitHub](https://github.com/drumandbytes/delistd) o compartirlo ayuda a que llegue a más personas.
+¿Falta algo en esta página, o quiere contarnos brevemente cómo le ha funcionado Delistd? Use el [formulario de comentarios en GitHub](https://github.com/drumandbytes/delistd/issues/new?template=feedback.yml), o simplemente escriba a [{{< param supportEmail >}}](mailto:{{< param supportEmail >}}) si no usa GitHub.

@@ -7,8 +7,8 @@ Esta guía es para personas que nunca han usado una línea de comandos ni una he
 Delistd se ejecuta en su propia computadora y no tiene ningún servidor nuestro. Adónde van sus datos:
 
 - **Su proveedor de correo** (Gmail, etc.): recibe los correos que envía Delistd y le permite leer las respuestas, mediante su contraseña de aplicación.
-- **Los corredores de datos**: reciben sus solicitudes de supresión, que contienen su nombre y los datos que haya introducido. Ese es el objetivo de la herramienta. Los formularios de exclusión y los enlaces de confirmación también abren sitios web de los corredores.
-- **GitHub**: solo si presione «update broker list» (o ejecuta `delistd update-brokers`), y entonces Delistd descarga un archivo público. No se envía ninguno de sus datos.
+- **Los corredores de datos**: reciben sus solicitudes de supresión, que contienen su nombre y los datos que haya ingresado. Los formularios de exclusión y los enlaces de confirmación también abren sitios web de los corredores.
+- **GitHub**: solo si presiona «Actualizar la lista de corredores» (o ejecuta `delistd update-brokers`), y entonces Delistd descarga un archivo público. No se envía ninguno de sus datos.
 - **Su agente de IA**: solo si activa la función experimental [MCP](mcp.md).
 
 Nada llega al proyecto Delistd, y no hay seguimiento ni telemetría.
@@ -17,15 +17,15 @@ Nada llega al proyecto Delistd, y no hay seguimiento ni telemetría.
 
 Necesita:
 
-- Un computadora con macOS, Windows o Linux. Delistd no es una aplicación para el celular.
+- Una computadora con macOS, Windows o Linux. Delistd no es una aplicación para el celular.
 - Una dirección de correo desde la que le parezca bien enviar (Gmail, iCloud, Fastmail y otros sirven). Delistd envía cada solicitud de supresión desde ella, de modo que las respuestas de los corredores llegan a su bandeja de entrada.
 - Su nombre y, si quiere que los corredores le encuentren con fiabilidad, su dirección postal.
 
-**No** necesita saber programar.
+No necesita saber programar.
 
 ## Paso 1: Decida cómo se envían los correos
 
-Delistd puede enviar los correos por usted o dárselos para que los envíe usted mismo. Elija ahora, porque de ello depende lo que introduzca después.
+Delistd puede enviar los correos por usted o dárselos para que los envíe usted mismo. Elija ahora, porque de ello depende lo que ingrese después.
 
 | | Delistd los envía | Usted los envía |
 |---|---|---|
@@ -34,11 +34,11 @@ Delistd puede enviar los correos por usted o dárselos para que los envíe usted
 | Esfuerzo por corredor | Ninguno, totalmente automático | Abrir, revisar y enviar cada correo a mano |
 | Adecuado para | La mayoría de las personas | Quienes no darán a ninguna herramienta acceso al correo |
 
-Si elige «enviarlos usted mismo», salte al [Paso 5](#paso-5-ejecute-el-asistente-de-configuración) y elija la opción **Skip** en la página del correo. Consulte [Envío manual](#envío-manual) para ver cómo funciona.
+Si elige «enviarlos usted mismo», salte al [Paso 5](#paso-5-ejecute-el-asistente-de-configuración) y elija la opción **Omitir** en la página del correo. Consulte [Envío manual](#envío-manual) para ver cómo funciona.
 
 ## Paso 2: Obtenga una contraseña de aplicación (Gmail)
 
-Mucha gente pregunta: «¿Tengo que introducir mi contraseña de Google?». No. Delistd pide una **contraseña de aplicación**, una contraseña independiente de 16 caracteres que Google genera para una sola aplicación. Solo puede enviar y leer correo, puede eliminarla en cualquier momento y su contraseña real de Google sigue siendo privada.
+Delistd no le pide su contraseña de Google. Pide una **contraseña de aplicación**, una contraseña independiente de 16 caracteres que Google genera para una sola aplicación. Solo puede enviar y leer correo, puede eliminarla en cualquier momento y su contraseña real de Google sigue siendo privada.
 
 Delistd no usa «Iniciar sesión con Google» (OAuth). Google exige para ello una revisión de la aplicación que una herramienta de código abierto y autoalojada no puede razonablemente superar. Una contraseña de aplicación es la alternativa admitida.
 
@@ -75,7 +75,7 @@ brew install --cask drumandbytes/tap/delistd
 
 ¿No sabe qué Mac tiene? Menú Apple > **Acerca de este Mac**: «Chip: Apple M…» significa chip Apple, «Procesador: Intel» significa Intel.
 
-Es posible que Windows muestre una pantalla azul de «Windows protegió su PC» la primera vez porque el archivo no está firmado. Pulse **Más información** y después **Ejecutar de todas formas**. En un Mac, si dice que no se puede abrir la aplicación, consulte [Solución de problemas](#solución-de-problemas).
+Es posible que Windows muestre una pantalla azul de «Windows protegió su PC» la primera vez porque el archivo no está firmado. Presione **Más información** y después **Ejecutar de todas formas**. En un Mac, si dice que no se puede abrir la aplicación, consulte [Solución de problemas](#solución-de-problemas).
 
 ## Paso 4: Inicie Delistd
 
@@ -93,55 +93,55 @@ Si su navegador no se abre solo, abra **<http://localhost:8080>**. Esta direcci�
 
 La página le guía por tres pantallas.
 
-**1. Welcome.** Pulse **Get Started**. Si prefiere otro idioma, el selector del pie de página cambia toda la interfaz (35 idiomas, véase [languages.md](languages.md)); la elección se recuerda en su navegador.
+**1. Bienvenido.** Presione **Empezar**. Si prefiere otro idioma, el selector del pie de página cambia toda la interfaz (35 idiomas, véase [languages.md](languages.md)); la elección se recuerda en su navegador.
 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-es-419-dark.webp">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-es-419-light.webp" alt="Pantalla Your Information" width="420">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-es-419-light.webp" alt="Pantalla «Su información»" width="420">
 </picture>
 
-**2. Your Information.** Introduzca su nombre, dirección de correo y, a ser posible, su dirección y país. Los corredores usan estos datos para localizar sus registros, así que cuanto más exactos sean, más registros se encontrarán. Esto permanece en su computadora. Los campos opcionales (teléfono, fecha de nacimiento, nombres anteriores) ayudan, pero no son obligatorios.
+**2. Su información.** Ingrese su nombre, dirección de correo y, a ser posible, su dirección y país. Los corredores usan estos datos para localizar sus registros, así que cuanto más exactos sean, más registros se encontrarán. Esto permanece en su computadora. Los campos opcionales (teléfono, fecha de nacimiento, nombres anteriores) ayudan, pero no son obligatorios.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-es-419-dark.webp">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-es-419-light.webp" alt="Pantalla Connect Your Email con Gmail seleccionado" width="420">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-es-419-light.webp" alt="Pantalla «Conecte su correo» con Gmail seleccionado" width="420">
 </picture>
 
-**3. Connect Your Email.**
+**3. Conecte su correo.**
 
-- **Email provider:** elija **Gmail** (o el suyo). La configuración del servidor se rellena sola. Ignore el desplegable **Server settings**.
-- **Email address:** su dirección de Gmail.
-- **App password:** pegue el código de 16 caracteres del Paso 2.
-- Pulse **Continue**.
+- **Proveedor de correo:** elija **Gmail** (o el suyo). La configuración del servidor se rellena sola. Ignore el desplegable **Ajustes del servidor**.
+- **Dirección de correo electrónico:** su dirección de Gmail.
+- **Contraseña de aplicación:** pegue el código de 16 caracteres del Paso 2.
+- Presione **Continuar**.
 
-Para enviar a mano en su lugar, presione **Skip — I'll send the emails myself** bajo el botón Continue y deje los campos vacíos.
+Para enviar a mano en su lugar, presione **Omitir: enviaré los correos por mi cuenta** bajo el botón **Continuar** y deje los campos vacíos.
 
-Delistd le ofrece entonces enviarse un **correo de prueba**. Púlselo, revise su bandeja de entrada (y la carpeta de spam) y continúe. Si la prueba falla, consulte [Solución de problemas](#solución-de-problemas).
+Delistd le ofrece entonces enviarse un **correo de prueba**. Presiónelo, revise su bandeja de entrada (y la carpeta de spam) y continúe. Si la prueba falla, consulte [Solución de problemas](#solución-de-problemas).
 
 ## Paso 6: Envíe sus primeras solicitudes
 
-1. Abra **Brokers** en el menú superior.
-2. Pulse **Send to All**. Delistd envía hasta 450 correos al día (justo por debajo del límite de Gmail) y continúa en la siguiente ejecución hasta que se haya contactado con todos los corredores.
-3. Déjelo así unos días. El **Dashboard** muestra quién ha respondido y qué requiere su atención.
+1. Abra **Corredores** en el menú superior.
+2. Presione **Enviar a todos**. Delistd envía hasta 450 correos al día (justo por debajo del límite de Gmail) y continúa en la siguiente ejecución hasta que se haya contactado con todos los corredores.
+3. Déjelo así unos días. El **Panel** muestra quién ha respondido y qué requiere su atención.
 
-Send to All envía correo a los corredores que aceptan solicitudes por correo electrónico (más de 1.000 de los más de 1.300 de la lista). El resto solo acepta un formulario de exclusión en su propio sitio; la página Brokers los marca y enlaza el formulario, y usted lo completa a mano.
+**Enviar a todos** envía correo a los corredores que aceptan solicitudes por correo electrónico (más de 1.000 de los más de 1.300 de la lista). El resto solo acepta un formulario de exclusión en su propio sitio; la página **Corredores** los marca y enlaza el formulario, y usted lo completa a mano.
 
-Algunos corredores responden con un enlace en el que presionar o un formulario que rellenar. Delistd los enumera en la página **Pipeline**, para que vea qué requiere su atención. [Respuestas de los corredores](broker-replies.md) explica qué significa cada tipo de respuesta.
+Algunos corredores responden con un enlace en el que presionar o un formulario que rellenar. Delistd los enumera en la página **Flujo**, para que vea qué requiere su atención. [Respuestas de los corredores](broker-replies.md) explica qué significa cada tipo de respuesta.
 
-Su país decide la carta. Los perfiles de la UE y el EEE envían la carta del RGPD, y en el idioma del corredor cuando existe traducción. Brasil, México, Argentina, Sudáfrica y el Reino Unido reciben una carta redactada para su propia ley (la carta del UK GDPR está en inglés), y los residentes de Colorado pueden elegir la carta de la Colorado Privacy Act en **Settings**. [templates.md](templates.md) tiene la lista.
+Su país decide la carta. Los perfiles de la UE y el EEE envían la carta del RGPD, y en el idioma del corredor cuando existe traducción. Brasil, México, Argentina, Sudáfrica y el Reino Unido reciben una carta redactada para su propia ley (la carta del UK GDPR está en inglés), y los residentes de Colorado pueden elegir la carta de la Colorado Privacy Act en **Ajustes**. [templates.md](templates.md) tiene la lista.
 
-Los corredores vuelven a incluir a las personas con el tiempo, así que repita cada pocas semanas. Para que Delistd lo haga automáticamente, abra **Settings > Automation** e instale la programación.
+Los corredores vuelven a incluir a las personas con el tiempo, así que repita cada pocas semanas. Para que Delistd lo haga automáticamente, abra **Ajustes → Automatización** e instale la programación.
 
 ## Envío manual
 
-Con la opción Skip elegida, Delistd nunca envía nada. En la página **Brokers**, cada corredor tiene un enlace **Email** que muestra el mensaje listo para enviar con un botón **Open in mail app**. Envíelo desde su aplicación de correo habitual y después presione **Mark sent** para que Delistd lo registre. Es más lento con más de 1.300 corredores, por lo que mucha gente lo usa para unos pocos importantes y deja que Delistd envíe el resto.
+Con la opción **Omitir** elegida, Delistd nunca envía nada. En la página **Corredores**, cada corredor tiene un enlace **Correo electrónico** que muestra el mensaje listo para enviar con un botón **Abrir en la aplicación de correo**. Envíelo desde su aplicación de correo habitual y después presione **Marcar como enviado** para que Delistd lo registre. Es más lento con más de 1.300 corredores, por lo que mucha gente lo usa para unos pocos importantes y deja que Delistd envíe el resto.
 
 ## Solución de problemas
 
-**La página de «contraseñas de aplicación» dice que no está disponible.** Google la oculta cuando la verificación en dos pasos está desactivada, en las cuentas con Protección avanzada y en muchas cuentas de trabajo o de centros educativos (Google Workspace) donde el administrador la desactivó. Solución: active la verificación en dos pasos, o use una dirección personal de Gmail, o use la opción Skip y envíe a mano.
+**La página de «contraseñas de aplicación» dice que no está disponible.** Google la oculta cuando la verificación en dos pasos está desactivada, en las cuentas con Protección avanzada y en muchas cuentas de trabajo o de centros educativos (Google Workspace) donde el administrador la desactivó. Solución: active la verificación en dos pasos, o use una dirección personal de Gmail, o use la opción **Omitir** y envíe a mano.
 
-**El correo de prueba falla con «authentication failed» o «username and password not accepted».** La contraseña de aplicación se escribió mal o se revocó. Cree una nueva en el Paso 2 y péguela de nuevo en **Settings**. Use la contraseña de aplicación, no su contraseña de Google.
+**El correo de prueba falla con «authentication failed» o «username and password not accepted».** La contraseña de aplicación se escribió mal o se revocó. Cree una nueva en el Paso 2 y péguela de nuevo en **Ajustes**. Use la contraseña de aplicación, no su contraseña de Google.
 
 **El envío se detiene con «says the sending limit was reached».** Su proveedor de correo le ha limitado por ahora (un límite diario, o demasiados intentos de inicio de sesión seguidos). La configuración es correcta: no vuelva a crear la contraseña de aplicación. Los límites suelen restablecerse en 24 horas, y Delistd continúa donde lo dejó la próxima vez que se ejecuta. Si sigue ocurriendo, reduzca `daily_send_limit` por debajo del límite de su proveedor.
 
@@ -157,13 +157,13 @@ xattr -dr com.apple.quarantine ./delistd
 
 **Cerré la ventana y Delistd se detuvo.** Vuelva a iniciarlo como en el Paso 4. Su configuración y su historial están guardados y vuelven.
 
-**Prefiero no dejar una ventana abierta.** Use **Settings > Automation** para que su computadora ejecute Delistd en segundo plano según una programación.
+**Prefiero no dejar una ventana abierta.** Use **Ajustes → Automatización** para que su computadora ejecute Delistd en segundo plano según una programación.
 
 ¿Sigue atascado? [Abra una incidencia](https://github.com/drumandbytes/delistd/issues/new) e indique qué paso falló y qué mostraba la pantalla. Nunca pegue su contraseña de aplicación en una incidencia.
 
 ## Qué sigue
 
-- La pestaña **Accounts** enumera dónde eliminar su cuenta en redes sociales, tiendas, citas y otros servicios que no aceptan correos de supresión: [account-checklist.md](account-checklist.md)
+- La pestaña **Cuentas** enumera dónde eliminar su cuenta en redes sociales, tiendas, citas y otros servicios que no aceptan correos de supresión: [account-checklist.md](account-checklist.md)
 - [security.md](security.md): dónde se guardan sus datos y contraseñas, y qué hará y qué no hará Delistd con ellos
 - [broker-replies.md](broker-replies.md): qué hacer con cada tipo de respuesta
 - [multi-profile.md](multi-profile.md): enviar también para una pareja o un familiar

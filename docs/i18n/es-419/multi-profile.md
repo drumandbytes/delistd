@@ -4,7 +4,7 @@
 
 Una instalación puede enviar y registrar solicitudes de supresión para más de una identidad (una pareja, un familiar) con la misma configuración, lista de corredores y bandeja de entrada, manteniendo separados el historial, el estado del proceso y los trabajos de envío de cada perfil. A la mayoría de las instalaciones les basta con el perfil que crea `delistd init`; todo lo que sigue importa cuando ejecuta `delistd profile add`.
 
-Una instalación de un solo perfil no necesita cambios. `config.Load` traslada un bloque `profile:` de nivel superior heredado (anterior a 0.11) a `profiles:` como `id: default` y conserva el original como `config.yaml.1x.bak`. En el historial se añadió una columna `profile_id TEXT NOT NULL DEFAULT 'default'` a `removal_requests`, `broker_responses` y `pending_tasks`, que rellena todas las filas antiguas; `TestMigrationBackfillsExistingRowsToDefaultProfile` lo comprueba.
+Una instalación de un solo perfil no necesita cambios. `config.Load` traslada un bloque `profile:` de nivel superior heredado (anterior a 0.11) a `profiles:` como `id: default` y conserva el original como `config.yaml.1x.bak`. En el historial se agregó una columna `profile_id TEXT NOT NULL DEFAULT 'default'` a `removal_requests`, `broker_responses` y `pending_tasks`, que rellena todas las filas antiguas; `TestMigrationBackfillsExistingRowsToDefaultProfile` lo comprueba.
 
 ## Configuración
 
@@ -55,7 +55,7 @@ Casi todos los métodos de `history.Store` reciben un `profileID` y filtran por 
 
 ## CLI
 
-La opción global `--profile <id>` pasa por `resolveProfile(cfg)` y se aplica a `send`, `status`, `monitor`, `pipeline`, `fill`, `confirm`, `mark-bounced`, `export`, `draft` y `mark-sent`. `profile list|add|edit|remove` gestionan las entradas. Volver a ejecutar `init` sobre una configuración existente conserva los perfiles añadidos con `profile add` y mantiene sincronizada una entrada `default` con los campos que acaba de volver a introducir.
+La opción global `--profile <id>` pasa por `resolveProfile(cfg)` y se aplica a `send`, `status`, `monitor`, `pipeline`, `fill`, `confirm`, `mark-bounced`, `export`, `draft` y `mark-sent`. `profile list|add|edit|remove` gestionan las entradas. Volver a ejecutar `init` sobre una configuración existente conserva los perfiles agregados con `profile add` y mantiene sincronizada una entrada `default` con los campos que acaba de volver a ingresar.
 
 ## Interfaz web
 
@@ -64,6 +64,6 @@ La opción global `--profile <id>` pasa por `resolveProfile(cfg)` y se aplica a 
 - Los datos de plantilla de cada página incluyen `Profiles`, `ActiveProfile` y `CurrentPath`, de modo que la navegación puede mostrar el selector (un `<select>` de envío automático, visible solo con más de un perfil) sin que cada controlador tenga que cablearlo.
 - Los trabajos de envío llevan `ProfileID`, y `JobManager.GetActive(profileID)` y `CreateIfNoActive(total, profileID)` están acotados por perfil, de modo que dos perfiles pueden enviar a la vez sin un conflicto de «trabajo ya activo».
 
-## Añadir una ruta de datos por perfil
+## Agregar una ruta de datos por perfil
 
 Un nuevo método de `history.Store`, o una ruta web o de CLI que toque datos específicos del usuario, recibe un `profileID` y filtra por él, como los existentes. Si los datos proceden de la bandeja de entrada compartida, determine el propietario con `ResolveProfileForBroker` en lugar de usar el perfil activo.
