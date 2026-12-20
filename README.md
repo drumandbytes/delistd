@@ -13,7 +13,7 @@
 
 **Ask the data brokers to delete what they hold on you.**
 
-Delistd emails over 1,000 data brokers a GDPR or CCPA removal request from your own mailbox and tracks every reply. Companies you have never heard of collect your home address, phone number and relatives' names, and sell them on; this asks them to stop. It is free and open source, and your details stay on your computer.
+Delistd emails about 1,100 data brokers a GDPR or CCPA removal request from your own mailbox and tracks every reply. Companies you have never heard of collect your home address, phone number and relatives' names, and sell them on; this asks them to stop. It is free and open source, and your details stay on your computer.
 
 1. Answer a few questions in the setup wizard (about ten minutes): your name, where you live and an email account to send from.
 2. Press send. Delistd emails every broker that takes email requests, using the GDPR or CCPA template you pick.
@@ -32,7 +32,7 @@ Works worldwide, with a focus on the EU/EEA, the UK and the US. The web interfac
   <img src=".github/images/dashboard-light.webp" alt="Delistd dashboard" width="800">
 </picture>
 
-Brokers such as Spokeo, BeenVerified and Whitepages sell this data usually without people knowing. Services like Incogni and DeleteMe send opt-outs for $100+ a year and hold your details to do it. Delistd sends the same kind of requests from your own account, so nobody else holds them. See [how it compares](https://delistd.dev/compare/?ref=delistd-readme).
+Brokers such as Spokeo, BeenVerified and Whitepages sell this data usually without people knowing. Services like Incogni and DeleteMe send opt-outs for roughly €72 to €144 (Incogni) or $129 (DeleteMe) a year and hold your details to do it. Delistd sends the same kind of requests from your own account, so nobody else holds them. See [how it compares](https://delistd.dev/compare/?ref=delistd-readme).
 
 [delistd.dev](https://delistd.dev/?ref=delistd-readme) has the broker directory, opt-out guides and the list of EU/EEA data protection authorities. [More Drumandbytes projects](https://drumandbytes.com/projects/?ref=delistd-readme).
 
@@ -44,7 +44,7 @@ Not technical? Start with the [step-by-step setup guide](docs/getting-started.md
 
 ## What to expect
 
-Many brokers act on the email alone. Others reply with a confirmation link, an opt-out form or an identity check. Delistd sends the emails, reads the replies, and shows exactly what needs you (the Pipeline and Tasks pages, or `delistd pipeline`). It emails the 1,000+ brokers that take requests by email, tracks every reply, and lists the rest as forms to complete; you handle the confirmation links and forms.
+Many brokers act on the email alone. Others reply with a confirmation link, an opt-out form or an identity check. Delistd sends the emails, reads the replies, and shows exactly what needs you (the Pipeline and Tasks pages, or `delistd pipeline`). It emails the roughly 1,100 brokers (of the 1,300+ in the list) that take requests by email, tracks every reply, and lists the rest as forms to complete; you handle the confirmation links and forms.
 
 - Most brokers comply. GDPR and CCPA oblige them, and many honour requests anyway.
 - It takes time. Brokers have 30-45 days depending on the law.
@@ -159,12 +159,12 @@ Many services (social media, shopping, dating, travel) don't take a removal emai
 
 | | Incogni | DeleteMe | Delistd |
 |---|---|---|---|
-| Price | $95.88/year (Standard) or $179.88/year (Unlimited), billed annually | $129/year for one person | Free, MIT licence |
+| Price | €71.88/year (Standard) or €143.88/year (Unlimited), billed annually | $129/year for one person | Free, MIT licence |
 | Who sends the requests | Incogni | DeleteMe | You, from your own email account |
 | Where your details are kept | With the service | With the service | On your machine only |
-| Coverage | 420+ broker sites | Automated plus manual custom removals | 1,300+ brokers worldwide in a published list you can extend |
+| Coverage | 420+ broker sites | Automated plus manual custom removals | 1,300+ brokers worldwide in a published list you can extend (about 1,100 with an email address it sends to) |
 
-A paid service saves you time and handles replies and ID checks for you; Delistd gives you control and costs nothing. Prices checked 10 November 2026; the [full comparison](https://delistd.dev/compare/?ref=delistd-readme) has the details, sources and when a paid service is the better choice.
+A paid service saves you time and handles replies and ID checks for you; Delistd gives you control and costs nothing. Prices read on 3 December 2026 from each service's own pricing page (Incogni shows euros, DeleteMe the US dollar price); the [full comparison](https://delistd.dev/compare/?ref=delistd-readme) has the details, sources and when a paid service is the better choice.
 
 ## More
 
