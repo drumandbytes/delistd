@@ -104,7 +104,7 @@ Ask **“Handle my pending removal tasks.”** The agent should:
    new removal emails. Show you the profile fields, destinations, and email
    drafts returned by `prepare_batch`.
 3. Ask the user to approve that preview. They approve it on the Automation page
-   in the web UI, or with `delistd mcp approve <plan_id>`, and you then call
+   in the web UI, or with `delistd mcp approve <id>` (the `batch_id` from `prepare_batch`), and you then call
    `begin_batch`. Each approval starts one batch, expires after 15 minutes, and
    covers only those tasks and email recipients in that profile. `delistd mcp
    pending` lists previews waiting for approval. An approval cannot be spent by
@@ -116,7 +116,7 @@ Ask **“Handle my pending removal tasks.”** The agent should:
    problem. `get_screenshot` returns an MCP image for visual inspection.
 6. End the batch after reporting completed tasks and those needing your help.
 
-Letters in a broker's language carry the English copy when `options.english_copy` lists their kind (off by default), in the preview and in `send_request` alike; there is no MCP tool to change the setting, and changing it ends an approved batch. MCP does not write complaint letters.
+Letters in a broker's language carry the English copy when `options.english_copy` lists their kind (off by default), in the preview and in `send_email` alike; there is no MCP tool to change the setting, and changing it ends an approved batch. MCP does not write complaint letters.
 
 A batch can contain up to 100 explicit items
 and have at most five browser sessions open. The approval digest covers the options, the profile, the sending account (from address, SMTP host, port, username, auth method, client id and TLS; never a password or token) and the broker entries, so a change to any of them requires a new preview. Ending the batch, disconnecting STDIO, or restarting the
@@ -127,15 +127,36 @@ form state live only for the current browser session.
 
 | Tools | Purpose |
 | --- | --- |
-| `get_status`, `list_brokers`, `list_tasks`, `get_task` | Inspect the selected profile, eligible brokers, task details, source replies, and previous attempts. Lists are paginated. |
+| `get_status`, `list_brokers`, `list_tasks`, `get_task` | Inspect the selected profile, eligible brokers, task details, source replies, and previous attempts. Lists are paginated: `offset` and `limit` (at most 100; a larger value is clamped), and `next_offset` is present only when another page exists. `list_brokers` returns `id`, `name`, `has_email`, `website`, `opt_out_url`, `region`, `category`, `countries` and `language` for each broker; the address itself and the research notes are not part of it. |
 | `prepare_batch`, `begin_batch`, `end_batch` | Preview explicit work, start it once approved in Delistd, and revoke authorization. |
 | `scan_inbox` | Read the configured inbox and classify replies for the selected owner; never archive or open links. |
 | `list_unmatched_replies` | Read-only: recent mail that looks like a reply but matched no broker, for the person to attach with `delistd monitor --attach`. There is deliberately no attach tool: attaching vouches for a sender. |
-| `send_request` | Send one reviewed email through the existing sender, respecting manual mode, dry-run, cooldown, daily cap, and rate limit. |
+| `send_email` | Send one reviewed email through the existing sender, respecting manual mode, dry-run, cooldown, daily cap, and rate limit. The result always has `sent` and `outcome` (`submitted`, `unknown`, `skipped`, `dry_run`, `demo` or `needs_user`); when a rule stopped it, `reason` is `cooldown`, `daily_limit` or `manual_send`; `problem` explains a `needs_user`. |
 | `open_task`, `observe_page`, `get_screenshot` | Open an approved form/link and inspect the persistent browser. Opening a confirmation URL can itself perform an action. |
 | `browser_action` | `fill` a text field, choose a select option by value/text, set a checkbox/radio using `true`/`false`, or `click` a current control. No arbitrary JavaScript or selectors. |
 | `record_result` | Save `progress`, `submitted`, `needs_user`, or `unknown` with evidence against the existing task. |
 | `retry_action` | After a separate user approval, release an uncertain attempt for retry using its action key and either an approved `task_id` or `broker_id`. Accepted submissions cannot be released. |
+
+## What the interface promises
+
+The tool list is checked by a golden test (`internal/mcpserver/testdata/surface.golden.json`, run by `go test ./...`). It covers every tool name, argument name, type, required-ness and allowed value, every output field name and type, the tool annotations and the descriptions. A change to any of them fails the test until the golden file is updated on purpose, so the interface cannot drift by accident. Adding a tool, an optional argument, an enum value or an output field is allowed; renaming or removing one is a breaking change. The wording of `instructions`, `note`, `approve_with` and error messages is not covered: read them, do not parse them. `delistd mcp` stays experimental until it is promoted: the test makes a change visible, it does not yet promise none. [stability.md](stability.md) has not changed.
+
+### Renamed in the release after 3.7
+
+These names changed together, so clients and approval entries need one update:
+
+| Before | Now |
+| --- | --- |
+| tool `send_request` | `send_email` (rename `permissions.ask` / Codex `tools.<name>` entries too) |
+| `prepare_batch` result `plan_id`; `begin_batch` argument `plan_id` | `batch_id` in both |
+| `open_task`, `observe_page`, `browser_action`, `record_result`: `ui_task_id` | removed; use `task_id` |
+| `send_email` results: `skipped: "cooldown" \| "daily limit"`, `dry_run: true`, `demo: true`, `needs_user: <text>`; manual send mode was an error | `sent` and `outcome` always; `reason` `cooldown`, `daily_limit` or `manual_send`; `outcome` `dry_run` or `demo`; `problem: <text>` |
+| `open_task` failure `needs_user: <text>` | `problem: <text>` (`needs_user` now only means a person must act) |
+| `list_brokers` rows: Go field names (`ID`, `OptOutURL`, `Sources`, ...) | `id`, `name`, `has_email`, `website`, `opt_out_url`, `region`, `category`, `countries`, `language` |
+| `list_brokers`, `list_tasks`: `next_offset` always present | present only when another page exists |
+| `action`, `outcome`, `profile_field` described in prose | JSON Schema enums |
+| `delistd mcp approve <plan_id>` | `delistd mcp approve <id>` (same value) |
+| `delistd mcp approve` with stdin from `/dev/null` passed the terminal check | refused: stdin must be a real terminal |
 
 ## Evidence, interruptions, and privacy
 
@@ -192,8 +213,9 @@ or sending through another UI is outside its duplicate protection.
 This feature is experimental. Known limits:
 
 - **Tested mostly on fixtures.** It has run against the fake-data demo and local
-  test forms with Codex. Real broker forms, other MCP clients, and macOS or
-  Windows (CI runs Linux) are less tested.
+  test forms with Codex. Real broker forms and other MCP clients are less
+  tested. CI runs the test suite, including the MCP server tests and the demo
+  form workflow, on Linux, macOS and Windows (the `cross-platform` job).
 - **Some real sites will be blocked.** Only the catalog's exact hosts (and their
   `www.` form) are allowed. Third-party CDNs and verification services outside
   the catalog are blocked, and on shared platforms such as OneTrust page loads
