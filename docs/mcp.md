@@ -218,10 +218,15 @@ or sending through another UI is outside its duplicate protection.
 
 This feature is experimental. Known limits:
 
-- **Tested mostly on fixtures.** It has run against the fake-data demo and local
-  test forms with Codex. Real broker forms and other MCP clients are less
-  tested. CI runs the test suite, including the MCP server tests and the demo
-  form workflow, on Linux, macOS and Windows (the `cross-platform` job).
+- **Tested on fixtures and the demo, not on real broker forms.** CI runs the
+  MCP server tests and the demo form workflow on Linux, macOS and Windows (the
+  `cross-platform` job), starts `delistd mcp --demo` as a real process over stdio
+  and checks that stdout carries only JSON-RPC, and runs a second client against
+  it (the `mcp-interop` job: the official MCP Inspector CLI and the TypeScript SDK,
+  independent of the Go SDK the server uses). Codex is also tried by hand. Not
+  covered: real broker forms, Claude Code and other clients in CI (clients that
+  need a model are tried by hand), and the Windows and macOS runs of the second
+  client (it runs on Linux only).
 - **Some real sites will be blocked.** Only the catalog's exact hosts (and their
   `www.` form) are allowed. Third-party CDNs and verification services outside
   the catalog are blocked, and on shared platforms such as OneTrust page loads
