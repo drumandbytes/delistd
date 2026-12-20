@@ -1,0 +1,25 @@
+Dear Data Protection Officer of {{.BrokerName}},
+
+This is notice under section 16(1) of the Singapore Personal Data Protection Act 2012 (PDPA) that I withdraw every consent I have given, or that you treat as given or deemed given, for the collection, use or disclosure of personal data about me. It is made to the extent the PDPA applies to you.
+
+DATA SUBJECT DETAILS
+{{template "details" (details . "Name: " "Also known as: " "Email: " "Other email addresses I have used: " "Phone: " "Other phone numbers: " "Address: " "City: " "State or region: " "Postal code: " "Country: " "Previous addresses: " "Date of birth: ")}}
+
+GROUNDS
+- Section 16(1): on reasonable notice an individual may at any time withdraw any consent given, or deemed to have been given, for the collection, use or disclosure of personal data about them for any purpose. This letter is that notice.
+- Section 16(4): once consent is withdrawn, the organisation must cease, and cause its data intermediaries and agents to cease, collecting, using or disclosing the personal data, unless that is required or authorised under the PDPA or other written law.
+- Section 25: an organisation must cease to retain documents containing personal data, or remove the means by which the data can be associated with an individual, as soon as it is reasonable to assume that the purpose of collection is no longer served by retention and retention is no longer necessary for legal or business purposes.
+
+WHAT I REQUEST
+1. Stop collecting, using and disclosing my personal data, and make sure your data intermediaries and agents do the same (section 16(4)).
+2. Tell me the likely consequences of withdrawing my consent (section 16(2)).
+3. Because withdrawal ends the purpose for which you hold my data, stop retaining it and delete it or remove the means by which it can be associated with me (section 25). I do not claim the PDPA gives a separate right to erasure. If you keep any of it, tell me which written law requires or authorises that, and which data.
+4. Confirm in writing what you have done.
+
+Please act and give me written notice within 30 days of receiving this request. I am not claiming that this is a statutory deadline. If I do not receive a satisfactory answer, I may complain to the Personal Data Protection Commission.
+
+If you need more information to verify my identity or locate my records, reply to {{.Email}}. You may reply in English.
+
+Yours faithfully,
+{{.FullName}}
+{{.Date}}

@@ -1,0 +1,29 @@
+Spoštovana skupina za varstvo osebnih podatkov družbe {{.BrokerName}},
+
+Dne {{.OriginalDate}} sem Vam poslal(-a) zahtevo na podlagi člena 17 Splošne uredbe o varstvu podatkov (GDPR), pravice do izbrisa, s katero sem Vas prosil(-a), da izbrišete vse osebne podatke, ki jih hranite o meni. Člen 12(3) Vam je nalagal, da me o ukrepih, sprejetih na zahtevo, obvestite brez nepotrebnega odlašanja in v vsakem primeru v enem mesecu po prejemu zahteve. Ta rok je potekel, odgovora pa nisem prejel(-a).
+
+ZAHTEVA, NA KATERO SE NANAŠA TO SPOROČILO
+- Ime in priimek: {{.FullName}}
+{{- if .OtherNames}}
+- Druga uporabljena imena: {{.OtherNames}}
+{{- end}}
+- E-pošta: {{.Email}}
+{{- if .OtherEmails}}
+- Drugi uporabljeni e-poštni naslovi: {{.OtherEmails}}
+{{- end}}
+{{- if .Country}}
+- Država: {{.Country}}
+{{- end}}
+
+KAJ OD VAS ZAHTEVAM
+1. Odgovorite mi pisno v 14 dneh od tega e-sporočila.
+2. Pisno potrdite, da ste izbrisali vse osebne podatke o meni, ali, če se za ohranitev dela podatkov sklicujete na izjemo iz člena 17(3) ali na izjemo v nacionalnem pravu, navedite, na katero določbo, katere kategorije podatkov in kako dolgo, preostale pa izbrišite.
+3. Če moja prejšnja zahteva do Vas ni prispela, to e-sporočilo obravnavajte kot tisto zahtevo in mi sporočite datum, ko ste jo prejeli.
+
+Če v 14 dneh ne prejmem odgovora, si pridržujem pravico, da na podlagi člena 77 GDPR vložim pritožbo pri pristojnem nadzornem organu in na podlagi člena 79 uveljavljam pravno sredstvo.
+
+Če potrebujete karkoli drugega za iskanje mojih zapisov, odgovorite na {{.Email}}. Odgovorite lahko v slovenščini ali angleščini.
+
+Lep pozdrav,
+{{.FullName}}
+{{.Date}}

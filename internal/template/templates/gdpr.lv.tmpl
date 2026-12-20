@@ -1,0 +1,64 @@
+Cienījamā {{.BrokerName}} personas datu aizsardzības komanda!
+
+Pamatojoties uz Vispārīgās datu aizsardzības regulas (GDPR) 17. pantu (tiesības uz dzēšanu), lūdzu dzēst visus personas datus, kas Jums ir par mani.
+
+DATI MANU IERAKSTU ATRAŠANAI
+- Vārds, uzvārds: {{.FullName}}
+{{- if .OtherNames}}
+- Citi vārdi un uzvārdi: {{.OtherNames}}
+{{- end}}
+- E-pasts: {{.Email}}
+{{- if .OtherEmails}}
+- Citas lietotās e-pasta adreses: {{.OtherEmails}}
+{{- end}}
+{{- if .Phone}}
+- Tālrunis: {{.Phone}}
+{{- end}}
+{{- if .OtherPhones}}
+- Citi tālruņa numuri: {{.OtherPhones}}
+{{- end}}
+{{- if .Address}}
+- Iela un mājas numurs: {{.Address}}
+{{- end}}
+{{- if .City}}
+- Pilsēta: {{.City}}
+{{- end}}
+{{- if .State}}
+- Novads vai reģions: {{.State}}
+{{- end}}
+{{- if .ZipCode}}
+- Pasta indekss: {{.ZipCode}}
+{{- end}}
+{{- if .Country}}
+- Valsts: {{.Country}}
+{{- end}}
+{{- if .OtherAddresses}}
+- Iepriekšējās adreses: {{.OtherAddresses}}
+{{- end}}
+{{- if .DateOfBirth}}
+- Dzimšanas datums: {{.DateOfBirth}}
+{{- end}}
+
+PAMATOJUMS
+Saskaņā ar 17. panta 1. punktu man ir tiesības uz dzēšanu bez nepamatotas kavēšanās, cita starpā, ja:
+- personas dati vairs nav nepieciešami saistībā ar nolūkiem, kādos tie tika vākti vai citādi apstrādāti;
+- es atsaucu savu piekrišanu un nav cita likumīga pamata apstrādei;
+- es iebilstu pret apstrādi un apstrādei nav nekāda svarīgāka leģitīma pamata; vai
+- personas dati ir apstrādāti nelikumīgi.
+
+KO ES LŪDZU DARĪT
+1. Dzēsiet no savām datubāzēm visus personas datus par mani.
+2. Saskaņā ar 19. pantu, izņemot, ja izrādās, ka tas nav iespējams, vai ja tas ir saistīts ar nesamērīgi lielām pūlēm, ziņojiet par dzēšanu katram saņēmējam, kuram personas dati ir izpausti, tostarp datu tirgotāju tīkliem un partneriem, un informējiet mani, kas ir šie saņēmēji.
+3. Rakstiski apstipriniet man dzēšanu.
+
+Turklāt saskaņā ar 21. panta 2. punktu es iebilstu pret savu personas datu apstrādi tiešās tirgvedības nolūkos, kas ietver profilēšanu, ciktāl tā ir saistīta ar šādu tiešo tirgvedību, kā arī pret manu datu pārdošanu, licencēšanu vai nodošanu citiem viņu tirgvedības vajadzībām. Saskaņā ar 21. panta 3. punktu personas datus šādā nolūkā vairs neapstrādā, un 17. panta 1. punkta c) apakšpunkts man tad dod tiesības uz dzēšanu.
+
+Tiesības uz dzēšanu nav absolūtas. Ja Jūs atsaucaties uz 17. panta 3. punkta izņēmumu vai uz izņēmumu valsts tiesību aktos, lai saglabātu daļu manu personas datu, lūdzu, paziņojiet man, uz kuru normu atsaucaties, kādas datu kategorijas saglabājat un cik ilgi, un pārējos dzēsiet.
+
+Saskaņā ar 12. panta 3. punktu Jums bez nepamatotas kavēšanās un jebkurā gadījumā mēneša laikā pēc pieprasījuma saņemšanas mani jāinformē par darbību, kas pēc pieprasījuma veikta. Ja to nedarīsiet, es varu iesniegt sūdzību kompetentajai uzraudzības iestādei.
+
+Ja Jums nepieciešams kas cits, lai pārbaudītu manu identitāti vai atrastu manus ierakstus, atbildiet uz {{.Email}}. Varat atbildēt latviešu vai angļu valodā.
+
+Ar cieņu,
+{{.FullName}}
+{{.Date}}

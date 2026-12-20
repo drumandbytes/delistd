@@ -1,7 +1,7 @@
 Beschwerde nach Art. 77 DSGVO gegen {{.ControllerName}}
 An: {{.Authority}}
 
-Ich erhebe nach Artikel 77 DSGVO Beschwerde gegen den unten genannten Verantwortlichen, der meinen Antrag auf Löschung nicht bearbeitet hat.
+Ich lege nach Artikel 77 DSGVO Beschwerde gegen den unten genannten Verantwortlichen ein, der meinem Antrag auf Löschung nicht nachgekommen ist.
 
 BESCHWERDEFÜHRER/IN
 - Name: {{.FullName}}
@@ -28,7 +28,7 @@ SACHVERHALT
 {{- end}}
 - Nach Artikel 12 Absatz 3 DSGVO musste der Verantwortliche innerhalb eines Monats antworten, das heißt bis {{.Deadline}}. Diese Frist ist abgelaufen.
 {{- if .Replies}}
-- Erhaltene Antworten, keine davon hat meine Daten gelöscht:
+- Erhaltene Antworten, von denen keine zur Löschung meiner Daten geführt hat:
 {{- range .Replies}}
   - {{.Date}}: {{.Subject}} ({{.From}})
 {{- end}}
@@ -37,15 +37,15 @@ SACHVERHALT
 {{- end}}
 
 BEGRÜNDUNG
-Der Verantwortliche hat meine personenbezogenen Daten nicht unverzüglich gelöscht (Artikel 17 Absatz 1) und die Frist nach Artikel 12 Absatz 3 nicht eingehalten. Er hat mir auch weder Gründe für sein Untätigbleiben noch mein Beschwerderecht mitgeteilt, wie es Artikel 12 Absatz 4 verlangt.
+Der Verantwortliche hat meine personenbezogenen Daten nicht unverzüglich gelöscht (Artikel 17 Absatz 1) und die Frist nach Artikel 12 Absatz 3 nicht eingehalten. Er hat mich zudem weder über die Gründe für sein Untätigbleiben noch über die Möglichkeit unterrichtet, bei einer Aufsichtsbehörde Beschwerde einzulegen, wie es Artikel 12 Absatz 4 verlangt.
 
-MEIN ANTRAG AN SIE
-1. Prüfen Sie diese Beschwerde.
-2. Weisen Sie den Verantwortlichen im Rahmen Ihrer Abhilfebefugnisse nach Artikel 58 Absatz 2 an, meine personenbezogenen Daten zu löschen.
-3. Unterrichten Sie mich nach Artikel 77 Absatz 2 über den Stand und das Ergebnis der Beschwerde.
+ICH BEANTRAGE,
+1. den Gegenstand dieser Beschwerde zu untersuchen;
+2. im Rahmen Ihrer Abhilfebefugnisse nach Artikel 58 Absatz 2 die Löschung meiner personenbezogenen Daten anzuordnen;
+3. mich nach Artikel 77 Absatz 2 über den Stand und die Ergebnisse der Beschwerde zu unterrichten.
 
 Ich füge den von Delistd erstellten Nachweisbericht bei: den versandten Antrag, die Zustelldaten und alle erhaltenen Antworten.
 
-Mit freundlichen Grüßen,
+Mit freundlichen Grüßen
 {{.FullName}}
 {{.Today}}

@@ -3,41 +3,7 @@ Prezados senhores da equipe de privacidade da {{.BrokerName}}, A/C Encarregado p
 Na qualidade de titular de dados pessoais, nos termos da Lei nº 13.709/2018 (Lei Geral de Proteção de Dados, LGPD), art. 18, incisos IV e VI e § 2º, e na medida em que a LGPD se aplique à {{.BrokerName}} (art. 3º, II e III), requeiro a eliminação dos dados pessoais que a empresa mantém sobre mim.
 
 DADOS PARA LOCALIZAR OS MEUS REGISTROS
-- Nome: {{.FullName}}
-{{- if .OtherNames}}
-- Também conhecido(a) como: {{.OtherNames}}
-{{- end}}
-- E-mail: {{.Email}}
-{{- if .OtherEmails}}
-- Outros e-mails que usei: {{.OtherEmails}}
-{{- end}}
-{{- if .Phone}}
-- Telefone: {{.Phone}}
-{{- end}}
-{{- if .OtherPhones}}
-- Outros telefones: {{.OtherPhones}}
-{{- end}}
-{{- if .Address}}
-- Endereço: {{.Address}}
-{{- end}}
-{{- if .City}}
-- Cidade: {{.City}}
-{{- end}}
-{{- if .State}}
-- Estado: {{.State}}
-{{- end}}
-{{- if .ZipCode}}
-- CEP: {{.ZipCode}}
-{{- end}}
-{{- if .Country}}
-- País: {{.Country}}
-{{- end}}
-{{- if .OtherAddresses}}
-- Endereços anteriores: {{.OtherAddresses}}
-{{- end}}
-{{- if .DateOfBirth}}
-- Data de nascimento: {{.DateOfBirth}}
-{{- end}}
+{{template "details" (details . "Nome: " "Também conhecido(a) como: " "E-mail: " "Outros e-mails que usei: " "Telefone: " "Outros telefones: " "Endereço: " "Cidade: " "Estado: " "CEP: " "País: " "Endereços anteriores: " "Data de nascimento: ")}}
 
 FUNDAMENTOS
 Este é o meu requerimento expresso, nos termos do art. 18, § 3º. Na medida em que a lei o permite, fundamento-o assim:
@@ -51,7 +17,7 @@ O QUE REQUEIRO
 2. Informar de imediato os agentes de tratamento com quem compartilhou meus dados para que também os eliminem (art. 18, § 6º), e retirá-los de redes de corretores de dados e acordos de compartilhamento com parceiros.
 3. Confirmar-me a eliminação por escrito. Se não puder atender de imediato, responda conforme o art. 18, § 4º.
 
-Peço resposta em até 15 dias. A LGPD não fixa prazo para a eliminação; este é o prazo que solicito. Sem resposta, poderei apresentar petição à Autoridade Nacional de Proteção de Dados (ANPD), nos termos do art. 18, § 1º, e do art. 55-J, V.
+Peço resposta em até 15 dias. A LGPD não fixa prazo para a eliminação; este é o prazo que solicito. Sem resposta, poderei apresentar petição à Agência Nacional de Proteção de Dados (ANPD), nos termos do art. 18, § 1º, e do art. 55-J, V.
 
 Se precisarem de algo para verificar minha identidade ou localizar meus registros, respondam para {{.Email}}. Podem responder em português ou em inglês.
 

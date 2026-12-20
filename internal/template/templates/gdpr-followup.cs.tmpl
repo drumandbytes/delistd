@@ -1,0 +1,29 @@
+Vážení z týmu pro ochranu osobních údajů společnosti {{.BrokerName}},
+
+Dne {{.OriginalDate}} jsem vám odeslal(a) žádost podle čl. 17 obecného nařízení o ochraně osobních údajů (GDPR), práva na výmaz, o výmaz všech osobních údajů, které o mně uchováváte. Podle čl. 12 odst. 3 jste mi měli poskytnout informace o přijatých opatřeních v každém případě do jednoho měsíce od obdržení žádosti a podle čl. 17 odst. 1 měl výmaz proběhnout bez zbytečného odkladu. Měsíční lhůta uplynula a nedostal(a) jsem žádnou odpověď.
+
+ŽÁDOST, NA KTEROU SE TATO ZPRÁVA VZTAHUJE
+- Jméno: {{.FullName}}
+{{- if .OtherNames}}
+- Používám také jméno: {{.OtherNames}}
+{{- end}}
+- E-mail: {{.Email}}
+{{- if .OtherEmails}}
+- Další e-maily, které jsem používal(a): {{.OtherEmails}}
+{{- end}}
+{{- if .Country}}
+- Země: {{.Country}}
+{{- end}}
+
+O CO VÁS ŽÁDÁM
+1. Odpovězte mi písemně do 14 dnů od tohoto e-mailu.
+2. Písemně potvrďte, že jste vymazali všechny osobní údaje, které se mě týkají, nebo, pokud se k uchování některých z nich dovoláváte výjimky podle čl. 17 odst. 3 nebo vnitrostátního práva, sdělte mi, na které ustanovení, jaké kategorie údajů a jak dlouho, a zbytek vymažte.
+3. Pokud se vám moje předchozí žádost nedostala, považujte tento e-mail za tuto žádost a sdělte mi, kdy jste ji obdrželi.
+
+Pokud do 14 dnů nedostanu odpověď, vyhrazuji si právo podat stížnost u příslušného dozorového úřadu podle čl. 77 GDPR a domáhat se soudní ochrany podle čl. 79.
+
+Pokud potřebujete k nalezení mých záznamů cokoli dalšího, odpovězte na {{.Email}}. Odpovědět můžete česky nebo anglicky.
+
+S pozdravem,
+{{.FullName}}
+{{.Date}}

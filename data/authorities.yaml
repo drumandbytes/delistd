@@ -30,12 +30,32 @@ authorities:
     authority: Commission for Personal Data Protection
     acronym: CPDP
     website: https://www.cpdp.bg
+    needs_address: true
+    notes: >-
+      A complaint must give the sender's name, correspondence and permanent
+      address, a phone number, the nature of the complaint, the date the
+      infringement became known, who it is against, and a date and signature.
+      File it in person, by post (Sofia 1592, 2 Prof. Tsvetan Lazarov Blvd), by
+      fax, through the Secure Electronic Delivery System or by email to
+      kzld@cpdp.bg. An emailed complaint must be an electronic document signed
+      with a qualified electronic signature (KEP); scanned or photographed
+      complaints without one are not examined. Add the missing details and the
+      signature to the letter Delistd drafts.
   - country: Croatia
     code: HR
     region: European Union / EEA
     authority: Agencija za zaštitu osobnih podataka
     acronym: AZOP
     website: https://azop.hr
+    needs_address: true
+    notes: >-
+      AZOP calls the complaint a "zahtjev za utvrđivanje povrede prava". It
+      must be signed (a qualified electronic signature if sent by email to
+      azop@azop.hr; otherwise post it signed to Ulica Metela Ožegovića 16,
+      10000 Zagreb), give your name, address and OIB if you have one, and
+      include proof that you contacted the controller first. AZOP offers a
+      Word form at azop.hr/zahtjev-za-utvrdivanje-povrede-prava; the Delistd
+      letter and evidence report can be attached to it.
   - country: Cyprus
     code: CY
     region: European Union / EEA
@@ -52,6 +72,11 @@ authorities:
     region: European Union / EEA
     authority: Datatilsynet
     website: https://www.datatilsynet.dk
+    notes: >-
+      Datatilsynet recommends its online complaint form, at
+      datatilsynet.dk/borger/klage/saadan-klager-du; the receipt is sent by
+      Digital Post. Attach the Delistd complaint letter and evidence report to
+      the form.
   - country: Estonia
     code: EE
     region: European Union / EEA
@@ -69,6 +94,12 @@ authorities:
     authority: Commission Nationale de l'Informatique et des Libertés
     acronym: CNIL
     website: https://www.cnil.fr
+    notes: >-
+      Complaints go through the online service at cnil.fr/fr/plaintes (a CNIL
+      account is needed) or by post to CNIL, Service des plaintes, 3 Place de
+      Fontenoy, 75007 Paris; there is no email route. They must be written in
+      French, and the CNIL expects you to have asked the company first and
+      waited up to one month.
   - country: Germany
     code: DE
     region: European Union / EEA
@@ -83,15 +114,26 @@ authorities:
   - country: Greece
     code: GR
     region: European Union / EEA
-    authority: Hellenic Data Protection Authority
+    authority: Αρχή Προστασίας Δεδομένων Προσωπικού Χαρακτήρα (Hellenic Data Protection Authority)
     acronym: HDPA
     website: https://www.dpa.gr
+    notes: >-
+      The HDPA recommends filing through its web portal (dpa.gr) with Taxisnet
+      credentials; if you cannot log in, the complaint form can instead be
+      emailed to complaints@dpa.gr or posted. For a complaint about a right, you
+      must first have approached the controller, which the Delistd request
+      does; otherwise the HDPA may decline to examine it.
   - country: Hungary
     code: HU
     region: European Union / EEA
     authority: Nemzeti Adatvédelmi és Információszabadság Hatóság
     acronym: NAIH
     website: https://www.naih.hu
+    notes: >-
+      NAIH does not start a procedure from an email submission (its site says
+      "eljárás emailben nem kezdeményezhető"). File the complaint through the
+      online filing page at naih.hu/online-ugyinditas, through e-Papír
+      (epapir.gov.hu) or by post to 1363 Budapest, Pf.: 9.
   - country: Ireland
     code: IE
     region: European Union / EEA
@@ -109,6 +151,16 @@ authorities:
     authority: Datu valsts inspekcija (Data State Inspectorate)
     acronym: DVI
     website: https://www.dvi.gov.lv
+    needs_address: true
+    notes: >-
+      DVI accepts a complaint signed with a secure electronic signature and
+      sent to pasts@dvi.gov.lv or through the E-adrese system, or signed by
+      hand and posted or left in its mailbox (Elijas iela 17, Rīga, LV-1050).
+      An unsigned email is not a route. The complaint must give your name,
+      surname and address. DVI recommends contacting the controller first and
+      asks you to attach your request, proof that it was sent and the reply if
+      there was one; the Delistd letter and evidence report cover that. A
+      complaint form is at dvi.gov.lv/lv/iesniegumu-paraugi.
   - country: Lithuania
     code: LT
     region: European Union / EEA
@@ -151,6 +203,19 @@ authorities:
     authority: Autoritatea Naţională de Supraveghere a Prelucrării Datelor cu Caracter Personal
     acronym: ANSPDCP
     website: https://www.dataprotection.ro
+    needs_address: true
+    notes: >-
+      ANSPDCP takes a "plângere" in writing, in Romanian or English: handed in
+      at its registry, by post, by email or through the electronic form on
+      dataprotection.ro (Plângeri RGPD). It must give your surname, first name
+      and the postal address of your domicile or residence (and your email
+      address if sent electronically); without them it is treated as anonymous
+      and closed with no reply. Identify the controller (name, address or what
+      you have), describe the steps you took with the controller and attach
+      the evidence. It must be signed by hand or electronically; if an
+      electronic complaint cannot be signed, ANSPDCP may ask you to confirm
+      the data. ANSPDCP tells you within 45 days of registration whether the
+      complaint is admissible.
   - country: Slovakia
     code: SK
     region: European Union / EEA
@@ -163,12 +228,29 @@ authorities:
     authority: Informacijski pooblaščenec (Information Commissioner)
     acronym: IP-RS
     website: https://www.ip-rs.si
+    needs_address: true
+    notes: >-
+      A complaint about your own rights (Articles 15 to 22) is filed under
+      Article 30 of ZVOP-2, as a party to the procedure: it cannot be
+      anonymous, and the IP's form asks for your name and postal address. You
+      must have asked the controller first. The IP recommends its own form,
+      "Enotna vloga zaradi kršitve varstva osebnih podatkov (Obrazec VOP
+      prijava)" (ip-rs.si/obrazci), and accepts complaints by email to
+      gp.ip@ip-rs.si or by post. The form says a paper filing must be signed
+      by hand and an electronic one must carry a qualified electronic
+      signature. Attach the Delistd complaint letter, your request and any
+      reply to it.
   - country: Spain
     code: ES
     region: European Union / EEA
     authority: Agencia Española de Protección de Datos
     acronym: AEPD
     website: https://www.aepd.es
+    notes: >-
+      The AEPD's own complaint forms are mandatory (Resolución de 29 de junio
+      de 2023). File online at sedeaepd.gob.es, form "Solicitudes de derechos
+      no atendidas", and attach the Delistd complaint letter and evidence
+      report to it.
   - country: Sweden
     code: SE
     region: European Union / EEA
@@ -180,9 +262,19 @@ authorities:
     region: European Union / EEA
     authority: Persónuvernd (Data Protection Authority)
     website: https://island.is/s/personuvernd
+    needs_address: true
     notes: >-
       The authority's site moved onto Iceland's national portal island.is;
-      www.personuvernd.is redirects there.
+      www.personuvernd.is redirects there. Persónuvernd's own complaint form
+      (a .odt linked from island.is/kvortun-til-personuverndar) asks for full
+      name, kennitala (national ID number), address, municipality, email,
+      phone, who the complaint is against, the grounds, a list of attached
+      documents, a signature and a date, and says to send it to Laugavegi 166,
+      105 Reykjavik or postur@personuvernd.is. The Delistd letter has no
+      kennitala or signature line, so add both by hand; the authority does not
+      state that either is mandatory. Anonymous complaints are not accepted and
+      the controller receives a copy. It recommends contacting the controller
+      first, which the letter's request history documents.
   - country: Liechtenstein
     code: LI
     region: European Union / EEA
@@ -194,6 +286,15 @@ authorities:
     region: European Union / EEA
     authority: Datatilsynet (Norwegian Data Protection Authority)
     website: https://www.datatilsynet.no
+    notes: >-
+      Datatilsynet takes a complaint through its online form (Norwegian only,
+      login with ID-porten, e.g. BankID) or by post to Postboks 458 Sentrum,
+      0105 Oslo; a posted complaint should include your name, phone number and
+      postal address. Email is not a complaint route. For a right the
+      controller has not fulfilled (such as erasure) it wants proof that you
+      contacted the controller first, so attach the Delistd complaint letter
+      and evidence report. It contacts you within one month of receiving the
+      complaint.
   - country: United Kingdom
     code: GB
     region: United Kingdom
@@ -285,7 +386,7 @@ authorities:
     code: BR
     region: Rest of world
     law: LGPD
-    authority: Autoridade Nacional de Proteção de Dados
+    authority: Agência Nacional de Proteção de Dados
     acronym: ANPD
     website: https://www.gov.br/anpd/pt-br
   - country: Japan
@@ -294,7 +395,15 @@ authorities:
     law: APPI
     authority: Personal Information Protection Commission
     acronym: PPC
-    website: https://www.ppc.go.jp/en/
+    website: https://www.ppc.go.jp/personalinfo/pipldial/
+    notes: >-
+      The PPC takes complaints about private businesses by telephone only
+      (03-6457-9849, Japanese, weekdays 9:30-17:30); it does not accept them by
+      email, post or in person in principle. It records a clear APPI violation
+      as information provided (情報提供) without promising to act or to report
+      back, and can mediate (あっせん) a stalled Article 35 request if the
+      business was already asked and you agree to share your name and contact
+      details with it.
   - country: South Korea
     code: KR
     region: Rest of world
@@ -302,6 +411,16 @@ authorities:
     authority: Personal Information Protection Commission
     acronym: PIPC
     website: https://www.pipc.go.kr/eng/
+    notes: >-
+      Complaints are taken in by the PIPC's designated body, KISA's Personal
+      Information Infringement Report Center (privacy.kisa.or.kr, tel. 118).
+      The online form requires identity verification by a Korean mobile phone
+      or I-PIN, so non-residents file by registered post with the center's form
+      and evidence. The PIPC's English page lists 118@kisa.or.kr as an address,
+      but KISA's own site publishes no email address: prefer the online form or
+      post. The center works in Korean, asks for a factual account with
+      evidence, aims at correction guidance and cannot fine. Whether the PIPA
+      reaches a foreign broker is not settled by the statute text.
   - country: Singapore
     code: SG
     region: Rest of world
@@ -361,3 +480,153 @@ authorities:
     authority: Office of the Personal Data Protection Committee
     acronym: PDPC
     website: https://www.pdpc.or.th
+  - country: Turkey
+    code: TR
+    region: Rest of world
+    law: KVKK (Law No. 6698)
+    authority: Kişisel Verileri Koruma Kurumu (Personal Data Protection Authority)
+    acronym: KVKK
+    website: https://www.kvkk.gov.tr
+    needs_address: true
+    notes: >-
+      Complain to the Personal Data Protection Board (Kurul) under KVKK article
+      14, only after applying to the controller under article 13 (in Turkish)
+      and waiting out its 30 days, within 30 days of learning its answer and in
+      any case within 60 days of the application. The online complaint module
+      signs in with e-Devlet (Turkish ID number) and asks for a Turkish address
+      number; a paper petition must be in Turkish, signed, and carry a home or
+      work address (Law 3071 arts. 4 and 6), or it is not examined.
+  - country: Russia
+    code: RU
+    region: Rest of world
+    law: Federal Law No. 152-FZ "On Personal Data"
+    authority: Roskomnadzor (Federal Service for Supervision of Communications, Information Technology and Mass Media)
+    acronym: RKN
+    website: https://rkn.gov.ru
+    needs_address: true
+    notes: >-
+      Article 17(1) of Law 152-FZ lets the data subject complain about an
+      operator's action or inaction to the authorised body (Roskomnadzor,
+      designated by Government Decree No. 228 of 16.03.2009) or to a court.
+      Roskomnadzor's portal pd.rkn.gov.ru says a written complaint must give the
+      full name, a postal address for the reply, the substance of the complaint,
+      a personal signature and a date; evidence may be attached. Its online
+      reception form (rkn.gov.ru/treatments/ask-question/, topic "Обработка
+      персональных данных") asks only for name, e-mail and region. Complaints
+      are handled under Federal Law 59-FZ of 02.05.2006.
+  - country: China (mainland)
+    code: CN
+    region: Rest of world
+    law: PIPL
+    authority: Cyberspace Administration of China (national cyberspace authority, coordinator under PIPL art. 60)
+    acronym: CAC
+    website: https://www.cac.gov.cn
+    notes: >-
+      PIPL article 65: complain or report to the departments with
+      personal-information protection duties; the CAC coordinates them (article
+      60). The CAC home page links a dedicated complaint portal for unlawful
+      personal-information processing (pipchina.cn) and the 12377 reporting
+      centre (telephone 12377; web form at 12377.cn). Provincial offices are
+      listed at 12377.cn. You can also sue in court (article 50). What the
+      portals require (real name, prior contact with the processor) was not
+      confirmed.
+  - country: Malaysia
+    code: MY
+    region: Rest of world
+    law: Personal Data Protection Act 2010 (Act 709)
+    authority: Pesuruhjaya Perlindungan Data Peribadi, Jabatan Perlindungan Data Peribadi (Personal Data Protection Commissioner, Personal Data Protection Department)
+    acronym: JPDP
+    website: https://www.pdp.gov.my
+    needs_address: true
+    notes: >-
+      Act 709 section 104: any individual may complain in writing to the
+      Commissioner, who investigates under section 105. The Act covers personal
+      data in commercial transactions only and does not apply to the federal or
+      state governments (section 2(1), section 3(1)), nor to data processed
+      wholly outside Malaysia unless meant for further processing there
+      (section 3(2)). JPDP's online complaint form
+      (https://daftar.pdp.gov.my/p_aduan, bilingual Malay/English) requires the
+      complainant's name, nationality, MyKad number (Malaysians, 12 digits) or
+      passport number (others), postal address with postcode, state and town,
+      telephone and email, and the controller's name, telephone and email. It
+      must be filed by the complainant personally, has no signature field or
+      fee, and the department forwards the complaint to the controller. Section
+      106(2) lets the Commissioner refuse an anonymous or untraceable
+      complaint, or one about something the complainant has known of for more
+      than two years. Whether a complaint sent by email (aduan@pdp.gov.my) is
+      accepted is not stated on the site.
+  - country: Vietnam
+    code: VN
+    region: Rest of world
+    law: Law on Personal Data Protection No. 91/2025/QH15
+    authority: Bộ Công an (Ministry of Public Security, lead agency for personal data protection under article 36(2))
+    acronym: MPS
+    website: https://bocongan.gov.vn
+    notes: >-
+      The Ministry of Public Security is the lead agency (Law art. 36(2)).
+      Decree 356/2025 art. 39 puts a specialised personal data protection unit
+      under the Ministry, without naming it, and a National Personal Data
+      Protection Portal that receives "feedback and recommendations"; no
+      address for the Portal was found. The Decree's own forms are issued by
+      the Ministry's cybersecurity and high-tech crime department (file code
+      A05). No public complaint form for individuals was found. Write to the
+      Ministry. Article 4(1)(đ) gives the right to complain or denounce. The
+      Law reaches foreign controllers only for Vietnamese citizens, and people
+      of Vietnamese origin without nationality living in Vietnam, who hold an
+      ID certificate (art. 1(2)(c)).
+  - country: United Arab Emirates
+    code: AE
+    region: Rest of world
+    law: Federal Decree-Law No. 45 of 2021 (PDPL)
+    authority: مكتب الإمارات للبيانات (Emirates Data Office)
+    acronym: UAE Data Office
+    website: https://u.ae/en/about-the-uae/digital-uae/data/data-protection-laws
+    notes: >-
+      PDPL article 24: complain to "the Office" (the UAE Data Office), which
+      examines the complaint with the controller; grievances against its
+      decisions go to its Director-General within 30 days (article 25). On 14
+      June 2026 the Cabinet approved an Artificial Intelligence and Data
+      Authority that takes over the Data Office's functions (WAM); no decree
+      text, complaint procedure or statement on who now receives PDPL
+      complaints was found, and u.ae (updated 4 Dec 2025) still names the Data
+      Office. The Decree-Law sets no deadline for answering a request and its
+      Executive Regulation could not be found. Confirm the receiving body
+      before filing.
+  - country: Saudi Arabia
+    code: SA
+    region: Rest of world
+    law: Personal Data Protection Law (Royal Decree M/19, amended by M/148)
+    authority: الهيئة السعودية للبيانات والذكاء الاصطناعي (Saudi Data and AI Authority, SDAIA)
+    acronym: SDAIA
+    website: https://dgp.sdaia.gov.sa
+    needs_address: true
+    notes: >-
+      PDPL article 34 and Implementing Regulations article 37: complain to the
+      Competent Authority within 90 days of the incident or of learning of it
+      (later at the Authority's discretion). A complaint must give the place
+      and time of the violation, the complainant's name, identity, address and
+      phone number, the respondent's details, a clear description and the
+      evidence (article 37(4)), and is received through the means the Authority
+      sets (article 37(2)). Council of Ministers Decision 98 (7/2/1443 AH)
+      named SDAIA for two years and Decision 604 (29/8/1444 AH) repealed the
+      related item; no later designation was found, and SDAIA still runs the
+      "submit a personal-data complaint" service on the National Data
+      Governance Platform (dgp.sdaia.gov.sa). Its login and ID requirements
+      could not be read.
+  - country: Egypt
+    code: EG
+    region: Rest of world
+    law: Personal Data Protection Law No. 151 of 2020
+    authority: مركز حماية البيانات الشخصية (Personal Data Protection Centre)
+    acronym: PDPC
+    website: https://pdpc.gov.eg
+    notes: >-
+      Article 33: the data subject, or anyone with a direct interest, may
+      complain to the Centre when a controller does not let them exercise their
+      rights; the Centre decides within 30 working days and the controller must
+      comply within 7 working days. The Law states no filing deadline. A
+      controller outside Egypt must appoint a representative in Egypt (article
+      4(11); processors article 5(12)) as the Executive Regulations set out.
+      The Executive Regulations (Decision 816 of 2025) were read only in an
+      unofficial copy, which has no request or complaint procedure; pdpc.gov.eg
+      could not be read.

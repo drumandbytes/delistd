@@ -1,0 +1,51 @@
+Kişisel Verileri Koruma Kurulu'na şikâyet: {{.ControllerName}} (KVKK m. 14)
+Muhatap: {{.Authority}}
+
+6698 sayılı Kişisel Verilerin Korunması Kanunu'nun 14. maddesi uyarınca, aşağıdaki veri sorumlusuna daha önce yaptığım, kişisel verilerimin silinmesine ilişkin başvurumun sonuçsuz kalması nedeniyle şikâyette bulunuyorum.
+
+ŞİKÂYET EDEN
+- Ad soyad: {{.FullName}}
+- E-posta: {{.Email}}
+{{- if .Address}}
+- Adres: {{.Address}}
+{{- end}}
+{{- if .DateOfBirth}}
+- Doğum tarihi: {{.DateOfBirth}}
+{{- end}}
+
+VERİ SORUMLUSU
+- Unvan: {{.ControllerName}}
+{{- if .ControllerEmail}}
+- E-posta: {{.ControllerEmail}}
+{{- end}}
+{{- if .ControllerWebsite}}
+- Web sitesi: {{.ControllerWebsite}}
+{{- end}}
+
+OLAYLAR
+{{- range .Requests}}
+- {{.Date}}: kişisel verilerin silinmesi talebi (KVKK m. 7 ve m. 11/1-e), veri sorumlusunun {{.Recipient}} adresine gönderildi{{if .MessageID}} (ileti kimliği {{.MessageID}}){{end}}
+{{- end}}
+- Bu başvuruda {{.Deadline}} tarihine kadar cevap istedim. Bu süre esaslı bir cevap alınmadan doldu.
+{{- if .Replies}}
+- Gelen cevaplar (hiçbiri verilerimin silindiğini bildirmiyor):
+{{- range .Replies}}
+  - {{.Date}}: {{.Subject}} ({{.From}})
+{{- end}}
+{{- else}}
+- Esasa ilişkin hiçbir cevap almadım.
+{{- end}}
+
+GEREKÇE
+Veri sorumlusu, 13. maddenin ikinci fıkrasındaki otuz günlük süre içinde başvurumu sonuçlandırmamış, 13. maddenin üçüncü fıkrası uyarınca kabul veya gerekçeli ret cevabı vermemiştir. 13. madde uyarınca başvuru yolu tüketilmiştir (m. 14/2). Bildiğim kadarıyla verilerimin işlenmesini gerektiren sebepler ortadan kalkmıştır (m. 7/1) ve hukuka uygun bir saklama nedeni gösterilmemiştir.
+
+TALEBİM
+1. Şikâyetimin Kurul tarafından incelenmesi (m. 15).
+2. İhlalin varlığının anlaşılması hâlinde, hukuka aykırılığın veri sorumlusu tarafından giderilmesine karar verilmesi (m. 15/5).
+3. Şikâyetime ilişkin cevabın tarafıma bildirilmesi (m. 15/4).
+
+Delistd tarafından hazırlanan kanıt raporunu ekliyorum: gönderilen başvuru, teslim bilgileri ve alınan tüm cevaplar.
+
+Saygılarımla,
+Ad soyad ve imza: {{.FullName}}
+{{.Today}}

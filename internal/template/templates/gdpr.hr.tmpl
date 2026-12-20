@@ -1,0 +1,64 @@
+Poštovani tim za zaštitu osobnih podataka tvrtke {{.BrokerName}},
+
+Na temelju članka 17. Opće uredbe o zaštiti podataka (GDPR), prava na brisanje, molim Vas da obrišete sve osobne podatke koje o meni čuvate.
+
+PODACI ZA PRONALAŽENJE MOJIH ZAPISA
+- Ime i prezime: {{.FullName}}
+{{- if .OtherNames}}
+- Poznat/poznata i kao: {{.OtherNames}}
+{{- end}}
+- E-pošta: {{.Email}}
+{{- if .OtherEmails}}
+- Druge adrese e-pošte koje sam koristio/koristila: {{.OtherEmails}}
+{{- end}}
+{{- if .Phone}}
+- Telefon: {{.Phone}}
+{{- end}}
+{{- if .OtherPhones}}
+- Drugi telefonski brojevi: {{.OtherPhones}}
+{{- end}}
+{{- if .Address}}
+- Ulica i kućni broj: {{.Address}}
+{{- end}}
+{{- if .City}}
+- Grad: {{.City}}
+{{- end}}
+{{- if .State}}
+- Županija: {{.State}}
+{{- end}}
+{{- if .ZipCode}}
+- Poštanski broj: {{.ZipCode}}
+{{- end}}
+{{- if .Country}}
+- Država: {{.Country}}
+{{- end}}
+{{- if .OtherAddresses}}
+- Prethodne adrese: {{.OtherAddresses}}
+{{- end}}
+{{- if .DateOfBirth}}
+- Datum rođenja: {{.DateOfBirth}}
+{{- end}}
+
+RAZLOZI
+Prema članku 17. stavku 1. imam pravo na brisanje bez nepotrebnog odgađanja, među ostalim, ako:
+- osobni podaci više nisu nužni u odnosu na svrhe za koje su prikupljeni ili na drugi način obrađeni;
+- povlačim privolu i ne postoji druga pravna osnova za obradu;
+- ulažem prigovor na obradu i ne postoje jači legitimni razlozi za obradu; ili
+- osobni podaci nezakonito su obrađeni.
+
+ŠTO OD VAS TRAŽIM
+1. Obrišite iz svojih baza podataka sve osobne podatke o meni.
+2. Prema članku 19., osim ako se to pokaže nemogućim ili zahtijeva nerazmjeran napor, priopćite brisanje svakom primatelju kojem su otkriveni moji osobni podaci, uključujući mreže i partnere za trgovinu podacima, i obavijestite me tko su ti primatelji.
+3. Brisanje mi potvrdite pisanim putem.
+
+Nadalje, prema članku 21. stavku 2. ulažem prigovor na svaku obradu mojih osobnih podataka za potrebe izravnog marketinga, što uključuje izradu profila u mjeri koja je povezana s takvim izravnim marketingom, te na prodaju, licenciranje ili dijeljenje mojih podataka s drugima za njihov marketing. Prema članku 21. stavku 3., osobni podaci više se ne smiju obrađivati u takve svrhe, a članak 17. stavak 1. točka (c) mi tada daje pravo na brisanje.
+
+Pravo na brisanje nije apsolutno. Ako se pozivate na iznimku iz članka 17. stavka 3. ili na iznimku iz nacionalnog prava kako biste zadržali neke od mojih osobnih podataka, navedite mi na koju se odredbu pozivate, koje kategorije podataka zadržavate i koliko dugo, a ostale obrišite.
+
+Članak 12. stavak 3. obvezuje Vas da me o poduzetim radnjama obavijestite bez nepotrebnog odgađanja i u svakom slučaju u roku od mjesec dana od zaprimanja ovog zahtjeva. Ako to ne učinite, mogu podnijeti pritužbu nadležnom nadzornom tijelu.
+
+Ako Vam je potrebno još nešto za provjeru mog identiteta ili pronalaženje mojih zapisa, odgovorite na {{.Email}}. Možete odgovoriti na hrvatskom ili engleskom jeziku.
+
+S poštovanjem,
+{{.FullName}}
+{{.Date}}

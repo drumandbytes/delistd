@@ -1,0 +1,29 @@
+Tisztelt {{.BrokerName}} adatvédelmi csapata!
+
+{{.OriginalDate}} napján kérelmet küldtem Önnek az általános adatvédelmi rendelet (GDPR) 17. cikke, a törléshez való jog alapján, amelyben kértem, hogy törölje a rólam kezelt összes személyes adatot. A 12. cikk (3) bekezdése értelmében Önnek indokolatlan késedelem nélkül, de mindenféleképpen a kérelem beérkezésétől számított egy hónapon belül tájékoztatnia kellett volna engem a kérelem nyomán hozott intézkedésekről. Ez a határidő lejárt, és semmilyen választ nem kaptam.
+
+A KÉRELEM, AMELYRE EZ A LEVÉL VONATKOZIK
+- Név: {{.FullName}}
+{{- if .OtherNames}}
+- Egyéb használt nevem: {{.OtherNames}}
+{{- end}}
+- E-mail: {{.Email}}
+{{- if .OtherEmails}}
+- Más használt e-mail-címeim: {{.OtherEmails}}
+{{- end}}
+{{- if .Country}}
+- Ország: {{.Country}}
+{{- end}}
+
+MIT KÉREK ÖNTŐL
+1. Válaszoljon nekem írásban az e-mail kézhezvételétől számított 14 napon belül.
+2. Írásban erősítse meg, hogy törölt minden rám vonatkozó személyes adatot, vagy ha a 17. cikk (3) bekezdése szerinti vagy a nemzeti jogban foglalt kivételre hivatkozva az adatok egy részét megtartja, közölje, melyik rendelkezésre hivatkozik, milyen adatkategóriákat és mennyi ideig tart meg, a többit pedig törölje.
+3. Ha a korábbi kérelmem nem jutott el Önhöz, tekintse ezt az e-mailt annak a kérelemnek, és közölje velem, melyik napon kapta meg.
+
+Ha 14 napon belül nem kapok választ, fenntartom a jogot, hogy a GDPR 77. cikke alapján panaszt tegyek az illetékes felügyeleti hatóságnál, és a 79. cikk alapján bírósági jogorvoslattal éljek.
+
+Ha a nyilvántartásaim megtalálásához bármi másra van szüksége, válaszoljon a következő címre: {{.Email}}. Válaszolhat magyarul vagy angolul.
+
+Üdvözlettel,
+{{.FullName}}
+{{.Date}}

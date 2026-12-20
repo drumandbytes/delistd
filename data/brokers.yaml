@@ -7131,6 +7131,7 @@ brokers:
       notes: Latvian company-register data portal reselling person-linked records (officers, owners, property, debt and other databases); the privacy policy gives gdpr@lursoft.lv for personal-data matters.
       countries:
         - LV
+      language: lv
       parent: SIA Lursoft IT
       sources:
         - https://www.lursoft.lv/lv/lursoft-privatuma-politika
@@ -7158,6 +7159,7 @@ brokers:
       notes: Latvian company-information service combining register data on officers and owners with data-selection products; the privacy policy names SIA Firmas.lv as controller and serviss@firmas.lv as its contact.
       countries:
         - LV
+      language: lv
       parent: SIA Firmas.lv
       sources:
         - https://www.firmas.lv/lv/gdpr
@@ -7213,6 +7215,7 @@ brokers:
       notes: Lithuanian credit bureau; its privacy page names this mailbox for the data protection officer and info@manocreditinfo.lt for access requests via Mano Creditinfo. Credit data is held under statutory duties, so expect partial refusals of erasure.
       countries:
         - LT
+      language: lt
       parent: Creditinfo
       sources:
         - https://www.manocreditinfo.lt/privatumas
@@ -7226,6 +7229,7 @@ brokers:
       notes: Czech credit bureau and business-information provider (CRIBIS); the data-rights page names helpdesk.cz@crif.com for access, erasure and objection requests and poverenec@crif.com for the data protection officer if unresolved. Registers it runs (BRKI, NRKI, SOLUS) have their own officers.
       countries:
         - CZ
+      language: cs
       parent: CRIF
       sources:
         - https://www3.cribis.cz/personal-data-rights
@@ -7239,6 +7243,7 @@ brokers:
       notes: Romanian company and court-case portal with data on shareholders, administrators and court parties; the policy names this mailbox for data protection requests including erasure. It says data on people linked to companies is assessed case by case, so expect partial refusals.
       countries:
         - RO
+      language: ro
       parent: Termene Just S.R.L.
       sources:
         - https://suport.termene.ro/ro/knowledge/politica-de-confidentialitate
@@ -7266,6 +7271,7 @@ brokers:
       notes: Bulgarian debt-collection and credit-information company holding names, ID numbers, addresses and debt data; its policy names the data protection officer mailbox for objections and withdrawal of consent.
       countries:
         - BG
+      language: bg
       parent: Creditreform
       sources:
         - https://www.creditreform.bg/creditreform/personal-data-and-policies
@@ -7698,6 +7704,7 @@ brokers:
       notes: Greek bank-owned credit and risk bureau; online portal accepts access and erasure requests, email route needs a signed or e-dilosi form.
       countries:
         - GR
+      language: el
       parent: Tiresias S.A. (Bank Information Systems)
       sources:
         - http://www.tiresias.gr/el/
@@ -7995,6 +8002,7 @@ brokers:
       notes: Icelandic credit bureau (default records, credit scores, company roles and political-exposure links on individuals); the data protection officer mailbox is the contact for data protection requests. Registers kept under credit-information rules may be refused erasure.
       countries:
         - IS
+      language: is
       parent: Creditinfo Group
       sources:
         - https://www.creditinfo.is/um-creditinfo/personuverndarfulltrui
@@ -8089,6 +8097,7 @@ brokers:
       notes: Icelandic phone and address directory with person and company listings plus contact-data products; the policy's erasure page says to email the privacy mailbox from the address tied to your Ja account with the subject line it gives, and a separate bannmerkingar (direct-marketing block) page exists. The erasure page speaks of web/app users, so ask explicitly for your directory listing too.
       countries:
         - IS
+      language: is
       parent: Syn hf.
       sources:
         - https://um.ja.is/osk-um-eydingu-gagna
@@ -8677,6 +8686,7 @@ brokers:
       notes: The "Adatvédelmi beállítások" (privacy settings) link in the Hungarian D&B site footer opens this TrustArc privacy request form, so the route is the web form. Not email; the old dpo.hu@bisnode.com address appears only in 2019-2021 third-party documents. The group EU DPO mailbox in the dun-bradstreet-eu entry is a fallback for a failed form. The form fields and the Adatkezelési tájékoztató (data processing notice) were not read.
       countries:
         - HU
+      language: hu
       parent: Dun & Bradstreet
       sources:
         - https://dnb.com/hu-hu/aszf
@@ -8692,6 +8702,7 @@ brokers:
       notes: Lithuanian company directory run by UAB "Verslo žinios" (code 110682810, J. Jasinskio g. 16A, LT-03163 Vilnius). It publishes company officers' names, positions, emails and phone numbers from public registers and company sites, on a legitimate-interest basis, and says it deletes or updates data that is wrong, outdated or should be removed on the data subject's or the source's information. duomenubaze@verslozinios.lt is named as both the company and DPO contact. The notice (updated 2026-10-06) says rights requests go through the form under "Kontaktai" (sent from the company's own email, naming the company representative) or by post with a notary- or advocate-certified ID copy; answered within 30 days, in Lithuanian. A plain email to the DPO address is not the stated route, so it may be redirected to the form.
       countries:
         - LT
+      language: lt
       parent: UAB Verslo žinios
       verification: Form must come from the company's email address with the representative named; by post it needs a notary- or advocate-certified ID copy and a signed request
       response_time: Answers within 30 calendar days, in Lithuanian
@@ -8723,6 +8734,7 @@ brokers:
       notes: Czech register of clients of non-banking creditors (NRKI in Czech, NBCIR in English), run by CNCB. Its rights page says erasure is available when the GDPR conditions are met (data no longer needed or processed unlawfully), and that you can object on grounds relating to your situation, in which case it stops unless it shows compelling grounds or needs the data for legal claims. Access is free; portability is not available. The data protection officer address poverenec@cncb.cz comes from the earlier research of the same site and was not visible in the rights-page screenshot, so confirm it on the page. Credit data is held for creditors' risk checks, so expect a refusal unless the retention period is exceeded or the entry is wrong.
       countries:
         - CZ
+      language: cs
       parent: Czech Non-Banking Credit Bureau
       sources:
         - https://www.cncb.cz/en/gdpr
@@ -8737,6 +8749,7 @@ brokers:
       notes: Slovenian business directory published by TSmedia, d.o.o., Ljubljana. Its rights section says users can request access, correction, deletion or restriction, object to processing on legitimate-interest grounds or for direct marketing, and ask for portability, by written request to dpo@tsmedia.si or info@tsmedia.si, or by post to TSmedia, d.o.o., Cigaletova ulica 15, 1000 Ljubljana. You must identify yourself and define the request clearly; it replies within one month, at most three. The directory lists people through their company roles (officers, owners), and the underlying register data comes from the state, so expect a refusal where the entry is a statutory record.
       countries:
         - SI
+      language: sl
       parent: TSmedia
       sources:
         - https://www.bizi.si/informacije/pravila-in-pogoji/
@@ -8751,6 +8764,7 @@ brokers:
       notes: Bulgarian business-information provider. Its privacy page (section III, "Your rights to protect your personal data") lists access, correction, erasure, objection (including to direct marketing and profiling), restriction, portability and consent withdrawal, and says to send a free-text request to the data protection officer at dpo@apis.bg or by post to Sofia 1111, Slatina region, Geo Milev sq. (street address as shown in the English translation, ul. "Persistence" no. 67B, entrance B). APIS says it does not correct data taken from a public source that matches it, and does not delete data it must keep by law, so expect a refusal for register-sourced entries.
       countries:
         - BG
+      language: bg
       sources:
         - https://apis.bg/bg/privacy-notice-bg
       researched: "2026-11-19"
@@ -8845,6 +8859,7 @@ brokers:
       notes: Dun & Bradstreet d.o.o., Zagreb, publisher of the Poslovna.hr business directory (Finance Analytics). Its Croatian privacy notice names dpo.hr@dnb.com as the data protection officer and CustomerService.HR@dnb.com as the general contact; use the DPO address. Rights (access, correction, erasure, objection, restriction, portability) are exercised by post or email with your name, address, email or phone and any extra identification it asks for. The notice describes clients, contract contacts, newsletter subscribers and website visitors; it does not describe how persons in the business directory are listed. For data it takes from public registers it asks you to correct the register first, and it may refuse unfounded or repeated requests. Group-wide requests may also go to the existing dun-bradstreet-eu entry.
       countries:
         - HR
+      language: hr
       parent: Dun & Bradstreet
       sources:
         - https://www.dnb.com/hr-hr/
@@ -9511,6 +9526,7 @@ brokers:
       notes: Greek business information and credit-rating company (formerly ICAP Group, part of CRIF since 2021), ICAP CRIF S.A., Eleftheriou Venizelou Ave. 2, 17676 Kallithea, Athens (VAT 996952940). Its data protection policy covers sole proprietors and individuals in its business reports, credit ratings, trade-exchange and payment-behaviour data (including seizures, auctions, bankruptcy and overdue State debts), shareholder and management links, and journalist contacts, collected from the commercial registry (GEMI), courts, Teiresias and the tax authority. It names its data protection officer at privacy@icapcrif.com (also by letter to the Kallithea address, or the Subject Access Request procedure page, which links a printable SAR form PDF to send to the Complaints Department at customercare@icapcrif.com or to the DPO/Privacy Office) for access, rectification, erasure, restriction, portability and objection, free of charge, answered within 30 days (extendable by one month for complex requests, with notice); excessive requests may be charged. Rights apply only where ICAP CRIF is the controller (not for customer-supplied documents). The same policy (same controller, DPO address and 30-day deadline) is published on its findbiz.gr company directory, so findbiz is covered by this entry; Data Prisma, Myra, the B2B platform, Kompass and D&B products in Greece are listed in the policy scope. The policy also lists customercare@icapcrif.com for complaints; complaints go to the Hellenic Data Protection Authority.
       countries:
         - GR
+      language: el
       sources:
         - https://icapcrif.com/en/privacy-policy/
         - https://findbiz.gr/el/privacy-policy/
@@ -9754,6 +9770,7 @@ brokers:
       notes: Hungarian telephone and business directory publisher, MTT Media Kft., 2040 Budaörs, Baross utca 165 (cégjegyzékszám 13-09-166814), phone +36 1 6777 400. The telefonkonyv.hu and aranyoldalak.hu sites block automated access and did not load for the user, but archived copies of both link to the MTT data-processing notice on mtt.hu, which names MTT Media Kft. as controller with ugyfelszolgalat@mtt.hu as its contact for requests for information, rectification, erasure, objection and consent withdrawal. It answers within one month, extendable by two with notice, and states no form. The notice mostly covers the mtt.hu site and refers to mttmedia.hu for other data protection information (that site did not load), so say which directory listing you want removed. Complaints go to the NAIH (ugyfelszolgalat@naih.hu).
       countries:
         - HU
+      language: hu
       sources:
         - https://www.mtt.hu/adatkezelesi-szabalyzat/
       researched: "2026-11-23"
@@ -11590,6 +11607,9 @@ brokers:
       region: eu
       category: people-search
       notes: Icelandic phone and address directory (Nýr valkostur ehf). Its privacy policy gives this address for access and erasure requests; phone numbers can also be marked "bannmerking" on the site.
+      countries:
+        - IS
+      language: is
       sources:
         - https://1819.is/um/fyrirtaekid/personuverndarstefna/
         - https://1819.is/um/fyrirtaekid/medferd-personuupplysinga/
@@ -12321,6 +12341,8 @@ brokers:
       region: eu
       category: marketing
       notes: Norwegian B2B prospect lists with named contacts and roles. The slett@ address (a transactional reply subdomain) is printed on its own deletion page, which also offers a form; other contacts are post@portalengruppen.no and a privacy form.
+      countries:
+        - "NO"
       language: "no"
       parent: Portalen Gruppen
       sources:
@@ -12458,6 +12480,8 @@ brokers:
       region: eu
       category: marketing
       notes: Norwegian addresses of private persons (name, address, sex, birth year from Folkeregisteret via distributors) and businesses. The address comes from the privacy page.
+      countries:
+        - "NO"
       language: "no"
       sources:
         - https://selekt.no/personvern/

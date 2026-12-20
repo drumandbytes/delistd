@@ -1,0 +1,29 @@
+Cienījamā {{.BrokerName}} personas datu aizsardzības komanda!
+
+{{.OriginalDate}} es nosūtīju Jums pieprasījumu, pamatojoties uz Vispārīgās datu aizsardzības regulas (GDPR) 17. pantu (tiesības uz dzēšanu), kurā lūdzu dzēst visus personas datus, kas Jums ir par mani. Saskaņā ar 12. panta 3. punktu Jums bez nepamatotas kavēšanās un jebkurā gadījumā mēneša laikā pēc pieprasījuma saņemšanas bija mani jāinformē par darbību, kas pēc pieprasījuma veikta. Šis termiņš ir beidzies, un nekāda atbilde nav saņemta.
+
+PIEPRASĪJUMS, UZ KURU ATTIECAS ŠĪ VĒSTULE
+- Vārds, uzvārds: {{.FullName}}
+{{- if .OtherNames}}
+- Citi vārdi un uzvārdi: {{.OtherNames}}
+{{- end}}
+- E-pasts: {{.Email}}
+{{- if .OtherEmails}}
+- Citas lietotās e-pasta adreses: {{.OtherEmails}}
+{{- end}}
+{{- if .Country}}
+- Valsts: {{.Country}}
+{{- end}}
+
+KO ES LŪDZU DARĪT
+1. Atbildiet man rakstiski 14 dienu laikā pēc šīs e-pasta vēstules.
+2. Rakstiski apstipriniet, ka esat dzēsuši visus personas datus par mani, vai, ja Jūs atsaucaties uz 17. panta 3. punkta izņēmumu vai izņēmumu valsts tiesību aktos, lai saglabātu daļu datu, norādiet, uz kuru normu, kādas datu kategorijas un cik ilgi, un pārējos dzēsiet.
+3. Ja mans iepriekšējais pieprasījums Jūs nav sasniedzis, uzskatiet šo e-pastu par minēto pieprasījumu un paziņojiet man datumu, kad to saņēmāt.
+
+Ja 14 dienu laikā nesaņemšu atbildi, paturu tiesības iesniegt sūdzību kompetentajai uzraudzības iestādei saskaņā ar GDPR 77. pantu un vērsties tiesā saskaņā ar 79. pantu.
+
+Ja Jums nepieciešams kas cits, lai atrastu manus ierakstus, atbildiet uz {{.Email}}. Varat atbildēt latviešu vai angļu valodā.
+
+Ar cieņu,
+{{.FullName}}
+{{.Date}}

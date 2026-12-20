@@ -26,25 +26,25 @@ FACTOS
 {{- range .Requests}}
 - {{.Date}}: pedido de apagamento nos termos do artigo 17.º do RGPD enviado para {{.Recipient}}{{if .MessageID}} (ID da mensagem {{.MessageID}}){{end}}
 {{- end}}
-- O artigo 12.º, n.º 3, do RGPD obrigava o responsável a responder no prazo de um mês, ou seja, até {{.Deadline}}. Esse prazo terminou.
+- O artigo 12.º, n.º 3, do RGPD obrigava o responsável pelo tratamento a responder no prazo de um mês, ou seja, até {{.Deadline}}. Esse prazo terminou.
 {{- if .Replies}}
-- Respostas recebidas, nenhuma das quais apagou os meus dados:
+- Respostas recebidas, nenhuma das quais conduziu ao apagamento dos meus dados:
 {{- range .Replies}}
   - {{.Date}}: {{.Subject}} ({{.From}})
 {{- end}}
 {{- else}}
-- Não recebi qualquer resposta quanto ao mérito.
+- Não recebi qualquer resposta substantiva.
 {{- end}}
 
 FUNDAMENTOS
-O responsável não apagou os meus dados pessoais sem demora injustificada (artigo 17.º, n.º 1) nem respondeu no prazo do artigo 12.º, n.º 3. Também não me comunicou os motivos da sua inação nem a possibilidade de apresentar reclamação, como exige o artigo 12.º, n.º 4.
+O responsável pelo tratamento não apagou os meus dados pessoais sem demora injustificada (artigo 17.º, n.º 1) nem respondeu no prazo do artigo 12.º, n.º 3. Também não me informou das razões que o levaram a não tomar medidas nem da possibilidade de apresentar reclamação a uma autoridade de controlo, como exige o artigo 12.º, n.º 4.
 
 O QUE SOLICITO
-1. Que analisem esta reclamação.
-2. Que ordenem ao responsável que apague os meus dados pessoais, no exercício dos poderes corretivos do artigo 58.º, n.º 2.
+1. Que investiguem esta reclamação.
+2. Que ordenem ao responsável pelo tratamento que apague os meus dados pessoais, no exercício dos poderes de correção previstos no artigo 58.º, n.º 2.
 3. Que me informem do andamento e do resultado da reclamação, nos termos do artigo 77.º, n.º 2.
 
-Anexo o relatório de provas gerado pelo Delistd: o pedido tal como foi enviado, os dados de entrega e todas as respostas recebidas.
+Anexo o relatório de prova gerado pelo Delistd: o pedido tal como foi enviado, os dados de entrega e todas as respostas recebidas.
 
 Com os melhores cumprimentos,
 {{.FullName}}
