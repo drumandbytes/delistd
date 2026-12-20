@@ -13,7 +13,7 @@ A Delistd az Ön saját gépén fut. A profilja, a megkeresett adatkereskedők �
 
 Hozzánk semmi nem jut el. Nincs fiók, nincs szinkronizálás, nincs telemetria, és nincs a mi szerverünk az útvonalon. Nem tudnánk megmondani, hányan használják a Delistdet, vagy hogy mely adatkereskedőknek írtak, mert ebből semmit nem kapunk meg.
 
-Ez nem a szándékainkra vonatkozó ígéret, hanem az eszköz felépítésének tulajdonsága, és a forráskódban ellenőrizheti.
+Ez az eszköz felépítéséből következik, és a forráskódban ellenőrizheti.
 
 ### Mi hagyja el a gépét
 
@@ -22,8 +22,8 @@ Ezek az egyedüli kapcsolatok, amelyeket a Delistd létesít. Mindegyik láthat�
 | Hová | Mit kap | Mikor |
 | --- | --- | --- |
 | E-mail-szolgáltatója | Az Ön által küldött törlési kérelmek (SMTP), és egy bejelentkezés a válaszok olvasásához (IMAP) | Amikor küld vagy válaszokat keres |
-| Az adatközvetítők | Maga a kérelem: az Ön neve és a megadott adatok, e-mailben az Ön saját postaládájából. A leiratkozási űrlapok és a megerősítő hivatkozások a közvetítő weboldalán nyílnak meg | Amikor küld, űrlapot tölt ki vagy hivatkozást erősít meg |
-| GitHub (`raw.githubusercontent.com`) | A nyilvános közvetítőlista letöltése. Az Ön adataiból semmi; a kérés csak annyit tartalmaz: `delistd-update-brokers` | Csak ha futtatja az `update-brokers` parancsot, vagy megnyomja a gombot a Beállításokban |
+| Az adatkereskedők | Maga a kérelem: az Ön neve és a megadott adatok, e-mailben az Ön saját postaládájából. A leiratkozási űrlapok és a megerősítő hivatkozások az adatkereskedő weboldalán nyílnak meg | Amikor küld, űrlapot tölt ki vagy hivatkozást erősít meg |
+| GitHub (`raw.githubusercontent.com`) | A nyilvános adatkereskedő-lista letöltése. Az Ön adataiból semmi; a kérés csak annyit tartalmaz: `delistd-update-brokers` | Csak ha futtatja az `update-brokers` parancsot, vagy megnyomja a gombot a Beállításokban |
 | Microsoft | A bejelentkezés Outlook.com-, Hotmail- és Live-fiókokhoz | Bejelentkezéskor és a token megújításakor |
 | Az Ön MI-asszisztense | Amit az eszközök visszaadnak, ha futtatja a `delistd mcp` parancsot, és jóváhagy egy köteget | Csak amíg a `delistd mcp` fut |
 
@@ -31,7 +31,7 @@ Máshoz nem csatlakozik. A Delistd nem keres új verziókat, nem tölt be betűt
 
 ### Bejelentkezés az Outlook.comba
 
-A Microsoft az Outlook.com, a Hotmail és a Live fiókokhoz csak OAuth-ot fogad el. Ha ezt a bejelentkezést használja, a Delistdet a Microsoft saját oldalán hagyja jóvá, és a számítógépe közvetlenül a Microsofttal kommunikál. A bejelentkezést (egy frissítési tokent) az Ön számítógépén tároljuk, jelszóhoz hasonlóan titkosítva, és kizárólag a kérelmei elküldésére és a válaszok olvasására használjuk. A Drumandbytes regisztrálta a „Delistd” alkalmazást a Microsoftnál, de nem kap tokeneket, leveleket, sem listát arról, hogy ki jelentkezett be. A Microsoft, mint a fiókja szolgáltatója, a saját adatvédelmi feltételei szerint kezeli a bejelentkezést. A Microsoft a jóváhagyó oldalán az alkalmazást ellenőrzött kiadótól származóként mutatja (Drumandbytes OÜ). A Delistd hozzáférését bármikor visszavonhatja a Microsoft-fiókja alkalmazásengedélyei között.
+A Microsoft az Outlook.com, a Hotmail és a Live fiókokhoz csak OAuth-ot fogad el. Ha ezt a bejelentkezést használja, a Delistdet a Microsoft saját oldalán hagyja jóvá, és a számítógépe közvetlenül a Microsofttal kommunikál. A bejelentkezés (egy frissítési token) az Ön számítógépén tárolódik, a jelszavakhoz hasonlóan titkosítva, és kizárólag a kérelmei elküldésére és a válaszok olvasására szolgál. A Drumandbytes regisztrálta a „Delistd” alkalmazást a Microsoftnál, de nem kap tokeneket, leveleket, sem listát arról, hogy ki jelentkezett be. A Microsoft, mint a fiókja szolgáltatója, a saját adatvédelmi feltételei szerint kezeli a bejelentkezést. A Microsoft a jóváhagyó oldalán az alkalmazást ellenőrzött kiadótól származóként mutatja (Drumandbytes OÜ). A Delistd hozzáférését bármikor visszavonhatja a Microsoft-fiókja alkalmazásengedélyei között.
 
 ## Ez a weboldal
 
@@ -46,8 +46,8 @@ Cloudflare áll előtte, és kétféle összesített számlálót vezet:
   őrizzük.
 
 Egyik sem állít be sütiket, használ webhelyek közötti azonosítót, vagy tárol
-IP-címet. Nincs módunk Önt kiemelni belőlük, és ezért nincs sütiszalag sem,
-amelyre kattintani kellene.
+IP-címet. Ezek alapján Önt nem tudjuk azonosítani, ezért nincs sütikről szóló felugró sáv sem,
+amelyet el kellene fogadnia.
 
 Egy adatfeldolgozó vesz részt abban, hogy Ön ezt az oldalt megkapja:
 
@@ -57,7 +57,7 @@ Egy adatfeldolgozó vesz részt abban, hogy Ön ezt az oldalt megkapja:
 
 ## Fizetős beállítás és támogatás
 
-Az eszköz és ez a weboldal sosem látja az Ön hitelesítő adatait vagy az adatkereskedői válaszait. Ha árajánlatot kér a [Drumandbytes OÜ-től](/hu/support/), vagy fizetős beállítási segítséget vesz igénybe, az egy különálló jogviszony, és a Drumandbytes OÜ (Észtország, az adatok lent) az ezzel járó adatok kezelője.
+Az eszköz és ez a weboldal sosem látja az Ön hitelesítő adatait vagy az adatkereskedői válaszait. Ha árajánlatot kér a [Drumandbytes OÜ-től](/hu/support/), vagy fizetős beállítási segítséget vesz igénybe, az egy különálló jogviszony, és a Drumandbytes OÜ (Észtország, az adatok lent) az ezzel járó adatkezelés adatkezelője.
 
 Amit Öntől gyűjtünk: a nevét és e-mail-címét, azt, amit a beállításáról elmond nekünk (operációs rendszer, ország, levelezőszolgáltató), a választott időpontot, valamint a számlán szereplő számlázási adatokat. Ezeket meg kell adnia ahhoz, hogy árajánlatot adhassunk és elvégezhessük a munkát.
 
@@ -74,7 +74,7 @@ Ki más kezeli: Néhány szolgáltatót használunk a működéshez, és ők a m
 | Ki | Mit kezel | Miért |
 | --- | --- | --- |
 | Stripe | A fizetési adatait és a számlát | Fizetés fogadása, nyugták és az esetleges adó |
-| E-mail-szolgáltatónk | Az Ön és köztünk váltott üzenetek | Az Ön megválaszolása |
+| E-mail-szolgáltatónk | Az Ön és köztünk váltott üzenetek | Válaszadás Önnek |
 
 E szolgáltatók közül néhány az EGT-n kívül is kezelhet adatokat. Ahol ezt teszik, a jog által elismert garanciákra támaszkodnak, például megfelelőségi határozatra vagy általános szerződési feltételekre. Nem adjuk el az adatait, és nem használjuk marketingre, és nem hozunk Önre vonatkozó automatizált döntéseket.
 
@@ -95,7 +95,7 @@ c) pont).
 
 Erről a weboldalról nem tárolunk Önre vonatkozó személyes adatot; az összesített
 számlálókon és azon kívül, amit a fent felsorolt adatfeldolgozók a saját
-naplóikban őriznek, semmi nem kerül tárolásra. Így nincs mit exportálnunk vagy
+naplóikban őriznek, semmit nem tárolunk. Így nincs mit exportálnunk vagy
 törölnünk az Ön adataiból.
 
 Ha írt nekünk, vagy ügyfelünk volt, kérheti, hogy tájékoztassuk, mit tárolunk,

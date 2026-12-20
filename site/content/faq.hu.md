@@ -15,7 +15,7 @@ Igen. Az eszköz, az adatkereskedői lista és a dokumentáció MIT licenc alatt
 
 ### Hová kerülnek az adataim?
 
-Az adatai a számítógépén maradnak. A kérelmek az Ön postafiókjából mennek az adatkereskedőkhöz, az eszköz éppen ennek szolgál. A Delistd projekthez semmi nem kerül: nincs fiók, nincs szinkronizálás, nincs telemetria. A részleteket az [adatvédelmi oldalon](/hu/privacy/) találja.
+Az adatai a számítógépén maradnak. A kérelmek az Ön postafiókjából mennek az adatkereskedőkhöz. A Delistd projekthez semmi nem kerül: nincs fiók, nincs szinkronizálás, nincs telemetria. A részleteket az [adatvédelmi oldalon](/hu/privacy/) találja.
 
 ### Kell hozzá műszaki tudás?
 
@@ -47,11 +47,61 @@ Nem mindegyikük, és ezt senki nem ígérheti meg. Van, aki gyorsan intézkedik
 
 ### Mennyi ideig tart?
 
-A GDPR szerint az adatkereskedőnek egy hónapon belül válaszolnia kell, ami összetett esetekben meghosszabbítható. A kaliforniai törvény 45 napot enged. A válaszok hetek alatt futnak be, így az első küldés a kezdet, nem a vég.
+A GDPR szerint az adatkereskedőnek egy hónapon belül válaszolnia kell, ami összetett esetekben meghosszabbítható. A kaliforniai törvény 45 napot enged. A válaszok hetek alatt érkeznek meg, ezért számítson arra, hogy újra kell küldenie.
 
 ### Megtalálja a Delistd, hol vannak az adataim?
 
 Nem. Kérelmeket küld a listájában szereplő adatkereskedőknek. Nem keresi az adatait a weben, és nem tudja ellenőrizni, hogy egy adatkereskedő valóban törölt-e bármit, csak azt rögzíti, amit az adatkereskedők mondtak.
+
+## A lista és a levelek
+
+### Hány adatkereskedő van a listán?
+
+Több mint 1300: a 3.2-es verzióban 1346 bejegyzés. 1069-nek van olyan e-mail-címe, amelyre a Delistd küld. 277-nek nincs: közülük 228-nak leiratkozási űrlapja van, amelyet Ön tölt ki, 49-nek pedig jelenleg nincs működő elérhetősége. Mintegy 230 bejegyzés egyetlen ország adatait kezeli, és a más országbeli profiloknál kimarad. Egy kisebb, kézzel ellenőrzött, 81 adatkereskedőből álló lista a `send --list verified` kapcsolóval érhető el. Az [adatkereskedői jegyzék](/hu/brokers/) mindegyiket megmutatja.
+
+### Melyik levelet küldi?
+
+Az Ön országának megfelelőt: az EU-ban, az EGT-ben és az Egyesült Királyságban a GDPR-levelet, máshol az Ön által választott sablont. Kaliforniának és Coloradónak saját levele van (CCPA és Colorado Privacy Act), Brazília, Mexikó, Argentína és Dél-Afrika pedig a saját joga szerinti levelet kapja. Lásd: [levelek és hatóságok](/templates/).
+
+### Milyen nyelveket támogat?
+
+A felület 35 nyelven érhető el. A GDPR-levelek az adatkereskedő nyelvén mennek ki, ahol van fordítás (24 nyelv, az angollal együtt), a panaszlevelek pedig 24 nyelven készülnek. Lásd: [nyelvek](/languages/).
+
+### Kihez fordulhatok panasszal, ha egy adatkereskedő nem válaszol?
+
+Az adatvédelmi hatóságához. A Delistd világszerte 58 hatóságot tart nyilván, a `delistd export` és a `delistd complaint` pedig az Ön országa szerintit használja. Lásd: [Ha egy adatkereskedő nem válaszol](/hu/guides/when-a-broker-ignores-you/).
+
+### Megbízhatok abban a válaszban, amely szerint törölték az adataimat?
+
+Csak annyira, amennyire a feladó ellenőrizhető. A sikert vagy azt közlő válasz, hogy „nem tárolunk Önről adatot”, csak akkor módosítja a kérelem állapotát, ha a fogadó levelezőszerver kezeskedett a feladóért, vagy a válasz idézi az Ön üzenetét. Egyébként a Delistd megőrzi, megjelöli, hogy Ön elolvassa, és az állapotot nem változtatja meg. Azt sem tudja megerősíteni, hogy egy adatkereskedő valóban törölt-e bármit.
+
+### Van korlátja annak, hány e-mailt küld?
+
+Igen. Alapértelmezés szerint 450 e-mail gördülő 24 óránként, az egész postafiókra számolva, így az egy fiókból küldő két profil osztozik rajta. A még várakozási időn belüli adatkereskedők kimaradnak (31 nap, ha nem válaszoltak; 180 nap, ha megerősítették a törlést, vagy nem tárolnak adatot), a `delistd send` újbóli futtatása pedig ott folytatja, ahol abbamaradt.
+
+### Miért utasította el a lista frissítését?
+
+A Delistd elutasítja az adatkereskedői lista olyan frissítését, amelyben a bejegyzések több mint 20%-ának megváltozott az e-mail-címe, a leiratkozási hivatkozása vagy a webhelye, illetve ennyi bejegyzés került be vagy ki, mert a lista határozza meg, hová mennek e-mailben az Ön személyes adatai. Ha erre számított (egy nagy, jogos frissítés is ilyen), futtassa a `delistd update-brokers --force` parancsot; a webes felület gombja soha nem kényszeríti ki.
+
+## Fiókok, amelyeket Ön töröl
+
+### Törli a Delistd a Facebook-, Amazon- vagy Spotify-fiókomat?
+
+Nem. Ezek a szolgáltatások nem fogadnak törlési e-mailt. A [fiók-ellenőrzőlista](/accounts/) 1589 szolgáltatást tartalmaz, mindegyiknél azzal az oldallal, ahol törölheti a fiókját, vagy kérheti az adatai törlését, kategória és ország szerint. Az egyes hivatkozásokat Ön nyitja meg.
+
+### Tud helyettem e-mailt írni egy szolgáltatásnak?
+
+Tíz olyan szolgáltatásnál, amelynek saját oldala azt kéri, hogy a kérelmet e-mailben küldjék, igen, de csak akkor, ha Ön bekapcsolja (Beállítások, Fiók-ellenőrzőlista), csak a sajátjaként megjelölt fiókoknál, és csak miután elolvasta és elküldte a piszkozatot. A cím az ellenőrzőlistából származik, és nem módosítható, egy szolgáltatás 25 naponta legfeljebb egy e-mailt kap, és az automatizálás soha nem küld ilyet. A válaszokat a rendszer a fiókhoz rendeli, és ott jeleníti meg.
+
+### Mi történik ezekkel a válaszokkal a postafiókomban?
+
+Ön dönt: a Delistd mappába kerülnek (ez az alapértelmezés), olvasottnak jelöli őket, Gmailben címkét kapnak, és a beérkezett levelek között maradnak, vagy érintetlenül maradnak.
+
+## Biztonság
+
+### Biztonságos futva hagyni a webes felületet?
+
+Csak a localhoston figyel, és nincs bejelentkezése, ezért hagyja is így. A levelezési jelszavakat a gépéhez kötött kulcs titkosítja, és jelmondattal is zárolhatók. A [biztonsági oldal](/hu/security/) leírja, mit tárol, és mit végeznek az egyes ellenőrzések.
 
 ## Fizetős beállítási alkalmak
 
@@ -74,6 +124,6 @@ Az alkalom alatt láthatjuk a képernyőjét. Semmit nem rögzítünk. A postafi
 
 ### Kínálnak üzemeltetett (hosted) változatot?
 
-Nem, és ez szándékos. Egy üzemeltetett példány azt jelentené, hogy tároljuk a postafiókja hitelesítő adatait és a személyes adatait. Ha a saját gépén fut, mindkettő Önnél marad.
+Nem. Egy üzemeltetett példány azt jelentené, hogy mi tároljuk a postafiókja hitelesítő adatait és a személyes adatait, ezért a Delistd az Ön saját gépén fut.
 
-Hiányol valamit erről az oldalról, vagy írna néhány szót arról, hogyan vált be Önnek a Delistd? Használja a [GitHubon lévő visszajelzési űrlapot](https://github.com/drumandbytes/delistd/issues/new?template=feedback.yml), vagy ha nem használ GitHubot, írjon a [{{< param supportEmail >}}](mailto:{{< param supportEmail >}}) címre. Ha a Delistd hasznos volt Önnek, egy csillag a [GitHubon](https://github.com/drumandbytes/delistd) vagy egy megosztás segít, hogy több emberhez eljusson.
+Hiányol valamit erről az oldalról, vagy írna néhány szót arról, hogyan vált be Önnek a Delistd? Használja a [GitHubon lévő visszajelzési űrlapot](https://github.com/drumandbytes/delistd/issues/new?template=feedback.yml), vagy ha nem használ GitHubot, írjon a [{{< param supportEmail >}}](mailto:{{< param supportEmail >}}) címre.

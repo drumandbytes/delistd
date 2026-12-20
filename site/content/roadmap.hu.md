@@ -9,18 +9,18 @@ Ez szándékok listája dátumok nélkül, és semmi sem ígéret benne. Arra te
 
 Főverzió, mert az alábbi két pont a [stabilitási szerződés](https://github.com/drumandbytes/delistd/blob/main/docs/stability.md) része lesz.
 
-**A közvetítőlista adatkiadásként.** Ma a lista egy YAML-fájl, amelyet a főágról töltenek le. A terv:
+**Az adatkereskedő-lista adatkiadásként.** Ma a lista egy YAML-fájl, amelyet a főágról töltenek le. A terv:
 
-- A közvetítők listája, a fiókok törlésének ellenőrzőlistája és az adatvédelmi hatóságok listája keltezett, verziózott, aláírt kiadásokként jelenik meg. A YAML marad az a forrás, amelyet a közreműködők szerkesztenek; a CI ebből készít tömör csomagot.
-- A frissítés „töltsd le az új kiadást” lesz, a változások leírásával, és nem kell hozzá új alkalmazásverzió.
-- Választható értesítés arról, hogy új lista jelent meg. Alapból ki van kapcsolva, és egyszer rákérdez. Bekapcsolva az alkalmazás legfeljebb naponta egyszer letölt egy kis fájlt, és az [adatvédelmi oldal](/hu/privacy/) ezt ki fogja mondani. Nélküle semmit sem keres meg, amíg nem nyomja meg a frissítés gombot.
+- Az adatkereskedők listája, a fiókok törlésének ellenőrzőlistája és az adatvédelmi hatóságok listája keltezett, verziózott, aláírt kiadásokként jelenik meg. A YAML marad az a forrás, amelyet a közreműködők szerkesztenek; a CI ebből készít tömör csomagot.
+- A frissítés annyi lesz: „töltse le az új kiadást”, a változások leírásával, és nem kell hozzá új alkalmazásverzió.
+- Választható értesítés arról, hogy új lista jelent meg. Alapból ki van kapcsolva, és egyszer rákérdez. Bekapcsolva az alkalmazás legfeljebb naponta egyszer letölt egy kis fájlt, és az [adatvédelmi oldal](/hu/privacy/) ezt ki fogja mondani. Nélküle az alkalmazás sehová sem kapcsolódik, amíg Ön meg nem nyomja a frissítés gombot.
 
-**Az MCP-kiszolgáló már nem kísérleti.** A `delistd mcp` stabil lesz, ha az eszközök nevei és argumentumai több kisebb kiadáson át változatlanok maradnak. Addig a szerződésen kívül marad.
+**Az MCP-kiszolgáló kikerül a kísérleti állapotból.** A `delistd mcp` stabil lesz, ha az eszközök nevei és argumentumai több kisebb kiadáson át változatlanok maradnak. Addig a szerződésen kívül marad.
 
 ## Nem tervezett
 
 - **Üzemeltetett változat.** Nincs fiók, szinkronizálás vagy telemetria, és a projekt soha nem kap meg semmilyen adatot. Egy olyan szolgáltatás, amely tárolná az adatokat, ezt megszegné, ezért a Delistd olyasmi marad, amit mindenki maga futtat.
-- **Bármi, ami magától jelentkezik a projektnél.** Az ütemterv egyetlen opcionális kimenő ellenőrzése a fenti közvetítőlista-értesítés, és alapértelmezés szerint ki van kapcsolva.
+- **Bármi, ami magától jelentkezik a projektnél.** Az útitervben az egyetlen választható kimenő ellenőrzés a fenti adatkereskedőlista-értesítés, és alapértelmezés szerint ki van kapcsolva.
 
 ## Mérlegelés alatt
 
@@ -30,6 +30,6 @@ Főverzió, mert az alábbi két pont a [stabilitási szerződés](https://githu
 
 ## Nemrég megjelent
 
-- A mobil hirdetési azonosítót kérő válaszok megjelölésre kerülnek, és úgy válaszolhat, hogy az azonosítót senki másnak nem küldi el (3.5).
+- A mobil hirdetési azonosítót kérő válaszokat a rendszer megjelöli, és úgy válaszolhat, hogy az azonosítót senki másnak nem küldi el (3.5).
 - A fiókok törlésének ellenőrzőlistája, minden szolgáltatás saját törlőoldalára mutató hivatkozással.
 - [Interaktív demó](/try/hu/) kitalált adatokkal, 35 nyelven.

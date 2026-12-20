@@ -24,31 +24,31 @@ Szüksége van egy számítógépre (macOS, Linux vagy Windows) és egy e-mail-f
 
 ### Ami Önnél marad
 
-Minden hitelesítő adat és az összes adata Önnél marad. A postafiók jelszavát Ön írja be a saját gépén, és utána nincs távoli hozzáférésünk. Nem üzemeltetjük a példányát, nem tároljuk az adatait, és nem látjuk a válaszait. Éppen ez a lényege ennek a módszernek, és ezért nem kínálunk üzemeltetett (hosted) változatot.
+Minden hitelesítő adat és az összes adata Önnél marad. A postafiók jelszavát Ön írja be a saját gépén, és utána nincs távoli hozzáférésünk. Nem üzemeltetjük a példányát, nem tároljuk az adatait, és nem látjuk a válaszait. Ezért sem kínálunk üzemeltetett (hosted) változatot.
 
 ### Amit nem ígérünk
 
-Az adatkereskedők döntik el, hogyan válaszolnak. A Delistd elküldi a kérelmeket, nyomon követi a válaszokat és megőrzi a bizonyítékokat, de senki nem garantálhatja, hogy egy adatkereskedő töröli az adatait. A kompromisszumokat lásd: [hogyan viszonyul a Delistd a fizetős törlési szolgáltatásokhoz](/compare/).
+Az adatkereskedők döntik el, hogyan válaszolnak. A Delistd elküldi a kérelmeket, nyomon követi a válaszokat és megőrzi a bizonyítékokat, de senki nem garantálhatja, hogy egy adatkereskedő törli az adatait. A kompromisszumokat lásd: [hogyan viszonyul a Delistd a fizetős törlési szolgáltatásokhoz](/compare/).
 
 ## Árak magánszemélyeknek
 
-Az alapbeállítás 39 €: egy személy, egy Windows-, macOS- vagy Linux-számítógép, a fenti lista mindene. Kiegészítők csak akkor kerülnek hozzá, ha Ön úgy dönt:
+Az alapbeállítás 39 €: egy személy, egy Windows-, macOS- vagy Linux-számítógép, minden, ami a fenti listában szerepel. Kiegészítők csak akkor kerülnek hozzá, ha Ön úgy dönt:
 
 - Második személy ugyanazon a számítógépen: 15 €
 - Nem szokványos postafiók (Proton Mail Bridge, szigorúan zárolt munkahelyi fiók): 15 €
-- Otthoni szerver, NAS vagy Docker: 69 €. Az Ön saját hardverére kerül telepítésre, és csak a saját eszközeiről érhető el, VPN-en (például Tailscale) vagy SSH-alagúton keresztül. A webes felületet nem tesszük ki a nyilvános internetre: az Ön adatait tartalmazza, és nincs bejelentkezése, mert helyi használatra készült.
+- Otthoni szerver, NAS vagy Docker: 69 €. Az Ön saját hardverére telepítjük, és csak a saját eszközeiről érhető el, VPN-en (például Tailscale) vagy SSH-alagúton keresztül. A webes felületet nem tesszük ki a nyilvános internetre: az Ön adatait tartalmazza, és nincs bejelentkezése, mert helyi használatra készült.
 - Bizonyíték- és panasz-útmutató (az exportjelentés, levél az adatvédelmi hatóságnak): 29 €
 - További alkalom később: 19 €
-- Rövid határidő: a legalább 24 órával későbbi időpontok semmibe sem kerülnek többletként. Ennél korábbi időpontra előbb írjon nekünk; ha be tudjuk illeszteni, +10 €, és csak akkor foglaljuk le, ha megegyeztünk
+- Rövid határidő: a legalább 24 órával későbbi időpontok nem járnak felárral. Ennél korábbi időpontra előbb írjon nekünk; ha be tudjuk illeszteni, +10 €, és csak akkor foglaljuk le, ha megegyeztünk
 - Háromhavi rendszeres ellenőrzés (lásd alább): 69 €
 
 A végleges árat írásban megkapja, mielőtt fizet.
 
-## Folyamatos lefedettség
+## Folyamatos védelem
 
-A törlés nem egyszeri feladat. Az adatkereskedők újra felveszik az embereket, újak jelennek meg, és a válaszok az első adag elküldése után még sokáig érkeznek. A legtöbb embert nem is annyira a munka zavarja, mint az, hogy nem tudja, szükség van-e rá valahol.
+A törlés nem egyszeri feladat. Az adatkereskedők újra felveszik az embereket, újak jelennek meg, és a válaszok az első adag után is érkeznek. A nehéz az, hogy tudja, kell-e Önnek valamit tennie.
 
-A támogatási időszak ezt leveszi a válláról. Megállapodunk egy Önnek megfelelő hosszban és ritmusban, például néhány hónapban havi egy rendszeres alkalommal. Ezeken az alkalmakon együtt átnézzük a válaszokat, intézzük, ami döntést igényel, és naprakészen tartjuk a beállításait és a kizárásait, így Ön mindig tudja, mi történt, és mi vár, ha egyáltalán vár valami. Az időszak végén megújíthatja, módosíthatja vagy egyedül folytathatja. Az eszköz és az adatai így is, úgy is az Öné.
+A támogatási időszak ezt leveszi a válláról. Megállapodunk egy Önnek megfelelő hosszban és ritmusban, például néhány hónapban havi egy rendszeres alkalommal. Ezeken az alkalmakon együtt átnézzük a válaszokat, intézzük, ami döntést igényel, és naprakészen tartjuk a beállításait és a kizárásait, így látja, mi történt, és mi vár még Önre. Az időszak végén megújíthatja, módosíthatja vagy egyedül folytathatja. Az eszköz és az adatai így is, úgy is az Öné.
 
 ## Szervezeteknek
 
@@ -62,6 +62,6 @@ Azoknak a csapatoknak, amelyek munkatársaikat, vezetőiket vagy ügyfeleiket sz
 - az operációs rendszerét (macOS, Linux, Windows vagy otthoni szerver)
 - az országot vagy régiót, ahol él
 
-Válaszul árajánlatot kap a végleges árral, mielőtt fizet, vagy egy őszinte *„ebben nem tudunk segíteni”* üzenetet. A szervezetek árajánlatát megállapodás szerint adjuk. A [fizetős beállítás feltételei](/support/terms/) a tartalmat, az időpont-áttételt és az elállási jogot szabályozzák.
+Válaszul árajánlatot kap a végleges árral, mielőtt fizet, vagy egy egyszerű „ebben nem tudunk segíteni” választ. A szervezetek árajánlatát megállapodás szerint adjuk. A [fizetős beállítás feltételei](/support/terms/) a tartalmat, az időpont-áttételt és az elállási jogot szabályozzák.
 
-A hibajelentések és funkciókérések ingyenesek és nyilvánosak: [nyisson hibajegyet a GitHubon](https://github.com/drumandbytes/delistd/issues/new). A döntés előtti kérdésekre a [GYIK](/hu/faq/) válaszol. Ha a Delistd hasznos Önnek, egy csillag a [GitHubon](https://github.com/drumandbytes/delistd) segít, hogy eljusson azokhoz, akiknek szükségük van rá.
+A hibajelentések és funkciókérések ingyenesek és nyilvánosak: [nyisson hibajegyet a GitHubon](https://github.com/drumandbytes/delistd/issues/new). A döntés előtti kérdésekre a [GYIK](/hu/faq/) válaszol.
