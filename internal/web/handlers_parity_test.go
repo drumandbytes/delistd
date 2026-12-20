@@ -344,7 +344,7 @@ func complaintReadMe(t *testing.T, country, address, localLaw, cookie string) st
 	s.getConfig().Profiles[0].Address = address
 	req := httptest.NewRequest(http.MethodGet, "/export/complaints.zip", nil)
 	if cookie != "" {
-		req.AddCookie(&http.Cookie{Name: langCookie, Value: cookie})
+		req.AddCookie(&http.Cookie{Name: langCookie, Value: cookie}) //nolint:gosec // test client cookie
 	}
 	rec := httptest.NewRecorder()
 	s.handleComplaintsZip(rec, req)
@@ -355,8 +355,8 @@ func complaintReadMe(t *testing.T, country, address, localLaw, cookie string) st
 	for _, f := range zr.File {
 		if f.Name == "READ-ME-FIRST.txt" {
 			rc, _ := f.Open()
-			defer rc.Close()
 			b, _ := io.ReadAll(rc)
+			_ = rc.Close()
 			return string(b)
 		}
 	}
