@@ -15,7 +15,7 @@ Da. Instrumentul, lista de brokeri și documentația au licență MIT. [Ajutorul
 
 ### Unde ajung datele mele?
 
-Datele dvs. rămân pe computerul dvs. Cererile pleacă din contul dvs. de e-mail către brokeri, ceea ce este chiar scopul instrumentului. Nimic nu ajunge la proiectul Delistd: fără cont, fără sincronizare, fără telemetrie. [Pagina de confidențialitate](/ro/privacy/) conține detaliile.
+Datele dvs. rămân pe computerul dvs. Cererile pleacă din contul dvs. de e-mail către brokeri. Nimic nu ajunge la proiectul Delistd: fără cont, fără sincronizare, fără telemetrie. [Pagina de confidențialitate](/ro/privacy/) conține detaliile.
 
 ### Trebuie să fiu specialist în informatică?
 
@@ -47,11 +47,61 @@ Nu toți și nimeni nu poate promite că o vor face. Unii acționează repede, u
 
 ### Cât durează?
 
-Conform GDPR, un broker trebuie să răspundă în termen de o lună, termen care poate fi prelungit în cazuri complexe. Legea din California permite 45 de zile. Răspunsurile vin de-a lungul unor săptămâni, așadar prima trimitere este începutul, nu sfârșitul.
+Conform GDPR, un broker trebuie să răspundă în termen de o lună, termen care poate fi prelungit în cazuri complexe. Legea din California permite 45 de zile. Răspunsurile vin de-a lungul unor săptămâni, așa că așteptați-vă să retrimiteți.
 
 ### Găsește Delistd unde se află datele mele?
 
 Nu. Trimite cereri către brokerii din lista sa. Nu caută pe web datele dvs. și nu poate verifica dacă un broker a șters cu adevărat ceva, ci doar înregistrează ce a spus.
+
+## Lista și scrisorile
+
+### Câți brokeri sunt în listă?
+
+Peste 1.300: 1.346 de intrări la versiunea 3.2. 1.069 au o adresă de e-mail la care Delistd trimite. 277 nu au niciuna: 228 dintre acestea au un formular de renunțare pe care îl completați dvs., iar 49 nu au astăzi nicio cale funcțională. Aproximativ 230 de intrări dețin datele unei singure țări și sunt omise pentru profilurile din alte țări. O listă mai mică, verificată manual, de 81 de brokeri este disponibilă prin `send --list verified`. [Directorul de brokeri](/ro/brokers/) îi arată pe toți.
+
+### Ce scrisoare se trimite?
+
+Cea pentru țara dvs.: scrisoarea GDPR pentru UE, SEE și Regatul Unit, iar în rest șablonul ales de dvs. California și Colorado au scrisori proprii (CCPA și Colorado Privacy Act), iar Brazilia, Mexic, Argentina și Africa de Sud primesc o scrisoare redactată conform propriei legi. Vedeți [scrisori și autorități](/templates/).
+
+### Ce limbi sunt acceptate?
+
+Interfața este disponibilă în 35 de limbi. Scrisorile GDPR pleacă în limba brokerului acolo unde există o traducere (24 de limbi, inclusiv engleza), iar scrisorile de plângere sunt redactate în 24. Vedeți [limbi](/languages/).
+
+### Cui mă plâng dacă un broker mă ignoră?
+
+Autorității dvs. de protecție a datelor. Delistd listează 58 din întreaga lume, iar `delistd export` și `delistd complaint` o folosesc pe cea din țara dvs. Vedeți [când un broker vă ignoră](/ro/guides/when-a-broker-ignores-you/).
+
+### Pot avea încredere într-un răspuns care spune că datele mele au fost șterse?
+
+Doar în măsura în care expeditorul poate fi verificat. Un răspuns care anunță reușita sau „nu deținem date” schimbă starea cererii numai dacă serverul de e-mail care l-a primit a garantat pentru expeditor sau dacă răspunsul citează mesajul dvs. Altfel, Delistd îl păstrează, îl marchează ca să îl citiți și lasă starea neschimbată. De asemenea, nu poate confirma că un broker a șters cu adevărat ceva.
+
+### Există o limită a numărului de e-mailuri trimise?
+
+Da. Implicit, 450 într-o fereastră mobilă de 24 de ore, numărate pentru întreaga căsuță poștală, astfel că două profiluri care trimit din același cont o împart. Brokerii aflați încă în perioada de așteptare sunt omiși (31 de zile dacă nu au răspuns, 180 dacă au confirmat ștergerea sau nu dețin date), iar o nouă rulare a `delistd send` continuă de unde s-a oprit.
+
+### De ce a fost refuzată o actualizare a listei?
+
+O actualizare a listei de brokeri în care peste 20 % dintre intrări și-au schimbat adresa de e-mail, linkul de renunțare sau site-ul, ori au fost adăugate sau eliminate, este refuzată, deoarece lista stabilește unde sunt trimise datele dvs. personale. Dacă vă așteptați la aceasta (o actualizare legitimă de mari dimensiuni intră aici), rulați `delistd update-brokers --force`; butonul din interfața web nu forțează niciodată.
+
+## Conturi pe care le ștergeți dvs.
+
+### Îmi șterge Delistd contul de Facebook, Amazon sau Spotify?
+
+Nu. Aceste servicii nu acceptă e-mailuri de ștergere. [Lista pentru ștergerea conturilor](/accounts/) cuprinde 1.589 de servicii, cu pagina pe care vă ștergeți contul sau cereți ștergerea datelor, pe categorii și țări. Fiecare link îl deschideți dvs.
+
+### Poate trimite un e-mail unui serviciu în locul meu?
+
+Pentru zece servicii a căror pagină spune să trimiteți cererea prin e-mail, da, dar numai dacă activați opțiunea (Setări, Lista de conturi), numai pentru conturile pe care le-ați marcat ca fiind ale dvs. și numai după ce citiți și trimiteți ciorna. Adresa este fixată din listă, un serviciu primește cel mult un e-mail la 25 de zile, iar automatizarea nu le trimite niciodată. Răspunsurile sunt asociate contului și afișate acolo.
+
+### Ce se întâmplă cu acele răspunsuri în căsuța mea?
+
+Alegeți dvs.: sunt mutate în dosarul Delistd (implicit), marcate ca citite, etichetate în Gmail și lăsate în inbox sau lăsate neatinse.
+
+## Securitate
+
+### Este sigur să las interfața web pornită?
+
+Ascultă doar pe localhost și nu are autentificare, așa că păstrați-o astfel. Parolele de e-mail sunt criptate cu o cheie legată de computerul dvs. și pot fi blocate cu o frază de acces. [Pagina de securitate](/ro/security/) explică ce se stochează și ce face fiecare verificare.
 
 ## Sesiuni de configurare plătite
 
@@ -74,6 +124,6 @@ Primiți o ofertă cu prețul final, apoi stabilim un interval prin e-mail, iar 
 
 ### Oferiți o versiune găzduită?
 
-Nu, și este o decizie deliberată. O copie găzduită ar presupune păstrarea datelor de acces la căsuța dvs. poștală și a datelor dvs. personale. Rularea pe propriul computer le ține pe ambele la dvs.
+Nu. O copie găzduită ar presupune păstrarea datelor de acces la căsuța dvs. poștală și a datelor dvs. personale, așa că rulează pe propriul dvs. computer.
 
-Lipsește ceva de pe această pagină sau doriți să ne spuneți în câteva cuvinte cum a funcționat Delistd pentru dvs.? Folosiți [formularul de feedback de pe GitHub](https://github.com/drumandbytes/delistd/issues/new?template=feedback.yml) sau scrieți la [{{< param supportEmail >}}](mailto:{{< param supportEmail >}}) dacă nu folosiți GitHub. Dacă Delistd v-a fost de folos, o stea pe [GitHub](https://github.com/drumandbytes/delistd) sau o distribuire îl ajută să ajungă la mai multe persoane.
+Lipsește ceva de pe această pagină sau doriți să ne spuneți în câteva cuvinte cum a funcționat Delistd pentru dvs.? Folosiți [formularul de feedback de pe GitHub](https://github.com/drumandbytes/delistd/issues/new?template=feedback.yml) sau scrieți la [{{< param supportEmail >}}](mailto:{{< param supportEmail >}}) dacă nu folosiți GitHub.

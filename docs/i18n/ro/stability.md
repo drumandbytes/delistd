@@ -1,4 +1,4 @@
-<!-- description: Ce promite versionarea semantică a Delistd în 1.x: configurația, CLI-ul, datele și suprafața API care nu se vor strica între versiunile minore. -->
+<!-- description: Ce promite versionarea semantică a Delistd în cadrul unei versiuni majore: configurația, CLI-ul, datele și formatele care nu se vor strica între versiunile minore. -->
 
 # Stabilitate și versionare
 
@@ -8,18 +8,19 @@ Această pagină definește ce înseamnă „o configurație funcțională”.
 
 ## Stabil: nu se strică în cadrul unei versiuni majore
 
-- **`config.yaml`**: fiecare cheie din schema din [configuration.md](configuration.md#every-key) și [commands.md](commands.md#configuration), inclusiv `social.*`, `inbox.account_replies` și `options.no_local_law`. O configurație care funcționează pe 3.0 continuă să se încarce și să se comporte la fel pe fiecare 3.x. Cheile noi sunt opționale și au implicit vechiul comportament. Formatele mai vechi se încarcă în continuare și sunt rescrise în forma curentă la următoarea salvare:
+- **`config.yaml`**: fiecare cheie din schema din [configuration.md](configuration.md#every-key) și [commands.md](commands.md#configuration), inclusiv `social.*`, `inbox.account_replies` și `options.no_local_law`. O configurație care funcționează pe 3.0 continuă să se încarce și să se comporte la fel pe fiecare 3.x. Cheile noi sunt opționale și au implicit vechiul comportament; `inbox.auth_server_id` este o astfel de cheie aditivă. Formatele mai vechi se încarcă în continuare și sunt rescrise în forma curentă la următoarea salvare:
   - formatele 1.x sunt migrate la prima încărcare (originalul este păstrat ca `config.yaml.1x.bak`): blocul `profile:` de la nivelul superior, dinainte de 0.11, devine `profiles: [{id: default}]`, iar o `country` în text liber devine un cod ISO
   - `email.provider` nu mai este citit; dispare la următoarea salvare
   - `smtp.use_tls` poate fi setat explicit
+  - `options.english_copy` (listă opțională, aditivă): absentă sau goală, păstrează scrisorile vechi, doar cu textul în limba locală
   - cheile eliminate, precum `pipeline.auto_confirm`, sunt ignorate
 - **Comenzile și opțiunile CLI** afișate de `delistd --help` și `delistd <command> --help`:
   - Numele, argumentele și semnificația rămân aceleași.
-  - Coduri de ieșire: 0 înseamnă succes, iar nenul înseamnă eșec. Două opțiuni le folosesc deliberat: `update-brokers --check` iese cu 1 când este disponibilă o actualizare, iar `audit-brokers --fail-on-dead` iese cu cod nenul când un broker este inactiv. `fill` și `confirm` ies cu cod diferit de zero când toate elementele unei rulări au eșuat, iar `update-brokers` iese cu cod diferit de zero când refuză o listă care schimbă peste 20% dintre adresele de e-mail (`--force` o aplică).
+  - Coduri de ieșire: 0 înseamnă succes, iar nenul înseamnă eșec. Două opțiuni le folosesc deliberat: `update-brokers --check` iese cu 1 când este disponibilă o actualizare, iar `audit-brokers --fail-on-dead` iese cu cod nenul când un broker este inactiv. `fill` și `confirm` ies cu cod diferit de zero când toate elementele unei rulări au eșuat, iar `update-brokers` iese cu cod diferit de zero când refuză o listă în care peste 20% dintre intrări și-au schimbat e-mailul, `opt_out_url`, domeniile site-ului sau id-ul (`--force` o aplică).
   - O opțiune retrasă continuă să funcționeze, cu un avertisment de deprecare, până la următoarea versiune majoră. (`monitor --once` a fost retrasă în 1.x și eliminată în 2.0; `auto --once` este o altă opțiune, actuală.)
-- **`history.db`**: actualizările migrează automat la prima rulare, fără niciun pas manual. Revenirea la o versiune mai veche după o actualizare nu este acceptată.
-- **Formatul `brokers.yaml`** (`id`, `name`, `email`, `website`, `opt_out_url`, `region`, `category`, `notes` și opționalele `countries` și `language`): `update-brokers` pe orice versiune 3.x preia lista curentă din `main`, așa că formatul poate primi doar câmpuri opționale. Listele dvs. proprii `options.broker_file` rămân valide.
-- **Numele câmpurilor din `delistd export --format json`**: câmpurile pot fi adăugate, niciodată redenumite sau eliminate. Instrumentele care procesează raportul de dovezi se pot baza pe ele. Versiunea 1.3 a adăugat `pipeline_set_by` și răspunsul și valoarea de flux `no_data_held`; consumatorii ar trebui să ignore valorile pe care nu le cunosc.
+- **`history.db`**: actualizările migrează automat la prima rulare, fără niciun pas manual. Coloanele sunt doar adăugate; `broker_responses.reviewed`, `broker_responses.unverified` și `removal_requests.minimal` (0 pentru rândurile dinainte de existența ei) sunt astfel de adăugiri. Revenirea la o versiune mai veche după o actualizare nu este acceptată.
+- **Formatul `brokers.yaml`** (`id`, `name`, `email`, `website`, `opt_out_url`, `region`, `category`, `notes` și opționalele `countries` și `language`): `update-brokers` pe orice versiune 3.x preia lista curentă din `main`, așa că formatul poate primi doar câmpuri opționale. Un `id` corespunde expresiei `[A-Za-z0-9][A-Za-z0-9._-]*` (cele livrate sunt cu litere mici); numele fișierului de ciornă și de captură de ecran pentru un id cu majuscule este id-ul cu litere mici plus un hash scurt. Listele dvs. proprii `options.broker_file` rămân valide.
+- **Numele câmpurilor din `delistd export --format json`**: câmpurile pot fi adăugate, niciodată redenumite sau eliminate. Instrumentele care procesează raportul de dovezi se pot baza pe ele. Versiunea 1.3 a adăugat `pipeline_set_by` și răspunsul și valoarea de flux `no_data_held`; fiecare cerere conține `minimal` (dacă scrisoarea a fost trimisă cu `minimal_details`; false pentru rândurile mai vechi); consumatorii ar trebui să ignore valorile pe care nu le cunosc.
 
 ## Neacoperit: se poate schimba în orice versiune
 

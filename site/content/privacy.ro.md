@@ -18,8 +18,8 @@ server de-al nostru pe traseu. Nu v-am putea spune câte persoane folosesc Delis
 sau cărui broker i-au scris, pentru că nu primim niciodată nimic din toate
 acestea.
 
-Aceasta nu este o promisiune despre intențiile noastre; este o proprietate a
-modului în care este construit instrumentul, și o puteți verifica în codul sursă.
+Aceasta decurge din modul în care este construit instrumentul și o puteți
+verifica în codul sursă.
 
 ### Ce părăsește computerul dumneavoastră
 
@@ -28,7 +28,7 @@ Acestea sunt singurele conexiuni pe care le face Delistd. Fiecare este vizibilă
 | Către | Ce primește | Când |
 | --- | --- | --- |
 | Furnizorul dumneavoastră de e-mail | Cererile de ștergere pe care le trimiteți (SMTP) și o autentificare pentru citirea răspunsurilor (IMAP) | Când trimiteți sau căutați răspunsuri |
-| Brokerii de date | Cererea în sine: numele dumneavoastră și datele introduse, prin e-mail din propria căsuță poștală. Formularele de dezabonare și linkurile de confirmare se deschid pe site-ul brokerului | Când trimiteți, completați un formular sau confirmați un link |
+| Brokerii de date | Cererea în sine: numele dumneavoastră și datele introduse, prin e-mail din propria căsuță poștală. Formularele de renunțare și linkurile de confirmare se deschid pe site-ul brokerului | Când trimiteți, completați un formular sau confirmați un link |
 | GitHub (`raw.githubusercontent.com`) | O descărcare a listei publice de brokeri. Niciun detaliu despre dumneavoastră; cererea menționează doar `delistd-update-brokers` | Doar când rulați `update-brokers` sau apăsați butonul din Setări |
 | Microsoft | Autentificarea, pentru conturile Outlook.com, Hotmail și Live | La autentificare și când tokenul este reînnoit |
 | Asistentul dumneavoastră AI | Ceea ce returnează instrumentele, dacă rulați `delistd mcp` și aprobați un lot | Doar cât timp rulează `delistd mcp` |
@@ -55,7 +55,7 @@ nu stochează adresa dvs. IP. Nu avem nicio modalitate de a vă distinge în
 cadrul lor, motiv pentru care nu există nici un banner de cookie-uri prin care
 să treceți.
 
-Un singur împuternicit este implicat în servirea acestei pagini către dvs.:
+O singură persoană împuternicită de operator este implicată în servirea acestei pagini către dvs.:
 
 | Cine | Ce vede | De ce |
 | --- | --- | --- |
@@ -63,7 +63,7 @@ Un singur împuternicit este implicat în servirea acestei pagini către dvs.:
 
 ## Configurare și suport plătite
 
-Instrumentul și acest site nu vă văd niciodată datele de acces sau răspunsurile brokerilor. Dacă cereți o ofertă de la [Drumandbytes OÜ](/support/) sau plătiți pentru ajutor la configurare, aceasta este o relație separată, iar Drumandbytes OÜ (Estonia, detalii mai jos) este operatorul datelor implicate.
+Instrumentul și acest site nu vă văd niciodată datele de acces sau răspunsurile brokerilor. Dacă cereți o ofertă de la [Drumandbytes OÜ](/ro/support/) sau plătiți pentru ajutor la configurare, aceasta este o relație separată, iar Drumandbytes OÜ (Estonia, detalii mai jos) este operatorul datelor implicate.
 
 Ce colectăm de la dvs.: numele și adresa de e-mail, ce ne spuneți despre configurarea dvs. (sistem de operare, țară, furnizor de e-mail), momentul ales și datele de facturare de pe o factură. Trebuie să ni le furnizați pentru ca să putem face oferta și să efectuăm lucrarea.
 
@@ -101,7 +101,7 @@ alineatul (1) litera (c)).
 
 Nu deținem despre dvs. nicio dată personală provenită de pe acest site; nu se
 stochează nimic în afara numărătorilor agregate și a ceea ce păstrează
-împuterniciții de mai sus în propriile jurnale. Deci nu avem nimic al dvs. de
+persoanele împuternicite de mai sus în propriile jurnale. Deci nu avem nimic al dvs. de
 exportat sau de șters.
 
 Dacă ne-ați scris sau ați fost client, ne puteți cere să vă spunem ce deținem,

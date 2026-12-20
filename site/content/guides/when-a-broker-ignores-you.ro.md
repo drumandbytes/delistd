@@ -10,23 +10,24 @@ Majoritatea brokerilor se conformează odată ce o cerere ajunge la ei: cererea 
 - GDPR (UE/SEE): o lună de la data la care operatorul a primit cererea.
   Prelungibil cu până la două luni suplimentare numai dacă v-au informat despre
   aceasta, cu motive, în prima lună.
-- GDPR din Regatul Unit: același, o lună, prelungibilă cu două.
+- UK GDPR: același, o lună, prelungibilă cu două.
 - CCPA (California): 45 de zile, prelungibile o singură dată până la un total
   de 90, cu notificare.
 - Alte legi ale statelor americane: de regulă 45 de zile (unele 30), adesea cu
   o prelungire.
 
-Un automat „am primit e-mailul dvs.” nu este un răspuns. Termenul este depășit
+Un mesaj automat de tipul „am primit e-mailul dvs.” nu este un răspuns. Termenul este depășit
 atunci când perioada trece fără un răspuns pe fond, fără o confirmare a ștergerii
-și fără o refuzare motivată.
+și fără un refuz motivat.
 
 ## 2. Păstrați dovezile
 
 Rulați `delistd export`. Produce un singur document pentru fiecare broker: ce a
 fost trimis și când, o copie a cererii, fiecare răspuns și data lui, etapa
 curentă din flux și o listă explicită a operatorilor care au **depășit termenul
-fără un răspuns pe fond. `--format html` se tipărește curat în PDF, pentru a fi
-atașat la o plângere.
+fără un răspuns pe fond**. Termenul curge de la prima trimitere de după ultimul
+răspuns pe fond al brokerului; retrimiterile automate nu îl repornesc.
+`--format html` se tipărește curat în PDF, pentru a fi atașat la o plângere.
 
 O plângere este mai puternică dacă puteți arăta:
 
@@ -69,7 +70,7 @@ online. Includeți:
 - ce ați cerut și când și că v-ați bazat pe articolul 17;
 - ce a făcut sau nu a făcut brokerul, cu date;
 - PDF-ul `delistd export` și evidențele dvs. de e-mail ca anexe;
-- ce doriți: un ordin ca datele dvs. să fie șterse și să vi se confirme.
+- ce doriți: ca autoritatea să dispună ștergerea datelor dvs. și să vi se confirme.
 
 Nu aveți nevoie de avocat și nu trebuie să fi suferit un prejudiciu anume.
 

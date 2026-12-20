@@ -38,13 +38,13 @@ care au fost colectate” și „mă opun prelucrării” (articolul 17 alineatu
 literele (a) și (c)) se aplică ambele, în mod implicit, unui broker.
 
 Șablonul `gdpr` din Delistd acoperă toate acestea. Ca să îl trimiteți singur,
-rulați `delistd draft <broker-id>` (sau deschideți pagina **Email** din
+rulați `delistd draft <broker-id>` (sau deschideți pagina **E-mail** din
 interfața web) și lipiți rezultatul în clientul dvs. de e-mail.
 
 ## Cui să o trimiteți
 
 Adresa de confidențialitate sau de protecție a datelor a brokerului.
-[Directorul de brokeri](/brokers/) indică adresa pe care Delistd o are în
+[Directorul de brokeri](/ro/brokers/) indică adresa pe care Delistd o are în
 evidență pentru fiecare; dacă un broker primește cereri doar printr-un formular
 web sau un portal dedicat, se afișează în schimb acel link. Puteți folosi
 formularul lor; termenul legal este același.
@@ -67,7 +67,7 @@ real ca să răspundeți la o cerere proporțională de verificare.
   complexe sau numeroase, dar numai dacă vă informează despre prelungire *și
   despre motiv* în prima lună. O simplă ștergere este rareori suficient de
   complexă pentru a justifica acest lucru.
-- Un răspuns înseamnă un răspuns pe fond, „făcut” sau o refuzare motivată, nu o
+- Un răspuns înseamnă un răspuns pe fond, „făcut” sau un refuz motivat, nu o
   confirmare automată de primire.
 - Dacă refuză, total sau parțial, trebuie să vă spună **de ce**, ce excepție
   invocă și că puteți depune o plângere la o autoritate de supraveghere și vă

@@ -1,9 +1,9 @@
 ---
-title: "Dezabonarea de la brokerii de date publicitare"
+title: "Renunțarea la brokerii de date publicitare"
 description: "Coada lungă de brokeri de adtech și de completare a datelor care cumpără și vând ID-urile dispozitivelor și datele dvs. de contact și de ce un singur e-mail bine scris îi acoperă pe cei mai mulți."
 ---
 
-Majoritatea companiilor din [directorul de brokeri](/brokers/) nu sunt site-uri
+Majoritatea companiilor din [directorul de brokeri](/ro/brokers/) nu sunt site-uri
 de căutare a persoanelor; sunt **brokeri de date publicitare și de completare a
 datelor**: cumpără, îmbogățesc și revând profiluri de marketing (interese,
 intenție de cumpărare, locație aproximativă, atribute ale gospodăriei) către
@@ -37,7 +37,7 @@ americane au tot mai des una.
 ## ID-uri de dispozitiv / de publicitate
 
 Pentru brokerii etichetați **device-id-only**, acțiunea utilă nu este un e-mail;
-este resetarea identificatorului de publicitate de pe telefon (iOS: Setări →
-Confidențialitate → Urmărire / Apple Advertising; Android: Setări →
+este resetarea identificatorului de publicitate de pe telefon (iOS: Configurări →
+Intimitate și securitate → Urmărire / Publicitate Apple; Android: Setări →
 Confidențialitate → Anunțuri) și renunțarea la personalizarea reclamelor.
 Acele pagini conțin detaliile.
