@@ -13,7 +13,7 @@ Delistd draait op uw eigen computer. Uw profiel, de brokers die u hebt benaderd 
 
 Er wordt niets naar ons gestuurd. Er is geen account, geen synchronisatie, geen telemetrie en geen server van ons in het pad. Wij kunnen u niet zeggen hoeveel mensen Delistd gebruiken, of welke brokers ze hebben aangeschreven, omdat we daar niets van ontvangen.
 
-Dat is geen belofte over onze bedoelingen; het is een eigenschap van hoe het is gebouwd, en u kunt het controleren in de broncode.
+Dat volgt uit hoe de tool is gebouwd, en u kunt het controleren in de broncode.
 
 ### Wat uw machine verlaat
 

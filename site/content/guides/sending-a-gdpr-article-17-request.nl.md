@@ -16,19 +16,19 @@ Een korte e-mail volstaat. Daarin moet staan:
 1. **Wie u bent**: volledige naam, e-mailadres en (zodat ze het dossier kunnen vinden) postadres, plus eventuele eerdere namen, e-mailadressen of adressen waaronder een broker u mogelijk heeft geïndexeerd.
 2. **Uw verzoek**: dat u uw recht op wissing uitoefent op grond van **artikel 17 van de AVG** en wilt dat alle persoonsgegevens over u worden verwijderd.
 3. **Een verzoek om schriftelijke bevestiging** zodra dit is gebeurd.
-4. Eventueel een verwijzing naar **artikel 19**: de broker moet ook alle partijen aan wie hij uw gegevens heeft verkocht of doorgegeven opdragen deze te wissen, en moet die ontvangers noemen als u daarom vraagt.
+4. Eventueel een verwijzing naar **artikel 19**: de broker moet ook alle partijen aan wie hij uw gegevens heeft verkocht of doorgegeven in kennis stellen van de wissing (tenzij dit onmogelijk blijkt of onevenredig veel inspanning vergt), en moet die ontvangers noemen als u daarom vraagt.
 
 U hoeft geen reden op te geven. "De gegevens zijn niet langer nodig voor het doel waarvoor ze zijn verzameld" en "Ik maak bezwaar tegen de verwerking" (artikel 17, lid 1, onder a en c) gelden bij een broker standaard allebei.
 
-Het `gdpr`-sjabloon van Delistd dekt dit alles. Wilt u het zelf versturen, voer dan `delistd draft <broker-id>` uit (of open de pagina **Email** in de webinterface) en plak het resultaat in uw e-mailprogramma.
+Het `gdpr`-sjabloon van Delistd dekt dit alles. Wilt u het zelf versturen, voer dan `delistd draft <broker-id>` uit (of open de pagina **E-mail** in de webinterface) en plak het resultaat in uw mailprogramma.
 
 ## Aan wie u het stuurt
 
-Het privacy- of gegevensbeschermingsadres van de broker. De [brokerlijst](/brokers/) toont per broker het adres dat Delistd heeft vastgelegd; neemt een broker verzoeken alleen aan via een webformulier of een eigen portaal, dan wordt in plaats daarvan die link getoond. Hun formulier gebruiken is prima; de wettelijke termijn is hetzelfde.
+Het privacy- of gegevensbeschermingsadres van de broker. De [brokerlijst](/nl/brokers/) toont per broker het adres dat Delistd heeft vastgelegd; neemt een broker verzoeken alleen aan via een webformulier of een eigen portaal, dan wordt in plaats daarvan die link getoond. Hun formulier gebruiken is prima; de wettelijke termijn is dezelfde.
 
 ## Identiteitsverificatie
 
-Een broker kan u vragen uw identiteit te bevestigen voordat hij handelt (artikel 12, lid 6), maar het verzoek moet **evenredig** zijn. Het e-mailadres bevestigen dat ze al hebben, of een paar gegevens uit uw dossier laten overeenkomen, is redelijk. Een volledige kopie van uw paspoort meestal niet; stuurt u toch een identiteitsbewijs, maak dan de foto, het documentnummer en alle velden die niet nodig zijn om uw dossier te koppelen onleesbaar. De termijn van een maand wordt alleen opgeschort voor de tijd die u daadwerkelijk nodig hebt om een evenredig verificatieverzoek te beantwoorden.
+Een broker kan u vragen uw identiteit te bevestigen voordat hij gevolg geeft aan uw verzoek (artikel 12, lid 6), maar het verzoek moet **evenredig** zijn. Het e-mailadres bevestigen dat ze al hebben, of een paar gegevens uit uw dossier laten overeenkomen, is redelijk. Een volledige kopie van uw paspoort meestal niet; stuurt u toch een identiteitsbewijs, maak dan de foto, het documentnummer en alle velden die niet nodig zijn om uw dossier te koppelen onleesbaar. De termijn van een maand wordt alleen opgeschort voor de tijd die u daadwerkelijk nodig hebt om een evenredig verificatieverzoek te beantwoorden.
 
 ## Wat er daarna gebeurt
 
@@ -41,7 +41,7 @@ Een broker kan u vragen uw identiteit te bevestigen voordat hij handelt (artikel
 
 Op grond van artikel 17, lid 3, mag een verwerkingsverantwoordelijke *bepaalde* gegevens ondanks uw verzoek bewaren, als ze nog nodig zijn voor:
 
-- het uitoefenen van het recht op vrijheid van meningsuiting en van informatie;
+- het uitoefenen van het recht op vrijheid van meningsuiting en informatie;
 - het nakomen van een wettelijke verplichting of een taak van algemeen belang;
 - archivering in het algemeen belang, wetenschappelijk of historisch onderzoek, of statistische doeleinden;
 - het instellen, uitoefenen of onderbouwen van een rechtsvordering.

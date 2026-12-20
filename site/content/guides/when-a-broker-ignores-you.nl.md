@@ -3,7 +3,7 @@ title: "Als een broker u negeert"
 description: "Als een databroker uw verzoek negeert: termijnen, het bewijs dat u moet bewaren en hoe u een klacht indient bij een toezichthoudende autoriteit, met wat u kunt verwachten."
 ---
 
-De meeste brokers voldoen zodra een verzoek binnen is: het verzoek zelf, en de aansprakelijkheid die het meebrengt, doet het werk. Sommige doen dat niet, en dit is het escalatiepad.
+De meeste brokers voldoen aan een verzoek zodra het binnen is: het verzoek zelf, en de aansprakelijkheid die het meebrengt, doet het werk. Sommige doen dat niet, en dit is het escalatiepad.
 
 ## 1. Ken de termijn
 
@@ -16,7 +16,7 @@ Een geautomatiseerde "we hebben uw e-mail ontvangen" is geen reactie. De termijn
 
 ## 2. Bewaar het bewijs
 
-Voer `delistd export` uit. Dat levert per broker één document op: wat er is verstuurd en wanneer, een kopie van het verzoek, elke reactie met datum, de huidige fase in de pijplijn en een expliciete lijst van de verwerkingsverantwoordelijken die **de termijn hebben overschreden zonder inhoudelijke reactie**. `--format html` print netjes naar pdf, om bij een klacht te voegen.
+Voer `delistd export` uit. Dat levert per broker één document op: wat er is verstuurd en wanneer, een kopie van het verzoek, elke reactie met datum, de huidige fase in de pipeline en een expliciete lijst van de verwerkingsverantwoordelijken die **de termijn hebben overschreden zonder inhoudelijke reactie**. De termijn loopt vanaf de eerste verzending na de laatste inhoudelijke reactie van de broker; automatische herverzendingen laten de termijn niet opnieuw ingaan. `--format html` print netjes naar pdf, om bij een klacht te voegen.
 
 Een klacht staat sterker als u kunt aantonen:
 
@@ -32,7 +32,7 @@ Een klacht staat sterker als u kunt aantonen:
 
 Op grond van artikel 77 AVG kunt u een klacht indienen bij de gegevensbeschermingsautoriteit van het EU/EER-land waar u woont, waar u werkt of waar de inbreuk plaatsvond, naar keuze. De [pagina met toezichthouders](/nl/authorities/) vermeldt ze allemaal; `delistd export` noemt ook die van uw land.
 
-- Grensoverschrijdende brokers: u dient de klacht nog steeds in bij uw *eigen* autoriteit. Bij een bedrijf dat in meerdere EU-landen actief is, stemt die autoriteit af met de "leidende" autoriteit van de broker volgens het one-stop-shop-mechanisme; u hoeft niet uit te zoeken welke dat is of in het buitenland te klagen.
+- Grensoverschrijdende brokers: u dient de klacht toch in bij uw *eigen* autoriteit. Bij een bedrijf dat in meerdere EU-landen actief is, stemt die autoriteit af met de "leidende" autoriteit van de broker volgens het één-loketmechanisme; u hoeft niet uit te zoeken welke dat is of in het buitenland te klagen.
 - Duitsland: voor een klacht tegen een particulier bedrijf gaat u naar de toezichthouder van uw eigen deelstaat (Land), niet naar de federale BfDI. De site van de BfDI verwijst naar de lijst van de 16 deelstaatautoriteiten.
 - VK: dien uw klacht in bij de ICO via [ico.org.uk/make-a-complaint](https://ico.org.uk/make-a-complaint/).
 
@@ -51,7 +51,7 @@ U hebt geen advocaat nodig en u hoeft geen specifieke schade te hebben geleden.
 
 ## 5. Wat u kunt verwachten
 
-- De autoriteit moet u binnen drie maanden over de voortgang informeren, en u kunt bij de rechter in beroep gaan (artikel 78) als ze niets laat horen of de zaak zonder goede reden afwijst.
+- De autoriteit moet u binnen drie maanden over de voortgang informeren, en u kunt naar de rechter stappen (artikel 78) als ze niets laat horen of de zaak zonder goede reden afwijst.
 - De uitkomsten variëren van een brief aan de broker (vaak al voldoende), via een bindend bevel tot wissing, tot een boete.
 - De meeste autoriteiten zijn traag; zaken kunnen een tot enkele jaren duren. Maar een lopende klacht zet het bedrijf zelf onder druk, en veel brokers handelen het individuele verzoek af zodra de autoriteit contact opneemt.
 
@@ -66,7 +66,7 @@ Artikel 82 AVG geeft recht op schadevergoeding voor materiële *of* immateriële
 ## 8. Verenigde Staten
 
 - Californië: meld een niet-reagerend bedrijf bij de California Privacy Protection Agency (CPPA) of de Attorney General van de staat.
-- Andere staten: klachten gaan naar het kantoor van de Attorney General van de staat; voor het niet verwijderen van gegevens bestaat doorgaans geen privaat klachtrecht.
+- Andere staten: klachten gaan naar het kantoor van de Attorney General van de staat; als een bedrijf uw gegevens niet verwijdert, kunt u doorgaans niet zelf naar de rechter stappen (er is geen "private right of action").
 - Californische DELETE Act: inwoners kunnen via het DROP-platform van de staat één verwijderverzoek sturen naar elke geregistreerde databroker ([privacy.ca.gov/drop](https://privacy.ca.gov/drop/)). Brokers moeten verzoeken sinds 1 augustus 2026 verwerken en hebben na het koppelen 90 dagen om te verwijderen. Gebruik dit eerst en ga daarna achter individuele brokers aan die u negeren.
 
 ---
