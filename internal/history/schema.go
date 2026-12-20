@@ -160,6 +160,9 @@ func (s *Store) migrate() error {
 	if err := s.migrateAccountMail(); err != nil {
 		return err
 	}
+	if err := s.migrateListingChecks(); err != nil {
+		return err
+	}
 	return s.migrateTimestamps()
 }
 
@@ -169,7 +172,7 @@ var timestampColumns = []struct{ table, column string }{
 	{"broker_responses", "received_at"}, {"broker_responses", "processed_at"}, {"broker_responses", "created_at"},
 	{"pending_tasks", "created_at"}, {"pending_tasks", "opened_at"}, {"pending_tasks", "completed_at"},
 	{"batch_approvals", "created_at"}, {"batch_approvals", "expires_at"}, {"batch_approvals", "approved_at"}, {"batch_approvals", "consumed_at"},
-	{"automation_attempts", "updated_at"},
+	{"automation_attempts", "updated_at"}, {"listing_checks", "checked_at"},
 }
 
 const utcMigration = "utc_timestamps_v1"

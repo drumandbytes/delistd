@@ -32,6 +32,9 @@ type EvidenceReport struct {
 	// Authority is the supervisory authority for the data subject's country,
 	// when it could be resolved - the place to lodge an Art. 77 complaint.
 	Authority *dpa.Authority `json:"supervisory_authority,omitempty"`
+	// ListingChecks is the person's own log of "still listed?" checks (their
+	// observations, not the brokers' claims). Callers fill it from the store.
+	ListingChecks []history.ListingCheck `json:"listing_checks"`
 }
 
 type DataSubject struct {
@@ -183,8 +186,9 @@ func Build(
 		}
 	}
 	report := EvidenceReport{
-		GeneratedAt: now,
-		Authority:   authority,
+		GeneratedAt:   now,
+		Authority:     authority,
+		ListingChecks: []history.ListingCheck{},
 		Subject: DataSubject{
 			FullName:          profile.FullName(),
 			Email:             profile.Email,

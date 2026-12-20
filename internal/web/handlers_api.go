@@ -179,7 +179,7 @@ func (s *Server) handleAPIDeleteAllHistory(w http.ResponseWriter, r *http.Reques
 		what = []string{"requests"}
 	}
 	for _, x := range what {
-		if x != "requests" && x != "accounts" {
+		if x != "requests" && x != "accounts" && x != "listing_checks" {
 			fail(http.StatusBadRequest, "unknown data: "+x)
 			return
 		}
@@ -204,6 +204,14 @@ func (s *Server) handleAPIDeleteAllHistory(w http.ResponseWriter, r *http.Reques
 			return
 		}
 		parts = append(parts, fmt.Sprintf("%d account mark(s)", n))
+	}
+	if slices.Contains(what, "listing_checks") {
+		n, err := s.historyStore.DeleteListingChecks(id)
+		if err != nil {
+			fail(http.StatusInternalServerError, err.Error())
+			return
+		}
+		parts = append(parts, fmt.Sprintf("%d listing check(s)", n))
 	}
 	_ = json.NewEncoder(w).Encode(map[string]interface{}{"deleted": deleted, "message": "Deleted " + strings.Join(parts, " and ")})
 }

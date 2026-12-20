@@ -98,6 +98,10 @@ func runExport(opts exportOptions) error {
 	if err != nil {
 		return fmt.Errorf("failed to load brokers: %w", err)
 	}
+	checks, err := store.ListingChecks(activeProfile.ID, "")
+	if err != nil {
+		return fmt.Errorf("failed to read listing checks: %w", err)
+	}
 	engine, err := emailtmpl.NewEngine()
 	if err != nil {
 		return fmt.Errorf("failed to init template engine: %w", err)
@@ -107,6 +111,8 @@ func runExport(opts exportOptions) error {
 	}
 
 	report := evidence.Build(activeProfile.Profile, requests, responses, brokerDB, engine, sinceTime, time.Now())
+
+	report.ListingChecks = checks
 
 	path := opts.output
 	if path == "" {
