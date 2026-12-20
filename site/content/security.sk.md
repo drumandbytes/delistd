@@ -9,7 +9,7 @@ Delistd beží na vašom vlastnom počítači. Táto stránka popisuje, čo ucho
 
 ## Čo opúšťa váš počítač
 
-- Žiadosti o vymazanie odchádzajú z vášho e-mailového účtu sprostredkovateľom. Odpovede Delistd číta prihlásením do vašej vlastnej schránky.
+- Žiadosti o odstránenie odchádzajú z vášho e-mailového účtu sprostredkovateľom. Odpovede Delistd číta prihlásením do vašej vlastnej schránky.
 - Formuláre na odhlásenie a potvrdzovacie odkazy sa otvárajú na webe samotného sprostredkovateľa.
 - GitHub dostane požiadavku na verejný zoznam sprostredkovateľov, keď si vyžiadate aktualizáciu. Neodosielajú sa žiadne vaše údaje.
 - Účty Outlook.com sa prihlasujú priamo u Microsoftu.
@@ -17,7 +17,7 @@ Delistd beží na vašom vlastnom počítači. Táto stránka popisuje, čo ucho
 
 ## Čo sa ukladá
 
-Váš profil, nastavenia a história sú súbory v `~/.delistd`. Konfiguračný súbor je čitateľný iba pre vás. E-mailové heslá sú zašifrované kľúčom viazaným na váš počítač a používateľa, takže skopírovaný súbor inde nefunguje. Môžete pridať prístupovú frázu; potom sa heslá bez nej nedajú dešifrovať a ak ju zabudnete, obnova neexistuje. Vaše označenia v kontrolnom zozname na rušenie účtov sa ukladajú do databázy histórie, nikdy nie do konfiguračného súboru.
+Váš profil, nastavenia a história sú súbory v `~/.delistd`. Konfiguračný súbor je čitateľný iba pre vás. E-mailové heslá sú zašifrované kľúčom viazaným na váš počítač a používateľa, takže skopírovaný súbor inde nefunguje. Môžete pridať prístupovú frázu; potom sa heslá bez nej nedajú dešifrovať a ak ju zabudnete, obnova neexistuje. Vaše označenia v kontrolnom zozname na zmazanie účtov sa ukladajú do databázy histórie, nikdy nie do konfiguračného súboru.
 
 ## Webové rozhranie
 
@@ -36,10 +36,10 @@ Zoznam určuje, kam sa vaše údaje posielajú e-mailom. Aktualizácia sa overí
 
 ## Limity odosielania
 
-Denný limit (predvolene 450) sa počíta pre celú schránku: zdieľajú ho profily odosielajúce zo spoločného účtu, rovnako aj e-maily o rušení účtov. Delistd sa zastaví po troch po sebe idúcich zlyhaniach overenia.
+Denný limit (predvolene 450) sa počíta pre celú schránku: zdieľajú ho profily odosielajúce zo spoločného účtu, rovnako aj e-maily o zmazaní účtov. Delistd sa zastaví po troch po sebe idúcich zlyhaniach overenia.
 
 Všetky podrobnosti sú v [dokumentácii zabezpečenia](https://github.com/drumandbytes/delistd/blob/main/docs/security.md). Ak chcete nahlásiť problém, otvorte [issue na GitHube](https://github.com/drumandbytes/delistd/issues) alebo napíšte na {{< param supportEmail >}}.
 
 ## Nahlásenie zraniteľnosti
 
-Pre bezpečnostnú zraniteľnosť neotvárajte verejné issue. Použite [súkromné hlásenie zraniteľností](https://github.com/drumandbytes/delistd/security/advisories/new) na GitHube alebo napíšte na contact@drumandbytes.com. Potvrdenie prijatia dostanete do 5 pracovných dní a prvé posúdenie do 10. Opravy sú uvedené v poznámkach k vydaniu. Úplné zásady nájdete v [bezpečnostnej politike Drumandbytes](https://github.com/drumandbytes/.github/blob/main/SECURITY.md). Nikdy nepripájajte heslo ani token.
+Pre bezpečnostnú zraniteľnosť neotvárajte verejné issue. Použite [súkromné hlásenie zraniteľností](https://github.com/drumandbytes/delistd/security/advisories/new) na GitHube alebo napíšte na contact@drumandbytes.com. Potvrdenie prijatia dostanete do 5 pracovných dní a prvé posúdenie do 10. Pri oprave uvedieme v poznámkach k vydaniu, kto zraniteľnosť nahlásil. Úplné zásady nájdete v [bezpečnostnej politike Drumandbytes](https://github.com/drumandbytes/.github/blob/main/SECURITY.md). Nikdy nepripájajte heslo ani token.

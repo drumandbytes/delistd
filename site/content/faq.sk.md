@@ -15,7 +15,7 @@ Posiela žiadosti o odstránenie údajov sprostredkovateľom zo svojho zoznamu, 
 
 ### Kam idú moje údaje?
 
-Vaše údaje zostávajú na vašom počítači. Žiadosti idú z vášho e-mailového účtu sprostredkovateľom, čo je zmyslom nástroja. Projektu Delistd sa nič neposiela: žiadny účet, žiadna synchronizácia, žiadna telemetria. Podrobnosti nájdete na [stránke o ochrane súkromia](/sk/privacy/).
+Vaše údaje zostávajú na vašom počítači. Žiadosti idú z vášho e-mailového účtu sprostredkovateľom. Projektu Delistd sa nič neposiela: žiadny účet, žiadna synchronizácia, žiadna telemetria. Podrobnosti nájdete na [stránke o ochrane súkromia](/sk/privacy/).
 
 ### Musím byť technicky zdatný?
 
@@ -37,7 +37,7 @@ Môžete, ale samostatná adresa pre žiadosti o odstránenie drží odpovede a 
 
 ### Nechcem dať žiadnemu nástroju prístup k e-mailu.
 
-Potom použite možnosť „pošlem ich sám“. Delistd pripraví každý e-mail a vy ho odošlete z vlastnej poštovej aplikácie a potom ho označíte ako odoslaný. Je to pomalšie, preto mnohí ľudia niekoľko e-mailov odošlú ručne a zvyšok nechajú na Delistd.
+Potom použite možnosť „E-maily odosielam sám“. Delistd pripraví každý e-mail a vy ho odošlete z vlastnej poštovej aplikácie a potom ho označíte ako odoslaný. Je to pomalšie, preto mnohí ľudia niekoľko e-mailov odošlú ručne a zvyšok nechajú na Delistd.
 
 ## Čo očakávať
 
@@ -47,11 +47,61 @@ Nie všetci a nikto nemôže sľúbiť, že áno. Niektorí konajú rýchlo, nie
 
 ### Ako dlho to trvá?
 
-Podľa GDPR musí sprostredkovateľ odpovedať do jedného mesiaca, čo sa dá v zložitých prípadoch predĺžiť. Kalifornský zákon dáva 45 dní. Odpovede prichádzajú v priebehu týždňov, takže prvé odoslanie je začiatok, nie koniec.
+Podľa GDPR musí sprostredkovateľ odpovedať do jedného mesiaca, čo sa dá v zložitých prípadoch predĺžiť. Kalifornský zákon dáva 45 dní. Odpovede prichádzajú v priebehu týždňov, takže počítajte s opakovaným odosielaním.
 
 ### Nájde Delistd, kde sú moje údaje?
 
 Nie. Posiela žiadosti sprostredkovateľom zo svojho zoznamu. Nehľadá na webe vaše údaje a nemôže overiť, že sprostredkovateľ naozaj niečo vymazal, iba zaznamenať, čo uviedol.
+
+## Zoznam a listy
+
+### Koľko sprostredkovateľov je v zozname?
+
+Viac ako 1 300: 1 346 záznamov vo verzii 3.2. 1 069 má e-mailovú adresu, na ktorú Delistd posiela žiadosti. 277 ju nemá: 228 z nich má formulár na odhlásenie, ktorý vyplníte sami, a 49 dnes nemá žiadnu funkčnú cestu. Približne 230 záznamov uchováva údaje jedinej krajiny a pri profiloch z iných krajín sa preskakujú. Menší, ručne overený zoznam 81 sprostredkovateľov je dostupný cez `send --list verified`. Všetkých zobrazuje [adresár sprostredkovateľov](/brokers/).
+
+### Ktorý list sa odosiela?
+
+Ten, ktorý patrí k vašej krajine: list podľa GDPR pre EÚ, EHP a Spojené kráľovstvo, inak šablóna, ktorú si zvolíte. Kalifornia a Colorado majú vlastné listy (CCPA a Colorado Privacy Act) a Brazília, Mexiko, Argentína a Južná Afrika dostanú list podľa vlastného zákona. Pozrite si [listy a úrady](/templates/).
+
+### Ktoré jazyky podporuje?
+
+Rozhranie je v 35 jazykoch. Listy podľa GDPR sa odosielajú v jazyku sprostredkovateľa, ak existuje preklad (24 jazykov vrátane angličtiny), a sťažnosti sa píšu v 24 jazykoch. Pozrite si [jazyky](/languages/).
+
+### Komu sa sťažovať, ak ma sprostredkovateľ ignoruje?
+
+Svojmu úradu na ochranu osobných údajov. Delistd ich uvádza 58 z celého sveta a `delistd export` a `delistd complaint` použijú ten, ktorý patrí k vašej krajine. Pozrite si [Keď vás sprostredkovateľ ignoruje](/sk/guides/when-a-broker-ignores-you/).
+
+### Môžem veriť odpovedi, že moje údaje boli vymazané?
+
+Len do tej miery, do akej sa dá overiť odosielateľ. Odpoveď, ktorá tvrdí úspech alebo „žiadne údaje nevedieme“, zmení váš stav iba vtedy, ak za odosielateľa ručil prijímajúci poštový server alebo ak odpoveď cituje vašu správu. Inak ju Delistd uloží, označí, aby ste si ju prečítali, a stav nechá bez zmeny. Nedokáže ani potvrdiť, že sprostredkovateľ naozaj niečo vymazal.
+
+### Je počet odoslaných e-mailov obmedzený?
+
+Áno. Predvolene 450 za kĺzavých 24 hodín, počítané pre celú schránku, takže dva profily odosielajúce z jedného účtu sa o limit delia. Sprostredkovatelia, ktorým ešte plynie čakacia doba, sa preskakujú (31 dní, ak neodpovedali, 180, ak potvrdili vymazanie alebo nemajú žiadne údaje), a opätovné spustenie `delistd send` pokračuje tam, kde sa zastavilo.
+
+### Prečo bola aktualizácia zoznamu odmietnutá?
+
+Aktualizácia zoznamu sprostredkovateľov, v ktorej viac ako 20 % záznamov zmenilo e-mailovú adresu, odkaz na odhlásenie alebo web, alebo bolo pridaných či odstránených, sa odmietne, pretože zoznam určuje, kam sa posielajú vaše osobné údaje. Ak ju očakávate (ráta sa aj veľká oprávnená aktualizácia), spustite `delistd update-brokers --force`; tlačidlo na webe ju nikdy nevynúti.
+
+## Účty, ktoré zmažete sami
+
+### Zmaže Delistd môj účet na Facebooku, Amazone alebo Spotify?
+
+Nie. Tieto služby neprijímajú žiadosti o odstránenie e-mailom. [Kontrolný zoznam účtov](/accounts/) obsahuje 1 589 služieb so stránkou, na ktorej účet zmažete alebo požiadate o vymazanie svojich údajov, podľa kategórie a krajiny. Každý odkaz otvárate sami.
+
+### Môže za mňa službe napísať e-mail?
+
+Pri desiatich službách, ktorých vlastná stránka uvádza, že žiadosť treba poslať e-mailom, áno, ale iba ak to zapnete (Nastavenia, Kontrolný zoznam účtov), iba pre účty, ktoré ste označili ako svoje, a až po tom, ako si koncept prečítate a odošlete. Adresa je pevne daná kontrolným zoznamom, služba dostane najviac jeden e-mail za 25 dní a automatizácia ich nikdy neodosiela. Odpovede sa priradia k účtu a zobrazia sa pri ňom.
+
+### Čo sa stane s týmito odpoveďami v mojej schránke?
+
+Vyberiete si: presunúť ich do priečinka Delistd (predvolené), označiť ako prečítané, pridať im v Gmaile štítok a nechať ich v schránke, alebo ich nechať tak.
+
+## Zabezpečenie
+
+### Je bezpečné nechať webové rozhranie spustené?
+
+Počúva iba na localhoste a nemá prihlásenie, preto to tak nechajte. Heslá k pošte sú zašifrované kľúčom viazaným na váš počítač a dajú sa uzamknúť prístupovou frázou. [Stránka o zabezpečení](/sk/security/) vysvetľuje, čo sa ukladá a čo robí každá kontrola.
 
 ## Platené inštalačné relácie
 
@@ -74,6 +124,6 @@ Dostanete ponuku s konečnou cenou, potom sa e-mailom dohodneme na termíne a za
 
 ### Ponúkate hostovanú verziu?
 
-Nie, a je to zámer. Hostovaná kópia by znamenala uchovávať prihlasovacie údaje k vašej schránke a vaše osobné údaje. Keď to robíte na vlastnom počítači, obe zostávajú u vás.
+Nie. Hostovaná kópia by znamenala uchovávať prihlasovacie údaje k vašej schránke a vaše osobné údaje, preto nástroj beží na vašom vlastnom počítači.
 
-Chýba na tejto stránke niečo, alebo by ste chceli povedať pár slov o tom, ako vám Delistd fungoval? Použite [formulár spätnej väzby na GitHube](https://github.com/drumandbytes/delistd/issues/new?template=feedback.yml) alebo napíšte na [{{< param supportEmail >}}](mailto:{{< param supportEmail >}}), ak GitHub nepoužívate. Ak vám Delistd pomohol, hviezdička na [GitHube](https://github.com/drumandbytes/delistd) alebo zdieľanie mu pomôže dostať sa k ďalším ľuďom.
+Chýba na tejto stránke niečo, alebo by ste chceli povedať pár slov o tom, ako vám Delistd fungoval? Použite [formulár spätnej väzby na GitHube](https://github.com/drumandbytes/delistd/issues/new?template=feedback.yml) alebo jednoducho napíšte na [{{< param supportEmail >}}](mailto:{{< param supportEmail >}}), ak GitHub nepoužívate.

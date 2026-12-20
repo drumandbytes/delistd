@@ -4,6 +4,8 @@ description: "Kam sa celosvetovo sťažovať, ak sprostredkovateľ údajov ignor
 layout: authorities
 ---
 
+Zoznam obsahuje 58 orgánov: 30 v EÚ/EHP, Spojené kráľovstvo, päť v Severnej Amerike (vrátane Kalifornie a Colorada) a 22 inde.
+
 Ak sprostredkovateľ prekročí zákonnú lehotu alebo žiadosť odmietne bez platného
 dôvodu, môžete sa obrátiť na regulátora vo svojej krajine. `delistd export`
 uvedie regulátora pre krajinu vášho profilu a vypíše sprostredkovateľov, ktorí
