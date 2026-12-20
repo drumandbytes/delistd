@@ -833,7 +833,7 @@
  "Global is checked together with other regions, which today reaches every broker. In Delistd {}.{} global stops matching every broker, so EU plus global will behave like EU only. Uncheck global if you meant only EU. Global brokers are already included for any region set.": "Global avkrysset sammen med andre regioner omfatter i dag alle datameglere. I Delistd {}.{} samsvarer global ikke lenger med alle datameglere, så EU pluss global oppfører seg som bare EU. Fjern avkrysningen for global hvis du bare mente EU. Globale datameglere er allerede inkludert for ethvert regionsett.",
  "Your data is in <a/>. Delistd {}.{} only looks in <b/>, so move it before upgrading: <c/>": "Dataene dine ligger i <a/>. Delistd {}.{} ser bare i <b/>, så flytt dem før du oppgraderer: <c/>",
  "(what you marked when you searched a broker yourself)": "(det du markerte da du selv søkte hos en megler)",
- "ALL still-listed checks": "ALLE kontroller av «fortsatt oppført»",
+ "ALL still-listed checks": "ALLE sjekker av «fortsatt oppført»",
  "Add a note (optional)": "Legg til et notat (valgfritt)",
  "Check if listed": "Sjekk om du er oppført",
  "Checked {}: not found": "Sjekket {}: ikke funnet",
@@ -846,8 +846,8 @@
  "Not found when checked": "Ikke funnet ved sjekk",
  "Not sure": "Usikker",
  "Open site": "Åpne nettstedet",
- "Opens <a/>'s own search page in a new tab. Delistd sends nothing to them.": "Åpner <a/> sin egen søkeside i en ny fane. Delistd sender ingenting til dem.",
- "Searching tells the broker you looked. Your name is in the link and in your browser history.": "Et søk forteller megleren at du har sett etter. Navnet ditt står i lenken og i nettleserloggen din.",
+ "Opens <a/>'s own search page in a new tab. Delistd sends nothing to them.": "Åpner søkesiden til <a/> i en ny fane. Delistd sender ingenting til dem.",
+ "Searching tells the broker you looked. Your name is in the link and in your browser history.": "Et søk forteller megleren at du har sett etter. Navnet ditt står i lenken og i nettleserhistorikken din.",
  "Still listed": "Fortsatt oppført",
- "Still-listed checks": "Kontroller av «fortsatt oppført»"
+ "Still-listed checks": "Sjekker av «fortsatt oppført»"
 }

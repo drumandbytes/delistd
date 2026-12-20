@@ -832,8 +832,8 @@
  "An OS schedule installed under the old Eraser name is still set up, but the <a/> command is gone in {}.{}, so it no longer runs. Use <b>Schedule with my OS</b> below to replace it. Delistd {}.{} stops detecting it.": "旧名称 Eraser でインストールされた OS のスケジュールはまだ設定されていますが、<a/> コマンドは {}.{} で廃止されたため、実行されません。下の<b>OS でスケジュールする</b>で置き換えてください。 Delistd {}.{} ではこれを検出しなくなります。",
  "Global is checked together with other regions, which today reaches every broker. In Delistd {}.{} global stops matching every broker, so EU plus global will behave like EU only. Uncheck global if you meant only EU. Global brokers are already included for any region set.": "global を他のリージョンと一緒にチェックすると、現在はすべてのブローカーが対象になります。Delistd {}.{} では global がすべてのブローカーに一致しなくなるため、EU と global の組み合わせは EU のみの場合と同じ動作になります。EU だけを意図していた場合は global のチェックを外してください。グローバルのブローカーは、どのリージョン設定でもすでに含まれています。",
  "Your data is in <a/>. Delistd {}.{} only looks in <b/>, so move it before upgrading: <c/>": "データは <a/> にあります。Delistd {}.{} は <b/> しか検索しないため、アップグレードする前に移動してください: <c/>",
- "(what you marked when you searched a broker yourself)": "(ブローカーを自分で検索したときに付けた記録)",
- "ALL still-listed checks": "「まだ掲載されている」の確認すべて",
+ "(what you marked when you searched a broker yourself)": "(ブローカーのサイトで自分で検索したときに付けた記録)",
+ "ALL still-listed checks": "「まだ掲載されている」の確認をすべて",
  "Add a note (optional)": "メモを追加(任意)",
  "Check if listed": "掲載されているか確認",
  "Checked {}: not found": "{} に確認: 見つからず",
@@ -847,7 +847,7 @@
  "Not sure": "不明",
  "Open site": "サイトを開く",
  "Opens <a/>'s own search page in a new tab. Delistd sends nothing to them.": "<a/> 自身の検索ページを新しいタブで開きます。Delistd が先方に何かを送信することはありません。",
- "Searching tells the broker you looked. Your name is in the link and in your browser history.": "検索すると、ブローカーはあなたが調べたことを知ります。お名前はリンクとブラウザーの履歴に残ります。",
+ "Searching tells the broker you looked. Your name is in the link and in your browser history.": "検索すると、検索したことがブローカーに伝わります。お名前はリンクとブラウザの履歴に残ります。",
  "Still listed": "まだ掲載されている",
  "Still-listed checks": "「まだ掲載されている」の確認"
 }
