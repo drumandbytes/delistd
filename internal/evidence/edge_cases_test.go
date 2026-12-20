@@ -16,6 +16,7 @@ func TestLegalBasisForLocalLawTemplates(t *testing.T) {
 		"lpdp":    "25.326",
 		"popia":   "POPIA",
 		"pdpasg":  "PDPA 2012",
+		"pdpohk":  "Cap. 486",
 		"pdpleg":  "Law 151/2020",
 		"pdplae":  "PDPL",
 		"pdpams":  "Act 709",
@@ -42,5 +43,12 @@ func TestDeadlineForLocalLawTemplatesIsThirtyDays(t *testing.T) {
 		if got := deadlineFor(tmpl, sent); !got.Equal(sent.AddDate(0, 0, 30)) {
 			t.Errorf("deadlineFor(%q) = %v", tmpl, got)
 		}
+	}
+}
+
+func TestDeadlineForHongKongIsFortyDays(t *testing.T) {
+	sent := time.Date(2026, 1, 31, 12, 0, 0, 0, time.UTC)
+	if got := deadlineFor("pdpohk", sent); !got.Equal(sent.AddDate(0, 0, 40)) {
+		t.Errorf("deadlineFor(pdpohk) = %v", got)
 	}
 }

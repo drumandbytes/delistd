@@ -405,6 +405,7 @@ func TestRequestTemplate(t *testing.T) {
 		{"gdpr", "ZA", false, "popia"},
 		{"gdpr", "GB", false, "ukgdpr"},
 		{"gdpr", "SG", false, "pdpasg"},
+		{"gdpr", "Hong Kong", false, "pdpohk"},
 		{"gdpr", "EG", false, "pdpleg"},
 		{"gdpr", "AE", false, "pdplae"},
 		{"gdpr", "MY", false, "pdpams"},

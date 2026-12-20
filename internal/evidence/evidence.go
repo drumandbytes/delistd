@@ -155,6 +155,8 @@ func deadlineFor(templateName string, sentAt time.Time) time.Time {
 		return sentAt.AddDate(0, 0, 45)
 	case "gdpr", "ukgdpr":
 		return addMonthClamped(sentAt)
+	case "pdpohk": // the data access request period, PDPO s. 19(1)
+		return sentAt.AddDate(0, 0, 40)
 	default:
 		return sentAt.AddDate(0, 0, 30)
 	}

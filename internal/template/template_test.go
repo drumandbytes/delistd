@@ -231,7 +231,7 @@ func TestLocalLawTemplatesRender(t *testing.T) {
 		t.Fatal(err)
 	}
 	p := config.Profile{FirstName: "Jane", LastName: "Roe", Email: "jane@example.com", Country: "BR"}
-	for name, cite := range map[string]string{"lgpd": "13.709", "lfpdppp": "LFPDPPP", "lpdp": "25.326", "popia": "POPIA", "appi": "個人情報保護法", "pipa": "개인정보 보호법", "kvkk": "6698", "fz152": "152-ФЗ", "pipl": "个人信息保护法", "uupdp": "UU PDP", "pdplvn": "Luật BVDLCN", "pdplsa": "م/19", "pdpatw": "個人資料保護法", "pdpams": "Akta 709", "pdplae": "لسنة 2021", "pdpleg": "151 لسنة 2020", "pdpasg": "Personal Data Protection Act 2012"} {
+	for name, cite := range map[string]string{"lgpd": "13.709", "lfpdppp": "LFPDPPP", "lpdp": "25.326", "popia": "POPIA", "appi": "個人情報保護法", "pipa": "개인정보 보호법", "kvkk": "6698", "fz152": "152-ФЗ", "pipl": "个人信息保护法", "uupdp": "UU PDP", "pdplvn": "Luật BVDLCN", "pdplsa": "م/19", "pdpatw": "個人資料保護法", "pdpams": "Akta 709", "pdplae": "لسنة 2021", "pdpleg": "151 لسنة 2020", "pdpasg": "Personal Data Protection Act 2012", "pdpohk": "Cap. 486"} {
 		m, err := e.Render(name, p, broker.Broker{Name: "Acme"})
 		if err != nil {
 			t.Fatalf("%s: %v", name, err)
