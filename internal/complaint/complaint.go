@@ -102,6 +102,7 @@ type reply struct{ Date, Subject, From string }
 type Data struct {
 	Authority, Law                        string
 	FullName, Email, Address, DateOfBirth string
+	Phone                                 string
 	ControllerName, ControllerEmail       string
 	ControllerWebsite                     string
 	Requests                              []request
@@ -120,7 +121,7 @@ func NewData(r *evidence.EvidenceReport, b evidence.BrokerEvidence, now time.Tim
 	d := Data{
 		Law: law, Today: now.Format(isoDay),
 		FullName: r.Subject.FullName, Email: r.Subject.Email,
-		Address: r.Subject.Address, DateOfBirth: r.Subject.DateOfBirth,
+		Address: r.Subject.Address, DateOfBirth: r.Subject.DateOfBirth, Phone: r.Subject.Phone,
 		ControllerName: b.BrokerName, ControllerEmail: b.BrokerEmail,
 		ControllerWebsite: b.BrokerWebsite,
 	}
