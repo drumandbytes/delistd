@@ -27,8 +27,8 @@ Un court e-mail suffit. Il doit :
 2. **Formuler la demande** : indiquer que vous exercez votre droit à l'effacement au titre de
    l'**article 17 du RGPD** et que vous souhaitez la suppression de toutes les données personnelles vous concernant.
 3. **Demander une confirmation écrite** une fois l'opération terminée.
-4. Éventuellement, citer l'**article 19** : le courtier doit aussi informer chaque tiers à qui il
-   a vendu ou communiqué vos données de les effacer, et doit nommer ces destinataires si
+4. Éventuellement, citer l'**article 19** : le courtier doit aussi notifier l'effacement à chaque destinataire auquel il
+   a vendu ou communiqué vos données, et doit vous indiquer ces destinataires si
    vous le demandez.
 
 Vous n'avez pas à donner de motif. « Les données ne sont plus nécessaires au regard des
@@ -36,12 +36,12 @@ finalités pour lesquelles elles ont été collectées » et « je m'oppose au t
 c)) s'appliquent tous deux par défaut à un courtier.
 
 Le modèle `gdpr` de Delistd couvre tout cela. Pour l'envoyer vous-même, exécutez
-`delistd draft <broker-id>` (ou ouvrez la page **Email** de l'interface web) et collez
+`delistd draft <broker-id>` (ou ouvrez la page **E-mail** de l'interface web) et collez
 le résultat dans votre client de messagerie.
 
 ## À qui l'envoyer
 
-À l'adresse de confidentialité ou de protection des données du courtier. L'[annuaire des courtiers](/brokers/)
+À l'adresse de confidentialité ou de protection des données du courtier. L'[annuaire des courtiers](/fr/brokers/)
 indique l'adresse que Delistd a enregistrée pour chacun ; lorsqu'un courtier n'accepte les
 demandes que par un formulaire web ou un portail dédié, ce lien est affiché à la place.
 Utiliser leur formulaire convient ; le délai légal est le même.
@@ -65,7 +65,7 @@ demande de vérification proportionnée.
 - Une réponse est une réponse sur le fond, « c'est fait », ou un refus motivé, pas un
   accusé de réception automatique.
 - S'il refuse, en tout ou en partie, il doit vous dire **pourquoi**, quelle exception
-  il invoque, et que vous pouvez saisir une autorité de contrôle et former un recours
+  il invoque, et que vous pouvez introduire une réclamation auprès d'une autorité de contrôle et former un recours
   juridictionnel.
 - Il ne peut pas facturer de frais, sauf si la demande est « manifestement infondée ou
   excessive » ; une demande d'effacement unique et ordinaire n'est ni l'un ni l'autre.
@@ -98,8 +98,8 @@ donnée » constitue en elle-même une preuve utile.
 
 - **Article 15 (accès)** : demandez quelles données ils détiennent et avec qui ils les ont partagées,
   avant ou en même temps qu'une demande d'effacement.
-- **Article 21 (opposition)** : pour le traitement à des fins de prospection directe, vous pouvez vous opposer
-  purement et simplement, et le responsable du traitement doit s'arrêter ; il n'y a aucune exception.
+- **Article 21 (opposition)** : pour le traitement à des fins de prospection, vous pouvez vous opposer
+  purement et simplement, et le responsable du traitement doit y mettre fin ; il n'y a aucune exception.
 
 ## S'ils vous ignorent
 

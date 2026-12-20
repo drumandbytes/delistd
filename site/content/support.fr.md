@@ -24,7 +24,7 @@ Il vous faut un ordinateur (macOS, Linux ou Windows) et un compte de messagerie 
 
 ### Ce qui reste chez vous
 
-Vous gardez tous vos identifiants et toutes vos données. Le mot de passe de la messagerie est saisi par vous sur votre propre machine, et nous n'avons aucun accès à distance par la suite. Nous n'hébergeons pas votre copie, ne stockons pas vos informations et ne voyons pas vos réponses. C'est tout l'intérêt de procéder ainsi, et c'est pourquoi nous ne proposons pas de version hébergée.
+Vous gardez tous vos identifiants et toutes vos données. Le mot de passe de la messagerie est saisi par vous sur votre propre machine, et nous n'avons aucun accès à distance par la suite. Nous n'hébergeons pas votre copie, ne stockons pas vos informations et ne voyons pas vos réponses. C'est aussi pourquoi nous ne proposons pas de version hébergée.
 
 ### Ce que nous ne promettons pas
 
@@ -36,7 +36,7 @@ L'installation standard coûte 39 € : une personne, un ordinateur Windows, mac
 
 - Une deuxième personne sur le même ordinateur : 15 €
 - Une messagerie non standard (Proton Mail Bridge, un compte professionnel verrouillé) : 15 €
-- Serveur domestique, NAS ou Docker : 69 €. Il est installé sur votre propre matériel et accessible uniquement depuis vos propres appareils, via un VPN comme Tailscale ou un tunnel SSH. Nous ne mettons pas l'interface web sur l'internet public : elle contient vos informations et n'a pas de connexion, car elle est conçue pour un usage local.
+- Serveur domestique, NAS ou Docker : 69 €. Il est installé sur votre propre matériel et accessible uniquement depuis vos propres appareils, via un VPN comme Tailscale ou un tunnel SSH. Nous ne mettons pas l'interface web sur l'internet public : elle contient vos informations et n'a pas d'écran de connexion, car elle est conçue pour un usage local.
 - Accompagnement pour les preuves et la plainte (le rapport d'export, la rédaction d'un courrier à une autorité de protection des données) : 29 €
 - Une séance supplémentaire plus tard : 19 €
 - Délai court : les créneaux à au moins 24 heures ne coûtent rien de plus. Pour tout délai plus court, écrivez-nous d'abord ; si nous pouvons vous placer, c'est +10 €, réservé seulement une fois que nous en sommes convenus
@@ -46,9 +46,9 @@ Vous recevez le prix final par écrit avant de payer.
 
 ## Rester accompagné
 
-La suppression n'est pas un travail ponctuel. Les courtiers réinscrivent les gens, de nouveaux apparaissent, et les réponses continuent d'arriver bien après l'envoi du premier lot. La plupart des gens ne craignent pas tant le travail que de ne pas savoir si quelque chose requiert leur attention.
+La suppression n'est pas un travail ponctuel. Les courtiers réinscrivent les gens, de nouveaux apparaissent, et les réponses continuent d'arriver après le premier lot. Le plus difficile est de savoir si quelque chose requiert votre attention.
 
-Une période d'accompagnement vous décharge de cela. Nous convenons d'une durée et d'un rythme qui vous conviennent, par exemple quelques mois avec une séance régulière chaque mois. Pendant ces séances, nous examinons les réponses ensemble, traitons tout ce qui demande une décision et tenons vos réglages et vos exclusions à jour, de sorte que vous sachiez toujours ce qui s'est passé et ce qui, le cas échéant, vous attend. À la fin de la période, vous pouvez la renouveler, la modifier ou continuer seul. L'outil et vos données vous appartiennent dans tous les cas.
+Une période d'accompagnement vous décharge de cela. Nous convenons d'une durée et d'un rythme qui vous conviennent, par exemple quelques mois avec une séance régulière chaque mois. Pendant ces séances, nous examinons les réponses ensemble, traitons tout ce qui demande une décision et tenons vos réglages et vos exclusions à jour, de sorte que vous puissiez voir ce qui s'est passé et ce qui vous attend. À la fin de la période, vous pouvez la renouveler, la modifier ou continuer seul. L'outil et vos données vous appartiennent dans tous les cas.
 
 ## Pour les organisations
 
@@ -62,6 +62,6 @@ Pour les équipes qui souhaitent faire retirer leurs employés, dirigeants ou cl
 - Votre système d'exploitation (macOS, Linux, Windows ou un serveur domestique)
 - Le pays ou la région où vous vivez
 
-Vous recevez en réponse un devis avec le prix final avant de payer, ou un honnête *« nous ne pouvons pas vous aider sur ce point »*. Les organisations reçoivent un devis selon ce qui a été convenu. Les [conditions de l'installation payante](/support/terms/) couvrent le périmètre, le report de séance et le droit de rétractation.
+Vous recevez en réponse un devis avec le prix final avant de payer, ou un simple « nous ne pouvons pas vous aider sur ce point ». Les organisations reçoivent un devis selon ce qui a été convenu. Les [conditions de l'installation payante](/support/terms/) couvrent le périmètre, le report de séance et le droit de rétractation.
 
-Les rapports de bogues et les demandes de fonctionnalités sont gratuits et publics : [ouvrez une issue sur GitHub](https://github.com/drumandbytes/delistd/issues/new). Les questions avant de vous décider trouvent leur réponse dans la [FAQ](/fr/faq/). Si Delistd vous est utile, une étoile sur [GitHub](https://github.com/drumandbytes/delistd) l'aide à atteindre les personnes qui en ont besoin.
+Les rapports de bogues et les demandes de fonctionnalités sont gratuits et publics : [ouvrez une issue sur GitHub](https://github.com/drumandbytes/delistd/issues/new). Les questions avant de vous décider trouvent leur réponse dans la [FAQ](/fr/faq/).

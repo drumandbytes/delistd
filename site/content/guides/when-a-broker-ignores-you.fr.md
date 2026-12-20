@@ -23,7 +23,7 @@ refus motivé.
 Exécutez `delistd export`. Il produit un document unique par courtier : ce qui a été envoyé
 et quand, une copie de la demande, chaque réponse et sa date, l'étape actuelle du
 traitement, et une liste explicite des responsables du traitement qui sont **hors délai sans
-réponse sur le fond**. `--format html` s'imprime proprement en PDF pour le joindre
+réponse sur le fond**. Le délai court à partir du premier envoi qui suit la dernière réponse sur le fond du courtier ; les renvois automatiques ne le relancent pas. `--format html` s'imprime proprement en PDF pour le joindre
 à une plainte.
 
 Une plainte est plus solide si vous pouvez montrer :
@@ -39,7 +39,7 @@ fournisseur de messagerie ; conservez-le aussi.
 
 ## 3. Choisir la bonne autorité de contrôle
 
-Au titre de l'article 77 du RGPD, vous pouvez déposer une plainte auprès de l'autorité
+Au titre de l'article 77 du RGPD, vous pouvez introduire une réclamation auprès de l'autorité
 de protection des données du pays de l'UE/EEE où vous vivez, où vous travaillez ou où
 la violation a eu lieu, à votre choix. La [page des autorités](/fr/authorities/)
 les liste toutes ; `delistd export` nomme aussi celle de votre pays.
@@ -69,8 +69,8 @@ Vous n'avez pas besoin d'avocat, ni d'avoir subi un préjudice particulier.
 
 ## 5. À quoi s'attendre
 
-- L'autorité doit vous informer de l'avancement dans un délai de trois mois, et vous pouvez
-  la contester devant un tribunal (article 78) si elle reste silencieuse ou classe l'affaire
+- L'autorité doit vous informer de l'état d'avancement dans un délai de trois mois, et vous pouvez
+  former un recours juridictionnel contre elle (article 78) si elle reste silencieuse ou classe l'affaire
   sans motif valable.
 - Les issues vont d'un courrier au courtier (souvent suffisant à lui seul), à une
   injonction contraignante d'effacer, jusqu'à une amende.
@@ -80,7 +80,7 @@ Vous n'avez pas besoin d'avocat, ni d'avoir subi un préjudice particulier.
 
 ## 6. Indemnisation
 
-L'article 82 du RGPD donne droit à réparation du dommage matériel *ou* immatériel
+L'article 82 du RGPD donne droit à réparation du dommage matériel *ou* moral
 (y compris la détresse) causé par une violation. Les demandes passent par les
 tribunaux civils ordinaires de votre pays, souvent par une procédure simplifiée pour petits litiges. Les montants
 accordés pour une seule demande d'effacement ignorée sont modestes, mais cette option existe.
@@ -97,8 +97,8 @@ consommateurs ou de protection de la vie privée d'engager des actions représen
   Protection Agency (CPPA) ou au procureur général de l'État.
 - Autres États : les plaintes vont au bureau du procureur général de l'État ; il n'existe
   généralement pas de droit d'action privé en cas de défaut de suppression.
-- DELETE Act californien : les résidents peuvent envoyer une seule demande de suppression à chaque
-  courtier en données enregistré via la plateforme DROP de l'État
+- DELETE Act californien : les résidents peuvent envoyer une demande de suppression unique à l'ensemble
+  des courtiers en données enregistrés via la plateforme DROP de l'État
   ([privacy.ca.gov/drop](https://privacy.ca.gov/drop/)). Les courtiers doivent traiter
   les demandes depuis le 1er août 2026 et disposent de 90 jours pour supprimer après
   rapprochement. Utilisez-la en premier, puis relancez les courtiers qui vous ignorent un par un.
