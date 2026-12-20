@@ -33,7 +33,7 @@ Delistd sends one of these letters from your own mailbox. The `gdpr` letter is t
 
 The deadline runs from the first send after a broker's last substantive reply. Automatic resends repeat the request and do not restart it, and neither does a follow-up letter, and a month that runs past the end of a shorter month stops at its last day.
 
-With the `followup` option on (off by default), a GDPR or UK GDPR request that got no reply at all is followed up once after the deadline with a short letter that names the original request, asks for an answer within 14 days and reserves the right to complain, instead of repeating the request. The GDPR follow-up exists in the same 24 languages as the GDPR letter.
+With the `followup` option on (off by default), a GDPR, UK GDPR or Turkish KVKK request that got no reply at all is followed up once after the deadline with a short letter that names the original request, asks for an answer within 14 days and reserves the right to complain, instead of repeating the request. A Turkish (KVKK) profile gets the Turkish follow-up, which asks for an answer within 7 days instead of 14, because the KVKK complaint window closes at day 60. The GDPR follow-up exists in the same 24 languages as the GDPR letter.
 
 EU and EEA residents use the GDPR letter. A profile in the United Kingdom, Brazil, Mexico, Argentina, South Africa, Japan, South Korea, Turkey, Russia, mainland China, Taiwan, Hong Kong, Malaysia, Indonesia, Vietnam, Saudi Arabia, the United Arab Emirates, Egypt or Singapore sends its own country's letter automatically, unless you choose to keep the GDPR one. The Colorado letter is picked in Settings. None of the letters has been reviewed by a local lawyer, and none is legal advice.
 
