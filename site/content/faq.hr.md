@@ -15,7 +15,7 @@ Da. Alat, popis posrednika i dokumentacija licencirani su licencijom MIT. [Plać
 
 ### Kamo idu moji podaci?
 
-Vaši podaci ostaju na vašem računalu. Zahtjevi idu s vašeg poštanskog računa posrednicima, što je svrha alata. Ništa ne odlazi projektu Delistd: nema računa, sinkronizacije ni telemetrije. Pojedinosti su na [stranici o privatnosti](/hr/privacy/).
+Vaši podaci ostaju na vašem računalu. Zahtjevi idu s vašeg računa e-pošte posrednicima. Ništa ne odlazi projektu Delistd: nema računa, sinkronizacije ni telemetrije. Pojedinosti su na [stranici o privatnosti](/hr/privacy/).
 
 ### Moram li biti tehnički potkovan?
 
@@ -47,11 +47,61 @@ Ne svi i nitko ne može obećati da hoće. Neki djeluju brzo, neki traže obraza
 
 ### Koliko dugo traje?
 
-Prema GDPR-u posrednik mora odgovoriti u roku od mjesec dana, što se u složenim slučajevima može produljiti. Kalifornijski zakon dopušta 45 dana. Odgovori stižu tijekom tjedana, pa je prvo slanje početak, a ne kraj.
+Prema GDPR-u posrednik mora odgovoriti u roku od mjesec dana, što se u složenim slučajevima može produljiti. Kalifornijski zakon dopušta 45 dana. Odgovori stižu tjednima, pa računajte na ponovno slanje.
 
 ### Pronalazi li Delistd gdje se nalaze moji podaci?
 
 Ne. Šalje zahtjeve posrednicima s popisa. Ne pretražuje web u potrazi za vašim podacima i ne može provjeriti je li posrednik doista nešto izbrisao, može samo zabilježiti što su rekli.
+
+## Popis i pisma
+
+### Koliko je posrednika na popisu?
+
+Više od 1300: 1346 unosa u verziji 3.2. Njih 1069 ima e-adresu na koju Delistd šalje. 277 je nema: 228 od njih ima obrazac za odjavu koji ispunjavate sami, a 49 trenutačno nema nijedan put koji radi. Oko 230 unosa čuva podatke samo jedne zemlje i preskače se za profile iz drugih zemalja. Manji, ručno provjeren popis od 81 posrednika dostupan je putem `send --list verified`. [Imenik posrednika](/hr/brokers/) prikazuje sve.
+
+### Koje se pismo šalje?
+
+Ono za vašu zemlju: pismo prema GDPR-u za EU, EGP i UK, a inače predložak koji odaberete. Kalifornija i Colorado imaju vlastita pisma (CCPA i Colorado Privacy Act), a Brazil, Meksiko, Argentina i Južnoafrička Republika dobivaju pismo prema vlastitom zakonu. Pogledajte [pisma i tijela](/templates/).
+
+### Koje jezike podržava?
+
+Sučelje je dostupno na 35 jezika. Pisma prema GDPR-u šalju se na jeziku posrednika ako prijevod postoji (24 jezika, uključujući engleski), a pritužbe se pišu na 24 jezika. Pogledajte [jezike](/languages/).
+
+### Kome se žalim ako me posrednik ignorira?
+
+Svom tijelu za zaštitu podataka. Delistd ih navodi 58 širom svijeta, a `delistd export` i `delistd complaint` koriste ono za vašu zemlju. Pogledajte [kada vas posrednik ignorira](/hr/guides/when-a-broker-ignores-you/).
+
+### Mogu li vjerovati odgovoru koji kaže da su moji podaci izbrisani?
+
+Samo onoliko koliko se pošiljatelj može provjeriti. Odgovoru koji tvrdi da je brisanje uspjelo ili da „ne čuvamo podatke” vjeruje se toliko da promijeni vaš status samo ako je poslužitelj koji je primio poruku jamčio za pošiljatelja ili ako odgovor citira vašu poruku. Inače ga Delistd sprema, označava da ga pročitate i ne dira status. Ne može ni potvrditi da je posrednik doista nešto izbrisao.
+
+### Postoji li ograničenje broja e-poruka koje šalje?
+
+Da. Zadano je 450 u pomičnom razdoblju od 24 sata, a računa se za cijeli sandučić, pa ga dva profila koja šalju s istog računa dijele. Posrednici kojima razdoblje čekanja još traje preskaču se (31 dan ako nisu odgovorili, 180 ako su potvrdili brisanje ili ne čuvaju podatke), a ponovno pokretanje `delistd send` nastavlja ondje gdje je stalo.
+
+### Zašto je ažuriranje popisa odbijeno?
+
+Ažuriranje popisa posrednika u kojem je više od 20 % unosa promijenilo e-adresu, poveznicu za odjavu ili web-stranicu, ili je dodano ili uklonjeno, odbija se jer popis određuje kamo se šalju vaši osobni podaci. Ako to očekujete (veliko legitimno ažuriranje također se računa), pokrenite `delistd update-brokers --force`; gumb u web-sučelju nikad ne forsira.
+
+## Računi koje brišete sami
+
+### Briše li Delistd moj račun na Facebooku, Amazonu ili Spotifyju?
+
+Ne. Te usluge ne primaju e-poruke za uklanjanje. [Popis za brisanje računa](/accounts/) sadrži 1589 usluga sa stranicom na kojoj brišete račun ili tražite brisanje svojih podataka, po kategoriji i zemlji. Svaku poveznicu otvarate sami.
+
+### Može li umjesto mene poslati e-poruku usluzi?
+
+Za deset usluga čija vlastita stranica kaže da zahtjev treba poslati e-poštom, da, ali samo ako to uključite (Postavke, Popis računa), samo za račune koje ste označili kao svoje i tek nakon što pročitate i pošaljete nacrt. Adresa je zadana popisom, usluga dobiva najviše jednu e-poruku u 25 dana, a automatizacija ih nikad ne šalje. Odgovori se povezuju s računom i ondje prikazuju.
+
+### Što se događa s tim odgovorima u mojem sandučiću?
+
+Birate sami: spremite ih u mapu Delistd (zadano), označite ih kao pročitane, označite ih oznakom u Gmailu i ostavite u pristigloj pošti ili ih ostavite kakvi jesu.
+
+## Sigurnost
+
+### Je li sigurno ostaviti web-sučelje pokrenuto?
+
+Sluša samo na localhostu i nema prijavu, pa neka tako i ostane. Lozinke e-pošte šifrirane su ključem vezanim uz vaše računalo i mogu se zaključati zaporkom. [Stranica o sigurnosti](/hr/security/) objašnjava što se pohranjuje i što radi svaka provjera.
 
 ## Plaćene sesije postavljanja
 
@@ -74,6 +124,6 @@ Dobivate ponudu s konačnom cijenom, zatim se e-poštom dogovorimo o terminu, a 
 
 ### Nudite li hostiranu verziju?
 
-Ne, i to je namjerno. Hostirana kopija značila bi čuvanje vaših vjerodajnica za sandučić i vaših osobnih podataka. Rad na vlastitom računalu drži oboje kod vas.
+Ne. Hostirana kopija značila bi da čuvamo vaše vjerodajnice za sandučić i vaše osobne podatke, pa alat radi na vašem računalu.
 
-Nedostaje li nešto na ovoj stranici ili želite reći koju riječ o tome kako vam je Delistd poslužio? Upotrijebite [obrazac za povratne informacije na GitHubu](https://github.com/drumandbytes/delistd/issues/new?template=feedback.yml) ili samo pišite na [{{< param supportEmail >}}](mailto:{{< param supportEmail >}}) ako ne koristite GitHub. Ako vam je Delistd bio koristan, zvjezdica na [GitHubu](https://github.com/drumandbytes/delistd) ili dijeljenje pomaže mu da stigne do više ljudi.
+Nedostaje li nešto na ovoj stranici ili želite reći koju riječ o tome kako vam je Delistd poslužio? Upotrijebite [obrazac za povratne informacije na GitHubu](https://github.com/drumandbytes/delistd/issues/new?template=feedback.yml) ili samo pišite na [{{< param supportEmail >}}](mailto:{{< param supportEmail >}}) ako ne koristite GitHub.

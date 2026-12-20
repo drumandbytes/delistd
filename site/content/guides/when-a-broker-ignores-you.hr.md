@@ -5,7 +5,7 @@ description: "Kada posrednik podataka ignorira vaš zahtjev: rokovi, dokazi koje
 
 Većina posrednika postupi čim zahtjev stigne: sam zahtjev i odgovornost koju stvara odrade posao. Neki ne postupe, a ovo je put eskalacije.
 
-## 1. Upoznajte rok
+## 1. Provjerite rok
 
 - GDPR (EU/EGP): mjesec dana od dana kada je voditelj obrade primio zahtjev.
   Može se produljiti za najviše dva mjeseca samo ako vas je o tome, s
@@ -24,8 +24,9 @@ obrazloženog odbijanja.
 Pokrenite `delistd export`. On izrađuje jedan dokument po posredniku: što je i
 kada poslano, preslika zahtjeva, svaki odgovor i njegov datum, trenutačna faza
 postupka te izričit popis voditelja obrade koji su **prekoračili rok bez
-sadržajnog odgovora. `--format html` ispisuje se čisto u PDF radi
-priloga uz pritužbu.
+sadržajnog odgovora**. Rok teče od prvog slanja nakon posljednjeg sadržajnog
+odgovora posrednika; automatska ponovna slanja ne pokreću ga iznova.
+`--format html` ispisuje se čisto u PDF radi priloga uz pritužbu.
 
 Pritužba je jača ako možete pokazati:
 
@@ -46,8 +47,8 @@ vašem izboru. [Stranica s tijelima](/hr/authorities/) navodi sva; `delistd expo
 također imenuje ono za vašu zemlju.
 
 - Prekogranični posrednici: i dalje se obraćate *lokalnom* tijelu. Za tvrtku koja
-  posluje u više zemalja EU-a to se tijelo usklađuje s "vodećim" tijelom
-  posrednika prema mehanizmu jedinstvene kontaktne točke; ne morate sami
+  posluje u više zemalja EU-a to se tijelo usklađuje s "vodećim nadzornim
+  tijelom" posrednika prema mehanizmu jedinstvene kontaktne točke; ne morate sami
   utvrđivati koje je to niti podnositi pritužbu u inozemstvu.
 - Njemačka: za pritužbu protiv privatne tvrtke obratite se nadzornom tijelu
   svoje savezne zemlje (Land), a ne saveznom BfDI-ju. Web-stranica BfDI-ja
@@ -81,7 +82,7 @@ Ne treba vam odvjetnik niti morate dokazati da ste pretrpjeli konkretnu štetu.
 ## 6. Naknada štete
 
 Članak 82. GDPR-a daje pravo na naknadu materijalne *ili* nematerijalne štete
-(uključujući uznemirenost) uzrokovane povredom. Zahtjevi idu preko redovnih
+(uključujući uznemirenost) uzrokovane kršenjem Uredbe. Zahtjevi idu preko redovnih
 građanskih sudova vaše zemlje, često putem postupka u sporovima male vrijednosti.
 Iznosi dosuđeni za jedan zanemaren zahtjev za brisanje skromni su, ali ta
 mogućnost postoji.
@@ -94,7 +95,7 @@ zaštitu potrošača ili privatnosti da podnose predstavničke tužbe prema čla
 
 ## 8. Sjedinjene Američke Države
 
-- Kalifornija: neodgovorno poduzeće prijavite kalifornijskoj Agenciji za zaštitu
+- Kalifornija: poduzeće koje ne odgovara prijavite kalifornijskoj Agenciji za zaštitu
   privatnosti (CPPA) ili državnom glavnom odvjetniku (Attorney General).
 - Ostale savezne države: pritužbe idu uredu državnog glavnog odvjetnika; općenito
   ne postoji privatno pravo na tužbu zbog nebrisanja.
@@ -102,7 +103,7 @@ zaštitu potrošača ili privatnosti da podnose predstavničke tužbe prema čla
   registriranim posrednicima podataka putem državne platforme DROP
   ([privacy.ca.gov/drop](https://privacy.ca.gov/drop/)). Posrednici su dužni
   obrađivati zahtjeve od 1. kolovoza 2026. i imaju 90 dana za brisanje nakon
-  podudaranja. Prvo upotrijebite to, a zatim progonite pojedine posrednike koji
+  podudaranja. Prvo upotrijebite to, a zatim se zasebno obratite posrednicima koji
   vas ignoriraju.
 
 ---

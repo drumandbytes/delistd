@@ -22,7 +22,7 @@ profiles:
 
 Kôd se nalazi u `internal/config/profiles.go` i `mail.go`.
 
-### E-mail računi po profilu
+### Računi e-pošte po profilu
 
 Zadano svaki profil dijeli vrhnje blokove `email:` (SMTP) i `inbox:` (IMAP). Profil umjesto toga može postaviti vlastiti blok `mail:`, tako da se zahtjevi svake osobe ne gomilaju na jednoj adresi, što snižava ograničenja slanja po posredniku i olakšava pripisivanje odgovora ([#75](https://github.com/drumandbytes/delistd/issues/75)):
 

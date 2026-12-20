@@ -3,7 +3,7 @@ title: "Odjava iz baza oglašivačkih posrednika podataka"
 description: "Dugi rep posrednika za oglašavanje i dopunu podataka koji kupuju i prodaju ID-ove vaših uređaja i kontaktne podatke te zašto jedna dobro napisana poruka pokriva većinu njih."
 ---
 
-Većina tvrtki u [imeniku posrednika](/brokers/) nisu stranice za pretraživanje
+Većina tvrtki u [imeniku posrednika](/hr/brokers/) nisu stranice za pretragu
 osoba, nego **posrednici za oglašavanje i dopunu podataka**: kupuju, obogaćuju i
 preprodaju marketinške profile (interese, namjeru kupnje, približnu lokaciju,
 obilježja kućanstva) oglašivačima i drugim tvrtkama koje trguju podacima.
@@ -14,7 +14,7 @@ poruka djeluje na gotovo sve njih.
 ## Pristup
 
 Svakom pošaljite zahtjev za brisanje prema GDPR-u (EU/EGP) ili zahtjev za
-brisanje prema CCPA-i (Kalifornija). Delistd to radi skupno: za to služi
+brisanje prema CCPA-u (Kalifornija). Delistd to radi skupno: za to služi
 `delistd send`, a možete ih poslati i ručno pomoću `delistd draft` /
 `delistd send --manual`.
 
@@ -35,5 +35,5 @@ koje se odnose zakoni američkih saveznih država sve ih češće imaju.
 
 Za posrednike označene oznakom **device-id-only** korisna radnja nije e-poruka,
 nego ponovno postavljanje oglašivačkog identifikatora na telefonu (iOS:
-Settings → Privacy → Tracking / Apple Advertising; Android: Settings → Privacy →
-Ads) i odjava od personalizacije oglasa. Pojedinosti su na tim stranicama.
+Postavke → Privatnost i sigurnost → Praćenje / Apple oglašavanje; Android: Postavke →
+Privatnost → Oglasi) i odjava od personalizacije oglasa. Pojedinosti su na tim stranicama.

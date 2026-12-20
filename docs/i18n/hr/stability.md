@@ -1,4 +1,4 @@
-<!-- description: Što Delistdovo semantičko verzioniranje obećava u 1.x: konfiguracija, CLI, podaci i API površina koji se neće slomiti između manjih izdanja. -->
+<!-- description: Što Delistdovo semantičko verzioniranje obećava unutar jedne glavne verzije: konfiguracija, CLI, history.db, brokers.yaml i izvoz u JSON-u neće se slomiti. -->
 
 # Stabilnost i verzioniranje
 
@@ -8,18 +8,19 @@ Ova stranica definira što se smatra "postojećim postavljanjem".
 
 ## Stabilno: neće se slomiti unutar glavne verzije
 
-- **`config.yaml`**: svaki ključ u shemi u [configuration.md](configuration.md#every-key) i [commands.md](commands.md#konfiguracija), uključujući `social.*`, `inbox.account_replies` i `options.no_local_law`. Konfiguracija koja radi na 3.0 nastavlja se učitavati i ponašati jednako na svakoj 3.x. Novi ključevi su neobavezni i zadano zadržavaju staro ponašanje. Stariji formati i dalje se učitavaju i prepisuju u trenutačni oblik pri sljedećem spremanju:
+- **`config.yaml`**: svaki ključ u shemi u [configuration.md](configuration.md#every-key) i [commands.md](commands.md#konfiguracija), uključujući `social.*`, `inbox.account_replies` i `options.no_local_law`. Konfiguracija koja radi na 3.0 nastavlja se učitavati i ponašati jednako na svakoj 3.x. Novi ključevi su neobavezni i zadano zadržavaju staro ponašanje; `inbox.auth_server_id` jedan je takav dodani ključ. Stariji formati i dalje se učitavaju i prepisuju u trenutačni oblik pri sljedećem spremanju:
   - formati 1.x migriraju se pri prvom učitavanju (original se čuva kao `config.yaml.1x.bak`): vrhnji blok `profile:` iz razdoblja prije 0.11 postaje `profiles: [{id: default}]`, a `country` u slobodnom tekstu postaje ISO kôd
   - `email.provider` se više ne čita; ispada pri sljedećem spremanju
   - `smtp.use_tls` može se postaviti izričito
+  - `options.english_copy` (neobavezan popis, dodan naknadno): ako ga nema ili je prazan, pisma ostaju kao prije, samo na lokalnom jeziku
   - uklonjeni ključevi poput `pipeline.auto_confirm` se zanemaruju
 - **CLI naredbe i zastavice** koje prikazuju `delistd --help` i `delistd <command> --help`:
   - Nazivi, argumenti i značenje ostaju isti.
-  - Izlazni kodovi: 0 znači uspjeh, a vrijednost različita od nule neuspjeh. Dvije zastavice koriste ih namjerno: `update-brokers --check` izlazi s 1 kad je dostupno ažuriranje, a `audit-brokers --fail-on-dead` izlazi s vrijednošću različitom od nule kad je posrednik mrtav. `fill` i `confirm` izlaze s vrijednošću različitom od nule kad je svaka stavka u pokretanju propala, a `update-brokers` izlazi s vrijednošću različitom od nule kad odbije popis koji mijenja više od 20 % e-adresa (`--force` ga primjenjuje).
+  - Izlazni kodovi: 0 znači uspjeh, a vrijednost različita od nule neuspjeh. Dvije zastavice koriste ih namjerno: `update-brokers --check` izlazi s 1 kad je dostupno ažuriranje, a `audit-brokers --fail-on-dead` izlazi s vrijednošću različitom od nule kad je posrednik mrtav. `fill` i `confirm` izlaze s vrijednošću različitom od nule kad je svaka stavka u pokretanju propala, a `update-brokers` izlazi s vrijednošću različitom od nule kad odbije popis u kojem je više od 20 % unosa promijenilo e-adresu, `opt_out_url`, domene web-stranice ili id (`--force` ga primjenjuje).
   - Povučena zastavica nastavlja raditi, uz upozorenje o zastarjelosti, do sljedeće glavne verzije. (`monitor --once` povučena je u 1.x i uklonjena u 2.0; `auto --once` je druga, trenutačna zastavica.)
-- **`history.db`**: nadogradnje se migriraju automatski pri prvom pokretanju bez ručnog koraka. Vraćanje na stariju verziju nakon nadogradnje nije podržano.
-- **Format `brokers.yaml`** (`id`, `name`, `email`, `website`, `opt_out_url`, `region`, `category`, `notes` te neobavezni `countries` i `language`): `update-brokers` na bilo kojem izdanju 3.x dohvaća trenutačni popis iz `main`, pa format smije dobiti samo neobavezna polja. Vaši vlastiti popisi `options.broker_file` ostaju valjani.
-- **Nazivi polja `delistd export --format json`**: polja se mogu dodavati, nikad preimenovati ni uklanjati. Alati koji obrađuju izvješće s dokazima mogu se osloniti na njih. Verzija 1.3 dodala je `pipeline_set_by` te odgovor i vrijednost postupka `no_data_held`; potrošači bi trebali zanemariti vrijednosti koje ne poznaju.
+- **`history.db`**: nadogradnje se migriraju automatski pri prvom pokretanju bez ručnog koraka. Stupci se samo dodaju; `broker_responses.reviewed`, `broker_responses.unverified` i `removal_requests.minimal` (0 za retke nastale prije nego što je stupac postojao) takvi su dodaci. Vraćanje na stariju verziju nakon nadogradnje nije podržano.
+- **Format `brokers.yaml`** (`id`, `name`, `email`, `website`, `opt_out_url`, `region`, `category`, `notes` te neobavezni `countries` i `language`): `update-brokers` na bilo kojem izdanju 3.x dohvaća trenutačni popis iz `main`, pa format smije dobiti samo neobavezna polja. `id` odgovara izrazu `[A-Za-z0-9][A-Za-z0-9._-]*` (isporučeni su napisani malim slovima); naziv datoteke nacrta i snimke zaslona za id s velikim slovima jest id malim slovima uz kratki hash. Vaši vlastiti popisi `options.broker_file` ostaju valjani.
+- **Nazivi polja `delistd export --format json`**: polja se mogu dodavati, nikad preimenovati ni uklanjati. Alati koji obrađuju izvješće s dokazima mogu se osloniti na njih. Verzija 1.3 dodala je `pipeline_set_by` te odgovor i vrijednost postupka `no_data_held`; svaki zahtjev nosi `minimal` (je li pismo poslano uz `minimal_details`; false za starije retke); potrošači bi trebali zanemariti vrijednosti koje ne poznaju.
 
 ## Nije obuhvaćeno: može se promijeniti u bilo kojem izdanju
 
