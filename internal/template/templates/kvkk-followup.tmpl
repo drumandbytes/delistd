@@ -14,6 +14,9 @@ BAŞVURUMA İLİŞKİN BİLGİLER
 {{- if .NationalID}}
 - T.C. kimlik veya pasaport numarası: {{.NationalID}}
 {{- end}}
+{{- if .Nationality}}
+- Uyruk: {{.Nationality}}
+{{- end}}
 {{- if .Address}}
 - Adres: {{.Address}}
 {{- end}}

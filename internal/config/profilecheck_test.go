@@ -57,3 +57,18 @@ func TestValidateProfileFieldsPhoneZipText(t *testing.T) {
 		t.Error("150-char address rejected (limit is 200)")
 	}
 }
+
+func TestNationalityRoundTrip(t *testing.T) {
+	p := writeCfg(t, "profiles:\n  - id: default\n    first_name: A\n    last_name: B\n    email: a@b.co\n    national_id: X1\n    nationality: Alman\n")
+	cfg, err := Load(p)
+	if err != nil || cfg.Profiles[0].Nationality != "Alman" {
+		t.Fatalf("load: %v %+v", err, cfg.Profiles)
+	}
+	if err := Save(p, cfg); err != nil {
+		t.Fatal(err)
+	}
+	again, err := Load(p)
+	if err != nil || again.Profiles[0].Nationality != "Alman" || again.Profiles[0].NationalID != "X1" {
+		t.Fatalf("round trip: %v %+v", err, again.Profiles)
+	}
+}

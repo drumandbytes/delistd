@@ -376,3 +376,44 @@ func TestKVKKNationalID(t *testing.T) {
 		t.Error("minimal letter carries the ID")
 	}
 }
+
+func TestKVKKNationality(t *testing.T) {
+	e, err := NewEngine()
+	if err != nil {
+		t.Fatal(err)
+	}
+	b := broker.Broker{Name: "Acme"}
+	p := config.Profile{FirstName: "Jane", LastName: "Roe", Email: "jane@example.com", Country: "TR", NationalID: "X1234567"}
+	for _, name := range []string{"kvkk", "kvkk-followup"} {
+		render := func(p config.Profile, minimal bool) string {
+			var em *Email
+			var err error
+			if name == "kvkk" {
+				em, err = e.RenderAt(name, p, b, time.Now(), minimal)
+			} else {
+				em, err = e.RenderFollowUpAt(name, p, b, time.Now(), time.Now(), minimal)
+			}
+			if err != nil || strings.Contains(em.Body, "<no value>") {
+				t.Fatalf("%s: %v\n%s", name, err, em.Body)
+			}
+			return em.Body
+		}
+		plain := render(p, false)
+		if strings.Contains(plain, "Uyruğum") || strings.Contains(plain, "- Uyruk") {
+			t.Errorf("%s prints a nationality line with none set", name)
+		}
+		p.Nationality = "Alman"
+		with := render(p, false)
+		want := map[string]string{"kvkk": "Uyruğum: Alman.", "kvkk-followup": "- Uyruk: Alman"}[name]
+		if !strings.Contains(with, want) {
+			t.Errorf("%s: missing %q:\n%s", name, want, with)
+		}
+		if !strings.Contains(with, "X1234567") {
+			t.Errorf("%s lost the ID", name)
+		}
+		if strings.Contains(render(p, true), "Alman") {
+			t.Errorf("%s minimal letter carries the nationality", name)
+		}
+		p.Nationality = ""
+	}
+}
