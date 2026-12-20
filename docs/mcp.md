@@ -139,7 +139,7 @@ form state live only for the current browser session.
 
 ## What the interface promises
 
-The tool list is checked by a golden test (`internal/mcpserver/testdata/surface.golden.json`, run by `go test ./...`). It covers every tool name, argument name, type, required-ness and allowed value, every output field name and type, the tool annotations and the descriptions. A change to any of them fails the test until the golden file is updated on purpose, so the interface cannot drift by accident. Adding a tool, an optional argument, an enum value or an output field is allowed; renaming or removing one is a breaking change. The wording of `instructions`, `note`, `approve_with` and error messages is not covered: read them, do not parse them. `delistd mcp` stays experimental until it is promoted: the test makes a change visible, it does not yet promise none. [stability.md](stability.md) has not changed.
+The tool list is checked by a golden test (`internal/mcpserver/testdata/surface.golden.json`, run by `go test ./...`). It covers every tool name, argument name, type, required-ness and allowed value, every output field name and type, the tool annotations and the descriptions. A change to any of them fails the test until the golden file is updated on purpose, so the interface cannot drift by accident. Adding a tool, an optional argument, an enum value or an output field is allowed; renaming or removing one is a breaking change. The wording of `instructions`, `note`, `approve_with` and error messages is not covered: read them, do not parse them. Schemas stay plain so every client accepts them: no root `oneOf`/`anyOf`/`allOf` (Claude rejects the whole tool list over one), no type unions such as `["null","array"]`, only `type`, `properties`, `required` and simple keywords like `enum`, `minItems` and `maxItems`. `TestSchemasArePortable` enforces this, so rules like "exactly one of" live in descriptions and runtime checks. `delistd mcp` stays experimental until it is promoted: the test makes a change visible, it does not yet promise none. [stability.md](stability.md) has not changed.
 
 ### Upgrading the MCP interface
 
@@ -160,7 +160,8 @@ Everything below changed after 3.7.0, in one release, so clients and approval en
 | `delistd mcp approve <plan_id>` | `delistd mcp approve <id>` (same value) |
 | `delistd mcp approve` with stdin from `/dev/null` passed the terminal check | refused: stdin must be a real terminal |
 | Results declared no schema; empty lists and maps could be `null` | every tool declares an output schema in which arrays are `array` and objects `object`, never `["null","array"]`; empty results are `[]` |
-| `retry_action`: "exactly one of `task_id` or `broker_id`" and `prepare_batch`: "1 to 100 items" were prose and runtime checks | also in the input schema (`oneOf`, `anyOf`, `minItems`, `maxItems`); the runtime checks stay, and the 100 limit still counts both lists together |
+| `prepare_batch` list arguments had no size limits in the schema | `task_ids` and `broker_ids` are `array` with `minItems` 1 and `maxItems` 100; "at least one of the two" and "1 to 100 in all" are stated in the description and still checked at runtime (an error result) |
+| `retry_action`: "exactly one of `task_id` or `broker_id`" | stated in the description and checked at runtime (an error result); not a schema keyword |
 | `retry_action` argument `reason` described as the user's verification | described as the agent's reason, which the user reads when approving; no name or type change |
 
 ## Evidence, interruptions, and privacy
