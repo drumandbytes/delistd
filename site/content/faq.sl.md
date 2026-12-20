@@ -15,9 +15,9 @@ Da. Orodje, seznam posrednikov in dokumentacija so pod licenco MIT. [Plačljiva 
 
 ### Kam gredo moji podatki?
 
-Vaši podatki ostanejo na vašem računalniku. Zahteve gredo iz vašega poštnega računa posrednikom, kar je smisel orodja. Nič ne gre projektu Delistd: brez računa, brez sinhronizacije, brez telemetrije. Podrobnosti so na [strani o zasebnosti](/sl/privacy/).
+Vaši podatki ostanejo na vašem računalniku. Zahteve gredo iz vašega poštnega računa posrednikom. Nič ne gre projektu Delistd: brez računa, brez sinhronizacije, brez telemetrije. Podrobnosti so na [strani o zasebnosti](/sl/privacy/).
 
-### Ali moram biti tehnično podkovan?
+### Ali potrebujem tehnično znanje?
 
 Ne. [Vodnik po korakih](/docs/) je napisan za ljudi, ki še nikoli niso uporabljali ukazne vrstice, in vzame približno 15 minut. Če raje imate ob sebi koga, glejte [plačljivo nastavitev](/sl/support/).
 
@@ -33,7 +33,7 @@ Geslo za aplikacijo je ločeno, 16-mestno geslo, ki ga vaš ponudnik ustvari za 
 
 ### Ali naj uporabim svoj glavni e-poštni naslov?
 
-Lahko, vendar vam namenski naslov za zahteve za izbris ohranja odgovore in morebitno novo nezaželeno pošto stran od glavnega predala. Priporočamo ga in ga na željo ustvarimo skupaj z vami na seji nastavitve.
+Lahko, vendar vam namenski naslov za zahteve za izbris ohranja odgovore in morebitno novo nezaželeno pošto stran od glavnega nabiralnika. Priporočamo ga in ga na željo ustvarimo skupaj z vami na seji nastavitve.
 
 ### Nobenemu orodju ne želim dati dostopa do svoje e-pošte.
 
@@ -47,11 +47,61 @@ Ne vsi in nihče ne more obljubiti, da bodo. Nekateri ukrepajo hitro, nekateri z
 
 ### Koliko časa traja?
 
-Po GDPR mora posrednik odgovoriti v enem mesecu, kar se lahko v zapletenih primerih podaljša. Kalifornijski zakon dovoljuje 45 dni. Odgovori prihajajo več tednov, zato prvo pošiljanje ni konec, ampak začetek.
+Po GDPR mora posrednik odgovoriti v enem mesecu, kar se lahko v zapletenih primerih podaljša. Kalifornijski zakon dovoljuje 45 dni. Odgovori prihajajo več tednov, zato računajte na ponovno pošiljanje.
 
 ### Ali Delistd najde, kje so moji podatki?
 
 Ne. Zahteve pošilja posrednikom s svojega seznama. Ne išče vaših podatkov po spletu in ne more preveriti, ali je posrednik res kaj izbrisal, le zabeleži, kaj je rekel.
+
+## Seznam in pisma
+
+### Koliko posrednikov je na seznamu?
+
+Več kot 1300: 1346 vnosov v različici 3.2. 1069 jih ima e-poštni naslov, na katerega Delistd pošilja. 277 ga nima: 228 od teh ima obrazec za odjavo, ki ga izpolnite sami, za 49 pa danes ni delujoče poti. Približno 230 vnosov hrani podatke ene same države in se pri profilih iz drugih držav preskoči. Manjši, ročno preverjen seznam 81 posrednikov je na voljo z `send --list verified`. Vse prikazuje [imenik posrednikov](/sl/brokers/).
+
+### Katero pismo se pošlje?
+
+Tisto za vašo državo: pismo po GDPR za EU, EGP in Združeno kraljestvo, drugod pa predloga, ki jo izberete. Kalifornija in Kolorado imata svoji (CCPA in Colorado Privacy Act), Brazilija, Mehika, Argentina in Južna Afrika pa dobijo pismo po svojem zakonu. Glejte [pisma in organi](/templates/).
+
+### Katere jezike podpira?
+
+Vmesnik je na voljo v 35 jezikih. Pisma po GDPR se pošljejo v jeziku posrednika, kjer prevod obstaja (24 jezikov skupaj z angleščino), pritožbe pa so napisane v 24 jezikih. Glejte [jeziki](/languages/).
+
+### Komu se pritožim, če me posrednik ignorira?
+
+Svojemu organu za varstvo podatkov. Delistd jih po svetu navaja 58, `delistd export` in `delistd complaint` pa uporabita organ za vašo državo. Glejte [ko vas posrednik ignorira](/sl/guides/when-a-broker-ignores-you/).
+
+### Ali lahko zaupam odgovoru, da so bili moji podatki izbrisani?
+
+Le toliko, kolikor je mogoče preveriti pošiljatelja. Odgovor, ki trdi, da je izbris opravljen ali da »podatkov ne hranijo«, spremeni vaše stanje le, če je prejemni poštni strežnik jamčil za pošiljatelja ali če odgovor citira vaše sporočilo. Sicer ga Delistd shrani, označi, da ga preberete, in stanja ne spremeni. Prav tako ne more potrditi, da je posrednik res kaj izbrisal.
+
+### Ali je število poslanih e-poštnih sporočil omejeno?
+
+Da. Privzeto 450 v drsečih 24 urah, šteto za ves nabiralnik, zato si omejitev delita tudi dva profila, ki pošiljata z istega računa. Posredniki, ki so še v čakalnem obdobju, se preskočijo (31 dni, če niso odgovorili, 180, če so potrdili izbris ali nimajo podatkov), ponovni zagon `delistd send` pa nadaljuje tam, kjer se je ustavil.
+
+### Zakaj je bila posodobitev seznama zavrnjena?
+
+Posodobitev seznama posrednikov, v kateri je več kot 20 % vnosov spremenilo e-poštni naslov, povezavo za odjavo ali spletno mesto ali pa so bili dodani ali odstranjeni, se zavrne, ker seznam določa, kam se pošiljajo vaši osebni podatki. Če to pričakujete (šteje tudi velika upravičena posodobitev), zaženite `delistd update-brokers --force`; gumb v spletnem vmesniku posodobitve nikoli ne vsili.
+
+## Računi, ki jih izbrišete sami
+
+### Ali Delistd izbriše moj račun na Facebooku, Amazonu ali Spotifyju?
+
+Ne. Te storitve ne sprejemajo e-pošte z zahtevo za izbris. [Kontrolni seznam računov](/accounts/) ima 1589 storitev s stranjo, na kateri izbrišete račun ali zahtevate izbris svojih podatkov, po kategorijah in državah. Vsako povezavo odprete sami.
+
+### Ali lahko storitvi piše namesto mene?
+
+Pri desetih storitvah, katerih lastna stran pravi, naj zahtevo pošljete po e-pošti, da, vendar le, če to vklopite (Nastavitve, Kontrolni seznam računov), le za račune, ki ste jih označili kot svoje, in šele ko osnutek preberete in pošljete. Naslov je določen s kontrolnim seznamom, storitev dobi največ eno e-poštno sporočilo na 25 dni, avtomatizacija pa jih nikoli ne pošilja. Odgovori se povežejo z računom in prikažejo tam.
+
+### Kaj se zgodi s temi odgovori v mojem nabiralniku?
+
+Izberete sami: premik v mapo Delistd (privzeto), oznaka »prebrano«, oznaka v Gmailu, pri čemer sporočilo ostane v nabiralniku, ali pa jih Delistd pusti pri miru.
+
+## Varnost
+
+### Ali je varno pustiti spletni vmesnik zagnan?
+
+Posluša samo na localhostu in nima prijave, zato naj tako tudi ostane. Gesla za pošto so šifrirana s ključem, vezanim na vaš računalnik, in jih je mogoče dodatno zakleniti z geslom za dostop. [Stran o varnosti](/sl/security/) pojasni, kaj se shranjuje in kaj počne posamezno preverjanje.
 
 ## Plačljive seje nastavitve
 
@@ -66,7 +116,7 @@ Osebnega dokumenta ali tehničnega znanja ne potrebujete.
 
 ### Kaj vidite in kaj obdržite?
 
-Med sejo lahko vidimo vaš zaslon. Nič se ne snema. Geslo za predal vtipkate sami na svojem računalniku, mi ga nikoli ne prejmemo in po seji ne obdržimo nobenega dostopa.
+Med sejo lahko vidimo vaš zaslon. Nič se ne snema. Geslo za nabiralnik vtipkate sami na svojem računalniku, mi ga nikoli ne prejmemo in po seji ne obdržimo nobenega dostopa.
 
 ### Kako rezerviram, plačam in spremenim rezervacijo?
 
@@ -74,6 +124,6 @@ Dobite ponudbo s končno ceno, nato se po e-pošti dogovorimo za termin, vi pa p
 
 ### Ali ponujate gostovano različico?
 
-Ne, in to namerno. Gostovana kopija bi pomenila hrambo poštnih poverilnic in vaših osebnih podatkov. Ko to opravite na svojem računalniku, ostaneta oboje pri vas.
+Ne. Gostovana kopija bi pomenila, da hranimo poverilnice vašega nabiralnika in vaše osebne podatke, zato Delistd teče na vašem računalniku.
 
-Česa na tej strani manjka ali bi radi povedali nekaj besed o tem, kako vam je Delistd služil? Uporabite [obrazec za povratne informacije na GitHubu](https://github.com/drumandbytes/delistd/issues/new?template=feedback.yml) ali pa pišite na [{{< param supportEmail >}}](mailto:{{< param supportEmail >}}), če GitHuba ne uporabljate. Če vam je Delistd koristen, mu zvezdica na [GitHubu](https://github.com/drumandbytes/delistd) ali deljenje pomaga do več ljudi.
+Česa na tej strani manjka ali bi radi povedali nekaj besed o tem, kako vam je Delistd služil? Uporabite [obrazec za povratne informacije na GitHubu](https://github.com/drumandbytes/delistd/issues/new?template=feedback.yml) ali pa pišite na [{{< param supportEmail >}}](mailto:{{< param supportEmail >}}), če GitHuba ne uporabljate.

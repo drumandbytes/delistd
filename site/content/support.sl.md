@@ -11,7 +11,7 @@ Storitev ponuja Drumandbytes OÜ, podjetje za projektom (Estonija). Orodje samo 
 
 Seja s fiksnim obsegom, opravljena na daljavo, z vami za tipkovnico, na vašem lastnem računalniku:
 
-- Ustvarimo namenski poštni predal za zahteve za izbris, tako da vaš glavni predal ni nikoli vključen.
+- Ustvarimo namenski nabiralnik za zahteve za izbris, tako da vaš glavni nabiralnik ni nikoli vključen.
 - Namestimo Delistd in izpolnimo vaš profil.
 - Prvo skupino pošljemo posrednikom, ki veljajo za kraj, kjer živite.
 - Pokažemo vam, kako brati odgovore posrednikov in obravnavati elemente »zahteva ukrepanje«: potrditvene povezave, preverjanja identitete in vprašanja.
@@ -24,7 +24,7 @@ Potrebujete računalnik (macOS, Linux ali Windows) in e-poštni račun, ki ga z 
 
 ### Kaj ostane pri vas
 
-Obdržite vse poverilnice in vse svoje podatke. Geslo za predal vnesete sami na svojem računalniku in po seji nimamo nobenega oddaljenega dostopa. Ne gostimo vaše kopije, ne hranimo vaših podatkov in ne vidimo vaših odgovorov. Ravno zato je smiselno, da je tako, in zato ne ponujamo gostovane različice.
+Obdržite vse poverilnice in vse svoje podatke. Geslo za nabiralnik vnesete sami na svojem računalniku in po seji nimamo nobenega oddaljenega dostopa. Ne gostimo vaše kopije, ne hranimo vaših podatkov in ne vidimo vaših odgovorov. Tudi zato ne ponujamo gostovane različice.
 
 ### Česa ne obljubljamo
 
@@ -35,7 +35,7 @@ O odgovoru odločajo posredniki. Delistd pošilja zahteve, spremlja odgovore in 
 Standardna nastavitev je 39 €: ena oseba, en računalnik z Windows, macOS ali Linux, vse s seznama zgoraj. Dodatki se dodajo le, če jih izberete:
 
 - Druga oseba na istem računalniku: 15 €
-- Nestandarden poštni predal (Proton Mail Bridge, zaklenjen službeni račun): 15 €
+- Nestandarden nabiralnik (Proton Mail Bridge, zaklenjen službeni račun): 15 €
 - Domači strežnik, NAS ali Docker: 69 €. Namesti se na vašo lastno strojno opremo in je dosegljiv samo z vaših naprav, prek VPN, kot je Tailscale, ali predora SSH. Spletnega vmesnika ne postavljamo na javni internet: vsebuje vaše podatke in nima prijave, ker je zasnovan za lokalno uporabo.
 - Vodenje po dokazih in pritožbi (poročilo o izvozu, pisanje organu za varstvo podatkov): 29 €
 - Dodatna seja pozneje: 19 €
@@ -44,15 +44,15 @@ Standardna nastavitev je 39 €: ena oseba, en računalnik z Windows, macOS ali 
 
 Končno ceno dobite pisno, preden plačate.
 
-## Ostati pokrit
+## Da ostanete zaščiteni
 
-Odstranjevanje ni enkratno opravilo. Posredniki ljudi znova uvrščajo, pojavljajo se novi, odgovori pa prihajajo še dolgo po tem, ko je prva skupina poslana. Večini ljudi ni toliko mar dela kot negotovosti, ali kaj potrebuje njih.
+Posredniki ljudi znova uvrščajo, pojavljajo se novi, odgovori pa prihajajo še po tem, ko je prva skupina poslana. Najteže je vedeti, ali kaj čaka na vas.
 
-Obdobje podpore to breme vzame z vaših ramen. Dogovorimo se za dolžino in ritem, ki vam ustrezata, na primer nekaj mesecev z redno sejo vsak mesec. Na teh sejah skupaj pregledamo odgovore, rešimo vse, kar zahteva odločitev, in vzdržujemo vaše nastavitve in izjeme ažurne, tako da vedno veste, kaj se je zgodilo in kaj, če sploh kaj, čaka na vas. Ko se obdobje izteče, ga lahko podaljšate, spremenite ali nadaljujete sami. Orodje in vaši podatki so v vsakem primeru vaši.
+Obdobje podpore to breme vzame z vaših ramen. Dogovorimo se za dolžino in ritem, ki vam ustrezata, na primer nekaj mesecev z redno sejo vsak mesec. Na teh sejah skupaj pregledamo odgovore, rešimo vse, kar zahteva odločitev, in vzdržujemo vaše nastavitve in izjeme ažurne, tako da vidite, kaj se je zgodilo in kaj še čaka. Ko se obdobje izteče, ga lahko podaljšate, spremenite ali nadaljujete sami. Orodje in vaši podatki so v vsakem primeru vaši.
 
 ## Za organizacije
 
-Za ekipe, ki želijo odstraniti zaposlene, vodstvo ali stranke s seznamov posrednikov: uvedba več profilov, pregled nastavitve poštnih predalov in dostopa, pomoč pri izvozu dokazov za vaše službe za skladnost, delo na seznamih posrednikov za vaše regije in kontakt za podporo z dogovorjenimi odzivnimi časi. Velja isto pravilo: vi upravljate, mi svetujemo.
+Za ekipe, ki želijo odstraniti zaposlene, vodstvo ali stranke s seznamov posrednikov: uvedba več profilov, pregled nastavitve nabiralnikov in dostopa, pomoč pri izvozu dokazov za vaše službe za skladnost, delo na seznamih posrednikov za vaše regije in kontakt za podporo z dogovorjenimi odzivnimi časi. Velja isto pravilo: vi upravljate, mi svetujemo.
 
 ## Stopite v stik
 
@@ -62,6 +62,6 @@ Pišite na [{{< param supportEmail >}}](mailto:{{< param supportEmail >}}) in na
 - Svoj operacijski sistem (macOS, Linux, Windows ali domači strežnik)
 - Državo ali regijo, kjer živite
 
-V odgovor dobite ponudbo s končno ceno, preden plačate, ali pošteno *»s tem vam ne moremo pomagati«*. Organizacijam ponudbo pripravimo po dogovoru. [Pogoji za plačljivo nastavitev](/support/terms/) zajemajo obseg, prestavitev in pravico do odstopa.
+V odgovor dobite ponudbo s končno ceno, preden plačate, ali preprost odgovor »s tem vam ne moremo pomagati«. Organizacijam ponudbo pripravimo po dogovoru. [Pogoji za plačljivo nastavitev](/support/terms/) zajemajo obseg, prestavitev in pravico do odstopa.
 
-Prijave napak in predlogi funkcij so brezplačni in javni: [odprite issue na GitHubu](https://github.com/drumandbytes/delistd/issues/new). Na vprašanja pred odločitvijo odgovarjajo [pogosta vprašanja](/sl/faq/). Če vam je Delistd koristen, zvezdica na [GitHubu](https://github.com/drumandbytes/delistd) pomaga, da doseže ljudi, ki ga potrebujejo.
+Prijave napak in predlogi funkcij so brezplačni in javni: [odprite issue na GitHubu](https://github.com/drumandbytes/delistd/issues/new). Na vprašanja pred odločitvijo odgovarjajo [pogosta vprašanja](/sl/faq/).

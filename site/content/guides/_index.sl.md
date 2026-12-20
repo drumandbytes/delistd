@@ -4,4 +4,4 @@ description: "Kako doseči, da vas posredniki podatkov izbrišejo, po zakonu, ro
 ---
 
 Kratki, praktični vodniki za uveljavljanje pravice do izbrisa. Strani za
-posamezne posrednike so v [imeniku posrednikov](/brokers/).
+posamezne posrednike so v [imeniku posrednikov](/sl/brokers/).

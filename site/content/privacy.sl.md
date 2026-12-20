@@ -17,8 +17,7 @@ Nam se ne pošlje nič. Ni računa, ni sinhronizacije, ni telemetrije in nobeneg
 našega strežnika na poti. Ne bi vam mogli povedati, koliko ljudi uporablja
 Delistd ali katerim posrednikom so pisali, ker česa takega nikoli ne prejmemo.
 
-To ni obljuba o naših namerah; je lastnost načina, kako je stvar zgrajena, in
-to lahko preverite v izvorni kodi.
+To izhaja iz tega, kako je orodje zgrajeno, in to lahko preverite v izvorni kodi.
 
 ### Kaj zapusti vaš računalnik
 
@@ -27,7 +26,7 @@ To so edine povezave, ki jih vzpostavi Delistd. Vsaka je vidna v izvorni kodi.
 | Kam | Kaj prejme | Kdaj |
 | --- | --- | --- |
 | Vaš ponudnik e-pošte | Zahteve za izbris, ki jih pošljete (SMTP), in prijava za branje odgovorov (IMAP) | Ko pošljete ali iščete odgovore |
-| Posredniki podatkov | Sama zahteva: vaše ime in podatki, ki ste jih vnesli, po e-pošti iz vašega poštnega predala. Obrazci za odjavo in potrditvene povezave se odprejo na spletnem mestu posrednika | Ko pošljete, izpolnite obrazec ali potrdite povezavo |
+| Posredniki podatkov | Sama zahteva: vaše ime in podatki, ki ste jih vnesli, po e-pošti iz vašega nabiralnika. Obrazci za odjavo in potrditvene povezave se odprejo na spletnem mestu posrednika | Ko pošljete, izpolnite obrazec ali potrdite povezavo |
 | GitHub (`raw.githubusercontent.com`) | Prenos javnega seznama posrednikov. Nobeni vaši podatki; zahteva navaja samo `delistd-update-brokers` | Samo ko zaženete `update-brokers` ali pritisnete gumb v Nastavitvah |
 | Microsoft | Prijava za račune Outlook.com, Hotmail in Live | Ob prijavi in ko se žeton obnovi |
 | Vaš pomočnik z umetno inteligenco | Kar vrnejo orodja, če zaženete `delistd mcp` in odobrite paket | Samo medtem ko teče `delistd mcp` |
@@ -79,7 +78,7 @@ Kaj zbiramo od vas: vaše ime in e-poštni naslov, kar nam poveste o svoji nasta
 | Korespondenca s strankami | Da vam nudimo podporo in rešujemo morebitne zahtevke | Do tri leta po delu, nato izbrisano |
 | Podatki za obračun na računu | Da vam izstavimo račun in izpolnimo računovodske obveznosti | Sedem let, kot zahteva estonski zakon o računovodstvu |
 
-Seje nastavitve v živo se ne snemajo. Med sejo lahko vidimo vaš zaslon, ki lahko prikazuje vaš profil ali odgovore posrednikov, vendar od tega ne obdržimo ničesar. Geslo za predal vtipkate na svojem računalniku; mi ga nikoli ne prejmemo, ne zapišemo in po seji ne obdržimo nobenega dostopa do vašega stroja.
+Seje nastavitve v živo se ne snemajo. Med sejo lahko vidimo vaš zaslon, ki lahko prikazuje vaš profil ali odgovore posrednikov, vendar od tega ne obdržimo ničesar. Geslo za nabiralnik vtipkate na svojem računalniku; mi ga nikoli ne prejmemo, ne zapišemo in po seji ne obdržimo nobenega dostopa do vašega stroja.
 
 Kdo še ravna z njimi: Za izvajanje uporabljamo nekaj ponudnikov, ki delujejo po naših navodilih:
 

@@ -12,7 +12,7 @@ Večina posrednikov ugodi, ko zahteva prispe: delo opravi že sama zahteva in od
   sporočil v prvem mesecu.
 - UK GDPR: enako, en mesec, podaljšanje za dva.
 - CCPA (Kalifornija): 45 dni, enkrat podaljšanje na skupno 90 z obvestilom.
-- Drugi ameriški državni zakoni: običajno 45 dni (nekateri 30), pogosto z
+- Zakoni drugih zveznih držav ZDA: običajno 45 dni (nekateri 30), pogosto z
   enim podaljšanjem.
 
 Avtomatsko »prejeli smo vašo e-pošto« ni odgovor. Rok je zamujen, ko preteče,
@@ -23,8 +23,9 @@ ne da bi prišel vsebinski odgovor, potrditev izbrisa ali obrazložena zavrnitev
 Zaženite `delistd export`. Za vsakega posrednika izdela en dokument: kaj je bilo
 poslano in kdaj, kopijo zahteve, vsak odgovor z datumom, trenutno stopnjo
 postopka in izrecen seznam upravljavcev, ki so **po izteku roka brez
-vsebinskega odgovora. `--format html` se lepo natisne v PDF za prilogo k
-pritožbi.
+vsebinskega odgovora**. Rok teče od prvega pošiljanja po zadnjem vsebinskem
+odgovoru posrednika; samodejna ponovna pošiljanja ga ne začnejo znova.
+`--format html` se lepo natisne v PDF za prilogo k pritožbi.
 
 Pritožba je močnejša, če lahko pokažete:
 
@@ -45,7 +46,7 @@ EU/EGP, kjer živite, kjer delate ali kjer je prišlo do kršitve, po vaši izbi
 tudi organ za vašo državo.
 
 - Čezmejni posredniki: pritožbo še vedno vložite pri *lokalnem* organu. Pri
-  podjetju, ki deluje v več državah EU, ta organ sodeluje z »vodilnim« organom
+  podjetju, ki deluje v več državah EU, ta organ sodeluje z »vodilnim nadzornim« organom
   posrednika po mehanizmu »vse na enem mestu«; vam ni treba ugotavljati, kateri
   je to, niti vlagati pritožbe v tujini.
 - Nemčija: za pritožbo zoper zasebno podjetje se obrnite na nadzorni organ
@@ -70,8 +71,9 @@ Odvetnika ne potrebujete in ni vam treba dokazati posebne škode.
 
 ## 5. Kaj pričakovati
 
-- Organ vas mora o poteku obvestiti v treh mesecih, če pa utihne ali zadevo
-  brez dobrega razloga zavrže, lahko to izpodbijate na sodišču (78. člen).
+- Organ vas mora o poteku obvestiti v treh mesecih, če pa pritožbe ne
+  obravnava, imate pravico do učinkovitega pravnega sredstva pred sodiščem
+  (78. člen).
 - Izidi segajo od pisma posredniku (pogosto že samo to zadošča), prek
   zavezujoče odredbe o izbrisu do globe.
 - Večina organov je počasnih; zadeve lahko trajajo od enega do več let. A

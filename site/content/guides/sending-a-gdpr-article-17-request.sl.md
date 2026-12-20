@@ -9,7 +9,7 @@ in ta pravica zanje velja v celoti; ni pomembno, da se pri njih nikoli niste
 registrirali ali da ima podjetje sedež zunaj EU, če le obdeluje podatke o ljudeh
 v EU.
 
-## Kaj štejejo za »vaše osebne podatke«
+## Kaj šteje za »vaše osebne podatke«
 
 Vse, kar vas identificira ali je mogoče povezati z vami: ime, naslovi (sedanji
 in nekdanji), telefonske številke, e-poštni naslovi, datum rojstva, sorodniki in
@@ -28,20 +28,20 @@ Zadostuje kratka e-pošta. Vsebovati mora:
    želite, da se izbrišejo vsi osebni podatki o vas.
 3. **Prošnjo za pisno potrditev**, ko bo izbris opravljen.
 4. Po želji sklic na **19. člen**: posrednik mora o izbrisu obvestiti tudi vse
-   prejemnike, ki so jim podatke prodali ali jih z njimi delili, in jih na
+   uporabnike (prejemnike), ki jim je podatke prodal ali jih z njimi delil, in jih na
    vašo zahtevo tudi imenovati.
 
-Razloga vam ni treba navesti. »Podatki niso več potrebni za namen, za katerega
-so bili zbrani« in »nasprotujem obdelavi« (17. člen, odstavek 1, točki (a) in
+Razloga vam ni treba navesti. »Podatki niso več potrebni v namene, za katere
+so bili zbrani« in »ugovarjam obdelavi« (17. člen, odstavek 1, točki (a) in
 (c)) pri posredniku privzeto veljata oba.
 
 Delistdova predloga `gdpr` vse to zajema. Če jo želite poslati sami, zaženite
-`delistd draft <broker-id>` (ali odprite stran **Email** v spletnem vmesniku) in
+`delistd draft <broker-id>` (ali odprite stran **E-pošta** v spletnem vmesniku) in
 rezultat prilepite v svoj poštni odjemalec.
 
 ## Komu poslati
 
-Na naslov posrednika za zasebnost ali varstvo podatkov. [Imenik posrednikov](/brokers/)
+Na naslov posrednika za zasebnost ali varstvo podatkov. [Imenik posrednikov](/sl/brokers/)
 navaja naslov, ki ga ima Delistd za vsakega; kjer posrednik sprejema zahteve
 samo prek spletnega obrazca ali namenskega portala, je prikazana povezava
 do njega. Uporaba njihovega obrazca je v redu; zakonski rok je enak.
@@ -75,7 +75,7 @@ resnično potrebujete za odgovor na sorazmerno zahtevo za preverjanje.
 17. člen, odstavek 3, upravljavcu dovoljuje, da kljub vaši zahtevi obdrži
 *določene* podatke, kadar so še vedno potrebni za:
 
-- uresničevanje pravice do svobode izražanja in informiranja;
+- uresničevanje pravice do svobode izražanja in obveščanja;
 - izpolnjevanje pravne obveznosti ali opravljanje naloge v javnem interesu;
 - arhiviranje v javnem interesu, znanstveno ali zgodovinsko raziskovanje ali
   statistiko;
