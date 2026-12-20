@@ -354,3 +354,25 @@ func TestLocalLawLettersLocalizeDateAndCountry(t *testing.T) {
 		t.Errorf("appi letter should print an ISO date and a Japanese country name:\n%s", em.Body)
 	}
 }
+
+func TestKVKKNationalID(t *testing.T) {
+	e, err := NewEngine()
+	if err != nil {
+		t.Fatal(err)
+	}
+	p := config.Profile{FirstName: "Jane", LastName: "Roe", Email: "jane@example.com", Country: "TR"}
+	plain, _ := e.Render("kvkk", p, broker.Broker{Name: "Acme"})
+	if strings.Contains(plain.Body, "<no value>") || !strings.Contains(plain.Body, "talep etmeniz hâlinde iletirim") || strings.Contains(plain.Body, "numaram (yabancı") {
+		t.Errorf("letter without an ID changed:\n%s", plain.Body)
+	}
+	p.NationalID = "12345678901"
+	with, _ := e.Render("kvkk", p, broker.Broker{Name: "Acme"})
+	if !strings.Contains(with.Body, "12345678901") {
+		t.Errorf("ID not printed:\n%s", with.Body)
+	}
+	e.SetMinimal(true)
+	min, _ := e.Render("kvkk", p, broker.Broker{Name: "Acme"})
+	if strings.Contains(min.Body, "12345678901") {
+		t.Error("minimal letter carries the ID")
+	}
+}

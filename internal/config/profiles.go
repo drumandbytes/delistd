@@ -141,6 +141,10 @@ type Profile struct {
 	// instead of your current one.
 	AdditionalPhones []string `yaml:"additional_phones,omitempty"`
 	DateOfBirth      string   `yaml:"date_of_birth,omitempty"`
+	// NationalID is the Turkish ID number (T.C. kimlik no) or a passport
+	// number. Only the KVKK letters print it (Tebliğ art. 5(2)); minimal
+	// letters, the MCP tools and form autofill never carry it.
+	NationalID string `yaml:"national_id,omitempty"`
 	// AdvertisingIDs are mobile advertising IDs (MAID/IDFA/AAID), one per
 	// device. They are only ever sent in a reply to a broker that asked for
 	// one. Nothing in the request templates, form autofill or the MCP tools

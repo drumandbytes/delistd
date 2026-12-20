@@ -24,7 +24,7 @@ import (
 // field the questions and the web form cover. set names the flags given.
 type profileFlags struct {
 	id, first, middle, last, email, address, city, state, zip, country, phone string
-	dob, names, emails, addresses, phones                                     string
+	dob, names, emails, addresses, phones, nationalID                         string
 
 	mailProvider, mailAddress, mailUsername, smtpHost, imapHost string
 	smtpPort, imapPort                                          int
@@ -34,7 +34,7 @@ type profileFlags struct {
 }
 
 var profileFieldFlags = []string{"first-name", "middle-name", "last-name", "email", "address", "city", "state", "zip", "country", "phone",
-	"date-of-birth", "other-names", "other-emails", "previous-addresses", "other-phones"}
+	"date-of-birth", "other-names", "other-emails", "previous-addresses", "other-phones", "national-id"}
 
 var profileMailFlags = []string{"mail-provider", "mail-address", "mail-username", "smtp-host", "smtp-port", "imap-host", "imap-port", "mail-password-stdin", "mail-remove"}
 
@@ -55,6 +55,7 @@ func (f *profileFlags) register(cmd *cobra.Command, withID bool) {
 	fl.StringVar(&f.country, "country", "", "country, English name or ISO code")
 	fl.StringVar(&f.phone, "phone", "", "phone number")
 	fl.StringVar(&f.dob, "date-of-birth", "", "date of birth, YYYY-MM-DD")
+	fl.StringVar(&f.nationalID, "national-id", "", "Turkish ID or passport number, printed only in the Turkish KVKK letter")
 	fl.StringVar(&f.names, "other-names", "", "other spellings of the name, comma separated")
 	fl.StringVar(&f.emails, "other-emails", "", "other email addresses used, comma separated")
 	fl.StringVar(&f.addresses, "previous-addresses", "", "previous addresses, semicolon separated")
@@ -104,11 +105,11 @@ func (f profileFlags) apply(p *config.NamedProfile) error {
 	text := map[string]*string{
 		"first-name": &p.FirstName, "middle-name": &p.MiddleName, "last-name": &p.LastName, "email": &p.Email,
 		"address": &p.Address, "city": &p.City, "state": &p.State, "zip": &p.ZipCode, "phone": &p.Phone,
-		"date-of-birth": &p.DateOfBirth,
+		"date-of-birth": &p.DateOfBirth, "national-id": &p.NationalID,
 	}
 	given := map[string]string{
 		"first-name": f.first, "middle-name": f.middle, "last-name": f.last, "email": f.email,
-		"address": f.address, "city": f.city, "state": f.state, "zip": f.zip, "phone": f.phone, "date-of-birth": f.dob,
+		"address": f.address, "city": f.city, "state": f.state, "zip": f.zip, "phone": f.phone, "date-of-birth": f.dob, "national-id": f.nationalID,
 	}
 	for name, dst := range text {
 		if f.set[name] {
