@@ -5,15 +5,38 @@ command = "/absolute/path/to/delistd"
 args = ["mcp"]
 startup_timeout_sec = 20
 tool_timeout_sec = 60
-default_tools_approval_mode = "approve"
+# Ask before any tool that is not listed below. A tool renamed in a later
+# release then still prompts instead of silently falling back to "approve".
+default_tools_approval_mode = "prompt"
 
-# Optional: Delistd already needs approval in its web UI or `delistd mcp approve`
-# for these two. Keep the prompts if you want a second check in Codex too.
+# The tools that send mail, click in a browser, start a batch or release a
+# retry always ask here. begin_batch and retry_action also need your approval in
+# Delistd's web UI or `delistd mcp approve`; send_email and browser_action
+# do not, so this prompt is their only check outside the batch you approved.
+[mcp_servers.delistd.tools.send_email]
+approval_mode = "prompt"
+
+[mcp_servers.delistd.tools.browser_action]
+approval_mode = "prompt"
+
 [mcp_servers.delistd.tools.begin_batch]
 approval_mode = "prompt"
 
 [mcp_servers.delistd.tools.retry_action]
 approval_mode = "prompt"
+
+# Read-only tools may run without a prompt. Remove these if you want to see every call.
+[mcp_servers.delistd.tools.get_status]
+approval_mode = "approve"
+
+[mcp_servers.delistd.tools.list_brokers]
+approval_mode = "approve"
+
+[mcp_servers.delistd.tools.list_tasks]
+approval_mode = "approve"
+
+[mcp_servers.delistd.tools.get_task]
+approval_mode = "approve"
 
 # To try fictional data first, change args to ["mcp", "--demo"].
 # With multiple profiles, use args = ["mcp", "--profile", "your-profile-id"].

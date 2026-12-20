@@ -37,10 +37,10 @@ Not returned by any tool: SMTP and IMAP passwords, browser cookies, and values t
 
 - Try the fictional demo first: `delistd mcp --demo`. It uses fake data and sends nothing.
 - Use a separate mailbox, config or profile for experiments. `--config /path/to/test-config.yaml` points any command at a second config; a profile with its own `mail:` block sends from its own account ([multi-profile.md](multi-profile.md#per-profile-email-accounts)).
-- Set `options.dry_run: true` while you learn the workflow. `send_request` then reports `dry_run` and sends nothing. For the strongest setting use `options.send_mode: manual`: the MCP server refuses to send and you send each letter yourself (`delistd draft`, then `delistd mark-sent`).
+- Set `options.dry_run: true` while you learn the workflow. `send_email` then reports `outcome: dry_run` and sends nothing. For the strongest setting use `options.send_mode: manual`: the MCP server declines to send (`reason: manual_send`) and you send each letter yourself (`delistd draft`, then `delistd mark-sent`).
 - Keep `options.daily_send_limit` low (for example 10) until you trust the workflow. The default is 450.
-- Review every batch preview yourself, and approve it yourself: on the Automation page or with `delistd mcp approve <plan_id>` in a terminal you typed into. Never ask the assistant to approve.
-- Keep your client's per-tool approval on for `begin_batch`, `retry_action`, `send_request` and `browser_action` ([examples/codex-mcp.toml](../examples/codex-mcp.toml) shows the Codex form).
+- Review every batch preview yourself, and approve it yourself: on the Automation page or with `delistd mcp approve <id>` in a terminal you typed into. Never ask the assistant to approve.
+- Keep your client's per-tool approval on for `begin_batch`, `retry_action`, `send_email` and `browser_action` ([examples/codex-mcp.toml](../examples/codex-mcp.toml) shows the Codex form).
 - Do not give a hosted model your `config.yaml`, your app password or `history.db`, and do not paste them into a chat. If it needs context, paste the reply text, with your details removed where you can.
 - One automation workflow at a time. Do not send from the web UI or another terminal while an agent batch is open.
 
@@ -48,7 +48,7 @@ Not returned by any tool: SMTP and IMAP passwords, browser cookies, and values t
 
 ### Through `delistd mcp`
 
-The tool list is in [mcp.md](mcp.md#tools). In short:
+The tool list is in [mcp.md](mcp.md#tools), with the names that changed from `send_request` and `plan_id` ([renamed](mcp.md#renamed-in-the-release-after-37): update any per-tool approval entry that still says `send_request`). In short:
 
 | Group | Tools | Gate |
 |---|---|---|
@@ -56,11 +56,11 @@ The tool list is in [mcp.md](mcp.md#tools). In short:
 | Replies | `scan_inbox`, `list_unmatched_replies` | None. `scan_inbox` reads the inbox, classifies new replies with Delistd's classifier and stores them for the selected profile; `list_unmatched_replies` only lists mail that matched no broker. Neither archives or opens links, and neither can attach a reply to a broker |
 | Plan | `prepare_batch` | None. Previews up to 100 explicit tasks and broker IDs with the profile fields and email drafts. Visits nothing and sends nothing |
 | Start | `begin_batch` | A person approves the preview first: once, for 15 minutes, bound to its contents |
-| Act | `send_request`, `open_task`, `browser_action`, `record_result` | An approved batch, and only for the tasks and brokers in it |
+| Act | `send_email`, `open_task`, `browser_action`, `record_result` | An approved batch, and only for the tasks and brokers in it |
 | Recover | `retry_action` | A separate person approval for each retry |
 | Finish | `end_batch` | None |
 
-`send_request` still obeys manual mode, dry run, the 25-day cooldown, the daily cap and the rate limit. `browser_action` can fill a text field, pick an option, set a checkbox or click a control from the current snapshot; there is no arbitrary JavaScript and no free selector. Pages are limited to the broker's own catalog hosts. The assistant does not solve CAPTCHAs, log in, or upload identity documents.
+`send_email` still obeys manual mode, dry run, the 25-day cooldown, the daily cap and the rate limit. `browser_action` can fill a text field, pick an option, set a checkbox or click a control from the current snapshot; there is no arbitrary JavaScript and no free selector. Pages are limited to the broker's own catalog hosts. The assistant does not solve CAPTCHAs, log in, or upload identity documents.
 
 ### Through the command line
 
@@ -99,7 +99,7 @@ Install Delistd and finish the normal setup (`delistd serve`) first; MCP reuses 
 claude mcp add delistd -- /absolute/path/to/delistd mcp
 ```
 
-`--` separates Claude's own options from the server command. The default scope is `local` (you, this project); `--scope project` writes the repo's `.mcp.json` for everyone, `--scope user` covers all your projects ([Claude Code MCP docs](https://code.claude.com/docs/en/mcp)). Put the tools that act on a prompt in your Claude Code permissions (`permissions.ask` entries in `settings.json` for `mcp__delistd__begin_batch`, `mcp__delistd__retry_action`, `mcp__delistd__send_request` and `mcp__delistd__browser_action`) and do not allow the Bash tool for `delistd` commands.
+`--` separates Claude's own options from the server command. The default scope is `local` (you, this project); `--scope project` writes the repo's `.mcp.json` for everyone, `--scope user` covers all your projects ([Claude Code MCP docs](https://code.claude.com/docs/en/mcp)). Put the tools that act on a prompt in your Claude Code permissions (`permissions.ask` entries in `settings.json` for `mcp__delistd__begin_batch`, `mcp__delistd__retry_action`, `mcp__delistd__send_email` and `mcp__delistd__browser_action`) and do not allow the Bash tool for `delistd` commands.
 
 ### Codex
 
@@ -128,7 +128,7 @@ Extra arguments go in `args`: `"--profile", "<id>"`, `"--config", "/absolute/pat
 2. **Set the guard rails** from Safeguards: a low `daily_send_limit`, and `dry_run` or `send_mode: manual` for the first real runs.
 3. **Read before acting.** Have the assistant list status, tasks and replies. Ask it to quote the exact text it bases each conclusion on.
 4. **Preview.** `prepare_batch` with explicit task and broker IDs. Read the profile fields, destinations and every email draft. Wrong broker, wrong profile or wrong letter: say so and prepare again.
-5. **Approve it yourself**, in the web UI or in your terminal with `delistd mcp approve <plan_id>`. Not through the assistant.
+5. **Approve it yourself**, in the web UI or in your terminal with `delistd mcp approve <id>`. Not through the assistant.
 6. **Work the batch.** The assistant calls `begin_batch`, then sends or fills. Watch the browser; handle CAPTCHAs and logins yourself.
 7. **Check the evidence it records** against the screenshot or the page. A click is not a success.
 8. **Review replies afterwards.** Replies come back over days. Read each yourself, or use the prompts below and check the assistant's reading. Act on the ones that need you ([broker-replies.md](broker-replies.md)).
