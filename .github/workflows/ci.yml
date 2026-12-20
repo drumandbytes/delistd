@@ -105,7 +105,7 @@ jobs:
       - name: Coverage gate
         env:
           BASE_REF: ${{ github.base_ref }}
-        run: go run ./scripts/covgate -profile coverage.out -base "origin/${BASE_REF}" -project-min 88 -patch-min 80
+        run: go run ./scripts/covgate -profile coverage.out -base "origin/${BASE_REF}" -project-min 92 -patch-min 80
 
   # A broken site only surfaced after merge, when deploy.yaml ran on main.
   site:

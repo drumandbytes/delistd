@@ -186,7 +186,7 @@ func main() {
 	profile := flag.String("profile", "coverage.out", "Go cover profile")
 	base := flag.String("base", "origin/main", "git revision the PR is compared with")
 	codecov := flag.String("codecov", "codecov.yml", "file whose ignore list to honour")
-	projectMin := flag.Float64("project-min", 88, "minimum total coverage, percent")
+	projectMin := flag.Float64("project-min", 92, "minimum total coverage, percent")
 	patchMin := flag.Float64("patch-min", 80, "minimum coverage of changed lines, percent")
 	patchStmts := flag.Int("patch-min-statements", 10, "smaller patches are reported, not gated")
 	flag.Parse()

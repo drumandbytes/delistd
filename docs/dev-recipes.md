@@ -98,7 +98,7 @@ go run golang.org/x/vuln/cmd/govulncheck@latest ./...
 ./site/build.sh -d /tmp/delistd-site   # only if you touched site/, docs/ or data/
 ```
 
-`go test ./...` without `-race` is what the macOS, Windows and Linux arm64 jobs run. The coverage gate wants at least 88% overall and 80% of the statements you changed ([CONTRIBUTING.md](../CONTRIBUTING.md#commits-and-pull-requests)). More sweeps (staticcheck, deadcode) are in [auditing.md](auditing.md).
+`go test ./...` without `-race` is what the macOS, Windows and Linux arm64 jobs run. The coverage gate wants at least 92% overall and 80% of the statements you changed ([CONTRIBUTING.md](../CONTRIBUTING.md#commits-and-pull-requests)). More sweeps (staticcheck, deadcode) are in [auditing.md](auditing.md).
 
 ## Cut a release
 
