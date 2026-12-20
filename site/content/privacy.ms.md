@@ -15,7 +15,7 @@ penyingkiran dihantar terus daripada akaun mel anda kepada broker.
 
 Tiada apa-apa dihantar kepada kami. Tiada akaun, tiada penyegerakan, tiada telemetri, dan tiada
 pelayan kami dalam laluan itu. Kami tidak dapat memberitahu anda berapa ramai orang menggunakan Delistd, atau
-broker mana yang telah mereka tulis kepadanya, kerana kami tidak pernah menerima apa-apa daripadanya.
+broker mana yang telah mereka hubungi, kerana kami tidak pernah menerima apa-apa daripadanya.
 
 Itu bukan janji tentang niat kami; ia adalah sifat cara alat ini
 dibina, dan anda boleh menyemaknya dalam kod sumber.
@@ -24,10 +24,10 @@ dibina, dan anda boleh menyemaknya dalam kod sumber.
 
 Inilah satu-satunya sambungan yang dibuat Delistd. Setiap satu boleh dilihat dalam kod sumber.
 
-| Ke | Apa yang diterima | Bila |
+| Kepada | Apa yang diterima | Bila |
 | --- | --- | --- |
-| Pembekal e-mel anda | E-mel pemadaman yang anda hantar (SMTP), dan log masuk untuk membaca balasan (IMAP) | Apabila anda menghantar atau menyemak balasan |
-| Broker data | Permintaan itu sendiri: nama anda dan butiran yang anda masukkan, melalui e-mel dari peti mel anda sendiri. Borang opt-out dan pautan pengesahan dibuka di laman broker | Apabila anda menghantar, mengisi borang atau mengesahkan pautan |
+| Penyedia e-mel anda | E-mel pemadaman yang anda hantar (SMTP), dan log masuk untuk membaca balasan (IMAP) | Apabila anda menghantar atau menyemak balasan |
+| Broker data | Permintaan itu sendiri: nama anda dan butiran yang anda masukkan, melalui e-mel dari peti mel anda sendiri. Borang tarik diri dan pautan pengesahan dibuka di laman broker | Apabila anda menghantar, mengisi borang atau mengesahkan pautan |
 | GitHub (`raw.githubusercontent.com`) | Muat turun senarai broker awam. Tiada butiran anda; permintaan hanya menyebut `delistd-update-brokers` | Hanya apabila anda menjalankan `update-brokers` atau menekan butang dalam Tetapan |
 | Microsoft | Log masuk, untuk akaun Outlook.com, Hotmail dan Live | Semasa log masuk dan apabila token diperbaharui |
 | Pembantu AI anda | Apa yang dipulangkan oleh alat, jika anda menjalankan `delistd mcp` dan meluluskan satu kelompok | Hanya semasa `delistd mcp` berjalan |
@@ -36,7 +36,7 @@ Tiada apa-apa lagi yang dihubungi. Delistd tidak menyemak versi baharu, tidak me
 
 ### Log masuk ke Outlook.com
 
-Microsoft hanya menerima OAuth untuk akaun Outlook.com, Hotmail dan Live. Jika anda menggunakan log masuk itu, anda meluluskan Delistd pada halaman Microsoft sendiri dan komputer anda berhubung terus dengan Microsoft. Log masuk itu (token muat semula) disimpan pada komputer anda, disulitkan seperti kata laluan, dan digunakan hanya untuk menghantar permintaan anda dan membaca balasan. Drumandbytes mendaftarkan aplikasi "Delistd" dengan Microsoft tetapi tidak menerima token, tidak menerima mel dan tidak menerima senarai siapa yang log masuk. Microsoft, sebagai pembekal akaun anda, memproses log masuk itu di bawah terma privasinya sendiri. Microsoft memaparkan aplikasi itu pada halaman kelulusannya sebagai daripada penerbit yang disahkan (Drumandbytes OÜ). Batalkan Delistd pada bila-bila masa dalam kebenaran aplikasi akaun Microsoft anda.
+Microsoft hanya menerima OAuth untuk akaun Outlook.com, Hotmail dan Live. Jika anda menggunakan log masuk itu, anda meluluskan Delistd pada halaman Microsoft sendiri dan komputer anda berhubung terus dengan Microsoft. Log masuk itu (token muat semula) disimpan pada komputer anda, disulitkan seperti kata laluan, dan digunakan hanya untuk menghantar permintaan anda dan membaca balasan. Drumandbytes mendaftarkan aplikasi "Delistd" dengan Microsoft tetapi tidak menerima token, tidak menerima mel dan tidak menerima senarai siapa yang log masuk. Microsoft, sebagai penyedia akaun anda, memproses log masuk itu di bawah terma privasinya sendiri. Microsoft memaparkan aplikasi itu pada halaman kelulusannya sebagai daripada penerbit yang disahkan (Drumandbytes OÜ). Batalkan Delistd pada bila-bila masa dalam kebenaran aplikasi akaun Microsoft anda.
 
 ## Laman web ini
 
@@ -63,7 +63,7 @@ Satu pemproses terlibat dalam menyajikan halaman ini kepada anda:
 
 Alat dan laman web ini tidak pernah melihat bukti kelayakan anda atau balasan broker anda. Jika anda meminta sebut harga daripada [Drumandbytes OÜ](/ms/support/), atau membayar untuk bantuan persediaan, itu ialah hubungan yang berasingan, dan Drumandbytes OÜ (Estonia, butiran di bawah) ialah pengawal bagi apa yang terlibat.
 
-Apa yang kami kumpulkan daripada anda: nama dan alamat e-mel anda, apa yang anda beritahu kami tentang persediaan anda (sistem pengendalian, negara, pembekal mel), masa pilihan anda, dan butiran pengebilan pada invois. Anda perlu memberikan ini kepada kami supaya kami dapat memberi sebut harga dan melakukan kerja itu.
+Apa yang kami kumpulkan daripada anda: nama dan alamat e-mel anda, apa yang anda beritahu kami tentang persediaan anda (sistem pengendalian, negara, penyedia mel), masa pilihan anda, dan butiran pengebilan pada invois. Anda perlu memberikan ini kepada kami supaya kami dapat memberi sebut harga dan melakukan kerja itu.
 
 | Apa | Mengapa | Berapa lama |
 | --- | --- | --- |
@@ -73,26 +73,26 @@ Apa yang kami kumpulkan daripada anda: nama dan alamat e-mel anda, apa yang anda
 
 Sesi persediaan secara langsung tidak dirakam. Semasa sesi kami boleh melihat skrin anda, yang mungkin memaparkan profil atau balasan broker anda, tetapi kami tidak menyimpan satu pun. Anda menaip kata laluan peti mel anda pada komputer anda sendiri; kami tidak pernah menerimanya, mencatatkannya atau menyimpan sebarang akses ke mesin anda selepas itu.
 
-Siapa lagi yang mengendalikannya: Kami menggunakan beberapa pembekal untuk menjalankan ini, dan mereka bertindak mengikut arahan kami:
+Siapa lagi yang mengendalikannya: Kami menggunakan beberapa penyedia untuk menjalankan ini, dan mereka bertindak mengikut arahan kami:
 
 | Siapa | Apa yang mereka kendalikan | Mengapa |
 | --- | --- | --- |
 | Stripe | Butiran pembayaran anda dan invois | Menerima bayaran, resit dan sebarang cukai |
-| Pembekal e-mel kami | Mesej anda kepada dan daripada kami | Menjawab anda |
+| Penyedia e-mel kami | Mesej anda kepada dan daripada kami | Menjawab anda |
 
-Sesetengah pembekal ini mungkin memproses data di luar EEA. Apabila mereka berbuat demikian, mereka bergantung pada perlindungan yang diiktiraf undang-undang, seperti keputusan kecukupan atau klausa kontrak standard. Kami tidak menjual butiran anda atau menggunakannya untuk pemasaran, dan kami tidak membuat keputusan automatik tentang anda.
+Sesetengah penyedia ini mungkin memproses data di luar EEA. Apabila mereka berbuat demikian, mereka bergantung pada perlindungan yang diiktiraf undang-undang, seperti keputusan kecukupan atau klausa kontrak standard. Kami tidak menjual butiran anda atau menggunakannya untuk pemasaran, dan kami tidak membuat keputusan automatik tentang anda.
 
 [Terma untuk persediaan berbayar](/support/terms/) meliputi selebihnya.
 
 ## Asas yang sah
 
 Analitik agregat tanpa kuki pada laman awam: kepentingan sah,
-GDPR Artikel 6(1)(f). Mengetahui kira-kira berapa ramai orang menemui projek ini adalah
+GDPR Perkara 6(1)(f). Mengetahui kira-kira berapa ramai orang menemui projek ini adalah
 berpatutan, dan ia tidak dapat mengenal pasti sesiapa.
 
 Persediaan dan sokongan berbayar: mengambil langkah yang anda minta sebelum kontrak dan
-melaksanakannya (Artikel 6(1)(b)), dan menyimpan invois kerana undang-undang
-mewajibkannya (Artikel 6(1)(c)).
+melaksanakannya (Perkara 6(1)(b)), dan menyimpan invois kerana undang-undang
+mewajibkannya (Perkara 6(1)(c)).
 
 ## Hak anda
 

@@ -3,14 +3,14 @@ title: "Apabila broker mengabaikan anda"
 description: "Apabila broker data mengabaikan permintaan anda: tarikh akhir, bukti yang perlu disimpan, dan cara membuat aduan kepada pihak berkuasa penyeliaan, serta apa yang boleh dijangka."
 ---
 
-Kebanyakan broker mematuhi sebaik sahaja permintaan tiba: permintaan itu sendiri, dan liabiliti yang diciptakannya, yang menjalankan tugas. Ada yang tidak, dan inilah laluan peningkatannya.
+Kebanyakan broker mematuhi sebaik sahaja permintaan tiba: permintaan itu sendiri, dan liabiliti yang diwujudkannya, sudah memadai. Ada yang tidak, dan inilah langkah-langkah seterusnya.
 
 ## 1. Ketahui tarikh akhir
 
 - GDPR (EU/EEA): satu bulan dari hari pengawal menerima permintaan.
   Boleh dilanjutkan sehingga dua bulan lagi hanya jika mereka memberitahu anda, dengan sebab,
   dalam tempoh bulan pertama.
-- GDPR UK: sama, satu bulan, boleh dilanjutkan dua bulan.
+- UK GDPR: sama, satu bulan, boleh dilanjutkan dua bulan.
 - CCPA (California): 45 hari, boleh dilanjutkan sekali sehingga jumlah 90 hari dengan notis.
 - Undang-undang negeri AS yang lain: biasanya 45 hari (ada yang 30), selalunya dengan satu lanjutan.
 
@@ -21,9 +21,9 @@ penolakan yang berasas.
 ## 2. Simpan bukti
 
 Jalankan `delistd export`. Ia menghasilkan satu dokumen bagi setiap broker: apa yang dihantar
-dan bila, salinan permintaan, setiap balasan dan tarikhnya, peringkat saluran paip
+dan bila, salinan permintaan, setiap balasan dan tarikhnya, peringkat aliran kerja
 semasa, dan senarai jelas pengawal yang **melepasi tarikh akhir tanpa
-respons yang substantif**. `--format html` dicetak dengan kemas ke PDF untuk dilampirkan
+respons yang substantif**. Tarikh akhir dikira daripada penghantaran pertama selepas balasan substantif terakhir broker; penghantaran semula automatik tidak memulakannya semula. `--format html` dicetak dengan kemas ke PDF untuk dilampirkan
 pada aduan.
 
 Aduan lebih kukuh jika anda boleh menunjukkan:
@@ -31,23 +31,23 @@ Aduan lebih kukuh jika anda boleh menunjukkan:
 - permintaan asal (tarikh, penerima, teks penuh);
 - bukti ia telah dihantar (bukan lantunan balik, atau balasan yang memetiknya);
 - sebarang akuan penerimaan atau balasan separa, dengan tarikh;
-- tarikh tarikh akhir berlalu;
+- tarikh tempoh itu tamat;
 - bagi penolakan: sebab yang mereka nyatakan, supaya anda boleh menjelaskan mengapa ia tidak berasas.
 
-`delistd export` menghimpunkan semua ini kecuali resit penghantaran mentah daripada pembekal
+`delistd export` menghimpunkan semua ini kecuali resit penghantaran mentah daripada penyedia
 mel anda; simpan juga yang itu.
 
 ## 3. Pilih pihak berkuasa penyeliaan yang betul
 
-Di bawah GDPR Artikel 77, anda boleh membuat aduan kepada pihak berkuasa
+Di bawah GDPR Perkara 77, anda boleh membuat aduan kepada pihak berkuasa
 perlindungan data di negara EU/EEA tempat anda tinggal, tempat anda bekerja, atau tempat
 pelanggaran berlaku, pilihan anda. [Halaman pihak berkuasa](/ms/authorities/)
 menyenaraikan kesemuanya; `delistd export` juga menamakan yang bagi negara anda.
 
 - Broker rentas sempadan: anda tetap membuat aduan kepada pihak berkuasa *tempatan* anda. Bagi
-  syarikat yang beroperasi di beberapa negara EU, pihak berkuasa itu berkoordinasi dengan
+  syarikat yang beroperasi di beberapa negara EU, pihak berkuasa itu bekerjasama dengan
   pihak berkuasa "peneraju" broker di bawah mekanisme pusat sehenti; anda tidak perlu
-  mencari tahu yang mana satu atau membuat aduan di luar negara.
+  memastikan yang mana satu atau membuat aduan di luar negara.
 - Jerman: bagi aduan terhadap syarikat swasta, hubungi pihak berkuasa penyeliaan
   negeri persekutuan anda sendiri (Land), bukan BfDI persekutuan. Laman BfDI
   memaut senarai 16 pihak berkuasa negeri.
@@ -60,7 +60,7 @@ Setiap pihak berkuasa menerima aduan secara percuma, kebanyakannya melalui boran
 
 - pengenalan dan butiran hubungan anda;
 - nama broker dan (jika diketahui) alamatnya;
-- apa yang anda minta dan bila, dan bahawa anda bergantung pada Artikel 17;
+- apa yang anda minta dan bila, dan bahawa anda bergantung pada Perkara 17;
 - apa yang mereka lakukan atau tidak lakukan, dengan tarikh;
 - PDF `delistd export` dan rekod mel anda sebagai lampiran;
 - apa yang anda mahu: perintah supaya mereka memadam data anda dan mengesahkannya.
@@ -70,17 +70,17 @@ Anda tidak memerlukan peguam, dan anda tidak perlu telah mengalami kemudaratan t
 ## 5. Apa yang boleh dijangka
 
 - Pihak berkuasa mesti memaklumkan anda tentang perkembangan dalam tempoh tiga bulan, dan anda boleh
-  mencabarnya di mahkamah (Artikel 78) jika ia berdiam diri atau menolak kes
+  mencabarnya di mahkamah (Perkara 78) jika ia berdiam diri atau menolak kes
   tanpa sebab yang baik.
-- Hasilnya terentang daripada surat kepada broker (selalunya mencukupi dengan sendirinya), kepada
-  perintah mengikat untuk memadam, hingga denda.
+- Hasilnya berbeza-beza: daripada surat kepada broker (selalunya mencukupi dengan sendirinya), perintah
+  mengikat untuk memadam, hingga denda.
 - Kebanyakan pihak berkuasa lambat; kes boleh mengambil masa satu hingga beberapa tahun. Tetapi
-  aduan yang terbuka itu sendiri ialah tekanan kepada syarikat, dan ramai broker menyelesaikan
+  aduan yang terbuka itu sendiri ialah tekanan kepada syarikat, dan banyak broker menyelesaikan
   permintaan individu itu sebaik sahaja pihak berkuasa menghubungi mereka.
 
 ## 6. Pampasan
 
-GDPR Artikel 82 memberi hak kepada pampasan bagi kerosakan material *atau* bukan material
+GDPR Perkara 82 memberi hak kepada pampasan bagi kerosakan material *atau* bukan material
 (termasuk tekanan emosi) yang disebabkan oleh pelanggaran. Tuntutan melalui mahkamah sivil
 biasa di negara anda, selalunya melalui laluan tuntutan kecil. Jumlah yang
 diawardkan bagi satu permintaan pemadaman yang diabaikan adalah sederhana, tetapi pilihan itu wujud.
@@ -89,7 +89,7 @@ diawardkan bagi satu permintaan pemadaman yang diabaikan adalah sederhana, tetap
 
 [noyb.eu](https://noyb.eu) menerbitkan templat aduan sedia guna, dan
 kadangkala mengambil kes strategik secara langsung. Sesetengah negara juga membenarkan organisasi
-pengguna atau privasi membawa tindakan perwakilan di bawah Artikel 80.
+pengguna atau privasi membawa tindakan perwakilan di bawah Perkara 80.
 
 ## 8. Amerika Syarikat
 
