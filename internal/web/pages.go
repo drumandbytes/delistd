@@ -72,6 +72,8 @@ func (s *Server) handleDashboard(w http.ResponseWriter, r *http.Request) {
 		percent = int(float64(stats.Sent)/float64(stats.TotalBrokers)*100 + 0.5)
 	}
 
+	again, gone := s.listingCounts(active.ID)
+
 	s.renderWithCSRF(w, r, "dashboard.html", map[string]interface{}{
 		"Title":         "Dashboard",
 		"Profile":       active.Profile,
@@ -92,8 +94,11 @@ func (s *Server) handleDashboard(w http.ResponseWriter, r *http.Request) {
 			{"/pipeline?view=actions", "Action Needed", tint(pipe.PendingTasks, "text-warning"), pipe.PendingTasks},
 		},
 		"Coverage": []ledgerRow{{"", "Sent", "", stats.Sent}, {"", "Pending", "", stats.Pending}, {"", "Failed", "", stats.Failed}},
-		"Percent":  percent,
-		"Offset":   ringCircumference - ringCircumference*percent/100,
+		// the person's own marks, shown only once they have made some
+		"ListedAgain":     again,
+		"NotFoundChecked": gone,
+		"Percent":         percent,
+		"Offset":          ringCircumference - ringCircumference*percent/100,
 	})
 }
 

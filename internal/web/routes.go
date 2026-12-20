@@ -143,6 +143,7 @@ func (s *Server) apiRoutes() []route {
 		{mPost, "/brokers/{brokerID}/include", s.handleAPIIncludeBroker},
 		{mPost, "/brokers/{brokerID}/mark-sent", s.handleAPIMarkSent},
 		{mPost, "/brokers/{brokerID}/mark-bounced", s.handleAPIMarkBounced},
+		{mPost, "/brokers/{brokerID}/listing-check", s.handleAPIListingCheck},
 
 		{mDelete, "/history/failed", s.handleAPIDeleteFailed},
 		{mDelete, "/history", s.handleAPIDeleteAllHistory},

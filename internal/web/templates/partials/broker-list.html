@@ -44,7 +44,10 @@
                     <span class="text-muted">—</span>
                     {{end}}
                 </td>
-                <td id="status-{{.ID}}">{{template "partials/broker-status.html" .}}</td>
+                <td>
+                    <div id="status-{{.ID}}">{{template "partials/broker-status.html" .}}</div>
+                    <div id="check-{{.ID}}" class="check-cell">{{template "partials/broker-check.html" .}}</div>
+                </td>
                 <td class="text-right">
                     <div id="actions-{{.ID}}" class="flex gap-2 items-center justify-end">{{template "partials/broker-actions-desktop.html" .}}</div>
                 </td>
@@ -82,6 +85,7 @@
             {{end}}
             {{if .Countries}}<span class="badge badge-neutral" title="Only handles requests from these countries" data-t>Only <span translate="no">{{range $i, $c := .Countries}}{{if $i}}, {{end}}{{$c}}{{end}}</span></span>{{end}}
         </div>
+        <div id="check-mobile-{{.ID}}" class="check-cell mb-3">{{template "partials/broker-check.html" .}}</div>
         <div id="actions-mobile-{{.ID}}" class="cluster">{{template "partials/broker-actions-mobile.html" .}}</div>
     </div>
     {{else}}

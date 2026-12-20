@@ -31,7 +31,20 @@ type BrokerWithStatus struct {
 	Excluded   bool // excluded by the config's ExcludedBrokers or ExcludedCategories
 	ManualMode bool // send_mode is manual: rows offer "Email" and "Mark sent" instead of "Send"
 	lastSentAt time.Time
+
+	// "Check if listed": only for people-search and background-check brokers
+	// the profile has contacted. CheckLink is built per render from the
+	// profile and never stored or fetched; CheckKind is "search" or "website".
+	CanCheck      bool
+	CheckLink     string
+	CheckKind     string
+	LastCheck     string // history.CheckListed, ...; empty when never checked
+	LastCheckDate string
+	ListedAgain   bool // latest check is "listed" and newer than the last send
 }
+
+// checkCategories are the brokers that have a person-name search page.
+var checkCategories = []string{"people-search", "background-check"}
 
 // brokerQuery narrows the broker list. Text fields are matched
 // case-insensitively and may be empty.
@@ -69,11 +82,13 @@ func (s *Server) listBrokers(profileID string, q brokerQuery) []BrokerWithStatus
 
 	var excludedKeys, excludedCategories, regions map[string]bool // nil sets match nothing
 	var country string
+	var fields broker.SearchFields
 	manual := false
 	var recheck time.Duration
 	if cfg := s.getConfig(); cfg != nil {
 		if p, err := cfg.GetProfile(profileID); err == nil {
 			country = p.Country
+			fields = broker.SearchFields{First: p.FirstName, Last: p.LastName, City: p.City, State: p.State, Country: p.Country}
 		}
 		excludedKeys = lowerSet(cfg.Options.ExcludedBrokers, false) // by ID or by name
 		excludedCategories = lowerSet(cfg.Options.ExcludedCategories, true)
@@ -133,6 +148,16 @@ func (s *Server) listBrokers(profileID string, q brokerQuery) []BrokerWithStatus
 		}
 		if !history.MatchesFilter(status, st, now, recheck) {
 			continue
+		}
+		if st != nil && st.TotalSent > 0 && slices.Contains(checkCategories, b.Category) {
+			row.CanCheck, row.CheckLink, row.CheckKind = true, b.Website, "website"
+			if l, ok := b.SearchLink(fields); ok {
+				row.CheckLink, row.CheckKind = l, "search"
+			}
+			if st.LastCheck != "" {
+				row.LastCheck, row.LastCheckDate = st.LastCheck, st.LastCheckAt.Format("Jan 2, 2006")
+				row.ListedAgain = st.LastCheck == history.CheckListed && st.LastCheckAt.After(st.LastSent)
+			}
 		}
 		out = append(out, row)
 	}
@@ -214,4 +239,22 @@ func (s *Server) getRecentHistory(profileID string, limit int) []history.Record 
 	}
 	records, _ := s.historyStore.GetRecentRequests(profileID, limit)
 	return records
+}
+
+// listingCounts counts brokers whose newest check is "listed" and newer than
+// the last send, and brokers whose newest check is "not found".
+func (s *Server) listingCounts(profileID string) (again, gone int) {
+	if s.historyStore == nil {
+		return 0, 0
+	}
+	statuses, _ := s.historyStore.GetAllBrokerStatuses(profileID)
+	for _, st := range statuses {
+		switch {
+		case st.LastCheck == history.CheckNotFound:
+			gone++
+		case st.LastCheck == history.CheckListed && st.LastCheckAt.After(st.LastSent):
+			again++
+		}
+	}
+	return again, gone
 }

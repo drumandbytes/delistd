@@ -1,0 +1,5 @@
+{{- /* Copyright the Delistd contributors. SPDX-License-Identifier: MIT */ -}}
+{{- /* HTMX response after a listing mark: refreshes the desktop check block and,
+       out of band, the mobile one. */ -}}
+{{template "partials/broker-check.html" .}}
+<div id="check-mobile-{{.ID}}" hx-swap-oob="innerHTML">{{template "partials/broker-check.html" .}}</div>
