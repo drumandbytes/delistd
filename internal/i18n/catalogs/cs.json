@@ -368,7 +368,7 @@
  "Marks the reply reviewed and moves the broker's request to the matching stage.": "Označí odpověď jako zkontrolovanou a přesune žádost zprostředkovatele do odpovídající fáze.",
  "Match the system theme": "Podle systémového motivu",
  "Message": "Zpráva",
- "Microsoft no longer accepts passwords for Outlook.com, Hotmail and Live. Sign in with a short code instead. Personal accounts only, not Microsoft {} work accounts. Microsoft will call the Delistd app an \"unverified\" publisher on its approval page; that is expected.": "Microsoft již nepřijímá hesla pro Outlook.com, Hotmail a Live. Přihlaste se místo toho krátkým kódem. Pouze osobní účty, ne pracovní účty Microsoft {}. Microsoft na stránce schválení označí aplikaci Delistd jako „neověřeného“ vydavatele; to je očekávané.",
+ "Microsoft no longer accepts passwords for Outlook.com, Hotmail and Live. Sign in with a short code instead. Personal accounts only, not Microsoft {} work accounts. Microsoft's approval page shows the Delistd app as published by Drumandbytes OÜ (verified). An app you registered yourself shows as \"unverified\"; that is expected.": "Microsoft již nepřijímá hesla pro Outlook.com, Hotmail a Live. Přihlaste se místo toho krátkým kódem. Pouze osobní účty, ne pracovní účty Microsoft {}. Stránka schválení Microsoftu zobrazuje aplikaci Delistd jako vydanou společností Drumandbytes OÜ (ověřeno). Aplikace, kterou jste si zaregistrovali sami, se zobrazí jako „neověřená“; to je očekávané.",
  "Microsoft only allows sign-in through a registered app. It's free and takes about {} minutes.": "Microsoft povoluje přihlášení jen přes registrovanou aplikaci. Je to zdarma a trvá asi {} minut.",
  "Middle Name": "Druhé jméno",
  "Missing email only": "Pouze chybějící e-mail",

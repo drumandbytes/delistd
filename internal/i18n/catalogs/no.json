@@ -368,7 +368,7 @@
  "Marks the reply reviewed and moves the broker's request to the matching stage.": "Merker svaret som gjennomgått og flytter datameglerens forespørsel til det tilsvarende trinnet.",
  "Match the system theme": "Følg systemtemaet",
  "Message": "Melding",
- "Microsoft no longer accepts passwords for Outlook.com, Hotmail and Live. Sign in with a short code instead. Personal accounts only, not Microsoft {} work accounts. Microsoft will call the Delistd app an \"unverified\" publisher on its approval page; that is expected.": "Microsoft godtar ikke lenger passord for Outlook.com, Hotmail og Live. Logg inn med en kort kode i stedet. Kun personlige kontoer, ikke Microsoft {}-arbeidskontoer. Microsoft vil kalle Delistd-appen en «ubekreftet» utgiver på godkjenningssiden; dette er forventet.",
+ "Microsoft no longer accepts passwords for Outlook.com, Hotmail and Live. Sign in with a short code instead. Personal accounts only, not Microsoft {} work accounts. Microsoft's approval page shows the Delistd app as published by Drumandbytes OÜ (verified). An app you registered yourself shows as \"unverified\"; that is expected.": "Microsoft godtar ikke lenger passord for Outlook.com, Hotmail og Live. Logg inn med en kort kode i stedet. Kun personlige kontoer, ikke Microsoft {}-arbeidskontoer. På godkjenningssiden viser Microsoft Delistd-appen som utgitt av Drumandbytes OÜ (bekreftet). En app du har registrert selv, vises som «ubekreftet»; dette er forventet.",
  "Microsoft only allows sign-in through a registered app. It's free and takes about {} minutes.": "Microsoft tillater bare pålogging via en registrert app. Det er gratis og tar omtrent {} minutter.",
  "Middle Name": "Mellomnavn",
  "Missing email only": "Kun manglende e-post",
