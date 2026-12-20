@@ -143,6 +143,10 @@ func TestJapaneseHistoryKeysAreNeutral(t *testing.T) {
 		"Complaint letters",
 		"Download complaint letters",
 		"Each letter is a GDPR Article {} complaint to {}. Without a language chosen below, it is written in {}.",
+		"A complaint written in the authority's language is followed by the same complaint in English.",
+		"Add the English text to translated complaint letters",
+		"Brokers past their response deadline are ticked. Tick any other broker you have sent a request to if you want a letter for it too.",
+		"{} does not take a complaint without your postal address, and your profile has none. Add it to the profile and generate the complaints again, or write it into the letters by hand before sending.",
 	} {
 		v, ok := m[k]
 		if !ok || strings.Contains(v, "申立書") {
