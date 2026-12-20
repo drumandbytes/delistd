@@ -5,6 +5,8 @@ package mcpserver
 
 import (
 	"context"
+	"encoding/json"
+	"slices"
 	"strconv"
 	"strings"
 	"testing"
@@ -83,6 +85,19 @@ func TestListTasksBrokersStatusAndScanGuards(t *testing.T) {
 	brokers, err := s.listBrokers(ctx, listInput{Limit: 1})
 	if err != nil || brokers["total"].(int) != 2 || brokers["next_offset"].(int) != 1 {
 		t.Fatalf("brokers=%v err=%v", brokers, err)
+	}
+	raw, _ := json.Marshal(brokers["brokers"])
+	var rows []map[string]any
+	if err := json.Unmarshal(raw, &rows); err != nil || len(rows) != 1 {
+		t.Fatalf("brokers json=%s err=%v", raw, err)
+	}
+	for k := range rows[0] {
+		if !slices.Contains([]string{"id", "name", "has_email", "website", "opt_out_url", "region", "category", "countries", "language"}, k) {
+			t.Errorf("list_brokers leaks field %q", k)
+		}
+	}
+	if rows[0]["id"] != "one" || rows[0]["has_email"] != true || rows[0]["opt_out_url"] == "" {
+		t.Errorf("row = %v", rows[0])
 	}
 	status, err := s.status(ctx, emptyInput{})
 	if err != nil || status["profile_id"] != "alice" || status["batch_active"] != false {
