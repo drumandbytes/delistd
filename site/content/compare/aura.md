@@ -43,6 +43,8 @@ Aura holds the details it needs for identity monitoring and removal, and its oth
 
 You want identity protection, credit monitoring and a VPN in one subscription and the broker removal comes along with it. Delistd fits if removal is all you need and you would rather keep your details yourself, at no cost.
 
+Other free options, such as OpenOptOut and f*ck data brokers, are compared in the [open-source table](/compare/#open-source-tools).
+
 ## Sources
 
 - Plans, prices, trial, guarantee, feature lists: [aura.com/pricing](https://www.aura.com/pricing)

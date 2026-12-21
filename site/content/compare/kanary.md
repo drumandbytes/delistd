@@ -51,6 +51,8 @@ Kanary needs your identifiers to find and remove your records, so it holds them.
 
 You are at higher risk and want managed removals, frequent scans, escalation paths and a team behind it. Delistd fits if you want a free, self-run tool for broker removal and can handle the replies yourself.
 
+Other free options, such as OpenOptOut and f*ck data brokers, are compared in the [open-source table](/compare/#open-source-tools).
+
 ## Sources
 
 - Plans, prices, tier features: [kanary.com/pricing](https://www.kanary.com/pricing)

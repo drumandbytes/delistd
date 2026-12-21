@@ -42,6 +42,8 @@ A bundle that handles aliases, passwords and removal holds more of your data tha
 
 You want aliases, a VPN and a password manager in one subscription, and removal is a bonus. Delistd fits if removal is all you need and you would rather keep your details yourself, at no cost.
 
+Other free options, such as OpenOptOut and f*ck data brokers, are compared in the [open-source table](/compare/#open-source-tools).
+
 ## Sources
 
 - Plans, prices, billing, feature table, site claim: [cloaked.com/pricing](https://www.cloaked.com/pricing)

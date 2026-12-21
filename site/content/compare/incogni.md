@@ -40,6 +40,8 @@ Incogni's terms say brokers must answer within 45 days in the US and 30 days in 
 
 You want it hands-off, you value a support team and live phone help, and you are fine with a third party holding your identity data. Delistd fits if you would rather keep that data yourself and can spend a little time on setup and on the follow-ups.
 
+Other free options, such as OpenOptOut and f*ck data brokers, are compared in the [open-source table](/compare/#open-source-tools).
+
 ## Sources
 
 - Plans, prices, coverage, refund: [incogni.com/pricing](https://incogni.com/pricing)

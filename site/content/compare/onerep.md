@@ -39,6 +39,8 @@ OneRep needs your name, addresses and other identifiers to find and remove your 
 
 You want scans, a human expert on complex cases and monthly reports without doing any of the follow-up yourself. Delistd fits if you would rather keep your details yourself and can spend a little time on setup and replies.
 
+Other free options, such as OpenOptOut and f*ck data brokers, are compared in the [open-source table](/compare/#open-source-tools).
+
 ## Sources
 
 - Plans, prices, trial, guarantee, site counts: [onerep.com/pricing](https://onerep.com/pricing)

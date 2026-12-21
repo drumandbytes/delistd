@@ -40,6 +40,8 @@ DeleteMe's terms say you can cancel at any time. You get a full refund if you ca
 
 You want a person assigned to your account, quarterly reports and hands-off handling, and you are comfortable with a US company holding your identity data. Delistd fits if you would rather keep your details yourself and are happy to do a little setup and follow-up.
 
+Other free options, such as OpenOptOut and f*ck data brokers, are compared in the [open-source table](/compare/#open-source-tools).
+
 ## Sources
 
 - Plans, prices, what every plan includes: [joindeleteme.com/pricing](https://joindeleteme.com/pricing/)
