@@ -74,6 +74,8 @@ company) **and** a current first-party privacy email or rights portal. It's a
 curated subset, not a mirror of `brokers.yaml`; the point is
 signal, not coverage.
 
+What "verified" claims: the entry's address is the one the broker itself lists in a current state registry, its domain matches the broker's website, the domain has mail servers and the website answered when it was last checked (2026-12-21 for the 270 entries added from the California registry). It does not claim a mailbox accepts mail; a bounce still clears the address in `brokers.yaml`, and `audit-brokers` flags dead domains weekly. Re-run the registry diff each year and drop entries the broker no longer lists.
+
 Grow it the same way as the main list, but keep only entries you can stand
 behind:
 
