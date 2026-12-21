@@ -36,6 +36,8 @@ The pricing page does not state which countries it serves. Check that EU or UK r
 
 You want hands-off opt-outs for a few dollars a year and are fine with a third party holding your details. Delistd fits if you would rather keep them yourself and can handle a little setup and the replies that need action.
 
+Other free options, such as OpenOptOut and f*ck data brokers, are compared in the [open-source table](/compare/#open-source-tools).
+
 ## Sources
 
 - Plan, price, coverage claim, scans, guarantee: [easyoptouts.com/pricing](https://easyoptouts.com/pricing)

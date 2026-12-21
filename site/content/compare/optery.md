@@ -36,6 +36,8 @@ Optery's privacy policy says the service is hosted and operated in the United St
 
 The free exposure scan shows where your data appears before you spend anything, and Extended and Ultimate give you a human agent. Delistd has no scan and no human agent.
 
+Other free options, such as OpenOptOut and f*ck data brokers, are compared in the [open-source table](/compare/#open-source-tools).
+
 ## Sources
 
 - Plans, prices, tiers, site counts: [optery.com/pricing](https://www.optery.com/pricing/)

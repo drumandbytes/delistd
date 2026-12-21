@@ -45,6 +45,8 @@ The pricing page does not state which countries it serves or give a refund guara
 
 You want a person handling removals and support for a household and the price is acceptable. Delistd fits if you would rather keep your details yourself and can handle a little setup and replies.
 
+Other free options, such as OpenOptOut and f*ck data brokers, are compared in the [open-source table](/compare/#open-source-tools).
+
 ## Sources
 
 - Plan, price, billing, features: [privacyduck.com/pricing](https://privacyduck.com/pricing)

@@ -36,6 +36,8 @@ The privacy policy says Privacy Bee runs on US infrastructure, keeps your data w
 
 It scans for your data and uses human analysts on the higher tiers. Delistd does neither. In return it is free and keeps your details with you.
 
+Other free options, such as OpenOptOut and f*ck data brokers, are compared in the [open-source table](/compare/#open-source-tools).
+
 ## Sources
 
 - Plans, prices, counts, guarantee, FAQ: [privacybee.com/pricing](https://privacybee.com/pricing)

@@ -1,8 +1,9 @@
 ---
-title: "Delistd vs paid data removal services compared"
+title: "Delistd vs paid and open-source removal tools"
 wide: true
 last_checked: 2026-12-03
-description: "Delistd compared with Incogni, DeleteMe, Optery, Privacy Bee and six more: price, who sends the requests, where your details are held, what each count means."
+oss_checked: 2026-12-21
+description: "Delistd compared with Incogni, DeleteMe, Optery, Privacy Bee and six more paid services, plus open-source tools: price, who sends the requests, where your details are held."
 faq:
   - q: "Is there a free alternative to Incogni or DeleteMe?"
     a: "Delistd is free and open source (MIT). It sends GDPR and CCPA removal requests to the brokers in its list from your own email account, so no third party holds your details. You do the setup and handle replies that need action, and it does not scan the web for where your data appears."
@@ -62,7 +63,7 @@ Counts are vendor claims and are not the same measure. Delistd's 1,371 is a list
 - No scanning. It sends requests to the brokers in its list. It does not search the web for where your data appears and cannot verify that a broker deleted it, only record the reply.
 - No guarantee. Brokers decide how they respond. Delistd re-sends after a month without an answer, or six months after a confirmation, because brokers re-list people. Help is community-based on GitHub, with [paid setup](/support/) if you want a person.
 
-## Open-source tools
+## Open-source alternatives: f*ck data brokers and OpenOptOut compared {#open-source-tools}
 
 Paid services are not the only alternative. These are the other open-source tools in this area, read from each project's own README, licence and package files on 21 December 2026. They differ in how you run them and what they do for you, so none is a drop-in replacement for another. Coverage figures are each project's own and count different things.
 
@@ -80,7 +81,7 @@ Paid services are not the only alternative. These are the other open-source tool
 
 Counts are not the same measure. Delistd's 1,371 is a list you can read; f*ck data brokers counts registry entries and platforms; OpenOptOut counts modules that can submit a form.
 
-### Where each is stronger
+### Where each open-source tool is stronger
 
 - **OpenOptOut** scans for your listings and submits forms for you, which Delistd does not. It also has multi-user roles and single sign-on for families and organizations. It is heavier to run: a Docker stack or a server install.
 - **f*ck data brokers** is the lightest to start: download one Python file and run it. For forms it prepares what to paste and leaves the CAPTCHA and submit to you.
