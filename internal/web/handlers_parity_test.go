@@ -385,6 +385,13 @@ func TestComplaintsZipWarningJoinedTranslated(t *testing.T) {
 	}
 }
 
+func TestComplaintsZipWarningAustraliaTranslated(t *testing.T) {
+	au := complaintReadMe(t, "AU", "", "privacyau", "de")
+	if strings.Contains(au, "generally requires") || !strings.Contains(au, "OAIC") || !strings.Contains(au, "30 Tage") {
+		t.Errorf("Australia warning: %q", au)
+	}
+}
+
 func TestComplaintsZipWarningJapanTranslated(t *testing.T) {
 	ja := complaintReadMe(t, "JP", "", "appi", "fr")
 	if strings.Contains(ja, "telephone only") || !strings.Contains(ja, "03-6457-9849") || !strings.Contains(ja, "9:30 à 17:30") {

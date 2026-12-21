@@ -33,10 +33,11 @@ var subjects = map[string]string{
 	"gdpr":        "GDPR Data Erasure Request - Article 17 Right to Erasure",
 	"ai-provider": "GDPR Access, Erasure and Objection Request - Personal Data in AI Services",
 
-	"gdpr-followup":   "Follow-up: GDPR erasure request - no response within the legal deadline",
-	"ukgdpr-followup": "Follow-up: UK GDPR erasure request - no response within the legal deadline",
-	"kvkk-followup":   "Hatırlatma: KVKK kapsamında silme başvurusu - yasal süre içinde cevap alınamadı",
-	"ccpa":            "CCPA Data Deletion Request - Right to Delete Personal Information",
+	"gdpr-followup":      "Follow-up: GDPR erasure request - no response within the legal deadline",
+	"ukgdpr-followup":    "Follow-up: UK GDPR erasure request - no response within the legal deadline",
+	"privacyau-followup": "Privacy complaint: no response to my requests under the Privacy Act 1988 (Cth)",
+	"kvkk-followup":      "Hatırlatma: KVKK kapsamında silme başvurusu - yasal süre içinde cevap alınamadı",
+	"ccpa":               "CCPA Data Deletion Request - Right to Delete Personal Information",
 
 	"cpa": "Colorado Privacy Act (CPA) Request - Deletion & Opt-Out of Sale of Personal Data",
 }
@@ -414,7 +415,7 @@ func (e *Engine) renderOne(name string, profile config.Profile, b broker.Broker,
 	data := newEmailData(name, profile, b, at)
 	if !original.IsZero() {
 		data.OriginalDate = original.Format("January 2, 2006")
-		if strings.HasPrefix(name, "ukgdpr") {
+		if dayFirst(name) {
 			data.OriginalDate = original.Format("2 January 2006")
 		}
 	}
@@ -459,9 +460,14 @@ func minimalProfile(p config.Profile) config.Profile {
 	return config.Profile{FirstName: p.FirstName, MiddleName: p.MiddleName, LastName: p.LastName, Email: p.Email, Country: p.Country}
 }
 
+// dayFirst reports whether a letter writes dates as "2 January 2006".
+func dayFirst(name string) bool {
+	return strings.HasPrefix(name, "ukgdpr") || strings.HasPrefix(name, "privacyau")
+}
+
 func newEmailData(name string, p config.Profile, b broker.Broker, now time.Time) EmailData {
 	date := now.Format("January 2, 2006")
-	if strings.HasPrefix(name, "ukgdpr") {
+	if dayFirst(name) {
 		date = now.Format("2 January 2006")
 	}
 	return EmailData{

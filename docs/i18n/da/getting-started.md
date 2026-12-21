@@ -130,7 +130,7 @@ Send til alle sender mail til de mæglere, der tager imod anmodninger pr. mail (
 
 Nogle mæglere svarer med et link, du skal klikke på, eller en formular, du skal udfylde. Delistd lister dem på siden **Pipeline**, så du kan se, hvad der kræver dig. [Mæglersvar](broker-replies.md) forklarer, hvad hver svartype betyder.
 
-Dit land afgør brevet. EU- og EØS-profiler sender GDPR-brevet, og på mæglerens sprog, hvor der findes en oversættelse. De 19 lande med et brev efter lokal lov, fra Storbritannien, Brasilien og Mexico til Tyrkiet, Saudi-Arabien og Singapore, får et brev skrevet til deres egen lov (UK GDPR-brevet er på engelsk), og beboere i Colorado kan under **Indstillinger** vælge brevet efter Colorado Privacy Act. [templates.md](templates.md) har listen.
+Dit land afgør brevet. EU- og EØS-profiler sender GDPR-brevet, og på mæglerens sprog, hvor der findes en oversættelse. De 20 lande med et brev efter lokal lov, fra Storbritannien, Brasilien og Mexico til Tyrkiet, Saudi-Arabien og Singapore, får et brev skrevet til deres egen lov (UK GDPR-brevet er på engelsk), og beboere i Colorado kan under **Indstillinger** vælge brevet efter Colorado Privacy Act. [templates.md](templates.md) har listen.
 
 Mæglere lægger folk på deres lister igen med tiden, så gentag med få ugers mellemrum. Vil du have Delistd til at gøre det automatisk, så åbn **Indstillinger → Automatisering** og installer tidsplanen.
 

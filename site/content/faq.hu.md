@@ -61,7 +61,7 @@ Több mint 1300: a 3.7-es verzióban 1371 bejegyzés. 1093-nek van olyan e-mail-
 
 ### Melyik levelet küldi?
 
-Az Ön országának megfelelőt: az EU-ban, az EGT-ben és az Egyesült Királyságban a GDPR-levelet, máshol az Ön által választott sablont. Kaliforniának és Coloradónak saját levele van (CCPA és Colorado Privacy Act), a helyi adatvédelmi törvénnyel rendelkező mind a 19 ország pedig, Brazíliától, Mexikótól és Argentínától Japánig, Törökországig, Szaúd-Arábiáig és Szingapúrig, a saját joga szerinti levelet kapja. Lásd: [levelek és hatóságok](/templates/).
+Az Ön országának megfelelőt: az EU-ban, az EGT-ben és az Egyesült Királyságban a GDPR-levelet, máshol az Ön által választott sablont. Kaliforniának és Coloradónak saját levele van (CCPA és Colorado Privacy Act), a helyi adatvédelmi törvénnyel rendelkező mind a 20 ország pedig, Brazíliától, Mexikótól és Argentínától Japánig, Törökországig, Szaúd-Arábiáig és Szingapúrig, a saját joga szerinti levelet kapja. Lásd: [levelek és hatóságok](/templates/).
 
 ### Milyen nyelveket támogat?
 

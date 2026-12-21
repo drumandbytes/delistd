@@ -231,7 +231,7 @@ func TestLocalLawTemplatesRender(t *testing.T) {
 		t.Fatal(err)
 	}
 	p := config.Profile{FirstName: "Jane", LastName: "Roe", Email: "jane@example.com", Country: "BR"}
-	for name, cite := range map[string]string{"lgpd": "13.709", "lfpdppp": "LFPDPPP", "lpdp": "25.326", "popia": "POPIA", "appi": "個人情報保護法", "pipa": "개인정보 보호법", "kvkk": "6698", "fz152": "152-ФЗ", "pipl": "个人信息保护法", "uupdp": "UU PDP", "pdplvn": "Luật BVDLCN", "pdplsa": "م/19", "pdpatw": "個人資料保護法", "pdpams": "Akta 709", "pdplae": "لسنة 2021", "pdpleg": "151 لسنة 2020", "pdpasg": "Personal Data Protection Act 2012", "pdpohk": "Cap. 486"} {
+	for name, cite := range map[string]string{"lgpd": "13.709", "lfpdppp": "LFPDPPP", "lpdp": "25.326", "popia": "POPIA", "appi": "個人情報保護法", "pipa": "개인정보 보호법", "kvkk": "6698", "fz152": "152-ФЗ", "pipl": "个人信息保护法", "uupdp": "UU PDP", "pdplvn": "Luật BVDLCN", "pdplsa": "م/19", "pdpatw": "個人資料保護法", "pdpams": "Akta 709", "pdplae": "لسنة 2021", "pdpleg": "151 لسنة 2020", "pdpasg": "Personal Data Protection Act 2012", "pdpohk": "Cap. 486", "privacyau": "Privacy Act 1988"} {
 		m, err := e.Render(name, p, broker.Broker{Name: "Acme"})
 		if err != nil {
 			t.Fatalf("%s: %v", name, err)
@@ -241,6 +241,35 @@ func TestLocalLawTemplatesRender(t *testing.T) {
 		}
 		if m.Subject == defaultSubject || m.Template != name {
 			t.Errorf("%s: subject %q template %q", name, m.Subject, m.Template)
+		}
+	}
+}
+
+// The Act has no general erasure right and does not cover every recipient, so
+// the letter must keep the limits it states next to the requests.
+func TestPrivacyAURender(t *testing.T) {
+	e, err := NewEngine()
+	if err != nil {
+		t.Fatal(err)
+	}
+	p := config.Profile{FirstName: "Jane", LastName: "Roe", Email: "jane@example.com", State: "VIC", ZipCode: "3000", Country: "Australia"}
+	at := time.Date(2026, 1, 2, 0, 0, 0, 0, time.UTC)
+	m, err := e.RenderAt("privacyau", p, broker.Broker{Name: "Acme"}, at, false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, want := range []string{
+		"no general right to erasure", "to the extent the Act applies to you",
+		"APP 7.6(e)", "APP 12.1", "APP 6.1(a)", "APP 3.3(a)", "APP 8.2(b)", "APP 11.2", "section 6D(4)(c) and (d)", "section 5B", "section 20A(2)",
+		"set no number of days", "treats 30 days as a reasonable period in most cases", "must not be excessive (APP 12.8)", "treat this letter as my complaint", "State or territory: VIC", "Postcode: 3000", "2 January 2026",
+	} {
+		if !strings.Contains(m.Body, want) {
+			t.Errorf("body missing %q:\n%s", want, m.Body)
+		}
+	}
+	for _, bad := range []string{"GDPR", "Phone:", "Date of birth:"} {
+		if strings.Contains(m.Body, bad) {
+			t.Errorf("body contains %q", bad)
 		}
 	}
 }

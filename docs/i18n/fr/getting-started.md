@@ -130,7 +130,7 @@ Envoyer à tous envoie des e-mails aux courtiers qui acceptent les demandes par 
 
 Certains courtiers répondent par un lien sur lequel cliquer ou un formulaire à remplir. Delistd les liste sur la page **Pipeline**, afin que vous voyiez ce qui requiert votre action. [Réponses des courtiers](broker-replies.md) explique ce que signifie chaque type de réponse.
 
-Votre pays détermine la lettre. Les profils UE et EEE envoient la lettre RGPD, dans la langue du courtier lorsqu'une traduction existe. Les 19 pays dotés d'une lettre de droit local, du Royaume-Uni, du Brésil et du Mexique à la Turquie, à l'Arabie saoudite et à Singapour, reçoivent une lettre rédigée pour leur propre loi (la lettre UK GDPR est en anglais), et les résidents du Colorado peuvent choisir la lettre du Colorado Privacy Act sous **Paramètres**. [templates.md](templates.md) en donne la liste.
+Votre pays détermine la lettre. Les profils UE et EEE envoient la lettre RGPD, dans la langue du courtier lorsqu'une traduction existe. Les 20 pays dotés d'une lettre de droit local, du Royaume-Uni, du Brésil et du Mexique à la Turquie, à l'Arabie saoudite et à Singapour, reçoivent une lettre rédigée pour leur propre loi (la lettre UK GDPR est en anglais), et les résidents du Colorado peuvent choisir la lettre du Colorado Privacy Act sous **Paramètres**. [templates.md](templates.md) en donne la liste.
 
 Les courtiers réinscrivent les gens avec le temps, alors recommencez toutes les quelques semaines. Pour que Delistd le fasse automatiquement, ouvrez **Paramètres → Automatisation** et installez la planification.
 

@@ -61,7 +61,7 @@ Meer dan 1.300: 1.371 vermeldingen in versie 3.7. 1.093 hebben een e-mailadres w
 
 ### Welke brief wordt verstuurd?
 
-De brief voor uw land: de AVG-brief voor de EU, de EER en het VK, en anders het sjabloon dat u hebt gekozen. Californië en Colorado hebben een eigen brief (CCPA en de Colorado Privacy Act), en elk van de 19 landen met een eigen wet voor gegevensbescherming, van Brazilië, Mexico en Argentinië tot Japan, Turkije, Saoedi-Arabië en Singapore, krijgt een brief volgens de eigen wet. Zie [brieven en autoriteiten](/templates/).
+De brief voor uw land: de AVG-brief voor de EU, de EER en het VK, en anders het sjabloon dat u hebt gekozen. Californië en Colorado hebben een eigen brief (CCPA en de Colorado Privacy Act), en elk van de 20 landen met een eigen wet voor gegevensbescherming, van Brazilië, Mexico en Argentinië tot Japan, Turkije, Saoedi-Arabië en Singapore, krijgt een brief volgens de eigen wet. Zie [brieven en autoriteiten](/templates/).
 
 ### Welke talen worden ondersteund?
 

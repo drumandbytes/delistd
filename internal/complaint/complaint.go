@@ -108,7 +108,14 @@ type Data struct {
 	Requests                              []request
 	Replies                               []reply
 	Deadline, Today                       string
+	// Complained is when the Australian follow-up, the complaint to the
+	// company that s 40(1A) of the Privacy Act asks for, went out; "" if never.
+	Complained, ComplaintDeadline string
+	ComplaintOverdue              bool
 }
+
+// auFollowUp is the letter that complains to the company before the OAIC.
+const auFollowUp = "privacyau" + history.FollowUpSuffix
 
 const isoDay = "2006-01-02"
 
@@ -134,6 +141,10 @@ func NewData(r *evidence.EvidenceReport, b evidence.BrokerEvidence, now time.Tim
 	for _, q := range b.Requests {
 		if q.Status == "sent" || q.Manual {
 			d.Requests = append(d.Requests, request{q.SentAt.Format(isoDay), q.Recipient, q.MessageID})
+			if q.Template == auFollowUp {
+				due := evidence.DeadlineFor(q.Template, q.SentAt)
+				d.Complained, d.ComplaintDeadline, d.ComplaintOverdue = q.SentAt.Format(isoDay), due.Format(isoDay), now.After(due)
+			}
 		}
 	}
 	for _, p := range b.Responses {
@@ -145,7 +156,7 @@ func NewData(r *evidence.EvidenceReport, b evidence.BrokerEvidence, now time.Tim
 // Warnings says what to know or fix before sending: the Japanese PPC takes
 // complaints by phone only, some authorities require a postal address, and the
 // KVKK takes a complaint within 30 days of the controller's answer and 60 days
-// of the application. Empty means nothing to say. The strings are English
+// of the application, and the OAIC wants a complaint to the company first. Empty means nothing to say. The strings are English
 // catalog keys (the authority name is the one free slot), so the web UI can
 // translate each part.
 func Warnings(r *evidence.EvidenceReport) []string {
@@ -161,6 +172,9 @@ func Warnings(r *evidence.EvidenceReport) []string {
 	}
 	if r.Authority.Code == "TR" {
 		parts = append(parts, "The Personal Data Protection Board (KVKK article 14) takes a complaint within 30 days of the day you learned the controller's answer, and in any case no later than 60 days after your application. If the controller never answered, wait until its 30 days have run out and file between day 31 and day 60. A request sent more than 60 days ago can no longer be complained about; send a new request first.")
+	}
+	if r.Authority.Code == "AU" {
+		parts = append(parts, "The Australian regulator (OAIC) generally requires you to complain to the company first and give it 30 days to respond. Delistd's Australian follow-up letter is that complaint; turn on follow-up letters in Settings to send it. File a complaint with the OAIC only once 30 days have passed since the follow-up without an answer.")
 	}
 	return parts
 }

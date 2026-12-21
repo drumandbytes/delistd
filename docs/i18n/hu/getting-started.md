@@ -130,7 +130,7 @@ A „Küldés mindenkinek” azokat az adatkereskedőket keresi meg e-mailben, a
 
 Egyes adatkereskedők egy kattintandó hivatkozással vagy kitöltendő űrlappal válaszolnak. A Delistd ezeket a **Folyamat** oldalon listázza, így látja, mi vár Önre. Az [Adatkereskedői válaszok](broker-replies.md) elmagyarázza az egyes választípusok jelentését.
 
-Az Ön országa dönti el a levelet. Az EU-s és EGT-s profilok a GDPR-levelet küldik, az adatkereskedő nyelvén, ahol van fordítás. A helyi jog szerinti levéllel rendelkező mind a 19 ország, az Egyesült Királyságtól, Brazíliától és Mexikótól Törökországig, Szaúd-Arábiáig és Szingapúrig, a saját jogszabályára írt levelet kapja (a UK GDPR-levél angol nyelvű), a coloradói lakosok pedig a **Beállítások** alatt választhatják a Colorado Privacy Act levelet. A listát a [templates.md](templates.md) tartalmazza.
+Az Ön országa dönti el a levelet. Az EU-s és EGT-s profilok a GDPR-levelet küldik, az adatkereskedő nyelvén, ahol van fordítás. A helyi jog szerinti levéllel rendelkező mind a 20 ország, az Egyesült Királyságtól, Brazíliától és Mexikótól Törökországig, Szaúd-Arábiáig és Szingapúrig, a saját jogszabályára írt levelet kapja (a UK GDPR-levél angol nyelvű), a coloradói lakosok pedig a **Beállítások** alatt választhatják a Colorado Privacy Act levelet. A listát a [templates.md](templates.md) tartalmazza.
 
 Az adatkereskedők idővel újra felveszik az embereket, ezért néhány hetente ismételje meg. Ha azt szeretné, hogy a Delistd ezt automatikusan elvégezze, nyissa meg a **Beállítások > Automatizálás** oldalt, és telepítse az ütemezést.
 

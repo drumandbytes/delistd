@@ -14,7 +14,7 @@
 
 **自行设定回复的类型。** 当分类器无法判断一封回复的含义时（“We do not hold any personal data about you”“The data related to the details you provided has been deleted”），请从“需要复核”打开它，在复核页面使用 “自行设置类型”：已完成、未持有数据、需要表单、需要确认或已拒绝。该类型以完全置信度保存，标记被清除，重新扫描或 `delistd monitor --reclassify` 不会改动它，经纪商的最新请求会进入对应阶段，就像这封回复一开始就被如此分类一样（早于最新一次发送的回复不改变阶段）。命令行中可用 `delistd pipeline replies --needs-review` 列出它们，用 `delistd pipeline review <id> [--type t]` 处理其中一封。
 
-**跟进函。** 开启 `options.followup` 后，截止期限过后仍完全没有回复的经纪商，会在下一次发送时收到一封跟进函（`gdpr-followup`、`ukgdpr-followup`、`kvkk-followup`）；它在历史记录和证据报告中以该模板名称显示。任何回复，包括退信或未分类的回复，都会使下一次发送重新成为普通请求，因此请在下一个周期之前对回复分类。发出跟进函后仍然沉默的经纪商，在 `resend_after_days` 之前不会再次被询问；请改用 `delistd complaint` 起草投诉。
+**跟进函。** 开启 `options.followup` 后，截止期限过后仍完全没有回复的经纪商，会在下一次发送时收到一封跟进函（`gdpr-followup`、`ukgdpr-followup`、`kvkk-followup`、`privacyau-followup`）；它在历史记录和证据报告中以该模板名称显示。任何回复，包括退信或未分类的回复，都会使下一次发送重新成为普通请求，因此请在下一个周期之前对回复分类。发出跟进函后仍然沉默的经纪商，在 `resend_after_days` 之前不会再次被询问；请改用 `delistd complaint` 起草投诉。
 
 **精简信函。** 开启 `options.minimal_details` 后，信函只包含姓名、邮箱和国家，因此会收到更多“我们需要更多信息才能找到您”的回复。请手动补充经纪商要求的额外信息作答；这是预期的取舍，不是经纪商的错。
 

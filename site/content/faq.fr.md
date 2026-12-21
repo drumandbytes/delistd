@@ -61,7 +61,7 @@ Plus de 1 300 : 1 371 entrées à la version 3.7. 1 093 ont une adresse e-mail �
 
 ### Quelle lettre est envoyée ?
 
-Celle de votre pays : la lettre RGPD pour l'UE, l'EEE et le Royaume-Uni, et sinon le modèle que vous avez choisi. La Californie et le Colorado ont la leur (CCPA et Colorado Privacy Act), et chacun des 19 pays dotés d'une loi locale sur la protection des données, du Brésil, du Mexique et de l'Argentine au Japon, à la Turquie, à l'Arabie saoudite et à Singapour, reçoit une lettre fondée sur sa propre loi. Voir [lettres et autorités](/templates/).
+Celle de votre pays : la lettre RGPD pour l'UE, l'EEE et le Royaume-Uni, et sinon le modèle que vous avez choisi. La Californie et le Colorado ont la leur (CCPA et Colorado Privacy Act), et chacun des 20 pays dotés d'une loi locale sur la protection des données, du Brésil, du Mexique et de l'Argentine au Japon, à la Turquie, à l'Arabie saoudite et à Singapour, reçoit une lettre fondée sur sa propre loi. Voir [lettres et autorités](/templates/).
 
 ### Quelles langues sont prises en charge ?
 

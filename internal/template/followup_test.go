@@ -14,7 +14,7 @@ import (
 
 func TestFollowUpName(t *testing.T) {
 	for in, want := range map[string]string{
-		"gdpr": "gdpr-followup", "gdpr.de": "gdpr-followup", "ukgdpr": "ukgdpr-followup",
+		"gdpr": "gdpr-followup", "gdpr.de": "gdpr-followup", "ukgdpr": "ukgdpr-followup", "privacyau": "privacyau-followup",
 		"ccpa": "", "cpa": "", "generic": "", "custom": "", "lgpd": "", "gdpr-followup": "",
 	} {
 		if got := FollowUpName(in); got != want {
@@ -115,6 +115,30 @@ func TestUKGDPRFollowUp(t *testing.T) {
 	}
 	if m.Template != "ukgdpr-followup" || strings.Contains(m.Body, "<no value>") {
 		t.Errorf("template %q", m.Template)
+	}
+}
+
+// The OAIC needs a complaint to the company first (s 40(1A)), so the
+// Australian follow-up must say that it is one.
+func TestPrivacyAUFollowUp(t *testing.T) {
+	e, _ := NewEngine()
+	p := config.Profile{FirstName: "Jane", LastName: "Roe", Email: "jane@example.com", Phone: "+61 400 000 000", Country: "AU"}
+	m, err := e.RenderFollowUpAt("privacyau-followup", p, broker.Broker{Name: "Acme"}, time.Date(2026, 2, 10, 0, 0, 0, 0, time.UTC), time.Date(2026, 4, 1, 0, 0, 0, 0, time.UTC), false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, want := range []string{"10 February 2026", "1 April 2026", "This is a privacy complaint to you", "section 40(1A)", "within 30 days of this email", "APP 7.7", "APP 12.4", "APP 11.2", "Country: Australia"} {
+		if !strings.Contains(m.Body, want) {
+			t.Errorf("missing %q:\n%s", want, m.Body)
+		}
+	}
+	for _, bad := range []string{"GDPR", "14 days", "+61", "<no value>"} {
+		if strings.Contains(m.Body, bad) {
+			t.Errorf("body has %q", bad)
+		}
+	}
+	if m.Template != "privacyau-followup" || m.Subject != subjects["privacyau-followup"] {
+		t.Errorf("template %q subject %q", m.Template, m.Subject)
 	}
 }
 

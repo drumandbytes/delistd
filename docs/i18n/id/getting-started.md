@@ -130,7 +130,7 @@ Kirim ke Semua mengirim email ke broker yang menerima permintaan lewat email (le
 
 Sebagian broker menjawab dengan tautan untuk diklik atau formulir untuk diisi. Delistd mencantumkannya di halaman **Alur**, sehingga Anda dapat melihat apa yang memerlukan Anda. [Balasan broker](broker-replies.md) menjelaskan arti setiap jenis balasan.
 
-Negara Anda menentukan suratnya. Profil UE dan EEA mengirim surat GDPR, dalam bahasa broker bila terjemahannya ada. Ke-19 negara yang memiliki surat hukum lokal, dari Britania Raya, Brasil, dan Meksiko hingga Turki, Arab Saudi, dan Singapura, mendapat surat yang ditulis untuk hukum masing-masing (surat UK GDPR berbahasa Inggris), dan penduduk Colorado dapat memilih surat Colorado Privacy Act di bawah **Pengaturan**. [templates.md](templates.md) memuat daftarnya.
+Negara Anda menentukan suratnya. Profil UE dan EEA mengirim surat GDPR, dalam bahasa broker bila terjemahannya ada. Ke-20 negara yang memiliki surat hukum lokal, dari Britania Raya, Brasil, dan Meksiko hingga Turki, Arab Saudi, dan Singapura, mendapat surat yang ditulis untuk hukum masing-masing (surat UK GDPR berbahasa Inggris), dan penduduk Colorado dapat memilih surat Colorado Privacy Act di bawah **Pengaturan**. [templates.md](templates.md) memuat daftarnya.
 
 Broker mendaftarkan ulang orang dari waktu ke waktu, jadi ulangi setiap beberapa minggu. Agar Delistd melakukannya secara otomatis, buka **Pengaturan → Otomatisasi** dan pasang jadwalnya.
 

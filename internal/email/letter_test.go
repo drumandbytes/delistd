@@ -57,6 +57,8 @@ func TestChooseLetter(t *testing.T) {
 		{"ccpa has no follow-up", "ccpa", true, func(t *testing.T, s *history.Store) { send(t, s, "ccpa", 60*day) }, "ccpa", 0},
 		{"generic has none", "generic", true, func(t *testing.T, s *history.Store) { send(t, s, "generic", 60*day) }, "generic", 0},
 		{"UK letter gets the UK follow-up", "ukgdpr", true, func(t *testing.T, s *history.Store) { send(t, s, "ukgdpr", 33*day) }, "ukgdpr-followup", 33 * day},
+		{"Australian letter before day 30", "privacyau", true, func(t *testing.T, s *history.Store) { send(t, s, "privacyau", 29*day) }, "privacyau", 0},
+		{"Australian letter gets the Australian follow-up", "privacyau", true, func(t *testing.T, s *history.Store) { send(t, s, "privacyau", 31*day) }, "privacyau-followup", 31 * day},
 		{"kvkk follow-up at day 52", "kvkk", true, func(t *testing.T, s *history.Store) { send(t, s, "kvkk", 52*day) }, "kvkk-followup", 52 * day},
 		{"kvkk follow-up at day 53", "kvkk", true, func(t *testing.T, s *history.Store) { send(t, s, "kvkk", 53*day) }, "kvkk-followup", 53 * day},
 		{"kvkk past day 53 sends a new request", "kvkk", true, func(t *testing.T, s *history.Store) { send(t, s, "kvkk", 54*day) }, "kvkk", 0},
