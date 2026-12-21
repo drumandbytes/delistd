@@ -55,7 +55,7 @@ func pageStrings(t *testing.T) []string {
 		// shown on the account composer after a send whose history row was lost
 		"Sent. The history could not be saved; do not send it again.",
 		"Use my country's own law letter",
-		"When the template above is gdpr, profiles in the United Kingdom, Brazil, Mexico, Argentina, South Africa, Japan, South Korea, Turkey, Russia, mainland China, Taiwan, Hong Kong, Malaysia, Indonesia, Vietnam, Saudi Arabia, the United Arab Emirates, Egypt and Singapore send the letter written for their own law (the UK GDPR for the United Kingdom). Untick to keep the GDPR letter."} {
+		"When the template above is gdpr, profiles in the United Kingdom, Brazil, Mexico, Argentina, South Africa, Japan, South Korea, Turkey, Russia, mainland China, Taiwan, Hong Kong, Australia, Malaysia, Indonesia, Vietnam, Saudi Arabia, the United Arab Emirates, Egypt and Singapore send the letter written for their own law (the UK GDPR for the United Kingdom). Untick to keep the GDPR letter."} {
 		seen[k] = true
 	}
 	for _, frag := range goFragments() {
@@ -107,6 +107,7 @@ func goFragments() []string {
 		// complaint.Warnings, the zip's READ-ME-FIRST.txt (plain text, translated per part)
 		"<p>{} does not take a complaint without your postal address, and your profile has none. Add it to the profile and generate the complaints again, or write it into the letters by hand before sending.</p>",
 		"<p>The Personal Data Protection Board (KVKK article 14) takes a complaint within 30 days of the day you learned the controller's answer, and in any case no later than 60 days after your application. If the controller never answered, wait until its 30 days have run out and file between day 31 and day 60. A request sent more than 60 days ago can no longer be complained about; send a new request first.</p>",
+		"<p>The Australian regulator (OAIC) generally requires you to complain to the company first and give it 30 days to respond. Delistd's Australian follow-up letter is that complaint; turn on follow-up letters in Settings to send it. File a complaint with the OAIC only once 30 days have passed since the follow-up without an answer.</p>",
 		"<p>The Japanese PPC takes complaints about businesses by telephone only (03-6457-9849, in Japanese, weekdays 9:30-17:30) and does not accept them by email, post or in person. The Japanese file is a set of notes to read out on that call, not a letter to send.</p>",
 		`<strong>Could not file the reply:</strong>`,
 		`<span class="text-success text-sm"><strong>Filed under 1.</strong> Classified as 1.</span>`,

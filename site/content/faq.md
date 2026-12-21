@@ -61,7 +61,7 @@ Over 1,300: 1,371 entries at version 3.7. 1,093 have an email address Delistd se
 
 ### Which letter is sent?
 
-The one for your country: the GDPR letter for the EU, EEA and UK, with your chosen template otherwise. California and Colorado have their own (CCPA and the Colorado Privacy Act), and each of the 19 countries with a local data-protection law, from Brazil, Mexico and Argentina to Japan, Turkey, Saudi Arabia and Singapore, gets a letter for its own law. See [letters and authorities](/templates/).
+The one for your country: the GDPR letter for the EU, EEA and UK, with your chosen template otherwise. California and Colorado have their own (CCPA and the Colorado Privacy Act), and each of the 20 countries with a local data-protection law, from Brazil, Mexico and Argentina to Japan, Turkey, Saudi Arabia and Singapore, gets a letter for its own law. See [letters and authorities](/templates/).
 
 ### Which languages does it support?
 

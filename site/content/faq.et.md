@@ -61,7 +61,7 @@ Ei. See saadab taotlusi oma nimekirjas olevatele vahendajatele. See ei otsi veeb
 
 ### Milline kiri saadetakse?
 
-Teie riigile vastav: GDPR-i kiri ELi, EMP ja Ühendkuningriigi jaoks, mujal teie valitud mall. Californial ja Coloradol on omad (CCPA ja Colorado privaatsusseadus) ning kõik 19 riiki, millel on oma andmekaitseseadus, Brasiiliast, Mehhikost ja Argentinast Jaapani, Türgi, Saudi Araabia ja Singapurini, saavad kirja oma seaduse alusel. Vaadake [kirju ja asutusi](/templates/).
+Teie riigile vastav: GDPR-i kiri ELi, EMP ja Ühendkuningriigi jaoks, mujal teie valitud mall. Californial ja Coloradol on omad (CCPA ja Colorado privaatsusseadus) ning kõik 20 riiki, millel on oma andmekaitseseadus, Brasiiliast, Mehhikost ja Argentinast Jaapani, Türgi, Saudi Araabia ja Singapurini, saavad kirja oma seaduse alusel. Vaadake [kirju ja asutusi](/templates/).
 
 ### Milliseid keeli see toetab?
 

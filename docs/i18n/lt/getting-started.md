@@ -129,7 +129,7 @@ Tada Delistd pasiūlo išsiųsti **bandomąjį laišką** jums pačiam. Spustel�
 
 Kai kurie tarpininkai atsako nuoroda, kurią reikia spustelėti, arba forma, kurią reikia užpildyti. Delistd išvardija juos puslapyje **Eiga**, kad matytumėte, ko reikia iš jūsų. [Tarpininkų atsakymai](broker-replies.md) paaiškina, ką reiškia kiekvienas atsakymo tipas.
 
-Jūsų šalis lemia laišką. ES ir EEE profiliai siunčia BDAR laišką, o jei yra vertimas, tarpininko kalba. 19 šalių, turinčių vietos teisės laišką (nuo Jungtinės Karalystės, Brazilijos ir Meksikos iki Turkijos, Saudo Arabijos ir Singapūro), gauna laišką, parašytą pagal jų pačių įstatymus (UK GDPR laiškas anglų kalba), o Kolorado gyventojai gali pasirinkti Colorado Privacy Act laišką skiltyje **Nustatymai**. Sąrašas pateiktas [templates.md](templates.md).
+Jūsų šalis lemia laišką. ES ir EEE profiliai siunčia BDAR laišką, o jei yra vertimas, tarpininko kalba. 20 šalių, turinčių vietos teisės laišką (nuo Jungtinės Karalystės, Brazilijos ir Meksikos iki Turkijos, Saudo Arabijos ir Singapūro), gauna laišką, parašytą pagal jų pačių įstatymus (UK GDPR laiškas anglų kalba), o Kolorado gyventojai gali pasirinkti Colorado Privacy Act laišką skiltyje **Nustatymai**. Sąrašas pateiktas [templates.md](templates.md).
 
 Tarpininkai laikui bėgant vėl įtraukia žmones į sąrašus, todėl kartokite kas kelias savaites. Kad Delistd tai darytų automatiškai, atidarykite **Nustatymai → Automatizavimas** ir įdiekite tvarkaraštį.
 

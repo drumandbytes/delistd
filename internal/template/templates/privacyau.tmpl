@@ -1,0 +1,29 @@
+Dear Privacy Officer of {{.BrokerName}},
+
+I make the requests below under the Australian Privacy Principles (APPs) in Schedule 1 to the Privacy Act 1988 (Cth) (the Act), to the extent the Act applies to you. The Act has no general right to erasure and I do not claim one.
+
+MY DETAILS
+{{template "details" (details . "Name: " "Also known as: " "Email: " "Other email addresses I have used: " "Phone: " "Other phone numbers: " "Address: " "City or suburb: " "State or territory: " "Postcode: " "Country: " "Previous addresses: " "Date of birth: ")}}
+
+WHAT I REQUEST
+1. Direct marketing (APP 7.6): do not send me direct marketing communications, and do not use or disclose my personal information to facilitate direct marketing by other organisations.
+2. Source (APP 7.6(e)): tell me where you obtained my personal information.
+3. Access (APP 12.1): give me access to the personal information you hold about me, by sending a copy to {{.Email}}. Please also tell me which organisations you have disclosed it to.
+4. Consent: I withdraw any consent I have given to the collection, use or disclosure of my personal information. This includes consent to its use or disclosure for a purpose other than the one it was collected for (APP 6.1(a)), to the collection of sensitive information (APP 3.3(a)) and to disclosure to overseas recipients (APP 8.2(b)). Please stop any collection, use or disclosure that relies on it.
+5. Destruction (APP 11.2): once you have given me access, take reasonable steps to destroy or de-identify the personal information about me that you no longer need for any purpose for which the APPs allow you to use or disclose it, unless an Australian law or a court or tribunal order requires you to retain it. Where you have a choice, I ask you to destroy it. If you keep any of it, tell me which information and why.
+6. Confirm in writing what you have done.
+
+HOW THE ACT APPLIES
+- Annual turnover of $3,000,000 or less does not by itself exempt a business that trades in personal information. Under section 6D(4)(c) and (d), a business that discloses personal information about an individual to anyone else for a benefit, service or advantage, or provides one to collect it from anyone else, is not a small business operator, subject to section 6D(7) and (8).
+- The Act also covers organisations outside Australia that carry on business in Australia (section 5B).
+- If you are a credit reporting body, requests 1 to 5 do not cover credit reporting information, to which the APPs do not apply (section 20A(2)). They cover all other personal information you hold about me.
+
+Please act and reply within 30 days. The APPs require an organisation to act on requests 1 to 3 within a reasonable period (APP 7.7 and APP 12.4) and set no number of days. Guidance from the Office of the Australian Information Commissioner (OAIC) treats 30 days as a reasonable period in most cases. You must not charge me for making these requests, or for giving effect to requests 1 and 2 (APP 7.7 and APP 12.8). Any charge for giving access must not be excessive (APP 12.8). If you intend to charge one, please tell me the amount first. If you refuse access, APP 12.9 requires a written notice with your reasons and how I can complain.
+
+If you do not act on these requests within that time, please treat this letter as my complaint to you about that. I may then complain to the OAIC under section 36.
+
+If you need more information to verify my identity or locate my records, reply to {{.Email}}.
+
+Yours faithfully,
+{{.FullName}}
+{{.Date}}

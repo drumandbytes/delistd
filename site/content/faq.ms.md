@@ -61,7 +61,7 @@ Lebih 1,300: 1,371 entri pada versi 3.7. 1,093 mempunyai alamat e-mel yang menja
 
 ### Surat yang manakah dihantar?
 
-Surat untuk negara anda: surat GDPR untuk EU, EEA dan UK, dengan templat pilihan anda untuk selainnya. California dan Colorado mempunyai surat sendiri (CCPA dan Colorado Privacy Act), dan setiap daripada 19 negara yang mempunyai undang-undang perlindungan data tempatan, dari Brazil, Mexico dan Argentina hingga Jepun, Turki, Arab Saudi dan Singapura, mendapat surat untuk undang-undang mereka sendiri. Lihat [surat dan pihak berkuasa](/templates/).
+Surat untuk negara anda: surat GDPR untuk EU, EEA dan UK, dengan templat pilihan anda untuk selainnya. California dan Colorado mempunyai surat sendiri (CCPA dan Colorado Privacy Act), dan setiap daripada 20 negara yang mempunyai undang-undang perlindungan data tempatan, dari Brazil, Mexico dan Argentina hingga Jepun, Turki, Arab Saudi dan Singapura, mendapat surat untuk undang-undang mereka sendiri. Lihat [surat dan pihak berkuasa](/templates/).
 
 ### Bahasa apakah yang disokong?
 

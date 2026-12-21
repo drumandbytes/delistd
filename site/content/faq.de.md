@@ -61,7 +61,7 @@ Mehr als 1.300: 1.371 Einträge in Version 3.7. 1.093 haben eine E-Mail-Adresse,
 
 ### Welches Schreiben wird gesendet?
 
-Das für Ihr Land: das DSGVO-Schreiben für die EU, den EWR und das Vereinigte Königreich, sonst die von Ihnen gewählte Vorlage. Kalifornien und Colorado haben eigene Schreiben (CCPA und Colorado Privacy Act), und jedes der 19 Länder mit einem lokalen Datenschutzgesetz, von Brasilien, Mexiko und Argentinien bis Japan, der Türkei, Saudi-Arabien und Singapur, erhält ein Schreiben nach seinem eigenen Recht. Siehe [Schreiben und Behörden](/templates/).
+Das für Ihr Land: das DSGVO-Schreiben für die EU, den EWR und das Vereinigte Königreich, sonst die von Ihnen gewählte Vorlage. Kalifornien und Colorado haben eigene Schreiben (CCPA und Colorado Privacy Act), und jedes der 20 Länder mit einem lokalen Datenschutzgesetz, von Brasilien, Mexiko und Argentinien bis Japan, der Türkei, Saudi-Arabien und Singapur, erhält ein Schreiben nach seinem eigenen Recht. Siehe [Schreiben und Behörden](/templates/).
 
 ### Welche Sprachen werden unterstützt?
 

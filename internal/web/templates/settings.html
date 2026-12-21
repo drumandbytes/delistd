@@ -183,7 +183,7 @@
                     {{range .OptionsBefore}}{{template "partials/opt.html" .}}{{end}}
                     {{if .LocalLaw}}<label class="flex gap-2 items-start text-secondary">
                         <input type="checkbox" name="local_law" value="1" class="mt-1"{{if not .Config.Options.NoLocalLaw}} checked{{end}}>
-                        <span>Use my country's own law letter <span class="block text-muted text-xs">When the template above is gdpr, profiles in the United Kingdom, Brazil, Mexico, Argentina, South Africa, Japan, South Korea, Turkey, Russia, mainland China, Taiwan, Hong Kong, Malaysia, Indonesia, Vietnam, Saudi Arabia, the United Arab Emirates, Egypt and Singapore send the letter written for their own law (the UK GDPR for the United Kingdom). Untick to keep the GDPR letter.</span></span>
+                        <span>Use my country's own law letter <span class="block text-muted text-xs">When the template above is gdpr, profiles in the United Kingdom, Brazil, Mexico, Argentina, South Africa, Japan, South Korea, Turkey, Russia, mainland China, Taiwan, Hong Kong, Australia, Malaysia, Indonesia, Vietnam, Saudi Arabia, the United Arab Emirates, Egypt and Singapore send the letter written for their own law (the UK GDPR for the United Kingdom). Untick to keep the GDPR letter.</span></span>
                     </label>{{end}}
                     <label class="flex gap-2 items-start text-secondary">
                         <input type="checkbox" name="minimal_details" value="1" class="mt-1"{{if .Config.Options.MinimalDetails}} checked{{end}}>
@@ -191,7 +191,7 @@
                     </label>
                     <label class="flex gap-2 items-start text-secondary">
                         <input type="checkbox" name="followup" value="1" class="mt-1"{{if .Config.Options.FollowUp}} checked{{end}}>
-                        <span>Send a follow-up letter when a broker never replies <span class="block text-muted text-xs">Once the legal deadline of a GDPR, UK GDPR or Turkish KVKK request has passed with no reply at all, the next email to that broker is a short follow-up that refers to the earlier request and asks for an answer within 14 days (7 days for a Turkish KVKK request), instead of a repeat. Each request is followed up once; after that, silence is a matter for a complaint.</span></span>
+                        <span>Send a follow-up letter when a broker never replies <span class="block text-muted text-xs">Once the legal deadline of a GDPR, UK GDPR or Turkish KVKK request has passed with no reply at all, the next email to that broker is a short follow-up that refers to the earlier request and asks for an answer within 14 days (7 days for a Turkish KVKK request), instead of a repeat. Each request is followed up once; after that, silence is a matter for a complaint. An Australian Privacy Act request is followed up after 30 days: that letter is a formal complaint to the company, which the regulator (OAIC) generally requires first, and it gives 30 days to answer.</span></span>
                     </label>
                     <input type="hidden" name="english_copy_form" value="1">
                     <label class="flex gap-2 items-start text-secondary">

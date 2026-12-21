@@ -61,7 +61,7 @@ Ponad 1300: 1371 wpisów w wersji 3.7. 1093 ma adres e-mail, na który Delistd w
 
 ### Które pismo jest wysyłane?
 
-Właściwe dla kraju użytkownika: pismo RODO dla UE, EOG i Wielkiej Brytanii, a w pozostałych przypadkach wybrany szablon. Kalifornia i Kolorado mają własne pisma (CCPA i Colorado Privacy Act), a każdy z 19 krajów z własnym prawem o ochronie danych, od Brazylii, Meksyku i Argentyny po Japonię, Turcję, Arabię Saudyjską i Singapur, dostaje pismo oparte na własnym prawie. Zobacz [pisma i organy](/templates/).
+Właściwe dla kraju użytkownika: pismo RODO dla UE, EOG i Wielkiej Brytanii, a w pozostałych przypadkach wybrany szablon. Kalifornia i Kolorado mają własne pisma (CCPA i Colorado Privacy Act), a każdy z 20 krajów z własnym prawem o ochronie danych, od Brazylii, Meksyku i Argentyny po Japonię, Turcję, Arabię Saudyjską i Singapur, dostaje pismo oparte na własnym prawie. Zobacz [pisma i organy](/templates/).
 
 ### Jakie języki są obsługiwane?
 

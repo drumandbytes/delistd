@@ -61,7 +61,7 @@ Vairāk nekā 1300: versijā 3.7 ir 1371 ieraksti. 1093 ir e-pasta adrese, uz ku
 
 ### Kura vēstule tiek sūtīta?
 
-Jūsu valstij atbilstošā: VDAR vēstule ES, EEZ un Apvienotajai Karalistei, citur jūsu izvēlētā veidne. Kalifornijai un Kolorādo ir savas vēstules (CCPA un Colorado Privacy Act), un katra no 19 valstīm ar vietējo datu aizsardzības likumu (no Brazīlijas, Meksikas un Argentīnas līdz Japānai, Turcijai, Saūda Arābijai un Singapūrai) saņem vēstuli pēc sava likuma. Skatiet [vēstules un iestādes](/templates/).
+Jūsu valstij atbilstošā: VDAR vēstule ES, EEZ un Apvienotajai Karalistei, citur jūsu izvēlētā veidne. Kalifornijai un Kolorādo ir savas vēstules (CCPA un Colorado Privacy Act), un katra no 20 valstīm ar vietējo datu aizsardzības likumu (no Brazīlijas, Meksikas un Argentīnas līdz Japānai, Turcijai, Saūda Arābijai un Singapūrai) saņem vēstuli pēc sava likuma. Skatiet [vēstules un iestādes](/templates/).
 
 ### Kādas valodas tiek atbalstītas?
 

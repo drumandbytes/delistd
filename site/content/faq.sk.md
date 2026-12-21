@@ -61,7 +61,7 @@ Viac ako 1 300: 1 371 záznamov vo verzii 3.7. 1 093 má e-mailovú adresu, na k
 
 ### Ktorý list sa odosiela?
 
-Ten, ktorý patrí k vašej krajine: list podľa GDPR pre EÚ, EHP a Spojené kráľovstvo, inak šablóna, ktorú si zvolíte. Kalifornia a Colorado majú vlastné listy (CCPA a Colorado Privacy Act) a každá z 19 krajín s miestnym zákonom o ochrane údajov, od Brazílie, Mexika a Argentíny po Japonsko, Turecko, Saudskú Arábiu a Singapur, dostane list podľa vlastného zákona. Pozrite si [listy a úrady](/templates/).
+Ten, ktorý patrí k vašej krajine: list podľa GDPR pre EÚ, EHP a Spojené kráľovstvo, inak šablóna, ktorú si zvolíte. Kalifornia a Colorado majú vlastné listy (CCPA a Colorado Privacy Act) a každá z 20 krajín s miestnym zákonom o ochrane údajov, od Brazílie, Mexika a Argentíny po Japonsko, Turecko, Saudskú Arábiu a Singapur, dostane list podľa vlastného zákona. Pozrite si [listy a úrady](/templates/).
 
 ### Ktoré jazyky podporuje?
 

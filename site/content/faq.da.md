@@ -61,7 +61,7 @@ Over 1.300: 1.371 poster i version 3.7. 1.093 har en e-mailadresse, som Delistd 
 
 ### Hvilket brev sendes?
 
-Det, der gælder for dit land: GDPR-brevet for EU, EØS og Storbritannien, ellers den skabelon, du har valgt. Californien og Colorado har deres egne (CCPA og Colorado Privacy Act), og hvert af de 19 lande med en lokal databeskyttelseslov, fra Brasilien, Mexico og Argentina til Japan, Tyrkiet, Saudi-Arabien og Singapore, får et brev efter sin egen lov. Se [breve og myndigheder](/templates/).
+Det, der gælder for dit land: GDPR-brevet for EU, EØS og Storbritannien, ellers den skabelon, du har valgt. Californien og Colorado har deres egne (CCPA og Colorado Privacy Act), og hvert af de 20 lande med en lokal databeskyttelseslov, fra Brasilien, Mexico og Argentina til Japan, Tyrkiet, Saudi-Arabien og Singapore, får et brev efter sin egen lov. Se [breve og myndigheder](/templates/).
 
 ### Hvilke sprog understøtter det?
 
