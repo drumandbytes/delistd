@@ -13728,3 +13728,19 @@ brokers:
       region: global
       category: marketing
       notes: Yahoo Privacy Dashboard linked from its privacy policy (2026-12-21). The policy also names YahooGDPRrepresentative@mhc.ie as its EEA representative; not used as the send address because it is a representative, not the controller. On the IAB Europe vendor list.
+    - id: zeil
+      name: ZEIL Limited
+      email: privacy@zeil.com
+      website: https://www.zeil.com/
+      region: global
+      category: data-intermediary
+      notes: 'Address published at https://www.zeil.com/legal/privacy (2026-12-21): its policy says candidate profiles shown to employers on Talent Seeker are built from third-party sources, and gives privacy@zeil.com and a DSAR form as the way to opt out. Listed in the Oregon and Texas data broker registries.'
+    - id: acces-credit
+      name: Accès Crédit
+      email: rprp@accescredit.ca
+      website: https://www.accescredit.ca/
+      region: global
+      category: financial-b2b
+      notes: 'Privacy officer address (rprp@) published on https://www.accescredit.ca/ (2026-12-21). Listed in the Commission d''accès à l''information du Québec register of personal information agents. Scope: Quebec'
+      countries:
+        - CA
