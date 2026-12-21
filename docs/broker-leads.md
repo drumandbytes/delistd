@@ -12,7 +12,7 @@ Companies another open-source opt-out list had that `data/brokers.yaml` lacked o
 
 ## Could not be read from here
 
-CourtRec, PropertyRec, PropertyRecord, PublicRecords.info and PublicRecords.us were behind a CloudFront country block; read from a US connection on 2026-12-21 and added as form-only entries (the only mailbox on their pages is for disability access). Still behind a Cloudflare challenge: Drunk Drivers, Beacon Territory, Riesgo Online; a person has to pass it in a browser. A third-party guide is not a source.
+CourtRec, PropertyRec, PropertyRecord, PublicRecords.info and PublicRecords.us were behind a CloudFront country block; read from a US connection on 2026-12-21 and added as form-only entries (the only mailbox on their pages is for disability access). Drunk Drivers (form only) and Beacon Territory (privacy@ plus form) were read after the Cloudflare check was passed in a browser and added. Riesgo Online still shows the challenge in a real Chrome. A third-party guide is not a source.
 
 ## Oregon and Texas registry rows not added
 
