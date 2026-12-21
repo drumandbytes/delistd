@@ -7,6 +7,7 @@ What you give up in exchange: Delistd does not scan the web for where your data 
 Prices, coverage numbers and refund terms change, so they live on the website with sources and a checked date, not here:
 
 - [Comparison hub](https://delistd.dev/compare/): one table covering ten services.
+- [Open-source tools](https://delistd.dev/compare/#open-source-tools): a second table covering f*ck data brokers and OpenOptOut, read from each project's own README, licence and package files. Re-read them and update the date in the text when you change it.
 - Per-service pages at `https://delistd.dev/compare/<service>/` (incogni, deleteme, optery, privacy-bee, onerep, aura, cloaked, kanary, easyoptouts, privacyduck).
 
 The pages are in `site/content/compare/`. Take vendor facts from the vendor's own pages, say what each count measures, and set `last_checked` in the front matter when you re-read them. If you spot an error, [open an issue](https://github.com/drumandbytes/delistd/issues).
