@@ -5,7 +5,7 @@
 ## Start here
 
 - [Home]({{ "/" | absURL }}): what Delistd is and how it compares with paid removal services
-- [Delistd vs paid data removal services]({{ "/compare/" | absURL }}): price, data custody, what each coverage number counts and when a paid service is the better choice
+- [Delistd vs paid and open-source removal tools]({{ "/compare/" | absURL }}): price, data custody, what each coverage number counts, how Delistd differs from f*ck data brokers and OpenOptOut, and when a paid service is the better choice
 {{ range where .Site.RegularPages "Section" "compare" }}- [{{ .Title }}]({{ .Permalink }}): {{ .Description }}
 {{ end }}
 - [FAQ]({{ "/faq/" | absURL }}): common questions about what Delistd does, what it needs from you and what to expect
