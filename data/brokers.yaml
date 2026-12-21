@@ -13679,3 +13679,12 @@ brokers:
       region: us
       category: people-search
       notes: Remove My Info form linked from https://drunkdrivers.org/privacy-policy/ (2026-12-21); no email address on the page. Its policy says it does not sell personal information. Form not submitted.
+    - id: riesgo-online
+      name: Riesgo Online
+      email: info@riesgoonline.com
+      website: https://riesgoonline.com/
+      region: global
+      category: financial-b2b
+      notes: 'Address published at https://riesgoonline.com/legal (2026-12-21) for access, rectification and erasure requests under Argentina''s Law 25.326, with forms on the same page. Commercial and credit reports on Argentine residents, including BCRA debtor data. Scope: Argentina'
+      countries:
+        - AR

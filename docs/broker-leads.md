@@ -8,11 +8,11 @@ Companies another open-source opt-out list had that `data/brokers.yaml` lacked o
 
 - **No country statement on its own pages (scope unknown, so adding it unscoped would mail every profile):** Justdial (India), List SA (South Africa), Person Lookup (Australia), iD4me (Australia/NZ), Dateas (Argentina/Paraguay). Address and form are confirmed for each; find a page that names the market, then add with `countries:`.
 - **No evidence it holds personal profiles:** B2BHint (company data lookup; contact hello@b2bhint.com).
-- **Address not on its own pages:** Aimon is confirmed (dpo@aimon.it, privacy PDF) and added; Clever Big Data, Riesgo Online (info@riesgoonline.com, Cloudflare-blocked), Leadit Online Nordic, Kerko, Local Crime News (phone, fax and web form only; no email) still need a source.
+- **Address not on its own pages:** Aimon is confirmed (dpo@aimon.it, privacy PDF) and added; Clever Big Data, Leadit Online Nordic, Kerko, Local Crime News (phone, fax and web form only; no email) still need a source.
 
 ## Could not be read from here
 
-CourtRec, PropertyRec, PropertyRecord, PublicRecords.info and PublicRecords.us were behind a CloudFront country block; read from a US connection on 2026-12-21 and added as form-only entries (the only mailbox on their pages is for disability access). Drunk Drivers (form only) and Beacon Territory (privacy@ plus form) were read after the Cloudflare check was passed in a browser and added. Riesgo Online still shows the challenge in a real Chrome. A third-party guide is not a source.
+CourtRec, PropertyRec, PropertyRecord, PublicRecords.info and PublicRecords.us were behind a CloudFront country block; read from a US connection on 2026-12-21 and added as form-only entries (the only mailbox on their pages is for disability access). Drunk Drivers (form only) and Beacon Territory (privacy@ plus form) were read after the Cloudflare check was passed in a browser and added. Riesgo Online (info@riesgoonline.com, Argentine Law 25.326) was read in a real Chrome and added. A third-party guide is not a source.
 
 ## Oregon and Texas registry rows not added
 
