@@ -125,7 +125,7 @@ Delistd tarjoaa sitten **testisähköpostin** lähettämistä itsellesi. Napsaut
 2. Napsauta **Lähetä kaikille**. Delistd lähettää enintään 450 sähköpostia päivässä (hieman Gmailin rajan alle) ja jatkaa seuraavalla ajokerralla, kunnes kaikkiin välittäjiin on otettu yhteyttä.
 3. Anna sen olla muutama päivä. **Kojelauta** näyttää, ketkä ovat vastanneet ja mikä vaatii sinua.
 
-**Lähetä kaikille** lähettää sähköpostia välittäjille, jotka ottavat pyyntöjä vastaan sähköpostitse (yli 1 000 listan yli 1 300 välittäjästä). Loput hyväksyvät vain opt-out-lomakkeen omalla sivustollaan; **Tietovälittäjät**-sivu merkitsee ne ja linkittää lomakkeen, ja täytät ne itse.
+**Lähetä kaikille** lähettää sähköpostia välittäjille, jotka ottavat pyyntöjä vastaan sähköpostitse (yli 1 000 listan yli 1 400 välittäjästä). Loput hyväksyvät vain opt-out-lomakkeen omalla sivustollaan; **Tietovälittäjät**-sivu merkitsee ne ja linkittää lomakkeen, ja täytät ne itse.
 
 Jotkut välittäjät vastaavat napsautettavalla linkillä tai täytettävällä lomakkeella. Delistd listaa nämä **Putki**-sivulle, jotta näet, mikä vaatii sinua. [Välittäjien vastaukset](broker-replies.md) selittää, mitä kukin vastaustyyppi tarkoittaa.
 
@@ -135,7 +135,7 @@ Välittäjät listaavat ihmisiä uudelleen ajan myötä, joten toista muutaman v
 
 ## Käsin lähettäminen
 
-Kun Ohita-vaihtoehto on valittu, Delistd ei koskaan lähetä mitään. **Tietovälittäjät**-sivulla jokaisella välittäjällä on **Sähköposti**-linkki, joka näyttää lähetysvalmiin viestin ja **Avaa sähköpostisovelluksessa** -painikkeen. Lähetä se tavallisesta sähköpostisovelluksestasi ja paina sitten **Merkitse lähetetyksi**, jotta Delistd seuraa sitä. Se on hitaampaa yli 1 300 välittäjälle, joten moni käyttää sitä muutamalle tärkeälle ja antaa Delistdin lähettää loput.
+Kun Ohita-vaihtoehto on valittu, Delistd ei koskaan lähetä mitään. **Tietovälittäjät**-sivulla jokaisella välittäjällä on **Sähköposti**-linkki, joka näyttää lähetysvalmiin viestin ja **Avaa sähköpostisovelluksessa** -painikkeen. Lähetä se tavallisesta sähköpostisovelluksestasi ja paina sitten **Merkitse lähetetyksi**, jotta Delistd seuraa sitä. Se on hitaampaa yli 1 400 välittäjälle, joten moni käyttää sitä muutamalle tärkeälle ja antaa Delistdin lähettää loput.
 
 ## Vianmääritys
 

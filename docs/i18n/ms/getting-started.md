@@ -125,7 +125,7 @@ Delistd kemudian menawarkan untuk menghantar **e-mel ujian** kepada anda sendiri
 2. Klik **Hantar kepada Semua**. Delistd menghantar sehingga 450 e-mel sehari (sedikit di bawah had Gmail) dan menyambung pada larian seterusnya sehingga setiap broker dihubungi.
 3. Tunggu beberapa hari. **Papan Pemuka** menunjukkan siapa yang membalas dan apa yang memerlukan tindakan anda.
 
-Hantar kepada Semua menghantar e-mel kepada broker yang menerima permintaan melalui e-mel (lebih 1,000 daripada 1,300+ dalam senarai). Selebihnya hanya menerima borang penyingkiran di laman mereka sendiri; halaman **Broker** menandakannya dan memaut borang itu, dan anda melengkapkannya sendiri.
+Hantar kepada Semua menghantar e-mel kepada broker yang menerima permintaan melalui e-mel (lebih 1,000 daripada 1,400+ dalam senarai). Selebihnya hanya menerima borang penyingkiran di laman mereka sendiri; halaman **Broker** menandakannya dan memaut borang itu, dan anda melengkapkannya sendiri.
 
 Sesetengah broker menjawab dengan pautan untuk diklik atau borang untuk diisi. Delistd menyenaraikannya pada halaman **Aliran Kerja**, supaya anda boleh melihat apa yang memerlukan tindakan anda. [Balasan broker](broker-replies.md) menerangkan maksud setiap jenis balasan.
 
@@ -135,7 +135,7 @@ Broker menyenaraikan semula orang dari semasa ke semasa, jadi ulang setiap beber
 
 ## Menghantar secara manual
 
-Dengan pilihan Langkau dipilih, Delistd tidak pernah menghantar apa-apa. Pada halaman **Broker**, setiap broker mempunyai pautan **E-mel** yang menunjukkan mesej sedia hantar dengan butang **Buka dalam aplikasi mel**. Hantar daripada aplikasi mel biasa anda, kemudian tekan **Tandakan dihantar** supaya Delistd menjejaknya. Ia lebih perlahan untuk 1,300+ broker, jadi ramai orang menggunakannya untuk segelintir yang penting dan membiarkan Delistd menghantar selebihnya.
+Dengan pilihan Langkau dipilih, Delistd tidak pernah menghantar apa-apa. Pada halaman **Broker**, setiap broker mempunyai pautan **E-mel** yang menunjukkan mesej sedia hantar dengan butang **Buka dalam aplikasi mel**. Hantar daripada aplikasi mel biasa anda, kemudian tekan **Tandakan dihantar** supaya Delistd menjejaknya. Ia lebih perlahan untuk 1,400+ broker, jadi ramai orang menggunakannya untuk segelintir yang penting dan membiarkan Delistd menghantar selebihnya.
 
 ## Penyelesaian masalah
 

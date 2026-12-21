@@ -125,7 +125,7 @@ Delistd býðst þá til að senda **prófunarpóst** til þín. Smelltu á þa�
 2. Smelltu á **Senda til allra**. Delistd sendir allt að 450 tölvupósta á dag (rétt undir mörkum Gmail) og heldur áfram í næstu keyrslu þar til haft hefur verið samband við alla gagnamiðlara.
 3. Láttu það í friði í nokkra daga. **Stjórnborð** sýnir hverjir svöruðu og hvað krefst þín.
 
-„Senda til allra“ sendir tölvupóst til gagnamiðlara sem taka við beiðnum í tölvupósti (yfir 1.000 af þeim 1.300+ sem eru á listanum). Hinir taka aðeins við afþökkunareyðublaði á eigin vef; síðan **Gagnamiðlarar** merkir þá og tengir á eyðublaðið, og þú fyllir þau út sjálf(ur).
+„Senda til allra“ sendir tölvupóst til gagnamiðlara sem taka við beiðnum í tölvupósti (yfir 1.000 af þeim 1.400+ sem eru á listanum). Hinir taka aðeins við afþökkunareyðublaði á eigin vef; síðan **Gagnamiðlarar** merkir þá og tengir á eyðublaðið, og þú fyllir þau út sjálf(ur).
 
 Sumir gagnamiðlarar svara með tengli til að smella á eða eyðublaði til að fylla út. Delistd telur þetta upp á síðunni **Ferli**, svo þú sjáir hvað krefst þín. [Svör gagnamiðlara](broker-replies.md) útskýrir hvað hver tegund svars þýðir.
 
@@ -135,7 +135,7 @@ Gagnamiðlarar skrá fólk aftur með tímanum, svo endurtaktu á nokkurra vikna
 
 ## Að senda í höndunum
 
-Með valkostinn „Sleppa“ valinn sendir Delistd aldrei neitt. Á síðunni **Gagnamiðlarar** er hjá hverjum gagnamiðlara tengillinn **Tölvupóstur** sem sýnir tilbúna skeytið með hnappnum **Opna í póstforriti**. Sendu það úr venjulega póstforritinu þínu og ýttu svo á **Merkja sem sent** svo Delistd haldi utan um það. Það er hægara fyrir yfir 1.300 gagnamiðlara, og því nota margir það fyrir fáeina mikilvæga og láta Delistd senda afganginn.
+Með valkostinn „Sleppa“ valinn sendir Delistd aldrei neitt. Á síðunni **Gagnamiðlarar** er hjá hverjum gagnamiðlara tengillinn **Tölvupóstur** sem sýnir tilbúna skeytið með hnappnum **Opna í póstforriti**. Sendu það úr venjulega póstforritinu þínu og ýttu svo á **Merkja sem sent** svo Delistd haldi utan um það. Það er hægara fyrir yfir 1.400 gagnamiðlara, og því nota margir það fyrir fáeina mikilvæga og láta Delistd senda afganginn.
 
 ## Bilanaleit
 

@@ -123,7 +123,7 @@ Delistd then offers to send a **test email** to yourself. Click it, check your i
 2. Click **Send to All**. Delistd sends up to 450 emails per day (just under Gmail's limit) and continues on the next run until every broker has been contacted.
 3. Leave it be for a few days. The **Dashboard** shows who replied and what needs you.
 
-Send to All emails the brokers that take requests by email (over 1,000 of the 1,300+ in the list). The rest only take an opt-out form on their own site; the Brokers page marks them and links the form, and you complete those yourself.
+Send to All emails the brokers that take requests by email (over 1,000 of the 1,400+ in the list). The rest only take an opt-out form on their own site; the Brokers page marks them and links the form, and you complete those yourself.
 
 Some brokers answer with a link to click or a form to fill in. Delistd lists these on the **Pipeline** page, so you can see what needs you. [Broker replies](broker-replies.md) explains what each reply type means.
 
@@ -133,7 +133,7 @@ Brokers re-list people over time, so repeat every few weeks. To have Delistd do 
 
 ## Sending by hand
 
-With the Skip option chosen, Delistd never sends anything. On the **Brokers** page each broker has an **Email** link showing the ready-to-send message with an **Open in mail app** button. Send it from your normal mail app, then press **Mark sent** so Delistd tracks it. It is slower for 1,300+ brokers, so many people use it for a handful of important ones and let Delistd send the rest.
+With the Skip option chosen, Delistd never sends anything. On the **Brokers** page each broker has an **Email** link showing the ready-to-send message with an **Open in mail app** button. Send it from your normal mail app, then press **Mark sent** so Delistd tracks it. It is slower for 1,400+ brokers, so many people use it for a handful of important ones and let Delistd send the rest.
 
 ## Troubleshooting
 

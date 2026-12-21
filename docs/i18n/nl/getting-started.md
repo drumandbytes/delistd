@@ -125,7 +125,7 @@ Delistd biedt dan aan een **testmail** naar uzelf te sturen. Klik erop, controle
 2. Klik op **Naar alle verzenden**. Delistd verstuurt tot 450 e-mails per dag (net onder de limiet van Gmail) en gaat bij de volgende run verder tot elke broker is aangeschreven.
 3. Laat het een paar dagen met rust. Het **Dashboard** toont wie heeft gereageerd en wat uw aandacht nodig heeft.
 
-Naar alle verzenden mailt de brokers die verzoeken per e-mail accepteren (meer dan 1.000 van de 1.300+ in de lijst). De rest accepteert alleen een opt-outformulier op de eigen site; de pagina **Databrokers** markeert ze en linkt het formulier, en die vult u zelf in.
+Naar alle verzenden mailt de brokers die verzoeken per e-mail accepteren (meer dan 1.000 van de 1.400+ in de lijst). De rest accepteert alleen een opt-outformulier op de eigen site; de pagina **Databrokers** markeert ze en linkt het formulier, en die vult u zelf in.
 
 Sommige brokers antwoorden met een link om op te klikken of een formulier om in te vullen. Delistd toont die op de pagina **Pipeline**, zodat u kunt zien wat iets van u vraagt. [Brokerreacties](broker-replies.md) legt uit wat elk type reactie betekent.
 
@@ -135,7 +135,7 @@ Brokers nemen mensen na verloop van tijd opnieuw op, dus herhaal dit om de paar 
 
 ## Met de hand versturen
 
-Met de optie Overslaan verstuurt Delistd nooit iets. Op de pagina **Databrokers** heeft elke broker een link **E-mail** die het verzendklare bericht toont met een knop **Openen in mailprogramma**. Verstuur het vanuit uw gewone mailprogramma en druk dan op **Markeren als verzonden**, zodat Delistd het bijhoudt. Bij 1.300+ brokers gaat dat trager, daarom gebruiken veel mensen het voor een handvol belangrijke en laten ze Delistd de rest versturen.
+Met de optie Overslaan verstuurt Delistd nooit iets. Op de pagina **Databrokers** heeft elke broker een link **E-mail** die het verzendklare bericht toont met een knop **Openen in mailprogramma**. Verstuur het vanuit uw gewone mailprogramma en druk dan op **Markeren als verzonden**, zodat Delistd het bijhoudt. Bij 1.400+ brokers gaat dat trager, daarom gebruiken veel mensen het voor een handvol belangrijke en laten ze Delistd de rest versturen.
 
 ## Problemen oplossen
 

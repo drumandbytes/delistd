@@ -35,7 +35,7 @@ Use `you+<broker-id>@provider` as the reply address so a broker that leaks or re
 
 ## 4. Public provenance table, and the 4.0 data package
 
-Export one row per broker: name, id, method, markets, registry or evidence URL, date checked. `brokers.yaml` already carries `sources:` and `researched:`, so this is a generated view (useful for the "1,300+" claim and for reviewers).
+Export one row per broker: name, id, method, markets, registry or evidence URL, date checked. `brokers.yaml` already carries `sources:` and `researched:`, so this is a generated view (useful for the "1,400+" claim and for reviewers).
 
 Splitting the data into its own package, updated separately from the tool, is a 4.0 change: `brokers.yaml` is a stable surface ([stability.md](stability.md)).
 

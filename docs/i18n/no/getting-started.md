@@ -125,7 +125,7 @@ Delistd tilbyr deretter å sende en **test-e-post** til deg selv. Klikk på den,
 2. Klikk **Send til alle**. Delistd sender inntil 450 e-poster per dag (like under Gmails grense) og fortsetter ved neste kjøring til alle meglerne er kontaktet.
 3. La det være i noen dager. **Oversikt** viser hvem som har svart og hva som krever noe av deg.
 
-Send til alle sender e-post til meglerne som tar imot forespørsler på e-post (over 1 000 av de 1 300+ i listen). Resten tar bare imot et reservasjonsskjema på sitt eget nettsted; siden Datameglere markerer dem og lenker til skjemaet, og dem fyller du ut selv.
+Send til alle sender e-post til meglerne som tar imot forespørsler på e-post (over 1 000 av de 1 400+ i listen). Resten tar bare imot et reservasjonsskjema på sitt eget nettsted; siden Datameglere markerer dem og lenker til skjemaet, og dem fyller du ut selv.
 
 Noen meglere svarer med en lenke du må klikke på eller et skjema du må fylle ut. Delistd lister disse på siden **Pipeline**, slik at du ser hva som krever noe av deg. [Svar fra meglere](broker-replies.md) forklarer hva hver type svar betyr.
 
@@ -135,7 +135,7 @@ Meglere legger folk inn igjen over tid, så gjenta omtrent hver fjerde uke. For 
 
 ## Sende manuelt
 
-Når du har valgt Hopp over, sender Delistd aldri noe. På siden **Datameglere** har hver megler en **E-post**-lenke som viser den ferdige meldingen med en knapp **Åpne i e-postapp**. Send den fra den vanlige e-postappen din, og trykk deretter **Merk som sendt** slik at Delistd holder oversikt. Det går tregere med over 1 300 meglere, så mange bruker det til en håndfull viktige og lar Delistd sende resten.
+Når du har valgt Hopp over, sender Delistd aldri noe. På siden **Datameglere** har hver megler en **E-post**-lenke som viser den ferdige meldingen med en knapp **Åpne i e-postapp**. Send den fra den vanlige e-postappen din, og trykk deretter **Merk som sendt** slik at Delistd holder oversikt. Det går tregere med over 1 400 meglere, så mange bruker det til en håndfull viktige og lar Delistd sende resten.
 
 ## Feilsøking
 

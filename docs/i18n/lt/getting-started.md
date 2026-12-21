@@ -125,7 +125,7 @@ Tada Delistd pasiūlo išsiųsti **bandomąjį laišką** jums pačiam. Spustel�
 2. Spustelėkite **Siųsti visiems**. Delistd per dieną išsiunčia iki 450 laiškų (kiek mažiau nei Gmail riba) ir kitą kartą paleistas tęsia, kol bus susisiekta su kiekvienu tarpininku.
 3. Kelias dienas palikite ramybėje. **Skydelis** parodo, kas atsakė ir kam reikia jūsų.
 
-„Siųsti visiems“ išsiunčia laiškus tarpininkams, kurie priima prašymus el. paštu (daugiau nei 1 000 iš 1 300+ sąraše). Likusieji priima tik atsisakymo formą savo svetainėje; puslapis „Tarpininkai“ juos pažymi ir nurodo formos nuorodą, o tokias formas užpildote patys.
+„Siųsti visiems“ išsiunčia laiškus tarpininkams, kurie priima prašymus el. paštu (daugiau nei 1 000 iš 1 400+ sąraše). Likusieji priima tik atsisakymo formą savo svetainėje; puslapis „Tarpininkai“ juos pažymi ir nurodo formos nuorodą, o tokias formas užpildote patys.
 
 Kai kurie tarpininkai atsako nuoroda, kurią reikia spustelėti, arba forma, kurią reikia užpildyti. Delistd išvardija juos puslapyje **Eiga**, kad matytumėte, ko reikia iš jūsų. [Tarpininkų atsakymai](broker-replies.md) paaiškina, ką reiškia kiekvienas atsakymo tipas.
 
@@ -135,7 +135,7 @@ Tarpininkai laikui bėgant vėl įtraukia žmones į sąrašus, todėl kartokite
 
 ## Siuntimas rankiniu būdu
 
-Pasirinkus parinktį **Praleisti**, Delistd niekada nieko nesiunčia. Puslapyje **Tarpininkai** prie kiekvieno tarpininko yra nuoroda **El. paštas**, rodanti paruoštą išsiųsti žinutę su mygtuku **Atidaryti pašto programoje**. Išsiųskite ją iš savo įprastos pašto programos, tada paspauskite **Pažymėti išsiųstu**, kad Delistd tai sektų. Tai lėčiau, kai tarpininkų yra 1 300+, todėl daugelis žmonių taip siunčia kelis svarbius, o likusius palieka Delistd.
+Pasirinkus parinktį **Praleisti**, Delistd niekada nieko nesiunčia. Puslapyje **Tarpininkai** prie kiekvieno tarpininko yra nuoroda **El. paštas**, rodanti paruoštą išsiųsti žinutę su mygtuku **Atidaryti pašto programoje**. Išsiųskite ją iš savo įprastos pašto programos, tada paspauskite **Pažymėti išsiųstu**, kad Delistd tai sektų. Tai lėčiau, kai tarpininkų yra 1 400+, todėl daugelis žmonių taip siunčia kelis svarbius, o likusius palieka Delistd.
 
 ## Problemų sprendimas
 

@@ -71,4 +71,4 @@
 - **日付付きのメモ**: `notes: '<要約> (YYYY-MM-DD): <詳細。必要に応じて返信を引用>'`。既存のメモがある場合は、履歴を置き換えず、追記します。
 - **コミット**: 可能であれば、1コミットにつき1エントリ分の変更とし、`fix(brokers):` または `chore(brokers):` のスコープを付けます。Conventional Commits を使い、release-please がそれを読み取ります。
 - **生成ファイル**: `site/data/brokers.json` と `site/data/guides.json` は `delistd guides` が生成し、git の対象外です。Hugo はそこからガイドページを生成します(`site/content/brokers/_content.gotmpl`)。データの編集のために再生成しないでください。
-- **件数の下限**: 追加または削除のあとは、`grep -c '^    - id:' data/brokers.yaml` を実行します。`README.md`、`docs/architecture.md`、`EU-NOTES.md`、ウェブサイト、Web のセットアップページはいずれも「1,300+」と記載しているため、実際の件数を1,300以上に保つか、それらすべてを修正してください([auditing.md](auditing.md#the-public-count-claim))。`internal/broker` の CI も、`MinSaneBrokerCount`(200)を下回ると失敗します。
+- **件数の下限**: 追加または削除のあとは、`grep -c '^    - id:' data/brokers.yaml` を実行します。`README.md`、`docs/architecture.md`、`EU-NOTES.md`、ウェブサイト、Web のセットアップページはいずれも「1,400+」と記載しているため、実際の件数を1,400以上に保つか、それらすべてを修正してください([auditing.md](auditing.md#the-public-count-claim))。`internal/broker` の CI も、`MinSaneBrokerCount`(200)を下回ると失敗します。

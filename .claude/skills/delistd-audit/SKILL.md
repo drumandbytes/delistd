@@ -36,5 +36,5 @@ Steps:
    go test ./internal/broker ./internal/social
    grep -c '^    - id:' data/brokers.yaml
    ```
-5. If the count crossed 1,300, or the exact figures on the compare pages moved, list every place the claim lives (`docs/auditing.md`) and ask before editing translated pages.
+5. If the count crossed 1,400, or the exact figures on the compare pages moved, list every place the claim lives (`docs/auditing.md`) and ask before editing translated pages.
 6. Report findings ranked, with commands and what changed. Show `git diff` and stop; commit only when told.

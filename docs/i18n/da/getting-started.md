@@ -125,7 +125,7 @@ Delistd tilbyder derefter at sende en **testmail** til dig selv. Klik på den, t
 2. Klik på **Send til alle**. Delistd sender op til 450 mails om dagen (lige under Gmails grænse) og fortsætter ved næste kørsel, indtil alle mæglere er kontaktet.
 3. Lad det være i nogle dage. **Oversigt** viser, hvem der har svaret, og hvad der kræver dig.
 
-Send til alle sender mail til de mæglere, der tager imod anmodninger pr. mail (over 1.000 af de 1.300+ på listen). De øvrige tager kun imod en afmeldingsformular på deres eget websted; siden Mæglere markerer dem og linker til formularen, og dem udfylder du selv.
+Send til alle sender mail til de mæglere, der tager imod anmodninger pr. mail (over 1.000 af de 1.400+ på listen). De øvrige tager kun imod en afmeldingsformular på deres eget websted; siden Mæglere markerer dem og linker til formularen, og dem udfylder du selv.
 
 Nogle mæglere svarer med et link, du skal klikke på, eller en formular, du skal udfylde. Delistd lister dem på siden **Pipeline**, så du kan se, hvad der kræver dig. [Mæglersvar](broker-replies.md) forklarer, hvad hver svartype betyder.
 
@@ -135,7 +135,7 @@ Mæglere lægger folk på deres lister igen med tiden, så gentag med få ugers 
 
 ## Send manuelt
 
-Når indstillingen Spring over er valgt, sender Delistd aldrig noget. På siden **Mæglere** har hver mægler et **Mail**-link, der viser den færdige besked med en knap **Åbn i mailapp**. Send den fra dit sædvanlige mailprogram, og tryk derefter på **Markér som sendt**, så Delistd holder styr på den. Det går langsommere med over 1.300 mæglere, så mange bruger det til en håndfuld vigtige og lader Delistd sende resten.
+Når indstillingen Spring over er valgt, sender Delistd aldrig noget. På siden **Mæglere** har hver mægler et **Mail**-link, der viser den færdige besked med en knap **Åbn i mailapp**. Send den fra dit sædvanlige mailprogram, og tryk derefter på **Markér som sendt**, så Delistd holder styr på den. Det går langsommere med over 1.400 mæglere, så mange bruger det til en håndfuld vigtige og lader Delistd sende resten.
 
 ## Fejlfinding
 

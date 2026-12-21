@@ -125,7 +125,7 @@ Delistd le ofrece entonces enviarse un **correo de prueba**. Presiónelo, revise
 2. Presione **Enviar a todos**. Delistd envía hasta 450 correos al día (justo por debajo del límite de Gmail) y continúa en la siguiente ejecución hasta que se haya contactado con todos los corredores.
 3. Déjelo así unos días. El **Panel** muestra quién ha respondido y qué requiere su atención.
 
-**Enviar a todos** envía correo a los corredores que aceptan solicitudes por correo electrónico (más de 1.000 de los más de 1.300 de la lista). El resto solo acepta un formulario de exclusión en su propio sitio; la página **Corredores** los marca y enlaza el formulario, y usted lo completa a mano.
+**Enviar a todos** envía correo a los corredores que aceptan solicitudes por correo electrónico (más de 1.000 de los más de 1.400 de la lista). El resto solo acepta un formulario de exclusión en su propio sitio; la página **Corredores** los marca y enlaza el formulario, y usted lo completa a mano.
 
 Algunos corredores responden con un enlace en el que presionar o un formulario que rellenar. Delistd los enumera en la página **Flujo**, para que vea qué requiere su atención. [Respuestas de los corredores](broker-replies.md) explica qué significa cada tipo de respuesta.
 
@@ -135,7 +135,7 @@ Los corredores vuelven a incluir a las personas con el tiempo, así que repita c
 
 ## Envío manual
 
-Con la opción **Omitir** elegida, Delistd nunca envía nada. En la página **Corredores**, cada corredor tiene un enlace **Correo electrónico** que muestra el mensaje listo para enviar con un botón **Abrir en la aplicación de correo**. Envíelo desde su aplicación de correo habitual y después presione **Marcar como enviado** para que Delistd lo registre. Es más lento con más de 1.300 corredores, por lo que mucha gente lo usa para unos pocos importantes y deja que Delistd envíe el resto.
+Con la opción **Omitir** elegida, Delistd nunca envía nada. En la página **Corredores**, cada corredor tiene un enlace **Correo electrónico** que muestra el mensaje listo para enviar con un botón **Abrir en la aplicación de correo**. Envíelo desde su aplicación de correo habitual y después presione **Marcar como enviado** para que Delistd lo registre. Es más lento con más de 1.400 corredores, por lo que mucha gente lo usa para unos pocos importantes y deja que Delistd envíe el resto.
 
 ## Solución de problemas
 

@@ -125,7 +125,7 @@ O Delistd oferece então o envio de um **e-mail de teste** para si. Clique nessa
 2. Clique em **Enviar a todos**. O Delistd envia até 450 e-mails por dia (um pouco abaixo do limite do Gmail) e continua na execução seguinte até todos os corretores terem sido contactados.
 3. Deixe-o em paz durante alguns dias. O **Painel** mostra quem respondeu e o que precisa de si.
 
-O **Enviar a todos** envia e-mail aos corretores que aceitam pedidos por e-mail (mais de 1000 dos mais de 1300 da lista). Os restantes só aceitam um formulário de opt-out no seu próprio site; a página **Corretores** assinala-os e liga ao formulário, que preenche você mesmo.
+O **Enviar a todos** envia e-mail aos corretores que aceitam pedidos por e-mail (mais de 1000 dos mais de 1400 da lista). Os restantes só aceitam um formulário de opt-out no seu próprio site; a página **Corretores** assinala-os e liga ao formulário, que preenche você mesmo.
 
 Alguns corretores respondem com uma ligação para clicar ou um formulário para preencher. O Delistd lista-os na página **Fluxo**, para que possa ver o que precisa de si. As [respostas dos corretores](broker-replies.md) explicam o que significa cada tipo de resposta.
 
@@ -135,7 +135,7 @@ Os corretores voltam a listar as pessoas com o tempo, por isso repita a cada pou
 
 ## Envio manual
 
-Com a opção Ignorar escolhida, o Delistd nunca envia nada. Na página **Corretores**, cada corretor tem uma ligação **E-mail** que mostra a mensagem pronta a enviar, com um botão **Abrir na aplicação de correio**. Envie-a a partir da sua aplicação de correio habitual e depois prima **Marcar como enviado** para que o Delistd a registe. É mais lento com mais de 1300 corretores, por isso muitas pessoas usam-no para um punhado de corretores importantes e deixam o Delistd enviar os restantes.
+Com a opção Ignorar escolhida, o Delistd nunca envia nada. Na página **Corretores**, cada corretor tem uma ligação **E-mail** que mostra a mensagem pronta a enviar, com um botão **Abrir na aplicação de correio**. Envie-a a partir da sua aplicação de correio habitual e depois prima **Marcar como enviado** para que o Delistd a registe. É mais lento com mais de 1400 corretores, por isso muitas pessoas usam-no para um punhado de corretores importantes e deixam o Delistd enviar os restantes.
 
 ## Resolução de problemas
 

@@ -125,7 +125,7 @@ Delistd pak nabídne odeslání **zkušebního e-mailu** vám samotným. Klikně
 2. Klikněte na **Odeslat všem**. Delistd odešle až 450 e-mailů denně (těsně pod limitem Gmailu) a při dalším spuštění pokračuje, dokud nebyl osloven každý zprostředkovatel.
 3. Nechte to několik dní být. **Přehled** ukazuje, kdo odpověděl a co potřebuje vás.
 
-Odeslat všem pošle e-mail zprostředkovatelům, kteří přijímají žádosti e-mailem (přes 1 000 z 1 300+ v seznamu). Ostatní přijímají jen odhlašovací formulář na vlastním webu; stránka Zprostředkovatelé je označí a odkáže na formulář, který vyplníte sami.
+Odeslat všem pošle e-mail zprostředkovatelům, kteří přijímají žádosti e-mailem (přes 1 000 z 1 400+ v seznamu). Ostatní přijímají jen odhlašovací formulář na vlastním webu; stránka Zprostředkovatelé je označí a odkáže na formulář, který vyplníte sami.
 
 Někteří zprostředkovatelé odpoví odkazem ke kliknutí nebo formulářem k vyplnění. Delistd je uvádí na stránce **Průběh**, takže vidíte, co vyžaduje vás. [Odpovědi zprostředkovatelů](broker-replies.md) vysvětlují, co znamená každý typ odpovědi.
 
@@ -135,7 +135,7 @@ Zprostředkovatelé lidi časem znovu zapisují, proto postup každých pár tý
 
 ## Ruční odesílání {#sending-by-hand}
 
-Při zvolené možnosti Přeskočit Delistd nikdy nic neodesílá. Na stránce **Zprostředkovatelé** má každý zprostředkovatel odkaz **E-mail**, který zobrazí připravenou zprávu s tlačítkem **Otevřít v e-mailové aplikaci**. Odešlete ji ze své běžné poštovní aplikace a pak stiskněte **Označit jako odeslané**, aby to Delistd evidoval. U 1 300+ zprostředkovatelů je to pomalejší, a proto to mnoho lidí používá u několika důležitých a zbytek nechává na Delistd.
+Při zvolené možnosti Přeskočit Delistd nikdy nic neodesílá. Na stránce **Zprostředkovatelé** má každý zprostředkovatel odkaz **E-mail**, který zobrazí připravenou zprávu s tlačítkem **Otevřít v e-mailové aplikaci**. Odešlete ji ze své běžné poštovní aplikace a pak stiskněte **Označit jako odeslané**, aby to Delistd evidoval. U 1 400+ zprostředkovatelů je to pomalejší, a proto to mnoho lidí používá u několika důležitých a zbytek nechává na Delistd.
 
 ## Řešení potíží {#troubleshooting}
 

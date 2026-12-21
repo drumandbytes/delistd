@@ -44,7 +44,7 @@ Not technical? Start with the [step-by-step setup guide](docs/getting-started.md
 
 ## What to expect
 
-Many brokers act on the email alone. Others reply with a confirmation link, an opt-out form or an identity check. Delistd sends the emails, reads the replies, and shows exactly what needs you (the Pipeline and Tasks pages, or `delistd pipeline`). It emails the roughly 1,100 brokers (of the 1,300+ in the list) that take requests by email, tracks every reply, and lists the rest as forms to complete; you handle the confirmation links and forms.
+Many brokers act on the email alone. Others reply with a confirmation link, an opt-out form or an identity check. Delistd sends the emails, reads the replies, and shows exactly what needs you (the Pipeline and Tasks pages, or `delistd pipeline`). It emails the roughly 1,100 brokers (of the 1,400+ in the list) that take requests by email, tracks every reply, and lists the rest as forms to complete; you handle the confirmation links and forms.
 
 - Most brokers comply. GDPR and CCPA oblige them, and many honour requests anyway.
 - It takes time. Brokers have 30-45 days depending on the law.
@@ -99,7 +99,7 @@ Setup, the fake-data demo, the tool list and how approval works: [docs/mcp.md](d
 | `delistd monitor` | Read your inbox (IMAP) for broker replies; `--reclassify` re-runs the classifier over saved replies, `--watch` keeps running |
 | `delistd confirm` / `fill` | Open the confirmation links from broker emails (the web UI does too); fill opt-out forms with a browser |
 | `delistd export` | Evidence report (HTML/JSON) of every request and reply, for a DPA or noyb complaint |
-| `delistd list-brokers` | Show the 1,300+ brokers minus those that only handle other countries than your profile's (`--all-countries` shows all) |
+| `delistd list-brokers` | Show the 1,400+ brokers minus those that only handle other countries than your profile's (`--all-countries` shows all) |
 | `delistd config list` / `get` / `set` | Read and change settings without editing `config.yaml` |
 | `delistd add-broker` / `update-brokers` | Add a broker of your own; refresh the list from this repo |
 | `delistd mark-bounced` / `cleanup-bounces` | Correct the record for brokers whose email bounced; clear dead addresses (keeps the entry) |
@@ -162,7 +162,7 @@ Many services (social media, shopping, dating, travel) don't take a removal emai
 | Price | €71.88/year (Standard) or €143.88/year (Unlimited), billed annually | $129/year for one person | Free, MIT licence |
 | Who sends the requests | Incogni | DeleteMe | You, from your own email account |
 | Where your details are kept | With the service | With the service | On your machine only |
-| Coverage | 420+ broker sites | Automated plus manual custom removals | 1,300+ brokers worldwide in a published list you can extend (about 1,100 with an email address it sends to) |
+| Coverage | 420+ broker sites | Automated plus manual custom removals | 1,400+ brokers worldwide in a published list you can extend (about 1,100 with an email address it sends to) |
 
 A paid service saves you time and handles replies and ID checks; Delistd is free and you stay in control. Prices read on 3 December 2026 from each service's own pricing page (Incogni shows euros, DeleteMe the US dollar price); the [full comparison](https://delistd.dev/compare/?ref=delistd-readme) has the details, sources and when a paid service is the better choice.
 

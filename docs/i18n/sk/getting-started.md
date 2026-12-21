@@ -125,7 +125,7 @@ Delistd vám potom ponúkne odoslanie **testovacieho e-mailu** sebe. Kliknite na
 2. Kliknite na **Odoslať všetkým**. Delistd odošle až 450 e-mailov denne (tesne pod limitom Gmailu) a pri ďalšom spustení pokračuje, kým nie je oslovený každý sprostredkovateľ.
 3. Niekoľko dní to nechajte tak. **Nástenka** zobrazuje, kto odpovedal a čo vyžaduje vás.
 
-**Odoslať všetkým** píše sprostredkovateľom, ktorí prijímajú žiadosti e-mailom (viac ako 1 000 z viac ako 1 300 v zozname). Ostatní prijímajú len formulár na odhlásenie na vlastnom webe; stránka **Sprostredkovatelia** ich označí a odkáže na formulár, ktorý vyplníte sami.
+**Odoslať všetkým** píše sprostredkovateľom, ktorí prijímajú žiadosti e-mailom (viac ako 1 000 z viac ako 1 400 v zozname). Ostatní prijímajú len formulár na odhlásenie na vlastnom webe; stránka **Sprostredkovatelia** ich označí a odkáže na formulár, ktorý vyplníte sami.
 
 Niektorí sprostredkovatelia odpovedajú odkazom na kliknutie alebo formulárom na vyplnenie. Delistd ich uvádza na stránke **Priebeh**, takže vidíte, čo vyžaduje vás. [Odpovede sprostredkovateľov](broker-replies.md) vysvetľujú, čo jednotlivé typy odpovedí znamenajú.
 
@@ -135,7 +135,7 @@ Sprostredkovatelia ľudí časom zaraďujú späť, preto postup opakujte každ�
 
 ## Ručné odosielanie
 
-Pri zvolenej možnosti **Preskočiť** Delistd nikdy nič neodosiela. Na stránke **Sprostredkovatelia** má každý sprostredkovateľ odkaz **E-mail**, ktorý zobrazí hotovú správu s tlačidlom **Otvoriť v poštovej aplikácii**. Odošlite ju zo svojej bežnej poštovej aplikácie a potom stlačte **Označiť ako odoslané**, aby to Delistd sledoval. Pri viac ako 1 300 sprostredkovateľoch je to pomalšie, preto to mnohí ľudia používajú pri hŕstke dôležitých a zvyšok nechajú na Delistd.
+Pri zvolenej možnosti **Preskočiť** Delistd nikdy nič neodosiela. Na stránke **Sprostredkovatelia** má každý sprostredkovateľ odkaz **E-mail**, ktorý zobrazí hotovú správu s tlačidlom **Otvoriť v poštovej aplikácii**. Odošlite ju zo svojej bežnej poštovej aplikácie a potom stlačte **Označiť ako odoslané**, aby to Delistd sledoval. Pri viac ako 1 400 sprostredkovateľoch je to pomalšie, preto to mnohí ľudia používajú pri hŕstke dôležitých a zvyšok nechajú na Delistd.
 
 ## Riešenie problémov
 

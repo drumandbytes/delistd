@@ -125,7 +125,7 @@ Pēc tam Delistd piedāvā nosūtīt **testa e-pastu** jums pašam. Noklikšķin
 2. Noklikšķiniet uz **Sūtīt visiem**. Delistd nosūta līdz 450 e-pastiem dienā (nedaudz zem Gmail limita) un nākamajā palaišanas reizē turpina, līdz sazinājies ar katru brokeri.
 3. Atstājiet to uz dažām dienām. **Informācijas panelis** rāda, kas atbildējis un kam vajadzīga jūsu rīcība.
 
-“Sūtīt visiem” sūta e-pastus brokeriem, kas pieņem pieprasījumus pa e-pastu (vairāk nekā 1 000 no sarakstā esošajiem 1 300+). Pārējie pieņem tikai atteikšanās veidlapu savā vietnē; lapa Brokeri tos atzīmē un norāda veidlapas saiti, un šīs veidlapas aizpildāt jūs paši.
+“Sūtīt visiem” sūta e-pastus brokeriem, kas pieņem pieprasījumus pa e-pastu (vairāk nekā 1 000 no sarakstā esošajiem 1 400+). Pārējie pieņem tikai atteikšanās veidlapu savā vietnē; lapa Brokeri tos atzīmē un norāda veidlapas saiti, un šīs veidlapas aizpildāt jūs paši.
 
 Daži brokeri atbild ar saiti, uz kuras jānoklikšķina, vai veidlapu, kas jāaizpilda. Delistd uzskaita tos lapā **Process**, lai redzētu, kam vajadzīga jūsu uzmanība. [Brokeru atbildes](broker-replies.md) izskaidro, ko nozīmē katrs atbildes veids.
 
@@ -135,7 +135,7 @@ Brokeri laika gaitā cilvēkus ieraksta atkal, tāpēc atkārtojiet ik pēc daž
 
 ## Sūtīšana ar roku {#sending-by-hand}
 
-Ja izvēlēta opcija “Izlaist”, Delistd nekad neko nesūta. Lapā **Brokeri** katram brokerim ir saite **E-pasts**, kas rāda gatavo ziņojumu ar pogu **Atvērt pasta lietotnē**. Nosūtiet to no savas parastās pasta lietotnes, pēc tam nospiediet **Atzīmēt kā nosūtītu**, lai Delistd to izsekotu. Ar 1300+ brokeriem tas ir lēnāk, tāpēc daudzi cilvēki izmanto to dažiem svarīgiem un pārējos uztic Delistd.
+Ja izvēlēta opcija “Izlaist”, Delistd nekad neko nesūta. Lapā **Brokeri** katram brokerim ir saite **E-pasts**, kas rāda gatavo ziņojumu ar pogu **Atvērt pasta lietotnē**. Nosūtiet to no savas parastās pasta lietotnes, pēc tam nospiediet **Atzīmēt kā nosūtītu**, lai Delistd to izsekotu. Ar 1400+ brokeriem tas ir lēnāk, tāpēc daudzi cilvēki izmanto to dažiem svarīgiem un pārējos uztic Delistd.
 
 ## Problēmu novēršana {#troubleshooting}
 

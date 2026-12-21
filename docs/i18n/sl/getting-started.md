@@ -125,7 +125,7 @@ Delistd vam nato ponudi, da sebi pošlje **preizkusno e-pošto**. Kliknite jo, p
 2. Kliknite **Pošljite vsem**. Delistd pošlje do 450 e-poštnih sporočil na dan (tik pod Gmailovo omejitvijo) in ob naslednjem zagonu nadaljuje, dokler ni kontaktiran vsak posrednik.
 3. Pustite ga nekaj dni pri miru. **Nadzorna plošča** prikaže, kdo je odgovoril in kaj čaka na vas.
 
-**Pošljite vsem** piše posrednikom, ki sprejemajo zahteve po e-pošti (več kot 1000 od več kot 1300 na seznamu). Drugi sprejemajo le obrazec za odjavo na svojem spletnem mestu; stran **Posredniki** jih označi in poveže na obrazec, ki ga izpolnite sami.
+**Pošljite vsem** piše posrednikom, ki sprejemajo zahteve po e-pošti (več kot 1000 od več kot 1400 na seznamu). Drugi sprejemajo le obrazec za odjavo na svojem spletnem mestu; stran **Posredniki** jih označi in poveže na obrazec, ki ga izpolnite sami.
 
 Nekateri posredniki odgovorijo s povezavo, na katero morate klikniti, ali obrazcem, ki ga morate izpolniti. Delistd jih našteje na strani **Potek**, tako da vidite, kaj čaka na vas. [Odgovori posrednikov](broker-replies.md) razloži, kaj pomeni posamezna vrsta odgovora.
 
@@ -135,7 +135,7 @@ Posredniki ljudi sčasoma znova uvrstijo, zato ponavljajte vsakih nekaj tednov. 
 
 ## Ročno pošiljanje
 
-Z izbrano možnostjo Preskočite Delistd nikoli ničesar ne pošlje. Na strani **Posredniki** ima vsak posrednik povezavo **E-pošta**, ki prikaže pripravljeno sporočilo z gumbom **Odprite v poštni aplikaciji**. Pošljite ga iz svoje običajne poštne aplikacije, nato pritisnite **Označite kot poslano**, da ga Delistd spremlja. Pri več kot 1300 posrednikih je počasneje, zato jo mnogi uporabijo za peščico pomembnih in ostale prepustijo Delistdu.
+Z izbrano možnostjo Preskočite Delistd nikoli ničesar ne pošlje. Na strani **Posredniki** ima vsak posrednik povezavo **E-pošta**, ki prikaže pripravljeno sporočilo z gumbom **Odprite v poštni aplikaciji**. Pošljite ga iz svoje običajne poštne aplikacije, nato pritisnite **Označite kot poslano**, da ga Delistd spremlja. Pri več kot 1400 posrednikih je počasneje, zato jo mnogi uporabijo za peščico pomembnih in ostale prepustijo Delistdu.
 
 ## Odpravljanje težav
 

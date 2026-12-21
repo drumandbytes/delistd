@@ -125,7 +125,7 @@ Delistd erbjuder sedan att skicka ett **testmejl** till dig själv. Klicka på d
 2. Klicka på **Skicka till alla**. Delistd skickar upp till 450 mejl per dag (strax under Gmails gräns) och fortsätter vid nästa körning tills varje mäklare har kontaktats.
 3. Låt det vara i några dagar. **Översikt** visar vem som svarat och vad som kräver dig.
 
-Skicka till alla mejlar de mäklare som tar emot begäranden via e-post (över 1 000 av de 1 300+ i listan). Resten tar bara emot ett avregistreringsformulär på sin egen webbplats; sidan Datamäklare markerar dem och länkar formuläret, och dem fyller du i själv.
+Skicka till alla mejlar de mäklare som tar emot begäranden via e-post (över 1 000 av de 1 400+ i listan). Resten tar bara emot ett avregistreringsformulär på sin egen webbplats; sidan Datamäklare markerar dem och länkar formuläret, och dem fyller du i själv.
 
 Vissa mäklare svarar med en länk att klicka på eller ett formulär att fylla i. Delistd listar dessa på sidan **Flöde**, så att du ser vad som kräver dig. [Mäklarsvar](broker-replies.md) förklarar vad varje svarstyp betyder.
 
@@ -135,7 +135,7 @@ Mäklare lägger upp människor igen med tiden, så upprepa med några veckors m
 
 ## Skicka för hand
 
-Med alternativet Hoppa över valt skickar Delistd aldrig något. På sidan **Datamäklare** har varje mäklare en länk **E-post** som visar det färdiga meddelandet med en knapp **Öppna i e-postprogram**. Skicka det från din vanliga e-postapp och tryck sedan på **Markera som skickad** så att Delistd håller reda på det. Det går långsammare för över 1 300 mäklare, så många använder det för en handfull viktiga och låter Delistd skicka resten.
+Med alternativet Hoppa över valt skickar Delistd aldrig något. På sidan **Datamäklare** har varje mäklare en länk **E-post** som visar det färdiga meddelandet med en knapp **Öppna i e-postprogram**. Skicka det från din vanliga e-postapp och tryck sedan på **Markera som skickad** så att Delistd håller reda på det. Det går långsammare för över 1 400 mäklare, så många använder det för en handfull viktiga och låter Delistd skicka resten.
 
 ## Felsökning
 
