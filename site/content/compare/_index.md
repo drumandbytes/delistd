@@ -3,7 +3,7 @@ title: "Delistd vs paid and open-source removal tools"
 wide: true
 last_checked: 2026-12-03
 oss_checked: 2026-12-21
-description: "Delistd compared with Incogni, DeleteMe, Optery, Privacy Bee and six more paid services, plus open-source tools: price, who sends the requests, where your details are held."
+description: "Delistd compared with Incogni, DeleteMe, Optery and other paid services, plus open-source tools: price, who sends requests, where your details are held."
 faq:
   - q: "Is there a free alternative to Incogni or DeleteMe?"
     a: "Delistd is free and open source (MIT). It sends GDPR and CCPA removal requests to the brokers in its list from your own email account, so no third party holds your details. You do the setup and handle replies that need action, and it does not scan the web for where your data appears."
