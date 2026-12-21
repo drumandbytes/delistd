@@ -1,0 +1,34 @@
+# Broker leads
+
+Companies another open-source opt-out list had that `data/brokers.yaml` lacked on 2026-12-21, and what happened to each. Matching was by domain and name, so treat a row as a lead, not a fact. Add an entry only after the steps in [auditing.md](auditing.md#growing-the-broker-list-from-state-registries); delete a row once it is added or ruled out.
+
+**Done on 2026-12-21:** 69 entries added (1,385 to 1,454). Each address was read on the company's own site (the exact page is in the entry's `notes:`). A country scope was kept only where the company's own privacy pages cite that country's law. Sale or rental of personal data was checked by keyword on the cited evidence pages, not read in full. California was checked against the live registry CSV with `scripts/import-registries`: no gaps.
+
+## Left out until one more fact is found
+
+- **No country statement on its own pages (scope unknown, so adding it unscoped would mail every profile):** Justdial (India), List SA (South Africa), Person Lookup (Australia), iD4me (Australia/NZ), Dateas (Argentina/Paraguay). Address and form are confirmed for each; find a page that names the market, then add with `countries:`.
+- **No evidence it holds personal profiles:** B2BHint (company data lookup; contact hello@b2bhint.com).
+- **Address not on its own pages:** Aimon is confirmed (dpo@aimon.it, privacy PDF) and added; Clever Big Data, Riesgo Online (info@riesgoonline.com, Cloudflare-blocked), Leadit Online Nordic, Kerko, Local Crime News (phone, fax and web form only; no email) still need a source.
+
+## Could not be read from here
+
+Cloudflare or country blocks, in the in-app browser, a real Chrome and headless Chrome alike: CourtRec, PropertyRec, PropertyRecord, PublicRecords.info, PublicRecords.us (CloudFront country block; need a US connection), Drunk Drivers, Beacon Territory, Riesgo Online (Cloudflare challenge). Retry from a US network or open them by hand. A third-party guide is not a source.
+
+## Oregon and Texas registry rows not added
+
+Registry registration proves broker status, so only the channel is missing. Added: Bright Policy, Atmospherik, Always On Data, Deimos Signals. Still open: Windfall and Yobi (already listed, only a duplicate registry row), Venpath, PeekYou, Institute for Police Conduct, Vistaview, Trelize, Worldwide Information, ZEIL, Postalytics, RMT Labs, Vanguard AI, Evolve Commercial Development Group, Wealthfeed, Disco Technology, WINR Data, Blue Data, Beacon Territory. Their registry address is not published on the company's own pages, or is a personal mailbox. Venpath, PeekYou and Windfall publish an opt-out form: find its exact URL and add it as a form-only entry.
+
+## Not added on purpose
+
+Phone carriers (13: an opt-out of data sharing, not erasure), about 129 account platforms (belong in `data/social.yaml`), 16 China/Hong Kong/Taiwan services (outside the current focus), JJGarrett Holdings (its policy says it does not sell), and Disco and WINR (cookie sharing only).
+
+## Other sources checked (2026-12-21)
+
+- **Liveness audit** (`delistd audit-brokers`, whole list, no `--fix`): 1,185 alive, 0 dead mail domains, 24 unreachable websites, 245 inconclusive. None of the 69 entries added that day was flagged. The 24 unreachable sites are older entries, still to be reviewed.
+- **Vermont registry:** no bulk download. The registry search sits at `bizfilings.vermont.gov/databrokersearch/Search` behind a CAPTCHA, and the old Secretary of State page 404s. A downloadable spreadsheet becomes mandatory in 2027; check again then.
+- **Quebec register of personal information agents** (PDF from cai.gouv.qc.ca, 131 email addresses): almost all debt collectors and private investigators, with no consumer-profile brokers. Not added. If you want the credit-information agents (for example Accès Crédit, Validinfo, Infocrédit), add them with `countries: [CA]` and cite the register.
+- **IAB TCF vendor list** (479 vendors, 394 not matched): the large names are already listed. Missing: Adobe Advertising Cloud, Amazon Ads, Quantcast, The Trade Desk and Yahoo (EMEA and International). All are cookie-based ad-tech with no privacy email, so each needs its own DSR portal URL as a form-only entry.
+
+## Dead-site review (2026-12-21)
+
+Of the 24 entries whose website the audit could not reach: 14 were removed (no email, no opt-out URL, dead domain, and earlier bounce or "no longer operational" notes, per the rule in [auditing.md](auditing.md)); 4 had only a stale host name and were fixed (Arrakis moved to arrakis.security, Bliss Point Media to tinuiti.com, Collateral Analytics and Salutary Data lost their `www.`). The other six were then checked against the current California registry and their own domains: KBM Group and All Global Resources were removed (no longer registered, site dead, address rejected or cleared, no form); ACE Agents and Tandem Marketing got the live domain of their email address as website (Tandem's dead form URL cleared); Minerva BI got `minerva.io` (its form still works, email is not processed); Specialists Marketing Services is unchanged (still registered, replied it no longer holds the data).
