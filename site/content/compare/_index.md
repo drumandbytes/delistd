@@ -10,6 +10,8 @@ faq:
     a: "No. Each service counts something different: sites it covers, people-search sites only, sites it can search for, or brokers in a list. The comparison table below says what each figure counts, and none of them are the same measure as Delistd's list of 1,371 brokers."
   - q: "Do I need to give Incogni, DeleteMe, Optery or Privacy Bee my personal details?"
     a: "Yes. To find and remove your records, each service collects identifiers such as your name, address and date of birth, and acts for you through an authorization you sign or accept. Delistd keeps your profile on your own machine instead."
+  - q: "Are there other open-source tools for removing your data from brokers?"
+    a: "Yes. f*ck data brokers is a Python tool that sends requests from your own mailbox, and OpenOptOut is a self-hosted web platform that submits opt-out forms itself and scans for your listings. They make different trade-offs from Delistd; the open-source table below sets out the differences."
 ---
 
 *Written by the maker of Delistd. Vendor facts were read from each vendor's own pricing, terms and privacy pages on 3 December 2026 (links on each page). Prices and features change, so confirm them before you buy. If something here is wrong, [open an issue](https://github.com/drumandbytes/delistd/issues) and it will be fixed.*
@@ -60,10 +62,37 @@ Counts are vendor claims and are not the same measure. Delistd's 1,371 is a list
 - No scanning. It sends requests to the brokers in its list. It does not search the web for where your data appears and cannot verify that a broker deleted it, only record the reply.
 - No guarantee. Brokers decide how they respond. Delistd re-sends after a month without an answer, or six months after a confirmation, because brokers re-list people. Help is community-based on GitHub, with [paid setup](/support/) if you want a person.
 
+## Open-source tools
+
+Paid services are not the only alternative. These are the other open-source tools in this area, read from each project's own README, licence and package files on 21 December 2026. They differ in how you run them and what they do for you, so none is a drop-in replacement for another. Coverage figures are each project's own and count different things.
+
+| | Delistd | [f*ck data brokers](https://github.com/gary23w/f-ck_data_brokers) | [OpenOptOut](https://github.com/rlnunez/OpenOptOut) |
+|---|---|---|---|
+| Runs as | One Go binary: command line plus a local web UI | One Python file or `pip` package, with a menu and commands; no dependencies | A self-hosted web app (Docker Compose or native install) with a browser-automation worker |
+| Licence | MIT | MIT | AGPL-3.0 |
+| Who sends the requests | You, from your own mailbox | You, from your own mailbox, or by pasting into pages it prepares for you | The platform, through form specs and plugins run by a browser worker; email is used to track confirmations |
+| Scans for your listings | No | No | Yes ("broker discovery") |
+| What its coverage number counts | 1,371 brokers in a public list; 1,093 with an email address it sends to | The README gives "600 and more", "more than 700" and "nearly 900"; its data files also list platforms and apps | 80 built-in broker modules, extendable with plugins |
+| Letters and law | GDPR, UK GDPR, CCPA and other templates, in the broker's language where a translation exists | Letters under the law where you live (it lists GDPR, UK GDPR and others) | GDPR, UK GDPR, CCPA, LGPD and PIPEDA letters, in 17 language packs |
+| Agent support | An experimental MCP server | A stdio MCP server | None found |
+| Aimed at | One person or household, EU/EEA first | One person, many jurisdictions; its broker list comes from US registries | Families, and institutions such as libraries and schools |
+| Paid option from the same author | Optional [paid setup](/support/) | A hosted paid service, "Agent Garrett", is promoted in its README | None found |
+
+Counts are not the same measure. Delistd's 1,371 is a list you can read; f*ck data brokers counts registry entries and platforms; OpenOptOut counts modules that can submit a form.
+
+### Where each is stronger
+
+- **OpenOptOut** scans for your listings and submits forms for you, which Delistd does not. It also has multi-user roles and single sign-on for families and organizations. It is heavier to run: a Docker stack or a server install.
+- **f*ck data brokers** is the lightest to start: download one Python file and run it. For forms it prepares what to paste and leaves the CAPTCHA and submit to you.
+- **Delistd** is the one built around the EU/EEA first, with a web UI in 35 languages, a reply classifier and an evidence export for a complaint to your data protection authority.
+
+None of the three guarantees a broker will comply, and none replaces reading what a broker answers. Facts change quickly in young projects: if something here is out of date, [open an issue](https://github.com/drumandbytes/delistd/issues).
+
 ## Which should you choose?
 
 - **A paid service** if you want it handled for you, you would rather not manage replies, or you want scans and a support team.
 - **Delistd** if you would rather keep your details on your own machine, you can do a small amount of setup, or you are in the EU/EEA and want requests under your own name with an evidence trail.
 - **Both.** Nothing stops you running Delistd for brokers a service does not cover.
+- **Another open-source tool** if you want scans and automatic form filling ([OpenOptOut](https://github.com/rlnunez/OpenOptOut)) or a single Python file ([f*ck data brokers](https://github.com/gary23w/f-ck_data_brokers)). See the [open-source table](#open-source-tools).
 
 [Get started](https://github.com/drumandbytes/delistd#quick-start) or browse the [broker directory](/brokers/).
