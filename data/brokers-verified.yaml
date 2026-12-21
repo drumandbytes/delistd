@@ -812,3 +812,2045 @@ brokers:
       region: global
       category: marketing
       notes: Registered as a data broker in the Texas registry; address published at https://www.deimos-signals.com/privacy-center (2026-12-21).
+    - id: 01advertising
+      name: 01Advertising Inc.
+      email: privacy@01advertising.com
+      website: https://www.01advertising.com/
+      opt_out_url: https://app.termly.io/dsar/d1321341-0e82-4d8c-afaf-c4940d46c171
+      region: us
+      category: marketing
+    - id: 33across
+      name: 33ACROSS Inc
+      email: privacy@33across.com
+      website: https://www.33across.com/
+      opt_out_url: https://www.33across.com/wp-content/uploads/2020/04/33Across-CCPA-Notice-Collection-Policy_US.pdf
+      region: us
+      category: marketing
+    - id: above-data
+      name: Above Data, Inc.
+      email: privacy@abovedata.io
+      website: https://www.abovedata.io/
+      region: us
+      category: marketing
+      notes: 'SWEEP 2026-09-12: AI-driven consumer-data classification/marketing platform (fits the marketing data-broker category). On-file email is an individual''s personal address; the company''s published privacy policy lists privacy@abovedata.io as the dedicated privacy contact. (source: https://www.abovedata.io/privacy-policy/)'
+    - id: acronymix
+      name: ACRONYMIX LLC
+      email: privacy@acronymix.com
+      website: https://www.acronymix.com/
+      region: us
+      category: marketing
+    - id: activimpact
+      name: Activimpact, LLC
+      email: privacy@activimpact.ai
+      website: https://www.activimpact.ai/
+      opt_out_url: https://activimpact.ai/dsar
+      region: us
+      category: marketing
+    - id: address-clearing-house
+      name: Address Clearing House
+      email: privacy@achcoop.com
+      website: https://www.achcoop.com/
+      opt_out_url: https://www.achcoop.com/do-not-sell-my-personal-info
+      region: us
+      category: marketing
+    - id: affinity-answers
+      name: AFFINITY ANSWERS CORPORATION
+      email: dataprivacy@affinityanswers.com
+      website: https://www.affinityanswers.com/
+      opt_out_url: https://www.affinityanswers.com/your-privacy-choices/
+      region: us
+      category: marketing
+    - id: aidentified
+      name: Aidentified, Inc.
+      email: privacy@aidentified.com
+      website: https://www.aidentified.com/
+      opt_out_url: https://www.aidentified.com/delete-my-data
+      region: us
+      category: marketing
+    - id: alc
+      name: ALC LLC
+      email: privacy.officer@belardiwong.com
+      website: https://www.belardiwong.com/
+      opt_out_url: https://privacyportal.onetrust.com/webform/3d2d5e0c-bd98-46b8-906c-ede68a6f6a80/dd119353-8970-4dbf-ac1d-b6406173c7bb
+      region: us
+      category: marketing
+      notes: Privacy.Officer@belardiwong.com auto-replied that the inbox isn't monitored regularly and gave three OneTrust webforms (opt-out / deletion / info request) - opt_out_url above is the deletion-specific one (reply received 2026-08-20); email left in place in case it's eventually read.
+    - id: anne-lewis-strategies
+      name: Anne Lewis Strategies, LLC
+      email: info@missionwired.com
+      website: https://www.missionwired.com/
+      opt_out_url: https://thenai.org/how-to-opt-out/
+      region: us
+      category: marketing
+    - id: anteriad
+      name: Anteriad
+      email: privacy@anteriad.com
+      website: https://www.anteriad.com/
+      opt_out_url: https://privacyportal.onetrust.com/webform/e32c5e49-85c5-4969-bfa8-8cde49952e1f/6034339d-69de-41fc-829f-7b8b51d9fabe
+      region: us
+      category: marketing
+    - id: audience-acuity
+      name: Audience Acuity LLC
+      email: privacy@audienceacuity.com
+      website: https://www.audienceacuity.com/
+      opt_out_url: https://optout.audienceacuity.com
+      region: us
+      category: marketing
+    - id: autoweb
+      name: Autoweb, Inc.
+      email: autolegal@autoweb.com
+      website: https://www.autoweb.com/
+      opt_out_url: https://privacyportal.onetrust.com/webform/27aa5d67-8136-4a08-ae4b-9860992e2375/f84362ef-6901-4a8c-9a52-e7b06dbb4e6b
+      region: us
+      category: marketing
+    - id: azira
+      name: AZIRA LLC
+      email: privacy@azira.com
+      website: https://www.azira.com/
+      opt_out_url: https://submit-irm.trustarc.com/services/validation/0a80503b-1d56-4d50-a898-4377a0227dab
+      region: us
+      category: marketing
+    - id: bdex
+      name: Bdex, LLC
+      email: privacy@bdex.com
+      website: https://www.bdex.com/
+      opt_out_url: https://www.bdex.com/privacy-policy/data-sharing-opt-out/
+      region: us
+      category: marketing
+    - id: beeswax
+      name: Beeswax
+      email: privacy@beeswax.com
+      website: https://www.beeswax.com/
+      opt_out_url: https://optout.prod.bidr.io/optout
+      region: us
+      category: marketing
+    - id: publicnsa
+      name: PUBLICNSA LLC
+      email: privacy@bigdbm.com
+      website: https://www.bigdbm.com/
+      opt_out_url: https://optout.bigdbm.com/
+      region: us
+      category: marketing
+      notes: The registry also lists BIGDBM at the same address.
+    - id: biscred
+      name: Biscred
+      email: privacy@biscred.com
+      website: https://www.biscred.com/
+      opt_out_url: https://www.biscred.com/do-not-sell-my-information
+      region: us
+      category: marketing
+    - id: black-pearl-group-limited
+      name: Black Pearl Group Limited
+      email: privacy@blackpearl.com
+      website: https://www.blackpearl.com/
+      opt_out_url: https://www.blackpearl.com/privacy-opt-out
+      region: us
+      category: marketing
+    - id: blis-usa
+      name: Blis USA, Inc.
+      email: privacy@blis.com
+      website: https://www.blis.com/
+      opt_out_url: https://blis.com/ccpa-opt-out/
+      region: us
+      category: marketing
+    - id: blue-action
+      name: Blue Action
+      email: info@blueaction.io
+      website: https://www.blueaction.io/
+      opt_out_url: https://my.datasubject.com/16CV6iU2K7qFU3Poy/33263
+      region: us
+      category: marketing
+    - id: bombora
+      name: Bombora, Inc
+      email: legal@bombora.com
+      website: https://www.bombora.com/
+      opt_out_url: https://bombora.com/opt-out/
+      region: us
+      category: marketing
+    - id: a-direct-marketing
+      name: A DIRECT MARKETING Inc
+      email: data@bookyourdata.com
+      website: https://www.bookyourdata.com/
+      opt_out_url: https://optout.bookyourdata.com
+      region: us
+      category: marketing
+      notes: Trades as Bookyourdata. B2B contact data (name, business email, phone, office address). Its privacy policy takes GDPR erasure and CCPA deletion by email to data@bookyourdata.com or at optout.bookyourdata.com. Promises opt-outs in 15 business days and deletions in 45 days, but its own 2025 report shows a median of 345 days. California Data Broker Registry
+      sources:
+        - https://www.bookyourdata.com/privacy-policy
+      researched: "2026-12-08"
+    - id: bridge
+      name: Bridge
+      email: privacy@thebridgecorp.com
+      website: https://www.thebridgecorp.com/
+      opt_out_url: https://www.thebridgecorp.com/opt-out/
+      region: us
+      category: marketing
+    - id: brooks-integrated-marketing
+      name: Brooks Integrated Marketing, LLC
+      email: privacy@brooksim.com
+      website: https://www.brooksim.com/
+      opt_out_url: https://www.brooksim.com/privacy-form
+      region: us
+      category: marketing
+    - id: buyerlink
+      name: Buyerlink Inc.
+      email: legal@buyerlink.com
+      website: https://www.buyerlink.com/
+      region: us
+      category: marketing
+      notes: Opt-out URL https://www.buyerlink.com/do-not-sell-or-share-my-personal-information now redirects to https://www.buyerlink.co/ (2026-10-04) - cleared, needs a current form.
+    - id: catalina-marketing
+      name: Catalina Marketing Corporation
+      email: privacyteam@catalina.com
+      website: https://www.catalina.com/
+      opt_out_url: https://www.catalina.com/#privacy
+      region: us
+      category: marketing
+    - id: catalist
+      name: Catalist LLC
+      email: privacy@catalist.us
+      website: https://www.catalist.us/
+      opt_out_url: https://catalist.us/your-privacy-choices/
+      region: us
+      category: marketing
+    - id: clay-labs
+      name: Clay Labs LLC
+      email: privacy@clay.com
+      website: https://www.clay.com/
+      opt_out_url: https://docs.google.com/forms/d/e/1FAIpQLSeAsU1U-AJfhqzDx6-6eVcyQ_kBD1J9cw1y0huQiS-HCkRf0Q/viewform?usp=send_form
+      region: us
+      category: marketing
+    - id: cognism
+      name: Cognism Inc.
+      email: privacy@cognism.com
+      website: https://www.cognism.com/
+      opt_out_url: https://cognism.privacy.saymine.io/cognism
+      region: global
+      category: marketing
+      notes: 'Rechecked 2026-12-17: the policy names privacy@cognism.com and the Privacy Centre for requests. Region global: its policy gives rights to people "based in the EU/ EEA/UK" and has a separate US state notice. Not verified from the policy text: that Cognism Limited is the controller and ICO-supervised (taken from the earlier entry).'
+      parent: Cognism Limited
+      hq: London, United Kingdom (registered office)
+      sources:
+        - https://www.cognism.com/en/privacy-policy
+      researched: "2026-12-17"
+      guide: true
+    - id: complete-medical-lists
+      name: COMPLETE MEDICAL LISTS Inc
+      email: tburnell@completemedicallists.com
+      website: https://www.completemedicallists.com/
+      opt_out_url: https://www.completemedicallists.com/ccpa.php
+      region: us
+      category: marketing
+    - id: comscore
+      name: Comscore, Inc.
+      email: privacy@comscore.com
+      website: https://www.comscore.com/
+      opt_out_url: https://www.comscore.com/About/Privacy/Data-Subject-Rights
+      region: us
+      category: marketing
+      parent: Comscore, Inc.
+      verification: May ask for more information to verify your identity
+      sources:
+        - https://www.comscore.com/About-Comscore/Privacy-Policy
+      researched: "2026-10-25"
+      guide: true
+    - id: ctam-leadshare
+      name: CTAM Leadshare Corp.
+      email: compliance@ctam.com
+      website: https://www.ctam.com/
+      opt_out_url: https://www.smartmove.us/company/do-not-sell
+      region: us
+      category: marketing
+      notes: Runs SmartMove.us, a moving and cable-signup site powered by CTAM MSO Marketing Corp. Its privacy policy takes access, correction and deletion requests at compliance@ctam.com (subject "Data Privacy Request") or by form, and says it shares data with third parties and cooperatives, which counts as a sale; the do-not-sell form handles that. It honours requests from any US resident.
+      sources:
+        - https://www.smartmove.us/company/privacy
+      researched: "2026-12-08"
+    - id: cybba
+      name: Cybba Inc.
+      email: privacy@cybba.com
+      website: https://www.cybba.com/
+      opt_out_url: https://cybba-requests.my.onetrust.com/webform/a4a1351e-d293-4305-bde4-b9cf8f5c0989/f89c576a-b5c6-498e-bad5-698f084ffd30
+      region: us
+      category: marketing
+    - id: data-decisions-group
+      name: Data Decisions Group, LLC
+      email: privacy@datadecisionsgroup.com
+      website: https://www.datadecisionsgroup.com/
+      region: us
+      category: marketing
+    - id: datadelivers
+      name: Datadelivers LLC
+      email: privacy@datadelivers.com
+      website: https://www.datadelivers.com/
+      region: us
+      category: marketing
+      notes: Opt-out URL https://datadelivers.com/unsubscribe/ returns 404 (2026-10-04) - cleared, needs a current form.
+    - id: data-partners
+      name: DATA PARTNERS Inc
+      email: info@datapartners.com
+      website: https://www.datapartners.com/
+      opt_out_url: https://www.datapartners.com/donotsellmyinformation/
+      region: us
+      category: marketing
+    - id: datasys-group
+      name: DATASYS GROUP Inc
+      email: privacy@datasys.com
+      website: https://www.datasys.com/
+      region: us
+      category: marketing
+    - id: decide-technologies
+      name: Decide Technologies Inc.
+      email: privacy@decide.co
+      website: https://www.decide.co/
+      region: us
+      category: marketing
+    - id: decisionlinks
+      name: DECISIONLINKS LLC
+      email: support@decisionlinks.com
+      website: https://www.decisionlinks.com/
+      opt_out_url: https://www.decisionlinks.com/legal-pages/opt-out
+      region: us
+      category: marketing
+    - id: demandbase
+      name: Demandbase
+      email: privacy@demandbase.com
+      website: https://www.demandbase.com/
+      region: us
+      category: marketing
+    - id: dice-career-solutions
+      name: Dice Career Solutions, Inc.
+      email: support@dice.com
+      website: https://www.dice.com/
+      opt_out_url: https://www.dice.com/about/ccpa/#cmpscreencustom
+      region: us
+      category: marketing
+    - id: disco-technology
+      name: Disco Technology Inc.
+      email: privacy@disconetwork.com
+      website: https://www.disconetwork.com/
+      opt_out_url: https://support.disconetwork.com/hc/en-us/articles/4418121857819-Notice-of-Right-to-Opt-Out-of-Sale-and-Sharing-Targeted-Advertising
+      region: us
+      category: marketing
+    - id: dresdendirect
+      name: Dresdendirect
+      email: phil@dresdendirect.com
+      website: https://www.dresdendirect.com/
+      region: us
+      category: marketing
+    - id: dstillery
+      name: Dstillery, Inc
+      email: privacy@dstillery.com
+      website: https://www.dstillery.com/
+      opt_out_url: https://dstillery.com/
+      region: us
+      category: marketing
+    - id: el-torocom
+      name: EL Toro.Com, LLC
+      email: privacy@eltoro.com
+      website: https://www.eltoro.com/
+      opt_out_url: https://eltoro.com/do-not-sell-my-personal-information/
+      region: us
+      category: marketing
+    - id: enigma-technologies
+      name: ENIGMA TECHNOLOGIES Inc
+      email: privacy@enigma.com
+      website: https://www.enigma.com/
+      opt_out_url: https://www.enigma.com/legal/do-not-sell
+      region: us
+      category: marketing
+    - id: erepublic
+      name: Erepublic LLC
+      email: privacy@erepublic.com
+      website: https://www.erepublic.com/
+      region: us
+      category: marketing
+      notes: Opt-out URL https://erepublic.secure.force.com/PrivacyRequest/ returns 404 (2026-10-04) - cleared, needs a current form. The registry also lists e.Republic, LLC at the same address.
+    - id: evorra
+      name: Evorra Ltd
+      email: privacy@evorra.com
+      website: https://www.evorra.com/
+      region: us
+      category: marketing
+    - id: eyeota-pte
+      name: Eyeota Pte Ltd
+      email: privacy@eyeota.com
+      website: https://www.eyeota.com/
+      opt_out_url: https://www.eyeota.com/how-to-opt-out
+      region: us
+      category: marketing
+    - id: fifty-technology
+      name: Fifty Technology Ltd
+      email: privacy@fifty.io
+      website: https://www.fifty.io/
+      region: us
+      category: marketing
+      notes: Opt-out URL https://www.fifty.io/opt-out now redirects to https://fifty.io (2026-10-04) - cleared, needs a current form.
+    - id: findem
+      name: Findem, Inc.
+      email: privacy@findem.ai
+      website: https://www.findem.ai/
+      opt_out_url: https://www.findem.ai/privacy-rights
+      region: us
+      category: marketing
+    - id: first-direct
+      name: First Direct, Inc
+      email: privacy@firstdirectmarketing.com
+      website: https://www.firstdirectmarketing.com/
+      opt_out_url: https://compliance.firstdirectmarketing.com/
+      region: us
+      category: marketing
+    - id: focus-usa
+      name: Focus USA, Inc.
+      email: privacy@focus-usa.com
+      website: https://www.focus-usa.com/
+      opt_out_url: https://www.focus-usa.com/your-privacy-choices/
+      region: us
+      category: marketing
+    - id: foo-monk
+      name: FOO MONK LLC
+      email: privacy@instantly.ai
+      website: https://www.instantly.ai/
+      opt_out_url: https://help.instantly.ai/en/collections/9392788-instantly-privacy-center
+      region: us
+      category: marketing
+    - id: foragerai
+      name: Forager.Ai, LLC
+      email: privacy@forager.ai
+      website: https://www.forager.ai/
+      region: us
+      category: marketing
+      notes: legal@forager.ai auto-replied that the mailbox is unmonitored and pointed to privacy@forager.ai (reply received 2026-08-20).
+    - id: fraiser
+      name: Fraiser, LLC
+      email: privacy@fraiser.org
+      website: https://www.fraiser.org/
+      opt_out_url: https://www.fraiser.org/data-request-form
+      region: us
+      category: marketing
+    - id: freewheel-media
+      name: Freewheel Media Inc
+      email: legalnotices@freewheel.com
+      website: https://www.freewheel.com/
+      opt_out_url: https://www.freewheel.com/do-not-sell-my-information
+      region: us
+      category: marketing
+    - id: grassroots-analytics
+      name: Grassroots Analytics
+      email: operations@grassrootsanalytics.com
+      website: https://www.grassrootsanalytics.com/
+      opt_out_url: https://www.grassrootsanalytics.com/california-consumer-privacy-act-ccpa
+      region: us
+      category: marketing
+    - id: grayhair-software
+      name: Grayhair Software LLC
+      email: privacy@grayhairsoftware.com
+      website: https://www.grayhairsoftware.com/
+      opt_out_url: https://grayhairsoftware.com/privacy-policy/
+      region: us
+      category: marketing
+    - id: healthlink-dimensions
+      name: Healthlink Dimensions, LLC
+      email: privacy@healthlinkdimensions.com
+      website: https://www.healthlinkdimensions.com/
+      opt_out_url: https://healthlinkdimensions.com/consumerprivacyrights
+      region: us
+      category: marketing
+    - id: heartbeatai
+      name: HEARTBEAT.AI Inc
+      email: contact@swordfish.ai
+      website: https://www.swordfish.ai/
+      opt_out_url: https://heartbeat.ai/optout
+      region: us
+      category: marketing
+    - id: helix-campaigns
+      name: Helix Campaigns LLC
+      email: info@helixcampaigns.com
+      website: https://www.helixcampaigns.com/
+      opt_out_url: https://www.helixcampaigns.com/mydata/
+      region: us
+      category: marketing
+    - id: hireteammate
+      name: HIRETEAMMATE Inc
+      email: privacy@hireez.com
+      website: https://www.hireez.com/
+      opt_out_url: https://app.hireez.com/ownyourdata
+      region: us
+      category: marketing
+    - id: hivestack
+      name: Hivestack, Inc.
+      email: privacy@hivestack.com
+      website: https://www.hivestack.com/
+      opt_out_url: https://perion.com/ccpa/
+      region: us
+      category: marketing
+    - id: i360
+      name: I360, LLC
+      email: privacy@i-360.com
+      website: https://www.i-360.com/
+      opt_out_url: https://privacyportal.onetrust.com/webform/77dff651-9f08-40cd-99fe-a7c487b2504d/fd25e566-5931-4987-ae94-13ffd3306913
+      region: us
+      category: marketing
+    - id: id5-technology
+      name: ID5 Technology
+      email: privacy@id5.io
+      website: https://www.id5.io/
+      opt_out_url: https://id5.io/trust/platform-privacy-policy
+      region: us
+      category: marketing
+    - id: idm
+      name: Idm, Inc.
+      email: ccpa@idm.us.com
+      website: https://www.idm.us.com/
+      region: us
+      category: marketing
+    - id: infopay
+      name: INFOPAY Inc
+      email: compliance@infopay.com
+      website: https://www.infopay.com/
+      opt_out_url: https://www.infopay.com/privacy
+      region: us
+      category: marketing
+      notes: 'SWEEP 2026-09-12: InfoPay is a people/property/vehicle-records data broker (10.5B+ records, registered in multiple states, DPPA/FCRA/GLBA compliant); the on-file record has no email or opt-out URL, but infopay.com publishes a privacy/DSAR contact page and phone number for opt-out requests. (source: https://www.infopay.com/privacy)'
+    - id: information-data-resources
+      name: Information Data Resources, LLC
+      email: privacyinfo@publicinfoservices.com
+      website: https://www.publicinfoservices.com/
+      opt_out_url: https://www.publicinfoservices.com/help-center/privacy-requests
+      region: us
+      category: marketing
+    - id: iqvia-digital
+      name: IQVIA Digital Inc.
+      email: privacyofficer@iqvia.com
+      website: https://www.iqvia.com/
+      opt_out_url: https://privacyportal.onetrust.com/webform/07e8dc4d-6686-403e-9b11-39fe7347d2f4/2f999bd2-c826-498c-a504-894eaf543b6f
+      region: us
+      category: marketing
+    - id: ispottv
+      name: Ispot.Tv
+      email: privacy@ispot.tv
+      website: https://www.ispot.tv/
+      opt_out_url: https://www.ispot.tv/privacy/opt-out
+      region: us
+      category: marketing
+    - id: j2-martech
+      name: J2 MARTECH CORP
+      email: privacy@ziffdavis.com
+      website: https://www.ziffdavis.com/
+      opt_out_url: https://platform.fullcontact.com/your-privacy-choices
+      region: us
+      category: marketing
+      notes: The registry also lists J2 Global Canada Inc. at the same address.
+    - id: jun-group-productions
+      name: Jun Group Productions, LLC
+      email: ccpa@jungroup.com
+      website: https://www.jungroup.com/
+      opt_out_url: https://jungroup.com/ccpa
+      region: us
+      category: marketing
+    - id: kb-synergy
+      name: KB Synergy Inc
+      email: info@kbsynergy.com
+      website: https://www.kbsynergy.com/
+      region: us
+      category: marketing
+    - id: komodo-health
+      name: Komodo Health, Inc.
+      email: trust-and-safety@komodohealth.com
+      website: https://www.komodohealth.com/
+      opt_out_url: https://komodohealth-privacy.my.onetrust.com/webform/5c3cf8b1-3cf1-422d-84d5-618844b7316f/580adaab-6481-479f-9643-50464eea9863
+      region: us
+      category: marketing
+    - id: leadiq
+      name: LEADIQ Inc
+      email: privacy@leadiq.com
+      website: https://www.leadiq.com/
+      opt_out_url: https://privacy.leadiq.com/privacy-center
+      region: global
+      category: marketing
+      notes: 'Region global (2026-12-17): its policy has a GDPR section for EEA residents and its GDPR FAQ names legitimate interest as the lawful basis for its B2B contacts database.'
+      sources:
+        - https://leadiq.com/legal/privacy-policy
+        - https://leadiq.com/leadiq-gdpr-faq
+      researched: "2026-12-17"
+    - id: lightbox-parent-lp
+      name: Lightbox Parent, L.P.
+      email: privacyinfo@lightboxre.com
+      website: https://www.lightboxre.com/
+      opt_out_url: https://www.lightboxre.com/
+      region: us
+      category: marketing
+    - id: liveintent
+      name: LiveIntent
+      email: privacy@disqus.com
+      website: https://www.disqus.com/
+      opt_out_url: https://privacyportal-cdn.onetrust.com/dsarwebform/bc2d3301-11a5-4de5-b15e-ce796187a352/d0720d0f-d427-4a7d-a773-5d6793229f15.html
+      region: us
+      category: marketing
+    - id: lizdev
+      name: Lizdev, Inc
+      email: privacyanddatacompliancereview@lizdev.com
+      website: https://www.lizdev.com/
+      region: us
+      category: marketing
+    - id: madhive
+      name: Madhive, Inc.
+      email: privacy@madhive.com
+      website: https://www.madhive.com/
+      opt_out_url: https://www.madhive.com/legal/us-state-privacy-notice#optOut
+      region: us
+      category: marketing
+    - id: malvern-media
+      name: Malvern Media Inc.
+      email: info@malvernmedia.com
+      website: https://www.malvernmedia.com/
+      opt_out_url: https://privacyportal.privacypillar.com/dsar/form?formid=6e6ff4b8-2296-4589-ae7f-563fa743ec2d&orgid=369c8ff9-8ffb-4308-8362-f01691e77db8&propid=64c8904f-8bac-4dd9-8e6c-d052be1918a2&status=publish
+      region: us
+      category: marketing
+    - id: medianet-advertising-fz
+      name: Media.Net Advertising Fz, LLC
+      email: privacy@media.net
+      website: https://www.media.net/
+      opt_out_url: https://www.media.net/optout/
+      region: us
+      category: marketing
+    - id: mediawallah
+      name: MEDIAWALLAH Inc
+      email: privacy@mediawallah.com
+      website: https://www.mediawallah.com/
+      opt_out_url: https://mediawallah.com/donotsell/
+      region: us
+      category: marketing
+    - id: medpro-systems
+      name: Medpro Systems
+      email: privacy@medprosystems.com
+      website: https://www.medprosystems.com/
+      region: us
+      category: marketing
+    - id: meltwater-news-us
+      name: Meltwater News US Inc
+      email: privacy@meltwater.com
+      website: https://www.meltwater.com/
+      opt_out_url: https://www.meltwater.com/en/privacy
+      region: us
+      category: marketing
+      notes: 'SWEEP 2026-09-12: Registered CA data broker (media/sales-intelligence profiles); the generic legal@meltwater.com is on file, but Meltwater''s own CCPA flow routes through a DO NOT SELL form/privacy@meltwater.com on their privacy page. (source: https://www.meltwater.com/en/privacy)'
+    - id: mh-sub-i
+      name: MH Sub I, LLC
+      email: privacy@internetbrands.com
+      website: https://www.internetbrands.com/
+      opt_out_url: https://www.internetbrands.com/privacy
+      region: us
+      category: marketing
+      notes: Reply (2026-09-02) will not proceed until you specify which Internet Brands website the erasure request concerns - MH Sub I, LLC runs many separate consumer sites (WebMD, Nolo, Martindale-Hubbell, CarsDirect, Fodor's, etc.). Excluded from bulk send; needs a manual reply that either names the specific site(s) used or asserts the Art. 17 request covers all personal data MH Sub I, LLC holds as controller.
+    - id: m-r-strategic-services
+      name: M&R Strategic Services
+      email: privacy@mrss.com
+      website: https://www.mrss.com/
+      opt_out_url: https://www.mrss.com/my-personal-information/
+      region: us
+      category: marketing
+      notes: 'SWEEP 2026-09-12: Confirmed data broker (donor/political data compiled and compared across clients, treated as a ''sale'' under some state laws); on-file opt-out is a generic Google Form while M+R''s own site now hosts a dedicated privacy opt-out page. (source: https://www.mrss.com/my-personal-information/)'
+    - id: national-opinion-institute
+      name: National Opinion Institute, LLC
+      email: privacy@nationalopinioninstitute.com
+      website: https://www.nationalopinioninstitute.com/
+      opt_out_url: https://privacyportal.onetrust.com/webform/77dff651-9f08-40cd-99fe-a7c487b2504d/afcce4ab-fd72-4990-a972-58e24d9110a7
+      region: us
+      category: marketing
+    - id: new-gold-ventures
+      name: New Gold Ventures LLC
+      email: barry.gold@thinkdatagroup.com
+      website: https://www.thinkdatagroup.com/
+      opt_out_url: https://www.thinkdatagroup.com/opt-out-option
+      region: us
+      category: marketing
+    - id: next-wave-marketing-strategies
+      name: Next Wave Marketing Strategies, Inc
+      email: privacy_requests@nextwavemarketingstrategies.com
+      website: https://www.nextwavemarketingstrategies.com/
+      opt_out_url: https://agedleadstore.com/opt-out-share-sale-info-form/
+      region: us
+      category: marketing
+    - id: nfocus-consulting
+      name: Nfocus Consulting Inc
+      email: consumer@n-focus.com
+      website: https://www.n-focus.com/
+      opt_out_url: https://www.n-focus.com/do-not-sell-or-share-my-personal-information/
+      region: us
+      category: marketing
+    - id: onaudience
+      name: Onaudience Ltd
+      email: privacy@onaudience.com
+      website: https://www.onaudience.com/
+      opt_out_url: https://onaudience.com/opt-out/
+      region: us
+      category: marketing
+    - id: online-advertising-network-sp-z-oo
+      name: Online Advertising Network Sp. z o.o.
+      email: privacy@oan.pl
+      website: https://www.oan.pl/
+      opt_out_url: https://oan.pl/opt-out
+      region: us
+      category: marketing
+    - id: online-media-group
+      name: ONLINE MEDIA GROUP Inc.
+      email: privacy@omginc.xyz
+      website: https://www.omginc.xyz/
+      opt_out_url: https://omginc.xyz/privacy
+      region: us
+      category: marketing
+    - id: opensend
+      name: Opensend Inc
+      email: privacy@opensend.com
+      website: https://www.opensend.com/
+      region: us
+      category: marketing
+    - id: openx-technologies
+      name: Openx Technologies, Inc.
+      email: privacy@openx.com
+      website: https://www.openx.com/
+      opt_out_url: https://www.openx.com/privacy-center/browser-opt-out-portal/
+      region: us
+      category: marketing
+    - id: orgio
+      name: Orgio, Inc.
+      email: privacy@theorg.com
+      website: https://www.theorg.com/
+      opt_out_url: https://theorg.com/do-not-sell
+      region: us
+      category: marketing
+    - id: pacific-east-research
+      name: Pacific East Research Inc
+      email: privacy@pacificeast.com
+      website: https://www.pacificeast.com/
+      opt_out_url: https://www.pacificeast.com/contact-us-privacy/
+      region: us
+      category: marketing
+    - id: paedae
+      name: Paedae, Inc.
+      email: privacy@infillion.com
+      website: https://www.infillion.com/
+      opt_out_url: https://privacyportal.onetrust.com/webform/f7e3f6db-ed65-4759-a3f5-3b5c8b7e9bff/draft/9949a1a8-aa69-4848-a93f-d093d877a981
+      region: us
+      category: marketing
+    - id: people-data-labs
+      name: People Data Labs, Inc.
+      email: privacy@peopledatalabs.com
+      website: https://www.peopledatalabs.com/
+      opt_out_url: https://privacy.peopledatalabs.com/policies?name=privacy-center#people-data-labs-privacy-center
+      region: global
+      category: marketing
+      notes: Reply confirms this inbox is monitored and points to the existing opt_out_url as the self-service option (2026-08-21). Region global (2026-12-17), from section 13 of its policy ("EU/UK Privacy Contacts, Representatives, and Indirect Collection Notice") covers individuals in the EEA, UK and Switzerland. DPO dpo@peopledatalabs.com, EU representative EUrepresentative.peopledatalabs@twobirds.com (Bird & Bird, Brussels), UK representative UKrepresentative.peopledatalabs@twobirds.com (Bird & Bird, London). Section 13 also points to a separate GDPR/UK GDPR Article 14 notice for indirect collection.
+      sources:
+        - https://privacy.peopledatalabs.com/policies?name=privacy-policy
+      researched: "2026-12-17"
+    - id: pitchbook-data
+      name: Pitchbook Data, Inc.
+      email: legal@pitchbook.com
+      website: https://www.pitchbook.com/
+      region: us
+      category: marketing
+    - id: plunge
+      name: Plunge, LLC
+      email: privacy@plungedigital.com
+      website: https://www.plungedigital.com/
+      opt_out_url: https://share.hsforms.com/1erM4FtHJQY2p2JaWuo4YbQ2dsq6
+      region: us
+      category: marketing
+    - id: predactiv
+      name: Predactiv
+      email: privacy@predactiv.com
+      website: https://www.predactiv.com/
+      region: us
+      category: marketing
+    - id: privco-media
+      name: Privco Media LLC
+      email: legal@privco.com
+      website: https://www.privco.com/
+      opt_out_url: https://www.privco.com/privacy-policy#opt-out
+      region: us
+      category: marketing
+    - id: propertyradar
+      name: Propertyradar Inc
+      email: privacy@propertyradar.com
+      website: https://www.propertyradar.com/
+      opt_out_url: https://privacyportal.onetrust.com/webform/c3eb779a-028a-4045-aefc-ac78be730689/6f6c2bef-b565-4753-adc6-95585d7a9486
+      region: us
+      category: marketing
+    - id: property-reach-lp
+      name: Property Reach LP
+      email: compliance@propertyreach.com
+      website: https://www.propertyreach.com/
+      region: us
+      category: marketing
+      notes: The registry also lists Property Reach, L.P. at the same address.
+    - id: quad-graphics
+      name: Quad/Graphics, Inc
+      email: databroker@quad.com
+      website: https://www.quad.com/
+      opt_out_url: https://privacyportal.onetrust.com/webform/9bbdeb31-9ca4-4397-b421-b165438ad177/1ca01042-21a7-4307-8b42-a6c7439c9685#xd_co_f=NjJjZjJhZTUtN2I3Yy00NmNkLTlhYTAtYmM2OWQ1N2Y3MGFk~
+      region: us
+      category: marketing
+    - id: qualfon
+      name: Qualfon
+      email: consumerprivacy@qualfon.com
+      website: https://www.qualfon.com/
+      opt_out_url: https://www.qualfon.com/privacy-policy/consumer-privacy-choices/
+      region: us
+      category: marketing
+    - id: realeflow
+      name: Realeflow LLC
+      email: privacy@realeflow.com
+      website: https://www.realeflow.com/
+      opt_out_url: https://forms.gle/cgg2e2jLT7CL7efM7
+      region: us
+      category: marketing
+    - id: realsource
+      name: Realsource, Inc
+      email: privacy@realsourcedata.com
+      website: https://www.realsourcedata.com/
+      opt_out_url: https://www.realsourcedata.com/do-not-sell-my-personal-information
+      region: us
+      category: marketing
+      notes: RealSource asked on 2026-11-30 to use privacy@realsourcedata.com (also listed in its privacy policy) instead of a named employee's address, and says it holds United States records only.
+      countries:
+        - US
+    - id: redi-data
+      name: Redi-Data Inc.
+      email: privacy@redidata.com
+      website: https://www.redidata.com/
+      opt_out_url: https://www.redidata.com/opt-out-form/
+      region: us
+      category: marketing
+      researched: "2026-12-08"
+    - id: redmob-limited-liability
+      name: Redmob Limited Liability Company
+      email: privacy@redmob.io
+      website: https://www.redmob.io/
+      opt_out_url: https://www.redmob.io/privacy-policy
+      region: us
+      category: marketing
+    - id: relpro
+      name: Relpro, Inc.
+      email: info@relpro.com
+      website: https://www.relpro.com/
+      opt_out_url: https://www.relpro.com/opt-out
+      region: us
+      category: marketing
+    - id: revcontent
+      name: Revcontent
+      email: privacy@revcontent.com
+      website: https://www.revcontent.com/
+      region: us
+      category: marketing
+    - id: reveal-mobile
+      name: Reveal Mobile Inc
+      email: info@revealmobile.com
+      website: https://www.revealmobile.com/
+      region: us
+      category: marketing
+      notes: Privacy policy says mobile in-app data can only be located via IDFA/Android Advertiser ID ("we don't collect any email addresses, names, or phone numbers from mobile apps") - but website-collected data can still be requested via name/email, so NOT recategorized as device-id-only. Email kept. Opt-out URL https://revealmobile.com/ccpa/ returns 404 (2026-10-04) - cleared, needs a current form.
+    - id: revoptimal
+      name: Revoptimal, LLC
+      email: privacy@revoptimal.com
+      website: https://www.revoptimal.com/
+      region: us
+      category: marketing
+    - id: rocketreach
+      name: Rocketreach, LLC
+      email: privacy@rocketreach.co
+      website: https://www.rocketreach.co/
+      opt_out_url: https://rocketreach.co/remove-profile
+      region: global
+      category: marketing
+      notes: 'Rechecked 2026-12-17: the policy names privacy@rocketreach.co for its data protection officer. Region global: it relies on legitimate interests for people whose contact details appear in its services and names EU and UK representatives.'
+      sources:
+        - https://rocketreach.co/privacy
+      researched: "2026-12-17"
+    - id: round-sky
+      name: Round Sky, Inc.
+      email: legal@roundsky.com
+      website: https://www.roundsky.com/
+      region: us
+      category: marketing
+    - id: rpm-data-solutions
+      name: RPM Data Solutions LLC
+      email: privacy@exlservice.com
+      website: https://www.exlservice.com/
+      region: us
+      category: marketing
+    - id: sabio
+      name: Sabio, Inc.
+      email: privacy@sabio.inc
+      website: https://www.sabio.inc/
+      opt_out_url: https://www.sabioctv.com/do-not-sell-my-info
+      region: us
+      category: marketing
+    - id: salesintel-research
+      name: Salesintel Research Inc.
+      email: support@salesintel.io
+      website: https://www.salesintel.io/
+      opt_out_url: https://salesintel.io/opt-out/
+      region: us
+      category: marketing
+      notes: 'US B2B sales-intelligence database (SalesIntel Research, Inc., Vienna, Virginia). Its privacy policy (updated 2026-10-26) names support@salesintel.io as the contact for GDPR, CCPA and deletion requests and as the data protection officer address (Gary Holtz); the opt-out form at salesintel.io/opt-out/ also takes requests. It holds business contact data (name, job title, employer, business email and phone), sold or licensed to business clients, relies on legitimate interest, and says it removes home addresses and numbers. It certifies to the EU-U.S. Data Privacy Framework, so unresolved EU complaints can go to JAMS and your national authority. Responses are promised within 30 to 45 days. It is also a registered California data broker and publishes its 2025 deletion statistics: 761,431 requests, all complied with, median one day. The earlier address privacy@salesintel.io came from the broker registry and does not appear in the policy.'
+      sources:
+        - https://salesintel.io/privacy-policy/
+      researched: "2026-11-19"
+    - id: scileads
+      name: Scileads Ltd
+      email: privacy@scileads.com
+      website: https://www.scileads.com/
+      opt_out_url: https://scileads.com/opt-out/
+      region: us
+      category: marketing
+    - id: sharethrough
+      name: Sharethrough Inc.
+      email: dataprotection@sharethrough.com
+      website: https://www.sharethrough.com/
+      opt_out_url: https://privacy-center.sharethrough.com/en/do-not-sell-my-personal-information/
+      region: us
+      category: marketing
+    - id: sheerid
+      name: SHEERID Inc
+      email: privacy@sheerid.com
+      website: https://www.sheerid.com/
+      opt_out_url: https://www.sheerid.com/privacy-notice-for-audience-development-products-services/?_cord_id=6ddcc513-32c1-4799-832f-5c1d99acad88
+      region: us
+      category: marketing
+    - id: simio-cloud
+      name: SIMIO CLOUD LLC
+      email: privacy@simiocloud.com
+      website: https://www.simiocloud.com/
+      opt_out_url: https://simiocloud.com/optout
+      region: us
+      category: marketing
+    - id: site-impact
+      name: Site Impact
+      email: dataprivacy@siteimpact.com
+      website: https://www.siteimpact.com/
+      region: us
+      category: marketing
+      notes: Opt-out URL https://www.siteimpact.com/cali_compliance.php returns 404 (2026-10-04) - cleared, needs a current form.
+    - id: source-path-digital
+      name: Source Path Digital
+      email: privacy@sourcepathdigital.com
+      website: https://www.sourcepathdigital.com/
+      region: us
+      category: marketing
+    - id: sovrn
+      name: Sovrn, Inc.
+      email: privacy@sovrn.com
+      website: https://www.sovrn.com/
+      opt_out_url: https://privacy.sovrn.com/opt-out
+      region: us
+      category: marketing
+      notes: 'Reply 2026-09-26: Sovrn processes device/browser identifiers rather than data that directly identifies individuals; confirmed deletion of what it could match "against verifiable information" as of 2026-08-31, with backup/archive retention caveats. An emailed request can''t cover cookie/device IDs - use the opt_out_url from each browser/device too.'
+    - id: s-p-global
+      name: S&P Global Inc.
+      email: privacy@spglobal.com
+      website: https://www.spglobal.com/
+      opt_out_url: https://www.spglobal.com/en/privacy/california-consumer-privacy-act
+      region: us
+      category: marketing
+    - id: spycloud
+      name: Spycloud, Inc.
+      email: privacy@spycloud.com
+      website: https://www.spycloud.com/
+      opt_out_url: https://spycloud.com/contact-us/
+      region: us
+      category: marketing
+    - id: statara-solutions
+      name: Statara Solutions LLC
+      email: privacy@statara.com
+      website: https://www.statara.com/
+      opt_out_url: https://statara.com/opt-out
+      region: us
+      category: marketing
+    - id: statsocial
+      name: Statsocial, Inc.
+      email: privacy@statsocial.com
+      website: https://www.statsocial.com/
+      opt_out_url: https://www.statsocial.com/optout/
+      region: us
+      category: marketing
+    - id: stirista
+      name: Stirista, LLC
+      email: info@stirista.com
+      website: https://www.stirista.com/
+      opt_out_url: https://unsubscribe.stirista.com/
+      region: us
+      category: marketing
+    - id: 360-media-direct
+      name: 360 Media Direct
+      email: privacy@360mediadirect.com
+      website: https://www.360mediadirect.com/
+      opt_out_url: https://360-media-direct.privacy.saymine.io/360_Media_Direct
+      region: us
+      category: marketing
+      notes: The registry also lists Subdirect LLC at the same address.
+    - id: summit-resources
+      name: Summit Resources, LLC
+      email: legal@clientcommand.com
+      website: https://www.clientcommand.com/
+      opt_out_url: https://privacyportal-cdn.onetrust.com/dsarwebform/555c3377-7eb2-4e7a-bf30-c408de4ab483/70df6685-8289-4d72-a9d7-9a736b3b837f.html
+      region: us
+      category: marketing
+    - id: taboola
+      name: TABOOLA Inc
+      email: privacy@taboola.com
+      website: https://www.taboola.com/
+      region: us
+      category: marketing
+    - id: targetsmart-communications
+      name: TARGETSMART COMMUNICATIONS LLC
+      email: privacy@targetsmart.com
+      website: https://www.targetsmart.com/
+      opt_out_url: https://privacy.targetsmart.com/general/opt_out
+      region: us
+      category: marketing
+    - id: techtarget
+      name: TECHTARGET Inc
+      email: privacy@techtarget.com
+      website: https://www.techtarget.com/
+      opt_out_url: https://techtarget.zendesk.com/hc/en-us/requests/new?ticket_form_id=360004852434
+      region: us
+      category: marketing
+    - id: telesign
+      name: Telesign Corporation
+      email: california-opt-out@telesign.com
+      website: https://www.telesign.com/
+      opt_out_url: https://www.telesign.com/privacy-requests
+      region: us
+      category: marketing
+    - id: the-people-searchers
+      name: The People Searchers LLC
+      email: support@peoplesearcher.com
+      website: https://www.peoplesearcher.com/
+      opt_out_url: https://www.peoplesearcher.com/optOut/name/landing
+      region: us
+      category: marketing
+    - id: t-mobile-usa
+      name: T-MOBILE USA Inc
+      email: mmp-privacy@t-mobile.com
+      website: https://www.t-mobile.com/
+      opt_out_url: https://www.t-mobile.com/dns?INTNAV=fNav%3ADoNotSell&Brand=Magenta&Site=Sell_Web&Origin_URL=https%3A%2F%2Fwww.t-mobile.com
+      region: us
+      category: marketing
+    - id: trestle-solutions
+      name: Trestle Solutions Inc.
+      email: privacy@trestleiq.com
+      website: https://www.trestleiq.com/
+      opt_out_url: https://portal.trestleiq.com/do-not-sell
+      region: us
+      category: marketing
+    - id: triplelift
+      name: Triplelift, Inc.
+      email: privacy@triplelift.com
+      website: https://www.triplelift.com/
+      region: us
+      category: marketing
+    - id: true-blue-analytics
+      name: True Blue Analytics
+      email: privacy@trueblueanalytics.org
+      website: https://www.trueblueanalytics.org/
+      opt_out_url: https://trueblueanalytics.org/dontsellmydata
+      region: us
+      category: marketing
+    - id: truth-now
+      name: TRUTH NOW LLC
+      email: support@checksecrets.com
+      website: https://www.checksecrets.com/
+      opt_out_url: https://www.checksecrets.com/optOut/name/landing
+      region: us
+      category: marketing
+    - id: usadata
+      name: Usadata, Inc.
+      email: support@usadata.com
+      website: https://www.usadata.com/
+      opt_out_url: https://www.usadata.com/donotsellmyinformation
+      region: us
+      category: marketing
+    - id: us-marketing-group
+      name: US Marketing Group
+      email: privacy@usmarketinggrp.com
+      website: https://www.usmarketinggrp.com/
+      opt_out_url: https://usmarketinggrp.com/privacy-policy/
+      region: us
+      category: marketing
+    - id: valassis-direct-mail
+      name: Valassis Direct Mail, Inc.
+      email: valassisprivacy.request@rrd.com
+      website: https://www.rrd.com/
+      opt_out_url: https://www.rrd.com/do-not-sell
+      region: us
+      category: marketing
+    - id: veeva-systems
+      name: Veeva Systems Inc.
+      email: privacy@veeva.com
+      website: https://www.veeva.com/
+      opt_out_url: https://www.veeva.com/privacy/do-not-sell-share/
+      region: us
+      category: marketing
+    - id: ventiveiq
+      name: Ventiveiq LLC
+      email: privacy@ventiveiq.com
+      website: https://www.ventiveiq.com/
+      opt_out_url: https://privacyportal.privacypillar.com/dsar/form?orgid=0c31c814-ea86-461f-8ccb-294f05bc74c3&propid=cc95835d-7719-4336-b0c4-18146e5d000a&formid=4348f332-6917-4566-8c56-6fc9eb57097f&status=publish
+      region: us
+      category: marketing
+    - id: viant-technology
+      name: Viant Technology LLC
+      email: privacy@viantinc.com
+      website: https://www.viantinc.com/
+      opt_out_url: https://www.viantinc.com/privacy-center/
+      region: us
+      category: marketing
+    - id: virtual-marketing
+      name: Virtual Marketing LLC
+      email: databroker@fusion92.com
+      website: https://www.fusion92.com/
+      opt_out_url: https://www.fusion92.com/privacy-choices
+      region: us
+      category: marketing
+    - id: visual-visitor
+      name: VISUAL VISITOR LLC
+      email: privacy@visualvisitor.com
+      website: https://www.visualvisitor.com/
+      opt_out_url: https://www.visualvisitor.com/opt-out/
+      region: us
+      category: marketing
+    - id: vrtcal-markets
+      name: VRTCAL Markets Inc
+      email: privacy@vrtcal.com
+      website: https://www.vrtcal.com/
+      opt_out_url: https://www.vrtcal.com/opt-out/
+      region: us
+      category: marketing
+    - id: warmly
+      name: Warmly, Inc
+      email: privacy@warmly.ai
+      website: https://www.warmly.ai/
+      opt_out_url: https://www.warmly.ai/p/do-not-sell-share-my-data
+      region: us
+      category: marketing
+    - id: xcelerated-data
+      name: Xcelerated Data LLC
+      email: privacy@xcelerated.com
+      website: https://www.xcelerated.com/
+      region: us
+      category: marketing
+    - id: zs-associates
+      name: ZS ASSOCIATES Inc
+      email: dataprivacy@zs.com
+      website: https://www.zs.com/
+      opt_out_url: https://www.zs.com/compliance/california-privacy-notice
+      region: us
+      category: marketing
+    - id: addapptation-inc
+      name: Addapptation, Inc.
+      email: infosec@propensity.com
+      website: https://www.propensity.com
+      opt_out_url: https://www.propensity.com/
+      region: us
+      category: marketing
+      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+    - id: adprime-media-llc
+      name: Adprime Media LLC
+      email: privacy@adprime.com
+      website: https://www.adprime.com
+      opt_out_url: https://www.adprime.com/privacy-policy
+      region: us
+      category: marketing
+      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+    - id: adstra-llc
+      name: Adstra LLC
+      email: privacy.officer@adstradata.com
+      website: https://www.adstradata.com
+      opt_out_url: https://www.adstradata.com/privacy-policy/
+      region: us
+      category: marketing
+      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+    - id: adswizz-inc
+      name: AdsWizz, Inc.
+      email: ccpa-drop@adswizz.com
+      website: https://www.adswizz.com
+      opt_out_url: https://www.adswizz.com
+      region: us
+      category: marketing
+      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+    - id: aggknowledge-inc
+      name: AggKnowledge Inc.
+      email: privacy@aggknowledge.ai
+      website: https://aggknowledge.ai
+      opt_out_url: https://trustsuperset.com/dsrs?orgId=e0f23855-9ef2-46de-aff1-2c7938b8c8c9
+      region: us
+      category: marketing
+      notes: From the California and Oregon data-broker registries (2026); contact details as the broker filed them.
+    - id: airlines-reporting-corporation
+      name: Airlines Reporting Corporation
+      email: legalteam@arccorp.com
+      website: https://arccorp.com
+      opt_out_url: https://www2.arccorp.com/site-privacy-policy/
+      region: us
+      category: marketing
+      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+    - id: allant-group-llc
+      name: Allant Group, LLC
+      email: privacy@allantgroup.com
+      website: https://allantgroup.com
+      opt_out_url: https://allantgroup.com/privacy-policy
+      region: us
+      category: marketing
+      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+    - id: alpine-digital-group-inc
+      name: Alpine Digital Group, Inc.
+      email: compliance@alpinedigitalgroup.com
+      website: https://alpinedigitalgroup.com
+      opt_out_url: https://alpinedigitalgroup.com/privacy-rights
+      region: us
+      category: marketing
+      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+    - id: asl-marketing
+      name: ASL Marketing
+      email: legal@deepsync.com
+      website: https://deepsync.com
+      opt_out_url: https://deepsync.com
+      region: us
+      category: marketing
+      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+    - id: audience-mix-llc
+      name: Audience Mix LLC
+      email: privacy@audiencemix.net
+      website: https://audiencemix.net
+      opt_out_url: https://www.audiencemix.net/do-no-sell-or-share-my-personal-informat
+      region: us
+      category: marketing
+      notes: From the California and Oregon data-broker registries (2026); contact details as the broker filed them.
+    - id: b-i-science-2009-ltd
+      name: B.I Science (2009) Ltd
+      email: privacy@biscience.com
+      website: https://biscience.com
+      opt_out_url: https://biscience.com/privacy-policy
+      region: global
+      category: marketing
+      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+    - id: babel-street-inc
+      name: Babel Street, Inc.
+      email: privacy@babelstreet.com
+      website: https://www.babelstreet.com
+      opt_out_url: https://babelstreet.com
+      region: us
+      category: marketing
+      notes: From the California and Oregon data-broker registries (2026); contact details as the broker filed them.
+    - id: becausal-inc
+      name: BECAUSAL, INC.
+      email: privacy@becausal.com
+      website: https://www.becausal.com
+      opt_out_url: https://www.becausal.com/personal-information
+      region: us
+      category: marketing
+      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+    - id: blackbaud-inc
+      name: Blackbaud, Inc
+      email: privacy@blackbaud.com
+      website: https://www.blackbaud.com
+      opt_out_url: https://www.blackbaud.com
+      region: us
+      category: marketing
+      notes: From the California and Oregon data-broker registries (2026); contact details as the broker filed them.
+    - id: blueprint-audiences
+      name: Blueprint Audiences
+      email: privacy@blueprintaudiences.com
+      website: https://blueprintaudiences.com
+      opt_out_url: https://blueprintaudiences.com/privacy-choices
+      region: us
+      category: marketing
+      notes: From the California and Oregon data-broker registries (2026); contact details as the broker filed them.
+    - id: buyersroad-inc
+      name: BuyersRoad, Inc
+      email: privacy@experience.com
+      website: https://experience.com
+      opt_out_url: https://www.experience.com/privacy-notice
+      region: us
+      category: marketing
+      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+    - id: captiv8-inc
+      name: Captiv8 Inc.
+      email: privacy@captiv8.io
+      website: https://captiv8.io
+      opt_out_url: https://captiv8.io/policy/
+      region: us
+      category: marketing
+      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+    - id: cb-information-services-inc
+      name: CB Information Services, Inc.
+      email: privacy@cbinsights.com
+      website: https://www.cbinsights.com
+      opt_out_url: https://www.cbinsights.com/privacy-policy
+      region: us
+      category: marketing
+      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+    - id: circana-llc
+      name: Circana, LLC
+      email: privacy@circana.com
+      website: https://www.circana.com
+      opt_out_url: https://privacyportal.onetrust.com/webform/95580356-b46a-4234-8f47-d824de4dbbc6/2de05774-2e3d-45b0-a7c2-45bb6ba50ab1
+      region: us
+      category: marketing
+      notes: From the California and Oregon data-broker registries (2026); contact details as the broker filed them.
+    - id: citydata-inc
+      name: CITYDATA Inc.
+      email: business@citydata.ai
+      website: https://citydata.ai
+      opt_out_url: https://www.citydata.ai/privacy
+      region: us
+      category: marketing
+      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+    - id: clarivate
+      name: Clarivate
+      email: drgdsr@clarivate.com
+      website: https://www.clarivate.com
+      opt_out_url: https://privacyportal.onetrust.com/webform/7636e208-dda4-4218-8026-e1bc155873fc/draft/8651c266-68d4-43a8-b7ca-7bd8398843d6
+      region: us
+      category: marketing
+      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+    - id: clearcompany-llc
+      name: ClearCompany, LLC
+      email: privacy@clearcompany.com
+      website: https://clearcompany.com
+      opt_out_url: https://clearcompany.com
+      region: us
+      category: marketing
+      notes: From the California and Oregon data-broker registries (2026); contact details as the broker filed them.
+    - id: commerce-signals-inc
+      name: Commerce Signals, Inc.
+      email: info@commercesignals.com
+      website: https://www.commercesignals.com
+      opt_out_url: https://service.transunion.com/dss/ccpa_optout.page
+      region: us
+      category: marketing
+      notes: From the California and Oregon data-broker registries (2026); contact details as the broker filed them.
+    - id: compact-information-systems-llc
+      name: Compact Information Systems, LLC
+      email: privacy.compliance@deepsync.com
+      website: https://deepsync.com
+      opt_out_url: https://www.deepsync.com
+      region: us
+      category: marketing
+      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+    - id: cox-automotive-inc
+      name: Cox Automotive, Inc.
+      email: consumer-privacy-ops@coxautoinc.com
+      website: https://www.coxautoinc.com
+      opt_out_url: https://www.coxautoinc.com/consumerprivacyrights/
+      region: us
+      category: marketing
+      notes: From the California and Oregon data-broker registries (2026); contact details as the broker filed them.
+    - id: customer-asset-consulting-group-inc
+      name: CUSTOMER ASSET CONSULTING GROUP INC
+      email: privacy@datadelivers.com
+      website: https://datadelivers.com
+      opt_out_url: https://trustsuperset.com/dsrs?orgId=275d6c62-eb0f-4f8a-80c2-b72573902714
+      region: us
+      category: marketing
+      notes: From the Oregon data-broker registry (2026); contact details as the broker filed them.
+    - id: dataman-group-inc
+      name: Dataman Group Inc
+      email: dale@datamangroup.com
+      website: https://www.datamangroup.com
+      opt_out_url: https://www.datamangroup.com/privacy/
+      region: us
+      category: marketing
+      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+    - id: dealfront-finland-oy
+      name: Dealfront Finland Oy
+      email: dpo@leadfeeder.com
+      website: https://www.leadfeeder.com
+      opt_out_url: https://www.leadfeeder.com/privacy/privacy-notice/
+      region: global
+      category: marketing
+      notes: Dealfront Finland Oy runs Leadfeeder; dealfront.com redirects to leadfeeder.com. Contact as filed in the California data-broker registry (2026). Its privacy notice, sections E4 and E5 (the U.S. state-rights part), gives privacy@leadfeeder.com and the web tool https://privacycockpit.com/ for access, deletion, correction and opt-out of sale or sharing, with no account needed, and says an authorized agent may file for you. The EU-side section with the data protection officer contact was not read, so dpo@leadfeeder.com is still the registry address; try both. Leadfeeder identifies companies visiting its customers' sites and sells business contact data, so it holds mostly business-contact data.
+      sources:
+        - https://www.leadfeeder.com/privacy/privacy-notice/
+      researched: "2026-11-19"
+    - id: dealmachine-operations-inc
+      name: DealMachine Operations Inc.
+      email: support@dealmachine.com
+      website: https://dealmachine.com
+      opt_out_url: https://privacyrequest.dealmachine.com/remove
+      region: us
+      category: marketing
+      notes: From the California and Oregon data-broker registries (2026); contact details as the broker filed them.
+    - id: deloitte-consulting-llp
+      name: Deloitte Consulting LLP
+      email: usprivacyquestions@deloitte.com
+      website: https://www.deloitte.com
+      opt_out_url: https://datasubject.deloitte.com
+      region: us
+      category: marketing
+      notes: From the California and Oregon data-broker registries (2026); contact details as the broker filed them. The registry also lists Deloitte Financial Advisory Services LLP at the same address.
+    - id: donorbureau-llc
+      name: DonorBureau LLC
+      email: CCPA@donorbureau.com
+      website: https://donorbureau.com
+      opt_out_url: https://donorbureau.com/california-privacy-rights-for-california-residents-only/
+      region: us
+      category: marketing
+      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+    - id: draup-inc
+      name: Draup, Inc.
+      email: privacy@draup.com
+      website: https://www.draup.com
+      opt_out_url: https://www.draup.com
+      region: us
+      category: marketing
+      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+    - id: elevar-llc
+      name: Elevar, LLC
+      email: privacy@getelevar.com
+      website: https://getelevar.com
+      opt_out_url: https://getelevar.com
+      region: us
+      category: marketing
+      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+    - id: elocal-usa-llc
+      name: eLocal USA, LLC
+      email: privacy@elocal.com
+      website: https://elocal.com
+      opt_out_url: https://www.elocal.com
+      region: us
+      category: marketing
+      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+    - id: endgame-labs-inc
+      name: Endgame Labs, Inc.
+      email: info@endgame.io
+      website: https://endgame.io
+      opt_out_url: https://docs.endgame.io/trust/privacy
+      region: us
+      category: marketing
+      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+    - id: equifax-information-services-llc
+      name: EQUIFAX INFORMATION SERVICES LLC
+      email: usprivacy@equifax.com
+      website: https://www.equifax.com
+      opt_out_url: https://myprivacy.equifax.com/opt-in-opt-out/personal-info
+      region: us
+      category: marketing
+      notes: From the Oregon data-broker registry (2026); contact details as the broker filed them. The registry also lists IXI CORPORATION at the same address. The registry also lists Knowledge Works, Inc. at the same address. The registry also lists Equifax Workforce Solutions LLC at the same address. The registry also lists AUSTIN CONSOLIDATED HOLDINGS INC at the same address.
+    - id: everview-holdco-inc
+      name: EverView HoldCo, Inc
+      email: privacy@evertrue.com
+      website: https://www.evertrue.com
+      opt_out_url: https://www.evertrue.com/privacy-policy/
+      region: us
+      category: marketing
+      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+    - id: family-tree-now-llc
+      name: Family Tree Now, LLC
+      email: privacy@familytreenow.com
+      website: https://familytreenow.com
+      opt_out_url: https://www.familytreenow.com/privacy?removal=true
+      region: us
+      category: marketing
+      notes: From the California and Oregon data-broker registries (2026); contact details as the broker filed them.
+    - id: feedzai-inc
+      name: Feedzai, Inc.
+      email: privacy@feedzai.com
+      website: https://www.feedzai.com
+      opt_out_url: https://www.feedzai.com/legal/privacy-policy
+      region: us
+      category: marketing
+      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+    - id: fetch-rewards-llc
+      name: Fetch Rewards, LLC
+      email: privacy@fetch.com
+      website: https://fetch.com
+      opt_out_url: https://fetch.com/privacy-policy
+      region: us
+      category: marketing
+      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+    - id: fi-navigator-corporation
+      name: FI Navigator Corporation
+      email: privacy@fi-navigator.com
+      website: https://www.fi-navigator.com
+      opt_out_url: https://www.trustsuperset.com/dsrs?orgId=aff4e71a-b6d9-43a4-864e-7351e5ab2b2d
+      region: us
+      category: marketing
+      notes: From the California and Oregon data-broker registries (2026); contact details as the broker filed them.
+    - id: fog-data-science-llc
+      name: Fog Data Science LLC
+      email: privacy@fogdatascience.com
+      website: https://www.fogdatascience.com
+      opt_out_url: https://www.fogdatascience.com/opt-out
+      region: us
+      category: marketing
+      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+    - id: four-corner-media-corp
+      name: Four Corner Media Corp
+      email: John@fourcornerhome.com
+      website: https://fourcornerhome.com
+      opt_out_url: https://fourcornerhome.com/data-privacy-form/
+      region: us
+      category: marketing
+      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+    - id: general-motors-llc
+      name: General Motors LLC
+      email: privacy@gm.com
+      website: https://www.gm.com
+      opt_out_url: https://www.gm.com/consumer-privacy
+      region: us
+      category: marketing
+      notes: From the California and Oregon data-broker registries (2026); contact details as the broker filed them.
+    - id: getvector-inc
+      name: GetVector, Inc.
+      email: security@vector.co
+      website: https://vector.co
+      opt_out_url: https://www.vector.co/opt-out
+      region: us
+      category: marketing
+      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+    - id: global-source-data-solutions-inc
+      name: Global Source Data Solutions Inc
+      email: privacy@gsdsi.com
+      website: https://gsdsi.com
+      opt_out_url: https://trustsuperset.com/dsrs?orgId=cf72da3d-e829-46e5-a71e-6d15b95c06ad
+      region: us
+      category: marketing
+      notes: From the California and Oregon data-broker registries (2026); contact details as the broker filed them.
+    - id: haines-co
+      name: Haines & Co.
+      email: awilliams@haines.com
+      website: https://www.haines.com
+      opt_out_url: https://www.haines.com
+      region: us
+      category: marketing
+      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+    - id: health-union-llc
+      name: Health Union, LLC
+      email: privacy@health-union.com
+      website: https://health-union.com
+      opt_out_url: https://privacyportal.onetrust.com/webform/c402d2db-7536-4212-a23d-ed4a33c1b3b2/e3aec736-7c0a-4313-a3e7-132ff601397a
+      region: us
+      category: marketing
+      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+    - id: hubspot-inc
+      name: HubSpot, Inc.
+      email: Privacy@hubspot.com
+      website: https://www.hubspot.com
+      opt_out_url: https://legal.hubspot.com/privacy-policy
+      region: us
+      category: marketing
+      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+    - id: idmap-inc
+      name: IDMAP Inc
+      email: michael.belsky@idmap.ai
+      website: https://idmap.ai
+      opt_out_url: https://idmap.ai/do-not-sell.html
+      region: us
+      category: marketing
+      notes: From the California and Oregon data-broker registries (2026); contact details as the broker filed them.
+    - id: index-exchange-inc
+      name: Index Exchange Inc.
+      email: privacy@indexexchange.com
+      website: https://www.indexexchange.com
+      opt_out_url: https://www.indexexchange.com/privacy/exchange-platform-privacy-policy/
+      region: global
+      category: marketing
+      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+    - id: informa-group-limited
+      name: Informa Group Limited
+      email: groupdpo@informa.com
+      website: https://www.informa.com
+      opt_out_url: https://privacy.informa.com/policies/en/
+      region: global
+      category: marketing
+      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+    - id: inmar-oiq-llc
+      name: Inmar-OIQ, LLC
+      email: databroker@inmar.com
+      website: https://www.inmar.com
+      opt_out_url: https://www.inmar.com/about/privacy-policy/owneriq
+      region: us
+      category: marketing
+      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+    - id: innovation-brands-corp
+      name: Innovation Brands Corp
+      email: privacy@proxima.ai
+      website: https://www.proxima.ai
+      opt_out_url: https://www.proxima.ai
+      region: us
+      category: marketing
+      notes: From the California and Oregon data-broker registries (2026); contact details as the broker filed them.
+    - id: kind-skiptracing-inc
+      name: Kind Skiptracing, Inc
+      email: compliance@kindskiptracing.com
+      website: https://kindskiptracing.com
+      opt_out_url: https://kindskiptracing.com
+      region: us
+      category: marketing
+      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+    - id: kontext-data
+      name: Kontext Data
+      email: info@kontextdata.com
+      website: https://kontextdata.com
+      opt_out_url: https://www.kontextdata.com
+      region: us
+      category: marketing
+      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+    - id: lead-enhance-llc
+      name: LEAD ENHANCE LLC
+      email: info@lead-enhance.com
+      website: https://www.lead-enhance.com
+      opt_out_url: https://bathroom-remodel-today.com/privacy/
+      region: us
+      category: marketing
+      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+    - id: learnmore-llc
+      name: LearnMore, LLC
+      email: compliance@learnmore.com
+      website: https://learnmore.com
+      opt_out_url: https://learnmore.com/privacy-rights/
+      region: us
+      category: marketing
+      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+    - id: lightcast-llc
+      name: Lightcast, LLC
+      email: privacy@lightcast.io
+      website: https://lightcast.io
+      opt_out_url: https://privacyportal.onetrust.com/webform/0f61f895-d08d-410f-b96d-ecfd34fd42e3/8d4dfe0d-998d-4c1d-ab6d-4357670fa8e9
+      region: us
+      category: marketing
+      notes: From the California and Oregon data-broker registries (2026); contact details as the broker filed them.
+    - id: listsonline-com-inc
+      name: ListsOnline.com, Inc.
+      email: privacy@everleads.com
+      website: https://www.everleads.com
+      opt_out_url: https://www.everleads.com/privacy
+      region: us
+      category: marketing
+      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+    - id: lob-com-inc
+      name: Lob.com, Inc.
+      email: privacy.inbox@lob.com
+      website: https://lob.com
+      opt_out_url: https://www.lob.com/privacy
+      region: us
+      category: marketing
+      notes: From the California and Oregon data-broker registries (2026); contact details as the broker filed them.
+    - id: logictree-inc
+      name: LogicTree, Inc.
+      email: marc@logictree.com
+      website: https://www.logictree.com
+      opt_out_url: https://www.data247.com/privacy
+      region: us
+      category: marketing
+      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+    - id: marriott-international-inc
+      name: Marriott International, Inc.
+      email: privacy@marriott.com
+      website: https://marriott.com
+      opt_out_url: https://www.marriott.com/about/privacy.mi
+      region: us
+      category: marketing
+      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+    - id: mms-inc
+      name: MMS Inc
+      email: privacy@mmslists.com
+      website: https://www.mmslists.com
+      opt_out_url: https://www.mmslists.com/privacy-policy
+      region: us
+      category: marketing
+      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+    - id: mobilemonkey-inc
+      name: MobileMonkey, Inc
+      email: invoices@customers.ai
+      website: https://customers.ai
+      opt_out_url: https://customers.ai/privacy-policy
+      region: us
+      category: marketing
+      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+    - id: moody-s-corporation
+      name: Moody's Corporation
+      email: Privacy@moodys.com
+      website: https://www.moodys.com
+      opt_out_url: https://www.moodys.com/web/en/us/legal/privacy-policy.html
+      region: us
+      category: marketing
+      notes: From the California data-broker registry (2026); contact details as the broker filed them. The registry also lists MOODYS ANALYTICS INC at the same address.
+    - id: mv-digital-group-llc
+      name: MV Digital Group, LLC
+      email: support@cinqdi.com
+      website: https://www.cinqdi.com
+      opt_out_url: https://www.cinqdi.com/privacy-policy/?fides_modal_display=immediate
+      region: us
+      category: marketing
+      notes: From the California and Oregon data-broker registries (2026); contact details as the broker filed them.
+    - id: nachal-inc
+      name: Nachal Inc.
+      email: privacy@getliminal.com
+      website: https://www.getliminal.com
+      opt_out_url: https://getliminal.com/privacypolicy
+      region: us
+      category: marketing
+      notes: From the California and Oregon data-broker registries (2026); contact details as the broker filed them.
+    - id: neptune-ops-llc
+      name: Neptune Ops LLC
+      email: privacy@neptuneops.com
+      website: https://neptuneops.com
+      opt_out_url: https://neptuneops.com/privacy-policy
+      region: us
+      category: marketing
+      notes: From the California and Oregon data-broker registries (2026); contact details as the broker filed them.
+    - id: networx-systems-inc
+      name: Networx Systems Inc.
+      email: privacy@networx.com
+      website: https://www.networx.com
+      opt_out_url: https://www.networx.com/privacy
+      region: us
+      category: marketing
+      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+    - id: nordic-data-resources-as
+      name: Nordic Data Resources AS
+      email: privacy@nordicdataresources.com
+      website: https://www.nordicdataresources.com
+      region: global
+      category: marketing
+      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+    - id: numlookup-llc
+      name: NumLookup LLC.
+      email: hello@numlookup.com
+      website: https://www.numlookup.com
+      opt_out_url: https://www.numlookup.com/opt_out
+      region: us
+      category: people-search
+      notes: From the California and Oregon data-broker registries (2026); contact details as the broker filed them.
+    - id: ocean-global-inc
+      name: Ocean Global Inc
+      email: global@ocean.io
+      website: https://ocean.io
+      opt_out_url: https://www.ocean.io/privacy
+      region: us
+      category: marketing
+      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+    - id: onfocus-sas
+      name: Onfocus SAS
+      email: dpo@adagio.io
+      website: https://adagio.io
+      opt_out_url: https://adagio.io
+      region: global
+      category: marketing
+      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+    - id: optable-technologies-us-inc
+      name: Optable Technologies US Inc.
+      email: legal@optable.co
+      website: https://www.optable.co
+      opt_out_url: https://terms.optable.co/privacy/opt-out-and-suppression-of-brokered-data
+      region: us
+      category: marketing
+      notes: From the California and Oregon data-broker registries (2026); contact details as the broker filed them.
+    - id: ownco-llc
+      name: OWNCO LLC
+      email: privacy@monitorbase.com
+      website: https://www.monitorbase.com
+      opt_out_url: https://my.monitorbase.com/privacypolicy
+      region: us
+      category: marketing
+      notes: From the Oregon data-broker registry (2026); contact details as the broker filed them.
+    - id: pen-link-ltd
+      name: Pen-Link, Ltd.
+      email: privacy@penlink.com
+      website: https://www.penlink.com
+      opt_out_url: https://www.penlink.com/your-privacy-choices/
+      region: us
+      category: marketing
+      notes: From the California and Oregon data-broker registries (2026); contact details as the broker filed them.
+    - id: peoplefinders-llc
+      name: Peoplefinders, LLC
+      email: customercare@peoplefinders.com
+      website: https://peoplefinders.com
+      opt_out_url: https://www.peoplefinders.com/opt-out
+      region: us
+      category: people-search
+      notes: From the California and Oregon data-broker registries (2026); contact details as the broker filed them.
+    - id: pludo-inc
+      name: Pludo Inc
+      email: privacy@cashmereai.com
+      website: https://cashmereai.com
+      opt_out_url: https://cashmereai.com
+      region: us
+      category: marketing
+      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+    - id: podible-inc
+      name: Podible Inc
+      email: privacy@podscribe.com
+      website: https://www.podscribe.com
+      opt_out_url: https://podscribe.com/privacy
+      region: us
+      category: marketing
+      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+    - id: precisely-software-incorporated
+      name: Precisely Software Incorporated
+      email: privacy@precisely.com
+      website: https://www.precisely.com
+      opt_out_url: https://www.precisely.com/legal/privacy-policy/your-privacy-choices
+      region: us
+      category: marketing
+      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+    - id: project-affinity-inc
+      name: Project Affinity, Inc.
+      email: privacy@affinity.co
+      website: https://affinity.co
+      opt_out_url: https://www.affinity.co/legal/privacy-policy
+      region: us
+      category: marketing
+      notes: From the California and Oregon data-broker registries (2026); contact details as the broker filed them.
+    - id: prospectbase-uk-limited
+      name: ProspectBase UK Limited
+      email: privacy@prospectbase.com
+      website: https://www.prospectbase.com
+      opt_out_url: https://www.prospectbase.com/opt-out
+      region: global
+      category: marketing
+      notes: 'From the California data-broker registry (2026); contact details as the broker filed them. Rechecked 2026-12-17: its UK privacy policy names privacy@prospectbase.com, and /opt-out is the form for people who want to leave its database.'
+      sources:
+        - https://www.prospectbase.com/legal/privacy-policy-uk
+        - https://www.prospectbase.com/opt-out
+      researched: "2026-12-17"
+    - id: publicrecordcom-llc
+      name: PublicRecordCom, LLC
+      email: compliance@publicrecord.com
+      website: https://publicrecord.com
+      opt_out_url: https://publicrecord.com/privacy-rights/
+      region: us
+      category: marketing
+      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+    - id: quorum-analytics-llc
+      name: Quorum Analytics, LLC
+      email: ccpa@quorum.us
+      website: https://www.quorum.us
+      opt_out_url: https://www.quorum.us/privacy-policy/
+      region: us
+      category: marketing
+      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+    - id: qurium-solutions-inc
+      name: Qurium Solutions, Inc.
+      email: dj.merino@supplier.io
+      website: https://www.supplier.io
+      opt_out_url: https://supplier.io/privacy-policy
+      region: us
+      category: marketing
+      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+    - id: r-l-polk-co
+      name: R.L. Polk & Co.
+      email: privacy@mobilityglobal.com
+      website: https://www.mobilityglobal.com
+      opt_out_url: https://www.mobilityglobal.com
+      region: us
+      category: marketing
+      notes: From the California and Oregon data-broker registries (2026); contact details as the broker filed them.
+    - id: response-america-inc
+      name: Response America, Inc.
+      email: ncoa@responseamerica.net
+      website: https://ResponseAmerica.net
+      opt_out_url: https://responseamerica.net/privacy_dec.html
+      region: us
+      category: marketing
+      notes: From the California data-broker registry (2026); contact details as the broker filed them. The registry also lists RESPONSE AMERICA DATA INC at the same address.
+    - id: revenue-roll-inc
+      name: Revenue Roll Inc.
+      email: info@meettie.com
+      website: https://meettie.com
+      opt_out_url: https://meettie.com
+      region: us
+      category: marketing
+      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+    - id: ripple-effect-strategies
+      name: Ripple Effect Strategies
+      email: dylan@ripple-fx.com
+      website: https://ripple-fx.com
+      opt_out_url: https://www.ripple-roi.com/privacy-policy
+      region: us
+      category: marketing
+      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+    - id: ror-partners-llc
+      name: ROR Partners, LLC
+      email: privacy@rorpartners.com
+      website: https://rorpartners.com
+      opt_out_url: https://www.rorpartners.com/dsar
+      region: us
+      category: marketing
+      notes: From the California and Oregon data-broker registries (2026); contact details as the broker filed them.
+    - id: rushmore-labs-llc
+      name: Rushmore Labs, LLC
+      email: privacy@rushmorelabs.com
+      website: https://rushmorelabs.com
+      opt_out_url: https://rushmorelabs.com/
+      region: us
+      category: marketing
+      notes: From the California and Oregon data-broker registries (2026); contact details as the broker filed them.
+    - id: semantiq-inc
+      name: SEMANTIQ INC
+      email: privacy-inbox@semantiqhealth.com
+      website: https://semantiqhealth.com
+      opt_out_url: https://semantiqhealth.com/privacy-policy
+      region: us
+      category: marketing
+      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+    - id: skydeo-inc
+      name: Skydeo Inc.
+      email: privacy@skydeo.com
+      website: https://skydeo.com
+      opt_out_url: https://skydeo.com
+      region: us
+      category: marketing
+      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+    - id: sojern-inc
+      name: Sojern, Inc
+      email: sojernprivacy@sojern.com
+      website: https://www.sojern.com
+      opt_out_url: https://www.sojern.com/privacy/privacy-policy
+      region: us
+      category: marketing
+      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+    - id: sports-innovation-lab-inc
+      name: Sports Innovation Lab, inc.
+      email: privacy@sportsilab.com
+      website: https://www.sportsilab.com
+      opt_out_url: https://www.sportsilab.com/privacy-choices
+      region: us
+      category: marketing
+      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+    - id: sprout-social-inc
+      name: Sprout Social, Inc.
+      email: dpo@sproutsocial.com
+      website: https://www.sproutsocial.com
+      opt_out_url: https://sproutsocial.com/legal/privacy-policy/
+      region: us
+      category: marketing
+      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+    - id: subgraph-inc
+      name: Subgraph, Inc
+      email: privacy@subgraph.tech
+      website: https://subgraph.tech
+      opt_out_url: https://subgraph.tech/privacy-choices
+      region: us
+      category: marketing
+      notes: From the California and Oregon data-broker registries (2026); contact details as the broker filed them.
+    - id: tracerfy-llc
+      name: Tracerfy LLC
+      email: compliance@tracerfy.com
+      website: https://www.tracerfy.com
+      opt_out_url: https://www.tracerfy.com
+      region: us
+      category: marketing
+      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+    - id: upwork-inc
+      name: Upwork, Inc.
+      email: marketingtechnology@upwork.com
+      website: https://www.upwork.com
+      opt_out_url: https://www.upwork.com/legal#privacy
+      region: us
+      category: marketing
+      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+    - id: urban-cyber-security-inc
+      name: Urban Cyber Security Inc.
+      email: privacy@urban-vpn.com
+      website: https://www.urban-vpn.com
+      opt_out_url: https://www.urban-vpn.com/about-us/privacy
+      region: us
+      category: marketing
+      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+    - id: urban-science-applications-inc
+      name: Urban Science Applications, Inc.
+      email: usdatabroker@urbanscience.com
+      website: https://www.urbanscience.com
+      opt_out_url: https://www.urbanscience.com/privacy/
+      region: us
+      category: marketing
+      notes: From the California and Oregon data-broker registries (2026); contact details as the broker filed them.
+    - id: versar-data-solutions-inc
+      name: Versar Data Solutions Inc
+      email: privacy@versium.com
+      website: https://www.versium.com
+      opt_out_url: https://versium.com/california-privacy-policy/
+      region: us
+      category: marketing
+      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+    - id: vertical-int-inc
+      name: Vertical Int, Inc.
+      email: privacy@enrichlayer.com
+      website: https://www.enrichlayer.com
+      opt_out_url: https://enrichlayer.com/privacy-policy
+      region: us
+      category: marketing
+      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+    - id: vi-technologies-inc
+      name: Vi Technologies, Inc.
+      email: privacy@vi.co
+      website: https://vi.co
+      opt_out_url: https://www.vi.co
+      region: us
+      category: marketing
+      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+    - id: vizio-services-llc
+      name: VIZIO Services, LLC
+      email: privacy@vizio.com
+      website: https://vizio.com
+      opt_out_url: https://privacyportal-cdn.onetrust.com/dsarwebform/41aebd10-58ee-4c98-9dd5-aa66c9be664a/0099df9c-c0aa-4bf7-bd5f-7f4ff46768f6.html
+      region: us
+      category: marketing
+      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+    - id: voxtur-data-services
+      name: Voxtur Data Services
+      email: chad.brown@benutech.com
+      website: https://www.benutech.com
+      opt_out_url: https://www.benutech.com
+      region: us
+      category: marketing
+      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+      researched: "2026-12-08"
+    - id: wurl-llc
+      name: WURL, LLC
+      email: dataprotection@wurl.com
+      website: https://www.wurl.com
+      opt_out_url: https://www.wurl.com/
+      region: us
+      category: marketing
+      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+    - id: yieldmo-inc
+      name: Yieldmo, Inc.
+      email: privacy@yieldmo.com
+      website: https://yieldmo.com
+      opt_out_url: https://yieldmo.com
+      region: us
+      category: marketing
+      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+    - id: zerotoone-ai-inc
+      name: ZeroToOne.AI Inc.
+      email: legal@zerotoone.ai
+      website: https://www.zerotoone.ai
+      opt_out_url: https://www.zerotoone.ai/privacy-policy
+      region: us
+      category: marketing
+      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+    - id: zeta-global
+      name: Zeta Global
+      email: privacy@zetaglobal.com
+      website: https://www.zetaglobal.com
+      opt_out_url: https://privacyportal-cdn.onetrust.com/dsarwebform/bc2d3301-11a5-4de5-b15e-ce796187a352/d0720d0f-d427-4a7d-a773-5d6793229f15.html
+      region: us
+      category: marketing
+      notes: From the California and Oregon data-broker registries (2026); contact details as the broker filed them.
+    - id: zoominfo-technologies-llc
+      name: ZoomInfo Technologies, LLC
+      email: privacy@zoominfo.com
+      website: https://www.zoominfo.com
+      opt_out_url: https://www.zoominfo.com/trust-center/your-privacy
+      region: global
+      category: marketing
+      notes: 'From the California and Oregon data-broker registries (2026); contact details as the broker filed them. Region global (2026-12-17): ZoomInfo Ireland Limited''s EEA/UK/CH privacy policy covers individuals in its directory and names the ICO for people in the UK. Verified: the main policy lists no email address and routes requests (and DPO contact) to a privacy web form at zoominfo.com/trust-center/privacy-request, so privacy@zoominfo.com is unconfirmed and the opt_out_url is the safer route. Not rechecked: the global (EEA/UK/CH) policy page.'
+      sources:
+        - https://www.zoominfo.com/legal/privacy-policy
+        - https://www.zoominfo.com/legal/privacy-policy-global
+      researched: "2026-12-17"

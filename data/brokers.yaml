@@ -13605,3 +13605,21 @@ brokers:
       region: global
       category: marketing
       notes: Registered as a data broker in the Texas registry; address published at https://www.deimos-signals.com/privacy-center (2026-12-21).
+    - id: credit-bureau-singapore
+      name: Credit Bureau (Singapore) Pte Ltd
+      email: consumer_services@creditbureau.com.sg
+      website: https://www.creditbureau.com.sg/
+      region: global
+      category: financial-b2b
+      notes: 'Address published at https://www.creditbureau.com.sg/data-protection.html (2026-12-21) as the route for credit-report requests from overseas; it is a consumer-services mailbox, not a named data protection officer. Singapore''s licensed consumer credit bureau. Scope: Singapore credit data'
+      countries:
+        - SG
+    - id: teranet
+      name: Teranet Inc.
+      email: PrivacyOfficer@teranet.ca
+      website: https://www.teranet.ca/
+      region: global
+      category: data-intermediary
+      notes: 'Privacy Officer address published at https://www.teranet.ca/privacy/ (2026-12-21) for access, rectification and questions on personal information. Sells Ontario property and ownership data products (GeoWarehouse, Ontario Parcel). Scope: Canada'
+      countries:
+        - CA
