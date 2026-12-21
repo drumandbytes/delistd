@@ -238,7 +238,6 @@ img { max-width: 100%; height: auto; }
   .md\:hidden { display: none; }
   .md\:grid-cols-3 { grid-template-columns: repeat(3,minmax(0,1fr)); }
   .md\:flex-row { flex-direction: row; }
-  .md\:items-center { align-items: center; }
 }
 @media (min-width:1024px) {
   .lg\:col-span-3 { grid-column: span 3 / span 3; }
