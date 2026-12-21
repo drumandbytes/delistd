@@ -13688,3 +13688,43 @@ brokers:
       notes: 'Address published at https://riesgoonline.com/legal (2026-12-21) for access, rectification and erasure requests under Argentina''s Law 25.326, with forms on the same page. Commercial and credit reports on Argentine residents, including BCRA debtor data. Scope: Argentina'
       countries:
         - AR
+    - id: adobe-advertising-cloud
+      name: Adobe Advertising Cloud
+      email: ""
+      website: https://business.adobe.com/products/advertising-cloud/adobe-advertising-cloud.html
+      opt_out_url: https://www.adobe.com/privacy/opt-out.html
+      region: global
+      category: marketing
+      notes: Adobe's Your Privacy Choices page (2026-12-21) covers interest-based advertising choices and links the Do Not Sell or Share form. It is Adobe-wide, not specific to Advertising Cloud, and shows no separate data-subject request form or privacy mailbox. On the IAB Europe vendor list.
+    - id: amazon-ads
+      name: Amazon Ads
+      email: ""
+      website: https://advertising.amazon.com/
+      opt_out_url: https://advertising.amazon.com/amazon-ads-privacy-prefs
+      region: global
+      category: marketing
+      notes: Privacy preferences page linked from https://advertising.amazon.com/legal/privacy-notice (2026-12-21); it handles ad-preference choices and no privacy mailbox is published there. On the IAB Europe vendor list.
+    - id: quantcast
+      name: Quantcast
+      email: dpo@quantcast.com
+      website: https://www.quantcast.com/
+      opt_out_url: https://legal.quantcast.com/
+      region: global
+      category: marketing
+      notes: Address published at https://legal.quantcast.com/ (2026-12-21) as the European Data Protection Officer for people in the EEA, UK or Switzerland; the same page lists opt-out routes for other regions. On the IAB Europe vendor list.
+    - id: the-trade-desk
+      name: The Trade Desk
+      email: ""
+      website: https://www.thetradedesk.com/
+      opt_out_url: https://submit-irm.trustarc.com/services/validation/short/d9f1fb99/?brandId=9cbf55ca-6676-48dc-8e9f-ff1f056f80a5
+      region: global
+      category: marketing
+      notes: Privacy request form linked from https://www.thetradedesk.com/legal/privacy (2026-12-21); no privacy mailbox on the page. On the IAB Europe vendor list.
+    - id: yahoo-emea
+      name: Yahoo (EMEA and International)
+      email: ""
+      website: https://legal.yahoo.com/us/en/yahoo/privacy/index.html
+      opt_out_url: https://legal.yahoo.com/us/en/yahoo/privacy/dashboard/index.html
+      region: global
+      category: marketing
+      notes: Yahoo Privacy Dashboard linked from its privacy policy (2026-12-21). The policy also names YahooGDPRrepresentative@mhc.ie as its EEA representative; not used as the send address because it is a representative, not the controller. On the IAB Europe vendor list.
