@@ -2,27 +2,29 @@
 {{define "content"}}
 <div class="fade-in-up">
     <!-- Header -->
-    <div class="flex flex-col gap-6 items-start justify-between mb-8 md:flex-row md:items-center">
-        <div>
+    <div class="mb-8">
+        <div class="mb-4">
             <h1 class="page-title">Removal Pipeline</h1>
             <p class="lede">Track broker responses and automate follow-ups</p>
         </div>
-        <div class="row">
+        <div class="pipeline-actions">
             {{if .InboxConfigured}}
             {{range .InboxActions}}
-            {{if .DaysID}}
-            <label class="row-tight text-muted text-xs" for="{{.DaysID}}">Days to look back
-                <input type="number" id="{{.DaysID}}" name="days" class="input w-20" min="1" max="365" value="{{.DaysDefault}}">
-            </label>
-            {{end}}
-            <div class="group relative">
-                <button id="{{.ID}}" class="{{.Class}}" hx-post="{{.Post}}"{{if .DaysID}} hx-include="#{{.DaysID}}"{{end}} hx-target="#scan-result" hx-swap="innerHTML"{{if .Spinner}} hx-indicator="#{{.Spinner}}"{{end}}>
-                    {{if .Icon}}{{icon .Icon "w-5 h-5"}}{{end}}
-                    {{if .Spinner}}{{spinner .Spinner "w-5 h-5"}}{{end}}
-                    {{.Label}}
-                </button>
-                <div class="absolute right-0 mt-2 {{.TipWidth}} p-3 rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-10 bg-elevated border">
-                    <p class="text-secondary text-xs">{{.Tip}}</p>
+            <div class="pipeline-action">
+                {{if .DaysID}}
+                <label class="pipeline-action-days text-muted text-xs" for="{{.DaysID}}">Days to look back
+                    <input type="number" id="{{.DaysID}}" name="days" class="input w-20" min="1" max="365" value="{{.DaysDefault}}">
+                </label>
+                {{end}}
+                <div class="group relative">
+                    <button id="{{.ID}}" class="{{.Class}}" hx-post="{{.Post}}"{{if .DaysID}} hx-include="#{{.DaysID}}"{{end}} hx-target="#scan-result" hx-swap="innerHTML"{{if .Spinner}} hx-indicator="#{{.Spinner}}"{{end}}>
+                        {{if .Icon}}{{icon .Icon "w-5 h-5"}}{{end}}
+                        {{if .Spinner}}{{spinner .Spinner "w-5 h-5"}}{{end}}
+                        {{.Label}}
+                    </button>
+                    <div class="pipeline-action-tip absolute right-0 mt-2 {{.TipWidth}} p-3 rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-10 bg-elevated border">
+                        <p class="text-secondary text-xs">{{.Tip}}</p>
+                    </div>
                 </div>
             </div>
             {{end}}
