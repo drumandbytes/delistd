@@ -166,6 +166,15 @@ Many services (social media, shopping, dating, travel) don't take a removal emai
 
 A paid service saves you time and handles replies and ID checks; Delistd is free and you stay in control. Prices read on 3 December 2026 from each service's own pricing page (Incogni shows euros, DeleteMe the US dollar price); the [full comparison](https://delistd.dev/compare/?ref=delistd-readme) has the details, sources and when a paid service is the better choice.
 
+### Other open-source tools
+
+Open-source projects in this area make different trade-offs rather than offering equivalent coverage:
+
+- [f*ck data brokers](https://databrokers.dev/) ([source](https://github.com/gary23w/f-ck_data_brokers)) is a free, MIT-licensed local Python CLI and stdio MCP server. It generates and tracks deletion and opt-out requests across its supported jurisdictions.
+- [OpenOptOut](https://github.com/rlnunez/OpenOptOut) is a self-hosted, distributed privacy platform for coordinating opt-out requests.
+
+These links are provided for discovery, not as endorsements. Review each project's documentation and limits before choosing an approach.
+
 ## More
 
 - **EU / GDPR:** read [EU-NOTES.md](EU-NOTES.md) first: which template, safe send volume, and what to do if a broker ignores you.
