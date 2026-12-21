@@ -13663,3 +13663,19 @@ brokers:
       region: us
       category: people-search
       notes: Remove My Information form linked from https://www.publicrecords.us/privacy (2026-12-21); the page also has a Registered Data Broker section. The only address on the page, support@publicrecords.us, is for disability access, not privacy requests. Form not submitted. The removal covers only its own site.
+    - id: beacon-territory
+      name: Beacon Territory Group
+      email: privacy@beaconterritory.com
+      website: https://www.beaconterritory.com/
+      opt_out_url: https://www.beaconterritory.com/privacy-request/
+      region: us
+      category: marketing
+      notes: Address and Opt-Out and Deletion Form published at https://www.beaconterritory.com/privacy/ (2026-12-21). Its policy says it licenses consumer-record and property-owner lead datasets to professional clients and that this may count as a sale under state law.
+    - id: drunk-drivers
+      name: Drunk Drivers
+      email: ""
+      website: https://drunkdrivers.org/
+      opt_out_url: https://drunkdrivers.org/remove-my-info/
+      region: us
+      category: people-search
+      notes: Remove My Info form linked from https://drunkdrivers.org/privacy-policy/ (2026-12-21); no email address on the page. Its policy says it does not sell personal information. Form not submitted.
