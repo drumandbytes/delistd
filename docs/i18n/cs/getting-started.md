@@ -130,7 +130,7 @@ Odeslat všem pošle e-mail zprostředkovatelům, kteří přijímají žádosti
 
 Někteří zprostředkovatelé odpoví odkazem ke kliknutí nebo formulářem k vyplnění. Delistd je uvádí na stránce **Průběh**, takže vidíte, co vyžaduje vás. [Odpovědi zprostředkovatelů](broker-replies.md) vysvětlují, co znamená každý typ odpovědi.
 
-O znění dopisu rozhoduje vaše země. Profily z EU a EHP posílají dopis podle GDPR, a pokud existuje překlad, v jazyce zprostředkovatele. Těchto 19 zemí s dopisem podle místního zákona, od Spojeného království, Brazílie a Mexika po Turecko, Saúdskou Arábii a Singapur, dostane dopis napsaný pro vlastní zákon (dopis podle UK GDPR je v angličtině) a obyvatelé Colorada si mohou v **Nastavení** zvolit dopis podle Colorado Privacy Act. Seznam je v [templates.md](templates.md).
+O znění dopisu rozhoduje vaše země. Profily z EU a EHP posílají dopis podle GDPR, a pokud existuje překlad, v jazyce zprostředkovatele. Těchto 20 zemí s dopisem podle místního zákona, od Spojeného království, Brazílie a Mexika po Turecko, Saúdskou Arábii a Singapur, dostane dopis napsaný pro vlastní zákon (dopis podle UK GDPR je v angličtině) a obyvatelé Colorada si mohou v **Nastavení** zvolit dopis podle Colorado Privacy Act. Seznam je v [templates.md](templates.md).
 
 Zprostředkovatelé lidi časem znovu zapisují, proto postup každých pár týdnů opakujte. Aby to Delistd dělal automaticky, otevřete **Nastavení > Automatizace** a nainstalujte plán.
 

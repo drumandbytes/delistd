@@ -229,6 +229,50 @@ func TestWarningKVKKWindow(t *testing.T) {
 	}
 }
 
+// The OAIC generally cannot investigate before a complaint to the company, so
+// the letter must cite the follow-up when one went out and claim no more.
+func TestPrivacyAUComplaintCitesFollowUp(t *testing.T) {
+	now := time.Date(2026, 6, 20, 12, 0, 0, 0, time.UTC)
+	const first, passed = "asked the respondent to treat it as my complaint", "That date has also passed"
+	for _, c := range []struct {
+		name      string
+		followUp  int // days before now, 0 for none
+		want, not []string
+	}{
+		{"no follow-up", 0, []string{first}, []string{"I complained to the respondent", passed}},
+		{"follow-up still running", 10, []string{"On 2026-06-10 I complained to the respondent", "by 2026-07-10"}, []string{first, passed}},
+		{"follow-up unanswered", 31, []string{"On 2026-05-20 I complained to the respondent", "by 2026-06-19", passed}, []string{first}},
+	} {
+		due := now.AddDate(0, 0, -40)
+		b := evidence.BrokerEvidence{BrokerID: "acme", BrokerName: "Acme", PastDeadline: true, DeadlineDate: &due,
+			Requests: []evidence.RequestEvidence{{SentAt: now.AddDate(0, 0, -70), Recipient: "p@acme.example", Template: "privacyau", Status: "sent"}}}
+		if c.followUp > 0 {
+			b.Requests = append(b.Requests, evidence.RequestEvidence{SentAt: now.AddDate(0, 0, -c.followUp), Recipient: "p@acme.example", Template: "privacyau-followup", Status: "sent"})
+		}
+		r := &evidence.EvidenceReport{Authority: dpa.ForCountry("AU"), Brokers: []evidence.BrokerEvidence{b}}
+		files, key, err := Generate(r, nil, "", now, false)
+		if err != nil || key != "privacyau" {
+			t.Fatalf("%s: %q %v", c.name, key, err)
+		}
+		for _, w := range c.want {
+			if !strings.Contains(files[0].Text, w) {
+				t.Errorf("%s: missing %q:\n%s", c.name, w, files[0].Text)
+			}
+		}
+		for _, w := range c.not {
+			if strings.Contains(files[0].Text, w) {
+				t.Errorf("%s: has %q", c.name, w)
+			}
+		}
+	}
+}
+
+func TestWarningAustraliaCompanyFirst(t *testing.T) {
+	if w := Warning(&evidence.EvidenceReport{Authority: dpa.ForCountry("AU")}); !strings.Contains(w, "complain to the company first") || !strings.Contains(w, "30 days") {
+		t.Errorf("no warning about complaining to the company first: %q", w)
+	}
+}
+
 func TestAddressRequiringAuthorities(t *testing.T) {
 	for _, code := range []string{"BG", "HR", "LV", "RO", "SI", "IS", "RU", "TR", "MY", "SA"} {
 		if a := dpa.ForCountry(code); a == nil || !a.NeedsAddress {

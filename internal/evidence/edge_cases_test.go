@@ -11,25 +11,26 @@ import (
 
 func TestLegalBasisForLocalLawTemplates(t *testing.T) {
 	for tmpl, want := range map[string]string{
-		"lgpd":    "LGPD",
-		"lfpdppp": "LFPDPPP",
-		"lpdp":    "25.326",
-		"popia":   "POPIA",
-		"pdpasg":  "PDPA 2012",
-		"pdpohk":  "Cap. 486",
-		"pdpleg":  "Law 151/2020",
-		"pdplae":  "PDPL",
-		"pdpams":  "Act 709",
-		"pdpatw":  "PDPA",
-		"pdplsa":  "PDPL",
-		"pdplvn":  "Luật BVDLCN",
-		"uupdp":   "UU PDP",
-		"pipl":    "PIPL",
-		"fz152":   "152-FZ",
-		"kvkk":    "KVKK",
-		"pipa":    "PIPA",
-		"appi":    "APPI",
-		"lgpd.pt": "LGPD", // language suffix is ignored
+		"lgpd":      "LGPD",
+		"lfpdppp":   "LFPDPPP",
+		"lpdp":      "25.326",
+		"popia":     "POPIA",
+		"pdpasg":    "PDPA 2012",
+		"pdpohk":    "Cap. 486",
+		"privacyau": "Privacy Act 1988",
+		"pdpleg":    "Law 151/2020",
+		"pdplae":    "PDPL",
+		"pdpams":    "Act 709",
+		"pdpatw":    "PDPA",
+		"pdplsa":    "PDPL",
+		"pdplvn":    "Luật BVDLCN",
+		"uupdp":     "UU PDP",
+		"pipl":      "PIPL",
+		"fz152":     "152-FZ",
+		"kvkk":      "KVKK",
+		"pipa":      "PIPA",
+		"appi":      "APPI",
+		"lgpd.pt":   "LGPD", // language suffix is ignored
 	} {
 		if got := legalBasisFor(tmpl); !strings.Contains(got, want) {
 			t.Errorf("legalBasisFor(%q) = %q, want it to mention %q", tmpl, got, want)
@@ -39,7 +40,7 @@ func TestLegalBasisForLocalLawTemplates(t *testing.T) {
 
 func TestDeadlineForLocalLawTemplatesIsThirtyDays(t *testing.T) {
 	sent := time.Date(2026, 1, 31, 12, 0, 0, 0, time.UTC)
-	for _, tmpl := range []string{"lgpd", "lfpdppp", "lpdp", "popia", "appi", "pipa", "kvkk", "fz152", "pipl", "uupdp", "pdplvn", "pdplsa", "pdpatw", "pdpams", "pdplae", "pdpams", "pdplvn", "pdplae", "pdpleg", "pdpasg", "unknown"} {
+	for _, tmpl := range []string{"lgpd", "lfpdppp", "lpdp", "popia", "appi", "pipa", "kvkk", "fz152", "pipl", "uupdp", "pdplvn", "pdplsa", "pdpatw", "pdpams", "pdplae", "pdpams", "pdplvn", "pdplae", "pdpleg", "pdpasg", "privacyau", "unknown"} {
 		if got := deadlineFor(tmpl, sent); !got.Equal(sent.AddDate(0, 0, 30)) {
 			t.Errorf("deadlineFor(%q) = %v", tmpl, got)
 		}

@@ -130,7 +130,7 @@ Delistd tarjoaa sitten **testisähköpostin** lähettämistä itsellesi. Napsaut
 
 Jotkut välittäjät vastaavat napsautettavalla linkillä tai täytettävällä lomakkeella. Delistd listaa nämä **Putki**-sivulle, jotta näet, mikä vaatii sinua. [Välittäjien vastaukset](broker-replies.md) selittää, mitä kukin vastaustyyppi tarkoittaa.
 
-Maasi ratkaisee, mikä kirje lähetetään. EU- ja ETA-profiilit lähettävät GDPR-kirjeen, ja välittäjän kielellä, jos käännös on olemassa. Kaikki 19 maata, joilla on paikallisen lain kirje, Yhdistyneestä kuningaskunnasta, Brasiliasta ja Meksikosta Turkkiin, Saudi-Arabiaan ja Singaporeen, saavat oman lakinsa mukaan laaditun kirjeen (UK GDPR -kirje on englanniksi), ja Coloradon asukkaat voivat valita Colorado Privacy Act -kirjeen kohdasta **Asetukset**. [templates.md](templates.md) sisältää luettelon.
+Maasi ratkaisee, mikä kirje lähetetään. EU- ja ETA-profiilit lähettävät GDPR-kirjeen, ja välittäjän kielellä, jos käännös on olemassa. Kaikki 20 maata, joilla on paikallisen lain kirje, Yhdistyneestä kuningaskunnasta, Brasiliasta ja Meksikosta Turkkiin, Saudi-Arabiaan ja Singaporeen, saavat oman lakinsa mukaan laaditun kirjeen (UK GDPR -kirje on englanniksi), ja Coloradon asukkaat voivat valita Colorado Privacy Act -kirjeen kohdasta **Asetukset**. [templates.md](templates.md) sisältää luettelon.
 
 Välittäjät listaavat ihmisiä uudelleen ajan myötä, joten toista muutaman viikon välein. Jos haluat Delistdin tekevän sen automaattisesti, avaa **Asetukset → Automaatio** ja asenna ajastus.
 

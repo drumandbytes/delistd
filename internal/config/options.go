@@ -39,7 +39,8 @@ type Options struct {
 	MinimalDetails bool `yaml:"minimal_details,omitempty"`
 	// FollowUp sends a short follow-up letter, instead of repeating the request,
 	// to a broker that has not replied at all once the legal deadline of its
-	// last GDPR or UK GDPR request has passed. Default off.
+	// last GDPR, UK GDPR or KVKK request, or the 30 days asked for in its last
+	// Australian one, has passed. Default off.
 	FollowUp bool `yaml:"followup,omitempty"`
 	// EnglishCopy lists the letter kinds that carry the English version after
 	// the local text when the letter is not written in English. Empty (the

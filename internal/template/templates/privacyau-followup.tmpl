@@ -1,0 +1,36 @@
+Dear Privacy Officer of {{.BrokerName}},
+
+This is a privacy complaint to you under the Privacy Act 1988 (Cth) (the Act), to the extent the Act applies to you. On {{.OriginalDate}} I sent you requests under the Australian Privacy Principles (APPs) and asked you to act and reply within 30 days. More than 30 days have passed and I have received no response of any kind.
+
+THE REQUESTS THIS REFERS TO
+- Name: {{.FullName}}
+{{- if .OtherNames}}
+- Also known as: {{.OtherNames}}
+{{- end}}
+- Email: {{.Email}}
+{{- if .OtherEmails}}
+- Other email addresses I have used: {{.OtherEmails}}
+{{- end}}
+{{- if .Country}}
+- Country: {{.Country}}
+{{- end}}
+
+WHAT I COMPLAIN ABOUT
+To my knowledge, you have not:
+- given effect to my request to stop direct marketing, and to stop using or disclosing my personal information to facilitate direct marketing by other organisations, or told me where you obtained that information, within a reasonable period (APP 7.6 and APP 7.7);
+- responded to my request for access within a reasonable period (APP 12.4), or given me written notice of a refusal (APP 12.9); or
+- taken reasonable steps to destroy or de-identify the personal information about me that you no longer need (APP 11.2), or told me whether you have stopped the collection, use or disclosure that relied on the consent I withdrew.
+A breach of an APP in relation to my personal information is an interference with my privacy (section 13(1)).
+
+WHAT I ASK YOU TO DO
+1. Act on the requests in my earlier letter.
+2. Reply to this complaint in writing within 30 days of this email. Tell me what you have done and, if you refuse any request, which one and why.
+3. If my earlier letter did not reach you, treat this email as the same requests and tell me the date on which you received it.
+
+This email is my complaint to you for the purposes of section 40(1A) of the Act. If you do not respond within 30 days, or your response does not resolve it, I may complain to the Office of the Australian Information Commissioner (OAIC) under section 36.
+
+If you need more information to verify my identity or locate my records, reply to {{.Email}}.
+
+Yours faithfully,
+{{.FullName}}
+{{.Date}}

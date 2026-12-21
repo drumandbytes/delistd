@@ -130,7 +130,7 @@ Następnie Delistd proponuje wysłanie **testowej wiadomości** do użytkownika.
 
 Niektórzy brokerzy odpowiadają linkiem do kliknięcia lub formularzem do wypełnienia. Delistd wyświetla je na stronie **Przebieg**, aby było widać, co wymaga uwagi. [Odpowiedzi brokerów](broker-replies.md) wyjaśniają, co oznacza każdy typ odpowiedzi.
 
-Kraj użytkownika decyduje o tym, które pismo zostanie wysłane. Profile z UE i EOG wysyłają pismo RODO, w języku brokera, jeśli istnieje tłumaczenie. 19 krajów z pismem opartym na prawie lokalnym, od Wielkiej Brytanii, Brazylii i Meksyku po Turcję, Arabię Saudyjską i Singapur, dostaje pismo napisane pod własne prawo (pismo UK GDPR jest po angielsku), a mieszkańcy Kolorado mogą wybrać pismo Colorado Privacy Act w **Ustawieniach**. Wykaz pism jest w [templates.md](templates.md).
+Kraj użytkownika decyduje o tym, które pismo zostanie wysłane. Profile z UE i EOG wysyłają pismo RODO, w języku brokera, jeśli istnieje tłumaczenie. 20 krajów z pismem opartym na prawie lokalnym, od Wielkiej Brytanii, Brazylii i Meksyku po Turcję, Arabię Saudyjską i Singapur, dostaje pismo napisane pod własne prawo (pismo UK GDPR jest po angielsku), a mieszkańcy Kolorado mogą wybrać pismo Colorado Privacy Act w **Ustawieniach**. Wykaz pism jest w [templates.md](templates.md).
 
 Brokerzy z czasem znów umieszczają ludzi na listach, więc warto powtarzać to co kilka tygodni. Aby Delistd robił to automatycznie, należy otworzyć **Ustawienia > Automatyzacja** i zainstalować harmonogram.
 
