@@ -13623,3 +13623,43 @@ brokers:
       notes: 'Privacy Officer address published at https://www.teranet.ca/privacy/ (2026-12-21) for access, rectification and questions on personal information. Sells Ontario property and ownership data products (GeoWarehouse, Ontario Parcel). Scope: Canada'
       countries:
         - CA
+    - id: courtrec
+      name: CourtRec
+      email: ""
+      website: https://www.courtrec.com/
+      opt_out_url: https://dashboard.courtrec.com/opt-out
+      region: us
+      category: people-search
+      notes: Remove My Information form linked from https://www.courtrec.com/privacy (2026-12-21); the page also has a Registered Data Broker section. The only address on the page, support@courtrec.com, is for disability access, not privacy requests. Form not submitted. The removal covers only its own site.
+    - id: propertyrec
+      name: PropertyRec
+      email: ""
+      website: https://www.propertyrec.com/
+      opt_out_url: https://dashboard.propertyrec.com/opt-out
+      region: us
+      category: people-search
+      notes: Remove My Information form linked from https://www.propertyrec.com/privacy (2026-12-21); the page also has a Registered Data Broker section. The only address on the page, support@propertyrec.com, is for disability access, not privacy requests. Form not submitted. The removal covers only its own site.
+    - id: propertyrecord
+      name: PropertyRecord
+      email: ""
+      website: https://www.propertyrecord.com/
+      opt_out_url: https://dashboard.propertyrecord.com/opt-out
+      region: us
+      category: people-search
+      notes: Remove My Information form linked from https://www.propertyrecord.com/privacy (2026-12-21); the page also has a Registered Data Broker section. The only address on the page, support@propertyrecord.com, is for disability access, not privacy requests. Form not submitted. The removal covers only its own site.
+    - id: publicrecords-info
+      name: PublicRecords.info
+      email: ""
+      website: https://www.publicrecords.info/
+      opt_out_url: https://dashboard.publicrecords.info/opt-out
+      region: us
+      category: people-search
+      notes: Remove My Information form linked from https://www.publicrecords.info/privacy (2026-12-21); the page also has a Registered Data Broker section. The only address on the page, support@publicrecords.info, is for disability access, not privacy requests. Form not submitted. The removal covers only its own site.
+    - id: publicrecords-us
+      name: PublicRecords.us
+      email: ""
+      website: https://www.publicrecords.us/
+      opt_out_url: https://dashboard.mypublicrecords.us/opt-out
+      region: us
+      category: people-search
+      notes: Remove My Information form linked from https://www.publicrecords.us/privacy (2026-12-21); the page also has a Registered Data Broker section. The only address on the page, support@publicrecords.us, is for disability access, not privacy requests. Form not submitted. The removal covers only its own site.
