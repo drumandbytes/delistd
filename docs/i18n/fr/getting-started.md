@@ -125,7 +125,7 @@ Delistd propose ensuite de vous envoyer un **e-mail de test**. Cliquez dessus, v
 2. Cliquez sur **Envoyer à tous**. Delistd envoie jusqu'à 450 e-mails par jour (juste sous la limite de Gmail) et continue à la prochaine exécution jusqu'à ce que chaque courtier ait été contacté.
 3. Laissez faire quelques jours. Le **Tableau de bord** indique qui a répondu et ce qui demande votre attention.
 
-Envoyer à tous envoie des e-mails aux courtiers qui acceptent les demandes par e-mail (plus de 1 000 des plus de 1 300 de la liste). Les autres n'acceptent qu'un formulaire de désinscription sur leur propre site ; la page Courtiers les signale et renvoie vers le formulaire, que vous remplissez vous-même.
+Envoyer à tous envoie des e-mails aux courtiers qui acceptent les demandes par e-mail (plus de 1 000 des plus de 1 400 de la liste). Les autres n'acceptent qu'un formulaire de désinscription sur leur propre site ; la page Courtiers les signale et renvoie vers le formulaire, que vous remplissez vous-même.
 
 Certains courtiers répondent par un lien sur lequel cliquer ou un formulaire à remplir. Delistd les liste sur la page **Pipeline**, afin que vous voyiez ce qui requiert votre action. [Réponses des courtiers](broker-replies.md) explique ce que signifie chaque type de réponse.
 
@@ -135,7 +135,7 @@ Les courtiers réinscrivent les gens avec le temps, alors recommencez toutes les
 
 ## Envoi manuel
 
-Avec l'option Passer choisie, Delistd n'envoie jamais rien. Sur la page **Courtiers**, chaque courtier a un lien **E-mail** qui affiche le message prêt à envoyer avec un bouton **Ouvrir dans l'application de messagerie**. Envoyez-le depuis votre application de messagerie habituelle, puis appuyez sur **Marquer comme envoyé** pour que Delistd en garde la trace. C'est plus lent pour plus de 1 300 courtiers, c'est pourquoi beaucoup de personnes l'utilisent pour une poignée de courtiers importants et laissent Delistd envoyer le reste.
+Avec l'option Passer choisie, Delistd n'envoie jamais rien. Sur la page **Courtiers**, chaque courtier a un lien **E-mail** qui affiche le message prêt à envoyer avec un bouton **Ouvrir dans l'application de messagerie**. Envoyez-le depuis votre application de messagerie habituelle, puis appuyez sur **Marquer comme envoyé** pour que Delistd en garde la trace. C'est plus lent pour plus de 1 400 courtiers, c'est pourquoi beaucoup de personnes l'utilisent pour une poignée de courtiers importants et laissent Delistd envoyer le reste.
 
 ## Dépannage
 

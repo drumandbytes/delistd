@@ -125,7 +125,7 @@ Następnie Delistd proponuje wysłanie **testowej wiadomości** do użytkownika.
 2. Proszę kliknąć **Wyślij do wszystkich**. Delistd wysyła do 450 wiadomości dziennie (tuż poniżej limitu Gmaila) i kontynuuje przy następnym uruchomieniu, aż skontaktuje się z każdym brokerem.
 3. Proszę zostawić to na kilka dni. **Pulpit** pokazuje, kto odpowiedział i co wymaga uwagi Pana/Pani.
 
-„Wyślij do wszystkich” wysyła e-maile do brokerów, którzy przyjmują wnioski e-mailem (ponad 1000 z 1300+ na liście). Pozostali przyjmują tylko formularz rezygnacji na własnej stronie; strona Brokerzy oznacza ich i linkuje formularz, a wypełnia się je samodzielnie.
+„Wyślij do wszystkich” wysyła e-maile do brokerów, którzy przyjmują wnioski e-mailem (ponad 1000 z 1400+ na liście). Pozostali przyjmują tylko formularz rezygnacji na własnej stronie; strona Brokerzy oznacza ich i linkuje formularz, a wypełnia się je samodzielnie.
 
 Niektórzy brokerzy odpowiadają linkiem do kliknięcia lub formularzem do wypełnienia. Delistd wyświetla je na stronie **Przebieg**, aby było widać, co wymaga uwagi. [Odpowiedzi brokerów](broker-replies.md) wyjaśniają, co oznacza każdy typ odpowiedzi.
 
@@ -135,7 +135,7 @@ Brokerzy z czasem znów umieszczają ludzi na listach, więc warto powtarzać to
 
 ## Wysyłanie ręczne
 
-Przy wybranej opcji Pomiń Delistd nigdy niczego nie wysyła. Na stronie **Brokerzy** każdy broker ma link **E-mail** pokazujący gotową do wysłania wiadomość z przyciskiem **Otwórz w aplikacji pocztowej**. Należy wysłać ją ze zwykłej aplikacji pocztowej, a następnie nacisnąć **Oznacz jako wysłane**, aby Delistd to zapisał. Przy ponad 1300 brokerów jest to wolniejsze, dlatego wiele osób używa tego dla kilku ważnych i zostawia resztę Delistd.
+Przy wybranej opcji Pomiń Delistd nigdy niczego nie wysyła. Na stronie **Brokerzy** każdy broker ma link **E-mail** pokazujący gotową do wysłania wiadomość z przyciskiem **Otwórz w aplikacji pocztowej**. Należy wysłać ją ze zwykłej aplikacji pocztowej, a następnie nacisnąć **Oznacz jako wysłane**, aby Delistd to zapisał. Przy ponad 1400 brokerów jest to wolniejsze, dlatego wiele osób używa tego dla kilku ważnych i zostawia resztę Delistd.
 
 ## Rozwiązywanie problemów
 

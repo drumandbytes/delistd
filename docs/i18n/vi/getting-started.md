@@ -125,7 +125,7 @@ Sau đó Delistd đề nghị gửi một **email thử** cho chính bạn. Hãy
 2. Nhấp **Gửi cho tất cả**. Delistd gửi tối đa 450 email mỗi ngày (ngay dưới giới hạn của Gmail) và tiếp tục ở lần chạy sau cho đến khi mọi nhà môi giới đã được liên hệ.
 3. Cứ để yên vài ngày. **Bảng điều khiển** cho thấy ai đã phản hồi và điều gì cần đến bạn.
 
-Gửi cho tất cả sẽ gửi email cho các nhà môi giới nhận yêu cầu qua email (hơn 1.000 trong số hơn 1.300 trong danh sách). Số còn lại chỉ nhận biểu mẫu từ chối trên trang web của họ; trang **Nhà môi giới** đánh dấu chúng và dẫn liên kết tới biểu mẫu, và bạn tự hoàn tất những biểu mẫu đó.
+Gửi cho tất cả sẽ gửi email cho các nhà môi giới nhận yêu cầu qua email (hơn 1.000 trong số hơn 1.400 trong danh sách). Số còn lại chỉ nhận biểu mẫu từ chối trên trang web của họ; trang **Nhà môi giới** đánh dấu chúng và dẫn liên kết tới biểu mẫu, và bạn tự hoàn tất những biểu mẫu đó.
 
 Một số nhà môi giới trả lời bằng một liên kết để nhấp hoặc một biểu mẫu để điền. Delistd liệt kê những mục này trên trang **Quy trình**, để bạn thấy điều gì cần đến mình. [Phản hồi của nhà môi giới](broker-replies.md) giải thích ý nghĩa của từng loại phản hồi.
 
@@ -135,7 +135,7 @@ Các nhà môi giới đưa người ta trở lại danh sách theo thời gian,
 
 ## Tự gửi thủ công
 
-Khi chọn tùy chọn Bỏ qua, Delistd không bao giờ gửi bất cứ thứ gì. Trên trang **Nhà môi giới**, mỗi nhà môi giới có một liên kết **Email** hiển thị thư sẵn sàng gửi cùng nút **Mở trong ứng dụng thư**. Hãy gửi nó từ ứng dụng thư thông thường của bạn, rồi nhấn **Đánh dấu đã gửi** để Delistd theo dõi. Cách này chậm hơn với hơn 1.300 nhà môi giới, nên nhiều người dùng nó cho một số ít nhà môi giới quan trọng và để Delistd gửi phần còn lại.
+Khi chọn tùy chọn Bỏ qua, Delistd không bao giờ gửi bất cứ thứ gì. Trên trang **Nhà môi giới**, mỗi nhà môi giới có một liên kết **Email** hiển thị thư sẵn sàng gửi cùng nút **Mở trong ứng dụng thư**. Hãy gửi nó từ ứng dụng thư thông thường của bạn, rồi nhấn **Đánh dấu đã gửi** để Delistd theo dõi. Cách này chậm hơn với hơn 1.400 nhà môi giới, nên nhiều người dùng nó cho một số ít nhà môi giới quan trọng và để Delistd gửi phần còn lại.
 
 ## Khắc phục sự cố
 

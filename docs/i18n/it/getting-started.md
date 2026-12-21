@@ -125,7 +125,7 @@ Delistd propone poi di inviare un'**email di prova** a lei stesso. Ci faccia cli
 2. Faccia clic su **Invia a tutti**. Delistd invia fino a 450 email al giorno (appena sotto il limite di Gmail) e prosegue alla successiva esecuzione finché tutti i broker non sono stati contattati.
 3. Lo lasci lavorare per qualche giorno. Il **Pannello** mostra chi ha risposto e cosa richiede il suo intervento.
 
-Invia a tutti scrive via email ai broker che accettano richieste per email (oltre 1.000 dei 1.300+ dell'elenco). Gli altri accettano solo un modulo di opt-out sul proprio sito; la pagina **Broker** li segnala e collega il modulo, e lo compila lei stesso.
+Invia a tutti scrive via email ai broker che accettano richieste per email (oltre 1.000 dei 1.400+ dell'elenco). Gli altri accettano solo un modulo di opt-out sul proprio sito; la pagina **Broker** li segnala e collega il modulo, e lo compila lei stesso.
 
 Alcuni broker rispondono con un link da cliccare o un modulo da compilare. Delistd li elenca nella pagina **Pipeline**, così può vedere cosa richiede il suo intervento. [Risposte dei broker](broker-replies.md) spiega cosa significa ogni tipo di risposta.
 
@@ -135,7 +135,7 @@ I broker reinseriscono le persone nel tempo, quindi ripeta ogni poche settimane.
 
 ## Invio a mano
 
-Con l'opzione Salta scelta, Delistd non invia mai nulla. Nella pagina **Broker** ogni broker ha un link **Email** che mostra il messaggio pronto da inviare con un pulsante **Apri nell'app di posta**. Lo invii dalla sua normale app di posta, poi prema **Segna come inviata** così che Delistd lo tracci. Con più di 1.300 broker è più lento, quindi molti lo usano per una manciata di broker importanti e lasciano che Delistd invii il resto.
+Con l'opzione Salta scelta, Delistd non invia mai nulla. Nella pagina **Broker** ogni broker ha un link **Email** che mostra il messaggio pronto da inviare con un pulsante **Apri nell'app di posta**. Lo invii dalla sua normale app di posta, poi prema **Segna come inviata** così che Delistd lo tracci. Con più di 1.400 broker è più lento, quindi molti lo usano per una manciata di broker importanti e lasciano che Delistd invii il resto.
 
 ## Risoluzione dei problemi
 

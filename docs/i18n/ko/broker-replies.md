@@ -69,4 +69,4 @@ SQLite 기록에 있습니다. *브로커 자체*에 관한 사실만 `data/brok
 - **날짜가 있는 메모**: `notes: '<summary> (YYYY-MM-DD): <detail, quoting the reply where useful>'`. 기존 메모는 이력을 대체하지 말고 이어서 덧붙이세요.
 - **커밋**: 가능하면 커밋 하나에 항목 하나의 변경, 범위는 `fix(brokers):` 또는 `chore(brokers):`. Conventional Commits이며 release-please가 읽습니다.
 - **생성 파일**: `site/data/brokers.json`과 `site/data/guides.json`은 `delistd guides`가 만들며 git에서 무시됩니다. Hugo가 이를 바탕으로 가이드 페이지를 만듭니다(`site/content/brokers/_content.gotmpl`). 데이터 편집 때문에 다시 생성하지 마세요.
-- **최소 개수 기준**: 추가/제거 후에는 `grep -c '^    - id:' data/brokers.yaml`을 실행하세요. `README.md`, `docs/architecture.md`, `EU-NOTES.md`, 웹사이트, 웹 설정 페이지는 모두 "1,300+"를 내세웁니다. 실제 개수를 1,300 이상으로 유지하거나 모두 수정하세요([auditing.md](auditing.md#the-public-count-claim)). `internal/broker` CI도 `MinSaneBrokerCount`(200) 아래로 내려가면 실패합니다.
+- **최소 개수 기준**: 추가/제거 후에는 `grep -c '^    - id:' data/brokers.yaml`을 실행하세요. `README.md`, `docs/architecture.md`, `EU-NOTES.md`, 웹사이트, 웹 설정 페이지는 모두 "1,400+"를 내세웁니다. 실제 개수를 1,400 이상으로 유지하거나 모두 수정하세요([auditing.md](auditing.md#the-public-count-claim)). `internal/broker` CI도 `MinSaneBrokerCount`(200) 아래로 내려가면 실패합니다.

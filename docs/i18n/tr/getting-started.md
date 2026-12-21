@@ -125,7 +125,7 @@ Delistd ardından kendinize bir **test e-postası** göndermeyi önerir. Tıklay
 2. **Tümüne Gönderin**'e tıklayın. Delistd günde en fazla 450 e-posta gönderir (Gmail'in sınırının hemen altında) ve her aracıya ulaşılana kadar bir sonraki çalıştırmada devam eder.
 3. Birkaç gün kendi haline bırakın. **Gösterge Paneli**, kimin yanıt verdiğini ve nelerin sizden işlem beklediğini gösterir.
 
-Tümüne Gönderin, e-postayla talep kabul eden aracılara e-posta gönderir (listedeki 1.300'den fazla aracının 1.000'den fazlası). Geri kalanlar yalnızca kendi sitelerindeki bir kaldırma formunu kabul eder; **Aracılar** sayfası onları işaretler ve formun bağlantısını verir, bunları kendiniz tamamlarsınız.
+Tümüne Gönderin, e-postayla talep kabul eden aracılara e-posta gönderir (listedeki 1.400'den fazla aracının 1.000'den fazlası). Geri kalanlar yalnızca kendi sitelerindeki bir kaldırma formunu kabul eder; **Aracılar** sayfası onları işaretler ve formun bağlantısını verir, bunları kendiniz tamamlarsınız.
 
 Bazı aracılar tıklanacak bir bağlantı veya doldurulacak bir formla yanıt verir. Delistd bunları **Hat** sayfasında listeler; böylece nelerin sizden işlem beklediğini görebilirsiniz. [Aracı yanıtları](broker-replies.md) her yanıt türünün ne anlama geldiğini açıklar.
 
@@ -135,7 +135,7 @@ Aracılar zamanla kişileri yeniden listeler; bu yüzden birkaç haftada bir tek
 
 ## Elle gönderme
 
-Atlayın seçeneği seçiliyken Delistd hiçbir şey göndermez. **Aracılar** sayfasında her aracının, gönderime hazır iletiyi **Posta uygulamasında açın** düğmesiyle gösteren bir **E-posta** bağlantısı vardır. Normal posta uygulamanızdan gönderin, ardından Delistd'in izlemesi için **Gönderildi olarak işaretleyin**'e basın. 1.300'den fazla aracı için daha yavaştır; bu yüzden birçok kişi bunu önemli birkaçı için kullanır ve gerisini Delistd'e bırakır.
+Atlayın seçeneği seçiliyken Delistd hiçbir şey göndermez. **Aracılar** sayfasında her aracının, gönderime hazır iletiyi **Posta uygulamasında açın** düğmesiyle gösteren bir **E-posta** bağlantısı vardır. Normal posta uygulamanızdan gönderin, ardından Delistd'in izlemesi için **Gönderildi olarak işaretleyin**'e basın. 1.400'den fazla aracı için daha yavaştır; bu yüzden birçok kişi bunu önemli birkaçı için kullanır ve gerisini Delistd'e bırakır.
 
 ## Sorun giderme
 

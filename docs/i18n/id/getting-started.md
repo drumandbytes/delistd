@@ -125,7 +125,7 @@ Delistd lalu menawarkan untuk mengirim **email uji** ke diri Anda sendiri. Klik 
 2. Klik **Kirim ke Semua**. Delistd mengirim hingga 450 email per hari (tepat di bawah batas Gmail) dan melanjutkan pada proses berikutnya sampai setiap broker telah dihubungi.
 3. Biarkan selama beberapa hari. **Dasbor** menampilkan siapa yang membalas dan apa yang memerlukan Anda.
 
-Kirim ke Semua mengirim email ke broker yang menerima permintaan lewat email (lebih dari 1.000 dari 1.300+ dalam daftar). Sisanya hanya menerima formulir opt-out di situs mereka sendiri; halaman **Broker** menandainya dan menautkan formulirnya, dan Anda menyelesaikannya sendiri.
+Kirim ke Semua mengirim email ke broker yang menerima permintaan lewat email (lebih dari 1.000 dari 1.400+ dalam daftar). Sisanya hanya menerima formulir opt-out di situs mereka sendiri; halaman **Broker** menandainya dan menautkan formulirnya, dan Anda menyelesaikannya sendiri.
 
 Sebagian broker menjawab dengan tautan untuk diklik atau formulir untuk diisi. Delistd mencantumkannya di halaman **Alur**, sehingga Anda dapat melihat apa yang memerlukan Anda. [Balasan broker](broker-replies.md) menjelaskan arti setiap jenis balasan.
 
@@ -135,7 +135,7 @@ Broker mendaftarkan ulang orang dari waktu ke waktu, jadi ulangi setiap beberapa
 
 ## Mengirim secara manual
 
-Dengan opsi Lewati terpilih, Delistd tidak pernah mengirim apa pun. Di halaman **Broker**, setiap broker memiliki tautan **Email** yang menampilkan pesan siap kirim dengan tombol **Buka di aplikasi email**. Kirim dari aplikasi email biasa Anda, lalu tekan **Tandai terkirim** agar Delistd mencatatnya. Cara ini lebih lambat untuk 1.300+ broker, jadi banyak orang memakainya untuk segelintir broker penting dan membiarkan Delistd mengirim sisanya.
+Dengan opsi Lewati terpilih, Delistd tidak pernah mengirim apa pun. Di halaman **Broker**, setiap broker memiliki tautan **Email** yang menampilkan pesan siap kirim dengan tombol **Buka di aplikasi email**. Kirim dari aplikasi email biasa Anda, lalu tekan **Tandai terkirim** agar Delistd mencatatnya. Cara ini lebih lambat untuk 1.400+ broker, jadi banyak orang memakainya untuk segelintir broker penting dan membiarkan Delistd mengirim sisanya.
 
 ## Pemecahan masalah
 

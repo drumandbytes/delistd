@@ -30,7 +30,7 @@ Entries live in `data/brokers.yaml` (and the smaller `data/brokers-verified.yaml
    go test ./internal/broker
    ```
    `TestEmbeddedListsCanonical` fails until the YAML matches what `yaml.Marshal` writes. `TestEmbeddedBrokerDataValid` and `TestEmbeddedVerifiedDataValid` run the structure checks (ids unique, regions, emails, URLs, entry count).
-5. Count claim: `grep -c '^    - id:' data/brokers.yaml`. The public "1,300+" claim must stay true ([auditing.md](auditing.md#the-public-count-claim)).
+5. Count claim: `grep -c '^    - id:' data/brokers.yaml`. The public "1,400+" claim must stay true ([auditing.md](auditing.md#the-public-count-claim)).
 6. Guide page: only the categories in `curatedCategories` (`cmd/delistd/cmd_guides.go`) or an entry with `guide: true` get `/brokers/<id>/`. If you remove or rename an entry that has one, add `/brokers/<old-id>/ /brokers/<new-id>/ 301` to `site/layouts/index.redirects`. Check: `go test ./cmd/delistd -run 'TestRunGuidesData|TestGuidesResearchedFields|TestGuidesLetterScope'`.
 7. Commit: `fix(brokers): ...` or `chore(brokers): ...`, one entry's worth per commit where practical.
 

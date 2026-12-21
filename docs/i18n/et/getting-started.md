@@ -125,7 +125,7 @@ Seejärel pakub Delistd saata endale **testkirja**. Klõpsake seda, vaadake oma 
 2. Klõpsake **Saada kõigile**. Delistd saadab kuni 450 kirja päevas (veidi alla Gmaili piiri) ja jätkab järgmisel käivitusel, kuni kõigi vahendajatega on ühendust võetud.
 3. Jätke see mõneks päevaks rahule. **Töölaud** näitab, kes on vastanud ja mis vajab teid.
 
-„Saada kõigile“ saadab e-kirju vahendajatele, kes võtavad taotlusi vastu e-posti teel (üle 1000 nimekirja enam kui 1300 vahendajast). Ülejäänud võtavad vastu ainult loobumisvormi oma saidil; leht **Andmevahendajad** märgib need ja lingib vormi, ning täidate need ise.
+„Saada kõigile“ saadab e-kirju vahendajatele, kes võtavad taotlusi vastu e-posti teel (üle 1000 nimekirja enam kui 1400 vahendajast). Ülejäänud võtavad vastu ainult loobumisvormi oma saidil; leht **Andmevahendajad** märgib need ja lingib vormi, ning täidate need ise.
 
 Mõned vahendajad vastavad lingiga, mida klõpsata, või vormiga, mida täita. Delistd loetleb need lehel **Töövoog**, et näeksite, mis vajab teid. [Vahendajate vastused](broker-replies.md) selgitab, mida iga vastuse tüüp tähendab.
 
@@ -135,7 +135,7 @@ Vahendajad lisavad inimesi aja jooksul uuesti nimekirja, seega korrake iga paari
 
 ## Käsitsi saatmine
 
-Valiku **Jäta vahele** korral ei saada Delistd kunagi midagi. Lehel **Andmevahendajad** on igal vahendajal link **E-post**, mis näitab saatmisvalmis sõnumit koos nupuga **Ava meilirakenduses**. Saatke see oma tavalisest meilirakendusest, seejärel vajutage **Märgi saadetuks**, et Delistd seda jälgiks. 1300+ vahendaja puhul on see aeglasem, mistõttu paljud kasutavad seda käputäie olulisemate jaoks ja lasevad Delistdil ülejäänud saata.
+Valiku **Jäta vahele** korral ei saada Delistd kunagi midagi. Lehel **Andmevahendajad** on igal vahendajal link **E-post**, mis näitab saatmisvalmis sõnumit koos nupuga **Ava meilirakenduses**. Saatke see oma tavalisest meilirakendusest, seejärel vajutage **Märgi saadetuks**, et Delistd seda jälgiks. 1400+ vahendaja puhul on see aeglasem, mistõttu paljud kasutavad seda käputäie olulisemate jaoks ja lasevad Delistdil ülejäänud saata.
 
 ## Tõrkeotsing
 

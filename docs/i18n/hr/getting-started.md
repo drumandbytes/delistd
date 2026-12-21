@@ -125,7 +125,7 @@ Delistd zatim nudi slanje **probne e-poruke** vama samima. Kliknite je, provjeri
 2. Kliknite **Pošaljite svima**. Delistd šalje do 450 e-poruka dnevno (malo ispod Gmailova ograničenja) i nastavlja pri sljedećem pokretanju dok se ne kontaktira svaki posrednik.
 3. Pustite ga nekoliko dana. **Nadzorna ploča** prikazuje tko je odgovorio i što treba vas.
 
-Pošaljite svima šalje e-poruke posrednicima koji zahtjeve primaju e-poštom (više od 1000 od više od 1300 s popisa). Ostali primaju samo obrazac za odjavu na vlastitoj stranici; stranica **Posrednici** ih označava i povezuje na obrazac, a vi ih ispunjavate sami.
+Pošaljite svima šalje e-poruke posrednicima koji zahtjeve primaju e-poštom (više od 1000 od više od 1400 s popisa). Ostali primaju samo obrazac za odjavu na vlastitoj stranici; stranica **Posrednici** ih označava i povezuje na obrazac, a vi ih ispunjavate sami.
 
 Neki posrednici odgovaraju poveznicom na koju treba kliknuti ili obrascem koji treba ispuniti. Delistd ih navodi na stranici **Tijek**, pa vidite što treba vas. [Odgovori posrednika](broker-replies.md) objašnjavaju što znači koja vrsta odgovora.
 
@@ -135,7 +135,7 @@ Posrednici ljude s vremenom ponovno unose u baze, pa ponavljajte svakih nekoliko
 
 ## Ručno slanje
 
-Kad je odabrana opcija Skip, Delistd nikad ništa ne šalje. Na stranici **Posrednici** svaki posrednik ima poveznicu **E-pošta** koja prikazuje poruku spremnu za slanje s gumbom **Otvorite u aplikaciji za poštu**. Pošaljite je iz svoje uobičajene aplikacije za poštu, zatim pritisnite **Označite kao poslano** da Delistd to prati. Sporije je za više od 1300 posrednika, pa ga mnogi koriste za šačicu važnih, a ostalo prepuste Delistdu.
+Kad je odabrana opcija Skip, Delistd nikad ništa ne šalje. Na stranici **Posrednici** svaki posrednik ima poveznicu **E-pošta** koja prikazuje poruku spremnu za slanje s gumbom **Otvorite u aplikaciji za poštu**. Pošaljite je iz svoje uobičajene aplikacije za poštu, zatim pritisnite **Označite kao poslano** da Delistd to prati. Sporije je za više od 1400 posrednika, pa ga mnogi koriste za šačicu važnih, a ostalo prepuste Delistdu.
 
 ## Rješavanje problema
 

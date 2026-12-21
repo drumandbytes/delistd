@@ -32,7 +32,7 @@ Steps:
    go test ./internal/broker
    grep -c '^    - id:' data/brokers.yaml
    ```
-   If the count drops below 1,300, stop and ask: the public claim must change everywhere (`docs/auditing.md`).
+   If the count drops below 1,400, stop and ask: the public claim must change everywhere (`docs/auditing.md`).
 6. If you removed or renamed an entry with a guide page, add the 301 to `site/layouts/index.redirects` (`AGENTS.md`).
 7. Show `git diff`. Stop and ask before committing. Commit only when told: one entry per commit, `fix(brokers): <id> <what the reply said>`.
 8. A reply Delistd classified wrongly is a classifier bug, not a data edit: report it, and only change `internal/inbox` if asked.

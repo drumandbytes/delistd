@@ -125,7 +125,7 @@ Delistd bietet Ihnen dann an, eine **Test-E-Mail** an Sie selbst zu senden. Klic
 2. Klicken Sie auf **An alle senden**. Delistd sendet bis zu 450 E-Mails pro Tag (knapp unter dem Limit von Gmail) und macht beim nächsten Lauf weiter, bis jeder Broker kontaktiert wurde.
 3. Lassen Sie es einige Tage in Ruhe. Die **Übersicht** zeigt, wer geantwortet hat und was Sie erledigen müssen.
 
-„An alle senden“ sendet E-Mails an die Broker, die Anfragen per E-Mail annehmen (über 1.000 der 1.300+ in der Liste). Die übrigen nehmen nur ein Opt-out-Formular auf ihrer eigenen Website an; die Seite Broker markiert sie und verlinkt das Formular, und Sie füllen sie selbst aus.
+„An alle senden“ sendet E-Mails an die Broker, die Anfragen per E-Mail annehmen (über 1.000 der 1.400+ in der Liste). Die übrigen nehmen nur ein Opt-out-Formular auf ihrer eigenen Website an; die Seite Broker markiert sie und verlinkt das Formular, und Sie füllen sie selbst aus.
 
 Manche Broker antworten mit einem Link zum Anklicken oder einem Formular zum Ausfüllen. Delistd listet diese auf der Seite **Pipeline** auf, sodass Sie sehen, wo etwas von Ihnen verlangt wird. [Broker-Antworten](broker-replies.md) erklärt, was jede Antwortart bedeutet.
 
@@ -135,7 +135,7 @@ Broker führen Personen mit der Zeit erneut auf, wiederholen Sie den Versand als
 
 ## Manuell senden
 
-Wenn die Option „Überspringen“ gewählt ist, sendet Delistd nie etwas. Auf der Seite **Broker** hat jeder Broker einen Link **E-Mail**, der die versandfertige Nachricht mit einer Schaltfläche **Im Mailprogramm öffnen** zeigt. Senden Sie sie aus Ihrer gewohnten Mail-App und klicken Sie dann auf **Als gesendet markieren**, damit Delistd sie nachverfolgt. Bei mehr als 1.300 Brokern ist das langsamer, weshalb viele es für eine Handvoll wichtiger Broker nutzen und den Rest von Delistd senden lassen.
+Wenn die Option „Überspringen“ gewählt ist, sendet Delistd nie etwas. Auf der Seite **Broker** hat jeder Broker einen Link **E-Mail**, der die versandfertige Nachricht mit einer Schaltfläche **Im Mailprogramm öffnen** zeigt. Senden Sie sie aus Ihrer gewohnten Mail-App und klicken Sie dann auf **Als gesendet markieren**, damit Delistd sie nachverfolgt. Bei mehr als 1.400 Brokern ist das langsamer, weshalb viele es für eine Handvoll wichtiger Broker nutzen und den Rest von Delistd senden lassen.
 
 ## Fehlerbehebung
 

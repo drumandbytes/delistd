@@ -125,7 +125,7 @@ O Delistd então oferece o envio de um **e-mail de teste** para você. Clique ne
 2. Clique em **Enviar a todos**. O Delistd envia até 450 e-mails por dia (um pouco abaixo do limite do Gmail) e continua na execução seguinte até todos os brokers terem sido contatados.
 3. Deixe-o em paz por alguns dias. O **Painel** mostra quem respondeu e o que precisa de você.
 
-O **Enviar a todos** envia e-mail aos brokers que aceitam pedidos por e-mail (mais de 1000 dos mais de 1300 da lista). Os demais só aceitam um formulário de opt-out no próprio site; a página **Brokers** os marca e aponta o formulário, que você mesmo preenche.
+O **Enviar a todos** envia e-mail aos brokers que aceitam pedidos por e-mail (mais de 1000 dos mais de 1400 da lista). Os demais só aceitam um formulário de opt-out no próprio site; a página **Brokers** os marca e aponta o formulário, que você mesmo preenche.
 
 Alguns brokers respondem com um link para clicar ou um formulário para preencher. O Delistd os lista na página **Fluxo**, para você ver o que precisa de você. As [respostas dos brokers](broker-replies.md) explicam o que significa cada tipo de resposta.
 
@@ -135,7 +135,7 @@ Os brokers voltam a listar as pessoas com o tempo, por isso repita a cada poucas
 
 ## Envio manual
 
-Com a opção Pular escolhida, o Delistd nunca envia nada. Na página **Brokers**, cada broker tem um link **E-mail** que mostra a mensagem pronta para enviar, com um botão **Abrir no aplicativo de e-mail**. Envie-a a partir do seu aplicativo de e-mail de costume e depois pressione **Marcar como enviado** para que o Delistd a registre. É mais lento com mais de 1300 brokers, por isso muita gente usa isso para um punhado de brokers importantes e deixa o Delistd enviar o restante.
+Com a opção Pular escolhida, o Delistd nunca envia nada. Na página **Brokers**, cada broker tem um link **E-mail** que mostra a mensagem pronta para enviar, com um botão **Abrir no aplicativo de e-mail**. Envie-a a partir do seu aplicativo de e-mail de costume e depois pressione **Marcar como enviado** para que o Delistd a registre. É mais lento com mais de 1400 brokers, por isso muita gente usa isso para um punhado de brokers importantes e deixa o Delistd enviar o restante.
 
 ## Solução de problemas
 

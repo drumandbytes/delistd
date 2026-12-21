@@ -60,4 +60,4 @@
 - **带日期的备注**：`notes: '<summary> (YYYY-MM-DD): <detail, quoting the reply where useful>'`。请追加到现有备注之后，而不是替换其历史。
 - **提交**：尽量每次提交只包含一个条目的更改，范围标注为 `fix(brokers):` 或 `chore(brokers):`。遵循 Conventional Commits；release-please 会读取它们。
 - **生成的文件**：`site/data/brokers.json` 和 `site/data/guides.json` 由 `delistd guides` 生成，并被 git 忽略；Hugo 据此构建指南页面（`site/content/brokers/_content.gotmpl`）。不要因为数据编辑而重新生成它们。
-- **数量下限**：任何增删之后，请运行 `grep -c '^    - id:' data/brokers.yaml`。`README.md`、`docs/architecture.md`、`EU-NOTES.md`、网站和网页设置页面都声称“1,300+”：请让实际数量保持在 1,300 以上，否则就全部修改（[auditing.md](auditing.md#the-public-count-claim)）。`internal/broker` 的 CI 在低于 `MinSaneBrokerCount`（200）时也会失败。
+- **数量下限**：任何增删之后，请运行 `grep -c '^    - id:' data/brokers.yaml`。`README.md`、`docs/architecture.md`、`EU-NOTES.md`、网站和网页设置页面都声称“1,400+”：请让实际数量保持在 1,400 以上，否则就全部修改（[auditing.md](auditing.md#the-public-count-claim)）。`internal/broker` 的 CI 在低于 `MinSaneBrokerCount`（200）时也会失败。

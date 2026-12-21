@@ -125,7 +125,7 @@ A Delistd ezután felajánlja, hogy **tesztlevelet** küld Önnek. Kattintson r�
 2. Kattintson a **Küldés mindenkinek** gombra. A Delistd naponta legfeljebb 450 e-mailt küld (valamivel a Gmail korlátja alatt), és a következő futtatáskor folytatja, amíg minden adatkereskedőt meg nem keresett.
 3. Hagyja békén néhány napig. Az **Irányítópult** megmutatja, ki válaszolt, és mi igényel Öntől valamit.
 
-A „Küldés mindenkinek” azokat az adatkereskedőket keresi meg e-mailben, amelyek e-mailben fogadnak kérelmet (az 1300+ listabeli közül több mint 1000). A többi csak a saját oldalán lévő leiratkozási űrlapot fogadja el; az **Adatkereskedők** oldal megjelöli ezeket, és megadja az űrlap hivatkozását, a kitöltést Ön végzi el.
+A „Küldés mindenkinek” azokat az adatkereskedőket keresi meg e-mailben, amelyek e-mailben fogadnak kérelmet (az 1400+ listabeli közül több mint 1000). A többi csak a saját oldalán lévő leiratkozási űrlapot fogadja el; az **Adatkereskedők** oldal megjelöli ezeket, és megadja az űrlap hivatkozását, a kitöltést Ön végzi el.
 
 Egyes adatkereskedők egy kattintandó hivatkozással vagy kitöltendő űrlappal válaszolnak. A Delistd ezeket a **Folyamat** oldalon listázza, így látja, mi vár Önre. Az [Adatkereskedői válaszok](broker-replies.md) elmagyarázza az egyes választípusok jelentését.
 
@@ -135,7 +135,7 @@ Az adatkereskedők idővel újra felveszik az embereket, ezért néhány hetente
 
 ## Kézi küldés
 
-A „Kihagyás” lehetőség kiválasztásakor a Delistd sosem küld semmit. Az **Adatkereskedők** oldalon minden adatkereskedőnél van egy **E-mail** hivatkozás, amely a küldésre kész üzenetet mutatja egy **Megnyitás levelezőprogramban** gombbal. Küldje el a megszokott levelezőprogramjából, majd nyomja meg a **Elküldöttnek jelölés** gombot, hogy a Delistd nyomon kövesse. 1300+ adatkereskedőnél ez lassabb, ezért sokan néhány fontosnál használják, a többit pedig a Delistdre bízzák.
+A „Kihagyás” lehetőség kiválasztásakor a Delistd sosem küld semmit. Az **Adatkereskedők** oldalon minden adatkereskedőnél van egy **E-mail** hivatkozás, amely a küldésre kész üzenetet mutatja egy **Megnyitás levelezőprogramban** gombbal. Küldje el a megszokott levelezőprogramjából, majd nyomja meg a **Elküldöttnek jelölés** gombot, hogy a Delistd nyomon kövesse. 1400+ adatkereskedőnél ez lassabb, ezért sokan néhány fontosnál használják, a többit pedig a Delistdre bízzák.
 
 ## Hibaelhárítás
 

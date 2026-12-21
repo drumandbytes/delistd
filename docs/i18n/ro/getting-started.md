@@ -125,7 +125,7 @@ Delistd vă propune apoi să trimiteți un **e-mail de test** către dvs. înși
 2. Apăsați **Trimiteți tuturor**. Delistd trimite până la 450 de e-mailuri pe zi (puțin sub limita Gmail) și continuă la următoarea rulare până când a fost contactat fiecare broker.
 3. Lăsați-l în pace câteva zile. **Panou de control** arată cine a răspuns și ce are nevoie de dvs.
 
-**Trimiteți tuturor** trimite e-mail brokerilor care primesc cereri prin e-mail (peste 1.000 din cei peste 1.300 din listă). Ceilalți acceptă doar un formular de renunțare pe propriul site; pagina **Brokeri** îi marchează și oferă linkul către formular, pe care îl completați dvs.
+**Trimiteți tuturor** trimite e-mail brokerilor care primesc cereri prin e-mail (peste 1.000 din cei peste 1.400 din listă). Ceilalți acceptă doar un formular de renunțare pe propriul site; pagina **Brokeri** îi marchează și oferă linkul către formular, pe care îl completați dvs.
 
 Unii brokeri răspund cu un link pe care trebuie să dați clic sau cu un formular de completat. Delistd le listează pe pagina **Flux**, așa că puteți vedea ce are nevoie de dvs. [Răspunsurile brokerilor](broker-replies.md) explică ce înseamnă fiecare tip de răspuns.
 
@@ -135,7 +135,7 @@ Brokerii înscriu persoanele din nou în timp, deci repetați la câteva săptă
 
 ## Trimiterea manuală
 
-Cu opțiunea Omiteți aleasă, Delistd nu trimite niciodată nimic. Pe pagina **Brokeri**, fiecare broker are un link **E-mail** care afișează mesajul gata de trimis, cu un buton **Deschideți în aplicația de e-mail**. Trimiteți-l din aplicația dvs. obișnuită de e-mail, apoi apăsați **Marcați ca trimis**, astfel încât Delistd să îl urmărească. Este mai lent pentru peste 1.300 de brokeri, așa că mulți oameni îl folosesc pentru câțiva importanți și lasă restul în seama Delistd.
+Cu opțiunea Omiteți aleasă, Delistd nu trimite niciodată nimic. Pe pagina **Brokeri**, fiecare broker are un link **E-mail** care afișează mesajul gata de trimis, cu un buton **Deschideți în aplicația de e-mail**. Trimiteți-l din aplicația dvs. obișnuită de e-mail, apoi apăsați **Marcați ca trimis**, astfel încât Delistd să îl urmărească. Este mai lent pentru peste 1.400 de brokeri, așa că mulți oameni îl folosesc pentru câțiva importanți și lasă restul în seama Delistd.
 
 ## Depanare
 
