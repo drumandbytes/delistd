@@ -777,3 +777,38 @@ brokers:
       sources:
         - https://www.auramediagroup.co.uk/privacy-policy.html
       researched: "2026-12-17"
+    - id: jg-media
+      name: JG Media (Community Impact)
+      email: privacy@communityimpact.com
+      website: https://communityimpact.com
+      region: us
+      category: marketing
+      notes: 'Address read on the company''s own page (2026-12-21): https://communityimpact.com/privacy-policy/'
+    - id: bright-policy
+      name: Bright Policy (QuoteFinders)
+      email: privacy@quotefinders.com
+      website: https://www.quotefinders.com
+      region: us
+      category: marketing
+      notes: Registered as a data broker in the Texas registry; address published at https://www.quotefinders.com/privacy/index.html (2026-12-21).
+    - id: atmospherik
+      name: Atmospherik
+      email: privacy@atmospherik.ai
+      website: https://atmospherik.ai
+      region: us
+      category: marketing
+      notes: Registered as a data broker in the Texas registry; address published at https://atmospherik.ai/privacy (2026-12-21).
+    - id: always-on-data
+      name: Always On Data
+      email: privacy@alwaysondata.com
+      website: https://alwaysondata.com
+      region: us
+      category: marketing
+      notes: Registered as a data broker in the Texas registry; address published at https://alwaysondata.com/privacypolicy (2026-12-21).
+    - id: deimos-signals
+      name: Deimos Signals
+      email: legal@deimos-signals.com
+      website: https://www.deimos-signals.com
+      region: global
+      category: marketing
+      notes: Registered as a data broker in the Texas registry; address published at https://www.deimos-signals.com/privacy-center (2026-12-21).

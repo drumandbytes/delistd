@@ -392,9 +392,10 @@ brokers:
     - id: ace-agents
       name: ACE Agents Inc.
       email: admin@academixdirect.com
-      website: https://www.degree.me/
+      website: https://www.academixdirect.com/
       region: us
       category: marketing
+      notes: degree.me no longer resolves; the email domain academixdirect.com has a live site and mail servers (2026-12-21). No longer in the current California registry.
     - id: acronymix
       name: ACRONYMIX LLC
       email: privacy@acronymix.com
@@ -524,13 +525,6 @@ brokers:
       region: us
       category: marketing
       notes: legal@alikeaudience.com replied that address is no longer in use and gave privacy@alikeaudience.com as the current one (reply received 2026-08-20).
-    - id: all-global-resources
-      name: All Global Resources, LLC
-      email: info@agrgroupinc.com
-      website: https://www.agrgroupinc.com/
-      region: us
-      category: marketing
-      notes: 'drieke@executiveenergy.com bounced - Gmail''s own delivery failure confirmed the executiveenergy.com domain can''t be found (not just a one-off DNS blip). All Global Resources operates as AGR Group under parent Executive Energy Management; agrgroupinc.com is live and privacy@agrgroupinc.com is their officially CA-registered contact per oag.ca.gov. Updated 2026-08-20. 2026-11-26: privacy@agrgroupinc.com bounced (550 5.4.1, recipient rejected, access denied). Not confirmed dead, email kept; no form on file. 2026-11-28: privacy@ is dead (550 5.4.1); info@ is the general company contact from third-party directories, untested.'
     - id: all-good-media
       name: All Good Media LLC
       email: marwan@attribits.com
@@ -677,8 +671,8 @@ brokers:
     - id: arrakis-technologies
       name: Arrakis Technologies Corp.
       email: ""
-      website: https://www.arrakis.ai/
-      opt_out_url: https://www.arrakis.ai/optout
+      website: https://arrakis.security/
+      opt_out_url: https://arrakis.security/optout
       region: us
       category: marketing
       notes: Email bounced on 2026-08-20; use the opt_out_url web form instead - no working email found for this broker.
@@ -891,10 +885,10 @@ brokers:
     - id: bliss-point-media
       name: Bliss Point Media, Inc.
       email: privacy@blisspointmedia.com
-      website: https://www.blisspointmedia.com/
+      website: https://tinuiti.com/
       region: us
       category: marketing
-      notes: Opt-out URL https://www.blisspointmedia.com/privacy domain no longer resolves (2026-10-04) - cleared, needs a current form.
+      notes: Opt-out URL https://tinuiti.com/privacy domain no longer resolves (2026-10-04) - cleared, needs a current form.
     - id: blis-usa
       name: Blis USA, Inc.
       email: privacy@blis.com
@@ -1190,7 +1184,7 @@ brokers:
     - id: collateral-analytics
       name: Collateral Analytics, LLC
       email: compliancemortgagetech@ice.com
-      website: https://www.mortgagetech.ice.com/
+      website: https://mortgagetech.ice.com/
       region: us
       category: marketing
     - id: collective-data-solutions
@@ -1255,13 +1249,6 @@ brokers:
         - https://www.comscore.com/About-Comscore/Privacy-Policy
       researched: "2026-10-25"
       guide: true
-    - id: connect-computer
-      name: Connect Computer LLC
-      email: ""
-      website: https://www.calltruth.com/
-      region: us
-      category: marketing
-      notes: Email support@calltruth.com hard-bounced (2026-08-23) - domain has no working mail server (DNS MX lookup failed). Opt-out URL https://www.calltruth.com/opt_out.php domain no longer resolves (2026-10-04) - cleared, needs a current form.
     - id: connected-investors
       name: Connected Investors LLC
       email: support@connectedinvestors.com
@@ -1735,13 +1722,6 @@ brokers:
       opt_out_url: https://www.mastercard.us/public/my-data/dgr-public/personal-data-request.html?locale=en-us&region=NAM#/ekata/request/personalinfo
       region: us
       category: marketing
-    - id: electronic-commerce-a-to-z
-      name: Electronic Commerce A To Z
-      email: ""
-      website: https://www.electroniccommerceatoz.com/
-      region: us
-      category: marketing
-      notes: Both electroniccommerceatoz.com and the on-file contact's actual domain ubiquitysystemsusa.com are dead/parked on GoDaddy (checked 2026-08-20) - appears defunct. Contact email was mismatched from this broker's own website to begin with.
     - id: electronic-voice-services
       name: ELECTRONIC VOICE SERVICES Inc
       email: richard@evs7.com
@@ -2356,13 +2336,6 @@ brokers:
       opt_out_url: https://www.emailindustries.com/legal/#ccpa
       region: us
       category: marketing
-    - id: infinite-knot
-      name: Infinite Knot Inc.
-      email: ""
-      website: https://www.contacts411.com/
-      region: us
-      category: marketing
-      notes: Email barrygold@contacts411.com hard-bounced (2026-08-23) - domain has no working mail server (DNS MX lookup failed). Opt-out URL https://www.contacts411.com/opt-out domain no longer resolves (2026-10-04) - cleared, needs a current form.
     - id: infinite-media-concepts
       name: Infinite Media Concepts Inc
       email: sheck@mlxp.com
@@ -2466,13 +2439,6 @@ brokers:
       website: https://www.esiteanalytics.com/
       region: us
       category: marketing
-    - id: integrated-medical-data
-      name: Integrated Medical Data, LLC.
-      email: ""
-      website: https://www.integratedmedicaldata.com/
-      region: us
-      category: marketing
-      notes: Email bzink@integratedmedicaldata.com hard-bounced (2026-08-23) - domain has no working mail server (DNS MX lookup failed).
     - id: intellicorp-records
       name: Intellicorp Records, Inc.
       email: compliance@intellicorp.net
@@ -2573,13 +2539,6 @@ brokers:
       opt_out_url: https://www.ispot.tv/privacy/opt-out
       region: us
       category: marketing
-    - id: ivy-tech-re
-      name: Ivy Tech Re, LLC
-      email: ""
-      website: https://www.getivydata.com/
-      region: us
-      category: marketing
-      notes: Domain getivydata.com does not resolve (checked 2026-08-20) - appears defunct.
     - id: iwave-information-systems
       name: Iwave Information Systems
       email: privacy+california@iwave.com
@@ -2645,13 +2604,6 @@ brokers:
       sources:
         - https://www.kargo.com/privacy
       researched: "2026-10-25"
-    - id: kbm-group
-      name: KBM GROUP LLC
-      email: ""
-      website: https://www.kbmg.com/
-      region: us
-      category: marketing
-      notes: 'john.petrillo@wundermandata.com bounced - Gmail''s own delivery failure confirmed wundermandata.com can''t be found, even though kbmg.com (their actual site) is live. Per their CA data broker registration (oag.ca.gov), current contacts are DoNotMail@wundermanthompson.com and Rachel.glasser@wundermanthompson.com, phone 866-275-4526; opt-out form also on the CCPA privacy policy page above. Updated 2026-08-20. Opt-out URL https://www.kbmg.com/about-us/ccpa-privacy-policy/#optout domain no longer resolves (2026-10-04) - cleared, needs a current form. 2026-11-26: DoNotMail@wundermanthompson.com bounced (550 5.1.1, user unknown). Email cleared; no working form on file, phone 866-275-4526 per the CA registration.'
     - id: kb-synergy
       name: KB Synergy Inc
       email: info@kbsynergy.com
@@ -2711,13 +2663,6 @@ brokers:
       region: us
       category: marketing
       notes: dataprivacy@koddi.com replied that they do not accept privacy requests via email at all - web form only (reply received 2026-08-20).
-    - id: kols-key-opinion-leaders
-      name: Kols (Key Opinion Leaders)
-      email: ""
-      website: https://www.keyopinionleaders.com/
-      region: us
-      category: marketing
-      notes: Email kol-privacy@keyopinionleaders.com hard-bounced (2026-08-23) - domain has no working mail server (DNS MX lookup failed). Opt-out URL https://www.keyopinionleaders.com/ domain no longer resolves (2026-10-04) - cleared, needs a current form.
     - id: komodo-health
       name: Komodo Health, Inc.
       email: trust-and-safety@komodohealth.com
@@ -2949,13 +2894,6 @@ brokers:
       region: us
       category: device-id-only
       notes: 'Reply (2026-09-03, via the shared Chartboost/LoopMe support desk): interest-based ad tech only - no name/email, so an email request can''t be actioned. Opt out by entering your Device ID on the opt_out_url page - not reachable via this tool''s profile-based request.'
-    - id: lotadata
-      name: Lotadata, Inc.
-      email: ""
-      website: https://www.lotadata.com/
-      region: us
-      category: marketing
-      notes: 'apu@lotadata.com replied directly: "This company is no longer operational." (reply received 2026-08-20) Opt-out URL https://lotadata.com/personal_information domain no longer resolves (2026-10-04) - cleared, needs a current form.'
     - id: ls-mobile-apps-holdings
       name: L.S Mobile Apps Holdings Ltd
       email: privacy@lsmapps.com
@@ -3212,7 +3150,7 @@ brokers:
     - id: minerva-bi
       name: MINERVA BI Inc
       email: ""
-      website: https://www.realtors.minervadata.xyz/
+      website: https://www.minerva.io/
       opt_out_url: https://preferences.minerva.io
       region: us
       category: marketing
@@ -3493,13 +3431,6 @@ brokers:
       opt_out_url: https://theorg.com/do-not-sell
       region: us
       category: marketing
-    - id: origin8
-      name: ORIGIN8 Inc
-      email: ""
-      website: https://www.pushint.com/
-      region: us
-      category: marketing
-      notes: Email compliance@pushint.com hard-bounced (2026-08-24) - domain has no working mail server (DNS MX lookup failed). Opt-out URL https://pushint.com/manage-my-data domain no longer resolves (2026-10-04) - cleared, needs a current form.
     - id: outbrain
       name: Outbrain Inc.
       email: legal@outbrain.com
@@ -3535,13 +3466,6 @@ brokers:
       region: us
       category: marketing
       notes: Reply (as "MonitorBase") says to use a Data Deletion and Opt-Out Form (URL not captured from the reply) instead of email, or email to arrange a phone call (2026-08-21) - the existing opt_out_url is only their privacy policy page, not confirmed to be the actual form.
-    - id: owneriq
-      name: Owneriq, Inc.
-      email: ""
-      website: https://www.owneriq.com/
-      region: us
-      category: marketing
-      notes: Email tpowell@owneriq.com hard-bounced (2026-08-21) - address/domain invalid. Opt-out URL https://www.owneriq.com/privacy-notice.html#opt-out domain no longer resolves (2026-10-04) - cleared, needs a current form.
     - id: pacific-east-research
       name: Pacific East Research Inc
       email: privacy@pacificeast.com
@@ -3794,13 +3718,6 @@ brokers:
       region: us
       category: marketing
       notes: The registry also lists Property Reach, L.P. at the same address.
-    - id: prospector-database
-      name: Prospector Database, LLC
-      email: ""
-      website: https://www.prospectordatabase.com/
-      region: us
-      category: marketing
-      notes: Email privacy@prospectordatabase.com hard-bounced (2026-08-21) - address/domain invalid. Opt-out URL https://www.prospectordatabase.com/privacy-center domain no longer resolves (2026-10-04) - cleared, needs a current form.
     - id: proxima-platform
       name: Proxima Platform
       email: ""
@@ -3927,13 +3844,6 @@ brokers:
       notes: RealSource asked on 2026-11-30 to use privacy@realsourcedata.com (also listed in its privacy policy) instead of a named employee's address, and says it holds United States records only.
       countries:
         - US
-    - id: recruitbot
-      name: Recruitbot, Inc.
-      email: ""
-      website: https://www.recruitbot.com/
-      region: us
-      category: marketing
-      notes: Email accounting@therecruitbot.com hard-bounced (2026-08-21) - address/domain invalid. Opt-out URL https://recruitbot.com/removal-request/ returns 404 (2026-10-04) - cleared, needs a current form.
     - id: recsolu
       name: Recsolu Inc.
       email: privacy@yello.co
@@ -4159,13 +4069,6 @@ brokers:
       region: us
       category: marketing
       notes: 'SafeRent is a consumer reporting agency; records are subject to the US Fair Credit Reporting Act and explicitly exempt from deletion requests (2026-08-22). They offer only: FTC prescreen opt-out (optoutprescreen.com or 1-888-567-8688), a Consumer File Disclosure, or an SRS File Freeze - none of which delete data, so this is a dead end for this tool''s erasure-request approach.'
-    - id: saha-ventures
-      name: Saha Ventures LLC
-      email: ""
-      website: https://www.findtrueowner.com/
-      region: us
-      category: marketing
-      notes: Email harmik@propertyownerlookup.io hard-bounced (2026-08-21) - address/domain invalid.
     - id: saleseer
       name: Saleseer, Inc.
       email: jean.vansoelen@saleseer.com
@@ -4185,10 +4088,10 @@ brokers:
     - id: salutary-data
       name: SALUTARY DATA LLC
       email: privacy@salutarydata.com
-      website: https://www.salutarydata.com/
+      website: https://salutarydata.com/
       region: us
       category: marketing
-      notes: Opt-out URL https://www.salutarydata.com/privacy-opt-out-and-disclosure-form/ domain no longer resolves (2026-10-04) - cleared, needs a current form.
+      notes: Opt-out URL https://salutarydata.com/privacy-opt-out-and-disclosure-form/ domain no longer resolves (2026-10-04) - cleared, needs a current form.
     - id: free-stream-media
       name: Free Stream Media Corp.
       email: ""
@@ -4197,13 +4100,6 @@ brokers:
       region: us
       category: marketing
       notes: Reply (2026-08-28, Samba TV/support@sambatv.zendesk.com) requires their OneTrust DSAR web form (the opt_out_url above) to verify identity - email is not processed.
-    - id: sawyer-lists
-      name: Sawyer Lists, LLC
-      email: ""
-      website: https://www.sawyerlists.com/
-      region: us
-      category: marketing
-      notes: Email admin@sawyerdatadirect.com hard-bounced (2026-08-21) - address/domain invalid.
     - id: sbfe
       name: Sbfe, LLC
       email: ccpa@sbfe.org
@@ -4628,10 +4524,11 @@ brokers:
     - id: tandem-marketing
       name: Tandem Marketing, LLC
       email: info@tandemmarketingnv.com
-      website: https://www.fhamortgagefinder.com/
-      opt_out_url: https://www.fhamortgagefinder.com/CCPArequest.php
+      website: http://tandemmarketingnv.com/
+      opt_out_url: http://tandemmarketingnv.com/CCPArequest.php
       region: us
       category: marketing
+      notes: fhamortgagefinder.com (website and CCPA form) no longer resolves; tandemmarketingnv.com, the email domain, is live over http and has mail servers (2026-12-21). No longer in the current California registry.
     - id: targetsmart-communications
       name: TARGETSMART COMMUNICATIONS LLC
       email: privacy@targetsmart.com
@@ -5044,13 +4941,6 @@ brokers:
       region: us
       category: marketing
       notes: Email clear.pm-compliance@thomsonreuters.com hard-bounced (2026-08-21) - address/domain invalid.
-    - id: whoodle
-      name: Whoodle, LLC
-      email: ""
-      website: https://www.whoodle.com/
-      region: us
-      category: marketing
-      notes: Email support@whoodle.com hard-bounced (2026-08-24) - domain has no working mail server (DNS MX lookup failed).
     - id: wiland
       name: Wiland Inc
       email: ""
@@ -13165,3 +13055,553 @@ brokers:
       sources:
         - https://www.perplexity.ai/hub/legal/privacy-policy
       researched: "2026-12-20"
+    - id: zinkdirect-s-l
+      name: Zinkdirect, S.L.
+      email: masinfo@zinkdirect.com
+      website: https://zinkdirect.com
+      opt_out_url: https://zinkdirect.com/politica-de-privacidad/
+      region: eu
+      category: marketing
+      notes: 'Address published at https://zinkdirect.com/aviso-legal/ (2026-12-21). Evidence it sells or rents personal data: https://zinkdirect.com/bases-datos-particulares/'
+    - id: legendmarketing-gmbh
+      name: Legendmarketing GmbH
+      email: datenschutz@legendmarketing.ch
+      website: https://www.legendmarketing.ch
+      region: eu
+      category: marketing
+      notes: 'Address published at https://www.legendmarketing.ch/datenschutzerklaerung/ (2026-12-21). Evidence it sells or rents personal data: https://www.legendmarketing.ch/leads-und-adressdaten/b2c-leads-und-adressdaten/b2c-telefonnummern-fuer-dsg-konformes-telefonmarketing/. Scope: its own privacy pages cite Swiss data protection law'
+      countries:
+        - CH
+    - id: mv-group
+      name: MV GROUP (Profilia)
+      email: dpo@mv-group.fr
+      website: https://www.mv-group.fr
+      region: eu
+      category: marketing
+      notes: 'Address published at https://www.mv-group.fr/politique-de-confidentialite/ (2026-12-21). Evidence it sells or rents personal data: https://www.mv-group.fr/expertises/megabases/'
+    - id: clean-energy-consulting
+      name: Clean Energy Consulting
+      email: info@cleanenergycons.com
+      website: https://www.offertegratis.com
+      region: eu
+      category: marketing
+      notes: 'Address published at https://www.offertegratis.com/privacy-policy (2026-12-21). Evidence it sells or rents personal data: https://www.offertegratis.com/informativaCessione'
+    - id: leadsblue
+      name: LeadsBlue
+      email: contact@leadsblue.com
+      website: https://leadsblue.com
+      region: global
+      category: marketing
+      notes: 'Address published at https://leadsblue.com/contact-us/ (2026-12-21). Evidence it sells or rents personal data: https://leadsblue.com/sales-leads/buy-consumer-email-list-and-sales-leads/'
+    - id: unleadmited-s-r-l
+      name: Unleadmited S.r.l.
+      email: dpo@unleadmitedsrl.com
+      website: https://www.vinciadesso.com
+      region: eu
+      category: marketing
+      notes: 'Address published at https://www.vinciadesso.com/privacy (2026-12-21). Evidence it sells or rents personal data: https://www.vinciadesso.com/privacy'
+    - id: media-gvp-ltd
+      name: Media GVP Ltd
+      email: dpo@mediagvp.eu
+      website: https://www.thetopwinners.eu
+      region: eu
+      category: marketing
+      notes: 'Address published at https://www.thetopwinners.eu/informativa.php (2026-12-21). Evidence it sells or rents personal data: https://www.thetopwinners.eu/informativa.php'
+    - id: licensedata
+      name: LicenseData
+      email: removals@licensedata.org
+      website: https://californialicensing.org
+      region: us
+      category: people-search
+      notes: 'Address published at https://www.californialicensing.org/privacy (2026-12-21). Evidence it sells or rents personal data: https://www.californialicensing.org/privacy'
+    - id: soluciones-nodo-norte-s-l
+      name: Soluciones Nodo Norte, S.L.
+      email: info@comprarbasesdedatos.com
+      website: https://comprarbasesdedatos.com
+      region: eu
+      category: marketing
+      notes: 'Address published at https://comprarbasesdedatos.com/aspectos-legales/ (2026-12-21). Evidence it sells or rents personal data: https://comprarbasesdedatos.com/aspectos-legales/'
+    - id: az-direct-ag
+      name: AZ Direct AG
+      email: datenschutz@az-direct.ch
+      website: https://www.az-direct.ch
+      region: eu
+      category: marketing
+      notes: 'Address published at https://www.az-direct.ch/faq-fuer-konsumentinnen (2026-12-21). Evidence it sells or rents personal data: https://www.az-direct.ch/faq-fuer-konsumentinnen. Scope: its own privacy pages cite Swiss data protection law'
+      countries:
+        - CH
+    - id: market-espace
+      name: Market Espace
+      email: dpo@marketespace.fr
+      website: https://www.marketespace.fr
+      region: eu
+      category: marketing
+      notes: 'Address published at https://www.marketespace.fr/vie-privee/ (2026-12-21). Evidence it sells or rents personal data: https://www.marketespace.fr/vie-privee/'
+    - id: prisma-media
+      name: Prisma Media
+      email: dpo@prismamedia.com
+      website: https://www.prismamedia.com
+      region: eu
+      category: marketing
+      notes: 'Address published at https://www.prismamedia.com/espace-confidentialite/ (2026-12-21). Evidence it sells or rents personal data: https://www.prismamedia.com/espace-confidentialite/'
+    - id: tresor-du-patrimoine
+      name: Trésor du Patrimoine
+      email: rgpd@tresordupatrimoine.fr
+      website: https://www.tresordupatrimoine.fr
+      region: eu
+      category: marketing
+      notes: 'Address published at https://www.tresordupatrimoine.fr/content/82-reglement-general-sur-la-protection-des-donnees (2026-12-21). Evidence it sells or rents personal data: https://www.tresordupatrimoine.fr/content/82-reglement-general-sur-la-protection-des-donnees'
+    - id: isoskele
+      name: ISOSKELE
+      email: droits@isoskele.fr
+      website: https://isoskele.fr
+      region: eu
+      category: marketing
+      notes: 'Address published at https://isoskele.fr/politique-de-confidentialite/ (2026-12-21). Evidence it sells or rents personal data: https://isoskele.fr/politique-de-confidentialite/'
+    - id: assurland
+      name: Assurland
+      email: donneespersonnelles@assurland.com
+      website: https://www.assurland.com
+      region: eu
+      category: marketing
+      notes: 'Address published at https://www.assurland.com/donnees-personnelles.html (2026-12-21). Evidence it sells or rents personal data: https://www.assurland.com/donnees-personnelles.html'
+    - id: weendeal
+      name: Weendeal
+      email: rgpd@weendeal.com
+      website: https://www.weendeal.com
+      region: eu
+      category: marketing
+      notes: 'Address published at https://www.weendeal.com/fr/privacy-policy.html (2026-12-21). Evidence it sells or rents personal data: https://www.weendeal.com/fr/privacy-policy.html'
+    - id: habitatpresto
+      name: Habitatpresto
+      email: dpo@habitatpresto.com
+      website: https://www.habitatpresto.com
+      region: eu
+      category: marketing
+      notes: 'Address published at https://www.habitatpresto.com/mentions-legales (2026-12-21). Evidence it sells or rents personal data: https://www.habitatpresto.com/mentions-legales'
+    - id: oneline-ag
+      name: ONELINE AG (Win4Win)
+      email: management@win4win.ch
+      website: https://win4win.ch
+      region: eu
+      category: marketing
+      notes: 'Address published at https://win4win.ch/kampagne-buchen/ (2026-12-21). Evidence it sells or rents personal data: https://win4win.ch/kampagne-buchen/. Scope: its own privacy pages cite Swiss data protection law'
+      countries:
+        - CH
+    - id: foryou-s-r-l
+      name: Foryou S.r.l.
+      email: info@foryouweb.it
+      website: https://www.foryouweb.it
+      region: eu
+      category: marketing
+      notes: 'Address published at https://www.foryouweb.it/liste-contatti-privati-per-telemarketing/ (2026-12-21). Evidence it sells or rents personal data: https://www.foryouweb.it/liste-contatti-privati-per-telemarketing/'
+    - id: adresskontor-gmbh
+      name: Adresskontor GmbH
+      email: office@adresskontor.de
+      website: https://www.firmenliste.net
+      region: eu
+      category: marketing
+      notes: 'Address published at https://www.firmenliste.net/datenschutz.php (2026-12-21). Evidence it sells or rents personal data: https://www.firmenliste.net/datenschutz.php'
+    - id: amazinghiring-inc
+      name: AmazingHiring, Inc.
+      email: dpo@amazinghiring.com
+      website: https://amazinghiring.com
+      opt_out_url: https://amazinghiring.com/gdpr-form
+      region: global
+      category: financial-b2b
+      notes: 'Address published at https://amazinghiring.com/privacy-policy (2026-12-21). Evidence it sells or rents personal data: https://amazinghiring.com/privacy-policy'
+    - id: b2b-datenbank-de
+      name: B2B-Datenbank.de
+      email: connect@b2b-datenbank.de
+      website: https://www.b2b-datenbank.de
+      region: eu
+      category: financial-b2b
+      notes: 'Address published at https://www.b2b-datenbank.de/ (2026-12-21). Evidence it sells or rents personal data: https://www.b2b-datenbank.de/'
+    - id: me-app
+      name: me.app (N.F.O Software Development)
+      email: help@me.app
+      website: https://me.app
+      opt_out_url: https://me.app/opt-out/
+      region: global
+      category: people-search
+      notes: 'Address published at https://me.app/privacy-policy/ (2026-12-21). Evidence it sells or rents personal data: https://me.app/privacy-policy/'
+    - id: fabian-wolf-data-services
+      name: Fabian Wolf Data Services (adressbar.de)
+      email: datenschutz@adressbar.de
+      website: https://adressbar.de
+      opt_out_url: https://adressbar.de/datenschutz-anfrage/
+      region: eu
+      category: marketing
+      notes: 'Address published at https://adressbar.de/datenschutz-anfrage/ (2026-12-21). Evidence it sells or rents personal data: https://adressbar.de/datenschutz-anfrage/'
+    - id: firmen-radar
+      name: Firmen-Radar
+      email: datenschutz@firmen-radar.de
+      website: https://www.firmen-radar.de
+      region: eu
+      category: financial-b2b
+      notes: 'Address published at https://www.firmen-radar.de/datenschutz (2026-12-21). Evidence it sells or rents personal data: https://www.firmen-radar.de/datenschutz'
+    - id: geomatic-a-s
+      name: Geomatic A/S
+      email: legal@geomatic.dk
+      website: https://www.geomatic.dk
+      opt_out_url: https://www.geomatic.dk/cookie-og-persondatapolitik
+      region: eu
+      category: financial-b2b
+      notes: 'Address published at https://www.geomatic.dk/cookie-og-persondatapolitik (2026-12-21). Evidence it sells or rents personal data: https://www.geomatic.dk/cookie-og-persondatapolitik'
+    - id: data-iq
+      name: Data-IQ
+      email: privacy@data-iq.co.nz
+      website: https://data-iq.co.nz
+      opt_out_url: https://data-iq.co.nz/privacy-policy/
+      region: eu
+      category: marketing
+      notes: 'Address published at https://data-iq.co.nz/privacy-policy/ (2026-12-21). Evidence it sells or rents personal data: https://data-iq.co.nz/privacy-policy/. Scope: its own privacy pages cite the NZ Privacy Act 2020'
+      countries:
+        - NZ
+    - id: infoservice-i-kalmar-ab
+      name: Infoservice i Kalmar AB
+      email: info@infoserviceab.se
+      website: https://infoserviceab.se
+      opt_out_url: https://infoserviceab.se/data-policy/
+      region: eu
+      category: marketing
+      notes: 'Address published at https://infoserviceab.se/print-och-tryckeri/adresserad-direktreklam/adr-till-privatpersoner/ (2026-12-21). Evidence it sells or rents personal data: https://infoserviceab.se/print-och-tryckeri/adresserad-direktreklam/adr-till-privatpersoner/'
+    - id: conexum-pty-ltd
+      name: Conexum Pty Ltd
+      email: consumeroptout@conexum.com.au
+      website: https://conexum.com.au
+      opt_out_url: https://conexum.com.au/privacy/
+      region: eu
+      category: marketing
+      notes: 'Address published at https://conexum.com.au/privacy/ (2026-12-21). Evidence it sells or rents personal data: https://conexum.com.au/data-rental-products/. Scope: its own privacy pages cite the Australian Privacy Act 1988 and the NZ Privacy Act 2020'
+      countries:
+        - AU
+        - NZ
+    - id: data-solutions-australia-pty-limited
+      name: Data Solutions Australia Pty Limited
+      email: privacy@dsadata.com.au
+      website: https://dsadata.com.au
+      opt_out_url: https://dsadata.com.au/privacy/
+      region: eu
+      category: marketing
+      notes: 'Address published at https://dsadata.com.au/privacy/ (2026-12-21). Evidence it sells or rents personal data: https://dsadata.com.au/privacy/. Scope: its own privacy pages cite the Australian Privacy Act 1988'
+      countries:
+        - AU
+    - id: publiactivos
+      name: Publiactivos
+      email: derechosRGPD@publiactivos.com
+      website: https://publiactivos.com
+      opt_out_url: https://publiactivos.com/politica-de-privacidad
+      region: eu
+      category: marketing
+      notes: 'Address published at https://publiactivos.com/politica-de-privacidad (2026-12-21). Evidence it sells or rents personal data: https://publiactivos.com/bases'
+    - id: coregistros-s-l-u
+      name: Coregistros, S.L.U.
+      email: dpo@coregistros.com
+      website: https://www.coregistros.com
+      opt_out_url: https://www.coregistros.com/politica-de-privacidad/
+      region: eu
+      category: marketing
+      notes: 'Address published at https://www.coregistros.com/politica-de-privacidad/ (2026-12-21). Evidence it sells or rents personal data: https://www.coregistros.com/comprar-base-de-datos/'
+    - id: miqado
+      name: Miqado
+      email: dpo@miqado.com
+      website: https://www.miqado.com
+      opt_out_url: https://www.miqado.com/es/aviso-legal/
+      region: eu
+      category: marketing
+      notes: 'Address published at https://www.miqado.com/es/aviso-legal/ (2026-12-21). Evidence it sells or rents personal data: https://www.miqado.com/es/alquiler-bases-de-datos/'
+    - id: meydis-s-l
+      name: Meydis, S.L.
+      email: dpo@meydis.com
+      website: https://www.meydis.com
+      opt_out_url: https://www.meydis.com/politica-privacidad
+      region: eu
+      category: marketing
+      notes: 'Address published at https://www.meydis.com/politica-privacidad (2026-12-21). Evidence it sells or rents personal data: https://www.meydis.com/marketing-directo/alquiler-bases-de-datos/'
+    - id: smspubli
+      name: SMSpubli (Commify Iberia)
+      email: proteccion.datos@smspubli.com
+      website: https://www.smspubli.com
+      opt_out_url: https://www.smspubli.com/politica-privacidad/
+      region: eu
+      category: marketing
+      notes: 'Address published at https://www.smspubli.com/politica-privacidad/ (2026-12-21). Evidence it sells or rents personal data: https://www.smspubli.com/base-de-datos-sms/'
+    - id: z99m-digital-consulting-s-l
+      name: Z99M Digital Consulting, S.L.
+      email: privacidad@z99m.com
+      website: https://z99m.com
+      opt_out_url: https://z99m.com/politica-de-privacidad/
+      region: eu
+      category: marketing
+      notes: 'Address published at https://z99m.com/politica-de-privacidad/ (2026-12-21). Evidence it sells or rents personal data: https://z99m.com/bases-de-datos-de-particulares/'
+    - id: globo-digital-s-l
+      name: Globo Digital, S.L.
+      email: info@globodigitalagency.com
+      website: https://globodigitalagency.com
+      opt_out_url: https://globodigitalagency.com/politica-de-privacidad/
+      region: eu
+      category: marketing
+      notes: 'Address published at https://globodigitalagency.com/ (2026-12-21). Evidence it sells or rents personal data: https://globodigitalagency.com/'
+    - id: sfera-media-group
+      name: Sfera Media Group
+      email: info@sfera.es
+      website: https://sfera.es
+      opt_out_url: https://sfera.es/aviso-legal/
+      region: eu
+      category: marketing
+      notes: 'Address published at https://sfera.es/aviso-legal/ (2026-12-21). Evidence it sells or rents personal data: https://sfera.es/medios-de-communicacion/base-de-datos/'
+    - id: camerdata-s-a
+      name: Camerdata, S.A.
+      email: informacion@camerdata.es
+      website: https://www.camerdata.es
+      opt_out_url: https://www.camerdata.es/avisoLegal
+      region: eu
+      category: financial-b2b
+      notes: 'Address published at https://www.camerdata.es/avisoLegal (2026-12-21). Evidence it sells or rents personal data: https://www.camerdata.es/avisoLegal'
+    - id: iberinform-internacional-s-a-u
+      name: Iberinform Internacional, S.A.U.
+      email: infoprotecciondatosiber@iberinform.es
+      website: https://www.iberinform.es
+      opt_out_url: https://www.iberinform.es/gdpr
+      region: eu
+      category: financial-b2b
+      notes: 'Address published at https://www.iberinform.es/gdpr (2026-12-21). Evidence it sells or rents personal data: https://www.iberinform.es/gdpr'
+    - id: brekiadata-s-l
+      name: Brekiadata, S.L.
+      email: info@brekiadata.com
+      website: https://www.brekiadata.com
+      opt_out_url: https://www.brekiadata.com/privacidad/empresas-y-profesionales/
+      region: eu
+      category: financial-b2b
+      notes: 'Address published at https://www.brekiadata.com/ (2026-12-21). Evidence it sells or rents personal data: https://www.brekiadata.com/'
+    - id: infoempresa-europa-s-l
+      name: Infoempresa Europa, S.L.
+      email: privacy@infoempresa.com
+      website: https://www.infoempresa.com
+      opt_out_url: https://www.infoempresa.com/es-es/es/privacidad
+      region: eu
+      category: financial-b2b
+      notes: 'Address published at https://www.infoempresa.com/es-es/es/privacidad (2026-12-21). Evidence it sells or rents personal data: https://www.infoempresa.com/es-es/es/privacidad'
+    - id: click-laboratories-limited
+      name: Click Laboratories Limited
+      email: compliance@clicklabsgroup.com
+      website: https://clicklabsgroup.com
+      opt_out_url: https://clicklabsgroup.com/privacy-policy
+      region: eu
+      category: marketing
+      notes: 'Address published at https://clicklabsgroup.com/privacy-policy (2026-12-21). Evidence it sells or rents personal data: https://clicklabsgroup.com/privacy-policy. Scope: its own privacy pages cite UK GDPR / Data Protection Act 2018'
+      countries:
+        - GB
+    - id: creative-flow-ltd
+      name: Creative Flow Ltd
+      email: compliance@creative-flow.co.uk
+      website: https://www.creative-flow.co.uk
+      opt_out_url: https://www.creative-flow.co.uk/privacy-policy/
+      region: eu
+      category: marketing
+      notes: 'Address published at https://www.creative-flow.co.uk/privacy-policy/ (2026-12-21). Evidence it sells or rents personal data: https://www.creative-flow.co.uk/privacy-policy/. Scope: its own privacy pages cite UK GDPR / Data Protection Act 2018'
+      countries:
+        - GB
+    - id: datatrac-limited
+      name: Datatrac Limited
+      email: compliance@datatrac.co.uk
+      website: https://www.datatrac.co.uk
+      opt_out_url: https://www.datatrac.co.uk/privacy-policy
+      region: eu
+      category: marketing
+      notes: 'Address published at https://www.datatrac.co.uk/privacy-policy (2026-12-21). Evidence it sells or rents personal data: https://www.datatrac.co.uk/privacy-policy. Scope: its own privacy pages cite UK GDPR / Data Protection Act 2018'
+      countries:
+        - GB
+    - id: dds-marketing-ltd
+      name: DDS Marketing Ltd
+      email: compliance@directdatasquad.com
+      website: https://directdatasquad.com
+      opt_out_url: https://directdatasquad.com/opt-out-page/
+      region: eu
+      category: marketing
+      notes: 'Address published at https://directdatasquad.com/wp-content/uploads/2026/07/DDSMDDS-DATA-PROTECTION-PRIVACY-POLICY-JAN-2021.pdf (2026-12-21). Evidence it sells or rents personal data: https://directdatasquad.com/wp-content/uploads/2026/07/DDSMDDS-DATA-PROTECTION-PRIVACY-POLICY-JAN-2021.pdf. Scope: its own privacy pages cite UK GDPR / Data Protection Act 2018'
+      countries:
+        - GB
+    - id: latch-media-ltd
+      name: Latch Media Ltd
+      email: customer.services@latchmedia.co.uk
+      website: https://latchmedia.co.uk
+      opt_out_url: https://latchmedia.co.uk/privacy
+      region: eu
+      category: marketing
+      notes: 'Address published at https://latchmedia.co.uk/privacy (2026-12-21). Evidence it sells or rents personal data: https://latchmedia.co.uk/privacy. Scope: its own privacy pages cite UK GDPR / Data Protection Act 2018'
+      countries:
+        - GB
+    - id: the-data-partnership-ltd
+      name: The Data Partnership Ltd
+      email: compliance@tdp.agency
+      website: https://tdp.agency
+      opt_out_url: https://tdp.agency/compliance/
+      region: eu
+      category: marketing
+      notes: 'Address published at https://tdp.agency/privacy-policy/ (2026-12-21). Evidence it sells or rents personal data: https://tdp.agency/privacy-policy/. Scope: its own privacy pages cite UK GDPR / Data Protection Act 2018'
+      countries:
+        - GB
+    - id: we-breathe-media-limited
+      name: We Breathe Media Limited
+      email: compliance@webreathemedia.com
+      website: https://webreathemedia.com
+      opt_out_url: https://webreathemedia.com/privacy-policy
+      region: eu
+      category: marketing
+      notes: 'Address published at https://webreathemedia.com/privacy-policy (2026-12-21). Evidence it sells or rents personal data: https://webreathemedia.com/privacy-policy. Scope: its own privacy pages cite UK GDPR / Data Protection Act 2018'
+      countries:
+        - GB
+    - id: aimon-s-r-l
+      name: Aimon S.r.l.
+      email: dpo@aimon.it
+      website: https://aimon.it
+      region: eu
+      category: marketing
+      notes: 'Address read on the company''s own page (2026-12-21): https://aimon.it/wp-content/uploads/2024/06/modulo-privacy.pdf'
+    - id: webrivage
+      name: WebRivage (Bonjour Data)
+      email: dpo@webrivage.com
+      website: https://bonjourdata.io
+      region: eu
+      category: marketing
+      notes: 'Address read on the company''s own page (2026-12-21): https://bonjourdata.io/cgvu/'
+    - id: the-wave
+      name: The Wave
+      email: privacy@thewave.digital
+      website: https://www.thewave.digital
+      region: eu
+      category: marketing
+      notes: 'Address read on the company''s own page (2026-12-21): https://www.thewave.digital/en/vie-privee'
+    - id: thryv-australia
+      name: Thryv Australia (Thryv Data)
+      email: ThryvPrivacy_au@thryv.com
+      website: https://corporate.thryv.com.au
+      region: eu
+      category: marketing
+      notes: 'Address read on the company''s own page (2026-12-21): https://corporate.thryv.com.au/terms-and-conditions/. Scope: its own privacy pages cite the Australian Privacy Act 1988'
+      countries:
+        - AU
+    - id: supereroi-ab
+      name: SUPEReROI AB (AdressFakta)
+      email: hello@supereroi.se
+      website: https://www.supereroi.se
+      region: eu
+      category: marketing
+      notes: 'Address read on the company''s own page (2026-12-21): https://www.supereroi.se/kontakta-oss/'
+    - id: capency
+      name: CAPENCY (Rekkolt, DQE)
+      email: dpo@dqe-software.com
+      website: https://www.rekkolt.com
+      region: eu
+      category: marketing
+      notes: 'Address read on the company''s own page (2026-12-21): https://dqe.tech/privacy-policy/'
+    - id: recordowl
+      name: RecordOwl
+      email: contact@recordowl.com
+      website: https://recordowl.com
+      region: eu
+      category: people-search
+      notes: 'Address read on the company''s own page (2026-12-21): https://recordowl.com/privacy. Scope: its own privacy pages cite the Singapore PDPA'
+      countries:
+        - SG
+    - id: jg-media
+      name: JG Media (Community Impact)
+      email: privacy@communityimpact.com
+      website: https://communityimpact.com
+      region: us
+      category: marketing
+      notes: 'Address read on the company''s own page (2026-12-21): https://communityimpact.com/privacy-policy/'
+    - id: colorado-resident-directory
+      name: Colorado Resident Directory
+      email: ""
+      website: https://www.coloradoresidentdirectory.com
+      opt_out_url: https://www.coloradoresidentdirectory.com/opt-out
+      region: us
+      category: people-search
+      notes: 'Opt-out page loads (2026-12-21): https://www.coloradoresidentdirectory.com/opt-out'
+    - id: ohio-resident-database
+      name: Ohio Resident Database
+      email: ""
+      website: https://www.ohioresidentdatabase.com
+      opt_out_url: https://www.ohioresidentdatabase.com/opt-out
+      region: us
+      category: people-search
+      notes: 'Opt-out page loads (2026-12-21): https://www.ohioresidentdatabase.com/opt-out'
+    - id: callersmart
+      name: CallerSmart
+      email: ""
+      website: https://www.callersmart.com
+      opt_out_url: https://www.callersmart.com/data
+      region: us
+      category: people-search
+      notes: 'Opt-out page loads (2026-12-21): https://www.callersmart.com/data'
+    - id: phonelookup
+      name: PhoneLookup
+      email: ""
+      website: https://www.phonelookup.com
+      opt_out_url: https://www.phonelookup.com/opt
+      region: us
+      category: people-search
+      notes: 'Opt-out page loads (2026-12-21): https://www.phonelookup.com/opt'
+    - id: nkreeger
+      name: NKReeGer
+      email: ""
+      website: https://nkreeger.com
+      opt_out_url: https://nkreeger.com/page/privacy
+      region: us
+      category: people-search
+      notes: 'Opt-out page loads (2026-12-21): https://nkreeger.com/page/privacy'
+    - id: arre-st
+      name: arre.st
+      email: ""
+      website: https://arre.st
+      opt_out_url: https://arre.st/Contact/
+      region: us
+      category: people-search
+      notes: 'Opt-out page loads (2026-12-21): https://arre.st/Contact/'
+    - id: mugshots-org
+      name: Mugshots.org
+      email: ""
+      website: https://www.mugshots.org
+      opt_out_url: https://www.mugshots.org/remove
+      region: us
+      category: people-search
+      notes: 'Opt-out page loads (2026-12-21): https://www.mugshots.org/remove'
+    - id: bayparcels
+      name: BayParcels
+      email: ""
+      website: https://bayparcels.com
+      opt_out_url: https://bayparcels.com/redact
+      region: us
+      category: people-search
+      notes: 'Opt-out page loads (2026-12-21): https://bayparcels.com/redact'
+    - id: bright-policy
+      name: Bright Policy (QuoteFinders)
+      email: privacy@quotefinders.com
+      website: https://www.quotefinders.com
+      region: us
+      category: marketing
+      notes: Registered as a data broker in the Texas registry; address published at https://www.quotefinders.com/privacy/index.html (2026-12-21).
+    - id: atmospherik
+      name: Atmospherik
+      email: privacy@atmospherik.ai
+      website: https://atmospherik.ai
+      region: us
+      category: marketing
+      notes: Registered as a data broker in the Texas registry; address published at https://atmospherik.ai/privacy (2026-12-21).
+    - id: always-on-data
+      name: Always On Data
+      email: privacy@alwaysondata.com
+      website: https://alwaysondata.com
+      region: us
+      category: marketing
+      notes: Registered as a data broker in the Texas registry; address published at https://alwaysondata.com/privacypolicy (2026-12-21).
+    - id: deimos-signals
+      name: Deimos Signals
+      email: legal@deimos-signals.com
+      website: https://www.deimos-signals.com
+      region: global
+      category: marketing
+      notes: Registered as a data broker in the Texas registry; address published at https://www.deimos-signals.com/privacy-center (2026-12-21).
