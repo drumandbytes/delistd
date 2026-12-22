@@ -109,7 +109,7 @@ func TestListingCheckDateIsISO(t *testing.T) {
 	s := listingServer(t)
 	sendRecord(t, s, "default", "spokeo", time.Now().Add(-40*24*time.Hour))
 	_ = s.historyStore.AddListingCheck("default", "spokeo", history.CheckListed, "")
-	day := time.Now().Format("2006-01-02")
+	day := time.Now().UTC().Format("2006-01-02") // the store keeps UTC
 	for accept, want := range map[string]string{"": "Checked " + day + ": still listed", "de": "Geprüft am " + day + ": weiterhin gelistet"} {
 		req := loopbackRequest(http.MethodGet, "/brokers?status=all", nil)
 		req.Header.Set("Accept-Language", accept)
