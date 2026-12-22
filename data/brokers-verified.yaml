@@ -97,14 +97,6 @@ brokers:
       region: global
       category: marketing
       notes: Well-known data broker with a published first-party privacy channel.
-    - id: equifax-marketing
-      name: Equifax Marketing Services
-      email: UKDPO@equifax.com
-      website: https://www.equifax.com
-      opt_out_url: https://www.equifax.com/personal/education/identity/opt-out-prescreen/
-      region: global
-      category: marketing
-      notes: Well-known data broker with a published first-party privacy channel.
     - id: experian-marketing
       name: Experian Marketing Services
       email: privacy@experian.com
@@ -2147,14 +2139,6 @@ brokers:
       region: us
       category: marketing
       notes: From the California and Oregon data-broker registries (2026); contact details as the broker filed them.
-    - id: customer-asset-consulting-group-inc
-      name: CUSTOMER ASSET CONSULTING GROUP INC
-      email: privacy@datadelivers.com
-      website: https://datadelivers.com
-      opt_out_url: https://trustsuperset.com/dsrs?orgId=275d6c62-eb0f-4f8a-80c2-b72573902714
-      region: us
-      category: marketing
-      notes: From the Oregon data-broker registry (2026); contact details as the broker filed them.
     - id: dataman-group-inc
       name: Dataman Group Inc
       email: dale@datamangroup.com

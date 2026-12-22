@@ -191,20 +191,6 @@ brokers:
         - https://www.experian.com/privacy/us-consumer-data-privacy-policy
       researched: "2026-10-25"
       guide: true
-    - id: equifax-marketing
-      name: Equifax Marketing Services (UK)
-      email: UKDPO@equifax.com
-      website: https://www.equifax.co.uk
-      opt_out_url: https://www.equifax.co.uk/contact-us
-      region: eu
-      category: marketing
-      notes: 'Equifax Limited''s marketing services (pre-screening, suppression, open register and mover data, aggregated postcode data) as set out in section 10 of its Credit Reference and Related Services Privacy Notice (updated August 2026). Section 10.6 says to object or withdraw consent through the section 1 contacts (the DPO at UKDPO@equifax.com, or Equifax Limited, Customer Service Centre, PO Box 10036, Leicester LE3 4FS). Objecting to direct marketing is an absolute right; it adds you to its marketing suppression files, which are also shared with customers, so some data is kept by design. Credit reference data is not covered: see `equifax-uk`. Open register data also reaches Acxiom and CACI; opt out of the open register with your local Electoral Registration Office. The earlier US opt-out URL returned 404 (2026-10-04) and was dropped.'
-      countries:
-        - GB
-      parent: Equifax Limited
-      sources:
-        - https://www.equifax.co.uk/privacy-hub/ein
-      researched: "2026-12-17"
     - id: transunion-marketing
       name: TransUnion Marketing
       email: privacy@transunion.com
@@ -4689,13 +4675,6 @@ brokers:
       opt_out_url: https://www.checksecrets.com/optOut/name/landing
       region: us
       category: marketing
-    - id: tsg-holdco
-      name: TSG HOLDCO LLC
-      email: privacy@finthrive.com
-      website: https://www.finthrive.com/
-      opt_out_url: https://privacyportal.onetrust.com/webform/e2abd578-6539-47f6-9895-b18d23b76ac4/c3d22390-d038-4464-83d3-3f0c91c76a01
-      region: us
-      category: marketing
     - id: tunnl
       name: Tunnl, LLC
       email: ""
@@ -5666,14 +5645,6 @@ brokers:
       region: us
       category: marketing
       notes: From the California and Oregon data-broker registries (2026); contact details as the broker filed them.
-    - id: customer-asset-consulting-group-inc
-      name: CUSTOMER ASSET CONSULTING GROUP INC
-      email: privacy@datadelivers.com
-      website: https://datadelivers.com
-      opt_out_url: https://trustsuperset.com/dsrs?orgId=275d6c62-eb0f-4f8a-80c2-b72573902714
-      region: us
-      category: marketing
-      notes: From the Oregon data-broker registry (2026); contact details as the broker filed them.
     - id: data-to-win-llc
       name: DATA TO WIN LLC
       email: ""
@@ -6279,14 +6250,6 @@ brokers:
       website: https://customers.ai
       opt_out_url: https://customers.ai/privacy-policy
       region: us
-      category: marketing
-      notes: From the California data-broker registry (2026); contact details as the broker filed them.
-    - id: monocl-ab
-      name: Monocl AB
-      email: privacy@definitivehc.com
-      website: https://account.monocl.com
-      opt_out_url: https://account.monocl.com
-      region: global
       category: marketing
       notes: From the California data-broker registry (2026); contact details as the broker filed them.
     - id: moody-s-corporation
@@ -12704,18 +12667,6 @@ brokers:
         - https://kbdirect.ch/asset/files/KBDM_Datenschutzerkl%C3%A4rung_DE.pdf
         - https://kbdirect.ch/
       researched: "2026-12-03"
-    - id: la-poste-mediapost
-      name: La Poste (Mediapost)
-      email: exercicedesdroits@mediaposte.fr
-      website: https://www.laposte.fr
-      opt_out_url: https://donneespersonnelles.mdpe.fr/
-      region: eu
-      category: marketing
-      notes: Its La Poste rights guide sends marketing-campaign rights to the form at donneespersonnelles.mdpe.fr and all other rights to this address (subsidiary Mediapost). La Poste's general GDPR mailbox is mesdonneespersonnelles.laposte@laposte.fr. The data-selling activity itself is not confirmed from La Poste's own page, which returned 403.
-      language: fr
-      sources:
-        - https://aide.laposte.fr/mesdonneespersonnelles
-      researched: "2026-12-03"
     - id: list-factory
       name: List Factory Pty Ltd
       email: privacy@listfactory.com.au
@@ -14264,15 +14215,6 @@ brokers:
       notes: 'Address published at https://www.first-id.fr/legale/cookie-policy/ (2026-12-22). On the IAB Europe vendor list; mostly cookie and device-ID based, so a name-based request may match nothing. Scope: France'
       countries:
         - FR
-    - id: first-id-bidder
-      name: First-id bidder
-      email: dpo@first-id.fr
-      website: https://www.first-id.fr/
-      region: global
-      category: marketing
-      notes: 'Address published at https://www.first-id.fr/legale/cookie-policy/ (2026-12-22). On the IAB Europe vendor list; mostly cookie and device-ID based, so a name-based request may match nothing. Scope: France'
-      countries:
-        - FR
     - id: fivecell-research-group-limited
       name: Fivecell Research Group Limited
       email: legal@fivecellgroup.com
@@ -14289,13 +14231,6 @@ brokers:
       notes: 'Address published at https://www.geminidirect.de/datenschutz (2026-12-22). On the IAB Europe vendor list; mostly cookie and device-ID based, so a name-based request may match nothing. Scope: Germany'
       countries:
         - DE
-    - id: hongkong-thunder-solution-limited
-      name: HONGKONG THUNDER SOLUTION LIMITED
-      email: dpo.sg@thunder-monetize.com
-      website: https://thunder-monetize.com/
-      region: global
-      category: marketing
-      notes: Address published at https://thunder-monetize.com/privacy (2026-12-22). On the IAB Europe vendor list; mostly cookie and device-ID based, so a name-based request may match nothing.
     - id: iion-digital-pty-ltd
       name: iion Digital Pty Ltd
       email: privacy@iion.io
@@ -14342,13 +14277,6 @@ brokers:
       notes: 'Address published at https://www.localsensor.com/privacy.html (2026-12-22). On the IAB Europe vendor list; mostly cookie and device-ID based, so a name-based request may match nothing. Scope: the Netherlands'
       countries:
         - NL
-    - id: loopme-limited
-      name: LoopMe Limited
-      email: privacy@loopme.com
-      website: https://legal.loopme.com/
-      region: global
-      category: marketing
-      notes: Address published at https://legal.loopme.com/privacy-center#contract-hyartvn1o (2026-12-22). On the IAB Europe vendor list; mostly cookie and device-ID based, so a name-based request may match nothing.
     - id: m-d-primis-technologies-ltd
       name: M.D. Primis Technologies Ltd.
       email: privacy@primis.tech
