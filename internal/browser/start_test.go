@@ -19,7 +19,7 @@ func TestStartGivesUpWhenChromeNeverAnswers(t *testing.T) {
 		t.Skip("needs a shell script as the browser binary")
 	}
 	script := filepath.Join(t.TempDir(), "chrome")
-	if err := os.WriteFile(script, []byte("#!/bin/sh\nexec sleep 600\n"), 0o755); err != nil {
+	if err := os.WriteFile(script, []byte("#!/bin/sh\nexec sleep 600\n"), 0o755); err != nil { //nolint:gosec // test fixture: a browser that never answers
 		t.Fatal(err)
 	}
 	cfg := DefaultConfig()
