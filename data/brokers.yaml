@@ -15118,3 +15118,31 @@ brokers:
       region: us
       category: marketing
       notes: Address published at https://www.viralgains.com/ccpa-compliance/ (2026-12-22). Listed on the DAA participating-companies page; ad-tech, so a request may match only cookie or device IDs.
+    - id: accretive
+      name: Accretive (accretiveads.com)
+      email: privacy@accretiveads.com
+      website: https://accretiveads.com/
+      region: us
+      category: marketing
+      notes: Address published at https://www.accretiveads.com/privacy (2026-12-22). Member of the Network Advertising Initiative; ad-tech or health-data marketing, so a request may match only cookie or device IDs.
+    - id: optimizerx
+      name: OptimizeRx
+      email: privacy@optimizerx.com
+      website: https://www.optimizerx.com/
+      region: us
+      category: marketing
+      notes: Address published at http://optimizerx.com/legals/privacy-policy (2026-12-22). Member of the Network Advertising Initiative; ad-tech or health-data marketing, so a request may match only cookie or device IDs.
+    - id: perform-media
+      name: Perform Media
+      email: privacy@performmedia.com
+      website: https://performmedia.com/
+      region: us
+      category: marketing
+      notes: Address published at https://performmedia.com/privacy-policy (2026-12-22). Member of the Network Advertising Initiative; ad-tech or health-data marketing, so a request may match only cookie or device IDs.
+    - id: purplelab
+      name: PurpleLab
+      email: privacy@purplelab.com
+      website: https://purplelab.com/
+      region: us
+      category: marketing
+      notes: Address published at https://purplelab.com/privacy (2026-12-22). Member of the Network Advertising Initiative; ad-tech or health-data marketing, so a request may match only cookie or device IDs.
