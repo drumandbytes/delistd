@@ -13744,3 +13744,32 @@ brokers:
       notes: 'Privacy officer address (rprp@) published on https://www.accescredit.ca/ (2026-12-21). Listed in the Commission d''accès à l''information du Québec register of personal information agents. Scope: Quebec'
       countries:
         - CA
+    - id: clever-big-data
+      name: Clever Big Data
+      email: dpo@cleverbigdata.com
+      website: https://www.cleverbigdata.com/
+      region: eu
+      category: marketing
+      notes: 'Address published at https://www.cleverbigdata.com/politique-de-confidentialite/ (2026-12-22): the policy gives dpo@cleverbigdata.com for access, erasure and removal from its distribution base; a request form is at https://www.cleverbigdata.com/gestion-de-vos-donnees-personnelles/. Paris-based; rents prospect files under GDPR.'
+    - id: kerko
+      name: KERKO Technologies, Inc. (Kerko)
+      email: info@kerko.com
+      website: https://kerko.com/en
+      region: global
+      category: data-intermediary
+      notes: 'Address published at https://kerko.com/en/privacy (2026-12-22): the policy lists erasure and objection rights, a "Request name removal" button on each business profile, and info@kerko.com for anything else. Publishes owner and authorised-person names from the Kosovo business registry.'
+    - id: reqev
+      name: Evolve Commercial Development Group, Inc (REQeV)
+      email: support@reqev.com
+      website: https://www.reqev.com/
+      opt_out_url: https://www.reqev.com/privacy-choices
+      region: us
+      category: marketing
+      notes: 'Address published at https://www.reqev.com/privacy-choices (2026-12-22): opt-out and privacy requests go to support@reqev.com, honoured within 15 business days. Listed in the Oregon and Texas data broker registries as Evolve Commercial Development Group, Inc.'
+    - id: vanguard-ai
+      name: Vanguard AI LLC (ElectHQ)
+      email: legal@vanguardai.net
+      website: https://electhq.net/
+      region: us
+      category: marketing
+      notes: 'Address published at https://electhq.net/privacy-policy.html (2026-12-22): the policy lists deletion and opt-out rights and gives legal@vanguardai.net as the contact. ElectHQ is a campaign platform that serves voter data to candidates; listed in the Oregon and Texas data broker registries.'

@@ -8,7 +8,7 @@ Companies another open-source opt-out list had that `data/brokers.yaml` lacked o
 
 - **No country statement on its own pages (scope unknown, so adding it unscoped would mail every profile):** Justdial (India), List SA (South Africa), Person Lookup (Australia), iD4me (Australia/NZ), Dateas (Argentina/Paraguay). Address and form are confirmed for each; find a page that names the market, then add with `countries:`.
 - **No evidence it holds personal profiles:** B2BHint (company data lookup; contact hello@b2bhint.com).
-- **Address not on its own pages:** Aimon is confirmed (dpo@aimon.it, privacy PDF) and added; Clever Big Data, Leadit Online Nordic, Kerko, Local Crime News (phone, fax and web form only; no email) still need a source.
+- **Address not on its own pages:** Aimon is confirmed (dpo@aimon.it, privacy PDF) and added. Checked 2026-12-22: Clever Big Data (dpo@ on its privacy policy) and Kerko (info@ on its privacy policy) added. Still open: Leadit Online Nordic (its policy names no address or form) and Local Crime News (site unreachable headless, in the browser pane and with the US VPN on (connection closed; the domain no longer resolves from the shell)).
 
 ## Could not be read from here
 
@@ -16,7 +16,7 @@ CourtRec, PropertyRec, PropertyRecord, PublicRecords.info and PublicRecords.us w
 
 ## Oregon and Texas registry rows not added
 
-Registry registration proves broker status, so only the channel is missing. Added: Bright Policy, Atmospherik, Always On Data, Deimos Signals, ZEIL (and Accès Crédit from the Quebec register). Checked 2026-12-21 and left out: Windfall and Yobi (already listed), Wealthfeed (already listed), Vistaview (its only privacy address is in SMS help text; a real-estate app), Worldwide Information (support@ only), PeekYou (its opt-out page now shows a lawsuit domain notice, not a form), Venpath, Institute for Police Conduct and RMT Labs (site did not load), Trelize, Validinfo and Infocrédit (no address or form on the pages read). Not looked at: Vanguard AI, Evolve Commercial Development Group, Disco Technology, WINR Data, Blue Data; Postalytics is not a broker. Their registry address is not published on the company's own pages, or is a personal mailbox. Venpath, PeekYou and Windfall publish an opt-out form: find its exact URL and add it as a form-only entry.
+Registry registration proves broker status, so only the channel is missing. Added: Bright Policy, Atmospherik, Always On Data, Deimos Signals, ZEIL (and Accès Crédit from the Quebec register). Checked 2026-12-21 and left out: Windfall and Yobi (already listed), Wealthfeed (already listed), Vistaview (its only privacy address is in SMS help text; a real-estate app), Worldwide Information (support@ only), PeekYou (its opt-out page now shows a lawsuit domain notice, not a form), Venpath, Institute for Police Conduct and RMT Labs (site did not load), Trelize, Validinfo and Infocrédit (no address or form on the pages read). Checked 2026-12-22: Evolve Commercial Development Group added as REQeV (support@reqev.com); Disco Technology and WINR Data were already handled; Vanguard AI added as ElectHQ (legal@vanguardai.net; its site loaded in the browser pane, not headless) and Blue Data (only an aol.com mailbox for rights requests, unsubscribe@ is for email only) left out. Postalytics is not a broker. Their registry address is not published on the company's own pages, or is a personal mailbox. Venpath, PeekYou and Windfall publish an opt-out form: find its exact URL and add it as a form-only entry.
 
 ## Not added on purpose
 
