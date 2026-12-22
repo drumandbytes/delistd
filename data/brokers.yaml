@@ -15048,3 +15048,73 @@ brokers:
       region: global
       category: marketing
       notes: Address published at https://ozoneproject.com/platform-privacy/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing.
+    - id: cognitiv
+      name: Cognitiv
+      email: privacy@cognitiv.ai
+      website: https://www.cognitiv.ai/
+      region: us
+      category: marketing
+      notes: Address published at https://www.cognitiv.ai/privacy-policy (2026-12-22). Listed on the DAA participating-companies page; ad-tech, so a request may match only cookie or device IDs.
+    - id: deepintent
+      name: DeepIntent
+      email: privacy@deepintent.com
+      website: https://www.deepintent.com/
+      region: us
+      category: marketing
+      notes: Address published at https://www.deepintent.com/platform-privacy-policy (2026-12-22). Listed on the DAA participating-companies page; ad-tech, so a request may match only cookie or device IDs.
+    - id: inuvo
+      name: Inuvo
+      email: privacy@inuvo.com
+      website: https://www.inuvo.com/
+      region: us
+      category: marketing
+      notes: Address published at https://www.inuvo.com/privacy-policy/ (2026-12-22). Listed on the DAA participating-companies page; ad-tech, so a request may match only cookie or device IDs.
+    - id: iqm
+      name: IQM
+      email: privacy@iqm.com
+      website: https://www.iqm.com/
+      region: us
+      category: marketing
+      notes: Address published at https://iqm.com/privacy-policy/ (2026-12-22). Listed on the DAA participating-companies page; ad-tech, so a request may match only cookie or device IDs.
+    - id: moloco
+      name: Moloco
+      email: privacy@moloco.com
+      website: https://www.moloco.com/
+      region: us
+      category: marketing
+      notes: Address published at https://www.moloco.com/terms-and-policies/advertising-privacy-notice (2026-12-22). Listed on the DAA participating-companies page; ad-tech, so a request may match only cookie or device IDs.
+    - id: simpli-fi
+      name: Simpli.fi
+      email: privacy@simpli.fi
+      website: https://www.simpli.fi/
+      region: us
+      category: marketing
+      notes: Address published at https://www.simpli.fi/website-privacy-policy (2026-12-22). Listed on the DAA participating-companies page; ad-tech, so a request may match only cookie or device IDs.
+    - id: sonobi
+      name: Sonobi
+      email: privacy@sonobi.com
+      website: https://www.sonobi.com/
+      region: us
+      category: marketing
+      notes: Address published at https://sonobi.com/privacy-policy-to-california-residents/ (2026-12-22). Listed on the DAA participating-companies page; ad-tech, so a request may match only cookie or device IDs.
+    - id: steelhouse
+      name: MNTN (SteelHouse)
+      email: privacyrights@mountain.com
+      website: https://www.mountain.com/
+      region: us
+      category: marketing
+      notes: Address published at https://mountain.com/privacy-policy/ (2026-12-22). Listed on the DAA participating-companies page; ad-tech, so a request may match only cookie or device IDs.
+    - id: connexity
+      name: Connexity
+      email: dataprotection@connexity.com
+      website: https://www.connexity.com/
+      region: us
+      category: marketing
+      notes: Address published at https://www.connexity.com/usstateprivacynotice/ (2026-12-22). Listed on the DAA participating-companies page; ad-tech, so a request may match only cookie or device IDs.
+    - id: viralgains
+      name: ViralGains
+      email: privacy@viralgains.com
+      website: https://www.viralgains.com/
+      region: us
+      category: marketing
+      notes: Address published at https://www.viralgains.com/ccpa-compliance/ (2026-12-22). Listed on the DAA participating-companies page; ad-tech, so a request may match only cookie or device IDs.
