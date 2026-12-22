@@ -14969,3 +14969,82 @@ brokers:
       region: global
       category: marketing
       notes: Request form linked from https://www.ncaudienceexchange.com/privacy/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing.
+    - id: adbutler
+      name: AdButler
+      email: privacy@adbutler.com
+      website: https://www.adbutler.com/
+      region: global
+      category: marketing
+      notes: Address published at https://www.adbutler.com/tcf-compliance-attestation (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing.
+    - id: audienceproject-a-s
+      name: AudienceProject A/S
+      email: privacy@audienceproject.com
+      website: https://privacy.audienceproject.com/
+      region: global
+      category: marketing
+      notes: Address published at https://api.audienceproject.com/legaldocs/client/documents (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing.
+    - id: bmeg-me-llc
+      name: BMEG ME LLC
+      email: dpo@nexverse.ai
+      website: https://nexverse.ai/
+      region: global
+      category: marketing
+      notes: Address published at https://nexverse.ai/privacy-policy (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing.
+    - id: bridgeupp-ltd
+      name: Bridgeupp LTD
+      email: privacy@bridgeupp.com
+      website: https://bridgeupp.com/
+      region: global
+      category: marketing
+      notes: Address published at https://bridgeupp.com/privacy-policy/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing.
+    - id: clinch-labs-ltd
+      name: Clinch Labs LTD
+      email: privacy@clinch.co
+      website: https://clinch.co/
+      region: global
+      category: marketing
+      notes: Address published at https://clinch.co/clinch-privacy-policy-for-advertisers-consumers-and-ad-viewers (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing.
+    - id: flashtalking
+      name: Flashtalking
+      email: privacy@innovid.com
+      website: https://www.innovid.com/
+      region: global
+      category: marketing
+      notes: Address published at https://www.innovid.com/contact-us (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing.
+    - id: gameanalytics-aps
+      name: GameAnalytics ApS
+      email: privacy@gameanalytics.com
+      website: https://gameanalytics.com/
+      region: global
+      category: marketing
+      notes: Address published at https://gameanalytics.com/contact (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing.
+    - id: happydemics
+      name: Happydemics
+      email: privacy@happydemics.com
+      website: https://happydemics.com/
+      region: global
+      category: marketing
+      notes: Address published at https://happydemics.com/en/privacy-policy (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing.
+    - id: knorex
+      name: Knorex
+      email: privacy@knorex.com
+      website: https://www.knorex.com/
+      region: global
+      category: marketing
+      notes: Address published at https://www.knorex.com/privacy-policy-website (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing.
+    - id: somquery-somtag-sevenone-media
+      name: SOMQUERY SOMTAG - (SevenOne Media)
+      email: datenschutz@seven.one
+      website: https://www.seven.one/
+      region: global
+      category: marketing
+      notes: 'Address published at https://www.seven.one/legal/datenschutzbestimmungen-sevenone-entertainment (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. Scope: Germany'
+      countries:
+        - DE
+    - id: the-ozone-project-limited
+      name: The Ozone Project Limited
+      email: privacy@ozoneproject.com
+      website: https://www.ozoneproject.com/
+      region: global
+      category: marketing
+      notes: Address published at https://ozoneproject.com/platform-privacy/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing.

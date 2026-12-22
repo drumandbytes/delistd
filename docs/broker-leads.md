@@ -35,6 +35,7 @@ Phone carriers (13: an opt-out of data sharing, not erasure), about 129 account 
 - **IAB TCF vendor list** (479 vendors, 394 not matched): swept 2026-12-22.
   - **Added as email entries (161):** a privacy, DPO or GDPR address on the vendor's own policy page, and a domain with mail servers. 54 of them are scoped to one country because their own policy cites a single national authority or law and the entity is domestic (DE, IT, FR, NL, PL, CZ, ES, SE, CH, GB); the rest stay global.
   - **Added as form-only entries (7):** request portals linked on their policy pages: Disqus, Crackle, On Device Research, Serafino/Adsurge, smartclip, Verve/PubNative, NC Audience Exchange. Adobe Advertising Cloud, Amazon Ads, Quantcast, The Trade Desk and Yahoo went in earlier (PR 498).
+  - **Second pass (11):** crawled the contact, DPO and privacy links on each remaining vendor's own site for an address on its domain; 11 more email entries (AdButler, AudienceProject, Bridgeupp, Clinch Labs, Flashtalking, GameAnalytics, Happydemics, Knorex, Ozone Project, SevenOne Media scoped to DE, BMEG ME). Skipped addresses that were legal@ only or already listed.
   - **Left out:** first-party consumer brands (retailers, games, apps), Inspigroup (policy page only), SheMedia (Virginia residents only), and about 175 vendors with no address or portal on the policy page. Each of those needs a DSR portal URL found by hand.
 
 ## Dead-site review (2026-12-21)
