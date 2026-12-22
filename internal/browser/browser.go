@@ -5,6 +5,7 @@ package browser
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"log"
 	"os"
@@ -98,7 +99,14 @@ func (b *Browser) start() error {
 			}),
 			chromedp.EmulateViewport(int64(b.config.WindowWidth), int64(b.config.WindowHeight)))
 	}
-	if err := chromedp.Do(b.ctx, setup...); err != nil {
+	err := b.attach(setup)
+	if errors.Is(err, errStartTimeout) {
+		// Chrome sometimes launches but never answers the attach (seen on macOS
+		// runners, where it blocked for minutes). A fresh process usually comes up.
+		b.restartChrome()
+		err = b.attach(setup)
+	}
+	if err != nil {
 		if b.config.RemoteURL == "" && config.InContainer() {
 			return fmt.Errorf("%w (this image has no browser: set %s to a Chrome DevTools endpoint, see docs/docker.md)", err, config.ChromeURLEnv)
 		}
@@ -111,6 +119,39 @@ func (b *Browser) start() error {
 		b.dialogsHandled = true
 	}
 	return nil
+}
+
+var errStartTimeout = errors.New("browser did not answer in time")
+
+// attach runs the setup actions on b.ctx, which also launches or connects to
+// Chrome. chromedp has no deadline of its own for that step, and a timeout
+// context would close Chrome when it ended, so the wait is bounded here.
+func (b *Browser) attach(setup []chromedp.Action[chromedp.Void]) error {
+	ctx := b.ctx
+	done := make(chan error, 1)
+	go func() { done <- chromedp.Do(ctx, setup...) }()
+	select {
+	case err := <-done:
+		return err
+	case <-time.After(b.config.Timeout):
+		return fmt.Errorf("%w (waited %s)", errStartTimeout, b.config.Timeout)
+	}
+}
+
+// restartChrome drops a Chrome that never answered and gives the Browser a new
+// context on the same allocator.
+func (b *Browser) restartChrome() {
+	old := b.ctx
+	done := make(chan struct{})
+	go func() {
+		_ = chromedp.Cancel(old)
+		close(done)
+	}()
+	select {
+	case <-done:
+	case <-time.After(closeWait):
+	}
+	b.ctx, b.cancel = chromedp.NewContext(b.allocCtx)
 }
 
 // closeDialog accepts every alert, confirm, prompt and beforeunload. An open
