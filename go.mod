@@ -2,7 +2,7 @@ module github.com/drumandbytes/delistd
 
 go 1.26.0
 
-toolchain go1.26.11
+toolchain go1.26.12
 
 require (
 	github.com/chromedp/cdproto v0.160.12
