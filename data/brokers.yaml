@@ -1040,13 +1040,6 @@ brokers:
       opt_out_url: https://catalist.us/your-privacy-choices/
       region: us
       category: marketing
-    - id: catalyze-ai
-      name: Catalyze Ai, Inc
-      email: ""
-      website: https://www.catalyzeai.com/
-      region: us
-      category: marketing
-      notes: Email bounced on 2026-08-20; use the opt_out_url web form instead - no working email found for this broker. Opt-out URL https://www.catalyzeai.com/opt-out returns 404 (2026-10-04) - cleared, needs a current form.
     - id: cdk-global
       name: CDK Global, LLC
       email: privacy@cdk.com
@@ -2120,7 +2113,7 @@ brokers:
     - id: h1-insights
       name: H1 Insights Inc.
       email: inquiries@h1insights.com
-      website: https://www.h1insights.com/
+      website: https://www.h1.co/
       opt_out_url: https://www.h1.co/privacy-preferences-center/
       region: us
       category: marketing
@@ -3354,14 +3347,6 @@ brokers:
       opt_out_url: https://www.novalist.com/opt-out/
       region: us
       category: marketing
-    - id: nymblr
-      name: Nymblr, Inc.
-      email: ""
-      website: https://www.nymblr.com/
-      opt_out_url: https://www.nymblr.com
-      region: us
-      category: marketing
-      notes: 'Email support@nimbler.com hard-bounced (2026-08-21) - address/domain invalid. SWEEP 2026-09-12: Registered CA data broker (d/b/a Nimbler); the on-file support@nimbler.com hard-bounced (wrong domain/subsidiary brand), while Nymblr''s own CA registration lists privacy@nymblr.com as its contact and the on-file opt-out URL already matches their footer opt-out flow. (source: https://oag.ca.gov/data-broker/registration/575475) 2026-11-26: privacy@nymblr.com bounced (550 5.1.1, mailbox does not exist). Email cleared; use the form at opt_out_url.'
     - id: onaudience
       name: Onaudience Ltd
       email: privacy@onaudience.com
@@ -4991,13 +4976,6 @@ brokers:
       website: https://www.xome.com/
       region: us
       category: marketing
-    - id: yobi-ventures
-      name: Yobi Ventures, LLC
-      email: ""
-      website: https://www.yobi.ventures/
-      region: us
-      category: marketing
-      notes: Email admin@yobi.ventures hard-bounced (2026-08-21) - address/domain invalid. Opt-out URL https://www.yobi.ventures/opt-out returns 404 (2026-10-04) - cleared, needs a current form.
     - id: eab-global
       name: EAB Global, Inc.
       email: ""
@@ -12448,10 +12426,9 @@ brokers:
       name: Tripwire Data (HGOnline)
       email: info@tripwiredata.com
       website: https://www.tripwiredata.com
-      opt_out_url: https://www.tripwiredata.com/texas-data-broker-notice
       region: us
       category: marketing
-      notes: Sells new-Texas-business leads (owner name, phone, address). Its opt-out page takes a form or an email with the subject "Business Opt-Out" plus business name and address; suppression applies going forward only.
+      notes: Sells new-Texas-business leads (owner name, phone, address). Its opt-out page takes a form or an email with the subject "Business Opt-Out" plus business name and address; suppression applies going forward only. Its site was down on 2026-12-22 and the opt-out page is gone; the email is the route.
       sources:
         - https://www.tripwiredata.com/texas-data-broker-notice
         - https://www.tripwiredata.com/
