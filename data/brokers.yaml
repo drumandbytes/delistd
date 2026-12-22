@@ -15008,3 +15008,59 @@ brokers:
       region: global
       category: marketing
       notes: Address published at https://audiostack.ai/legal/privacy-policy (2026-12-22). On the IAB Europe vendor list; sells or processes ad audience data, mostly cookie and device-ID based, so a name-based request may match nothing.
+    - id: disqus
+      name: Disqus
+      email: ""
+      website: https://help.disqus.com/
+      opt_out_url: https://privacyportal-cdn.onetrust.com/dsarwebform/bc2d3301-11a5-4de5-b15e-ce796187a352/9a049fa1-37af-4598-a87a-d0df2e2d904b.html
+      region: global
+      category: marketing
+      notes: Request form linked from https://help.disqus.com/en/articles/1717103-disqus-privacy-policy (2026-12-22). On the IAB Europe vendor list; mostly cookie and device-ID based, so a name-based request may match nothing.
+    - id: crackle-technologies-pte-ltd
+      name: Crackle Technologies Pte. Ltd.
+      email: ""
+      website: https://crackle.tech/
+      opt_out_url: https://app.termly.io/dsar/33157b73-bb3e-44b2-b819-b679509e9bd0
+      region: global
+      category: marketing
+      notes: Request form linked from https://crackle.tech/privacy (2026-12-22). On the IAB Europe vendor list; mostly cookie and device-ID based, so a name-based request may match nothing.
+    - id: on-device-research-limited
+      name: On Device Research Limited
+      email: ""
+      website: https://s.on-device.com/
+      opt_out_url: https://s.on-device.com/personalDataRequest
+      region: global
+      category: marketing
+      notes: Request form linked from https://s.on-device.com/privacyPolicy (2026-12-22). On the IAB Europe vendor list; mostly cookie and device-ID based, so a name-based request may match nothing.
+    - id: serafino-pte-ltd
+      name: Serafino Pte. Ltd. (Adsurge)
+      email: ""
+      website: https://www.adsurge.com/
+      opt_out_url: https://dsr.adsurge.com/public/dsar/link-page?id=fc6e6bbd-ca96-452d-b6ec-d23dbeba28c3
+      region: global
+      category: marketing
+      notes: Request form linked from https://www.adsurge.com/privacy/privacypolicy.html (2026-12-22). On the IAB Europe vendor list; mostly cookie and device-ID based, so a name-based request may match nothing.
+    - id: smartclip-europe-gmbh
+      name: smartclip Europe GmbH
+      email: ""
+      website: https://privacy-portal.smartclip.net/
+      opt_out_url: https://privacy-portal.smartclip.net/en/
+      region: global
+      category: marketing
+      notes: Request form linked from https://privacy-portal.smartclip.net/en/privacy-policy (2026-12-22). On the IAB Europe vendor list; mostly cookie and device-ID based, so a name-based request may match nothing.
+    - id: verve-group-europe-gmbh
+      name: Verve Group Europe GmbH (PubNative)
+      email: ""
+      website: https://pubnative.net/
+      opt_out_url: https://pubnative.net/dsar-request/
+      region: global
+      category: marketing
+      notes: Request form linked from https://pubnative.net/privacy-notice/ (2026-12-22). On the IAB Europe vendor list; mostly cookie and device-ID based, so a name-based request may match nothing.
+    - id: nc-audience-exchange-llc
+      name: NC Audience Exchange, LLC (News IQ)
+      email: ""
+      website: https://www.ncaudienceexchange.com/
+      opt_out_url: https://privacyportal.onetrust.com/webform/8930e991-baac-4a05-89f0-fc400879fa8a/6998112b-ebc0-4f4a-b793-e89f2612c413
+      region: global
+      category: marketing
+      notes: Request form linked from https://www.ncaudienceexchange.com/privacy/ (2026-12-22). On the IAB Europe vendor list; mostly cookie and device-ID based, so a name-based request may match nothing.
