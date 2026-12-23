@@ -5,6 +5,7 @@ package web
 
 import (
 	"net/http"
+	"net/http/httptest"
 	"net/url"
 	"slices"
 	"strings"
@@ -72,5 +73,25 @@ func TestSendGateSkipsProfilesThatSent(t *testing.T) {
 	manual.Options.SendMode = "manual"
 	if s.sendGated(&manual, "other") {
 		t.Error("manual mode is gated")
+	}
+}
+
+func TestSendGateReportsBadFormAndSaveFailure(t *testing.T) {
+	s := gatedServer(t, smtptest.Start(t))
+
+	req := loopbackRequest(http.MethodPost, "/api/send-gate", strings.NewReader("%zz"))
+	req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+	rec := httptest.NewRecorder()
+	s.setupRouter().ServeHTTP(rec, req)
+	if rec.Code != http.StatusBadRequest {
+		t.Errorf("bad form: %d", rec.Code)
+	}
+
+	s.configPath = unwritableConfigPath(t)
+	if rec := post(t, s, "/api/send-gate", url.Values{"scope": {"all"}}); rec.Code != http.StatusInternalServerError {
+		t.Errorf("unwritable config: %d %s", rec.Code, rec.Body.String())
+	}
+	if !s.sendGated(s.getConfig(), config.DefaultProfileID) {
+		t.Error("a failed save must leave the gate in place")
 	}
 }
