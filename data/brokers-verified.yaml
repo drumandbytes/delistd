@@ -77,7 +77,7 @@ brokers:
       name: Cuebiq Group, LLC
       email: privacy@cuebiq.com
       website: https://www.cuebiq.com/
-      opt_out_url: https://www.cuebiq.com/privacypolicy/
+      opt_out_url: https://cuebiq.com/privacy-policy/
       region: global
       category: marketing
       notes: 'SWEEP-VERIFY 2026-09-13: Confirmed data-broker registration: approved 08/26/2021 on the CA AG''s historical data-broker registry (oag.ca.gov).'
@@ -93,7 +93,6 @@ brokers:
       name: Epsilon Data Management
       email: privacy@epsilon.com
       website: https://www.epsilon.com
-      opt_out_url: https://www.epsilon.com/privacy/consumer-preference-center
       region: global
       category: marketing
       notes: Well-known data broker with a published first-party privacy channel.
@@ -117,7 +116,7 @@ brokers:
       name: Foursquare Labs, Inc.
       email: legal@foursquare.com
       website: https://foursquare.com/
-      opt_out_url: https://foursquare.com/data-requests
+      opt_out_url: https://app.foursquare.com/data-requests
       region: us
       category: marketing
       notes: 'SWEEP-VERIFY 2026-09-13: Confirmed data-broker registration: https://oag.ca.gov/data-broker/registration/186737.'
@@ -140,7 +139,7 @@ brokers:
       name: Instant Checkmate
       email: privacy@instantcheckmate.com
       website: https://www.instantcheckmate.com
-      opt_out_url: https://www.instantcheckmate.com/privacy-center/
+      opt_out_url: https://app.instantcheckmate.com/privacy-center/
       region: us
       category: people-search
       notes: 'SWEEP-VERIFY 2026-09-13: Confirmed data-broker registration: https://oag.ca.gov/data-broker/registration/186698.'
@@ -148,18 +147,10 @@ brokers:
       name: Intelius
       email: privacy@intelius.com
       website: https://www.intelius.com
-      opt_out_url: https://www.intelius.com/privacy-center/
+      opt_out_url: https://app.intelius.com/privacy-center/
       region: us
       category: people-search
       notes: Intelius LLC also operates ZabaSearch and US Search; their duplicate targets were merged here. Cross-checkable against the California CPPA data-broker registry.
-    - id: kbm-group
-      name: KBM GROUP LLC
-      email: ""
-      website: https://www.kbmg.com/
-      opt_out_url: https://www.kbmg.com/about-us/ccpa-privacy-policy/#optout
-      region: us
-      category: marketing
-      notes: 'john.petrillo@wundermandata.com bounced - Gmail''s own delivery failure confirmed wundermandata.com can''t be found, even though kbmg.com (their actual site) is live. Per their CA data broker registration (oag.ca.gov), current contacts are DoNotMail@wundermanthompson.com and Rachel.glasser@wundermanthompson.com, phone 866-275-4526; opt-out form also on the CCPA privacy policy page above. Updated 2026-08-20. SWEEP-VERIFY 2026-09-13: Registration also independently confirmed at https://oag.ca.gov/data-broker/registration/186617. 2026-11-26: DoNotMail@wundermanthompson.com bounced (550 5.1.1, user unknown). Email cleared; no working form on file, phone 866-275-4526 per the CA registration.'
     - id: kochava
       name: KOCHAVA Inc.
       email: legal@kochava.com
@@ -172,7 +163,7 @@ brokers:
       name: LexisNexis Risk Solutions
       email: privacy.information.mgr@lexisnexis.com
       website: https://risk.lexisnexis.com
-      opt_out_url: https://optout.lexisnexis.com
+      opt_out_url: https://consumer.risk.lexisnexis.com/opt
       region: global
       category: background-check
       notes: Well-known data broker with a published first-party privacy channel.
@@ -180,7 +171,7 @@ brokers:
       name: LiveRamp
       email: privacy@liveramp.com
       website: https://liveramp.com
-      opt_out_url: https://liveramp.com/opt_out/
+      opt_out_url: https://liveramp.com/privacy
       region: global
       category: marketing
       notes: Well-known data broker with a published first-party privacy channel.
@@ -188,7 +179,7 @@ brokers:
       name: Merkle Inc.
       email: DPO@dentsu.com
       website: https://www.merkleinc.com/
-      opt_out_url: https://merkleinc.com/en/privacy-policy/data-product-privacy-notice/control-your-personal-information.html
+      opt_out_url: https://www.merkle.com/en/privacy-policy/data-product-privacy-notice/control-your-personal-information.html
       region: us
       category: marketing
       notes: 'Merkle is a dentsu brand for privacy-request purposes (confirmed via dentsu''s privacy request form, which lists Merkle as a selectable brand) - contact routed to the group DPO rather than an individual employee address. The separate dentsu-inc entry was merged into this one. SWEEP-VERIFY 2026-09-13: Confirmed on the CA AG''s historical data-broker registry (oag.ca.gov) under Merkle Inc.'
@@ -204,7 +195,7 @@ brokers:
       name: NeighborWho
       email: privacy@neighborwho.com
       website: https://neighborwho.com
-      opt_out_url: https://neighborwho.com/remove
+      opt_out_url: https://www.neighborwho.com/svc/optout/search/optouts
       region: us
       category: people-search
       notes: 'SWEEP-VERIFY 2026-09-13: Covered under BeenVerified''s registration (https://oag.ca.gov/data-broker/registration/186586) - NeighborWho is one of its listed brands.'
@@ -212,7 +203,6 @@ brokers:
       name: Nuwber
       email: support@nuwber.com
       website: https://nuwber.com
-      opt_out_url: https://nuwber.com/removal/link
       region: us
       category: people-search
       notes: 'SWEEP-VERIFY 2026-09-13: Confirmed data-broker registration: https://oag.ca.gov/data-broker/registration/189182.'
@@ -244,7 +234,7 @@ brokers:
       name: Regis24
       email: datenschutz@regis24.de
       website: https://www.regis24.de
-      opt_out_url: https://www.regis24.de/datenschutz
+      opt_out_url: https://www.regis24.de/datenschutz/
       region: eu
       category: financial-b2b
       notes: Replied they only process data for individuals with a German or Austrian address (2026-08-21) - consistent with this being a DE/AT-focused credit agency; no further action taken. EU credit-reference / data-intelligence bureau with a direct privacy contact.
@@ -300,7 +290,7 @@ brokers:
       name: TruthFinder
       email: privacy@truthfinder.com
       website: https://www.truthfinder.com
-      opt_out_url: https://www.truthfinder.com/privacy-center/
+      opt_out_url: https://app.truthfinder.com/privacy-center/
       region: us
       category: people-search
       notes: 'SWEEP-VERIFY 2026-09-13: Confirmed data-broker registration: https://oag.ca.gov/data-broker/registration/186697.'
@@ -316,7 +306,7 @@ brokers:
       name: Versium Analytics, Inc
       email: optout@versium.com
       website: https://www.versium.com/
-      opt_out_url: https://versium.com/ccpa-opt-out
+      opt_out_url: https://versium.com/ccpa-opt-out/
       region: us
       category: marketing
       notes: 'SWEEP-VERIFY 2026-09-13: Confirmed data-broker registration: https://oag.ca.gov/data-broker/registration/186021.'

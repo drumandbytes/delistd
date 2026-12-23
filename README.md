@@ -144,7 +144,7 @@ options:
   daily_send_limit: 450  # keep under your provider's cap
 ```
 
-Every key, the templates ([docs/templates.md](docs/templates.md)), the inbox section, broker filters, the verified list (354 brokers), how a broker entry looks and the Pipeline page: [docs/configuration.md](docs/configuration.md). EU residents should pick the `gdpr` template: see [EU-NOTES.md](EU-NOTES.md).
+Every key, the templates ([docs/templates.md](docs/templates.md)), the inbox section, broker filters, the verified list (344 brokers), how a broker entry looks and the Pipeline page: [docs/configuration.md](docs/configuration.md). EU residents should pick the `gdpr` template: see [EU-NOTES.md](EU-NOTES.md).
 
 ## Account deletion checklist
 
