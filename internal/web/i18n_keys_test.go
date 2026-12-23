@@ -54,6 +54,7 @@ func pageStrings(t *testing.T) []string {
 		"Template:", "Got it", "Keep the GDPR letter",
 		// shown on the account composer after a send whose history row was lost
 		"Sent. The history could not be saved; do not send it again.",
+		"It may have been sent, but the history could not be saved; do not send it again.",
 		"Use my country's own law letter",
 		"When the template above is gdpr, profiles in the United Kingdom, Brazil, Mexico, Argentina, South Africa, Japan, South Korea, Turkey, Russia, mainland China, Taiwan, Hong Kong, Malaysia, Indonesia, Vietnam, Saudi Arabia, the United Arab Emirates, Egypt and Singapore send the letter written for their own law (the UK GDPR for the United Kingdom). Untick to keep the GDPR letter."} {
 		seen[k] = true

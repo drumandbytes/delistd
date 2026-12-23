@@ -88,7 +88,7 @@
                 <div class="pipeline-result-main">
                     <div class="pipeline-result-title">
                         <a href="{{.URL}}" class="font-semibold hover:underline text-primary">{{.BrokerName}}</a>
-                        <span class="chip {{if or (eq .Kind "success") (eq .Kind "confirmed")}}chip-success{{else if eq .Kind "no_data_held"}}chip-info{{else if or (eq .Kind "rejected") (eq .Kind "failed") (eq .Kind "bounced")}}chip-error{{else}}chip-neutral{{end}}">{{.Label}}</span>
+                        <span class="chip {{if or (eq .Kind "success") (eq .Kind "confirmed")}}chip-success{{else if eq .Kind "no_data_held"}}chip-info{{else if or (eq .Kind "rejected") (eq .Kind "failed") (eq .Kind "bounced")}}chip-error{{else if eq .Kind "unconfirmed"}}chip-warning{{else}}chip-neutral{{end}}">{{.Label}}</span>
                         {{if .NeedsReview}}<span class="chip chip-warning">Needs review</span>{{end}}
                     </div>
                     {{if .Subject}}<p class="mt-1 text-secondary text-sm">{{.Subject}}</p>{{end}}

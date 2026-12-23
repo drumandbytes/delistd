@@ -213,12 +213,13 @@ func (s *Server) getUniqueRegions() []string {
 
 func (s *Server) getStats(profileID string) Stats {
 	st := Stats{TotalBrokers: s.brokerTotal()}
+	var requests int // also holds unconfirmed sends, which are not pending
 	if s.historyStore != nil {
-		if _, sent, failed, err := s.historyStore.GetStats(profileID); err == nil {
-			st.Sent, st.Failed = sent, failed
+		if total, sent, failed, err := s.historyStore.GetStats(profileID); err == nil {
+			requests, st.Sent, st.Failed = total, sent, failed
 		}
 	}
-	st.Pending = max(st.TotalBrokers-st.Sent-st.Failed, 0)
+	st.Pending = max(st.TotalBrokers-requests, 0)
 	return st
 }
 

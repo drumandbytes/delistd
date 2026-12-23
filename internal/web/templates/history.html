@@ -87,7 +87,7 @@
                         <p class="note">{{.Email}}</p>
                     </div>
                     <div class="flex-shrink-0 text-right">
-                        {{if eq .Status "sent"}}{{badge "success" "Sent"}}{{else}}{{badge "error" "Failed"}}{{end}}
+                        {{if eq .Status "sent"}}{{badge "success" "Sent"}}{{else if eq .Status "unconfirmed"}}{{badge "warning" "May have been sent"}}{{else}}{{badge "error" "Failed"}}{{end}}
                         <p class="mt-1 text-muted text-xs">{{formatTime .SentAt}}</p>
                     </div>
                 </div>

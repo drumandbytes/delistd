@@ -22,6 +22,9 @@ type Result struct {
 	Success   bool
 	MessageID string
 	Error     error
+	// Uncertain: the letter went out in full but no answer to it arrived, so
+	// it may have been delivered. Success is false.
+	Uncertain bool
 }
 
 // ValidateEmail rejects characters that could inject headers or extra

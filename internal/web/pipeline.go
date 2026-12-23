@@ -94,7 +94,7 @@ type pipelineView struct {
 
 func pipelineLabel(kind string) string {
 	labels := map[string]string{
-		"email_sent": "Email sent", "awaiting_response": "Awaiting response", "form_required": "Form required",
+		"email_sent": "Email sent", "unconfirmed": "May have been sent", "awaiting_response": "Awaiting response", "form_required": "Form required",
 		"form_filled": "Form filled", "awaiting_captcha": "Awaiting CAPTCHA", "captcha_solved": "CAPTCHA solved",
 		"awaiting_confirmation": "Awaiting confirmation", "confirmed": "Confirmed", "success": "Deletion confirmed",
 		"no_data_held": "No data held", "rejected": "Rejected", "failed": "Failed", "pending": "Processing",

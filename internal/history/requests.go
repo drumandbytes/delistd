@@ -127,6 +127,9 @@ func (s *Store) LatestRequests(profileID string) ([]Record, error) {
 		if out[i].PipelineStatus == "" {
 			out[i].PipelineStatus = PipelineEmailSent
 		}
+		if out[i].Status == StatusUnconfirmed && out[i].PipelineStatus == PipelineEmailSent {
+			out[i].PipelineStatus = PipelineUnconfirmed
+		}
 	}
 	return out, nil
 }
@@ -163,8 +166,8 @@ func (s *Store) GetMonthlyStats(profileID string) (sent, failed int, err error) 
 // (a provider's per-day sending limit) is checked against it.
 func (s *Store) CountSentSince(profileID string, since time.Time) (int, error) {
 	var n int
-	err := s.queryRow(`SELECT COUNT(*) FROM removal_requests WHERE profile_id = ? AND status = ? AND sent_at >= ?`,
-		normalizeProfileID(profileID), string(StatusSent), since).Scan(&n)
+	err := s.queryRow(`SELECT COUNT(*) FROM removal_requests WHERE profile_id = ? AND status IN (?, ?) AND sent_at >= ?`,
+		normalizeProfileID(profileID), string(StatusSent), string(StatusUnconfirmed), since).Scan(&n)
 	if err != nil {
 		return 0, fmt.Errorf("failed to count recent sends: %w", err)
 	}
@@ -191,10 +194,11 @@ func (s *Store) CountSentSinceProfiles(profileIDs []string, since time.Time) (in
 	return total + s.unrecordedSentSince(profileIDs, since), nil
 }
 
-// LastSuccessfulSendTimes returns each broker's latest successful send.
+// LastSuccessfulSendTimes returns each broker's latest send that went out or
+// may have.
 func (s *Store) LastSuccessfulSendTimes(profileID string) (map[string]time.Time, error) {
-	rows, err := s.query(`SELECT broker_id, MAX(sent_at) FROM removal_requests WHERE profile_id = ? AND status = ? GROUP BY broker_id`,
-		normalizeProfileID(profileID), string(StatusSent))
+	rows, err := s.query(`SELECT broker_id, MAX(sent_at) FROM removal_requests WHERE profile_id = ? AND status IN (?, ?) GROUP BY broker_id`,
+		normalizeProfileID(profileID), string(StatusSent), string(StatusUnconfirmed))
 	if err != nil {
 		return nil, fmt.Errorf("failed to query last send times: %w", err)
 	}
@@ -219,16 +223,17 @@ func (s *Store) LastSuccessfulSendTimes(profileID string) (map[string]time.Time,
 	return out, rows.Err()
 }
 
-// MarkFailed turns a broker's latest "sent" request into "failed" with a note.
+// MarkFailed turns a broker's latest "sent" or "unconfirmed" request into
+// "failed" with a note.
 // SMTP accepting a message is not delivery, and without inbox monitoring
 // nothing else corrects a later bounce; this stops the resend cooldown from
 // counting the broker as contacted. It returns the rows changed (0: nothing to
 // fix).
 func (s *Store) MarkFailed(profileID, brokerID, note string) (int64, error) {
 	result, err := s.exec(`UPDATE removal_requests SET status = ?, error = ? WHERE id = (
-			SELECT id FROM removal_requests WHERE profile_id = ? AND broker_id = ? AND status = ?
+			SELECT id FROM removal_requests WHERE profile_id = ? AND broker_id = ? AND status IN (?, ?)
 			ORDER BY sent_at DESC, id DESC LIMIT 1)`,
-		string(StatusFailed), note, normalizeProfileID(profileID), brokerID, string(StatusSent))
+		string(StatusFailed), note, normalizeProfileID(profileID), brokerID, string(StatusSent), string(StatusUnconfirmed))
 	if err != nil {
 		return 0, fmt.Errorf("failed to mark broker as failed: %w", err)
 	}

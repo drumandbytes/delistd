@@ -149,7 +149,8 @@ func subjectFor(s string) string {
 
 // Send mails d once. The history slot is claimed first, so a double click or a
 // retry cannot send twice. A send that failed before anything left frees the
-// slot; one that timed out may have gone out, so its slot stays until Reset.
+// slot; one that timed out or got no final reply may have gone out, so its
+// slot stays until Reset.
 func Send(ctx context.Context, cfg *config.Config, store *history.Store, sender email.Sender, np config.NamedProfile, d *Draft) (messageID string, err error) {
 	if cfg.Options.DryRun {
 		return "", errors.New("sending is disabled while options.dry_run is true")
@@ -168,6 +169,9 @@ func Send(ctx context.Context, cfg *config.Config, store *history.Store, sender 
 			err = errors.New("unknown error")
 		}
 		var ne net.Error
+		if res.Uncertain { // its error already says to check the Sent folder
+			return "", fmt.Errorf("%w; if it is not there, free the slot with `pipeline reply-adid <id> --reset`", err)
+		}
 		if ctx.Err() != nil || errors.As(err, &ne) && ne.Timeout() {
 			return "", fmt.Errorf("%w (it may still have been delivered: check your Sent folder, then free the slot with `pipeline reply-adid <id> --reset`)", err)
 		}

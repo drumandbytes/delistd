@@ -19,7 +19,7 @@ func MatchesFilter(filter string, st *BrokerStatus, now time.Time, recheck time.
 	case "failed":
 		return st != nil && st.Status == StatusFailed
 	case "eligible":
-		return st == nil || st.Status != StatusSent || now.Sub(st.LastSent) >= resendWait(st, recheck)
+		return st == nil || !st.Status.MayHaveGone() || now.Sub(st.LastSent) >= resendWait(st, recheck)
 	}
 	return true
 }

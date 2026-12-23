@@ -245,6 +245,8 @@ func sendLoop(cfg *config.Config, activeProfile config.NamedProfile, emailCfg co
 				fmt.Printf("  📍 To: %s\n", a.Broker.Email)
 			case a.Record.Status == history.StatusSent:
 				fmt.Printf("  ✅ Sent successfully\n")
+			case a.Record.Status == history.StatusUnconfirmed:
+				fmt.Printf("  ❓ May have been sent: %s\n", a.Record.Error)
 			default:
 				fmt.Printf("  ❌ Failed: %s\n", a.Record.Error)
 			}
@@ -275,7 +277,7 @@ func sendLoop(cfg *config.Config, activeProfile config.NamedProfile, emailCfg co
 					return nil
 				}
 			}
-			if r.Status == history.StatusSent {
+			if r.Status.MayHaveGone() {
 				unrecorded = append(unrecorded, r.BrokerID)
 				stop()
 			}
@@ -285,7 +287,7 @@ func sendLoop(cfg *config.Config, activeProfile config.NamedProfile, emailCfg co
 
 	res := batch.Run(ctx, brokers)
 	if len(unrecorded) > 0 {
-		return fmt.Errorf("STOPPED: mail to %s was sent but could not be saved to history, so it has no cooldown and a re-run would mail it again; fix the history database (%s) and do not re-send to it for 25 days",
+		return fmt.Errorf("STOPPED: mail to %s was or may have been sent but could not be saved to history, so it has no cooldown and a re-run would mail it again; fix the history database (%s) and do not re-send to it for 25 days",
 			strings.Join(unrecorded, ", "), history.DBPathFor(resolveConfigPath()))
 	}
 	if res.Stop == email.StopAuth {
@@ -297,7 +299,11 @@ func sendLoop(cfg *config.Config, activeProfile config.NamedProfile, emailCfg co
 	if dry {
 		fmt.Printf("📊 Dry run complete: %d brokers would receive emails\n", res.Sent)
 	} else {
-		fmt.Printf("📊 Complete: %d sent, %d failed\n", res.Sent, res.Failed)
+		summary := fmt.Sprintf("📊 Complete: %d sent, %d failed", res.Sent, res.Failed-res.Unconfirmed)
+		if res.Unconfirmed > 0 {
+			summary += fmt.Sprintf(", %d may have been sent", res.Unconfirmed)
+		}
+		fmt.Println(summary)
 	}
 	return nil
 }

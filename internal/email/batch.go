@@ -77,9 +77,10 @@ type Attempt struct {
 	Sent, Failed int             // running totals including this attempt
 }
 
-// BatchResult summarises a run.
+// BatchResult summarises a run. Failed includes the Unconfirmed sends.
 type BatchResult struct {
 	Sent, Failed, Skipped int
+	Unconfirmed           int
 	Stop                  StopReason
 	Left                  int // brokers not handled when it stopped early
 }
@@ -114,7 +115,7 @@ func (b *Batch) Run(ctx context.Context, brokers []broker.Broker) BatchResult {
 			res.Skipped++
 			continue
 		}
-		if b.Budget >= 0 && res.Sent >= b.Budget {
+		if b.Budget >= 0 && res.Sent+res.Unconfirmed >= b.Budget {
 			res.Stop, res.Left = StopDailyLimit, len(brokers)-i
 			return res
 		}
@@ -138,6 +139,9 @@ func (b *Batch) Run(ctx context.Context, brokers []broker.Broker) BatchResult {
 			authFails = 0
 		} else {
 			res.Failed++
+			if rec.Status == history.StatusUnconfirmed {
+				res.Unconfirmed++ // it may have used a slot of the daily cap
+			}
 			if isAuthFailureText(rec.Error) {
 				authFails++
 			}
@@ -199,13 +203,14 @@ func recordWithRetry(profileID string, rec *history.Record, record func(*history
 			return nil
 		}
 	}
-	if rec.Status != history.StatusSent {
+	if !rec.Status.MayHaveGone() {
 		return err
 	}
 	unrecordedMu.Lock()
 	unrecordedSent[profileID+"\x00"+rec.BrokerID] = time.Now()
 	unrecordedMu.Unlock()
-	if store != nil {
+	// the journal replays as "sent", which an unconfirmed send is not
+	if store != nil && rec.Status == history.StatusSent {
 		if rec.ProfileID == "" {
 			rec.ProfileID = profileID
 		}

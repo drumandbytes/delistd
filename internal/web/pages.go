@@ -206,13 +206,15 @@ func (s *Server) handleHistory(w http.ResponseWriter, r *http.Request) {
 		records = kept
 	}
 
-	sent := 0
+	sent, failed := 0, 0
 	for _, rec := range records {
-		if rec.Status == history.StatusSent {
+		switch rec.Status {
+		case history.StatusSent:
 			sent++
+		case history.StatusFailed:
+			failed++
 		}
 	}
-	failed := len(records) - sent
 	rate := 0
 	if len(records) > 0 {
 		rate = (sent*100 + len(records)/2) / len(records) // rounded

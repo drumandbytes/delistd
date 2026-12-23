@@ -180,8 +180,9 @@ that history record automatically.
 If you've spotted a bounce yourself - by reading your inbox, or now that a
 mail connector lets an assistant read it for you - use this to correct the
 record once you're done acting on it (e.g. after fixing the broker's contact
-info in data/brokers.yaml). It flips that broker's most recent "sent" record
-to "failed", which:
+info in data/brokers.yaml). Use it too for a "may have been sent" record that
+is not in your Sent folder. It flips that broker's most recent "sent" or
+"may have been sent" record to "failed", which:
 
   - removes it from the resend wait, so the next 'delistd send'
     retries it automatically (no need for --resend)

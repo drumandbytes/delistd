@@ -164,7 +164,7 @@ func accountGroups(list []social.Platform, marks map[string]string, mv mailView)
 		for _, p := range list {
 			if p.Category == c {
 				row := accountRow{Platform: p, Steps: p.Steps(), Status: marks[p.ID]}
-				if req, ok := mv.Reqs[p.ID]; ok && mv.On && req.Status == "sent" {
+				if req, ok := mv.Reqs[p.ID]; ok && mv.On && history.Status(req.Status).MayHaveGone() {
 					row.Mail = &req
 				}
 				row.CanEmail = mv.On && p.Email != nil && row.Status == history.AccountHave

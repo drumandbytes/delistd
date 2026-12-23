@@ -15,9 +15,9 @@ import (
 )
 
 // SendRemoval renders the removal request for b, sends it from `from`, and
-// returns the history record for the attempt (sent or failed) for the caller
-// to store. A render failure returns an error and no record: nothing was
-// attempted.
+// returns the history record for the attempt (sent, failed or unconfirmed) for
+// the caller to store. A render failure returns an error and no record:
+// nothing was attempted.
 func SendRemoval(ctx context.Context, s *SMTPSender, eng *template.Engine, letter Letter, np config.NamedProfile, from string, b broker.Broker) (*history.Record, error) {
 	minimal := eng.Minimal()
 	rendered, err := letter.Render(eng, np.Profile, b)
@@ -39,6 +39,9 @@ func SendRemoval(ctx context.Context, s *SMTPSender, eng *template.Engine, lette
 	}
 	if !result.Success {
 		record.Status = history.StatusFailed
+		if result.Uncertain {
+			record.Status = history.StatusUnconfirmed
+		}
 		record.Error = "unknown error"
 		if result.Error != nil {
 			record.Error = result.Error.Error()

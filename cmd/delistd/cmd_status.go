@@ -82,8 +82,11 @@ func runStatus(limit int) error {
 
 		for _, r := range records {
 			status := "✅"
-			if r.Status == history.StatusFailed {
+			switch r.Status {
+			case history.StatusFailed:
 				status = "❌"
+			case history.StatusUnconfirmed:
+				status = "❓"
 			}
 			method := ""
 			if r.SentMethod == "manual" {
