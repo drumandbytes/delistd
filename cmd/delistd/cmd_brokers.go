@@ -101,6 +101,7 @@ func runListBrokers(regions, categories []string, search string, missingEmail, a
 		if search != "" && !strings.Contains(strings.ToLower(b.Name), search) && !strings.Contains(strings.ToLower(b.ID), search) {
 			continue
 		}
+		b = b.For(profileCountry)
 		if missingEmail && b.Email != "" {
 			continue
 		}
