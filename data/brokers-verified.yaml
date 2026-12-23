@@ -27,12 +27,15 @@ brokers:
       notes: 'SWEEP-VERIFY 2026-09-13: No oag.ca.gov historical registration found under this name in a targeted search - kept on the strength of its own current, working privacy contact, not registry provenance. 2026-11-26: privacy@advancedbackgroundchecks.com bounced (550 5.4.1, recipient rejected, access denied). Not confirmed dead, email kept; if it keeps failing use opt_out_url. 2026-11-28: No email channel; email cleared after 550 5.4.1 rejection. Web form only (name and email, then a 24-hour verification link and CAPTCHA); the site blocks non-US IPs and automated browsers.'
     - id: alliant-cooperative-data-solutions
       name: Alliant Cooperative Data Solutions LLC
-      email: compliance@alliantdata.com
+      email: ""
       website: https://www.alliantinsight.com/
       opt_out_url: https://alliantinsight.com/data-services-and-website-privacy-policy/
       region: us
       category: marketing
-      notes: 'SWEEP-VERIFY 2026-09-13: Confirmed data-broker registration: https://oag.ca.gov/data-broker/registration/565949.'
+      notes: 'SWEEP-VERIFY 2026-09-13: Confirmed data-broker registration: https://oag.ca.gov/data-broker/registration/565949. Checked 2026-12-23: https://alliantinsight.com/data-services-and-website-privacy-policy/ takes requests by web forms or phone and names no email for them. No email is sent.'
+      sources:
+        - https://alliantinsight.com/data-services-and-website-privacy-policy/
+      researched: "2026-12-23"
     - id: beenverified
       name: BeenVerified
       email: privacy@beenverified.com
@@ -50,11 +53,14 @@ brokers:
       notes: 'privacy@checkr.com bounced; hello@checkr.com is the address Checkr''s own privacy policy recommends. Updated 2026-08-20. SWEEP-VERIFY 2026-09-13: No oag.ca.gov historical registration found under this name - plausibly FCRA-exempt (a consumer reporting agency''s FCRA-covered background-check data is excluded from the CCPA''s data-broker definition), which would explain the absence rather than indicate anything wrong with the entry.'
     - id: corelogic
       name: CoreLogic
-      email: privacy@corelogic.com
+      email: privacy@cotality.com
       website: https://www.corelogic.com
       region: us
       category: marketing
-      notes: 'SWEEP-VERIFY 2026-09-13: No oag.ca.gov historical registration found under this name - CoreLogic has many registered subsidiary entities (e.g. CoreLogic Credco) that may cover this activity under a different registered name.'
+      notes: 'SWEEP-VERIFY 2026-09-13: No oag.ca.gov historical registration found under this name - CoreLogic has many registered subsidiary entities (e.g. CoreLogic Credco) that may cover this activity under a different registered name. Checked 2026-12-23: https://www.cotality.com/legal/privacy-policy names privacy@cotality.com for requests (was privacy@corelogic.com).'
+      sources:
+        - https://www.cotality.com/legal/privacy-policy
+      researched: "2026-12-23"
     - id: creditreform-de
       name: Creditreform
       email: Datenschutz@verband.creditreform.de
@@ -114,12 +120,15 @@ brokers:
       notes: 'SWEEP-VERIFY 2026-09-13: No oag.ca.gov historical registration found under this name in a targeted search - kept on the strength of its own current, working privacy contact, not registry provenance.'
     - id: foursquare-labs
       name: Foursquare Labs, Inc.
-      email: legal@foursquare.com
+      email: ""
       website: https://foursquare.com/
       opt_out_url: https://app.foursquare.com/data-requests
       region: us
       category: marketing
-      notes: 'SWEEP-VERIFY 2026-09-13: Confirmed data-broker registration: https://oag.ca.gov/data-broker/registration/186737.'
+      notes: 'SWEEP-VERIFY 2026-09-13: Confirmed data-broker registration: https://oag.ca.gov/data-broker/registration/186737. Checked 2026-12-23: https://foursquare.com/legal/privacy-center/ takes requests by a web portal and names no email for them. No email is sent.'
+      sources:
+        - https://foursquare.com/legal/privacy-center/
+      researched: "2026-12-23"
     - id: unacast
       name: Unacast, Inc.
       email: privacy@unacast.com
@@ -153,12 +162,15 @@ brokers:
       notes: Intelius LLC also operates ZabaSearch and US Search; their duplicate targets were merged here. Cross-checkable against the California CPPA data-broker registry.
     - id: kochava
       name: KOCHAVA Inc.
-      email: legal@kochava.com
+      email: privacy@kochava.com
       website: https://www.kochava.com/
       opt_out_url: https://www.kochava.com/opt-out-do-not-sell-request-process/
       region: us
       category: marketing
-      notes: 'SWEEP-VERIFY 2026-09-13: Confirmed data-broker registration: https://oag.ca.gov/data-broker/registration/192405.'
+      notes: 'SWEEP-VERIFY 2026-09-13: Confirmed data-broker registration: https://oag.ca.gov/data-broker/registration/192405. Checked 2026-12-23: https://www.kochava.com/privacy/support-privacy/ names privacy@kochava.com for requests (was legal@kochava.com).'
+      sources:
+        - https://www.kochava.com/privacy/support-privacy/
+      researched: "2026-12-23"
     - id: lexisnexis
       name: LexisNexis Risk Solutions
       email: privacy.information.mgr@lexisnexis.com
@@ -250,19 +262,25 @@ brokers:
       notes: 'SWEEP-VERIFY 2026-09-13: Confirmed data-broker registration: https://oag.ca.gov/data-broker/registration/186409.'
     - id: spokeo
       name: Spokeo
-      email: privacy@spokeo.com
+      email: ""
       website: https://www.spokeo.com
       opt_out_url: https://www.spokeo.com/optout
       region: us
       category: people-search
-      notes: 'SWEEP-VERIFY 2026-09-13: Confirmed data-broker registration: https://oag.ca.gov/data-broker/registration/186310.'
+      notes: 'SWEEP-VERIFY 2026-09-13: Confirmed data-broker registration: https://oag.ca.gov/data-broker/registration/186310. Checked 2026-12-23: https://www.spokeo.com/privacy-policy takes requests by a web form or phone and names no email for them. No email is sent.'
+      sources:
+        - https://www.spokeo.com/privacy-policy
+      researched: "2026-12-23"
     - id: sterling
       name: Sterling
-      email: privacy@sterlingcheck.com
+      email: usdataprivacy@fadv.com
       website: https://www.sterlingcheck.com
       region: global
       category: background-check
-      notes: Well-known data broker with a published first-party privacy channel.
+      notes: 'Well-known data broker with a published first-party privacy channel. Checked 2026-12-23: https://fadv.com/privacy-center/us-residents/states-with-a-comprehensive-data-privacy-law/ names usdataprivacy@fadv.com for requests (was privacy@sterlingcheck.com).'
+      sources:
+        - https://fadv.com/privacy-center/us-residents/states-with-a-comprehensive-data-privacy-law/
+      researched: "2026-12-23"
     - id: thatsthem
       name: ThatsThem
       email: support@thatsthem.com
@@ -825,11 +843,15 @@ brokers:
       category: marketing
     - id: activimpact
       name: Activimpact, LLC
-      email: privacy@activimpact.ai
+      email: ""
       website: https://www.activimpact.ai/
       opt_out_url: https://activimpact.ai/dsar
       region: us
       category: marketing
+      notes: 'Checked 2026-12-23: https://activimpact.ai/privacy-policy takes requests by a web form or phone and names no email for them. No email is sent.'
+      sources:
+        - https://activimpact.ai/privacy-policy
+      researched: "2026-12-23"
     - id: address-clearing-house
       name: Address Clearing House
       email: privacy@achcoop.com
@@ -945,11 +967,15 @@ brokers:
       category: marketing
     - id: bombora
       name: Bombora, Inc
-      email: legal@bombora.com
+      email: dsars@bombora.com
       website: https://www.bombora.com/
       opt_out_url: https://bombora.com/opt-out/
       region: us
       category: marketing
+      notes: 'Checked 2026-12-23: https://bombora.com/privacy-policy/ names dsars@bombora.com for requests (was legal@bombora.com).'
+      sources:
+        - https://bombora.com/privacy-policy/
+      researched: "2026-12-23"
     - id: a-direct-marketing
       name: A DIRECT MARKETING Inc
       email: data@bookyourdata.com
@@ -991,11 +1017,15 @@ brokers:
       category: marketing
     - id: catalist
       name: Catalist LLC
-      email: privacy@catalist.us
+      email: ""
       website: https://www.catalist.us/
       opt_out_url: https://catalist.us/your-privacy-choices/
       region: us
       category: marketing
+      notes: 'Checked 2026-12-23: https://catalist.us/privacy-policy/ takes requests by a web form or phone and names no email for them. No email is sent.'
+      sources:
+        - https://catalist.us/privacy-policy/
+      researched: "2026-12-23"
     - id: clay-labs
       name: Clay Labs LLC
       email: privacy@clay.com
@@ -1236,11 +1266,15 @@ brokers:
       category: marketing
     - id: helix-campaigns
       name: Helix Campaigns LLC
-      email: info@helixcampaigns.com
+      email: ""
       website: https://www.helixcampaigns.com/
       opt_out_url: https://www.helixcampaigns.com/mydata/
       region: us
       category: marketing
+      notes: 'Checked 2026-12-23: https://www.helixcampaigns.com/privacy takes requests by a web form or phone and names no email for them. No email is sent.'
+      sources:
+        - https://www.helixcampaigns.com/privacy
+      researched: "2026-12-23"
     - id: hireteammate
       name: HIRETEAMMATE Inc
       email: privacy@hireez.com
@@ -1250,11 +1284,15 @@ brokers:
       category: marketing
     - id: i360
       name: I360, LLC
-      email: privacy@i-360.com
+      email: ""
       website: https://www.i-360.com/
       opt_out_url: https://privacyportal.onetrust.com/webform/77dff651-9f08-40cd-99fe-a7c487b2504d/fd25e566-5931-4987-ae94-13ffd3306913
       region: us
       category: marketing
+      notes: 'Checked 2026-12-23: https://www.i-360.com/privacy-policy/ takes requests by a web portal or post and names no email for them. No email is sent.'
+      sources:
+        - https://www.i-360.com/privacy-policy/
+      researched: "2026-12-23"
     - id: id5-technology
       name: ID5 Technology
       email: privacy@id5.io
@@ -1370,11 +1408,15 @@ brokers:
       researched: "2026-12-23"
     - id: malvern-media
       name: Malvern Media Inc.
-      email: info@malvernmedia.com
+      email: ""
       website: https://www.malvernmedia.com/
       opt_out_url: https://privacyportal.privacypillar.com/dsar/form?formid=6e6ff4b8-2296-4589-ae7f-563fa743ec2d&orgid=369c8ff9-8ffb-4308-8362-f01691e77db8&propid=64c8904f-8bac-4dd9-8e6c-d052be1918a2&status=publish
       region: us
       category: marketing
+      notes: 'Checked 2026-12-23: https://www.malvernmedia.com/privacy-policy takes requests by a web portal and names no email for them. No email is sent.'
+      sources:
+        - https://www.malvernmedia.com/privacy-policy
+      researched: "2026-12-23"
     - id: medianet-advertising-fz
       name: Media.Net Advertising Fz, LLC
       email: privacy@media.net
@@ -1421,11 +1463,15 @@ brokers:
       notes: 'SWEEP 2026-09-12: Confirmed data broker (donor/political data compiled and compared across clients, treated as a ''sale'' under some state laws); on-file opt-out is a generic Google Form while M+R''s own site now hosts a dedicated privacy opt-out page. (source: https://www.mrss.com/my-personal-information/)'
     - id: national-opinion-institute
       name: National Opinion Institute, LLC
-      email: privacy@nationalopinioninstitute.com
+      email: ""
       website: https://www.nationalopinioninstitute.com/
       opt_out_url: https://privacyportal.onetrust.com/webform/77dff651-9f08-40cd-99fe-a7c487b2504d/afcce4ab-fd72-4990-a972-58e24d9110a7
       region: us
       category: marketing
+      notes: 'Checked 2026-12-23: https://nationalopinioninstitute.com/privacy/ takes requests by a web portal or post and names no email for them. No email is sent.'
+      sources:
+        - https://nationalopinioninstitute.com/privacy/
+      researched: "2026-12-23"
     - id: new-gold-ventures
       name: New Gold Ventures LLC
       email: barry.gold@thinkdatagroup.com
@@ -1516,10 +1562,14 @@ brokers:
       researched: "2026-12-17"
     - id: pitchbook-data
       name: Pitchbook Data, Inc.
-      email: legal@pitchbook.com
+      email: donotsell@pitchbook.com
       website: https://www.pitchbook.com/
       region: us
       category: marketing
+      notes: 'Checked 2026-12-23: https://pitchbook.com/privacy-policy names donotsell@pitchbook.com for requests (was legal@pitchbook.com).'
+      sources:
+        - https://pitchbook.com/privacy-policy
+      researched: "2026-12-23"
     - id: plunge
       name: Plunge, LLC
       email: privacy@plungedigital.com
@@ -1542,11 +1592,15 @@ brokers:
       category: marketing
     - id: propertyradar
       name: Propertyradar Inc
-      email: privacy@propertyradar.com
+      email: ""
       website: https://www.propertyradar.com/
       opt_out_url: https://privacyportal.onetrust.com/webform/c3eb779a-028a-4045-aefc-ac78be730689/6f6c2bef-b565-4753-adc6-95585d7a9486
       region: us
       category: marketing
+      notes: 'Checked 2026-12-23: https://www.propertyradar.com/privacy-policy takes requests by a web form or phone and names no email for them. No email is sent.'
+      sources:
+        - https://www.propertyradar.com/privacy-policy
+      researched: "2026-12-23"
     - id: property-reach-lp
       name: Property Reach LP
       email: compliance@propertyreach.com
@@ -1556,11 +1610,15 @@ brokers:
       notes: The registry also lists Property Reach, L.P. at the same address.
     - id: quad-graphics
       name: Quad/Graphics, Inc
-      email: databroker@quad.com
+      email: ""
       website: https://www.quad.com/
-      opt_out_url: https://privacyportal.onetrust.com/webform/9bbdeb31-9ca4-4397-b421-b165438ad177/1ca01042-21a7-4307-8b42-a6c7439c9685#xd_co_f=NjJjZjJhZTUtN2I3Yy00NmNkLTlhYTAtYmM2OWQ1N2Y3MGFk~
+      opt_out_url: https://privacyportal.onetrust.com/webform/9bbdeb31-9ca4-4397-b421-b165438ad177/1ca01042-21a7-4307-8b42-a6c7439c9685
       region: us
       category: marketing
+      notes: 'Checked 2026-12-23: https://www.quad.com/legal/privacy-policy takes requests by a web form or toll-free phone and names no email for them. No email is sent.'
+      sources:
+        - https://www.quad.com/legal/privacy-policy
+      researched: "2026-12-23"
     - id: qualfon
       name: Qualfon
       email: consumerprivacy@qualfon.com
@@ -1602,11 +1660,15 @@ brokers:
       category: marketing
     - id: relpro
       name: Relpro, Inc.
-      email: info@relpro.com
+      email: opt-out@relpro.com
       website: https://www.relpro.com/
       opt_out_url: https://www.relpro.com/opt-out
       region: us
       category: marketing
+      notes: 'Checked 2026-12-23: https://www.relpro.com/privacy-policy names opt-out@relpro.com for requests (was info@relpro.com).'
+      sources:
+        - https://www.relpro.com/privacy-policy
+      researched: "2026-12-23"
     - id: revcontent
       name: Revcontent
       email: privacy@revcontent.com
@@ -1615,11 +1677,14 @@ brokers:
       category: marketing
     - id: reveal-mobile
       name: Reveal Mobile Inc
-      email: info@revealmobile.com
+      email: privacy@revealmobile.com
       website: https://www.revealmobile.com/
       region: us
       category: marketing
-      notes: Privacy policy says mobile in-app data can only be located via IDFA/Android Advertiser ID ("we don't collect any email addresses, names, or phone numbers from mobile apps") - but website-collected data can still be requested via name/email, so NOT recategorized as device-id-only. Email kept. Opt-out URL https://revealmobile.com/ccpa/ returns 404 (2026-10-04) - cleared, needs a current form.
+      notes: 'Privacy policy says mobile in-app data can only be located via IDFA/Android Advertiser ID ("we don''t collect any email addresses, names, or phone numbers from mobile apps") - but website-collected data can still be requested via name/email, so NOT recategorized as device-id-only. Email kept. Opt-out URL https://revealmobile.com/ccpa/ returns 404 (2026-10-04) - cleared, needs a current form. Checked 2026-12-23: https://www.revealmobile.com/privacy names privacy@revealmobile.com for requests (was info@revealmobile.com).'
+      sources:
+        - https://www.revealmobile.com/privacy
+      researched: "2026-12-23"
     - id: revoptimal
       name: Revoptimal, LLC
       email: privacy@revoptimal.com
@@ -1639,10 +1704,15 @@ brokers:
       researched: "2026-12-17"
     - id: round-sky
       name: Round Sky, Inc.
-      email: legal@roundsky.com
+      email: ""
       website: https://www.roundsky.com/
+      opt_out_url: https://www.roundsky.com/privacy-information-request/
       region: us
       category: marketing
+      notes: 'Checked 2026-12-23: https://www.roundsky.com/consumerprivacypolicy.php takes requests by a web form and names no email for them. No email is sent.'
+      sources:
+        - https://www.roundsky.com/consumerprivacypolicy.php
+      researched: "2026-12-23"
     - id: rpm-data-solutions
       name: RPM Data Solutions LLC
       email: privacy@exlservice.com
@@ -1743,11 +1813,15 @@ brokers:
       category: marketing
     - id: stirista
       name: Stirista, LLC
-      email: info@stirista.com
+      email: privacyinfo@stirista.com
       website: https://www.stirista.com/
       opt_out_url: https://unsubscribe.stirista.com/
       region: global
       category: marketing
+      notes: 'Checked 2026-12-23: https://www.stirista.com/privacy-policy/ names privacyinfo@stirista.com for requests (was info@stirista.com).'
+      sources:
+        - https://www.stirista.com/privacy-policy/
+      researched: "2026-12-23"
     - id: 360-media-direct
       name: 360 Media Direct
       email: privacy@360mediadirect.com
@@ -1883,11 +1957,15 @@ brokers:
       category: marketing
     - id: virtual-marketing
       name: Virtual Marketing LLC
-      email: databroker@fusion92.com
+      email: privacy@fusion92.com
       website: https://www.fusion92.com/
       opt_out_url: https://www.fusion92.com/privacy-choices
       region: us
       category: marketing
+      notes: 'Checked 2026-12-23: https://www.fusion92.com/privacy-policy names privacy@fusion92.com for requests (was databroker@fusion92.com).'
+      sources:
+        - https://www.fusion92.com/privacy-policy
+      researched: "2026-12-23"
     - id: visual-visitor
       name: VISUAL VISITOR LLC
       email: privacy@visualvisitor.com
@@ -1908,11 +1986,15 @@ brokers:
       researched: "2026-12-23"
     - id: warmly
       name: Warmly, Inc
-      email: privacy@warmly.ai
+      email: ""
       website: https://www.warmly.ai/
       opt_out_url: https://www.warmly.ai/p/do-not-sell-share-my-data
       region: us
       category: marketing
+      notes: 'Checked 2026-12-23: https://www.warmly.ai/p/privacy-policy takes requests by a web form and names no email for them. No email is sent.'
+      sources:
+        - https://www.warmly.ai/p/privacy-policy
+      researched: "2026-12-23"
     - id: xcelerated-data
       name: Xcelerated Data LLC
       email: privacy@xcelerated.com
@@ -1971,12 +2053,15 @@ brokers:
       notes: From the California and Oregon data-broker registries (2026); contact details as the broker filed them.
     - id: airlines-reporting-corporation
       name: Airlines Reporting Corporation
-      email: legalteam@arccorp.com
+      email: privacy@arccorp.com
       website: https://arccorp.com
       opt_out_url: https://www2.arccorp.com/site-privacy-policy/
       region: global
       category: marketing
-      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+      notes: 'From the California data-broker registry (2026); contact details as the broker filed them. Checked 2026-12-23: https://www2.arccorp.com/site-privacy-policy/ names privacy@arccorp.com for requests (was legalteam@arccorp.com).'
+      sources:
+        - https://www2.arccorp.com/site-privacy-policy/
+      researched: "2026-12-23"
     - id: allant-group-llc
       name: Allant Group, LLC
       email: privacy@allantgroup.com
@@ -1987,12 +2072,15 @@ brokers:
       notes: From the California data-broker registry (2026); contact details as the broker filed them.
     - id: alpine-digital-group-inc
       name: Alpine Digital Group, Inc.
-      email: compliance@alpinedigitalgroup.com
+      email: privacy@mg.alpinedigitalgroup.com
       website: https://alpinedigitalgroup.com
       opt_out_url: https://alpinedigitalgroup.com/privacy-rights
       region: us
       category: marketing
-      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+      notes: 'From the California data-broker registry (2026); contact details as the broker filed them. Checked 2026-12-23: https://selectmypolicy.com/privacypolicy names privacy@mg.alpinedigitalgroup.com for requests (was compliance@alpinedigitalgroup.com).'
+      sources:
+        - https://selectmypolicy.com/privacypolicy
+      researched: "2026-12-23"
     - id: asl-marketing
       name: ASL Marketing
       email: legal@deepsync.com
@@ -2156,12 +2244,15 @@ brokers:
       researched: "2026-11-19"
     - id: dealmachine-operations-inc
       name: DealMachine Operations Inc.
-      email: support@dealmachine.com
+      email: privacy@dealmachine.com
       website: https://dealmachine.com
       opt_out_url: https://privacyrequest.dealmachine.com/remove
       region: us
       category: marketing
-      notes: From the California and Oregon data-broker registries (2026); contact details as the broker filed them.
+      notes: 'From the California and Oregon data-broker registries (2026); contact details as the broker filed them. Checked 2026-12-23: https://dealmachine.com/privacy-policy names privacy@dealmachine.com for requests (was support@dealmachine.com).'
+      sources:
+        - https://dealmachine.com/privacy-policy
+      researched: "2026-12-23"
     - id: deloitte-consulting-llp
       name: Deloitte Consulting LLP
       email: usprivacyquestions@deloitte.com
@@ -2358,20 +2449,26 @@ brokers:
         - US
     - id: kind-skiptracing-inc
       name: Kind Skiptracing, Inc
-      email: compliance@kindskiptracing.com
+      email: support@kindskiptracing.com
       website: https://kindskiptracing.com
       opt_out_url: https://kindskiptracing.com
       region: us
       category: marketing
-      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+      notes: 'From the California data-broker registry (2026); contact details as the broker filed them. Checked 2026-12-23: https://kindskiptracing.com/privacy-policy names support@kindskiptracing.com for requests (was compliance@kindskiptracing.com).'
+      sources:
+        - https://kindskiptracing.com/privacy-policy
+      researched: "2026-12-23"
     - id: kontext-data
       name: Kontext Data
-      email: info@kontextdata.com
+      email: privacy@kontextdata.com
       website: https://kontextdata.com
       opt_out_url: https://www.kontextdata.com
       region: us
       category: marketing
-      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+      notes: 'From the California data-broker registry (2026); contact details as the broker filed them. Checked 2026-12-23: https://kontextdata.com/privacy names privacy@kontextdata.com for requests (was info@kontextdata.com).'
+      sources:
+        - https://kontextdata.com/privacy
+      researched: "2026-12-23"
     - id: lead-enhance-llc
       name: LEAD ENHANCE LLC
       email: info@lead-enhance.com
@@ -2470,12 +2567,15 @@ brokers:
       notes: From the California and Oregon data-broker registries (2026); contact details as the broker filed them.
     - id: neptune-ops-llc
       name: Neptune Ops LLC
-      email: privacy@neptuneops.com
+      email: ""
       website: https://neptuneops.com
       opt_out_url: https://neptuneops.com/privacy-policy
       region: global
       category: marketing
-      notes: From the California and Oregon data-broker registries (2026); contact details as the broker filed them.
+      notes: 'From the California and Oregon data-broker registries (2026); contact details as the broker filed them. Checked 2026-12-23: https://neptuneops.com/privacy-policy takes requests by a web form or phone and names no email for them. No email is sent.'
+      sources:
+        - https://neptuneops.com/privacy-policy
+      researched: "2026-12-23"
     - id: networx-systems-inc
       name: Networx Systems Inc.
       email: privacy@networx.com
@@ -2501,12 +2601,15 @@ brokers:
       notes: From the California and Oregon data-broker registries (2026); contact details as the broker filed them.
     - id: ocean-global-inc
       name: Ocean Global Inc
-      email: global@ocean.io
+      email: privacy@ocean.io
       website: https://ocean.io
       opt_out_url: https://www.ocean.io/privacy
       region: us
       category: marketing
-      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+      notes: 'From the California data-broker registry (2026); contact details as the broker filed them. Checked 2026-12-23: https://ocean.io/privacy names privacy@ocean.io for requests (was global@ocean.io).'
+      sources:
+        - https://ocean.io/privacy
+      researched: "2026-12-23"
     - id: optable-technologies-us-inc
       name: Optable Technologies US Inc.
       email: legal@optable.co
@@ -2593,12 +2696,15 @@ brokers:
       notes: From the California data-broker registry (2026); contact details as the broker filed them.
     - id: quorum-analytics-llc
       name: Quorum Analytics, LLC
-      email: ccpa@quorum.us
+      email: privacy@quorum.us
       website: https://www.quorum.us
       opt_out_url: https://www.quorum.us/privacy-policy/
       region: us
       category: marketing
-      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+      notes: 'From the California data-broker registry (2026); contact details as the broker filed them. Checked 2026-12-23: https://www.quorum.us/privacy-policy/ names privacy@quorum.us for requests (was ccpa@quorum.us).'
+      sources:
+        - https://www.quorum.us/privacy-policy/
+      researched: "2026-12-23"
     - id: qurium-solutions-inc
       name: Qurium Solutions, Inc.
       email: dj.merino@supplier.io
@@ -2649,12 +2755,15 @@ brokers:
       notes: From the California and Oregon data-broker registries (2026); contact details as the broker filed them.
     - id: rushmore-labs-llc
       name: Rushmore Labs, LLC
-      email: privacy@rushmorelabs.com
+      email: ""
       website: https://rushmorelabs.com
-      opt_out_url: https://rushmorelabs.com/
+      opt_out_url: https://privacyportal.onetrust.com/webform/94afa614-d9cb-419b-99f1-20c87afaca7f/15a2d192-b093-4c31-9c0d-359cf4394128
       region: us
       category: marketing
-      notes: From the California and Oregon data-broker registries (2026); contact details as the broker filed them.
+      notes: 'From the California and Oregon data-broker registries (2026); contact details as the broker filed them. Checked 2026-12-23: https://rushmorelabs.com/privacy-policy/ takes requests by a web portal or post and names no email for them. No email is sent.'
+      sources:
+        - https://rushmorelabs.com/privacy-policy/
+      researched: "2026-12-23"
     - id: semantiq-inc
       name: SEMANTIQ INC
       email: privacy-inbox@semantiqhealth.com
@@ -2729,12 +2838,15 @@ brokers:
       notes: From the California data-broker registry (2026); contact details as the broker filed them.
     - id: urban-science-applications-inc
       name: Urban Science Applications, Inc.
-      email: usdatabroker@urbanscience.com
+      email: privacy@urbanscience.com
       website: https://www.urbanscience.com
       opt_out_url: https://www.urbanscience.com/privacy/
       region: global
       category: marketing
-      notes: From the California and Oregon data-broker registries (2026); contact details as the broker filed them.
+      notes: 'From the California and Oregon data-broker registries (2026); contact details as the broker filed them. Checked 2026-12-23: https://www.urbanscience.com/privacy/ names privacy@urbanscience.com for requests (was usdatabroker@urbanscience.com).'
+      sources:
+        - https://www.urbanscience.com/privacy/
+      researched: "2026-12-23"
     - id: versar-data-solutions-inc
       name: Versar Data Solutions Inc
       email: privacy@versium.com
