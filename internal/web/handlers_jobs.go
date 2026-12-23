@@ -109,11 +109,12 @@ func (s *Server) handleAPISendOne(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	if record.Status == history.StatusSent {
+	switch record.Status {
+	case history.StatusSent:
 		_, _ = w.Write([]byte(`<span class="badge badge-success">Sent</span>`))
-	} else if record.Status == history.StatusUnconfirmed {
+	case history.StatusUnconfirmed:
 		_, _ = fmt.Fprintf(w, `<span class="badge badge-warning" title="%s">May have been sent</span>`, template.HTMLEscapeString(record.Error))
-	} else {
+	default:
 		_, _ = fmt.Fprintf(w, `<span class="text-error" title="%s">Failed</span>`, template.HTMLEscapeString(record.Error))
 	}
 }
