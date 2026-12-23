@@ -789,7 +789,9 @@ brokers:
       website: https://atmospherik.ai
       region: us
       category: marketing
-      notes: Registered as a data broker in the Texas registry; address published at https://atmospherik.ai/privacy (2026-12-21).
+      notes: 'Registered as a data broker in the Texas registry; address published at https://atmospherik.ai/privacy (2026-12-21). Scoped 2026-12-23: the policy at https://atmospherik.ai/privacy says it holds data on people in the United States only.'
+      countries:
+        - US
     - id: always-on-data
       name: Always On Data
       email: privacy@alwaysondata.com
@@ -845,6 +847,9 @@ brokers:
       opt_out_url: https://www.achcoop.com/do-not-sell-my-personal-info
       region: us
       category: marketing
+      notes: 'Scoped 2026-12-23: the policy at https://www.achcoop.com/do-not-sell-my-personal-info says it holds data on people in the United States only.'
+      countries:
+        - US
     - id: affinity-answers
       name: AFFINITY ANSWERS CORPORATION
       email: dataprivacy@affinityanswers.com
@@ -859,6 +864,9 @@ brokers:
       opt_out_url: https://www.aidentified.com/delete-my-data
       region: us
       category: marketing
+      notes: 'Scoped 2026-12-23: the policy at https://www.aidentified.com/privacy--policy says it holds data on people in the United States only.'
+      countries:
+        - US
     - id: alc
       name: ALC LLC
       email: privacy.officer@belardiwong.com
@@ -1019,6 +1027,9 @@ brokers:
       opt_out_url: https://www.completemedicallists.com/ccpa.php
       region: us
       category: marketing
+      notes: 'Scoped 2026-12-23: the policy at https://www.completemedicallists.com/privacy.php says it holds data on people in the United States only.'
+      countries:
+        - US
     - id: comscore
       name: Comscore, Inc.
       email: privacy@comscore.com
@@ -1883,6 +1894,9 @@ brokers:
       website: https://www.xcelerated.com/
       region: us
       category: marketing
+      notes: 'Scoped 2026-12-23: the policy at https://xcelerated.com/privacy/ says it holds data on people in the United States only.'
+      countries:
+        - US
     - id: zs-associates
       name: ZS ASSOCIATES Inc
       email: dataprivacy@zs.com
@@ -2308,7 +2322,9 @@ brokers:
       opt_out_url: https://www.proxima.ai
       region: us
       category: marketing
-      notes: From the California and Oregon data-broker registries (2026); contact details as the broker filed them.
+      notes: 'From the California and Oregon data-broker registries (2026); contact details as the broker filed them. Scoped 2026-12-23: the policy at https://www.proxima.ai/privacy says it holds data on people in the United States only.'
+      countries:
+        - US
     - id: kind-skiptracing-inc
       name: Kind Skiptracing, Inc
       email: compliance@kindskiptracing.com
