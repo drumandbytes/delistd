@@ -873,5 +873,7 @@
   "What gets sent": "送信される内容",
   "A shorter list of data brokers whose contact address has been checked. You can switch to the full list later in Settings.": "連絡先を確認済みのデータブローカーに絞った短いリストです。後で設定から全リストに切り替えられます。",
   "Start small: email only the verified list ({} European and worldwide, {} in all)": "まず小規模に: 確認済みリストのみに送信（欧州・全世界 {} 社、全体 {} 社）",
-  "Start small: email only the verified list ({} companies)": "まず小規模に: 確認済みリストのみに送信（{} 社）"
+  "Start small: email only the verified list ({} companies)": "まず小規模に: 確認済みリストのみに送信（{} 社）",
+  "Change regions in Settings": "設定で地域を変更する",
+  "Your region settings email only brokers that handle European or worldwide data. They apply to every profile, including this one outside Europe.": "地域の設定により、欧州または全世界のデータを扱うブローカーにのみ送信されます。この設定は、欧州以外のこのプロフィールを含むすべてのプロフィールに適用されます。"
 }

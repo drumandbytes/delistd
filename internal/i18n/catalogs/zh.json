@@ -873,5 +873,7 @@
   "What gets sent": "发送内容",
   "A shorter list of data brokers whose contact address has been checked. You can switch to the full list later in Settings.": "一份较短的数据经纪商名单，其联系地址已经过核对。之后可在设置中切换到完整名单。",
   "Start small: email only the verified list ({} European and worldwide, {} in all)": "从小范围开始：只发给已核实名单（欧洲和全球 {} 家，共 {} 家）",
-  "Start small: email only the verified list ({} companies)": "从小范围开始：只发给已核实名单（{} 家）"
+  "Start small: email only the verified list ({} companies)": "从小范围开始：只发给已核实名单（{} 家）",
+  "Change regions in Settings": "在设置中更改地区",
+  "Your region settings email only brokers that handle European or worldwide data. They apply to every profile, including this one outside Europe.": "按照您的地区设置，只向处理欧洲或全球数据的经纪商发送邮件。该设置适用于所有个人资料，包括这个欧洲以外的资料。"
 }

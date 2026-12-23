@@ -56,7 +56,7 @@ Many brokers act on the email alone. Others reply with a confirmation link, an o
 - Every company you email receives your name, email address and the other profile details you filled in, including companies that hold nothing ([what each company receives](docs/security.md#what-each-company-receives)).
 - A sent email cannot be recalled.
 - Some replies need you: a confirmation link, a form or an ID request.
-- You choose how wide to go: `options.regions`, `--category`, `--list verified`, `--broker` and `options.minimal_details`. Preview with `--dry-run`. `options.daily_send_limit` only paces the sending.
+- You choose how wide to go (a new EU, EEA or UK setup starts with European and worldwide brokers): `options.regions`, `--category`, `--list verified`, `--broker` and `options.minimal_details`. Preview with `--dry-run`. `options.daily_send_limit` only paces the sending.
 
 ## Install
 

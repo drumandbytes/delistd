@@ -873,5 +873,7 @@
   "What gets sent": "Neler gönderilir",
   "A shorter list of data brokers whose contact address has been checked. You can switch to the full list later in Settings.": "İletişim adresi kontrol edilmiş veri aracılarından oluşan daha kısa bir liste. Daha sonra Ayarlar'dan tam listeye geçebilirsiniz.",
   "Start small: email only the verified list ({} European and worldwide, {} in all)": "Küçük başlayın: yalnızca doğrulanmış listeye gönderin ({} Avrupa ve dünya geneli, toplam {})",
-  "Start small: email only the verified list ({} companies)": "Küçük başlayın: yalnızca doğrulanmış listeye gönderin ({} şirket)"
+  "Start small: email only the verified list ({} companies)": "Küçük başlayın: yalnızca doğrulanmış listeye gönderin ({} şirket)",
+  "Change regions in Settings": "Bölgeleri Ayarlar'dan değiştirin",
+  "Your region settings email only brokers that handle European or worldwide data. They apply to every profile, including this one outside Europe.": "Bölge ayarlarınız yalnızca Avrupa veya dünya çapında veri işleyen aracılara e-posta gönderir. Bu ayarlar, Avrupa dışındaki bu profil dâhil tüm profiller için geçerlidir."
 }

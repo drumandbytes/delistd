@@ -110,3 +110,37 @@ func TestSendGateStartSmall(t *testing.T) {
 		t.Errorf("list = %q, %d brokers loaded", s.getConfig().Options.BrokerList, len(s.brokers().Brokers))
 	}
 }
+
+func TestSendGatePreselectsNarrowedRegions(t *testing.T) {
+	s := gatedServer(t, smtptest.Start(t))
+	cfg := *s.getConfig()
+	cfg.Options.Regions = []string{"eu"}
+	s.config.Store(&cfg)
+
+	p := cfg.GetProfiles()[0]
+	g := s.sendGateFor(&cfg, p)
+	if !g.EUPicked || g.Now != g.Region || g.Total < g.Region {
+		t.Fatalf("gate = %+v", g)
+	}
+	if !g.AskScope {
+		t.Skip("the test list has no US-only broker to choose about")
+	}
+	if rec := post(t, s, "/api/send-gate", url.Values{"scope": {"all"}}); rec.Code != http.StatusSeeOther {
+		t.Fatalf("confirm: %d %s", rec.Code, rec.Body.String())
+	}
+	if r := s.getConfig().Options.Regions; len(r) != 0 {
+		t.Errorf("choosing every broker kept regions %v", r)
+	}
+}
+
+func TestOutsideRegionsWarning(t *testing.T) {
+	cfg := &config.Config{Options: config.Options{Regions: []string{"eu"}}}
+	for country, want := range map[string]bool{"US": true, "Switzerland": true, "Latvia": false, "United Kingdom": false, "IS": false, "": false} {
+		if got := outsideRegions(cfg, country); got != want {
+			t.Errorf("%q: %v, want %v", country, got, want)
+		}
+	}
+	if outsideRegions(&config.Config{}, "US") {
+		t.Error("warned with no region settings")
+	}
+}

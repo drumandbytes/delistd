@@ -873,5 +873,7 @@
   "What gets sent": "Ce qui est envoyé",
   "A shorter list of data brokers whose contact address has been checked. You can switch to the full list later in Settings.": "Une liste plus courte de courtiers en données dont l'adresse de contact a été vérifiée. Vous pourrez passer à la liste complète dans les Paramètres.",
   "Start small: email only the verified list ({} European and worldwide, {} in all)": "Commencer petit : n'écrire qu'à la liste vérifiée ({} européens et mondiaux, {} au total)",
-  "Start small: email only the verified list ({} companies)": "Commencer petit : n'écrire qu'à la liste vérifiée ({} entreprises)"
+  "Start small: email only the verified list ({} companies)": "Commencer petit : n'écrire qu'à la liste vérifiée ({} entreprises)",
+  "Change regions in Settings": "Modifier les régions dans les Paramètres",
+  "Your region settings email only brokers that handle European or worldwide data. They apply to every profile, including this one outside Europe.": "Vos réglages de région n'écrivent qu'aux courtiers qui traitent des données européennes ou mondiales. Ils s'appliquent à tous les profils, y compris celui-ci, hors d'Europe."
 }

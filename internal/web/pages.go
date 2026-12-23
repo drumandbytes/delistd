@@ -13,8 +13,10 @@ import (
 	"strings"
 	"time"
 
+	"github.com/drumandbytes/delistd/internal/broker"
 	"github.com/drumandbytes/delistd/internal/complaint"
 	"github.com/drumandbytes/delistd/internal/config"
+	"github.com/drumandbytes/delistd/internal/dpa"
 	"github.com/drumandbytes/delistd/internal/evidence"
 	"github.com/drumandbytes/delistd/internal/history"
 	"github.com/go-chi/chi/v5"
@@ -168,24 +170,25 @@ func (s *Server) handleBrokers(w http.ResponseWriter, r *http.Request) {
 	cfg := s.getConfig()
 
 	s.renderWithCSRF(w, r, "brokers.html", map[string]interface{}{
-		"Title":         "Data Brokers",
-		"Brokers":       shown,
-		"Limit":         limit,
-		"Filters":       s.brokerFilters(q),
-		"Search":        q.Search,
-		"Category":      q.Category,
-		"Region":        q.Region,
-		"Status":        q.Status,
-		"MissingEmail":  q.MissingEmail,
-		"ShowExcluded":  q.ShowExcluded,
-		"AllCountries":  q.AllCountries,
-		"Total":         s.brokerTotal(),
-		"Filtered":      len(all),
-		"CountryHidden": hidden,
-		"Country":       country,
-		"DailyLimit":    effectiveDailyLimit(cfg),
-		"ManualMode":    cfg != nil && cfg.IsManualSend(),
-		"Gate":          s.sendGateFor(cfg, s.activeProfile(r)),
+		"Title":          "Data Brokers",
+		"Brokers":        shown,
+		"Limit":          limit,
+		"Filters":        s.brokerFilters(q),
+		"Search":         q.Search,
+		"Category":       q.Category,
+		"Region":         q.Region,
+		"Status":         q.Status,
+		"MissingEmail":   q.MissingEmail,
+		"ShowExcluded":   q.ShowExcluded,
+		"AllCountries":   q.AllCountries,
+		"Total":          s.brokerTotal(),
+		"Filtered":       len(all),
+		"CountryHidden":  hidden,
+		"Country":        country,
+		"DailyLimit":     effectiveDailyLimit(cfg),
+		"ManualMode":     cfg != nil && cfg.IsManualSend(),
+		"Gate":           s.sendGateFor(cfg, s.activeProfile(r)),
+		"OutsideRegions": outsideRegions(cfg, s.activeProfile(r).Country),
 	})
 }
 
@@ -449,4 +452,9 @@ func (s *Server) handleComplaintsZip(w http.ResponseWriter, r *http.Request) {
 		}
 		return nil
 	})
+}
+
+// outsideRegions reports a profile outside Europe limited by region settings that are shared with every profile.
+func outsideRegions(cfg *config.Config, profileCountry string) bool {
+	return cfg != nil && broker.EUOnly(cfg.Options.Regions) && profileCountry != "" && !dpa.InGDPRArea(profileCountry)
 }

@@ -23,7 +23,7 @@ options:
   rate_limit_ms: 2000    # pause between emails
   daily_send_limit: 450  # keep under your provider's cap
   # resend_after_days: 180  # re-check brokers that confirmed deletion after this many days
-  # regions: [eu]   # eu or us brokers plus global ones; listing "global" means every broker today; in Delistd 4.0 it no longer does, so leave it out
+  # regions: [eu]   # written by setup for a new EU, EEA or UK profile; applies to every profile. eu or us brokers plus global ones; listing "global" means every broker today; in Delistd 4.0 it no longer does, so leave it out
   # excluded_brokers: [spokeo]
   # excluded_categories: [requires-id]   # brokers that demand an ID document
   # broker_list: verified                # or broker_file: /path/to/your-list.yaml

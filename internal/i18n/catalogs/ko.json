@@ -873,5 +873,7 @@
   "What gets sent": "전송되는 내용",
   "A shorter list of data brokers whose contact address has been checked. You can switch to the full list later in Settings.": "연락처 주소를 확인한 데이터 브로커의 짧은 목록입니다. 나중에 설정에서 전체 목록으로 바꿀 수 있습니다.",
   "Start small: email only the verified list ({} European and worldwide, {} in all)": "작게 시작: 확인된 목록에만 보내기(유럽·전 세계 {}곳, 전체 {}곳)",
-  "Start small: email only the verified list ({} companies)": "작게 시작: 확인된 목록에만 보내기({}곳)"
+  "Start small: email only the verified list ({} companies)": "작게 시작: 확인된 목록에만 보내기({}곳)",
+  "Change regions in Settings": "설정에서 지역 변경",
+  "Your region settings email only brokers that handle European or worldwide data. They apply to every profile, including this one outside Europe.": "지역 설정에 따라 유럽 또는 전 세계 데이터를 다루는 브로커에게만 메일을 보냅니다. 이 설정은 유럽 밖의 이 프로필을 포함해 모든 프로필에 적용됩니다."
 }

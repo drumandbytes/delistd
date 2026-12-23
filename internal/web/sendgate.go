@@ -11,6 +11,7 @@ import (
 
 	"github.com/drumandbytes/delistd/internal/broker"
 	"github.com/drumandbytes/delistd/internal/config"
+	"github.com/drumandbytes/delistd/internal/country"
 	"github.com/drumandbytes/delistd/internal/template"
 )
 
@@ -45,6 +46,8 @@ type sendGate struct {
 	Fields            []string
 	Total, DailyLimit int
 	Region            int  // companies with only European and worldwide brokers
+	Now               int  // companies the current settings reach
+	EUPicked          bool // the settings already say European and worldwide only
 	Choices           bool // the options are shared by all profiles, so only a single profile picks them here
 	AskScope          bool
 	// The verified list, offered as a smaller first send; zero hides the offer.
@@ -63,8 +66,9 @@ func (s *Server) sendGateFor(cfg *config.Config, p config.NamedProfile) *sendGat
 		DailyLimit: effectiveDailyLimit(cfg),
 		Choices:    len(cfg.GetProfiles()) == 1,
 		Minimal:    cfg.Options.MinimalDetails,
+		EUPicked:   broker.EUOnly(cfg.Options.Regions),
 	}
-	for _, b := range s.listBrokers(p.ID, brokerQuery{Status: "eligible"}) {
+	for _, b := range s.listBrokers(p.ID, brokerQuery{Status: "eligible", AnyRegion: g.EUPicked}) {
 		if strings.TrimSpace(b.Email) == "" {
 			continue
 		}
@@ -73,7 +77,13 @@ func (s *Server) sendGateFor(cfg *config.Config, p config.NamedProfile) *sendGat
 			g.Region++
 		}
 	}
-	g.AskScope = g.Choices && regionNoteFor(s.brokers(), cfg, p.Country) != nil && g.Region != g.Total
+	g.Now = g.Total
+	if g.EUPicked {
+		g.Now = g.Region
+	}
+	code, _ := country.Code(p.Country)
+	undecided := regionNoteFor(s.brokers(), cfg, p.Country) != nil || (g.EUPicked && code != "US")
+	g.AskScope = g.Choices && undecided && g.Region != g.Total
 	if g.Choices && s.BrokerOverride == "" && cfg.Options.BrokerFile == "" && !strings.EqualFold(cfg.Options.BrokerList, "verified") {
 		if db, err := broker.LoadList("", "", "verified"); err == nil {
 			g.verified = db
@@ -110,8 +120,11 @@ func (s *Server) handleAPISendGate(w http.ResponseWriter, r *http.Request) {
 		}
 		newCfg := *cfg
 		newCfg.Options.NoticesSeen = append(slices.Clone(newCfg.Options.NoticesSeen), sendGateID(active.ID))
-		if gate.AskScope && scope == "eu" {
-			newCfg.Options.Regions = []string{"eu"}
+		if gate.AskScope {
+			newCfg.Options.Regions = nil
+			if scope == "eu" {
+				newCfg.Options.Regions = []string{"eu"}
+			}
 		}
 		if gate.Choices {
 			newCfg.Options.MinimalDetails = r.FormValue("minimal_details") != ""

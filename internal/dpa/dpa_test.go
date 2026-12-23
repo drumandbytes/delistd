@@ -3,7 +3,10 @@
 
 package dpa
 
-import "testing"
+import (
+	"strings"
+	"testing"
+)
 
 func TestAll(t *testing.T) {
 	all := All()
@@ -73,5 +76,19 @@ func TestDescribeWithoutAcronym(t *testing.T) {
 	}
 	if a := ForCountry("UK"); a == nil || a.Code != "GB" {
 		t.Errorf("UK alias = %+v", a)
+	}
+}
+
+func TestInGDPRArea(t *testing.T) {
+	area := "AT BE BG HR CY CZ DK EE FI FR DE GR HU IS IE IT LV LI LT LU MT NL NO PL PT RO SK SI ES SE GB"
+	for _, c := range strings.Fields(area) {
+		if !InGDPRArea(c) {
+			t.Errorf("%s should be in the GDPR area", c)
+		}
+	}
+	for _, c := range []string{"US", "CH", "BR", "TR", ""} {
+		if InGDPRArea(c) {
+			t.Errorf("%q should not be", c)
+		}
 	}
 }
