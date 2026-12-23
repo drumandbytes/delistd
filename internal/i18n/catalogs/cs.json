@@ -873,5 +873,7 @@
   "What gets sent": "Co se odesílá",
   "A shorter list of data brokers whose contact address has been checked. You can switch to the full list later in Settings.": "Kratší seznam zprostředkovatelů dat s ověřenou kontaktní adresou. Na úplný seznam můžete později přejít v nastavení.",
   "Start small: email only the verified list ({} European and worldwide, {} in all)": "Začněte v malém: jen ověřený seznam ({} evropských a celosvětových, celkem {})",
-  "Start small: email only the verified list ({} companies)": "Začněte v malém: jen ověřený seznam ({} firem)"
+  "Start small: email only the verified list ({} companies)": "Začněte v malém: jen ověřený seznam ({} firem)",
+  "Change regions in Settings": "Změnit regiony v nastavení",
+  "Your region settings email only brokers that handle European or worldwide data. They apply to every profile, including this one outside Europe.": "Vaše nastavení regionů posílá e-maily jen zprostředkovatelům, kteří pracují s evropskými nebo celosvětovými údaji. Platí pro všechny profily, i pro tento mimo Evropu."
 }

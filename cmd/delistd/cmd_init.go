@@ -11,6 +11,7 @@ import (
 
 	"github.com/drumandbytes/delistd/internal/config"
 	"github.com/drumandbytes/delistd/internal/country"
+	"github.com/drumandbytes/delistd/internal/dpa"
 	"github.com/spf13/cobra"
 )
 
@@ -139,6 +140,12 @@ func runInit() error {
 		cfg.Options.RateLimitMs = 2000
 	}
 
+	// A new European setup starts with European and worldwide brokers.
+	narrowed := !updating && dpa.InGDPRArea(me.Country)
+	if narrowed {
+		cfg.Options.Regions = []string{"eu"}
+	}
+
 	// keep profiles added via `profile add` (and the primary one's mail
 	// override); only the primary profile's fields were just entered
 	cfg.Profiles = append([]config.NamedProfile(nil), existing.GetProfiles()...)
@@ -165,6 +172,11 @@ func runInit() error {
 		fmt.Printf("✅ Configuration updated: %s\n", configPath)
 	} else {
 		fmt.Printf("✅ Configuration saved to: %s\n", configPath)
+	}
+	if narrowed {
+		fmt.Println()
+		fmt.Println("Only brokers that handle European or worldwide data will be emailed (options.regions: eu).")
+		fmt.Println("To email every broker: delistd config set options.regions \"\"")
 	}
 	fmt.Println()
 	fmt.Println("Next steps:")

@@ -873,5 +873,7 @@
   "What gets sent": "Что отправляется",
   "A shorter list of data brokers whose contact address has been checked. You can switch to the full list later in Settings.": "Более короткий список брокеров данных с проверенным контактным адресом. Позже можно перейти на полный список в настройках.",
   "Start small: email only the verified list ({} European and worldwide, {} in all)": "Начните с малого: только проверенный список ({} европейских и всемирных, всего {})",
-  "Start small: email only the verified list ({} companies)": "Начните с малого: только проверенный список ({} компаний)"
+  "Start small: email only the verified list ({} companies)": "Начните с малого: только проверенный список ({} компаний)",
+  "Change regions in Settings": "Изменить регионы в настройках",
+  "Your region settings email only brokers that handle European or worldwide data. They apply to every profile, including this one outside Europe.": "По вашим настройкам регионов письма получают только брокеры, работающие с европейскими или общемировыми данными. Настройки действуют для всех профилей, включая этот, за пределами Европы."
 }

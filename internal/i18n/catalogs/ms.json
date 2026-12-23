@@ -873,5 +873,7 @@
   "What gets sent": "Apa yang dihantar",
   "A shorter list of data brokers whose contact address has been checked. You can switch to the full list later in Settings.": "Senarai broker data yang lebih pendek dengan alamat hubungan yang telah disemak. Anda boleh bertukar kepada senarai penuh kemudian dalam Tetapan.",
   "Start small: email only the verified list ({} European and worldwide, {} in all)": "Mula secara kecil: hanya senarai disahkan ({} Eropah dan seluruh dunia, {} kesemuanya)",
-  "Start small: email only the verified list ({} companies)": "Mula secara kecil: hanya senarai disahkan ({} syarikat)"
+  "Start small: email only the verified list ({} companies)": "Mula secara kecil: hanya senarai disahkan ({} syarikat)",
+  "Change regions in Settings": "Tukar wilayah dalam Tetapan",
+  "Your region settings email only brokers that handle European or worldwide data. They apply to every profile, including this one outside Europe.": "Tetapan wilayah anda hanya menghantar kepada broker yang mengendalikan data Eropah atau seluruh dunia. Ia terpakai pada setiap profil, termasuk profil ini di luar Eropah."
 }

@@ -873,5 +873,7 @@
   "What gets sent": "Hva som sendes",
   "A shorter list of data brokers whose contact address has been checked. You can switch to the full list later in Settings.": "En kortere liste over datameglere med kontrollert kontaktadresse. Du kan bytte til hele listen senere i Innstillinger.",
   "Start small: email only the verified list ({} European and worldwide, {} in all)": "Start i det små: skriv bare til den verifiserte listen ({} europeiske og verdensomspennende, {} totalt)",
-  "Start small: email only the verified list ({} companies)": "Start i det små: skriv bare til den verifiserte listen ({} selskaper)"
+  "Start small: email only the verified list ({} companies)": "Start i det små: skriv bare til den verifiserte listen ({} selskaper)",
+  "Change regions in Settings": "Endre regioner i Innstillinger",
+  "Your region settings email only brokers that handle European or worldwide data. They apply to every profile, including this one outside Europe.": "Regioninnstillingene dine sender bare til meglere som behandler europeiske eller verdensomspennende data. De gjelder alle profiler, også denne utenfor Europa."
 }

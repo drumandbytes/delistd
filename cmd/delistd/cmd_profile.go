@@ -9,7 +9,9 @@ import (
 	"os"
 	"strings"
 
+	"github.com/drumandbytes/delistd/internal/broker"
 	"github.com/drumandbytes/delistd/internal/config"
+	"github.com/drumandbytes/delistd/internal/dpa"
 	"github.com/spf13/cobra"
 )
 
@@ -155,7 +157,9 @@ func runProfileAddFlags(f profileFlags) error {
 		return err
 	}
 	configPath := resolveConfigPath()
+	var saved *config.Config
 	if err := config.Update(configPath, func(cfg *config.Config) error {
+		saved = cfg
 		profiles := cfg.GetProfiles()
 		for _, p := range profiles {
 			if strings.EqualFold(p.ID, id) {
@@ -168,6 +172,7 @@ func runProfileAddFlags(f profileFlags) error {
 		return fmt.Errorf("failed to save config: %w", err)
 	}
 	fmt.Printf("✅ Added profile %q\nUse it with: delistd send --profile %s\n", id, id)
+	printOutsideRegionsNote(saved, np.Country)
 	return nil
 }
 
@@ -227,6 +232,7 @@ func runProfileAdd() error {
 
 	fmt.Println()
 	fmt.Printf("✅ Added profile %q\n", id)
+	printOutsideRegionsNote(cfg, np.Country)
 	fmt.Printf("Use it with: delistd send --profile %s\n", id)
 
 	return nil
@@ -413,5 +419,13 @@ func promptAdvertisingIDs(reader *bufio.Reader, existing []config.AdvertisingID)
 		if _, peek := reader.Peek(1); peek != nil { // no more input: give up rather than loop
 			return nil, err
 		}
+	}
+}
+
+// printOutsideRegionsNote warns that the shared region settings also limit a profile outside Europe.
+func printOutsideRegionsNote(cfg *config.Config, profileCountry string) {
+	if broker.EUOnly(cfg.Options.Regions) && profileCountry != "" && !dpa.InGDPRArea(profileCountry) {
+		fmt.Println("Note: options.regions is eu, so this profile is emailed only to brokers that handle European or worldwide data.")
+		fmt.Println("Regions apply to every profile. To email every broker: delistd config set options.regions \"\"")
 	}
 }

@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"github.com/drumandbytes/delistd/internal/config"
+	"github.com/drumandbytes/delistd/internal/dpa"
 	"github.com/drumandbytes/delistd/internal/email"
 )
 
@@ -260,6 +261,10 @@ func (s *Server) handleSetupComplete(w http.ResponseWriter, r *http.Request) {
 			}
 		}
 		cfg = &updated
+	} else if dpa.InGDPRArea(session.Profile.Country) {
+		// A new European setup starts with European and worldwide brokers; the
+		// first-send card offers the rest.
+		cfg.Options.Regions = []string{"eu"}
 	}
 	cfg.Email = session.Email
 	cfg.Options.SendMode = ""

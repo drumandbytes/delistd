@@ -54,6 +54,7 @@ type brokerQuery struct {
 	ShowExcluded bool            // keep excluded brokers, with Excluded set, instead of dropping them
 	AllCountries bool            // keep brokers that only handle other countries than the profile's
 	From         []broker.Broker // list these instead of the loaded ones
+	AnyRegion    bool     // ignore the configured regions
 }
 
 func lowerSet(items []string, trim bool) map[string]bool {
@@ -88,7 +89,9 @@ func (s *Server) listBrokers(profileID string, q brokerQuery) []BrokerWithStatus
 			fields = p.SearchFields()
 		}
 		excludedKeys = lowerSet(cfg.Options.ExcludedBrokers, false) // by ID or by name
-		regions = broker.Set(cfg.Options.Regions)
+		if !q.AnyRegion {
+			regions = broker.Set(cfg.Options.Regions)
+		}
 		manual = cfg.IsManualSend()
 		recheck = cfg.Options.ResendRecheck()
 	}

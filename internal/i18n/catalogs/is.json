@@ -873,5 +873,7 @@
   "What gets sent": "Hvað er sent",
   "A shorter list of data brokers whose contact address has been checked. You can switch to the full list later in Settings.": "Styttri listi yfir gagnamiðlara með yfirfarið netfang. Þú getur skipt yfir á allan listann síðar í stillingum.",
   "Start small: email only the verified list ({} European and worldwide, {} in all)": "Byrjaðu smátt: aðeins staðfesti listinn ({} evrópsk og alþjóðleg, {} alls)",
-  "Start small: email only the verified list ({} companies)": "Byrjaðu smátt: aðeins staðfesti listinn ({} fyrirtæki)"
+  "Start small: email only the verified list ({} companies)": "Byrjaðu smátt: aðeins staðfesti listinn ({} fyrirtæki)",
+  "Change regions in Settings": "Breyta svæðum í stillingum",
+  "Your region settings email only brokers that handle European or worldwide data. They apply to every profile, including this one outside Europe.": "Svæðisstillingarnar þínar senda aðeins á miðlara sem vinna með evrópsk eða alþjóðleg gögn. Þær gilda um alla prófíla, líka þennan utan Evrópu."
 }

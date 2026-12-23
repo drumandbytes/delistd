@@ -67,6 +67,12 @@ func ForCountry(name string) *Authority {
 	return nil
 }
 
+// InGDPRArea reports whether a profile's country is in the EU, the EEA or the UK.
+func InGDPRArea(name string) bool {
+	a := ForCountry(name)
+	return a != nil && (a.Law == "" || a.Code == "GB") // no law field means the GDPR itself
+}
+
 // Describe is a one-line "Authority (ACRONYM) - website" for CLI/report output.
 func (a Authority) Describe() string {
 	if a.Acronym != "" {

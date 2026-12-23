@@ -873,5 +873,7 @@
   "What gets sent": "Kas tiek nosūtīts",
   "A shorter list of data brokers whose contact address has been checked. You can switch to the full list later in Settings.": "Īsāks datu brokeru saraksts, kuru kontaktadrese ir pārbaudīta. Vēlāk iestatījumos varat pāriet uz pilno sarakstu.",
   "Start small: email only the verified list ({} European and worldwide, {} in all)": "Sāciet ar mazumiņu: tikai pārbaudītais saraksts ({} Eiropas un pasaules, kopā {})",
-  "Start small: email only the verified list ({} companies)": "Sāciet ar mazumiņu: tikai pārbaudītais saraksts ({} uzņēmumi)"
+  "Start small: email only the verified list ({} companies)": "Sāciet ar mazumiņu: tikai pārbaudītais saraksts ({} uzņēmumi)",
+  "Change regions in Settings": "Mainīt reģionus iestatījumos",
+  "Your region settings email only brokers that handle European or worldwide data. They apply to every profile, including this one outside Europe.": "Jūsu reģionu iestatījumi sūta e-pastus tikai brokeriem, kas apstrādā Eiropas vai visas pasaules datus. Tie attiecas uz visiem profiliem, arī uz šo ārpus Eiropas."
 }

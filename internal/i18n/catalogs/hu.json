@@ -873,5 +873,7 @@
   "What gets sent": "Mit küld el",
   "A shorter list of data brokers whose contact address has been checked. You can switch to the full list later in Settings.": "Rövidebb lista olyan adatkereskedőkről, akiknek az elérhetőségét ellenőriztük. Később a Beállításokban átválthat a teljes listára.",
   "Start small: email only the verified list ({} European and worldwide, {} in all)": "Kezdje kicsiben: csak az ellenőrzött lista ({} európai és világméretű, összesen {})",
-  "Start small: email only the verified list ({} companies)": "Kezdje kicsiben: csak az ellenőrzött lista ({} cég)"
+  "Start small: email only the verified list ({} companies)": "Kezdje kicsiben: csak az ellenőrzött lista ({} cég)",
+  "Change regions in Settings": "Régiók módosítása a Beállításokban",
+  "Your region settings email only brokers that handle European or worldwide data. They apply to every profile, including this one outside Europe.": "A régióbeállításai alapján csak azok az adatkereskedők kapnak e-mailt, amelyek európai vagy világméretű adatokat kezelnek. Minden profilra érvényesek, erre az Európán kívülire is."
 }

@@ -873,5 +873,7 @@
   "What gets sent": "Što se šalje",
   "A shorter list of data brokers whose contact address has been checked. You can switch to the full list later in Settings.": "Kraći popis posrednika podataka čija je kontaktna adresa provjerena. Na potpuni popis možete prijeći kasnije u postavkama.",
   "Start small: email only the verified list ({} European and worldwide, {} in all)": "Krenite s malim: samo provjereni popis ({} europskih i svjetskih, ukupno {})",
-  "Start small: email only the verified list ({} companies)": "Krenite s malim: samo provjereni popis ({} tvrtki)"
+  "Start small: email only the verified list ({} companies)": "Krenite s malim: samo provjereni popis ({} tvrtki)",
+  "Change regions in Settings": "Promijenite regije u postavkama",
+  "Your region settings email only brokers that handle European or worldwide data. They apply to every profile, including this one outside Europe.": "Vaše postavke regija šalju e-poštu samo posrednicima koji obrađuju europske ili svjetske podatke. Vrijede za svaki profil, uključujući ovaj izvan Europe."
 }

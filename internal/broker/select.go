@@ -80,6 +80,11 @@ func (db *BrokerDatabase) RegionCounts(profileCountry string) (all, eu int) {
 		len(ForCountry(db.Filter([]string{"eu"}, nil, gate), profileCountry))
 }
 
+// EUOnly reports whether the configured regions are just "eu": European and worldwide brokers.
+func EUOnly(regions []string) bool {
+	return len(regions) == 1 && strings.EqualFold(regions[0], "eu")
+}
+
 // Select narrows the list by ID, exact region and category (an empty filter
 // matches everything) and removes the excluded IDs, names and categories.
 func (db *BrokerDatabase) Select(ids, regions, categories, excluded, excludedCategories []string) []Broker {

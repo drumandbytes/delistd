@@ -873,5 +873,7 @@
   "What gets sent": "Τι αποστέλλεται",
   "A shorter list of data brokers whose contact address has been checked. You can switch to the full list later in Settings.": "Μια συντομότερη λίστα μεσιτών δεδομένων με ελεγμένη διεύθυνση επικοινωνίας. Αργότερα μπορείτε να αλλάξετε στην πλήρη λίστα από τις Ρυθμίσεις.",
   "Start small: email only the verified list ({} European and worldwide, {} in all)": "Ξεκινήστε μικρά: μόνο η επαληθευμένη λίστα ({} ευρωπαϊκοί και παγκόσμιοι, {} συνολικά)",
-  "Start small: email only the verified list ({} companies)": "Ξεκινήστε μικρά: μόνο η επαληθευμένη λίστα ({} εταιρείες)"
+  "Start small: email only the verified list ({} companies)": "Ξεκινήστε μικρά: μόνο η επαληθευμένη λίστα ({} εταιρείες)",
+  "Change regions in Settings": "Αλλαγή περιοχών στις Ρυθμίσεις",
+  "Your region settings email only brokers that handle European or worldwide data. They apply to every profile, including this one outside Europe.": "Οι ρυθμίσεις περιοχής στέλνουν μόνο σε μεσίτες που χειρίζονται ευρωπαϊκά ή παγκόσμια δεδομένα. Ισχύουν για κάθε προφίλ, και για αυτό εκτός Ευρώπης."
 }

@@ -42,16 +42,17 @@
         </div>
     </div>
 
+    {{if .OutsideRegions}}<p class="alert alert-warning mb-6" role="note">Your region settings email only brokers that handle European or worldwide data. They apply to every profile, including this one outside Europe. <a href="/settings" class="underline">Change regions in Settings</a></p>{{end}}
     {{with .Gate}}
     <form method="POST" action="/api/send-gate" class="alert alert-warning mb-6">
         <strong class="block">Before your first send</strong>
-        <p class="mt-1" data-t>With these settings Delistd would email {{.Total}} companies, at most {{.DailyLimit}} a day.</p>
+        <p class="mt-1" data-t>With these settings Delistd would email {{.Now}} companies, at most {{.DailyLimit}} a day.</p>
         <p class="mt-1">Not all of them hold your data, and a sent email cannot be taken back.</p>
         {{if .AskScope}}
         <fieldset class="mt-3">
             <legend class="font-medium">Who should get your requests?</legend>
             <label class="flex gap-2 items-start mt-1">
-                <input type="radio" name="scope" value="eu" class="mt-1" required>
+                <input type="radio" name="scope" value="eu" class="mt-1" required{{if .EUPicked}} checked{{end}}>
                 <span data-t>Only brokers that handle European or worldwide data ({{.Region}} companies)</span>
             </label>
             <label class="flex gap-2 items-start mt-1">
