@@ -276,15 +276,31 @@ type regionChoice struct {
 	Checked bool
 }
 
-func regionChoices(cfg *config.Config) []regionChoice {
-	out := make([]regionChoice, len(broker.KnownRegions))
-	for i, n := range broker.KnownRegions {
-		out[i] = regionChoice{Name: n}
-		if cfg != nil {
-			out[i].Checked = slices.Contains(cfg.Options.Regions, n)
+// scopeChoice is one answer to "who should get your requests"; Value is the
+// options.regions it saves, comma separated.
+type scopeChoice struct {
+	Value, Label, Custom string
+	Checked              bool
+}
+
+func scopeChoices(cfg *config.Config) []scopeChoice {
+	current := ""
+	if cfg != nil {
+		current = strings.ToLower(strings.Join(cfg.Options.Regions, ","))
+	}
+	out := []scopeChoice{
+		{Value: "", Label: "Every broker in the list"},
+		{Value: "eu", Label: "Only brokers that handle European or worldwide data"},
+		{Value: "us", Label: "Only brokers that handle US or worldwide data"},
+	}
+	for i := range out {
+		if out[i].Value == current {
+			out[i].Checked = true
+			return out
 		}
 	}
-	return out
+	// a hand-written combination is offered as it is, so saving the form keeps it
+	return append(out, scopeChoice{Value: current, Label: "Keep my own choice:", Custom: strings.ReplaceAll(current, ",", ", "), Checked: true})
 }
 
 type regionNote struct {
@@ -364,7 +380,7 @@ func (s *Server) handleSettingsOptions(w http.ResponseWriter, r *http.Request) {
 		list = ""
 	}
 	var regions []string
-	for _, reg := range r.Form["regions"] {
+	for _, reg := range strings.FieldsFunc(strings.Join(r.Form["regions"], ","), func(c rune) bool { return c == ',' }) {
 		if !slices.Contains(broker.KnownRegions, reg) {
 			fail("Unknown region")
 			return
@@ -487,7 +503,7 @@ func (s *Server) renderSettings(w http.ResponseWriter, r *http.Request, extra ma
 		"BrokerCount": s.brokerTotal(),
 		"OwnBrokers":  ownBrokerCount(),
 		"Templates":   requestTemplates,
-		"Regions":     regionChoices(cfg),
+		"Scopes":      scopeChoices(cfg),
 		"RegionNote":  regionNoteFor(s.brokers(), cfg, s.activeProfile(r).Country),
 		"Passphrase":  s.passphraseView(cfg),
 		"Browser":     browserSettingsView(cfg),

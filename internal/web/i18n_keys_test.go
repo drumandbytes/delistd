@@ -82,6 +82,7 @@ func goFragments() []string {
 	out := []string{
 		`<div class="text-error">Email not configured. Please go back to the email step.</div>`,
 		`<span>Rate limit exceeded. Please wait a moment before sending more emails.</span>`,
+		`<span>Keep my own choice:</span>`,
 		`<span>Broker not found</span>`, `<span>This broker only handles other countries</span>`,
 		`<span>Email not configured. <a href="/setup">Configure now</a></span>`,
 		`<span>Web sending is disabled while options.dry_run is true.</span>`,

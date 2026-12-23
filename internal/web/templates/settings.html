@@ -221,12 +221,12 @@
                     </label>
                     {{range .OptionsAfter}}{{template "partials/opt.html" .}}{{end}}
                     <fieldset>
-                        <legend class="note">Target Regions <span class="text-xs">(none checked, or global checked = all brokers)</span></legend>
-                        <div class="flex gap-4 mt-1">
-                            {{range .Regions}}<label class="flex gap-2 items-center text-secondary uppercase"><input type="checkbox" name="regions" value="{{.Name}}"{{if .Checked}} checked{{end}}> {{.Name}}</label>{{end}}
+                        <legend class="note">Who should get your requests?</legend>
+                        <div class="mt-1">
+                            {{range .Scopes}}<label class="flex gap-2 items-start text-secondary mt-1"><input type="radio" name="regions" value="{{.Value}}" class="mt-1"{{if .Checked}} checked{{end}}> <span>{{.Label}}{{with .Custom}} <span class="uppercase">{{.}}</span>{{end}}</span></label>{{end}}
                         </div>
                         {{if .GlobalRegions}}<p class="alert alert-warning mt-2" role="status">Global is checked together with other regions, which today reaches every broker. In Delistd 4.0 global stops matching every broker, so EU plus global will behave like EU only. Uncheck global if you meant only EU. Global brokers are already included for any region set.</p>{{end}}
-                        {{with .RegionNote}}<p class="note mt-1">For {{.Country}}: {{.All}} brokers with no region checked, {{.EU}} with only EU checked.</p>{{end}}
+                        {{with .RegionNote}}<p class="note mt-1" data-t>For {{.Country}}: {{.All}} brokers in the whole list, {{.EU}} that handle European or worldwide data.</p>{{end}}
                     </fieldset>
                     <button type="submit" class="btn btn-secondary w-full">Save request options</button>
                     {{if .OptionsMessage}}<p class="text-sm {{if .OptionsSuccess}}text-success{{else}}text-error{{end}}">{{.OptionsMessage}}</p>{{end}}

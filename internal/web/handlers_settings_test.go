@@ -442,13 +442,13 @@ func TestSettingsRegionNote(t *testing.T) {
 		s.brokerDB.Store(&broker.BrokerDatabase{Brokers: []broker.Broker{{ID: "a", Region: "us"}, {ID: "b", Region: "eu"}}})
 		return do(t, s, http.MethodGet, "/settings", false).Body.String()
 	}
-	if b := page("GB", nil); !strings.Contains(b, "For United Kingdom:") || !strings.Contains(b, "with only EU checked") {
+	if b := page("GB", nil); !strings.Contains(b, "For United Kingdom:") || !strings.Contains(b, "in the whole list") {
 		t.Error("non-US profile with no regions should get the note")
 	}
-	if strings.Contains(page("US", nil), "with only EU checked") {
+	if strings.Contains(page("US", nil), "in the whole list") {
 		t.Error("US profile should not get the note")
 	}
-	if strings.Contains(page("GB", []string{"eu"}), "with only EU checked") {
+	if strings.Contains(page("GB", []string{"eu"}), "in the whole list") {
 		t.Error("note should vanish once regions are set")
 	}
 }
