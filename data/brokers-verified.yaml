@@ -262,12 +262,12 @@ brokers:
       notes: 'SWEEP-VERIFY 2026-09-13: Confirmed data-broker registration: https://oag.ca.gov/data-broker/registration/186409.'
     - id: spokeo
       name: Spokeo
-      email: ""
+      email: CustomerCare@spokeo.com
       website: https://www.spokeo.com
       opt_out_url: https://www.spokeo.com/optout
       region: us
       category: people-search
-      notes: 'SWEEP-VERIFY 2026-09-13: Confirmed data-broker registration: https://oag.ca.gov/data-broker/registration/186310. Checked 2026-12-23: https://www.spokeo.com/privacy-policy takes requests by a web form or phone and names no email for them. No email is sent.'
+      notes: 'SWEEP-VERIFY 2026-09-13: Confirmed data-broker registration: https://oag.ca.gov/data-broker/registration/186310. Checked 2026-12-23: https://www.spokeo.com/privacy-policy lets EU data subjects request access and erasure at CustomerCare@spokeo.com (section 8(c)); US requests go by web form or phone.'
       sources:
         - https://www.spokeo.com/privacy-policy
       researched: "2026-12-23"
