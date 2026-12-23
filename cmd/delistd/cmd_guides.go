@@ -92,7 +92,6 @@ type guideEntry struct {
 	OptOutURL    string         `json:"opt_out_url,omitempty"`
 	LastChecked  string         `json:"last_checked,omitempty"`
 	Noindex      bool           `json:"noindex,omitempty"`
-	Notes        string         `json:"notes,omitempty"`
 	Law          string         `json:"law,omitempty"` // names the law when neither GDPR nor the CCPA applies (Window "other")
 	NeedsID      bool           `json:"needs_id,omitempty"`
 	Parent       string         `json:"parent,omitempty"`
@@ -242,7 +241,7 @@ func runGuides(dataDir string) error {
 	for _, b := range curated {
 		g := guideEntry{
 			ID: b.ID, Name: b.Name, Region: b.Region, Category: b.Category,
-			Email: b.Email, OptOutURL: b.OptOutURL, Notes: b.Notes,
+			Email: b.Email, OptOutURL: b.OptOutURL,
 			Parent: b.Parent, HQ: b.HQ, Holds: b.Holds, Verification: b.Verification,
 			ResponseTime: b.ResponseTime, Researched: b.Researched, Sources: b.Sources,
 			Related: relatedGuides(b, curated, 5), Noindex: noindexedBrokers[b.ID],
@@ -321,13 +320,12 @@ func runGuides(dataDir string) error {
 		Email    string `json:"email,omitempty"`
 		OptOut   string `json:"opt_out_url,omitempty"`
 		Curated  bool   `json:"curated"`
-		Notes    string `json:"notes,omitempty"`
 	}
 	dir := make([]dirEntry, 0, len(db.Brokers))
 	for _, b := range db.Brokers {
 		dir = append(dir, dirEntry{
 			ID: b.ID, Name: b.Name, Region: b.Region, Category: b.Category,
-			Email: b.Email, OptOut: b.OptOutURL, Curated: hasGuide(b), Notes: b.Notes,
+			Email: b.Email, OptOut: b.OptOutURL, Curated: hasGuide(b),
 		})
 	}
 	slices.SortFunc(dir, func(a, b dirEntry) int { return cmp.Compare(strings.ToLower(a.Name), strings.ToLower(b.Name)) })
