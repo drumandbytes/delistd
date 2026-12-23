@@ -106,3 +106,19 @@ func fillerYAML(extra string) string {
 	b.WriteString(extra)
 	return b.String()
 }
+
+// Vendors that only know device IDs must not be mailed: a name-and-email letter
+// matches nothing there.
+func TestEmbeddedDeviceIDBrokersHaveNoEmail(t *testing.T) {
+	for name, raw := range map[string][]byte{"brokers.yaml": data.BrokersYAML, "brokers-verified.yaml": data.BrokersVerifiedYAML} {
+		db, err := Validate(raw, 1)
+		if err != nil {
+			t.Fatalf("%s: %v", name, err)
+		}
+		for _, b := range db.Brokers {
+			if b.Category == DeviceIDCategory && b.Email != "" {
+				t.Errorf("%s: %s is %s but has an email", name, b.ID, DeviceIDCategory)
+			}
+		}
+	}
+}

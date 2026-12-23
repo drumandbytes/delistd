@@ -895,25 +895,11 @@ brokers:
       opt_out_url: https://privacyportal.onetrust.com/webform/27aa5d67-8136-4a08-ae4b-9860992e2375/f84362ef-6901-4a8c-9a52-e7b06dbb4e6b
       region: us
       category: marketing
-    - id: azira
-      name: AZIRA LLC
-      email: privacy@azira.com
-      website: https://www.azira.com/
-      opt_out_url: https://submit-irm.trustarc.com/services/validation/0a80503b-1d56-4d50-a898-4377a0227dab
-      region: us
-      category: marketing
     - id: bdex
       name: Bdex, LLC
       email: privacy@bdex.com
       website: https://www.bdex.com/
       opt_out_url: https://www.bdex.com/privacy-policy/data-sharing-opt-out/
-      region: us
-      category: marketing
-    - id: beeswax
-      name: Beeswax
-      email: privacy@beeswax.com
-      website: https://www.beeswax.com/
-      opt_out_url: https://optout.prod.bidr.io/optout
       region: us
       category: marketing
     - id: publicnsa
@@ -1163,13 +1149,6 @@ brokers:
       website: https://www.evorra.com/
       region: us
       category: marketing
-    - id: eyeota-pte
-      name: Eyeota Pte Ltd
-      email: privacy@eyeota.com
-      website: https://www.eyeota.com/
-      opt_out_url: https://www.eyeota.com/how-to-opt-out
-      region: us
-      category: marketing
     - id: fifty-technology
       name: Fifty Technology Ltd
       email: privacy@fifty.io
@@ -1219,13 +1198,6 @@ brokers:
       opt_out_url: https://www.fraiser.org/data-request-form
       region: us
       category: marketing
-    - id: freewheel-media
-      name: Freewheel Media Inc
-      email: legalnotices@freewheel.com
-      website: https://www.freewheel.com/
-      opt_out_url: https://www.freewheel.com/do-not-sell-my-information
-      region: us
-      category: marketing
     - id: grassroots-analytics
       name: Grassroots Analytics
       email: operations@grassrootsanalytics.com
@@ -1266,13 +1238,6 @@ brokers:
       email: privacy@hireez.com
       website: https://www.hireez.com/
       opt_out_url: https://app.hireez.com/ownyourdata
-      region: us
-      category: marketing
-    - id: hivestack
-      name: Hivestack, Inc.
-      email: privacy@hivestack.com
-      website: https://www.hivestack.com/
-      opt_out_url: https://perion.com/ccpa/
       region: us
       category: marketing
     - id: i360
@@ -1497,13 +1462,6 @@ brokers:
       website: https://www.opensend.com/
       region: us
       category: marketing
-    - id: openx-technologies
-      name: Openx Technologies, Inc.
-      email: privacy@openx.com
-      website: https://www.openx.com/
-      opt_out_url: https://www.openx.com/privacy-center/browser-opt-out-portal/
-      region: us
-      category: marketing
     - id: orgio
       name: Orgio, Inc.
       email: privacy@theorg.com
@@ -1694,13 +1652,6 @@ brokers:
       email: privacy@scileads.com
       website: https://www.scileads.com/
       opt_out_url: https://scileads.com/opt-out/
-      region: us
-      category: marketing
-    - id: sharethrough
-      name: Sharethrough Inc.
-      email: dataprotection@sharethrough.com
-      website: https://www.sharethrough.com/
-      opt_out_url: https://privacy-center.sharethrough.com/en/do-not-sell-my-personal-information/
       region: us
       category: marketing
     - id: sheerid
@@ -2334,14 +2285,6 @@ brokers:
       region: us
       category: marketing
       notes: From the California and Oregon data-broker registries (2026); contact details as the broker filed them.
-    - id: index-exchange-inc
-      name: Index Exchange Inc.
-      email: privacy@indexexchange.com
-      website: https://www.indexexchange.com
-      opt_out_url: https://www.indexexchange.com/privacy/exchange-platform-privacy-policy/
-      region: global
-      category: marketing
-      notes: From the California data-broker registry (2026); contact details as the broker filed them.
     - id: informa-group-limited
       name: Informa Group Limited
       email: groupdpo@informa.com
@@ -2515,14 +2458,6 @@ brokers:
       website: https://ocean.io
       opt_out_url: https://www.ocean.io/privacy
       region: us
-      category: marketing
-      notes: From the California data-broker registry (2026); contact details as the broker filed them.
-    - id: onfocus-sas
-      name: Onfocus SAS
-      email: dpo@adagio.io
-      website: https://adagio.io
-      opt_out_url: https://adagio.io
-      region: global
       category: marketing
       notes: From the California data-broker registry (2026); contact details as the broker filed them.
     - id: optable-technologies-us-inc
