@@ -54,7 +54,7 @@ type brokerQuery struct {
 	ShowExcluded bool            // keep excluded brokers, with Excluded set, instead of dropping them
 	AllCountries bool            // keep brokers that only handle other countries than the profile's
 	From         []broker.Broker // list these instead of the loaded ones
-	AnyRegion    bool     // ignore the configured regions
+	AnyRegion    bool            // ignore the configured regions
 }
 
 func lowerSet(items []string, trim bool) map[string]bool {
