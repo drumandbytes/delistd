@@ -853,5 +853,6 @@
  "Opens <a/>'s own search page in a new tab. Delistd sends nothing to them.": "Åbner <a/>s egen søgeside i en ny fane. Delistd sender ikke noget til dem.",
  "Searching tells the broker you looked. Your name is in the link and in your browser history.": "Når du søger, får mægleren at vide, at du har kigget. Dit navn står i linket og i din browserhistorik.",
  "Still listed": "Stadig opført",
- "Still-listed checks": "Tjek af \"stadig opført\""
+ "Still-listed checks": "Tjek af \"stadig opført\"",
+  "This is a normal answer. Delistd asks without knowing which companies hold your data. There is nothing for you to do.": "Det er et helt normalt svar. Delistd spørger uden at vide, hvilke virksomheder der har dine data. Du skal ikke gøre noget."
 }

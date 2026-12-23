@@ -853,5 +853,6 @@
  "Opens <a/>'s own search page in a new tab. Delistd sends nothing to them.": "在新标签页中打开 <a/> 自己的搜索页面。Delistd 不会向对方发送任何内容。",
  "Searching tells the broker you looked. Your name is in the link and in your browser history.": "搜索会让经纪商知道您查看过。您的姓名会出现在链接和浏览器历史记录中。",
  "Still listed": "仍被列出",
- "Still-listed checks": "“仍被列出”检查记录"
+ "Still-listed checks": "“仍被列出”检查记录",
+  "This is a normal answer. Delistd asks without knowing which companies hold your data. There is nothing for you to do.": "这是正常的答复。Delistd 在不知道哪些公司持有您数据的情况下发出询问。您无需做任何事。"
 }

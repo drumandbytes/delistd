@@ -853,5 +853,6 @@
  "Opens <a/>'s own search page in a new tab. Delistd sends nothing to them.": "Deschide pagina proprie de căutare a <a/> într-o filă nouă. Delistd nu îi trimite nimic.",
  "Searching tells the broker you looked. Your name is in the link and in your browser history.": "Căutarea îi arată brokerului că ați verificat. Numele dumneavoastră apare în link și în istoricul browserului.",
  "Still listed": "Încă listat",
- "Still-listed checks": "Verificări „încă listat”"
+ "Still-listed checks": "Verificări „încă listat”",
+  "This is a normal answer. Delistd asks without knowing which companies hold your data. There is nothing for you to do.": "Este un răspuns obișnuit. Delistd întreabă fără să știe ce companii vă dețin datele. Nu trebuie să faceți nimic."
 }

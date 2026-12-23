@@ -853,5 +853,6 @@
  "Opens <a/>'s own search page in a new tab. Delistd sends nothing to them.": "Opnar leitarsíðu gagnamiðlarans <a/> í nýjum flipa. Delistd sendir honum ekkert.",
  "Searching tells the broker you looked. Your name is in the link and in your browser history.": "Leitin lætur gagnamiðlarann vita að þú hafir leitað. Nafnið þitt er í tenglinum og í vafraferlinum þínum.",
  "Still listed": "Enn á skrá",
- "Still-listed checks": "Athuganir „enn á skrá“"
+ "Still-listed checks": "Athuganir „enn á skrá“",
+  "This is a normal answer. Delistd asks without knowing which companies hold your data. There is nothing for you to do.": "Þetta er eðlilegt svar. Delistd spyr án þess að vita hvaða fyrirtæki geyma gögnin þín. Þú þarft ekkert að gera."
 }

@@ -853,5 +853,6 @@
  "Opens <a/>'s own search page in a new tab. Delistd sends nothing to them.": "Opent de eigen zoekpagina van <a/> in een nieuw tabblad. Delistd stuurt hun niets.",
  "Searching tells the broker you looked. Your name is in the link and in your browser history.": "Door te zoeken weet de broker dat u hebt gekeken. Uw naam staat in de link en in uw browsergeschiedenis.",
  "Still listed": "Nog vermeld",
- "Still-listed checks": "Controles ‘nog vermeld’"
+ "Still-listed checks": "Controles ‘nog vermeld’",
+  "This is a normal answer. Delistd asks without knowing which companies hold your data. There is nothing for you to do.": "Dit is een normaal antwoord. Delistd vraagt zonder te weten welke bedrijven uw gegevens hebben. U hoeft niets te doen."
 }

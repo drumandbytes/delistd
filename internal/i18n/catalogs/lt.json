@@ -853,5 +853,6 @@
  "Opens <a/>'s own search page in a new tab. Delistd sends nothing to them.": "Naujame skirtuke atveria tarpininko <a/> paieškos puslapį. Delistd jam nieko nesiunčia.",
  "Searching tells the broker you looked. Your name is in the link and in your browser history.": "Paieška tarpininkui parodo, kad ieškojote. Jūsų vardas ir pavardė yra nuorodoje ir naršyklės istorijoje.",
  "Still listed": "Vis dar įrašyta",
- "Still-listed checks": "Patikrinimai „vis dar įrašyta“"
+ "Still-listed checks": "Patikrinimai „vis dar įrašyta“",
+  "This is a normal answer. Delistd asks without knowing which companies hold your data. There is nothing for you to do.": "Tai įprastas atsakymas. Delistd klausia nežinodamas, kurios įmonės turi jūsų duomenų. Jums nieko daryti nereikia."
 }

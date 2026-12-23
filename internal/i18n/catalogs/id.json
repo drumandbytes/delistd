@@ -853,5 +853,6 @@
  "Opens <a/>'s own search page in a new tab. Delistd sends nothing to them.": "Membuka halaman pencarian milik <a/> di tab baru. Delistd tidak mengirim apa pun kepada mereka.",
  "Searching tells the broker you looked. Your name is in the link and in your browser history.": "Broker akan tahu bahwa Anda melakukan pencarian. Nama Anda ada di tautan dan di riwayat browser Anda.",
  "Still listed": "Masih terdaftar",
- "Still-listed checks": "Pemeriksaan “masih terdaftar”"
+ "Still-listed checks": "Pemeriksaan “masih terdaftar”",
+  "This is a normal answer. Delistd asks without knowing which companies hold your data. There is nothing for you to do.": "Ini jawaban yang wajar. Delistd bertanya tanpa tahu perusahaan mana yang menyimpan data Anda. Anda tidak perlu melakukan apa pun."
 }

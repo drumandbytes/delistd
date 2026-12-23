@@ -853,5 +853,6 @@
  "Opens <a/>'s own search page in a new tab. Delistd sends nothing to them.": "Ανοίγει τη σελίδα αναζήτησης του ίδιου του <a/> σε νέα καρτέλα. Το Delistd δεν στέλνει τίποτα στον μεσίτη.",
  "Searching tells the broker you looked. Your name is in the link and in your browser history.": "Η αναζήτηση ενημερώνει τον μεσίτη ότι κοιτάξατε. Το όνομά σας βρίσκεται στον σύνδεσμο και στο ιστορικό του προγράμματος περιήγησής σας.",
  "Still listed": "Εμφανίζεστε ακόμη",
- "Still-listed checks": "Έλεγχοι «εμφανίζεστε ακόμη»"
+ "Still-listed checks": "Έλεγχοι «εμφανίζεστε ακόμη»",
+  "This is a normal answer. Delistd asks without knowing which companies hold your data. There is nothing for you to do.": "Αυτή είναι μια συνηθισμένη απάντηση. Το Delistd ρωτά χωρίς να γνωρίζει ποιες εταιρείες έχουν δεδομένα σας. Δεν χρειάζεται να κάνετε τίποτα."
 }

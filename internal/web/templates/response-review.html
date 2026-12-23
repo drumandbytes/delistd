@@ -58,6 +58,7 @@
                         <dd class="text-primary text-sm">{{percent .Response.Confidence}}</dd>
                     </div>
                 </dl>
+                {{if and (eq .Response.ResponseType "no_data_held") (not .Response.NeedsReview)}}<p class="mt-4 note">This is a normal answer. Delistd asks without knowing which companies hold your data. There is nothing for you to do.</p>{{end}}
                 {{if .Response.NeedsReview}}
                 <p class="mt-4 note">Flagged because the classifier was not sure, or the sender could not be verified (no DMARC or DKIM pass, and no reply to a message Delistd sent). Mark Reviewed clears the flag. For a success or no-data reply it also applies that status to the broker's request; for any other reply it changes nothing else.</p>
                 {{end}}

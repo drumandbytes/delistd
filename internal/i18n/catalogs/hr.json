@@ -853,5 +853,6 @@
  "Opens <a/>'s own search page in a new tab. Delistd sends nothing to them.": "Otvara stranicu za pretraživanje kod posrednika <a/> u novoj kartici. Delistd posredniku ništa ne šalje.",
  "Searching tells the broker you looked. Your name is in the link and in your browser history.": "Pretraživanjem posrednik saznaje da ste tražili svoje podatke. Vaše je ime u poveznici i u povijesti vašeg preglednika.",
  "Still listed": "Još uvijek navedeno",
- "Still-listed checks": "Provjere „još uvijek navedeno”"
+ "Still-listed checks": "Provjere „još uvijek navedeno”",
+  "This is a normal answer. Delistd asks without knowing which companies hold your data. There is nothing for you to do.": "To je uobičajen odgovor. Delistd pita ne znajući koje tvrtke imaju vaše podatke. Ne morate ništa poduzimati."
 }

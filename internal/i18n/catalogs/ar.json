@@ -853,5 +853,6 @@
  "Opens <a/>'s own search page in a new tab. Delistd sends nothing to them.": "يفتح صفحة البحث الخاصة بـ <a/> في علامة تبويب جديدة. لا يرسل Delistd أي شيء إلى الوسيط.",
  "Searching tells the broker you looked. Your name is in the link and in your browser history.": "البحث يُعلِم الوسيط بأنك بحثت. اسمك موجود في الرابط وفي سجل متصفحك.",
  "Still listed": "لا يزال مدرجًا",
- "Still-listed checks": "عمليات التحقق من «لا يزال مدرجًا»"
+ "Still-listed checks": "عمليات التحقق من «لا يزال مدرجًا»",
+  "This is a normal answer. Delistd asks without knowing which companies hold your data. There is nothing for you to do.": "هذا رد عادي. يرسل Delistd الطلبات دون أن يعرف أي الشركات تحتفظ ببياناتك. ليس عليك فعل أي شيء."
 }

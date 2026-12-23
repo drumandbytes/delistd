@@ -853,5 +853,6 @@
  "Opens <a/>'s own search page in a new tab. Delistd sends nothing to them.": "<a/> 自身の検索ページを新しいタブで開きます。Delistd が先方に何かを送信することはありません。",
  "Searching tells the broker you looked. Your name is in the link and in your browser history.": "検索すると、検索したことがブローカーに伝わります。お名前はリンクとブラウザの履歴に残ります。",
  "Still listed": "まだ掲載されている",
- "Still-listed checks": "「まだ掲載されている」の確認"
+ "Still-listed checks": "「まだ掲載されている」の確認",
+  "This is a normal answer. Delistd asks without knowing which companies hold your data. There is nothing for you to do.": "これは通常の返答です。Delistd は、どの会社があなたのデータを持っているかを知らずに問い合わせます。対応は不要です。"
 }
