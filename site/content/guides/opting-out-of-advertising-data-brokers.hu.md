@@ -35,10 +35,16 @@ gyakrabban van ilyen.
   kényszeríti őket, hogy utánanézzenek.
 - Néhányan egy meghatározott űrlap használatát kérik. Kövesse azt.
 
-## Eszköz- és hirdetési azonosítók
+## Eszköz- és hirdetésazonosítók {#device-ids}
 
-A **device-id-only** címkéjű adatkereskedőknél nem az e-mail a hasznos lépés,
-hanem a telefon hirdetési azonosítójának visszaállítása (iOS: Beállítások →
-Adatvédelem és biztonság → Követés / Apple-hirdetések; Android: Beállítások → Adatvédelem →
-Hirdetések), valamint a személyre szabott hirdetések letiltása. A részleteket
-ezek az oldalak ismertetik.
+Egyes hirdetési cégek az Ön telefonját, tévéjét vagy böngészőjét csak egy azonosítószám alapján ismerik. Nincs nevük vagy e-mail-címük, amellyel egyeztethetnének, ezért a Delistd nem küld nekik e-mailt. Magáról az eszközről kell eljárnia, a következő sorrendben.
+
+1. Az adatok törléséhez először nyissa meg a cég alábbi hivatkozását az érintett eszközön vagy böngészőben. Az űrlap ott olvassa ki az azonosítót, vagy a hirdetésazonosítója beírását kéri.
+2. Ezután állítsa le a további követést. iPhone: Beállítások → Adatvédelem és biztonság → Követés, kapcsolja ki az „Appok kérhetik a követést” lehetőséget. Android: Beállítások → Adatvédelem → Hirdetések, törölje a hirdetésazonosítót.
+3. Okostévén kapcsolja ki a hirdetések személyre szabását és a nézési adatok gyűjtését. Böngészőben tiltsa le a harmadik féltől származó sütiket, és törölje a meglévőket.
+
+Ha előbb törli az azonosítót vagy a sütiket, a cég talán már nem találja meg a régi adatokat. Egyes cégek csak leiratkozást kínálnak, törlést nem.
+
+### Cégek
+
+{{< device-id-vendors >}}

@@ -30,9 +30,16 @@ taikomi JAV valstijų įstatymai, tokių puslapių turi vis dažniau.
   bet prašymas vis tiek priverčia juos patikrinti.
 - Keli paprašys naudoti konkrečią formą. Tai ir padarykite.
 
-## Įrenginių / reklamos ID
+## Įrenginio ir reklamos identifikatoriai {#device-ids}
 
-Tarpininkams, pažymėtiems **device-id-only**, naudingas veiksmas yra ne laiškas, o
-telefono reklamos identifikatoriaus atkūrimas (iOS: Nustatymai → Privatumas →
-Sekimas / Apple reklama; Android: Nustatymai → Privatumas → Skelbimai) ir
-reklamos personalizavimo atsisakymas. Išsami informacija yra tuose puslapiuose.
+Kai kurios reklamos įmonės Jūsų telefoną, televizorių ar naršyklę atpažįsta tik pagal identifikacinį numerį. Jos neturi vardo ar el. pašto adreso, pagal kurį galėtų sutikrinti, todėl Delistd joms laiškų nesiunčia. Veikti reikia iš paties įrenginio, tokia tvarka.
+
+1. Kad duomenys būtų ištrinti, pirmiausia atitinkamame įrenginyje ar naršyklėje atverkite toliau pateiktą įmonės nuorodą. Jos forma ten nuskaito identifikatorių arba paprašo įrašyti reklamos ID.
+2. Tada sustabdykite tolesnį sekimą. „iPhone“: Nustatymai → Privatumas ir sauga → Sekimas, išjunkite „Leisti programoms prašyti sekti“. „Android“: Nustatymai → Privatumas → Skelbimai, ištrinkite reklamos ID.
+3. Išmaniajame televizoriuje išjunkite reklamos personalizavimą ir žiūrėjimo duomenis. Naršyklėje blokuokite trečiųjų šalių slapukus ir išvalykite esamus.
+
+Jei pirma ištrinsite ID ar slapukus, įmonė gali neberasti senų duomenų. Kai kurios įmonės siūlo tik atsisakymą, o ne ištrynimą.
+
+### Įmonės
+
+{{< device-id-vendors >}}

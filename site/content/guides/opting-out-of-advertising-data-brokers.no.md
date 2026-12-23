@@ -33,8 +33,16 @@ har stadig oftere en slik side.
   dem likevel til å sjekke.
 - Noen vil be deg bruke et bestemt skjema. Følg det.
 
-## Enhets- og annonserings-ID-er
+## Enhets- og annonse-ID-er {#device-ids}
 
-For meglere merket **device-id-only** er den nyttige handlingen ikke en e-post,
-men å tilbakestille annonserings-ID-en på telefonen din (iOS: Innstillinger → Personvern og
-sikkerhet → Sporing / Apple-annonser; Android: Innstillinger → Personvern → Annonser) og slå av personlig tilpassede annonser. Disse sidene har detaljene.
+Noen annonsefirmaer kjenner telefonen, TV-en eller nettleseren din bare på et ID-nummer. De har verken navn eller e-postadresse å sammenligne med, så Delistd sender dem ikke e-post. Du må handle fra selve enheten, i denne rekkefølgen.
+
+1. For å få data slettet åpner du først firmaets lenke nedenfor på den aktuelle enheten eller nettleseren. Skjemaet leser ID-en der, eller ber deg skrive inn annonse-ID-en.
+2. Stopp deretter videre sporing. iPhone: Innstillinger → Personvern og sikkerhet → Sporing, slå av «Tillat apper å spørre om å spore». Android: Innstillinger → Personvern → Annonser, slett annonse-ID-en.
+3. På en smart-TV slår du av annonsetilpasning og seerdata. I nettleseren blokkerer du informasjonskapsler fra tredjeparter og sletter de eksisterende.
+
+Sletter du ID-en eller informasjonskapslene først, finner firmaet kanskje ikke lenger de gamle dataene. Noen firmaer tilbyr bare reservasjon, ikke sletting.
+
+### Firmaer
+
+{{< device-id-vendors >}}

@@ -96,7 +96,6 @@ guide_type_people_search = "Ιστότοπος αναζήτησης ατόμων
 guide_type_background_check = "Εταιρεία ελέγχου ιστορικού"
 guide_type_financial_b2b = "Φορέας πιστοληπτικής αξιολόγησης ή πάροχος επιχειρηματικών δεδομένων"
 guide_type_requires_id = "Μεσίτης που πρώτα επαληθεύει την ταυτότητα"
-guide_type_device_id_only = "Μεσίτης δεδομένων κινητών και συσκευών"
 guide_law = "Εφαρμοστέο δίκαιο"
 guide_law_eu = "ΕΕ / ΕΟΧ (άρθρο 17 GDPR)"
 guide_law_us = "Ηνωμένες Πολιτείες (CCPA / CPRA και άλλοι νόμοι των πολιτειών)"

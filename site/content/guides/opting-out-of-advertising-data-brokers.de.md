@@ -34,10 +34,16 @@ US-Bundesstaatsgesetze fallen, haben zunehmend eine.
   die Anfrage zwingt sie trotzdem zur Prüfung.
 - Einige verlangen die Nutzung eines bestimmten Formulars. Folgen Sie dem.
 
-## Geräte- und Werbe-IDs
+## Geräte- und Werbe-IDs {#device-ids}
 
-Bei Brokern mit dem Etikett **device-id-only** hilft keine E-Mail, sondern das
-Zurücksetzen der Werbe-ID auf Ihrem Smartphone (iOS: Einstellungen →
-Datenschutz & Sicherheit → Tracking / Apple-Werbung; Android: Einstellungen →
-Datenschutz → Werbung) und das Abschalten personalisierter Werbung. Die
-Details stehen auf diesen Seiten.
+Manche Werbefirmen kennen Ihr Telefon, Ihren Fernseher oder Ihren Browser nur anhand einer Kennnummer. Sie haben weder Namen noch E-Mail-Adresse zum Abgleichen, deshalb schreibt Delistd ihnen keine E-Mails. Sie müssen vom Gerät selbst aus handeln, und zwar in dieser Reihenfolge.
+
+1. Um Daten löschen zu lassen, öffnen Sie zuerst den Link der Firma unten auf dem betreffenden Gerät oder Browser. Das Formular liest die ID dort aus oder bittet Sie, Ihre Werbe-ID einzugeben.
+2. Stoppen Sie danach das weitere Tracking. iPhone: Einstellungen → Datenschutz & Sicherheit → Tracking, „Apps erlauben, Tracking anzufordern“ ausschalten. Android: Einstellungen → Datenschutz → Werbung, Werbe-ID löschen.
+3. Schalten Sie bei einem Smart-TV die Werbepersonalisierung und die Erfassung der Sehgewohnheiten aus. Blockieren Sie im Browser Drittanbieter-Cookies und löschen Sie die vorhandenen.
+
+Wenn Sie ID oder Cookies vorher löschen, kann eine Firma die alten Daten womöglich nicht mehr finden. Manche Firmen bieten nur einen Widerspruch an, keine Löschung.
+
+### Firmen
+
+{{< device-id-vendors >}}

@@ -30,9 +30,16 @@ trang này.
   bạn, nhưng yêu cầu vẫn buộc họ phải kiểm tra.
 - Một vài bên sẽ yêu cầu bạn dùng một biểu mẫu cụ thể. Hãy làm theo.
 
-## ID thiết bị / ID quảng cáo
+## ID thiết bị và ID quảng cáo {#device-ids}
 
-Với các nhà môi giới được gắn thẻ **device-id-only**, việc hữu ích không phải là
-gửi email; mà là đặt lại ID quảng cáo trên điện thoại của bạn (iOS: Cài đặt → Quyền riêng tư & Bảo mật → Theo dõi / Quảng cáo của Apple; Android: Cài đặt → Quyền
-riêng tư → Quảng cáo, nơi mã này gọi là “Mã nhận dạng cho quảng cáo”) và từ chối cá nhân hóa quảng cáo. Các trang đó có hướng dẫn
-chi tiết.
+Một số công ty quảng cáo chỉ nhận biết điện thoại, TV hoặc trình duyệt của quý vị qua một số ID. Họ không có tên hay địa chỉ email để đối chiếu, nên Delistd không gửi email cho họ. Quý vị cần thao tác ngay trên thiết bị, theo thứ tự sau.
+
+1. Để dữ liệu được xóa, trước tiên hãy mở liên kết của công ty bên dưới trên thiết bị hoặc trình duyệt liên quan. Biểu mẫu sẽ đọc ID tại đó hoặc yêu cầu quý vị nhập ID quảng cáo.
+2. Sau đó chặn việc theo dõi tiếp theo. iPhone: Cài đặt → Quyền riêng tư & Bảo mật → Theo dõi, tắt "Cho phép ứng dụng yêu cầu theo dõi". Android: Cài đặt → Quyền riêng tư → Quảng cáo, xóa ID quảng cáo.
+3. Trên TV thông minh, tắt cá nhân hóa quảng cáo và dữ liệu xem. Trong trình duyệt, chặn cookie của bên thứ ba và xóa cookie hiện có.
+
+Nếu quý vị xóa ID hoặc cookie trước, công ty có thể không còn tìm được dữ liệu cũ. Một số công ty chỉ cho phép từ chối, không xóa dữ liệu.
+
+### Công ty
+
+{{< device-id-vendors >}}

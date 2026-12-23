@@ -31,9 +31,16 @@ som omfattas av amerikanska delstatslagar har allt oftare en sådan.
   ingenting är kopplat till ditt namn, men begäran tvingar dem ändå att kontrollera.
 - Några ber dig använda ett särskilt formulär. Följ det.
 
-## Enhets- och reklam-ID:n
+## Enhets- och annons-ID {#device-ids}
 
-För mäklare märkta **device-id-only** är den användbara åtgärden inte ett mejl;
-det är att återställa reklamidentifieraren i din telefon (iOS: Inställningar →
-Integritet och säkerhet → Spårning / Apple-reklam; Android: Inställningar → Integritet →
-Annonser) och välja bort anpassade annonser. Sidorna där har detaljerna.
+Vissa annonsföretag känner bara till din telefon, tv eller webbläsare genom ett ID-nummer. De har varken namn eller e-postadress att jämföra med, så Delistd mejlar dem inte. Du måste agera från själva enheten, i denna ordning.
+
+1. För att få uppgifter raderade öppnar du först företagets länk nedan på den aktuella enheten eller webbläsaren. Formuläret läser ID:t där eller ber dig skriva in ditt annons-ID.
+2. Stoppa sedan fortsatt spårning. iPhone: Inställningar → Integritet och säkerhet → Spårning, stäng av ”Tillåt att appar ber att få spåra”. Android: Inställningar → Integritet → Annonser, radera annons-ID:t.
+3. På en smart-tv stänger du av annonsanpassning och tittardata. I webbläsaren blockerar du tredjepartskakor och rensar de befintliga.
+
+Raderar du ID:t eller kakorna först kanske företaget inte längre hittar de gamla uppgifterna. Vissa företag erbjuder bara att avböja, inte radering.
+
+### Företag
+
+{{< device-id-vendors >}}

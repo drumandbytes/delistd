@@ -32,9 +32,16 @@ fazlasında böyle bir sayfa bulunuyor.
   hiçbir şey olmayabilir; ancak talep yine de onları kontrol etmeye zorlar.
 - Birkaçı belirli bir formu kullanmanızı ister. Ona uyun.
 
-## Cihaz / reklam kimlikleri
+## Cihaz ve reklam kimlikleri {#device-ids}
 
-**device-id-only** olarak etiketlenen aracılar için yararlı eylem bir e-posta
-değildir; telefonunuzdaki reklam kimliğini sıfırlamak (iOS: Ayarlar →
-Gizlilik ve Güvenlik → Takip / Apple'ın Sunduğu Reklamlar; Android: Ayarlar → Gizlilik → Reklamlar)
-ve reklam kişiselleştirmesinden çıkmaktır. Ayrıntılar bu sayfalardadır.
+Bazı reklam şirketleri telefonunuzu, televizyonunuzu veya tarayıcınızı yalnızca bir kimlik numarasıyla tanır. Eşleştirecekleri ad veya e-posta adresi olmadığından Delistd onlara e-posta göndermez. İşlemi cihazın kendisinden, aşağıdaki sırayla yapmanız gerekir.
+
+1. Verilerin silinmesi için önce aşağıdaki şirket bağlantısını ilgili cihazda veya tarayıcıda açın. Formu kimliği orada okur veya reklam kimliğinizi yazmanızı ister.
+2. Ardından sonraki takibi durdurun. iPhone: Ayarlar → Gizlilik ve Güvenlik → İzleme, "Uygulamaların İzleme İstemesine İzin Ver" seçeneğini kapatın. Android: Ayarlar → Gizlilik → Reklamlar, reklam kimliğini silin.
+3. Akıllı televizyonda reklam kişiselleştirmeyi ve izleme verilerini kapatın. Tarayıcıda üçüncü taraf çerezlerini engelleyin ve mevcut olanları temizleyin.
+
+Kimliği veya çerezleri önce silerseniz şirket eski verileri artık bulamayabilir. Bazı şirketler silme değil, yalnızca vazgeçme seçeneği sunar.
+
+### Şirketler
+
+{{< device-id-vendors >}}

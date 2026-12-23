@@ -19,6 +19,16 @@ Heeft Delistd voor een broker geen werkend e-mailadres, kijk dan op de website v
 - Sommige zeggen dat ze u "niet herkennen", omdat ze werken met cookies of apparaat-ID's, niet met uw naam. Draagt u hun trackingidentificatoren niet bij u (bijvoorbeeld omdat u cookies van derden blokkeert), dan is er mogelijk echt niets aan uw naam gekoppeld, maar het verzoek dwingt hen wel om te controleren.
 - Een paar vragen u een specifiek formulier te gebruiken. Volg dat.
 
-## Apparaat- en advertentie-ID's
+## Apparaat- en advertentie-ID's {#device-ids}
 
-Voor brokers met het label **device-id-only** is e-mail niet de nuttigste actie; dat is het resetten van de advertentie-ID op uw telefoon (iOS: Instellingen → Privacy en beveiliging → Tracking / Apple reclame; Android: Instellingen → Privacy → Advertenties) en het uitschakelen van gepersonaliseerde advertenties. Die pagina's bevatten de details.
+Sommige advertentiebedrijven kennen uw telefoon, tv of browser alleen aan een identificatienummer. Ze hebben geen naam of e-mailadres om te vergelijken, dus Delistd stuurt ze geen e-mail. U moet vanaf het apparaat zelf handelen, in deze volgorde.
+
+1. Om gegevens te laten wissen, opent u eerst de link van het bedrijf hieronder op het betreffende apparaat of in de browser. Het formulier leest daar de ID uit, of vraagt u uw advertentie-ID in te voeren.
+2. Stop daarna verdere tracking. iPhone: Instellingen → Privacy en beveiliging → Tracking, schakel 'Apps toestaan te vragen om te tracken' uit. Android: Instellingen → Privacy → Advertenties, verwijder de advertentie-ID.
+3. Schakel op een smart-tv advertentiepersonalisatie en kijkgegevens uit. Blokkeer in de browser cookies van derden en wis de bestaande.
+
+Als u de ID of cookies eerst verwijdert, kan een bedrijf de oude gegevens mogelijk niet meer vinden. Sommige bedrijven bieden alleen een opt-out, geen wissing.
+
+### Bedrijven
+
+{{< device-id-vendors >}}

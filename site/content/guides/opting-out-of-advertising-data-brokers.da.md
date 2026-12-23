@@ -32,9 +32,16 @@ en.
   knyttet til dit navn, men anmodningen tvinger dem stadig til at undersøge det.
 - Nogle få beder dig bruge en bestemt formular. Følg den.
 
-## Enheds- og reklame-id'er
+## Enheds- og annonce-id'er {#device-ids}
 
-For mæglere mærket **device-id-only** er den nyttige handling ikke en e-mail;
-det er at nulstille reklame-id'et på din telefon (iOS: Indstillinger → Anonymitet & sikkerhed
-→ Sporing / Apple-reklamer; Android: Indstillinger → Privatliv → Annoncer)
-og fravælge personlige annoncer. Siderne for de enkelte mæglere har detaljerne.
+Nogle annoncefirmaer kender kun din telefon, dit tv eller din browser på et id-nummer. De har intet navn og ingen e-mailadresse at matche med, så Delistd sender dem ikke e-mails. Du skal handle fra selve enheden, i denne rækkefølge.
+
+1. For at få data slettet skal du først åbne firmaets link nedenfor på den pågældende enhed eller browser. Formularen læser id'et dér eller beder dig indtaste dit annonce-id.
+2. Stop derefter yderligere sporing. iPhone: Indstillinger → Anonymitet & sikkerhed → Sporing, slå "Tillad apps at anmode om at spore" fra. Android: Indstillinger → Privatliv → Annoncer, slet annonce-id'et.
+3. På et smart-tv skal du slå annoncetilpasning og seerdata fra. I en browser skal du blokere tredjepartscookies og slette de eksisterende.
+
+Sletter du id'et eller cookies først, kan firmaet måske ikke længere finde de gamle data. Nogle firmaer tilbyder kun fravalg, ikke sletning.
+
+### Firmaer
+
+{{< device-id-vendors >}}

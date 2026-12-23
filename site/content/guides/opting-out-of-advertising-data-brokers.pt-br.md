@@ -34,10 +34,16 @@ cada vez mais uma.
   pedido os obriga, ainda assim, a verificar.
 - Alguns pedirão que você use um formulário específico. Siga-o.
 
-## Identificadores de dispositivo / publicidade
+## Identificadores de dispositivo e de publicidade {#device-ids}
 
-Para os brokers com a etiqueta **device-id-only**, a ação útil não é um e-mail;
-é redefinir o identificador de publicidade do seu celular (iOS: Ajustes →
-Privacidade e Segurança → Rastreamento / Publicidade da Apple; Android:
-Configurações → Privacidade → Anúncios) e desativar a personalização de
-anúncios. Essas páginas trazem os detalhes.
+Algumas empresas de publicidade conhecem seu telefone, TV ou navegador apenas por um número de identificação. Elas não têm nome nem endereço de e-mail para comparar, por isso o Delistd não envia e-mails a elas. É preciso agir pelo próprio aparelho, nesta ordem.
+
+1. Para que os dados sejam excluídos, abra primeiro o link da empresa abaixo no aparelho ou navegador em questão. O formulário lê o identificador ali ou pede que você digite seu ID de publicidade.
+2. Depois, interrompa o rastreamento. iPhone: Ajustes → Privacidade e Segurança → Rastreamento, desative "Permitir que Apps Solicitem Rastreamento". Android: Configurações → Privacidade → Anúncios, exclua o ID de publicidade.
+3. Em uma smart TV, desative a personalização de anúncios e os dados de visualização. No navegador, bloqueie cookies de terceiros e apague os existentes.
+
+Se você apagar antes o ID ou os cookies, a empresa pode não encontrar mais os dados antigos. Algumas empresas oferecem apenas a desativação, não a exclusão.
+
+### Empresas
+
+{{< device-id-vendors >}}

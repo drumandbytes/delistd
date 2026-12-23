@@ -34,10 +34,16 @@ americane au tot mai des una.
   verifice.
 - Câțiva vă vor cere să folosiți un formular anume. Urmați-l.
 
-## ID-uri de dispozitiv / de publicitate
+## Identificatori de dispozitiv și de publicitate {#device-ids}
 
-Pentru brokerii etichetați **device-id-only**, acțiunea utilă nu este un e-mail;
-este resetarea identificatorului de publicitate de pe telefon (iOS: Configurări →
-Intimitate și securitate → Urmărire / Publicitate Apple; Android: Setări →
-Confidențialitate → Anunțuri) și renunțarea la personalizarea reclamelor.
-Acele pagini conțin detaliile.
+Unele firme de publicitate vă cunosc telefonul, televizorul sau browserul doar după un număr de identificare. Nu au nume sau adresă de e-mail cu care să compare, așa că Delistd nu le trimite e-mailuri. Trebuie să acționați chiar de pe dispozitiv, în această ordine.
+
+1. Pentru ștergerea datelor, deschideți mai întâi linkul firmei de mai jos pe dispozitivul sau browserul în cauză. Formularul citește acolo identificatorul sau vă cere să introduceți ID-ul de publicitate.
+2. Apoi opriți urmărirea ulterioară. iPhone: Configurări → Intimitate și securitate → Urmărire, dezactivați „Permiteți aplicațiilor să solicite urmărirea”. Android: Setări → Confidențialitate → Reclame, ștergeți ID-ul de publicitate.
+3. Pe un televizor inteligent, dezactivați personalizarea reclamelor și datele de vizionare. În browser, blocați cookie-urile terților și ștergeți-le pe cele existente.
+
+Dacă ștergeți mai întâi ID-ul sau cookie-urile, firma s-ar putea să nu mai găsească datele vechi. Unele firme oferă doar renunțarea, nu și ștergerea.
+
+### Firme
+
+{{< device-id-vendors >}}

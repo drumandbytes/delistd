@@ -32,10 +32,16 @@ slíka síðu.
   þínu, en beiðnin neyðir þau samt til að athuga það.
 - Fáein biðja þig um að nota sérstakt eyðublað. Fylgdu því.
 
-## Tækja- og auglýsingaauðkenni
+## Tækja- og auglýsingaauðkenni {#device-ids}
 
-Hjá gagnamiðlurum merktum **device-id-only** er gagnlegasta aðgerðin ekki
-tölvupóstur; hún er að endurstilla auglýsingaauðkennið í símanum þínum (iOS:
-Stillingar → Persónuvernd → Rakning / Apple-auglýsingar; Android: Stillingar →
-Persónuvernd → Auglýsingar) og afþakka sérsniðnar auglýsingar. Á þeim síðum eru
-nánari upplýsingar.
+Sum auglýsingafyrirtæki þekkja símann, sjónvarpið eða vafrann þinn aðeins á auðkennisnúmeri. Þau hafa hvorki nafn né netfang til samanburðar og því sendir Delistd þeim ekki tölvupóst. Þú þarft að bregðast við úr tækinu sjálfu, í þessari röð.
+
+1. Til að fá gögnum eytt skaltu fyrst opna tengil fyrirtækisins hér að neðan í viðkomandi tæki eða vafra. Eyðublaðið les auðkennið þar eða biður þig að slá inn auglýsingaauðkennið.
+2. Stöðvaðu síðan frekari rakningu. iPhone: Stillingar → Persónuvernd og öryggi → Rakning, slökktu á „Leyfa forritum að biðja um rakningu“. Android: Stillingar → Persónuvernd → Auglýsingar, eyddu auglýsingaauðkenninu.
+3. Í snjallsjónvarpi skaltu slökkva á sérsniðnum auglýsingum og áhorfsgögnum. Í vafra skaltu loka á vafrakökur þriðju aðila og hreinsa þær sem fyrir eru.
+
+Ef þú eyðir auðkenninu eða vafrakökunum fyrst er ekki víst að fyrirtækið finni gömlu gögnin. Sum fyrirtæki bjóða aðeins afskráningu, ekki eyðingu.
+
+### Fyrirtæki
+
+{{< device-id-vendors >}}

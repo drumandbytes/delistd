@@ -31,9 +31,16 @@ lakien piiriin kuuluvilla mainontayrityksillä sellainen on yhä useammin.
   mitään, mutta pyyntö pakottaa ne silti tarkistamaan asian.
 - Muutama pyytää käyttämään tiettyä lomaketta. Käytä sitä.
 
-## Laite- ja mainostunnisteet
+## Laite- ja mainostunnisteet {#device-ids}
 
-Välittäjillä, joilla on tunniste **device-id-only**, hyödyllisin toimi ei ole sähköposti
-vaan puhelimen mainostunnisteen nollaaminen (iOS: Asetukset → Tietosuoja ja suojaus →
-Seuranta / Applen mainonta; Android: Asetukset → Yksityisyys → Mainokset) ja
-mainosten personoinnista kieltäytyminen. Näillä sivuilla on tarkemmat ohjeet.
+Jotkin mainosyritykset tuntevat puhelimenne, televisionne tai selaimenne vain tunnistenumeron perusteella. Niillä ei ole nimeä tai sähköpostiosoitetta, johon verrata, joten Delistd ei lähetä niille sähköpostia. Teidän on toimittava itse laitteelta, tässä järjestyksessä.
+
+1. Jos haluatte tietojen poistamista, avatkaa ensin alla oleva yrityksen linkki kyseisellä laitteella tai selaimella. Sen lomake lukee tunnisteen sieltä tai pyytää kirjoittamaan mainostunnisteenne.
+2. Estäkää sitten seuranta jatkossa. iPhone: Asetukset → Tietosuoja ja turvallisuus → Seuranta, poistakaa käytöstä ”Salli appien pyytää lupaa seurata”. Android: Asetukset → Tietosuoja → Mainokset, poistakaa mainostunnus.
+3. Poistakaa älytelevisiosta käytöstä mainosten personointi ja katselutiedot. Estäkää selaimessa kolmannen osapuolen evästeet ja tyhjentäkää nykyiset.
+
+Jos poistatte tunnisteen tai evästeet ensin, yritys ei ehkä enää löydä vanhoja tietoja. Jotkin yritykset tarjoavat vain kieltäytymismahdollisuuden, eivät poistoa.
+
+### Yritykset
+
+{{< device-id-vendors >}}

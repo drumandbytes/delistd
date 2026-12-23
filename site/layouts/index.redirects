@@ -1,3 +1,9 @@
 {{- range hugo.Data.docs_versions.versions }}{{ if .latest -}}
 /docs/ /docs/{{ .slug }}/ 302
 {{ end }}{{ end -}}
+{{/* Device-ID vendors had a guide page each; they now share one section. */}}
+{{- range $id := split "adadapted alphonso azerion-us connatix-native-exchange-inc digicenter exponential-interactive hybrid-theory irys kargo-global loopme magnite matchbook-data mobilewalla mogean outlogic perion pubmatic pulsepoint quadrant-global-pte semasio stackadapt startio tapad videoamp vistar-media xad" " " }}
+{{- range hugo.Sites }}
+{{ .Home.RelPermalink }}brokers/{{ $id }}/ {{ .Home.RelPermalink }}guides/opting-out-of-advertising-data-brokers/#device-ids 301
+{{- end }}
+{{- end }}

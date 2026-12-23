@@ -34,10 +34,16 @@ imajo vse pogosteje.
   da preverijo.
 - Nekateri vas bodo prosili, da uporabite določen obrazec. Uporabite ga.
 
-## ID-ji naprav in oglaševalski ID-ji
+## Identifikatorji naprav in oglaševanja {#device-ids}
 
-Pri posrednikih z oznako **device-id-only** koristno dejanje ni e-pošta,
-temveč ponastavitev oglaševalskega identifikatorja na telefonu (iOS:
-Nastavitve → Zasebnost → Sledenje / Apple Advertising; Android: Nastavitve →
-Zasebnost → Oglasi) in izklop prilagajanja oglasov. Podrobnosti so na teh
-straneh.
+Nekatera oglaševalska podjetja Vaš telefon, televizor ali brskalnik poznajo samo po identifikacijski številki. Nimajo imena ali e-poštnega naslova za primerjavo, zato jim Delistd ne pošilja sporočil. Ukrepati morate z same naprave, v tem vrstnem redu.
+
+1. Za izbris podatkov najprej na zadevni napravi ali v brskalniku odprite spodnjo povezavo podjetja. Obrazec tam prebere identifikator ali Vas prosi, da vpišete oglaševalski ID.
+2. Nato preprečite nadaljnje sledenje. iPhone: Nastavitve → Zasebnost in varnost → Sledenje, izklopite »Dovoli aplikacijam, da zahtevajo sledenje«. Android: Nastavitve → Zasebnost → Oglasi, izbrišite oglaševalski ID.
+3. Na pametnem televizorju izklopite prilagajanje oglasov in podatke o gledanju. V brskalniku blokirajte piškotke tretjih oseb in izbrišite obstoječe.
+
+Če najprej izbrišete ID ali piškotke, podjetje morda starih podatkov ne bo več našlo. Nekatera podjetja ponujajo le odjavo, ne izbrisa.
+
+### Podjetja
+
+{{< device-id-vendors >}}

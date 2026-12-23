@@ -33,9 +33,16 @@ menyediakannya.
   tersebut tetap memaksa mereka untuk memeriksa.
 - Beberapa akan meminta Anda memakai formulir tertentu. Ikuti saja.
 
-## ID perangkat / iklan
+## ID perangkat dan ID iklan {#device-ids}
 
-Untuk broker yang bertanda **device-id-only**, tindakan yang berguna bukanlah
-email; melainkan mengatur ulang ID iklan (pengenal iklan) di ponsel Anda (iOS: Pengaturan →
-Privasi & Keamanan → Pelacakan / Pengiklanan Apple; Android: Pengaturan → Privasi → Iklan)
-dan menolak personalisasi iklan. Halaman-halaman itu memuat detailnya.
+Beberapa perusahaan iklan mengenali telepon, TV, atau peramban Anda hanya dari nomor ID. Mereka tidak memiliki nama atau alamat email untuk dicocokkan, sehingga Delistd tidak mengirimi mereka email. Anda harus bertindak dari perangkat itu sendiri, dengan urutan berikut.
+
+1. Agar data dihapus, pertama buka tautan perusahaan di bawah ini pada perangkat atau peramban yang bersangkutan. Formulirnya membaca ID di sana, atau meminta Anda mengetikkan ID iklan Anda.
+2. Lalu hentikan pelacakan berikutnya. iPhone: Pengaturan → Privasi & Keamanan → Pelacakan, matikan "Izinkan App Meminta untuk Melacak". Android: Setelan → Privasi → Iklan, hapus ID iklan.
+3. Di smart TV, matikan personalisasi iklan dan data tontonan. Di peramban, blokir cookie pihak ketiga dan hapus yang sudah ada.
+
+Jika Anda menghapus ID atau cookie terlebih dahulu, perusahaan mungkin tidak dapat lagi menemukan data lama. Beberapa perusahaan hanya menyediakan opsi berhenti, bukan penghapusan.
+
+### Perusahaan
+
+{{< device-id-vendors >}}

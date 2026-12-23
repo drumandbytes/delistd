@@ -32,9 +32,16 @@ kuriem attiecas ASV štatu likumi, tāda arvien biežāk ir.
   pieprasījums tik un tā liek viņiem pārbaudīt.
 - Daži lūgs izmantot konkrētu veidlapu. Izpildiet to.
 
-## Ierīču / reklāmas ID
+## Ierīces un reklāmas identifikatori {#device-ids}
 
-Brokeriem, kas atzīmēti kā **device-id-only**, noderīgākā darbība nav e-pasts;
-tā ir reklāmas identifikatora atiestatīšana tālrunī (iOS: Settings → Privacy &
-Security → Tracking / Apple Advertising; Android: Iestatījumi → Konfidencialitāte → Reklāmas) un atteikšanās
-no reklāmu personalizēšanas. Sīkāka informācija ir šajās lapās.
+Daži reklāmas uzņēmumi Jūsu tālruni, televizoru vai pārlūkprogrammu pazīst tikai pēc identifikācijas numura. Tiem nav vārda vai e-pasta adreses, ar ko salīdzināt, tāpēc Delistd tiem vēstules nesūta. Jārīkojas no pašas ierīces, šādā secībā.
+
+1. Lai dati tiktu dzēsti, vispirms attiecīgajā ierīcē vai pārlūkprogrammā atveriet tālāk norādīto uzņēmuma saiti. Tā veidlapa identifikatoru nolasa turpat vai lūdz ievadīt Jūsu reklāmas ID.
+2. Pēc tam apturiet turpmāku izsekošanu. iPhone: Iestatījumi → Konfidencialitāte un drošība → Izsekošana, izslēdziet “Atļaut lietotnēm lūgt veikt izsekošanu”. Android: Iestatījumi → Konfidencialitāte → Reklāmas, izdzēsiet reklāmas ID.
+3. Viedtelevizorā izslēdziet reklāmu personalizēšanu un skatīšanās datu vākšanu. Pārlūkprogrammā bloķējiet trešo pušu sīkfailus un notīriet esošos.
+
+Ja vispirms izdzēsīsiet ID vai sīkfailus, uzņēmums, iespējams, vairs nevarēs atrast vecos datus. Daži uzņēmumi piedāvā tikai atteikšanos, nevis dzēšanu.
+
+### Uzņēmumi
+
+{{< device-id-vendors >}}

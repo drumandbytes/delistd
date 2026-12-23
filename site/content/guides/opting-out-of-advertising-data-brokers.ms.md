@@ -30,8 +30,16 @@ undang-undang negeri AS mempunyainya.
   nama anda, tetapi permintaan itu tetap memaksa mereka menyemak.
 - Beberapa akan meminta anda menggunakan borang tertentu. Ikutilah.
 
-## ID peranti / pengiklanan
+## ID peranti dan ID pengiklanan {#device-ids}
 
-Bagi broker yang ditandakan **device-id-only**, tindakan yang berguna bukan e-mel; ia ialah
-menetapkan semula ID pengiklanan pada telefon anda (iOS: Settings → Privacy & Security → Tracking / Apple Advertising; Android: Tetapan → Privasi → Iklan) dan menarik diri daripada
-pemeribadian iklan. Halaman tersebut mempunyai butirannya.
+Sesetengah syarikat pengiklanan mengenali telefon, TV atau pelayar anda hanya melalui nombor ID. Mereka tiada nama atau alamat e-mel untuk dipadankan, jadi Delistd tidak menghantar e-mel kepada mereka. Anda perlu bertindak daripada peranti itu sendiri, mengikut urutan ini.
+
+1. Untuk memadamkan data, mula-mula buka pautan syarikat di bawah pada peranti atau pelayar berkenaan. Borangnya membaca ID di situ, atau meminta anda menaip ID pengiklanan anda.
+2. Kemudian hentikan penjejakan selanjutnya. iPhone: Tetapan → Privasi & Keselamatan → Penjejakan, matikan "Benarkan App Meminta untuk Menjejak". Android: Tetapan → Privasi → Iklan, padamkan ID pengiklanan.
+3. Pada TV pintar, matikan pemperibadian iklan dan data tontonan. Dalam pelayar, sekat kuki pihak ketiga dan kosongkan yang sedia ada.
+
+Jika anda memadamkan ID atau kuki dahulu, syarikat mungkin tidak lagi dapat mencari data lama. Sesetengah syarikat hanya menawarkan pilihan keluar, bukan pemadaman.
+
+### Syarikat
+
+{{< device-id-vendors >}}
