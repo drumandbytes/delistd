@@ -75,7 +75,7 @@ func (db *BrokerDatabase) Filter(regions, excluded, excludedCategories []string)
 // RegionCounts is how many brokers a profile in profileCountry would mail with
 // no regions set versus with only "eu" set (global brokers count in both).
 func (db *BrokerDatabase) RegionCounts(profileCountry string) (all, eu int) {
-	gate := []string{AIProviderCategory} // skipped unless options.ai_providers, see config.AIGate
+	gate := []string{AIProviderCategory, DeviceIDCategory} // see config.DefaultGate
 	return len(ForCountry(db.Filter(nil, nil, gate), profileCountry)),
 		len(ForCountry(db.Filter([]string{"eu"}, nil, gate), profileCountry))
 }

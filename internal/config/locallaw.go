@@ -4,8 +4,6 @@
 package config
 
 import (
-	"strings"
-
 	"github.com/drumandbytes/delistd/internal/broker"
 	"github.com/drumandbytes/delistd/internal/country"
 )
@@ -73,29 +71,32 @@ func LocalLawTemplate(c string) string {
 // AIProviderCategory is the broker category gated by options.ai_providers.
 const AIProviderCategory = broker.AIProviderCategory
 
-// AIGate is the category to skip by default: ai-provider unless the user opted
-// in (options.ai_providers), asked for that category, or named brokers by ID.
-// c may be nil (no config yet): the gate then applies.
-func (c *Config) AIGate(categories, ids []string) []string {
-	if (c != nil && c.Options.AIProviders) || len(ids) > 0 {
+// DefaultGate is the categories to skip by default: ai-provider unless the user
+// opted in (options.ai_providers), and device-id-only. Asking for a category or
+// naming brokers by ID lifts it. c may be nil (no config yet): the gate then applies.
+func (c *Config) DefaultGate(categories, ids []string) []string {
+	if len(ids) > 0 {
 		return nil
 	}
-	for _, cat := range categories {
-		if strings.EqualFold(cat, AIProviderCategory) {
-			return nil
-		}
+	asked := broker.Set(categories)
+	var gate []string
+	if (c == nil || !c.Options.AIProviders) && !asked[AIProviderCategory] {
+		gate = append(gate, AIProviderCategory)
 	}
-	return []string{AIProviderCategory}
+	if !asked[broker.DeviceIDCategory] {
+		gate = append(gate, broker.DeviceIDCategory)
+	}
+	return gate
 }
 
-// SkippedCategories is options.excluded_categories plus the AI gate: what
+// SkippedCategories is options.excluded_categories plus DefaultGate: what
 // every default broker list leaves out.
-// c may be nil, as for AIGate.
+// c may be nil, as for DefaultGate.
 func (c *Config) SkippedCategories(categories, ids []string) []string {
 	if c == nil {
-		return c.AIGate(categories, ids)
+		return c.DefaultGate(categories, ids)
 	}
-	return append(append([]string{}, c.Options.ExcludedCategories...), c.AIGate(categories, ids)...)
+	return append(append([]string{}, c.Options.ExcludedCategories...), c.DefaultGate(categories, ids)...)
 }
 
 // RequestTemplate is the template to send for a profile in country: the
