@@ -70,6 +70,12 @@ func TestRunGuidesData(t *testing.T) {
     region: eu
     category: financial-b2b
     countries: [LV]
+  - id: other-bureau
+    name: Other Bureau
+    email: info@other.example
+    region: eu
+    category: financial-b2b
+    countries: [EE]
 `)
 	out := t.TempDir()
 	if err := runGuides(out); err != nil {
@@ -98,7 +104,7 @@ func TestRunGuidesData(t *testing.T) {
 	if err := json.Unmarshal(raw0, &shared); err != nil {
 		t.Fatal(err)
 	}
-	if m := shared.Merged; len(m) != 1 || m[0].Page != "credit-bureaus" || m[0].Where != "Latvia" || !slices.Equal(m[0].Langs, []string{"lv"}) {
+	if m := shared.Merged; len(m) != 2 || m[0].Where != "Estonia" || m[1].Page != "credit-bureaus" || m[1].Where != "Latvia" || !slices.Equal(m[1].Langs, []string{"lv"}) {
 		t.Errorf("merged = %+v", m)
 	}
 
@@ -136,8 +142,8 @@ func TestRunGuidesData(t *testing.T) {
 			t.Errorf("%s publishes a broker's notes", f)
 		}
 	}
-	if len(dir.Brokers) != 4 {
-		t.Fatalf("directory has %d entries, want 4", len(dir.Brokers))
+	if len(dir.Brokers) != 5 {
+		t.Fatalf("directory has %d entries, want 5", len(dir.Brokers))
 	}
 	byID := map[string]bool{}
 	for _, e := range dir.Brokers {
