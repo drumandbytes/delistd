@@ -20,6 +20,9 @@ a:hover { text-decoration-thickness: 2px; }
 a:active { text-decoration-thickness: 3px; }
 .grid12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); }
 
+.upgrade-note { margin: var(--space-md) 0 0; padding: var(--space-sm) var(--space-md); border-inline-start: 3px solid var(--color-accent); border-radius: var(--radius-input); background-color: var(--color-cotton); color: var(--color-ink); }
+.upgrade-note code { white-space: nowrap; }
+
 /* controls */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 var(--space-lg);
