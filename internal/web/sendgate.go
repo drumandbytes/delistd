@@ -87,7 +87,7 @@ func (s *Server) sendGateFor(cfg *config.Config, p config.NamedProfile) *sendGat
 	if g.Choices && s.BrokerOverride == "" && cfg.Options.BrokerFile == "" && !strings.EqualFold(cfg.Options.BrokerList, "verified") {
 		if db, err := broker.LoadList("", "", "verified"); err == nil {
 			g.verified = db
-			for _, b := range s.listBrokers(p.ID, brokerQuery{Status: "eligible", From: db.Brokers}) {
+			for _, b := range s.listBrokers(p.ID, brokerQuery{Status: "eligible", AnyRegion: g.EUPicked, From: db.Brokers}) {
 				if strings.TrimSpace(b.Email) == "" {
 					continue
 				}
