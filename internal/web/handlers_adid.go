@@ -33,7 +33,7 @@ func (s *Server) addAdIDDraft(data map[string]interface{}, store *history.Store,
 		data["AdIDBlocked"] = "This broker is no longer in the broker list."
 		return
 	}
-	d, err := adidreply.Plan(store, np, resp, *b, label)
+	d, err := adidreply.Plan(store, np, resp, b.For(np.Country), label)
 	if err != nil {
 		data["AdIDBlocked"] = err.Error()
 		return
@@ -71,7 +71,7 @@ func (s *Server) handleAdIDReply(w http.ResponseWriter, r *http.Request) {
 		s.responsePage(w, r, label, "This broker is no longer in the broker list.")
 		return
 	}
-	d, err := adidreply.Plan(store, np, resp, *b, label)
+	d, err := adidreply.Plan(store, np, resp, b.For(np.Country), label)
 	if err != nil {
 		s.responsePage(w, r, label, err.Error())
 		return

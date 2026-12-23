@@ -80,7 +80,7 @@ func runReplyAdID(cmd *cobra.Command, replyID int64, label string, send, reset b
 	if b == nil {
 		return fmt.Errorf("broker %q is not in the broker list", resp.BrokerID)
 	}
-	d, err := adidreply.Plan(store, np, resp, *b, label)
+	d, err := adidreply.Plan(store, np, resp, b.For(np.Country), label)
 	if err != nil {
 		return err
 	}

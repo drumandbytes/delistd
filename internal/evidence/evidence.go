@@ -229,7 +229,11 @@ func Build(
 		b := brokerDB.FindByID(brokerID)
 		if b != nil {
 			be.BrokerName = b.Name
-			be.BrokerEmail = b.Email
+			be.BrokerEmail = b.For(profile.Country).Email
+			// not contactable from here now: show where the request actually went
+			if be.BrokerEmail == "" && b.Email != "" && len(reqs) > 0 {
+				be.BrokerEmail = reqs[0].Email
+			}
 			be.BrokerWebsite = b.Website
 		}
 		if be.BrokerName == "" && len(reqs) > 0 {
