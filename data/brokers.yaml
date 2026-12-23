@@ -422,6 +422,9 @@ brokers:
       opt_out_url: https://www.achcoop.com/do-not-sell-my-personal-info
       region: us
       category: marketing
+      notes: 'Scoped 2026-12-23: the policy at https://www.achcoop.com/do-not-sell-my-personal-info says it holds data on people in the United States only.'
+      countries:
+        - US
     - id: adept-id
       name: Adept Id, Inc.
       email: ""
@@ -488,6 +491,9 @@ brokers:
       opt_out_url: https://www.aidentified.com/delete-my-data
       region: us
       category: marketing
+      notes: 'Scoped 2026-12-23: the policy at https://www.aidentified.com/privacy--policy says it holds data on people in the United States only.'
+      countries:
+        - US
     - id: ais-portfolio-services
       name: AIS Portfolio Services LLC
       email: privacy@aisinfo.com
@@ -1209,7 +1215,9 @@ brokers:
       website: https://www.completemailinglists.com/
       region: us
       category: marketing
-      notes: Opt-out URL https://www.completemailinglists.com/node/3697 returns 404 (2026-10-04) - cleared, needs a current form.
+      notes: 'Opt-out URL https://www.completemailinglists.com/node/3697 returns 404 (2026-10-04) - cleared, needs a current form. Scoped 2026-12-23: the policy at https://www.completemailinglists.com/privacy-policy says it holds data on people in the United States only.'
+      countries:
+        - US
     - id: complete-medical-lists
       name: COMPLETE MEDICAL LISTS Inc
       email: tburnell@completemedicallists.com
@@ -1217,6 +1225,9 @@ brokers:
       opt_out_url: https://www.completemedicallists.com/ccpa.php
       region: us
       category: marketing
+      notes: 'Scoped 2026-12-23: the policy at https://www.completemedicallists.com/privacy.php says it holds data on people in the United States only.'
+      countries:
+        - US
     - id: comscore
       name: Comscore, Inc.
       email: privacy@comscore.com
@@ -4071,7 +4082,9 @@ brokers:
       website: https://salutarydata.com/
       region: us
       category: marketing
-      notes: Opt-out URL https://salutarydata.com/privacy-opt-out-and-disclosure-form/ domain no longer resolves (2026-10-04) - cleared, needs a current form.
+      notes: 'Opt-out URL https://salutarydata.com/privacy-opt-out-and-disclosure-form/ domain no longer resolves (2026-10-04) - cleared, needs a current form. Scoped 2026-12-23: the policy at https://salutarydata.com/privacy-policy/ says it holds data on people in the United States only.'
+      countries:
+        - US
     - id: free-stream-media
       name: Free Stream Media Corp.
       email: ""
@@ -4557,6 +4570,10 @@ brokers:
       opt_out_url: https://alescodata.com/privacy-center/
       region: us
       category: marketing
+      notes: 'Scoped 2026-12-23: the policy at https://alescodata.com/privacy-center/privacy-policy/ says it holds data on people in the United States and Canada only.'
+      countries:
+        - US
+        - CA
     - id: the-data-group
       name: The Data Group
       email: ""
@@ -4980,6 +4997,9 @@ brokers:
       website: https://www.xcelerated.com/
       region: us
       category: marketing
+      notes: 'Scoped 2026-12-23: the policy at https://xcelerated.com/privacy/ says it holds data on people in the United States only.'
+      countries:
+        - US
     - id: xome-leads
       name: Xome Leads LLC
       email: licensing@xome.com
@@ -6055,7 +6075,9 @@ brokers:
       opt_out_url: https://www.proxima.ai
       region: us
       category: marketing
-      notes: From the California and Oregon data-broker registries (2026); contact details as the broker filed them.
+      notes: 'From the California and Oregon data-broker registries (2026); contact details as the broker filed them. Scoped 2026-12-23: the policy at https://www.proxima.ai/privacy says it holds data on people in the United States only.'
+      countries:
+        - US
     - id: innovative-data-services-inc
       name: INNOVATIVE DATA SERVICES INC
       email: privacy@specialistsdata.com
@@ -6369,7 +6391,9 @@ brokers:
       opt_out_url: https://www.pebblepost.com/
       region: us
       category: marketing
-      notes: From the Oregon data-broker registry (2026); contact details as the broker filed them. The registry spelled the website pebbepost.com; corrected to pebblepost.com.
+      notes: 'From the Oregon data-broker registry (2026); contact details as the broker filed them. The registry spelled the website pebbepost.com; corrected to pebblepost.com. Scoped 2026-12-23: the policy at https://www.verastance.com/privacy-policy/ says it holds data on people in the United States only.'
+      countries:
+        - US
     - id: pen-link-ltd
       name: Pen-Link, Ltd.
       email: privacy@penlink.com
@@ -13528,7 +13552,9 @@ brokers:
       website: https://atmospherik.ai
       region: us
       category: marketing
-      notes: Registered as a data broker in the Texas registry; address published at https://atmospherik.ai/privacy (2026-12-21).
+      notes: 'Registered as a data broker in the Texas registry; address published at https://atmospherik.ai/privacy (2026-12-21). Scoped 2026-12-23: the policy at https://atmospherik.ai/privacy says it holds data on people in the United States only.'
+      countries:
+        - US
     - id: always-on-data
       name: Always On Data
       email: privacy@alwaysondata.com
