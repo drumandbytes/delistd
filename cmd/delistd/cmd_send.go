@@ -140,9 +140,15 @@ func profileBrokers(cfg *config.Config, activeProfile config.NamedProfile) ([]br
 	}
 	// Naming brokers with --broker is a deliberate choice (e.g. a past
 	// address in their country), so only the default selection is scoped.
-	if inScope := broker.ForCountry(brokers, activeProfile.Country); len(brokerIDs) == 0 && len(inScope) < len(brokers) {
-		fmt.Printf("Skipping %d broker(s) that only handle other countries than %q.\n", len(brokers)-len(inScope), country.Display(activeProfile.Country))
+	if len(brokerIDs) == 0 {
+		inScope := broker.ForCountry(brokers, activeProfile.Country)
+		if len(inScope) < len(brokers) {
+			fmt.Printf("Skipping %d broker(s) that only handle other countries than %q.\n", len(brokers)-len(inScope), country.Display(activeProfile.Country))
+		}
 		brokers = inScope
+	}
+	for i := range brokers {
+		brokers[i] = brokers[i].For(activeProfile.Country)
 	}
 	if len(brokers) == 0 {
 		fmt.Println("No brokers to process.")

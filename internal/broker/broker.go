@@ -35,6 +35,10 @@ type Broker struct {
 	// 3166-1 alpha-2, e.g. ["DE"]): it holds one market's data and asks not to
 	// be sent requests from elsewhere. Empty means everyone.
 	Countries []string `yaml:"countries,omitempty"`
+	// EmailCountries limits Email to people in these countries, for a broker
+	// whose policy takes email from them only (e.g. EU residents). Everyone
+	// else uses OptOutURL. Empty means the address is for everyone.
+	EmailCountries []string `yaml:"email_countries,omitempty"`
 	// Language is the ISO 639-1 code (e.g. "de") of the language the broker works
 	// in. The gdpr template is sent in it when a gdpr.<code> template exists.
 	Language string `yaml:"language,omitempty"`

@@ -26,22 +26,37 @@ func Set(items []string) map[string]bool {
 // a countries list applies to everyone, and an empty or unrecognised country
 // never hides anything.
 func (b Broker) AppliesTo(profileCountry string) bool {
-	if len(b.Countries) == 0 {
+	return covers(b.Countries, profileCountry)
+}
+
+// For is b as someone in profileCountry may contact it: without its address
+// when EmailCountries leaves that country out.
+func (b Broker) For(profileCountry string) Broker {
+	if !covers(b.EmailCountries, profileCountry) {
+		b.Email = ""
+	}
+	return b
+}
+
+// covers reports whether list includes profileCountry. An empty list, or an
+// empty or unrecognised country, counts as included.
+func covers(list []string, profileCountry string) bool {
+	if len(list) == 0 {
 		return true
 	}
 	code, ok := country.Code(profileCountry)
 	if !ok {
 		return true
 	}
-	return slices.ContainsFunc(b.Countries, func(c string) bool { return strings.EqualFold(strings.TrimSpace(c), code) })
+	return slices.ContainsFunc(list, func(c string) bool { return strings.EqualFold(strings.TrimSpace(c), code) })
 }
 
-// ForCountry keeps the brokers that apply to profileCountry.
+// ForCountry keeps the brokers that apply to profileCountry, each as For returns it.
 func ForCountry(brokers []Broker, profileCountry string) []Broker {
 	kept := make([]Broker, 0, len(brokers))
 	for _, b := range brokers {
 		if b.AppliesTo(profileCountry) {
-			kept = append(kept, b)
+			kept = append(kept, b.For(profileCountry))
 		}
 	}
 	return kept

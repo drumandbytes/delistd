@@ -42,7 +42,7 @@ func (s *Server) letterFor(p config.NamedProfile, b broker.Broker) mail.Letter {
 // user can copy it, open it in their mail client, and mark it sent.
 func (s *Server) handleBrokerEmail(w http.ResponseWriter, r *http.Request) {
 	brokerID := chi.URLParam(r, "brokerID")
-	b := s.brokers().FindByID(brokerID)
+	b := s.brokerFor(r, brokerID)
 	// No country check: opening this page for a broker names it.
 	if b == nil {
 		http.NotFound(w, r)
@@ -83,7 +83,7 @@ func (s *Server) handleBrokerEmail(w http.ResponseWriter, r *http.Request) {
 // refreshed status badge (mirrors the exclude/include HTMX handlers).
 func (s *Server) handleAPIMarkSent(w http.ResponseWriter, r *http.Request) {
 	brokerID := chi.URLParam(r, "brokerID")
-	b := s.brokers().FindByID(brokerID)
+	b := s.brokerFor(r, brokerID)
 	if b == nil {
 		http.Error(w, "Broker not found", http.StatusNotFound)
 		return

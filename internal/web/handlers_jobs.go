@@ -32,7 +32,7 @@ func (s *Server) handleAPISendOne(w http.ResponseWriter, r *http.Request) {
 
 	brokerID := chi.URLParam(r, "brokerID")
 
-	br := s.brokers().FindByID(brokerID)
+	br := s.brokerFor(r, brokerID)
 	if br == nil {
 		writeFragment(w, http.StatusNotFound, `<span class="text-error">Broker not found</span>`)
 		return
