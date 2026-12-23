@@ -15,7 +15,7 @@ Ja. Verktyget, mäklarlistan och dokumentationen har MIT-licens. [Betald install
 
 ### Vart tar mina uppgifter vägen?
 
-Dina uppgifter stannar på din dator. Begäranden skickas från ditt e-postkonto till mäklarna. Ingenting skickas till Delistd-projektet: inget konto, ingen synkronisering, ingen telemetri. På [integritetssidan](/sv/privacy/) finns detaljerna.
+Dina uppgifter stannar på din dator tills du skickar dem till en mäklare. Begäranden skickas från ditt e-postkonto till mäklarna. Ingenting skickas till Delistd-projektet: inget konto, ingen synkronisering, ingen telemetri. På [integritetssidan](/sv/privacy/) finns detaljerna.
 
 ### Måste jag vara tekniskt kunnig?
 

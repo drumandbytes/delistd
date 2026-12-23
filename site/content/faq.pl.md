@@ -15,7 +15,7 @@ Tak. Narzędzie, lista brokerów i dokumentacja są objęte licencją MIT. [Pła
 
 ### Dokąd trafiają moje dane?
 
-Dane zostają na komputerze użytkownika. Wnioski trafiają z jego poczty do brokerów. Nic nie jest wysyłane do projektu Delistd: bez konta, bez synchronizacji, bez telemetrii. Szczegóły znajdują się na [stronie o prywatności](/pl/privacy/).
+Dane zostają na komputerze użytkownika, dopóki nie wyśle ich do brokera. Wnioski trafiają z jego poczty do brokerów. Nic nie jest wysyłane do projektu Delistd: bez konta, bez synchronizacji, bez telemetrii. Szczegóły znajdują się na [stronie o prywatności](/pl/privacy/).
 
 ### Czy muszę znać się na technice?
 

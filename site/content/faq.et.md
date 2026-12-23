@@ -15,7 +15,7 @@ Jah. Tööriist, vahendajate nimekiri ja dokumentatsioon on MIT-litsentsiga. [Ta
 
 ### Kuhu mu andmed lähevad?
 
-Teie andmed jäävad teie arvutisse. Taotlused lähevad teie postikontolt vahendajatele. Delistdi projektile ei lähe midagi: kontot ei ole, sünkroonimist ei ole, telemeetriat ei ole. [Privaatsuslehel](/et/privacy/) on üksikasjad.
+Teie andmed jäävad teie arvutisse, kuni saadate need vahendajale. Taotlused lähevad teie postikontolt vahendajatele. Delistdi projektile ei lähe midagi: kontot ei ole, sünkroonimist ei ole, telemeetriat ei ole. [Privaatsuslehel](/et/privacy/) on üksikasjad.
 
 ### Kas pean olema tehniline?
 

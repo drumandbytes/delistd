@@ -15,7 +15,7 @@ Có. Công cụ, danh sách nhà môi giới và tài liệu đều được c�
 
 ### Dữ liệu của tôi đi đâu?
 
-Thông tin của bạn nằm trên máy tính của bạn. Các yêu cầu đi từ tài khoản thư của bạn đến các nhà môi giới. Không có gì được gửi đến dự án Delistd: không tài khoản, không đồng bộ, không telemetry. [Trang quyền riêng tư](/vi/privacy/) có thông tin chi tiết.
+Thông tin của bạn nằm trên máy tính của bạn cho đến khi bạn gửi cho một nhà môi giới. Các yêu cầu đi từ tài khoản thư của bạn đến các nhà môi giới. Không có gì được gửi đến dự án Delistd: không tài khoản, không đồng bộ, không telemetry. [Trang quyền riêng tư](/vi/privacy/) có thông tin chi tiết.
 
 ### Tôi có cần biết kỹ thuật không?
 

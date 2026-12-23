@@ -15,7 +15,7 @@ Da. Instrumentul, lista de brokeri și documentația au licență MIT. [Ajutorul
 
 ### Unde ajung datele mele?
 
-Datele dvs. rămân pe computerul dvs. Cererile pleacă din contul dvs. de e-mail către brokeri. Nimic nu ajunge la proiectul Delistd: fără cont, fără sincronizare, fără telemetrie. [Pagina de confidențialitate](/ro/privacy/) conține detaliile.
+Datele dvs. rămân pe computerul dvs. până când le trimiteți unui broker. rămân pe computerul dvs. Cererile pleacă din contul dvs. de e-mail către brokeri. Nimic nu ajunge la proiectul Delistd: fără cont, fără sincronizare, fără telemetrie. [Pagina de confidențialitate](/ro/privacy/) conține detaliile.
 
 ### Trebuie să fiu specialist în informatică?
 

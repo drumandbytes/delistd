@@ -15,7 +15,7 @@ Yes. The tool, the broker list and the docs are MIT licensed. [Paid setup help](
 
 ### Where does my data go?
 
-Your details stay on your computer. The requests go from your mail account to the brokers. Nothing goes to the Delistd project: no account, no sync, no telemetry. The [privacy page](/privacy/) has the details.
+Your details stay on your computer until you send them to a broker. The requests go from your mail account to the brokers. Nothing goes to the Delistd project: no account, no sync, no telemetry. The [privacy page](/privacy/) has the details.
 
 ### Do I need to be technical?
 

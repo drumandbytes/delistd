@@ -15,7 +15,7 @@ Taip. Įrankis, tarpininkų sąrašas ir dokumentacija licencijuoti pagal MIT li
 
 ### Kur keliauja mano duomenys?
 
-Jūsų duomenys lieka jūsų kompiuteryje. Prašymai iš jūsų pašto paskyros keliauja tarpininkams. Delistd projektui nesiunčiama nieko: jokios paskyros, jokios sinchronizacijos, jokios telemetrijos. Daugiau informacijos rasite [privatumo puslapyje](/lt/privacy/).
+Jūsų duomenys lieka jūsų kompiuteryje, kol neišsiunčiate jų tarpininkui. Prašymai iš jūsų pašto paskyros keliauja tarpininkams. Delistd projektui nesiunčiama nieko: jokios paskyros, jokios sinchronizacijos, jokios telemetrijos. Daugiau informacijos rasite [privatumo puslapyje](/lt/privacy/).
 
 ### Ar reikia išmanyti techniką?
 

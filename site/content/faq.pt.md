@@ -15,7 +15,7 @@ Sim. A ferramenta, a lista de corretores e a documentação têm licença MIT. A
 
 ### Para onde vão os meus dados?
 
-Os seus dados ficam no seu computador. Os pedidos seguem da sua conta de e-mail para os corretores. Nada vai para o projeto Delistd: sem conta, sem sincronização, sem telemetria. A [página de privacidade](/pt/privacy/) tem os pormenores.
+Os seus dados ficam no seu computador até os enviar a um corretor. Os pedidos seguem da sua conta de e-mail para os corretores. Nada vai para o projeto Delistd: sem conta, sem sincronização, sem telemetria. A [página de privacidade](/pt/privacy/) tem os pormenores.
 
 ### Preciso de conhecimentos técnicos?
 

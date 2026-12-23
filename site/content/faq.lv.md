@@ -15,7 +15,7 @@ Jā. Rīks, brokeru saraksts un dokumentācija ir licencēti ar MIT licenci. [Ma
 
 ### Kur nonāk mani dati?
 
-Jūsu dati paliek jūsu datorā. Pieprasījumi no jūsu pasta konta nonāk pie brokeriem. Delistd projektam netiek nosūtīts nekas: nav konta, sinhronizācijas un telemetrijas. [Privātuma lapā](/lv/privacy/) ir sīkāka informācija.
+Jūsu dati paliek jūsu datorā, līdz jūs tos nosūtāt brokerim. Pieprasījumi no jūsu pasta konta nonāk pie brokeriem. Delistd projektam netiek nosūtīts nekas: nav konta, sinhronizācijas un telemetrijas. [Privātuma lapā](/lv/privacy/) ir sīkāka informācija.
 
 ### Vai man jābūt tehniski zinošam?
 

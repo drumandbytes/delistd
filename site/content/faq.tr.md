@@ -15,7 +15,7 @@ Evet. Araç, aracı listesi ve belgeler MIT lisanslıdır. [Ücretli kurulum yar
 
 ### Verilerim nereye gidiyor?
 
-Bilgileriniz bilgisayarınızda kalır. Talepler posta hesabınızdan aracılara gider. Delistd projesine hiçbir şey gitmez: hesap yok, eşitleme yok, telemetri yok. [Gizlilik sayfasında](/tr/privacy/) ayrıntılar var.
+Bilgileriniz, siz onları bir aracıya gönderene kadar bilgisayarınızda kalır. Talepler posta hesabınızdan aracılara gider. Delistd projesine hiçbir şey gitmez: hesap yok, eşitleme yok, telemetri yok. [Gizlilik sayfasında](/tr/privacy/) ayrıntılar var.
 
 ### Teknik biri olmam gerekiyor mu?
 

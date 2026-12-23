@@ -15,7 +15,7 @@ Igen. Az eszköz, az adatkereskedői lista és a dokumentáció MIT licenc alatt
 
 ### Hová kerülnek az adataim?
 
-Az adatai a számítógépén maradnak. A kérelmek az Ön postafiókjából mennek az adatkereskedőkhöz. A Delistd projekthez semmi nem kerül: nincs fiók, nincs szinkronizálás, nincs telemetria. A részleteket az [adatvédelmi oldalon](/hu/privacy/) találja.
+Az adatai a számítógépén maradnak, amíg el nem küldi őket egy adatkereskedőnek. A kérelmek az Ön postafiókjából mennek az adatkereskedőkhöz. A Delistd projekthez semmi nem kerül: nincs fiók, nincs szinkronizálás, nincs telemetria. A részleteket az [adatvédelmi oldalon](/hu/privacy/) találja.
 
 ### Kell hozzá műszaki tudás?
 
