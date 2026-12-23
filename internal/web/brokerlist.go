@@ -9,7 +9,6 @@ import (
 	"time"
 
 	"github.com/drumandbytes/delistd/internal/broker"
-	"github.com/drumandbytes/delistd/internal/config"
 	"github.com/drumandbytes/delistd/internal/history"
 )
 
@@ -178,14 +177,13 @@ func (s *Server) countryHidden(profileID string) (n int, country string) {
 }
 
 // brokerTotal is the broker count the pages show: the whole list minus the
-// ai-provider brokers while options.ai_providers is off.
+// categories skipped by default.
 func (s *Server) brokerTotal() int {
 	n := len(s.brokers().Brokers)
-	if len(s.getConfig().AIGate(nil, nil)) > 0 {
-		for _, b := range s.brokers().Brokers {
-			if strings.EqualFold(b.Category, config.AIProviderCategory) {
-				n--
-			}
+	gate := broker.Set(s.getConfig().DefaultGate(nil, nil))
+	for _, b := range s.brokers().Brokers {
+		if gate[strings.ToLower(b.Category)] {
+			n--
 		}
 	}
 	return n

@@ -101,7 +101,7 @@ func (s *Service) listTasks(_ context.Context, in listInput) (map[string]any, er
 	if err != nil {
 		return nil, err
 	}
-	all, err := s.tasks(p, &broker.BrokerDatabase{Brokers: db.Filter(nil, nil, cfg.AIGate(nil, nil))}) // form tasks of gated brokers stay out
+	all, err := s.tasks(p, &broker.BrokerDatabase{Brokers: db.Filter(nil, nil, cfg.DefaultGate(nil, nil))}) // form tasks of gated brokers stay out
 	if err != nil {
 		return nil, err
 	}

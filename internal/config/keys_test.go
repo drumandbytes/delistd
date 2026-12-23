@@ -157,38 +157,35 @@ func TestKeysRejectBadValues(t *testing.T) {
 	}
 }
 
-func TestAIGate(t *testing.T) {
+func TestDefaultGate(t *testing.T) {
 	var nilCfg *Config
-	off := &Config{Options: Options{ExcludedCategories: []string{"requires-id"}}}
 	on := &Config{Options: Options{AIProviders: true}}
 	for _, tc := range []struct {
 		name      string
 		c         *Config
 		cats, ids []string
-		wantGated bool
+		want      string
 	}{
-		{"no config", nilCfg, nil, nil, true},
-		{"default", off, nil, nil, true},
-		{"other category", off, []string{"marketing"}, nil, true},
-		{"explicit category", off, []string{"People-Search", "AI-Provider"}, nil, false},
-		{"explicit id", off, nil, []string{"openai"}, false},
-		{"opted in", on, nil, nil, false},
+		{"no config", nilCfg, nil, nil, "ai-provider,device-id-only"},
+		{"other category", &Config{}, []string{"marketing"}, nil, "ai-provider,device-id-only"},
+		{"asked for ai", &Config{}, []string{"People-Search", "AI-Provider"}, nil, "device-id-only"},
+		{"asked for device ids", &Config{}, []string{"Device-ID-Only"}, nil, "ai-provider"},
+		{"explicit id", &Config{}, nil, []string{"openai"}, ""},
+		{"opted in to ai", on, nil, nil, "device-id-only"},
 	} {
-		if got := len(tc.c.AIGate(tc.cats, tc.ids)) > 0; got != tc.wantGated {
-			t.Errorf("%s: gated = %v, want %v", tc.name, got, tc.wantGated)
+		if got := strings.Join(tc.c.DefaultGate(tc.cats, tc.ids), ","); got != tc.want {
+			t.Errorf("%s: gate = %q, want %q", tc.name, got, tc.want)
 		}
 	}
-	if got := off.SkippedCategories(nil, nil); len(got) != 2 || got[0] != "requires-id" || got[1] != "ai-provider" {
-		t.Errorf("SkippedCategories = %v", got)
-	}
-	if got := on.SkippedCategories(nil, nil); len(got) != 0 {
-		t.Errorf("opted in, SkippedCategories = %v", got)
+	excl := &Config{Options: Options{ExcludedCategories: []string{"requires-id"}}}
+	if got := strings.Join(excl.SkippedCategories(nil, nil), ","); got != "requires-id,ai-provider,device-id-only" {
+		t.Errorf("SkippedCategories = %q", got)
 	}
 }
 
 func TestSkippedCategoriesNilConfig(t *testing.T) {
 	var c *Config
-	if got := c.SkippedCategories(nil, nil); len(got) != 1 || got[0] != AIProviderCategory {
-		t.Errorf("nil config skips %v, want just the AI gate", got)
+	if got := c.SkippedCategories(nil, nil); strings.Join(got, ",") != "ai-provider,device-id-only" {
+		t.Errorf("nil config skips %v, want just the default gate", got)
 	}
 }
