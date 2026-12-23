@@ -15,7 +15,7 @@ Oui. L'outil, la liste des courtiers et la documentation sont sous licence MIT. 
 
 ### Où vont mes données ?
 
-Vos informations restent sur votre ordinateur. Les demandes partent de votre messagerie vers les courtiers. Rien n'est envoyé au projet Delistd : ni compte, ni synchronisation, ni télémétrie. La [page de confidentialité](/fr/privacy/) donne les détails.
+Vos informations restent sur votre ordinateur jusqu’à ce que vous les envoyiez à un courtier. Les demandes partent de votre messagerie vers les courtiers. Rien n'est envoyé au projet Delistd : ni compte, ni synchronisation, ni télémétrie. La [page de confidentialité](/fr/privacy/) donne les détails.
 
 ### Faut-il être technicien ?
 

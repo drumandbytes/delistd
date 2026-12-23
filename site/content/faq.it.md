@@ -15,7 +15,7 @@ Sì. Lo strumento, l'elenco dei broker e la documentazione sono rilasciati con l
 
 ### Dove vanno i miei dati?
 
-I suoi dati restano sul suo computer. Le richieste partono dal suo account di posta e arrivano ai broker. Nulla arriva al progetto Delistd: nessun account, nessuna sincronizzazione, nessuna telemetria. La [pagina sulla privacy](/it/privacy/) contiene i dettagli.
+I suoi dati restano sul suo computer finché non li invia a un broker. Le richieste partono dal suo account di posta e arrivano ai broker. Nulla arriva al progetto Delistd: nessun account, nessuna sincronizzazione, nessuna telemetria. La [pagina sulla privacy](/it/privacy/) contiene i dettagli.
 
 ### Servono competenze tecniche?
 

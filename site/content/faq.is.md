@@ -15,7 +15,7 @@ Já. Forritið, listinn yfir gagnamiðlara og skjölunin eru með MIT-leyfi. [Gr
 
 ### Hvert fara gögnin mín?
 
-Upplýsingarnar þínar haldast á tölvunni þinni. Beiðnirnar fara úr tölvupóstreikningnum þínum til gagnamiðlaranna. Ekkert fer til Delistd-verkefnisins: enginn notandareikningur, engin samstilling, engin fjarmæling. Nánari upplýsingar eru á [persónuverndarsíðunni](/is/privacy/).
+Upplýsingarnar þínar haldast á tölvunni þinni þar til þú sendir þær til gagnamiðlara. Beiðnirnar fara úr tölvupóstreikningnum þínum til gagnamiðlaranna. Ekkert fer til Delistd-verkefnisins: enginn notandareikningur, engin samstilling, engin fjarmæling. Nánari upplýsingar eru á [persónuverndarsíðunni](/is/privacy/).
 
 ### Þarf ég að kunna tæknilega hluti?
 

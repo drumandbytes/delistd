@@ -15,7 +15,7 @@ Sim. A ferramenta, a lista de brokers e a documentação têm licença MIT. A [a
 
 ### Para onde vão meus dados?
 
-Seus dados ficam no seu computador. Os pedidos seguem da sua conta de e-mail para os brokers. Nada vai para o projeto Delistd: sem conta, sem sincronização, sem telemetria. A [página de privacidade](/pt-br/privacy/) traz os detalhes.
+Seus dados ficam no seu computador até que você os envie a um broker. Os pedidos seguem da sua conta de e-mail para os brokers. Nada vai para o projeto Delistd: sem conta, sem sincronização, sem telemetria. A [página de privacidade](/pt-br/privacy/) traz os detalhes.
 
 ### Preciso de conhecimentos técnicos?
 

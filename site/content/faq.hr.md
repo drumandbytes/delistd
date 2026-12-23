@@ -15,7 +15,7 @@ Da. Alat, popis posrednika i dokumentacija licencirani su licencijom MIT. [Plać
 
 ### Kamo idu moji podaci?
 
-Vaši podaci ostaju na vašem računalu. Zahtjevi idu s vašeg računa e-pošte posrednicima. Ništa ne odlazi projektu Delistd: nema računa, sinkronizacije ni telemetrije. Pojedinosti su na [stranici o privatnosti](/hr/privacy/).
+Vaši podaci ostaju na vašem računalu dok ih ne pošaljete posredniku. Zahtjevi idu s vašeg računa e-pošte posrednicima. Ništa ne odlazi projektu Delistd: nema računa, sinkronizacije ni telemetrije. Pojedinosti su na [stranici o privatnosti](/hr/privacy/).
 
 ### Moram li biti tehnički potkovan?
 

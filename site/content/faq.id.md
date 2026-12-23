@@ -15,7 +15,7 @@ Ya. Alatnya, daftar broker, dan dokumentasinya berlisensi MIT. [Bantuan penyiapa
 
 ### Ke mana data saya pergi?
 
-Data Anda tetap berada di komputer Anda. Permintaan dikirim dari akun email Anda ke para broker. Tidak ada yang dikirim ke proyek Delistd: tanpa akun, tanpa sinkronisasi, tanpa telemetri. [Halaman privasi](/id/privacy/) memuat rinciannya.
+Data Anda tetap berada di komputer Anda sampai Anda mengirimkannya ke broker. Permintaan dikirim dari akun email Anda ke para broker. Tidak ada yang dikirim ke proyek Delistd: tanpa akun, tanpa sinkronisasi, tanpa telemetri. [Halaman privasi](/id/privacy/) memuat rinciannya.
 
 ### Apakah saya harus paham teknis?
 

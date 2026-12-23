@@ -15,7 +15,7 @@ Ja. Verktøyet, meglerlisten og dokumentasjonen har MIT-lisens. [Betalt oppsetts
 
 ### Hvor havner dataene mine?
 
-Opplysningene dine blir på din egen datamaskin. Forespørslene går fra e-postkontoen din til meglerne. Ingenting går til Delistd-prosjektet: ingen konto, ingen synkronisering, ingen telemetri. [Personvernsiden](/no/privacy/) har detaljene.
+Opplysningene dine blir på din egen datamaskin til du sender dem til en megler. Forespørslene går fra e-postkontoen din til meglerne. Ingenting går til Delistd-prosjektet: ingen konto, ingen synkronisering, ingen telemetri. [Personvernsiden](/no/privacy/) har detaljene.
 
 ### Må jeg være teknisk anlagt?
 

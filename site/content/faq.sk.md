@@ -15,7 +15,7 @@ Posiela žiadosti o odstránenie údajov sprostredkovateľom zo svojho zoznamu, 
 
 ### Kam idú moje údaje?
 
-Vaše údaje zostávajú na vašom počítači. Žiadosti idú z vášho e-mailového účtu sprostredkovateľom. Projektu Delistd sa nič neposiela: žiadny účet, žiadna synchronizácia, žiadna telemetria. Podrobnosti nájdete na [stránke o ochrane súkromia](/sk/privacy/).
+Vaše údaje zostávajú na vašom počítači, kým ich neodošlete sprostredkovateľovi. Žiadosti idú z vášho e-mailového účtu sprostredkovateľom. Projektu Delistd sa nič neposiela: žiadny účet, žiadna synchronizácia, žiadna telemetria. Podrobnosti nájdete na [stránke o ochrane súkromia](/sk/privacy/).
 
 ### Musím byť technicky zdatný?
 

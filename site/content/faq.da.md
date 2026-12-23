@@ -15,7 +15,7 @@ Ja. Værktøjet, mæglerlisten og dokumentationen er MIT-licenseret. [Betalt ops
 
 ### Hvor havner mine data?
 
-Dine oplysninger bliver på din computer. Anmodningerne går fra din mailkonto til mæglerne. Intet sendes til Delistd-projektet: ingen konto, ingen synkronisering, ingen telemetri. [Privatlivssiden](/da/privacy/) har detaljerne.
+Dine oplysninger bliver på din computer, indtil du sender dem til en mægler. Anmodningerne går fra din mailkonto til mæglerne. Intet sendes til Delistd-projektet: ingen konto, ingen synkronisering, ingen telemetri. [Privatlivssiden](/da/privacy/) har detaljerne.
 
 ### Skal jeg være teknisk?
 

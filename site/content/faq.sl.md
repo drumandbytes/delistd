@@ -15,7 +15,7 @@ Da. Orodje, seznam posrednikov in dokumentacija so pod licenco MIT. [Plačljiva 
 
 ### Kam gredo moji podatki?
 
-Vaši podatki ostanejo na vašem računalniku. Zahteve gredo iz vašega poštnega računa posrednikom. Nič ne gre projektu Delistd: brez računa, brez sinhronizacije, brez telemetrije. Podrobnosti so na [strani o zasebnosti](/sl/privacy/).
+Vaši podatki ostanejo na vašem računalniku, dokler jih ne pošljete posredniku. Zahteve gredo iz vašega poštnega računa posrednikom. Nič ne gre projektu Delistd: brez računa, brez sinhronizacije, brez telemetrije. Podrobnosti so na [strani o zasebnosti](/sl/privacy/).
 
 ### Ali potrebujem tehnično znanje?
 

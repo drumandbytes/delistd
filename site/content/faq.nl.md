@@ -15,7 +15,7 @@ Ja. De tool, de brokerlijst en de documentatie vallen onder de MIT-licentie. [Be
 
 ### Waar gaan mijn gegevens naartoe?
 
-Uw gegevens blijven op uw computer. De verzoeken gaan van uw mailaccount naar de brokers. Er gaat niets naar het Delistd-project: geen account, geen synchronisatie, geen telemetrie. De [privacypagina](/nl/privacy/) geeft de details.
+Uw gegevens blijven op uw computer totdat u ze naar een broker stuurt. De verzoeken gaan van uw mailaccount naar de brokers. Er gaat niets naar het Delistd-project: geen account, geen synchronisatie, geen telemetrie. De [privacypagina](/nl/privacy/) geeft de details.
 
 ### Moet ik technisch zijn?
 

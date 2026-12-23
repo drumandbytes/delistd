@@ -13,7 +13,7 @@
 
 **Ask the data brokers to delete what they hold on you.**
 
-Delistd emails about 1,100 data brokers a GDPR or CCPA removal request from your own mailbox and tracks every reply. Companies you have never heard of collect your home address, phone number and relatives' names, and sell them on; this asks them to stop. It is free and open source, and your details stay on your computer.
+Delistd emails about 1,100 data brokers a GDPR or CCPA removal request from your own mailbox and tracks every reply. Companies you have never heard of collect your home address, phone number and relatives' names, and sell them on; this asks them to stop. It is free and open source, and your details stay on your computer until you send them to a broker.
 
 1. Answer a few questions in the setup wizard (about ten minutes): your name, where you live and an email account to send from.
 2. Press send. Delistd emails every broker that takes email requests, using the GDPR or CCPA template you pick.

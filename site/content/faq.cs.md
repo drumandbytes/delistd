@@ -15,7 +15,7 @@ Ano. Nástroj, seznam zprostředkovatelů i dokumentace jsou pod licencí MIT. [
 
 ### Kam moje data putují?
 
-Vaše údaje zůstávají ve vašem počítači. Žádosti odcházejí z vaší e-mailové schránky zprostředkovatelům. Nic nejde projektu Delistd: žádný účet, žádná synchronizace, žádná telemetrie. Podrobnosti jsou na [stránce o ochraně soukromí](/cs/privacy/).
+Vaše údaje zůstávají ve vašem počítači, dokud je neodešlete zprostředkovateli. Žádosti odcházejí z vaší e-mailové schránky zprostředkovatelům. Nic nejde projektu Delistd: žádný účet, žádná synchronizace, žádná telemetrie. Podrobnosti jsou na [stránce o ochraně soukromí](/cs/privacy/).
 
 ### Musím být technicky zdatný?
 

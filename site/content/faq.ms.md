@@ -15,7 +15,7 @@ Ya. Alat, senarai broker dan dokumentasinya berlesen MIT. [Bantuan persediaan be
 
 ### Ke mana data saya pergi?
 
-Butiran anda kekal pada komputer anda. Permintaan dihantar daripada akaun mel anda kepada broker. Tiada apa-apa dihantar kepada projek Delistd: tiada akaun, tiada penyegerakan, tiada telemetri. [Halaman privasi](/ms/privacy/) mempunyai butirannya.
+Butiran anda kekal pada komputer anda sehingga anda menghantarnya kepada broker. Permintaan dihantar daripada akaun mel anda kepada broker. Tiada apa-apa dihantar kepada projek Delistd: tiada akaun, tiada penyegerakan, tiada telemetri. [Halaman privasi](/ms/privacy/) mempunyai butirannya.
 
 ### Adakah saya perlu mahir teknikal?
 

@@ -15,7 +15,7 @@ Ja. Das Tool, die Broker-Liste und die Dokumentation stehen unter der MIT-Lizenz
 
 ### Wohin gehen meine Daten?
 
-Ihre Angaben bleiben auf Ihrem Computer. Die Anfragen gehen von Ihrem Mail-Konto an die Broker. An das Delistd-Projekt geht nichts: kein Konto, keine Synchronisierung, keine Telemetrie. Die [Datenschutzseite](/de/privacy/) nennt die Einzelheiten.
+Ihre Angaben bleiben auf Ihrem Computer, bis Sie sie an einen Broker senden. Die Anfragen gehen von Ihrem Mail-Konto an die Broker. An das Delistd-Projekt geht nichts: kein Konto, keine Synchronisierung, keine Telemetrie. Die [Datenschutzseite](/de/privacy/) nennt die Einzelheiten.
 
 ### Muss ich technisch versiert sein?
 

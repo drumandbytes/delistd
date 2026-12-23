@@ -15,7 +15,7 @@ Sí. La herramienta, la lista de corredores y la documentación tienen licencia 
 
 ### ¿Adónde van mis datos?
 
-Sus datos permanecen en su computadora. Las solicitudes van de su cuenta de correo a los corredores. Nada llega al proyecto Delistd: ni cuenta, ni sincronización, ni telemetría. La [página de privacidad](/es-419/privacy/) da los detalles.
+Sus datos permanecen en su computadora hasta que los envíe a un corredor. Las solicitudes van de su cuenta de correo a los corredores. Nada llega al proyecto Delistd: ni cuenta, ni sincronización, ni telemetría. La [página de privacidad](/es-419/privacy/) da los detalles.
 
 ### ¿Necesito conocimientos técnicos?
 

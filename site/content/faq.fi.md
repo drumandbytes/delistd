@@ -15,7 +15,7 @@ Kyllä. Työkalu, tietovälittäjälista ja dokumentaatio ovat MIT-lisensoituja.
 
 ### Minne tietoni menevät?
 
-Tietosi pysyvät omalla tietokoneellasi. Pyynnöt lähtevät sähköpostitililtäsi välittäjille. Delistd-projektille ei lähde mitään: ei tiliä, ei synkronointia, ei telemetriaa. [Tietosuojasivulla](/fi/privacy/) on lisätietoja.
+Tietosi pysyvät omalla tietokoneellasi, kunnes lähetät ne välittäjälle. Pyynnöt lähtevät sähköpostitililtäsi välittäjille. Delistd-projektille ei lähde mitään: ei tiliä, ei synkronointia, ei telemetriaa. [Tietosuojasivulla](/fi/privacy/) on lisätietoja.
 
 ### Tarvitseeko minun olla tekninen?
 
