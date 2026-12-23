@@ -158,6 +158,10 @@ device IDs. A signal is not proof, so read the vendor's own policy:
   and `category: device-id-only`, keep `opt_out_url`, and add a dated note;
 - leave the entry as it is if the policy can't be read.
 
+A company that holds names or email addresses but takes requests only through a
+form or by phone gets `email: ""` too. Keep its category and `opt_out_url`, so it
+shows up as a form task instead of being skipped.
+
 `device-id-only` entries never have an email (a test checks the embedded lists),
 and every default list skips the category, so they don't become manual tasks.
 `--category device-id-only` or `--broker <id>` selects them.
