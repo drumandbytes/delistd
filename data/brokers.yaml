@@ -307,9 +307,9 @@ brokers:
       email: privacy@180bytwo.com
       website: https://www.180bytwo.com/
       opt_out_url: https://180bytwo.com/privacycaliforniaresidents/
-      region: us
+      region: global
       category: marketing
-      notes: 'SWEEP 2026-09-12: Confirmed as a registered CA data broker (B2B/account-based marketing data). The on-file email is an individual''s personal address; the company''s own privacy policy publishes privacy@180bytwo.com and a dedicated CA-residents rights page as the current channels. (source: https://oag.ca.gov/data-broker/registration/186738)'
+      notes: 'SWEEP 2026-09-12: Confirmed as a registered CA data broker (B2B/account-based marketing data). The on-file email is an individual''s personal address; the company''s own privacy policy publishes privacy@180bytwo.com and a dedicated CA-residents rights page as the current channels. (source: https://oag.ca.gov/data-broker/registration/186738) Region global 2026-12-23: the policy gives EU or UK residents data rights (https://anteriad.com/privacy-policy).'
     - id: 33across
       name: 33ACROSS Inc
       email: privacy@33across.com
@@ -613,8 +613,9 @@ brokers:
       email: privacy@anteriad.com
       website: https://www.anteriad.com/
       opt_out_url: https://privacyportal.onetrust.com/webform/e32c5e49-85c5-4969-bfa8-8cde49952e1f/6034339d-69de-41fc-829f-7b8b51d9fabe
-      region: us
+      region: global
       category: marketing
+      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights (https://anteriad.com/privacy-policy).'
     - id: apihub
       name: Apihub, Inc.
       email: ""
@@ -698,9 +699,9 @@ brokers:
       email: privacy@atdata.com
       website: https://atdata.com/
       opt_out_url: https://instantdata.atdata.com/optout
-      region: us
+      region: global
       category: marketing
-      notes: TowerData and FreshAddress merged and rebranded as AtData in 2021; the obsolete TowerData entry was merged here on 2026-09-12. Experian acquired AtData in 2026, but AtData still publishes this privacy address and opt-out portal.
+      notes: 'TowerData and FreshAddress merged and rebranded as AtData in 2021; the obsolete TowerData entry was merged here on 2026-09-12. Experian acquired AtData in 2026, but AtData still publishes this privacy address and opt-out portal. Region global 2026-12-23: the policy gives EU or UK residents data rights (https://atdata.com/privacy-policy/).'
       parent: AtData, LLC
       verification: Asks for extra information to verify your identity or clarify the request
       sources:
@@ -746,8 +747,9 @@ brokers:
       email: privacy@audigent.com
       website: https://www.audigent.com/
       opt_out_url: https://audigent.com/?optout=1
-      region: us
+      region: global
       category: marketing
+      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights (https://audigent.com/privacypolicy/).'
     - id: automotive-mastermind
       name: Automotive Mastermind
       email: ""
@@ -853,8 +855,9 @@ brokers:
       name: Biointelli Corporation
       email: privacy@biointelli.net
       website: https://www.biointelli.com/
-      region: us
+      region: global
       category: marketing
+      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights (https://biointelli.com/privacy-policy/).'
     - id: birchwood-credit-services
       name: Birchwood Credit Services Inc
       email: ""
@@ -867,8 +870,9 @@ brokers:
       email: privacy@biscred.com
       website: https://www.biscred.com/
       opt_out_url: https://www.biscred.com/do-not-sell-my-information
-      region: us
+      region: global
       category: marketing
+      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights (https://www.biscred.com/privacy-policy).'
     - id: black-pearl-group-limited
       name: Black Pearl Group Limited
       email: privacy@blackpearl.com
@@ -944,8 +948,9 @@ brokers:
       email: privacy@billtrust.com
       website: https://www.billtrust.com/
       opt_out_url: https://privacyportal.onetrust.com/webform/82a6a736-b3a7-4e87-a2fd-04a39b7d2b19/2f5dc7b8-7698-4623-82d2-b2b969ef901e
-      region: us
+      region: global
       category: marketing
+      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights (https://www.billtrust.com/legal/privacy-policy).'
     - id: buildertrend-solutions
       name: Buildertrend Solutions, Inc.
       email: ""
@@ -1075,8 +1080,9 @@ brokers:
       email: privacy@choreograph.com
       website: https://www.choreograph.com/
       opt_out_url: https://amer-cpp.choreograph.com/manage-your-data/do-not-sell
-      region: us
+      region: global
       category: marketing
+      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights ((or).'
     - id: cic-mortgage-credit
       name: CIC Mortgage Credit, Inc
       email: compliance@ciccredit.com
@@ -1236,8 +1242,9 @@ brokers:
       email: privacy@comscore.com
       website: https://www.comscore.com/
       opt_out_url: https://www.comscore.com/About/Privacy/Data-Subject-Rights
-      region: us
+      region: global
       category: marketing
+      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights (https://www.comscore.com/privacy-policy).'
       parent: Comscore, Inc.
       verification: May ask for more information to verify your identity
       sources:
@@ -1262,8 +1269,9 @@ brokers:
       name: Consider, Inc.
       email: ralph@consider.com
       website: https://www.consider.com/
-      region: us
+      region: global
       category: marketing
+      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights (https://consider.com/legal/privacy).'
     - id: consumer-canvas
       name: CONSUMER CANVAS LLC
       email: privacy@consumercanvas.net
@@ -1372,8 +1380,9 @@ brokers:
       email: privacy@cuebiq.com
       website: https://www.cuebiq.com/
       opt_out_url: https://cuebiq.com/privacy-policy/
-      region: us
+      region: global
       category: marketing
+      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights (https://cuebiq.com/privacy-policy/).'
     - id: cybba
       name: Cybba Inc.
       email: privacy@cybba.com
@@ -1539,15 +1548,17 @@ brokers:
       name: Demandbase
       email: privacy@demandbase.com
       website: https://www.demandbase.com/
-      region: us
+      region: global
       category: marketing
+      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights (https://www.demandbase.com/privacy/).'
     - id: demand-science-group
       name: Demand Science Group, LLC
       email: dataprivacy@demandscience.com
       website: https://www.demandscience.com/
       opt_out_url: https://demandscience.com/privacy-policy/
-      region: us
+      region: global
       category: marketing
+      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights (of).'
     - id: demyst-data
       name: Demyst Data, Ltd
       email: privacy@demystdata.com
@@ -1654,8 +1665,9 @@ brokers:
       email: privacy@dstillery.com
       website: https://www.dstillery.com/
       opt_out_url: https://dstillery.com/
-      region: us
+      region: global
       category: marketing
+      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights (and).'
     - id: dt-client-services
       name: DT Client Services, LLC
       email: legal@thedatatrust.com
@@ -1687,9 +1699,9 @@ brokers:
       email: legal@lightcast.io
       website: https://www.lightcast.io/
       opt_out_url: https://lightcast.io/legal/privacy-request
-      region: us
+      region: global
       category: marketing
-      notes: Rebranded as Lightcast; use the privacy request form at opt_out_url instead of email - form is the required removal path per user.
+      notes: 'Rebranded as Lightcast; use the privacy request form at opt_out_url instead of email - form is the required removal path per user. Region global 2026-12-23: the policy gives EU or UK residents data rights (https://legal.lightcast.io/lightcast-legal/privacy-policy).'
     - id: edvisors-network
       name: Edvisors Network, Inc.
       email: ""
@@ -1771,8 +1783,9 @@ brokers:
       email: optout@eprodirect.com
       website: https://www.eprodirect.com/
       opt_out_url: https://www.eprodirect.com/do-not-sell-my-personal-information/
-      region: us
+      region: global
       category: marketing
+      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights (https://www.eprodirect.com/privacy-policy/).'
     - id: equimine
       name: Equimine
       email: privacyinquiry@propstream.com
@@ -1928,15 +1941,16 @@ brokers:
       email: privacy@instantly.ai
       website: https://www.instantly.ai/
       opt_out_url: https://help.instantly.ai/en/collections/9392788-instantly-privacy-center
-      region: us
+      region: global
       category: marketing
+      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights (of).'
     - id: foragerai
       name: Forager.Ai, LLC
       email: privacy@forager.ai
       website: https://www.forager.ai/
-      region: us
+      region: global
       category: marketing
-      notes: legal@forager.ai auto-replied that the mailbox is unmonitored and pointed to privacy@forager.ai (reply received 2026-08-20).
+      notes: 'legal@forager.ai auto-replied that the mailbox is unmonitored and pointed to privacy@forager.ai (reply received 2026-08-20). Region global 2026-12-23: the policy gives EU or UK residents data rights (https://www.forager.ai/privacy).'
     - id: forewarn
       name: FOREWARN LLC
       email: legal.compliance@forewarn.com
@@ -2282,8 +2296,9 @@ brokers:
       email: privacy@id5.io
       website: https://www.id5.io/
       opt_out_url: https://id5.io/trust/platform-privacy-policy
-      region: us
+      region: global
       category: marketing
+      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights (https://id5.io/trust/privacy-policy).'
     - id: idengine
       name: Idengine LLC
       email: ""
@@ -2584,8 +2599,9 @@ brokers:
       email: ccpa@jungroup.com
       website: https://www.jungroup.com/
       opt_out_url: https://jungroup.com/ccpa
-      region: us
+      region: global
       category: marketing
+      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights (https://jungroup.com/privacy-policy).'
     - id: jverify
       name: Jverify, Inc.
       email: ""
@@ -2731,8 +2747,9 @@ brokers:
       name: Leadloft Inc.
       email: privacy@leadloft.com
       website: https://www.leadloft.com/
-      region: us
+      region: global
       category: marketing
+      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights (associated).'
     - id: lead-me-media
       name: LEAD ME MEDIA LLC
       email: ""
@@ -2769,9 +2786,9 @@ brokers:
       email: IQDataRequest@leidos.com
       website: https://www.leidos.com/
       opt_out_url: https://leidosiq.com/privacy-statement/
-      region: us
+      region: global
       category: marketing
-      notes: 'SWEEP 2026-09-12: Leidos Digital Solutions (LeidosIQ) is registered as a data broker with CA DOJ; found a general opt-out mailbox (IQDataRequest@leidos.com) rather than the individual employee address currently on file. (source: https://oag.ca.gov/data-broker/registration/540882)'
+      notes: 'SWEEP 2026-09-12: Leidos Digital Solutions (LeidosIQ) is registered as a data broker with CA DOJ; found a general opt-out mailbox (IQDataRequest@leidos.com) rather than the individual employee address currently on file. (source: https://oag.ca.gov/data-broker/registration/540882) Region global 2026-12-23: the policy gives EU or UK residents data rights (https://www.leidos.com/privacy).'
     - id: anchor-computer
       name: Anchor Computer
       email: hkhan@anchorcomputer.com
@@ -2791,8 +2808,9 @@ brokers:
       email: privacy@lifesight.io
       website: https://www.lifesight.io/
       opt_out_url: https://lifesight.io/opt-out/
-      region: us
+      region: global
       category: marketing
+      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights (https://lifesight.io/privacy-policy/).'
     - id: lightbox-parent-lp
       name: Lightbox Parent, L.P.
       email: privacyinfo@lightboxre.com
@@ -2805,8 +2823,9 @@ brokers:
       email: robert@lighthouselist.com
       website: https://www.lighthouselist.com/
       opt_out_url: https://unsubscribe.stirista.com
-      region: us
+      region: global
       category: marketing
+      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights (https://www.stirista.com/privacy-policy/).'
     - id: limeleads
       name: Limeleads
       email: privacy@limeleads.com
@@ -2943,8 +2962,9 @@ brokers:
       name: Machintel Inc.
       email: privacy@machintel.com
       website: https://www.machintel.com/
-      region: us
+      region: global
       category: marketing
+      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights (https://machintel.com/privacy-and-security-trust-center/).'
     - id: madhive
       name: Madhive, Inc.
       email: privacy@madhive.com
@@ -2978,8 +2998,9 @@ brokers:
       email: privacy@marinusanalytics.com
       website: https://www.marinusanalytics.com/
       opt_out_url: https://www.marinusanalytics.com/do-not-sell-my-personal-information
-      region: us
+      region: global
       category: marketing
+      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights (https://www.marinusanalytics.com/privacy-policy).'
     - id: market-force
       name: Market Force Corporation
       email: privacy@marketforcecorp.com
@@ -3050,8 +3071,9 @@ brokers:
       email: privacy@media.net
       website: https://www.media.net/
       opt_out_url: https://www.media.net/optout/
-      region: us
+      region: global
       category: marketing
+      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights (https://www.media.net/privacy-policy/).'
     - id: media-resource-group
       name: Media Resource Group LLC
       email: info@mrginc.com
@@ -3098,9 +3120,9 @@ brokers:
       email: CCPArequest@melissa.com
       website: https://www.melissa.com/
       opt_out_url: https://apps.melissa.com/user/consumerprivacy.aspx
-      region: us
+      region: global
       category: marketing
-      notes: 'SWEEP 2026-09-12: Confirmed CA-registered data broker; on-file email is an individual employee address, but Melissa''s own CCPA registration and privacy page list CCPArequest@melissa.com as the dedicated request channel. (source: https://oag.ca.gov/data-broker/registration/186596)'
+      notes: 'SWEEP 2026-09-12: Confirmed CA-registered data broker; on-file email is an individual employee address, but Melissa''s own CCPA registration and privacy page list CCPArequest@melissa.com as the dedicated request channel. (source: https://oag.ca.gov/data-broker/registration/186596) Region global 2026-12-23: the policy gives EU or UK residents data rights (of).'
     - id: meltwater-news-us
       name: Meltwater News US Inc
       email: privacy@meltwater.com
@@ -3133,9 +3155,9 @@ brokers:
       email: privacy@internetbrands.com
       website: https://www.internetbrands.com/
       opt_out_url: https://www.internetbrands.com/privacy
-      region: us
+      region: global
       category: marketing
-      notes: Reply (2026-09-02) will not proceed until you specify which Internet Brands website the erasure request concerns - MH Sub I, LLC runs many separate consumer sites (WebMD, Nolo, Martindale-Hubbell, CarsDirect, Fodor's, etc.). Excluded from bulk send; needs a manual reply that either names the specific site(s) used or asserts the Art. 17 request covers all personal data MH Sub I, LLC holds as controller.
+      notes: 'Reply (2026-09-02) will not proceed until you specify which Internet Brands website the erasure request concerns - MH Sub I, LLC runs many separate consumer sites (WebMD, Nolo, Martindale-Hubbell, CarsDirect, Fodor''s, etc.). Excluded from bulk send; needs a manual reply that either names the specific site(s) used or asserts the Art. 17 request covers all personal data MH Sub I, LLC holds as controller. Region global 2026-12-23: the policy gives EU or UK residents data rights (https://www.internetbrands.com/privacy).'
     - id: mightyrep
       name: Mightyrep
       email: privacy@mightyrep.com
@@ -3271,8 +3293,9 @@ brokers:
       email: legal@nativo.com
       website: https://www.nativo.com/
       opt_out_url: https://ads.life360.com/legal/interest-based-ads
-      region: us
+      region: global
       category: marketing
+      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights (https://ads.life360.com/legal/privacy-policy).'
     - id: ncr
       name: NCR Corporation
       email: ""
@@ -3561,8 +3584,9 @@ brokers:
       name: Perf Labs, Inc.
       email: privacy@interseller.io
       website: https://www.interseller.io/
-      region: us
+      region: global
       category: marketing
+      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights (https://www.interseller.io/privacy).'
     - id: perion
       name: Perion Network Ltd.
       email: ""
@@ -3576,8 +3600,9 @@ brokers:
       email: privacy@permutive.com
       website: https://www.permutive.com/
       opt_out_url: https://permutive.com/privacy
-      region: us
+      region: global
       category: marketing
+      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights (https://permutive.com/privacy).'
     - id: pitchbook-data
       name: Pitchbook Data, Inc.
       email: legal@pitchbook.com
@@ -3662,8 +3687,9 @@ brokers:
       name: Predactiv
       email: privacy@predactiv.com
       website: https://www.predactiv.com/
-      region: us
+      region: global
       category: marketing
+      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights (B.).'
     - id: preferred-communications
       name: Preferred Communications
       email: ""
@@ -3787,8 +3813,9 @@ brokers:
       email: dpo@adara.com
       website: https://www.adara.com/
       opt_out_url: https://adara.com/opt-out/
-      region: us
+      region: global
       category: marketing
+      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights (https://adara.com/privacy-promise/).'
     - id: ray-cdp
       name: Ray Cdp, Inc.
       email: privacy@raycdp.com
@@ -3940,8 +3967,9 @@ brokers:
       name: Revcontent
       email: privacy@revcontent.com
       website: https://www.revcontent.com/
-      region: us
+      region: global
       category: marketing
+      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights (https://www.revcontent.com/policy/privacy-policy).'
     - id: reveal-mobile
       name: Reveal Mobile Inc
       email: info@revealmobile.com
@@ -3968,15 +3996,17 @@ brokers:
       name: Revoptimal, LLC
       email: privacy@revoptimal.com
       website: https://www.revoptimal.com/
-      region: us
+      region: global
       category: marketing
+      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights (https://revoptimal.com/privacy/).'
     - id: rhetorik-limited
       name: Rhetorik Limited
       email: privacy@rhetorik.com
       website: https://www.rhetorik.com/
       opt_out_url: https://rhetorik.com/do-not-sell-my-info/
-      region: us
+      region: global
       category: marketing
+      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights (https://rhetorik.com/privacy-policy/).'
     - id: rich-media
       name: Rich Media LLC
       email: privacy@richmediallc.com
@@ -4076,9 +4106,9 @@ brokers:
       email: support@salesintel.io
       website: https://www.salesintel.io/
       opt_out_url: https://salesintel.io/opt-out/
-      region: us
+      region: global
       category: marketing
-      notes: 'US B2B sales-intelligence database (SalesIntel Research, Inc., Vienna, Virginia). Its privacy policy (updated 2026-10-26) names support@salesintel.io as the contact for GDPR, CCPA and deletion requests and as the data protection officer address (Gary Holtz); the opt-out form at salesintel.io/opt-out/ also takes requests. It holds business contact data (name, job title, employer, business email and phone), sold or licensed to business clients, relies on legitimate interest, and says it removes home addresses and numbers. It certifies to the EU-U.S. Data Privacy Framework, so unresolved EU complaints can go to JAMS and your national authority. Responses are promised within 30 to 45 days. It is also a registered California data broker and publishes its 2025 deletion statistics: 761,431 requests, all complied with, median one day. The earlier address privacy@salesintel.io came from the broker registry and does not appear in the policy.'
+      notes: 'US B2B sales-intelligence database (SalesIntel Research, Inc., Vienna, Virginia). Its privacy policy (updated 2026-10-26) names support@salesintel.io as the contact for GDPR, CCPA and deletion requests and as the data protection officer address (Gary Holtz); the opt-out form at salesintel.io/opt-out/ also takes requests. It holds business contact data (name, job title, employer, business email and phone), sold or licensed to business clients, relies on legitimate interest, and says it removes home addresses and numbers. It certifies to the EU-U.S. Data Privacy Framework, so unresolved EU complaints can go to JAMS and your national authority. Responses are promised within 30 to 45 days. It is also a registered California data broker and publishes its 2025 deletion statistics: 761,431 requests, all complied with, median one day. The earlier address privacy@salesintel.io came from the broker registry and does not appear in the policy. Region global 2026-12-23: the policy gives EU or UK residents data rights (https://salesintel.io/privacy-policy/).'
       sources:
         - https://salesintel.io/privacy-policy/
       researched: "2026-11-19"
@@ -4268,8 +4298,9 @@ brokers:
       email: privacy@slashdotmedia.com
       website: https://www.slashdotmedia.com/
       opt_out_url: https://slashdotmedia.com/opt-out-choices/
-      region: us
+      region: global
       category: marketing
+      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights (https://slashdotmedia.com/privacy-statement/).'
     - id: sma-communications
       name: SMA Communications, LLC.
       email: ""
@@ -4363,8 +4394,9 @@ brokers:
       email: privacy@spycloud.com
       website: https://www.spycloud.com/
       opt_out_url: https://spycloud.com/contact-us/
-      region: us
+      region: global
       category: marketing
+      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights (https://spycloud.com/legal/privacy-policy/).'
     - id: spy-dialer
       name: Spy Dialer, Inc.
       email: ""
@@ -4445,8 +4477,9 @@ brokers:
       email: info@stirista.com
       website: https://www.stirista.com/
       opt_out_url: https://unsubscribe.stirista.com/
-      region: us
+      region: global
       category: marketing
+      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights (https://www.stirista.com/privacy-policy/).'
     - id: strata
       name: Strata Company
       email: dataprivacy@gostrata.com
@@ -4560,15 +4593,17 @@ brokers:
       email: california-opt-out@telesign.com
       website: https://www.telesign.com/
       opt_out_url: https://www.telesign.com/privacy-requests
-      region: us
+      region: global
       category: marketing
+      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights (https://www.telesign.com/data-privacy-framework-notice).'
     - id: terminus-software
       name: Terminus Software, Inc.
       email: privacy@terminus.com
       website: https://www.terminus.com/
       opt_out_url: https://app.demandscienceplatform.com/data-deletion-request
-      region: us
+      region: global
       category: marketing
+      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights (of).'
     - id: the-alesco-group
       name: THE ALESCO GROUP LLC
       email: privacy@alescodata.com
@@ -4842,15 +4877,17 @@ brokers:
       name: Vertify, Inc
       email: gpineda@vertify.com
       website: https://www.vertify.com/
-      region: us
+      region: global
       category: marketing
+      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights (https://vertify.com/privacy-policy/).'
     - id: viant-technology
       name: Viant Technology LLC
       email: privacy@viantinc.com
       website: https://www.viantinc.com/
       opt_out_url: https://www.viantinc.com/privacy-center/
-      region: us
+      region: global
       category: marketing
+      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights (https://www.viantinc.com/privacy-center/).'
     - id: videoamp
       name: Videoamp, Inc.
       email: ""
@@ -4981,8 +5018,9 @@ brokers:
       email: privacy@wunderkind.co
       website: https://www.wunderkind.co/
       opt_out_url: https://www.wunderkind.co/privacy/opt-out-of-data-processing/
-      region: us
+      region: global
       category: marketing
+      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights (https://www.wunderkind.co/privacy).'
     - id: xactus
       name: Xactus, LLC
       email: doria.sutton@xactus.com
@@ -5308,9 +5346,9 @@ brokers:
       email: privacy@adprime.com
       website: https://www.adprime.com
       opt_out_url: https://www.adprime.com/privacy-policy
-      region: us
+      region: global
       category: marketing
-      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+      notes: 'From the California data-broker registry (2026); contact details as the broker filed them. Region global 2026-12-23: the policy gives EU or UK residents data rights (https://www.adprime.com/privacy-policy).'
     - id: adstra-llc
       name: Adstra LLC
       email: privacy.officer@adstradata.com
@@ -5324,9 +5362,9 @@ brokers:
       email: ops@adswapper.co
       website: https://www.toptopleads.com
       opt_out_url: https://www.toptopleads.com/privacy-policy
-      region: us
+      region: global
       category: marketing
-      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+      notes: 'From the California data-broker registry (2026); contact details as the broker filed them. Region global 2026-12-23: the policy gives EU or UK residents data rights (https://www.toptopleads.com/privacy-policy).'
     - id: adswizz-inc
       name: AdsWizz, Inc.
       email: ccpa-drop@adswizz.com
@@ -5340,9 +5378,9 @@ brokers:
       email: privacy@aggknowledge.ai
       website: https://aggknowledge.ai
       opt_out_url: https://trustsuperset.com/dsrs?orgId=e0f23855-9ef2-46de-aff1-2c7938b8c8c9
-      region: us
+      region: global
       category: marketing
-      notes: From the California and Oregon data-broker registries (2026); contact details as the broker filed them.
+      notes: 'From the California and Oregon data-broker registries (2026); contact details as the broker filed them. Region global 2026-12-23: the policy gives EU or UK residents data rights (https://aggknowledge.ai/privacypolicy).'
     - id: agile-education-marketing-llc
       name: Agile Education Marketing, LLC
       email: personalinforequests@agile-ed.com
@@ -5356,9 +5394,9 @@ brokers:
       email: legalteam@arccorp.com
       website: https://arccorp.com
       opt_out_url: https://www2.arccorp.com/site-privacy-policy/
-      region: us
+      region: global
       category: marketing
-      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+      notes: 'From the California data-broker registry (2026); contact details as the broker filed them. Region global 2026-12-23: the policy gives EU or UK residents data rights (https://www2.arccorp.com/site-privacy-policy/).'
     - id: allant-group-llc
       name: Allant Group, LLC
       email: privacy@allantgroup.com
@@ -5535,9 +5573,9 @@ brokers:
       email: privacy@cbinsights.com
       website: https://www.cbinsights.com
       opt_out_url: https://www.cbinsights.com/privacy-policy
-      region: us
+      region: global
       category: marketing
-      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+      notes: 'From the California data-broker registry (2026); contact details as the broker filed them. Region global 2026-12-23: the policy gives EU or UK residents data rights (https://www.cbinsights.com/privacy-policy/).'
     - id: circana-llc
       name: Circana, LLC
       email: privacy@circana.com
@@ -5591,9 +5629,9 @@ brokers:
       email: privacy@clearcompany.com
       website: https://clearcompany.com
       opt_out_url: https://clearcompany.com
-      region: us
+      region: global
       category: marketing
-      notes: From the California and Oregon data-broker registries (2026); contact details as the broker filed them.
+      notes: 'From the California and Oregon data-broker registries (2026); contact details as the broker filed them. Region global 2026-12-23: the policy gives EU or UK residents data rights (https://clearcompany.com/privacy-policy).'
     - id: coast-technology-llc
       name: Coast Technology, LLC
       email: info@dealershiptoolkit.com
@@ -5858,9 +5896,9 @@ brokers:
       email: privacy@feedzai.com
       website: https://www.feedzai.com
       opt_out_url: https://www.feedzai.com/legal/privacy-policy
-      region: us
+      region: global
       category: marketing
-      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+      notes: 'From the California data-broker registry (2026); contact details as the broker filed them. Region global 2026-12-23: the policy gives EU or UK residents data rights (https://www.feedzai.com/legal/privacy-policy/).'
     - id: fetch-rewards-llc
       name: Fetch Rewards, LLC
       email: privacy@fetch.com
@@ -5997,9 +6035,9 @@ brokers:
       email: privacy@growthcode.io
       website: https://www.growthcode.io
       opt_out_url: https://www.growthcode.io/do-not-sell
-      region: us
+      region: global
       category: marketing
-      notes: From the California and Oregon data-broker registries (2026); contact details as the broker filed them.
+      notes: 'From the California and Oregon data-broker registries (2026); contact details as the broker filed them. Region global 2026-12-23: the policy gives EU or UK residents data rights (https://www.growthcode.io/privacy).'
     - id: haines-co
       name: Haines & Co.
       email: awilliams@haines.com
@@ -6021,9 +6059,9 @@ brokers:
       email: Privacy@hubspot.com
       website: https://www.hubspot.com
       opt_out_url: https://legal.hubspot.com/privacy-policy
-      region: us
+      region: global
       category: marketing
-      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+      notes: 'From the California data-broker registry (2026); contact details as the broker filed them. Region global 2026-12-23: the policy gives EU or UK residents data rights (https://legal.hubspot.com/privacy-policy).'
     - id: huge-legal-technology-company-inc
       name: Huge Legal Technology Company, Inc
       email: privacy@hugelegaltech.com
@@ -6037,9 +6075,9 @@ brokers:
       email: michael.belsky@idmap.ai
       website: https://idmap.ai
       opt_out_url: https://idmap.ai/do-not-sell.html
-      region: us
+      region: global
       category: marketing
-      notes: From the California and Oregon data-broker registries (2026); contact details as the broker filed them.
+      notes: 'From the California and Oregon data-broker registries (2026); contact details as the broker filed them. Region global 2026-12-23: the policy gives EU or UK residents data rights (https://idmap.ai/privacy-policy.html).'
     - id: index-exchange-inc
       name: Index Exchange Inc.
       email: ""
@@ -6183,25 +6221,25 @@ brokers:
       email: privacy@lightcast.io
       website: https://lightcast.io
       opt_out_url: https://privacyportal.onetrust.com/webform/0f61f895-d08d-410f-b96d-ecfd34fd42e3/8d4dfe0d-998d-4c1d-ab6d-4357670fa8e9
-      region: us
+      region: global
       category: marketing
-      notes: From the California and Oregon data-broker registries (2026); contact details as the broker filed them.
+      notes: 'From the California and Oregon data-broker registries (2026); contact details as the broker filed them. Region global 2026-12-23: the policy gives EU or UK residents data rights (https://legal.lightcast.io/lightcast-legal/privacy-policy).'
     - id: listkit-llc
       name: ListKit LLC
       email: support@listkit.io
       website: https://www.listkit.io
       opt_out_url: https://listkit.io
-      region: us
+      region: global
       category: marketing
-      notes: From the California and Oregon data-broker registries (2026); contact details as the broker filed them.
+      notes: 'From the California and Oregon data-broker registries (2026); contact details as the broker filed them. Region global 2026-12-23: the policy gives EU or UK residents data rights (https://www.listkit.io/privacy).'
     - id: listsonline-com-inc
       name: ListsOnline.com, Inc.
       email: privacy@everleads.com
       website: https://www.everleads.com
       opt_out_url: https://www.everleads.com/privacy
-      region: us
+      region: global
       category: marketing
-      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+      notes: 'From the California data-broker registry (2026); contact details as the broker filed them. Region global 2026-12-23: the policy gives EU or UK residents data rights (https://everleads.com/privacy).'
     - id: lob-com-inc
       name: Lob.com, Inc.
       email: privacy.inbox@lob.com
@@ -6303,9 +6341,9 @@ brokers:
       email: privacy@neptuneops.com
       website: https://neptuneops.com
       opt_out_url: https://neptuneops.com/privacy-policy
-      region: us
+      region: global
       category: marketing
-      notes: From the California and Oregon data-broker registries (2026); contact details as the broker filed them.
+      notes: 'From the California and Oregon data-broker registries (2026); contact details as the broker filed them. Region global 2026-12-23: the policy gives EU or UK residents data rights (https://neptuneops.com/privacy-policy).'
     - id: networx-systems-inc
       name: Networx Systems Inc.
       email: privacy@networx.com
@@ -6474,9 +6512,9 @@ brokers:
       email: privacy@affinity.co
       website: https://affinity.co
       opt_out_url: https://www.affinity.co/legal/privacy-policy
-      region: us
+      region: global
       category: marketing
-      notes: From the California and Oregon data-broker registries (2026); contact details as the broker filed them.
+      notes: 'From the California and Oregon data-broker registries (2026); contact details as the broker filed them. Region global 2026-12-23: the policy gives EU or UK residents data rights (https://www.affinity.co/legal/privacy-policy).'
     - id: prospectbase-uk-limited
       name: ProspectBase UK Limited
       email: privacy@prospectbase.com
@@ -6550,9 +6588,9 @@ brokers:
       email: ncoa@responseamerica.net
       website: https://ResponseAmerica.net
       opt_out_url: https://responseamerica.net/privacy_dec.html
-      region: us
+      region: global
       category: marketing
-      notes: From the California data-broker registry (2026); contact details as the broker filed them. The registry also lists RESPONSE AMERICA DATA INC at the same address.
+      notes: 'From the California data-broker registry (2026); contact details as the broker filed them. The registry also lists RESPONSE AMERICA DATA INC at the same address. Region global 2026-12-23: the policy gives EU or UK residents data rights (https://responseamerica.net/privacy-policy.html).'
     - id: revenue-roll-inc
       name: Revenue Roll Inc.
       email: info@meettie.com
@@ -6590,9 +6628,9 @@ brokers:
       email: privacy-inbox@semantiqhealth.com
       website: https://semantiqhealth.com
       opt_out_url: https://semantiqhealth.com/privacy-policy
-      region: us
+      region: global
       category: marketing
-      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+      notes: 'From the California data-broker registry (2026); contact details as the broker filed them. Region global 2026-12-23: the policy gives EU or UK residents data rights (https://www.semantiqhealth.com/privacy-policy).'
     - id: senioroi-llc
       name: SenioROI, LLC
       email: privacy@senioroi.com
@@ -6614,9 +6652,9 @@ brokers:
       email: privacy@smarteprivacy.com
       website: https://www.smarte.pro
       opt_out_url: https://www.smarte.pro
-      region: us
+      region: global
       category: marketing
-      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+      notes: 'From the California data-broker registry (2026); contact details as the broker filed them. Region global 2026-12-23: the policy gives EU or UK residents data rights (https://www.smarte.pro/privacy-policy).'
     - id: sojern-inc
       name: Sojern, Inc
       email: sojernprivacy@sojern.com
@@ -6646,9 +6684,9 @@ brokers:
       email: dpo@sproutsocial.com
       website: https://www.sproutsocial.com
       opt_out_url: https://sproutsocial.com/legal/privacy-policy/
-      region: us
+      region: global
       category: marketing
-      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+      notes: 'From the California data-broker registry (2026); contact details as the broker filed them. Region global 2026-12-23: the policy gives EU or UK residents data rights (https://sproutsocial.com/legal/privacy-policy/).'
     - id: subgraph-inc
       name: Subgraph, Inc
       email: privacy@subgraph.tech
@@ -6662,9 +6700,9 @@ brokers:
       email: privacy@theswarm.com
       website: https://www.theswarm.com
       opt_out_url: https://dsr.trustsuperset.com/?orgId=0ed646d6-b843-4222-b209-cd97ff3f8b73
-      region: us
+      region: global
       category: marketing
-      notes: From the California and Oregon data-broker registries (2026); contact details as the broker filed them.
+      notes: 'From the California and Oregon data-broker registries (2026); contact details as the broker filed them. Region global 2026-12-23: the policy gives EU or UK residents data rights (https://www.theswarm.com/privacy).'
     - id: swipejobs-llc
       name: SWIPEJOBS LLC
       email: privacy@swipejobs.com
@@ -6702,9 +6740,9 @@ brokers:
       email: support@creatorwizard.com
       website: https://www.creatorwizard.com/
       opt_out_url: https://www.creatorwizard.com/
-      region: us
+      region: global
       category: marketing
-      notes: From the Oregon data-broker registry (2026); contact details as the broker filed them.
+      notes: 'From the Oregon data-broker registry (2026); contact details as the broker filed them. Region global 2026-12-23: the policy gives EU or UK residents data rights (https://www.creatorwizard.com/privacy-policy).'
     - id: truthed-inc
       name: Truthed, Inc
       email: privacy@truthed.com
@@ -6759,9 +6797,9 @@ brokers:
       email: usdatabroker@urbanscience.com
       website: https://www.urbanscience.com
       opt_out_url: https://www.urbanscience.com/privacy/
-      region: us
+      region: global
       category: marketing
-      notes: From the California and Oregon data-broker registries (2026); contact details as the broker filed them.
+      notes: 'From the California and Oregon data-broker registries (2026); contact details as the broker filed them. Region global 2026-12-23: the policy gives EU or UK residents data rights (https://www.urbanscience.com/privacy/).'
     - id: v-p-data-llc
       name: V P DATA LLC
       email: privacy@valpakintelligence.com
@@ -6783,9 +6821,9 @@ brokers:
       email: privacy@enrichlayer.com
       website: https://www.enrichlayer.com
       opt_out_url: https://enrichlayer.com/privacy-policy
-      region: us
+      region: global
       category: marketing
-      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+      notes: 'From the California data-broker registry (2026); contact details as the broker filed them. Region global 2026-12-23: the policy gives EU or UK residents data rights (https://enrichlayer.com/privacy-policy).'
     - id: vi-technologies-inc
       name: Vi Technologies, Inc.
       email: privacy@vi.co
@@ -6815,9 +6853,9 @@ brokers:
       email: privacy@vizio.com
       website: https://vizio.com
       opt_out_url: https://privacyportal-cdn.onetrust.com/dsarwebform/41aebd10-58ee-4c98-9dd5-aa66c9be664a/0099df9c-c0aa-4bf7-bd5f-7f4ff46768f6.html
-      region: us
+      region: global
       category: marketing
-      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+      notes: 'From the California data-broker registry (2026); contact details as the broker filed them. Region global 2026-12-23: the policy gives EU or UK residents data rights (https://www.exertissupplychain.com/privacy-and-data/).'
     - id: voxtur-data-services
       name: Voxtur Data Services
       email: chad.brown@benutech.com
@@ -6888,9 +6926,9 @@ brokers:
       email: privacy@zoom.us
       website: https://zoom.us
       opt_out_url: https://privacyportal.onetrust.com/webform/65962359-ef0d-4399-9db4-572d06de08aa/f277f9f7-bfee-4233-815e-80e290139bc2
-      region: us
+      region: global
       category: marketing
-      notes: From the Oregon data-broker registry (2026); contact details as the broker filed them.
+      notes: 'From the Oregon data-broker registry (2026); contact details as the broker filed them. Region global 2026-12-23: the policy gives EU or UK residents data rights (https://www.zoom.com/en/trust/privacy/privacy-statement/?cms_guid=false).'
     - id: zoominfo-technologies-llc
       name: ZoomInfo Technologies, LLC
       email: privacy@zoominfo.com
@@ -9780,9 +9818,9 @@ brokers:
       email: privacy@clodura.ai
       website: https://clodura.ai
       opt_out_url: https://www.clodura.ai/privacy-policy/
-      region: us
+      region: global
       category: marketing
-      notes: Email read from the broker's own page (see sources[0]); opt_out_url from the cvs0 list, HTTP 200.
+      notes: 'Email read from the broker''s own page (see sources[0]); opt_out_url from the cvs0 list, HTTP 200. Region global 2026-12-23: the policy gives EU or UK residents data rights (Purpose).'
       sources:
         - https://www.clodura.ai/gdpr/
         - https://www.clodura.ai/privacy-policy/
@@ -9819,9 +9857,9 @@ brokers:
       email: privacy@finalscout.com
       website: https://finalscout.com
       opt_out_url: https://finalscout.com/do-not-sell-my-info
-      region: us
+      region: global
       category: marketing
-      notes: Email read from the broker's own page (see sources[0]); opt_out_url from the cvs0 list, HTTP 200.
+      notes: 'Email read from the broker''s own page (see sources[0]); opt_out_url from the cvs0 list, HTTP 200. Region global 2026-12-23: the policy gives EU or UK residents data rights (https://finalscout.com/privacy).'
       sources:
         - https://finalscout.com/privacy
         - https://finalscout.com/do-not-sell-my-info
@@ -9857,9 +9895,9 @@ brokers:
       email: privacy@sprouts.ai
       website: https://sprouts.ai
       opt_out_url: https://sprouts.ai/privacy-request
-      region: us
+      region: global
       category: marketing
-      notes: Email read from the broker's own page (see sources[0]); opt_out_url from the cvs0 list, HTTP 200.
+      notes: 'Email read from the broker''s own page (see sources[0]); opt_out_url from the cvs0 list, HTTP 200. Region global 2026-12-23: the policy gives EU or UK residents data rights (https://sprouts.ai/privacy-policy).'
       sources:
         - https://sprouts.ai/privacy-policy
         - https://sprouts.ai/privacy-request
@@ -10065,9 +10103,9 @@ brokers:
       email: dpo@hiya.com
       website: https://hiya.com
       opt_out_url: https://www.hiya.com/legal/privacy
-      region: us
+      region: global
       category: people-search
-      notes: Email read from the broker's own page (see sources[0]); opt_out_url from the cvs0 list, HTTP 200.
+      notes: 'Email read from the broker''s own page (see sources[0]); opt_out_url from the cvs0 list, HTTP 200. Region global 2026-12-23: the policy gives EU or UK residents data rights (https://www.hiya.com/legal/privacy).'
       sources:
         - https://www.hiya.com/legal/privacy
         - https://github.com/cvs0/data-brokers-list
@@ -10486,9 +10524,9 @@ brokers:
       email: privacy@salary.com
       website: https://www.salary.com
       opt_out_url: https://www.salary.com/legal/privacy-controls/
-      region: us
+      region: global
       category: marketing
-      notes: Compensation-data company on state data-broker registries (Persprotect).
+      notes: 'Compensation-data company on state data-broker registries (Persprotect). Region global 2026-12-23: the policy gives EU or UK residents data rights (https://www.salary.com/legal/pp).'
       sources:
         - https://www.salary.com/legal/privacy-controls/
       researched: "2026-12-05"
@@ -10497,9 +10535,9 @@ brokers:
       email: privacy@subsplash.com
       website: https://www.subsplash.com
       opt_out_url: https://www.subsplash.com/legal/privacy
-      region: us
+      region: global
       category: marketing
-      notes: On state data-broker registries (Persprotect).
+      notes: 'On state data-broker registries (Persprotect). Region global 2026-12-23: the policy gives EU or UK residents data rights (https://www.subsplash.com/legal/privacy).'
       sources:
         - https://www.subsplash.com/legal/privacy
       researched: "2026-12-05"
@@ -10887,9 +10925,9 @@ brokers:
       name: KickFire
       email: privacy@kickfire.com
       website: https://www.kickfire.com
-      region: us
+      region: global
       category: marketing
-      notes: IP-to-company B2B data.
+      notes: 'IP-to-company B2B data. Region global 2026-12-23: the policy gives EU or UK residents data rights (https://www.kickfire.com/privacy-policy).'
       sources:
         - https://www.kickfire.com/gdpr
       researched: "2026-12-05"
@@ -11112,9 +11150,9 @@ brokers:
       email: support@gedmatch.com
       website: https://www.gedmatch.com
       opt_out_url: https://www.gedmatch.com/privacy-security/
-      region: us
+      region: global
       category: people-search
-      notes: 'Privacy page read. Deletion is self-service: log in, click the pencil icon by the kit, Kit Removal tab, DELETE; repeat per kit. Only a general address support at gedmatch.com is listed, no privacy email, verification or deadline stated. Genetic genealogy database.'
+      notes: 'Privacy page read. Deletion is self-service: log in, click the pencil icon by the kit, Kit Removal tab, DELETE; repeat per kit. Only a general address support at gedmatch.com is listed, no privacy email, verification or deadline stated. Genetic genealogy database. Region global 2026-12-23: the policy gives EU or UK residents data rights (https://www.gedmatch.com/privacy-policy-october-21-2025/).'
       sources:
         - https://www.gedmatch.com/privacy-security/
       researched: "2026-12-05"
@@ -12464,9 +12502,9 @@ brokers:
       email: hello@gatewaydata.io
       website: https://www.gatewaydata.io
       opt_out_url: https://www.gatewaydata.io/privacy/opt-out
-      region: us
+      region: global
       category: marketing
-      notes: Alumni database (name, education, LinkedIn, birthdate). Its privacy policy names this address for deletion and opt-out requests, plus a form and a toll-free number.
+      notes: 'Alumni database (name, education, LinkedIn, birthdate). Its privacy policy names this address for deletion and opt-out requests, plus a form and a toll-free number. Region global 2026-12-23: the policy gives EU or UK residents data rights (https://www.gatewaydata.io/opt-out).'
       sources:
         - https://www.gatewaydata.io/privacy/privacy-policy
       researched: "2026-12-03"
@@ -15203,9 +15241,9 @@ brokers:
       name: Sonobi
       email: privacy@sonobi.com
       website: https://www.sonobi.com/
-      region: us
+      region: global
       category: marketing
-      notes: Address published at https://sonobi.com/privacy-policy-to-california-residents/ (2026-12-22). Listed on the DAA participating-companies page; ad-tech, so a request may match only cookie or device IDs.
+      notes: 'Address published at https://sonobi.com/privacy-policy-to-california-residents/ (2026-12-22). Listed on the DAA participating-companies page; ad-tech, so a request may match only cookie or device IDs. Region global 2026-12-23: the policy gives EU or UK residents data rights ((i.e.,).'
     - id: steelhouse
       name: MNTN (SteelHouse)
       email: privacyrights@mountain.com
@@ -15217,9 +15255,9 @@ brokers:
       name: Connexity
       email: dataprotection@connexity.com
       website: https://www.connexity.com/
-      region: us
+      region: global
       category: marketing
-      notes: Address published at https://www.connexity.com/usstateprivacynotice/ (2026-12-22). Listed on the DAA participating-companies page; ad-tech, so a request may match only cookie or device IDs.
+      notes: 'Address published at https://www.connexity.com/usstateprivacynotice/ (2026-12-22). Listed on the DAA participating-companies page; ad-tech, so a request may match only cookie or device IDs. Region global 2026-12-23: the policy gives EU or UK residents data rights (https://www.connexity.com/privacy-policy/).'
     - id: viralgains
       name: ViralGains
       email: privacy@viralgains.com
