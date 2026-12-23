@@ -853,5 +853,6 @@
  "Opens <a/>'s own search page in a new tab. Delistd sends nothing to them.": "Avab uuel vahekaardil ettevõtte <a/> enda otsingulehe. Delistd ei saada vahendajale midagi.",
  "Searching tells the broker you looked. Your name is in the link and in your browser history.": "Otsimine annab vahendajale teada, et vaatasite. Teie nimi on lingis ja brauseri ajaloos.",
  "Still listed": "Endiselt kirjas",
- "Still-listed checks": "„Endiselt kirjas“ kontrollid"
+ "Still-listed checks": "„Endiselt kirjas“ kontrollid",
+  "This is a normal answer. Delistd asks without knowing which companies hold your data. There is nothing for you to do.": "See on tavaline vastus. Delistd küsib, teadmata, millistel ettevõtetel on teie andmeid. Te ei pea midagi tegema."
 }

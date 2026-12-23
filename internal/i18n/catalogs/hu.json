@@ -853,5 +853,6 @@
  "Opens <a/>'s own search page in a new tab. Delistd sends nothing to them.": "Új lapon megnyitja a(z) <a/> saját keresőoldalát. A Delistd semmit sem küld neki.",
  "Searching tells the broker you looked. Your name is in the link and in your browser history.": "A keresés tudatja az adatkereskedővel, hogy rákeresett. A neve szerepel a hivatkozásban és a böngészője előzményeiben.",
  "Still listed": "Még mindig szerepel",
- "Still-listed checks": "„Még mindig szerepel” ellenőrzések"
+ "Still-listed checks": "„Még mindig szerepel” ellenőrzések",
+  "This is a normal answer. Delistd asks without knowing which companies hold your data. There is nothing for you to do.": "Ez egy szokásos válasz. A Delistd úgy kérdez, hogy nem tudja, mely cégek tárolják az adatait. Önnek nincs teendője."
 }

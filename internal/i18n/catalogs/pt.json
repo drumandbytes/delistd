@@ -853,5 +853,6 @@
  "Opens <a/>'s own search page in a new tab. Delistd sends nothing to them.": "Abre a página de pesquisa de <a/> num novo separador. O Delistd não envia nada ao corretor.",
  "Searching tells the broker you looked. Your name is in the link and in your browser history.": "Ao pesquisar, o corretor fica a saber que consultou o site. O seu nome consta da ligação e do histórico do seu navegador.",
  "Still listed": "Ainda consta",
- "Still-listed checks": "Verificações de «ainda consta»"
+ "Still-listed checks": "Verificações de «ainda consta»",
+  "This is a normal answer. Delistd asks without knowing which companies hold your data. There is nothing for you to do.": "É uma resposta normal. O Delistd pergunta sem saber que empresas têm os seus dados. Não precisa de fazer nada."
 }

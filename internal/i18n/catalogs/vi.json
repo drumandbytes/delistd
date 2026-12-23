@@ -853,5 +853,6 @@
  "Opens <a/>'s own search page in a new tab. Delistd sends nothing to them.": "Mở trang tìm kiếm riêng của <a/> trong tab mới. Delistd không gửi gì cho họ.",
  "Searching tells the broker you looked. Your name is in the link and in your browser history.": "Việc tìm kiếm cho nhà môi giới biết bạn đã xem. Tên của bạn nằm trong liên kết và trong lịch sử trình duyệt.",
  "Still listed": "Vẫn còn được liệt kê",
- "Still-listed checks": "Các lần kiểm tra “vẫn còn được liệt kê”"
+ "Still-listed checks": "Các lần kiểm tra “vẫn còn được liệt kê”",
+  "This is a normal answer. Delistd asks without knowing which companies hold your data. There is nothing for you to do.": "Đây là câu trả lời bình thường. Delistd hỏi mà không biết công ty nào đang giữ dữ liệu của bạn. Bạn không cần làm gì."
 }

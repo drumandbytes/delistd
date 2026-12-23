@@ -853,5 +853,6 @@
  "Opens <a/>'s own search page in a new tab. Delistd sends nothing to them.": "Avaa tietovälittäjän <a/> oman hakusivun uudessa välilehdessä. Delistd ei lähetä sille mitään.",
  "Searching tells the broker you looked. Your name is in the link and in your browser history.": "Haku kertoo tietovälittäjälle, että hait tietojasi. Nimesi on linkissä ja selaimesi historiassa.",
  "Still listed": "Edelleen listattu",
- "Still-listed checks": "”Edelleen listattu” -tarkistukset"
+ "Still-listed checks": "”Edelleen listattu” -tarkistukset",
+  "This is a normal answer. Delistd asks without knowing which companies hold your data. There is nothing for you to do.": "Tämä on tavallinen vastaus. Delistd kysyy tietämättä, millä yrityksillä on tietojasi. Sinun ei tarvitse tehdä mitään."
 }

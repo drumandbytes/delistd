@@ -853,5 +853,6 @@
  "Opens <a/>'s own search page in a new tab. Delistd sends nothing to them.": "Apre la pagina di ricerca di <a/> in una nuova scheda. Delistd non gli invia nulla.",
  "Searching tells the broker you looked. Your name is in the link and in your browser history.": "La ricerca fa sapere al broker che lei ha cercato. Il suo nome compare nel link e nella cronologia del browser.",
  "Still listed": "Ancora presente",
- "Still-listed checks": "Controlli «ancora presente»"
+ "Still-listed checks": "Controlli «ancora presente»",
+  "This is a normal answer. Delistd asks without knowing which companies hold your data. There is nothing for you to do.": "È una risposta normale. Delistd chiede senza sapere quali aziende detengono i suoi dati. Non deve fare nulla."
 }

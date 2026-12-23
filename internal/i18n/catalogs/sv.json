@@ -853,5 +853,6 @@
  "Opens <a/>'s own search page in a new tab. Delistd sends nothing to them.": "Öppnar söksidan hos <a/> i en ny flik. Delistd skickar ingenting till mäklaren.",
  "Searching tells the broker you looked. Your name is in the link and in your browser history.": "Sökningen visar för mäklaren att du har tittat. Ditt namn finns i länken och i webbläsarens historik.",
  "Still listed": "Fortfarande listad",
- "Still-listed checks": "Kontroller av ”fortfarande listad”"
+ "Still-listed checks": "Kontroller av ”fortfarande listad”",
+  "This is a normal answer. Delistd asks without knowing which companies hold your data. There is nothing for you to do.": "Det här är ett vanligt svar. Delistd frågar utan att veta vilka företag som har dina uppgifter. Du behöver inte göra något."
 }

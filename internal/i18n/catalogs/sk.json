@@ -853,5 +853,6 @@
  "Opens <a/>'s own search page in a new tab. Delistd sends nothing to them.": "Otvorí vlastnú vyhľadávaciu stránku <a/> na novej karte. Delistd mu nič neposiela.",
  "Searching tells the broker you looked. Your name is in the link and in your browser history.": "Vyhľadávanie dá sprostredkovateľovi vedieť, že ste sa pozerali. Vaše meno je v odkaze a v histórii prehliadača.",
  "Still listed": "Stále uvedené",
- "Still-listed checks": "Kontroly „stále uvedené“"
+ "Still-listed checks": "Kontroly „stále uvedené“",
+  "This is a normal answer. Delistd asks without knowing which companies hold your data. There is nothing for you to do.": "Je to bežná odpoveď. Delistd sa pýta bez toho, aby vedel, ktoré firmy majú vaše údaje. Nemusíte nič robiť."
 }

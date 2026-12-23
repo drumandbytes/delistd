@@ -853,5 +853,6 @@
  "Opens <a/>'s own search page in a new tab. Delistd sends nothing to them.": "<a/>의 자체 검색 페이지를 새 탭에서 엽니다. Delistd는 해당 업체에 아무것도 보내지 않습니다.",
  "Searching tells the broker you looked. Your name is in the link and in your browser history.": "검색하면 브로커가 검색 사실을 알게 됩니다. 이름이 링크와 브라우저 기록에 남습니다.",
  "Still listed": "여전히 등록됨",
- "Still-listed checks": "‘여전히 등록됨’ 확인"
+ "Still-listed checks": "‘여전히 등록됨’ 확인",
+  "This is a normal answer. Delistd asks without knowing which companies hold your data. There is nothing for you to do.": "일반적인 답변입니다. Delistd는 어느 회사가 귀하의 데이터를 보유하는지 모르는 상태로 문의합니다. 하실 일은 없습니다."
 }

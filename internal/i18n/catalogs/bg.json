@@ -853,5 +853,6 @@
  "Opens <a/>'s own search page in a new tab. Delistd sends nothing to them.": "Отваря собствената страница за търсене на <a/> в нов раздел. Delistd не изпраща нищо на брокера.",
  "Searching tells the broker you looked. Your name is in the link and in your browser history.": "Търсенето показва на брокера, че сте проверявали. Името ви е във връзката и в историята на браузъра ви.",
  "Still listed": "Все още е в списъка",
- "Still-listed checks": "Проверки „все още е в списъка“"
+ "Still-listed checks": "Проверки „все още е в списъка“",
+  "This is a normal answer. Delistd asks without knowing which companies hold your data. There is nothing for you to do.": "Това е нормален отговор. Delistd пита, без да знае кои фирми съхраняват ваши данни. Не е нужно да правите нищо."
 }

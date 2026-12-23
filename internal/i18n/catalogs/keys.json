@@ -736,6 +736,7 @@
  "This email is off until you allow account deletion emails in Settings. Delistd never sends it on its own, not even from Automation. It is only sent when you click Send, and a second email to the same service waits {} days. It counts toward the daily send limit with your broker requests. A reply is matched to it by the message it answers, then by the address you wrote to.",
  "This email will receive responses from data brokers, and identifies this profile in removal requests",
  "This is a different address from the saved sign-in: sign in again for it.",
+ "This is a normal answer. Delistd asks without knowing which companies hold your data. There is nothing for you to do.",
  "This report is generated from Delistd's local history database (",
  "This sign-in expired. Start it again.",
  "This task has been completed",

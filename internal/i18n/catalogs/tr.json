@@ -853,5 +853,6 @@
  "Opens <a/>'s own search page in a new tab. Delistd sends nothing to them.": "<a/> aracısının kendi arama sayfasını yeni sekmede açar. Delistd aracıya hiçbir şey göndermez.",
  "Searching tells the broker you looked. Your name is in the link and in your browser history.": "Arama yapmak, aracıya baktığınızı bildirir. Adınız bağlantıda ve tarayıcı geçmişinizde yer alır.",
  "Still listed": "Hâlâ listede",
- "Still-listed checks": "“Hâlâ listede” kontrolleri"
+ "Still-listed checks": "“Hâlâ listede” kontrolleri",
+  "This is a normal answer. Delistd asks without knowing which companies hold your data. There is nothing for you to do.": "Bu olağan bir yanıttır. Delistd, verilerinizi hangi şirketlerin tuttuğunu bilmeden sorar. Yapmanız gereken bir şey yok."
 }
