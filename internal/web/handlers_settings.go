@@ -42,6 +42,7 @@ type automationView struct {
 	Next      time.Time // zero when nothing is scheduled
 	Message   string
 	Success   bool
+	Gated     bool // a profile has not confirmed its first send yet
 }
 
 type intervalChoice struct {
@@ -60,6 +61,7 @@ func (s *Server) automationView() automationView {
 	if cfg := s.getConfig(); cfg != nil {
 		v.Enabled = cfg.Schedule.Enabled
 		v.Hours = cfg.Schedule.IntervalHours
+		v.Gated = s.anySendGated(cfg)
 	}
 	v.Every, v.Hours = schedule.EveryFor(v.Hours), config.Schedule{IntervalHours: v.Hours}.Hours()
 	for _, h := range config.IntervalChoices {
@@ -85,6 +87,14 @@ func (s *Server) handleSettingsAutomation(w http.ResponseWriter, r *http.Request
 	if err := r.ParseForm(); err != nil {
 		s.renderAutomationMessage(w, r, "Failed to parse form", false)
 		return
+	}
+
+	switch r.FormValue("action") {
+	case "enable", "install", "run":
+		if s.anySendGated(s.getConfig()) {
+			s.renderAutomationMessage(w, r, sendGateScheduleBlock, false)
+			return
+		}
 	}
 
 	switch r.FormValue("action") {

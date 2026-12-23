@@ -171,5 +171,6 @@ func (s *Server) apiRoutes() []route {
 		{mPost, "/profile", s.handleAPISwitchProfile},
 		{mPost, "/lang", s.handleAPISetLang},
 		{mPost, "/notices/ack", s.handleAPIAckNotice},
+		{mPost, "/send-gate", s.handleAPISendGate},
 	}
 }

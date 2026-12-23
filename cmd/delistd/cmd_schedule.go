@@ -77,6 +77,8 @@ func runScheduleInstall() error {
 	fmt.Printf("✅ Scheduled: %s auto --once, %s.\n", job.Exe, schedule.EveryFor(job.Hours))
 	if cfg.IsManualSend() {
 		fmt.Println("   send_mode is manual, so runs only check the inbox.")
+	} else {
+		fmt.Println("   Each run emails every broker in scope that is due, without asking. Preview with 'delistd send --dry-run'.")
 	}
 	switch runtime.GOOS {
 	case "darwin":

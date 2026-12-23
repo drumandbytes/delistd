@@ -58,6 +58,11 @@ func (s *Server) handleAPISendOne(w http.ResponseWriter, r *http.Request) {
 		writeFragment(w, http.StatusBadRequest, `<span class="text-warning">Web sending is disabled while options.dry_run is true.</span>`)
 		return
 	}
+
+	if s.sendGated(cfg, activeProfile.ID) {
+		writeFragment(w, http.StatusConflict, `<span class="text-warning">`+sendGateMessage+`</span>`)
+		return
+	}
 	if br.Email == "" {
 		writeFragment(w, http.StatusBadRequest, `<span class="text-warning">No email on file - needs manual follow-up (check for an opt-out form/portal)</span>`)
 		return
@@ -183,6 +188,12 @@ func (s *Server) handleAPISendAll(w http.ResponseWriter, r *http.Request) {
 	if cfg.Options.DryRun {
 		w.WriteHeader(http.StatusBadRequest)
 		_ = json.NewEncoder(w).Encode(map[string]string{"error": "Web sending is disabled while options.dry_run is true."})
+		return
+	}
+
+	if s.sendGated(cfg, activeProfile.ID) {
+		w.WriteHeader(http.StatusConflict)
+		_ = json.NewEncoder(w).Encode(map[string]string{"error": sendGateMessage})
 		return
 	}
 

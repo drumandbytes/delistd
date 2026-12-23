@@ -117,6 +117,7 @@
                 <button type="submit" class="btn btn-secondary">Save</button>
             </form>
 
+            {{if .Gated}}<p class="alert alert-warning mb-4" role="note">Automation emails every broker in scope that is due, without asking each time. Confirm “Before your first send” on the Brokers page before turning it on.</p>{{end}}
             <div class="flex flex-wrap gap-3">
                 {{if .Supported}}
                 <form method="POST" action="/settings/automation#automation">
