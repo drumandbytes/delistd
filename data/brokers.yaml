@@ -999,11 +999,15 @@ brokers:
       category: marketing
     - id: cadent
       name: Cadent, LLC
-      email: cmarcos@cadent.tv
+      email: ""
       website: https://www.cadent.tv/
       opt_out_url: https://www.cadent.com/your-privacy-choices
       region: us
-      category: marketing
+      category: device-id-only
+      notes: 'Checked 2026-12-23: https://www.cadent.com/services-privacy-policy says it reaches people through device and household IDs and deletion works device by device. A name-and-email request cannot match, so no email is sent.'
+      sources:
+        - https://www.cadent.com/services-privacy-policy
+      researched: "2026-12-23"
     - id: captify-technologies
       name: Captify Technologies
       email: ""
