@@ -66,7 +66,9 @@ func TestTasksPageRefreshesInRealBrowser(t *testing.T) {
 // first context that runs an action, so the bound is a timer, not a timeout context.
 func startChrome(t *testing.T, chrome string) context.Context {
 	t.Helper()
-	opts := append(chromedp.DefaultExecAllocatorOptions[:], chromedp.ExecPath(chrome), chromedp.NoSandbox)
+	opts := append(chromedp.DefaultExecAllocatorOptions[:], chromedp.ExecPath(chrome), chromedp.NoSandbox,
+		// no page slide-in: a click measured mid-animation misses the button
+		chromedp.Flag("force-prefers-reduced-motion", true))
 	for attempt := 1; attempt <= 3; attempt++ {
 		alloc, cancelAlloc := chromedp.NewExecAllocator(context.Background(), opts...)
 		ctx, cancel := chromedp.NewContext(alloc)
