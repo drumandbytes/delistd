@@ -644,11 +644,15 @@ brokers:
       notes: legal@narvar.com auto-replied that email requests are not processed and will be deleted; use the DSAR tool above or call 866-528-0244 (reply received 2026-09-28).
     - id: appscience
       name: Appscience
-      email: privacy@appsci.io
+      email: ""
       website: https://www.appsci.io/
       opt_out_url: https://www.appscience.ai/do-not-sell-my-info
       region: us
-      category: marketing
+      category: device-id-only
+      notes: 'Checked 2026-12-23: https://www.appscience.ai/privacy-policy says its services process only pseudonymous data such as mobile advertising IDs. A name-and-email request cannot match, so no email is sent.'
+      sources:
+        - https://www.appscience.ai/privacy-policy
+      researched: "2026-12-23"
     - id: aristotle-international
       name: ARISTOTLE INTERNATIONAL Inc
       email: info@aristotle.com
@@ -894,11 +898,15 @@ brokers:
       notes: Opt-out URL https://tinuiti.com/privacy domain no longer resolves (2026-10-04) - cleared, needs a current form.
     - id: blis-usa
       name: Blis USA, Inc.
-      email: privacy@blis.com
+      email: ""
       website: https://www.blis.com/
       opt_out_url: https://blis.com/ccpa-opt-out/
       region: us
-      category: marketing
+      category: device-id-only
+      notes: 'Checked 2026-12-23: https://blis.com/privacy-centre/ says the data is tied to a pseudonymous device identifier and it does not collect names, email addresses or phone numbers. A name-and-email request cannot match, so no email is sent.'
+      sources:
+        - https://blis.com/privacy-centre/
+      researched: "2026-12-23"
     - id: blue-action
       name: Blue Action
       email: info@blueaction.io
@@ -1977,11 +1985,15 @@ brokers:
       category: marketing
     - id: fourthwall-media
       name: Fourthwall Media, Inc.
-      email: misrael@fourthwall.tv
+      email: ""
       website: https://www.fourthwall.tv/
       opt_out_url: https://www.fourthwall.tv/donotsellorshare-fourthwall
       region: us
-      category: marketing
+      category: device-id-only
+      notes: 'Checked 2026-12-23: https://www.fourthwall.tv/privacy-fourthwall says it holds household identifiers, household IP addresses, TV viewing data and demographic segments about consumers, with no names or email addresses listed. A name-and-email request cannot match, so no email is sent.'
+      sources:
+        - https://www.fourthwall.tv/privacy-fourthwall
+      researched: "2026-12-23"
     - id: fraiser
       name: Fraiser, LLC
       email: privacy@fraiser.org
@@ -2969,11 +2981,15 @@ brokers:
       notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights (https://machintel.com/privacy-and-security-trust-center/).'
     - id: madhive
       name: Madhive, Inc.
-      email: privacy@madhive.com
+      email: ""
       website: https://www.madhive.com/
       opt_out_url: https://www.madhive.com/legal/us-state-privacy-notice#optOut
       region: us
-      category: marketing
+      category: device-id-only
+      notes: 'Checked 2026-12-23: https://www.madhive.com/legal/us-state-privacy-notice says it holds IP addresses, device IDs and hashed emails about consumers and requests must use its form. A name-and-email request cannot match, so no email is sent.'
+      sources:
+        - https://www.madhive.com/legal/us-state-privacy-notice
+      researched: "2026-12-23"
     - id: madison-logic
       name: Madison Logic, Inc.
       email: privacy@madisonlogic.com
@@ -3184,10 +3200,14 @@ brokers:
       notes: Reply says privacy@minervadata.xyz is being deprecated in favor of privacy@minerva.io, but that privacy requests by email "will not be processed" regardless - only the webform or +1 (234) 595-3394 are accepted (2026-08-21).
     - id: mobile-technology
       name: Mobile Technology Corporation
-      email: optout@onspotdata.com
+      email: ""
       website: https://www.onspotdata.com/
       region: us
-      category: marketing
+      category: device-id-only
+      notes: 'Checked 2026-12-23: https://www.onspotdata.com/privacy-policy says it holds device identifiers and builds segments about anonymous or de-identified device users. A name-and-email request cannot match, so no email is sent.'
+      sources:
+        - https://www.onspotdata.com/privacy-policy
+      researched: "2026-12-23"
     - id: mobilewalla
       name: Mobilewalla, Inc.
       email: ""
@@ -3398,11 +3418,15 @@ brokers:
       category: marketing
     - id: onaudience
       name: Onaudience Ltd
-      email: privacy@onaudience.com
+      email: ""
       website: https://www.onaudience.com/
       opt_out_url: https://onaudience.com/opt-out/
       region: us
-      category: marketing
+      category: device-id-only
+      notes: 'Checked 2026-12-23: https://onaudience.com/internet-advertising-privacy-policy/ says it does not collect names, addresses, email addresses or phone numbers, only cookie and advertising identifiers. A name-and-email request cannot match, so no email is sent.'
+      sources:
+        - https://onaudience.com/internet-advertising-privacy-policy/
+      researched: "2026-12-23"
     - id: on-hold-america
       name: On Hold-America, Inc.
       email: consumers@kycdata.com
@@ -3412,11 +3436,15 @@ brokers:
       category: marketing
     - id: online-advertising-network-sp-z-oo
       name: Online Advertising Network Sp. z o.o.
-      email: privacy@oan.pl
+      email: ""
       website: https://www.oan.pl/
       opt_out_url: https://oan.pl/opt-out
       region: us
-      category: marketing
+      category: device-id-only
+      notes: 'Checked 2026-12-23: https://www.oan.pl/internet-advertising-privacy-policy says it does not collect names, phone numbers or email addresses, only online identifiers. A name-and-email request cannot match, so no email is sent.'
+      sources:
+        - https://www.oan.pl/internet-advertising-privacy-policy
+      researched: "2026-12-23"
     - id: online-media-group
       name: ONLINE MEDIA GROUP Inc.
       email: privacy@omginc.xyz
@@ -4075,11 +4103,15 @@ brokers:
       category: marketing
     - id: sabio
       name: Sabio, Inc.
-      email: privacy@sabio.inc
+      email: ""
       website: https://www.sabio.inc/
       opt_out_url: https://www.sabioctv.com/do-not-sell-my-info
       region: us
-      category: marketing
+      category: device-id-only
+      notes: 'Checked 2026-12-23: https://www.sabioctv.com/privacypolicy says its advertising platform collects pseudonymous data from apps and connected TV; identifying data is collected from its own website and business contacts. A name-and-email request cannot match, so no email is sent.'
+      sources:
+        - https://www.sabioctv.com/privacypolicy
+      researched: "2026-12-23"
     - id: safegraph
       name: Safegraph Inc.
       email: privacy@safegraph.com
@@ -4290,11 +4322,15 @@ brokers:
       category: marketing
     - id: skyhook-holding
       name: Skyhook Holding, Inc.
-      email: privacy@skyhook.com
+      email: ""
       website: https://www.skyhook.com/
       opt_out_url: https://www.qualcomm.com/site/privacy/qualcommtpsoptout
       region: us
-      category: marketing
+      category: device-id-only
+      notes: 'Checked 2026-12-23: https://www.qualcomm.com/site/privacy/qualcommtpsoptout says the positioning database holds cell tower, Wi-Fi access point and IP address locations and opt-outs go through a form that takes those; skyhook.com/privacy did not load. A name-and-email request cannot match, so no email is sent.'
+      sources:
+        - https://www.qualcomm.com/site/privacy/qualcommtpsoptout
+      researched: "2026-12-23"
     - id: slashdot-media
       name: Slashdot Media, LLC
       email: privacy@slashdotmedia.com
@@ -4544,10 +4580,14 @@ brokers:
       notes: Auto-reply points to their Privacy Choices form (2026-08-21); appeals go to privacyrights@swoop.com.
     - id: taboola
       name: TABOOLA Inc
-      email: privacy@taboola.com
+      email: ""
       website: https://www.taboola.com/
       region: us
-      category: marketing
+      category: device-id-only
+      notes: 'Checked 2026-12-23: https://policies.taboola.com/privacy-policy/ says it does not know users'' names or email addresses (at most a hashed email in limited cases); users go through its access request portal, email is offered to customers. A name-and-email request cannot match, so no email is sent.'
+      sources:
+        - https://policies.taboola.com/privacy-policy/
+      researched: "2026-12-23"
     - id: amplemarket
       name: Amplemarket
       email: ""
@@ -4699,10 +4739,14 @@ brokers:
       category: marketing
     - id: triplelift
       name: Triplelift, Inc.
-      email: privacy@triplelift.com
+      email: ""
       website: https://www.triplelift.com/
       region: us
-      category: marketing
+      category: device-id-only
+      notes: 'Checked 2026-12-23: https://triplelift.com/platform-privacy-policy/ says the platform uses device identifiers and hashed IDs that cannot directly identify a person; requests go through a web form or phone line. A name-and-email request cannot match, so no email is sent.'
+      sources:
+        - https://triplelift.com/platform-privacy-policy/
+      researched: "2026-12-23"
     - id: true-blue-analytics
       name: True Blue Analytics
       email: privacy@trueblueanalytics.org
@@ -4849,11 +4893,15 @@ brokers:
       category: marketing
     - id: venntel
       name: Venntel, Inc.
-      email: legal@venntel.com
+      email: ""
       website: https://www.venntel.com/
       opt_out_url: https://www.venntel.com/opt-out
       region: us
-      category: marketing
+      category: device-id-only
+      notes: 'Checked 2026-12-23: https://www.venntel.com/privacy-policy says the data it sells is precise location tied to a mobile advertising ID, with IP address and device user agent. A name-and-email request cannot match, so no email is sent.'
+      sources:
+        - https://www.venntel.com/privacy-policy
+      researched: "2026-12-23"
     - id: ventiveiq
       name: Ventiveiq LLC
       email: privacy@ventiveiq.com
@@ -4936,11 +4984,15 @@ brokers:
       category: marketing
     - id: vrtcal-markets
       name: VRTCAL Markets Inc
-      email: privacy@vrtcal.com
+      email: ""
       website: https://www.vrtcal.com/
       opt_out_url: https://www.vrtcal.com/opt-out/
       region: us
-      category: marketing
+      category: device-id-only
+      notes: 'Checked 2026-12-23: https://www.vrtcal.com/docs/PrivacyPolicy-Advertising.pdf says it receives device, browser, location and pseudonymous identifiers and cannot identify a person individually. A name-and-email request cannot match, so no email is sent.'
+      sources:
+        - https://www.vrtcal.com/docs/PrivacyPolicy-Advertising.pdf
+      researched: "2026-12-23"
     - id: warmly
       name: Warmly, Inc
       email: privacy@warmly.ai
