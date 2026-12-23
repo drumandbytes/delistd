@@ -7,7 +7,7 @@ Ten przewodnik jest przeznaczony dla osób, które nigdy nie korzystały z wiers
 Delistd działa na własnym komputerze Pana/Pani i nie ma naszego serwera. Oto, dokąd trafiają dane:
 
 - **Dostawca poczty** (Gmail itp.): otrzymuje wiadomości wysyłane przez Delistd i pozwala mu czytać odpowiedzi, z użyciem hasła aplikacji.
-- **Brokerzy danych**: otrzymują wnioski o usunięcie danych, które zawierają imię i nazwisko oraz wszelkie wprowadzone dane. Formularze rezygnacji i linki potwierdzające otwierają także strony internetowe brokerów.
+- **Brokerzy danych**: otrzymują wnioski o usunięcie danych, które zawierają imię i nazwisko oraz wszelkie wprowadzone dane. Formularze rezygnacji i linki potwierdzające otwierają także strony internetowe brokerów. Otrzymuje je każdy broker, do którego Państwo piszą, także ci, którzy nic o Państwu nie mają.
 - **GitHub**: tylko jeśli zostanie kliknięte „update broker list” (lub uruchomione `delistd update-brokers`), a wtedy Delistd pobiera publiczny plik. Żadne dane użytkownika nie są wysyłane.
 - **Agent AI**: tylko jeśli zostanie włączona eksperymentalna [funkcja MCP](mcp.md).
 
@@ -31,7 +31,7 @@ Delistd może wysyłać wiadomości w imieniu użytkownika albo przekazywać mu 
 |---|---|---|
 | Konfiguracja | Jeden dodatkowy krok: utworzenie hasła aplikacji (poniżej) | Nic do skonfigurowania |
 | Hasło przekazane Delistd | Hasło aplikacji, nie prawdziwe hasło | Brak |
-| Wysiłek na jednego brokera | Brak, w pełni automatycznie | Otwarcie, sprawdzenie i wysłanie każdej wiadomości ręcznie |
+| Wysiłek na jednego brokera | Żaden przy wysyłce; niektóre odpowiedzi wymagają Państwa działania | Otwarcie, sprawdzenie i wysłanie każdej wiadomości ręcznie |
 | Dobre dla | Większości osób | Osób, które nie chcą dawać żadnemu narzędziu dostępu do poczty |
 
 Jeśli wybrana zostanie opcja „wysyłam samodzielnie”, można przejść od razu do [Kroku 5](#krok-5-uruchomienie-kreatora-konfiguracji) i na stronie poczty wybrać opcję **Pomiń**. Jak to działa, opisano w sekcji [Wysyłanie ręczne](#wysyłanie-ręczne).
@@ -101,7 +101,7 @@ Strona prowadzi przez trzy ekrany.
   <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-pl-light.webp" alt="Ekran „Pana/Pani dane”" width="420">
 </picture>
 
-**2. Pana/Pani dane.** Proszę wpisać imię i nazwisko, adres e-mail oraz, najlepiej, adres i kraj. Brokerzy dopasowują wnioski do rekordów na podstawie tych danych, więc im są dokładniejsze, tym więcej rekordów zostanie znalezionych. Dane zostają na komputerze Pana/Pani. Pola opcjonalne (telefon, data urodzenia, dawne nazwiska) pomagają, ale nie są wymagane.
+**2. Pana/Pani dane.** Proszę wpisać imię i nazwisko, adres e-mail oraz, najlepiej, adres i kraj. Brokerzy dopasowują wnioski do rekordów na podstawie tych danych, więc im są dokładniejsze, tym więcej rekordów zostanie znalezionych. Dane zostają na komputerze Pana/Pani. Pola opcjonalne (telefon, data urodzenia, dawne nazwiska) pomagają, ale nie są wymagane. Każda firma, do której Państwo piszą, otrzymuje wypełnione pola, więc pola opcjonalne to kwestia wyboru.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-pl-dark.webp">
@@ -121,9 +121,10 @@ Następnie Delistd proponuje wysłanie **testowej wiadomości** do użytkownika.
 
 ## Krok 6: Wysłanie pierwszych wniosków
 
-1. Proszę otworzyć **Brokerzy** w górnym menu.
-2. Proszę kliknąć **Wyślij do wszystkich**. Delistd wysyła do 450 wiadomości dziennie (tuż poniżej limitu Gmaila) i kontynuuje przy następnym uruchomieniu, aż skontaktuje się z każdym brokerem.
-3. Proszę zostawić to na kilka dni. **Pulpit** pokazuje, kto odpowiedział i co wymaga uwagi Pana/Pani.
+1. Proszę otworzyć **Brokerzy** w górnym menu. Proszę przeczytać **Przed pierwszą wysyłką**: widać tam, ile firm otrzymałoby e-mail i które Państwa dane zawiera każdy list. Delistd nie wie, które z nich przechowują Państwa dane: wiele odpowie, że nic nie ma, a wysłanego e-maila nie da się cofnąć.
+2. Proszę wybrać, kto ma otrzymać wnioski, w razie potrzeby zaznaczyć „Wysyłaj tylko dane potrzebne do odnalezienia moich rekordów” i nacisnąć **Zapisz i zezwól na wysyłkę**. Aby najpierw sprawdzić, proszę otworzyć **Zaawansowane filtry wysyłki** i nacisnąć **Podgląd: Wyślij do wszystkich**.
+3. Proszę kliknąć **Wyślij do wszystkich**. Delistd wysyła do 450 wiadomości dziennie (tuż poniżej limitu Gmaila) i kontynuuje przy następnym uruchomieniu, aż skontaktuje się z każdym brokerem.
+4. Proszę zostawić to na kilka dni. **Pulpit** pokazuje, kto odpowiedział i co wymaga uwagi Pana/Pani.
 
 „Wyślij do wszystkich” wysyła e-maile do brokerów, którzy przyjmują wnioski e-mailem (ponad 1000 z 1400+ na liście). Pozostali przyjmują tylko formularz rezygnacji na własnej stronie; strona Brokerzy oznacza ich i linkuje formularz, a wypełnia się je samodzielnie.
 

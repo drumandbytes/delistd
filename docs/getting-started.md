@@ -5,7 +5,7 @@ This guide is for people who have never used a command line or a self-hosted too
 Delistd runs on your own computer and has no server of ours. Where your data goes:
 
 - **Your email provider** (Gmail, etc.): receives the emails Delistd sends and lets it read replies, using your app password.
-- **The data brokers**: receive your removal requests, which contain your name and any details you entered. Opt-out forms and confirmation links also open broker websites.
+- **The data brokers**: receive your removal requests, which contain your name and any details you entered. Every broker you email gets them, including those that turn out to hold nothing about you. Opt-out forms and confirmation links also open broker websites.
 - **GitHub**: only if you click "update broker list" (or run `delistd update-brokers`), and then Delistd downloads a public file. None of your details are sent.
 - **Your AI agent**: only if you turn on the experimental [MCP feature](mcp.md).
 
@@ -29,7 +29,7 @@ Delistd can send the emails for you or hand them to you to send yourself. Pick o
 |---|---|---|
 | Setup | One extra step: create an app password (below) | Nothing to set up |
 | Password given to Delistd | An app password, not your real one | None |
-| Effort per broker | None, fully automatic | Open, review and send each email by hand |
+| Effort per broker | None to send; some replies need you | Open, review and send each email by hand |
 | Good for | Most people | People who won't give any tool email access |
 
 If you choose "send them yourself", skip ahead to [Step 5](#step-5-run-the-setup-wizard) and pick the **Skip** option on the email page. See [Sending by hand](#sending-by-hand) for how that works.
@@ -99,7 +99,7 @@ The page walks you through three screens.
   <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-light.webp" alt="Your Information screen" width="420">
 </picture>
 
-**2. Your Information.** Enter your name, email address and, ideally, your address and country. Brokers match requests to records using these, so the more accurate they are, the more records get found. This stays on your computer. Optional fields (phone, date of birth, former names) help but are not required.
+**2. Your Information.** Enter your name, email address and, ideally, your address and country. Brokers match requests to records using these, so the more accurate they are, the more records get found. Each company you email receives the fields you fill in, so the optional ones are a trade-off. This stays on your computer. Optional fields (phone, date of birth, former names) help but are not required.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-dark.webp">
@@ -119,9 +119,10 @@ Delistd then offers to send a **test email** to yourself. Click it, check your i
 
 ## Step 6: Send your first requests
 
-1. Open **Brokers** in the top menu.
-2. Click **Send to All**. Delistd sends up to 450 emails per day (just under Gmail's limit) and continues on the next run until every broker has been contacted.
-3. Leave it be for a few days. The **Dashboard** shows who replied and what needs you.
+1. Open **Brokers** in the top menu and read **Before your first send**. It shows how many companies would get an email and which of your details each letter carries. Delistd does not know which of them hold your data: many will answer that they hold nothing, and a sent email cannot be taken back.
+2. Choose who gets your requests, optionally tick **Send only the details needed to find my records**, and press **Save and allow sending**. To look first, open **Advanced send filters** and press **Preview Send to All**.
+3. Click **Send to All**. Delistd sends up to 450 emails per day (just under Gmail's limit) and continues on the next run until every broker has been contacted.
+4. Leave it be for a few days. The **Dashboard** shows who replied and what needs you.
 
 Send to All emails the brokers that take requests by email (over 1,000 of the 1,400+ in the list). The rest only take an opt-out form on their own site; the Brokers page marks them and links the form, and you complete those yourself.
 

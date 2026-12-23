@@ -51,7 +51,7 @@ GDPR-i alusel peab vahendaja vastama kuu jooksul, mida keerukatel juhtudel võib
 
 ### Kas Delistd leiab, kus mu andmed on?
 
-Ei. See saadab taotlusi oma nimekirjas olevatele vahendajatele. See ei otsi veebist teie andmeid ja ei saa kontrollida, et vahendaja tõesti midagi kustutas, vaid ainult salvestada, mida nad ütlesid.
+Ei. See saadab taotlused neile loendi vahendajatele, mis sobivad teie riigi ja seadetega. See ei otsi veebist teie andmeid ega tea, millistel vahendajatel need on. Seetõttu vastavad paljud, et neil pole midagi, ja igaüks neist on siis teie kirjas olevaid andmeid näinud. Enne esimest saatmist näitab see, mitut ettevõtet see puudutab, ja laseb valikut kitsendada. See ei saa kontrollida, kas vahendaja tõesti midagi kustutas, vaid talletab tema vastuse.
 
 ## Nimekiri ja kirjad
 

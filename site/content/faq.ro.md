@@ -51,7 +51,7 @@ Conform GDPR, un broker trebuie să răspundă în termen de o lună, termen car
 
 ### Găsește Delistd unde se află datele mele?
 
-Nu. Trimite cereri către brokerii din lista sa. Nu caută pe web datele dvs. și nu poate verifica dacă un broker a șters cu adevărat ceva, ci doar înregistrează ce a spus.
+Nu. Trimite cereri brokerilor din listă care corespund țării și setărilor dvs. Nu caută datele dvs. pe web și nu știe ce brokeri le dețin, așa că mulți vor răspunde că nu au nimic, iar fiecare dintre ei va fi văzut datele din scrisoarea dvs. Înainte de prima trimitere arată câte companii sunt și vă permite să restrângeți selecția. Nu poate verifica dacă un broker a șters cu adevărat ceva, ci doar consemnează răspunsul lui.
 
 ## Lista și scrisorile
 

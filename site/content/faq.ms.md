@@ -51,7 +51,7 @@ Di bawah GDPR, broker mesti menjawab dalam tempoh sebulan, yang boleh dilanjutka
 
 ### Adakah Delistd mencari di mana data saya berada?
 
-Tidak. Ia menghantar permintaan kepada broker dalam senarainya. Ia tidak mencari butiran anda di web dan tidak dapat mengesahkan bahawa broker benar-benar memadam sesuatu, hanya merekodkan apa yang mereka katakan.
+Tidak. Ia menghantar permintaan kepada broker dalam senarainya yang sepadan dengan negara dan tetapan anda. Ia tidak mencari butiran anda di web dan tidak tahu broker mana yang menyimpannya, jadi banyak yang akan membalas bahawa mereka tiada apa-apa, dan setiap satu daripadanya sudah melihat butiran dalam surat anda. Sebelum penghantaran pertama anda, ia menunjukkan bilangan syarikat itu dan membolehkan anda mengecilkannya. Ia tidak dapat mengesahkan bahawa broker benar-benar memadam sesuatu, hanya merekodkan jawapannya.
 
 ## Senarai dan surat
 

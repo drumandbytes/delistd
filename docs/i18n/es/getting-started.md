@@ -7,7 +7,7 @@ Esta guía es para personas que nunca han usado una línea de comandos ni una he
 Delistd se ejecuta en su propio ordenador y no tiene ningún servidor nuestro. Adónde van sus datos:
 
 - **Su proveedor de correo** (Gmail, etc.): recibe los correos que envía Delistd y le permite leer las respuestas, mediante su contraseña de aplicación.
-- **Los corredores de datos**: reciben sus solicitudes de supresión, que contienen su nombre y los datos que haya introducido. Los formularios de exclusión y los enlaces de confirmación también abren sitios web de los corredores.
+- **Los corredores de datos**: reciben sus solicitudes de supresión, que contienen su nombre y los datos que haya introducido. Los formularios de exclusión y los enlaces de confirmación también abren sitios web de los corredores. Cada corredor al que escribe los recibe, incluidos los que resultan no tener nada sobre usted.
 - **GitHub**: solo si pulsa «Actualizar la lista de corredores» (o ejecuta `delistd update-brokers`), y entonces Delistd descarga un archivo público. No se envía ninguno de sus datos.
 - **Su agente de IA**: solo si activa la función experimental [MCP](mcp.md).
 
@@ -31,7 +31,7 @@ Delistd puede enviar los correos por usted o dárselos para que los envíe usted
 |---|---|---|
 | Configuración | Un paso adicional: crear una contraseña de aplicación (más abajo) | Nada que configurar |
 | Contraseña entregada a Delistd | Una contraseña de aplicación, no la real | Ninguna |
-| Esfuerzo por corredor | Ninguno, totalmente automático | Abrir, revisar y enviar cada correo a mano |
+| Esfuerzo por corredor | Ninguno para enviar; algunas respuestas requieren su intervención | Abrir, revisar y enviar cada correo a mano |
 | Adecuado para | La mayoría de las personas | Quienes no darán a ninguna herramienta acceso al correo |
 
 Si elige «enviarlos usted mismo», salte al [Paso 5](#paso-5-ejecute-el-asistente-de-configuración) y elija la opción **Omitir** en la página del correo. Consulte [Envío manual](#envío-manual) para ver cómo funciona.
@@ -101,7 +101,7 @@ La página le guía por tres pantallas.
   <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-es-light.webp" alt="Pantalla Su información" width="420">
 </picture>
 
-**2. Su información.** Introduzca su nombre, dirección de correo y, a ser posible, su dirección y país. Los corredores usan estos datos para localizar sus registros, así que cuanto más exactos sean, más registros se encontrarán. Esto permanece en su ordenador. Los campos opcionales (teléfono, fecha de nacimiento, nombres anteriores) ayudan, pero no son obligatorios.
+**2. Su información.** Introduzca su nombre, dirección de correo y, a ser posible, su dirección y país. Los corredores usan estos datos para localizar sus registros, así que cuanto más exactos sean, más registros se encontrarán. Esto permanece en su ordenador. Los campos opcionales (teléfono, fecha de nacimiento, nombres anteriores) ayudan, pero no son obligatorios. Cada empresa a la que escribe recibe los campos que usted rellena, así que los opcionales son una decisión con contrapartida.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-es-dark.webp">
@@ -121,9 +121,10 @@ Delistd le ofrece entonces enviarse un **correo de prueba**. Púlselo, revise su
 
 ## Paso 6: Envíe sus primeras solicitudes
 
-1. Abra **Corredores** en el menú superior.
-2. Pulse **Enviar a todos**. Delistd envía hasta 450 correos al día (justo por debajo del límite de Gmail) y continúa en la siguiente ejecución hasta que se haya contactado con todos los corredores.
-3. Déjelo así unos días. El **Panel** muestra quién ha respondido y qué requiere su atención.
+1. Abra **Corredores** en el menú superior. Lea **Antes de su primer envío**: muestra cuántas empresas recibirían un correo y cuáles de sus datos lleva cada carta. Delistd no sabe cuáles de ellas tienen sus datos: muchas responderán que no tienen nada, y un correo enviado no se puede recuperar.
+2. Elija quién recibe sus solicitudes, marque si quiere «Enviar solo los datos necesarios para encontrar mis registros» y pulse **Guardar y permitir el envío**. Para mirar antes, abra **Filtros de envío avanzados** y pulse **Vista previa de Enviar a todos**.
+3. Pulse **Enviar a todos**. Delistd envía hasta 450 correos al día (justo por debajo del límite de Gmail) y continúa en la siguiente ejecución hasta que se haya contactado con todos los corredores.
+4. Déjelo así unos días. El **Panel** muestra quién ha respondido y qué requiere su atención.
 
 «Enviar a todos» envía correo a los corredores que aceptan solicitudes por correo electrónico (más de 1.000 de los más de 1.400 de la lista). El resto solo acepta un formulario de exclusión en su propio sitio; la página Corredores los marca y enlaza el formulario, y usted lo completa a mano.
 

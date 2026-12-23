@@ -51,7 +51,7 @@ GDPR uyarınca bir aracı bir ay içinde yanıt vermek zorundadır; karmaşık d
 
 ### Delistd verilerimin nerede olduğunu buluyor mu?
 
-Hayır. Listesindeki aracılara talep gönderir. Bilgilerinizi web'de aramaz ve bir aracının gerçekten bir şey silip silmediğini doğrulayamaz; yalnızca onların söylediğini kaydeder.
+Hayır. Listesindeki, ülkenize ve ayarlarınıza uyan aracılara talep gönderir. Bilgilerinizi internette aramaz ve hangi aracıların bunları tuttuğunu bilmez. Bu nedenle birçoğu hiçbir şeyi olmadığını yanıtlar ve her biri mektubunuzdaki bilgileri görmüş olur. İlk gönderiminizden önce kaç şirket olduğunu gösterir ve bunu daraltmanıza izin verir. Bir aracının gerçekten bir şey silip silmediğini doğrulayamaz, yalnızca söylediğini kaydeder.
 
 ## Liste ve mektuplar
 

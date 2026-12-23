@@ -51,7 +51,7 @@ Ao abrigo do RGPD, um corretor tem de responder no prazo de um mês, que pode se
 
 ### O Delistd descobre onde estão os meus dados?
 
-Não. Envia pedidos aos corretores da sua lista. Não pesquisa na web os seus dados e não consegue verificar se um corretor realmente eliminou alguma coisa, apenas registar o que ele disse.
+Não. Envia pedidos aos corretores da sua lista que correspondem ao seu país e às suas definições. Não procura os seus dados na web nem sabe que corretores os têm, por isso muitos responderão que não têm nada, e cada um deles terá visto os dados da sua carta. Antes do seu primeiro envio, mostra quantas empresas são e permite reduzi-las. Não consegue verificar se um corretor apagou mesmo alguma coisa, apenas registar o que respondeu.
 
 ## A lista e as cartas
 

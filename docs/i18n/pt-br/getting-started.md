@@ -7,7 +7,7 @@ Este guia é para quem nunca usou uma linha de comando nem uma ferramenta hosped
 O Delistd roda no seu próprio computador e não tem nenhum servidor nosso. Para onde vão os seus dados:
 
 - **Seu provedor de e-mail** (Gmail etc.): recebe os e-mails que o Delistd envia e permite que você leia as respostas, por meio da sua senha de app.
-- **Os data brokers**: recebem os seus pedidos de remoção, que contêm o seu nome e os dados que você informou. Os formulários de opt-out e os links de confirmação também abrem sites dos brokers.
+- **Os data brokers**: recebem os seus pedidos de remoção, que contêm o seu nome e os dados que você informou. Os formulários de opt-out e os links de confirmação também abrem sites dos brokers. Todo broker para o qual você escreve os recebe, inclusive os que no fim não têm nada sobre você.
 - **GitHub**: apenas se você clicar em "Atualizar lista de brokers" (ou executar `delistd update-brokers`), e nesse caso o Delistd baixa um arquivo público. Nenhum dado seu é enviado.
 - **Seu agente de IA**: apenas se você ativar o recurso experimental [MCP](mcp.md).
 
@@ -31,7 +31,7 @@ O Delistd pode enviar os e-mails por você ou entregá-los a você para que os e
 |---|---|---|
 | Configuração | Um passo extra: criar uma senha de app (abaixo) | Nada a configurar |
 | Senha dada ao Delistd | Uma senha de app, não a verdadeira | Nenhuma |
-| Esforço por broker | Nenhum, totalmente automático | Abrir, revisar e enviar cada e-mail manualmente |
+| Esforço por broker | Nenhum para enviar; algumas respostas precisam de você | Abrir, revisar e enviar cada e-mail manualmente |
 | Indicado para | A maioria das pessoas | Quem não quer dar a nenhuma ferramenta acesso ao e-mail |
 
 Se você escolher "enviar por conta própria", pule para o [Passo 5](#passo-5-execute-o-assistente-de-configuração) e selecione a opção **Pular** na página de e-mail. Veja [Envio manual](#envio-manual) para saber como funciona.
@@ -101,7 +101,7 @@ A página guia você por três telas.
   <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-pt-br-light.webp" alt="Tela Suas informações" width="420">
 </picture>
 
-**2. Suas informações.** Informe seu nome, endereço de e-mail e, idealmente, seu endereço e país. Os brokers usam esses dados para associar os pedidos aos registros, e por isso, quanto mais precisos forem, mais registros são encontrados. Isso fica no seu computador. Os campos opcionais (telefone, data de nascimento, nomes anteriores) ajudam, mas não são obrigatórios.
+**2. Suas informações.** Informe seu nome, endereço de e-mail e, idealmente, seu endereço e país. Os brokers usam esses dados para associar os pedidos aos registros, e por isso, quanto mais precisos forem, mais registros são encontrados. Isso fica no seu computador. Os campos opcionais (telefone, data de nascimento, nomes anteriores) ajudam, mas não são obrigatórios. Cada empresa para a qual você escreve recebe os campos preenchidos, então os opcionais envolvem uma escolha.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-pt-br-dark.webp">
@@ -121,9 +121,10 @@ O Delistd então oferece o envio de um **e-mail de teste** para você. Clique ne
 
 ## Passo 6: Envie os primeiros pedidos
 
-1. Abra **Brokers** no menu superior.
-2. Clique em **Enviar a todos**. O Delistd envia até 450 e-mails por dia (um pouco abaixo do limite do Gmail) e continua na execução seguinte até todos os brokers terem sido contatados.
-3. Deixe-o em paz por alguns dias. O **Painel** mostra quem respondeu e o que precisa de você.
+1. Abra **Brokers** no menu superior. Leia **Antes do seu primeiro envio**: mostra quantas empresas receberiam um e-mail e quais dos seus dados vão em cada carta. O Delistd não sabe quais delas têm seus dados: muitas responderão que não têm nada, e um e-mail enviado não pode ser recuperado.
+2. Escolha quem recebe seus pedidos, marque se quiser “Enviar apenas os dados necessários para encontrar meus registros” e clique em **Salvar e permitir o envio**. Para ver antes, abra **Filtros de envio avançados** e clique em **Pré-visualizar Enviar a todos**.
+3. Clique em **Enviar a todos**. O Delistd envia até 450 e-mails por dia (um pouco abaixo do limite do Gmail) e continua na execução seguinte até todos os brokers terem sido contatados.
+4. Deixe-o em paz por alguns dias. O **Painel** mostra quem respondeu e o que precisa de você.
 
 O **Enviar a todos** envia e-mail aos brokers que aceitam pedidos por e-mail (mais de 1000 dos mais de 1400 da lista). Os demais só aceitam um formulário de opt-out no próprio site; a página **Brokers** os marca e aponta o formulário, que você mesmo preenche.
 

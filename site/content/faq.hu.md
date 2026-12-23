@@ -51,7 +51,7 @@ A GDPR szerint az adatkereskedőnek egy hónapon belül válaszolnia kell, ami �
 
 ### Megtalálja a Delistd, hol vannak az adataim?
 
-Nem. Kérelmeket küld a listájában szereplő adatkereskedőknek. Nem keresi az adatait a weben, és nem tudja ellenőrizni, hogy egy adatkereskedő valóban törölt-e bármit, csak azt rögzíti, amit az adatkereskedők mondtak.
+Nem. A listáján szereplő, az országának és beállításainak megfelelő adatkereskedőknek küld kérelmet. Nem keresi az adatait a weben, és nem tudja, mely adatkereskedők tárolják őket. Sokan ezért azt válaszolják, hogy semmit sem tárolnak, és mindegyikük látta a levélben szereplő adatokat. Az első küldés előtt megmutatja, hány cégről van szó, és lehetővé teszi a kör szűkítését. Nem tudja ellenőrizni, hogy egy adatkereskedő valóban törölt-e valamit, csak a válaszát rögzíti.
 
 ## A lista és a levelek
 

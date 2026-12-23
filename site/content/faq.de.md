@@ -51,7 +51,7 @@ Nach der DSGVO muss ein Broker innerhalb eines Monats antworten; in komplexen F�
 
 ### Findet Delistd heraus, wo meine Daten liegen?
 
-Nein. Es sendet Anfragen an die Broker auf seiner Liste. Es durchsucht das Web nicht nach Ihren Angaben und kann nicht überprüfen, ob ein Broker tatsächlich etwas gelöscht hat, sondern nur festhalten, was er gesagt hat.
+Nein. Es sendet Anträge an die Broker seiner Liste, die zu Ihrem Land und Ihren Einstellungen passen. Es durchsucht nicht das Web nach Ihren Angaben und weiß nicht, welche Broker sie speichern. Viele werden daher antworten, dass sie nichts haben, und jeder von ihnen hat dann die Angaben in Ihrem Schreiben gesehen. Vor Ihrem ersten Versand zeigt es, wie viele Unternehmen das sind, und lässt Sie den Kreis einschränken. Ob ein Broker wirklich etwas gelöscht hat, kann es nicht prüfen, nur festhalten, was er geantwortet hat.
 
 ## Die Liste und die Schreiben
 

@@ -51,7 +51,7 @@ Berdasarkan GDPR, broker wajib menjawab dalam satu bulan, yang dapat diperpanjan
 
 ### Apakah Delistd menemukan di mana data saya berada?
 
-Tidak. Delistd mengirim permintaan ke broker dalam daftarnya. Delistd tidak menelusuri web untuk mencari data Anda dan tidak dapat memverifikasi bahwa suatu broker benar-benar menghapus sesuatu, hanya mencatat apa yang mereka katakan.
+Tidak. Delistd mengirim permintaan ke broker dalam daftarnya yang sesuai dengan negara dan pengaturan Anda. Ia tidak mencari data Anda di web dan tidak tahu broker mana yang menyimpannya, sehingga banyak yang akan menjawab tidak memiliki apa pun, dan masing-masing sudah melihat data dalam surat Anda. Sebelum pengiriman pertama, ia menunjukkan berapa perusahaan itu dan memungkinkan Anda mempersempitnya. Ia tidak dapat memastikan bahwa broker benar-benar menghapus sesuatu, hanya mencatat jawabannya.
 
 ## Daftar dan surat
 

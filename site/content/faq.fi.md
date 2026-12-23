@@ -51,7 +51,7 @@ GDPR:n mukaan välittäjän on vastattava kuukauden kuluessa, ja määräaikaa v
 
 ### Selvittääkö Delistd, missä tietoni ovat?
 
-Ei. Se lähettää pyyntöjä listansa välittäjille. Se ei etsi tietojasi verkosta eikä voi varmistaa, että välittäjä todella poisti jotain, vaan ainoastaan kirjata, mitä välittäjä vastasi.
+Ei. Se lähettää pyyntöjä niille luettelonsa välittäjille, jotka vastaavat maatasi ja asetuksiasi. Se ei etsi tietojasi verkosta eikä tiedä, millä välittäjillä niitä on. Moni vastaa siksi, ettei sillä ole mitään, ja jokainen niistä on silloin nähnyt kirjeesi tiedot. Ennen ensimmäistä lähetystä se näyttää, kuinka monta yritystä se koskee, ja antaa sinun rajata joukkoa. Se ei voi varmistaa, että välittäjä todella poisti jotain, vain kirjata sen vastauksen.
 
 ## Lista ja kirjeet
 

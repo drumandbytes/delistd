@@ -51,7 +51,7 @@ Pelo GDPR, um broker tem de responder em até um mês, prazo que pode ser prorro
 
 ### O Delistd descobre onde estão meus dados?
 
-Não. Ele envia pedidos aos brokers da sua lista. Não pesquisa seus dados na web e não consegue verificar se um broker realmente excluiu alguma coisa, apenas registrar o que ele disse.
+Não. Ele envia pedidos aos brokers da lista que correspondem ao seu país e às suas configurações. Não procura seus dados na web nem sabe quais brokers os têm, então muitos responderão que não têm nada, e cada um deles terá visto os dados da sua carta. Antes do seu primeiro envio, ele mostra quantas empresas são e permite reduzir o número. Ele não consegue verificar se um broker realmente apagou algo, apenas registrar o que ele respondeu.
 
 ## A lista e as cartas
 

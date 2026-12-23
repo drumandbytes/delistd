@@ -37,6 +37,7 @@ Not returned by any tool: SMTP and IMAP passwords, browser cookies, and values t
 
 - Try the fictional demo first: `delistd mcp --demo`. It uses fake data and sends nothing.
 - Use a separate mailbox, config or profile for experiments. `--config /path/to/test-config.yaml` points any command at a second config; a profile with its own `mail:` block sends from its own account ([multi-profile.md](multi-profile.md#per-profile-email-accounts)).
+- Do your first send yourself, in the web UI. The "Before your first send" step exists only there; the command line prints a notice and asks nothing.
 - Set `options.dry_run: true` while you learn the workflow. `send_email` then reports `outcome: dry_run` and sends nothing. For the strongest setting use `options.send_mode: manual`: the MCP server declines to send (`reason: manual_send`) and you send each letter yourself (`delistd draft`, then `delistd mark-sent`).
 - Keep `options.daily_send_limit` low (for example 10) until you trust the workflow. The default is 450.
 - Review every batch preview yourself, and approve it yourself: on the Automation page or with `delistd mcp approve <id>` in a terminal you typed into. Never ask the assistant to approve.

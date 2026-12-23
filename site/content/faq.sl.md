@@ -51,7 +51,7 @@ Po GDPR mora posrednik odgovoriti v enem mesecu, kar se lahko v zapletenih prime
 
 ### Ali Delistd najde, kje so moji podatki?
 
-Ne. Zahteve pošilja posrednikom s svojega seznama. Ne išče vaših podatkov po spletu in ne more preveriti, ali je posrednik res kaj izbrisal, le zabeleži, kaj je rekel.
+Ne. Zahteve pošilja posrednikom s svojega seznama, ki ustrezajo vaši državi in nastavitvam. Po spletu ne išče vaših podatkov in ne ve, kateri posredniki jih imajo. Mnogi bodo zato odgovorili, da nimajo ničesar, in vsak od njih je potem videl podatke v vašem pismu. Pred prvim pošiljanjem pokaže, za koliko podjetij gre, in vam omogoči, da izbor zožite. Ne more preveriti, ali je posrednik res kaj izbrisal, lahko le zabeleži njegov odgovor.
 
 ## Seznam in pisma
 

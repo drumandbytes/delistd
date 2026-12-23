@@ -7,7 +7,7 @@ Hướng dẫn này dành cho những người chưa từng dùng dòng lệnh h
 Delistd chạy trên máy tính của chính bạn và không có máy chủ của chúng tôi. Dữ liệu của bạn đi đâu:
 
 - **Nhà cung cấp email của bạn** (Gmail, v.v.): nhận các email mà Delistd gửi và cho phép nó đọc phản hồi, bằng mật khẩu ứng dụng của bạn.
-- **Các nhà môi giới dữ liệu**: nhận các yêu cầu xóa của bạn, trong đó có tên và mọi thông tin bạn đã nhập. Các biểu mẫu từ chối và liên kết xác nhận cũng mở các trang web của nhà môi giới.
+- **Các nhà môi giới dữ liệu**: nhận các yêu cầu xóa của bạn, trong đó có tên và mọi thông tin bạn đã nhập. Các biểu mẫu từ chối và liên kết xác nhận cũng mở các trang web của nhà môi giới. Mọi nhà môi giới bạn gửi đến đều nhận được, kể cả những bên hóa ra không giữ gì về bạn.
 - **GitHub**: chỉ khi bạn nhấp “Cập nhật danh sách nhà môi giới” (hoặc chạy `delistd update-brokers`), và khi đó Delistd tải một tệp công khai. Không có thông tin nào của bạn được gửi đi.
 - **Tác nhân AI của bạn**: chỉ khi bạn bật [tính năng MCP](mcp.md) thử nghiệm.
 
@@ -31,7 +31,7 @@ Delistd có thể gửi email thay bạn hoặc đưa chúng cho bạn để t�
 |---|---|---|
 | Thiết lập | Thêm một bước: tạo mật khẩu ứng dụng (bên dưới) | Không cần thiết lập gì |
 | Mật khẩu đưa cho Delistd | Một mật khẩu ứng dụng, không phải mật khẩu thật của bạn | Không có |
-| Công sức cho mỗi nhà môi giới | Không có, hoàn toàn tự động | Mở, xem lại và gửi từng email bằng tay |
+| Công sức cho mỗi nhà môi giới | Không cần gì để gửi; một số thư trả lời cần bạn hành động | Mở, xem lại và gửi từng email bằng tay |
 | Phù hợp với | Hầu hết mọi người | Người không muốn cấp cho bất kỳ công cụ nào quyền truy cập email |
 
 Nếu bạn chọn “tự gửi”, hãy chuyển tiếp đến [Bước 5](#bước-5-chạy-trình-hướng-dẫn-thiết-lập) và chọn tùy chọn **Bỏ qua** ở trang email. Xem [Tự gửi thủ công](#tự-gửi-thủ-công) để biết cách hoạt động.
@@ -101,7 +101,7 @@ Trang này dẫn bạn qua ba màn hình.
   <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-vi-light.webp" alt="Màn hình Thông tin của bạn" width="420">
 </picture>
 
-**2. Thông tin của bạn.** Nhập tên, địa chỉ email và, nếu có thể, địa chỉ và quốc gia của bạn. Các nhà môi giới dùng những thông tin này để đối chiếu yêu cầu với hồ sơ, nên càng chính xác thì càng nhiều hồ sơ được tìm thấy. Thông tin này ở lại trên máy tính của bạn. Các trường tùy chọn (điện thoại, ngày sinh, tên cũ) có ích nhưng không bắt buộc.
+**2. Thông tin của bạn.** Nhập tên, địa chỉ email và, nếu có thể, địa chỉ và quốc gia của bạn. Các nhà môi giới dùng những thông tin này để đối chiếu yêu cầu với hồ sơ, nên càng chính xác thì càng nhiều hồ sơ được tìm thấy. Thông tin này ở lại trên máy tính của bạn. Các trường tùy chọn (điện thoại, ngày sinh, tên cũ) có ích nhưng không bắt buộc. Mỗi công ty bạn gửi đến đều nhận các trường bạn đã điền, vì vậy hãy cân nhắc các trường không bắt buộc.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-vi-dark.webp">
@@ -121,9 +121,10 @@ Sau đó Delistd đề nghị gửi một **email thử** cho chính bạn. Hãy
 
 ## Bước 6: Gửi những yêu cầu đầu tiên
 
-1. Mở **Nhà môi giới** trên menu phía trên.
-2. Nhấp **Gửi cho tất cả**. Delistd gửi tối đa 450 email mỗi ngày (ngay dưới giới hạn của Gmail) và tiếp tục ở lần chạy sau cho đến khi mọi nhà môi giới đã được liên hệ.
-3. Cứ để yên vài ngày. **Bảng điều khiển** cho thấy ai đã phản hồi và điều gì cần đến bạn.
+1. Mở **Nhà môi giới** trên menu phía trên. Đọc **Trước lần gửi đầu tiên**: phần này cho biết bao nhiêu công ty sẽ nhận email và mỗi lá thư chứa thông tin nào của bạn. Delistd không biết công ty nào trong số đó giữ dữ liệu của bạn: nhiều công ty sẽ trả lời rằng họ không có gì, và email đã gửi thì không thể thu hồi.
+2. Chọn ai sẽ nhận yêu cầu của bạn, tùy chọn đánh dấu “Chỉ gửi những thông tin cần thiết để tìm hồ sơ của tôi”, rồi nhấn **Lưu và cho phép gửi**. Để xem trước, hãy mở **Bộ lọc gửi nâng cao** và nhấn **Xem trước “Gửi cho tất cả”**.
+3. Nhấp **Gửi cho tất cả**. Delistd gửi tối đa 450 email mỗi ngày (ngay dưới giới hạn của Gmail) và tiếp tục ở lần chạy sau cho đến khi mọi nhà môi giới đã được liên hệ.
+4. Cứ để yên vài ngày. **Bảng điều khiển** cho thấy ai đã phản hồi và điều gì cần đến bạn.
 
 Gửi cho tất cả sẽ gửi email cho các nhà môi giới nhận yêu cầu qua email (hơn 1.000 trong số hơn 1.400 trong danh sách). Số còn lại chỉ nhận biểu mẫu từ chối trên trang web của họ; trang **Nhà môi giới** đánh dấu chúng và dẫn liên kết tới biểu mẫu, và bạn tự hoàn tất những biểu mẫu đó.
 

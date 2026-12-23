@@ -7,7 +7,7 @@ Panduan ini ditujukan bagi orang yang belum pernah memakai baris perintah atau a
 Delistd berjalan di komputer Anda sendiri dan tidak memiliki server milik kami. Ke mana data Anda pergi:
 
 - **Penyedia email Anda** (Gmail, dll.): menerima email yang dikirim Delistd dan mengizinkannya membaca balasan, menggunakan kata sandi aplikasi Anda.
-- **Para broker data**: menerima permintaan penghapusan Anda, yang berisi nama Anda dan detail apa pun yang Anda masukkan. Itulah tujuan alat ini. Formulir opt-out dan tautan konfirmasi juga membuka situs web broker.
+- **Para broker data**: menerima permintaan penghapusan Anda, yang berisi nama Anda dan detail apa pun yang Anda masukkan. Itulah tujuan alat ini. Formulir opt-out dan tautan konfirmasi juga membuka situs web broker. Setiap broker yang Anda kirimi menerimanya, termasuk yang ternyata tidak menyimpan apa pun tentang Anda.
 - **GitHub**: hanya jika Anda mengklik “Perbarui daftar broker” (atau menjalankan `delistd update-brokers`), dan saat itu Delistd mengunduh berkas publik. Tidak ada data Anda yang dikirim.
 - **Agen AI Anda**: hanya jika Anda mengaktifkan [fitur MCP](mcp.md) yang masih eksperimental.
 
@@ -31,7 +31,7 @@ Delistd dapat mengirim email untuk Anda atau menyerahkannya kepada Anda untuk di
 |---|---|---|
 | Penyiapan | Satu langkah tambahan: membuat kata sandi aplikasi (di bawah) | Tidak ada yang perlu disiapkan |
 | Kata sandi yang diberikan ke Delistd | Kata sandi aplikasi, bukan yang asli | Tidak ada |
-| Usaha per broker | Tidak ada, sepenuhnya otomatis | Buka, tinjau, dan kirim setiap email secara manual |
+| Usaha per broker | Tidak ada untuk pengiriman; sebagian balasan memerlukan tindakan Anda | Buka, tinjau, dan kirim setiap email secara manual |
 | Cocok untuk | Kebanyakan orang | Orang yang tidak mau memberi akses email kepada alat apa pun |
 
 Jika Anda memilih “kirim sendiri”, lompat ke [Langkah 5](#langkah-5-jalankan-wizard-penyiapan) dan pilih opsi **Lewati** di halaman email. Lihat [Mengirim secara manual](#mengirim-secara-manual) untuk cara kerjanya.
@@ -101,7 +101,7 @@ Halaman ini memandu Anda melalui tiga layar.
   <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-id-light.webp" alt="Layar Informasi Anda" width="420">
 </picture>
 
-**2. Informasi Anda.** Masukkan nama, alamat email, dan sebaiknya alamat serta negara Anda. Broker mencocokkan permintaan dengan data mereka memakai informasi ini, sehingga semakin akurat, semakin banyak data yang ditemukan. Data ini tetap berada di komputer Anda. Kolom opsional (telepon, tanggal lahir, nama lama) membantu tetapi tidak wajib.
+**2. Informasi Anda.** Masukkan nama, alamat email, dan sebaiknya alamat serta negara Anda. Broker mencocokkan permintaan dengan data mereka memakai informasi ini, sehingga semakin akurat, semakin banyak data yang ditemukan. Data ini tetap berada di komputer Anda. Kolom opsional (telepon, tanggal lahir, nama lama) membantu tetapi tidak wajib. Setiap perusahaan yang Anda kirimi menerima isian yang Anda lengkapi, jadi isian opsional perlu dipertimbangkan.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-id-dark.webp">
@@ -121,9 +121,10 @@ Delistd lalu menawarkan untuk mengirim **email uji** ke diri Anda sendiri. Klik 
 
 ## Langkah 6: Kirim permintaan pertama Anda
 
-1. Buka **Broker** di menu atas.
-2. Klik **Kirim ke Semua**. Delistd mengirim hingga 450 email per hari (tepat di bawah batas Gmail) dan melanjutkan pada proses berikutnya sampai setiap broker telah dihubungi.
-3. Biarkan selama beberapa hari. **Dasbor** menampilkan siapa yang membalas dan apa yang memerlukan Anda.
+1. Buka **Broker** di menu atas. Baca **Sebelum pengiriman pertama Anda**: di sana terlihat berapa perusahaan yang akan menerima email dan data Anda yang mana yang ada di setiap surat. Delistd tidak tahu mana di antaranya yang menyimpan data Anda: banyak yang akan menjawab tidak memiliki apa pun, dan email yang sudah terkirim tidak dapat ditarik kembali.
+2. Pilih siapa yang menerima permintaan Anda, centang “Kirim hanya data yang diperlukan untuk menemukan catatan saya” bila perlu, lalu tekan **Simpan dan izinkan pengiriman**. Untuk melihat dahulu, buka **Filter pengiriman lanjutan** dan tekan **Pratinjau Kirim ke Semua**.
+3. Klik **Kirim ke Semua**. Delistd mengirim hingga 450 email per hari (tepat di bawah batas Gmail) dan melanjutkan pada proses berikutnya sampai setiap broker telah dihubungi.
+4. Biarkan selama beberapa hari. **Dasbor** menampilkan siapa yang membalas dan apa yang memerlukan Anda.
 
 Kirim ke Semua mengirim email ke broker yang menerima permintaan lewat email (lebih dari 1.000 dari 1.400+ dalam daftar). Sisanya hanya menerima formulir opt-out di situs mereka sendiri; halaman **Broker** menandainya dan menautkan formulirnya, dan Anda menyelesaikannya sendiri.
 

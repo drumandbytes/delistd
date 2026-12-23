@@ -7,7 +7,7 @@ Panduan ini untuk mereka yang tidak pernah menggunakan baris perintah atau alat 
 Delistd berjalan pada komputer anda sendiri dan tidak mempunyai pelayan kami. Ke mana data anda pergi:
 
 - **Penyedia e-mel anda** (Gmail, dll.): menerima e-mel yang dihantar Delistd dan membenarkannya membaca balasan, menggunakan kata laluan apl anda.
-- **Broker data**: menerima permintaan pemadaman anda, yang mengandungi nama anda dan sebarang butiran yang anda masukkan. Itulah tujuan alat ini. Borang tarik diri dan pautan pengesahan juga membuka laman web broker.
+- **Broker data**: menerima permintaan pemadaman anda, yang mengandungi nama anda dan sebarang butiran yang anda masukkan. Itulah tujuan alat ini. Borang tarik diri dan pautan pengesahan juga membuka laman web broker. Setiap broker yang anda tulisi menerimanya, termasuk yang rupa-rupanya tidak menyimpan apa-apa tentang anda.
 - **GitHub**: hanya jika anda mengklik "Kemas kini senarai broker" (atau menjalankan `delistd update-brokers`), dan ketika itu Delistd memuat turun fail awam. Tiada butiran anda dihantar.
 - **Ejen AI anda**: hanya jika anda menghidupkan [ciri MCP](mcp.md) yang eksperimen.
 
@@ -31,7 +31,7 @@ Delistd boleh menghantar e-mel untuk anda atau menyerahkannya kepada anda untuk 
 |---|---|---|
 | Persediaan | Satu langkah tambahan: cipta kata laluan apl (di bawah) | Tiada apa-apa untuk disediakan |
 | Kata laluan yang diberikan kepada Delistd | Kata laluan apl, bukan yang sebenar | Tiada |
-| Usaha bagi setiap broker | Tiada, sepenuhnya automatik | Buka, semak dan hantar setiap e-mel secara manual |
+| Usaha bagi setiap broker | Tiada untuk penghantaran; sesetengah balasan memerlukan tindakan anda | Buka, semak dan hantar setiap e-mel secara manual |
 | Sesuai untuk | Kebanyakan orang | Mereka yang tidak akan memberi mana-mana alat akses e-mel |
 
 Jika anda memilih "hantar sendiri", langkau ke [Langkah 5](#langkah-5-jalankan-wizard-persediaan) dan pilih pilihan **Langkau** pada halaman e-mel. Lihat [Menghantar secara manual](#menghantar-secara-manual) tentang cara ia berfungsi.
@@ -101,7 +101,7 @@ Halaman itu membimbing anda melalui tiga skrin.
   <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-ms-light.webp" alt="Skrin Maklumat Anda" width="420">
 </picture>
 
-**2. Maklumat Anda.** Masukkan nama, alamat e-mel dan, sebaik-baiknya, alamat serta negara anda. Broker memadankan permintaan dengan rekod menggunakan ini, jadi semakin tepat maklumat itu, semakin banyak rekod ditemui. Ia kekal pada komputer anda. Medan pilihan (telefon, tarikh lahir, nama terdahulu) membantu tetapi tidak diwajibkan.
+**2. Maklumat Anda.** Masukkan nama, alamat e-mel dan, sebaik-baiknya, alamat serta negara anda. Broker memadankan permintaan dengan rekod menggunakan ini, jadi semakin tepat maklumat itu, semakin banyak rekod ditemui. Ia kekal pada komputer anda. Medan pilihan (telefon, tarikh lahir, nama terdahulu) membantu tetapi tidak diwajibkan. Setiap syarikat yang anda tulisi menerima medan yang anda isi, jadi medan pilihan perlu dipertimbangkan.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-ms-dark.webp">
@@ -121,9 +121,10 @@ Delistd kemudian menawarkan untuk menghantar **e-mel ujian** kepada anda sendiri
 
 ## Langkah 6: Hantar permintaan pertama anda
 
-1. Buka **Broker** dalam menu atas.
-2. Klik **Hantar kepada Semua**. Delistd menghantar sehingga 450 e-mel sehari (sedikit di bawah had Gmail) dan menyambung pada larian seterusnya sehingga setiap broker dihubungi.
-3. Tunggu beberapa hari. **Papan Pemuka** menunjukkan siapa yang membalas dan apa yang memerlukan tindakan anda.
+1. Buka **Broker** dalam menu atas. Baca **Sebelum penghantaran pertama anda**: ia menunjukkan bilangan syarikat yang akan menerima e-mel dan butiran anda yang mana terkandung dalam setiap surat. Delistd tidak tahu yang mana menyimpan data anda: banyak yang akan membalas bahawa mereka tiada apa-apa, dan e-mel yang telah dihantar tidak boleh ditarik balik.
+2. Pilih siapa yang menerima permintaan anda, tandakan “Hantar hanya butiran yang diperlukan untuk mencari rekod saya” jika mahu, kemudian tekan **Simpan dan benarkan penghantaran**. Untuk melihat dahulu, buka **Penapis penghantaran lanjutan** dan tekan **Pratonton Hantar kepada Semua**.
+3. Klik **Hantar kepada Semua**. Delistd menghantar sehingga 450 e-mel sehari (sedikit di bawah had Gmail) dan menyambung pada larian seterusnya sehingga setiap broker dihubungi.
+4. Tunggu beberapa hari. **Papan Pemuka** menunjukkan siapa yang membalas dan apa yang memerlukan tindakan anda.
 
 Hantar kepada Semua menghantar e-mel kepada broker yang menerima permintaan melalui e-mel (lebih 1,000 daripada 1,400+ dalam senarai). Selebihnya hanya menerima borang penyingkiran di laman mereka sendiri; halaman **Broker** menandakannya dan memaut borang itu, dan anda melengkapkannya sendiri.
 

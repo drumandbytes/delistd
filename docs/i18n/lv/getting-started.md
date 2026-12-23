@@ -7,7 +7,7 @@
 Delistd darbojas jūsu pašu datorā, un mums nav sava servera. Kur nonāk jūsu dati:
 
 - **Jūsu e-pasta pakalpojumu sniedzējs** (Gmail u. c.): saņem e-pastus, ko sūta Delistd, un ļauj tam lasīt atbildes, izmantojot jūsu lietotnes paroli.
-- **Datu brokeri**: saņem jūsu dzēšanas pieprasījumus, kuros ir jūsu vārds un visi jūsu ievadītie dati. Atteikšanās veidlapas un apstiprinājuma saites arī atver brokeru vietnes.
+- **Datu brokeri**: saņem jūsu dzēšanas pieprasījumus, kuros ir jūsu vārds un visi jūsu ievadītie dati. Atteikšanās veidlapas un apstiprinājuma saites arī atver brokeru vietnes. Tos saņem katrs brokeris, kuram rakstāt, arī tie, kuru rīcībā par jums nekā nav.
 - **GitHub**: tikai tad, ja noklikšķināt uz “Atjaunināt brokeru sarakstu” (vai palaižat `delistd update-brokers`), un tad Delistd lejupielādē publisku failu. Neviens jūsu datu elements netiek nosūtīts.
 - **Jūsu AI aģents**: tikai tad, ja ieslēdzat eksperimentālo [MCP funkciju](mcp.md).
 
@@ -31,7 +31,7 @@ Delistd var sūtīt e-pastus jūsu vietā vai nodot tos jums, lai sūtāt paši.
 |---|---|---|
 | Iestatīšana | Viens papildu solis: izveidot lietotnes paroli (tālāk) | Nekas nav jāiestata |
 | Delistd nododamā parole | Lietotnes parole, nevis jūsu īstā | Nav |
-| Piepūle par brokeri | Nekādas, pilnīgi automātiski | Katrs e-pasts jāatver, jāpārskata un jānosūta ar roku |
+| Piepūle par brokeri | Sūtīšanai nekādas; dažām atbildēm nepieciešama jūsu rīcība | Katrs e-pasts jāatver, jāpārskata un jānosūta ar roku |
 | Piemērots | Lielākajai daļai cilvēku | Cilvēkiem, kuri nevēlas dot nevienam rīkam piekļuvi e-pastam |
 
 Ja izvēlaties “jūs sūtāt paši”, pārejiet uz [5. soli](#step-5-run-the-setup-wizard) un e-pasta lapā izvēlieties opciju **Izlaist**. Kā tas darbojas, skatiet [Sūtīšana ar roku](#sending-by-hand).
@@ -101,7 +101,7 @@ Lapa jūs ved cauri trim ekrāniem.
   <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-lv-light.webp" alt="Ekrāns Your Information" width="420">
 </picture>
 
-**2. Jūsu informācija.** Ievadiet savu vārdu, e-pasta adresi un, ja iespējams, adresi un valsti. Brokeri pēc šiem datiem saskaņo pieprasījumus ar ierakstiem, tāpēc, jo precīzāki tie ir, jo vairāk ierakstu tiek atrasts. Tas paliek jūsu datorā. Neobligātie lauki (tālrunis, dzimšanas datums, agrākie vārdi) palīdz, bet nav obligāti.
+**2. Jūsu informācija.** Ievadiet savu vārdu, e-pasta adresi un, ja iespējams, adresi un valsti. Brokeri pēc šiem datiem saskaņo pieprasījumus ar ierakstiem, tāpēc, jo precīzāki tie ir, jo vairāk ierakstu tiek atrasts. Tas paliek jūsu datorā. Neobligātie lauki (tālrunis, dzimšanas datums, agrākie vārdi) palīdz, bet nav obligāti. Katrs uzņēmums, kuram rakstāt, saņem jūsu aizpildītos laukus, tāpēc neobligātie lauki ir jāizsver.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-lv-dark.webp">
@@ -121,9 +121,10 @@ Pēc tam Delistd piedāvā nosūtīt **testa e-pastu** jums pašam. Noklikšķin
 
 ## 6. solis: nosūtiet pirmos pieprasījumus
 
-1. Augšējā izvēlnē atveriet **Brokeri**.
-2. Noklikšķiniet uz **Sūtīt visiem**. Delistd nosūta līdz 450 e-pastiem dienā (nedaudz zem Gmail limita) un nākamajā palaišanas reizē turpina, līdz sazinājies ar katru brokeri.
-3. Atstājiet to uz dažām dienām. **Informācijas panelis** rāda, kas atbildējis un kam vajadzīga jūsu rīcība.
+1. Augšējā izvēlnē atveriet **Brokeri**. Izlasiet **Pirms pirmās sūtīšanas**: tur redzams, cik uzņēmumu saņemtu e-pastu un kuri jūsu dati ir katrā vēstulē. Delistd nezina, kuru no tiem rīcībā ir jūsu dati: daudzi atbildēs, ka viņiem nekā nav, un nosūtītu e-pastu nevar atsaukt.
+2. Izvēlieties, kam jāsaņem jūsu pieprasījumi, pēc izvēles atzīmējiet „Sūtīt tikai datus, kas nepieciešami manu ierakstu atrašanai” un nospiediet **Saglabāt un atļaut sūtīšanu**. Lai vispirms apskatītu, atveriet **Papildu sūtīšanas filtri** un nospiediet **Priekšskatīt „Sūtīt visiem”**.
+3. Noklikšķiniet uz **Sūtīt visiem**. Delistd nosūta līdz 450 e-pastiem dienā (nedaudz zem Gmail limita) un nākamajā palaišanas reizē turpina, līdz sazinājies ar katru brokeri.
+4. Atstājiet to uz dažām dienām. **Informācijas panelis** rāda, kas atbildējis un kam vajadzīga jūsu rīcība.
 
 “Sūtīt visiem” sūta e-pastus brokeriem, kas pieņem pieprasījumus pa e-pastu (vairāk nekā 1 000 no sarakstā esošajiem 1 400+). Pārējie pieņem tikai atteikšanās veidlapu savā vietnē; lapa Brokeri tos atzīmē un norāda veidlapas saiti, un šīs veidlapas aizpildāt jūs paši.
 

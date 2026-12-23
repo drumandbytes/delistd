@@ -7,7 +7,7 @@ Deze handleiding is voor mensen die nog nooit een opdrachtregel of een zelfgehos
 Delistd draait op uw eigen computer en heeft geen server van ons. Waar uw gegevens naartoe gaan:
 
 - **Uw e-mailprovider** (Gmail enzovoort): ontvangt de e-mails die Delistd verstuurt en laat Delistd met uw app-wachtwoord de reacties lezen.
-- **De databrokers**: ontvangen uw verwijderverzoeken, die uw naam en alle gegevens bevatten die u hebt ingevuld. Opt-outformulieren en bevestigingslinks openen ook websites van brokers.
+- **De databrokers**: ontvangen uw verwijderverzoeken, die uw naam en alle gegevens bevatten die u hebt ingevuld. Opt-outformulieren en bevestigingslinks openen ook websites van brokers. Elke broker die u mailt, ontvangt ze, ook de brokers die niets over u blijken te hebben.
 - **GitHub**: alleen als u op **Databrokerlijst bijwerken** klikt (of `delistd update-brokers` uitvoert); Delistd downloadt dan een openbaar bestand. Er worden geen gegevens van u meegestuurd.
 - **Uw AI-agent**: alleen als u de experimentele [MCP-functie](mcp.md) inschakelt.
 
@@ -31,7 +31,7 @@ Delistd kan de e-mails voor u versturen of ze aan u overhandigen om zelf te vers
 |---|---|---|
 | Installatie | Eén extra stap: een app-wachtwoord aanmaken (hieronder) | Niets in te stellen |
 | Wachtwoord dat aan Delistd wordt gegeven | Een app-wachtwoord, niet uw echte | Geen |
-| Moeite per broker | Geen, volledig automatisch | Elke e-mail met de hand openen, nalopen en versturen |
+| Moeite per broker | Geen voor het verzenden; sommige antwoorden vragen iets van u | Elke e-mail met de hand openen, nalopen en versturen |
 | Geschikt voor | De meeste mensen | Mensen die geen enkele tool toegang tot hun e-mail geven |
 
 Kiest u "zelf versturen", ga dan door naar [Stap 5](#stap-5-doorloop-de-installatiewizard) en kies op de e-mailpagina de optie **Overslaan**. Zie [Met de hand versturen](#met-de-hand-versturen) voor hoe dat werkt.
@@ -101,7 +101,7 @@ De pagina leidt u door drie schermen.
   <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-nl-light.webp" alt="Scherm Uw gegevens" width="420">
 </picture>
 
-**2. Uw gegevens.** Voer uw naam, e-mailadres en bij voorkeur uw adres en land in. Brokers koppelen verzoeken aan dossiers met behulp hiervan, dus hoe nauwkeuriger ze zijn, hoe meer dossiers worden gevonden. Dit blijft op uw computer. Optionele velden (telefoon, geboortedatum, vorige namen) helpen maar zijn niet verplicht.
+**2. Uw gegevens.** Voer uw naam, e-mailadres en bij voorkeur uw adres en land in. Brokers koppelen verzoeken aan dossiers met behulp hiervan, dus hoe nauwkeuriger ze zijn, hoe meer dossiers worden gevonden. Dit blijft op uw computer. Optionele velden (telefoon, geboortedatum, vorige namen) helpen maar zijn niet verplicht. Elk bedrijf dat u mailt, ontvangt de velden die u invult; de optionele velden zijn dus een afweging.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-nl-dark.webp">
@@ -121,9 +121,10 @@ Delistd biedt dan aan een **testmail** naar uzelf te sturen. Klik erop, controle
 
 ## Stap 6: Verstuur uw eerste verzoeken
 
-1. Open **Databrokers** in het bovenste menu.
-2. Klik op **Naar alle verzenden**. Delistd verstuurt tot 450 e-mails per dag (net onder de limiet van Gmail) en gaat bij de volgende run verder tot elke broker is aangeschreven.
-3. Laat het een paar dagen met rust. Het **Dashboard** toont wie heeft gereageerd en wat uw aandacht nodig heeft.
+1. Open **Databrokers** in het bovenste menu. Lees **Vóór uw eerste verzending**: daar ziet u hoeveel bedrijven een e-mail zouden krijgen en welke van uw gegevens elke brief bevat. Delistd weet niet welke daarvan gegevens over u hebben: veel zullen antwoorden dat ze niets hebben, en een verzonden e-mail kunt u niet terughalen.
+2. Kies wie uw verzoeken ontvangt, vink eventueel 'Alleen de gegevens versturen die nodig zijn om mijn gegevens te vinden' aan en klik op **Opslaan en verzenden toestaan**. Wilt u eerst kijken, open dan **Geavanceerde verzendfilters** en klik op **Voorbeeld van Naar alle verzenden**.
+3. Klik op **Naar alle verzenden**. Delistd verstuurt tot 450 e-mails per dag (net onder de limiet van Gmail) en gaat bij de volgende run verder tot elke broker is aangeschreven.
+4. Laat het een paar dagen met rust. Het **Dashboard** toont wie heeft gereageerd en wat uw aandacht nodig heeft.
 
 Naar alle verzenden mailt de brokers die verzoeken per e-mail accepteren (meer dan 1.000 van de 1.400+ in de lijst). De rest accepteert alleen een opt-outformulier op de eigen site; de pagina **Databrokers** markeert ze en linkt het formulier, en die vult u zelf in.
 

@@ -51,7 +51,7 @@ Efter GDPR skal en mægler svare inden for en måned, hvilket kan forlænges i k
 
 ### Finder Delistd ud af, hvor mine data er?
 
-Nej. Det sender anmodninger til mæglerne på sin liste. Det søger ikke på nettet efter dine oplysninger og kan ikke kontrollere, at en mægler faktisk har slettet noget, kun registrere, hvad de sagde.
+Nej. Det sender anmodninger til de mæglere på listen, der passer til dit land og dine indstillinger. Det søger ikke på nettet efter dine oplysninger og ved ikke, hvilke mæglere der har dem. Mange vil derfor svare, at de intet har, og hver af dem har så set oplysningerne i dit brev. Før din første afsendelse viser det, hvor mange virksomheder det drejer sig om, og lader dig indsnævre udvalget. Det kan ikke kontrollere, at en mægler faktisk har slettet noget, kun registrere, hvad den har svaret.
 
 ## Listen og brevene
 

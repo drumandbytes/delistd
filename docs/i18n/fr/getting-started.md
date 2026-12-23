@@ -7,7 +7,7 @@ Ce guide s'adresse aux personnes qui n'ont jamais utilisé de ligne de commande 
 Delistd s'exécute sur votre propre ordinateur et n'a pas de serveur à nous. Voici où vont vos données :
 
 - **Votre fournisseur de messagerie** (Gmail, etc.) : reçoit les e-mails envoyés par Delistd et lui permet de lire les réponses, grâce à votre mot de passe d'application.
-- **Les courtiers en données** : reçoivent vos demandes de suppression, qui contiennent votre nom et les informations que vous avez saisies. Les formulaires de désinscription et les liens de confirmation ouvrent aussi les sites web des courtiers.
+- **Les courtiers en données** : reçoivent vos demandes de suppression, qui contiennent votre nom et les informations que vous avez saisies. Les formulaires de désinscription et les liens de confirmation ouvrent aussi les sites web des courtiers. Chaque courtier contacté les reçoit, y compris ceux qui s'avèrent ne rien détenir sur vous.
 - **GitHub** : uniquement si vous cliquez sur « update broker list » (ou exécutez `delistd update-brokers`), et dans ce cas Delistd télécharge un fichier public. Aucune de vos informations n'est envoyée.
 - **Votre agent IA** : uniquement si vous activez la [fonctionnalité MCP](mcp.md) expérimentale.
 
@@ -31,7 +31,7 @@ Delistd peut envoyer les e-mails à votre place ou vous les remettre pour que vo
 |---|---|---|
 | Configuration | Une étape de plus : créer un mot de passe d'application (ci-dessous) | Rien à configurer |
 | Mot de passe confié à Delistd | Un mot de passe d'application, pas le vrai | Aucun |
-| Effort par courtier | Aucun, entièrement automatique | Ouvrir, relire et envoyer chaque e-mail à la main |
+| Effort par courtier | Aucun pour l'envoi ; certaines réponses demandent votre intervention | Ouvrir, relire et envoyer chaque e-mail à la main |
 | Convient à | La plupart des gens | Ceux qui ne veulent donner à aucun outil l'accès à leur messagerie |
 
 Si vous choisissez « les envoyer vous-même », passez directement à l'[Étape 5](#étape-5-lancez-la-configuration-guidée) et choisissez l'option **Passer** sur la page de messagerie. Voir [Envoi manuel](#envoi-manuel) pour son fonctionnement.
@@ -101,7 +101,7 @@ La page vous guide à travers trois écrans.
   <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-fr-light.webp" alt="Écran « Vos informations »" width="420">
 </picture>
 
-**2. Vos informations.** Saisissez votre nom, votre adresse e-mail et, idéalement, votre adresse et votre pays. Les courtiers s'en servent pour rapprocher les demandes de leurs fiches : plus ces informations sont exactes, plus de fiches sont retrouvées. Elles restent sur votre ordinateur. Les champs facultatifs (téléphone, date de naissance, anciens noms) aident mais ne sont pas obligatoires.
+**2. Vos informations.** Saisissez votre nom, votre adresse e-mail et, idéalement, votre adresse et votre pays. Les courtiers s'en servent pour rapprocher les demandes de leurs fiches : plus ces informations sont exactes, plus de fiches sont retrouvées. Elles restent sur votre ordinateur. Les champs facultatifs (téléphone, date de naissance, anciens noms) aident mais ne sont pas obligatoires. Chaque entreprise contactée reçoit les champs que vous remplissez : les champs facultatifs sont donc un compromis.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-fr-dark.webp">
@@ -121,9 +121,10 @@ Delistd propose ensuite de vous envoyer un **e-mail de test**. Cliquez dessus, v
 
 ## Étape 6. Envoyer vos premières demandes
 
-1. Ouvrez **Courtiers** dans le menu du haut.
-2. Cliquez sur **Envoyer à tous**. Delistd envoie jusqu'à 450 e-mails par jour (juste sous la limite de Gmail) et continue à la prochaine exécution jusqu'à ce que chaque courtier ait été contacté.
-3. Laissez faire quelques jours. Le **Tableau de bord** indique qui a répondu et ce qui demande votre attention.
+1. Ouvrez **Courtiers** dans le menu du haut. Lisez **Avant votre premier envoi** : vous y verrez combien d'entreprises recevraient un e-mail et lesquelles de vos informations figurent dans chaque lettre. Delistd ne sait pas lesquelles détiennent vos données : beaucoup répondront qu'elles n'ont rien, et un e-mail envoyé ne peut pas être repris.
+2. Choisissez qui doit recevoir vos demandes, cochez au besoin « N'envoyer que les informations nécessaires pour retrouver mes données », puis cliquez sur **Enregistrer et autoriser l'envoi**. Pour vérifier d'abord, ouvrez **Filtres d'envoi avancés** et cliquez sur **Aperçu de Envoyer à tous**.
+3. Cliquez sur **Envoyer à tous**. Delistd envoie jusqu'à 450 e-mails par jour (juste sous la limite de Gmail) et continue à la prochaine exécution jusqu'à ce que chaque courtier ait été contacté.
+4. Laissez faire quelques jours. Le **Tableau de bord** indique qui a répondu et ce qui demande votre attention.
 
 Envoyer à tous envoie des e-mails aux courtiers qui acceptent les demandes par e-mail (plus de 1 000 des plus de 1 400 de la liste). Les autres n'acceptent qu'un formulaire de désinscription sur leur propre site ; la page Courtiers les signale et renvoie vers le formulaire, que vous remplissez vous-même.
 

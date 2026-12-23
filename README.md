@@ -16,7 +16,7 @@
 Delistd emails about 1,100 data brokers a GDPR or CCPA removal request from your own mailbox and tracks every reply. Companies you have never heard of collect your home address, phone number and relatives' names, and sell them on; this asks them to stop. It is free and open source, and your details stay on your computer until you send them to a broker.
 
 1. Answer a few questions in the setup wizard (about ten minutes): your name, where you live and an email account to send from.
-2. Press send. Delistd emails every broker that takes email requests, using the GDPR or CCPA template you pick.
+2. Check the scope and send. Delistd shows how many companies would get an email and which of your details each letter carries, then emails every broker in scope using the GDPR or CCPA template you pick.
 3. Follow up in one place. It reads the replies and shows only what needs you, like a confirmation link or an opt-out form, and re-sends later because brokers re-list you: after a month if a broker has not answered, after six months if it confirmed.
 
 <video src="https://github.com/drumandbytes/delistd/raw/main/.github/images/demo.mp4" width="800" autoplay loop muted playsinline>
@@ -44,11 +44,19 @@ Not technical? Start with the [step-by-step setup guide](docs/getting-started.md
 
 ## What to expect
 
-Many brokers act on the email alone. Others reply with a confirmation link, an opt-out form or an identity check. Delistd sends the emails, reads the replies, and shows exactly what needs you (the Pipeline and Tasks pages, or `delistd pipeline`). It emails the roughly 1,100 brokers (of the 1,400+ in the list) that take requests by email, tracks every reply, and lists the rest as forms to complete; you handle the confirmation links and forms.
+Many brokers act on the email alone. Others reply with a confirmation link, an opt-out form or an identity check. Delistd sends the emails, reads the replies, and shows exactly what needs you (the Pipeline and Tasks pages, or `delistd pipeline`). It can email up to roughly 1,100 brokers (of the 1,400+ in the list) that take requests by email, tracks every reply, and lists the rest as forms to complete; you handle the confirmation links and forms. How many you email depends on your country and settings.
 
 - Most brokers comply. GDPR and CCPA oblige them, and many honour requests anyway.
 - It takes time. Brokers have 30-45 days depending on the law.
 - Repeat it. Brokers re-list you as they buy and sell data. Delistd re-sends 31 days after a request that got no answer, and 180 days after a broker confirmed deletion or said it holds nothing (`options.resend_after_days` changes that; `delistd schedule install` automates it). With `options.followup` on, a GDPR, UK GDPR or Turkish KVKK request that got no reply at all is followed up with a short reminder after the deadline instead of repeating it (a KVKK profile gets the Turkish letter, 7 days to answer instead of 14).
+
+## Before you send
+
+- Delistd does not know who holds your data. It asks, and many companies will answer that they hold nothing.
+- Every company you email receives your name, email address and the other profile details you filled in, including companies that hold nothing ([what each company receives](docs/security.md#what-each-company-receives)).
+- A sent email cannot be recalled.
+- Some replies need you: a confirmation link, a form or an ID request.
+- You choose how wide to go: `options.regions`, `--category`, `--list verified`, `--broker` and `options.minimal_details`. Preview with `--dry-run`. `options.daily_send_limit` only paces the sending.
 
 ## Install
 
@@ -184,7 +192,7 @@ MIT.
 
 ## Disclaimer
 
-Delistd sends legitimate data removal requests based on privacy laws. It isn't legal advice; not every broker must comply with every request, and response times vary.
+Delistd sends legitimate data removal requests based on privacy laws. You decide which companies receive your details. It isn't legal advice; not every broker must comply with every request, and response times vary.
 
 You are responsible for the accuracy of the data you enter, for your email provider's terms and sending limits, and for anything you submit to a data protection authority. The templates and the `export` report are starting points, not advice on your situation.
 

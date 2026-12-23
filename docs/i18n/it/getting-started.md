@@ -7,7 +7,7 @@ Questa guida è pensata per chi non ha mai usato una riga di comando o uno strum
 Delistd funziona sul suo computer e non ha alcun nostro server. Ecco dove vanno i suoi dati:
 
 - **Il suo provider di posta** (Gmail, ecc.): riceve le email inviate da Delistd e gli permette di leggere le risposte, tramite la sua password per app.
-- **I data broker**: ricevono le sue richieste di cancellazione, che contengono il suo nome e gli eventuali dati inseriti. Anche i moduli di opt-out e i link di conferma aprono siti web dei broker.
+- **I data broker**: ricevono le sue richieste di cancellazione, che contengono il suo nome e gli eventuali dati inseriti. Anche i moduli di opt-out e i link di conferma aprono siti web dei broker. Ogni broker a cui scrive li riceve, compresi quelli che risultano non avere nulla su di lei.
 - **GitHub**: solo se fa clic su «Aggiorna l'elenco dei broker» (o esegue `delistd update-brokers`); in quel caso Delistd scarica un file pubblico. Nessuno dei suoi dati viene inviato.
 - **Il suo agente IA**: solo se attiva la [funzione MCP](mcp.md) sperimentale.
 
@@ -31,7 +31,7 @@ Delistd può inviare le email al suo posto oppure consegnargliele perché le inv
 |---|---|---|
 | Configurazione | Un passaggio in più: creare una password per app (sotto) | Nulla da configurare |
 | Password data a Delistd | Una password per app, non quella vera | Nessuna |
-| Impegno per ogni broker | Nessuno, completamente automatico | Aprire, rivedere e inviare a mano ogni email |
+| Impegno per ogni broker | Nessuno per l'invio; alcune risposte richiedono il suo intervento | Aprire, rivedere e inviare a mano ogni email |
 | Adatto a | La maggior parte delle persone | Chi non vuole dare a nessuno strumento l'accesso alla posta |
 
 Se sceglie «le invio io», passi direttamente al [Passo 5](#passo-5-esegua-la-procedura-guidata) e selezioni l'opzione **Salta** nella pagina dell'email. Veda [Invio a mano](#invio-a-mano) per come funziona.
@@ -101,7 +101,7 @@ La pagina la accompagna attraverso tre schermate.
   <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-it-light.webp" alt="Schermata I suoi dati" width="420">
 </picture>
 
-**2. I suoi dati.** Inserisca nome, indirizzo email e, idealmente, indirizzo e Paese. I broker usano questi dati per associare le richieste ai record, quindi più sono accurati, più record vengono trovati. Restano sul suo computer. I campi facoltativi (telefono, data di nascita, nomi precedenti) aiutano ma non sono obbligatori.
+**2. I suoi dati.** Inserisca nome, indirizzo email e, idealmente, indirizzo e Paese. I broker usano questi dati per associare le richieste ai record, quindi più sono accurati, più record vengono trovati. Restano sul suo computer. I campi facoltativi (telefono, data di nascita, nomi precedenti) aiutano ma non sono obbligatori. Ogni azienda a cui scrive riceve i campi che compila, quindi quelli facoltativi sono un compromesso.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-it-dark.webp">
@@ -121,9 +121,10 @@ Delistd propone poi di inviare un'**email di prova** a lei stesso. Ci faccia cli
 
 ## Passo 6: Invii le prime richieste
 
-1. Apra **Broker** nel menu in alto.
-2. Faccia clic su **Invia a tutti**. Delistd invia fino a 450 email al giorno (appena sotto il limite di Gmail) e prosegue alla successiva esecuzione finché tutti i broker non sono stati contattati.
-3. Lo lasci lavorare per qualche giorno. Il **Pannello** mostra chi ha risposto e cosa richiede il suo intervento.
+1. Apra **Broker** nel menu in alto. Legga **Prima del suo primo invio**: mostra quante aziende riceverebbero un'e-mail e quali suoi dati contiene ogni lettera. Delistd non sa quali di esse detengono i suoi dati: molte risponderanno di non avere nulla, e un'e-mail inviata non si può richiamare.
+2. Scelga chi deve ricevere le sue richieste, spunti se vuole «Invia solo i dati necessari per trovare i miei record» e prema **Salva e consenti l'invio**. Per controllare prima, apra **Filtri di invio avanzati** e prema **Anteprima di Invia a tutti**.
+3. Faccia clic su **Invia a tutti**. Delistd invia fino a 450 email al giorno (appena sotto il limite di Gmail) e prosegue alla successiva esecuzione finché tutti i broker non sono stati contattati.
+4. Lo lasci lavorare per qualche giorno. Il **Pannello** mostra chi ha risposto e cosa richiede il suo intervento.
 
 Invia a tutti scrive via email ai broker che accettano richieste per email (oltre 1.000 dei 1.400+ dell'elenco). Gli altri accettano solo un modulo di opt-out sul proprio sito; la pagina **Broker** li segnala e collega il modulo, e lo compila lei stesso.
 

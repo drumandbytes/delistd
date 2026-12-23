@@ -7,7 +7,7 @@ Tento návod je pro lidi, kteří nikdy nepoužívali příkazový řádek ani s
 Delistd běží na vašem vlastním počítači a nemá žádný náš server. Kam vaše data putují:
 
 - **Váš poskytovatel e-mailu** (Gmail apod.): přijímá e-maily, které Delistd odesílá, a umožňuje mu číst odpovědi, a to pomocí vašeho hesla aplikace.
-- **Zprostředkovatelé dat**: přijímají vaše žádosti o výmaz, které obsahují vaše jméno a všechny údaje, které jste zadali. Formuláře pro odhlášení a potvrzovací odkazy také otevírají weby zprostředkovatelů.
+- **Zprostředkovatelé dat**: přijímají vaše žádosti o výmaz, které obsahují vaše jméno a všechny údaje, které jste zadali. Formuláře pro odhlášení a potvrzovací odkazy také otevírají weby zprostředkovatelů. Dostane je každý zprostředkovatel, kterému píšete, i ti, u nichž se ukáže, že o vás nic nemají.
 - **GitHub**: jen pokud kliknete na „Aktualizovat seznam zprostředkovatelů“ (nebo spustíte `delistd update-brokers`); Delistd pak stáhne veřejný soubor. Žádné vaše údaje se neodesílají.
 - **Váš AI agent**: jen pokud zapnete experimentální [funkci MCP](mcp.md).
 
@@ -31,7 +31,7 @@ Delistd může e-maily odeslat za vás, nebo vám je předat k odeslání vlastn
 |---|---|---|
 | Nastavení | Jeden krok navíc: vytvoření hesla aplikace (viz níže) | Není co nastavovat |
 | Heslo předané Delistd | Heslo aplikace, ne vaše skutečné | Žádné |
-| Úsilí na zprostředkovatele | Žádné, plně automatické | E-mail otevřít, zkontrolovat a odeslat ručně |
+| Úsilí na zprostředkovatele | Žádná při odesílání; některé odpovědi vyžadují váš krok | E-mail otevřít, zkontrolovat a odeslat ručně |
 | Vhodné pro | Většinu lidí | Lidi, kteří nechtějí žádnému nástroji dát přístup k poště |
 
 Pokud zvolíte „odesílat ručně“, přeskočte na [Krok 5](#step-5-run-the-setup-wizard) a na stránce e-mailu vyberte možnost **Přeskočit**. Jak to funguje, viz [Ruční odesílání](#sending-by-hand).
@@ -101,7 +101,7 @@ Stránka vás provede třemi obrazovkami.
   <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-cs-light.webp" alt="Obrazovka Vaše údaje" width="420">
 </picture>
 
-**2. Vaše údaje.** Zadejte své jméno, e-mailovou adresu a ideálně i adresu a zemi. Zprostředkovatelé podle nich přiřazují žádosti k záznamům, takže čím přesnější jsou, tím více záznamů se najde. Zůstává to ve vašem počítači. Nepovinná pole (telefon, datum narození, dřívější jména) pomáhají, ale nejsou nutná.
+**2. Vaše údaje.** Zadejte své jméno, e-mailovou adresu a ideálně i adresu a zemi. Zprostředkovatelé podle nich přiřazují žádosti k záznamům, takže čím přesnější jsou, tím více záznamů se najde. Zůstává to ve vašem počítači. Nepovinná pole (telefon, datum narození, dřívější jména) pomáhají, ale nejsou nutná. Každá firma, které píšete, dostane vyplněná pole, takže nepovinná pole jsou věcí zvážení.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-cs-dark.webp">
@@ -121,9 +121,10 @@ Delistd pak nabídne odeslání **zkušebního e-mailu** vám samotným. Klikně
 
 ## Krok 6: Odešlete první žádosti
 
-1. V horní nabídce otevřete **Zprostředkovatelé**.
-2. Klikněte na **Odeslat všem**. Delistd odešle až 450 e-mailů denně (těsně pod limitem Gmailu) a při dalším spuštění pokračuje, dokud nebyl osloven každý zprostředkovatel.
-3. Nechte to několik dní být. **Přehled** ukazuje, kdo odpověděl a co potřebuje vás.
+1. V horní nabídce otevřete **Zprostředkovatelé**. Přečtěte si **Před prvním odesláním**: uvidíte, kolik firem by dostalo e-mail a které vaše údaje každý dopis obsahuje. Delistd neví, které z nich mají vaše údaje: mnohé odpovědí, že nic nemají, a odeslaný e-mail nelze vzít zpět.
+2. Vyberte, kdo má vaše žádosti dostat, případně zaškrtněte „Odesílat jen údaje potřebné k nalezení mých záznamů“ a stiskněte **Uložit a povolit odesílání**. Chcete-li se nejprve podívat, otevřete **Rozšířené filtry odesílání** a stiskněte **Náhled „Odeslat všem“**.
+3. Klikněte na **Odeslat všem**. Delistd odešle až 450 e-mailů denně (těsně pod limitem Gmailu) a při dalším spuštění pokračuje, dokud nebyl osloven každý zprostředkovatel.
+4. Nechte to několik dní být. **Přehled** ukazuje, kdo odpověděl a co potřebuje vás.
 
 Odeslat všem pošle e-mail zprostředkovatelům, kteří přijímají žádosti e-mailem (přes 1 000 z 1 400+ v seznamu). Ostatní přijímají jen odhlašovací formulář na vlastním webu; stránka Zprostředkovatelé je označí a odkáže na formulář, který vyplníte sami.
 

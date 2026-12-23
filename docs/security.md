@@ -14,6 +14,10 @@ What Delistd stores, what leaves your machine, and which checks stand between un
 
 There is no account, sync or telemetry. The project never receives anything. The website's own analytics are described on the [privacy page](https://delistd.dev/privacy/).
 
+### What each company receives
+
+The letter carries your name, email address and the date, and each of these when your profile has it: other names, other email addresses, phone numbers, street address, city, state or province, postal code, country, previous addresses and date of birth. Only the Turkish KVKK letter also carries a national ID or passport number and nationality. Advertising IDs are never part of a request. With `options.minimal_details: true` the letter carries only your name, email address and country. A follow-up letter carries your names, email addresses and country.
+
 ## Verify a download
 
 Release archives, the Windows binaries and `checksums.txt` carry a signed build provenance attestation from the release workflow. To check that a file was built from this repository by that workflow:

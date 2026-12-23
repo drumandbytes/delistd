@@ -7,7 +7,7 @@ Diese Anleitung richtet sich an Menschen, die noch nie eine Kommandozeile oder e
 Delistd läuft auf Ihrem eigenen Computer und hat keinen Server von uns. Wohin Ihre Daten gehen:
 
 - **Ihr E-Mail-Anbieter** (Gmail usw.): erhält die E-Mails, die Delistd sendet, und lässt es Antworten lesen, mithilfe Ihres App-Passworts.
-- **Die Datenbroker**: erhalten Ihre Löschanfragen, die Ihren Namen und alle von Ihnen eingegebenen Angaben enthalten. Opt-out-Formulare und Bestätigungslinks öffnen ebenfalls Websites der Broker.
+- **Die Datenbroker**: erhalten Ihre Löschanfragen, die Ihren Namen und alle von Ihnen eingegebenen Angaben enthalten. Opt-out-Formulare und Bestätigungslinks öffnen ebenfalls Websites der Broker. Jeder angeschriebene Broker erhält sie, auch wenn sich herausstellt, dass er nichts über Sie speichert.
 - **GitHub**: nur, wenn Sie auf „Broker-Liste aktualisieren“ klicken (oder `delistd update-brokers` ausführen), und dann lädt Delistd eine öffentliche Datei herunter. Ihre Angaben werden dabei nicht gesendet.
 - **Ihr KI-Agent**: nur, wenn Sie die experimentelle [MCP-Funktion](mcp.md) einschalten.
 
@@ -31,7 +31,7 @@ Delistd kann die E-Mails für Sie senden oder sie Ihnen zum eigenen Senden über
 |---|---|---|
 | Einrichtung | Ein zusätzlicher Schritt: ein App-Passwort erstellen (unten) | Nichts einzurichten |
 | An Delistd übergebenes Passwort | Ein App-Passwort, nicht Ihr echtes | Keines |
-| Aufwand pro Broker | Keiner, vollautomatisch | Jede E-Mail von Hand öffnen, prüfen und senden |
+| Aufwand pro Broker | Keiner für den Versand; manche Antworten erfordern Ihr Handeln | Jede E-Mail von Hand öffnen, prüfen und senden |
 | Geeignet für | Die meisten Menschen | Menschen, die keinem Tool E-Mail-Zugriff geben wollen |
 
 Wenn Sie „selbst senden“ wählen, springen Sie weiter zu [Schritt 5](#schritt-5-einrichtungsassistent-starten) und wählen auf der E-Mail-Seite die Option **Überspringen**. Wie das funktioniert, steht unter [Manuell senden](#manuell-senden).
@@ -101,7 +101,7 @@ Die Seite führt Sie durch drei Bildschirme.
   <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-de-light.webp" alt="Bildschirm „Ihre Angaben“" width="420">
 </picture>
 
-**2. Ihre Angaben.** Geben Sie Ihren Namen, Ihre E-Mail-Adresse und idealerweise Ihre Anschrift und Ihr Land ein. Broker ordnen Anfragen damit Datensätzen zu; je genauer die Angaben, desto mehr Datensätze werden gefunden. Das bleibt auf Ihrem Computer. Optionale Felder (Telefon, Geburtsdatum, frühere Namen) helfen, sind aber nicht erforderlich.
+**2. Ihre Angaben.** Geben Sie Ihren Namen, Ihre E-Mail-Adresse und idealerweise Ihre Anschrift und Ihr Land ein. Broker ordnen Anfragen damit Datensätzen zu; je genauer die Angaben, desto mehr Datensätze werden gefunden. Das bleibt auf Ihrem Computer. Optionale Felder (Telefon, Geburtsdatum, frühere Namen) helfen, sind aber nicht erforderlich. Jedes angeschriebene Unternehmen erhält die Felder, die Sie ausfüllen; die optionalen sind also eine Abwägung.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-de-dark.webp">
@@ -121,9 +121,10 @@ Delistd bietet Ihnen dann an, eine **Test-E-Mail** an Sie selbst zu senden. Klic
 
 ## Schritt 6: Die ersten Anfragen senden
 
-1. Öffnen Sie **Broker** im oberen Menü.
-2. Klicken Sie auf **An alle senden**. Delistd sendet bis zu 450 E-Mails pro Tag (knapp unter dem Limit von Gmail) und macht beim nächsten Lauf weiter, bis jeder Broker kontaktiert wurde.
-3. Lassen Sie es einige Tage in Ruhe. Die **Übersicht** zeigt, wer geantwortet hat und was Sie erledigen müssen.
+1. Öffnen Sie **Broker** im oberen Menü. Lesen Sie **Vor Ihrem ersten Versand**: Dort sehen Sie, wie viele Unternehmen eine E-Mail bekämen und welche Ihrer Angaben jedes Schreiben enthält. Delistd weiß nicht, welche davon Daten über Sie speichern: Viele werden antworten, dass sie nichts haben, und eine gesendete E-Mail lässt sich nicht zurückholen.
+2. Wählen Sie, wer Ihre Anträge erhalten soll, setzen Sie bei Bedarf den Haken bei „Nur die zum Auffinden meiner Datensätze nötigen Angaben senden“ und klicken Sie auf **Speichern und Versand erlauben**. Um vorher zu prüfen, öffnen Sie **Erweiterte Versandfilter** und klicken Sie auf **Vorschau: An alle senden**.
+3. Klicken Sie auf **An alle senden**. Delistd sendet bis zu 450 E-Mails pro Tag (knapp unter dem Limit von Gmail) und macht beim nächsten Lauf weiter, bis jeder Broker kontaktiert wurde.
+4. Lassen Sie es einige Tage in Ruhe. Die **Übersicht** zeigt, wer geantwortet hat und was Sie erledigen müssen.
 
 „An alle senden“ sendet E-Mails an die Broker, die Anfragen per E-Mail annehmen (über 1.000 der 1.400+ in der Liste). Die übrigen nehmen nur ein Opt-out-Formular auf ihrer eigenen Website an; die Seite Broker markiert sie und verlinkt das Formular, und Sie füllen sie selbst aus.
 

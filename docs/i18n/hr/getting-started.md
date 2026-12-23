@@ -7,7 +7,7 @@ Ovaj je vodič za ljude koji nikad nisu koristili naredbeni redak ni alat koji s
 Delistd radi na vašem vlastitom računalu i nema naš poslužitelj. Kamo idu vaši podaci:
 
 - **Vaš pružatelj e-pošte** (Gmail itd.): prima e-poruke koje Delistd šalje i omogućuje mu čitanje odgovora, uz vašu lozinku za aplikaciju.
-- **Posrednici podataka**: primaju vaše zahtjeve za uklanjanje, koji sadrže vaše ime i sve podatke koje ste unijeli. To je svrha alata. Obrasci za odjavu i poveznice za potvrdu također otvaraju web-stranice posrednika.
+- **Posrednici podataka**: primaju vaše zahtjeve za uklanjanje, koji sadrže vaše ime i sve podatke koje ste unijeli. To je svrha alata. Obrasci za odjavu i poveznice za potvrdu također otvaraju web-stranice posrednika. Dobiva ih svaki posrednik kojem pišete, i oni za koje se pokaže da o vama nemaju ništa.
 - **GitHub**: samo ako kliknete "update broker list" (ili pokrenete `delistd update-brokers`), a tada Delistd preuzima javnu datoteku. Nijedan vaš podatak se ne šalje.
 - **Vaš AI agent**: samo ako uključite eksperimentalnu [značajku MCP](mcp.md).
 
@@ -31,7 +31,7 @@ Delistd može poslati e-poruke umjesto vas ili vam ih predati da ih sami pošalj
 |---|---|---|
 | Postavljanje | Jedan dodatni korak: izrada lozinke za aplikaciju (niže) | Nema se što postavljati |
 | Lozinka dana Delistdu | Lozinka za aplikaciju, ne vaša prava | Nijedna |
-| Trud po posredniku | Nikakav, potpuno automatski | Svaku e-poruku otvarate, pregledavate i šaljete ručno |
+| Trud po posredniku | Nikakav za slanje; neki odgovori traže vašu radnju | Svaku e-poruku otvarate, pregledavate i šaljete ručno |
 | Pogodno za | Većinu ljudi | Ljude koji nijednom alatu neće dati pristup e-pošti |
 
 Ako odaberete "šaljete ih sami", preskočite na [Korak 5](#korak-5-pokrenite-čarobnjak-za-postavljanje) i na stranici e-pošte odaberite opciju **Preskočite**. Kako to funkcionira, pogledajte u [Ručno slanje](#ručno-slanje).
@@ -101,7 +101,7 @@ Stranica vas vodi kroz tri zaslona.
   <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-hr-light.webp" alt="Zaslon „Vaši podaci“" width="420">
 </picture>
 
-**2. Vaši podaci.** Unesite svoje ime, e-adresu i, idealno, adresu i zemlju. Posrednici pomoću njih povezuju zahtjeve sa zapisima, pa što su točniji, to se više zapisa pronađe. Ovo ostaje na vašem računalu. Neobavezna polja (telefon, datum rođenja, prijašnja imena) pomažu, ali nisu obavezna.
+**2. Vaši podaci.** Unesite svoje ime, e-adresu i, idealno, adresu i zemlju. Posrednici pomoću njih povezuju zahtjeve sa zapisima, pa što su točniji, to se više zapisa pronađe. Ovo ostaje na vašem računalu. Neobavezna polja (telefon, datum rođenja, prijašnja imena) pomažu, ali nisu obavezna. Svaka tvrtka kojoj pišete dobiva polja koja ispunite, pa su neobavezna polja stvar odvagivanja.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-hr-dark.webp">
@@ -121,9 +121,10 @@ Delistd zatim nudi slanje **probne e-poruke** vama samima. Kliknite je, provjeri
 
 ## Korak 6: Pošaljite prve zahtjeve
 
-1. Otvorite **Posrednici** u gornjem izborniku.
-2. Kliknite **Pošaljite svima**. Delistd šalje do 450 e-poruka dnevno (malo ispod Gmailova ograničenja) i nastavlja pri sljedećem pokretanju dok se ne kontaktira svaki posrednik.
-3. Pustite ga nekoliko dana. **Nadzorna ploča** prikazuje tko je odgovorio i što treba vas.
+1. Otvorite **Posrednici** u gornjem izborniku. Pročitajte **Prije prvog slanja**: ondje vidite koliko bi tvrtki dobilo e-poštu i koje vaše podatke sadrži svako pismo. Delistd ne zna koje od njih imaju vaše podatke: mnoge će odgovoriti da nemaju ništa, a poslana e-pošta ne može se povući.
+2. Odaberite tko treba primiti vaše zahtjeve, po želji označite „Šaljite samo podatke potrebne za pronalaženje mojih zapisa” i pritisnite **Spremi i dopusti slanje**. Želite li najprije pogledati, otvorite **Napredni filtri slanja** i pritisnite **Pregled: Pošaljite svima**.
+3. Kliknite **Pošaljite svima**. Delistd šalje do 450 e-poruka dnevno (malo ispod Gmailova ograničenja) i nastavlja pri sljedećem pokretanju dok se ne kontaktira svaki posrednik.
+4. Pustite ga nekoliko dana. **Nadzorna ploča** prikazuje tko je odgovorio i što treba vas.
 
 Pošaljite svima šalje e-poruke posrednicima koji zahtjeve primaju e-poštom (više od 1000 od više od 1400 s popisa). Ostali primaju samo obrazac za odjavu na vlastitoj stranici; stranica **Posrednici** ih označava i povezuje na obrazac, a vi ih ispunjavate sami.
 

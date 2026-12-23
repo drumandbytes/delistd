@@ -7,7 +7,7 @@ Tento návod je pre ľudí, ktorí nikdy nepoužívali príkazový riadok ani sa
 Delistd beží na vašom vlastnom počítači a nemá náš server. Kam idú vaše údaje:
 
 - **Váš poskytovateľ e-mailu** (Gmail atď.): prijíma e-maily, ktoré Delistd odosiela, a umožňuje mu čítať odpovede pomocou vášho hesla aplikácie.
-- **Sprostredkovatelia údajov**: prijímajú vaše žiadosti o odstránenie, ktoré obsahujú vaše meno a všetky údaje, ktoré ste zadali. Formuláre na odhlásenie a potvrdzovacie odkazy tiež otvárajú weby sprostredkovateľov.
+- **Sprostredkovatelia údajov**: prijímajú vaše žiadosti o odstránenie, ktoré obsahujú vaše meno a všetky údaje, ktoré ste zadali. Formuláre na odhlásenie a potvrdzovacie odkazy tiež otvárajú weby sprostredkovateľov. Dostane ich každý sprostredkovateľ, ktorému píšete, aj tí, pri ktorých sa ukáže, že o vás nič nemajú.
 - **GitHub**: len ak kliknete na „Aktualizovať zoznam sprostredkovateľov“ (alebo spustíte `delistd update-brokers`), a vtedy Delistd stiahne verejný súbor. Neodosielajú sa žiadne vaše údaje.
 - **Váš AI agent**: len ak zapnete experimentálnu [funkciu MCP](mcp.md).
 
@@ -31,7 +31,7 @@ Delistd môže e-maily odosielať za vás, alebo vám ich odovzdať, aby ste ich
 |---|---|---|
 | Nastavenie | Jeden krok navyše: vytvorenie hesla aplikácie (nižšie) | Netreba nič nastavovať |
 | Heslo poskytnuté Delistd | Heslo aplikácie, nie vaše skutočné | Žiadne |
-| Námaha na sprostredkovateľa | Žiadna, plne automaticky | Každý e-mail otvoriť, skontrolovať a odoslať ručne |
+| Námaha na sprostredkovateľa | Žiadna pri odosielaní; niektoré odpovede vyžadujú váš krok | Každý e-mail otvoriť, skontrolovať a odoslať ručne |
 | Vhodné pre | Väčšinu ľudí | Ľudí, ktorí nechcú dať žiadnemu nástroju prístup k e-mailu |
 
 Ak si vyberiete „odosielate ich sami“, preskočte na [Krok 5](#krok-5-spustite-sprievodcu-nastavením) a na stránke e-mailu zvoľte možnosť **Preskočiť**. Ako to funguje, nájdete v časti [Ručné odosielanie](#ručné-odosielanie).
@@ -101,7 +101,7 @@ Stránka vás prevedie tromi obrazovkami.
   <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-sk-light.webp" alt="Obrazovka Vaše údaje" width="420">
 </picture>
 
-**2. Vaše údaje.** Zadajte svoje meno, e-mailovú adresu a ideálne aj adresu a krajinu. Sprostredkovatelia podľa nich priraďujú žiadosti k záznamom, takže čím sú presnejšie, tým viac záznamov sa nájde. Zostáva to na vašom počítači. Voliteľné polia (telefón, dátum narodenia, predchádzajúce mená) pomáhajú, ale nie sú povinné.
+**2. Vaše údaje.** Zadajte svoje meno, e-mailovú adresu a ideálne aj adresu a krajinu. Sprostredkovatelia podľa nich priraďujú žiadosti k záznamom, takže čím sú presnejšie, tým viac záznamov sa nájde. Zostáva to na vašom počítači. Voliteľné polia (telefón, dátum narodenia, predchádzajúce mená) pomáhajú, ale nie sú povinné. Každá firma, ktorej píšete, dostane vyplnené polia, takže nepovinné polia sú vecou zváženia.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-sk-dark.webp">
@@ -121,9 +121,10 @@ Delistd vám potom ponúkne odoslanie **testovacieho e-mailu** sebe. Kliknite na
 
 ## Krok 6: Odošlite prvé žiadosti
 
-1. V hornej ponuke otvorte **Sprostredkovatelia**.
-2. Kliknite na **Odoslať všetkým**. Delistd odošle až 450 e-mailov denne (tesne pod limitom Gmailu) a pri ďalšom spustení pokračuje, kým nie je oslovený každý sprostredkovateľ.
-3. Niekoľko dní to nechajte tak. **Nástenka** zobrazuje, kto odpovedal a čo vyžaduje vás.
+1. V hornej ponuke otvorte **Sprostredkovatelia**. Prečítajte si **Pred prvým odoslaním**: uvidíte, koľko firiem by dostalo e-mail a ktoré vaše údaje každý list obsahuje. Delistd nevie, ktoré z nich majú vaše údaje: mnohé odpovedia, že nič nemajú, a odoslaný e-mail sa nedá vziať späť.
+2. Vyberte, kto má vaše žiadosti dostať, prípadne zaškrtnite „Odosielať iba údaje potrebné na nájdenie mojich záznamov“ a stlačte **Uložiť a povoliť odosielanie**. Ak sa chcete najprv pozrieť, otvorte **Rozšírené filtre odosielania** a stlačte **Náhľad: Odoslať všetkým**.
+3. Kliknite na **Odoslať všetkým**. Delistd odošle až 450 e-mailov denne (tesne pod limitom Gmailu) a pri ďalšom spustení pokračuje, kým nie je oslovený každý sprostredkovateľ.
+4. Niekoľko dní to nechajte tak. **Nástenka** zobrazuje, kto odpovedal a čo vyžaduje vás.
 
 **Odoslať všetkým** píše sprostredkovateľom, ktorí prijímajú žiadosti e-mailom (viac ako 1 000 z viac ako 1 400 v zozname). Ostatní prijímajú len formulár na odhlásenie na vlastnom webe; stránka **Sprostredkovatelia** ich označí a odkáže na formulár, ktorý vyplníte sami.
 

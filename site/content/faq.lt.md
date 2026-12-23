@@ -51,7 +51,7 @@ Pagal BDAR tarpininkas turi atsakyti per mėnesį, o sudėtingais atvejais šis 
 
 ### Ar Delistd suranda, kur yra mano duomenys?
 
-Ne. Jis siunčia prašymus savo sąraše esantiems tarpininkams. Jis neieško jūsų duomenų internete ir negali patikrinti, ar tarpininkas tikrai ką nors ištrynė, – gali tik užfiksuoti, ką šis atsakė.
+Ne. Jis siunčia prašymus tiems sąrašo tarpininkams, kurie atitinka jūsų šalį ir nustatymus. Jis neieško jūsų duomenų internete ir nežino, kurie tarpininkai juos turi. Todėl daugelis atsakys, kad nieko neturi, ir kiekvienas jų jau bus matęs jūsų laiške nurodytus duomenis. Prieš pirmąjį siuntimą jis parodo, kiek tai įmonių, ir leidžia susiaurinti pasirinkimą. Jis negali patikrinti, ar tarpininkas tikrai ką nors ištrynė, tik užfiksuoti jo atsakymą.
 
 ## Sąrašas ir laiškai
 
