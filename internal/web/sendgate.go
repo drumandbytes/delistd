@@ -49,6 +49,7 @@ type sendGate struct {
 	AskScope          bool
 	// The verified list, offered as a smaller first send; zero hides the offer.
 	Verified, VerifiedRegion int
+	verified                 *broker.BrokerDatabase
 	Minimal                  bool
 }
 
@@ -75,6 +76,7 @@ func (s *Server) sendGateFor(cfg *config.Config, p config.NamedProfile) *sendGat
 	g.AskScope = g.Choices && regionNoteFor(s.brokers(), cfg, p.Country) != nil && g.Region != g.Total
 	if g.Choices && s.BrokerOverride == "" && cfg.Options.BrokerFile == "" && !strings.EqualFold(cfg.Options.BrokerList, "verified") {
 		if db, err := broker.LoadList("", "", "verified"); err == nil {
+			g.verified = db
 			for _, b := range s.listBrokers(p.ID, brokerQuery{Status: "eligible", From: db.Brokers}) {
 				if strings.TrimSpace(b.Email) == "" {
 					continue
@@ -124,10 +126,7 @@ func (s *Server) handleAPISendGate(w http.ResponseWriter, r *http.Request) {
 		}
 		s.config.Store(&newCfg)
 		if startSmall {
-			if err := s.reloadBrokers(); err != nil {
-				http.Error(w, "saved, but loading the verified list failed: "+err.Error(), http.StatusInternalServerError)
-				return
-			}
+			s.brokerDB.Store(gate.verified)
 		}
 	}
 	http.Redirect(w, r, "/brokers", http.StatusSeeOther)
