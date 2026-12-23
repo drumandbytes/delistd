@@ -932,6 +932,9 @@ brokers:
       opt_out_url: https://www.blackpearl.com/privacy-opt-out
       region: us
       category: marketing
+      notes: 'Scoped to US 2026-12-23: the policy says its consumer marketing datasets are US only (https://www.blackpearl.com/privacy-policy).'
+      countries:
+        - US
     - id: blis-usa
       name: Blis USA, Inc.
       email: privacy@blis.com
@@ -1975,7 +1978,9 @@ brokers:
       opt_out_url: https://deepsync.com
       region: us
       category: marketing
-      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+      notes: 'From the California data-broker registry (2026); contact details as the broker filed them. Scoped to US 2026-12-23: the company states US-only jurisdiction (https://deepsync.com/privacy).'
+      countries:
+        - US
     - id: audience-mix-llc
       name: Audience Mix LLC
       email: privacy@audiencemix.net
@@ -2015,7 +2020,9 @@ brokers:
       opt_out_url: https://www.blackbaud.com
       region: us
       category: marketing
-      notes: From the California and Oregon data-broker registries (2026); contact details as the broker filed them.
+      notes: 'From the California and Oregon data-broker registries (2026); contact details as the broker filed them. Scoped to US 2026-12-23: the policy says Target Analytics collects data on US individuals only (of).'
+      countries:
+        - US
     - id: blueprint-audiences
       name: Blueprint Audiences
       email: privacy@blueprintaudiences.com
@@ -2095,7 +2102,9 @@ brokers:
       opt_out_url: https://www.deepsync.com
       region: us
       category: marketing
-      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+      notes: 'From the California data-broker registry (2026); contact details as the broker filed them. Scoped to US 2026-12-23: the company states US-only jurisdiction (https://deepsync.com/privacy).'
+      countries:
+        - US
     - id: cox-automotive-inc
       name: Cox Automotive, Inc.
       email: consumer-privacy-ops@coxautoinc.com

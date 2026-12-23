@@ -876,6 +876,9 @@ brokers:
       opt_out_url: https://www.blackpearl.com/privacy-opt-out
       region: us
       category: marketing
+      notes: 'Scoped to US 2026-12-23: the policy says its consumer marketing datasets are US only (https://www.blackpearl.com/privacy-policy).'
+      countries:
+        - US
     - id: bliss-point-media
       name: Bliss Point Media, Inc.
       email: privacy@blisspointmedia.com
@@ -2231,6 +2234,9 @@ brokers:
       opt_out_url: https://privacy.deepsync.com/
       region: us
       category: marketing
+      notes: 'Scoped to US 2026-12-23: the company states US-only jurisdiction (https://deepsync.com/privacy).'
+      countries:
+        - US
     - id: homeowners-marketing-services
       name: Homeowners Marketing Services Inc
       email: DoNotMail@HomeownersMarketingServices.com
@@ -5408,7 +5414,9 @@ brokers:
       opt_out_url: https://deepsync.com
       region: us
       category: marketing
-      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+      notes: 'From the California data-broker registry (2026); contact details as the broker filed them. Scoped to US 2026-12-23: the company states US-only jurisdiction (https://deepsync.com/privacy).'
+      countries:
+        - US
     - id: audience-mix-llc
       name: Audience Mix LLC
       email: privacy@audiencemix.net
@@ -5471,7 +5479,9 @@ brokers:
       opt_out_url: https://www.blackbaud.com
       region: us
       category: marketing
-      notes: From the California and Oregon data-broker registries (2026); contact details as the broker filed them.
+      notes: 'From the California and Oregon data-broker registries (2026); contact details as the broker filed them. Scoped to US 2026-12-23: the policy says Target Analytics collects data on US individuals only (of).'
+      countries:
+        - US
     - id: blueprint-audiences
       name: Blueprint Audiences
       email: privacy@blueprintaudiences.com
@@ -5615,7 +5625,9 @@ brokers:
       opt_out_url: https://www.deepsync.com
       region: us
       category: marketing
-      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+      notes: 'From the California data-broker registry (2026); contact details as the broker filed them. Scoped to US 2026-12-23: the company states US-only jurisdiction (https://deepsync.com/privacy).'
+      countries:
+        - US
     - id: connatix-native-exchange-inc
       name: Connatix Native Exchange Inc.
       email: ""
@@ -10153,7 +10165,9 @@ brokers:
       opt_out_url: https://members.searchquarry.com/opt-out
       region: us
       category: people-search
-      notes: Email read from the broker's own page (see sources[0]); opt_out_url from the cvs0 list, HTTP 200.
+      notes: 'Email read from the broker''s own page (see sources[0]); opt_out_url from the cvs0 list, HTTP 200. Scoped to US 2026-12-23: the policy says the services are for US users only (https://www.searchquarry.com/privacy/).'
+      countries:
+        - US
       sources:
         - https://www.searchquarry.com:443/privacy-choices/
         - https://members.searchquarry.com/opt-out
@@ -12532,7 +12546,9 @@ brokers:
       website: https://sovrainsight.com/
       region: us
       category: people-search
-      notes: Runs a consumer people-search platform and says it is not directed at EEA, UK or Swiss users. Requests must give the legal basis, name, date of birth, city and state, phone, email and a screenshot of the record. The policy is hosted at app.sovra.ai.
+      notes: 'Runs a consumer people-search platform and says it is not directed at EEA, UK or Swiss users. Requests must give the legal basis, name, date of birth, city and state, phone, email and a screenshot of the record. The policy is hosted at app.sovra.ai. Scoped to US 2026-12-23: the policy says the services are for use in the US only (https://app.sovra.ai/privacy-policy).'
+      countries:
+        - US
       sources:
         - https://app.sovra.ai/privacy-policy
         - https://sovrainsight.com/
@@ -12553,7 +12569,9 @@ brokers:
       website: https://catchlight.ai/
       region: us
       category: marketing
-      notes: Consumer lead-scoring and prospect data for wealth, banking and insurance firms (estimated assets, age, income, life events). Its policy offers a privacy request form and this email.
+      notes: 'Consumer lead-scoring and prospect data for wealth, banking and insurance firms (estimated assets, age, income, life events). Its policy offers a privacy request form and this email. Scoped to US 2026-12-23: the site says it is for people in the US only (https://catchlight.ai/).'
+      countries:
+        - US
       sources:
         - https://catchlight.ai/privacy
         - https://catchlight.ai/
