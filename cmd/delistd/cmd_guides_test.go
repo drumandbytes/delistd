@@ -104,6 +104,16 @@ func TestRunGuidesData(t *testing.T) {
 	if err := json.Unmarshal(raw, &dir); err != nil {
 		t.Fatal(err)
 	}
+	// Notes are the maintainers' reply log and must not reach the site.
+	for _, f := range []string{"guides.json", "brokers.json"} {
+		b, err := os.ReadFile(filepath.Join(out, f))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if strings.Contains(string(b), "removed within a week") {
+			t.Errorf("%s publishes a broker's notes", f)
+		}
+	}
 	if len(dir.Brokers) != 3 {
 		t.Fatalf("directory has %d entries, want 3", len(dir.Brokers))
 	}

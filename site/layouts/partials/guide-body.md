@@ -2,9 +2,9 @@
 `delistd guides`), every sentence comes from the page language's i18n file. guide-pages.html adds to the dict:
 letter (GDPR letter: localized, or the English one when the language has none), letter_en, ccpa_here, scope_here,
 where_here, is_en, related, reading, english_url.
-A text template rendered as Markdown with raw HTML on, so broker free text gets "<" escaped: notes like
+A text template rendered as Markdown with raw HTML on, so broker free text gets "<" escaped: values like
 "11880-<trade>.com" would otherwise be swallowed as tags. Only "<", so quotes still get typographer curls.
-Broker free text (notes, holds, ...) is the broker's own English words and stays English. */ -}}
+Broker free text (holds, verification, ...) is the broker's own English words and stays English. */ -}}
 {{- $n := replace .name "<" "&lt;" -}}
 {{- $cat := i18n (printf "cat_%s" (replace .category "-" "_")) -}}
 {{- $key := replace .category "-" "_" -}}
@@ -12,9 +12,6 @@ Broker free text (notes, holds, ...) is the broker's own English words and stays
 
 {{ end -}}
 {{ if .where_here }}{{ i18n "guide_intro_where" (dict "Name" $n "Where" .where_here "Category" $cat) }}{{ else if eq .region "eu" }}{{ i18n "guide_intro_eu" (dict "Name" $n "Category" $cat) }}{{ else if eq .region "us" }}{{ i18n "guide_intro_us" (dict "Name" $n "Category" $cat) }}{{ else }}{{ i18n "guide_intro" (dict "Name" $n "Category" $cat) }}{{ end }}
-{{ with .notes }}
-> {{ replace . "<" "&lt;" }}
-{{ end }}
 
 ## {{ i18n "guide_h_glance" }}
 
