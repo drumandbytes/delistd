@@ -27,6 +27,9 @@ func sendServer(t *testing.T, relay *smtptest.Relay) *Server {
 	cfg.Email = relay.Email("test@example.com")
 	cfg.Options.Template = "gdpr"
 	cfg.Options.RateLimitMs = 1
+	for _, p := range cfg.GetProfiles() {
+		cfg.Options.NoticesSeen = append(cfg.Options.NoticesSeen, sendGateID(p.ID))
+	}
 	s.config.Store(&cfg)
 	return s
 }

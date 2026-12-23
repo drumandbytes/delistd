@@ -185,6 +185,7 @@ func (s *Server) handleBrokers(w http.ResponseWriter, r *http.Request) {
 		"Country":       country,
 		"DailyLimit":    effectiveDailyLimit(cfg),
 		"ManualMode":    cfg != nil && cfg.IsManualSend(),
+		"Gate":          s.sendGateFor(cfg, s.activeProfile(r)),
 	})
 }
 

@@ -175,6 +175,7 @@ func runInit() error {
 		fmt.Println("     to render one email; record what you send with 'delistd mark-sent'")
 	} else {
 		fmt.Println("  3. Run 'delistd send --dry-run' to preview emails")
+		fmt.Println("     Every company you send to receives the details above; most will hold nothing on you.")
 		fmt.Println("  4. Run 'delistd send' to send removal requests")
 	}
 

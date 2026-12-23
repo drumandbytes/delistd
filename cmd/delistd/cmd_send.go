@@ -43,6 +43,10 @@ func sendCmd() *cobra.Command {
 		Short: "Email removal requests to data brokers",
 		Long: `Send data removal requests to all configured data brokers.
 
+Delistd does not know which brokers hold your data: it emails every broker in
+scope, each letter carries your profile details, and sent mail cannot be
+recalled. Use --dry-run first.
+
 To avoid tripping your email provider's daily sending limit (or looking like
 bulk spam to it), each run only sends up to options.daily_send_limit emails
 (default 450) and skips brokers it already emailed successfully: 31 days
@@ -409,6 +413,7 @@ func runSendWithBudget(autoBudget int) error {
 	if len(cfg.GetProfiles()) > 1 {
 		fmt.Printf("👤 Profile: %s (%s)\n", activeProfile.ID, activeProfile.FullName())
 	}
+	printFirstSendNotice(cfg, activeProfile, brokers, store)
 	fmt.Printf("📤 Processing %d brokers...\n", len(brokers))
 	fmt.Println()
 

@@ -1,0 +1,76 @@
+// Copyright the Delistd contributors.
+// SPDX-License-Identifier: MIT
+
+package web
+
+import (
+	"net/http"
+	"net/url"
+	"slices"
+	"strings"
+	"testing"
+
+	"github.com/drumandbytes/delistd/internal/config"
+	"github.com/drumandbytes/delistd/internal/history"
+	"github.com/drumandbytes/delistd/internal/smtptest"
+)
+
+func gatedServer(t *testing.T, relay *smtptest.Relay) *Server {
+	t.Helper()
+	s := sendServer(t, relay)
+	cfg := *s.getConfig()
+	cfg.Options.NoticesSeen = nil
+	cfg.Profiles = []config.NamedProfile{{ID: config.DefaultProfileID, Profile: config.Profile{FirstName: "Test", LastName: "Person", Email: "test@example.com", Country: "Latvia"}}}
+	s.config.Store(&cfg)
+	return s
+}
+
+func TestFirstSendIsGated(t *testing.T) {
+	relay := smtptest.Start(t)
+	s := gatedServer(t, relay)
+
+	for _, target := range []string{"/api/send-all", "/api/send/spokeo"} {
+		if rec := post(t, s, target, nil); rec.Code != http.StatusConflict {
+			t.Errorf("%s: %d %s", target, rec.Code, rec.Body.String())
+		}
+	}
+	for _, action := range []string{"enable", "run"} {
+		rec := post(t, s, "/settings/automation", url.Values{"action": {action}})
+		if !strings.Contains(rec.Body.String(), "before turning on automation") {
+			t.Errorf("automation %s was not refused", action)
+		}
+	}
+	if s.getConfig().Schedule.Enabled || len(relay.Recipients()) != 0 {
+		t.Fatal("a gated profile sent or scheduled")
+	}
+
+	if rec := post(t, s, "/api/send-gate", nil); rec.Code != http.StatusBadRequest {
+		t.Errorf("no scope picked: %d", rec.Code)
+	}
+	if rec := post(t, s, "/api/send-gate", url.Values{"scope": {"eu"}, "minimal_details": {"1"}}); rec.Code != http.StatusSeeOther {
+		t.Fatalf("confirm: %d %s", rec.Code, rec.Body.String())
+	}
+	opts := s.getConfig().Options
+	if !slices.Equal(opts.Regions, []string{"eu"}) || !opts.MinimalDetails || !slices.Contains(opts.NoticesSeen, sendGateID(config.DefaultProfileID)) {
+		t.Errorf("options = %+v", opts)
+	}
+	if s.sendGated(s.getConfig(), config.DefaultProfileID) {
+		t.Error("still gated after confirming")
+	}
+}
+
+func TestSendGateSkipsProfilesThatSent(t *testing.T) {
+	s := gatedServer(t, smtptest.Start(t))
+	if err := s.historyStore.Add(&history.Record{ProfileID: config.DefaultProfileID, BrokerID: "spokeo", Status: history.StatusSent}); err != nil {
+		t.Fatal(err)
+	}
+	if s.sendGated(s.getConfig(), config.DefaultProfileID) {
+		t.Error("a profile with send history is gated")
+	}
+
+	manual := *gatedServer(t, smtptest.Start(t)).getConfig()
+	manual.Options.SendMode = "manual"
+	if s.sendGated(&manual, "other") {
+		t.Error("manual mode is gated")
+	}
+}

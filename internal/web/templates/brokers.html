@@ -29,6 +29,7 @@
                 id="send-all-btn"
                 class="btn btn-primary"
                 data-send-all=""
+                {{if .Gate}}disabled title="Confirm “Before your first send” below first."{{end}}
             >
                 {{icon "send" "w-5 h-5"}}
                 <span id="send-all-text">Send to All</span>
@@ -40,6 +41,41 @@
         {{end}}
         </div>
     </div>
+
+    {{with .Gate}}
+    <form method="POST" action="/api/send-gate" class="alert alert-warning mb-6">
+        <strong class="block">Before your first send</strong>
+        <p class="mt-1">Delistd does not know which companies hold your data. It emails every company in its list that matches your settings, and many of them will reply that they have nothing about you.</p>
+        <p class="mt-1">Each of them receives a letter with these details, including the companies that hold nothing:</p>
+        <ul class="mt-1">{{range .Fields}}<li>{{.}}</li>{{end}}</ul>
+        <p class="mt-1">A sent email cannot be taken back.</p>
+        <p class="mt-1">Some replies need you: a confirmation link to open, a form to fill in or a request for proof of identity. Delistd lists them on the Pipeline page.</p>
+        <p class="mt-1" data-t>With these settings Delistd would email {{.Total}} companies, at most {{.DailyLimit}} a day.</p>
+        {{if .AskScope}}
+        <fieldset class="mt-3">
+            <legend class="font-medium">Who should get your requests?</legend>
+            <label class="flex gap-2 items-start mt-1">
+                <input type="radio" name="scope" value="eu" class="mt-1" required>
+                <span data-t>Only brokers that handle European or worldwide data ({{.Region}} companies)</span>
+            </label>
+            <label class="flex gap-2 items-start mt-1">
+                <input type="radio" name="scope" value="all" class="mt-1" required>
+                <span data-t>Every broker in the list, including those that mainly hold data on people in the United States ({{.Total}} companies)</span>
+            </label>
+        </fieldset>
+        {{end}}
+        {{if .Choices}}
+        <label class="flex gap-2 items-start mt-3">
+            <input type="checkbox" name="minimal_details" value="1" class="mt-1"{{if .Minimal}} checked{{end}}>
+            <span>Send only the details needed to find my records <span class="block text-muted text-xs">Letters carry just your name, email and country, with no address, phone, date of birth or other names. Some brokers will reply asking for more.</span></span>
+        </label>
+        {{end}}
+        <p class="mt-3">To see who would get an email first, open Advanced send filters below and press Preview Send to All. You can change all of this later in Settings.</p>
+        <div class="flex gap-2 mt-3">
+            <button type="submit" class="btn btn-primary">Save and allow sending</button>
+        </div>
+    </form>
+    {{end}}
 
     {{if .ManualMode}}
     <div class="alert alert-info mb-6">
