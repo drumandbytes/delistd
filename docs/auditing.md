@@ -112,7 +112,9 @@ public. So EU expansion is per-country research. The sources worth mining:
   profiles / user-provided data, it produces ~380 candidates with no opt-out
   email, each needing DSR-portal research. Treat it as a **cross-check for
   missing big names** (LiveRamp, Epsilon, Adform, Audience Solutions, ...), not
-  a bulk import. `-gvl-all` drops the data-category filter.
+  a bulk import. `-gvl-all` drops the data-category filter. Candidates get
+  `region: eu`, and vendors declaring neither category 5 nor 7 come out as
+  `device-id-only` ([who gets an email](#keeping-databrokersyaml-honest)).
 - **Credit reference & B2B-intelligence bureaus**: the EU entities that
   actually hold name-linked profiles and must action Article 17: SCHUFA,
   Creditreform, Regis24, CRIF, Dun & Bradstreet / Bisnode, Creditsafe,
@@ -135,6 +137,30 @@ incorporated. A US-incorporated broker whose own policy covers EU or UK people i
 its dataset is `eu` or `global`, not `us`. A broker that only holds one market
 gets `countries: [XX]`. Users filter with `options.regions`, where `global`
 matches every broker.
+
+`global` needs evidence that the vendor holds data beyond Europe: its policy
+addresses people elsewhere (US state privacy rights, LGPD, PIPEDA and the like)
+or says it processes data worldwide. Without that, an ad-tech vendor from the
+IAB list is `eu`: the list shows EU processing and nothing more. The company's
+address and a "data may be transferred abroad" clause are not evidence.
+
+**Who gets an email.** An entry has an `email` only if a letter carrying a name
+and email address can be acted on. For IAB vendors the Global Vendor List's
+`dataDeclaration` is the signal: a vendor declaring neither user-provided data
+(7) nor authentication-derived identifiers (5) probably holds only cookie or
+device IDs. A signal is not proof, so read the vendor's own policy:
+
+- keep the address if the policy says it holds names, email addresses or phone
+  numbers (hashed ones count) about the people it profiles and takes requests by
+  email, or a recorded reply shows an emailed request worked;
+- remove it if the policy says it holds none of those, wants a device or cookie
+  ID, or takes requests only through a form, or a reply said so: set `email: ""`
+  and `category: device-id-only`, keep `opt_out_url`, and add a dated note;
+- leave the entry as it is if the policy can't be read.
+
+`device-id-only` entries never have an email (a test checks the embedded lists),
+and every default list skips the category, so they don't become manual tasks.
+`--category device-id-only` or `--broker <id>` selects them.
 
 Two checks, both also wired into CI:
 

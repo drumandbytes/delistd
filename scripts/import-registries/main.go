@@ -55,7 +55,7 @@ func main() {
 	emailCol := flag.String("email-col", "", "header of the email column (optional)")
 	gvl := flag.String("gvl", "", "path or URL to the IAB TCF Global Vendor List JSON (e.g. https://vendor-list.consensu.org/v3/vendor-list.json)")
 	gvlAll := flag.Bool("gvl-all", false, "with -gvl, include every active vendor, not just those declaring identifiable data (profiles, user-provided data, auth identifiers)")
-	region := flag.String("region", "", "region to stamp on new entries (default: us for -csv, global for -gvl)")
+	region := flag.String("region", "", "region to stamp on new entries (default: us for -csv, eu for -gvl)")
 	outDir := flag.String("out", ".", "directory for candidates.yaml + review.md")
 	flag.Parse()
 
@@ -70,7 +70,7 @@ func main() {
 	switch {
 	case *gvl != "":
 		rows, err = readGVL(*gvl, *gvlAll)
-		defRegion = "global"
+		defRegion = "eu" // the list is about EU processing; global needs evidence from the vendor
 		defNote = "IAB TCF ad-tech vendor; cookie/device-ID based, so a name-based erasure request may not match anything - check the vendor's DSR/privacy portal for the right route."
 		sourceLabel = "IAB TCF Global Vendor List"
 	case *csvPath != "":
@@ -127,19 +127,7 @@ func main() {
 			}
 		}
 
-		notes := defNote
-		if row.note != "" {
-			notes = row.note + " " + defNote
-		}
-		candidates = append(candidates, broker.Broker{
-			ID:       slug(row.name),
-			Name:     row.name,
-			Email:    row.email,
-			Website:  row.url,
-			Region:   defRegion,
-			Category: "", // fill in: people-search / marketing / background-check / ...
-			Notes:    notes,
-		})
+		candidates = append(candidates, candidate(row, defRegion, defNote))
 	}
 
 	slices.SortFunc(candidates, func(a, b broker.Broker) int { return cmp.Compare(a.ID, b.ID) })
@@ -152,7 +140,30 @@ func main() {
 	fmt.Printf("wrote %s and %s\n", filepath.Join(*outDir, "candidates.yaml"), filepath.Join(*outDir, "review.md"))
 }
 
-type row struct{ name, url, email, note string }
+type row struct {
+	name, url, email, note string
+	// deviceOnly: the vendor declares no data a name or email could match
+	deviceOnly bool
+}
+
+func candidate(r row, region, note string) broker.Broker {
+	if r.note != "" {
+		note = r.note + " " + note
+	}
+	b := broker.Broker{
+		ID:      slug(r.name),
+		Name:    r.name,
+		Email:   r.email,
+		Website: r.url,
+		Region:  region,
+		Notes:   note, // Category is filled in by hand: people-search / marketing / ...
+	}
+	if r.deviceOnly {
+		b.Email, b.Category = "", broker.DeviceIDCategory
+		b.Notes += " Declares neither user-provided data nor authentication identifiers: add an email only if its own policy or a reply shows an emailed request works."
+	}
+	return b
+}
 
 func readCSV(path, nameCol, urlCol, emailCol string) ([]row, error) {
 	f, err := os.Open(path)
@@ -221,6 +232,12 @@ type gvl struct {
 	} `json:"vendors"`
 }
 
+// TCF data categories 5 (authentication-derived identifiers, e.g. hashed email)
+// and 7 (user-provided data) are what a name-and-email request can match.
+func declaresNameOrEmail(cats []int) bool {
+	return slices.ContainsFunc(cats, func(c int) bool { return c == 5 || c == 7 })
+}
+
 // TCF data categories where the vendor can plausibly tie data to an
 // identifiable person (so a GDPR erasure request has something to act on):
 // 5 auth-derived identifiers, 7 user-provided data, 10 users' profiles.
@@ -280,9 +297,10 @@ func readGVL(src string, includeAll bool) ([]row, error) {
 			}
 		}
 		out = append(out, row{
-			name: v.Name,
-			url:  normURL(privacy),
-			note: fmt.Sprintf("IAB TCF vendor #%d (GVL v%d).", v.ID, g.VendorListVersion),
+			name:       v.Name,
+			url:        normURL(privacy),
+			note:       fmt.Sprintf("IAB TCF vendor #%d (GVL v%d).", v.ID, g.VendorListVersion),
+			deviceOnly: !declaresNameOrEmail(v.DataDeclaration),
 		})
 	}
 	return out, nil
