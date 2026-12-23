@@ -169,3 +169,4 @@ guide_tl_other = "Süreyi GDPR veya CCPA değil, o ülkenin kendi yasası belirl
 guide_desc_other = "Yalnızca {{ .Where }} sakinlerine ait veri tutar"
 guide_desc_letter = "Hazır gönderilebilir talep mektubunu içerir."
 guide_desc_checked = "Kontrol: {{ .Date }}."
+upgrade_notice = "3.8.0'dan eski bir sürüm mü kullanıyorsunuz? Eski sürümler, talebiniz üzerine işlem yapamayacak şirketlere de e-posta gönderir. Yükseltin veya şunu çalıştırın"

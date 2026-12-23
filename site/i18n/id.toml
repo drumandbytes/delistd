@@ -168,3 +168,4 @@ guide_tl_other = "Ditetapkan oleh undang-undang tersebut, bukan oleh GDPR atau C
 guide_desc_other = "Hanya menyimpan data penduduk {{ .Where }}"
 guide_desc_letter = "Termasuk surat permintaan yang siap dikirim."
 guide_desc_checked = "Diperiksa pada {{ .Date }}."
+upgrade_notice = "Apakah Anda memakai versi yang lebih lama dari 3.8.0? Versi lama mengirim email ke perusahaan yang tidak dapat menindaklanjuti permintaan Anda. Perbarui, atau jalankan"

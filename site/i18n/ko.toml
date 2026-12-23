@@ -168,3 +168,4 @@ guide_tl_other = "GDPR이나 CCPA가 아니라 해당 법률에 따라 정해집
 guide_desc_other = "{{ .Where }}에 거주하는 사람의 데이터만 보유합니다"
 guide_desc_letter = "바로 보낼 수 있는 요청서가 포함되어 있습니다."
 guide_desc_checked = "확인일: {{ .Date }}."
+upgrade_notice = "3.8.0보다 이전 버전을 사용하고 계십니까? 이전 버전은 귀하의 요청을 처리할 수 없는 회사에도 이메일을 보냅니다. 업그레이드하거나 다음을 실행하십시오"

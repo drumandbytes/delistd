@@ -13,6 +13,9 @@
 
 **Ask the data brokers to delete what they hold on you.**
 
+> [!IMPORTANT]
+> Running a version older than 3.8.0? Older versions email companies that cannot act on your request. Upgrade, or run `delistd update-brokers --force` (older versions refuse the new list without `--force`).
+
 Delistd emails about 1,100 data brokers a GDPR or CCPA removal request from your own mailbox and tracks every reply. Companies you have never heard of collect your home address, phone number and relatives' names, and sell them on; this asks them to stop. It is free and open source, and your details stay on your computer until you send them to a broker.
 
 1. Answer a few questions in the setup wizard (about ten minutes): your name, where you live and an email account to send from.
