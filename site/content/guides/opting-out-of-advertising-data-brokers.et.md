@@ -32,8 +32,16 @@ olemas.
   midagi seotud olla, kuid taotlus sunnib neid siiski kontrollima.
 - Mõned paluvad kasutada kindlat vormi. Järgige seda.
 
-## Seadme- / reklaami-ID-d
+## Seadme- ja reklaami-ID-d {#device-ids}
 
-**device-id-only** märgisega vahendajate puhul ei ole kasulik tegevus e-kiri,
-vaid telefoni reklaamitunnuse lähtestamine (iOS: Settings → Privacy & Security → Tracking / Apple Advertising; Android: Seaded → Privaatsus → Reklaamid) ja
-reklaamide isikupärastamisest loobumine. Üksikasjad leiate nendelt lehtedelt.
+Mõni reklaamifirma tunneb Teie telefoni, telerit või brauserit ainult ID-numbri järgi. Neil pole nime ega e-posti aadressi, mille alusel võrrelda, seepärast Delistd neile e-kirju ei saada. Tegutseda tuleb seadmest endast, selles järjekorras.
+
+1. Andmete kustutamiseks avage esmalt vastavas seadmes või brauseris allpool olev firma link. Selle vorm loeb ID sealt või palub sisestada Teie reklaami-ID.
+2. Seejärel peatage edasine jälgimine. iPhone: Seaded → Privaatsus ja turvalisus → Jälgimine, lülitage välja „Luba rakendustel küsida jälgimist“. Android: Seaded → Privaatsus → Reklaamid, kustutage reklaami-ID.
+3. Nutiteleris lülitage välja reklaamide isikupärastamine ja vaatamisandmed. Brauseris blokeerige kolmandate osapoolte küpsised ja kustutage olemasolevad.
+
+Kui kustutate ID või küpsised enne, ei pruugi firma enam vanu andmeid leida. Mõni firma pakub ainult loobumist, mitte kustutamist.
+
+### Firmad
+
+{{< device-id-vendors >}}

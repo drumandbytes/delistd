@@ -30,9 +30,16 @@ les lois des États américains en ont de plus en plus.
   votre nom, mais la demande les oblige tout de même à vérifier.
 - Quelques-uns vous demanderont d'utiliser un formulaire précis. Suivez-le.
 
-## Identifiants d'appareil / publicitaires
+## Identifiants d'appareil et publicitaires {#device-ids}
 
-Pour les courtiers marqués **device-id-only**, l'action utile n'est pas un e-mail ; c'est la
-réinitialisation de l'identifiant publicitaire de votre téléphone (iOS : Réglages → Confidentialité et sécurité →
-Suivi / Publicité Apple ; Android : Paramètres → Confidentialité → Annonces) et la désactivation
-de la personnalisation des annonces. Ces pages donnent le détail.
+Certaines régies publicitaires ne connaissent votre téléphone, votre téléviseur ou votre navigateur que par un numéro d'identification. Elles n'ont ni nom ni adresse e-mail à rapprocher, c'est pourquoi Delistd ne leur envoie pas d'e-mail. Vous devez agir depuis l'appareil lui-même, dans cet ordre.
+
+1. Pour faire effacer des données, ouvrez d'abord le lien de l'entreprise ci-dessous sur l'appareil ou le navigateur concerné. Son formulaire y lit l'identifiant ou vous demande de saisir votre identifiant publicitaire.
+2. Bloquez ensuite tout suivi ultérieur. iPhone : Réglages → Confidentialité et sécurité → Suivi, désactivez « Autoriser les demandes de suivi des apps ». Android : Paramètres → Confidentialité → Annonces, supprimez l'identifiant publicitaire.
+3. Sur un téléviseur connecté, désactivez la personnalisation des publicités et la collecte des données de visionnage. Dans le navigateur, bloquez les cookies tiers et effacez ceux existants.
+
+Si vous supprimez d'abord l'identifiant ou les cookies, l'entreprise ne pourra peut-être plus retrouver les anciennes données. Certaines ne proposent qu'une opposition, pas l'effacement.
+
+### Entreprises
+
+{{< device-id-vendors >}}

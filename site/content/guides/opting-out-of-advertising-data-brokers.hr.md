@@ -31,9 +31,16 @@ koje se odnose zakoni američkih saveznih država sve ih češće imaju.
   vašim imenom, no zahtjev ih ipak prisiljava da provjere.
 - Poneki će tražiti da upotrijebite određeni obrazac. Slijedite ga.
 
-## ID-ovi uređaja i oglašivački ID-ovi
+## Identifikatori uređaja i oglašavanja {#device-ids}
 
-Za posrednike označene oznakom **device-id-only** korisna radnja nije e-poruka,
-nego ponovno postavljanje oglašivačkog identifikatora na telefonu (iOS:
-Postavke → Privatnost i sigurnost → Praćenje / Apple oglašavanje; Android: Postavke →
-Privatnost → Oglasi) i odjava od personalizacije oglasa. Pojedinosti su na tim stranicama.
+Neke oglašivačke tvrtke Vaš telefon, televizor ili preglednik poznaju samo po identifikacijskom broju. Nemaju ime ni adresu e-pošte za usporedbu, pa im Delistd ne šalje e-poštu. Morate djelovati sa samog uređaja, ovim redoslijedom.
+
+1. Da bi se podaci izbrisali, najprije na dotičnom uređaju ili pregledniku otvorite poveznicu tvrtke u nastavku. Njezin obrazac ondje čita identifikator ili traži da upišete svoj oglašivački ID.
+2. Zatim zaustavite daljnje praćenje. iPhone: Postavke → Privatnost i sigurnost → Praćenje, isključite „Dozvoli aplikacijama da traže praćenje“. Android: Postavke → Privatnost → Oglasi, izbrišite oglašivački ID.
+3. Na pametnom televizoru isključite personalizaciju oglasa i podatke o gledanju. U pregledniku blokirajte kolačiće trećih strana i izbrišite postojeće.
+
+Ako najprije izbrišete ID ili kolačiće, tvrtka možda više neće moći pronaći stare podatke. Neke tvrtke nude samo isključivanje, a ne brisanje.
+
+### Tvrtke
+
+{{< device-id-vendors >}}

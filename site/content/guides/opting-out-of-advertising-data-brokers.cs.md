@@ -32,9 +32,16 @@ firmy spadající pod zákony amerických států ji mívají stále častěji.
   ověřit.
 - Několik z nich vás požádá, abyste použili konkrétní formulář. Použijte ho.
 
-## Identifikátory zařízení / reklamní ID
+## Identifikátory zařízení a reklamní ID {#device-ids}
 
-U zprostředkovatelů označených **device-id-only** není užitečným krokem e-mail,
-ale resetování reklamního identifikátoru v telefonu (iOS: Nastavení →
-Soukromí a zabezpečení → Sledování / Reklamy Apple; Android: Nastavení → Ochrana soukromí → Reklamy)
-a odhlášení z personalizace reklam. Podrobnosti najdete na těchto stránkách.
+Některé reklamní firmy znají Váš telefon, televizi nebo prohlížeč jen podle identifikačního čísla. Nemají jméno ani e-mailovou adresu k porovnání, a proto jim Delistd e-maily neposílá. Musíte postupovat přímo ze zařízení, a to v tomto pořadí.
+
+1. Chcete-li údaje nechat vymazat, nejprve na příslušném zařízení nebo v prohlížeči otevřete níže uvedený odkaz firmy. Její formulář si ID přečte, nebo Vás požádá o zadání reklamního ID.
+2. Potom zastavte další sledování. iPhone: Nastavení → Soukromí a zabezpečení → Sledování, vypněte „Povolit aplikacím žádat o sledování“. Android: Nastavení → Ochrana soukromí → Reklamy, smažte reklamní ID.
+3. Na chytré televizi vypněte personalizaci reklam a údaje o sledování. V prohlížeči zablokujte soubory cookie třetích stran a stávající smažte.
+
+Pokud ID nebo cookies smažete předem, firma už nemusí staré údaje najít. Některé firmy nabízejí jen odhlášení, nikoli výmaz.
+
+### Firmy
+
+{{< device-id-vendors >}}

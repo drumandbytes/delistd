@@ -1,0 +1,7 @@
+{{- /* Copyright the Delistd contributors. SPDX-License-Identifier: MIT */ -}}
+{{- /* Every device-id-only broker with its opt-out link: one list instead of a guide page each. */ -}}
+<ul class="guide-links">
+  {{- range where hugo.Data.brokers.brokers "category" "device-id-only" }}
+  <li>{{ if .opt_out_url }}<a href="{{ .opt_out_url }}" rel="nofollow noopener">{{ .name }}</a>{{ else }}{{ .name }}{{ end }}</li>
+  {{- end }}
+</ul>

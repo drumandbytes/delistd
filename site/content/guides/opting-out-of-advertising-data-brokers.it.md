@@ -34,10 +34,16 @@ più spesso una.
   costringe comunque a verificare.
 - Alcuni le chiederanno di usare un modulo specifico. Lo segua.
 
-## ID dei dispositivi / ID pubblicitari
+## Identificativi del dispositivo e pubblicitari {#device-ids}
 
-Per i broker contrassegnati **device-id-only**, l'azione utile non è un'email: è
-reimpostare l'identificatore pubblicitario sul suo telefono (iOS: Impostazioni →
-Privacy e sicurezza → Tracciamento / Pubblicità Apple; Android: Impostazioni → Privacy →
-Annunci) e rifiutare la personalizzazione degli annunci. Quelle pagine hanno i
-dettagli.
+Alcune società pubblicitarie conoscono il Suo telefono, televisore o browser solo tramite un numero identificativo. Non hanno nome o indirizzo e-mail da confrontare, perciò Delistd non invia loro e-mail. Deve agire dal dispositivo stesso, in questo ordine.
+
+1. Per far cancellare i dati, apra prima il link della società qui sotto sul dispositivo o browser interessato. Il modulo legge lì l'identificativo o Le chiede di inserire il Suo ID pubblicitario.
+2. Poi blocchi l'ulteriore tracciamento. iPhone: Impostazioni → Privacy e sicurezza → Tracciamento, disattivi «Richiesta di tracciamento delle app». Android: Impostazioni → Privacy → Annunci, elimini l'ID pubblicità.
+3. Su una smart TV, disattivi la personalizzazione degli annunci e i dati di visione. Nel browser, blocchi i cookie di terze parti e cancelli quelli esistenti.
+
+Se elimina prima l'ID o i cookie, la società potrebbe non riuscire più a trovare i vecchi dati. Alcune società offrono solo l'opposizione, non la cancellazione.
+
+### Società
+
+{{< device-id-vendors >}}

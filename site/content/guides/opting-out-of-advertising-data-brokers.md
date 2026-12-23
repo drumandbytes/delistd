@@ -30,9 +30,16 @@ US state laws increasingly have one.
   your name, but the request still forces them to check.
 - A few will ask you to use a specific form. Follow it.
 
-## Device / advertising IDs
+## Device and advertising IDs {#device-ids}
 
-For brokers tagged **device-id-only**, the useful action isn't an email; it's
-resetting the advertising identifier on your phone (iOS: Settings → Privacy &
-Security → Tracking / Apple Advertising; Android: Settings → Privacy → Ads) and opting out
-of ad personalisation. Those pages have the detail.
+Some advertising companies know your phone, TV or browser only by an ID number. They have no name or email address to match, so Delistd does not email them. You have to act from the device itself, in this order.
+
+1. To have data erased, first open the company's link below on the device or browser concerned. Its form reads the ID there, or asks you to type in your advertising ID.
+2. Then stop further tracking. iPhone: Settings → Privacy & Security → Tracking, turn off "Allow Apps to Request to Track". Android: Settings → Privacy → Ads, delete the advertising ID.
+3. On a smart TV, turn off ad personalisation and viewing data. In a browser, block third-party cookies and clear the existing ones.
+
+If you delete the ID or cookies first, a company may no longer be able to find the old data. Some companies offer only an opt-out, not erasure.
+
+### Companies
+
+{{< device-id-vendors >}}

@@ -33,10 +33,16 @@ de adtech sujetas a las leyes estatales de EE. UU. cada vez la tienen más a men
   solicitud les obliga igualmente a comprobarlo.
 - Unos pocos le pedirán que use un formulario concreto. Hágalo.
 
-## Identificadores de dispositivo y de publicidad
+## Identificadores de dispositivo y de publicidad {#device-ids}
 
-En los corredores etiquetados como **device-id-only**, lo útil no es un correo,
-sino restablecer el identificador de publicidad de su teléfono (iOS: Configuración →
-Privacidad y seguridad → Rastreo / Publicidad de Apple; Android: Configuración → Privacidad →
-Anuncios) y desactivar la personalización de anuncios. Esas páginas incluyen los
-detalles.
+Algunas empresas de publicidad conocen su teléfono, televisor o navegador solo por un número identificador. No tienen nombre ni dirección de correo con los que comparar, así que Delistd no les envía correos. Debe actuar desde el propio dispositivo, en este orden.
+
+1. Para que se eliminen datos, abra primero el enlace de la empresa que aparece abajo en el dispositivo o navegador en cuestión. Su formulario lee allí el identificador o le pide que ingrese su ID de publicidad.
+2. Luego detenga el rastreo posterior. iPhone: Configuración → Privacidad y seguridad → Rastreo, desactive "Permitir que las apps soliciten rastrearte". Android: Configuración → Privacidad → Anuncios, borre el ID de publicidad.
+3. En un televisor inteligente, desactive la personalización de anuncios y los datos de visualización. En el navegador, bloquee las cookies de terceros y borre las existentes.
+
+Si borra antes el ID o las cookies, es posible que la empresa ya no encuentre los datos anteriores. Algunas empresas solo permiten darse de baja, no eliminar los datos.
+
+### Empresas
+
+{{< device-id-vendors >}}

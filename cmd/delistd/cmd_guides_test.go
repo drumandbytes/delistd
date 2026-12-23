@@ -241,3 +241,9 @@ func TestGuidesAIProviderLetterEnglishOnly(t *testing.T) {
 		t.Errorf("want the English AI letter only: gdpr=%q ccpa=%q langs=%v", g.GDPR, g.CCPA, g.Langs)
 	}
 }
+
+func TestDeviceIDBrokersHaveNoGuidePage(t *testing.T) {
+	if hasGuide(broker.Broker{Category: broker.DeviceIDCategory, Guide: true}) {
+		t.Fatal("device-id-only brokers share one guide section")
+	}
+}

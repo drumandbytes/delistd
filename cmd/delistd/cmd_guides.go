@@ -30,12 +30,15 @@ var curatedCategories = map[string]bool{
 	"financial-b2b":    true,
 	"requires-id":      true,
 	"ai-provider":      true,
-	"device-id-only":   true,
 }
 
 // hasGuide: curated categories always get a page, and a long-tail broker gets one once someone
-// has researched it and set guide: true in brokers.yaml.
+// has researched it and set guide: true in brokers.yaml. Device-ID vendors never do: they share
+// one section of the advertising-broker guide (site/layouts/shortcodes/device-id-vendors.html).
 func hasGuide(b broker.Broker) bool {
+	if strings.EqualFold(b.Category, broker.DeviceIDCategory) {
+		return false
+	}
 	return b.Guide || curatedCategories[strings.ToLower(b.Category)]
 }
 
