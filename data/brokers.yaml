@@ -2205,13 +2205,6 @@ brokers:
       opt_out_url: https://www.here.com/en-gb/privacy/do-not-sell
       region: us
       category: marketing
-    - id: hexasoft-development-sdn-bhd
-      name: Hexasoft Development Sdn. Bhd.
-      email: support@ip2location.com
-      website: https://www.ip2location.com/
-      opt_out_url: https://www.ip2location.com/do-not-sell
-      region: us
-      category: marketing
     - id: general-information-solutions
       name: General Information Solutions LLC
       email: support@backgroundchecks.com
