@@ -57,6 +57,13 @@ func TestTasksPageRefreshesInRealBrowser(t *testing.T) {
 	if _, err := chromedp.Run(ctx, chromedp.Evaluate[bool](`(window.confirm = () => true) && true`)); err != nil {
 		t.Fatal(err)
 	}
+	// Click measures the button, then clicks that point, and WaitVisible does not
+	// wait for .fade-in-up: until its first frames the page still sits 20px low,
+	// more than half the button, so the click misses and nothing is posted.
+	// Reduced motion only shortens the animation, it does not remove that jump.
+	if _, err := chromedp.Run(ctx, chromedp.Evaluate[bool](`Promise.all(document.querySelector('.fade-in-up').getAnimations().map(a => a.finished)).then(() => true)`, chromedp.EvalAwaitPromise)); err != nil {
+		t.Fatal(err)
+	}
 	run(chromedp.Click(`#items-list button[hx-post]`), chromedp.WaitVisible(`#empty-state`))
 }
 
@@ -66,9 +73,7 @@ func TestTasksPageRefreshesInRealBrowser(t *testing.T) {
 // first context that runs an action, so the bound is a timer, not a timeout context.
 func startChrome(t *testing.T, chrome string) context.Context {
 	t.Helper()
-	opts := append(chromedp.DefaultExecAllocatorOptions[:], chromedp.ExecPath(chrome), chromedp.NoSandbox,
-		// no page slide-in: a click measured mid-animation misses the button
-		chromedp.Flag("force-prefers-reduced-motion", true))
+	opts := append(chromedp.DefaultExecAllocatorOptions[:], chromedp.ExecPath(chrome), chromedp.NoSandbox)
 	for attempt := 1; attempt <= 3; attempt++ {
 		alloc, cancelAlloc := chromedp.NewExecAllocator(context.Background(), opts...)
 		ctx, cancel := chromedp.NewContext(alloc)
