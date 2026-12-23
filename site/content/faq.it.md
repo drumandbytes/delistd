@@ -51,7 +51,7 @@ Ai sensi del GDPR un broker deve rispondere entro un mese, termine prorogabile n
 
 ### Delistd trova dove si trovano i miei dati?
 
-No. Invia richieste ai broker del suo elenco. Non cerca i suoi dati sul web e non può verificare che un broker abbia davvero cancellato qualcosa: può solo registrare ciò che ha dichiarato.
+No. Invia richieste ai broker del suo elenco che corrispondono al suo Paese e alle sue impostazioni. Non cerca i suoi dati sul web e non sa quali broker li detengono, quindi molti risponderanno di non avere nulla, e ognuno di loro avrà visto i dati della sua lettera. Prima del suo primo invio mostra quante sono queste aziende e le permette di ridurle. Non può verificare che un broker abbia davvero cancellato qualcosa, può solo registrare la risposta.
 
 ## L'elenco e le lettere
 

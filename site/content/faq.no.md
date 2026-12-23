@@ -51,7 +51,7 @@ Etter GDPR må en megler svare innen en måned, og fristen kan forlenges i kompl
 
 ### Finner Delistd ut hvor dataene mine er?
 
-Nei. Verktøyet sender forespørsler til meglerne i listen sin. Det søker ikke på nettet etter opplysningene dine og kan ikke bekrefte at en megler faktisk har slettet noe, bare registrere hva de har sagt.
+Nei. Det sender forespørsler til meglerne på listen som passer til landet og innstillingene dine. Det søker ikke på nettet etter opplysningene dine og vet ikke hvilke meglere som har dem. Mange vil derfor svare at de ikke har noe, og hver av dem har da sett opplysningene i brevet ditt. Før din første utsending viser det hvor mange selskaper det gjelder, og lar deg snevre inn utvalget. Det kan ikke kontrollere at en megler faktisk har slettet noe, bare registrere hva den har svart.
 
 ## Listen og brevene
 

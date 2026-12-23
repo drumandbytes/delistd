@@ -7,7 +7,7 @@ Denne veiledningen er for folk som aldri har brukt en kommandolinje eller et sel
 Delistd kjører på din egen datamaskin og har ingen server hos oss. Slik går dataene dine:
 
 - **E-postleverandøren din** (Gmail osv.): mottar e-postene Delistd sender og lar det lese svar, ved hjelp av app-passordet ditt.
-- **Datameglerne**: mottar forespørslene dine om sletting, som inneholder navnet ditt og eventuelle opplysninger du har lagt inn. Reservasjonsskjemaer og bekreftelseslenker åpner også meglernes nettsteder.
+- **Datameglerne**: mottar forespørslene dine om sletting, som inneholder navnet ditt og eventuelle opplysninger du har lagt inn. Reservasjonsskjemaer og bekreftelseslenker åpner også meglernes nettsteder. Alle meglere du skriver til får dem, også de som viser seg ikke å ha noe om deg.
 - **GitHub**: bare hvis du klikker «Oppdater datameglerlisten» (eller kjører `delistd update-brokers`), og da laster Delistd ned en offentlig fil. Ingen av opplysningene dine sendes.
 - **KI-agenten din**: bare hvis du slår på den eksperimentelle [MCP-funksjonen](mcp.md).
 
@@ -31,7 +31,7 @@ Delistd kan sende e-postene for deg, eller gi dem til deg slik at du sender dem 
 |---|---|---|
 | Oppsett | Ett ekstra steg: lag et app-passord (nedenfor) | Ingenting å sette opp |
 | Passord gitt til Delistd | Et app-passord, ikke det virkelige | Ingen |
-| Innsats per megler | Ingen, helt automatisk | Åpne, se over og send hver e-post for hånd |
+| Innsats per megler | Ingenting for utsendingen; noen svar krever noe av deg | Åpne, se over og send hver e-post for hånd |
 | Passer for | De fleste | Folk som ikke vil gi noe verktøy tilgang til e-posten |
 
 Hvis du velger «send dem selv», hopp videre til [Steg 5](#steg-5-kjør-oppsettsveiviseren) og velg alternativet **Hopp over** på e-postsiden. Se [Sende manuelt](#sende-manuelt) for hvordan det fungerer.
@@ -101,7 +101,7 @@ Siden leder deg gjennom tre skjermbilder.
   <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-no-light.webp" alt="Skjermbildet Opplysningene dine" width="420">
 </picture>
 
-**2. Opplysningene dine.** Skriv inn navnet ditt, e-postadressen din og helst adressen og landet ditt. Meglerne bruker disse til å finne frem til oppføringene dine, så jo mer nøyaktige de er, desto flere oppføringer blir funnet. Dette blir på datamaskinen din. Valgfrie felt (telefon, fødselsdato, tidligere navn) hjelper, men er ikke påkrevd.
+**2. Opplysningene dine.** Skriv inn navnet ditt, e-postadressen din og helst adressen og landet ditt. Meglerne bruker disse til å finne frem til oppføringene dine, så jo mer nøyaktige de er, desto flere oppføringer blir funnet. Dette blir på datamaskinen din. Valgfrie felt (telefon, fødselsdato, tidligere navn) hjelper, men er ikke påkrevd. Hvert selskap du skriver til, får feltene du fyller ut, så de valgfrie feltene er en avveining.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-no-dark.webp">
@@ -121,9 +121,10 @@ Delistd tilbyr deretter å sende en **test-e-post** til deg selv. Klikk på den,
 
 ## Steg 6: Send de første forespørslene
 
-1. Åpne **Datameglere** i toppmenyen.
-2. Klikk **Send til alle**. Delistd sender inntil 450 e-poster per dag (like under Gmails grense) og fortsetter ved neste kjøring til alle meglerne er kontaktet.
-3. La det være i noen dager. **Oversikt** viser hvem som har svart og hva som krever noe av deg.
+1. Åpne **Datameglere** i toppmenyen. Les **Før din første utsending**: der ser du hvor mange selskaper som ville fått en e-post, og hvilke av opplysningene dine hvert brev inneholder. Delistd vet ikke hvilke av dem som har opplysningene dine: mange vil svare at de ikke har noe, og en sendt e-post kan ikke kalles tilbake.
+2. Velg hvem som skal få forespørslene dine, kryss eventuelt av for «Send bare opplysningene som trengs for å finne dataene mine», og trykk på **Lagre og tillat utsending**. Vil du se først, åpner du **Avanserte sendefiltre** og trykker på **Forhåndsvis Send til alle**.
+3. Klikk **Send til alle**. Delistd sender inntil 450 e-poster per dag (like under Gmails grense) og fortsetter ved neste kjøring til alle meglerne er kontaktet.
+4. La det være i noen dager. **Oversikt** viser hvem som har svart og hva som krever noe av deg.
 
 Send til alle sender e-post til meglerne som tar imot forespørsler på e-post (over 1 000 av de 1 400+ i listen). Resten tar bare imot et reservasjonsskjema på sitt eget nettsted; siden Datameglere markerer dem og lenker til skjemaet, og dem fyller du ut selv.
 

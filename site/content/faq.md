@@ -51,7 +51,7 @@ Under GDPR a broker must answer within a month, which can be extended in complex
 
 ### Does Delistd find where my data is?
 
-No. It sends requests to the brokers in its list. It does not search the web for your details and cannot verify that a broker really deleted anything, only record what they said.
+No. It sends requests to the brokers in its list that match your country and settings. It does not search the web for your details or know which brokers hold them, so many will reply that they hold nothing, and each of them has then seen the details in your letter. Before your first send it shows how many companies that is and lets you narrow it. It cannot verify that a broker really deleted anything, only record what they said.
 
 ## The list and the letters
 

@@ -51,7 +51,7 @@ Zgodnie z RODO broker musi odpowiedzieć w ciągu miesiąca, a w złożonych prz
 
 ### Czy Delistd znajduje, gdzie są moje dane?
 
-Nie. Wysyła wnioski do brokerów ze swojej listy. Nie przeszukuje sieci pod kątem danych użytkownika i nie może zweryfikować, czy broker rzeczywiście cokolwiek usunął, a jedynie zapisać, co powiedział.
+Nie. Wysyła wnioski do brokerów ze swojej listy, którzy pasują do Państwa kraju i ustawień. Nie przeszukuje sieci w poszukiwaniu Państwa danych i nie wie, którzy brokerzy je mają. Wielu odpowie więc, że nic nie ma, a każdy z nich zobaczy dane zawarte w liście. Przed pierwszą wysyłką pokazuje, ile to firm, i pozwala zawęzić wybór. Nie może sprawdzić, czy broker rzeczywiście coś usunął, może jedynie zapisać jego odpowiedź.
 
 ## Lista i pisma
 

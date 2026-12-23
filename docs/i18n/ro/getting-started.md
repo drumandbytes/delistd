@@ -7,7 +7,7 @@ Acest ghid este pentru persoanele care nu au folosit niciodată o linie de coman
 Delistd rulează pe propriul dvs. computer și nu are un server de-al nostru. Încotro merg datele dvs.:
 
 - **Furnizorul dvs. de e-mail** (Gmail etc.): primește e-mailurile trimise de Delistd și îi permite acestuia să citească răspunsurile, folosind parola dvs. de aplicație.
-- **Brokerii de date**: primesc cererile dvs. de ștergere, care conțin numele dvs. și orice detalii ați introdus. Formularele de renunțare și linkurile de confirmare deschid, de asemenea, site-urile brokerilor.
+- **Brokerii de date**: primesc cererile dvs. de ștergere, care conțin numele dvs. și orice detalii ați introdus. Formularele de renunțare și linkurile de confirmare deschid, de asemenea, site-urile brokerilor. Fiecare broker căruia îi scrieți le primește, inclusiv cei care se dovedesc a nu avea nimic despre dvs.
 - **GitHub**: doar dacă apăsați „Actualizați lista de brokeri” (sau rulați `delistd update-brokers`), iar atunci Delistd descarcă un fișier public. Nu se trimite niciun detaliu al dvs.
 - **Agentul dvs. AI**: doar dacă activați [funcția MCP](mcp.md) experimentală.
 
@@ -31,7 +31,7 @@ Delistd poate trimite e-mailurile în locul dvs. sau vi le poate da să le trimi
 |---|---|---|
 | Configurare | Un pas suplimentar: crearea unei parole de aplicație (mai jos) | Nimic de configurat |
 | Parola dată către Delistd | O parolă de aplicație, nu cea reală | Niciuna |
-| Efort per broker | Niciunul, complet automat | Deschideți, verificați și trimiteți fiecare e-mail manual |
+| Efort per broker | Niciunul pentru trimitere; unele răspunsuri necesită intervenția dvs. | Deschideți, verificați și trimiteți fiecare e-mail manual |
 | Potrivit pentru | Majoritatea persoanelor | Persoanele care nu vor să dea niciunui instrument acces la e-mail |
 
 Dacă alegeți „le trimiteți dvs.”, săriți la [Pasul 5](#pasul-5-rulați-expertul-de-configurare) și alegeți opțiunea **Omiteți** de pe pagina de e-mail. Vedeți [Trimiterea manuală](#trimiterea-manuală) pentru modul în care funcționează.
@@ -101,7 +101,7 @@ Pagina vă conduce prin trei ecrane.
   <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-ro-light.webp" alt="Ecranul Informațiile dvs." width="420">
 </picture>
 
-**2. Informațiile dvs.** Introduceți numele, adresa de e-mail și, de preferat, adresa și țara. Brokerii potrivesc cererile cu înregistrările folosind aceste date, așa că cu cât sunt mai exacte, cu atât se găsesc mai multe înregistrări. Acestea rămân pe computerul dvs. Câmpurile opționale (telefon, data nașterii, nume anterioare) ajută, dar nu sunt obligatorii.
+**2. Informațiile dvs.** Introduceți numele, adresa de e-mail și, de preferat, adresa și țara. Brokerii potrivesc cererile cu înregistrările folosind aceste date, așa că cu cât sunt mai exacte, cu atât se găsesc mai multe înregistrări. Acestea rămân pe computerul dvs. Câmpurile opționale (telefon, data nașterii, nume anterioare) ajută, dar nu sunt obligatorii. Fiecare companie căreia îi scrieți primește câmpurile completate, deci câmpurile opționale sunt un compromis.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-ro-dark.webp">
@@ -121,9 +121,10 @@ Delistd vă propune apoi să trimiteți un **e-mail de test** către dvs. înși
 
 ## Pasul 6: Trimiteți primele cereri
 
-1. Deschideți **Brokeri** din meniul de sus.
-2. Apăsați **Trimiteți tuturor**. Delistd trimite până la 450 de e-mailuri pe zi (puțin sub limita Gmail) și continuă la următoarea rulare până când a fost contactat fiecare broker.
-3. Lăsați-l în pace câteva zile. **Panou de control** arată cine a răspuns și ce are nevoie de dvs.
+1. Deschideți **Brokeri** din meniul de sus. Citiți **Înainte de prima trimitere**: acolo vedeți câte companii ar primi un e-mail și ce date ale dvs. conține fiecare scrisoare. Delistd nu știe care dintre ele vă dețin datele: multe vor răspunde că nu au nimic, iar un e-mail trimis nu mai poate fi retras.
+2. Alegeți cine primește cererile dvs., bifați opțional „Trimiteți doar datele necesare pentru a-mi găsi înregistrările” și apăsați **Salvați și permiteți trimiterea**. Pentru a verifica mai întâi, deschideți **Filtre avansate de trimitere** și apăsați **Previzualizați Trimiteți tuturor**.
+3. Apăsați **Trimiteți tuturor**. Delistd trimite până la 450 de e-mailuri pe zi (puțin sub limita Gmail) și continuă la următoarea rulare până când a fost contactat fiecare broker.
+4. Lăsați-l în pace câteva zile. **Panou de control** arată cine a răspuns și ce are nevoie de dvs.
 
 **Trimiteți tuturor** trimite e-mail brokerilor care primesc cereri prin e-mail (peste 1.000 din cei peste 1.400 din listă). Ceilalți acceptă doar un formular de renunțare pe propriul site; pagina **Brokeri** îi marchează și oferă linkul către formular, pe care îl completați dvs.
 

@@ -7,7 +7,7 @@ Ez az útmutató azoknak szól, akik még soha nem használtak parancssort vagy 
 A Delistd az Ön saját számítógépén fut, és nincs hozzá saját szerverünk. Ide kerülnek az adatai:
 
 - **Az e-mail-szolgáltatója** (Gmail stb.): megkapja a Delistd által küldött e-maileket, és az alkalmazásjelszó segítségével engedi a válaszok olvasását.
-- **Az adatkereskedők**: megkapják az Ön törlési kérelmeit, amelyek tartalmazzák a nevét és az Ön által megadott adatokat. A leiratkozási űrlapok és megerősítő hivatkozások is adatkereskedői weboldalakat nyitnak meg.
+- **Az adatkereskedők**: megkapják az Ön törlési kérelmeit, amelyek tartalmazzák a nevét és az Ön által megadott adatokat. A leiratkozási űrlapok és megerősítő hivatkozások is adatkereskedői weboldalakat nyitnak meg. Minden megkeresett adatkereskedő megkapja őket, azok is, amelyekről kiderül, hogy semmit sem tárolnak Önről.
 - **GitHub**: csak ha rákattint az „update broker list” gombra (vagy futtatja a `delistd update-brokers` parancsot), és ilyenkor a Delistd egy nyilvános fájlt tölt le. Az Ön adataiból semmi nem megy el.
 - **Az MI-ügynöke**: csak ha bekapcsolja a kísérleti [MCP funkciót](mcp.md).
 
@@ -31,7 +31,7 @@ A Delistd elküldheti Ön helyett az e-maileket, vagy átadhatja Önnek, hogy ma
 |---|---|---|
 | Beállítás | Egy extra lépés: alkalmazásjelszó létrehozása (lent) | Semmit nem kell beállítani |
 | A Delistdnek átadott jelszó | Egy alkalmazásjelszó, nem a valódi | Nincs |
-| Fáradság adatkereskedőnként | Nincs, teljesen automatikus | Mindegyik e-mailt kézzel nyitja meg, nézi át és küldi el |
+| Fáradság adatkereskedőnként | A küldéshez semmi; egyes válaszok az Ön közreműködését igénylik | Mindegyik e-mailt kézzel nyitja meg, nézi át és küldi el |
 | Kinek jó | A legtöbb embernek | Azoknak, akik semmilyen eszköznek nem adnak e-mail-hozzáférést |
 
 Ha az „Ön küldi el maga” lehetőséget választja, ugorjon az [5. lépésre](#5-lépés-futtassa-a-beállítási-varázslót), és az e-mail oldalon válassza a **Kihagyás** lehetőséget. A működését a [Kézi küldés](#kézi-küldés) szakasz írja le.
@@ -101,7 +101,7 @@ Az oldal három képernyőn vezeti végig.
   <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-hu-light.webp" alt="Az „Az Ön adatai” képernyő" width="420">
 </picture>
 
-**2. Az Ön adatai.** Adja meg a nevét, az e-mail-címét és lehetőleg a lakcímét és az országát. Az adatkereskedők ezek alapján párosítják a kérelmeket a rekordokhoz, így minél pontosabbak, annál több rekordot találnak meg. Ez az Ön számítógépén marad. A nem kötelező mezők (telefonszám, születési dátum, korábbi nevek) segítenek, de nem szükségesek.
+**2. Az Ön adatai.** Adja meg a nevét, az e-mail-címét és lehetőleg a lakcímét és az országát. Az adatkereskedők ezek alapján párosítják a kérelmeket a rekordokhoz, így minél pontosabbak, annál több rekordot találnak meg. Ez az Ön számítógépén marad. A nem kötelező mezők (telefonszám, születési dátum, korábbi nevek) segítenek, de nem szükségesek. Minden megkeresett cég megkapja a kitöltött mezőket, ezért a nem kötelező mezők mérlegelést igényelnek.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-hu-dark.webp">
@@ -121,9 +121,10 @@ A Delistd ezután felajánlja, hogy **tesztlevelet** küld Önnek. Kattintson r�
 
 ## 6. lépés: Küldje el az első kérelmeket
 
-1. Nyissa meg a felső menüben az **Adatkereskedők** oldalt.
-2. Kattintson a **Küldés mindenkinek** gombra. A Delistd naponta legfeljebb 450 e-mailt küld (valamivel a Gmail korlátja alatt), és a következő futtatáskor folytatja, amíg minden adatkereskedőt meg nem keresett.
-3. Hagyja békén néhány napig. Az **Irányítópult** megmutatja, ki válaszolt, és mi igényel Öntől valamit.
+1. Nyissa meg a felső menüben az **Adatkereskedők** oldalt. Olvassa el **Az első küldés előtt** részt: ott látja, hány cég kapna e-mailt, és mely adatai szerepelnek az egyes levelekben. A Delistd nem tudja, melyikük tárolja az adatait: sokan azt válaszolják majd, hogy semmit, az elküldött e-mailt pedig nem lehet visszavonni.
+2. Válassza ki, ki kapja meg a kérelmeit, ha szeretné, jelölje be a „Csak a nyilvántartásaim megtalálásához szükséges adatokat küldje el” lehetőséget, majd nyomja meg a **Mentés és a küldés engedélyezése** gombot. Ha előbb meg szeretné nézni, nyissa meg a **Speciális küldési szűrők** részt, és nyomja meg a **Küldés mindenkinek előnézete** gombot.
+3. Kattintson a **Küldés mindenkinek** gombra. A Delistd naponta legfeljebb 450 e-mailt küld (valamivel a Gmail korlátja alatt), és a következő futtatáskor folytatja, amíg minden adatkereskedőt meg nem keresett.
+4. Hagyja békén néhány napig. Az **Irányítópult** megmutatja, ki válaszolt, és mi igényel Öntől valamit.
 
 A „Küldés mindenkinek” azokat az adatkereskedőket keresi meg e-mailben, amelyek e-mailben fogadnak kérelmet (az 1400+ listabeli közül több mint 1000). A többi csak a saját oldalán lévő leiratkozási űrlapot fogadja el; az **Adatkereskedők** oldal megjelöli ezeket, és megadja az űrlap hivatkozását, a kitöltést Ön végzi el.
 

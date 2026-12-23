@@ -51,7 +51,7 @@ Podle GDPR musí zprostředkovatel odpovědět do jednoho měsíce, což lze ve 
 
 ### Zjistí Delistd, kde se moje data nacházejí?
 
-Ne. Odesílá žádosti zprostředkovatelům na svém seznamu. Nehledá na webu vaše údaje a nemůže ověřit, že zprostředkovatel opravdu cokoli smazal, může jen zaznamenat, co sdělil.
+Ne. Posílá žádosti zprostředkovatelům ze svého seznamu, kteří odpovídají vaší zemi a nastavení. Nehledá vaše údaje na webu a neví, kteří zprostředkovatelé je mají. Mnozí proto odpovědí, že nic nemají, a každý z nich pak údaje z vašeho dopisu viděl. Před prvním odesláním ukáže, o kolik firem jde, a umožní výběr zúžit. Nemůže ověřit, že zprostředkovatel skutečně něco smazal, pouze zaznamenat, co odpověděl.
 
 ## Seznam a dopisy
 

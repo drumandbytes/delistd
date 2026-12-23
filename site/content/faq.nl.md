@@ -51,7 +51,7 @@ Onder de AVG moet een broker binnen een maand antwoorden, wat in complexe gevall
 
 ### Vindt Delistd waar mijn gegevens staan?
 
-Nee. Het stuurt verzoeken naar de brokers in de lijst. Het zoekt niet op het web naar uw gegevens en kan niet controleren of een broker echt iets heeft verwijderd, alleen vastleggen wat ze zeiden.
+Nee. Het stuurt verzoeken naar de brokers in zijn lijst die bij uw land en instellingen passen. Het doorzoekt het web niet op uw gegevens en weet niet welke brokers ze hebben. Veel zullen daarom antwoorden dat ze niets hebben, en elk van hen heeft dan de gegevens in uw brief gezien. Vóór uw eerste verzending laat het zien hoeveel bedrijven dat zijn en kunt u de selectie beperken. Het kan niet controleren of een broker echt iets heeft verwijderd, alleen vastleggen wat die heeft geantwoord.
 
 ## De lijst en de brieven
 

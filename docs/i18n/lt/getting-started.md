@@ -7,7 +7,7 @@
 Delistd veikia jūsų pačių kompiuteryje ir neturi mūsų serverio. Kur keliauja jūsų duomenys:
 
 - **Jūsų el. pašto paslaugų teikėjas** (Gmail ir kt.): gauna Delistd siunčiamus laiškus ir leidžia jam skaityti atsakymus, naudojant jūsų programos slaptažodį.
-- **Duomenų tarpininkai**: gauna jūsų pašalinimo prašymus, kuriuose yra jūsų vardas ir bet kokie jūsų įvesti duomenys. Atsisakymo formos ir patvirtinimo nuorodos taip pat atveria tarpininkų svetaines.
+- **Duomenų tarpininkai**: gauna jūsų pašalinimo prašymus, kuriuose yra jūsų vardas ir bet kokie jūsų įvesti duomenys. Atsisakymo formos ir patvirtinimo nuorodos taip pat atveria tarpininkų svetaines. Juos gauna kiekvienas tarpininkas, kuriam rašote, taip pat ir tie, kurie, kaip paaiškėja, apie jus nieko neturi.
 - **GitHub**: tik jei spustelėsite „Atnaujinti tarpininkų sąrašą“ (arba paleisite `delistd update-brokers`), ir tada Delistd atsisiunčia viešą failą. Jokie jūsų duomenys nesiunčiami.
 - **Jūsų DI agentas**: tik jei įjungsite eksperimentinę [MCP funkciją](mcp.md).
 
@@ -31,7 +31,7 @@ Delistd gali siųsti laiškus už jus arba perduoti juos jums, kad išsiųstumė
 |---|---|---|
 | Sąranka | Vienas papildomas žingsnis: sukurti programos slaptažodį (žemiau) | Nieko nereikia nustatyti |
 | Delistd perduodamas slaptažodis | Programos slaptažodis, ne tikrasis | Jokio |
-| Pastangos vienam tarpininkui | Jokių, visiškai automatiškai | Kiekvieną laišką atidaryti, peržiūrėti ir išsiųsti rankomis |
+| Pastangos vienam tarpininkui | Siunčiant jokių; kai kuriems atsakymams reikia jūsų veiksmų | Kiekvieną laišką atidaryti, peržiūrėti ir išsiųsti rankomis |
 | Tinka | Daugumai žmonių | Žmonėms, kurie nenori jokiam įrankiui suteikti prieigos prie pašto |
 
 Jei pasirinksite „siųsti patys“, pereikite prie [5 žingsnio](#5-žingsnis-paleiskite-sąrankos-vedlį) ir el. pašto puslapyje pasirinkite parinktį **Praleisti**. Kaip tai veikia, žr. [Siuntimas rankiniu būdu](#siuntimas-rankiniu-būdu).
@@ -101,7 +101,7 @@ Puslapis veda jus per tris ekranus.
   <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-lt-light.webp" alt="Ekranas „Jūsų duomenys“" width="420">
 </picture>
 
-**2. Jūsų duomenys.** Įveskite savo vardą, el. pašto adresą ir, geriausia, adresą bei šalį. Tarpininkai pagal juos suderina prašymus su įrašais, todėl kuo tikslesni duomenys, tuo daugiau įrašų randama. Tai lieka jūsų kompiuteryje. Neprivalomi laukai (telefonas, gimimo data, buvę vardai) padeda, bet nėra būtini.
+**2. Jūsų duomenys.** Įveskite savo vardą, el. pašto adresą ir, geriausia, adresą bei šalį. Tarpininkai pagal juos suderina prašymus su įrašais, todėl kuo tikslesni duomenys, tuo daugiau įrašų randama. Tai lieka jūsų kompiuteryje. Neprivalomi laukai (telefonas, gimimo data, buvę vardai) padeda, bet nėra būtini. Kiekviena įmonė, kuriai rašote, gauna jūsų užpildytus laukus, todėl neprivalomus laukus verta apsvarstyti.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-lt-dark.webp">
@@ -121,9 +121,10 @@ Tada Delistd pasiūlo išsiųsti **bandomąjį laišką** jums pačiam. Spustel�
 
 ## 6 žingsnis: išsiųskite pirmuosius prašymus
 
-1. Viršutiniame meniu atidarykite **Tarpininkai**.
-2. Spustelėkite **Siųsti visiems**. Delistd per dieną išsiunčia iki 450 laiškų (kiek mažiau nei Gmail riba) ir kitą kartą paleistas tęsia, kol bus susisiekta su kiekvienu tarpininku.
-3. Kelias dienas palikite ramybėje. **Skydelis** parodo, kas atsakė ir kam reikia jūsų.
+1. Viršutiniame meniu atidarykite **Tarpininkai**. Perskaitykite **Prieš pirmąjį siuntimą**: ten matyti, kiek įmonių gautų el. laišką ir kurie jūsų duomenys yra kiekviename laiške. Delistd nežino, kurios iš jų turi jūsų duomenų: daugelis atsakys, kad nieko neturi, o išsiųsto laiško atšaukti negalima.
+2. Pasirinkite, kas turėtų gauti jūsų prašymus, jei norite, pažymėkite „Siųsti tik duomenis, reikalingus mano įrašams rasti“ ir spauskite **Įrašyti ir leisti siųsti**. Norėdami pirmiausia peržiūrėti, atverkite **Išplėstiniai siuntimo filtrai** ir spauskite **Peržiūrėti „Siųsti visiems“**.
+3. Spustelėkite **Siųsti visiems**. Delistd per dieną išsiunčia iki 450 laiškų (kiek mažiau nei Gmail riba) ir kitą kartą paleistas tęsia, kol bus susisiekta su kiekvienu tarpininku.
+4. Kelias dienas palikite ramybėje. **Skydelis** parodo, kas atsakė ir kam reikia jūsų.
 
 „Siųsti visiems“ išsiunčia laiškus tarpininkams, kurie priima prašymus el. paštu (daugiau nei 1 000 iš 1 400+ sąraše). Likusieji priima tik atsisakymo formą savo svetainėje; puslapis „Tarpininkai“ juos pažymi ir nurodo formos nuorodą, o tokias formas užpildote patys.
 

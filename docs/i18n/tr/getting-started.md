@@ -7,7 +7,7 @@ Bu kılavuz, hiç komut satırı veya kendi sunucusunda barındırılan bir ara�
 Delistd kendi bilgisayarınızda çalışır ve bize ait bir sunucusu yoktur. Verilerinizin nereye gittiği:
 
 - **E-posta sağlayıcınız** (Gmail vb.): Delistd'in gönderdiği e-postaları alır ve uygulama parolanızı kullanarak yanıtları okumasına izin verir.
-- **Veri aracıları**: adınızı ve girdiğiniz diğer bilgileri içeren silme taleplerinizi alır. Aracın amacı budur. Kaldırma formları ve onay bağlantıları da aracıların web sitelerini açar.
+- **Veri aracıları**: adınızı ve girdiğiniz diğer bilgileri içeren silme taleplerinizi alır. Aracın amacı budur. Kaldırma formları ve onay bağlantıları da aracıların web sitelerini açar. Yazdığınız her aracı bunları alır; hakkınızda hiçbir verisi olmadığı anlaşılanlar da dâhil.
 - **GitHub**: yalnızca “Aracı listesini güncelleyin”e tıkladığınızda (veya `delistd update-brokers` çalıştırdığınızda); Delistd o zaman herkese açık bir dosya indirir. Bilgilerinizden hiçbiri gönderilmez.
 - **Yapay zekâ ajanınız**: yalnızca deneysel [MCP özelliğini](mcp.md) açarsanız.
 
@@ -31,7 +31,7 @@ Delistd e-postaları sizin yerinize gönderebilir ya da kendiniz göndermeniz i�
 |---|---|---|
 | Kurulum | Bir ek adım: bir uygulama parolası oluşturmak (aşağıda) | Kurulacak bir şey yok |
 | Delistd'e verilen parola | Bir uygulama parolası, gerçek parolanız değil | Yok |
-| Aracı başına çaba | Yok, tamamen otomatik | Her e-postayı elle açın, gözden geçirin ve gönderin |
+| Aracı başına çaba | Gönderim için hiç; bazı yanıtlar sizin işlem yapmanızı gerektirir | Her e-postayı elle açın, gözden geçirin ve gönderin |
 | Kimlere uygun | Çoğu kişiye | Hiçbir araca e-posta erişimi vermek istemeyenlere |
 
 “Kendiniz gönderirsiniz”i seçerseniz, [Adım 5](#adım-5-kurulum-sihirbazını-çalıştırın)'e geçin ve e-posta sayfasında **Atlayın** seçeneğini seçin. Bunun nasıl çalıştığı için bkz. [Elle gönderme](#elle-gönderme).
@@ -101,7 +101,7 @@ Sayfa sizi üç ekranda yönlendirir.
   <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-tr-light.webp" alt="Bilgileriniz ekranı" width="420">
 </picture>
 
-**2. Bilgileriniz.** Adınızı, e-posta adresinizi ve mümkünse adresinizi ve ülkenizi girin. Aracılar talepleri kayıtlarla bunlar sayesinde eşleştirir; ne kadar doğru olurlarsa o kadar çok kayıt bulunur. Bunlar bilgisayarınızda kalır. İsteğe bağlı alanlar (telefon, doğum tarihi, eski adlar) yardımcı olur ancak zorunlu değildir.
+**2. Bilgileriniz.** Adınızı, e-posta adresinizi ve mümkünse adresinizi ve ülkenizi girin. Aracılar talepleri kayıtlarla bunlar sayesinde eşleştirir; ne kadar doğru olurlarsa o kadar çok kayıt bulunur. Bunlar bilgisayarınızda kalır. İsteğe bağlı alanlar (telefon, doğum tarihi, eski adlar) yardımcı olur ancak zorunlu değildir. Yazdığınız her şirket doldurduğunuz alanları alır; bu yüzden isteğe bağlı alanlar bir tercih meselesidir.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-tr-dark.webp">
@@ -121,9 +121,10 @@ Delistd ardından kendinize bir **test e-postası** göndermeyi önerir. Tıklay
 
 ## Adım 6: İlk taleplerinizi gönderin
 
-1. Üst menüden **Aracılar**'ı açın.
-2. **Tümüne Gönderin**'e tıklayın. Delistd günde en fazla 450 e-posta gönderir (Gmail'in sınırının hemen altında) ve her aracıya ulaşılana kadar bir sonraki çalıştırmada devam eder.
-3. Birkaç gün kendi haline bırakın. **Gösterge Paneli**, kimin yanıt verdiğini ve nelerin sizden işlem beklediğini gösterir.
+1. Üst menüden **Aracılar**'ı açın. **İlk gönderiminizden önce** bölümünü okuyun: kaç şirkete e-posta gideceğini ve her mektupta hangi bilgilerinizin yer aldığını gösterir. Delistd bunlardan hangisinin verilerinizi tuttuğunu bilmez: birçoğu hiçbir şeyi olmadığını yanıtlar ve gönderilen bir e-posta geri alınamaz.
+2. Taleplerinizin kimlere gideceğini seçin, isterseniz “Yalnızca kayıtlarımı bulmak için gereken bilgileri gönderin” kutusunu işaretleyin ve **Kaydet ve gönderime izin ver** düğmesine basın. Önce bakmak için **Gelişmiş gönderim filtreleri** bölümünü açıp **Tümüne Gönder işlemini önizleyin** düğmesine basın.
+3. **Tümüne Gönderin**'e tıklayın. Delistd günde en fazla 450 e-posta gönderir (Gmail'in sınırının hemen altında) ve her aracıya ulaşılana kadar bir sonraki çalıştırmada devam eder.
+4. Birkaç gün kendi haline bırakın. **Gösterge Paneli**, kimin yanıt verdiğini ve nelerin sizden işlem beklediğini gösterir.
 
 Tümüne Gönderin, e-postayla talep kabul eden aracılara e-posta gönderir (listedeki 1.400'den fazla aracının 1.000'den fazlası). Geri kalanlar yalnızca kendi sitelerindeki bir kaldırma formunu kabul eder; **Aracılar** sayfası onları işaretler ve formun bağlantısını verir, bunları kendiniz tamamlarsınız.
 

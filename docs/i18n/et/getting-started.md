@@ -7,7 +7,7 @@ See juhend on mõeldud inimestele, kes ei ole kunagi käsurida ega ise majutatav
 Delistd töötab teie enda arvutis ja meil ei ole selle jaoks serverit. Kuhu teie andmed lähevad:
 
 - **Teie e-posti pakkuja** (Gmail jne): saab Delistdi saadetud kirjad ja lubab sel teie rakenduse parooliga vastuseid lugeda.
-- **Andmevahendajad**: saavad teie kustutamistaotlused, mis sisaldavad teie nime ja kõiki teie sisestatud andmeid. Loobumisvormid ja kinnituslingid avavad samuti vahendajate veebisaite.
+- **Andmevahendajad**: saavad teie kustutamistaotlused, mis sisaldavad teie nime ja kõiki teie sisestatud andmeid. Loobumisvormid ja kinnituslingid avavad samuti vahendajate veebisaite. Iga vahendaja, kellele kirjutate, saab need, ka need, kellel ei olegi teie kohta midagi.
 - **GitHub**: ainult siis, kui klõpsate „Uuenda andmevahendajate nimekirja“ (või käivitate `delistd update-brokers`), ja siis laadib Delistd alla avaliku faili. Teie andmeid ei saadeta.
 - **Teie tehisintellekti agent**: ainult siis, kui lülitate sisse eksperimentaalse [MCP funktsiooni](mcp.md).
 
@@ -31,7 +31,7 @@ Delistd võib e-kirjad teie eest saata või anda need teile endale saatmiseks. V
 |---|---|---|
 | Seadistus | Üks lisasamm: looge rakenduse parool (allpool) | Midagi pole vaja seadistada |
 | Delistdile antav parool | Rakenduse parool, mitte teie tegelik | Puudub |
-| Vaev vahendaja kohta | Puudub, täisautomaatne | Avage, vaadake üle ja saatke iga kiri käsitsi |
+| Vaev vahendaja kohta | Saatmiseks mitte mingit; mõni vastus vajab teie tegevust | Avage, vaadake üle ja saatke iga kiri käsitsi |
 | Sobib | Enamikule inimestest | Inimestele, kes ei anna ühelegi tööriistale e-posti juurdepääsu |
 
 Kui valite "saadan ise", liikuge edasi [Sammu 5](#samm-5-käivitage-seadistusviisard) juurde ja valige e-posti lehel valik **Jäta vahele**. Kuidas see töötab, vaadake jaotisest [Käsitsi saatmine](#käsitsi-saatmine).
@@ -101,7 +101,7 @@ Leht juhatab teid läbi kolme ekraani.
   <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-et-light.webp" alt="Ekraan „Teie andmed“" width="420">
 </picture>
 
-**2. Teie andmed.** Sisestage oma nimi, e-posti aadress ja ideaalis ka aadress ja riik. Vahendajad seovad taotlused kirjetega nende järgi, seega mida täpsemad need on, seda rohkem kirjeid leitakse. See jääb teie arvutisse. Valikulised väljad (telefon, sünniaeg, varasemad nimed) aitavad, kuid ei ole kohustuslikud.
+**2. Teie andmed.** Sisestage oma nimi, e-posti aadress ja ideaalis ka aadress ja riik. Vahendajad seovad taotlused kirjetega nende järgi, seega mida täpsemad need on, seda rohkem kirjeid leitakse. See jääb teie arvutisse. Valikulised väljad (telefon, sünniaeg, varasemad nimed) aitavad, kuid ei ole kohustuslikud. Iga ettevõte, kellele kirjutate, saab teie täidetud väljad, seega on valikulised väljad kaalumise koht.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-et-dark.webp">
@@ -121,9 +121,10 @@ Seejärel pakub Delistd saata endale **testkirja**. Klõpsake seda, vaadake oma 
 
 ## Samm 6: Saatke oma esimesed taotlused
 
-1. Avage ülemisest menüüst **Andmevahendajad**.
-2. Klõpsake **Saada kõigile**. Delistd saadab kuni 450 kirja päevas (veidi alla Gmaili piiri) ja jätkab järgmisel käivitusel, kuni kõigi vahendajatega on ühendust võetud.
-3. Jätke see mõneks päevaks rahule. **Töölaud** näitab, kes on vastanud ja mis vajab teid.
+1. Avage ülemisest menüüst **Andmevahendajad**. Lugege **Enne esimest saatmist**: seal näete, mitu ettevõtet saaks e-kirja ja millised teie andmed on igas kirjas. Delistd ei tea, millistel neist on teie andmeid: paljud vastavad, et neil pole midagi, ja saadetud e-kirja ei saa tagasi võtta.
+2. Valige, kes teie taotlused saavad, märkige soovi korral „Saada ainult minu kirjete leidmiseks vajalikud andmed“ ja vajutage **Salvesta ja luba saatmine**. Kui soovite enne vaadata, avage **Täpsemad saatmisfiltrid** ja vajutage **Eelvaade: Saada kõigile**.
+3. Klõpsake **Saada kõigile**. Delistd saadab kuni 450 kirja päevas (veidi alla Gmaili piiri) ja jätkab järgmisel käivitusel, kuni kõigi vahendajatega on ühendust võetud.
+4. Jätke see mõneks päevaks rahule. **Töölaud** näitab, kes on vastanud ja mis vajab teid.
 
 „Saada kõigile“ saadab e-kirju vahendajatele, kes võtavad taotlusi vastu e-posti teel (üle 1000 nimekirja enam kui 1400 vahendajast). Ülejäänud võtavad vastu ainult loobumisvormi oma saidil; leht **Andmevahendajad** märgib need ja lingib vormi, ning täidate need ise.
 

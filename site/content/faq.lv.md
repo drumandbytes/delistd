@@ -51,7 +51,7 @@ Saskaņā ar VDAR brokerim jāatbild mēneša laikā, un sarežģītos gadījumo
 
 ### Vai Delistd atrod, kur atrodas mani dati?
 
-Nē. Tas nosūta pieprasījumus brokeriem savā sarakstā. Tas nemeklē jūsu datus tīmeklī un nevar pārbaudīt, vai brokeris tiešām kaut ko izdzēsa; tas var tikai reģistrēt, ko brokeri teikuši.
+Nē. Tas sūta pieprasījumus tiem saraksta brokeriem, kas atbilst jūsu valstij un iestatījumiem. Tas nemeklē jūsu datus tīmeklī un nezina, kuriem brokeriem tie ir. Tāpēc daudzi atbildēs, ka viņiem nekā nav, un katrs no tiem būs redzējis jūsu vēstulē minētos datus. Pirms pirmās sūtīšanas tas parāda, cik uzņēmumu tas ir, un ļauj sašaurināt izvēli. Tas nevar pārbaudīt, vai brokeris tiešām kaut ko izdzēsa, tikai pierakstīt viņa atbildi.
 
 ## Saraksts un vēstules
 

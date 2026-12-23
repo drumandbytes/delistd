@@ -7,7 +7,7 @@ Tämä opas on tarkoitettu ihmisille, jotka eivät ole koskaan käyttäneet kome
 Delistd toimii omalla tietokoneellasi, eikä meillä ole palvelinta. Minne tietosi menevät:
 
 - **Sähköpostipalveluntarjoajasi** (Gmail jne.): vastaanottaa Delistdin lähettämät sähköpostit ja antaa sen lukea vastaukset sovelluskohtaisella salasanallasi.
-- **Tietovälittäjät**: vastaanottavat poistopyyntösi, jotka sisältävät nimesi ja kaikki antamasi tiedot. Opt-out-lomakkeet ja vahvistuslinkit avaavat myös välittäjien verkkosivuja.
+- **Tietovälittäjät**: vastaanottavat poistopyyntösi, jotka sisältävät nimesi ja kaikki antamasi tiedot. Opt-out-lomakkeet ja vahvistuslinkit avaavat myös välittäjien verkkosivuja. Jokainen välittäjä, jolle kirjoitat, saa ne, myös ne, joilla ei lopulta ole sinusta mitään.
 - **GitHub**: vain jos napsautat "update broker list" (tai ajat `delistd update-brokers`), ja silloinkin Delistd lataa vain julkisen tiedoston. Tietojasi ei lähetetä.
 - **Tekoälyagenttisi**: vain jos otat käyttöön kokeellisen [MCP-ominaisuuden](mcp.md).
 
@@ -31,7 +31,7 @@ Delistd voi lähettää sähköpostit puolestasi tai antaa ne sinulle lähetett�
 |---|---|---|
 | Käyttöönotto | Yksi lisävaihe: luo sovelluskohtainen salasana (alla) | Ei mitään asetettavaa |
 | Delistdille annettava salasana | Sovelluskohtainen salasana, ei varsinainen | Ei mitään |
-| Vaiva välittäjää kohti | Ei lainkaan, täysin automaattinen | Avaa, tarkista ja lähetä jokainen sähköposti käsin |
+| Vaiva välittäjää kohti | Ei mitään lähettämisessä; jotkin vastaukset vaativat sinulta toimia | Avaa, tarkista ja lähetä jokainen sähköposti käsin |
 | Sopii | Useimmille | Ihmisille, jotka eivät anna millekään työkalulle pääsyä sähköpostiinsa |
 
 Jos valitset "lähetän itse", siirry [Vaiheeseen 5](#vaihe-5-aja-asennusvelho) ja valitse sähköpostisivulla vaihtoehto **Ohita**. Katso [Käsin lähettäminen](#käsin-lähettäminen), miten se toimii.
@@ -101,7 +101,7 @@ Sivu opastaa sinut kolmen näytön läpi.
   <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-fi-light.webp" alt="Näyttö ”Tietosi”" width="420">
 </picture>
 
-**2. Tietosi.** Syötä nimesi, sähköpostiosoitteesi ja mieluiten osoitteesi ja maasi. Välittäjät yhdistävät pyynnöt tietueisiin näiden avulla, joten mitä tarkempia ne ovat, sitä useampia tietueita löytyy. Tiedot pysyvät tietokoneellasi. Valinnaiset kentät (puhelin, syntymäaika, entiset nimet) auttavat mutta eivät ole pakollisia.
+**2. Tietosi.** Syötä nimesi, sähköpostiosoitteesi ja mieluiten osoitteesi ja maasi. Välittäjät yhdistävät pyynnöt tietueisiin näiden avulla, joten mitä tarkempia ne ovat, sitä useampia tietueita löytyy. Tiedot pysyvät tietokoneellasi. Valinnaiset kentät (puhelin, syntymäaika, entiset nimet) auttavat mutta eivät ole pakollisia. Jokainen yritys, jolle kirjoitat, saa täyttämäsi kentät, joten valinnaiset kentät ovat punninnan paikka.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-fi-dark.webp">
@@ -121,9 +121,10 @@ Delistd tarjoaa sitten **testisähköpostin** lähettämistä itsellesi. Napsaut
 
 ## Vaihe 6: Lähetä ensimmäiset pyyntösi
 
-1. Avaa ylävalikosta **Tietovälittäjät**.
-2. Napsauta **Lähetä kaikille**. Delistd lähettää enintään 450 sähköpostia päivässä (hieman Gmailin rajan alle) ja jatkaa seuraavalla ajokerralla, kunnes kaikkiin välittäjiin on otettu yhteyttä.
-3. Anna sen olla muutama päivä. **Kojelauta** näyttää, ketkä ovat vastanneet ja mikä vaatii sinua.
+1. Avaa ylävalikosta **Tietovälittäjät**. Lue **Ennen ensimmäistä lähetystä**: siitä näet, kuinka moni yritys saisi sähköpostin ja mitä tietojasi kussakin kirjeessä on. Delistd ei tiedä, millä niistä on tietojasi: moni vastaa, ettei sillä ole mitään, eikä lähetettyä sähköpostia voi perua.
+2. Valitse, ketkä saavat pyyntösi, rastita halutessasi ”Lähetä vain tietueideni löytämiseen tarvittavat tiedot” ja paina **Tallenna ja salli lähettäminen**. Jos haluat katsoa ensin, avaa **Lähetyksen lisäsuodattimet** ja paina **Esikatsele: Lähetä kaikille**.
+3. Napsauta **Lähetä kaikille**. Delistd lähettää enintään 450 sähköpostia päivässä (hieman Gmailin rajan alle) ja jatkaa seuraavalla ajokerralla, kunnes kaikkiin välittäjiin on otettu yhteyttä.
+4. Anna sen olla muutama päivä. **Kojelauta** näyttää, ketkä ovat vastanneet ja mikä vaatii sinua.
 
 **Lähetä kaikille** lähettää sähköpostia välittäjille, jotka ottavat pyyntöjä vastaan sähköpostitse (yli 1 000 listan yli 1 400 välittäjästä). Loput hyväksyvät vain opt-out-lomakkeen omalla sivustollaan; **Tietovälittäjät**-sivu merkitsee ne ja linkittää lomakkeen, ja täytät ne itse.
 

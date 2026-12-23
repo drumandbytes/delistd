@@ -51,7 +51,7 @@ Enligt GDPR måste en mäklare svara inom en månad, vilket kan förlängas i ko
 
 ### Hittar Delistd var mina uppgifter finns?
 
-Nej. Det skickar begäranden till mäklarna i sin lista. Det söker inte på webben efter dina uppgifter och kan inte kontrollera att en mäklare verkligen raderat något, bara registrera vad de har sagt.
+Nej. Det skickar begäranden till de mäklare i listan som matchar ditt land och dina inställningar. Det söker inte på webben efter dina uppgifter och vet inte vilka mäklare som har dem. Många kommer därför att svara att de inte har något, och var och en av dem har då sett uppgifterna i ditt brev. Före ditt första utskick visar det hur många företag det gäller och låter dig begränsa urvalet. Det kan inte kontrollera att en mäklare verkligen har raderat något, bara registrera vad den svarat.
 
 ## Listan och breven
 

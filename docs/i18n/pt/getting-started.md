@@ -7,7 +7,7 @@ Este guia destina-se a quem nunca usou uma linha de comandos nem uma ferramenta 
 O Delistd corre no seu próprio computador e não tem nenhum servidor nosso. Para onde vão os seus dados:
 
 - **O seu fornecedor de e-mail** (Gmail, etc.): recebe os e-mails que o Delistd envia e permite-lhe ler as respostas, através da sua palavra-passe de aplicação.
-- **Os corretores de dados (data brokers)**: recebem os seus pedidos de remoção, que contêm o seu nome e quaisquer dados que tenha introduzido. Os formulários de opt-out e as ligações de confirmação abrem também sites dos corretores.
+- **Os corretores de dados (data brokers)**: recebem os seus pedidos de remoção, que contêm o seu nome e quaisquer dados que tenha introduzido. Os formulários de opt-out e as ligações de confirmação abrem também sites dos corretores. Todos os corretores a quem escreve os recebem, incluindo os que afinal não têm nada sobre si.
 - **GitHub**: apenas se clicar em "Atualizar lista de corretores" (ou executar `delistd update-brokers`), e nesse caso o Delistd transfere um ficheiro público. Nenhum dos seus dados é enviado.
 - **O seu agente de IA**: apenas se ativar a funcionalidade experimental [MCP](mcp.md).
 
@@ -31,7 +31,7 @@ O Delistd pode enviar os e-mails por si ou entregá-los a si para que os envie p
 |---|---|---|
 | Configuração | Um passo extra: criar uma palavra-passe de aplicação (abaixo) | Nada a configurar |
 | Palavra-passe dada ao Delistd | Uma palavra-passe de aplicação, não a verdadeira | Nenhuma |
-| Esforço por corretor | Nenhum, totalmente automático | Abrir, rever e enviar cada e-mail manualmente |
+| Esforço por corretor | Nenhum para enviar; algumas respostas precisam de si | Abrir, rever e enviar cada e-mail manualmente |
 | Indicado para | A maioria das pessoas | Quem não quer dar a nenhuma ferramenta acesso ao e-mail |
 
 Se escolher "Envio os e-mails por conta própria", avance para o [Passo 5](#passo-5-execute-o-assistente-de-configuração) e selecione a opção **Ignorar** na página de e-mail. Veja [Envio manual](#envio-manual) para saber como funciona.
@@ -101,7 +101,7 @@ A página guia-o por três ecrãs.
   <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-pt-light.webp" alt="Ecrã As suas informações" width="420">
 </picture>
 
-**2. As suas informações.** Introduza o seu nome, endereço de e-mail e, idealmente, a sua morada e país. Os corretores usam estes dados para associar os pedidos aos registos, pelo que, quanto mais rigorosos forem, mais registos são encontrados. Isto fica no seu computador. Os campos opcionais (telefone, data de nascimento, nomes anteriores) ajudam, mas não são obrigatórios.
+**2. As suas informações.** Introduza o seu nome, endereço de e-mail e, idealmente, a sua morada e país. Os corretores usam estes dados para associar os pedidos aos registos, pelo que, quanto mais rigorosos forem, mais registos são encontrados. Isto fica no seu computador. Os campos opcionais (telefone, data de nascimento, nomes anteriores) ajudam, mas não são obrigatórios. Cada empresa a quem escreve recebe os campos que preencher, por isso os opcionais são um compromisso.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-pt-dark.webp">
@@ -121,9 +121,10 @@ O Delistd oferece então o envio de um **e-mail de teste** para si. Clique nessa
 
 ## Passo 6: Envie os primeiros pedidos
 
-1. Abra **Corretores** no menu superior.
-2. Clique em **Enviar a todos**. O Delistd envia até 450 e-mails por dia (um pouco abaixo do limite do Gmail) e continua na execução seguinte até todos os corretores terem sido contactados.
-3. Deixe-o em paz durante alguns dias. O **Painel** mostra quem respondeu e o que precisa de si.
+1. Abra **Corretores** no menu superior. Leia **Antes do seu primeiro envio**: mostra quantas empresas receberiam um e-mail e quais dos seus dados constam em cada carta. O Delistd não sabe quais delas têm os seus dados: muitas responderão que não têm nada, e um e-mail enviado não pode ser recuperado.
+2. Escolha quem recebe os seus pedidos, assinale se quiser «Enviar apenas os dados necessários para encontrar os meus registos» e carregue em **Guardar e permitir o envio**. Para ver primeiro, abra **Filtros de envio avançados** e carregue em **Pré-visualizar Enviar a todos**.
+3. Clique em **Enviar a todos**. O Delistd envia até 450 e-mails por dia (um pouco abaixo do limite do Gmail) e continua na execução seguinte até todos os corretores terem sido contactados.
+4. Deixe-o em paz durante alguns dias. O **Painel** mostra quem respondeu e o que precisa de si.
 
 O **Enviar a todos** envia e-mail aos corretores que aceitam pedidos por e-mail (mais de 1000 dos mais de 1400 da lista). Os restantes só aceitam um formulário de opt-out no seu próprio site; a página **Corretores** assinala-os e liga ao formulário, que preenche você mesmo.
 

@@ -51,7 +51,7 @@ Selon le RGPD, un courtier doit répondre dans un délai d'un mois, qui peut êt
 
 ### Delistd trouve-t-il où se trouvent mes données ?
 
-Non. Il envoie des demandes aux courtiers de sa liste. Il ne cherche pas vos informations sur le web et ne peut pas vérifier qu'un courtier a réellement tout supprimé, seulement consigner ce qu'il a répondu.
+Non. Il envoie des demandes aux courtiers de sa liste qui correspondent à votre pays et à vos paramètres. Il ne cherche pas vos informations sur le web et ne sait pas quels courtiers les détiennent. Beaucoup répondront donc qu'ils n'ont rien, et chacun d'eux aura alors vu les informations de votre lettre. Avant votre premier envoi, il indique combien d'entreprises cela représente et vous permet d'en réduire le nombre. Il ne peut pas vérifier qu'un courtier a réellement supprimé quoi que ce soit, seulement consigner sa réponse.
 
 ## La liste et les lettres
 

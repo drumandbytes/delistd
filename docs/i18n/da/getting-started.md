@@ -7,7 +7,7 @@ Denne vejledning er til folk, der aldrig har brugt en kommandolinje eller et sel
 Delistd kører på din egen computer og har ingen server hos os. Hvor dine data havner:
 
 - **Din mailudbyder** (Gmail osv.): modtager de mails, Delistd sender, og lader det læse svar ved hjælp af din app-adgangskode.
-- **Datamæglerne**: modtager dine anmodninger om sletning, som indeholder dit navn og de oplysninger, du har indtastet. Afmeldingsformularer og bekræftelseslinks åbner også mæglernes websteder.
+- **Datamæglerne**: modtager dine anmodninger om sletning, som indeholder dit navn og de oplysninger, du har indtastet. Afmeldingsformularer og bekræftelseslinks åbner også mæglernes websteder. Alle mæglere, du skriver til, modtager dem, også dem der viser sig ikke at have noget om dig.
 - **GitHub**: kun hvis du klikker på „Opdatér mæglerlisten“ (eller kører `delistd update-brokers`), og så henter Delistd en offentlig fil. Ingen af dine oplysninger sendes.
 - **Din AI-agent**: kun hvis du slår den eksperimentelle [MCP-funktion](mcp.md) til.
 
@@ -31,7 +31,7 @@ Delistd kan sende mails for dig eller give dem til dig, så du selv sender dem. 
 |---|---|---|
 | Opsætning | Ét ekstra trin: opret en app-adgangskode (nedenfor) | Intet at sætte op |
 | Adgangskode givet til Delistd | En app-adgangskode, ikke din rigtige | Ingen |
-| Indsats pr. mægler | Ingen, fuldt automatisk | Åbn, gennemgå og send hver mail manuelt |
+| Indsats pr. mægler | Intet ved afsendelse; nogle svar kræver, at du gør noget | Åbn, gennemgå og send hver mail manuelt |
 | Velegnet til | De fleste | Folk, der ikke vil give noget værktøj adgang til mail |
 
 Hvis du vælger "send dem selv", så spring frem til [Trin 5](#trin-5-brug-setup-guiden) og vælg indstillingen **Spring over** på mailsiden. Se [Send manuelt](#send-manuelt) for, hvordan det fungerer.
@@ -101,7 +101,7 @@ Siden fører dig gennem tre skærmbilleder.
   <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-da-light.webp" alt="Skærmbilledet Dine oplysninger" width="420">
 </picture>
 
-**2. Dine oplysninger.** Indtast dit navn, din mailadresse og helst din adresse og dit land. Mæglerne matcher anmodninger med poster ud fra disse, så jo mere præcise de er, desto flere poster bliver fundet. Det bliver på din computer. Valgfrie felter (telefon, fødselsdato, tidligere navne) hjælper, men er ikke påkrævet.
+**2. Dine oplysninger.** Indtast dit navn, din mailadresse og helst din adresse og dit land. Mæglerne matcher anmodninger med poster ud fra disse, så jo mere præcise de er, desto flere poster bliver fundet. Det bliver på din computer. Valgfrie felter (telefon, fødselsdato, tidligere navne) hjælper, men er ikke påkrævet. Hver virksomhed, du skriver til, modtager de felter, du udfylder, så de valgfrie felter er en afvejning.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-da-dark.webp">
@@ -121,9 +121,10 @@ Delistd tilbyder derefter at sende en **testmail** til dig selv. Klik på den, t
 
 ## Trin 6: Send dine første anmodninger
 
-1. Åbn **Mæglere** i topmenuen.
-2. Klik på **Send til alle**. Delistd sender op til 450 mails om dagen (lige under Gmails grænse) og fortsætter ved næste kørsel, indtil alle mæglere er kontaktet.
-3. Lad det være i nogle dage. **Oversigt** viser, hvem der har svaret, og hvad der kræver dig.
+1. Åbn **Mæglere** i topmenuen. Læs **Før din første afsendelse**: her kan du se, hvor mange virksomheder der ville få en mail, og hvilke af dine oplysninger hvert brev indeholder. Delistd ved ikke, hvem af dem der har dine oplysninger: mange vil svare, at de intet har, og en sendt mail kan ikke kaldes tilbage.
+2. Vælg, hvem der skal have dine anmodninger, sæt eventuelt hak ved “Send kun de oplysninger, der er nødvendige for at finde mine poster”, og tryk på **Gem og tillad afsendelse**. Vil du se først, så åbn **Avancerede afsendelsesfiltre** og tryk på **Forhåndsvis Send til alle**.
+3. Klik på **Send til alle**. Delistd sender op til 450 mails om dagen (lige under Gmails grænse) og fortsætter ved næste kørsel, indtil alle mæglere er kontaktet.
+4. Lad det være i nogle dage. **Oversigt** viser, hvem der har svaret, og hvad der kræver dig.
 
 Send til alle sender mail til de mæglere, der tager imod anmodninger pr. mail (over 1.000 af de 1.400+ på listen). De øvrige tager kun imod en afmeldingsformular på deres eget websted; siden Mæglere markerer dem og linker til formularen, og dem udfylder du selv.
 

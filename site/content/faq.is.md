@@ -51,7 +51,7 @@ Samkvæmt GDPR verður gagnamiðlari að svara innan mánaðar, sem má framleng
 
 ### Finnur Delistd hvar gögnin mín eru?
 
-Nei. Það sendir beiðnir til gagnamiðlaranna á listanum sínum. Það leitar ekki á netinu að upplýsingum um þig og getur ekki staðfest að gagnamiðlari hafi í raun eytt neinu, aðeins skráð það sem hann sagði.
+Nei. Það sendir beiðnir til þeirra miðlara á listanum sem falla að landinu þínu og stillingum. Það leitar ekki á vefnum að upplýsingum um þig og veit ekki hvaða miðlarar geyma þær. Margir munu því svara að þeir eigi ekkert og hver þeirra hefur þá séð upplýsingarnar í bréfinu þínu. Áður en þú sendir í fyrsta sinn sýnir það hve mörg fyrirtæki það eru og leyfir þér að fækka þeim. Það getur ekki sannreynt að miðlari hafi í raun eytt nokkru, aðeins skráð svar hans.
 
 ## Listinn og bréfin
 

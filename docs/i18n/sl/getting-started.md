@@ -7,7 +7,7 @@ Ta vodnik je namenjen ljudem, ki še nikoli niso uporabljali ukazne vrstice ali 
 Delistd teče na vašem računalniku in nima našega strežnika. Kam gredo vaši podatki:
 
 - **Vaš ponudnik e-pošte** (Gmail itd.): prejme e-pošto, ki jo pošlje Delistd, in mu omogoča branje odgovorov z vašim geslom za aplikacijo.
-- **Posredniki podatkov**: prejmejo vaše zahteve za izbris, ki vsebujejo vaše ime in vse podatke, ki ste jih vnesli. Obrazci za odjavo in potrditvene povezave odprejo tudi spletne strani posrednikov.
+- **Posredniki podatkov**: prejmejo vaše zahteve za izbris, ki vsebujejo vaše ime in vse podatke, ki ste jih vnesli. Obrazci za odjavo in potrditvene povezave odprejo tudi spletne strani posrednikov. Prejme jih vsak posrednik, ki mu pišete, tudi tisti, za katere se izkaže, da o vas nimajo ničesar.
 - **GitHub**: samo če kliknete »Posodobite seznam posrednikov« (ali zaženete `delistd update-brokers`), in tedaj Delistd prenese javno datoteko. Nobeni vaši podatki se ne pošljejo.
 - **Vaš agent z umetno inteligenco**: samo če vklopite eksperimentalno [funkcijo MCP](mcp.md).
 
@@ -31,7 +31,7 @@ Delistd lahko e-pošto pošlje namesto vas ali pa vam jo preda, da jo pošljete 
 |---|---|---|
 | Nastavitev | En dodaten korak: ustvarite geslo za aplikacijo (spodaj) | Ni ničesar za nastaviti |
 | Geslo, dano Delistdu | Geslo za aplikacijo, ne vaše pravo | Nobeno |
-| Trud na posrednika | Nobenega, popolnoma samodejno | Vsako e-pošto odprete, pregledate in pošljete ročno |
+| Trud na posrednika | Nobenega pri pošiljanju; nekateri odgovori zahtevajo vaše ukrepanje | Vsako e-pošto odprete, pregledate in pošljete ročno |
 | Primerno za | Večino ljudi | Ljudi, ki nobenemu orodju ne dajo dostopa do e-pošte |
 
 Če izberete »pošljite sami«, preskočite na [Korak 5](#korak-5-zaženite-čarovnika-za-nastavitev) in na strani za e-pošto izberite možnost **Preskočite**. Kako to deluje, preberite v razdelku [Ročno pošiljanje](#ročno-pošiljanje).
@@ -101,7 +101,7 @@ Stran vas vodi skozi tri zaslone.
   <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-sl-light.webp" alt="Zaslon Vaši podatki" width="420">
 </picture>
 
-**2. Vaši podatki.** Vnesite ime, e-poštni naslov in po možnosti naslov ter državo. Posredniki z njimi povežejo zahteve z zapisi, zato več zapisov najdejo, čim natančnejši so. To ostane na vašem računalniku. Neobvezna polja (telefon, datum rojstva, prejšnja imena) pomagajo, a niso obvezna.
+**2. Vaši podatki.** Vnesite ime, e-poštni naslov in po možnosti naslov ter državo. Posredniki z njimi povežejo zahteve z zapisi, zato več zapisov najdejo, čim natančnejši so. To ostane na vašem računalniku. Neobvezna polja (telefon, datum rojstva, prejšnja imena) pomagajo, a niso obvezna. Vsako podjetje, ki mu pišete, prejme izpolnjena polja, zato so neobvezna polja stvar tehtanja.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-sl-dark.webp">
@@ -121,9 +121,10 @@ Delistd vam nato ponudi, da sebi pošlje **preizkusno e-pošto**. Kliknite jo, p
 
 ## Korak 6: Pošljite prve zahteve
 
-1. V zgornjem meniju odprite **Posredniki**.
-2. Kliknite **Pošljite vsem**. Delistd pošlje do 450 e-poštnih sporočil na dan (tik pod Gmailovo omejitvijo) in ob naslednjem zagonu nadaljuje, dokler ni kontaktiran vsak posrednik.
-3. Pustite ga nekaj dni pri miru. **Nadzorna plošča** prikaže, kdo je odgovoril in kaj čaka na vas.
+1. V zgornjem meniju odprite **Posredniki**. Preberite **Pred prvim pošiljanjem**: tam vidite, koliko podjetij bi prejelo e-sporočilo in kateri vaši podatki so v vsakem pismu. Delistd ne ve, katera od njih imajo vaše podatke: mnoga bodo odgovorila, da nimajo ničesar, poslanega e-sporočila pa ni mogoče preklicati.
+2. Izberite, kdo naj prejme vaše zahteve, po želji označite »Pošljite samo podatke, potrebne za iskanje mojih zapisov« in pritisnite **Shrani in dovoli pošiljanje**. Če želite najprej preveriti, odprite **Napredni filtri pošiljanja** in pritisnite **Predogled: Pošljite vsem**.
+3. Kliknite **Pošljite vsem**. Delistd pošlje do 450 e-poštnih sporočil na dan (tik pod Gmailovo omejitvijo) in ob naslednjem zagonu nadaljuje, dokler ni kontaktiran vsak posrednik.
+4. Pustite ga nekaj dni pri miru. **Nadzorna plošča** prikaže, kdo je odgovoril in kaj čaka na vas.
 
 **Pošljite vsem** piše posrednikom, ki sprejemajo zahteve po e-pošti (več kot 1000 od več kot 1400 na seznamu). Drugi sprejemajo le obrazec za odjavo na svojem spletnem mestu; stran **Posredniki** jih označi in poveže na obrazec, ki ga izpolnite sami.
 

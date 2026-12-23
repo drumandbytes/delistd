@@ -51,7 +51,7 @@ Según el RGPD, un corredor debe responder en un mes, plazo que puede ampliarse 
 
 ### ¿Delistd encuentra dónde están mis datos?
 
-No. Envía solicitudes a los corredores de su lista. No busca sus datos en la web y no puede comprobar que un corredor haya eliminado realmente algo, solo registrar lo que dijo.
+No. Envía solicitudes a los corredores de su lista que coinciden con su país y sus ajustes. No busca sus datos en la web ni sabe qué corredores los tienen, así que muchos responderán que no tienen nada, y cada uno de ellos habrá visto los datos de su carta. Antes de su primer envío muestra cuántas empresas son y le permite reducirlas. No puede comprobar que un corredor haya borrado realmente algo, solo registrar lo que respondió.
 
 ## La lista y las cartas
 

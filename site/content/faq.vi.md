@@ -51,7 +51,7 @@ Theo GDPR, nhà môi giới phải trả lời trong vòng một tháng, có th�
 
 ### Delistd có tìm ra dữ liệu của tôi ở đâu không?
 
-Không. Nó gửi yêu cầu đến các nhà môi giới trong danh sách của nó. Nó không tìm kiếm thông tin của bạn trên web và không thể xác minh rằng nhà môi giới đã thật sự xóa gì, chỉ ghi lại những gì họ nói.
+Không. Nó gửi yêu cầu đến các nhà môi giới trong danh sách phù hợp với quốc gia và cài đặt của bạn. Nó không tìm thông tin của bạn trên web và không biết nhà môi giới nào đang giữ, nên nhiều bên sẽ trả lời rằng họ không có gì, và mỗi bên đều đã thấy thông tin trong thư của bạn. Trước lần gửi đầu tiên, nó cho biết đó là bao nhiêu công ty và cho phép bạn thu hẹp. Nó không thể xác minh rằng nhà môi giới đã thực sự xóa gì, chỉ ghi lại câu trả lời của họ.
 
 ## Danh sách và các thư yêu cầu
 

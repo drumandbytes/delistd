@@ -7,7 +7,7 @@
 Delistd keyrir á þinni eigin tölvu og hefur engan þjón á okkar vegum. Hvert gögnin þín fara:
 
 - **Póstþjónustan þín** (Gmail o.s.frv.): tekur við tölvupóstunum sem Delistd sendir og leyfir því að lesa svör, með forritslykilorðinu þínu.
-- **Gagnamiðlararnir**: fá eyðingarbeiðnirnar þínar, sem innihalda nafn þitt og þær upplýsingar sem þú slóst inn. Það er tilgangur forritsins. Afþökkunareyðublöð og staðfestingartenglar opna einnig vefi gagnamiðlara.
+- **Gagnamiðlararnir**: fá eyðingarbeiðnirnar þínar, sem innihalda nafn þitt og þær upplýsingar sem þú slóst inn. Það er tilgangur forritsins. Afþökkunareyðublöð og staðfestingartenglar opna einnig vefi gagnamiðlara. Allir miðlarar sem þú skrifar fá þær, líka þeir sem reynast ekki eiga neitt um þig.
 - **GitHub**: aðeins ef þú smellir á „update broker list“ (eða keyrir `delistd update-brokers`), og þá sækir Delistd opna skrá. Engar upplýsingar um þig eru sendar.
 - **Gervigreindarfulltrúinn þinn**: aðeins ef þú kveikir á tilraunaeiginleikanum [MCP](mcp.md).
 
@@ -31,7 +31,7 @@ Delistd getur sent tölvupóstana fyrir þig eða afhent þér þá til að send
 |---|---|---|
 | Uppsetning | Eitt aukaskref: búa til forritslykilorð (hér að neðan) | Ekkert til að setja upp |
 | Lykilorð sem Delistd fær | Forritslykilorð, ekki það raunverulega | Ekkert |
-| Fyrirhöfn á hvern gagnamiðlara | Engin, algerlega sjálfvirkt | Opna, fara yfir og senda hvern tölvupóst í höndunum |
+| Fyrirhöfn á hvern gagnamiðlara | Engin við sendingu; sum svör krefjast aðgerða af þinni hálfu | Opna, fara yfir og senda hvern tölvupóst í höndunum |
 | Hentar | Flestum | Þeim sem vilja ekki veita neinu forriti aðgang að pósti |
 
 Ef þú velur „senda sjálf(ur)“ skaltu hoppa áfram í [Skref 5](#skref-5-keyrðu-uppsetningarhjálpina) og velja valkostinn **Sleppa** á póstsíðunni. Sjá [Að senda í höndunum](#að-senda-í-höndunum) um hvernig það virkar.
@@ -101,7 +101,7 @@ Síðan leiðir þig í gegnum þrjá skjái.
   <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-is-light.webp" alt="Skjámyndin „Upplýsingarnar þínar“" width="420">
 </picture>
 
-**2. Upplýsingarnar þínar.** Sláðu inn nafn þitt, netfang og helst heimilisfang og land. Gagnamiðlarar nota þetta til að tengja beiðnir við færslur, svo því nákvæmari sem upplýsingarnar eru, því fleiri færslur finnast. Þetta helst á tölvunni þinni. Valfrjálsir reitir (sími, fæðingardagur, fyrri nöfn) hjálpa en eru ekki nauðsynlegir.
+**2. Upplýsingarnar þínar.** Sláðu inn nafn þitt, netfang og helst heimilisfang og land. Gagnamiðlarar nota þetta til að tengja beiðnir við færslur, svo því nákvæmari sem upplýsingarnar eru, því fleiri færslur finnast. Þetta helst á tölvunni þinni. Valfrjálsir reitir (sími, fæðingardagur, fyrri nöfn) hjálpa en eru ekki nauðsynlegir. Hvert fyrirtæki sem þú skrifar fær reitina sem þú fyllir út, svo valfrjálsu reitirnir eru málamiðlun.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-is-dark.webp">
@@ -121,9 +121,10 @@ Delistd býðst þá til að senda **prófunarpóst** til þín. Smelltu á þa�
 
 ## Skref 6: Sendu fyrstu beiðnirnar
 
-1. Opnaðu **Gagnamiðlarar** í efstu valmyndinni.
-2. Smelltu á **Senda til allra**. Delistd sendir allt að 450 tölvupósta á dag (rétt undir mörkum Gmail) og heldur áfram í næstu keyrslu þar til haft hefur verið samband við alla gagnamiðlara.
-3. Láttu það í friði í nokkra daga. **Stjórnborð** sýnir hverjir svöruðu og hvað krefst þín.
+1. Opnaðu **Gagnamiðlarar** í efstu valmyndinni. Lestu **Áður en þú sendir í fyrsta sinn**: þar sést hve mörg fyrirtæki fengju tölvupóst og hvaða upplýsingar um þig eru í hverju bréfi. Delistd veit ekki hvert þeirra geymir gögnin þín: mörg munu svara að þau eigi ekkert, og sendan tölvupóst er ekki hægt að afturkalla.
+2. Veldu hver á að fá beiðnirnar, hakaðu við „Senda aðeins upplýsingar sem þarf til að finna skrár mínar“ ef þú vilt og ýttu á **Vista og leyfa sendingu**. Til að skoða fyrst skaltu opna **Ítarlegar sendingarsíur** og ýta á **Forskoðun á Senda til allra**.
+3. Smelltu á **Senda til allra**. Delistd sendir allt að 450 tölvupósta á dag (rétt undir mörkum Gmail) og heldur áfram í næstu keyrslu þar til haft hefur verið samband við alla gagnamiðlara.
+4. Láttu það í friði í nokkra daga. **Stjórnborð** sýnir hverjir svöruðu og hvað krefst þín.
 
 „Senda til allra“ sendir tölvupóst til gagnamiðlara sem taka við beiðnum í tölvupósti (yfir 1.000 af þeim 1.400+ sem eru á listanum). Hinir taka aðeins við afþökkunareyðublaði á eigin vef; síðan **Gagnamiðlarar** merkir þá og tengir á eyðublaðið, og þú fyllir þau út sjálf(ur).
 
