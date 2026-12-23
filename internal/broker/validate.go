@@ -157,6 +157,11 @@ func (b Broker) Problems() []string {
 			add("countries entry is not an upper-case ISO 3166-1 alpha-2 code: %q", c)
 		}
 	}
+	for _, c := range b.EmailCountries {
+		if !countryCode.MatchString(c) {
+			add("email_countries entry is not an upper-case ISO 3166-1 alpha-2 code: %q", c)
+		}
+	}
 	if b.Language != "" && !languageCode.MatchString(b.Language) {
 		add("language is not a lower-case ISO 639-1 code: %q", b.Language)
 	}

@@ -4,6 +4,7 @@
 package web
 
 import (
+	"net/http"
 	"slices"
 	"strings"
 	"time"
@@ -108,6 +109,7 @@ func (s *Server) listBrokers(profileID string, q brokerQuery) []BrokerWithStatus
 		from = s.brokers().Brokers
 	}
 	for _, b := range from {
+		b = b.For(country)
 		id := strings.ToLower(b.ID)
 		if len(only) > 0 && !only[id] {
 			continue
@@ -158,6 +160,16 @@ func (s *Server) listBrokers(profileID string, q brokerQuery) []BrokerWithStatus
 		out = append(out, row)
 	}
 	return out
+}
+
+// brokerFor is the broker with id as the active profile may contact it, or nil.
+func (s *Server) brokerFor(r *http.Request, id string) *broker.Broker {
+	b := s.brokers().FindByID(id)
+	if b == nil {
+		return nil
+	}
+	local := b.For(s.activeProfile(r).Country)
+	return &local
 }
 
 // containsAnyFold reports whether needle (already lowercase) is in any field.

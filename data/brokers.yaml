@@ -7,6 +7,37 @@ brokers:
       region: us
       category: people-search
       notes: 'Checked 2026-12-23: https://www.spokeo.com/privacy-policy lets EU data subjects request access and erasure at CustomerCare@spokeo.com (section 8(c)); US requests go by web form or phone.'
+      email_countries:
+        - AT
+        - BE
+        - BG
+        - HR
+        - CY
+        - CZ
+        - DK
+        - EE
+        - FI
+        - FR
+        - DE
+        - GR
+        - HU
+        - IS
+        - IE
+        - IT
+        - LV
+        - LI
+        - LT
+        - LU
+        - MT
+        - NL
+        - "NO"
+        - PL
+        - PT
+        - RO
+        - SK
+        - SI
+        - ES
+        - SE
       sources:
         - https://www.spokeo.com/privacy-policy
       researched: "2026-12-23"

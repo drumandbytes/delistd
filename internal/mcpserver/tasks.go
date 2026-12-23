@@ -76,6 +76,7 @@ func (s *Service) tasks(p config.NamedProfile, db *broker.BrokerDatabase) ([]Tas
 		out = append(out, t)
 	}
 	for _, b := range db.Brokers {
+		b = b.For(p.Country)
 		if b.Email != "" || b.OptOutURL == "" || !b.AppliesTo(p.Country) {
 			continue
 		}

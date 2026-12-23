@@ -83,7 +83,7 @@ func (s *Server) handleAPIIncludeBroker(w http.ResponseWriter, r *http.Request) 
 
 func (s *Server) setBrokerExcluded(w http.ResponseWriter, r *http.Request, exclude bool) {
 	brokerID := chi.URLParam(r, "brokerID")
-	b := s.brokers().FindByID(brokerID)
+	b := s.brokerFor(r, brokerID)
 	if b == nil {
 		http.Error(w, "Broker not found", http.StatusNotFound)
 		return

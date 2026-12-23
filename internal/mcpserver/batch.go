@@ -74,6 +74,8 @@ func (s *Service) prepare(_ context.Context, in prepareInput) (map[string]any, e
 		if b == nil || !eligible(cfg, db, id, p.Country) {
 			return nil, fmt.Errorf("unknown or excluded broker %s", id)
 		}
+		local := b.For(p.Country)
+		b = &local
 		if b.Email == "" {
 			return nil, fmt.Errorf("broker %s requires its web form", id)
 		}
