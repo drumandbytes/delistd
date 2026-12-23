@@ -870,5 +870,8 @@
   "Keep my own choice:": "Păstrează alegerea mea:",
   "For {}: {} brokers in the whole list, {} that handle European or worldwide data.": "Pentru {}: {} brokeri în toată lista, dintre care {} prelucrează date europene sau mondiale.",
   "Not all of them hold your data, and a sent email cannot be taken back.": "Nu toți vă dețin datele, iar un e-mail trimis nu mai poate fi retras.",
-  "What gets sent": "Ce se trimite"
+  "What gets sent": "Ce se trimite",
+  "A shorter list of data brokers whose contact address has been checked. You can switch to the full list later in Settings.": "O listă mai scurtă de brokeri de date a căror adresă de contact a fost verificată. Puteți trece mai târziu la lista completă din Setări.",
+  "Start small: email only the verified list ({} European and worldwide, {} in all)": "Începeți cu puțin: doar lista verificată ({} europene și mondiale, {} în total)",
+  "Start small: email only the verified list ({} companies)": "Începeți cu puțin: doar lista verificată ({} companii)"
 }

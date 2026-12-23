@@ -870,5 +870,8 @@
   "Keep my own choice:": "Behold mitt eget valg:",
   "For {}: {} brokers in the whole list, {} that handle European or worldwide data.": "For {}: {} meglere på hele listen, hvorav {} behandler europeiske eller verdensomspennende data.",
   "Not all of them hold your data, and a sent email cannot be taken back.": "Ikke alle har opplysningene dine, og en sendt e-post kan ikke kalles tilbake.",
-  "What gets sent": "Hva som sendes"
+  "What gets sent": "Hva som sendes",
+  "A shorter list of data brokers whose contact address has been checked. You can switch to the full list later in Settings.": "En kortere liste over datameglere med kontrollert kontaktadresse. Du kan bytte til hele listen senere i Innstillinger.",
+  "Start small: email only the verified list ({} European and worldwide, {} in all)": "Start i det små: skriv bare til den verifiserte listen ({} europeiske og verdensomspennende, {} totalt)",
+  "Start small: email only the verified list ({} companies)": "Start i det små: skriv bare til den verifiserte listen ({} selskaper)"
 }

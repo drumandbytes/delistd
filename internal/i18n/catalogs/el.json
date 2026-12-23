@@ -870,5 +870,8 @@
   "Keep my own choice:": "Διατήρηση της δικής μου επιλογής:",
   "For {}: {} brokers in the whole list, {} that handle European or worldwide data.": "Για {}: {} μεσίτες σε ολόκληρη τη λίστα, από τους οποίους {} χειρίζονται ευρωπαϊκά ή παγκόσμια δεδομένα.",
   "Not all of them hold your data, and a sent email cannot be taken back.": "Δεν έχουν όλοι δεδομένα σας, και ένα απεσταλμένο email δεν μπορεί να ανακληθεί.",
-  "What gets sent": "Τι αποστέλλεται"
+  "What gets sent": "Τι αποστέλλεται",
+  "A shorter list of data brokers whose contact address has been checked. You can switch to the full list later in Settings.": "Μια συντομότερη λίστα μεσιτών δεδομένων με ελεγμένη διεύθυνση επικοινωνίας. Αργότερα μπορείτε να αλλάξετε στην πλήρη λίστα από τις Ρυθμίσεις.",
+  "Start small: email only the verified list ({} European and worldwide, {} in all)": "Ξεκινήστε μικρά: μόνο η επαληθευμένη λίστα ({} ευρωπαϊκοί και παγκόσμιοι, {} συνολικά)",
+  "Start small: email only the verified list ({} companies)": "Ξεκινήστε μικρά: μόνο η επαληθευμένη λίστα ({} εταιρείες)"
 }

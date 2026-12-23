@@ -870,5 +870,8 @@
   "Keep my own choice:": "Paturēt manu izvēli:",
   "For {}: {} brokers in the whole list, {} that handle European or worldwide data.": "Valstij {}: visā sarakstā {} brokeri, no tiem {} apstrādā Eiropas vai visas pasaules datus.",
   "Not all of them hold your data, and a sent email cannot be taken back.": "Ne visiem ir jūsu dati, un nosūtītu e-pastu nevar atsaukt.",
-  "What gets sent": "Kas tiek nosūtīts"
+  "What gets sent": "Kas tiek nosūtīts",
+  "A shorter list of data brokers whose contact address has been checked. You can switch to the full list later in Settings.": "Īsāks datu brokeru saraksts, kuru kontaktadrese ir pārbaudīta. Vēlāk iestatījumos varat pāriet uz pilno sarakstu.",
+  "Start small: email only the verified list ({} European and worldwide, {} in all)": "Sāciet ar mazumiņu: tikai pārbaudītais saraksts ({} Eiropas un pasaules, kopā {})",
+  "Start small: email only the verified list ({} companies)": "Sāciet ar mazumiņu: tikai pārbaudītais saraksts ({} uzņēmumi)"
 }

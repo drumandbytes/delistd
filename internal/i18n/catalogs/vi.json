@@ -870,5 +870,8 @@
   "Keep my own choice:": "Giữ lựa chọn của tôi:",
   "For {}: {} brokers in the whole list, {} that handle European or worldwide data.": "Với {}: {} nhà môi giới trong toàn bộ danh sách, trong đó {} xử lý dữ liệu châu Âu hoặc toàn cầu.",
   "Not all of them hold your data, and a sent email cannot be taken back.": "Không phải bên nào cũng giữ dữ liệu của bạn, và email đã gửi thì không thể thu hồi.",
-  "What gets sent": "Nội dung được gửi"
+  "What gets sent": "Nội dung được gửi",
+  "A shorter list of data brokers whose contact address has been checked. You can switch to the full list later in Settings.": "Danh sách ngắn hơn gồm các nhà môi giới dữ liệu có địa chỉ liên hệ đã được kiểm tra. Bạn có thể chuyển sang danh sách đầy đủ sau trong Cài đặt.",
+  "Start small: email only the verified list ({} European and worldwide, {} in all)": "Bắt đầu nhỏ: chỉ gửi đến danh sách đã xác minh ({} châu Âu và toàn cầu, {} tổng cộng)",
+  "Start small: email only the verified list ({} companies)": "Bắt đầu nhỏ: chỉ gửi đến danh sách đã xác minh ({} công ty)"
 }

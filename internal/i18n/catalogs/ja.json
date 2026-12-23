@@ -870,5 +870,8 @@
   "Keep my own choice:": "自分で設定した内容を維持:",
   "For {}: {} brokers in the whole list, {} that handle European or worldwide data.": "{}の場合: リスト全体で {} 社、そのうち欧州または全世界のデータを扱うのは {} 社です。",
   "Not all of them hold your data, and a sent email cannot be taken back.": "すべての会社があなたのデータを持っているわけではなく、送信したメールは取り消せません。",
-  "What gets sent": "送信される内容"
+  "What gets sent": "送信される内容",
+  "A shorter list of data brokers whose contact address has been checked. You can switch to the full list later in Settings.": "連絡先を確認済みのデータブローカーに絞った短いリストです。後で設定から全リストに切り替えられます。",
+  "Start small: email only the verified list ({} European and worldwide, {} in all)": "まず小規模に: 確認済みリストのみに送信（欧州・全世界 {} 社、全体 {} 社）",
+  "Start small: email only the verified list ({} companies)": "まず小規模に: 確認済みリストのみに送信（{} 社）"
 }

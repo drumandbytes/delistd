@@ -95,3 +95,18 @@ func TestSendGateReportsBadFormAndSaveFailure(t *testing.T) {
 		t.Error("a failed save must leave the gate in place")
 	}
 }
+
+func TestSendGateStartSmall(t *testing.T) {
+	s := gatedServer(t, smtptest.Start(t))
+	p := s.getConfig().GetProfiles()[0]
+	if g := s.sendGateFor(s.getConfig(), p); g.Verified == 0 || g.VerifiedRegion > g.Verified {
+		t.Fatalf("gate = %+v", g)
+	}
+	before := len(s.brokers().Brokers)
+	if rec := post(t, s, "/api/send-gate", url.Values{"scope": {"all"}, "start_small": {"1"}}); rec.Code != http.StatusSeeOther {
+		t.Fatalf("confirm: %d %s", rec.Code, rec.Body.String())
+	}
+	if s.getConfig().Options.BrokerList != "verified" || len(s.brokers().Brokers) == before {
+		t.Errorf("list = %q, %d brokers loaded", s.getConfig().Options.BrokerList, len(s.brokers().Brokers))
+	}
+}

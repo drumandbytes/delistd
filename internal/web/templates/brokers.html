@@ -60,6 +60,16 @@
             </label>
         </fieldset>
         {{end}}
+        {{if .Verified}}
+        <label class="flex gap-2 items-start mt-3">
+            <input type="checkbox" name="start_small" value="1" class="mt-1">
+            <span>
+                {{if .AskScope}}<span data-t>Start small: email only the verified list ({{.VerifiedRegion}} European and worldwide, {{.Verified}} in all)</span>
+                {{else}}<span data-t>Start small: email only the verified list ({{.Verified}} companies)</span>{{end}}
+                <span class="block text-muted text-xs">A shorter list of data brokers whose contact address has been checked. You can switch to the full list later in Settings.</span>
+            </span>
+        </label>
+        {{end}}
         <div class="flex gap-2 mt-3">
             <button type="submit" class="btn btn-primary">Save and allow sending</button>
         </div>

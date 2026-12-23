@@ -870,5 +870,8 @@
   "Keep my own choice:": "Säilita minu valik:",
   "For {}: {} brokers in the whole list, {} that handle European or worldwide data.": "Riigi {} jaoks: kogu loendis {} vahendajat, neist {} käitleb Euroopa või ülemaailmseid andmeid.",
   "Not all of them hold your data, and a sent email cannot be taken back.": "Mitte kõigil pole teie andmeid ja saadetud e-kirja ei saa tagasi võtta.",
-  "What gets sent": "Mida saadetakse"
+  "What gets sent": "Mida saadetakse",
+  "A shorter list of data brokers whose contact address has been checked. You can switch to the full list later in Settings.": "Lühem loend andmevahendajatest, kelle kontaktaadress on kontrollitud. Hiljem saate seadetes täielikule loendile üle minna.",
+  "Start small: email only the verified list ({} European and worldwide, {} in all)": "Alustage väikselt: ainult kontrollitud loend ({} Euroopa ja ülemaailmset, kokku {})",
+  "Start small: email only the verified list ({} companies)": "Alustage väikselt: ainult kontrollitud loend ({} ettevõtet)"
 }
