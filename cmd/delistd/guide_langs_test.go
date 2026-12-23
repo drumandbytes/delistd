@@ -50,6 +50,7 @@ func TestRunGuidesTranslations(t *testing.T) {
     email: info@de.example
     region: eu
     category: financial-b2b
+    guide: true
     countries: [DE]
   - id: acme
     name: Acme People Finder
@@ -61,6 +62,7 @@ func TestRunGuidesTranslations(t *testing.T) {
     email: info@ch.example
     region: eu
     category: financial-b2b
+    guide: true
     countries: [CH]
 `)
 	out := t.TempDir()

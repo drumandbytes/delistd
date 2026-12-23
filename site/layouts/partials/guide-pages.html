@@ -77,3 +77,33 @@ with the adapter as the context. A guide gets a page in a language only when its
     {{ $.AddPage $page }}
   {{ end }}
 {{ end }}
+
+{{- /* The shared pages for credit bureaus and background checks. Each takes over the address of the
+thin per-broker pages it replaced, as Hugo aliases: Cloudflare's _redirects is too full for them. */ -}}
+{{ range $slug, $cats := dict "credit-bureaus" (slice "financial_b2b") "background-checks" (slice "background_check" "requires_id") }}
+  {{ $rows := where hugo.Data.guides.merged "page" $slug }}
+  {{ $title := i18n (printf "guide_merged_%s" (replace $slug "-" "_")) }}
+  {{ $body := "" }}
+  {{ range $cats }}{{ $body = printf "%s%s\n\n" $body (i18n (printf "guide_cat_%s" .)) }}{{ end }}
+  {{ $desc := i18n (printf "guide_cat_%s" (index $cats 0)) | strings.Truncate 160 }}
+  {{ $body = printf "%s| %s | %s | %s |\n|---|---|---|\n" $body (i18n "home_sheet_broker") (i18n "home_sheet_region") (i18n "home_sheet_optout") }}
+  {{ $aliases := slice }}
+  {{ range $rows }}
+    {{ $where := .where | default "" }}
+    {{ if and $where (not $isEn) }}{{ $where = index .where_i18n $lang }}{{ end }}
+    {{ if not $where }}{{ $where = cond (eq .region "global") (i18n "region_global") (i18n (printf "region_%s" .region)) }}{{ end }}
+    {{ $route := "—" }}
+    {{ if .opt_out_url }}{{ $route = printf "[%s](<%s>)" (i18n "dir_cell_form") .opt_out_url }}{{ else if .email }}{{ $route = .email }}{{ end }}
+    {{ $body = printf "%s| %s | %s | %s |\n" $body (replace (replace .name "<" "&lt;") "|" "\\|") $where $route }}
+    {{ if or $isEn (in (.langs | default slice) $lang) }}{{ $aliases = $aliases | append (printf "/brokers/%s/" .id) }}{{ end }}
+  {{ end }}
+  {{ $body = printf "%s\n## %s\n\n" $body (i18n "guide_h_reading") }}
+  {{ range $reading }}{{ $body = printf "%s- [%s](%s)\n" $body .title .url }}{{ end }}
+  {{ $.AddPage (dict
+    "kind" "page"
+    "path" $slug
+    "title" ($title | string)
+    "description" ($desc | string)
+    "aliases" $aliases
+    "content" (dict "mediaType" "text/markdown" "value" $body)) }}
+{{ end }}

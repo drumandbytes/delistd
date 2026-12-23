@@ -205,6 +205,7 @@ brokers:
       opt_out_url: https://consumer.risk.lexisnexis.com/opt
       region: global
       category: background-check
+      guide: true
     - id: corelogic
       name: CoreLogic
       email: privacy@corelogic.com
@@ -247,6 +248,7 @@ brokers:
       region: us
       category: background-check
       notes: privacy@checkr.com bounced; hello@checkr.com is the address Checkr's own privacy policy recommends. Updated 2026-08-20.
+      guide: true
     - id: goodhire
       name: GoodHire
       email: ""
@@ -5119,6 +5121,7 @@ brokers:
       sources:
         - https://www.creditreform.com/en/navigations/footer/data-protection
       researched: "2026-11-22"
+      guide: true
     - id: regis24
       name: Regis24
       email: datenschutz@regis24.de
@@ -5179,6 +5182,7 @@ brokers:
       countries:
         - DE
       language: de
+      guide: true
     - id: crif
       name: CRIF S.p.A.
       email: dirprivacy@crif.com
@@ -5191,6 +5195,7 @@ brokers:
       sources:
         - https://www.crif.com/privacy-policy/
       researched: "2026-10-25"
+      guide: true
     - id: dun-bradstreet-eu
       name: Dun & Bradstreet (EU, incl. former Bisnode entities)
       email: eudpo@dnb.com
@@ -5198,6 +5203,7 @@ brokers:
       region: eu
       category: financial-b2b
       notes: Added 2026-09-12 from their EU GDPR contact page. D&B acquired Bisnode in 2021 and consolidated EU privacy requests under this EU DPO address; local Bisnode-branded offices route here too.
+      guide: true
     - id: deutsche-post-direkt
       name: Deutsche Post Direkt GmbH
       email: datenschutz@postdirekt.de
@@ -5289,6 +5295,7 @@ brokers:
       sources:
         - https://www.datacredito.com.co/privacy-policy
       researched: "2026-10-25"
+      guide: true
     - id: cial-dun-bradstreet
       name: CIAL Dun & Bradstreet
       email: privacy@cialdnb.com
@@ -7011,6 +7018,7 @@ brokers:
         - https://www.transunion.co.uk/legal/privacy-centre
         - https://www.transunion.co.uk/legal/privacy-centre/pc-marketing-services
       researched: "2026-12-17"
+      guide: true
     - id: transunion-uk-marketing
       name: TransUnion International Europe Limited (UK marketing services)
       email: ukconsumer@transunion.com
@@ -7209,6 +7217,7 @@ brokers:
       sources:
         - https://de-preview.experian.com/icd-infoblatt
       researched: "2026-11-18"
+      guide: true
     - id: crif-de
       name: CRIF Bürgel (Germany)
       email: datenschutz.de@crif.com
@@ -7511,6 +7520,7 @@ brokers:
       sources:
         - https://www.experian.es/legal/politica-privacidad
       researched: "2026-11-23"
+      guide: true
     - id: axesor
       name: Axesor
       email: bcatcliente@experian.com
@@ -7555,6 +7565,7 @@ brokers:
       sources:
         - https://soluciones.equifax.es/consumidores/
       researched: "2026-11-18"
+      guide: true
     - id: informa-db-pt
       name: Informa D&B Portugal (eInforma)
       email: protecaodedados@informadb.pt
@@ -7612,6 +7623,7 @@ brokers:
       sources:
         - https://www.experian.it/consumatori/Informativa-SIC
       researched: "2026-11-18"
+      guide: true
     - id: tiresias
       name: Tiresias
       email: customerservice@tiresias.gr
@@ -7657,6 +7669,7 @@ brokers:
       sources:
         - https://www.experian.ie/legal/information-notice
       researched: "2026-11-18"
+      guide: true
     - id: altares-db
       name: Altares (Altares - D&B)
       email: dpo@altares.com
@@ -7939,6 +7952,7 @@ brokers:
       sources:
         - https://www.experian.dk/gyldige/forretningsvilkaar/brug-af-personlige-oplysninger
       researched: "2026-11-18"
+      guide: true
     - id: experian-norway
       name: Experian Norge AS
       email: dponorway@experian.com
@@ -7953,6 +7967,7 @@ brokers:
       sources:
         - https://www.experian.no/lovlig/vilkaar-og-rettigheter/bruk-av-personopplysninger
       researched: "2026-11-18"
+      guide: true
     - id: 1881-no
       name: 1881 Group (1881.no)
       email: personvern@1881.no
@@ -8098,6 +8113,7 @@ brokers:
       sources:
         - https://www.equifax.ca/privacy/
       researched: "2026-11-18"
+      guide: true
     - id: equifax-new-zealand
       name: Equifax New Zealand
       email: publicaccess.nz@equifax.com
@@ -8111,6 +8127,7 @@ brokers:
       sources:
         - https://www.equifax.co.nz/privacy
       researched: "2026-11-18"
+      guide: true
     - id: equifax-chile
       name: Equifax Chile
       email: equifax@equifax.cl
@@ -8124,6 +8141,7 @@ brokers:
       sources:
         - https://soluciones.equifax.cl/legal/terminos-y-condiciones/
       researched: "2026-11-18"
+      guide: true
     - id: equifax-australia-marketing
       name: Equifax Australia Marketing Services (Data-driven Marketing)
       email: customercomplaintsAU@equifax.com
@@ -8151,6 +8169,7 @@ brokers:
       sources:
         - https://www.serasaexperian.com.br/termos-de-uso-e-politicas-de-privacidade/
       researched: "2026-11-18"
+      guide: true
     - id: quod
       name: Quod
       email: encarregado.dedados@quod.com.br
@@ -8178,6 +8197,7 @@ brokers:
       sources:
         - https://www.experian.com.au/privacy-policy-terms-conditions/software-solutions-privacy-policy
       researched: "2026-11-18"
+      guide: true
     - id: experian-new-zealand
       name: Experian New Zealand (illion)
       email: pacnz@illion.co.nz
@@ -8191,6 +8211,7 @@ brokers:
       sources:
         - https://www.experian.com.au/privacy-policy-terms-conditions/software-solutions-privacy-policy
       researched: "2026-11-18"
+      guide: true
     - id: experian-south-africa
       name: Experian South Africa (formerly Compuscan)
       email: informationofficerafrica@experian.com
@@ -8204,6 +8225,7 @@ brokers:
       sources:
         - https://www.experian.co.za/legal/trust-centre/consumer-trust-centre
       researched: "2026-11-18"
+      guide: true
     - id: experian-india
       name: Experian Credit Information Company of India
       email: consumer.support@in.experian.com
@@ -8217,6 +8239,7 @@ brokers:
       sources:
         - https://www.experian.in/privacy-policy
       researched: "2026-11-18"
+      guide: true
     - id: signalhire
       name: SignalHire
       email: support@signalhire.com
@@ -8795,6 +8818,7 @@ brokers:
       sources:
         - https://www.transunion.ca/legal/privacy-policy
       researched: "2026-11-19"
+      guide: true
     - id: transunion-hong-kong
       name: TransUnion Hong Kong
       email: dpotuhk@transunion.com
@@ -8809,6 +8833,7 @@ brokers:
       sources:
         - https://www.transunion.hk/legal/privacy-policy
       researched: "2026-11-19"
+      guide: true
     - id: transunion-south-africa
       name: TransUnion South Africa
       email: TUAPrivacy@transunion.com
@@ -8823,6 +8848,7 @@ brokers:
       sources:
         - https://www.transunion.co.za/legal/privacy-policy/transunion-credit-bureau-privacy-notice
       researched: "2026-11-19"
+      guide: true
     - id: transunion-cibil
       name: TransUnion CIBIL (India)
       email: nodalofficer@transunion.com
@@ -8837,6 +8863,7 @@ brokers:
       sources:
         - https://www.transunioncibil.com/legal/privacy-policy
       researched: "2026-11-19"
+      guide: true
     - id: transunion-colombia
       name: TransUnion Colombia (CIFIN S.A.S.)
       email: notificaciones@transunion.com
@@ -8851,6 +8878,7 @@ brokers:
       sources:
         - https://www.transunion.co/content/dam/transunion/co/consumer/collateral/manual-politicas-y-procedimientos-tratamiento-datos-personales.pdf
       researched: "2026-11-19"
+      guide: true
     - id: equifax-boavista
       name: Equifax BoaVista (Brazil)
       email: bvs_dpo@equifax.com
@@ -8865,6 +8893,7 @@ brokers:
       sources:
         - https://www.boavistaservicos.com.br/privacidade/
       researched: "2026-11-19"
+      guide: true
     - id: spc-brasil
       name: SPC Brasil
       email: lgpd.encarregado@spcbrasil.com.br
@@ -8947,6 +8976,7 @@ brokers:
       sources:
         - https://gestion.latam.equifax.com/AR/home
       researched: "2026-11-19"
+      guide: true
     - id: teikoku-databank
       name: Teikoku Databank (TDB)
       email: privacy@mail.tdb.co.jp
@@ -9230,6 +9260,7 @@ brokers:
       sources:
         - https://www.experian.de/legal/datenschutz
       researched: "2026-11-22"
+      guide: true
     - id: visable-wlw
       name: Visable GmbH (wlw.de, Wer liefert was)
       email: datenschutz@visable.com
@@ -9516,6 +9547,7 @@ brokers:
       sources:
         - https://www.equifax.co.uk/privacy-hub/ein
       researched: "2026-11-23"
+      guide: true
     - id: vml
       name: VML (formerly Wunderman Thompson)
       email: vmlprivacy@wpp.com
@@ -11017,6 +11049,7 @@ brokers:
       sources:
         - https://www.experian.com.my/privacy-statement/
       researched: "2026-12-05"
+      guide: true
     - id: experian-singapore
       name: Experian Singapore
       email: dposingapore@experian.com
@@ -11028,6 +11061,7 @@ brokers:
       sources:
         - https://www.experian.com.sg/privacy-policy/
       researched: "2026-12-05"
+      guide: true
     - id: creditinfo-kenya
       name: Creditinfo Kenya
       email: dpocigroup@creditinfo.com
@@ -11372,6 +11406,7 @@ brokers:
       sources:
         - https://www.equifax.pt/legal/politica-de-privacidade/
       researched: "2026-12-05"
+      guide: true
     - id: dropcontact
       name: Dropcontact
       email: support@dropcontact.io

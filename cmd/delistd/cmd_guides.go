@@ -25,21 +25,67 @@ import (
 // else (the marketing/adtech long tail) is listed in the directory only -
 // hundreds of near-identical thin pages would hurt the site, not help.
 var curatedCategories = map[string]bool{
-	"people-search":    true,
-	"background-check": true,
-	"financial-b2b":    true,
-	"requires-id":      true,
-	"ai-provider":      true,
+	"people-search": true,
+	"ai-provider":   true,
 }
 
-// hasGuide: curated categories always get a page, and a long-tail broker gets one once someone
-// has researched it and set guide: true in brokers.yaml. Device-ID vendors never do: they share
-// one section of the advertising-broker guide (site/layouts/shortcodes/device-id-vendors.html).
+// mergedCategories share one page per value until a broker is researched, for the same reason:
+// without its own facts, a bureau's page says nothing its neighbour's doesn't.
+var mergedCategories = map[string]string{
+	"financial-b2b":    "credit-bureaus",
+	"background-check": "background-checks",
+	"requires-id":      "background-checks",
+}
+
+// hasGuide: curated categories always get a page, a merged-category broker once it has facts of its
+// own, and any other broker once someone has researched it and set guide: true in brokers.yaml.
+// Device-ID vendors never do: they share one section of the advertising-broker guide
+// (site/layouts/shortcodes/device-id-vendors.html).
 func hasGuide(b broker.Broker) bool {
 	if strings.EqualFold(b.Category, broker.DeviceIDCategory) {
 		return false
 	}
-	return b.Guide || curatedCategories[strings.ToLower(b.Category)]
+	cat := strings.ToLower(b.Category)
+	researched := b.Holds != "" || b.Verification != "" || b.ResponseTime != ""
+	return b.Guide || curatedCategories[cat] || (mergedCategories[cat] != "" && researched)
+}
+
+// mergedEntry is one row of a shared page.
+type mergedEntry struct {
+	ID        string            `json:"id"`
+	Page      string            `json:"page"`
+	Name      string            `json:"name"`
+	Region    string            `json:"region"`
+	Email     string            `json:"email,omitempty"`
+	OptOutURL string            `json:"opt_out_url,omitempty"`
+	Where     string            `json:"where,omitempty"`
+	WhereI18n map[string]string `json:"where_i18n,omitempty"`
+	Langs     []string          `json:"langs,omitempty"` // languages that had a page for this broker, to redirect
+}
+
+func mergedEntries(brokers []broker.Broker) []mergedEntry {
+	out := []mergedEntry{}
+	for _, b := range brokers {
+		page := mergedCategories[strings.ToLower(b.Category)]
+		if page == "" || hasGuide(b) {
+			continue
+		}
+		e := mergedEntry{ID: b.ID, Page: page, Name: b.Name, Region: b.Region, Email: b.Email, OptOutURL: b.OptOutURL}
+		if gdpr, ccpa, _, _, _ := letterScope(b); gdpr || ccpa {
+			e.Langs = guideLangs(b)
+		}
+		if len(b.Countries) > 0 {
+			e.Where, e.WhereI18n = countryNames(b), map[string]string{}
+			for _, lang := range allGuideLangs() {
+				e.WhereI18n[lang] = countryNamesIn(b, lang)
+			}
+		}
+		out = append(out, e)
+	}
+	slices.SortFunc(out, func(a, b mergedEntry) int {
+		return cmp.Or(cmp.Compare(a.Where, b.Where), cmp.Compare(strings.ToLower(a.Name), strings.ToLower(b.Name)))
+	})
+	return out
 }
 
 func guidesCmd() *cobra.Command {
@@ -331,7 +377,7 @@ func runGuides(dataDir string) error {
 	slices.SortFunc(dir, func(a, b dirEntry) int { return cmp.Compare(strings.ToLower(a.Name), strings.ToLower(b.Name)) })
 
 	// Hugo data files must be objects, not top-level arrays.
-	for name, v := range map[string]any{"guides.json": map[string]any{"guides": guides, "eu_langs": euLangs()}, "brokers.json": map[string]any{"brokers": dir}} {
+	for name, v := range map[string]any{"guides.json": map[string]any{"guides": guides, "merged": mergedEntries(db.Brokers), "eu_langs": euLangs()}, "brokers.json": map[string]any{"brokers": dir}} {
 		out, err := json.MarshalIndent(v, "", "  ")
 		if err != nil {
 			return err

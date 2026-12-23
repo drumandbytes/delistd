@@ -7,6 +7,7 @@ import (
 	"encoding/json"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 
@@ -62,13 +63,20 @@ func TestRunGuidesData(t *testing.T) {
     name: No Contact Bureau
     region: us
     category: background-check
+    verification: asks for an ID copy
+  - id: thin-bureau
+    name: Thin Bureau
+    email: info@thin.example
+    region: eu
+    category: financial-b2b
+    countries: [LV]
 `)
 	out := t.TempDir()
 	if err := runGuides(out); err != nil {
 		t.Fatalf("runGuides: %v", err)
 	}
 
-	// Curated: people-search + background-check get guides; marketing does not.
+	// people-search and a researched background-check get guides; marketing does not.
 	guides := readGuides(t, out)
 	if _, ok := guides["acme"]; !ok {
 		t.Error("acme has no guide")
@@ -78,6 +86,20 @@ func TestRunGuidesData(t *testing.T) {
 	}
 	if _, ok := guides["globex-ads"]; ok {
 		t.Error("marketing broker should not get a guide")
+	}
+	if _, ok := guides["thin-bureau"]; ok {
+		t.Error("an unresearched bureau shares the credit-bureaus page")
+	}
+	var shared struct{ Merged []mergedEntry }
+	raw0, err := os.ReadFile(filepath.Join(out, "guides.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := json.Unmarshal(raw0, &shared); err != nil {
+		t.Fatal(err)
+	}
+	if m := shared.Merged; len(m) != 1 || m[0].Page != "credit-bureaus" || m[0].Where != "Latvia" || !slices.Equal(m[0].Langs, []string{"lv"}) {
+		t.Errorf("merged = %+v", m)
 	}
 
 	acme := guides["acme"]
@@ -114,8 +136,8 @@ func TestRunGuidesData(t *testing.T) {
 			t.Errorf("%s publishes a broker's notes", f)
 		}
 	}
-	if len(dir.Brokers) != 3 {
-		t.Fatalf("directory has %d entries, want 3", len(dir.Brokers))
+	if len(dir.Brokers) != 4 {
+		t.Fatalf("directory has %d entries, want 4", len(dir.Brokers))
 	}
 	byID := map[string]bool{}
 	for _, e := range dir.Brokers {
@@ -194,12 +216,14 @@ func TestGuidesLetterScope(t *testing.T) {
     email: info@ch.example
     region: eu
     category: financial-b2b
+    guide: true
     countries: [CH]
   - id: de-only
     name: DE Bureau
     email: info@de.example
     region: eu
     category: financial-b2b
+    guide: true
     countries: [DE]
   - id: anywhere
     name: Anywhere Co
