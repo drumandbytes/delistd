@@ -1554,10 +1554,14 @@ brokers:
       category: marketing
     - id: delivrai
       name: Delivr.Ai Inc
-      email: support@delivr.ai
+      email: privacy@delivr.ai
       website: https://www.delivr.ai/
       region: us
       category: marketing
+      notes: 'Checked 2026-12-23: https://delivr.ai/privacy offers email, a form and a toll-free number for requests; privacy@delivr.ai is the request address.'
+      sources:
+        - https://delivr.ai/privacy
+      researched: "2026-12-23"
     - id: demandbase
       name: Demandbase
       email: privacy@demandbase.com
@@ -2059,11 +2063,15 @@ brokers:
       category: marketing
     - id: getemails
       name: GETEMAILS LLC
-      email: support@getemails.com
+      email: ""
       website: https://www.getemails.com/
       opt_out_url: https://app.retention.com/optout/
       region: us
       category: marketing
+      notes: 'Checked 2026-12-23: https://retention.com/privacy-policy/ offers a web form and a toll-free number for requests; support@retention.com is for questions only. No email is sent.'
+      sources:
+        - https://retention.com/privacy-policy/
+      researched: "2026-12-23"
     - id: giant-partners
       name: Giant Partners
       email: compliancesupport@giantpartners.com
@@ -2507,11 +2515,15 @@ brokers:
       notes: 'SWEEP 2026-09-12: Registered CA data broker selling B2B contact/intent data; third-party trackers list privacy@intentmacro.com as the official opt-out contact rather than the personal paul@intentmacro.com currently on file. (source: https://www.optery.com/data-brokers/intentmacro/)'
     - id: intentsify
       name: INTENTSIFY LLC
-      email: privacy@intentsify.io
+      email: ""
       website: https://www.intentsify.io/
       opt_out_url: https://app.intentsify.io/opt-out
       region: us
       category: marketing
+      notes: 'Checked 2026-12-23: https://intentsify.io/privacy-policy/consumer-data-privacy-policy/ takes requests by web form or phone; its address is a fallback and for Shine the Light requests only. No email is sent.'
+      sources:
+        - https://intentsify.io/privacy-policy/consumer-data-privacy-policy/
+      researched: "2026-12-23"
     - id: interactive-data
       name: INTERACTIVE DATA LLC
       email: legal.compliance@ididata.com
@@ -4036,11 +4048,15 @@ brokers:
       notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights (https://rhetorik.com/privacy-policy/).'
     - id: rich-media
       name: Rich Media LLC
-      email: privacy@richmediallc.com
+      email: ""
       website: https://www.richmediallc.com/
-      opt_out_url: https://richmediallc.com/do-not-sell-my-personal-information/
+      opt_out_url: https://privacy.richmediallc.com/
       region: us
       category: marketing
+      notes: 'Checked 2026-12-23: https://richmediallc.com/privacy-policy/ takes requests through its online form or by phone. No email is sent.'
+      sources:
+        - https://richmediallc.com/privacy-policy/
+      researched: "2026-12-23"
     - id: riv-data
       name: Riv Data Corp.
       email: dataprotectionofficer@carpe.io
