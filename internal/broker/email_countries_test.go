@@ -3,7 +3,10 @@
 
 package broker
 
-import "testing"
+import (
+	"slices"
+	"testing"
+)
 
 func TestEmailCountries(t *testing.T) {
 	b := Broker{ID: "x", Email: "a@example.com", OptOutURL: "https://example.com/optout", EmailCountries: []string{"LV", "DE"}}
@@ -26,5 +29,13 @@ func TestSpokeoEmailIsEUOnly(t *testing.T) {
 	b := db.FindByID("spokeo")
 	if b == nil || b.For("LV").Email == "" || b.For("US").Email != "" {
 		t.Fatalf("spokeo = %+v, want an email for LV and none for US", b)
+	}
+}
+
+func TestEmailCountriesProblems(t *testing.T) {
+	b := Broker{Name: "X", EmailCountries: []string{"lv"}}
+	want := `email_countries entry is not an upper-case ISO 3166-1 alpha-2 code: "lv"`
+	if got := b.Problems(); !slices.Contains(got, want) {
+		t.Errorf("Problems() = %q, want %q", got, want)
 	}
 }
