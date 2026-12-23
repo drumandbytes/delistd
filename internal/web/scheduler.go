@@ -75,13 +75,16 @@ func (s *Server) startCycle() bool {
 	s.cycleRunning = true
 	s.cycleMu.Unlock()
 
+	// resolved before the goroutine: a test that restores its stub early would
+	// otherwise get the test binary, which re-runs the whole suite
+	exe, err := cycleExecutable()
+
 	go func() {
 		defer func() {
 			s.cycleMu.Lock()
 			s.cycleRunning = false
 			s.cycleMu.Unlock()
 		}()
-		exe, err := cycleExecutable()
 		if err != nil {
 			log.Printf("Automatic run: can't find the delistd binary: %v", err)
 			return
