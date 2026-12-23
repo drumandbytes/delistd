@@ -14,6 +14,7 @@ import (
 	"github.com/drumandbytes/delistd/internal/config"
 	"github.com/drumandbytes/delistd/internal/email"
 	"github.com/drumandbytes/delistd/internal/history"
+	"github.com/drumandbytes/delistd/internal/smtptest"
 )
 
 const phoneID = "6d9f1f2e-7c34-4b4e-9a53-0c1f2d3e4a5b"
@@ -159,6 +160,24 @@ func TestSendOnceAndNoLeak(t *testing.T) {
 	cfg.Options.DryRun = true
 	if _, err := Send(context.Background(), cfg, store, fs, np, d); err == nil {
 		t.Error("sent in dry-run")
+	}
+}
+
+func TestLostFinalReplyKeepsTheSlot(t *testing.T) {
+	cfg, store, np, b := setup(t)
+	d, err := Plan(store, np, asking(), b, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	relay := smtptest.Start(t)
+	relay.AfterData("")
+	ec := relay.Email("me@example.org")
+	_, err = Send(context.Background(), cfg, store, email.NewSMTPSender(ec.SMTP, ec.From), np, d)
+	if err == nil || strings.Count(err.Error(), "Sent folder") != 1 || !strings.Contains(err.Error(), "--reset") {
+		t.Errorf("lost reply: %v", err)
+	}
+	if _, err := Send(context.Background(), cfg, store, &fakeSender{}, np, d); !errors.Is(err, history.ErrAdIDReplySent) {
+		t.Errorf("retry after a lost reply: %v", err)
 	}
 }
 

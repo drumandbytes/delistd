@@ -13,6 +13,16 @@
     hx-swap="innerHTML"
     hx-prompt="Mark the last request to this broker as bounced? It will be retried on the next send. You can add a short note, or leave it empty."
     title="The email bounced: record it as failed so it's retried">bounced?</button>
+{{else if eq .Status "unconfirmed"}}
+<span class="badge badge-warning">
+    May have been sent
+</span>
+<button class="hover:text-primary hover:underline ml-1 text-muted text-xs"
+    hx-post="/api/brokers/{{.ID}}/mark-bounced"
+    hx-target="#status-{{.ID}}"
+    hx-swap="innerHTML"
+    hx-prompt="Is it missing from your Sent folder? This records the send as failed, so it is retried on the next send. You can add a short note, or leave it empty."
+    title="Not in your Sent folder: record it as failed so it's retried">not sent?</button>
 {{else if eq .Status "failed"}}
 <span class="badge badge-error">
     Failed

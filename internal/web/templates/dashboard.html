@@ -78,7 +78,7 @@
             {{range .RecentHistory}}
             <li>
                 <span class="min-w-0"><span class="font-medium text-primary truncate">{{.BrokerName}}</span> <span class="ml-2 text-muted text-sm">{{formatDate .SentAt}}</span></span>
-                {{if eq .Status "sent"}}<span class="badge badge-success">Sent</span>{{else}}<span class="badge badge-error">Failed</span>{{end}}
+                {{if eq .Status "sent"}}<span class="badge badge-success">Sent</span>{{else if eq .Status "unconfirmed"}}<span class="badge badge-warning">May have been sent</span>{{else}}<span class="badge badge-error">Failed</span>{{end}}
             </li>
             {{end}}
         </ul>

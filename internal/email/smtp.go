@@ -71,6 +71,9 @@ func (s *SMTPSender) Send(ctx context.Context, msg Message) Result {
 
 	raw := []byte(formatMessage(msg, messageID, time.Now()))
 	if err := s.transact(ctx, auth, from.Address, to.Address, raw, s.config.TLS()); err != nil {
+		if errors.Is(err, errNoReply) {
+			return Result{Uncertain: true, MessageID: messageID, Error: errors.New(noReplyText)}
+		}
 		return fail(sanitizeSMTPError(err, s.config.Host))
 	}
 	return Result{Success: true, MessageID: messageID}
@@ -150,6 +153,12 @@ const (
 	authFailedText   = "SMTP authentication failed"
 	authNeedsTLSText = "SMTP auth requires TLS"
 )
+
+// errNoReply marks a letter that was handed over in full with no reply to say
+// whether the server took it (RFC 1047). It must not be retried on its own.
+var errNoReply = errors.New("no reply after the message")
+
+const noReplyText = "no reply from the SMTP server after the message: check your Sent folder"
 
 // errAuth marks a failure of the AUTH step. Auth failures are classified by
 // step and reply code, not by text: a broker's "550 not authorized" at RCPT
@@ -352,6 +361,11 @@ func (s *SMTPSender) transact(ctx context.Context, auth smtp.Auth, from, to stri
 		return fmt.Errorf("message write failed: %w", err)
 	}
 	if err := w.Close(); err != nil {
+		// a 4xx or 5xx is a definite no; anything else is a lost reply
+		var tp *textproto.Error
+		if !errors.As(err, &tp) {
+			return fmt.Errorf("%w: %w", errNoReply, err)
+		}
 		return fmt.Errorf("message finalization failed: %w", err)
 	}
 	// The server accepted the mail at Close; a failed QUIT must not turn that

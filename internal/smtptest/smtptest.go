@@ -21,6 +21,7 @@ type Relay struct {
 	mu       sync.Mutex
 	rejected map[string]bool
 	authFail bool
+	dataEnd  *string // overrides the answer to the end of DATA
 	got      []string
 	senders  []string
 	data     []string
@@ -59,6 +60,13 @@ func (r *Relay) FailAuth() {
 	r.mu.Lock()
 	defer r.mu.Unlock()
 	r.authFail = true
+}
+
+// AfterData sets the answer to the end of DATA; "" hangs up without one.
+func (r *Relay) AfterData(line string) {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	r.dataEnd = &line
 }
 
 // Recipients lists every accepted RCPT TO, in order.
@@ -143,8 +151,16 @@ func (r *Relay) serve(conn net.Conn) {
 			}
 			r.mu.Lock()
 			r.data = append(r.data, msg.String())
+			end := r.dataEnd
 			r.mu.Unlock()
-			reply("250 queued")
+			switch {
+			case end == nil:
+				reply("250 queued")
+			case *end == "":
+				return
+			default:
+				reply(*end)
+			}
 		case strings.HasPrefix(up, "QUIT"):
 			reply("221 bye")
 			return

@@ -101,12 +101,18 @@ func (s *Server) handleAPISendOne(w http.ResponseWriter, r *http.Request) {
 	}
 	if err := s.recordSend(record); err != nil {
 		// 409, not 5xx: htmx only swaps 4xx here, and an unseen message invites a second click
-		writeFragment(w, http.StatusConflict, `<span class="text-error">The email was sent but could not be saved to history. Do not send it again.</span>`)
+		msg := "The email was sent but could not be saved to history. Do not send it again."
+		if record.Status == history.StatusUnconfirmed {
+			msg = maybeSentNotRecordedMsg
+		}
+		writeFragment(w, http.StatusConflict, `<span class="text-error">`+msg+`</span>`)
 		return
 	}
 
 	if record.Status == history.StatusSent {
 		_, _ = w.Write([]byte(`<span class="badge badge-success">Sent</span>`))
+	} else if record.Status == history.StatusUnconfirmed {
+		_, _ = fmt.Fprintf(w, `<span class="badge badge-warning" title="%s">May have been sent</span>`, template.HTMLEscapeString(record.Error))
 	} else {
 		_, _ = fmt.Fprintf(w, `<span class="text-error" title="%s">Failed</span>`, template.HTMLEscapeString(record.Error))
 	}
@@ -404,9 +410,16 @@ func (s *Server) processSendJob(job *Job, toSend []BrokerWithStatus, sender *ema
 		Before:      func(_ int, b broker.Broker, sent, failed int) { job.Update(sent, failed, b.Name, b.ID) },
 		After: func(a email.Attempt) {
 			job.Update(a.Sent, a.Failed, a.Broker.Name, a.Broker.ID)
+			if a.Record != nil && a.Record.Status == history.StatusUnconfirmed {
+				job.AddUnconfirmed()
+			}
 			if a.RecordErr != nil {
 				// Unrecorded sends would be repeated next run: stop now.
-				job.StopWithError("history", fmt.Sprintf("Stopped: could not save the send to %s in the history (%v). It was sent, so don't resend it.", a.Broker.Name, a.RecordErr))
+				went := "It was sent"
+				if a.Record.Status == history.StatusUnconfirmed {
+					went = "It may have been sent"
+				}
+				job.StopWithError("history", fmt.Sprintf("Stopped: could not save the send to %s in the history (%v). %s, so don't resend it.", a.Broker.Name, a.RecordErr, went))
 				stop()
 			}
 		},

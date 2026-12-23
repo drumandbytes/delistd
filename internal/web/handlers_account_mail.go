@@ -19,7 +19,10 @@ import (
 	"github.com/go-chi/chi/v5"
 )
 
-const sentNotRecordedMsg = "Sent. The history could not be saved; do not send it again."
+const (
+	sentNotRecordedMsg      = "Sent. The history could not be saved; do not send it again."
+	maybeSentNotRecordedMsg = "It may have been sent, but the history could not be saved; do not send it again."
+)
 
 // accountMailPage renders the composer. A refusal from accountmail.Check is
 // shown on the page instead of the form; the latest request and its replies
@@ -37,7 +40,7 @@ func (s *Server) accountMailPage(w http.ResponseWriter, r *http.Request, platfor
 		return
 	}
 	data := map[string]interface{}{"Title": plat.Name + " - deletion email", "Platform": plat, "Error": sendErr}
-	if sendErr == sentNotRecordedMsg {
+	if sendErr == sentNotRecordedMsg || sendErr == maybeSentNotRecordedMsg {
 		data["Error"] = ""
 		data["Blocked"] = sendErr
 		s.renderWithCSRF(w, r, "accounts/email.html", data)
@@ -103,6 +106,7 @@ func (s *Server) handleAccountEmailSend(w http.ResponseWriter, r *http.Request) 
 		s.accountMailPage(w, r, id, subject, body, "Subject and message can't be empty, and the subject is one line.")
 		return
 	}
+	var rec *history.AccountRequest
 	if r.FormValue("action") == "mark" {
 		_, err = accountmail.MarkSent(cfg, store, np, p, subject, body)
 	} else {
@@ -116,11 +120,15 @@ func (s *Server) handleAccountEmailSend(w http.ResponseWriter, r *http.Request) 
 		}
 		ctx, cancel := context.WithTimeout(r.Context(), 30*time.Second)
 		defer cancel()
-		_, err = accountmail.Send(ctx, cfg, store, email.NewSMTPSender(cfg.EmailForProfile(np).SMTP, cfg.EmailForProfile(np).From), np, p, subject, body)
+		rec, err = accountmail.Send(ctx, cfg, store, email.NewSMTPSender(cfg.EmailForProfile(np).SMTP, cfg.EmailForProfile(np).From), np, p, subject, body)
 	}
 	if errors.Is(err, email.ErrSentNotRecorded) {
 		// it went out: show the notice in place of the form so it can't be sent twice
-		s.accountMailPage(w, r, id, "", "", sentNotRecordedMsg)
+		msg := sentNotRecordedMsg
+		if rec != nil && rec.Status == string(history.StatusUnconfirmed) {
+			msg = maybeSentNotRecordedMsg
+		}
+		s.accountMailPage(w, r, id, "", "", msg)
 		return
 	}
 	if err != nil {

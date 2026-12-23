@@ -22,7 +22,7 @@ type AccountRequest struct {
 	Body       string
 	MessageID  string // our Message-ID; empty for a request sent by hand
 	Method     string // AccountMailSMTP or AccountMailManual
-	Status     string // "sent" or "failed"
+	Status     string // "sent", "unconfirmed" or "failed"
 	Error      string
 	SentAt     time.Time
 	ReplyType  string // type of the latest reply, empty while waiting
@@ -151,7 +151,7 @@ func (s *Store) AccountRequests(profileID string) (map[string]AccountRequest, er
 // SentAccountRequests is AccountRequests limited to requests that went out,
 // so a failed retry doesn't hide the cooldown or the replies.
 func (s *Store) SentAccountRequests(profileID string) (map[string]AccountRequest, error) {
-	return s.accountRequestsWhere(profileID, `r.profile_id = ? AND r.status = 'sent'`)
+	return s.accountRequestsWhere(profileID, `r.profile_id = ? AND r.status IN ('sent', 'unconfirmed')`)
 }
 
 func (s *Store) accountRequestsWhere(profileID, where string) (map[string]AccountRequest, error) {
@@ -169,13 +169,13 @@ func (s *Store) accountRequestsWhere(profileID, where string) (map[string]Accoun
 // SentAccountRequestsSince lists sent requests of every profile, for matching
 // replies in a shared inbox.
 func (s *Store) SentAccountRequestsSince(since time.Time) ([]AccountRequest, error) {
-	return scanAccountRequests(s, `r.status = 'sent' AND r.sent_at >= ?`, since.UTC())
+	return scanAccountRequests(s, `r.status IN ('sent', 'unconfirmed') AND r.sent_at >= ?`, since.UTC())
 }
 
 // AccountReplies lists the replies to one profile's latest sent request for a platform.
 func (s *Store) AccountReplies(profileID, platformID string) ([]AccountReply, error) {
 	rows, err := s.query(`SELECT p.id, p.request_id, p.message_id, p.from_addr, p.subject, p.body, p.type, p.confirm_url, p.form_url, p.received_at
-		FROM account_replies p WHERE p.request_id = (SELECT MAX(id) FROM account_requests WHERE profile_id = ? AND platform_id = ? AND status = 'sent')
+		FROM account_replies p WHERE p.request_id = (SELECT MAX(id) FROM account_requests WHERE profile_id = ? AND platform_id = ? AND status IN ('sent', 'unconfirmed'))
 		ORDER BY p.received_at, p.id`, normalizeProfileID(profileID), platformID)
 	if err != nil {
 		return nil, err
@@ -207,7 +207,7 @@ func (s *Store) AddAccountReplyIfNew(p *AccountReply) (bool, error) {
 
 func (s *Store) countAccountRequestsSince(profileID string, since time.Time) (int, error) {
 	var n int
-	err := s.queryRow(`SELECT COUNT(*) FROM account_requests WHERE profile_id = ? AND status = 'sent' AND method = ? AND sent_at >= ?`,
+	err := s.queryRow(`SELECT COUNT(*) FROM account_requests WHERE profile_id = ? AND status IN ('sent', 'unconfirmed') AND method = ? AND sent_at >= ?`,
 		normalizeProfileID(profileID), AccountMailSMTP, since.UTC()).Scan(&n)
 	return n, err
 }

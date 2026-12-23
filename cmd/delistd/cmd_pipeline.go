@@ -56,6 +56,9 @@ func runPipelineStatus() error {
 
 	fmt.Println("📊 Pipeline Stage Breakdown:")
 	fmt.Printf("  📧 Email sent:            %d\n", pipelineStats[history.PipelineEmailSent])
+	if n := pipelineStats[history.PipelineUnconfirmed]; n > 0 {
+		fmt.Printf("  ❓ May have been sent:     %d\n", n)
+	}
 	fmt.Printf("  ⏳ Awaiting response:     %d\n", pipelineStats[history.PipelineAwaitingResponse])
 	fmt.Printf("  📝 Form required:         %d\n", pipelineStats[history.PipelineFormRequired])
 	fmt.Printf("  ✏️  Form filled:           %d\n", pipelineStats[history.PipelineFormFilled])

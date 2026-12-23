@@ -15,7 +15,15 @@ const (
 	StatusSent    Status = "sent"
 	StatusFailed  Status = "failed"
 	StatusPending Status = "pending"
+	// StatusUnconfirmed: the whole letter went out but the server's answer
+	// never arrived. It counts as sent for waits and the daily cap, but not as
+	// proof of sending.
+	StatusUnconfirmed Status = "unconfirmed"
 )
+
+// MayHaveGone reports whether the letter can be at the recipient, so it must
+// not be sent again unasked.
+func (s Status) MayHaveGone() bool { return s == StatusSent || s == StatusUnconfirmed }
 
 // DefaultProfileID mirrors config.DefaultProfileID (importing config would
 // make a cycle). Rows from before profiles existed belong to it.
@@ -25,7 +33,10 @@ const DefaultProfileID = "default"
 type PipelineStatus string
 
 const (
-	PipelineEmailSent            PipelineStatus = "email_sent"
+	PipelineEmailSent PipelineStatus = "email_sent"
+	// PipelineUnconfirmed is never stored: LatestRequests reports it for an
+	// unconfirmed send still at the first stage, so it isn't counted as sent.
+	PipelineUnconfirmed          PipelineStatus = "unconfirmed"
 	PipelineAwaitingResponse     PipelineStatus = "awaiting_response"
 	PipelineFormRequired         PipelineStatus = "form_required"
 	PipelineFormFilled           PipelineStatus = "form_filled"

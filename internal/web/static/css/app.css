@@ -97,6 +97,7 @@ summary { min-height: 24px; }
 .badge { display: inline-flex; max-width: 100%; text-align: start; align-items: center; gap: 6px; padding: 2px 8px; font-size: var(--fs-caption); font-weight: 500; border-radius: var(--radius-sm); background: var(--bg-elevated); color: var(--text-secondary); }
 .badge-success { background: color-mix(in oklab, var(--success) 14%, transparent); color: var(--success); }
 
+.badge-warning { background: color-mix(in oklab, var(--warning) 16%, transparent); color: var(--warning); }
 .badge-error { background: color-mix(in oklab, var(--error) 14%, transparent); color: var(--error); }
 .badge-neutral { background: var(--bg-elevated); color: var(--text-secondary); }
 

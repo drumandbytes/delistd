@@ -93,9 +93,10 @@ func Person(np config.NamedProfile, login string) social.Person {
 }
 
 // Send mails subject and body to the entry's verified address (the
-// recipient can't be changed) and records the request, sent or failed.
-// A failed send is returned as an error and also stored. A send that went out
-// but could not be recorded returns the record and email.ErrSentNotRecorded.
+// recipient can't be changed) and records the request: sent, failed or
+// unconfirmed. The last two are returned as errors and also stored. A send that
+// went out, or may have, but could not be recorded returns the record and
+// email.ErrSentNotRecorded.
 func Send(ctx context.Context, cfg *config.Config, store *history.Store, sender email.Sender, np config.NamedProfile, p social.Platform, subject, body string) (*history.AccountRequest, error) {
 	if cfg.Options.DryRun {
 		return nil, errors.New("sending is disabled while options.dry_run is true")
@@ -123,12 +124,18 @@ func Send(ctx context.Context, cfg *config.Config, store *history.Store, sender 
 		MessageID: res.MessageID, Method: history.AccountMailSMTP, Status: "sent", SentAt: time.Now()}
 	if !res.Success {
 		rec.Status, rec.Error = "failed", "unknown error"
+		if res.Uncertain {
+			rec.Status = string(history.StatusUnconfirmed)
+		}
 		if res.Error != nil {
 			rec.Error = res.Error.Error()
 		}
 	}
 	err := addWithRetry(store, rec)
-	if !res.Success {
+	// ponytail: an unconfirmed send that cannot be stored is held in memory only
+	definitelyNotSent := !res.Success && !res.Uncertain
+	// an unconfirmed send that was stored is still an error to the caller
+	if definitelyNotSent || (!res.Success && err == nil) {
 		return rec, errors.New(rec.Error) // the send failure matters more than a lost failure row
 	}
 	if err != nil {
@@ -137,8 +144,10 @@ func Send(ctx context.Context, cfg *config.Config, store *history.Store, sender 
 		unrecordedMu.Lock()
 		unrecorded[np.ID+"\x00"+p.ID] = rec.SentAt
 		unrecordedMu.Unlock()
-		if jerr := store.JournalUnrecordedAccount(rec); jerr != nil {
-			log.Printf("could not journal the unrecorded send to %s: %v", p.ID, jerr)
+		if res.Success {
+			if jerr := store.JournalUnrecordedAccount(rec); jerr != nil {
+				log.Printf("could not journal the unrecorded send to %s: %v", p.ID, jerr)
+			}
 		}
 		return rec, fmt.Errorf("%w: %w", email.ErrSentNotRecorded, err)
 	}

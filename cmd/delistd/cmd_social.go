@@ -320,7 +320,9 @@ func runSocialMarks(args []string, mark string, mine bool) error {
 			n++
 			line := fmt.Sprintf("  %-32s %-8s %s", pl.ID, st, pl.Name)
 			if r, ok := reqs[pl.ID]; ok {
-				if r.ReplyType == "" {
+				if r.ReplyType == "" && r.Status == string(history.StatusUnconfirmed) {
+					line += "  (email " + r.SentAt.Format("2 Jan") + " may have been sent, check your Sent folder)"
+				} else if r.ReplyType == "" {
 					line += "  (emailed " + r.SentAt.Format("2 Jan") + ", waiting for a reply)"
 				} else {
 					line += "  (reply: " + r.ReplyType + ")"
@@ -408,8 +410,12 @@ func runSocialEmail(cmd *cobra.Command, id, login string, send, sent bool) error
 		}
 		ctx, cancel := context.WithTimeout(cmd.Context(), 30*time.Second)
 		defer cancel()
-		if _, err := accountmail.Send(ctx, cfg, store, email.NewSMTPSender(from.SMTP, from.From), np, p, draft.Subject, draft.Body); errors.Is(err, email.ErrSentNotRecorded) {
-			fmt.Fprintln(os.Stderr, "Warning: sent. The history could not be saved; do not send it again.")
+		if rec, err := accountmail.Send(ctx, cfg, store, email.NewSMTPSender(from.SMTP, from.From), np, p, draft.Subject, draft.Body); errors.Is(err, email.ErrSentNotRecorded) {
+			went := "sent"
+			if rec.Status == string(history.StatusUnconfirmed) {
+				went = "it may have been sent"
+			}
+			fmt.Fprintf(os.Stderr, "Warning: %s. The history could not be saved; do not send it again.\n", went)
 			return nil
 		} else if err != nil {
 			return err

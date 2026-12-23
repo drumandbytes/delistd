@@ -34,10 +34,12 @@ type Job struct {
 	ProfileID string    `json:"profile_id"`
 	Status    JobStatus `json:"status"`
 
-	Total    int `json:"total"`
-	Sent     int `json:"sent"`
-	Failed   int `json:"failed"`
-	Progress int `json:"progress"` // percent of Total handled
+	Total  int `json:"total"`
+	Sent   int `json:"sent"`
+	Failed int `json:"failed"`
+	// Unconfirmed is the part of Failed that may have been sent.
+	Unconfirmed int `json:"unconfirmed,omitempty"`
+	Progress    int `json:"progress"` // percent of Total handled
 
 	CurrentBroker   string `json:"current_broker"`
 	CurrentBrokerID string `json:"current_broker_id"`
@@ -74,6 +76,11 @@ func (j *Job) Update(sent, failed int, broker, brokerID string) {
 			j.Progress = (sent + failed) * 100 / j.Total
 		}
 	})
+}
+
+// AddUnconfirmed counts a send that may have gone out.
+func (j *Job) AddUnconfirmed() {
+	j.locked(func() { j.Unconfirmed++ })
 }
 
 // finish stamps the end time and clears the broker being worked on.

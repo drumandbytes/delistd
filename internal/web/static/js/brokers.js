@@ -52,11 +52,14 @@
             </div>`;
     }
 
+    // sends with no final reply from the mail server, shown apart from failures
+    const maybeSent = job => job.unconfirmed ? ` ${t('May have been sent')}: ${job.unconfirmed}` : '';
+
     function showProgress(job) {
         if ($('current-broker')) $('current-broker').textContent = job.current_broker ? t('Sending to: {}', job.current_broker) : '';
         if ($('progress-bar')) $('progress-bar').style.width = job.progress + '%';
         if ($('progress-text')) {
-            $('progress-text').textContent = t('{} of {} complete ({} sent, {} failed)', job.sent + job.failed, job.total, job.sent, job.failed);
+            $('progress-text').textContent = t('{} of {} complete ({} sent, {} failed)', job.sent + job.failed, job.total, job.sent, job.failed - (job.unconfirmed || 0)) + maybeSent(job);
         }
     }
 
@@ -122,7 +125,7 @@
             const cancelled = job.status === 'cancelled';
             showMessage(`
                 <div class="alert ${cancelled ? 'alert-warning' : 'alert-success'} px-4 py-3 rounded">
-                    <strong>${esc(cancelled ? t('Cancelled!') : t('Complete!'))}</strong> ${esc(t('Sent {} emails ({} failed).', job.sent, job.failed))}
+                    <strong>${esc(cancelled ? t('Cancelled!') : t('Complete!'))}</strong> ${esc(t('Sent {} emails ({} failed).', job.sent, job.failed - (job.unconfirmed || 0)) + maybeSent(job))}
                     <a href="/brokers" class="underline ml-2">${esc(t('Refresh page'))}</a>
                 </div>`);
         }

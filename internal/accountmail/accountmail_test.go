@@ -14,6 +14,7 @@ import (
 	"github.com/drumandbytes/delistd/internal/config"
 	"github.com/drumandbytes/delistd/internal/email"
 	"github.com/drumandbytes/delistd/internal/history"
+	"github.com/drumandbytes/delistd/internal/smtptest"
 )
 
 type fakeSender struct {
@@ -108,6 +109,22 @@ func TestCooldownSurvivesFailedRetry(t *testing.T) {
 	}
 	if _, err := Send(context.Background(), cfg, store, &fakeSender{}, np, p, "S", "B"); err == nil {
 		t.Error("Send went through inside the cooldown")
+	}
+}
+
+func TestLostFinalReplyStartsTheCooldown(t *testing.T) {
+	cfg, store, np := setup(t)
+	_ = store.SetAccountMark(np.ID, "kick", history.AccountHave)
+	p, _ := Check(cfg, store, np, "kick")
+	relay := smtptest.Start(t)
+	relay.AfterData("")
+	ec := relay.Email("me@example.org")
+	rec, err := Send(context.Background(), cfg, store, email.NewSMTPSender(ec.SMTP, ec.From), np, p, "S", "B")
+	if err == nil || rec.Status != string(history.StatusUnconfirmed) {
+		t.Fatalf("got %+v, %v", rec, err)
+	}
+	if _, err := Check(cfg, store, np, "kick"); err == nil {
+		t.Error("a second email is allowed after a lost reply")
 	}
 }
 
