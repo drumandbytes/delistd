@@ -142,6 +142,20 @@ func TestPrivacyAUFollowUp(t *testing.T) {
 	}
 }
 
+// The OAIC complaint says, when no follow-up went out, that the request asked
+// the company to treat it as a complaint (s 40(1A)). Keep the letter true to that.
+func TestPrivacyAURequestInvitesComplaint(t *testing.T) {
+	e, _ := NewEngine()
+	p := config.Profile{FirstName: "Jane", LastName: "Roe", Email: "jane@example.com", Country: "AU"}
+	m, err := e.Render("privacyau", p, broker.Broker{Name: "Acme"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(m.Body, "treat this letter as my complaint to you") {
+		t.Errorf("request no longer asks to be treated as a complaint:\n%s", m.Body)
+	}
+}
+
 func TestFollowUpHonorsMinimal(t *testing.T) {
 	e, _ := NewEngine()
 	p := config.Profile{FirstName: "Jane", LastName: "Doe", Email: "jane@example.org", Country: "DE", AdditionalEmails: []string{"other@example.org"}, NameVariants: []string{"J. Doe"}}

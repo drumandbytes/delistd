@@ -156,7 +156,8 @@ func NewData(r *evidence.EvidenceReport, b evidence.BrokerEvidence, now time.Tim
 // Warnings says what to know or fix before sending: the Japanese PPC takes
 // complaints by phone only, some authorities require a postal address, and the
 // KVKK takes a complaint within 30 days of the controller's answer and 60 days
-// of the application, and the OAIC wants a complaint to the company first. Empty means nothing to say. The strings are English
+// of the application, and the OAIC wants a complaint to the company first.
+// Empty means nothing to say. The strings are English
 // catalog keys (the authority name is the one free slot), so the web UI can
 // translate each part.
 func Warnings(r *evidence.EvidenceReport) []string {
