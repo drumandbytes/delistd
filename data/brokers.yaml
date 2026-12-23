@@ -1854,11 +1854,15 @@ brokers:
       category: marketing
     - id: ekata
       name: Ekata, Inc.
-      email: privacysupport@ekata.com
+      email: ekataprivacyanddataprotection@mastercard.com
       website: https://www.ekata.com/
       opt_out_url: https://www.mastercard.us/public/my-data/dgr-public/personal-data-request.html?locale=en-us&region=NAM#/ekata/request/personalinfo
       region: us
       category: marketing
+      notes: 'Checked 2026-12-23: the Mastercard Identity (Ekata) notice effective June 9, 2026 names this address for exercising rights; it also asks people to contact the Ekata customer that supplied their data.'
+      sources:
+        - https://www.mastercard.com/global/en/identity-privacy-policy.html
+      researched: "2026-12-23"
     - id: electronic-voice-services
       name: ELECTRONIC VOICE SERVICES Inc
       email: richard@evs7.com
