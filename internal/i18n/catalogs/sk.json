@@ -870,5 +870,8 @@
   "Keep my own choice:": "Ponechať moju voľbu:",
   "For {}: {} brokers in the whole list, {} that handle European or worldwide data.": "Pre {}: {} sprostredkovateľov v celom zozname, z toho {} pracuje s európskymi alebo celosvetovými údajmi.",
   "Not all of them hold your data, and a sent email cannot be taken back.": "Nie všetci majú vaše údaje a odoslaný e-mail sa nedá vziať späť.",
-  "What gets sent": "Čo sa odosiela"
+  "What gets sent": "Čo sa odosiela",
+  "A shorter list of data brokers whose contact address has been checked. You can switch to the full list later in Settings.": "Kratší zoznam sprostredkovateľov údajov s overenou kontaktnou adresou. Na úplný zoznam môžete neskôr prejsť v nastaveniach.",
+  "Start small: email only the verified list ({} European and worldwide, {} in all)": "Začnite v malom: len overený zoznam ({} európskych a celosvetových, spolu {})",
+  "Start small: email only the verified list ({} companies)": "Začnite v malom: len overený zoznam ({} firiem)"
 }

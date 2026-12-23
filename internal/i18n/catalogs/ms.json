@@ -870,5 +870,8 @@
   "Keep my own choice:": "Kekalkan pilihan saya:",
   "For {}: {} brokers in the whole list, {} that handle European or worldwide data.": "Untuk {}: {} broker dalam keseluruhan senarai, {} daripadanya mengendalikan data Eropah atau seluruh dunia.",
   "Not all of them hold your data, and a sent email cannot be taken back.": "Bukan semuanya menyimpan data anda, dan e-mel yang telah dihantar tidak boleh ditarik balik.",
-  "What gets sent": "Apa yang dihantar"
+  "What gets sent": "Apa yang dihantar",
+  "A shorter list of data brokers whose contact address has been checked. You can switch to the full list later in Settings.": "Senarai broker data yang lebih pendek dengan alamat hubungan yang telah disemak. Anda boleh bertukar kepada senarai penuh kemudian dalam Tetapan.",
+  "Start small: email only the verified list ({} European and worldwide, {} in all)": "Mula secara kecil: hanya senarai disahkan ({} Eropah dan seluruh dunia, {} kesemuanya)",
+  "Start small: email only the verified list ({} companies)": "Mula secara kecil: hanya senarai disahkan ({} syarikat)"
 }

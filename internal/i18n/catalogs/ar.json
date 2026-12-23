@@ -870,5 +870,8 @@
   "Keep my own choice:": "الإبقاء على اختياري:",
   "For {}: {} brokers in the whole list, {} that handle European or worldwide data.": "بالنسبة إلى {}: {} وسيطاً في القائمة كاملة، منهم {} يتعاملون مع بيانات أوروبية أو عالمية.",
   "Not all of them hold your data, and a sent email cannot be taken back.": "لا يحتفظ جميعهم ببياناتك، ولا يمكن استرجاع رسالة بعد إرسالها.",
-  "What gets sent": "ما الذي يُرسل"
+  "What gets sent": "ما الذي يُرسل",
+  "A shorter list of data brokers whose contact address has been checked. You can switch to the full list later in Settings.": "قائمة أقصر من وسطاء البيانات الذين جرى التحقق من عنوان الاتصال بهم. يمكنك الانتقال إلى القائمة الكاملة لاحقاً من الإعدادات.",
+  "Start small: email only the verified list ({} European and worldwide, {} in all)": "ابدأ على نطاق صغير: أرسل إلى القائمة المتحقق منها فقط ({} أوروبية وعالمية، {} إجمالاً)",
+  "Start small: email only the verified list ({} companies)": "ابدأ على نطاق صغير: أرسل إلى القائمة المتحقق منها فقط ({} شركة)"
 }

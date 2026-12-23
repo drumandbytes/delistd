@@ -870,5 +870,8 @@
   "Keep my own choice:": "Säilytä oma valintani:",
   "For {}: {} brokers in the whole list, {} that handle European or worldwide data.": "{}: koko luettelossa {} välittäjää, joista {} käsittelee eurooppalaisia tai maailmanlaajuisia tietoja.",
   "Not all of them hold your data, and a sent email cannot be taken back.": "Kaikilla ei ole tietojasi, eikä lähetettyä sähköpostia voi perua.",
-  "What gets sent": "Mitä lähetetään"
+  "What gets sent": "Mitä lähetetään",
+  "A shorter list of data brokers whose contact address has been checked. You can switch to the full list later in Settings.": "Lyhyempi luettelo tiedonvälittäjistä, joiden yhteysosoite on tarkistettu. Voit siirtyä koko luetteloon myöhemmin asetuksista.",
+  "Start small: email only the verified list ({} European and worldwide, {} in all)": "Aloita pienesti: vain varmennettu luettelo ({} eurooppalaista ja maailmanlaajuista, yhteensä {})",
+  "Start small: email only the verified list ({} companies)": "Aloita pienesti: vain varmennettu luettelo ({} yritystä)"
 }

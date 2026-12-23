@@ -870,5 +870,8 @@
   "Keep my own choice:": "Zadrži moj izbor:",
   "For {}: {} brokers in the whole list, {} that handle European or worldwide data.": "Za {}: {} posrednika na cijelom popisu, od toga {} obrađuje europske ili svjetske podatke.",
   "Not all of them hold your data, and a sent email cannot be taken back.": "Nemaju svi vaše podatke, a poslana e-pošta ne može se povući.",
-  "What gets sent": "Što se šalje"
+  "What gets sent": "Što se šalje",
+  "A shorter list of data brokers whose contact address has been checked. You can switch to the full list later in Settings.": "Kraći popis posrednika podataka čija je kontaktna adresa provjerena. Na potpuni popis možete prijeći kasnije u postavkama.",
+  "Start small: email only the verified list ({} European and worldwide, {} in all)": "Krenite s malim: samo provjereni popis ({} europskih i svjetskih, ukupno {})",
+  "Start small: email only the verified list ({} companies)": "Krenite s malim: samo provjereni popis ({} tvrtki)"
 }

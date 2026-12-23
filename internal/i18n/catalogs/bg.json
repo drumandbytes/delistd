@@ -870,5 +870,8 @@
   "Keep my own choice:": "Запазване на моя избор:",
   "For {}: {} brokers in the whole list, {} that handle European or worldwide data.": "За {}: {} брокери в целия списък, от тях {} обработват европейски или световни данни.",
   "Not all of them hold your data, and a sent email cannot be taken back.": "Не всички съхраняват ваши данни, а изпратен имейл не може да бъде върнат.",
-  "What gets sent": "Какво се изпраща"
+  "What gets sent": "Какво се изпраща",
+  "A shorter list of data brokers whose contact address has been checked. You can switch to the full list later in Settings.": "По-кратък списък с брокери на данни, чийто адрес за контакт е проверен. По-късно можете да преминете към пълния списък от настройките.",
+  "Start small: email only the verified list ({} European and worldwide, {} in all)": "Започнете с малко: само проверения списък ({} европейски и световни, общо {})",
+  "Start small: email only the verified list ({} companies)": "Започнете с малко: само проверения списък ({} фирми)"
 }

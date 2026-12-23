@@ -870,5 +870,8 @@
   "Keep my own choice:": "Kendi seçimimi koru:",
   "For {}: {} brokers in the whole list, {} that handle European or worldwide data.": "{} için: tüm listede {} aracı, bunların {} tanesi Avrupa veya dünya çapında veri işliyor.",
   "Not all of them hold your data, and a sent email cannot be taken back.": "Hepsi verilerinizi tutmuyor ve gönderilen bir e-posta geri alınamaz.",
-  "What gets sent": "Neler gönderilir"
+  "What gets sent": "Neler gönderilir",
+  "A shorter list of data brokers whose contact address has been checked. You can switch to the full list later in Settings.": "İletişim adresi kontrol edilmiş veri aracılarından oluşan daha kısa bir liste. Daha sonra Ayarlar'dan tam listeye geçebilirsiniz.",
+  "Start small: email only the verified list ({} European and worldwide, {} in all)": "Küçük başlayın: yalnızca doğrulanmış listeye gönderin ({} Avrupa ve dünya geneli, toplam {})",
+  "Start small: email only the verified list ({} companies)": "Küçük başlayın: yalnızca doğrulanmış listeye gönderin ({} şirket)"
 }

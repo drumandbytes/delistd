@@ -870,5 +870,8 @@
   "Keep my own choice:": "Saját választásom megtartása:",
   "For {}: {} brokers in the whole list, {} that handle European or worldwide data.": "{}: a teljes listán {} adatkereskedő, ebből {} kezel európai vagy világméretű adatokat.",
   "Not all of them hold your data, and a sent email cannot be taken back.": "Nem mindegyik tárolja az adatait, az elküldött e-mailt pedig nem lehet visszavonni.",
-  "What gets sent": "Mit küld el"
+  "What gets sent": "Mit küld el",
+  "A shorter list of data brokers whose contact address has been checked. You can switch to the full list later in Settings.": "Rövidebb lista olyan adatkereskedőkről, akiknek az elérhetőségét ellenőriztük. Később a Beállításokban átválthat a teljes listára.",
+  "Start small: email only the verified list ({} European and worldwide, {} in all)": "Kezdje kicsiben: csak az ellenőrzött lista ({} európai és világméretű, összesen {})",
+  "Start small: email only the verified list ({} companies)": "Kezdje kicsiben: csak az ellenőrzött lista ({} cég)"
 }

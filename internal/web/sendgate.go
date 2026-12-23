@@ -47,7 +47,9 @@ type sendGate struct {
 	Region            int  // companies with only European and worldwide brokers
 	Choices           bool // the options are shared by all profiles, so only a single profile picks them here
 	AskScope          bool
-	Minimal           bool
+	// The verified list, offered as a smaller first send; zero hides the offer.
+	Verified, VerifiedRegion int
+	Minimal                  bool
 }
 
 func (s *Server) sendGateFor(cfg *config.Config, p config.NamedProfile) *sendGate {
@@ -71,6 +73,19 @@ func (s *Server) sendGateFor(cfg *config.Config, p config.NamedProfile) *sendGat
 		}
 	}
 	g.AskScope = g.Choices && regionNoteFor(s.brokers(), cfg, p.Country) != nil && g.Region != g.Total
+	if g.Choices && s.BrokerOverride == "" && cfg.Options.BrokerFile == "" && !strings.EqualFold(cfg.Options.BrokerList, "verified") {
+		if db, err := broker.LoadList("", "", "verified"); err == nil {
+			for _, b := range s.listBrokers(p.ID, brokerQuery{Status: "eligible", From: db.Brokers}) {
+				if strings.TrimSpace(b.Email) == "" {
+					continue
+				}
+				g.Verified++
+				if b.InRegions(eu) {
+					g.VerifiedRegion++
+				}
+			}
+		}
+	}
 	return g
 }
 
@@ -99,11 +114,21 @@ func (s *Server) handleAPISendGate(w http.ResponseWriter, r *http.Request) {
 		if gate.Choices {
 			newCfg.Options.MinimalDetails = r.FormValue("minimal_details") != ""
 		}
+		startSmall := gate.Verified > 0 && r.FormValue("start_small") != ""
+		if startSmall {
+			newCfg.Options.BrokerList = "verified"
+		}
 		if err := s.saveConfig(&newCfg); err != nil {
 			http.Error(w, "failed to save configuration: "+err.Error(), http.StatusInternalServerError)
 			return
 		}
 		s.config.Store(&newCfg)
+		if startSmall {
+			if err := s.reloadBrokers(); err != nil {
+				http.Error(w, "saved, but loading the verified list failed: "+err.Error(), http.StatusInternalServerError)
+				return
+			}
+		}
 	}
 	http.Redirect(w, r, "/brokers", http.StatusSeeOther)
 }

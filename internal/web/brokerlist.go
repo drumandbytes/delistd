@@ -50,10 +50,11 @@ type brokerQuery struct {
 	// Status is one of never/pending, sent, failed, eligible (not sent within
 	// the resend wait); anything else, including "all", keeps everyone.
 	Status       string
-	Only, Skip   []string // broker IDs: when Only is set nothing else is listed; Skip marks IDs excluded for this run
-	MissingEmail bool     // only brokers with no contact address
-	ShowExcluded bool     // keep excluded brokers, with Excluded set, instead of dropping them
-	AllCountries bool     // keep brokers that only handle other countries than the profile's
+	Only, Skip   []string        // broker IDs: when Only is set nothing else is listed; Skip marks IDs excluded for this run
+	MissingEmail bool            // only brokers with no contact address
+	ShowExcluded bool            // keep excluded brokers, with Excluded set, instead of dropping them
+	AllCountries bool            // keep brokers that only handle other countries than the profile's
+	From         []broker.Broker // list these instead of the loaded ones
 }
 
 func lowerSet(items []string, trim bool) map[string]bool {
@@ -100,7 +101,11 @@ func (s *Server) listBrokers(profileID string, q brokerQuery) []BrokerWithStatus
 
 	now := time.Now()
 	var out []BrokerWithStatus
-	for _, b := range s.brokers().Brokers {
+	from := q.From
+	if from == nil {
+		from = s.brokers().Brokers
+	}
+	for _, b := range from {
 		id := strings.ToLower(b.ID)
 		if len(only) > 0 && !only[id] {
 			continue

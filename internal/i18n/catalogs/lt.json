@@ -870,5 +870,8 @@
   "Keep my own choice:": "Palikti mano pasirinkimą:",
   "For {}: {} brokers in the whole list, {} that handle European or worldwide data.": "Šaliai {}: visame sąraše {} tarpininkų, iš jų {} tvarko Europos ar viso pasaulio duomenis.",
   "Not all of them hold your data, and a sent email cannot be taken back.": "Ne visi turi jūsų duomenų, o išsiųsto laiško atšaukti negalima.",
-  "What gets sent": "Kas siunčiama"
+  "What gets sent": "Kas siunčiama",
+  "A shorter list of data brokers whose contact address has been checked. You can switch to the full list later in Settings.": "Trumpesnis duomenų tarpininkų, kurių kontaktinis adresas patikrintas, sąrašas. Vėliau nustatymuose galėsite pereiti prie viso sąrašo.",
+  "Start small: email only the verified list ({} European and worldwide, {} in all)": "Pradėkite nuo mažo: tik patikrintas sąrašas ({} Europos ir pasaulio, iš viso {})",
+  "Start small: email only the verified list ({} companies)": "Pradėkite nuo mažo: tik patikrintas sąrašas ({} įmonių)"
 }

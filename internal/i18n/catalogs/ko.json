@@ -870,5 +870,8 @@
   "Keep my own choice:": "내가 설정한 대로 유지:",
   "For {}: {} brokers in the whole list, {} that handle European or worldwide data.": "{}: 전체 목록 {}개 브로커 중 {}개가 유럽 또는 전 세계 데이터를 다룹니다.",
   "Not all of them hold your data, and a sent email cannot be taken back.": "모두가 귀하의 데이터를 보유한 것은 아니며, 보낸 이메일은 되돌릴 수 없습니다.",
-  "What gets sent": "전송되는 내용"
+  "What gets sent": "전송되는 내용",
+  "A shorter list of data brokers whose contact address has been checked. You can switch to the full list later in Settings.": "연락처 주소를 확인한 데이터 브로커의 짧은 목록입니다. 나중에 설정에서 전체 목록으로 바꿀 수 있습니다.",
+  "Start small: email only the verified list ({} European and worldwide, {} in all)": "작게 시작: 확인된 목록에만 보내기(유럽·전 세계 {}곳, 전체 {}곳)",
+  "Start small: email only the verified list ({} companies)": "작게 시작: 확인된 목록에만 보내기({}곳)"
 }
