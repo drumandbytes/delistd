@@ -53,6 +53,10 @@ func TestTasksPageRefreshesInRealBrowser(t *testing.T) {
 	if err != nil || before {
 		t.Fatalf("empty state before the action: %v %v", before, err)
 	}
+	still, err := chromedp.Run(ctx, chromedp.Evaluate[bool](`matchMedia('(prefers-reduced-motion: reduce)').matches`))
+	if err != nil || !still {
+		t.Fatalf("reduced motion is not on, the click can miss: %v %v", still, err)
+	}
 	// the row action asks hx-confirm first
 	if _, err := chromedp.Run(ctx, chromedp.Evaluate[bool](`(window.confirm = () => true) && true`)); err != nil {
 		t.Fatal(err)
@@ -66,7 +70,11 @@ func TestTasksPageRefreshesInRealBrowser(t *testing.T) {
 // first context that runs an action, so the bound is a timer, not a timeout context.
 func startChrome(t *testing.T, chrome string) context.Context {
 	t.Helper()
-	opts := append(chromedp.DefaultExecAllocatorOptions[:], chromedp.ExecPath(chrome), chromedp.NoSandbox)
+	// Reduced motion, because Click measures an element and then clicks that point:
+	// .fade-in-up slides the page 20px, more than half a button, so a click
+	// measured in the first frame lands on nothing and the test waits until it times out.
+	opts := append(chromedp.DefaultExecAllocatorOptions[:], chromedp.ExecPath(chrome), chromedp.NoSandbox,
+		chromedp.Flag("force-prefers-reduced-motion", true))
 	for attempt := 1; attempt <= 3; attempt++ {
 		alloc, cancelAlloc := chromedp.NewExecAllocator(context.Background(), opts...)
 		ctx, cancel := chromedp.NewContext(alloc)
