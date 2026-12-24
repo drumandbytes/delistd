@@ -130,6 +130,12 @@ public. So EU expansion is per-country research. The sources worth mining:
   preference programme; participating companies have a defined opt-out.
 - **noyb** and **GDPRhub** case pages, name specific controllers.
 
+The weekly broker audit also runs `go run ./scripts/iab-check`, which compares
+the list with `scripts/iab-check/vendors.json`, the state at the last review, and
+opens a PR when a vendor on it was removed, gained or lost category 7, or moved
+its privacy policy. It never edits `brokers.yaml`. When you add an IAB vendor,
+add it to `vendors.json` with its ID on the list.
+
 ## Keeping `data/brokers.yaml` honest
 
 **What `region` means**: whose data the broker holds, not where the company is
