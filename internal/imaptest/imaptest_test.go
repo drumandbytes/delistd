@@ -4,11 +4,12 @@
 package imaptest
 
 import (
-	"crypto/tls"
 	"fmt"
 	"testing"
 
 	"github.com/emersion/go-imap/client"
+
+	"github.com/drumandbytes/delistd/internal/config"
 )
 
 // A client that hangs up right after STARTTLS leaves the server still upgrading
@@ -21,7 +22,7 @@ func TestCloseDuringStartTLS(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			if err := c.StartTLS(&tls.Config{InsecureSkipVerify: true}); err != nil {
+			if err := c.StartTLS(config.TLSFor(s.Inbox.Server)); err != nil {
 				t.Fatal(err)
 			}
 			_ = c.Terminate()
