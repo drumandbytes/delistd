@@ -35,7 +35,7 @@ menyediakannya.
 
 ## ID perangkat dan ID iklan {#device-ids}
 
-Beberapa perusahaan iklan mengenali telepon, TV, atau peramban Anda terutama dari nomor ID. Mereka tidak menyatakan menyimpan nama atau alamat email Anda, sehingga Delistd tidak mengirimi mereka email. Anda harus bertindak dari perangkat itu sendiri, dengan urutan berikut.
+Beberapa perusahaan iklan mengenali telepon, TV, atau peramban Anda terutama dari nomor ID. Mereka tidak menyatakan bahwa mereka menyimpan nama atau alamat email Anda, sehingga Delistd tidak mengirimi mereka email. Anda harus bertindak dari perangkat itu sendiri, dengan urutan berikut.
 
 1. Agar data dihapus, pertama buka tautan perusahaan di bawah ini pada perangkat atau peramban yang bersangkutan. Formulirnya membaca ID di sana, atau meminta Anda mengetikkan ID iklan Anda.
 2. Lalu hentikan pelacakan berikutnya. iPhone: Pengaturan → Privasi & Keamanan → Pelacakan, matikan "Izinkan App Meminta untuk Melacak". Android: Setelan → Privasi → Iklan, hapus ID iklan.
