@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.8.1](https://github.com/drumandbytes/delistd/compare/v3.8.0...v3.8.1) (2026-12-24)
+
+
+### Bug Fixes
+
+* **site:** match the upgrade notice's translations to each file's form of address ([daa53f6](https://github.com/drumandbytes/delistd/commit/daa53f619bc47208b746fdcd2e1a1afa87304518))
+
 ## [3.8.0](https://github.com/drumandbytes/delistd/compare/v3.7.0...v3.8.0) (2026-12-24)
 
 
