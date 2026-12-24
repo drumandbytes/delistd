@@ -15,6 +15,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"strings"
+	"sync"
 	"sync/atomic"
 	"testing"
 	"time"
@@ -59,13 +60,55 @@ func StartWith(t testing.TB, o Options) *Server {
 	if err != nil {
 		t.Fatal(err)
 	}
-	go func() { _ = srv.Serve(ln) }()
-	t.Cleanup(func() { _ = srv.Close() })
+	tl := &trackedListener{Listener: ln}
+	served := make(chan struct{})
+	go func() { defer close(served); _ = srv.Serve(tl) }()
+	// go-imap's Server.Close races with a connection still finishing STARTTLS,
+	// so drop the sockets and let every connection goroutine end before it.
+	t.Cleanup(func() {
+		_ = ln.Close()
+		<-served
+		for _, c := range tl.conns {
+			_ = c.Conn.Close()
+		}
+		tl.open.Wait()
+		_ = srv.Close()
+	})
 
 	s.Inbox = config.InboxConfig{Enabled: true, Server: "127.0.0.1", Port: ln.Addr().(*net.TCPAddr).Port,
 		Email: "username", Password: "password", Folder: "INBOX", ArchiveFolder: "Delistd",
 		AuthServerID: "mx.example"} // loopback has no domain of its own; tests stamp their Authentication-Results with this id
 	return s
+}
+
+// trackedListener remembers accepted connections and counts those the server
+// has not closed yet. conns is only safe to read once Serve has returned.
+type trackedListener struct {
+	net.Listener
+	conns []*trackedConn
+	open  sync.WaitGroup
+}
+
+func (l *trackedListener) Accept() (net.Conn, error) {
+	c, err := l.Listener.Accept()
+	if err != nil {
+		return nil, err
+	}
+	l.open.Add(1)
+	tc := &trackedConn{Conn: c, closed: sync.OnceFunc(l.open.Done)}
+	l.conns = append(l.conns, tc)
+	return tc, nil
+}
+
+type trackedConn struct {
+	net.Conn
+	closed func()
+}
+
+// Close is what the server calls, last thing before it forgets the connection.
+func (c *trackedConn) Close() error {
+	defer c.closed()
+	return c.Conn.Close()
 }
 
 // Mailbox returns the named mailbox, creating it if needed.
