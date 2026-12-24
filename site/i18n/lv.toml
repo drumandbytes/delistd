@@ -168,4 +168,4 @@ guide_desc_global = "piemērojams VDAR vai CCPA atkarībā no jūsu atrašanās 
 guide_desc_other = "Tas glabā datus tikai par šādu vietu iedzīvotājiem: {{ .Where }}"
 guide_desc_letter = "Ietver gatavu nosūtīšanai pieprasījuma vēstuli."
 guide_desc_checked = "Pārbaudīts {{ .Date }}."
-upgrade_notice = "Vai lietojat versiju, kas vecāka par 3.8.0? Vecākas versijas sūta e-pastus uzņēmumiem, kuri nevar izpildīt Jūsu pieprasījumu. Atjauniniet vai izpildiet"
+upgrade_notice = "Vai lietojat versiju, kas vecāka par 3.8.0? Vecākas versijas sūta e-pasta vēstules uzņēmumiem, kuri nevar izpildīt jūsu pieprasījumu. Atjauniniet vai izpildiet"
