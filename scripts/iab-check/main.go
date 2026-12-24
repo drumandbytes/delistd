@@ -131,7 +131,9 @@ func run(gvl, brokersPath, seenPath string, out io.Writer) error {
 		return fmt.Errorf("parsing %s: %w", seenPath, err)
 	}
 	for _, line := range check(seen, list.Vendors, emailed) {
-		fmt.Fprintln(out, line)
+		if _, err := fmt.Fprintln(out, line); err != nil {
+			return err
+		}
 	}
 	var buf bytes.Buffer
 	enc := json.NewEncoder(&buf)
@@ -143,7 +145,7 @@ func run(gvl, brokersPath, seenPath string, out io.Writer) error {
 	if bytes.Equal(buf.Bytes(), old) {
 		return nil
 	}
-	return os.WriteFile(seenPath, buf.Bytes(), 0o644)
+	return os.WriteFile(seenPath, buf.Bytes(), 0o600)
 }
 
 func read(src string) ([]byte, error) {
