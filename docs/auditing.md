@@ -113,7 +113,7 @@ public. So EU expansion is per-country research. The sources worth mining:
   email, each needing DSR-portal research. Treat it as a **cross-check for
   missing big names** (LiveRamp, Epsilon, Adform, Audience Solutions, ...), not
   a bulk import. `-gvl-all` drops the data-category filter. Candidates get
-  `region: eu`, and vendors declaring neither category 5 nor 7 come out as
+  `region: eu`, and vendors not declaring category 7 come out as
   `device-id-only` ([who gets an email](#keeping-databrokersyaml-honest)).
 - **Credit reference & B2B-intelligence bureaus**: the EU entities that
   actually hold name-linked profiles and must action Article 17: SCHUFA,
