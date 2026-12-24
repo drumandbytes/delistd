@@ -9,12 +9,14 @@ import (
 	"crypto/tls"
 	"encoding/base64"
 	"encoding/json"
+	"fmt"
 	"net"
 	"net/http"
 	"net/http/httptest"
 	"strconv"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/drumandbytes/delistd/internal/config"
 	"github.com/drumandbytes/delistd/internal/oauth"
@@ -65,6 +67,9 @@ func TestConnectWithOAuth2SignInRevoked(t *testing.T) {
 // receives "XOAUTH2 <initial response>".
 func oauthMonitor(t *testing.T, clientID, refresh string, accept bool) (*Monitor, <-chan string) {
 	t.Helper()
+	// oauth.AccessFor caches by refresh token for the whole process; a repeat
+	// run (-count) must not reuse the previous run's source and token URL.
+	refresh += fmt.Sprint(time.Now().UnixNano())
 	ts := httptest.NewTLSServer(http.NotFoundHandler())
 	t.Cleanup(ts.Close)
 	got := make(chan string, 2)
