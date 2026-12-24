@@ -32,7 +32,7 @@ trang này.
 
 ## ID thiết bị và ID quảng cáo {#device-ids}
 
-Một số công ty quảng cáo chỉ nhận biết điện thoại, TV hoặc trình duyệt của quý vị qua một số ID. Họ không có tên hay địa chỉ email để đối chiếu, nên Delistd không gửi email cho họ. Quý vị cần thao tác ngay trên thiết bị, theo thứ tự sau.
+Một số công ty quảng cáo nhận biết điện thoại, TV hoặc trình duyệt của quý vị chủ yếu qua một số ID. Họ không cho biết có lưu tên hay địa chỉ email của quý vị, nên Delistd không gửi email cho họ. Quý vị cần thao tác ngay trên thiết bị, theo thứ tự sau.
 
 1. Để dữ liệu được xóa, trước tiên hãy mở liên kết của công ty bên dưới trên thiết bị hoặc trình duyệt liên quan. Biểu mẫu sẽ đọc ID tại đó hoặc yêu cầu quý vị nhập ID quảng cáo.
 2. Sau đó chặn việc theo dõi tiếp theo. iPhone: Cài đặt → Quyền riêng tư & Bảo mật → Theo dõi, tắt "Cho phép ứng dụng yêu cầu theo dõi". Android: Cài đặt → Quyền riêng tư → Quảng cáo, xóa ID quảng cáo.

@@ -37,7 +37,7 @@ gyakrabban van ilyen.
 
 ## Eszköz- és hirdetésazonosítók {#device-ids}
 
-Egyes hirdetési cégek az Ön telefonját, tévéjét vagy böngészőjét csak egy azonosítószám alapján ismerik. Nincs nevük vagy e-mail-címük, amellyel egyeztethetnének, ezért a Delistd nem küld nekik e-mailt. Magáról az eszközről kell eljárnia, a következő sorrendben.
+Egyes hirdetési cégek az Ön telefonját, tévéjét vagy böngészőjét főként egy azonosítószám alapján ismerik. Nem jelzik, hogy tárolnák az Ön nevét vagy e-mail-címét, ezért a Delistd nem küld nekik e-mailt. Magáról az eszközről kell eljárnia, a következő sorrendben.
 
 1. Az adatok törléséhez először nyissa meg a cég alábbi hivatkozását az érintett eszközön vagy böngészőben. Az űrlap ott olvassa ki az azonosítót, vagy a hirdetésazonosítója beírását kéri.
 2. Ezután állítsa le a további követést. iPhone: Beállítások → Adatvédelem és biztonság → Követés, kapcsolja ki az „Appok kérhetik a követést” lehetőséget. Android: Beállítások → Adatvédelem → Hirdetések, törölje a hirdetésazonosítót.

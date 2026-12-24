@@ -13,9 +13,9 @@ import (
 // AIProviderCategory is the broker category gated by options.ai_providers.
 const AIProviderCategory = "ai-provider"
 
-// DeviceIDCategory holds vendors that only know cookie or device IDs. They have
-// no email and leave nothing for the user to do by name, so default lists skip
-// them; --category or --broker still selects them.
+// DeviceIDCategory holds vendors known to have only cookie, device or hashed
+// IDs: nothing says they store names or email addresses. They have no email, so
+// default lists skip them; --category or --broker still selects them.
 const DeviceIDCategory = "device-id-only"
 
 // checkCategories have a person-name search page.

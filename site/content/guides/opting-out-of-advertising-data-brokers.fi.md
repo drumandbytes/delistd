@@ -33,7 +33,7 @@ lakien piiriin kuuluvilla mainontayrityksillä sellainen on yhä useammin.
 
 ## Laite- ja mainostunnisteet {#device-ids}
 
-Jotkin mainosyritykset tuntevat puhelimenne, televisionne tai selaimenne vain tunnistenumeron perusteella. Niillä ei ole nimeä tai sähköpostiosoitetta, johon verrata, joten Delistd ei lähetä niille sähköpostia. Teidän on toimittava itse laitteelta, tässä järjestyksessä.
+Jotkin mainosyritykset tuntevat puhelimenne, televisionne tai selaimenne pääasiassa tunnistenumeron perusteella. Ne eivät ilmoita säilyttävänsä nimeänne tai sähköpostiosoitettanne, joten Delistd ei lähetä niille sähköpostia. Teidän on toimittava itse laitteelta, tässä järjestyksessä.
 
 1. Jos haluatte tietojen poistamista, avatkaa ensin alla oleva yrityksen linkki kyseisellä laitteella tai selaimella. Sen lomake lukee tunnisteen sieltä tai pyytää kirjoittamaan mainostunnisteenne.
 2. Estäkää sitten seuranta jatkossa. iPhone: Asetukset → Tietosuoja ja turvallisuus → Seuranta, poistakaa käytöstä ”Salli appien pyytää lupaa seurata”. Android: Asetukset → Tietosuoja → Mainokset, poistakaa mainostunnus.

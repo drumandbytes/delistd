@@ -36,7 +36,7 @@ ją mają.
 
 ## Identyfikatory urządzeń i reklamowe {#device-ids}
 
-Niektóre firmy reklamowe znają Państwa telefon, telewizor lub przeglądarkę wyłącznie po numerze identyfikacyjnym. Nie mają imienia ani adresu e-mail do porównania, dlatego Delistd nie wysyła do nich wiadomości. Trzeba działać z samego urządzenia, w tej kolejności.
+Niektóre firmy reklamowe znają Państwa telefon, telewizor lub przeglądarkę głównie po numerze identyfikacyjnym. Nie podają, że przechowują Państwa imię i nazwisko lub adres e-mail, dlatego Delistd nie wysyła do nich wiadomości. Trzeba działać z samego urządzenia, w tej kolejności.
 
 1. Aby usunąć dane, najpierw otwórz na danym urządzeniu lub w przeglądarce poniższy link firmy. Jej formularz odczytuje tam identyfikator albo prosi o wpisanie identyfikatora reklamowego.
 2. Następnie zablokuj dalsze śledzenie. iPhone: Ustawienia → Prywatność i ochrona → Śledzenie, wyłącz „Pozwalaj aplikacjom prosić o możliwość śledzenia”. Android: Ustawienia → Prywatność → Reklamy, usuń identyfikator wyświetlania reklam.

@@ -33,7 +33,7 @@ som omfattas av amerikanska delstatslagar har allt oftare en sådan.
 
 ## Enhets- och annons-ID {#device-ids}
 
-Vissa annonsföretag känner bara till din telefon, tv eller webbläsare genom ett ID-nummer. De har varken namn eller e-postadress att jämföra med, så Delistd mejlar dem inte. Du måste agera från själva enheten, i denna ordning.
+Vissa annonsföretag känner till din telefon, tv eller webbläsare främst genom ett ID-nummer. De uppger inte att de sparar ditt namn eller din e-postadress, så Delistd mejlar dem inte. Du måste agera från själva enheten, i denna ordning.
 
 1. För att få uppgifter raderade öppnar du först företagets länk nedan på den aktuella enheten eller webbläsaren. Formuläret läser ID:t där eller ber dig skriva in ditt annons-ID.
 2. Stoppa sedan fortsatt spårning. iPhone: Inställningar → Integritet och säkerhet → Spårning, stäng av ”Tillåt att appar ber att få spåra”. Android: Inställningar → Integritet → Annonser, radera annons-ID:t.

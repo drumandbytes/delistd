@@ -36,7 +36,7 @@ cada vez mais uma.
 
 ## Identificadores de dispositivo e de publicidade {#device-ids}
 
-Algumas empresas de publicidade conhecem o seu telefone, televisor ou navegador apenas por um número de identificação. Não têm nome nem endereço de e-mail para comparar, pelo que o Delistd não lhes envia e-mails. Tem de agir a partir do próprio dispositivo, por esta ordem.
+Algumas empresas de publicidade conhecem o seu telefone, televisor ou navegador principalmente por um número de identificação. Não indicam que guardem o seu nome ou endereço de e-mail, pelo que o Delistd não lhes envia e-mails. Tem de agir a partir do próprio dispositivo, por esta ordem.
 
 1. Para obter o apagamento de dados, abra primeiro a ligação da empresa abaixo no dispositivo ou navegador em causa. O formulário lê aí o identificador ou pede-lhe que introduza o seu identificador de publicidade.
 2. Depois, impeça o rastreio futuro. iPhone: Definições → Privacidade e segurança → Monitorização, desative «Permitir pedidos de monitorização de apps». Android: Definições → Privacidade → Anúncios, elimine o identificador de publicidade.

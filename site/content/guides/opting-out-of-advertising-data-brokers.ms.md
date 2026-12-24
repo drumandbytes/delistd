@@ -32,7 +32,7 @@ undang-undang negeri AS mempunyainya.
 
 ## ID peranti dan ID pengiklanan {#device-ids}
 
-Sesetengah syarikat pengiklanan mengenali telefon, TV atau pelayar anda hanya melalui nombor ID. Mereka tiada nama atau alamat e-mel untuk dipadankan, jadi Delistd tidak menghantar e-mel kepada mereka. Anda perlu bertindak daripada peranti itu sendiri, mengikut urutan ini.
+Sesetengah syarikat pengiklanan mengenali telefon, TV atau pelayar anda terutamanya melalui nombor ID. Mereka tidak menyatakan bahawa mereka menyimpan nama atau alamat e-mel anda, jadi Delistd tidak menghantar e-mel kepada mereka. Anda perlu bertindak daripada peranti itu sendiri, mengikut urutan ini.
 
 1. Untuk memadamkan data, mula-mula buka pautan syarikat di bawah pada peranti atau pelayar berkenaan. Borangnya membaca ID di situ, atau meminta anda menaip ID pengiklanan anda.
 2. Kemudian hentikan penjejakan selanjutnya. iPhone: Tetapan → Privasi & Keselamatan → Penjejakan, matikan "Benarkan App Meminta untuk Menjejak". Android: Tetapan → Privasi → Iklan, padamkan ID pengiklanan.

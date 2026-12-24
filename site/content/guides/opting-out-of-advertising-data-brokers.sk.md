@@ -35,7 +35,7 @@ majú čoraz častejšie.
 
 ## Identifikátory zariadení a reklamné ID {#device-ids}
 
-Niektoré reklamné firmy poznajú Váš telefón, televízor alebo prehliadač len podľa identifikačného čísla. Nemajú meno ani e-mailovú adresu na porovnanie, preto im Delistd e-maily neposiela. Musíte postupovať priamo zo zariadenia, v tomto poradí.
+Niektoré reklamné firmy poznajú Váš telefón, televízor alebo prehliadač najmä podľa identifikačného čísla. Neuvádzajú, že by uchovávali Vaše meno alebo e-mailovú adresu, preto im Delistd e-maily neposiela. Musíte postupovať priamo zo zariadenia, v tomto poradí.
 
 1. Ak chcete údaje nechať vymazať, najprv na príslušnom zariadení alebo v prehliadači otvorte nižšie uvedený odkaz firmy. Jej formulár si ID prečíta alebo Vás požiada o zadanie reklamného ID.
 2. Potom zastavte ďalšie sledovanie. iPhone: Nastavenia → Súkromie a bezpečnosť → Sledovanie, vypnite „Povoliť apkám žiadať o sledovanie“. Android: Nastavenia → Ochrana súkromia → Reklamy, odstráňte reklamné ID.

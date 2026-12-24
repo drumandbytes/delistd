@@ -33,7 +33,7 @@ koje se odnose zakoni američkih saveznih država sve ih češće imaju.
 
 ## Identifikatori uređaja i oglašavanja {#device-ids}
 
-Neke oglašivačke tvrtke Vaš telefon, televizor ili preglednik poznaju samo po identifikacijskom broju. Nemaju ime ni adresu e-pošte za usporedbu, pa im Delistd ne šalje e-poštu. Morate djelovati sa samog uređaja, ovim redoslijedom.
+Neke oglašivačke tvrtke Vaš telefon, televizor ili preglednik poznaju uglavnom po identifikacijskom broju. Ne navode da pohranjuju Vaše ime ili adresu e-pošte, pa im Delistd ne šalje e-poštu. Morate djelovati sa samog uređaja, ovim redoslijedom.
 
 1. Da bi se podaci izbrisali, najprije na dotičnom uređaju ili pregledniku otvorite poveznicu tvrtke u nastavku. Njezin obrazac ondje čita identifikator ili traži da upišete svoj oglašivački ID.
 2. Zatim zaustavite daljnje praćenje. iPhone: Postavke → Privatnost i sigurnost → Praćenje, isključite „Dozvoli aplikacijama da traže praćenje“. Android: Postavke → Privatnost → Oglasi, izbrišite oglašivački ID.

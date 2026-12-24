@@ -1,1477 +1,1477 @@
 {
   "152-media-llc": {
     "gvl_id": 1111,
-    "privacy": "https://152media.com/privacy-policy/",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://152media.com/privacy-policy/"
   },
   "2kdirect-inc-dba-ipromote": {
     "gvl_id": 217,
-    "privacy": "https://www.ipromote.com/privacy-policy/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://www.ipromote.com/privacy-policy/"
   },
   "33across": {
     "gvl_id": 58,
-    "privacy": "https://www.33across.co.uk/privacy-policy/",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://www.33across.co.uk/privacy-policy/"
   },
   "366-sas": {
     "gvl_id": 1325,
-    "privacy": "https://www.366.fr/politique-de-confidentialite-de-la-regie/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://www.366.fr/politique-de-confidentialite-de-la-regie/"
   },
   "6sense-insights": {
     "gvl_id": 740,
-    "privacy": "https://6sense.com/privacy-policy/",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://6sense.com/privacy-policy/"
   },
   "8pod-inc": {
     "gvl_id": 1497,
-    "privacy": "https://marketing.8pod.com/privacy-policy",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://marketing.8pod.com/privacy-policy"
   },
   "accurat": {
     "gvl_id": 1252,
-    "privacy": "https://accurat.ai/legal/privacy-policy",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://accurat.ai/legal/privacy-policy"
   },
   "acxiom": {
     "gvl_id": 830,
-    "privacy": "https://www.acxiom.com/privacy/gdpr/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://www.acxiom.com/privacy/gdpr/"
   },
   "acxiom-germany": {
     "gvl_id": 830,
-    "privacy": "https://www.acxiom.com/privacy/gdpr/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://www.acxiom.com/privacy/gdpr/"
   },
   "acxiom-uk": {
     "gvl_id": 830,
-    "privacy": "https://www.acxiom.com/privacy/gdpr/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://www.acxiom.com/privacy/gdpr/"
   },
   "ad-alliance-gmbh": {
     "gvl_id": 788,
-    "privacy": "https://www.ad-alliance.de/datenschutz/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://www.ad-alliance.de/datenschutz/"
   },
   "ad4health": {
     "gvl_id": 1678,
-    "privacy": "https://www.ad4health.com/en/privacy-policy-advertising",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://www.ad4health.com/en/privacy-policy-advertising"
   },
   "adasta-media-s-r-l": {
     "gvl_id": 1205,
-    "privacy": "https://www.adasta.it/en/publisher-cookie-policy/",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://www.adasta.it/en/publisher-cookie-policy/"
   },
   "adbutler": {
     "gvl_id": 977,
-    "privacy": "https://www.adbutler.com/company/privacy-policy.html",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://www.adbutler.com/company/privacy-policy.html"
   },
   "adchats-llc": {
     "gvl_id": 1639,
-    "privacy": "https://www.genleads.com/privacy",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://www.genleads.com/privacy"
   },
   "adelement-media-solutions-pvt-ltd": {
     "gvl_id": 196,
-    "privacy": "http://adelement.com/privacy-policy.html",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "http://adelement.com/privacy-policy.html"
   },
   "adform": {
     "gvl_id": 50,
-    "privacy": "https://site.adform.com/privacy-center/platform-privacy/product-and-services-privacy-policy/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://site.adform.com/privacy-center/platform-privacy/product-and-services-privacy-policy/"
   },
   "adhese": {
     "gvl_id": 553,
-    "privacy": "https://adhese.eu/privacy-policy/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://adhese.eu/privacy-policy/"
   },
   "adikteev": {
     "gvl_id": 15,
-    "privacy": "https://www.adikteev.com/privacy",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://www.adikteev.com/privacy"
   },
   "aditude-inc": {
     "gvl_id": 1317,
-    "privacy": "https://www.aditude.com/privacy",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://www.aditude.com/privacy"
   },
   "adkernel-llc": {
     "gvl_id": 14,
-    "privacy": "https://adkernel.com/privacy-policy/",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://adkernel.com/privacy-policy/"
   },
   "adman-interactive-slu": {
     "gvl_id": 149,
-    "privacy": "https://admanmedia.com/politica.html",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://admanmedia.com/politica.html"
   },
   "adn-topco-helix": {
     "gvl_id": 1649,
-    "privacy": "https://helix.voodoo.io/privacy",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://helix.voodoo.io/privacy"
   },
   "adobe-advertising-cloud": {
     "gvl_id": 264,
-    "privacy": "https://www.adobe.com/privacy/experience-cloud.html",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://www.adobe.com/privacy/experience-cloud.html"
   },
   "adprime-media-llc": {
     "gvl_id": 623,
-    "privacy": "https://www.adprime.com/privacy-policy",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://www.adprime.com/privacy-policy"
   },
   "adrule-mobile-gmbh": {
     "gvl_id": 224,
-    "privacy": "https://adrule.net/datenschutz/en-index.html",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://adrule.net/datenschutz/en-index.html"
   },
   "adsmast": {
     "gvl_id": 1631,
-    "privacy": "https://www.adsmast.com/public-files/privacy",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://www.adsmast.com/public-files/privacy"
   },
   "adsquare-gmbh": {
     "gvl_id": 66,
-    "privacy": "https://adsquare.com/privacy/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://adsquare.com/privacy/"
   },
   "adswizz-inc": {
     "gvl_id": 507,
-    "privacy": "https://www.adswizz.com/privacy-policy/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://www.adswizz.com/privacy-policy/"
   },
   "advanced-digital-adtech-ltd": {
     "gvl_id": 1656,
-    "privacy": "https://udi.ad-vanced.media/privacy-policy",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://udi.ad-vanced.media/privacy-policy"
   },
   "advertising-tech-fz-llc": {
     "gvl_id": 1287,
-    "privacy": "https://advertising.tech/privacy-policy/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://advertising.tech/privacy-policy/"
   },
   "adverty-ab-publ": {
     "gvl_id": 822,
-    "privacy": "https://adverty.com/privacy-policy/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://adverty.com/privacy-policy/"
   },
   "adxperience-sas": {
     "gvl_id": 746,
-    "privacy": "https://adxperience.com/privacy-policy/",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://adxperience.com/privacy-policy/"
   },
   "aflorithmic-labs-ltd": {
     "gvl_id": 1279,
-    "privacy": "https://audiostack.ai/legal/privacy-policy",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://audiostack.ai/legal/privacy-policy"
   },
   "alikeaudience": {
     "gvl_id": 1585,
-    "privacy": "https://www.alikeaudience.com/privacy-policy/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://www.alikeaudience.com/privacy-policy/"
   },
   "alliance-gravity-data-media": {
     "gvl_id": 501,
-    "privacy": "https://www.alliancegravity.com/politiquedeprotectiondesdonneespersonnelles",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://www.alliancegravity.com/politiquedeprotectiondesdonneespersonnelles"
   },
   "alphonso": {
     "gvl_id": 1154,
-    "privacy": "https://alphonso.tv/privacy/smart-tvs/smart-tv-privacy-policy-eu/",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://alphonso.tv/privacy/smart-tvs/smart-tv-privacy-policy-eu/"
   },
   "amagi-corporation": {
     "gvl_id": 1254,
-    "privacy": "https://www.amagi.com/service-privacy-policy/",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://www.amagi.com/service-privacy-policy/"
   },
   "amazon-ads": {
     "gvl_id": 793,
-    "privacy": "https://www.amazon.co.uk/gp/help/customer/display.html?nodeId=201909010",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://www.amazon.co.uk/gp/help/customer/display.html?nodeId=201909010"
   },
   "anonymised": {
     "gvl_id": 1116,
-    "privacy": "https://www.anonymised.io/privacy",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://www.anonymised.io/privacy"
   },
   "anteriad": {
     "gvl_id": 1182,
-    "privacy": "https://www.anteriad.com/privacy-policy",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://www.anteriad.com/privacy-policy"
   },
   "antvoice": {
     "gvl_id": 155,
-    "privacy": "https://www.antvoice.com/en/privacy-policy/",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://www.antvoice.com/en/privacy-policy/"
   },
   "apester-ltd": {
     "gvl_id": 354,
-    "privacy": "https://apester.com/privacy-policy/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://apester.com/privacy-policy/"
   },
   "app-samurai-inc": {
     "gvl_id": 1379,
-    "privacy": "https://appsamurai.com/privacy-policy/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://appsamurai.com/privacy-policy/"
   },
   "appier-pte-ltd": {
     "gvl_id": 728,
-    "privacy": "https://www.appier.com/en/about/privacy-policy/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://www.appier.com/en/about/privacy-policy/"
   },
   "arago": {
     "gvl_id": 498,
-    "privacy": "https://arago.com/en/privacy-policy/",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://arago.com/en/privacy-policy/"
   },
   "arcspan-technologies-inc": {
     "gvl_id": 1193,
-    "privacy": "https://www.arcspan.com/privacy-policy/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://www.arcspan.com/privacy-policy/"
   },
   "aryel-s-r-l": {
     "gvl_id": 1237,
-    "privacy": "https://www.aryel.io/privacy-policy-adv",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://www.aryel.io/privacy-policy-adv"
   },
   "asiapac-net-media-limited": {
     "gvl_id": 1570,
-    "privacy": "https://www.aphub.ai/policy/privacy-policy-i.html",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://www.aphub.ai/policy/privacy-policy-i.html"
   },
   "audience-network": {
     "gvl_id": 717,
-    "privacy": "https://audiencenetwork.pl/en/internet-advertising-privacy-policy",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://audiencenetwork.pl/en/internet-advertising-privacy-policy"
   },
   "audienceproject-a-s": {
     "gvl_id": 394,
-    "privacy": "https://privacy.audienceproject.com",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://privacy.audienceproject.com"
   },
   "audiencerun-corp": {
     "gvl_id": 944,
-    "privacy": "https://www.audiencerun.com/privacy-policy",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://www.audiencerun.com/privacy-policy"
   },
   "audienzz-ag": {
     "gvl_id": 783,
-    "privacy": "https://www.audienzz.com/de-ch/privacy",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://www.audienzz.com/de-ch/privacy"
   },
   "automatad-inc-mile": {
     "gvl_id": 1464,
-    "privacy": "https://mile.tech/privacy-policy",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://mile.tech/privacy-policy"
   },
   "axis-corp-ltd": {
     "gvl_id": 1197,
-    "privacy": "https://axis-marketplace.com/policy/privacy-policy",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://axis-marketplace.com/policy/privacy-policy"
   },
   "azira": {
     "gvl_id": 530,
-    "privacy": "https://azira.com/privacy-policy",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://azira.com/privacy-policy"
   },
   "b2b-media-group-gmbh": {
     "gvl_id": 461,
-    "privacy": "https://www.b2bmg.com/en/data-privacy/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://www.b2bmg.com/en/data-privacy/"
   },
   "basis-global-technologies-inc": {
     "gvl_id": 156,
-    "privacy": "https://privacy.basis.com/",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://privacy.basis.com/"
   },
   "beeswax": {
     "gvl_id": 12,
-    "privacy": "https://www.beeswax.com/privacy/",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://www.beeswax.com/privacy/"
   },
   "bertelsmann-data-service-gmbh": {
     "gvl_id": 920,
-    "privacy": "https://dataservices.bertelsmann.de/privacystatement/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://dataservices.bertelsmann.de/privacystatement/"
   },
   "better-collective-a-s": {
     "gvl_id": 1312,
-    "privacy": "https://bettercollective.com/privacy-policy/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://bettercollective.com/privacy-policy/"
   },
   "bidberry-srl": {
     "gvl_id": 715,
-    "privacy": "https://www.bidberrymedia.com/service-privacy-policy/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://www.bidberrymedia.com/service-privacy-policy/"
   },
   "bidmachine-inc": {
     "gvl_id": 736,
-    "privacy": "https://bidmachine.io/privacy-policy/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://bidmachine.io/privacy-policy/"
   },
   "bidtheatre-ab": {
     "gvl_id": 30,
-    "privacy": "https://www.bidtheatre.com/privacy-policy",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://www.bidtheatre.com/privacy-policy"
   },
   "blis-usa": {
     "gvl_id": 94,
-    "privacy": "https://blis.com/blis-privacy-policy-for-online-advertising-and-related-uses/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://blis.com/blis-privacy-policy-for-online-advertising-and-related-uses/"
   },
   "bluesea-holdings-hong-kong-limited": {
     "gvl_id": 1294,
-    "privacy": "https://www.blueseasx.com/policy.html",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://www.blueseasx.com/policy.html"
   },
   "bmeg-me-llc": {
     "gvl_id": 1665,
-    "privacy": "https://nexverse.ai/privacy-policy-eu",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://nexverse.ai/privacy-policy-eu"
   },
   "bombora": {
     "gvl_id": 163,
-    "privacy": "https://bombora.com/privacy-policy/",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://bombora.com/privacy-policy/"
   },
   "branch-metrics-inc": {
     "gvl_id": 1537,
-    "privacy": "https://legal.branch.io/discovery/discovery-privacy-policy/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://legal.branch.io/discovery/discovery-privacy-policy/"
   },
   "bridgeupp-ltd": {
     "gvl_id": 1300,
-    "privacy": "https://bridgeupp.com/PrivacyPolicy.html",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://bridgeupp.com/PrivacyPolicy.html"
   },
   "broadlab-uk-limited": {
     "gvl_id": 1448,
-    "privacy": "https://www.broadlab.tv/privacy",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://www.broadlab.tv/privacy"
   },
   "byatlas-ltd": {
     "gvl_id": 1661,
-    "privacy": "https://www.byatlas.com/policies#w-tabs-0-data-w-pane-1",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://www.byatlas.com/policies#w-tabs-0-data-w-pane-1"
   },
   "bytebrew-inc": {
     "gvl_id": 1653,
-    "privacy": "https://docs.bytebrew.io/BBSettings/privacypolicy",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://docs.bytebrew.io/BBSettings/privacypolicy"
   },
   "camino-labs-ltd": {
     "gvl_id": 1670,
-    "privacy": "https://camino-labs.com/privacy",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://camino-labs.com/privacy"
   },
   "captify-technologies": {
     "gvl_id": 2,
-    "privacy": "https://www.captifytechnologies.com/privacy-notice/",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://www.captifytechnologies.com/privacy-notice/"
   },
   "claritas": {
     "gvl_id": 1146,
-    "privacy": "https://claritas.com/privacy-legal/",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://claritas.com/privacy-legal/"
   },
   "clinch-labs-ltd": {
     "gvl_id": 767,
-    "privacy": "https://clinch.co/privacy-policy",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://clinch.co/privacy-policy"
   },
   "cloud-technologies-s-a": {
     "gvl_id": 243,
-    "privacy": "https://www.cloudtechnologies.pl/en/internet-advertising-privacy-policy",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://www.cloudtechnologies.pl/en/internet-advertising-privacy-policy"
   },
   "cluep-inc": {
     "gvl_id": 973,
-    "privacy": "https://cluep.com/privacy/notice",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://cluep.com/privacy/notice"
   },
   "collective-audience-the-odyssey-sas": {
     "gvl_id": 666,
-    "privacy": "https://collectiveaudience.co/legal/privacy",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://collectiveaudience.co/legal/privacy"
   },
   "comscore": {
     "gvl_id": 77,
-    "privacy": "https://www.scorecardresearch.com/privacy.aspx",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://www.scorecardresearch.com/privacy.aspx"
   },
   "connatix-native-exchange-inc": {
     "gvl_id": 143,
-    "privacy": "https://connatix.com/privacy-policy/",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://connatix.com/privacy-policy/"
   },
   "content-performance-group-gmbh": {
     "gvl_id": 1371,
-    "privacy": "https://www.copegroup.com/datenschutzerklaerung-vermarktung/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://www.copegroup.com/datenschutzerklaerung-vermarktung/"
   },
   "covatic-ltd": {
     "gvl_id": 1104,
-    "privacy": "https://covatic.com/privacy-policy/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://covatic.com/privacy-policy/"
   },
   "crackle-technologies-pte-ltd": {
     "gvl_id": 1372,
-    "privacy": "https://crackle.tech/privacy",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://crackle.tech/privacy"
   },
   "crimtan-holdings-limited": {
     "gvl_id": 85,
-    "privacy": "https://www.crimtan.com/privacy-policy/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://www.crimtan.com/privacy-policy/"
   },
   "criteo": {
     "gvl_id": 91,
-    "privacy": "https://www.criteo.com/privacy/",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://www.criteo.com/privacy/"
   },
   "czech-publisher-exchange-z-s-p-o": {
     "gvl_id": 570,
-    "privacy": "https://www.cpex.cz/pro-uzivatele/ochrana-soukromi/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://www.cpex.cz/pro-uzivatele/ochrana-soukromi/"
   },
   "datadesk-inc": {
     "gvl_id": 1641,
-    "privacy": "https://datadesk.io/help/privacy-policy",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://datadesk.io/help/privacy-policy"
   },
   "datanyze": {
     "gvl_id": 1222,
-    "privacy": "https://www.clickagy.com/privacy/",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://www.clickagy.com/privacy/"
   },
   "dataxtrade-gmbh": {
     "gvl_id": 938,
-    "privacy": "https://dataxtrade.com/de/privacy.html",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://dataxtrade.com/de/privacy.html"
   },
   "datonics": {
     "gvl_id": 1539,
-    "privacy": "https://www.datonics.com/privacy/technology-privacy-policy",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://www.datonics.com/privacy/technology-privacy-policy"
   },
   "decentralised-advertising-limited": {
     "gvl_id": 1229,
-    "privacy": "https://dahq.io/privacy-policy",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://dahq.io/privacy-policy"
   },
   "decentriq-ag": {
     "gvl_id": 1449,
-    "privacy": "https://decentriq.com/legal/privacy-policy",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://decentriq.com/legal/privacy-policy"
   },
   "deimos-signals": {
     "gvl_id": 1599,
-    "privacy": "https://www.deimos-signals.com/privacy-center",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://www.deimos-signals.com/privacy-center"
   },
   "demandbase": {
     "gvl_id": 397,
-    "privacy": "https://www.demandbase.com/privacy/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://www.demandbase.com/privacy/"
   },
   "dianomi-plc": {
     "gvl_id": 885,
-    "privacy": "https://www.dianomi.com/legal/privacy.epl",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://www.dianomi.com/legal/privacy.epl"
   },
   "digital-matter-uab": {
     "gvl_id": 1345,
-    "privacy": "https://digitalmatter.ai/en/privacy-policy",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://digitalmatter.ai/en/privacy-policy"
   },
   "digitalaudience-b-v": {
     "gvl_id": 133,
-    "privacy": "https://digitalaudience.io/legal/",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://digitalaudience.io/legal/"
   },
   "disqus": {
     "gvl_id": 833,
-    "privacy": "https://help.disqus.com/en/articles/1717103-disqus-privacy-policy",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://help.disqus.com/en/articles/1717103-disqus-privacy-policy"
   },
   "divee-instant-ai-ltd": {
     "gvl_id": 1623,
-    "privacy": "https://divee.ai/privacy",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://divee.ai/privacy"
   },
   "doceree-uk-limited": {
     "gvl_id": 1063,
-    "privacy": "https://doceree.com/privacy-policy",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://doceree.com/privacy-policy"
   },
   "dorvan-srl": {
     "gvl_id": 1654,
-    "privacy": "https://dorvan.it/flux-bidder-privacy-policy.html",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://dorvan.it/flux-bidder-privacy-policy.html"
   },
   "dynata": {
     "gvl_id": 110,
-    "privacy": "https://www.dynataprivacy.com/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://www.dynataprivacy.com/"
   },
   "emetriq": {
     "gvl_id": 213,
-    "privacy": "https://www.emetriq.com/datenschutz/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://www.emetriq.com/datenschutz/"
   },
   "encore-digital-media": {
     "gvl_id": 1261,
-    "privacy": "https://www.encoredigitalmedia.net/privacy-policy",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://www.encoredigitalmedia.net/privacy-policy"
   },
   "epsilon": {
     "gvl_id": 24,
-    "privacy": "https://www.epsilon.com/emea/privacy-policy",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://www.epsilon.com/emea/privacy-policy"
   },
   "equativ": {
     "gvl_id": 45,
-    "privacy": "https://equativ.com/privacy-policy/",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://equativ.com/privacy-policy/"
   },
   "ermes": {
     "gvl_id": 244,
-    "privacy": "https://www.ermes.ai/politique-confidentialite.html",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://www.ermes.ai/politique-confidentialite.html"
   },
   "eskimi": {
     "gvl_id": 814,
-    "privacy": "https://www.eskimi.com/privacy-policy",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://www.eskimi.com/privacy-policy"
   },
   "eulerian-technologies": {
     "gvl_id": 413,
-    "privacy": "https://www.eulerian.com/en/privacy/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://www.eulerian.com/en/privacy/"
   },
   "evorra": {
     "gvl_id": 1062,
-    "privacy": "https://evorra.com/product-privacy-policy/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://evorra.com/product-privacy-policy/"
   },
   "exelate-inc": {
     "gvl_id": 373,
-    "privacy": "https://www.nielsen.com/us/en/legal/privacy-statement/nielsen-marketing-cloud-privacy-notice/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://www.nielsen.com/us/en/legal/privacy-statement/nielsen-marketing-cloud-privacy-notice/"
   },
   "experian-uk": {
     "gvl_id": 877,
-    "privacy": "https://www.experian.co.uk/privacy/consumer-information-portal/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://www.experian.co.uk/privacy/consumer-information-portal/"
   },
   "exponential-interactive": {
     "gvl_id": 1,
-    "privacy": "https://vdx.tv/privacy/",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://vdx.tv/privacy/"
   },
   "eyeota-pte": {
     "gvl_id": 120,
-    "privacy": "https://www.eyeota.com/privacy-center",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://www.eyeota.com/privacy-center"
   },
   "factori-technologies": {
     "gvl_id": 1529,
-    "privacy": "https://www.factori.ai/privacy-policy/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://www.factori.ai/privacy-policy/"
   },
   "fifty-technology": {
     "gvl_id": 100,
-    "privacy": "https://fifty.io/privacy-policy",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://fifty.io/privacy-policy"
   },
   "first-id": {
     "gvl_id": 1178,
-    "privacy": "https://www.first-id.fr/legale/cookie-policy/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://www.first-id.fr/legale/cookie-policy/"
   },
   "fivecell-research-group-limited": {
     "gvl_id": 1627,
-    "privacy": "https://www.fivecellgroup.com/privacy-centre/privacy-policy",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://www.fivecellgroup.com/privacy-centre/privacy-policy"
   },
   "flashtalking": {
     "gvl_id": 78,
-    "privacy": "https://www.innovid.com/privacy-policy",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://www.innovid.com/privacy-policy"
   },
   "freewheel-media": {
     "gvl_id": 285,
-    "privacy": "https://www.freewheel.com/privacy-policy",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://www.freewheel.com/privacy-policy"
   },
   "gameanalytics-aps": {
     "gvl_id": 1267,
-    "privacy": "https://gameanalytics.com/trust/privacy/privacy-notice",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://gameanalytics.com/trust/privacy/privacy-notice"
   },
   "gemini-direct-marketing-solutions-gmbh": {
     "gvl_id": 1419,
-    "privacy": "https://www.geminidirect.de/datenschutz",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://www.geminidirect.de/datenschutz"
   },
   "genius-sports": {
     "gvl_id": 87,
-    "privacy": "https://www.geniussports.com/policies/privacy-policy/",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://www.geniussports.com/policies/privacy-policy/"
   },
   "global-media-group-services-limited": {
     "gvl_id": 768,
-    "privacy": "https://global.com/legal/privacy-policy/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://global.com/legal/privacy-policy/"
   },
   "go-see-tv-limited": {
     "gvl_id": 1343,
-    "privacy": "https://www.goseetv.media/privacy",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://www.goseetv.media/privacy"
   },
   "gumgum": {
     "gvl_id": 61,
-    "privacy": "https://www.gumgum.com/terms-and-policies/privacy-policy",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://www.gumgum.com/terms-and-policies/privacy-policy"
   },
   "happydemics": {
     "gvl_id": 550,
-    "privacy": "https://happydemics.com/en/terms_and_conditions",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://happydemics.com/en/terms_and_conditions"
   },
   "hivestack": {
     "gvl_id": 626,
-    "privacy": "https://hivestack.com/privacy-policy",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://hivestack.com/privacy-policy"
   },
   "hurst-group-limited": {
     "gvl_id": 1326,
-    "privacy": "https://www.hurstmediacompany.co.uk/terms-conditions/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://www.hurstmediacompany.co.uk/terms-conditions/"
   },
   "hybrid-theory": {
     "gvl_id": 178,
-    "privacy": "https://hybridtheory.com/privacy-notice/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://hybridtheory.com/privacy-notice/"
   },
   "id5-technology": {
     "gvl_id": 131,
-    "privacy": "https://id5.io/platform-privacy-policy/",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://id5.io/platform-privacy-policy/"
   },
   "iion-digital-pty-ltd": {
     "gvl_id": 1358,
-    "privacy": "https://www.iion.io/privacy-policy",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://www.iion.io/privacy-policy"
   },
   "illumin": {
     "gvl_id": 231,
-    "privacy": "https://privacy.acuityads.com/corporate-privacy-policy.html",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://privacy.acuityads.com/corporate-privacy-policy.html"
   },
   "index-exchange-inc": {
     "gvl_id": 10,
-    "privacy": "https://www.indexexchange.com/privacy",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://www.indexexchange.com/privacy"
   },
   "inmobi": {
     "gvl_id": 333,
-    "privacy": "https://advertising.inmobi.com/privacy-policy",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://advertising.inmobi.com/privacy-policy"
   },
   "insticator-inc": {
     "gvl_id": 910,
-    "privacy": "https://cool.co/publisher-experiences-home/privacy/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://cool.co/publisher-experiences-home/privacy/"
   },
   "intent-iq": {
     "gvl_id": 1323,
-    "privacy": "https://www.intentiq.com/technology-privacy-policy/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://www.intentiq.com/technology-privacy-policy/"
   },
   "invibes-group": {
     "gvl_id": 436,
-    "privacy": "https://www.invibes.com/terms.html",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://www.invibes.com/terms.html"
   },
   "invidi-technologies-ab": {
     "gvl_id": 438,
-    "privacy": "https://www.invidi.com/privacy-policy-ad-tech-services/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://www.invidi.com/privacy-policy-ad-tech-services/"
   },
   "iqm": {
     "gvl_id": 930,
-    "privacy": "https://iqm.com/privacy-policy",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://iqm.com/privacy-policy"
   },
   "italiaonline": {
     "gvl_id": 1068,
-    "privacy": "https://www.italiaonline.it/corporate/informativa-privacy/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://www.italiaonline.it/corporate/informativa-privacy/"
   },
   "j2-martech": {
     "gvl_id": 321,
-    "privacy": "https://www.ziffdavis.com/privacy-policy",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://www.ziffdavis.com/privacy-policy"
   },
   "jun-group-productions": {
     "gvl_id": 1503,
-    "privacy": "https://jungroup.com/privacy-policy",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://jungroup.com/privacy-policy"
   },
   "kairos-fire": {
     "gvl_id": 569,
-    "privacy": "https://kairosfire.com/privacy-policy/",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://kairosfire.com/privacy-policy/"
   },
   "kargo-global": {
     "gvl_id": 972,
-    "privacy": "https://kargo.com/privacy",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://kargo.com/privacy"
   },
   "knorex": {
     "gvl_id": 325,
-    "privacy": "https://www.knorex.com/privacy",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://www.knorex.com/privacy"
   },
   "konodrac-s-l": {
     "gvl_id": 955,
-    "privacy": "https://konodrac.com/privacy-policy/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://konodrac.com/privacy-policy/"
   },
   "liftoff-monetize-and-vungle-exchange": {
     "gvl_id": 667,
-    "privacy": "https://liftoff.ai/privacy-policy/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://liftoff.ai/privacy-policy/"
   },
   "linkedin-ai": {
     "gvl_id": 804,
-    "privacy": "https://www.linkedin.com/legal/privacy-policy",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://www.linkedin.com/legal/privacy-policy"
   },
   "liveintent": {
     "gvl_id": 148,
-    "privacy": "https://liveintent.com/services-privacy-policy/",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://liveintent.com/services-privacy-policy/"
   },
   "liveramp": {
     "gvl_id": 97,
-    "privacy": "https://liveramp.uk/privacy/service-privacy-policy/",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://liveramp.uk/privacy/service-privacy-policy/"
   },
   "localsensor-b-v": {
     "gvl_id": 587,
-    "privacy": "https://www.localsensor.com/privacy.html",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://www.localsensor.com/privacy.html"
   },
   "loopme": {
     "gvl_id": 109,
-    "privacy": "https://legal.loopme.com/privacy-center#contract-hyartvn1o",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://legal.loopme.com/privacy-center#contract-hyartvn1o"
   },
   "lotame": {
     "gvl_id": 95,
-    "privacy": "https://www.lotame.com/privacy/services-privacy-notice/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://www.lotame.com/privacy/services-privacy-notice/"
   },
   "lucid-holdings": {
     "gvl_id": 734,
-    "privacy": "https://www.cint.com/participant-privacy-notice",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://www.cint.com/participant-privacy-notice"
   },
   "m-d-primis-technologies-ltd": {
     "gvl_id": 228,
-    "privacy": "https://www.primis.tech/privacy-policy/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://www.primis.tech/privacy-policy/"
   },
   "madison-logic": {
     "gvl_id": 55,
-    "privacy": "https://www.madisonlogic.com/privacy/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://www.madisonlogic.com/privacy/"
   },
   "magnite": {
     "gvl_id": 52,
-    "privacy": "https://www.magnite.com/legal/advertising-technology-privacy-policy/",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://www.magnite.com/legal/advertising-technology-privacy-policy/"
   },
   "medianet-advertising-fz": {
     "gvl_id": 142,
-    "privacy": "https://www.media.net/privacy-policy/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://www.media.net/privacy-policy/"
   },
   "mediavine-inc": {
     "gvl_id": 858,
-    "privacy": "https://www.mediavine.com/privacy-policy",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://www.mediavine.com/privacy-policy"
   },
   "memob-global-fz-llc": {
     "gvl_id": 1209,
-    "privacy": "https://memob.com/privacy-policy/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://memob.com/privacy-policy/"
   },
   "merkle": {
     "gvl_id": 707,
-    "privacy": "https://www.dentsu.com/it/it/policies/info-cookie",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://www.dentsu.com/it/it/policies/info-cookie"
   },
   "metax-software-pte-ltd": {
     "gvl_id": 1301,
-    "privacy": "https://metaxsoft.com/privacy-policy/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://metaxsoft.com/privacy-policy/"
   },
   "metyks": {
     "gvl_id": 1583,
-    "privacy": "https://metyks.com/privacy.html",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://metyks.com/privacy.html"
   },
   "mgid-inc": {
     "gvl_id": 358,
-    "privacy": "https://www.mgid.com/privacy-policy",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://www.mgid.com/privacy-policy"
   },
   "mindlytix-sas": {
     "gvl_id": 216,
-    "privacy": "https://mindlytix.com/privacy/",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://mindlytix.com/privacy/"
   },
   "mobilewalla": {
     "gvl_id": 581,
-    "privacy": "https://www.mobilewalla.com/business-services-privacy-notice-2023",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://www.mobilewalla.com/business-services-privacy-notice-2023"
   },
   "moloco": {
     "gvl_id": 807,
-    "privacy": "https://www.moloco.com/terms-and-policies/website-privacy-notice",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://www.moloco.com/terms-and-policies/website-privacy-notice"
   },
   "monet-engine-inc": {
     "gvl_id": 737,
-    "privacy": "https://adaptmx.com/privacy-policy/",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://adaptmx.com/privacy-policy/"
   },
   "nc-audience-exchange-llc": {
     "gvl_id": 709,
-    "privacy": "https://www.ncaudienceexchange.com/privacy/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://www.ncaudienceexchange.com/privacy/"
   },
   "neory-gmbh": {
     "gvl_id": 34,
-    "privacy": "https://www.neory.com/privacy.html",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://www.neory.com/privacy.html"
   },
   "neubids-lutkan-bv": {
     "gvl_id": 1429,
-    "privacy": "https://www.lutkan.com/privacy-notice.html",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://www.lutkan.com/privacy-notice.html"
   },
   "nextroll": {
     "gvl_id": 130,
-    "privacy": "https://www.nextroll.com/privacy",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://www.nextroll.com/privacy"
   },
   "nexxen": {
     "gvl_id": 23,
-    "privacy": "https://nexxen.com/services-privacy-policy/",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://nexxen.com/services-privacy-policy/"
   },
   "nielsen": {
     "gvl_id": 373,
-    "privacy": "https://www.nielsen.com/us/en/legal/privacy-statement/nielsen-marketing-cloud-privacy-notice/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://www.nielsen.com/us/en/legal/privacy-statement/nielsen-marketing-cloud-privacy-notice/"
   },
   "nitrouppi-ltd": {
     "gvl_id": 1361,
-    "privacy": "https://nitrouppi.com/privacy-policy/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://nitrouppi.com/privacy-policy/"
   },
   "nordic-data-resources-as": {
     "gvl_id": 1332,
-    "privacy": "https://www.nordicdataresources.com/privacy/products/",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://www.nordicdataresources.com/privacy/products/"
   },
   "numbereight-technologies-ltd": {
     "gvl_id": 882,
-    "privacy": "https://portal.eu.numbereight.ai/policies-license/#software-privacy-notice",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://portal.eu.numbereight.ai/policies-license/#software-privacy-notice"
   },
   "numberly": {
     "gvl_id": 388,
-    "privacy": "https://numberly.com/en/privacy/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://numberly.com/en/privacy/"
   },
   "ogury-ltd": {
     "gvl_id": 31,
-    "privacy": "https://privacy.ogury.com/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://privacy.ogury.com/"
   },
   "on-device-research-limited": {
     "gvl_id": 304,
-    "privacy": "https://s.on-device.com/privacyPolicy",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://s.on-device.com/privacyPolicy"
   },
   "onaudience": {
     "gvl_id": 716,
-    "privacy": "https://www.onaudience.com/internet-advertising-privacy-policy",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://www.onaudience.com/internet-advertising-privacy-policy"
   },
   "onfocus-sas": {
     "gvl_id": 617,
-    "privacy": "https://adagio.io/legal/advertising-services-privacy-policy",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://adagio.io/legal/advertising-services-privacy-policy"
   },
   "online-advertising-network-sp-z-oo": {
     "gvl_id": 719,
-    "privacy": "https://oan.pl/internet-advertising-privacy-policy/",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://oan.pl/internet-advertising-privacy-policy/"
   },
   "onprospects-ltd": {
     "gvl_id": 1049,
-    "privacy": "https://www.onprospects.com/privacy-policy",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://www.onprospects.com/privacy-policy"
   },
   "open-web-technologies-ltd": {
     "gvl_id": 280,
-    "privacy": "https://www.openweb.com/legal-and-privacy/privacy/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://www.openweb.com/legal-and-privacy/privacy/"
   },
   "openx-technologies": {
     "gvl_id": 69,
-    "privacy": "https://www.openx.com/privacy-center/openx-ad-exchange-privacy-policy/",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://www.openx.com/privacy-center/openx-ad-exchange-privacy-policy/"
   },
   "orange-click-media-commerce-ltd": {
     "gvl_id": 1148,
-    "privacy": "https://orangeclickmedia.com/privacy-policy/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://orangeclickmedia.com/privacy-policy/"
   },
   "oursblanc": {
     "gvl_id": 1338,
-    "privacy": "https://oursblanc.io/privacy-policy/",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://oursblanc.io/privacy-policy/"
   },
   "outbrain": {
     "gvl_id": 164,
-    "privacy": "https://www.outbrain.com/privacy",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://www.outbrain.com/privacy"
   },
   "paistry-technologies-gmbh": {
     "gvl_id": 1663,
-    "privacy": "https://paistry.tech/privacy/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://paistry.tech/privacy/"
   },
   "panxo-stacks-inc": {
     "gvl_id": 1527,
-    "privacy": "https://panxo.ai/privacy",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://panxo.ai/privacy"
   },
   "perform-media": {
     "gvl_id": 1227,
-    "privacy": "https://performmedia.com/privacy-policy/",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://performmedia.com/privacy-policy/"
   },
   "perion": {
     "gvl_id": 677,
-    "privacy": "https://perion.com/perion-offering-privacy-policy/",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://perion.com/perion-offering-privacy-policy/"
   },
   "permodo-gmbh": {
     "gvl_id": 139,
-    "privacy": "https://permodo.com/de/privacy.html",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://permodo.com/de/privacy.html"
   },
   "permutive": {
     "gvl_id": 361,
-    "privacy": "https://permutive.com/privacy/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://permutive.com/privacy/"
   },
   "piano-software-inc": {
     "gvl_id": 412,
-    "privacy": "https://www.piano.io/privacy-policy",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://www.piano.io/privacy-policy"
   },
   "playwire-llc": {
     "gvl_id": 1131,
-    "privacy": "https://www.playwire.com/privacy-policy",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://www.playwire.com/privacy-policy"
   },
   "podible-inc": {
     "gvl_id": 1446,
-    "privacy": "http://podscribe.com/privacy",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "http://podscribe.com/privacy"
   },
   "pontiac-intelligence-llc": {
     "gvl_id": 1454,
-    "privacy": "https://pontiac.media/privacy-policy",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://pontiac.media/privacy-policy"
   },
   "predictive-pop": {
     "gvl_id": 561,
-    "privacy": "https://audigent.com/platform-privacy-policy",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://audigent.com/platform-privacy-policy"
   },
   "prisma-media": {
     "gvl_id": 1185,
-    "privacy": "https://www.prismamedia.com/espace-confidentialite/",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://www.prismamedia.com/espace-confidentialite/"
   },
   "proxi-cloud-sp-z-o-o": {
     "gvl_id": 427,
-    "privacy": "https://proxi.cloud/polityka-prywatnosci/",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://proxi.cloud/polityka-prywatnosci/"
   },
   "publica4-ag": {
     "gvl_id": 1465,
-    "privacy": "https://www.publica4.com/datenschutzerklaerung-2025/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://www.publica4.com/datenschutzerklaerung-2025/"
   },
   "publicis-media-gmbh": {
     "gvl_id": 226,
-    "privacy": "https://www.publicismedia.de/datenschutz/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://www.publicismedia.de/datenschutz/"
   },
   "publisher-first-inc": {
     "gvl_id": 850,
-    "privacy": "https://freestar.com/privacy-policy/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://freestar.com/privacy-policy/"
   },
   "pubmatic": {
     "gvl_id": 76,
-    "privacy": "https://pubmatic.com/legal/privacy/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://pubmatic.com/legal/privacy/"
   },
   "pubstack": {
     "gvl_id": 1408,
-    "privacy": "https://www.pubstack.io/privacy",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://www.pubstack.io/privacy"
   },
   "pubx-ai-ltd": {
     "gvl_id": 1485,
-    "privacy": "https://pubx.ai/privacy/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://pubx.ai/privacy/"
   },
   "pulsepoint": {
     "gvl_id": 81,
-    "privacy": "https://pulsepoint.com/legal/platform-privacy-policy",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://pulsepoint.com/legal/platform-privacy-policy"
   },
   "quantcast": {
     "gvl_id": 11,
-    "privacy": "https://www.quantcast.com/privacy",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://www.quantcast.com/privacy"
   },
   "quantyoo-gmbh-co-kg": {
     "gvl_id": 880,
-    "privacy": "https://quantyoo.de/datenschutz",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://quantyoo.de/datenschutz"
   },
   "quarter-media-gmbh": {
     "gvl_id": 993,
-    "privacy": "https://quartermedia.de/daten/",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://quartermedia.de/daten/"
   },
   "radio-marketing-service-interactive-gmbh": {
     "gvl_id": 554,
-    "privacy": "https://rms.de/datenschutz",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://rms.de/datenschutz"
   },
   "radio-net-media-limited": {
     "gvl_id": 682,
-    "privacy": "https://www.adtonos.com/privacy-policy/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://www.adtonos.com/privacy-policy/"
   },
   "rai-pubblicita-spa": {
     "gvl_id": 1628,
-    "privacy": "https://www.raipubblicita.it/cookie-policy-attivita-pubblicitaria-digital/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://www.raipubblicita.it/cookie-policy-attivita-pubblicitaria-digital/"
   },
   "rategain-adara": {
     "gvl_id": 57,
-    "privacy": "https://adara.com/privacy-promise/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://adara.com/privacy-promise/"
   },
   "realtime-technologies-gmbh": {
     "gvl_id": 528,
-    "privacy": "https://kayzen.io/privacy-notice-product",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://kayzen.io/privacy-notice-product"
   },
   "redmob-limited-liability": {
     "gvl_id": 1461,
-    "privacy": "https://redmob.io/privacy-policy",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://redmob.io/privacy-policy"
   },
   "refinery89-b-v": {
     "gvl_id": 1264,
-    "privacy": "https://refinery89.com/privacy-policy/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://refinery89.com/privacy-policy/"
   },
   "reppublika-data-analytics-and-technologies-gmbh": {
     "gvl_id": 800,
-    "privacy": "https://www.reppublika.com/privacy-policy",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://www.reppublika.com/privacy-policy"
   },
   "revcontent": {
     "gvl_id": 203,
-    "privacy": "https://www.revcontent.com/privacy-policies/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://www.revcontent.com/privacy-policies/"
   },
   "roqad": {
     "gvl_id": 4,
-    "privacy": "https://www.roq.ad/privacy-policy-roqad/",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://www.roq.ad/privacy-policy-roqad/"
   },
   "rtb-house": {
     "gvl_id": 16,
-    "privacy": "https://www.rtbhouse.com/privacy-center",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://www.rtbhouse.com/privacy-center"
   },
   "rzr-global-inc": {
     "gvl_id": 806,
-    "privacy": "https://corp.aarki.com/privacy",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://corp.aarki.com/privacy"
   },
   "samhub-ab": {
     "gvl_id": 1226,
-    "privacy": "https://samhub.io/privacy-center/privacy-policy/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://samhub.io/privacy-center/privacy-policy/"
   },
   "score-media-group-gmbh-co-kg": {
     "gvl_id": 1090,
-    "privacy": "https://score-media.de/datenschutzerklaerung/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://score-media.de/datenschutzerklaerung/"
   },
   "semasio": {
     "gvl_id": 84,
-    "privacy": "https://www.semasio.com/legal/semasio-privacy-policy",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://www.semasio.com/legal/semasio-privacy-policy"
   },
   "serafino-pte-ltd": {
     "gvl_id": 1440,
-    "privacy": "https://www.adsurge.com/privacy/privacypolicy.html",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://www.adsurge.com/privacy/privacypolicy.html"
   },
   "sevio-solutions-srl": {
     "gvl_id": 1393,
-    "privacy": "https://sevio.com/privacy-policy/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://sevio.com/privacy-policy/"
   },
   "sharethis": {
     "gvl_id": 33,
-    "privacy": "https://sharethis.com/privacy/",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://sharethis.com/privacy/"
   },
   "sharethrough": {
     "gvl_id": 80,
-    "privacy": "https://www.sharethrough.com/privacy-center/consumer-privacy-notice",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://www.sharethrough.com/privacy-center/consumer-privacy-notice"
   },
   "simpli-fi": {
     "gvl_id": 73,
-    "privacy": "https://simpli.fi/site-privacy-policy/",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://simpli.fi/site-privacy-policy/"
   },
   "singlespot-sas": {
     "gvl_id": 435,
-    "privacy": "https://www.singlespot.com/privacy_policy",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://www.singlespot.com/privacy_policy"
   },
   "sirdata": {
     "gvl_id": 53,
-    "privacy": "https://www.sirdata.com/en/Privacy",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://www.sirdata.com/en/Privacy"
   },
   "smaato-inc": {
     "gvl_id": 82,
-    "privacy": "https://www.smaato.com/privacy/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://www.smaato.com/privacy/"
   },
   "smadex-s-l-u": {
     "gvl_id": 161,
-    "privacy": "https://smadex.com/privacy-policy/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://smadex.com/privacy-policy/"
   },
   "smartclip-europe-gmbh": {
     "gvl_id": 115,
-    "privacy": "https://privacy-portal.smartclip.net/en/privacy-policy",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://privacy-portal.smartclip.net/en/privacy-policy"
   },
   "smartstream-tv-gmbh": {
     "gvl_id": 134,
-    "privacy": "https://www.smartstream.tv/de/produktdatenschutz",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://www.smartstream.tv/de/produktdatenschutz"
   },
   "sod-screenondemand-gmbh": {
     "gvl_id": 937,
-    "privacy": "https://screenondemand.de/datenschutzerklaerung/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://screenondemand.de/datenschutzerklaerung/"
   },
   "sojern-inc": {
     "gvl_id": 295,
-    "privacy": "https://www.sojern.com/privacy/privacy-policy",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://www.sojern.com/privacy/privacy-policy"
   },
   "solarys": {
     "gvl_id": 1676,
-    "privacy": "https://solarysads.com/advertising-privacy/",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://solarysads.com/advertising-privacy/"
   },
   "solocal": {
     "gvl_id": 381,
-    "privacy": "https://www.solocal.com/protection-de-la-vie-privee",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://www.solocal.com/protection-de-la-vie-privee"
   },
   "somquery-somtag-sevenone-media": {
     "gvl_id": 857,
-    "privacy": "https://www.seven.one/datenschutzhinweise/somquery-somtag",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://www.seven.one/datenschutzhinweise/somquery-somtag"
   },
   "sonares-gmbh": {
     "gvl_id": 1153,
-    "privacy": "https://sonares.org/en/datenschutz/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://sonares.org/en/datenschutz/"
   },
   "sonobi": {
     "gvl_id": 104,
-    "privacy": "https://sonobi.com/privacy-policy/",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://sonobi.com/privacy-policy/"
   },
   "sovrn": {
     "gvl_id": 13,
-    "privacy": "https://www.sovrn.com/privacy-policy/",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://www.sovrn.com/privacy-policy/"
   },
   "ssmas": {
     "gvl_id": 1183,
-    "privacy": "https://ssmas.com/privacy-policy",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://ssmas.com/privacy-policy"
   },
   "stackadapt": {
     "gvl_id": 238,
-    "privacy": "https://www.stackadapt.com/privacy-policy",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://www.stackadapt.com/privacy-policy"
   },
   "startio": {
     "gvl_id": 1216,
-    "privacy": "https://www.start.io/policy/privacy-policy-site/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://www.start.io/policy/privacy-policy-site/"
   },
   "str-er-ssp-gmbh-ssp": {
     "gvl_id": 136,
-    "privacy": "https://www.stroeer.de/ssp-datenschutz",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://www.stroeer.de/ssp-datenschutz"
   },
   "streamwise-srl": {
     "gvl_id": 450,
-    "privacy": "https://www.streamwise.it/privacy-policy",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://www.streamwise.it/privacy-policy"
   },
   "taboola": {
     "gvl_id": 42,
-    "privacy": "https://www.taboola.com/privacy-policy",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://www.taboola.com/privacy-policy"
   },
   "tapmind-technologies-private-limited": {
     "gvl_id": 1673,
-    "privacy": "https://tapmind.com/privacy",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://tapmind.com/privacy"
   },
   "taptap-digital-sl": {
     "gvl_id": 475,
-    "privacy": "https://www.taptapdigital.com/privacy-policy",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://www.taptapdigital.com/privacy-policy"
   },
   "teads": {
     "gvl_id": 132,
-    "privacy": "https://privacy-policy.teads.com/",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://privacy-policy.teads.com/"
   },
   "terrabite-ai-sp-z-o-o": {
     "gvl_id": 1651,
-    "privacy": "https://terrabite.ai/privacy/data-subjects",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://terrabite.ai/privacy/data-subjects"
   },
   "the-media-sense-digital-technologies-ltd-dba-adte": {
     "gvl_id": 1530,
-    "privacy": "https://www.adte.com/privacy",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://www.adte.com/privacy"
   },
   "the-ozone-project-limited": {
     "gvl_id": 524,
-    "privacy": "https://www.ozoneproject.com/website-privacy-cookie",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://www.ozoneproject.com/website-privacy-cookie"
   },
   "the-reach-group-gmbh": {
     "gvl_id": 382,
-    "privacy": "https://trg.de/en/privacy-statement/",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://trg.de/en/privacy-statement/"
   },
   "the-trade-desk": {
     "gvl_id": 21,
-    "privacy": "https://www.thetradedesk.com/us/privacy",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://www.thetradedesk.com/us/privacy"
   },
   "thunder-monetization-pte-ltd": {
     "gvl_id": 1580,
-    "privacy": "https://thunder-monetize.com/privacy",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://thunder-monetize.com/privacy"
   },
   "titan-ads": {
     "gvl_id": 1339,
-    "privacy": "https://www.titanos.tv/ads-privacy-policy",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://www.titanos.tv/ads-privacy-policy"
   },
   "tl1mkt-sl-sl": {
     "gvl_id": 1024,
-    "privacy": "https://www.tl1mkt.com/privacy/",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://www.tl1mkt.com/privacy/"
   },
   "trendesk-tv-llc-dba-bidfuse": {
     "gvl_id": 1466,
-    "privacy": "http://bidfuse.com/privacy-policy",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "http://bidfuse.com/privacy-policy"
   },
   "triplelift": {
     "gvl_id": 28,
-    "privacy": "https://triplelift.com/privacy/",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://triplelift.com/privacy/"
   },
   "truedata-solutions": {
     "gvl_id": 648,
-    "privacy": "https://truedata.co/advertising-privacy.html",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://truedata.co/advertising-privacy.html"
   },
   "trustx-digital-advertising-services-inc-pbc": {
     "gvl_id": 1624,
-    "privacy": "https://trustx.org/privacy",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://trustx.org/privacy"
   },
   "tstack-inc": {
     "gvl_id": 1288,
-    "privacy": "https://trustedstack.com/privacy-policy/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://trustedstack.com/privacy-policy/"
   },
   "ttg-international-llc": {
     "gvl_id": 1540,
-    "privacy": "https://timetogrow.io/privacy-policy.html",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://timetogrow.io/privacy-policy.html"
   },
   "tunnl": {
     "gvl_id": 540,
-    "privacy": "https://tunnl.com/privacy-policy",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://tunnl.com/privacy-policy"
   },
   "unbounded-ab": {
     "gvl_id": 1413,
-    "privacy": "https://unboundedsource.com/en/privacy-services/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://unboundedsource.com/en/privacy-services/"
   },
   "united-internet-media-gmbh": {
     "gvl_id": 831,
-    "privacy": "https://www.united-internet-media.de/de/datenschutzhinweis/",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://www.united-internet-media.de/de/datenschutzhinweis/"
   },
   "unity-technologies-sf": {
     "gvl_id": 1549,
-    "privacy": "https://unity.com/legal/game-player-and-app-user-privacy-policy",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://unity.com/legal/game-player-and-app-user-privacy-policy"
   },
   "utiq-sa-nv": {
     "gvl_id": 1643,
-    "privacy": "https://consenthub.utiq.com/pages/privacy-statement",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://consenthub.utiq.com/pages/privacy-statement"
   },
   "verve-group-europe-gmbh": {
     "gvl_id": 512,
-    "privacy": "https://pubnative.net/privacy-notice/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://pubnative.net/privacy-notice/"
   },
   "vgi-ctv-inc": {
     "gvl_id": 237,
-    "privacy": "https://verve.com/product-privacy-policies/",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://verve.com/product-privacy-policies/"
   },
   "viafoura-inc": {
     "gvl_id": 1138,
-    "privacy": "https://viafoura.com/privacy-policy/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://viafoura.com/privacy-policy/"
   },
   "viant-technology": {
     "gvl_id": 1542,
-    "privacy": "https://www.viantinc.com/privacy-center/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://www.viantinc.com/privacy-center/"
   },
   "viewpay": {
     "gvl_id": 571,
-    "privacy": "https://viewpay.tv/mentions-legales/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://viewpay.tv/mentions-legales/"
   },
   "vrtcal-markets": {
     "gvl_id": 706,
-    "privacy": "https://vrtcal.com/docs/PrivacyPolicy-Advertising.pdf",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://vrtcal.com/docs/PrivacyPolicy-Advertising.pdf"
   },
   "vuukle-dmcc": {
     "gvl_id": 1004,
-    "privacy": "https://news.vuukle.com/blog/privacy-notice",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://news.vuukle.com/blog/privacy-notice"
   },
   "waardex-b-v": {
     "gvl_id": 1592,
-    "privacy": "https://waardex.com/privacy-policy/",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://waardex.com/privacy-policy/"
   },
   "weborama": {
     "gvl_id": 284,
-    "privacy": "https://www.weborama.com/privacy",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://www.weborama.com/privacy"
   },
   "wpp-media": {
     "gvl_id": 98,
-    "privacy": "https://www.wppmedia.com/pages/privacy-policy",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://www.wppmedia.com/pages/privacy-policy"
   },
   "wunderkind": {
     "gvl_id": 256,
-    "privacy": "https://www.wunderkind.co/privacy/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://www.wunderkind.co/privacy/"
   },
   "wurl-llc": {
     "gvl_id": 1262,
-    "privacy": "https://www.wurl.com/wurl-advertising-services-privacy-notice/#15",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://www.wurl.com/wurl-advertising-services-privacy-notice/#15"
   },
   "xapads-media-ltd": {
     "gvl_id": 1320,
-    "privacy": "https://www.xapads.com/privacy-policy/",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://www.xapads.com/privacy-policy/"
   },
   "yahoo-emea": {
     "gvl_id": 25,
-    "privacy": "https://legal.yahoo.com/emea/en/yahoo/privacy/index.html",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://legal.yahoo.com/emea/en/yahoo/privacy/index.html"
   },
   "yieldmo-inc": {
     "gvl_id": 173,
-    "privacy": "https://www.yieldmo.com/privacy/",
-    "user_provided_data": false
+    "user_provided_data": false,
+    "privacy": "https://www.yieldmo.com/privacy/"
   },
   "yoc-ag": {
     "gvl_id": 154,
-    "privacy": "https://yoc.com/privacy/",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://yoc.com/privacy/"
   },
   "zeotap-gmbh": {
     "gvl_id": 1469,
-    "privacy": "https://zeotap.com/privacy-policy",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://zeotap.com/privacy-policy"
   },
   "zeta-global": {
     "gvl_id": 469,
-    "privacy": "https://zetaglobal.com/privacy-policy/?_gl=1*1suh83d*_ga*MTM4MDYyOTA5Mi4xNjg5MTgwODAy*_ga_H1DTS3V7ZB*MTY5MDgzMzcxNi4xLjAuMTY5MDgzMzcxOC41OC4wLjA.",
-    "user_provided_data": true
+    "user_provided_data": true,
+    "privacy": "https://zetaglobal.com/privacy-policy/?_gl=1*1suh83d*_ga*MTM4MDYyOTA5Mi4xNjg5MTgwODAy*_ga_H1DTS3V7ZB*MTY5MDgzMzcxNi4xLjAuMTY5MDgzMzcxOC41OC4wLjA."
   }
 }
