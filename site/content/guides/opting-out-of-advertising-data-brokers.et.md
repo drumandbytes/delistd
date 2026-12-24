@@ -34,7 +34,7 @@ olemas.
 
 ## Seadme- ja reklaami-ID-d {#device-ids}
 
-Mõni reklaamifirma tunneb Teie telefoni, telerit või brauserit ainult ID-numbri järgi. Neil pole nime ega e-posti aadressi, mille alusel võrrelda, seepärast Delistd neile e-kirju ei saada. Tegutseda tuleb seadmest endast, selles järjekorras.
+Mõni reklaamifirma tunneb Teie telefoni, telerit või brauserit peamiselt ID-numbri järgi. Nad ei märgi, et säilitaksid Teie nime või e-posti aadressi, seepärast Delistd neile e-kirju ei saada. Tegutseda tuleb seadmest endast, selles järjekorras.
 
 1. Andmete kustutamiseks avage esmalt vastavas seadmes või brauseris allpool olev firma link. Selle vorm loeb ID sealt või palub sisestada Teie reklaami-ID.
 2. Seejärel peatage edasine jälgimine. iPhone: Seaded → Privaatsus ja turvalisus → Jälgimine, lülitage välja „Luba rakendustel küsida jälgimist“. Android: Seaded → Privaatsus → Reklaamid, kustutage reklaami-ID.

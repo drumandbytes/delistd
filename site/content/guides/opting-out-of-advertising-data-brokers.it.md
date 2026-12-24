@@ -36,7 +36,7 @@ più spesso una.
 
 ## Identificativi del dispositivo e pubblicitari {#device-ids}
 
-Alcune società pubblicitarie conoscono il Suo telefono, televisore o browser solo tramite un numero identificativo. Non hanno nome o indirizzo e-mail da confrontare, perciò Delistd non invia loro e-mail. Deve agire dal dispositivo stesso, in questo ordine.
+Alcune società pubblicitarie conoscono il Suo telefono, televisore o browser principalmente tramite un numero identificativo. Non dichiarano di conservare il Suo nome o indirizzo e-mail, perciò Delistd non invia loro e-mail. Deve agire dal dispositivo stesso, in questo ordine.
 
 1. Per far cancellare i dati, apra prima il link della società qui sotto sul dispositivo o browser interessato. Il modulo legge lì l'identificativo o Le chiede di inserire il Suo ID pubblicitario.
 2. Poi blocchi l'ulteriore tracciamento. iPhone: Impostazioni → Privacy e sicurezza → Tracciamento, disattivi «Richiesta di tracciamento delle app». Android: Impostazioni → Privacy → Annunci, elimini l'ID pubblicità.

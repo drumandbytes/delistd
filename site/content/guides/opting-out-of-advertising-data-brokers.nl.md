@@ -21,7 +21,7 @@ Heeft Delistd voor een broker geen werkend e-mailadres, kijk dan op de website v
 
 ## Apparaat- en advertentie-ID's {#device-ids}
 
-Sommige advertentiebedrijven kennen uw telefoon, tv of browser alleen aan een identificatienummer. Ze hebben geen naam of e-mailadres om te vergelijken, dus Delistd stuurt ze geen e-mail. U moet vanaf het apparaat zelf handelen, in deze volgorde.
+Sommige advertentiebedrijven kennen uw telefoon, tv of browser vooral aan een identificatienummer. Ze vermelden niet dat ze uw naam of e-mailadres bewaren, dus Delistd stuurt ze geen e-mail. U moet vanaf het apparaat zelf handelen, in deze volgorde.
 
 1. Om gegevens te laten wissen, opent u eerst de link van het bedrijf hieronder op het betreffende apparaat of in de browser. Het formulier leest daar de ID uit, of vraagt u uw advertentie-ID in te voeren.
 2. Stop daarna verdere tracking. iPhone: Instellingen → Privacy en beveiliging → Tracking, schakel 'Apps toestaan te vragen om te tracken' uit. Android: Instellingen → Privacy → Advertenties, verwijder de advertentie-ID.

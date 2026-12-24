@@ -32,7 +32,7 @@ taikomi JAV valstijų įstatymai, tokių puslapių turi vis dažniau.
 
 ## Įrenginio ir reklamos identifikatoriai {#device-ids}
 
-Kai kurios reklamos įmonės Jūsų telefoną, televizorių ar naršyklę atpažįsta tik pagal identifikacinį numerį. Jos neturi vardo ar el. pašto adreso, pagal kurį galėtų sutikrinti, todėl Delistd joms laiškų nesiunčia. Veikti reikia iš paties įrenginio, tokia tvarka.
+Kai kurios reklamos įmonės Jūsų telefoną, televizorių ar naršyklę atpažįsta daugiausia pagal identifikacinį numerį. Jos nenurodo, kad saugotų Jūsų vardą ar el. pašto adresą, todėl Delistd joms laiškų nesiunčia. Veikti reikia iš paties įrenginio, tokia tvarka.
 
 1. Kad duomenys būtų ištrinti, pirmiausia atitinkamame įrenginyje ar naršyklėje atverkite toliau pateiktą įmonės nuorodą. Jos forma ten nuskaito identifikatorių arba paprašo įrašyti reklamos ID.
 2. Tada sustabdykite tolesnį sekimą. „iPhone“: Nustatymai → Privatumas ir sauga → Sekimas, išjunkite „Leisti programoms prašyti sekti“. „Android“: Nustatymai → Privatumas → Skelbimai, ištrinkite reklamos ID.

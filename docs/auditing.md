@@ -153,7 +153,8 @@ address and a "data may be transferred abroad" clause are not evidence.
 **Who gets an email.** An entry has an `email` only if a letter carrying a name
 and email address can be acted on. For IAB vendors the Global Vendor List's
 `dataDeclaration` is the signal: a vendor not declaring user-provided data (7)
-probably holds only cookie, device or hashed IDs. A signal is not proof, so read the vendor's own policy, which overrules it:
+probably holds only cookie, device or hashed IDs. A signal is not proof, so read
+the vendor's own policy. The policy overrules the signal:
 
 - keep the address only if the policy says it stores names, email addresses or
   phone numbers of the people it profiles and takes requests by email, or a

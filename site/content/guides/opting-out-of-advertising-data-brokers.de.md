@@ -36,7 +36,7 @@ US-Bundesstaatsgesetze fallen, haben zunehmend eine.
 
 ## Geräte- und Werbe-IDs {#device-ids}
 
-Manche Werbefirmen kennen Ihr Telefon, Ihren Fernseher oder Ihren Browser nur anhand einer Kennnummer. Sie haben weder Namen noch E-Mail-Adresse zum Abgleichen, deshalb schreibt Delistd ihnen keine E-Mails. Sie müssen vom Gerät selbst aus handeln, und zwar in dieser Reihenfolge.
+Manche Werbefirmen kennen Ihr Telefon, Ihren Fernseher oder Ihren Browser hauptsächlich anhand einer Kennnummer. Sie geben nicht an, Ihren Namen oder Ihre E-Mail-Adresse zu speichern, deshalb schreibt Delistd ihnen keine E-Mails. Sie müssen vom Gerät selbst aus handeln, und zwar in dieser Reihenfolge.
 
 1. Um Daten löschen zu lassen, öffnen Sie zuerst den Link der Firma unten auf dem betreffenden Gerät oder Browser. Das Formular liest die ID dort aus oder bittet Sie, Ihre Werbe-ID einzugeben.
 2. Stoppen Sie danach das weitere Tracking. iPhone: Einstellungen → Datenschutz & Sicherheit → Tracking, „Apps erlauben, Tracking anzufordern“ ausschalten. Android: Einstellungen → Datenschutz → Werbung, Werbe-ID löschen.

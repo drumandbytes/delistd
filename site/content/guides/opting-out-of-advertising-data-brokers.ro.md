@@ -36,7 +36,7 @@ americane au tot mai des una.
 
 ## Identificatori de dispozitiv și de publicitate {#device-ids}
 
-Unele firme de publicitate vă cunosc telefonul, televizorul sau browserul doar după un număr de identificare. Nu au nume sau adresă de e-mail cu care să compare, așa că Delistd nu le trimite e-mailuri. Trebuie să acționați chiar de pe dispozitiv, în această ordine.
+Unele firme de publicitate vă cunosc telefonul, televizorul sau browserul mai ales după un număr de identificare. Nu precizează că vă stochează numele sau adresa de e-mail, așa că Delistd nu le trimite e-mailuri. Trebuie să acționați chiar de pe dispozitiv, în această ordine.
 
 1. Pentru ștergerea datelor, deschideți mai întâi linkul firmei de mai jos pe dispozitivul sau browserul în cauză. Formularul citește acolo identificatorul sau vă cere să introduceți ID-ul de publicitate.
 2. Apoi opriți urmărirea ulterioară. iPhone: Configurări → Intimitate și securitate → Urmărire, dezactivați „Permiteți aplicațiilor să solicite urmărirea”. Android: Setări → Confidențialitate → Reclame, ștergeți ID-ul de publicitate.

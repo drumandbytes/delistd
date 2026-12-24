@@ -419,7 +419,7 @@ brokers:
       name: Criteo SA
       email: ""
       website: https://www.criteo.com/
-      opt_out_url: https://www.criteo.com/
+      opt_out_url: https://www.criteo.com/privacy/
       region: eu
       category: device-id-only
       notes: 'Added 2026-09-12 from their privacy policy - French retargeting/ad-tech company, one of the largest EU-based ad-tech data brokers. IAB recheck (2026-12-24): The policy does not say it stores names or email addresses of the people it profiles (hashed ones do not count), so email to dpo@criteo.com was stopped.'
@@ -2626,7 +2626,7 @@ brokers:
       name: Nordic Data Resources AS
       email: ""
       website: https://www.nordicdataresources.com
-      opt_out_url: https://www.nordicdataresources.com
+      opt_out_url: https://www.nordicdataresources.com/privacy/products/
       region: global
       category: device-id-only
       notes: 'From the California data-broker registry (2026); contact details as the broker filed them. IAB recheck (2026-12-24): The policy does not say it stores names or email addresses of the people it profiles (hashed ones do not count), so email to privacy@nordicdataresources.com was stopped.'
@@ -2931,7 +2931,7 @@ brokers:
       name: WURL, LLC
       email: ""
       website: https://www.wurl.com
-      opt_out_url: https://www.wurl.com/
+      opt_out_url: https://www.wurl.com/wurl-advertising-services-privacy-notice/
       region: us
       category: device-id-only
       notes: 'From the California data-broker registry (2026); contact details as the broker filed them. IAB recheck (2026-12-24): The vendor list declares neither email/phone identifiers nor user-provided data, and the privacy notice could not be read, so email to dataprotection@wurl.com was stopped.'
@@ -2939,7 +2939,7 @@ brokers:
       name: Yieldmo, Inc.
       email: ""
       website: https://yieldmo.com
-      opt_out_url: https://yieldmo.com
+      opt_out_url: https://www.yieldmo.com/privacy/
       region: us
       category: device-id-only
       notes: 'From the California data-broker registry (2026); contact details as the broker filed them. IAB recheck (2026-12-24): The policy does not say it stores names or email addresses of the people it profiles (hashed ones do not count), so email to privacy@yieldmo.com was stopped.'

@@ -24,10 +24,10 @@ import (
 
 // reviewed is the state of a vendor's entry when someone last looked at it.
 type reviewed struct {
-	ID      int    `json:"gvl_id"`
-	Email   bool   `json:"user_provided_data"` // declares TCF category 7
-	Privacy string `json:"privacy,omitempty"`
-	Deleted bool   `json:"deleted,omitempty"`
+	ID       int    `json:"gvl_id"`
+	UserData bool   `json:"user_provided_data"` // declares TCF category 7
+	Privacy  string `json:"privacy,omitempty"`
+	Deleted  bool   `json:"deleted,omitempty"`
 }
 
 type vendor struct {
@@ -40,7 +40,7 @@ type vendor struct {
 }
 
 func (v vendor) state(id int) reviewed {
-	r := reviewed{ID: id, Email: slices.Contains(v.DataDeclaration, 7), Deleted: v.DeletedDate != ""}
+	r := reviewed{ID: id, UserData: slices.Contains(v.DataDeclaration, 7), Deleted: v.DeletedDate != ""}
 	for _, u := range v.URLs {
 		if u.LangID == "en" || r.Privacy == "" {
 			r.Privacy = u.Privacy
@@ -61,7 +61,7 @@ func check(seen map[string]reviewed, vendors map[string]vendor, emailed map[stri
 			continue
 		}
 		v, ok := vendors[fmt.Sprint(old.ID)]
-		now := reviewed{ID: old.ID, Email: old.Email, Privacy: old.Privacy, Deleted: true}
+		now := reviewed{ID: old.ID, UserData: old.UserData, Privacy: old.Privacy, Deleted: true}
 		if ok {
 			now = v.state(old.ID)
 		}
@@ -72,10 +72,10 @@ func check(seen map[string]reviewed, vendors map[string]vendor, emailed map[stri
 		case !now.Deleted && old.Deleted:
 			changes = append(changes, "back on the vendor list")
 		}
-		if now.Email && !old.Email && !mail {
+		if now.UserData && !old.UserData && !mail {
 			changes = append(changes, "now declares user-provided data, and we do not email it")
 		}
-		if !now.Email && old.Email && mail {
+		if !now.UserData && old.UserData && mail {
 			changes = append(changes, "no longer declares user-provided data, and we email it")
 		}
 		if now.Privacy != old.Privacy {
@@ -135,17 +135,23 @@ func run(gvl, brokersPath, seenPath string, out io.Writer) error {
 			return err
 		}
 	}
+	out2, err := encode(seen)
+	if err != nil {
+		return err
+	}
+	if bytes.Equal(out2, old) {
+		return nil
+	}
+	return os.WriteFile(seenPath, out2, 0o600)
+}
+
+func encode(seen map[string]reviewed) ([]byte, error) {
 	var buf bytes.Buffer
 	enc := json.NewEncoder(&buf)
 	enc.SetEscapeHTML(false)
 	enc.SetIndent("", "  ")
-	if err := enc.Encode(seen); err != nil {
-		return err
-	}
-	if bytes.Equal(buf.Bytes(), old) {
-		return nil
-	}
-	return os.WriteFile(seenPath, buf.Bytes(), 0o600)
+	err := enc.Encode(seen)
+	return buf.Bytes(), err
 }
 
 func read(src string) ([]byte, error) {

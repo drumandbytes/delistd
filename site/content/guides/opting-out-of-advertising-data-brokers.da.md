@@ -34,7 +34,7 @@ en.
 
 ## Enheds- og annonce-id'er {#device-ids}
 
-Nogle annoncefirmaer kender kun din telefon, dit tv eller din browser på et id-nummer. De har intet navn og ingen e-mailadresse at matche med, så Delistd sender dem ikke e-mails. Du skal handle fra selve enheden, i denne rækkefølge.
+Nogle annoncefirmaer kender hovedsageligt din telefon, dit tv eller din browser på et id-nummer. De oplyser ikke, at de gemmer dit navn eller din e-mailadresse, så Delistd sender dem ikke e-mails. Du skal handle fra selve enheden, i denne rækkefølge.
 
 1. For at få data slettet skal du først åbne firmaets link nedenfor på den pågældende enhed eller browser. Formularen læser id'et dér eller beder dig indtaste dit annonce-id.
 2. Stop derefter yderligere sporing. iPhone: Indstillinger → Anonymitet & sikkerhed → Sporing, slå "Tillad apps at anmode om at spore" fra. Android: Indstillinger → Privatliv → Annoncer, slet annonce-id'et.

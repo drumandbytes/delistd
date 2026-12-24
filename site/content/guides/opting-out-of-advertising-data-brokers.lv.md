@@ -34,7 +34,7 @@ kuriem attiecas ASV štatu likumi, tāda arvien biežāk ir.
 
 ## Ierīces un reklāmas identifikatori {#device-ids}
 
-Daži reklāmas uzņēmumi Jūsu tālruni, televizoru vai pārlūkprogrammu pazīst tikai pēc identifikācijas numura. Tiem nav vārda vai e-pasta adreses, ar ko salīdzināt, tāpēc Delistd tiem vēstules nesūta. Jārīkojas no pašas ierīces, šādā secībā.
+Daži reklāmas uzņēmumi Jūsu tālruni, televizoru vai pārlūkprogrammu pazīst galvenokārt pēc identifikācijas numura. Tie nenorāda, ka glabātu Jūsu vārdu vai e-pasta adresi, tāpēc Delistd tiem vēstules nesūta. Jārīkojas no pašas ierīces, šādā secībā.
 
 1. Lai dati tiktu dzēsti, vispirms attiecīgajā ierīcē vai pārlūkprogrammā atveriet tālāk norādīto uzņēmuma saiti. Tā veidlapa identifikatoru nolasa turpat vai lūdz ievadīt Jūsu reklāmas ID.
 2. Pēc tam apturiet turpmāku izsekošanu. iPhone: Iestatījumi → Konfidencialitāte un drošība → Izsekošana, izslēdziet “Atļaut lietotnēm lūgt veikt izsekošanu”. Android: Iestatījumi → Konfidencialitāte → Reklāmas, izdzēsiet reklāmas ID.

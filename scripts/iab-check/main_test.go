@@ -4,15 +4,18 @@
 package main
 
 import (
+	"bytes"
+	"encoding/json"
+	"os"
 	"strings"
 	"testing"
 )
 
 func TestCheck(t *testing.T) {
 	seen := map[string]reviewed{
-		"same":    {ID: 1, Email: true},
+		"same":    {ID: 1, UserData: true},
 		"gained":  {ID: 2},
-		"lost":    {ID: 3, Email: true},
+		"lost":    {ID: 3, UserData: true},
 		"deleted": {ID: 4},
 		"gone":    {ID: 5},
 	}
@@ -35,5 +38,24 @@ func TestCheck(t *testing.T) {
 	}
 	if again := check(seen, vendors, emailed); len(again) != 0 {
 		t.Errorf("second run reported %v", again)
+	}
+}
+
+// The weekly workflow opens a PR whenever the tool rewrites the file.
+func TestVendorsFileIsCanonical(t *testing.T) {
+	raw, err := os.ReadFile("vendors.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	seen := map[string]reviewed{}
+	if err := json.Unmarshal(raw, &seen); err != nil {
+		t.Fatal(err)
+	}
+	got, err := encode(seen)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !bytes.Equal(got, raw) {
+		t.Error("vendors.json is not as the tool writes it: run go run ./scripts/iab-check")
 	}
 }

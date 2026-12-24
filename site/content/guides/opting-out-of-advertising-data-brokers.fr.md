@@ -32,7 +32,7 @@ les lois des États américains en ont de plus en plus.
 
 ## Identifiants d'appareil et publicitaires {#device-ids}
 
-Certaines régies publicitaires ne connaissent votre téléphone, votre téléviseur ou votre navigateur que par un numéro d'identification. Elles n'ont ni nom ni adresse e-mail à rapprocher, c'est pourquoi Delistd ne leur envoie pas d'e-mail. Vous devez agir depuis l'appareil lui-même, dans cet ordre.
+Certaines régies publicitaires connaissent votre téléphone, votre téléviseur ou votre navigateur principalement par un numéro d'identification. Elles n'indiquent pas conserver votre nom ni votre adresse e-mail, c'est pourquoi Delistd ne leur envoie pas d'e-mail. Vous devez agir depuis l'appareil lui-même, dans cet ordre.
 
 1. Pour faire effacer des données, ouvrez d'abord le lien de l'entreprise ci-dessous sur l'appareil ou le navigateur concerné. Son formulaire y lit l'identifiant ou vous demande de saisir votre identifiant publicitaire.
 2. Bloquez ensuite tout suivi ultérieur. iPhone : Réglages → Confidentialité et sécurité → Suivi, désactivez « Autoriser les demandes de suivi des apps ». Android : Paramètres → Confidentialité → Annonces, supprimez l'identifiant publicitaire.

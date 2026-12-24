@@ -36,7 +36,7 @@ imajo vse pogosteje.
 
 ## Identifikatorji naprav in oglaševanja {#device-ids}
 
-Nekatera oglaševalska podjetja Vaš telefon, televizor ali brskalnik poznajo samo po identifikacijski številki. Nimajo imena ali e-poštnega naslova za primerjavo, zato jim Delistd ne pošilja sporočil. Ukrepati morate z same naprave, v tem vrstnem redu.
+Nekatera oglaševalska podjetja Vaš telefon, televizor ali brskalnik poznajo predvsem po identifikacijski številki. Ne navajajo, da hranijo Vaše ime ali e-poštni naslov, zato jim Delistd ne pošilja sporočil. Ukrepati morate z same naprave, v tem vrstnem redu.
 
 1. Za izbris podatkov najprej na zadevni napravi ali v brskalniku odprite spodnjo povezavo podjetja. Obrazec tam prebere identifikator ali Vas prosi, da vpišete oglaševalski ID.
 2. Nato preprečite nadaljnje sledenje. iPhone: Nastavitve → Zasebnost in varnost → Sledenje, izklopite »Dovoli aplikacijam, da zahtevajo sledenje«. Android: Nastavitve → Zasebnost → Oglasi, izbrišite oglaševalski ID.

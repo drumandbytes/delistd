@@ -32,7 +32,7 @@ US state laws increasingly have one.
 
 ## Device and advertising IDs {#device-ids}
 
-Some advertising companies know your phone, TV or browser only by an ID number. They have no name or email address to match, so Delistd does not email them. You have to act from the device itself, in this order.
+Some advertising companies know your phone, TV or browser mainly by an ID number. They do not say they store your name or email address, so Delistd does not email them. You have to act from the device itself, in this order.
 
 1. To have data erased, first open the company's link below on the device or browser concerned. Its form reads the ID there, or asks you to type in your advertising ID.
 2. Then stop further tracking. iPhone: Settings → Privacy & Security → Tracking, turn off "Allow Apps to Request to Track". Android: Settings → Privacy → Ads, delete the advertising ID.

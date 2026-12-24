@@ -36,7 +36,7 @@ cada vez mais uma.
 
 ## Identificadores de dispositivo e de publicidade {#device-ids}
 
-Algumas empresas de publicidade conhecem seu telefone, TV ou navegador apenas por um número de identificação. Elas não têm nome nem endereço de e-mail para comparar, por isso o Delistd não envia e-mails a elas. É preciso agir pelo próprio aparelho, nesta ordem.
+Algumas empresas de publicidade conhecem seu telefone, TV ou navegador principalmente por um número de identificação. Elas não informam que armazenam seu nome ou endereço de e-mail, por isso o Delistd não envia e-mails a elas. É preciso agir pelo próprio aparelho, nesta ordem.
 
 1. Para que os dados sejam excluídos, abra primeiro o link da empresa abaixo no aparelho ou navegador em questão. O formulário lê o identificador ali ou pede que você digite seu ID de publicidade.
 2. Depois, interrompa o rastreamento. iPhone: Ajustes → Privacidade e Segurança → Rastreamento, desative "Permitir que Apps Solicitem Rastreamento". Android: Configurações → Privacidade → Anúncios, exclua o ID de publicidade.
