@@ -169,4 +169,4 @@ guide_tl_other = "Thời hạn do luật đó quy định, không phải theo GD
 guide_desc_other = "Họ chỉ lưu giữ dữ liệu của cư dân {{ .Where }}"
 guide_desc_letter = "Có kèm thư yêu cầu soạn sẵn."
 guide_desc_checked = "Kiểm tra ngày {{ .Date }}."
-upgrade_notice = "Quý vị đang dùng phiên bản cũ hơn 3.8.0? Các phiên bản cũ gửi email đến những công ty không thể xử lý yêu cầu của Quý vị. Hãy nâng cấp, hoặc chạy"
+upgrade_notice = "Bạn đang dùng phiên bản cũ hơn 3.8.0? Các phiên bản cũ gửi email đến những công ty không thể xử lý yêu cầu của bạn. Hãy nâng cấp, hoặc chạy"
