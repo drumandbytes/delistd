@@ -30,10 +30,12 @@ func TestGVLCandidates(t *testing.T) {
 		b := candidate(r, "eu", "note")
 		got[b.ID] = b
 	}
-	if b := got["devices-only"]; b.Email != "" || b.Category != broker.DeviceIDCategory {
-		t.Errorf("device-only vendor: email %q, category %q", b.Email, b.Category)
+	for _, id := range []string{"devices-only", "hashed-email"} {
+		if b := got[id]; b.Email != "" || b.Category != broker.DeviceIDCategory {
+			t.Errorf("%s: email %q, category %q", id, b.Email, b.Category)
+		}
 	}
-	for _, id := range []string{"has-email", "hashed-email"} {
+	for _, id := range []string{"has-email"} {
 		if b := got[id]; b.Email == "" || b.Category != "" {
 			t.Errorf("%s: email %q, category %q", id, b.Email, b.Category)
 		}

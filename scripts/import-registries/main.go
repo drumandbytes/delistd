@@ -232,10 +232,10 @@ type gvl struct {
 	} `json:"vendors"`
 }
 
-// TCF data categories 5 (authentication-derived identifiers, e.g. hashed email)
-// and 7 (user-provided data) are what a name-and-email request can match.
+// TCF data category 7 (user-provided data) is the only one a name-and-email
+// request can match. 5 is identifiers derived from login data, mostly hashes.
 func declaresNameOrEmail(cats []int) bool {
-	return slices.ContainsFunc(cats, func(c int) bool { return c == 5 || c == 7 })
+	return slices.Contains(cats, 7)
 }
 
 // TCF data categories where the vendor can plausibly tie data to an
