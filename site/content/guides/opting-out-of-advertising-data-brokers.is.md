@@ -34,7 +34,7 @@ slíka síðu.
 
 ## Tækja- og auglýsingaauðkenni {#device-ids}
 
-Sum auglýsingafyrirtæki þekkja símann, sjónvarpið eða vafrann þinn aðallega á auðkennisnúmeri. Þau segjast ekki geyma nafnið þitt eða netfangið og því sendir Delistd þeim ekki tölvupóst. Þú þarft að bregðast við úr tækinu sjálfu, í þessari röð.
+Sum auglýsingafyrirtæki þekkja símann, sjónvarpið eða vafrann þinn aðallega á auðkennisnúmeri. Þau taka ekki fram að þau geymi nafnið þitt eða netfangið og því sendir Delistd þeim ekki tölvupóst. Þú þarft að bregðast við úr tækinu sjálfu, í þessari röð.
 
 1. Til að fá gögnum eytt skaltu fyrst opna tengil fyrirtækisins hér að neðan í viðkomandi tæki eða vafra. Eyðublaðið les auðkennið þar eða biður þig að slá inn auglýsingaauðkennið.
 2. Stöðvaðu síðan frekari rakningu. iPhone: Stillingar → Persónuvernd og öryggi → Rakning, slökktu á „Leyfa forritum að biðja um rakningu“. Android: Stillingar → Persónuvernd → Auglýsingar, eyddu auglýsingaauðkenninu.
