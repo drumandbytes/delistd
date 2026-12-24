@@ -146,17 +146,16 @@ address and a "data may be transferred abroad" clause are not evidence.
 
 **Who gets an email.** An entry has an `email` only if a letter carrying a name
 and email address can be acted on. For IAB vendors the Global Vendor List's
-`dataDeclaration` is the signal: a vendor declaring neither user-provided data
-(7) nor authentication-derived identifiers (5) probably holds only cookie or
-device IDs. A signal is not proof, so read the vendor's own policy:
+`dataDeclaration` is the signal: a vendor not declaring user-provided data (7)
+probably holds only cookie, device or hashed IDs. A signal is not proof, so read the vendor's own policy, which overrules it:
 
-- keep the address if the policy says it holds names, email addresses or phone
-  numbers (hashed ones count) about the people it profiles and takes requests by
-  email, or a recorded reply shows an emailed request worked;
-- remove it if the policy says it holds none of those, wants a device or cookie
-  ID, or takes requests only through a form, or a reply said so: set `email: ""`
-  and `category: device-id-only`, keep `opt_out_url`, and add a dated note;
-- leave the entry as it is if the policy can't be read.
+- keep the address only if the policy says it stores names, email addresses or
+  phone numbers of the people it profiles and takes requests by email, or a
+  recorded reply shows an emailed request worked;
+- otherwise set `email: ""` and `category: device-id-only`, keep `opt_out_url`,
+  and add a dated note. Hashed email addresses or phone numbers do not count, and
+  neither does data handled only for clients. A policy that can't be read counts
+  as saying nothing.
 
 A company that holds names or email addresses but takes requests only through a
 form or by phone gets `email: ""` too. Keep its category and `opt_out_url`, so it

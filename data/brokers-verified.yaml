@@ -417,33 +417,36 @@ brokers:
       notes: Added 2026-09-12 from their Privacy Center - Danish ad-tech DSP/DMP. They ask for an ID document scan to verify identity before processing the request.
     - id: criteo
       name: Criteo SA
-      email: dpo@criteo.com
+      email: ""
       website: https://www.criteo.com/
+      opt_out_url: https://www.criteo.com/
       region: eu
-      category: marketing
-      notes: Added 2026-09-12 from their privacy policy - French retargeting/ad-tech company, one of the largest EU-based ad-tech data brokers.
+      category: device-id-only
+      notes: 'Added 2026-09-12 from their privacy policy - French retargeting/ad-tech company, one of the largest EU-based ad-tech data brokers. IAB recheck (2026-12-24): The policy does not say it stores names or email addresses of the people it profiles (hashed ones do not count), so email to dpo@criteo.com was stopped.'
     - id: rtb-house
       name: RTB House S.A.
-      email: dpo@rtbhouse.com
+      email: ""
       website: https://www.rtbhouse.com/
+      opt_out_url: https://www.rtbhouse.com/privacy-center
       region: eu
-      category: marketing
-      notes: Added 2026-09-12 from their privacy notices - Polish programmatic/retargeting ad-tech company.
+      category: device-id-only
+      notes: 'Added 2026-09-12 from their privacy notices - Polish programmatic/retargeting ad-tech company. IAB recheck (2026-12-24): The vendor list declares neither email/phone identifiers nor user-provided data, and the policy says it holds hashed emails at most, not names or email addresses, so email to dpo@rtbhouse.com was stopped.'
     - id: equativ
       name: Equativ (formerly Smart AdServer)
-      email: dpo@equativ.com
+      email: ""
       website: https://equativ.com/
       opt_out_url: https://privacy.equativ.com/user-rights-hub/
       region: eu
-      category: marketing
-      notes: Added 2026-09-12 from their privacy documentation - French ad-serving/ad-tech company, rebranded from Smart AdServer. Updated to Equativ's current DPO address and User Rights Hub.
+      category: device-id-only
+      notes: 'Added 2026-09-12 from their privacy documentation - French ad-serving/ad-tech company, rebranded from Smart AdServer. Updated to Equativ''s current DPO address and User Rights Hub. IAB recheck (2026-12-24): No statement that it stores names or email addresses could be read, so email to dpo@equativ.com was stopped.'
     - id: teads
       name: Teads
-      email: privacy@teads.com
+      email: ""
       website: https://www.teads.com/
+      opt_out_url: https://privacy-policy.teads.com/
       region: eu
-      category: marketing
-      notes: Added 2026-09-12 from their privacy policy - French outstream video ad-tech company (part of Outbrain). dpo@teads.com and dpo-uk@teads.com are alternates.
+      category: device-id-only
+      notes: 'Added 2026-09-12 from their privacy policy - French outstream video ad-tech company (part of Outbrain). dpo@teads.com and dpo-uk@teads.com are alternates. IAB recheck (2026-12-24): The vendor list declares neither email/phone identifiers nor user-provided data. The policy says it holds no names or email addresses, so email to privacy@teads.com was stopped.'
     - id: nosis
       name: Nosis Laboratorio de Investigación y Desarrollo S.A.
       email: derechoacceso@nosis.com
@@ -854,11 +857,12 @@ brokers:
       category: marketing
     - id: 33across
       name: 33ACROSS Inc
-      email: privacy@33across.com
+      email: ""
       website: https://www.33across.com/
       opt_out_url: https://www.33across.com/wp-content/uploads/2020/04/33Across-CCPA-Notice-Collection-Policy_US.pdf
       region: us
-      category: marketing
+      category: device-id-only
+      notes: 'IAB recheck (2026-12-24): The vendor list declares neither email/phone identifiers nor user-provided data, and the policy says it holds hashed emails at most, not names or email addresses, so email to privacy@33across.com was stopped.'
     - id: above-data
       name: Above Data, Inc.
       email: privacy@abovedata.io
@@ -1220,11 +1224,12 @@ brokers:
       category: marketing
     - id: fifty-technology
       name: Fifty Technology Ltd
-      email: privacy@fifty.io
+      email: ""
       website: https://www.fifty.io/
+      opt_out_url: https://fifty.io/privacy-policy
       region: us
-      category: marketing
-      notes: Opt-out URL https://www.fifty.io/opt-out now redirects to https://fifty.io (2026-10-04) - cleared, needs a current form.
+      category: device-id-only
+      notes: 'Opt-out URL https://www.fifty.io/opt-out now redirects to https://fifty.io (2026-10-04) - cleared, needs a current form. IAB recheck (2026-12-24): The vendor list declares neither email/phone identifiers nor user-provided data, and the policy says it processes no email addresses and generally does not know the names of web and social users, so email to privacy@fifty.io was stopped.'
     - id: findem
       name: Findem, Inc.
       email: privacy@findem.ai
@@ -1326,11 +1331,12 @@ brokers:
       researched: "2026-12-23"
     - id: id5-technology
       name: ID5 Technology
-      email: privacy@id5.io
+      email: ""
       website: https://www.id5.io/
       opt_out_url: https://id5.io/trust/platform-privacy-policy
       region: global
-      category: marketing
+      category: device-id-only
+      notes: 'IAB recheck (2026-12-24): No statement that it stores names or email addresses could be read, so email to privacy@id5.io was stopped.'
     - id: idm
       name: Idm, Inc.
       email: ccpa@idm.us.com
@@ -1684,11 +1690,12 @@ brokers:
       researched: "2026-12-08"
     - id: redmob-limited-liability
       name: Redmob Limited Liability Company
-      email: privacy@redmob.io
+      email: ""
       website: https://www.redmob.io/
       opt_out_url: https://www.redmob.io/privacy-policy
       region: us
-      category: marketing
+      category: device-id-only
+      notes: 'IAB recheck (2026-12-24): The policy does not say it stores names or email addresses of the people it profiles (hashed ones do not count), so email to privacy@redmob.io was stopped.'
     - id: relpro
       name: Relpro, Inc.
       email: opt-out@relpro.com
@@ -1808,12 +1815,12 @@ brokers:
       category: marketing
     - id: sovrn
       name: Sovrn, Inc.
-      email: privacy@sovrn.com
+      email: ""
       website: https://www.sovrn.com/
       opt_out_url: https://privacy.sovrn.com/opt-out
       region: us
-      category: marketing
-      notes: 'Reply 2026-09-26: Sovrn processes device/browser identifiers rather than data that directly identifies individuals; confirmed deletion of what it could match "against verifiable information" as of 2026-08-31, with backup/archive retention caveats. An emailed request can''t cover cookie/device IDs - use the opt_out_url from each browser/device too.'
+      category: device-id-only
+      notes: 'Reply 2026-09-26: Sovrn processes device/browser identifiers rather than data that directly identifies individuals; confirmed deletion of what it could match "against verifiable information" as of 2026-08-31, with backup/archive retention caveats. An emailed request can''t cover cookie/device IDs - use the opt_out_url from each browser/device too. IAB recheck (2026-12-24): The vendor list declares neither email/phone identifiers nor user-provided data, and the policy says it holds hashed emails at most, not names or email addresses, so email to privacy@sovrn.com was stopped.'
     - id: s-p-global
       name: S&P Global Inc.
       email: privacy@spglobal.com
@@ -2617,11 +2624,12 @@ brokers:
       notes: From the California data-broker registry (2026); contact details as the broker filed them.
     - id: nordic-data-resources-as
       name: Nordic Data Resources AS
-      email: privacy@nordicdataresources.com
+      email: ""
       website: https://www.nordicdataresources.com
+      opt_out_url: https://www.nordicdataresources.com
       region: global
-      category: marketing
-      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+      category: device-id-only
+      notes: 'From the California data-broker registry (2026); contact details as the broker filed them. IAB recheck (2026-12-24): The policy does not say it stores names or email addresses of the people it profiles (hashed ones do not count), so email to privacy@nordicdataresources.com was stopped.'
     - id: numlookup-llc
       name: NumLookup LLC.
       email: hello@numlookup.com
@@ -2813,12 +2821,12 @@ brokers:
       notes: From the California data-broker registry (2026); contact details as the broker filed them.
     - id: sojern-inc
       name: Sojern, Inc
-      email: sojernprivacy@sojern.com
+      email: ""
       website: https://www.sojern.com
       opt_out_url: https://www.sojern.com/privacy/privacy-policy
       region: us
-      category: marketing
-      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+      category: device-id-only
+      notes: 'From the California data-broker registry (2026); contact details as the broker filed them. IAB recheck (2026-12-24): The policy mentions names or email addresses only as data handled for clients, so email to sojernprivacy@sojern.com was stopped.'
     - id: sports-innovation-lab-inc
       name: Sports Innovation Lab, inc.
       email: privacy@sportsilab.com
@@ -2921,20 +2929,20 @@ brokers:
       researched: "2026-12-08"
     - id: wurl-llc
       name: WURL, LLC
-      email: dataprotection@wurl.com
+      email: ""
       website: https://www.wurl.com
       opt_out_url: https://www.wurl.com/
       region: us
-      category: marketing
-      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+      category: device-id-only
+      notes: 'From the California data-broker registry (2026); contact details as the broker filed them. IAB recheck (2026-12-24): The vendor list declares neither email/phone identifiers nor user-provided data, and the privacy notice could not be read, so email to dataprotection@wurl.com was stopped.'
     - id: yieldmo-inc
       name: Yieldmo, Inc.
-      email: privacy@yieldmo.com
+      email: ""
       website: https://yieldmo.com
       opt_out_url: https://yieldmo.com
       region: us
-      category: marketing
-      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+      category: device-id-only
+      notes: 'From the California data-broker registry (2026); contact details as the broker filed them. IAB recheck (2026-12-24): The policy does not say it stores names or email addresses of the people it profiles (hashed ones do not count), so email to privacy@yieldmo.com was stopped.'
     - id: zerotoone-ai-inc
       name: ZeroToOne.AI Inc.
       email: legal@zerotoone.ai
