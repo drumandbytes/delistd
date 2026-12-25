@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.8.3](https://github.com/drumandbytes/delistd/compare/v3.8.2...v3.8.3) (2026-12-25)
+
+
+### Bug Fixes
+
+* **brokers:** send B2B-Datenbank.de requests to its data protection address, DE/AT/CH only ([a0b270c](https://github.com/drumandbytes/delistd/commit/a0b270c866b1e55240c7c5b17dca8377db7a1a0c))
+
 ## [3.8.2](https://github.com/drumandbytes/delistd/compare/v3.8.1...v3.8.2) (2026-12-25)
 
 
