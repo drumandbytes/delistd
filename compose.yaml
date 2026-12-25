@@ -41,7 +41,7 @@ services:
     profiles: [browser]
     # Stock headless Chromium (chromedp's headless-shell), pinned by tag and
     # digest. Dependabot's docker-compose ecosystem bumps both.
-    image: chromedp/headless-shell:160.0.8195.7@sha256:25af4b7b775bcdacd7b4b7e9e7474fe323910a42d4fa81b1bc0ddff8f245f2cc
+    image: chromedp/headless-shell:160.0.8195.19@sha256:d37e2e4618c3c2616e71c17a22df2689c5c22ce526972fb759b60d009251832b
     container_name: delistd-chrome
     # No published port: the DevTools endpoint controls the browser, and only
     # the delistd container on this compose network may reach it.
