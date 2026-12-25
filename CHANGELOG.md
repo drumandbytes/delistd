@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.8.2](https://github.com/drumandbytes/delistd/compare/v3.8.1...v3.8.2) (2026-12-25)
+
+
+### Bug Fixes
+
+* **brokers:** orange-click-media-commerce-ltd holds device IDs only ([6822956](https://github.com/drumandbytes/delistd/commit/682295680db024f46d19661b3cafea1cf77eeb3d))
+* **brokers:** stop emailing 53 more IAB vendors that name no profiled people's contact details ([1ed6cdd](https://github.com/drumandbytes/delistd/commit/1ed6cdd2819436a115beea96fc07bb535633d60f))
+
 ## [3.8.1](https://github.com/drumandbytes/delistd/compare/v3.8.0...v3.8.1) (2026-12-24)
 
 
