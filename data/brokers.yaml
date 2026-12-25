@@ -14248,18 +14248,20 @@ brokers:
       notes: 'Address published at https://152media.com/privacy-policy/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. IAB review (2026-12-23): The policy says it collects no name or email, so email to privacy@152media.com was stopped.'
     - id: 2kdirect-inc-dba-ipromote
       name: 2KDirect, Inc. (dba iPromote)
-      email: privacy@ipromote.com
+      email: ""
       website: https://www.ipromote.com/
+      opt_out_url: https://www.ipromote.com/privacy-policy/
       region: global
-      category: marketing
-      notes: Address published at https://www.ipromote.com/privacy-policy/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing.
+      category: device-id-only
+      notes: 'Address published at https://www.ipromote.com/privacy-policy/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. Device IDs only (2026-12-25): On rereading, its policy does not say it stores names, email addresses or phone numbers of the people it profiles (website visitors, business contacts and hashed values do not count), so email to privacy@ipromote.com was stopped.'
     - id: 366-sas
       name: 366 SAS
-      email: dpo@366.fr
+      email: ""
       website: https://www.366.fr/
+      opt_out_url: https://www.366.fr/politique-de-confidentialite-de-la-regie/
       region: eu
-      category: marketing
-      notes: 'Address published at https://www.366.fr/politique-de-confidentialite-de-la-regie/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. Scope: France'
+      category: device-id-only
+      notes: 'Address published at https://www.366.fr/politique-de-confidentialite-de-la-regie/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. Scope: France Device IDs only (2026-12-25): On rereading, its policy does not say it stores names, email addresses or phone numbers of the people it profiles (website visitors, business contacts and hashed values do not count), so email to dpo@366.fr was stopped.'
       countries:
         - FR
     - id: 8pod-inc
@@ -14279,11 +14281,12 @@ brokers:
       notes: 'Address published at https://accurat.ai/legal/privacy-policy (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. IAB review (2026-12-23): The policy describes only cookie, device or advertising IDs and location data, and nothing an emailed name or address can be matched to, so email to privacy@accurat.ai was stopped.'
     - id: ad4health
       name: AD4HEALTH
-      email: dpo@ad4health.com
+      email: ""
       website: https://www.ad4health.com/
+      opt_out_url: https://www.ad4health.com/en/privacy-policy-advertising
       region: eu
-      category: marketing
-      notes: Address published at https://www.ad4health.com/en/privacy-policy-advertising (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing.
+      category: device-id-only
+      notes: 'Address published at https://www.ad4health.com/en/privacy-policy-advertising (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. Device IDs only (2026-12-25): On rereading, its policy does not say it stores names, email addresses or phone numbers of the people it profiles (website visitors, business contacts and hashed values do not count), so email to dpo@ad4health.com was stopped.'
     - id: adasta-media-s-r-l
       name: Adasta Media S.r.l.
       email: ""
@@ -14296,11 +14299,12 @@ brokers:
         - IT
     - id: adchats-llc
       name: Adchats LLC
-      email: dpo@genleads.com
+      email: ""
       website: https://www.genleads.com/
+      opt_out_url: https://www.genleads.com/privacy
       region: global
-      category: marketing
-      notes: Address published at https://www.genleads.com/privacy (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing.
+      category: device-id-only
+      notes: 'Address published at https://www.genleads.com/privacy (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. Device IDs only (2026-12-25): On rereading, its policy does not say it stores names, email addresses or phone numbers of the people it profiles (website visitors, business contacts and hashed values do not count), so email to dpo@genleads.com was stopped.'
     - id: adelement-media-solutions-pvt-ltd
       name: AdElement Media Solutions Pvt Ltd
       email: ""
@@ -14311,18 +14315,20 @@ brokers:
       notes: 'Address published at http://adelement.com/privacy-policy.html (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. IAB review (2026-12-23): The policy says it collects no name or email, so email to dpo@adelement.com was stopped.'
     - id: adhese
       name: Adhese
-      email: privacy@adhese.eu
+      email: ""
       website: https://adhese.eu/
+      opt_out_url: https://adhese.eu/privacy-policy/
       region: eu
-      category: marketing
-      notes: Address published at https://adhese.eu/privacy-policy/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing.
+      category: device-id-only
+      notes: 'Address published at https://adhese.eu/privacy-policy/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. Device IDs only (2026-12-25): On rereading, its policy does not say it stores names, email addresses or phone numbers of the people it profiles (website visitors, business contacts and hashed values do not count), so email to privacy@adhese.eu was stopped.'
     - id: aditude-inc
       name: Aditude, Inc.
-      email: privacy@aditude.com
+      email: ""
       website: https://www.aditude.com/
+      opt_out_url: https://www.aditude.com/privacy
       region: global
-      category: marketing
-      notes: Address published at https://www.aditude.com/privacy (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing.
+      category: device-id-only
+      notes: 'Address published at https://www.aditude.com/privacy (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. Device IDs only (2026-12-25): On rereading, its policy does not say it stores names, email addresses or phone numbers of the people it profiles (website visitors, business contacts and hashed values do not count), so email to privacy@aditude.com was stopped.'
     - id: adkernel-llc
       name: Adkernel LLC
       email: ""
@@ -14333,11 +14339,12 @@ brokers:
       notes: 'Address published at https://adkernel.com/privacy-policy/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. IAB review (2026-12-23): The policy describes only cookie, device or advertising IDs and location data, and nothing an emailed name or address can be matched to, so email to compliance@adkernel.com was stopped.'
     - id: adman-interactive-slu
       name: ADman Interactive SLU
-      email: dpo@admanmedia.com
+      email: ""
       website: https://admanmedia.com/
+      opt_out_url: https://admanmedia.com/politica.html
       region: eu
-      category: marketing
-      notes: Address published at https://admanmedia.com/politica.html (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing.
+      category: device-id-only
+      notes: 'Address published at https://admanmedia.com/politica.html (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. Device IDs only (2026-12-25): On rereading, its policy does not say it stores names, email addresses or phone numbers of the people it profiles (website visitors, business contacts and hashed values do not count), so email to dpo@admanmedia.com was stopped.'
     - id: adn-topco-helix
       name: ADN Topco (Helix)
       email: ""
@@ -14364,25 +14371,28 @@ brokers:
       notes: 'Address published at https://www.adsmast.com/public-files/privacy (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. IAB review (2026-12-23): The policy says it collects no name or email, so email to privacy@adsmast.com was stopped.'
     - id: advanced-digital-adtech-ltd
       name: Advanced Digital Adtech Ltd
-      email: privacy@ad-vanced.media
+      email: ""
       website: https://udi.ad-vanced.media/
+      opt_out_url: https://udi.ad-vanced.media/privacy-policy
       region: eu
-      category: marketing
-      notes: Address published at https://udi.ad-vanced.media/privacy-policy (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing.
+      category: device-id-only
+      notes: 'Address published at https://udi.ad-vanced.media/privacy-policy (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. Device IDs only (2026-12-25): On rereading, its policy does not say it stores names, email addresses or phone numbers of the people it profiles (website visitors, business contacts and hashed values do not count), so email to privacy@ad-vanced.media was stopped.'
     - id: advertising-tech-fz-llc
       name: Advertising.Tech FZ-LLC
-      email: privacy@advertising.tech
+      email: ""
       website: https://advertising.tech/
+      opt_out_url: https://advertising.tech/privacy-policy/
       region: global
-      category: marketing
-      notes: Address published at https://advertising.tech/privacy-policy/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing.
+      category: device-id-only
+      notes: 'Address published at https://advertising.tech/privacy-policy/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. Device IDs only (2026-12-25): On rereading, its policy does not say it stores names, email addresses or phone numbers of the people it profiles (website visitors, business contacts and hashed values do not count), so email to privacy@advertising.tech was stopped.'
     - id: adverty-ab-publ
       name: Adverty AB (publ)
-      email: privacy@adverty.com
+      email: ""
       website: https://adverty.com/
+      opt_out_url: https://adverty.com/privacy-policy/
       region: global
-      category: marketing
-      notes: Address published at https://adverty.com/privacy-policy/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing.
+      category: device-id-only
+      notes: 'Address published at https://adverty.com/privacy-policy/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. Device IDs only (2026-12-25): On rereading, its policy does not say it stores names, email addresses or phone numbers of the people it profiles (website visitors, business contacts and hashed values do not count), so email to privacy@adverty.com was stopped.'
     - id: adxperience-sas
       name: Adxperience SAS
       email: ""
@@ -14405,11 +14415,12 @@ brokers:
         - FR
     - id: anonymised
       name: Anonymised
-      email: privacy@anonymised.io
+      email: ""
       website: https://www.anonymised.io/
+      opt_out_url: https://www.anonymised.io/privacy
       region: eu
-      category: marketing
-      notes: Address published at https://www.anonymised.io/privacy (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing.
+      category: device-id-only
+      notes: 'Address published at https://www.anonymised.io/privacy (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. Device IDs only (2026-12-25): On rereading, its policy does not say it stores names, email addresses or phone numbers of the people it profiles (website visitors, business contacts and hashed values do not count), so email to privacy@anonymised.io was stopped.'
     - id: antvoice
       name: AntVoice
       email: ""
@@ -14420,11 +14431,12 @@ brokers:
       notes: 'Address published at https://www.antvoice.com/en/privacy-policy/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. IAB review (2026-12-23): The policy says it collects no name or email, so email to dpo@antvoice.com was stopped.'
     - id: apester-ltd
       name: Apester Ltd
-      email: dpo@apester.com
+      email: ""
       website: https://apester.com/
+      opt_out_url: https://apester.com/privacy-policy/
       region: global
-      category: marketing
-      notes: Address published at https://apester.com/privacy-policy/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing.
+      category: device-id-only
+      notes: 'Address published at https://apester.com/privacy-policy/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. Device IDs only (2026-12-25): On rereading, its policy does not say it stores names, email addresses or phone numbers of the people it profiles (website visitors, business contacts and hashed values do not count), so email to dpo@apester.com was stopped.'
     - id: appier-pte-ltd
       name: Appier PTE Ltd
       email: appier_dpo@appier.com
@@ -14442,11 +14454,12 @@ brokers:
       notes: 'Address published at https://arago.com/en/privacy-policy/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. IAB recheck (2026-12-24): The policy does not say it stores names or email addresses of the people it profiles (hashed ones do not count), so email to dpo@arago.com was stopped.'
     - id: arcspan-technologies-inc
       name: ArcSpan Technologies, Inc.
-      email: privacy@arcspan.com
+      email: ""
       website: https://www.arcspan.com/
+      opt_out_url: https://www.arcspan.com/privacy-policy/
       region: global
-      category: marketing
-      notes: Address published at https://www.arcspan.com/privacy-policy/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing.
+      category: device-id-only
+      notes: 'Address published at https://www.arcspan.com/privacy-policy/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. Device IDs only (2026-12-25): On rereading, its policy does not say it stores names, email addresses or phone numbers of the people it profiles (website visitors, business contacts and hashed values do not count), so email to privacy@arcspan.com was stopped.'
     - id: aryel-s-r-l
       name: Aryel s.r.l
       email: ""
@@ -14477,11 +14490,12 @@ brokers:
         - PL
     - id: audiencerun-corp
       name: AudienceRun corp
-      email: legal@audiencerun.com
+      email: ""
       website: https://www.audiencerun.com/
+      opt_out_url: https://www.audiencerun.com/privacy-policy
       region: eu
-      category: marketing
-      notes: Address published at https://www.audiencerun.com/privacy-policy (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing.
+      category: device-id-only
+      notes: 'Address published at https://www.audiencerun.com/privacy-policy (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. Device IDs only (2026-12-25): On rereading, its policy does not say it stores names, email addresses or phone numbers of the people it profiles (website visitors, business contacts and hashed values do not count), so email to legal@audiencerun.com was stopped.'
     - id: audienzz-ag
       name: Audienzz AG
       email: ""
@@ -14536,18 +14550,20 @@ brokers:
         - DE
     - id: bidberry-srl
       name: BidBerry SRL
-      email: dpo@bidberrymedia.com
+      email: ""
       website: https://www.bidberrymedia.com/
+      opt_out_url: https://www.bidberrymedia.com/service-privacy-policy/
       region: eu
-      category: marketing
-      notes: Address published at https://www.bidberrymedia.com/service-privacy-policy/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing.
+      category: device-id-only
+      notes: 'Address published at https://www.bidberrymedia.com/service-privacy-policy/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. Device IDs only (2026-12-25): On rereading, its policy does not say it stores names, email addresses or phone numbers of the people it profiles (website visitors, business contacts and hashed values do not count), so email to dpo@bidberrymedia.com was stopped.'
     - id: bidmachine-inc
       name: BidMachine Inc.
-      email: dpo@bidmachine.io
+      email: ""
       website: https://bidmachine.io/
+      opt_out_url: https://bidmachine.io/privacy-policy/
       region: global
-      category: marketing
-      notes: Address published at https://bidmachine.io/privacy-policy/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing.
+      category: device-id-only
+      notes: 'Address published at https://bidmachine.io/privacy-policy/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. Device IDs only (2026-12-25): On rereading, its policy does not say it stores names, email addresses or phone numbers of the people it profiles (website visitors, business contacts and hashed values do not count), so email to dpo@bidmachine.io was stopped.'
     - id: bidtheatre-ab
       name: BidTheatre AB
       email: ""
@@ -14558,18 +14574,20 @@ brokers:
       notes: 'Address published at https://www.bidtheatre.com/privacy-policy (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. IAB recheck (2026-12-24): The policy does not say it stores names or email addresses of the people it profiles (hashed ones do not count), so email to dpo@bidtheatre.com was stopped.'
     - id: bluesea-holdings-hong-kong-limited
       name: Bluesea Holdings Hong Kong Limited
-      email: privacy@blueseasx.com
+      email: ""
       website: https://www.blueseasx.com/
+      opt_out_url: https://www.blueseasx.com/policy.html
       region: global
-      category: marketing
-      notes: Address published at https://www.blueseasx.com/policy.html (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing.
+      category: device-id-only
+      notes: 'Address published at https://www.blueseasx.com/policy.html (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. Device IDs only (2026-12-25): On rereading, its policy does not say it stores names, email addresses or phone numbers of the people it profiles (website visitors, business contacts and hashed values do not count), so email to privacy@blueseasx.com was stopped.'
     - id: branch-metrics-inc
       name: Branch Metrics, Inc.
-      email: privacy@branch.io
+      email: ""
       website: https://legal.branch.io/
+      opt_out_url: https://legal.branch.io/discovery/discovery-privacy-policy/
       region: global
-      category: marketing
-      notes: Address published at https://legal.branch.io/discovery/discovery-privacy-policy/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing.
+      category: device-id-only
+      notes: 'Address published at https://legal.branch.io/discovery/discovery-privacy-policy/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. Device IDs only (2026-12-25): On rereading, its policy does not say it stores names, email addresses or phone numbers of the people it profiles (website visitors, business contacts and hashed values do not count), so email to privacy@branch.io was stopped.'
     - id: broadlab-uk-limited
       name: Broadlab UK Limited
       email: ""
@@ -14613,11 +14631,12 @@ brokers:
         - PL
     - id: cluep-inc
       name: Cluep Inc.
-      email: privacy@cluep.com
+      email: ""
       website: https://cluep.com/
+      opt_out_url: https://cluep.com/privacy/notice
       region: eu
-      category: marketing
-      notes: Address published at https://cluep.com/privacy/notice (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing.
+      category: device-id-only
+      notes: 'Address published at https://cluep.com/privacy/notice (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. Device IDs only (2026-12-25): On rereading, its policy does not say it stores names, email addresses or phone numbers of the people it profiles (website visitors, business contacts and hashed values do not count), so email to privacy@cluep.com was stopped.'
     - id: collective-audience-the-odyssey-sas
       name: Collective Audience - The Odyssey SAS
       email: dpo@collectiveaudience.co
@@ -14639,18 +14658,20 @@ brokers:
         - GB
     - id: crimtan-holdings-limited
       name: Crimtan Holdings Limited
-      email: dpo@crimtan.com
+      email: ""
       website: https://www.crimtan.com/
+      opt_out_url: https://www.crimtan.com/privacy-policy/
       region: global
-      category: marketing
-      notes: Address published at https://www.crimtan.com/privacy-policy/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing.
+      category: device-id-only
+      notes: 'Address published at https://www.crimtan.com/privacy-policy/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. Device IDs only (2026-12-25): On rereading, its policy does not say it stores names, email addresses or phone numbers of the people it profiles (website visitors, business contacts and hashed values do not count), so email to dpo@crimtan.com was stopped.'
     - id: dataxtrade-gmbh
       name: dataXtrade GmbH
-      email: privacy@dataxtrade.com
+      email: ""
       website: https://dataxtrade.com/
+      opt_out_url: https://dataxtrade.com/de/privacy.html
       region: eu
-      category: marketing
-      notes: 'Address published at https://dataxtrade.com/de/privacy.html (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. Scope: Germany'
+      category: device-id-only
+      notes: 'Address published at https://dataxtrade.com/de/privacy.html (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. Scope: Germany Device IDs only (2026-12-25): On rereading, its policy does not say it stores names, email addresses or phone numbers of the people it profiles (website visitors, business contacts and hashed values do not count), so email to privacy@dataxtrade.com was stopped.'
       countries:
         - DE
     - id: decentralised-advertising-limited
@@ -14665,11 +14686,12 @@ brokers:
         - GB
     - id: decentriq-ag
       name: Decentriq AG
-      email: privacy@decentriq.com
+      email: ""
       website: https://decentriq.com/
+      opt_out_url: https://decentriq.com/legal/privacy-policy
       region: eu
-      category: marketing
-      notes: Address published at https://decentriq.com/legal/privacy-policy (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing.
+      category: device-id-only
+      notes: 'Address published at https://decentriq.com/legal/privacy-policy (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. Device IDs only (2026-12-25): On rereading, its policy does not say it stores names, email addresses or phone numbers of the people it profiles (website visitors, business contacts and hashed values do not count), so email to privacy@decentriq.com was stopped.'
     - id: dianomi-plc
       name: Dianomi PLC
       email: privacy@dianomi.com
@@ -14697,11 +14719,12 @@ brokers:
         - NL
     - id: divee-instant-ai-ltd
       name: DIVEE INSTANT.AI LTD
-      email: dpo@divee.ai
+      email: ""
       website: https://divee.ai/
+      opt_out_url: https://divee.ai/privacy
       region: eu
-      category: marketing
-      notes: Address published at https://divee.ai/privacy (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing.
+      category: device-id-only
+      notes: 'Address published at https://divee.ai/privacy (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. Device IDs only (2026-12-25): On rereading, its policy does not say it stores names, email addresses or phone numbers of the people it profiles (website visitors, business contacts and hashed values do not count), so email to dpo@divee.ai was stopped.'
     - id: doceree-uk-limited
       name: Doceree UK Limited
       email: privacy@doceree.com
@@ -14711,11 +14734,12 @@ brokers:
       notes: Address published at https://doceree.com/privacy-policy (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing.
     - id: dorvan-srl
       name: Dorvan Srl
-      email: privacy@dorvan.it
+      email: ""
       website: https://dorvan.it/
+      opt_out_url: https://dorvan.it/flux-bidder-privacy-policy.html
       region: eu
-      category: marketing
-      notes: 'Address published at https://dorvan.it/flux-bidder-privacy-policy.html (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. Scope: Italy'
+      category: device-id-only
+      notes: 'Address published at https://dorvan.it/flux-bidder-privacy-policy.html (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. Scope: Italy Device IDs only (2026-12-25): On rereading, its policy does not say it stores names, email addresses or phone numbers of the people it profiles (website visitors, business contacts and hashed values do not count), so email to privacy@dorvan.it was stopped.'
       countries:
         - IT
     - id: encore-digital-media
@@ -14745,18 +14769,20 @@ brokers:
       notes: 'Address published at https://www.eskimi.com/privacy-policy (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. IAB review (2026-12-23): The policy describes only cookie, device or advertising IDs and location data, and nothing an emailed name or address can be matched to, so email to dpo@eskimi.com was stopped.'
     - id: eulerian-technologies
       name: Eulerian Technologies
-      email: dpo@eulerian.com
+      email: ""
       website: https://www.eulerian.com/
+      opt_out_url: https://www.eulerian.com/en/privacy/
       region: eu
-      category: marketing
-      notes: Address published at https://www.eulerian.com/en/privacy/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing.
+      category: device-id-only
+      notes: 'Address published at https://www.eulerian.com/en/privacy/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. Device IDs only (2026-12-25): On rereading, its policy does not say it stores names, email addresses or phone numbers of the people it profiles (website visitors, business contacts and hashed values do not count), so email to dpo@eulerian.com was stopped.'
     - id: first-id
       name: First-id
-      email: dpo@first-id.fr
+      email: ""
       website: https://www.first-id.fr/
+      opt_out_url: https://www.first-id.fr/legale/cookie-policy/
       region: eu
-      category: marketing
-      notes: 'Address published at https://www.first-id.fr/legale/cookie-policy/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. Scope: France'
+      category: device-id-only
+      notes: 'Address published at https://www.first-id.fr/legale/cookie-policy/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. Scope: France Device IDs only (2026-12-25): On rereading, its policy does not say it stores names, email addresses or phone numbers of the people it profiles (website visitors, business contacts and hashed values do not count), so email to dpo@first-id.fr was stopped.'
       countries:
         - FR
     - id: fivecell-research-group-limited
@@ -14830,32 +14856,36 @@ brokers:
         - NL
     - id: m-d-primis-technologies-ltd
       name: M.D. Primis Technologies Ltd.
-      email: privacy@primis.tech
+      email: ""
       website: https://www.primis.tech/
+      opt_out_url: https://www.primis.tech/privacy-policy/
       region: global
-      category: marketing
-      notes: Address published at https://www.primis.tech/privacy-policy/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing.
+      category: device-id-only
+      notes: 'Address published at https://www.primis.tech/privacy-policy/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. Device IDs only (2026-12-25): On rereading, its policy does not say it stores names, email addresses or phone numbers of the people it profiles (website visitors, business contacts and hashed values do not count), so email to privacy@primis.tech was stopped.'
     - id: memob-global-fz-llc
       name: Memob Global FZ LLC
-      email: privacy@memob.com
+      email: ""
       website: https://memob.com/
+      opt_out_url: https://memob.com/privacy-policy/
       region: eu
-      category: marketing
-      notes: Address published at https://memob.com/privacy-policy/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing.
+      category: device-id-only
+      notes: 'Address published at https://memob.com/privacy-policy/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. Device IDs only (2026-12-25): On rereading, its policy does not say it stores names, email addresses or phone numbers of the people it profiles (website visitors, business contacts and hashed values do not count), so email to privacy@memob.com was stopped.'
     - id: metax-software-pte-ltd
       name: METAX SOFTWARE PTE.LTD.
-      email: dpo@metaxsoft.com
+      email: ""
       website: https://metaxsoft.com/
+      opt_out_url: https://metaxsoft.com/privacy-policy/
       region: eu
-      category: marketing
-      notes: Address published at https://metaxsoft.com/privacy-policy/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing.
+      category: device-id-only
+      notes: 'Address published at https://metaxsoft.com/privacy-policy/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. Device IDs only (2026-12-25): On rereading, its policy does not say it stores names, email addresses or phone numbers of the people it profiles (website visitors, business contacts and hashed values do not count), so email to dpo@metaxsoft.com was stopped.'
     - id: metyks
       name: Metyks
-      email: privacy@metyks.com
+      email: ""
       website: https://metyks.com/
+      opt_out_url: https://metyks.com/privacy.html
       region: global
-      category: marketing
-      notes: Address published at https://metyks.com/privacy.html (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing.
+      category: device-id-only
+      notes: 'Address published at https://metyks.com/privacy.html (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. Device IDs only (2026-12-25): On rereading, its policy does not say it stores names, email addresses or phone numbers of the people it profiles (website visitors, business contacts and hashed values do not count), so email to privacy@metyks.com was stopped.'
     - id: mgid-inc
       name: MGID Inc.
       email: ""
@@ -14882,11 +14912,12 @@ brokers:
       notes: 'Address published at https://adaptmx.com/privacy-policy/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. IAB recheck (2026-12-24): The policy does not say it stores names or email addresses of the people it profiles (hashed ones do not count), so email to privacy@adaptmx.com was stopped.'
     - id: neory-gmbh
       name: NEORY GmbH
-      email: privacy@neory.com
+      email: ""
       website: https://www.neory.com/
+      opt_out_url: https://www.neory.com/privacy.html
       region: eu
-      category: marketing
-      notes: 'Address published at https://www.neory.com/privacy.html (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. Scope: Germany'
+      category: device-id-only
+      notes: 'Address published at https://www.neory.com/privacy.html (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. Scope: Germany Device IDs only (2026-12-25): On rereading, its policy does not say it stores names, email addresses or phone numbers of the people it profiles (website visitors, business contacts and hashed values do not count), so email to privacy@neory.com was stopped.'
       countries:
         - DE
     - id: neubids-lutkan-bv
@@ -14899,18 +14930,20 @@ brokers:
       notes: 'Address published at https://www.lutkan.com/privacy-notice.html (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. IAB review (2026-12-23): The policy says it holds no name or email, so email to privacy@lutkan.com was stopped.'
     - id: nitrouppi-ltd
       name: Nitrouppi LTD
-      email: info@nitrouppi.com
+      email: ""
       website: https://nitrouppi.com/
+      opt_out_url: https://nitrouppi.com/privacy-policy/
       region: eu
-      category: marketing
-      notes: Address published at https://nitrouppi.com/privacy-policy/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing.
+      category: device-id-only
+      notes: 'Address published at https://nitrouppi.com/privacy-policy/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. Device IDs only (2026-12-25): On rereading, its policy does not say it stores names, email addresses or phone numbers of the people it profiles (website visitors, business contacts and hashed values do not count), so email to info@nitrouppi.com was stopped.'
     - id: numbereight-technologies-ltd
       name: NumberEight Technologies Ltd
-      email: privacy@numbereight.ai
+      email: ""
       website: https://portal.eu.numbereight.ai/
+      opt_out_url: https://portal.eu.numbereight.ai/policies-license/#software-privacy-notice
       region: eu
-      category: marketing
-      notes: Address published at https://portal.eu.numbereight.ai/policies-license/#software-privacy-notice (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing.
+      category: device-id-only
+      notes: 'Address published at https://portal.eu.numbereight.ai/policies-license/#software-privacy-notice (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. Device IDs only (2026-12-25): On rereading, its policy does not say it stores names, email addresses or phone numbers of the people it profiles (website visitors, business contacts and hashed values do not count), so email to privacy@numbereight.ai was stopped.'
     - id: numberly
       name: Numberly
       email: dpo@numberly.com
@@ -14955,11 +14988,12 @@ brokers:
         - FR
     - id: paistry-technologies-gmbh
       name: PAISTRY TECHNOLOGIES GmbH
-      email: privacy@paistry.tech
+      email: ""
       website: https://paistry.tech/
+      opt_out_url: https://paistry.tech/privacy/
       region: eu
-      category: marketing
-      notes: 'Address published at https://paistry.tech/privacy/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. Scope: Germany'
+      category: device-id-only
+      notes: 'Address published at https://paistry.tech/privacy/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. Scope: Germany Device IDs only (2026-12-25): On rereading, its policy does not say it stores names, email addresses or phone numbers of the people it profiles (website visitors, business contacts and hashed values do not count), so email to privacy@paistry.tech was stopped.'
       countries:
         - DE
     - id: panxo-stacks-inc
@@ -14982,11 +15016,12 @@ brokers:
         - DE
     - id: pontiac-intelligence-llc
       name: Pontiac Intelligence LLC
-      email: privacy@pontiac.media
+      email: ""
       website: https://pontiac.media/
+      opt_out_url: https://pontiac.media/privacy-policy
       region: global
-      category: marketing
-      notes: Address published at https://pontiac.media/privacy-policy (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing.
+      category: device-id-only
+      notes: 'Address published at https://pontiac.media/privacy-policy (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. Device IDs only (2026-12-25): On rereading, its policy does not say it stores names, email addresses or phone numbers of the people it profiles (website visitors, business contacts and hashed values do not count), so email to privacy@pontiac.media was stopped.'
     - id: proxi-cloud-sp-z-o-o
       name: Proxi.cloud sp. z o.o.
       email: ""
@@ -14999,18 +15034,20 @@ brokers:
         - PL
     - id: publica4-ag
       name: Publica4 AG
-      email: privacy@publica4.com
+      email: ""
       website: https://www.publica4.com/
+      opt_out_url: https://www.publica4.com/datenschutzerklaerung-2025/
       region: eu
-      category: marketing
-      notes: Address published at https://www.publica4.com/datenschutzerklaerung-2025/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing.
+      category: device-id-only
+      notes: 'Address published at https://www.publica4.com/datenschutzerklaerung-2025/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. Device IDs only (2026-12-25): On rereading, its policy does not say it stores names, email addresses or phone numbers of the people it profiles (website visitors, business contacts and hashed values do not count), so email to privacy@publica4.com was stopped.'
     - id: publicis-media-gmbh
       name: Publicis Media GmbH
-      email: privacy@publicismedia.de
+      email: ""
       website: https://www.publicismedia.de/
+      opt_out_url: https://www.publicismedia.de/datenschutz/
       region: eu
-      category: marketing
-      notes: 'Address published at https://www.publicismedia.de/datenschutz/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. Scope: Germany'
+      category: device-id-only
+      notes: 'Address published at https://www.publicismedia.de/datenschutz/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. Scope: Germany Device IDs only (2026-12-25): On rereading, its policy does not say it stores names, email addresses or phone numbers of the people it profiles (website visitors, business contacts and hashed values do not count), so email to privacy@publicismedia.de was stopped.'
       countries:
         - DE
     - id: pubstack
@@ -15025,27 +15062,30 @@ brokers:
         - FR
     - id: pubx-ai-ltd
       name: Pubx AI LTD
-      email: privacy@pubx.ai
+      email: ""
       website: https://pubx.ai/
+      opt_out_url: https://pubx.ai/privacy/
       region: global
-      category: marketing
-      notes: Address published at https://pubx.ai/privacy/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing.
+      category: device-id-only
+      notes: 'Address published at https://pubx.ai/privacy/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. Device IDs only (2026-12-25): On rereading, its policy does not say it stores names, email addresses or phone numbers of the people it profiles (website visitors, business contacts and hashed values do not count), so email to privacy@pubx.ai was stopped.'
     - id: quantyoo-gmbh-co-kg
       name: Quantyoo GmbH & Co. KG
-      email: privacy@quantyoo.de
+      email: ""
       website: https://quantyoo.de/
+      opt_out_url: https://quantyoo.de/datenschutz
       region: eu
-      category: marketing
-      notes: 'Address published at https://quantyoo.de/datenschutz (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. Scope: Germany'
+      category: device-id-only
+      notes: 'Address published at https://quantyoo.de/datenschutz (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. Scope: Germany Device IDs only (2026-12-25): On rereading, its policy does not say it stores names, email addresses or phone numbers of the people it profiles (website visitors, business contacts and hashed values do not count), so email to privacy@quantyoo.de was stopped.'
       countries:
         - DE
     - id: radio-net-media-limited
       name: Radio Net Media Limited
-      email: gdpr@adtonos.com
+      email: ""
       website: https://www.adtonos.com/
+      opt_out_url: https://www.adtonos.com/privacy-policy/
       region: eu
-      category: marketing
-      notes: Address published at https://www.adtonos.com/privacy-policy/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing.
+      category: device-id-only
+      notes: 'Address published at https://www.adtonos.com/privacy-policy/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. Device IDs only (2026-12-25): On rereading, its policy does not say it stores names, email addresses or phone numbers of the people it profiles (website visitors, business contacts and hashed values do not count), so email to gdpr@adtonos.com was stopped.'
     - id: realtime-technologies-gmbh
       name: Realtime Technologies GmbH
       email: ""
@@ -15056,11 +15096,12 @@ brokers:
       notes: 'Address published at https://kayzen.io/privacy-notice-product (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. IAB review (2026-12-23): The policy says it collects no name or email, so email to privacy@kayzen.io was stopped.'
     - id: refinery89-b-v
       name: Refinery89 B.V
-      email: dpo@refinery89.com
+      email: ""
       website: https://refinery89.com/
+      opt_out_url: https://refinery89.com/privacy-policy/
       region: eu
-      category: marketing
-      notes: Address published at https://refinery89.com/privacy-policy/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing.
+      category: device-id-only
+      notes: 'Address published at https://refinery89.com/privacy-policy/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. Device IDs only (2026-12-25): On rereading, its policy does not say it stores names, email addresses or phone numbers of the people it profiles (website visitors, business contacts and hashed values do not count), so email to dpo@refinery89.com was stopped.'
     - id: reppublika-data-analytics-and-technologies-gmbh
       name: Reppublika Data Analytics and Technologies GmbH
       email: ""
@@ -15071,11 +15112,12 @@ brokers:
       notes: 'Address published at https://www.reppublika.com/privacy-policy (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. IAB recheck (2026-12-24): The vendor list declares neither email/phone identifiers nor user-provided data, and the policy says it gets only pseudonymous or aggregated data, so email to dpo@reppublika.com was stopped.'
     - id: rzr-global-inc
       name: RZR Global Inc.
-      email: privacy@aarki.com
+      email: ""
       website: https://corp.aarki.com/
+      opt_out_url: https://corp.aarki.com/privacy
       region: global
-      category: marketing
-      notes: Address published at https://corp.aarki.com/privacy (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing.
+      category: device-id-only
+      notes: 'Address published at https://corp.aarki.com/privacy (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. Device IDs only (2026-12-25): On rereading, its policy does not say it stores names, email addresses or phone numbers of the people it profiles (website visitors, business contacts and hashed values do not count), so email to privacy@aarki.com was stopped.'
     - id: samhub-ab
       name: Samhub AB
       email: dpo@samhub.io
@@ -15103,18 +15145,20 @@ brokers:
         - FR
     - id: smaato-inc
       name: Smaato, Inc.
-      email: privacy@smaato.com
+      email: ""
       website: https://www.smaato.com/
+      opt_out_url: https://www.smaato.com/privacy/
       region: global
-      category: marketing
-      notes: Address published at https://www.smaato.com/privacy/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing.
+      category: device-id-only
+      notes: 'Address published at https://www.smaato.com/privacy/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. Device IDs only (2026-12-25): On rereading, its policy does not say it stores names, email addresses or phone numbers of the people it profiles (website visitors, business contacts and hashed values do not count), so email to privacy@smaato.com was stopped.'
     - id: smadex-s-l-u
       name: SMADEX, S.L.U.
-      email: privacy@smadex.com
+      email: ""
       website: https://smadex.com/
+      opt_out_url: https://smadex.com/privacy-policy/
       region: eu
-      category: marketing
-      notes: Address published at https://smadex.com/privacy-policy/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing.
+      category: device-id-only
+      notes: 'Address published at https://smadex.com/privacy-policy/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. Device IDs only (2026-12-25): On rereading, its policy does not say it stores names, email addresses or phone numbers of the people it profiles (website visitors, business contacts and hashed values do not count), so email to privacy@smadex.com was stopped.'
     - id: solarys
       name: Solarys
       email: ""
@@ -15127,11 +15171,12 @@ brokers:
         - FR
     - id: sonares-gmbh
       name: Sonares GmbH
-      email: datenschutz@sonares.org
+      email: ""
       website: https://sonares.org/
+      opt_out_url: https://sonares.org/en/datenschutz/
       region: eu
-      category: marketing
-      notes: 'Address published at https://sonares.org/en/datenschutz/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. Scope: Germany'
+      category: device-id-only
+      notes: 'Address published at https://sonares.org/en/datenschutz/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. Scope: Germany Device IDs only (2026-12-25): On rereading, its policy does not say it stores names, email addresses or phone numbers of the people it profiles (website visitors, business contacts and hashed values do not count), so email to datenschutz@sonares.org was stopped.'
       countries:
         - DE
     - id: ssmas
@@ -15146,11 +15191,12 @@ brokers:
         - ES
     - id: streamwise-srl
       name: Streamwise srl
-      email: privacy@streamwise.it
+      email: ""
       website: https://www.streamwise.it/
+      opt_out_url: https://www.streamwise.it/privacy-policy
       region: eu
-      category: marketing
-      notes: 'Address published at https://www.streamwise.it/privacy-policy (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. Scope: Italy'
+      category: device-id-only
+      notes: 'Address published at https://www.streamwise.it/privacy-policy (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. Scope: Italy Device IDs only (2026-12-25): On rereading, its policy does not say it stores names, email addresses or phone numbers of the people it profiles (website visitors, business contacts and hashed values do not count), so email to privacy@streamwise.it was stopped.'
       countries:
         - IT
     - id: tapmind-technologies-private-limited
@@ -15163,11 +15209,12 @@ brokers:
       notes: 'Address published at https://tapmind.com/privacy (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. IAB review (2026-12-23): The policy says it holds no name or email, so email to privacy@tapmind.com was stopped.'
     - id: taptap-digital-sl
       name: TAPTAP Digital SL
-      email: dpo.privacy@taptapdigital.com
+      email: ""
       website: https://www.taptapdigital.com/
+      opt_out_url: https://www.taptapdigital.com/privacy-policy
       region: eu
-      category: marketing
-      notes: Address published at https://www.taptapdigital.com/privacy-policy (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing.
+      category: device-id-only
+      notes: 'Address published at https://www.taptapdigital.com/privacy-policy (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. Device IDs only (2026-12-25): On rereading, its policy does not say it stores names, email addresses or phone numbers of the people it profiles (website visitors, business contacts and hashed values do not count), so email to dpo.privacy@taptapdigital.com was stopped.'
     - id: terrabite-ai-sp-z-o-o
       name: TerraBite AI sp. z o.o.
       email: ""
@@ -15198,18 +15245,20 @@ brokers:
         - DE
     - id: thunder-monetization-pte-ltd
       name: THUNDER MONETIZATION PTE. LTD.
-      email: dpo.sg@thunder-monetize.com
+      email: ""
       website: https://thunder-monetize.com/
+      opt_out_url: https://thunder-monetize.com/privacy
       region: eu
-      category: marketing
-      notes: Address published at https://thunder-monetize.com/privacy (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing.
+      category: device-id-only
+      notes: 'Address published at https://thunder-monetize.com/privacy (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. Device IDs only (2026-12-25): On rereading, its policy does not say it stores names, email addresses or phone numbers of the people it profiles (website visitors, business contacts and hashed values do not count), so email to dpo.sg@thunder-monetize.com was stopped.'
     - id: titan-ads
       name: Titan Ads
-      email: legal@titanos.tv
+      email: ""
       website: https://www.titanos.tv/
+      opt_out_url: https://www.titanos.tv/ads-privacy-policy
       region: eu
-      category: marketing
-      notes: Address published at https://www.titanos.tv/ads-privacy-policy (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing.
+      category: device-id-only
+      notes: 'Address published at https://www.titanos.tv/ads-privacy-policy (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. Device IDs only (2026-12-25): On rereading, its policy does not say it stores names, email addresses or phone numbers of the people it profiles (website visitors, business contacts and hashed values do not count), so email to legal@titanos.tv was stopped.'
     - id: trendesk-tv-llc-dba-bidfuse
       name: Trendesk TV LLC dba BidFuse
       email: ""
@@ -15228,18 +15277,20 @@ brokers:
       notes: 'Address published at https://trustx.org/privacy (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. IAB review (2026-12-23): The policy says it collects no name or email, so email to privacy@trustx.org was stopped.'
     - id: tstack-inc
       name: TStack Inc
-      email: privacy@trustedstack.com
+      email: ""
       website: https://trustedstack.com/
+      opt_out_url: https://trustedstack.com/privacy-policy/
       region: global
-      category: marketing
-      notes: Address published at https://trustedstack.com/privacy-policy/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing.
+      category: device-id-only
+      notes: 'Address published at https://trustedstack.com/privacy-policy/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. Device IDs only (2026-12-25): On rereading, its policy does not say it stores names, email addresses or phone numbers of the people it profiles (website visitors, business contacts and hashed values do not count), so email to privacy@trustedstack.com was stopped.'
     - id: ttg-international-llc
       name: TTG International LLC
-      email: privacy@timetogrow.io
+      email: ""
       website: https://timetogrow.io/
+      opt_out_url: https://timetogrow.io/privacy-policy.html
       region: global
-      category: marketing
-      notes: Address published at https://timetogrow.io/privacy-policy.html (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing.
+      category: device-id-only
+      notes: 'Address published at https://timetogrow.io/privacy-policy.html (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. Device IDs only (2026-12-25): On rereading, its policy does not say it stores names, email addresses or phone numbers of the people it profiles (website visitors, business contacts and hashed values do not count), so email to privacy@timetogrow.io was stopped.'
     - id: unbounded-ab
       name: Unbounded AB
       email: ""
@@ -15268,11 +15319,12 @@ brokers:
       notes: 'Address published at https://verve.com/product-privacy-policies/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. IAB review (2026-12-23): The policy describes only cookie, device or advertising IDs and location data, and nothing an emailed name or address can be matched to, so email to privacy@verve.com was stopped.'
     - id: viewpay
       name: ViewPay
-      email: dpo@viewpay.tv
+      email: ""
       website: https://viewpay.tv/
+      opt_out_url: https://viewpay.tv/mentions-legales/
       region: eu
-      category: marketing
-      notes: 'Address published at https://viewpay.tv/mentions-legales/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. Scope: France'
+      category: device-id-only
+      notes: 'Address published at https://viewpay.tv/mentions-legales/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. Scope: France Device IDs only (2026-12-25): On rereading, its policy does not say it stores names, email addresses or phone numbers of the people it profiles (website visitors, business contacts and hashed values do not count), so email to dpo@viewpay.tv was stopped.'
       countries:
         - FR
     - id: waardex-b-v
@@ -15301,11 +15353,12 @@ brokers:
       notes: 'Address published at https://www.xapads.com/privacy-policy/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. IAB review (2026-12-23): The policy describes only cookie, device or advertising IDs and location data, and nothing an emailed name or address can be matched to, so email to gdpr@xapads.com was stopped.'
     - id: yoc-ag
       name: YOC AG
-      email: privacy@yoc.com
+      email: ""
       website: https://yoc.com/
+      opt_out_url: https://yoc.com/privacy/
       region: eu
-      category: marketing
-      notes: 'Address published at https://yoc.com/privacy/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. Scope: Germany'
+      category: device-id-only
+      notes: 'Address published at https://yoc.com/privacy/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. Scope: Germany Device IDs only (2026-12-25): On rereading, its policy does not say it stores names, email addresses or phone numbers of the people it profiles (website visitors, business contacts and hashed values do not count), so email to privacy@yoc.com was stopped.'
       countries:
         - DE
     - id: ad-alliance-gmbh
