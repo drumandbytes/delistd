@@ -13675,11 +13675,15 @@ brokers:
       notes: 'Address published at https://amazinghiring.com/privacy-policy (2026-12-21). Evidence it sells or rents personal data: https://amazinghiring.com/privacy-policy'
     - id: b2b-datenbank-de
       name: B2B-Datenbank.de
-      email: connect@b2b-datenbank.de
+      email: datenschutz@b2b-datenbank.de
       website: https://www.b2b-datenbank.de
       region: eu
       category: financial-b2b
-      notes: 'Address published at https://www.b2b-datenbank.de/ (2026-12-21). Evidence it sells or rents personal data: https://www.b2b-datenbank.de/'
+      notes: 'Data-subject address published at https://b2b-datenbank.de/assets/files/Datenschutzhinweise-betroffene.pdf (2026-12-25). Evidence it sells or rents personal data: https://www.b2b-datenbank.de/, which describes company profiles in the DACH region (2026-12-25).'
+      countries:
+        - DE
+        - AT
+        - CH
     - id: me-app
       name: me.app (N.F.O Software Development)
       email: help@me.app
