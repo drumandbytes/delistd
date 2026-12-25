@@ -14937,11 +14937,12 @@ brokers:
       notes: Address published at https://www.openweb.com/legal-and-privacy/privacy/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing.
     - id: orange-click-media-commerce-ltd
       name: ORANGE CLICK MEDIA & COMMERCE LTD
-      email: dpo@orangeclickmedia.com
+      email: ""
       website: https://orangeclickmedia.com/
+      opt_out_url: https://orangeclickmedia.com/privacy-policy/
       region: eu
-      category: marketing
-      notes: Address published at https://orangeclickmedia.com/privacy-policy/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing.
+      category: device-id-only
+      notes: 'Address published at https://orangeclickmedia.com/privacy-policy/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. Device IDs only (2026-12-25): The company asked for this, and its policy says its advertising data is pseudonymous (cookie IDs, IP addresses) with no names, email addresses or phone numbers alongside, so email to dpo@orangeclickmedia.com was stopped.'
     - id: oursblanc
       name: OursBlanc
       email: ""
