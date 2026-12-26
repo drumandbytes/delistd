@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.8.4](https://github.com/drumandbytes/delistd/compare/v3.8.3...v3.8.4) (2026-12-26)
+
+
+### Bug Fixes
+
+* **brokers:** remove B2B-Datenbank.de at the company's request ([b347c98](https://github.com/drumandbytes/delistd/commit/b347c98cb95060864d010b26d17cb133278d670a))
+
 ## [3.8.3](https://github.com/drumandbytes/delistd/compare/v3.8.2...v3.8.3) (2026-12-25)
 
 
