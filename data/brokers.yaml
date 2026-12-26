@@ -15813,3 +15813,14 @@ brokers:
       region: us
       category: marketing
       notes: Address published at https://purplelab.com/privacy (2026-12-22). Member of the Network Advertising Initiative; ad-tech or health-data marketing, so a request may match only cookie or device IDs.
+    - id: recruitbot
+      name: RecruitBot
+      email: privacy@recruitbot.com
+      website: https://recruitbot.com/
+      opt_out_url: https://recruitbot.com/privacy-policy/
+      region: us
+      category: people-search
+      notes: RecruitBot indexes candidate profiles for recruiters. Its privacy policy directs candidates to this address for access, updates and deletion. California registration 1337 lists a different primary contact.
+      sources:
+        - https://recruitbot.com/privacy-policy/
+        - https://cppa.ca.gov/data_broker_registry/registry.csv
