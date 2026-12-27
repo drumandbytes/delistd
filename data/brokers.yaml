@@ -15825,3 +15825,59 @@ brokers:
         - https://recruitbot.com/privacy-policy/
         - https://recruitbot.com/removal-request/
       researched: "2026-12-27"
+    - id: euro-pro
+      name: EURO-PRO Gesellschaft für Data Processing mbH
+      email: datenschutz@europro.de
+      website: https://europro.de
+      opt_out_url: https://europro.de/formular-zur-online-beantragung-der-datenkopie-nach-artikel-15-dsgvo/index.html
+      region: eu
+      category: financial-b2b
+      notes: 'Address published at https://europro.de/datenschutz/index.html (2026-12-27) as the data protection officer''s. Its Article 14 FAQ says it is a credit reference agency that supplies partners with information on private individuals, mainly address tracing. The form is for a copy of the data (Article 15), which it sends by post only. Scope: supervised by the Hesse authority, and the FAQ describes German residents'' registration offices; it also sells lookups in the Austrian and Swiss registers.'
+      countries:
+        - DE
+      language: de
+      sources:
+        - https://europro.de/faq-zum-informationsschreiben-nach-artikel-14-dsgvo/index.html
+        - https://europro.de/datenschutz/index.html
+      researched: "2026-12-27"
+    - id: demda
+      name: DEMDA Deutsche Mieter Datenbank GmbH & Co. KG
+      email: info@demda.de
+      website: https://www.demda.de
+      region: eu
+      category: financial-b2b
+      notes: 'Address published at https://www.demda.de/datenschutzerklaerung.php (2026-12-27); the policy names a person as data protection officer, so the general mailbox is used. Tenant credit bureau: section 4 says it processes or stores names, birth dates, current and past addresses, payment defaults, debtor-register entries and insolvencies. Scope: a German tenant database; it queries partner bureaus for Austria and Switzerland.'
+      countries:
+        - DE
+      language: de
+      sources:
+        - https://www.demda.de/datenschutzerklaerung.php
+      researched: "2026-12-27"
+    - id: besurance-his
+      name: Besurance HIS GmbH
+      email: datenschutz@besurance-his.de
+      website: https://besurance-his.de
+      opt_out_url: https://besurance-his.de/selbstauskunft/online-formular/person
+      region: eu
+      category: financial-b2b
+      notes: 'Address published at https://besurance-his.de/dsgvo/artikel14 (2026-12-27) as the data protection officer''s. Runs HIS, the German insurers'' risk and fraud reference system, and stores names, birth dates, addresses and insurer reports. Reports are kept to the end of the fourth year (up to 10 years if repeated), so expect a self-disclosure rather than early erasure; the form is for that. Scope: the page says recipients are only insurers based in Germany.'
+      countries:
+        - DE
+      language: de
+      sources:
+        - https://besurance-his.de/dsgvo/artikel14
+        - https://besurance-his.de/selbstauskunft
+      researched: "2026-12-27"
+    - id: akv-europa
+      name: AKV EUROPA (Alpenländischer Kreditorenverband)
+      email: datenschutz@akveuropa.at
+      website: https://www.akv.at
+      region: eu
+      category: financial-b2b
+      notes: 'Address published at https://www.akv.at/datenschutz (2026-12-27). Austrian creditor-protection association, debt collector and licensed credit reference agency (section 152 GewO); lists birth dates, addresses, claims and court data, and passes undisputed unpaid claims to other agencies. Scope: its policy cites Austrian law and registers and the Austrian authority.'
+      countries:
+        - AT
+      language: de
+      sources:
+        - https://www.akv.at/datenschutz
+      researched: "2026-12-27"
