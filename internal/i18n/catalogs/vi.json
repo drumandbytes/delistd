@@ -876,5 +876,6 @@
   "Start small: email only the verified list ({} European and worldwide, {} in all)": "Bắt đầu nhỏ: chỉ gửi đến danh sách đã xác minh ({} châu Âu và toàn cầu, {} tổng cộng)",
   "Start small: email only the verified list ({} companies)": "Bắt đầu nhỏ: chỉ gửi đến danh sách đã xác minh ({} công ty)",
   "Change regions in Settings": "Đổi khu vực trong Cài đặt",
-  "Your region settings email only brokers that handle European or worldwide data. They apply to every profile, including this one outside Europe.": "Cài đặt khu vực của bạn chỉ gửi thư cho các nhà môi giới xử lý dữ liệu châu Âu hoặc toàn cầu. Cài đặt này áp dụng cho mọi hồ sơ, kể cả hồ sơ này ở ngoài châu Âu."
+  "Your region settings email only brokers that handle European or worldwide data. They apply to every profile, including this one outside Europe.": "Cài đặt khu vực của bạn chỉ gửi thư cho các nhà môi giới xử lý dữ liệu châu Âu hoặc toàn cầu. Cài đặt này áp dụng cho mọi hồ sơ, kể cả hồ sơ này ở ngoài châu Âu.",
+  "complete": "hoàn thành"
 }

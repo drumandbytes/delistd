@@ -876,5 +876,6 @@
   "Start small: email only the verified list ({} European and worldwide, {} in all)": "Start i det små: skriv bare til den verifiserte listen ({} europeiske og verdensomspennende, {} totalt)",
   "Start small: email only the verified list ({} companies)": "Start i det små: skriv bare til den verifiserte listen ({} selskaper)",
   "Change regions in Settings": "Endre regioner i Innstillinger",
-  "Your region settings email only brokers that handle European or worldwide data. They apply to every profile, including this one outside Europe.": "Regioninnstillingene dine sender bare til meglere som behandler europeiske eller verdensomspennende data. De gjelder alle profiler, også denne utenfor Europa."
+  "Your region settings email only brokers that handle European or worldwide data. They apply to every profile, including this one outside Europe.": "Regioninnstillingene dine sender bare til meglere som behandler europeiske eller verdensomspennende data. De gjelder alle profiler, også denne utenfor Europa.",
+  "complete": "fullført"
 }

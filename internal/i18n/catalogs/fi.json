@@ -876,5 +876,6 @@
   "Start small: email only the verified list ({} European and worldwide, {} in all)": "Aloita pienesti: vain varmennettu luettelo ({} eurooppalaista ja maailmanlaajuista, yhteensä {})",
   "Start small: email only the verified list ({} companies)": "Aloita pienesti: vain varmennettu luettelo ({} yritystä)",
   "Change regions in Settings": "Muuta alueita asetuksissa",
-  "Your region settings email only brokers that handle European or worldwide data. They apply to every profile, including this one outside Europe.": "Alueasetustesi mukaan sähköposti lähtee vain välittäjille, jotka käsittelevät eurooppalaisia tai maailmanlaajuisia tietoja. Asetukset koskevat jokaista profiilia, myös tätä Euroopan ulkopuolista."
+  "Your region settings email only brokers that handle European or worldwide data. They apply to every profile, including this one outside Europe.": "Alueasetustesi mukaan sähköposti lähtee vain välittäjille, jotka käsittelevät eurooppalaisia tai maailmanlaajuisia tietoja. Asetukset koskevat jokaista profiilia, myös tätä Euroopan ulkopuolista.",
+  "complete": "valmis"
 }

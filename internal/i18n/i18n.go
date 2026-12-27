@@ -151,6 +151,10 @@ func (c *catalog) lookup(lang, text string) (string, bool) {
 			return fill(out, vals), true
 		}
 	}
+	// a date on its own needs no catalog entry
+	if _, dates := findDates(lang, text); len(dates) > 0 && !hasLetters(key) {
+		return fill(key, vals), true
+	}
 	if _, ok := country.Code(text); ok {
 		if n := country.DisplayIn(text, lang); n != text {
 			return n, true

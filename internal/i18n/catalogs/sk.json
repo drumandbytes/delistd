@@ -876,5 +876,6 @@
   "Start small: email only the verified list ({} European and worldwide, {} in all)": "Začnite v malom: len overený zoznam ({} európskych a celosvetových, spolu {})",
   "Start small: email only the verified list ({} companies)": "Začnite v malom: len overený zoznam ({} firiem)",
   "Change regions in Settings": "Zmeniť regióny v nastaveniach",
-  "Your region settings email only brokers that handle European or worldwide data. They apply to every profile, including this one outside Europe.": "Vaše nastavenia regiónov posielajú e-maily len sprostredkovateľom, ktorí pracujú s európskymi alebo celosvetovými údajmi. Platia pre všetky profily, aj pre tento mimo Európy."
+  "Your region settings email only brokers that handle European or worldwide data. They apply to every profile, including this one outside Europe.": "Vaše nastavenia regiónov posielajú e-maily len sprostredkovateľom, ktorí pracujú s európskymi alebo celosvetovými údajmi. Platia pre všetky profily, aj pre tento mimo Európy.",
+  "complete": "hotovo"
 }

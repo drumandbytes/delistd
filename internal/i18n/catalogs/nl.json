@@ -876,5 +876,6 @@
   "Start small: email only the verified list ({} European and worldwide, {} in all)": "Klein beginnen: mail alleen de geverifieerde lijst ({} Europese en wereldwijde, {} in totaal)",
   "Start small: email only the verified list ({} companies)": "Klein beginnen: mail alleen de geverifieerde lijst ({} bedrijven)",
   "Change regions in Settings": "Regio's wijzigen bij Instellingen",
-  "Your region settings email only brokers that handle European or worldwide data. They apply to every profile, including this one outside Europe.": "Uw regio-instellingen mailen alleen brokers die Europese of wereldwijde gegevens verwerken. Ze gelden voor elk profiel, ook dit profiel buiten Europa."
+  "Your region settings email only brokers that handle European or worldwide data. They apply to every profile, including this one outside Europe.": "Uw regio-instellingen mailen alleen brokers die Europese of wereldwijde gegevens verwerken. Ze gelden voor elk profiel, ook dit profiel buiten Europa.",
+  "complete": "voltooid"
 }

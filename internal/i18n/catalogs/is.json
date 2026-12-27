@@ -876,5 +876,6 @@
   "Start small: email only the verified list ({} European and worldwide, {} in all)": "Byrjaðu smátt: aðeins staðfesti listinn ({} evrópsk og alþjóðleg, {} alls)",
   "Start small: email only the verified list ({} companies)": "Byrjaðu smátt: aðeins staðfesti listinn ({} fyrirtæki)",
   "Change regions in Settings": "Breyta svæðum í stillingum",
-  "Your region settings email only brokers that handle European or worldwide data. They apply to every profile, including this one outside Europe.": "Svæðisstillingarnar þínar senda aðeins á miðlara sem vinna með evrópsk eða alþjóðleg gögn. Þær gilda um alla prófíla, líka þennan utan Evrópu."
+  "Your region settings email only brokers that handle European or worldwide data. They apply to every profile, including this one outside Europe.": "Svæðisstillingarnar þínar senda aðeins á miðlara sem vinna með evrópsk eða alþjóðleg gögn. Þær gilda um alla prófíla, líka þennan utan Evrópu.",
+  "complete": "lokið"
 }

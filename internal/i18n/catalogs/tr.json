@@ -876,5 +876,6 @@
   "Start small: email only the verified list ({} European and worldwide, {} in all)": "Küçük başlayın: yalnızca doğrulanmış listeye gönderin ({} Avrupa ve dünya geneli, toplam {})",
   "Start small: email only the verified list ({} companies)": "Küçük başlayın: yalnızca doğrulanmış listeye gönderin ({} şirket)",
   "Change regions in Settings": "Bölgeleri Ayarlar'dan değiştirin",
-  "Your region settings email only brokers that handle European or worldwide data. They apply to every profile, including this one outside Europe.": "Bölge ayarlarınız yalnızca Avrupa veya dünya çapında veri işleyen aracılara e-posta gönderir. Bu ayarlar, Avrupa dışındaki bu profil dâhil tüm profiller için geçerlidir."
+  "Your region settings email only brokers that handle European or worldwide data. They apply to every profile, including this one outside Europe.": "Bölge ayarlarınız yalnızca Avrupa veya dünya çapında veri işleyen aracılara e-posta gönderir. Bu ayarlar, Avrupa dışındaki bu profil dâhil tüm profiller için geçerlidir.",
+  "complete": "tamamlandı"
 }

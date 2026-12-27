@@ -876,5 +876,6 @@
   "Start small: email only the verified list ({} European and worldwide, {} in all)": "Alustage väikselt: ainult kontrollitud loend ({} Euroopa ja ülemaailmset, kokku {})",
   "Start small: email only the verified list ({} companies)": "Alustage väikselt: ainult kontrollitud loend ({} ettevõtet)",
   "Change regions in Settings": "Muutke piirkondi seadetes",
-  "Your region settings email only brokers that handle European or worldwide data. They apply to every profile, including this one outside Europe.": "Teie piirkonnaseaded saadavad kirju ainult vahendajatele, kes käitlevad Euroopa või ülemaailmseid andmeid. Need kehtivad kõigile profiilidele, ka sellele väljaspool Euroopat."
+  "Your region settings email only brokers that handle European or worldwide data. They apply to every profile, including this one outside Europe.": "Teie piirkonnaseaded saadavad kirju ainult vahendajatele, kes käitlevad Euroopa või ülemaailmseid andmeid. Need kehtivad kõigile profiilidele, ka sellele väljaspool Euroopat.",
+  "complete": "valmis"
 }
