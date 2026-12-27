@@ -1,5 +1,28 @@
 # Changelog
 
+## [3.9.0](https://github.com/drumandbytes/delistd/compare/v3.8.4...v3.9.0) (2026-12-27)
+
+
+### Features
+
+* **brokers:** add euro-pro, demda, besurance-his and akv-europa ([983cc74](https://github.com/drumandbytes/delistd/commit/983cc7431d5b0997ca1455c5c0c61ac38e5c0969))
+* **brokers:** add recruitbot ([1b188f4](https://github.com/drumandbytes/delistd/commit/1b188f44ce7d01f13f643774770a38809f0eb3e9))
+* **cli:** group broker and bounce commands, fold status into pipeline ([909b7e5](https://github.com/drumandbytes/delistd/commit/909b7e5cd7646abcd025c3aec773b23cb9941551))
+
+
+### Bug Fixes
+
+* **mcp:** write the demo config in the current format ([cb04749](https://github.com/drumandbytes/delistd/commit/cb04749345289a0c9226ecccabc92e691d3b9f39))
+* **site:** give the real prices of Incogni and DeleteMe on the home page ([47b7cf5](https://github.com/drumandbytes/delistd/commit/47b7cf5fff33c88fe7c5dfe51f7c30358d84edab))
+* **site:** keep the header on one row and mark English-only links ([46d4f74](https://github.com/drumandbytes/delistd/commit/46d4f74052872432eabfe88c6eee98adaf0a08ce))
+* **site:** move the upgrade notice below the hero ([dca7194](https://github.com/drumandbytes/delistd/commit/dca71940f02b68f747213d4466251989ad58633c))
+* **web:** ask before every send on the Brokers page ([c3de061](https://github.com/drumandbytes/delistd/commit/c3de0611cc5270aa14ec42a71d5cb5aeb2924273))
+* **web:** let the buttons beside a page title wrap ([0fac667](https://github.com/drumandbytes/delistd/commit/0fac66750e90a914eaa3a5922e811bd2a65f2a32))
+* **web:** show Retry Failed only after a failure and leave the danger zone unticked ([24fded9](https://github.com/drumandbytes/delistd/commit/24fded9afd22712c9043f54f20ba8f090ca00fe8))
+* **web:** skip the new-checklist question after a first setup ([d0a3168](https://github.com/drumandbytes/delistd/commit/d0a3168f98aaa0e9551e7f69223f024e74eee2e6))
+* **web:** state the real wait before a broker is emailed again ([991c914](https://github.com/drumandbytes/delistd/commit/991c9147a90250ee8509bd11c1a42136835656c1))
+* **web:** stop the pages scrolling sideways on narrow and split screens ([71a7768](https://github.com/drumandbytes/delistd/commit/71a7768cbb986a37cbedde996c68584d5e95f2d0))
+
 ## [3.8.4](https://github.com/drumandbytes/delistd/compare/v3.8.3...v3.8.4) (2026-12-26)
 
 
