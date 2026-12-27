@@ -123,7 +123,7 @@ Delistd vă propune apoi să trimiteți un **e-mail de test** către dvs. înși
 
 1. Deschideți **Brokeri** din meniul de sus. Citiți **Înainte de prima trimitere**: acolo vedeți câte companii ar primi un e-mail și ce date ale dvs. conține fiecare scrisoare. Delistd nu știe care dintre ele vă dețin datele: multe vor răspunde că nu au nimic, iar un e-mail trimis nu mai poate fi retras.
 2. Alegeți cine primește cererile dvs., bifați opțional „Trimiteți doar datele necesare pentru a-mi găsi înregistrările” și apăsați **Salvați și permiteți trimiterea**. Pentru a verifica mai întâi, deschideți **Filtre avansate de trimitere** și apăsați **Previzualizați Trimiteți tuturor**.
-3. Apăsați **Trimiteți tuturor**. Delistd trimite până la 450 de e-mailuri pe zi (puțin sub limita Gmail) și continuă la următoarea rulare până când a fost contactat fiecare broker.
+3. Apăsați **Trimiteți tuturor**. Mai întâi vi se cere să confirmați câte companii vor primi acum un e-mail. Delistd trimite până la 450 de e-mailuri pe zi (puțin sub limita Gmail) și continuă la următoarea rulare până când a fost contactat fiecare broker.
 4. Lăsați-l în pace câteva zile. **Panou de control** arată cine a răspuns și ce are nevoie de dvs.
 
 **Trimiteți tuturor** trimite e-mail brokerilor care primesc cereri prin e-mail (peste 1.000 din cei peste 1.400 din listă). Ceilalți acceptă doar un formular de renunțare pe propriul site; pagina **Brokeri** îi marchează și oferă linkul către formular, pe care îl completați dvs.

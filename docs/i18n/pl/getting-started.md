@@ -123,7 +123,7 @@ Następnie Delistd proponuje wysłanie **testowej wiadomości** do użytkownika.
 
 1. Proszę otworzyć **Brokerzy** w górnym menu. Proszę przeczytać **Przed pierwszą wysyłką**: widać tam, ile firm otrzymałoby e-mail i które Państwa dane zawiera każdy list. Delistd nie wie, które z nich przechowują Państwa dane: wiele odpowie, że nic nie ma, a wysłanego e-maila nie da się cofnąć.
 2. Proszę wybrać, kto ma otrzymać wnioski, w razie potrzeby zaznaczyć „Wysyłaj tylko dane potrzebne do odnalezienia moich rekordów” i nacisnąć **Zapisz i zezwól na wysyłkę**. Aby najpierw sprawdzić, proszę otworzyć **Zaawansowane filtry wysyłki** i nacisnąć **Podgląd: Wyślij do wszystkich**.
-3. Proszę kliknąć **Wyślij do wszystkich**. Delistd wysyła do 450 wiadomości dziennie (tuż poniżej limitu Gmaila) i kontynuuje przy następnym uruchomieniu, aż skontaktuje się z każdym brokerem.
+3. Proszę kliknąć **Wyślij do wszystkich**. Najpierw pojawi się prośba o potwierdzenie, ile firm otrzyma teraz e-mail. Delistd wysyła do 450 wiadomości dziennie (tuż poniżej limitu Gmaila) i kontynuuje przy następnym uruchomieniu, aż skontaktuje się z każdym brokerem.
 4. Proszę zostawić to na kilka dni. **Pulpit** pokazuje, kto odpowiedział i co wymaga uwagi Pana/Pani.
 
 „Wyślij do wszystkich” wysyła e-maile do brokerów, którzy przyjmują wnioski e-mailem (ponad 1000 z 1400+ na liście). Pozostali przyjmują tylko formularz rezygnacji na własnej stronie; strona Brokerzy oznacza ich i linkuje formularz, a wypełnia się je samodzielnie.

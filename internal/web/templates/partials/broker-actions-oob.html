@@ -1,0 +1,5 @@
+{{- /* Copyright the Delistd contributors. SPDX-License-Identifier: MIT */ -}}
+{{- /* Out-of-band refresh of one broker's action cells, sent along with any
+       response that changes its status: Send goes away during the resend wait. */ -}}
+<div id="actions-{{.ID}}" hx-swap-oob="innerHTML">{{template "partials/broker-actions-desktop.html" .}}</div>
+<div id="actions-mobile-{{.ID}}" hx-swap-oob="innerHTML">{{template "partials/broker-actions-mobile.html" .}}</div>

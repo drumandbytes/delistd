@@ -123,7 +123,7 @@ Delistd býðst þá til að senda **prófunarpóst** til þín. Smelltu á þa�
 
 1. Opnaðu **Gagnamiðlarar** í efstu valmyndinni. Lestu **Áður en þú sendir í fyrsta sinn**: þar sést hve mörg fyrirtæki fengju tölvupóst og hvaða upplýsingar um þig eru í hverju bréfi. Delistd veit ekki hvert þeirra geymir gögnin þín: mörg munu svara að þau eigi ekkert, og sendan tölvupóst er ekki hægt að afturkalla.
 2. Veldu hver á að fá beiðnirnar, hakaðu við „Senda aðeins upplýsingar sem þarf til að finna skrár mínar“ ef þú vilt og ýttu á **Vista og leyfa sendingu**. Til að skoða fyrst skaltu opna **Ítarlegar sendingarsíur** og ýta á **Forskoðun á Senda til allra**.
-3. Smelltu á **Senda til allra**. Delistd sendir allt að 450 tölvupósta á dag (rétt undir mörkum Gmail) og heldur áfram í næstu keyrslu þar til haft hefur verið samband við alla gagnamiðlara.
+3. Smelltu á **Senda til allra**. Fyrst ertu beðin(n) um að staðfesta hversu mörg fyrirtæki fá tölvupóst núna. Delistd sendir allt að 450 tölvupósta á dag (rétt undir mörkum Gmail) og heldur áfram í næstu keyrslu þar til haft hefur verið samband við alla gagnamiðlara.
 4. Láttu það í friði í nokkra daga. **Stjórnborð** sýnir hverjir svöruðu og hvað krefst þín.
 
 „Senda til allra“ sendir tölvupóst til gagnamiðlara sem taka við beiðnum í tölvupósti (yfir 1.000 af þeim 1.400+ sem eru á listanum). Hinir taka aðeins við afþökkunareyðublaði á eigin vef; síðan **Gagnamiðlarar** merkir þá og tengir á eyðublaðið, og þú fyllir þau út sjálf(ur).

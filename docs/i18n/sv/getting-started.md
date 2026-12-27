@@ -123,7 +123,7 @@ Delistd erbjuder sedan att skicka ett **testmejl** till dig själv. Klicka på d
 
 1. Öppna **Datamäklare** i toppmenyn. Läs **Före ditt första utskick**: där ser du hur många företag som skulle få ett e-postmeddelande och vilka av dina uppgifter varje brev innehåller. Delistd vet inte vilka av dem som har dina uppgifter: många kommer att svara att de inte har något, och ett skickat meddelande kan inte tas tillbaka.
 2. Välj vilka som ska få dina begäranden, kryssa vid behov i ”Skicka bara de uppgifter som behövs för att hitta mina poster” och tryck på **Spara och tillåt utskick**. Vill du titta först, öppna **Avancerade sändningsfilter** och tryck på **Förhandsgranska Skicka till alla**.
-3. Klicka på **Skicka till alla**. Delistd skickar upp till 450 mejl per dag (strax under Gmails gräns) och fortsätter vid nästa körning tills varje mäklare har kontaktats.
+3. Klicka på **Skicka till alla**. Först ombeds du bekräfta hur många företag som får mejl nu. Delistd skickar upp till 450 mejl per dag (strax under Gmails gräns) och fortsätter vid nästa körning tills varje mäklare har kontaktats.
 4. Låt det vara i några dagar. **Översikt** visar vem som svarat och vad som kräver dig.
 
 Skicka till alla mejlar de mäklare som tar emot begäranden via e-post (över 1 000 av de 1 400+ i listan). Resten tar bara emot ett avregistreringsformulär på sin egen webbplats; sidan Datamäklare markerar dem och länkar formuläret, och dem fyller du i själv.

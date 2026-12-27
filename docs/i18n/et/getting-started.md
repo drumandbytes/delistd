@@ -123,7 +123,7 @@ Seejärel pakub Delistd saata endale **testkirja**. Klõpsake seda, vaadake oma 
 
 1. Avage ülemisest menüüst **Andmevahendajad**. Lugege **Enne esimest saatmist**: seal näete, mitu ettevõtet saaks e-kirja ja millised teie andmed on igas kirjas. Delistd ei tea, millistel neist on teie andmeid: paljud vastavad, et neil pole midagi, ja saadetud e-kirja ei saa tagasi võtta.
 2. Valige, kes teie taotlused saavad, märkige soovi korral „Saada ainult minu kirjete leidmiseks vajalikud andmed“ ja vajutage **Salvesta ja luba saatmine**. Kui soovite enne vaadata, avage **Täpsemad saatmisfiltrid** ja vajutage **Eelvaade: Saada kõigile**.
-3. Klõpsake **Saada kõigile**. Delistd saadab kuni 450 kirja päevas (veidi alla Gmaili piiri) ja jätkab järgmisel käivitusel, kuni kõigi vahendajatega on ühendust võetud.
+3. Klõpsake **Saada kõigile**. Kõigepealt palutakse teil kinnitada, mitu ettevõtet nüüd e-kirja saab. Delistd saadab kuni 450 kirja päevas (veidi alla Gmaili piiri) ja jätkab järgmisel käivitusel, kuni kõigi vahendajatega on ühendust võetud.
 4. Jätke see mõneks päevaks rahule. **Töölaud** näitab, kes on vastanud ja mis vajab teid.
 
 „Saada kõigile“ saadab e-kirju vahendajatele, kes võtavad taotlusi vastu e-posti teel (üle 1000 nimekirja enam kui 1400 vahendajast). Ülejäänud võtavad vastu ainult loobumisvormi oma saidil; leht **Andmevahendajad** märgib need ja lingib vormi, ning täidate need ise.

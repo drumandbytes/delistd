@@ -123,7 +123,7 @@ Sau đó Delistd đề nghị gửi một **email thử** cho chính bạn. Hãy
 
 1. Mở **Nhà môi giới** trên menu phía trên. Đọc **Trước lần gửi đầu tiên**: phần này cho biết bao nhiêu công ty sẽ nhận email và mỗi lá thư chứa thông tin nào của bạn. Delistd không biết công ty nào trong số đó giữ dữ liệu của bạn: nhiều công ty sẽ trả lời rằng họ không có gì, và email đã gửi thì không thể thu hồi.
 2. Chọn ai sẽ nhận yêu cầu của bạn, tùy chọn đánh dấu “Chỉ gửi những thông tin cần thiết để tìm hồ sơ của tôi”, rồi nhấn **Lưu và cho phép gửi**. Để xem trước, hãy mở **Bộ lọc gửi nâng cao** và nhấn **Xem trước “Gửi cho tất cả”**.
-3. Nhấp **Gửi cho tất cả**. Delistd gửi tối đa 450 email mỗi ngày (ngay dưới giới hạn của Gmail) và tiếp tục ở lần chạy sau cho đến khi mọi nhà môi giới đã được liên hệ.
+3. Nhấp **Gửi cho tất cả**. Trước tiên, bạn được yêu cầu xác nhận số công ty sẽ nhận email ngay bây giờ. Delistd gửi tối đa 450 email mỗi ngày (ngay dưới giới hạn của Gmail) và tiếp tục ở lần chạy sau cho đến khi mọi nhà môi giới đã được liên hệ.
 4. Cứ để yên vài ngày. **Bảng điều khiển** cho thấy ai đã phản hồi và điều gì cần đến bạn.
 
 Gửi cho tất cả sẽ gửi email cho các nhà môi giới nhận yêu cầu qua email (hơn 1.000 trong số hơn 1.400 trong danh sách). Số còn lại chỉ nhận biểu mẫu từ chối trên trang web của họ; trang **Nhà môi giới** đánh dấu chúng và dẫn liên kết tới biểu mẫu, và bạn tự hoàn tất những biểu mẫu đó.

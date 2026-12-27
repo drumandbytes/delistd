@@ -30,6 +30,7 @@ type BrokerWithStatus struct {
 	TotalSent  int
 	Excluded   bool // excluded by the config's ExcludedBrokers or ExcludedCategories
 	ManualMode bool // send_mode is manual: rows offer "Email" and "Mark sent" instead of "Send"
+	Waiting    bool // emailed within its resend wait: the row offers no Send
 	lastSentAt time.Time
 
 	// "Check if listed": only for people-search and background-check brokers
@@ -144,6 +145,7 @@ func (s *Server) listBrokers(profileID string, q brokerQuery) []BrokerWithStatus
 				row.LastSent = h.LastSent.Format("Jan 2, 2006")
 			}
 		}
+		row.Waiting = !history.MatchesFilter("eligible", st, now, recheck)
 		if !history.MatchesFilter(status, st, now, recheck) {
 			continue
 		}
@@ -170,6 +172,16 @@ func (s *Server) brokerFor(r *http.Request, id string) *broker.Broker {
 	}
 	local := b.For(s.activeProfile(r).Country)
 	return &local
+}
+
+// brokerRow is one broker as its row on the brokers page shows it, whatever
+// the regions, country and exclusions say.
+func (s *Server) brokerRow(profileID, id string) (BrokerWithStatus, bool) {
+	rows := s.listBrokers(profileID, brokerQuery{Only: []string{id}, ShowExcluded: true, AllCountries: true, AnyRegion: true})
+	if len(rows) == 0 {
+		return BrokerWithStatus{}, false
+	}
+	return rows[0], true
 }
 
 // containsAnyFold reports whether needle (already lowercase) is in any field.

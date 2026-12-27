@@ -123,7 +123,7 @@ Delistd tarjoaa sitten **testisähköpostin** lähettämistä itsellesi. Napsaut
 
 1. Avaa ylävalikosta **Tietovälittäjät**. Lue **Ennen ensimmäistä lähetystä**: siitä näet, kuinka moni yritys saisi sähköpostin ja mitä tietojasi kussakin kirjeessä on. Delistd ei tiedä, millä niistä on tietojasi: moni vastaa, ettei sillä ole mitään, eikä lähetettyä sähköpostia voi perua.
 2. Valitse, ketkä saavat pyyntösi, rastita halutessasi ”Lähetä vain tietueideni löytämiseen tarvittavat tiedot” ja paina **Tallenna ja salli lähettäminen**. Jos haluat katsoa ensin, avaa **Lähetyksen lisäsuodattimet** ja paina **Esikatsele: Lähetä kaikille**.
-3. Napsauta **Lähetä kaikille**. Delistd lähettää enintään 450 sähköpostia päivässä (hieman Gmailin rajan alle) ja jatkaa seuraavalla ajokerralla, kunnes kaikkiin välittäjiin on otettu yhteyttä.
+3. Napsauta **Lähetä kaikille**. Ensin sinua pyydetään vahvistamaan, kuinka moni yritys saa sähköpostin nyt. Delistd lähettää enintään 450 sähköpostia päivässä (hieman Gmailin rajan alle) ja jatkaa seuraavalla ajokerralla, kunnes kaikkiin välittäjiin on otettu yhteyttä.
 4. Anna sen olla muutama päivä. **Kojelauta** näyttää, ketkä ovat vastanneet ja mikä vaatii sinua.
 
 **Lähetä kaikille** lähettää sähköpostia välittäjille, jotka ottavat pyyntöjä vastaan sähköpostitse (yli 1 000 listan yli 1 400 välittäjästä). Loput hyväksyvät vain opt-out-lomakkeen omalla sivustollaan; **Tietovälittäjät**-sivu merkitsee ne ja linkittää lomakkeen, ja täytät ne itse.

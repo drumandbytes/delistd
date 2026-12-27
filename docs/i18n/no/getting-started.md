@@ -123,7 +123,7 @@ Delistd tilbyr deretter å sende en **test-e-post** til deg selv. Klikk på den,
 
 1. Åpne **Datameglere** i toppmenyen. Les **Før din første utsending**: der ser du hvor mange selskaper som ville fått en e-post, og hvilke av opplysningene dine hvert brev inneholder. Delistd vet ikke hvilke av dem som har opplysningene dine: mange vil svare at de ikke har noe, og en sendt e-post kan ikke kalles tilbake.
 2. Velg hvem som skal få forespørslene dine, kryss eventuelt av for «Send bare opplysningene som trengs for å finne dataene mine», og trykk på **Lagre og tillat utsending**. Vil du se først, åpner du **Avanserte sendefiltre** og trykker på **Forhåndsvis Send til alle**.
-3. Klikk **Send til alle**. Delistd sender inntil 450 e-poster per dag (like under Gmails grense) og fortsetter ved neste kjøring til alle meglerne er kontaktet.
+3. Klikk **Send til alle**. Først blir du bedt om å bekrefte hvor mange selskaper som får e-post nå. Delistd sender inntil 450 e-poster per dag (like under Gmails grense) og fortsetter ved neste kjøring til alle meglerne er kontaktet.
 4. La det være i noen dager. **Oversikt** viser hvem som har svart og hva som krever noe av deg.
 
 Send til alle sender e-post til meglerne som tar imot forespørsler på e-post (over 1 000 av de 1 400+ i listen). Resten tar bare imot et reservasjonsskjema på sitt eget nettsted; siden Datameglere markerer dem og lenker til skjemaet, og dem fyller du ut selv.

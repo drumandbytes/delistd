@@ -38,7 +38,7 @@
   }, true);
   document.addEventListener('click', function (e) {
     if (e.target.closest('input,select,textarea,label')) return;
-    var el = e.target.closest('[hx-post],[hx-delete],[hx-get],[data-demo-off],button[type=submit]');
+    var el = e.target.closest('[hx-post],[hx-delete],[hx-get],[data-send-all],[data-send-preview],[data-demo-off],button[type=submit]');
     if (el && !el.closest('.demo-bar,.tour-card')) { e.preventDefault(); e.stopPropagation(); toast(); }
   }, true);
   document.addEventListener('change', function (e) {

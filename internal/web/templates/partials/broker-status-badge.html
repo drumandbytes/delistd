@@ -1,6 +1,7 @@
 {{- /* Copyright the Delistd contributors. SPDX-License-Identifier: MIT */ -}}
 {{- /* HTMX response after a send: refreshes the desktop status cell and, out of
-       band, the mobile one. The badge itself is defined once in
+       band, the mobile one and the action buttons. The badge itself is defined once in
        broker-status.html and shared with broker-list.html. */ -}}
 {{template "partials/broker-status.html" .}}
 <span id="status-mobile-{{.ID}}" hx-swap-oob="innerHTML">{{template "partials/broker-status.html" .}}</span>
+{{template "partials/broker-actions-oob.html" .}}

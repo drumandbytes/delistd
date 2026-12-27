@@ -46,26 +46,16 @@ func (s *Server) handleAPIBrokers(w http.ResponseWriter, r *http.Request) {
 	})
 }
 
-// handleAPIBrokerStatus returns one broker's status badge (plus the mobile OOB
-// swap), so an active send refreshes one row instead of the 1,400+ row table.
+// handleAPIBrokerStatus returns one broker's status badge, with OOB swaps for
+// the mobile badge and the row's buttons. An active send refreshes this one
+// row, not the whole table.
 func (s *Server) handleAPIBrokerStatus(w http.ResponseWriter, r *http.Request) {
-	brokerID := chi.URLParam(r, "brokerID")
-	if s.brokers().FindByID(brokerID) == nil {
+	row, ok := s.brokerRow(s.activeProfile(r).ID, chi.URLParam(r, "brokerID"))
+	if !ok {
 		http.Error(w, "Broker not found", http.StatusNotFound)
 		return
 	}
-
-	statusStr := "never"
-	if s.historyStore != nil {
-		if bs, err := s.historyStore.GetBrokerStatus(s.activeProfile(r).ID, brokerID); err == nil && bs.TotalSent > 0 {
-			statusStr = string(bs.Status)
-		}
-	}
-
-	s.renderPartial(w, "partials/broker-status-badge.html", map[string]interface{}{
-		"ID":     brokerID,
-		"Status": statusStr,
-	})
+	s.renderPartial(w, "partials/broker-status-badge.html", row)
 }
 
 // handleAPIExcludeBroker adds a broker to Options.ExcludedBrokers so it's
@@ -124,17 +114,8 @@ func (s *Server) setBrokerExcluded(w http.ResponseWriter, r *http.Request, exclu
 	}
 	s.config.Store(&newCfg)
 
-	manualMode := false
-	if c := s.getConfig(); c != nil {
-		manualMode = c.IsManualSend()
-	}
-	s.renderPartial(w, "partials/broker-actions.html", map[string]interface{}{
-		"ID":         b.ID,
-		"Email":      b.Email,
-		"OptOutURL":  b.OptOutURL,
-		"Excluded":   exclude,
-		"ManualMode": manualMode,
-	})
+	row, _ := s.brokerRow(s.activeProfile(r).ID, b.ID)
+	s.renderPartial(w, "partials/broker-actions.html", row)
 }
 
 func (s *Server) handleAPIDeleteFailed(w http.ResponseWriter, r *http.Request) {

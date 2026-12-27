@@ -123,7 +123,7 @@ Delistd le ofrece entonces enviarse un **correo de prueba**. Presiónelo, revise
 
 1. Abra **Corredores** en el menú superior. Lea **Antes de su primer envío**: muestra cuántas empresas recibirían un correo y cuáles de sus datos lleva cada carta. Delistd no sabe cuáles de ellas tienen sus datos: muchas responderán que no tienen nada, y un correo enviado no se puede recuperar.
 2. Elija quién recibe sus solicitudes, marque si quiere «Enviar solo los datos necesarios para encontrar mis registros» y presione **Guardar y permitir el envío**. Para revisar antes, abra **Filtros de envío avanzados** y presione **Vista previa de Enviar a todos**.
-3. Presione **Enviar a todos**. Delistd envía hasta 450 correos al día (justo por debajo del límite de Gmail) y continúa en la siguiente ejecución hasta que se haya contactado con todos los corredores.
+3. Presione **Enviar a todos**. Primero se le pide que confirme cuántas empresas recibirán un correo ahora. Delistd envía hasta 450 correos al día (justo por debajo del límite de Gmail) y continúa en la siguiente ejecución hasta que se haya contactado con todos los corredores.
 4. Déjelo así unos días. El **Panel** muestra quién ha respondido y qué requiere su atención.
 
 **Enviar a todos** envía correo a los corredores que aceptan solicitudes por correo electrónico (más de 1.000 de los más de 1.400 de la lista). El resto solo acepta un formulario de exclusión en su propio sitio; la página **Corredores** los marca y enlaza el formulario, y usted lo completa a mano.

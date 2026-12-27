@@ -29,9 +29,11 @@
 {{end}}
 {{else}}
 {{if .Email}}
-<button
+{{if not .Waiting}}<button
     class="btn btn-ghost btn-sm"
     hx-post="/api/send/{{.ID}}"
+    hx-confirm="Email {{.Name}} now?"
+    data-send-one="{{.Name}}"
     hx-target="#status-{{.ID}}"
     hx-swap="innerHTML"
     hx-indicator="#spinner-{{.ID}}"
@@ -40,7 +42,7 @@
     <span id="spinner-{{.ID}}" class="htmx-indicator ml-1">
         <span class="spinner"></span>
     </span>
-</button>
+</button>{{end}}
 <a href="/brokers/{{.ID}}/email" class="btn btn-ghost btn-sm" title="Open the email to send from your own mail app instead, then use Mark sent">Send by hand</a>
 <button
     class="btn btn-ghost btn-sm"

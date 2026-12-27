@@ -16,17 +16,8 @@ import (
 )
 
 // The real htmx swap: click a row action, the row goes, tasks-changed fires,
-// #tasks-live refetches and the empty state appears. Opt-in: needs a
-// browser: the shared finder (testenv.ChromePath) or DELISTD_TEST_CHROME. A missing
-// one skips locally and fails on GitHub's runners, like the internal/browser tests.
+// #tasks-live refetches and the empty state appears.
 func TestTasksPageRefreshesInRealBrowser(t *testing.T) {
-	chrome := testenv.ChromePath()
-	if chrome == "" {
-		if os.Getenv("GITHUB_ACTIONS") == "true" {
-			t.Fatal("Chrome unavailable in CI")
-		}
-		t.Skip("no Chrome found; set DELISTD_TEST_CHROME to run the browser test")
-	}
 	s := smokeServer(t)
 	cfg := *s.getConfig()
 	answered := true
@@ -38,7 +29,7 @@ func TestTasksPageRefreshesInRealBrowser(t *testing.T) {
 	srv := httptest.NewServer(s.setupRouter())
 	defer srv.Close()
 
-	ctx := startChrome(t, chrome)
+	ctx := startChrome(t)
 	ctx, cancelT := context.WithTimeout(ctx, 90*time.Second)
 	defer cancelT()
 
@@ -67,12 +58,20 @@ func TestTasksPageRefreshesInRealBrowser(t *testing.T) {
 	run(chromedp.Click(`#items-list button[hx-post]`), chromedp.WaitVisible(`#empty-state`))
 }
 
-// startChrome returns a context with Chrome already attached. Attaching can
+// startChrome returns a context with Chrome already attached. A missing Chrome
+// skips the test locally and fails it on GitHub's runners. Attaching can
 // stall for minutes on a loaded runner (chromedp has no deadline for it), so
 // each attempt is bounded and a new Chrome is tried. The browser belongs to the
 // first context that runs an action, so the bound is a timer, not a timeout context.
-func startChrome(t *testing.T, chrome string) context.Context {
+func startChrome(t *testing.T) context.Context {
 	t.Helper()
+	chrome := testenv.ChromePath()
+	if chrome == "" {
+		if os.Getenv("GITHUB_ACTIONS") == "true" {
+			t.Fatal("Chrome unavailable in CI")
+		}
+		t.Skip("no Chrome found; set DELISTD_TEST_CHROME to run the browser test")
+	}
 	opts := append(chromedp.DefaultExecAllocatorOptions[:], chromedp.ExecPath(chrome), chromedp.NoSandbox)
 	for attempt := 1; attempt <= 3; attempt++ {
 		alloc, cancelAlloc := chromedp.NewExecAllocator(context.Background(), opts...)
