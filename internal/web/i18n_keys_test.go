@@ -88,7 +88,7 @@ func goFragments() []string {
 		`<span>Web sending is disabled while options.dry_run is true.</span>`,
 		`<span>No email on file - needs manual follow-up (check for an opt-out form/portal)</span>`,
 		`<span>A send is running right now. Try again once it finishes.</span>`,
-		`<span>Not sent: excluded, outside your regions, or already emailed in the last 25 days.</span>`,
+		`<span>Not sent: excluded, outside your regions, or still inside the wait after its last request.</span>`,
 		`<span>Daily limit of 450 emails reached. Try again later.</span>`,
 		`<span>The email was sent but could not be saved to history. Do not send it again.</span>`,
 		`<span>Database not available</span>`,
