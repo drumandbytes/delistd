@@ -1,0 +1,14 @@
+{{- /* Copyright the Delistd contributors. SPDX-License-Identifier: MIT */ -}}
+{{- /* Where a site path leads in the page's language: the translated page, or the
+       English one marked "EN". Takes (dict "page" . "path" "/privacy/"), returns
+       url, lang ("en" when it is English) and tag (the mark). */ -}}
+{{ $url := .path | relURL }}{{ $lang := "" }}{{ $tag := "" }}
+{{ if ne .page.Language.Lang "en" }}
+  {{ with .page.Site.GetPage .path }}
+    {{ $url = .RelPermalink }}
+  {{ else }}
+    {{ $lang = "en" }}
+    {{ $tag = printf ` <span class="tag-en" aria-hidden="true">EN</span><span class="visually-hidden">(%s)</span>` (i18n "english_only" | htmlEscape) | safeHTML }}
+  {{ end }}
+{{ end }}
+{{ return (dict "url" $url "lang" $lang "tag" $tag) }}
