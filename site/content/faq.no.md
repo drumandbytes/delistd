@@ -81,7 +81,7 @@ Ja. 450 per rullerende 24 timer som standard, regnet for hele postkassen, så to
 
 ### Hvorfor ble en listeoppdatering avvist?
 
-En oppdatering av meglerlisten der mer enn 20 % av oppføringene har fått ny e-postadresse, ny reservasjonslenke eller nytt nettsted, eller er lagt til eller fjernet, avvises, fordi listen bestemmer hvor personopplysningene dine sendes. Hvis du venter en slik oppdatering (en stor, legitim oppdatering teller), kjør `delistd update-brokers --force`; knappen i nettgrensesnittet tvinger den aldri gjennom.
+En oppdatering av meglerlisten der mer enn 20 % av oppføringene har fått ny e-postadresse, ny reservasjonslenke eller nytt nettsted, eller er lagt til eller fjernet, avvises, fordi listen bestemmer hvor personopplysningene dine sendes. Hvis du venter en slik oppdatering (en stor, legitim oppdatering teller), kjør `delistd update --force`; knappen i nettgrensesnittet tvinger den aldri gjennom.
 
 ## Kontoer du sletter selv
 

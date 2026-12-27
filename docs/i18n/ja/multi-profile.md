@@ -55,7 +55,7 @@ profiles:
 
 ## CLI
 
-グローバルの `--profile <id>` フラグは `resolveProfile(cfg)` を通り、`send`、`status`、`monitor`、`pipeline`、`fill`、`confirm`、`mark-bounced`、`export`、`draft`、`mark-sent` に適用されます。`profile list|add|edit|remove` はエントリを管理します。既存の設定で `init` を再実行しても、`profile add` で追加したプロファイルは保持され、`default` のエントリは、入力し直した項目と同期されます。
+グローバルの `--profile <id>` フラグは `resolveProfile(cfg)` を通り、`send`、`monitor`、`pipeline`、`fill`、`confirm`、`bounces mark`、`export`、`draft`、`mark-sent` に適用されます。`profile list|add|edit|remove` はエントリを管理します。既存の設定で `init` を再実行しても、`profile add` で追加したプロファイルは保持され、`default` のエントリは、入力し直した項目と同期されます。
 
 ## Web UI
 

@@ -55,7 +55,7 @@ Beveik kiekvienas `history.Store` metodas priima `profileID` ir pagal jį filtru
 
 ## CLI
 
-Globali vėliavėlė `--profile <id>` eina per `resolveProfile(cfg)` ir taikoma komandoms `send`, `status`, `monitor`, `pipeline`, `fill`, `confirm`, `mark-bounced`, `export`, `draft` ir `mark-sent`. `profile list|add|edit|remove` valdo įrašus. Pakartotinis `init` paleidimas esamoje konfigūracijoje išsaugo profilius, pridėtus su `profile add`, ir palaiko `default` įrašą sinchronizuotą su ką tik iš naujo įvestais laukais.
+Globali vėliavėlė `--profile <id>` eina per `resolveProfile(cfg)` ir taikoma komandoms `send`, `monitor`, `pipeline`, `fill`, `confirm`, `bounces mark`, `export`, `draft` ir `mark-sent`. `profile list|add|edit|remove` valdo įrašus. Pakartotinis `init` paleidimas esamoje konfigūracijoje išsaugo profilius, pridėtus su `profile add`, ir palaiko `default` įrašą sinchronizuotą su ką tik iš naujo įvestais laukais.
 
 ## Žiniatinklio sąsaja
 

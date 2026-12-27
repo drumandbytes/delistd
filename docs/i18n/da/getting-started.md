@@ -8,7 +8,7 @@ Delistd kører på din egen computer og har ingen server hos os. Hvor dine data 
 
 - **Din mailudbyder** (Gmail osv.): modtager de mails, Delistd sender, og lader det læse svar ved hjælp af din app-adgangskode.
 - **Datamæglerne**: modtager dine anmodninger om sletning, som indeholder dit navn og de oplysninger, du har indtastet. Afmeldingsformularer og bekræftelseslinks åbner også mæglernes websteder. Alle mæglere, du skriver til, modtager dem, også dem der viser sig ikke at have noget om dig.
-- **GitHub**: kun hvis du klikker på „Opdatér mæglerlisten“ (eller kører `delistd update-brokers`), og så henter Delistd en offentlig fil. Ingen af dine oplysninger sendes.
+- **GitHub**: kun hvis du klikker på „Opdatér mæglerlisten“ (eller kører `delistd update`), og så henter Delistd en offentlig fil. Ingen af dine oplysninger sendes.
 - **Din AI-agent**: kun hvis du slår den eksperimentelle [MCP-funktion](mcp.md) til.
 
 Intet sendes til Delistd-projektet, og der er ingen sporing eller telemetri.

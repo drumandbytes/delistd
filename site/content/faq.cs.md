@@ -81,7 +81,7 @@ Ano. Ve výchozím stavu 450 za klouzavých 24 hodin, počítáno pro celou schr
 
 ### Proč byla aktualizace seznamu odmítnuta?
 
-Aktualizace seznamu zprostředkovatelů, ve které více než 20 % záznamů změnilo e-mailovou adresu, odkaz pro odhlášení nebo web, nebo bylo přidáno či odebráno, se odmítne, protože seznam určuje, kam se vaše osobní údaje posílají. Pokud to čekáte (velká oprávněná aktualizace se počítá také), spusťte `delistd update-brokers --force`; tlačítko ve webovém rozhraní ji nikdy nevynutí.
+Aktualizace seznamu zprostředkovatelů, ve které více než 20 % záznamů změnilo e-mailovou adresu, odkaz pro odhlášení nebo web, nebo bylo přidáno či odebráno, se odmítne, protože seznam určuje, kam se vaše osobní údaje posílají. Pokud to čekáte (velká oprávněná aktualizace se počítá také), spusťte `delistd update --force`; tlačítko ve webovém rozhraní ji nikdy nevynutí.
 
 ## Účty, které mažete sami
 

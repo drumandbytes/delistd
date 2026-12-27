@@ -81,7 +81,7 @@ Ja. Standaard 450 per voortschrijdende 24 uur, geteld voor de hele mailbox, dus 
 
 ### Waarom is een update van de lijst geweigerd?
 
-Een update van de brokerlijst waarin meer dan 20% van de vermeldingen een ander e-mailadres, een andere opt-outlink of een andere website kreeg, of is toegevoegd of verwijderd, wordt geweigerd, omdat de lijst bepaalt waarheen uw persoonsgegevens worden gemaild. Verwacht u dit (een grote, legitieme update telt ook), voer dan `delistd update-brokers --force` uit; de knop in de webinterface forceert nooit.
+Een update van de brokerlijst waarin meer dan 20% van de vermeldingen een ander e-mailadres, een andere opt-outlink of een andere website kreeg, of is toegevoegd of verwijderd, wordt geweigerd, omdat de lijst bepaalt waarheen uw persoonsgegevens worden gemaild. Verwacht u dit (een grote, legitieme update telt ook), voer dan `delistd update --force` uit; de knop in de webinterface forceert nooit.
 
 ## Accounts die u zelf verwijdert
 

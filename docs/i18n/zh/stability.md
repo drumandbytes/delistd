@@ -16,10 +16,10 @@ Delistd 遵循[语义化版本](https://semver.org/)。可能破坏现有可用�
   - 已移除的键（例如 `pipeline.auto_confirm`）会被忽略
 - **命令行命令和参数**，即 `delistd --help` 和 `delistd <command> --help` 所显示的内容：
   - 名称、参数和含义保持不变。
-  - 退出码：0 表示成功，非零表示失败。有两个参数刻意利用了退出码：`update-brokers --check` 在有可用更新时以 1 退出，`audit-brokers --fail-on-dead` 在有经纪商失效时以非零退出。当一次运行中的每一项都失败时，`fill` 和 `confirm` 以非零退出；`update-brokers` 在拒绝一份其中超过 20% 的条目更改了邮箱、`opt_out_url`、网站域名或 id 的列表时以非零退出（`--force` 会应用它）。
+  - 退出码：0 表示成功，非零表示失败。有两个参数刻意利用了退出码：`delistd update --check` 在有可用更新时以 1 退出，`audit-brokers --fail-on-dead` 在有经纪商失效时以非零退出。当一次运行中的每一项都失败时，`fill` 和 `confirm` 以非零退出；`delistd update` 在拒绝一份其中超过 20% 的条目更改了邮箱、`opt_out_url`、网站域名或 id 的列表时以非零退出（`--force` 会应用它）。
   - 被淘汰的参数会继续可用并给出弃用警告，直到下一个主版本。（`monitor --once` 在 1.x 中被淘汰并在 2.0 中移除；`auto --once` 是另一个现行的参数。）
 - **`history.db`**：升级会在首次运行时自动迁移，无需手动步骤。列只会增加；`broker_responses.reviewed`、`broker_responses.unverified` 和 `removal_requests.minimal`（此前的行为 0）就是这样的新增。升级后降级到旧版本不受支持。
-- **`brokers.yaml` 格式**（`id`、`name`、`email`、`website`、`opt_out_url`、`region`、`category`、`notes`，以及可选的 `countries`、`language` 和 `search_url`）：任何 3.x 版本上的 `update-brokers` 都会从 `main` 获取当前列表，因此该格式只能新增可选字段。`id` 匹配 `[A-Za-z0-9][A-Za-z0-9._-]*`（内置的都是小写）；含大写字母的 id，其草稿和截图文件名是小写化的 id 加一个简短的哈希。您自己的 `options.broker_file` 列表仍然有效。
+- **`brokers.yaml` 格式**（`id`、`name`、`email`、`website`、`opt_out_url`、`region`、`category`、`notes`，以及可选的 `countries`、`language` 和 `search_url`）：任何 3.x 版本上的 `delistd update` 都会从 `main` 获取当前列表，因此该格式只能新增可选字段。`id` 匹配 `[A-Za-z0-9][A-Za-z0-9._-]*`（内置的都是小写）；含大写字母的 id，其草稿和截图文件名是小写化的 id 加一个简短的哈希。您自己的 `options.broker_file` 列表仍然有效。
 - **`delistd export --format json`** 的字段名：字段可以新增，但绝不会被重命名或移除。处理证据报告的工具可以依赖它们。1.3 新增了 `pipeline_set_by` 以及 `no_data_held` 回复和流程值；每个请求带有 `minimal`（该信函是否以 `minimal_details` 发出；较旧的行为 false）；使用方应忽略自己不认识的值。
 
 ## 不在保证范围内：任何版本都可能更改
@@ -39,6 +39,7 @@ Delistd 遵循[语义化版本](https://semver.org/)。可能破坏现有可用�
 - **`global` 与其他地区并列**，出现在 `options.regions` 或 `--region` 中，例如 `[eu, global]`。目前 `global` 会让列表匹配所有经纪商。在 4.0 中它不再如此，因此 `[eu, global]` 的效果与 `[eu]` 相同。如果您只想选择 EU，请删除 `global`；无论选择哪个地区组合，global 经纪商本来就已包含在内，空列表仍表示所有人。
 - **1.x 配置文件和旧的 Eraser 名称。** 4.0 不再转换 1.x 的 `config.yaml`（3.x 中的每次加载已经会这样做，并保留 `config.yaml.1x.bak`），不再读取用旧的 `eraser/config-secret/v1` 密钥加密保存的邮箱密码，也不再检测以 Eraser 名称安装的系统计划任务。3.x 的加载会自动用当前密钥重新保存这样的密码；如果无法保存（配置为只读或受口令保护），请在设置中或通过 `delistd init` 重新输入密码。请用 `delistd schedule install` 替换旧的计划任务。
 - **`~/.eraser` 数据目录。** 4.0 只在 `~/.delistd` 中查找。如果提示说您的数据位于 `~/.eraser`，请运行 `mv ~/.eraser ~/.delistd`。
+- **旧的命令名称。**`update-brokers` → `update`, `list-brokers` → `brokers list`, `add-broker` → `brokers add`, `mark-bounced` → `bounces mark`, `cleanup-bounces` → `bounces clear`, `status` → `pipeline` / `pipeline requests`。在 4.0 移除旧名称之前，它们的作用不变；请在您的脚本中更改它们。`audit-brokers` 和 `validate-brokers` 不会被移除：它们只是不再显示在 `--help` 中。
 
 ## 从 Eraser 到 Delistd 的更名
 

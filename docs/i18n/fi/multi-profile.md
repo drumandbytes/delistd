@@ -55,7 +55,7 @@ Lähes jokainen `history.Store`-metodi ottaa `profileID`:n ja suodattaa sen muka
 
 ## Komentorivi
 
-Globaali `--profile <id>` -lippu kulkee `resolveProfile(cfg)`-funktion kautta ja koskee komentoja `send`, `status`, `monitor`, `pipeline`, `fill`, `confirm`, `mark-bounced`, `export`, `draft` ja `mark-sent`. `profile list|add|edit|remove` hallitsevat merkintöjä. `init`in ajaminen uudelleen olemassa olevalle asetustiedostolle säilyttää komennolla `profile add` lisätyt profiilit ja pitää `default`-merkinnän synkronoituna juuri uudelleen syöttämiesi kenttien kanssa.
+Globaali `--profile <id>` -lippu kulkee `resolveProfile(cfg)`-funktion kautta ja koskee komentoja `send`, `monitor`, `pipeline`, `fill`, `confirm`, `bounces mark`, `export`, `draft` ja `mark-sent`. `profile list|add|edit|remove` hallitsevat merkintöjä. `init`in ajaminen uudelleen olemassa olevalle asetustiedostolle säilyttää komennolla `profile add` lisätyt profiilit ja pitää `default`-merkinnän synkronoituna juuri uudelleen syöttämiesi kenttien kanssa.
 
 ## Verkkokäyttöliittymä
 

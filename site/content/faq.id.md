@@ -81,7 +81,7 @@ Ya. Secara bawaan 450 per 24 jam bergulir, dihitung untuk seluruh kotak surat, s
 
 ### Mengapa pembaruan daftar ditolak?
 
-Pembaruan daftar broker yang lebih dari 20% entrinya berubah alamat email, tautan opt-out, atau situs webnya, atau ditambahkan atau dihapus, akan ditolak, karena daftar itulah yang menentukan ke mana data pribadi Anda dikirim lewat email. Jika Anda memang mengharapkannya (pembaruan besar yang sah juga terhitung), jalankan `delistd update-brokers --force`; tombol di antarmuka web tidak pernah memaksakan pembaruan.
+Pembaruan daftar broker yang lebih dari 20% entrinya berubah alamat email, tautan opt-out, atau situs webnya, atau ditambahkan atau dihapus, akan ditolak, karena daftar itulah yang menentukan ke mana data pribadi Anda dikirim lewat email. Jika Anda memang mengharapkannya (pembaruan besar yang sah juga terhitung), jalankan `delistd update --force`; tombol di antarmuka web tidak pernah memaksakan pembaruan.
 
 ## Akun yang Anda hapus sendiri
 

@@ -81,7 +81,7 @@ Len do tej miery, do akej sa dá overiť odosielateľ. Odpoveď, ktorá tvrdí �
 
 ### Prečo bola aktualizácia zoznamu odmietnutá?
 
-Aktualizácia zoznamu sprostredkovateľov, v ktorej viac ako 20 % záznamov zmenilo e-mailovú adresu, odkaz na odhlásenie alebo web, alebo bolo pridaných či odstránených, sa odmietne, pretože zoznam určuje, kam sa posielajú vaše osobné údaje. Ak ju očakávate (ráta sa aj veľká oprávnená aktualizácia), spustite `delistd update-brokers --force`; tlačidlo na webe ju nikdy nevynúti.
+Aktualizácia zoznamu sprostredkovateľov, v ktorej viac ako 20 % záznamov zmenilo e-mailovú adresu, odkaz na odhlásenie alebo web, alebo bolo pridaných či odstránených, sa odmietne, pretože zoznam určuje, kam sa posielajú vaše osobné údaje. Ak ju očakávate (ráta sa aj veľká oprávnená aktualizácia), spustite `delistd update --force`; tlačidlo na webe ju nikdy nevynúti.
 
 ## Účty, ktoré zmažete sami
 

@@ -55,7 +55,7 @@ Bijna elke `history.Store`-methode neemt een `profileID` en filtert daarop. Eén
 
 ## CLI
 
-De globale vlag `--profile <id>` loopt via `resolveProfile(cfg)` en geldt voor `send`, `status`, `monitor`, `pipeline`, `fill`, `confirm`, `mark-bounced`, `export`, `draft` en `mark-sent`. `profile list|add|edit|remove` beheren de vermeldingen. Opnieuw uitvoeren van `init` op een bestaande configuratie behoudt de profielen die met `profile add` zijn toegevoegd, en houdt een vermelding `default` gelijk met de velden die u net opnieuw hebt ingevoerd.
+De globale vlag `--profile <id>` loopt via `resolveProfile(cfg)` en geldt voor `send`, `monitor`, `pipeline`, `fill`, `confirm`, `bounces mark`, `export`, `draft` en `mark-sent`. `profile list|add|edit|remove` beheren de vermeldingen. Opnieuw uitvoeren van `init` op een bestaande configuratie behoudt de profielen die met `profile add` zijn toegevoegd, en houdt een vermelding `default` gelijk met de velden die u net opnieuw hebt ingevoerd.
 
 ## Webinterface
 

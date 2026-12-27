@@ -81,7 +81,7 @@ Sim. Por padrão, 450 a cada período móvel de 24 horas, contados para toda a c
 
 ### Por que uma atualização da lista foi recusada?
 
-Uma atualização da lista de brokers em que mais de 20% das entradas tenham mudado o endereço de e-mail, o link de exclusão ou o site, ou tenham sido adicionadas ou removidas, é recusada, porque a lista decide para onde seus dados pessoais são enviados. Se isso for esperado (uma grande atualização legítima também conta), execute `delistd update-brokers --force`; o botão da interface web nunca força.
+Uma atualização da lista de brokers em que mais de 20% das entradas tenham mudado o endereço de e-mail, o link de exclusão ou o site, ou tenham sido adicionadas ou removidas, é recusada, porque a lista decide para onde seus dados pessoais são enviados. Se isso for esperado (uma grande atualização legítima também conta), execute `delistd update --force`; o botão da interface web nunca força.
 
 ## Contas que você mesmo exclui
 

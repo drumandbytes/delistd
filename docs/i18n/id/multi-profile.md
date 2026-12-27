@@ -55,7 +55,7 @@ Hampir setiap metode `history.Store` menerima `profileID` dan menyaring berdasar
 
 ## CLI
 
-Flag global `--profile <id>` melewati `resolveProfile(cfg)` dan berlaku untuk `send`, `status`, `monitor`, `pipeline`, `fill`, `confirm`, `mark-bounced`, `export`, `draft`, dan `mark-sent`. `profile list|add|edit|remove` mengelola entrinya. Menjalankan ulang `init` pada konfigurasi yang sudah ada mempertahankan profil yang ditambahkan dengan `profile add`, dan menjaga entri `default` tetap selaras dengan kolom yang baru saja Anda masukkan ulang.
+Flag global `--profile <id>` melewati `resolveProfile(cfg)` dan berlaku untuk `send`, `monitor`, `pipeline`, `fill`, `confirm`, `bounces mark`, `export`, `draft`, dan `mark-sent`. `profile list|add|edit|remove` mengelola entrinya. Menjalankan ulang `init` pada konfigurasi yang sudah ada mempertahankan profil yang ditambahkan dengan `profile add`, dan menjaga entri `default` tetap selaras dengan kolom yang baru saja Anda masukkan ulang.
 
 ## Antarmuka web
 

@@ -81,7 +81,7 @@ Taip. Pagal numatytuosius nustatymus – 450 per slenkančias 24 valandas, skai�
 
 ### Kodėl sąrašo atnaujinimas buvo atmestas?
 
-Tarpininkų sąrašo atnaujinimas, kuriame daugiau nei 20 % įrašų pakeitė el. pašto adresą, atsisakymo nuorodą ar svetainę arba buvo pridėti ar pašalinti, atmetamas, nes sąrašas lemia, kur siunčiami jūsų asmens duomenys. Jei to tikėjotės (taip būna ir po didelio teisėto atnaujinimo), paleiskite `delistd update-brokers --force`; žiniatinklio sąsajos mygtukas atnaujinimo niekada nepriverčia.
+Tarpininkų sąrašo atnaujinimas, kuriame daugiau nei 20 % įrašų pakeitė el. pašto adresą, atsisakymo nuorodą ar svetainę arba buvo pridėti ar pašalinti, atmetamas, nes sąrašas lemia, kur siunčiami jūsų asmens duomenys. Jei to tikėjotės (taip būna ir po didelio teisėto atnaujinimo), paleiskite `delistd update --force`; žiniatinklio sąsajos mygtukas atnaujinimo niekada nepriverčia.
 
 ## Paskyros, kurias ištrinate patys
 

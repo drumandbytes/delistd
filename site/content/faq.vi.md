@@ -81,7 +81,7 @@ Có. Mặc định là 450 trong mỗi 24 giờ trượt, tính cho toàn bộ h
 
 ### Vì sao một bản cập nhật danh sách bị từ chối?
 
-Bản cập nhật danh sách nhà môi giới bị từ chối nếu hơn 20% số mục đổi địa chỉ email, liên kết từ chối hoặc website, hoặc được thêm vào hay bị xóa, vì danh sách quyết định nơi dữ liệu cá nhân của bạn được gửi đến. Nếu bạn đã lường trước điều đó (một bản cập nhật lớn nhưng hợp lệ cũng tính), hãy chạy `delistd update-brokers --force`; nút trên giao diện web không bao giờ ép cập nhật.
+Bản cập nhật danh sách nhà môi giới bị từ chối nếu hơn 20% số mục đổi địa chỉ email, liên kết từ chối hoặc website, hoặc được thêm vào hay bị xóa, vì danh sách quyết định nơi dữ liệu cá nhân của bạn được gửi đến. Nếu bạn đã lường trước điều đó (một bản cập nhật lớn nhưng hợp lệ cũng tính), hãy chạy `delistd update --force`; nút trên giao diện web không bao giờ ép cập nhật.
 
 ## Các tài khoản bạn tự xóa
 

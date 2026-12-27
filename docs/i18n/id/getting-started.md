@@ -8,7 +8,7 @@ Delistd berjalan di komputer Anda sendiri dan tidak memiliki server milik kami. 
 
 - **Penyedia email Anda** (Gmail, dll.): menerima email yang dikirim Delistd dan mengizinkannya membaca balasan, menggunakan kata sandi aplikasi Anda.
 - **Para broker data**: menerima permintaan penghapusan Anda, yang berisi nama Anda dan detail apa pun yang Anda masukkan. Itulah tujuan alat ini. Formulir opt-out dan tautan konfirmasi juga membuka situs web broker. Setiap broker yang Anda kirimi menerimanya, termasuk yang ternyata tidak menyimpan apa pun tentang Anda.
-- **GitHub**: hanya jika Anda mengklik “Perbarui daftar broker” (atau menjalankan `delistd update-brokers`), dan saat itu Delistd mengunduh berkas publik. Tidak ada data Anda yang dikirim.
+- **GitHub**: hanya jika Anda mengklik “Perbarui daftar broker” (atau menjalankan `delistd update`), dan saat itu Delistd mengunduh berkas publik. Tidak ada data Anda yang dikirim.
 - **Agen AI Anda**: hanya jika Anda mengaktifkan [fitur MCP](mcp.md) yang masih eksperimental.
 
 Tidak ada yang dikirim ke proyek Delistd, dan tidak ada pelacakan maupun telemetri.

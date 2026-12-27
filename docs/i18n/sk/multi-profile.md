@@ -55,7 +55,7 @@ Takmer každá metóda `history.Store` berie `profileID` a podľa neho filtruje.
 
 ## CLI
 
-Globálny prepínač `--profile <id>` prechádza cez `resolveProfile(cfg)` a vzťahuje sa na `send`, `status`, `monitor`, `pipeline`, `fill`, `confirm`, `mark-bounced`, `export`, `draft` a `mark-sent`. `profile list|add|edit|remove` spravujú záznamy. Opätovné spustenie `init` nad existujúcou konfiguráciou zachová profily pridané cez `profile add` a udržiava záznam `default` v súlade s poľami, ktoré ste práve znova zadali.
+Globálny prepínač `--profile <id>` prechádza cez `resolveProfile(cfg)` a vzťahuje sa na `send`, `monitor`, `pipeline`, `fill`, `confirm`, `bounces mark`, `export`, `draft` a `mark-sent`. `profile list|add|edit|remove` spravujú záznamy. Opätovné spustenie `init` nad existujúcou konfiguráciou zachová profily pridané cez `profile add` a udržiava záznam `default` v súlade s poľami, ktoré ste práve znova zadali.
 
 ## Webové rozhranie
 

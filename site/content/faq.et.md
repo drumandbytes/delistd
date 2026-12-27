@@ -81,7 +81,7 @@ Jah. Vaikimisi 450 libiseva 24 tunni jooksul, arvestatuna kogu postkasti kohta, 
 
 ### Miks nimekirja uuendus tagasi lükati?
 
-Vahendajate nimekirja uuendus, milles üle 20 % kirjetest muutis e-posti aadressi, loobumislinki või veebisaiti või need lisati või eemaldati, lükatakse tagasi, sest nimekiri määrab, kuhu teie isikuandmed postitatakse. Kui te seda ootate (suur õigustatud uuendus loeb), käivitage `delistd update-brokers --force`; veebinupp ei sunni kunagi peale.
+Vahendajate nimekirja uuendus, milles üle 20 % kirjetest muutis e-posti aadressi, loobumislinki või veebisaiti või need lisati või eemaldati, lükatakse tagasi, sest nimekiri määrab, kuhu teie isikuandmed postitatakse. Kui te seda ootate (suur õigustatud uuendus loeb), käivitage `delistd update --force`; veebinupp ei sunni kunagi peale.
 
 ## Kontod, mida kustutate ise
 

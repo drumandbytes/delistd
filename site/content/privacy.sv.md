@@ -29,7 +29,7 @@ Det här är de enda anslutningar Delistd gör. Var och en syns i källkoden.
 | --- | --- | --- |
 | Din e-postleverantör | De raderingsbegäranden du skickar (SMTP) och en inloggning för att läsa svaren (IMAP) | När du skickar eller söker efter svar |
 | Datamäklarna | Själva begäran: ditt namn och de uppgifter du angav, med e-post från din egen brevlåda. Opt out-formulär och bekräftelselänkar öppnas på mäklarens egen webbplats | När du skickar, fyller i ett formulär eller bekräftar en länk |
-| GitHub (`raw.githubusercontent.com`) | En nedladdning av den offentliga mäklarlistan. Inga av dina uppgifter; förfrågan anger bara `delistd-update-brokers` | Bara när du kör `update-brokers` eller trycker på knappen i Inställningar |
+| GitHub (`raw.githubusercontent.com`) | En nedladdning av den offentliga mäklarlistan. Inga av dina uppgifter; förfrågan anger bara `delistd-update-brokers` | Bara när du kör `delistd update` eller trycker på knappen i Inställningar |
 | Microsoft | Inloggningen, för Outlook.com-, Hotmail- och Live-konton | Vid inloggning och när token förnyas |
 | Din AI-assistent | Det verktygen returnerar, om du kör `delistd mcp` och godkänner en batch | Bara medan `delistd mcp` körs |
 

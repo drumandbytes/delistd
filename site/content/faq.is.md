@@ -81,7 +81,7 @@ Já. Sjálfgefið 450 á hverju rúllandi 24 klukkustunda tímabili, talið fyri
 
 ### Hvers vegna var uppfærslu á listanum hafnað?
 
-Uppfærslu á lista gagnamiðlara er hafnað ef meira en 20% færslnanna breyttu netfangi, afskráningartengli eða vefsvæði, eða ef þeim var bætt við eða þær fjarlægðar, því listinn ræður hvert persónuupplýsingarnar þínar eru sendar. Ef þú átt von á slíkri breytingu (stór, lögmæt uppfærsla telst með) skaltu keyra `delistd update-brokers --force`; hnappurinn í vefviðmótinu þvingar uppfærslu aldrei fram.
+Uppfærslu á lista gagnamiðlara er hafnað ef meira en 20% færslnanna breyttu netfangi, afskráningartengli eða vefsvæði, eða ef þeim var bætt við eða þær fjarlægðar, því listinn ræður hvert persónuupplýsingarnar þínar eru sendar. Ef þú átt von á slíkri breytingu (stór, lögmæt uppfærsla telst með) skaltu keyra `delistd update --force`; hnappurinn í vefviðmótinu þvingar uppfærslu aldrei fram.
 
 ## Aðgangar sem þú eyðir sjálf(ur)
 

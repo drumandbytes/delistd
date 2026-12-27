@@ -81,7 +81,7 @@ Da. Zadano je 450 u pomičnom razdoblju od 24 sata, a računa se za cijeli sandu
 
 ### Zašto je ažuriranje popisa odbijeno?
 
-Ažuriranje popisa posrednika u kojem je više od 20 % unosa promijenilo e-adresu, poveznicu za odjavu ili web-stranicu, ili je dodano ili uklonjeno, odbija se jer popis određuje kamo se šalju vaši osobni podaci. Ako to očekujete (veliko legitimno ažuriranje također se računa), pokrenite `delistd update-brokers --force`; gumb u web-sučelju nikad ne forsira.
+Ažuriranje popisa posrednika u kojem je više od 20 % unosa promijenilo e-adresu, poveznicu za odjavu ili web-stranicu, ili je dodano ili uklonjeno, odbija se jer popis određuje kamo se šalju vaši osobni podaci. Ako to očekujete (veliko legitimno ažuriranje također se računa), pokrenite `delistd update --force`; gumb u web-sučelju nikad ne forsira.
 
 ## Računi koje brišete sami
 

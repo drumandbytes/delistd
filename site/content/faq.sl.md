@@ -81,7 +81,7 @@ Da. Privzeto 450 v drsečih 24 urah, šteto za ves nabiralnik, zato si omejitev 
 
 ### Zakaj je bila posodobitev seznama zavrnjena?
 
-Posodobitev seznama posrednikov, v kateri je več kot 20 % vnosov spremenilo e-poštni naslov, povezavo za odjavo ali spletno mesto ali pa so bili dodani ali odstranjeni, se zavrne, ker seznam določa, kam se pošiljajo vaši osebni podatki. Če to pričakujete (šteje tudi velika upravičena posodobitev), zaženite `delistd update-brokers --force`; gumb v spletnem vmesniku posodobitve nikoli ne vsili.
+Posodobitev seznama posrednikov, v kateri je več kot 20 % vnosov spremenilo e-poštni naslov, povezavo za odjavo ali spletno mesto ali pa so bili dodani ali odstranjeni, se zavrne, ker seznam določa, kam se pošiljajo vaši osebni podatki. Če to pričakujete (šteje tudi velika upravičena posodobitev), zaženite `delistd update --force`; gumb v spletnem vmesniku posodobitve nikoli ne vsili.
 
 ## Računi, ki jih izbrišete sami
 

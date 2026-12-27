@@ -55,7 +55,7 @@ Nánast hver `history.Store`-aðferð tekur `profileID` og síar eftir því. Ei
 
 ## Skipanalína
 
-Altæki `--profile <id>` fáninn fer í gegnum `resolveProfile(cfg)` og gildir um `send`, `status`, `monitor`, `pipeline`, `fill`, `confirm`, `mark-bounced`, `export`, `draft` og `mark-sent`. `profile list|add|edit|remove` stjórna færslunum. Ef `init` er keyrt aftur á stillingum sem eru til haldast prófílar sem voru bættir við með `profile add`, og `default`-færslan er höfð í takt við reitina sem þú varst að slá inn aftur.
+Altæki `--profile <id>` fáninn fer í gegnum `resolveProfile(cfg)` og gildir um `send`, `monitor`, `pipeline`, `fill`, `confirm`, `bounces mark`, `export`, `draft` og `mark-sent`. `profile list|add|edit|remove` stjórna færslunum. Ef `init` er keyrt aftur á stillingum sem eru til haldast prófílar sem voru bættir við með `profile add`, og `default`-færslan er höfð í takt við reitina sem þú varst að slá inn aftur.
 
 ## Vefviðmót
 

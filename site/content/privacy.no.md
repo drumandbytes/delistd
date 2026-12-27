@@ -29,7 +29,7 @@ Dette er de eneste tilkoblingene Delistd oppretter. Hver av dem kan sees i kilde
 | --- | --- | --- |
 | E-postleverandøren din | Slettingsforespørslene du sender (SMTP), og en pålogging for å lese svarene (IMAP) | Når du sender eller søker etter svar |
 | Datameglerne | Selve forespørselen: navnet ditt og opplysningene du har skrevet inn, på e-post fra din egen postboks. Reservasjonsskjemaer og bekreftelseslenker åpnes på meglerens eget nettsted | Når du sender, fyller ut et skjema eller bekrefter en lenke |
-| GitHub (`raw.githubusercontent.com`) | En nedlasting av den offentlige meglerlisten. Ingen av opplysningene dine; forespørselen sier bare `delistd-update-brokers` | Bare når du kjører `update-brokers` eller trykker på knappen i Innstillinger |
+| GitHub (`raw.githubusercontent.com`) | En nedlasting av den offentlige meglerlisten. Ingen av opplysningene dine; forespørselen sier bare `delistd-update-brokers` | Bare når du kjører `delistd update` eller trykker på knappen i Innstillinger |
 | Microsoft | Påloggingen, for Outlook.com-, Hotmail- og Live-kontoer | Ved pålogging og når tokenet fornyes |
 | AI-assistenten din | Det verktøyene returnerer, hvis du kjører `delistd mcp` og godkjenner en batch | Bare mens `delistd mcp` kjører |
 

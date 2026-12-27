@@ -55,7 +55,7 @@ profiles:
 
 ## CLI
 
-Η γενική σημαία `--profile <id>` περνά από το `resolveProfile(cfg)` και ισχύει για τις `send`, `status`, `monitor`, `pipeline`, `fill`, `confirm`, `mark-bounced`, `export`, `draft` και `mark-sent`. Οι `profile list|add|edit|remove` διαχειρίζονται τις καταχωρίσεις. Η επανεκτέλεση του `init` σε υπάρχον config διατηρεί τα προφίλ που προστέθηκαν με `profile add` και κρατά συγχρονισμένη μια καταχώριση `default` με τα πεδία που μόλις καταχωρίσατε ξανά.
+Η γενική σημαία `--profile <id>` περνά από το `resolveProfile(cfg)` και ισχύει για τις `send`, `monitor`, `pipeline`, `fill`, `confirm`, `bounces mark`, `export`, `draft` και `mark-sent`. Οι `profile list|add|edit|remove` διαχειρίζονται τις καταχωρίσεις. Η επανεκτέλεση του `init` σε υπάρχον config διατηρεί τα προφίλ που προστέθηκαν με `profile add` και κρατά συγχρονισμένη μια καταχώριση `default` με τα πεδία που μόλις καταχωρίσατε ξανά.
 
 ## Web UI
 

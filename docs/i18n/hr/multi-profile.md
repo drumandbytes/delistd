@@ -55,7 +55,7 @@ Gotovo svaka metoda `history.Store` prima `profileID` i filtrira po njemu. Jedna
 
 ## CLI
 
-Globalna zastavica `--profile <id>` prolazi kroz `resolveProfile(cfg)` i primjenjuje se na `send`, `status`, `monitor`, `pipeline`, `fill`, `confirm`, `mark-bounced`, `export`, `draft` i `mark-sent`. `profile list|add|edit|remove` upravljaju unosima. Ponovno pokretanje `init` na postojećoj konfiguraciji zadržava profile dodane pomoću `profile add` i drži unos `default` usklađenim s poljima koja ste upravo ponovno unijeli.
+Globalna zastavica `--profile <id>` prolazi kroz `resolveProfile(cfg)` i primjenjuje se na `send`, `monitor`, `pipeline`, `fill`, `confirm`, `bounces mark`, `export`, `draft` i `mark-sent`. `profile list|add|edit|remove` upravljaju unosima. Ponovno pokretanje `init` na postojećoj konfiguraciji zadržava profile dodane pomoću `profile add` i drži unos `default` usklađenim s poljima koja ste upravo ponovno unijeli.
 
 ## Web-sučelje
 

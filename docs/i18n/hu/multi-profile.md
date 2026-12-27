@@ -55,7 +55,7 @@ Szinte minden `history.Store` metódus kap egy `profileID` értéket, és eszeri
 
 ## Parancssor
 
-A globális `--profile <id>` kapcsoló a `resolveProfile(cfg)` függvényen halad át, és a `send`, `status`, `monitor`, `pipeline`, `fill`, `confirm`, `mark-bounced`, `export`, `draft` és `mark-sent` parancsokra vonatkozik. A `profile list|add|edit|remove` a bejegyzéseket kezeli. Az `init` újrafuttatása egy meglévő konfiguráción megtartja a `profile add` paranccsal hozzáadott profilokat, és a `default` bejegyzést szinkronban tartja az imént újra megadott mezőkkel.
+A globális `--profile <id>` kapcsoló a `resolveProfile(cfg)` függvényen halad át, és a `send`, `monitor`, `pipeline`, `fill`, `confirm`, `bounces mark`, `export`, `draft` és `mark-sent` parancsokra vonatkozik. A `profile list|add|edit|remove` a bejegyzéseket kezeli. Az `init` újrafuttatása egy meglévő konfiguráción megtartja a `profile add` paranccsal hozzáadott profilokat, és a `default` bejegyzést szinkronban tartja az imént újra megadott mezőkkel.
 
 ## Webes felület
 

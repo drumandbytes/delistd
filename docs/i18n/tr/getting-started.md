@@ -8,7 +8,7 @@ Delistd kendi bilgisayarınızda çalışır ve bize ait bir sunucusu yoktur. Ve
 
 - **E-posta sağlayıcınız** (Gmail vb.): Delistd'in gönderdiği e-postaları alır ve uygulama parolanızı kullanarak yanıtları okumasına izin verir.
 - **Veri aracıları**: adınızı ve girdiğiniz diğer bilgileri içeren silme taleplerinizi alır. Aracın amacı budur. Kaldırma formları ve onay bağlantıları da aracıların web sitelerini açar. Yazdığınız her aracı bunları alır; hakkınızda hiçbir verisi olmadığı anlaşılanlar da dâhil.
-- **GitHub**: yalnızca “Aracı listesini güncelleyin”e tıkladığınızda (veya `delistd update-brokers` çalıştırdığınızda); Delistd o zaman herkese açık bir dosya indirir. Bilgilerinizden hiçbiri gönderilmez.
+- **GitHub**: yalnızca “Aracı listesini güncelleyin”e tıkladığınızda (veya `delistd update` çalıştırdığınızda); Delistd o zaman herkese açık bir dosya indirir. Bilgilerinizden hiçbiri gönderilmez.
 - **Yapay zekâ ajanınız**: yalnızca deneysel [MCP özelliğini](mcp.md) açarsanız.
 
 Delistd projesine hiçbir şey gitmez; izleme veya telemetri yoktur.

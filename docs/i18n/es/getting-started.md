@@ -8,7 +8,7 @@ Delistd se ejecuta en su propio ordenador y no tiene ningún servidor nuestro. A
 
 - **Su proveedor de correo** (Gmail, etc.): recibe los correos que envía Delistd y le permite leer las respuestas, mediante su contraseña de aplicación.
 - **Los corredores de datos**: reciben sus solicitudes de supresión, que contienen su nombre y los datos que haya introducido. Los formularios de exclusión y los enlaces de confirmación también abren sitios web de los corredores. Cada corredor al que escribe los recibe, incluidos los que resultan no tener nada sobre usted.
-- **GitHub**: solo si pulsa «Actualizar la lista de corredores» (o ejecuta `delistd update-brokers`), y entonces Delistd descarga un archivo público. No se envía ninguno de sus datos.
+- **GitHub**: solo si pulsa «Actualizar la lista de corredores» (o ejecuta `delistd update`), y entonces Delistd descarga un archivo público. No se envía ninguno de sus datos.
 - **Su agente de IA**: solo si activa la función experimental [MCP](mcp.md).
 
 Nada llega al proyecto Delistd, y no hay seguimiento ni telemetría.

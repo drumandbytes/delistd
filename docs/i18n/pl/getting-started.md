@@ -8,7 +8,7 @@ Delistd działa na własnym komputerze Pana/Pani i nie ma naszego serwera. Oto, 
 
 - **Dostawca poczty** (Gmail itp.): otrzymuje wiadomości wysyłane przez Delistd i pozwala mu czytać odpowiedzi, z użyciem hasła aplikacji.
 - **Brokerzy danych**: otrzymują wnioski o usunięcie danych, które zawierają imię i nazwisko oraz wszelkie wprowadzone dane. Formularze rezygnacji i linki potwierdzające otwierają także strony internetowe brokerów. Otrzymuje je każdy broker, do którego Państwo piszą, także ci, którzy nic o Państwu nie mają.
-- **GitHub**: tylko jeśli zostanie kliknięte „update broker list” (lub uruchomione `delistd update-brokers`), a wtedy Delistd pobiera publiczny plik. Żadne dane użytkownika nie są wysyłane.
+- **GitHub**: tylko jeśli zostanie kliknięte „update broker list” (lub uruchomione `delistd update`), a wtedy Delistd pobiera publiczny plik. Żadne dane użytkownika nie są wysyłane.
 - **Agent AI**: tylko jeśli zostanie włączona eksperymentalna [funkcja MCP](mcp.md).
 
 Nic nie trafia do projektu Delistd i nie ma śledzenia ani telemetrii.
