@@ -15813,3 +15813,15 @@ brokers:
       region: us
       category: marketing
       notes: Address published at https://purplelab.com/privacy (2026-12-22). Member of the Network Advertising Initiative; ad-tech or health-data marketing, so a request may match only cookie or device IDs.
+    - id: recruitbot
+      name: RecruitBot
+      email: privacy@recruitbot.com
+      website: https://recruitbot.com/
+      opt_out_url: https://recruitbot.com/removal-request/
+      region: global
+      category: marketing
+      notes: 'Address published at https://recruitbot.com/privacy-policy/ for candidates'' access, update and deletion requests; policy and form read 2026-12-27 in Internet Archive copies of 2026-12-12. Keeps a database of candidate profiles for recruiters, built partly from LinkedIn and other public sources, and says it acts as controller for it. Region global: the policy has an EEA/UK section that takes GDPR requests at this address. The form asks for a LinkedIn profile URL and proof of identity.'
+      sources:
+        - https://recruitbot.com/privacy-policy/
+        - https://recruitbot.com/removal-request/
+      researched: "2026-12-27"
