@@ -377,6 +377,9 @@ func TestDemoIsolation(t *testing.T) {
 	if tasks["total"] != 5 {
 		t.Fatalf("demo tasks: %+v", tasks)
 	}
+	if _, err := os.Stat(s.opts.ConfigPath + ".1x.bak"); !os.IsNotExist(err) {
+		t.Errorf("the demo config is written in the 1.x format and gets converted (%v)", err)
+	}
 	if _, err := s.scan(context.Background(), emptyInput{}); err != nil {
 		t.Fatal(err)
 	}

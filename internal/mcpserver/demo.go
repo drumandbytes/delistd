@@ -55,7 +55,7 @@ func NewDemo(headless bool, chromePath string) (*Service, func(), error) {
 		cleanup()
 		return nil, nil, err
 	}
-	cfg := &config.Config{Profiles: []config.NamedProfile{{ID: "default", Profile: config.Profile{FirstName: "Demo", LastName: "Person", Email: "demo@example.invalid", Country: "Norway", City: "Oslo"}}}, Options: config.Options{SendMode: "manual", Template: "gdpr", BrokerFile: brokerPath, Regions: []string{"eu"}, DailySendLimit: 10}}
+	cfg := &config.Config{Profiles: []config.NamedProfile{{ID: "default", Profile: config.Profile{FirstName: "Demo", LastName: "Person", Email: "demo@example.invalid", Country: "NO", City: "Oslo"}}}, Options: config.Options{SendMode: "manual", Template: "gdpr", BrokerFile: brokerPath, Regions: []string{"eu"}, DailySendLimit: 10}}
 	configPath := filepath.Join(dir, "config.yaml")
 	if err := config.Save(configPath, cfg); err != nil {
 		cleanup()
