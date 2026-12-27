@@ -2,7 +2,7 @@
 {{- /* Language picker: a disclosure of plain links, so it works without scripting and every language page is crawlable. */ -}}
 {{ $cur := . }}
 <details class="menu langmenu">
-  <summary aria-label="{{ i18n "language" }}: {{ .Language.LanguageName }}">{{ .Language.LanguageName }}</summary>
+  <summary><span class="visually-hidden">{{ i18n "language" }}: </span><span class="lang-name">{{ .Language.LanguageName }}</span><span class="lang-code">{{ upper (index (split .Language.Lang "-") 0) }}</span></summary>
   <ul>
     {{ range .Site.Languages }}
       {{ $l := .Lang }}

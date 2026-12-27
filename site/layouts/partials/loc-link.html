@@ -1,0 +1,6 @@
+{{- /* Copyright the Delistd contributors. SPDX-License-Identifier: MIT */ -}}
+{{- /* A link to a site path in the page's language (see loc-page.html); label is an i18n key. */ -}}
+{{- $label := i18n .label -}}
+{{- with partial "loc-page.html" . -}}
+<a href="{{ .url }}"{{ with .lang }} hreflang="{{ . }}"{{ end }}>{{ $label }}{{ .tag }}</a>
+{{- end -}}
