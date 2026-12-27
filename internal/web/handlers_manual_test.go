@@ -70,6 +70,32 @@ func TestSetupCompleteManual(t *testing.T) {
 	}
 }
 
+// The checklist question announces a new feature: a new install has it on
+// without being asked, an upgraded one is still asked after re-running setup.
+func TestSetupCompleteChecklistQuestion(t *testing.T) {
+	for name, tc := range map[string]struct {
+		cfg   *config.Config
+		asked bool
+	}{"new install": {nil, true}, "existing install": {testConfig(), false}} {
+		t.Run(name, func(t *testing.T) {
+			s := newTestServer(t, tc.cfg)
+			s.configPath = filepath.Join(t.TempDir(), "config.yaml")
+			serve(s, sessionRequest(t, s, http.MethodGet, "/setup/complete", func(sess *Session) {
+				sess.Profile = config.Profile{FirstName: "Jane", LastName: "Doe", Email: "jane@example.com"}
+				sess.ManualSend = true
+			}))
+
+			if got := s.getConfig().Social; got.Asked() != tc.asked || !got.On() {
+				t.Errorf("asked %v, on %v; want asked %v and on", got.Asked(), got.On(), tc.asked)
+			}
+			home := serve(s, loopbackRequest(http.MethodGet, "/", nil))
+			if shown := strings.Contains(home.Body.String(), "social-prompt-title"); shown == tc.asked {
+				t.Errorf("question shown = %v", shown)
+			}
+		})
+	}
+}
+
 func TestBrokersPageManualMode(t *testing.T) {
 	s := manualTestServer(t)
 	req := httptest.NewRequest(http.MethodGet, "/brokers", nil)

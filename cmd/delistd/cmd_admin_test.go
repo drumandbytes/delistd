@@ -52,6 +52,9 @@ func TestInitFreshManualThenUpdate(t *testing.T) {
 	if p.FullName() != "Jane Doe" || len(p.NameVariants) != 2 || len(p.PreviousAddresses) != 2 || !cfg.IsManualSend() || cfg.Options.Template != "gdpr" {
 		t.Fatalf("saved config = %+v", cfg)
 	}
+	if !cfg.Social.Asked() || !cfg.Social.On() {
+		t.Error("a new setup should have the account checklist on without the web UI asking")
+	}
 
 	// Re-running init updates: Enter keeps every value; switch to custom SMTP.
 	out, err = e.run(t, lines(
