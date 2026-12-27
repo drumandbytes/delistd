@@ -14,7 +14,7 @@ Safety rules (always):
 - Commits are Conventional Commits with a scope (`fix(brokers):`). No `Co-Authored-By` or attribution trailer.
 
 Steps:
-1. Get the reply text and the broker id. Find the entry: `grep -n 'id: <id>' data/brokers.yaml` or `go run ./cmd/delistd list-brokers --search <name>`.
+1. Get the reply text and the broker id. Find the entry: `grep -n 'id: <id>' data/brokers.yaml` or `go run ./cmd/delistd brokers list --search <name>`.
 2. Check the sender. If the reply claims success or "no data" and was not verified (no DMARC/DKIM pass, no quoted Message-ID of our email), treat it as unconfirmed and tell the user instead of editing.
 3. Classify against the table in `docs/broker-replies.md` (`success`, `no_data_held`, `rejected`, `form_required`, `confirmation_required`, `bounced`, country-only, ID required). Quote the sentence that decides it. If it is ambiguous, say so and stop.
 4. Make the edit the table names, and nothing else:
@@ -22,7 +22,7 @@ Steps:
    - `form_required`: `email: ""`, set `opt_out_url`, dated note;
    - country only: `countries: [XX]` plus dated note;
    - ID required: `category: requires-id` plus note;
-   - bounce: `delistd mark-bounced <id>` is a user action on their history; in the repo set `email: ""` plus note; never delete a real broker over a bounce;
+   - bounce: `delistd bounces mark <id>` is a user action on their history; in the repo set `email: ""` plus note; never delete a real broker over a bounce;
    - not a broker / statutory exemption: remove the entry or `email: ""` with the basis in the note, per the table.
    Notes read `'<summary> (YYYY-MM-DD): <detail>'`; append to an existing note.
 5. Canonical form and validation:

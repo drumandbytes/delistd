@@ -132,7 +132,7 @@ func runProfileList() error {
 	if len(profiles) == 1 {
 		fmt.Println("Only one profile configured - --profile can be omitted anywhere.")
 	} else {
-		fmt.Println("Use --profile <id> on send/status/monitor/pipeline/fill/confirm/mark-bounced to select one.")
+		fmt.Println("Use --profile <id> on send/monitor/pipeline/fill/confirm/bounces mark to select one.")
 	}
 
 	return nil

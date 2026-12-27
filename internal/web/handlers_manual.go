@@ -184,7 +184,7 @@ func bouncedNote(prompt string) string {
 	return base + ": " + note
 }
 
-// handleAPIMarkBounced is `delistd mark-bounced` for one broker: flips the
+// handleAPIMarkBounced is `delistd bounces mark` for one broker: flips the
 // active profile's latest "sent" record to failed so the next send retries it.
 func (s *Server) handleAPIMarkBounced(w http.ResponseWriter, r *http.Request) {
 	brokerID := chi.URLParam(r, "brokerID")
@@ -205,8 +205,8 @@ func (s *Server) handleAPIMarkBounced(w http.ResponseWriter, r *http.Request) {
 	s.handleAPIBrokerStatus(w, r)
 }
 
-// handleBrokerNew is `delistd add-broker`: the entry goes to the user's own
-// brokers file (broker.LocalPath), which update-brokers never touches.
+// handleBrokerNew is `delistd brokers add`: the entry goes to the user's own
+// brokers file (broker.LocalPath), which `delistd update` never touches.
 func (s *Server) handleBrokerNew(w http.ResponseWriter, r *http.Request) {
 	render := func(b broker.Broker, errors map[string]string) {
 		s.renderWithCSRF(w, r, "brokers/new.html", map[string]interface{}{

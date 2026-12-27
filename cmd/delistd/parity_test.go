@@ -31,10 +31,10 @@ type parity struct {
 }
 
 var commandParity = map[string]parity{
-	"delistd add-broker":            {web: []string{"POST /brokers/new"}},
+	"delistd brokers add":           {web: []string{"POST /brokers/new"}},
 	"delistd audit-brokers":         {oneSided: "list maintenance for the repository, not an end-user task"},
 	"delistd auto":                  {web: []string{"POST /settings/automation", "Settings > Automation: Run now"}},
-	"delistd cleanup-bounces":       {web: []string{"POST /api/inbox/bounces", "POST /api/inbox/bounces/clear"}},
+	"delistd bounces clear":         {web: []string{"POST /api/inbox/bounces", "POST /api/inbox/bounces/clear"}},
 	"delistd complaint":             {web: []string{"GET /export/complaints.zip", "History page: complaint form"}},
 	"delistd config":                {web: []string{"Settings (every config key has a field: internal/web/config_parity_test.go)"}},
 	"delistd config add":            {web: []string{"Settings"}},
@@ -55,8 +55,10 @@ var commandParity = map[string]parity{
 	"delistd init":                  {web: []string{"the /setup wizard"}},
 	"delistd listed":                {web: []string{"GET /brokers", "Brokers page: Check if listed"}},
 	"delistd listed mark":           {web: []string{"POST /api/brokers/{brokerID}/listing-check"}},
-	"delistd list-brokers":          {web: []string{"GET /brokers", "GET /api/brokers"}},
-	"delistd mark-bounced":          {web: []string{"POST /api/brokers/{brokerID}/mark-bounced"}},
+	"delistd brokers":               {web: []string{"GET /brokers"}},
+	"delistd bounces":               {web: []string{"GET /pipeline"}},
+	"delistd brokers list":          {web: []string{"GET /brokers", "GET /api/brokers"}},
+	"delistd bounces mark":          {web: []string{"POST /api/brokers/{brokerID}/mark-bounced"}},
 	"delistd mark-sent":             {web: []string{"POST /api/brokers/{brokerID}/mark-sent", "POST /api/mark-sent"}},
 	"delistd mcp":                   {oneSided: "starts the agent server, the other surface"},
 	"delistd mcp approve":           {web: []string{"POST /automation/approve"}},
@@ -67,7 +69,8 @@ var commandParity = map[string]parity{
 	"delistd passphrase":            {web: []string{"POST /settings/passphrase"}},
 	"delistd passphrase clear":      {web: []string{"POST /settings/passphrase"}},
 	"delistd passphrase set":        {web: []string{"POST /settings/passphrase"}},
-	"delistd pipeline":              {web: []string{"GET /pipeline"}},
+	"delistd pipeline":              {web: []string{"GET /", "GET /pipeline"}},
+	"delistd pipeline requests":     {web: []string{"GET /history"}},
 	"delistd pipeline form":         {web: []string{"POST /forms/{brokerID}/complete", "POST /forms/{brokerID}/skip"}},
 	"delistd pipeline reply-adid":   {web: []string{"POST /pipeline/responses/{responseID}/reply-adid"}},
 	"delistd pipeline replies":      {web: []string{"GET /api/pipeline/responses"}},
@@ -86,9 +89,8 @@ var commandParity = map[string]parity{
 	"delistd send":                  {web: []string{"POST /api/send-all", "POST /api/send/{brokerID}", "POST /api/send-preview"}},
 	"delistd serve":                 {oneSided: "starts the web UI, the other surface"},
 	"delistd social":                {web: []string{"GET /accounts", "POST /accounts/{platformID}/mark", "POST /accounts/{platformID}/email"}},
-	"delistd status":                {web: []string{"GET /", "GET /history"}},
 	"delistd test-email":            {web: []string{"POST /setup/test/send"}},
-	"delistd update-brokers":        {web: []string{"POST /settings/brokers/update"}},
+	"delistd update":                {web: []string{"POST /settings/brokers/update"}},
 	"delistd validate-brokers":      {oneSided: "list maintenance for the repository, not an end-user task"},
 }
 
@@ -102,8 +104,8 @@ var oneSidedFlags = map[string]string{
 	"delistd monitor --watch":             "a long-lived live watch; the web UI scans on demand and the scheduler scans hourly",
 	"delistd pipeline reply-adid --reset": "frees a stuck claim after a timed-out send; a rare repair, not a click in the web UI",
 	"delistd send --list":                 "a one-run list override; Settings > options.broker_list gives the same capability",
-	"delistd status --limit":              "the History page shows the newest 1000 requests; the export holds the whole history",
-	"delistd update-brokers --url":        "a user-chosen list source is a trust risk; the web UI fetches only the official address",
+	"delistd pipeline requests --limit":   "the History page shows the newest 1000 requests; the export holds the whole history",
+	"delistd update --url":                "a user-chosen list source is a trust risk; the web UI fetches only the official address",
 }
 
 // persistent flags that every command shares are the web UI's profile switch and Settings.
@@ -125,7 +127,7 @@ func walkCommands(c *cobra.Command, fn func(path string, c *cobra.Command, flags
 	sort.Strings(flags)
 	fn(c.CommandPath(), c, flags)
 	for _, s := range c.Commands() {
-		if s.Name() == "help" || s.Name() == "completion" {
+		if s.Name() == "help" || s.Name() == "completion" || s.Deprecated != "" {
 			continue
 		}
 		walkCommands(s, fn)
@@ -180,17 +182,17 @@ func TestEveryCommandHasAWebCounterpartOrAReason(t *testing.T) {
 // forces the same decision as adding a command: offer it in the web UI and list
 // it here, or list it in oneSidedFlags with the reason.
 var coveredFlags = map[string][]string{
-	"delistd add-broker":          {"category", "email", "name", "opt-out-url", "region", "website"},
-	"delistd cleanup-bounces":     {"days", "include-unverified", "remove"},
+	"delistd brokers add":         {"category", "email", "name", "opt-out-url", "region", "website"},
+	"delistd bounces clear":       {"days", "include-unverified", "remove"},
 	"delistd complaint":           {"lang", "output"},
 	"delistd confirm":             {"broker", "dry-run", "pending"},
 	"delistd draft":               {"category", "output", "region"},
 	"delistd export":              {"format", "output", "since"},
 	"delistd history":             {"yes"},
 	"delistd history clear":       {"what"},
-	"delistd list-brokers":        {"all-countries", "category", "missing-email", "region", "search"},
+	"delistd brokers list":        {"all-countries", "category", "missing-email", "region", "search"},
 	"delistd listed mark":         {"listed", "not-found", "note", "unsure"},
-	"delistd mark-bounced":        {"note"},
+	"delistd bounces mark":        {"note"},
 	"delistd mark-sent":           {"category", "dry-run", "region"},
 	"delistd monitor":             {"days", "reclassify", "unmatched", "attach", "broker"},
 	"delistd oauth login":         {"client-id", "email"},
@@ -206,10 +208,10 @@ var coveredFlags = map[string][]string{
 	"delistd profile edit": {"address", "city", "country", "date-of-birth", "email", "first-name", "imap-host", "imap-port", "last-name",
 		"mail-address", "mail-password-stdin", "mail-provider", "mail-remove", "mail-username", "middle-name", "national-id", "nationality", "other-emails", "other-names",
 		"other-phones", "phone", "previous-addresses", "smtp-host", "smtp-port", "state", "zip"},
-	"delistd send":           {"broker", "category", "dry-run", "exclude", "ignore-daily-limit", "manual", "region", "resend", "status"},
-	"delistd social":         {"all", "category", "country", "email", "login", "mark", "mine", "send", "sent"},
-	"delistd test-email":     {"to"},
-	"delistd update-brokers": {"check", "force"},
+	"delistd send":       {"broker", "category", "dry-run", "exclude", "ignore-daily-limit", "manual", "region", "resend", "status"},
+	"delistd social":     {"all", "category", "country", "email", "login", "mark", "mine", "send", "sent"},
+	"delistd test-email": {"to"},
+	"delistd update":     {"check", "force"},
 }
 
 func TestEveryFlagIsCoveredOrExplained(t *testing.T) {

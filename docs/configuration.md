@@ -52,7 +52,7 @@ The file is YAML. Unknown keys are ignored, so a newer config still loads on an 
 | `options.custom_template` | Your own text for `template: custom` (Go template; an optional first line `Subject: ...`) |
 | `options.no_local_law` | `true` keeps the GDPR letter for a profile in one of the 20 local-law countries (see [templates.md](templates.md)) |
 | `options.followup` | `true` sends a short follow-up letter instead of repeating the request to a broker that has not replied at all once the legal deadline of its last GDPR, UK GDPR or KVKK request, or the 30 days asked for in its last Australian one, has passed (a KVKK request only up to day 53; see [templates.md](templates.md#request-templates)). One per request; a broker silent after it is left alone for `resend_after_days` (180). Default `false`. Settings, "Send a follow-up letter when a broker never replies" |
-| `options.ai_providers` | `true` includes the brokers of category `ai-provider` (OpenAI, Anthropic and other AI companies; they get the English GDPR access, erasure and objection letter) in `send`, `auto`, `draft`, `mark-sent`, `list-brokers`, the web broker list and counts, and the agent tools. Default `false`, because most people never used these services and a sent letter cannot be recalled. `--category ai-provider` or `--broker <id>` selects them for one run without the option. Category `device-id-only` (no email, known only by device or cookie ID) is skipped the same way, with no option to include it: use `--category device-id-only` or `--broker <id>`. |
+| `options.ai_providers` | `true` includes the brokers of category `ai-provider` (OpenAI, Anthropic and other AI companies; they get the English GDPR access, erasure and objection letter) in `send`, `auto`, `draft`, `mark-sent`, `brokers list`, the web broker list and counts, and the agent tools. Default `false`, because most people never used these services and a sent letter cannot be recalled. `--category ai-provider` or `--broker <id>` selects them for one run without the option. Category `device-id-only` (no email, known only by device or cookie ID) is skipped the same way, with no option to include it: use `--category device-id-only` or `--broker <id>`. |
 | `options.minimal_details` | `true` puts only name, email and country in the letters: no address, phone, date of birth, previous addresses, other emails or name variants. Default `false`. Settings, "Send only the details needed to find my records" |
 | `options.english_copy` | List of `removal`, `followup`, `complaint`: the translated letters that also carry the English text. Off by default. Details: [templates.md](templates.md#request-templates) |
 | `options.notices_seen` | Notices dismissed in the web UI; written by the app |
@@ -86,7 +86,7 @@ Mail passwords are stored encrypted (`enc:v1:...`); see [security.md](security.m
 
 ## Brokers
 
-The broker database (`data/brokers.yaml`) is compiled into the binary; `delistd update-brokers` pulls a fresh copy into `~/.delistd/brokers.yaml`. Add one with `delistd add-broker` or by hand:
+The broker database (`data/brokers.yaml`) is compiled into the binary; `delistd update` pulls a fresh copy into `~/.delistd/brokers.yaml`. Add one with `delistd brokers add` or by hand:
 
 ```yaml
 - id: example-broker
@@ -104,7 +104,7 @@ The broker database (`data/brokers.yaml`) is compiled into the binary; `delistd 
 
 `countries` is for brokers that hold one market's data (a German or Mexican credit bureau) and ask not to be sent requests from elsewhere. They're skipped for profiles whose `country` is outside the list; `send --broker <id>` overrides that.
 
-**A smaller list.** The full list carries some noise (dead addresses, companies that turn out not to be brokers). The *verified* list holds only confirmed data brokers with a current first-party privacy contact, built from registries and privacy notices across the US, EU, Latin America, New Zealand and Kenya (US entries are also checked against California's registry). It does not promise that a broker acts on a request; `status` and `pipeline` show what each one actually does. A weekly CI audit keeps the full list from rotting, clearing dead email domains and opening a PR.
+**A smaller list.** The full list carries some noise (dead addresses, companies that turn out not to be brokers). The *verified* list holds only confirmed data brokers with a current first-party privacy contact, built from registries and privacy notices across the US, EU, Latin America, New Zealand and Kenya (US entries are also checked against California's registry). It does not promise that a broker acts on a request; `pipeline replies` shows what each one actually does. A weekly CI audit keeps the full list from rotting, clearing dead email domains and opening a PR.
 
 ```bash
 ./delistd send --list verified                   # one run (or options.broker_list: verified)

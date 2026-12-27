@@ -42,7 +42,7 @@ func TestCommandSetupErrors(t *testing.T) {
 	missingBrokers := filepath.Join(t.TempDir(), "nope.yaml")
 	for _, args := range [][]string{
 		{"send"}, {"export", "-o", "x"}, {"monitor"}, {"fill", "--url", "x"}, {"confirm", "--url", "x"},
-		{"mark-sent", "acme"}, {"draft", "acme"}, {"mark-bounced", "acme"}, {"cleanup-bounces"},
+		{"mark-sent", "acme"}, {"draft", "acme"}, {"bounces", "mark", "acme"}, {"bounces", "clear"},
 	} {
 		if _, err := missing.run(t, "", args...); err == nil || !strings.Contains(err.Error(), "config") {
 			t.Errorf("%v without config: %v", args, err)
@@ -64,7 +64,7 @@ func TestCommandSetupErrors(t *testing.T) {
 		}
 	}
 
-	for _, args := range [][]string{{"send"}, {"export", "-o", "x"}, {"monitor"}, {"fill", "--url", "x"}, {"confirm", "--url", "x"}, {"mark-sent", "acme"}, {"mark-bounced", "acme"}, {"cleanup-bounces"}, {"status"}, {"pipeline"}} {
+	for _, args := range [][]string{{"send"}, {"export", "-o", "x"}, {"monitor"}, {"fill", "--url", "x"}, {"confirm", "--url", "x"}, {"mark-sent", "acme"}, {"bounces", "mark", "acme"}, {"bounces", "clear"}, {"pipeline", "requests"}, {"pipeline"}} {
 		e := newCLIEnv(t, relayConfig(rl, imapInbox(t)))
 		blockHistory(t, e)
 		if _, err := e.run(t, "", args...); err == nil || !strings.Contains(err.Error(), "history") {
@@ -129,19 +129,19 @@ func TestUpdateBrokersCheckAndOwnEntries(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { _, _ = w.Write([]byte(list.String())) }))
 	defer srv.Close()
 
-	out, err := runCLI(t, "", "update-brokers", "--url", srv.URL, "--check")
+	out, err := runCLI(t, "", "update", "--url", srv.URL, "--check")
 	if !errors.Is(err, errUpdateAvailable) || !strings.Contains(out, "A newer broker list is available") {
 		t.Errorf("--check: %v %s", err, out)
 	}
 	if err := broker.SaveLocal(broker.Broker{ID: "mine", Name: "Mine", Email: "a@mine.example", Region: "eu"}); err != nil {
 		t.Fatal(err)
 	}
-	out, err = runCLI(t, "", "update-brokers", "--url", srv.URL, "--force")
+	out, err = runCLI(t, "", "update", "--url", srv.URL, "--force")
 	if err != nil {
 		t.Fatal(err)
 	}
 	mustContain(t, out, "+ 1 of your own, kept")
-	if _, err := runCLI(t, "", "update-brokers", "--url", "http://127.0.0.1:1/x"); err == nil {
+	if _, err := runCLI(t, "", "update", "--url", "http://127.0.0.1:1/x"); err == nil {
 		t.Error("unreachable URL accepted")
 	}
 }

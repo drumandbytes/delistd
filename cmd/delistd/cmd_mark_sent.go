@@ -101,6 +101,6 @@ func runMarkSent(args, regions, categories []string, dryRun bool) error {
 	if len(cfg.GetProfiles()) > 1 {
 		fmt.Printf("   Profile: %s\n", activeProfile.ID)
 	}
-	fmt.Printf("   %d broker(s). See `delistd status` or `delistd export`.\n", recorded)
+	fmt.Printf("   %d broker(s). See `delistd pipeline requests` or `delistd export`.\n", recorded)
 	return nil
 }

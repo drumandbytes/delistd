@@ -17,7 +17,7 @@ import (
 )
 
 // MinSaneBrokerCount is the size below which the main list is taken to be
-// truncated or corrupt, not small. update-brokers checks it before replacing
+// truncated or corrupt, not small. `delistd update` checks it before replacing
 // the local copy, and Validate uses it.
 const MinSaneBrokerCount = 200
 

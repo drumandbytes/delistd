@@ -149,14 +149,14 @@ func TestCleanupBounces(t *testing.T) {
 	e := newCLIEnv(t, manualConfig+inboxYAML)
 	addSent(t, e, "spouse", "acme", "privacy@acme.example") // globex was never emailed: a spoofed bounce
 
-	out, err := e.run(t, "", "cleanup-bounces")
+	out, err := e.run(t, "", "bounces", "clear")
 	if err != nil {
 		t.Fatalf("dry run: %v\n%s", err, out)
 	}
 	mustContain(t, out, "Found 4 bounced email(s)", "❌ privacy@acme.example", "no record of ever emailing them",
 		"nobody@unknown.example - not found", "Could not extract", "Found 1 broker(s) with invalid email addresses")
 
-	out, err = e.run(t, "", "cleanup-bounces", "--remove")
+	out, err = e.run(t, "", "bounces", "clear", "--remove")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -170,21 +170,21 @@ func TestCleanupBounces(t *testing.T) {
 	}
 
 	// Installed copy (no --brokers): the correction goes to the user's own entries.
-	out, err = runCLI(t, "", "--config", e.cfgPath, "cleanup-bounces")
+	out, err = runCLI(t, "", "--config", e.cfgPath, "bounces", "clear")
 	if err != nil {
 		t.Fatal(err)
 	}
 	mustContain(t, out, "not found in broker database") // acme.example isn't in the shipped list
 
 	noInbox := newCLIEnv(t, manualConfig)
-	if _, err := noInbox.run(t, "", "cleanup-bounces"); err == nil || !strings.Contains(err.Error(), "not configured") {
+	if _, err := noInbox.run(t, "", "bounces", "clear"); err == nil || !strings.Contains(err.Error(), "not configured") {
 		t.Errorf("no inbox: %v", err)
 	}
 }
 
 func TestCleanupBouncesNoneFound(t *testing.T) {
 	e := newCLIEnv(t, manualConfig+imapInbox(t))
-	out, err := e.run(t, "", "cleanup-bounces")
+	out, err := e.run(t, "", "bounces", "clear")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -194,17 +194,17 @@ func TestCleanupBouncesNoneFound(t *testing.T) {
 func TestMarkBounced(t *testing.T) {
 	e := newCLIEnv(t, manualConfig)
 	addSent(t, e, "default", "acme", "privacy@acme.example")
-	out, err := e.run(t, "", "--profile", "default", "mark-bounced", "acme", "globex", "--note", "550 user unknown")
+	out, err := e.run(t, "", "--profile", "default", "bounces", "mark", "acme", "globex", "--note", "550 user unknown")
 	if err != nil {
 		t.Fatal(err)
 	}
 	mustContain(t, out, "acme - marked failed", `globex - no "sent" record`, "Updated 1 broker(s), 1 skipped.")
-	out, _ = e.run(t, "", "--profile", "default", "mark-bounced", "acme")
+	out, _ = e.run(t, "", "--profile", "default", "bounces", "mark", "acme")
 	mustContain(t, out, "Updated 0 broker(s), 1 skipped.")
 	addSent(t, e, "default", "globex", "dpo@globex.example")
-	out, _ = e.run(t, "", "--profile", "default", "mark-bounced", "globex")
+	out, _ = e.run(t, "", "--profile", "default", "bounces", "mark", "globex")
 	mustContain(t, out, "Updated 1 broker(s).")
-	if _, err := e.run(t, "", "mark-bounced", "acme"); err == nil {
+	if _, err := e.run(t, "", "bounces", "mark", "acme"); err == nil {
 		t.Error("ambiguous profile accepted")
 	}
 }
@@ -556,7 +556,7 @@ func TestMonitorReclassifyReportsBrokerAndStoreProblems(t *testing.T) {
 
 func TestCleanupBouncesReportsAnUnreachableInbox(t *testing.T) {
 	e := newCLIEnv(t, manualConfig+"inbox:\n  enabled: true\n  server: 127.0.0.1\n  port: 1\n  email: a@b.example\n  password: p\n")
-	if _, err := e.run(t, "", "cleanup-bounces"); err == nil || !strings.Contains(err.Error(), "failed to connect") {
+	if _, err := e.run(t, "", "bounces", "clear"); err == nil || !strings.Contains(err.Error(), "failed to connect") {
 		t.Errorf("err = %v", err)
 	}
 }

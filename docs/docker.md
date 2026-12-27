@@ -23,7 +23,7 @@ Any CLI command runs the same way:
 
 ```bash
 docker compose run --rm delistd send --dry-run
-docker compose run --rm delistd status
+docker compose run --rm delistd pipeline
 docker compose --profile browser run --rm delistd fill --pending   # headless Chromium
 docker compose exec delistd delistd mcp pending        # while the web UI is running
 ```
@@ -85,7 +85,7 @@ Everything is in `/home/nonroot/.delistd` inside the container, which is the
 | `history.db` | every request sent and reply received |
 | `machine-id` | the key material for the encrypted passwords (see below) |
 | `screenshots/` | `fill` screenshots |
-| `brokers.yaml` | written by `update-brokers` |
+| `brokers.yaml` | written by `delistd update` |
 
 Back it up with Delistd stopped, so `history.db` (SQLite in WAL mode) isn't
 copied mid-write. Run it from a folder outside the delistd checkout so the

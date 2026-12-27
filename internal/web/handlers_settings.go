@@ -547,7 +547,7 @@ func inboxFormView(cfg *config.Config) mailFormView {
 	return v
 }
 
-// handleSettingsBrokersUpdate is `delistd update-brokers`: fetch the published
+// handleSettingsBrokersUpdate is `delistd update`: fetch the published
 // list into ~/.delistd/brokers.yaml, then reload the list this server uses.
 // action=check only reports (--check); force=1 is --force. The source URL is
 // not settable here: it decides where removal emails go.

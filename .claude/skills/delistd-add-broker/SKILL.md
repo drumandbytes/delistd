@@ -13,9 +13,9 @@ Safety rules (always):
 - Commits are Conventional Commits with a scope (`fix(brokers):`, `chore(brokers):`). No `Co-Authored-By` or attribution trailer.
 
 Steps:
-1. Check it isn't there: `grep -n -i '<name>' data/brokers.yaml`, `go run ./cmd/delistd list-brokers --search <name>`. If it exists, edit it instead.
+1. Check it isn't there: `grep -n -i '<name>' data/brokers.yaml`, `go run ./cmd/delistd brokers list --search <name>`. If it exists, edit it instead.
 2. Gather and verify (read the broker's privacy page or a registry entry): name, website, privacy email, opt-out URL, region (`us`, `eu`, `global`), category. If you cannot confirm a working channel, stop and ask.
-3. Write the entry (or `go run ./cmd/delistd add-broker`):
+3. Write the entry (or `go run ./cmd/delistd brokers add`):
    - email route: `email: <address>`; form-only: `email: ""` and `opt_out_url`;
    - `countries: [XX]` only if the broker's own page or reply says it holds one country's data; note the source;
    - `notes: '<what was checked> (YYYY-MM-DD): <source URL>'`.

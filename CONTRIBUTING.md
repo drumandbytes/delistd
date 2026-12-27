@@ -42,7 +42,7 @@ The images in the README and `docs/` come in light and dark pairs (`<name>-light
   category: people-search  # people-search, marketing, background-check, financial-b2b, data-intermediary, device-id-only, or requires-id
 ```
 
-`./delistd add-broker` does this interactively. Before opening a PR, run:
+`./delistd brokers add` does this interactively. Before opening a PR, run:
 
 ```bash
 go run ./cmd/delistd validate-brokers

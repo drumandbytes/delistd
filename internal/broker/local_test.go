@@ -14,7 +14,7 @@ import (
 	"github.com/drumandbytes/delistd/internal/testenv"
 )
 
-// Your own entries survive update-brokers replacing the list, override a
+// Your own entries survive `delistd update` replacing the list, override a
 // published entry by id instead of duplicating it, and apply to every list
 // except an explicit --brokers file.
 func TestLocalEntriesMergeOverEveryList(t *testing.T) {
@@ -46,13 +46,13 @@ func TestLocalEntriesMergeOverEveryList(t *testing.T) {
 	db, err := Load("")
 	check("embedded list", db, err, len(base.Brokers)+1)
 
-	// what update-brokers writes: replaces ~/.delistd/brokers.yaml wholesale
+	// what `delistd update` writes: replaces ~/.delistd/brokers.yaml wholesale
 	updated := filepath.Join(home, ".delistd", "brokers.yaml")
 	if err := (&BrokerDatabase{Brokers: base.Brokers[:300]}).Save(updated); err != nil {
 		t.Fatal(err)
 	}
 	db, err = Load("")
-	check("after update-brokers", db, err, 301)
+	check("after update", db, err, 301)
 
 	verified, err := LoadList("", "", "verified")
 	if err != nil || verified.FindByID("corner-shop") == nil {
@@ -230,7 +230,7 @@ func TestEveryShippedEntryMigrates(t *testing.T) {
 	}
 }
 
-// Concurrent adds (cleanup-bounces and serve) must not lose entries.
+// Concurrent adds (`bounces clear` and `serve`) must not lose entries.
 func TestAddDeadEmailsConcurrent(t *testing.T) {
 	testenv.SetHome(t, t.TempDir())
 	const n = 20

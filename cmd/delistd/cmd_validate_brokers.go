@@ -14,8 +14,9 @@ import (
 
 func validateBrokersCmd() *cobra.Command {
 	cmd := &cobra.Command{
-		Use:   "validate-brokers [file]",
-		Short: "Check a brokers.yaml for structural problems",
+		Use:    "validate-brokers [file]",
+		Hidden: true, // list maintenance; still a supported command
+		Short:  "Check a brokers.yaml for structural problems",
 		Long: `Parse a broker list and report structural problems: a truncated
 entry count, missing id or name, duplicate ids, unknown region values,
 implausible email addresses, and malformed opt-out/website URLs.

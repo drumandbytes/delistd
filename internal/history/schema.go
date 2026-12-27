@@ -186,7 +186,7 @@ const utcMigration = "utc_timestamps_v1"
 // left as it is.
 func (s *Store) migrateTimestamps() error {
 	// the common case, a database already converted, needs no write lock, so
-	// routine opens (`delistd status` while a send is running) do not contend
+	// routine opens (`delistd pipeline` while a send is running) do not contend
 	var applied int
 	err := s.db.QueryRow(`SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = 'data_migrations'`).Scan(&applied)
 	if err == nil && applied > 0 {

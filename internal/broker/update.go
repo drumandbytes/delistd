@@ -19,7 +19,7 @@ import (
 	"github.com/drumandbytes/delistd/internal/fsutil"
 )
 
-// DefaultUpdateURL is where `update-brokers` and the web UI's update button
+// DefaultUpdateURL is where `delistd update` and the web UI's update button
 // fetch the current list from. Every 1.x release reads it, so the format may
 // only gain optional fields (docs/stability.md).
 const DefaultUpdateURL = "https://raw.githubusercontent.com/drumandbytes/delistd/main/data/brokers.yaml"
@@ -165,7 +165,7 @@ func Update(ctx context.Context, url string, checkOnly, force bool) (UpdateResul
 	if cur, err := loadPublished(); err == nil && len(cur.Brokers) > 0 {
 		res.EmailsChanged = emailsChanged(cur, db)
 		if !force && float64(res.EmailsChanged) > MaxEmailChangeShare*float64(len(cur.Brokers)) {
-			return res, fmt.Errorf("%w - %d of %d entries changed their email address (more than %.0f%%); if that is expected, run `delistd update-brokers --force`",
+			return res, fmt.Errorf("%w - %d of %d entries changed their email address (more than %.0f%%); if that is expected, run `delistd update --force`",
 				ErrBulkChange, res.EmailsChanged, len(cur.Brokers), MaxEmailChangeShare*100)
 		}
 	}

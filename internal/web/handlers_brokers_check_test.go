@@ -17,7 +17,7 @@ import (
 	"github.com/drumandbytes/delistd/internal/testenv"
 )
 
-// Same as `update-brokers --check` / `--force`.
+// Same as `delistd update --check` / `--force`.
 func TestSettingsBrokersCheckAndForce(t *testing.T) {
 	testenv.SetHome(t, t.TempDir())
 	// Most addresses changed: past the 20% safety limit.

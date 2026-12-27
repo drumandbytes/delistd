@@ -55,7 +55,7 @@ During automatic runs, Delistd splits each email account's limit evenly among th
 
 ## CLI
 
-The global `--profile <id>` flag goes through `resolveProfile(cfg)` and applies to `send`, `status`, `monitor`, `pipeline`, `fill`, `confirm`, `mark-bounced`, `export`, `draft` and `mark-sent`. `profile list|add|edit|remove` manage the entries. Re-running `init` on an existing config keeps the profiles added with `profile add`, and keeps a `default` entry in sync with the fields you just re-entered.
+The global `--profile <id>` flag goes through `resolveProfile(cfg)` and applies to `send`, `monitor`, `pipeline`, `fill`, `confirm`, `bounces mark`, `export`, `draft` and `mark-sent`. `profile list|add|edit|remove` manage the entries. Re-running `init` on an existing config keeps the profiles added with `profile add`, and keeps a `default` entry in sync with the fields you just re-entered.
 
 ## Web UI
 

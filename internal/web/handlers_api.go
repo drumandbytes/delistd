@@ -272,7 +272,7 @@ func (s *Server) handleAPIResponseType(w http.ResponseWriter, r *http.Request) {
 
 const maxScanDays = 365
 
-// formDays reads the optional "days" field (`monitor --days`, `cleanup-bounces
+// formDays reads the optional "days" field (`monitor --days`, `bounces clear
 // --days`): empty means def, anything outside 1..365 is refused with an alert.
 func formDays(w http.ResponseWriter, r *http.Request, def int) (int, bool) {
 	limitFormBody(w, r)

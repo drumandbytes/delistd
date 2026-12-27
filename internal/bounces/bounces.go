@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT
 
 // Package bounces finds broker addresses that bounced, and clears them. `delistd
-// cleanup-bounces` and the web UI's bounce check share it.
+// bounces clear` and the web UI's bounce check share it.
 package bounces
 
 import (
