@@ -123,7 +123,7 @@ Delistd propose ensuite de vous envoyer un **e-mail de test**. Cliquez dessus, v
 
 1. Ouvrez **Courtiers** dans le menu du haut. Lisez **Avant votre premier envoi** : vous y verrez combien d'entreprises recevraient un e-mail et lesquelles de vos informations figurent dans chaque lettre. Delistd ne sait pas lesquelles détiennent vos données : beaucoup répondront qu'elles n'ont rien, et un e-mail envoyé ne peut pas être repris.
 2. Choisissez qui doit recevoir vos demandes, cochez au besoin « N'envoyer que les informations nécessaires pour retrouver mes données », puis cliquez sur **Enregistrer et autoriser l'envoi**. Pour vérifier d'abord, ouvrez **Filtres d'envoi avancés** et cliquez sur **Aperçu de Envoyer à tous**.
-3. Cliquez sur **Envoyer à tous**. Delistd envoie jusqu'à 450 e-mails par jour (juste sous la limite de Gmail) et continue à la prochaine exécution jusqu'à ce que chaque courtier ait été contacté.
+3. Cliquez sur **Envoyer à tous**. Il vous est d'abord demandé de confirmer combien d'entreprises recevront un e-mail maintenant. Delistd envoie jusqu'à 450 e-mails par jour (juste sous la limite de Gmail) et continue à la prochaine exécution jusqu'à ce que chaque courtier ait été contacté.
 4. Laissez faire quelques jours. Le **Tableau de bord** indique qui a répondu et ce qui demande votre attention.
 
 Envoyer à tous envoie des e-mails aux courtiers qui acceptent les demandes par e-mail (plus de 1 000 des plus de 1 400 de la liste). Les autres n'acceptent qu'un formulaire de désinscription sur leur propre site ; la page Courtiers les signale et renvoie vers le formulaire, que vous remplissez vous-même.

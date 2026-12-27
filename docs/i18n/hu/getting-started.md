@@ -123,7 +123,7 @@ A Delistd ezután felajánlja, hogy **tesztlevelet** küld Önnek. Kattintson r�
 
 1. Nyissa meg a felső menüben az **Adatkereskedők** oldalt. Olvassa el **Az első küldés előtt** részt: ott látja, hány cég kapna e-mailt, és mely adatai szerepelnek az egyes levelekben. A Delistd nem tudja, melyikük tárolja az adatait: sokan azt válaszolják majd, hogy semmit, az elküldött e-mailt pedig nem lehet visszavonni.
 2. Válassza ki, ki kapja meg a kérelmeit, ha szeretné, jelölje be a „Csak a nyilvántartásaim megtalálásához szükséges adatokat küldje el” lehetőséget, majd nyomja meg a **Mentés és a küldés engedélyezése** gombot. Ha előbb meg szeretné nézni, nyissa meg a **Speciális küldési szűrők** részt, és nyomja meg a **Küldés mindenkinek előnézete** gombot.
-3. Kattintson a **Küldés mindenkinek** gombra. A Delistd naponta legfeljebb 450 e-mailt küld (valamivel a Gmail korlátja alatt), és a következő futtatáskor folytatja, amíg minden adatkereskedőt meg nem keresett.
+3. Kattintson a **Küldés mindenkinek** gombra. Először meg kell erősítenie, hány cég kap most e-mailt. A Delistd naponta legfeljebb 450 e-mailt küld (valamivel a Gmail korlátja alatt), és a következő futtatáskor folytatja, amíg minden adatkereskedőt meg nem keresett.
 4. Hagyja békén néhány napig. Az **Irányítópult** megmutatja, ki válaszolt, és mi igényel Öntől valamit.
 
 A „Küldés mindenkinek” azokat az adatkereskedőket keresi meg e-mailben, amelyek e-mailben fogadnak kérelmet (az 1400+ listabeli közül több mint 1000). A többi csak a saját oldalán lévő leiratkozási űrlapot fogadja el; az **Adatkereskedők** oldal megjelöli ezeket, és megadja az űrlap hivatkozását, a kitöltést Ön végzi el.

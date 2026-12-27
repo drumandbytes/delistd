@@ -123,7 +123,7 @@ Delistd propone poi di inviare un'**email di prova** a lei stesso. Ci faccia cli
 
 1. Apra **Broker** nel menu in alto. Legga **Prima del suo primo invio**: mostra quante aziende riceverebbero un'e-mail e quali suoi dati contiene ogni lettera. Delistd non sa quali di esse detengono i suoi dati: molte risponderanno di non avere nulla, e un'e-mail inviata non si può richiamare.
 2. Scelga chi deve ricevere le sue richieste, spunti se vuole «Invia solo i dati necessari per trovare i miei record» e prema **Salva e consenti l'invio**. Per controllare prima, apra **Filtri di invio avanzati** e prema **Anteprima di Invia a tutti**.
-3. Faccia clic su **Invia a tutti**. Delistd invia fino a 450 email al giorno (appena sotto il limite di Gmail) e prosegue alla successiva esecuzione finché tutti i broker non sono stati contattati.
+3. Faccia clic su **Invia a tutti**. Prima le viene chiesto di confermare quante aziende riceveranno un'email ora. Delistd invia fino a 450 email al giorno (appena sotto il limite di Gmail) e prosegue alla successiva esecuzione finché tutti i broker non sono stati contattati.
 4. Lo lasci lavorare per qualche giorno. Il **Pannello** mostra chi ha risposto e cosa richiede il suo intervento.
 
 Invia a tutti scrive via email ai broker che accettano richieste per email (oltre 1.000 dei 1.400+ dell'elenco). Gli altri accettano solo un modulo di opt-out sul proprio sito; la pagina **Broker** li segnala e collega il modulo, e lo compila lei stesso.

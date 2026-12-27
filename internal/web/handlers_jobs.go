@@ -122,6 +122,10 @@ func (s *Server) handleAPISendOne(w http.ResponseWriter, r *http.Request) {
 	default:
 		_, _ = fmt.Fprintf(w, `<span class="text-error" title="%s">Failed</span>`, template.HTMLEscapeString(record.Error))
 	}
+	// a broker that was just emailed loses its Send button
+	if row, ok := s.brokerRow(activeProfile.ID, br.ID); ok {
+		s.renderPartial(w, "partials/broker-actions-oob.html", row)
+	}
 }
 
 // recordSend stores a send attempt, retrying a few times. A lost record means

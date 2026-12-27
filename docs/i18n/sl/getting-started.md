@@ -123,7 +123,7 @@ Delistd vam nato ponudi, da sebi pošlje **preizkusno e-pošto**. Kliknite jo, p
 
 1. V zgornjem meniju odprite **Posredniki**. Preberite **Pred prvim pošiljanjem**: tam vidite, koliko podjetij bi prejelo e-sporočilo in kateri vaši podatki so v vsakem pismu. Delistd ne ve, katera od njih imajo vaše podatke: mnoga bodo odgovorila, da nimajo ničesar, poslanega e-sporočila pa ni mogoče preklicati.
 2. Izberite, kdo naj prejme vaše zahteve, po želji označite »Pošljite samo podatke, potrebne za iskanje mojih zapisov« in pritisnite **Shrani in dovoli pošiljanje**. Če želite najprej preveriti, odprite **Napredni filtri pošiljanja** in pritisnite **Predogled: Pošljite vsem**.
-3. Kliknite **Pošljite vsem**. Delistd pošlje do 450 e-poštnih sporočil na dan (tik pod Gmailovo omejitvijo) in ob naslednjem zagonu nadaljuje, dokler ni kontaktiran vsak posrednik.
+3. Kliknite **Pošljite vsem**. Najprej morate potrditi, koliko podjetij bo zdaj prejelo e-pošto. Delistd pošlje do 450 e-poštnih sporočil na dan (tik pod Gmailovo omejitvijo) in ob naslednjem zagonu nadaljuje, dokler ni kontaktiran vsak posrednik.
 4. Pustite ga nekaj dni pri miru. **Nadzorna plošča** prikaže, kdo je odgovoril in kaj čaka na vas.
 
 **Pošljite vsem** piše posrednikom, ki sprejemajo zahteve po e-pošti (več kot 1000 od več kot 1400 na seznamu). Drugi sprejemajo le obrazec za odjavo na svojem spletnem mestu; stran **Posredniki** jih označi in poveže na obrazec, ki ga izpolnite sami.

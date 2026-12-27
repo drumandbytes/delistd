@@ -123,7 +123,7 @@ Delistd bietet Ihnen dann an, eine **Test-E-Mail** an Sie selbst zu senden. Klic
 
 1. Öffnen Sie **Broker** im oberen Menü. Lesen Sie **Vor Ihrem ersten Versand**: Dort sehen Sie, wie viele Unternehmen eine E-Mail bekämen und welche Ihrer Angaben jedes Schreiben enthält. Delistd weiß nicht, welche davon Daten über Sie speichern: Viele werden antworten, dass sie nichts haben, und eine gesendete E-Mail lässt sich nicht zurückholen.
 2. Wählen Sie, wer Ihre Anträge erhalten soll, setzen Sie bei Bedarf den Haken bei „Nur die zum Auffinden meiner Datensätze nötigen Angaben senden“ und klicken Sie auf **Speichern und Versand erlauben**. Um vorher zu prüfen, öffnen Sie **Erweiterte Versandfilter** und klicken Sie auf **Vorschau: An alle senden**.
-3. Klicken Sie auf **An alle senden**. Delistd sendet bis zu 450 E-Mails pro Tag (knapp unter dem Limit von Gmail) und macht beim nächsten Lauf weiter, bis jeder Broker kontaktiert wurde.
+3. Klicken Sie auf **An alle senden**. Sie bestätigen zuerst, wie viele Unternehmen jetzt eine E-Mail erhalten. Delistd sendet bis zu 450 E-Mails pro Tag (knapp unter dem Limit von Gmail) und macht beim nächsten Lauf weiter, bis jeder Broker kontaktiert wurde.
 4. Lassen Sie es einige Tage in Ruhe. Die **Übersicht** zeigt, wer geantwortet hat und was Sie erledigen müssen.
 
 „An alle senden“ sendet E-Mails an die Broker, die Anfragen per E-Mail annehmen (über 1.000 der 1.400+ in der Liste). Die übrigen nehmen nur ein Opt-out-Formular auf ihrer eigenen Website an; die Seite Broker markiert sie und verlinkt das Formular, und Sie füllen sie selbst aus.

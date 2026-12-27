@@ -123,7 +123,7 @@ Delistd lalu menawarkan untuk mengirim **email uji** ke diri Anda sendiri. Klik 
 
 1. Buka **Broker** di menu atas. Baca **Sebelum pengiriman pertama Anda**: di sana terlihat berapa perusahaan yang akan menerima email dan data Anda yang mana yang ada di setiap surat. Delistd tidak tahu mana di antaranya yang menyimpan data Anda: banyak yang akan menjawab tidak memiliki apa pun, dan email yang sudah terkirim tidak dapat ditarik kembali.
 2. Pilih siapa yang menerima permintaan Anda, centang “Kirim hanya data yang diperlukan untuk menemukan catatan saya” bila perlu, lalu tekan **Simpan dan izinkan pengiriman**. Untuk melihat dahulu, buka **Filter pengiriman lanjutan** dan tekan **Pratinjau Kirim ke Semua**.
-3. Klik **Kirim ke Semua**. Delistd mengirim hingga 450 email per hari (tepat di bawah batas Gmail) dan melanjutkan pada proses berikutnya sampai setiap broker telah dihubungi.
+3. Klik **Kirim ke Semua**. Anda diminta mengonfirmasi terlebih dahulu berapa banyak perusahaan yang akan menerima email sekarang. Delistd mengirim hingga 450 email per hari (tepat di bawah batas Gmail) dan melanjutkan pada proses berikutnya sampai setiap broker telah dihubungi.
 4. Biarkan selama beberapa hari. **Dasbor** menampilkan siapa yang membalas dan apa yang memerlukan Anda.
 
 Kirim ke Semua mengirim email ke broker yang menerima permintaan lewat email (lebih dari 1.000 dari 1.400+ dalam daftar). Sisanya hanya menerima formulir opt-out di situs mereka sendiri; halaman **Broker** menandainya dan menautkan formulirnya, dan Anda menyelesaikannya sendiri.

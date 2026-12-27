@@ -123,7 +123,7 @@ O Delistd oferece então o envio de um **e-mail de teste** para si. Clique nessa
 
 1. Abra **Corretores** no menu superior. Leia **Antes do seu primeiro envio**: mostra quantas empresas receberiam um e-mail e quais dos seus dados constam em cada carta. O Delistd não sabe quais delas têm os seus dados: muitas responderão que não têm nada, e um e-mail enviado não pode ser recuperado.
 2. Escolha quem recebe os seus pedidos, assinale se quiser «Enviar apenas os dados necessários para encontrar os meus registos» e carregue em **Guardar e permitir o envio**. Para ver primeiro, abra **Filtros de envio avançados** e carregue em **Pré-visualizar Enviar a todos**.
-3. Clique em **Enviar a todos**. O Delistd envia até 450 e-mails por dia (um pouco abaixo do limite do Gmail) e continua na execução seguinte até todos os corretores terem sido contactados.
+3. Clique em **Enviar a todos**. Primeiro é-lhe pedido que confirme quantas empresas receberão um e-mail agora. O Delistd envia até 450 e-mails por dia (um pouco abaixo do limite do Gmail) e continua na execução seguinte até todos os corretores terem sido contactados.
 4. Deixe-o em paz durante alguns dias. O **Painel** mostra quem respondeu e o que precisa de si.
 
 O **Enviar a todos** envia e-mail aos corretores que aceitam pedidos por e-mail (mais de 1000 dos mais de 1400 da lista). Os restantes só aceitam um formulário de opt-out no seu próprio site; a página **Corretores** assinala-os e liga ao formulário, que preenche você mesmo.

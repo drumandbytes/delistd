@@ -123,7 +123,7 @@ Tada Delistd pasiūlo išsiųsti **bandomąjį laišką** jums pačiam. Spustel�
 
 1. Viršutiniame meniu atidarykite **Tarpininkai**. Perskaitykite **Prieš pirmąjį siuntimą**: ten matyti, kiek įmonių gautų el. laišką ir kurie jūsų duomenys yra kiekviename laiške. Delistd nežino, kurios iš jų turi jūsų duomenų: daugelis atsakys, kad nieko neturi, o išsiųsto laiško atšaukti negalima.
 2. Pasirinkite, kas turėtų gauti jūsų prašymus, jei norite, pažymėkite „Siųsti tik duomenis, reikalingus mano įrašams rasti“ ir spauskite **Įrašyti ir leisti siųsti**. Norėdami pirmiausia peržiūrėti, atverkite **Išplėstiniai siuntimo filtrai** ir spauskite **Peržiūrėti „Siųsti visiems“**.
-3. Spustelėkite **Siųsti visiems**. Delistd per dieną išsiunčia iki 450 laiškų (kiek mažiau nei Gmail riba) ir kitą kartą paleistas tęsia, kol bus susisiekta su kiekvienu tarpininku.
+3. Spustelėkite **Siųsti visiems**. Pirmiausia paprašoma patvirtinti, kiek įmonių dabar gaus laišką. Delistd per dieną išsiunčia iki 450 laiškų (kiek mažiau nei Gmail riba) ir kitą kartą paleistas tęsia, kol bus susisiekta su kiekvienu tarpininku.
 4. Kelias dienas palikite ramybėje. **Skydelis** parodo, kas atsakė ir kam reikia jūsų.
 
 „Siųsti visiems“ išsiunčia laiškus tarpininkams, kurie priima prašymus el. paštu (daugiau nei 1 000 iš 1 400+ sąraše). Likusieji priima tik atsisakymo formą savo svetainėje; puslapis „Tarpininkai“ juos pažymi ir nurodo formos nuorodą, o tokias formas užpildote patys.

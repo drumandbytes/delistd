@@ -123,7 +123,7 @@ Delistd zatim nudi slanje **probne e-poruke** vama samima. Kliknite je, provjeri
 
 1. Otvorite **Posrednici** u gornjem izborniku. Pročitajte **Prije prvog slanja**: ondje vidite koliko bi tvrtki dobilo e-poštu i koje vaše podatke sadrži svako pismo. Delistd ne zna koje od njih imaju vaše podatke: mnoge će odgovoriti da nemaju ništa, a poslana e-pošta ne može se povući.
 2. Odaberite tko treba primiti vaše zahtjeve, po želji označite „Šaljite samo podatke potrebne za pronalaženje mojih zapisa” i pritisnite **Spremi i dopusti slanje**. Želite li najprije pogledati, otvorite **Napredni filtri slanja** i pritisnite **Pregled: Pošaljite svima**.
-3. Kliknite **Pošaljite svima**. Delistd šalje do 450 e-poruka dnevno (malo ispod Gmailova ograničenja) i nastavlja pri sljedećem pokretanju dok se ne kontaktira svaki posrednik.
+3. Kliknite **Pošaljite svima**. Najprije se od vas traži da potvrdite koliko će tvrtki sada dobiti e-poruku. Delistd šalje do 450 e-poruka dnevno (malo ispod Gmailova ograničenja) i nastavlja pri sljedećem pokretanju dok se ne kontaktira svaki posrednik.
 4. Pustite ga nekoliko dana. **Nadzorna ploča** prikazuje tko je odgovorio i što treba vas.
 
 Pošaljite svima šalje e-poruke posrednicima koji zahtjeve primaju e-poštom (više od 1000 od više od 1400 s popisa). Ostali primaju samo obrazac za odjavu na vlastitoj stranici; stranica **Posrednici** ih označava i povezuje na obrazac, a vi ih ispunjavate sami.

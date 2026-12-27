@@ -123,7 +123,7 @@ Delistd tilbyder derefter at sende en **testmail** til dig selv. Klik på den, t
 
 1. Åbn **Mæglere** i topmenuen. Læs **Før din første afsendelse**: her kan du se, hvor mange virksomheder der ville få en mail, og hvilke af dine oplysninger hvert brev indeholder. Delistd ved ikke, hvem af dem der har dine oplysninger: mange vil svare, at de intet har, og en sendt mail kan ikke kaldes tilbage.
 2. Vælg, hvem der skal have dine anmodninger, sæt eventuelt hak ved “Send kun de oplysninger, der er nødvendige for at finde mine poster”, og tryk på **Gem og tillad afsendelse**. Vil du se først, så åbn **Avancerede afsendelsesfiltre** og tryk på **Forhåndsvis Send til alle**.
-3. Klik på **Send til alle**. Delistd sender op til 450 mails om dagen (lige under Gmails grænse) og fortsætter ved næste kørsel, indtil alle mæglere er kontaktet.
+3. Klik på **Send til alle**. Du bliver først bedt om at bekræfte, hvor mange virksomheder der får en mail nu. Delistd sender op til 450 mails om dagen (lige under Gmails grænse) og fortsætter ved næste kørsel, indtil alle mæglere er kontaktet.
 4. Lad det være i nogle dage. **Oversigt** viser, hvem der har svaret, og hvad der kræver dig.
 
 Send til alle sender mail til de mæglere, der tager imod anmodninger pr. mail (over 1.000 af de 1.400+ på listen). De øvrige tager kun imod en afmeldingsformular på deres eget websted; siden Mæglere markerer dem og linker til formularen, og dem udfylder du selv.

@@ -123,7 +123,7 @@ Delistd ardından kendinize bir **test e-postası** göndermeyi önerir. Tıklay
 
 1. Üst menüden **Aracılar**'ı açın. **İlk gönderiminizden önce** bölümünü okuyun: kaç şirkete e-posta gideceğini ve her mektupta hangi bilgilerinizin yer aldığını gösterir. Delistd bunlardan hangisinin verilerinizi tuttuğunu bilmez: birçoğu hiçbir şeyi olmadığını yanıtlar ve gönderilen bir e-posta geri alınamaz.
 2. Taleplerinizin kimlere gideceğini seçin, isterseniz “Yalnızca kayıtlarımı bulmak için gereken bilgileri gönderin” kutusunu işaretleyin ve **Kaydet ve gönderime izin ver** düğmesine basın. Önce bakmak için **Gelişmiş gönderim filtreleri** bölümünü açıp **Tümüne Gönder işlemini önizleyin** düğmesine basın.
-3. **Tümüne Gönderin**'e tıklayın. Delistd günde en fazla 450 e-posta gönderir (Gmail'in sınırının hemen altında) ve her aracıya ulaşılana kadar bir sonraki çalıştırmada devam eder.
+3. **Tümüne Gönderin**'e tıklayın. Önce şu anda kaç şirkete e-posta gönderileceğini onaylamanız istenir. Delistd günde en fazla 450 e-posta gönderir (Gmail'in sınırının hemen altında) ve her aracıya ulaşılana kadar bir sonraki çalıştırmada devam eder.
 4. Birkaç gün kendi haline bırakın. **Gösterge Paneli**, kimin yanıt verdiğini ve nelerin sizden işlem beklediğini gösterir.
 
 Tümüne Gönderin, e-postayla talep kabul eden aracılara e-posta gönderir (listedeki 1.400'den fazla aracının 1.000'den fazlası). Geri kalanlar yalnızca kendi sitelerindeki bir kaldırma formunu kabul eder; **Aracılar** sayfası onları işaretler ve formun bağlantısını verir, bunları kendiniz tamamlarsınız.

@@ -191,6 +191,8 @@
         return data;
     }
 
+    const limitText = (d) => t('The daily limit of {} leaves room for {} more today ({} already sent in the last 24 hours). The rest go out later.', d.daily_limit, Math.max(d.daily_limit - d.sent_today, 0), d.sent_today);
+
     // `send --dry-run`: who Send to All would email now, nothing sent or saved
     async function previewSend() {
         try {
@@ -198,7 +200,7 @@
             const rows = d.brokers.map((b) => `<li>${esc(b.name + ' (' + b.email + '): ' + b.subject)}</li>`).join('');
             const limit = d.ignore_daily_limit
                 ? t('The daily limit is ignored for this run.')
-                : t('The daily limit of {} leaves room for {} more today ({} already sent in the last 24 hours). The rest go out later.', d.daily_limit, Math.max(d.daily_limit - d.sent_today, 0), d.sent_today);
+                : limitText(d);
             showMessage(`
                 <div class="alert alert-info">
                     <p class="font-medium text-primary">${esc(t('Preview: Send to All would email {} of {} matching brokers now. Nothing was sent.', d.send_now, d.total))}</p>
@@ -262,6 +264,19 @@
         if (ignoreLimit) params.ignore_daily_limit = 'true';
 
         try {
+            // same parameters as the send, so the count is what goes out
+            const p = await postJSON('/api/send-preview', params);
+            if (p.send_now === 0) {
+                showMessage(`<div class="alert alert-info">${esc(limitText(p))}</div>`);
+                resetButtons();
+                return;
+            }
+            const later = p.total - p.send_now;
+            const ask = p.send_now === 1 ? t('Email {} now?', p.brokers[0].name) : t('Email {} companies now?', p.send_now);
+            if (!confirm(later ? `${ask} ${t('{} more go out later.', later)}` : ask)) {
+                resetButtons();
+                return;
+            }
             const resp = await fetch('/api/send-all', {
                 method: 'POST',
                 headers: {'Content-Type': 'application/x-www-form-urlencoded'},
@@ -322,6 +337,15 @@
             if (d) d.open = true;
         }
         openChecks = [];
+    });
+
+    // hx-confirm is not translated, so a row's Send asks here in the user's
+    // language; the attribute stays as the fallback
+    document.body.addEventListener('htmx:confirm', (e) => {
+        const name = e.target.dataset.sendOne;
+        if (!name) return;
+        e.preventDefault();
+        if (confirm(t('Email {} now?', name))) e.detail.issueRequest(true);
     });
 
     // a row's Send refusal (cooldown, daily limit, a running send) is a 4xx

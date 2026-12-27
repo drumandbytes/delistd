@@ -109,10 +109,7 @@ func (s *Server) handleAPIMarkSent(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	s.renderPartial(w, "partials/broker-status-badge.html", map[string]interface{}{
-		"ID":     b.ID,
-		"Status": "sent",
-	})
+	s.handleAPIBrokerStatus(w, r)
 }
 
 // handleAPIMarkSentMany is `delistd mark-sent --region/--category/ids` with its

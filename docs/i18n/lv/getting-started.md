@@ -123,7 +123,7 @@ Pēc tam Delistd piedāvā nosūtīt **testa e-pastu** jums pašam. Noklikšķin
 
 1. Augšējā izvēlnē atveriet **Brokeri**. Izlasiet **Pirms pirmās sūtīšanas**: tur redzams, cik uzņēmumu saņemtu e-pastu un kuri jūsu dati ir katrā vēstulē. Delistd nezina, kuru no tiem rīcībā ir jūsu dati: daudzi atbildēs, ka viņiem nekā nav, un nosūtītu e-pastu nevar atsaukt.
 2. Izvēlieties, kam jāsaņem jūsu pieprasījumi, pēc izvēles atzīmējiet „Sūtīt tikai datus, kas nepieciešami manu ierakstu atrašanai” un nospiediet **Saglabāt un atļaut sūtīšanu**. Lai vispirms apskatītu, atveriet **Papildu sūtīšanas filtri** un nospiediet **Priekšskatīt „Sūtīt visiem”**.
-3. Noklikšķiniet uz **Sūtīt visiem**. Delistd nosūta līdz 450 e-pastiem dienā (nedaudz zem Gmail limita) un nākamajā palaišanas reizē turpina, līdz sazinājies ar katru brokeri.
+3. Noklikšķiniet uz **Sūtīt visiem**. Vispirms jums jāapstiprina, cik uzņēmumu tagad saņems e-pastu. Delistd nosūta līdz 450 e-pastiem dienā (nedaudz zem Gmail limita) un nākamajā palaišanas reizē turpina, līdz sazinājies ar katru brokeri.
 4. Atstājiet to uz dažām dienām. **Informācijas panelis** rāda, kas atbildējis un kam vajadzīga jūsu rīcība.
 
 “Sūtīt visiem” sūta e-pastus brokeriem, kas pieņem pieprasījumus pa e-pastu (vairāk nekā 1 000 no sarakstā esošajiem 1 400+). Pārējie pieņem tikai atteikšanās veidlapu savā vietnē; lapa Brokeri tos atzīmē un norāda veidlapas saiti, un šīs veidlapas aizpildāt jūs paši.

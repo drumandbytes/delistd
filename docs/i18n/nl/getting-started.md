@@ -123,7 +123,7 @@ Delistd biedt dan aan een **testmail** naar uzelf te sturen. Klik erop, controle
 
 1. Open **Databrokers** in het bovenste menu. Lees **Vóór uw eerste verzending**: daar ziet u hoeveel bedrijven een e-mail zouden krijgen en welke van uw gegevens elke brief bevat. Delistd weet niet welke daarvan gegevens over u hebben: veel zullen antwoorden dat ze niets hebben, en een verzonden e-mail kunt u niet terughalen.
 2. Kies wie uw verzoeken ontvangt, vink eventueel 'Alleen de gegevens versturen die nodig zijn om mijn gegevens te vinden' aan en klik op **Opslaan en verzenden toestaan**. Wilt u eerst kijken, open dan **Geavanceerde verzendfilters** en klik op **Voorbeeld van Naar alle verzenden**.
-3. Klik op **Naar alle verzenden**. Delistd verstuurt tot 450 e-mails per dag (net onder de limiet van Gmail) en gaat bij de volgende run verder tot elke broker is aangeschreven.
+3. Klik op **Naar alle verzenden**. U bevestigt eerst hoeveel bedrijven nu een e-mail krijgen. Delistd verstuurt tot 450 e-mails per dag (net onder de limiet van Gmail) en gaat bij de volgende run verder tot elke broker is aangeschreven.
 4. Laat het een paar dagen met rust. Het **Dashboard** toont wie heeft gereageerd en wat uw aandacht nodig heeft.
 
 Naar alle verzenden mailt de brokers die verzoeken per e-mail accepteren (meer dan 1.000 van de 1.400+ in de lijst). De rest accepteert alleen een opt-outformulier op de eigen site; de pagina **Databrokers** markeert ze en linkt het formulier, en die vult u zelf in.

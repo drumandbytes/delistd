@@ -123,7 +123,7 @@ Delistd kemudian menawarkan untuk menghantar **e-mel ujian** kepada anda sendiri
 
 1. Buka **Broker** dalam menu atas. Baca **Sebelum penghantaran pertama anda**: ia menunjukkan bilangan syarikat yang akan menerima e-mel dan butiran anda yang mana terkandung dalam setiap surat. Delistd tidak tahu yang mana menyimpan data anda: banyak yang akan membalas bahawa mereka tiada apa-apa, dan e-mel yang telah dihantar tidak boleh ditarik balik.
 2. Pilih siapa yang menerima permintaan anda, tandakan “Hantar hanya butiran yang diperlukan untuk mencari rekod saya” jika mahu, kemudian tekan **Simpan dan benarkan penghantaran**. Untuk melihat dahulu, buka **Penapis penghantaran lanjutan** dan tekan **Pratonton Hantar kepada Semua**.
-3. Klik **Hantar kepada Semua**. Delistd menghantar sehingga 450 e-mel sehari (sedikit di bawah had Gmail) dan menyambung pada larian seterusnya sehingga setiap broker dihubungi.
+3. Klik **Hantar kepada Semua**. Anda diminta mengesahkan dahulu bilangan syarikat yang akan menerima e-mel sekarang. Delistd menghantar sehingga 450 e-mel sehari (sedikit di bawah had Gmail) dan menyambung pada larian seterusnya sehingga setiap broker dihubungi.
 4. Tunggu beberapa hari. **Papan Pemuka** menunjukkan siapa yang membalas dan apa yang memerlukan tindakan anda.
 
 Hantar kepada Semua menghantar e-mel kepada broker yang menerima permintaan melalui e-mel (lebih 1,000 daripada 1,400+ dalam senarai). Selebihnya hanya menerima borang penyingkiran di laman mereka sendiri; halaman **Broker** menandakannya dan memaut borang itu, dan anda melengkapkannya sendiri.
