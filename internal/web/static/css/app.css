@@ -73,6 +73,8 @@ button:active, .btn:active { transform: translateY(1px); }
 @media (pointer: coarse) { .btn { min-height: 44px; } }
 /* A long translated label wraps on a phone instead of poking out of its box. */
 @media (max-width: 40rem) { .btn { white-space: normal; text-align: center; line-height: 1.25; padding-block: 8px; } }
+/* Full-width buttons wrap at any screen size: they also sit in narrow side columns. */
+.btn.w-full { white-space: normal; line-height: 1.25; }
 .btn-primary { background: var(--accent-solid); color: var(--accent-ink); }
 .btn-primary:hover { background: var(--accent-solid-hover); }
 .btn-secondary { background: var(--bg-surface); color: var(--text-primary); border-color: var(--border); box-shadow: var(--shadow); }
@@ -131,7 +133,7 @@ summary { min-height: 24px; }
 .figures { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-card); box-shadow: var(--shadow); overflow: hidden; }
 @media (min-width: 1024px) { .figures { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .figures li { display: flex; border-inline-end: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); }
-.figure-link { flex: 1; display: flex; flex-direction: column; gap: 2px; padding: 20px 24px; text-decoration: none; transition: background-color var(--dur-micro) var(--ease-out); }
+.figure-link { flex: 1; min-width: 0; overflow-wrap: anywhere; hyphens: auto; display: flex; flex-direction: column; gap: 2px; padding: 20px 24px; text-decoration: none; transition: background-color var(--dur-micro) var(--ease-out); }
 .figure-link:hover { background: var(--bg-elevated); }
 .figures > .figure-link { border-inline-end: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); }
 .figure-label { font-size: var(--fs-sm); color: var(--text-muted); }
@@ -167,12 +169,9 @@ summary { min-height: 24px; }
 @media (max-width: 40rem) {
     .btn { min-height: 44px; }
     .site-nav-inner > a, footer a, .quick-links a, main a.text-sm, main a.text-xs, main a.note, main a.note-xs, main a.note-secondary, main a.btn-sm, main a.field-error, button.text-xs, .figure-link { min-height: 44px; display: inline-flex; align-items: center; }
-    .figure-link { display: flex; align-items: flex-start; }
+    .figure-link { display: flex; align-items: flex-start; padding-inline: 16px; }
     main summary { min-height: 44px; padding-block: 0.6rem; }
 }
-/* the menu button shows below 640px (the utilities' sm breakpoint), so the switch moves exactly there */
-@media (max-width: 39.9375rem) { .theme-switch.theme-switch-bar { display: none; } }
-@media (min-width: 40rem) { .theme-switch.theme-switch-menu { display: none; } }
 
 /* ---- Small screens: rows that were built for width ---- */
 @media (max-width: 40rem) {
@@ -180,8 +179,11 @@ summary { min-height: 24px; }
     .welcome-head.items-center { align-items: flex-start; }
     .history-head { flex-wrap: wrap; }
     .history-head > .text-right { text-align: start; }
-    .action-item > .flex { flex-wrap: wrap; }
+    .action-item > .flex, .action-item .row-tight { flex-wrap: wrap; }
     .action-item > .flex > .flex-1 { flex: 1 1 100%; }
+    .action-item > .flex > .flex { flex-shrink: 1; flex-wrap: wrap; }
+    /* one long word (Danish, Norwegian) can be wider than a small phone */
+    h1 { overflow-wrap: anywhere; hyphens: auto; hyphenate-limit-chars: 16; }
 }
 
 /* ---- Quick links ---- */
@@ -197,7 +199,7 @@ summary { min-height: 24px; }
 
 /* ---- Top bar ---- */
 .site-nav { position: sticky; top: 0; z-index: 50; background: var(--bg-glass); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
-.site-nav-inner { display: flex; align-items: center; justify-content: space-between; height: 56px; }
+.site-nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 56px; }
 .brand-mark { width: 26px; height: 26px; border-radius: var(--radius-control); flex-shrink: 0; }
 .nav-link { position: relative; display: flex; align-items: center; height: 100%; padding: 0 14px; font-size: var(--fs-sm); font-weight: 500; color: var(--text-secondary); text-decoration: none; border-bottom: 2px solid transparent; transition: color var(--dur-micro) var(--ease-out); }
 .nav-link:hover { color: var(--text-primary); }
@@ -211,8 +213,27 @@ summary { min-height: 24px; }
 .profile-switcher select { height: 36px; padding: 0 28px 0 10px; border-radius: var(--radius-control); background-color: var(--bg-surface); border: 1px solid var(--border); color: var(--text-primary); font-size: var(--fs-sm); cursor: pointer; appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 6px center; background-size: 16px; }
 .profile-switcher select:hover { background-color: var(--bg-elevated); }
 .lang-switcher select { height: 32px; padding: 0 28px 0 10px; border-radius: var(--radius-control); background-color: var(--bg-surface); border: 1px solid var(--border); color: var(--text-primary); font-size: var(--fs-sm); cursor: pointer; appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 6px center; background-size: 16px; }
-.mobile-menu { display: none; }
-@media (max-width: 640px) { .desktop-nav { display: none; } .mobile-menu { display: block; } }
+/* The links collapse into the menu until the longest language fits (Hungarian:
+   831px, plus the job indicator). The profile switcher needs more room, so with
+   it they collapse earlier. scripts/a11y/overflow.mjs checks the widths. */
+.desktop-nav { display: flex; }
+.theme-toggle.mobile-menu, .theme-switch.theme-switch-menu { display: none; }
+@media (max-width: 56.9375rem) {
+    .desktop-nav, .theme-switch.theme-switch-bar { display: none; }
+    .theme-toggle.mobile-menu { display: flex; }
+    .theme-switch.theme-switch-menu { display: inline-flex; }
+}
+@media (max-width: 63.9375rem) {
+    .site-nav:has(.profile-switcher) :is(.desktop-nav, .theme-switch-bar) { display: none; }
+    .site-nav:has(.profile-switcher) .mobile-menu { display: flex; }
+    .site-nav:has(.profile-switcher) .theme-switch-menu { display: inline-flex; }
+}
+#mobile-nav { max-height: calc(100dvh - 57px); overflow-y: auto; }
+/* the switcher and the job indicator give way before the bar overflows */
+.site-nav-inner > .row-tight:last-child { min-width: 0; }
+.site-nav-inner > .row-tight:last-child > :is(.theme-switch, .mobile-menu) { flex-shrink: 0; }
+.site-nav-inner .profile-switcher, #global-job-indicator { min-width: 0; }
+.site-nav-inner .profile-switcher select { width: 100%; max-width: 12rem; text-overflow: ellipsis; }
 .skip-link { position: absolute; inset-inline-start: 0.5rem; top: -4rem; z-index: 100; padding: 0.5rem 1rem; border-radius: var(--radius-control); background: var(--accent-solid); color: var(--accent-ink); font-weight: 600; }
 .skip-link:focus { top: 0.5rem; }
 main:focus { outline: none; }

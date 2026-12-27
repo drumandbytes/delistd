@@ -27,7 +27,7 @@
                 <span class="font-display font-semibold text-lg text-primary">delistd</span>
             </a>
 
-            <div class="desktop-nav gap-1 h-full hidden items-stretch sm:flex">
+            <div class="desktop-nav gap-1 h-full items-stretch">
                 {{range .Nav}}<a href="{{.Href}}" class="nav-link{{if eq $.Title .Title}} active{{end}}">{{.Label}}</a>{{end}}
             </div>
 
@@ -35,15 +35,15 @@
                 <!-- shown on any page while a send job runs, whichever page started it -->
                 <a id="global-job-indicator" href="/brokers" class="font-medium gap-1.5 hidden items-center px-2.5 py-1 rounded-full text-xs tint-info">
                     <span class="spinner spinner-sm"></span>
-                    <span id="global-job-indicator-text">Sending...</span>
+                    <span id="global-job-indicator-text" class="truncate">Sending...</span>
                 </a>
                 {{template "partials/profile-switcher.html" (dict "Page" . "FormClass" "" "SelectClass" "")}}
                 {{template "partials/theme-switch.html" "theme-switch-bar"}}
-                <button class="mobile-menu sm:hidden theme-toggle" aria-label="Toggle menu" aria-expanded="false">{{icon "menu" ""}}</button>
+                <button class="mobile-menu theme-toggle" aria-label="Toggle menu" aria-expanded="false">{{icon "menu" ""}}</button>
             </div>
         </div>
 
-        <div id="mobile-nav" class="bg-surface border-t hidden sm:hidden">
+        <div id="mobile-nav" class="bg-surface border-t hidden">
             <div class="flex flex-col gap-1 max-w-6xl mx-auto px-4 py-3">
                 <div class="flex items-center justify-between mb-2 px-3"><span class="note">Theme</span>{{template "partials/theme-switch.html" "theme-switch-menu"}}</div>
                 {{template "partials/profile-switcher.html" (dict "Page" . "FormClass" "mb-2" "SelectClass" "w-full")}}
@@ -77,7 +77,7 @@
                     {{icon "shield-check" "w-5 h-5 text-accent"}}
                     <span class="note">Delistd - Open Source Privacy Protection</span>
                 </div>
-                <div class="flex gap-4 items-center text-muted text-sm">
+                <div class="flex flex-wrap gap-4 items-center justify-center text-muted text-sm">
                     <a href="https://github.com/drumandbytes/delistd" target="_blank" rel="noopener" class="gap-1.5 hover:text-primary inline-flex items-center transition-colors">{{icon "github" "w-4 h-4"}}Source code</a>
                     <form method="POST" action="/api/lang" class="lang-switcher" translate="no">
                         <input type="hidden" name="redirect" value="{{.CurrentPath}}">

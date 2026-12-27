@@ -217,7 +217,6 @@ img { max-width: 100%; height: auto; }
 .hover\:underline:hover { text-decoration-line: underline; }
 .group:hover .group-hover\:visible { visibility: visible; }
 .group:hover .group-hover\:opacity-100 { opacity: 1; }
-.ml-4 { margin-inline-start: 1rem; }
 .ml-auto { margin-inline-start: auto; }
 .self-center { align-self: center; }
 .items-baseline { align-items: baseline; }
@@ -225,8 +224,6 @@ img { max-width: 100%; height: auto; }
 .hover\:bg-elevated:hover { background-color: var(--bg-elevated); }
 @media (min-width:640px) {
   .sm\:ml-auto { margin-inline-start: auto; }
-  .sm\:flex { display: flex; }
-  .sm\:hidden { display: none; }
   .sm\:grid-cols-4 { grid-template-columns: repeat(4,minmax(0,1fr)); }
   .sm\:flex-row { flex-direction: row; }
   .sm\:items-center { align-items: center; }
