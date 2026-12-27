@@ -10,8 +10,9 @@ import (
 
 // SocialPrefs are the choices about the account deletion checklist.
 type SocialPrefs struct {
-	// Enabled is nil until the person has been asked; false hides the web
-	// UI's checklist tab (the CLI command is always there).
+	// Enabled is nil until the person has been asked. A new setup sets it to
+	// true, so only upgrades are asked. False hides the web UI's checklist tab
+	// (the CLI command is always there).
 	Enabled *bool `yaml:"enabled,omitempty"`
 	// Categories limits the default views to these categories (lower-case);
 	// empty means all of them. Search, --all and --category ignore it.

@@ -185,7 +185,7 @@ func (s *Server) renderWithCSRF(w http.ResponseWriter, r *http.Request, name str
 		if !cfg.Social.On() {
 			data["Nav"] = slices.DeleteFunc(slices.Clone(navItems), func(n struct{ Href, Label, Title string }) bool { return n.Href == "/accounts" })
 		}
-		// one-time question after an upgrade or setup; not on the pages that run before there is a config
+		// one-time question after an upgrade; not on the pages that run before there is a config
 		data["SocialPrompt"] = !cfg.Social.Asked() && !strings.HasPrefix(r.URL.Path, "/setup") && r.URL.Path != "/unlock" && len(cfg.GetProfiles()) > 0
 	}
 

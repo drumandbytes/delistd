@@ -140,6 +140,11 @@ func runInit() error {
 		cfg.Options.RateLimitMs = 2000
 	}
 
+	if !updating {
+		// the web UI's "New: account deletion checklist" question is for upgrades
+		cfg.Social.Enabled = new(true)
+	}
+
 	// A new European setup starts with European and worldwide brokers.
 	narrowed := !updating && dpa.InGDPRArea(me.Country)
 	if narrowed {
