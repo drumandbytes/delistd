@@ -16,13 +16,22 @@ import (
 	"github.com/spf13/cobra"
 )
 
-func listBrokersCmd() *cobra.Command {
+func brokersCmd() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "brokers",
+		Short: "List the data brokers Delistd knows about, or add one",
+	}
+	cmd.AddCommand(brokersListCmd(), brokersAddCmd())
+	return cmd
+}
+
+func brokersListCmd() *cobra.Command {
 	var regions, categories []string
 	var search string
 	var missingEmail, allCountries bool
 
 	cmd := &cobra.Command{
-		Use:   "list-brokers",
+		Use:   "list",
 		Short: "List the data brokers Delistd knows about",
 		Long:  "Shows every broker a removal request can go to.",
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -38,10 +47,10 @@ func listBrokersCmd() *cobra.Command {
 	return cmd
 }
 
-func addBrokerCmd() *cobra.Command {
+func brokersAddCmd() *cobra.Command {
 	var name, email, website, optOutURL, region, category string
 	cmd := &cobra.Command{
-		Use:   "add-broker",
+		Use:   "add",
 		Short: "Add a data broker that is missing from the list",
 		Long: `Adds a broker to your own broker list, which list updates never overwrite.
 
@@ -49,7 +58,7 @@ Without flags it asks for the details. Give --name (and the other flags) to add
 it without the questions, for scripts.
 
 Example:
-  delistd add-broker --name "Acme Data" --email privacy@acme.example --region eu --category marketing`,
+  delistd brokers add --name "Acme Data" --email privacy@acme.example --region eu --category marketing`,
 		RunE: func(cmd *cobra.Command, args []string) error {
 			if cmd.Flags().Changed("name") {
 				return addBroker(broker.Broker{Name: strings.TrimSpace(name), ID: broker.NewID(name), Email: strings.TrimSpace(email),
@@ -183,7 +192,7 @@ func addBroker(b broker.Broker) error {
 
 	brokerPath, maintaining := listFileWritePath()
 	if !maintaining {
-		// installed copy: your own entries file, which update-brokers never touches
+		// installed copy: your own entries file, which `delistd update` never touches
 		current, err := broker.Load("")
 		if err != nil {
 			return fmt.Errorf("failed to load brokers: %w", err)

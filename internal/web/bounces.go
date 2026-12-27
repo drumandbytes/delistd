@@ -14,7 +14,7 @@ import (
 	"github.com/drumandbytes/delistd/internal/bounces"
 )
 
-// handleAPIBounces is `delistd cleanup-bounces` (dry run): scan the inbox for
+// handleAPIBounces is `delistd bounces clear` (dry run): scan the inbox for
 // undeliverable mail and list the broker addresses that look dead.
 func (s *Server) handleAPIBounces(w http.ResponseWriter, r *http.Request) {
 	rep, ok := s.scanBounces(w, r)
@@ -65,7 +65,7 @@ func (s *Server) handleAPIBounces(w http.ResponseWriter, r *http.Request) {
 	_, _ = fmt.Fprint(w, b.String())
 }
 
-// handleAPIBouncesClear is `delistd cleanup-bounces --remove`. It re-scans
+// handleAPIBouncesClear is `delistd bounces clear --remove`. It re-scans
 // rather than trusting a posted list, then clears every dead address.
 func (s *Server) handleAPIBouncesClear(w http.ResponseWriter, r *http.Request) {
 	rep, ok := s.scanBounces(w, r)

@@ -45,7 +45,7 @@ func TestAIProvidersAreOptIn(t *testing.T) {
 
 	for name, args := range map[string][]string{
 		"send":      {"send", "--dry-run"},
-		"list":      {"list-brokers"},
+		"list":      {"brokers", "list"},
 		"mark-sent": {"mark-sent", "--region", "eu,global", "--dry-run"},
 	} {
 		if out := run(args...); !hides(out) {
@@ -66,7 +66,7 @@ func TestAIProvidersAreOptIn(t *testing.T) {
 	for name, args := range map[string][]string{
 		"send --category":         {"send", "--dry-run", "--category", "ai-provider"},
 		"send --broker":           {"send", "--dry-run", "--broker", "ai-one"},
-		"list-brokers --category": {"list-brokers", "--category", "ai-provider"},
+		"brokers list --category": {"brokers", "list", "--category", "ai-provider"},
 		"mark-sent --category":    {"mark-sent", "--category", "ai-provider", "--dry-run"},
 		"mark-sent id":            {"mark-sent", "ai-one", "--dry-run"},
 	} {

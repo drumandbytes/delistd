@@ -54,7 +54,7 @@ Delistd does not defend against an attacker who already runs code as the user: t
 | Principle | How it applies |
 |---|---|
 | Least privilege | The mailbox login for replies is read-only (IMAP); the release job has only the permissions it needs; the container runs distroless as non-root. |
-| Fail-safe defaults | The UI binds to loopback; unverified replies change nothing; a failed write of a send record blocks a second send; `update-brokers` refuses large changes by default. |
+| Fail-safe defaults | The UI binds to loopback; unverified replies change nothing; a failed write of a send record blocks a second send; `delistd update` refuses large changes by default. |
 | Economy of mechanism | No server, no account system and no database server: a single binary and local files. |
 | Complete mediation | Host and `Sec-Fetch-Site` checks run on every request; every redirect target passes `localPath()`; every link is checked at every hop. |
 | Open design | Open source, with the model documented here and in [security.md](security.md). |

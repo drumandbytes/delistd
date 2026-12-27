@@ -37,7 +37,7 @@ func resolveProfile(cfg *config.Config) (config.NamedProfile, error) {
 }
 
 // resolveBrokerWritePath returns a filesystem path for the few commands that
-// modify the broker database (add-broker, cleanup-bounces). Read-only commands
+// modify the broker database (`brokers add`, `bounces clear`). Read-only commands
 // use broker.Load(brokerFile), which also has an embedded fallback. Order:
 // --brokers, then a local ./data/brokers.yaml checkout, then the per-user copy.
 func resolveBrokerWritePath() string {
@@ -50,7 +50,7 @@ func resolveBrokerWritePath() string {
 // listFileWritePath is the broker list file to edit in place when the user is
 // maintaining a list - an explicit --brokers file or a source checkout's
 // data/brokers.yaml. ok=false for an installed copy, whose own additions and
-// corrections belong in broker.LocalPath (update-brokers replaces the list).
+// corrections belong in broker.LocalPath (`delistd update` replaces the list).
 func listFileWritePath() (string, bool) {
 	const checkout = "data/brokers.yaml"
 	switch _, err := os.Stat(checkout); {
@@ -108,17 +108,18 @@ SMTP provider (Gmail, Proton Mail Bridge, Fastmail and others).`,
 
 	// Global flags
 	rootCmd.PersistentFlags().StringVar(&cfgFile, "config", "", "config file (default is $HOME/.delistd/config.yaml)")
-	rootCmd.PersistentFlags().StringVar(&brokerFile, "brokers", "", "broker list file (default: ~/.delistd/brokers.yaml if 'delistd update-brokers' has written one, else the list built into the binary)")
+	rootCmd.PersistentFlags().StringVar(&brokerFile, "brokers", "", "broker list file (default: ~/.delistd/brokers.yaml if 'delistd update' has written one, else the list built into the binary)")
 	rootCmd.PersistentFlags().StringVar(&profileFlag, "profile", "", "Profile ID to operate as (default: the only configured profile; required if you've configured more than one via 'delistd profile add')")
 
 	for _, build := range []func() *cobra.Command{
-		initCmd, sendCmd, serveCmd, mcpCmd, listBrokersCmd, statusCmd, addBrokerCmd,
-		monitorCmd, pipelineCmd, fillCmd, confirmCmd, cleanupBouncesCmd, markBouncedCmd,
-		auditBrokersCmd, profileCmd, exportCmd, complaintCmd, draftCmd, markSentCmd, updateBrokersCmd,
+		initCmd, sendCmd, serveCmd, mcpCmd, brokersCmd,
+		monitorCmd, pipelineCmd, fillCmd, confirmCmd, bouncesCmd,
+		auditBrokersCmd, profileCmd, exportCmd, complaintCmd, draftCmd, markSentCmd, updateCmd,
 		validateBrokersCmd, guidesCmd, healthcheckCmd, autoCmd, scheduleCmd, passphraseCmd, oauthCmd, socialCmd, configCmd, historyCmd, testEmailCmd, listedCmd,
 	} {
 		rootCmd.AddCommand(build())
 	}
+	addRenamedCommands(rootCmd)
 	return rootCmd
 }
 

@@ -386,7 +386,7 @@ func TestStaleDownloadHintAndLegacyFile(t *testing.T) {
 	os.Stderr = saved
 	_ = w.Close()
 	out, _ := io.ReadAll(r)
-	if n == MinSaneBrokerCount || !strings.Contains(string(out), "ignoring the downloaded broker list from 2000-01-01") || !strings.Contains(string(out), "update-brokers") {
+	if n == MinSaneBrokerCount || !strings.Contains(string(out), "ignoring the downloaded broker list from 2000-01-01") || !strings.Contains(string(out), "delistd update`") {
 		t.Errorf("count %d, stderr %q", n, out)
 	}
 }

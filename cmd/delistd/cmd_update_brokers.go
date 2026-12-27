@@ -12,7 +12,7 @@ import (
 	"github.com/spf13/cobra"
 )
 
-func updateBrokersCmd() *cobra.Command {
+func updateCmd() *cobra.Command {
 	var (
 		url   string
 		check bool
@@ -20,7 +20,7 @@ func updateBrokersCmd() *cobra.Command {
 	)
 
 	cmd := &cobra.Command{
-		Use:   "update-brokers",
+		Use:   "update",
 		Short: "Fetch the latest broker list from the public repository",
 		Long: `Download a fresh data/brokers.yaml from the public repo into
 ~/.delistd/brokers.yaml, which then takes precedence over the copy built into
@@ -53,7 +53,7 @@ func runUpdateBrokers(url string, check, force bool) error {
 		return nil
 	}
 	if check {
-		fmt.Println("⬆️  A newer broker list is available. Run `delistd update-brokers` to fetch it.")
+		fmt.Println("⬆️  A newer broker list is available. Run `delistd update` to fetch it.")
 		return errUpdateAvailable // main exits 1 (stability.md)
 	}
 	fmt.Println("⬇️  Broker list updated")

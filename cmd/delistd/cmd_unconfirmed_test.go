@@ -25,7 +25,7 @@ func TestCLIShowsUnconfirmedSends(t *testing.T) {
 
 	out := run("", "send", "--broker", "acme")
 	mustContain(t, out, "May have been sent: no reply", "0 sent, 0 failed, 1 may have been sent")
-	mustContain(t, run("", "status"), "❓")
+	mustContain(t, run("", "pipeline", "requests"), "❓")
 	mustContain(t, run("", "pipeline"), "May have been sent:     1")
 
 	run("", "social", "kick", "--mark", "have")

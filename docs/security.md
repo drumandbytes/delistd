@@ -8,7 +8,7 @@ What Delistd stores, what leaves your machine, and which checks stand between un
 |---|---|---|
 | Your mail provider | The removal emails (SMTP); a read-only login for replies (IMAP) | Sending and scanning |
 | The brokers | The request: your name and the details you entered. Forms and confirmation links open on the broker's own site | Sending, `fill`, `confirm` |
-| GitHub | A conditional download of the public `brokers.yaml`; none of your details | Only when you run `update-brokers` or press the Settings button |
+| GitHub | A conditional download of the public `brokers.yaml`; none of your details | Only when you run `delistd update` or press the Settings button |
 | Microsoft | The OAuth sign-in, for Outlook.com accounts | `oauth login` and token refresh |
 | Your AI agent | What the MCP tools return | Only with `delistd mcp` running and a batch you approved |
 
@@ -54,7 +54,7 @@ Settings, Danger Zone, "Clear selected data" deletes history and checklist data.
 A reply is mail from the internet and the `From` header is free to forge.
 
 - **Unverified senders.** A reply that reads as "success" or "no data held" is held: stored with Needs review, confidence capped at 0.5, and no change to the request's status, unless the receiving server vouched for the sender or the reply quotes the `Message-ID` of an email you sent that broker. The vouching is `dmarc=pass`, or `dkim=pass` signed by the sender's domain (`header.d`, relaxed alignment), from an `Authentication-Results` header that is believed only when its authserv-id matches the inbox host's domain, a known provider or `inbox.auth_server_id`; otherwise a sender could have written the header. "Mark Reviewed" is your decision: it applies the status and the reply is not flagged again ([broker-replies.md](broker-replies.md)).
-- **Bounces.** A bounce for a real broker address counts only with a DMARC or DKIM pass or when it quotes a `Message-ID` Delistd sent. Any other is reported as unverified and not cleared unless you run `cleanup-bounces --include-unverified`, so a forged bounce cannot dead-list a working address.
+- **Bounces.** A bounce for a real broker address counts only with a DMARC or DKIM pass or when it quotes a `Message-ID` Delistd sent. Any other is reported as unverified and not cleared unless you run `bounces clear --include-unverified`, so a forged bounce cannot dead-list a working address.
 - **Profile attribution.** With several profiles on one mailbox, a reply is assigned to the profile whose email carried the `Message-ID` it quotes, and only otherwise to the profile that last emailed that broker.
 - **Links.** `confirm` opens only `https` links, only on the sending broker's own domain, follows at most 10 redirects, checks every hop, refuses private and localhost addresses and never counts a page that reports a failure. `fill` visits only `https` pages on that broker's domains. `confirm --pending` and `fill --pending` skip brokers already past that stage, and both exit non-zero when every item failed.
 - **Account emails.** The recipient is always the address in the checklist, never typed or taken from a reply. Delistd shows confirmation links from those replies and never opens them. Automation never sends them.
@@ -64,9 +64,9 @@ A reply is mail from the internet and the `From` header is free to forge.
 The list decides where your personal data is mailed, so updates are guarded:
 
 - A downloaded list is validated (structure, ids, a minimum entry count, plausible addresses and URLs) before it replaces anything, and is capped at 8 MiB.
-- `update-brokers` refuses an update in which more than 20% of the existing entries changed their email, `opt_out_url` or website domains, counting every id added or removed, and says to run `update-brokers --force` if that is expected. An update that adds over 20% new brokers needs `--force` too. The web UI has no force button; it shows the refusal.
-- A downloaded `brokers.yaml` is stamped with the embedded list it was fetched next to. After you upgrade the binary, a stamp that no longer matches means the newer embedded list wins (with a one-line hint on stderr) until the next `update-brokers`, so an old download cannot pin the list. A file with no stamp loses when it is older than the newest `researched` date in the embedded list. A stamp that cannot be written is an error.
-- `cleanup-bounces` and `audit-brokers --fix` clear dead addresses only; they never add one.
+- `delistd update` refuses an update in which more than 20% of the existing entries changed their email, `opt_out_url` or website domains, counting every id added or removed, and says to run `delistd update --force` if that is expected. An update that adds over 20% new brokers needs `--force` too. The web UI has no force button; it shows the refusal.
+- A downloaded `brokers.yaml` is stamped with the embedded list it was fetched next to. After you upgrade the binary, a stamp that no longer matches means the newer embedded list wins (with a one-line hint on stderr) until the next `delistd update`, so an old download cannot pin the list. A file with no stamp loses when it is older than the newest `researched` date in the embedded list. A stamp that cannot be written is an error.
+- `bounces clear` and `audit-brokers --fix` clear dead addresses only; they never add one.
 
 ## Sending limits
 

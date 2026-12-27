@@ -40,7 +40,7 @@ func LoadFromFile(path string) (*BrokerDatabase, error) {
 	return Parse(raw)
 }
 
-// UserBrokersPath is where `delistd update-brokers` writes a refreshed list;
+// UserBrokersPath is where `delistd update` writes a refreshed list;
 // Load prefers it to the embedded one. Empty when there is no home directory.
 func UserBrokersPath() string {
 	home, err := os.UserHomeDir()
@@ -51,7 +51,7 @@ func UserBrokersPath() string {
 }
 
 // Load resolves the list from, in order: overridePath (the --brokers flag),
-// the update-brokers copy, the list embedded in the binary. Everything but an
+// the copy `delistd update` wrote, the list embedded in the binary. Everything but an
 // explicit --brokers file also gets the user's own entries (local.go) merged on
 // top. Nothing is looked up in ./data.
 func Load(overridePath string) (*BrokerDatabase, error) {
@@ -86,7 +86,7 @@ func embeddedStamp() string {
 
 // downloadedIsStale is true when brokers.yaml was fetched next to a different
 // embedded list, i.e. the binary was upgraded since: the new embedded list
-// wins until the next update-brokers, so an old download cannot pin the list
+// wins until the next `delistd update`, so an old download cannot pin the list
 // forever. A file without a stamp (fetched by an older version) is stale when
 // it is older than the newest entry of the embedded list, else kept.
 func downloadedIsStale() bool {
@@ -125,14 +125,14 @@ func warnStaleDownload(path string) {
 		if st, err := os.Stat(path); err == nil {
 			date = st.ModTime().Format("2006-01-02")
 		}
-		fmt.Fprintf(os.Stderr, "ignoring the downloaded broker list from %s: this version ships a newer one; run `delistd update-brokers` to fetch again\n", date)
+		fmt.Fprintf(os.Stderr, "ignoring the downloaded broker list from %s: this version ships a newer one; run `delistd update` to fetch again\n", date)
 	})
 }
 
 // LoadList is Load for the commands that work on the configured list (send,
 // draft, fill, confirm, monitor, export, and the web UI): --brokers, then
 // options.broker_file, then the embedded verified list when listName is
-// "verified", else Load. Audit, guides and update-brokers call Load, never this.
+// "verified", else Load. Audit, guides and `delistd update` call Load, never this.
 func LoadList(overridePath, configPath, listName string) (*BrokerDatabase, error) {
 	switch {
 	case overridePath != "":

@@ -15,9 +15,9 @@ func pipelineCmd() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "pipeline",
 		Short: "Show pipeline status and statistics",
-		Long:  "Display the current status of the removal pipeline, including pending tasks and response classifications.",
+		Long:  "Show how many requests were sent, the stage each broker is at, how replies were classified and what needs you.",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			return runPipelineStatus()
+			return withProfileStore(runPipelineStatus)
 		},
 	}
 
@@ -25,31 +25,14 @@ func pipelineCmd() *cobra.Command {
 	return cmd
 }
 
-func runPipelineStatus() error {
-	cfg, err := config.LoadWithoutPasswords(resolveConfigPath())
-	if err != nil {
-		return fmt.Errorf("failed to load config: %w", err)
-	}
-
-	activeProfile, err := resolveProfile(cfg)
-	if err != nil {
+func runPipelineStatus(cfg *config.Config, profileID string, store *history.Store) error {
+	fmt.Println("🔄 Pipeline Status")
+	printProfileHeader(cfg, profileID)
+	if err := printRequestTotals(store, profileID); err != nil {
 		return err
 	}
 
-	store, err := openHistoryStore(history.DBPathFor(resolveConfigPath()))
-	if err != nil {
-		return fmt.Errorf("failed to open history: %w", err)
-	}
-	defer func() { _ = store.Close() }()
-
-	fmt.Println("🔄 Pipeline Status")
-	fmt.Println("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━")
-	if len(cfg.GetProfiles()) > 1 {
-		fmt.Printf("👤 Profile: %s\n", activeProfile.ID)
-	}
-	fmt.Println()
-
-	pipelineStats, err := store.GetPipelineStats(activeProfile.ID)
+	pipelineStats, err := store.GetPipelineStats(profileID)
 	if err != nil {
 		return fmt.Errorf("failed to get pipeline stats: %w", err)
 	}
@@ -70,7 +53,7 @@ func runPipelineStatus() error {
 	fmt.Printf("  ❌ Rejected:              %d\n", pipelineStats[history.PipelineRejected])
 	fmt.Printf("  💥 Failed:                %d\n", pipelineStats[history.PipelineFailed])
 
-	responseStats, err := store.GetResponseStats(activeProfile.ID)
+	responseStats, err := store.GetResponseStats(profileID)
 	if err != nil {
 		fmt.Printf("\n⚠️  Could not get response stats: %v\n", err)
 	} else if len(responseStats) > 0 {
@@ -81,7 +64,7 @@ func runPipelineStatus() error {
 		}
 	}
 
-	pending, completed, skipped, err := store.GetPendingTaskStats(activeProfile.ID)
+	pending, completed, skipped, err := store.GetPendingTaskStats(profileID)
 	if err != nil {
 		fmt.Printf("\n⚠️  Could not get task stats: %v\n", err)
 	} else if pending+completed+skipped > 0 {
@@ -92,7 +75,7 @@ func runPipelineStatus() error {
 		fmt.Printf("  ⏭️  Skipped:   %d\n", skipped)
 	}
 
-	tasks, err := store.GetPendingTasks(activeProfile.ID, "", "pending")
+	tasks, err := store.GetPendingTasks(profileID, "", "pending")
 	if err == nil && len(tasks) > 0 {
 		fmt.Println()
 		fmt.Println("🎯 Action Required:")

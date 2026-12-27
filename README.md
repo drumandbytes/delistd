@@ -82,7 +82,7 @@ Many brokers act on the email alone. Others reply with a confirmation link, an o
 ./delistd init            # interactive setup
 ./delistd send --dry-run  # preview; nothing is sent
 ./delistd send            # send to every broker that is due
-./delistd status          # history and stats
+./delistd pipeline        # stats and what needs you
 ```
 
 Everything in the web interface has a command-line twin and the other way round (apart from a few maintainer commands and `fill`, which drives Chrome): [docs/ui-cli-parity.md](docs/ui-cli-parity.md).
@@ -106,14 +106,14 @@ Setup, the fake-data demo, the tool list and how approval works: [docs/mcp.md](d
 | `delistd init` | Interactive config setup |
 | `delistd send` | Send removal requests (capped at `daily_send_limit`/day, resumable). `--dry-run` previews, `--resend` ignores the resend wait, `--ignore-daily-limit` ignores the cap, `--manual` walks the list for hand-sending |
 | `delistd draft` / `mark-sent` | Write the emails as `.eml` files to send by hand, then record them as sent |
-| `delistd status` / `pipeline` | History and stats; which brokers need follow-up |
+| `delistd pipeline` / `pipeline requests` | History and stats; which brokers need follow-up |
 | `delistd monitor` | Read your inbox (IMAP) for broker replies; `--reclassify` re-runs the classifier over saved replies, `--watch` keeps running |
 | `delistd confirm` / `fill` | Open the confirmation links from broker emails (the web UI does too); fill opt-out forms with a browser |
 | `delistd export` | Evidence report (HTML/JSON) of every request and reply, for a DPA or noyb complaint |
-| `delistd list-brokers` | Show the 1,400+ brokers minus those that only handle other countries than your profile's (`--all-countries` shows all) |
+| `delistd brokers list` | Show the 1,400+ brokers minus those that only handle other countries than your profile's (`--all-countries` shows all) |
 | `delistd config list` / `get` / `set` | Read and change settings without editing `config.yaml` |
-| `delistd add-broker` / `update-brokers` | Add a broker of your own; refresh the list from this repo |
-| `delistd mark-bounced` / `cleanup-bounces` | Correct the record for brokers whose email bounced; clear dead addresses (keeps the entry) |
+| `delistd brokers add` / `update` | Add a broker of your own; refresh the list from this repo |
+| `delistd bounces mark` / `bounces clear` | Correct the record for brokers whose email bounced; clear dead addresses (keeps the entry) |
 | `delistd audit-brokers` / `validate-brokers` | Check broker sites and domains for signs of life; structural check of a list |
 | `delistd schedule` / `auto` | Run sends and inbox checks every `schedule.interval_hours` hours (6 by default) via the OS, or in the foreground |
 | `delistd passphrase set` / `clear` | Add or remove a passphrase on stored mail passwords ([security](#security)) |
@@ -163,7 +163,7 @@ Many services (social media, shopping, dating, travel) don't take a removal emai
 - Your config holds personal data. Don't commit it. It's created readable only by you.
 - Mail passwords are never stored in plain text. `smtp.password` and `inbox.password` are saved as `enc:v1:...` (AES-256-GCM, key from this machine's ID and your user). A copied config or synced dotfile can't be decrypted elsewhere, so after moving machines re-enter the passwords (`delistd init` or Settings). Anyone logged in as you can still use Delistd, and so the password, unless you add a passphrase: `delistd passphrase set` makes the passwords undecryptable without it. With one set, unattended runs can't unlock them: `delistd schedule install` is refused, and `delistd auto` and `delistd serve` ask once at startup. There is no recovery; if you forget it, re-enter the passwords.
 - Use app passwords, and consider a dedicated mailbox to keep removal traffic out of your main inbox.
-- Replies are untrusted. A reply that reads as success or "no data held" but comes from a sender no receiving server vouched for (no DMARC/DKIM pass) and doesn't quote your email is held for review and changes no status until you mark it reviewed. `update-brokers` refuses a list that changes more than 20% of the entries (email, links or ids) unless you pass `--force`, and `fill` and `confirm` only open `https` pages on the broker's own domain.
+- Replies are untrusted. A reply that reads as success or "no data held" but comes from a sender no receiving server vouched for (no DMARC/DKIM pass) and doesn't quote your email is held for review and changes no status until you mark it reviewed. `delistd update` refuses a list that changes more than 20% of the entries (email, links or ids) unless you pass `--force`, and `fill` and `confirm` only open `https` pages on the broker's own domain.
 - The web UI binds to localhost and has no login. The full model is in [docs/security.md](docs/security.md).
 
 ## How it compares

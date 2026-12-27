@@ -66,7 +66,7 @@ func AddDeadEmails(add ...DeadEmail) error {
 	if err := os.MkdirAll(filepath.Dir(DeadEmailsPath()), 0o700); err != nil {
 		return err
 	}
-	// cross-process: cleanup-bounces and serve can both add
+	// cross-process: `bounces clear` and `serve` can both add
 	release, err := fsutil.Lock(DeadEmailsPath()+".lock", 10*time.Second)
 	if err != nil {
 		return err

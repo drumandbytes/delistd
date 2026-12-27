@@ -154,7 +154,7 @@ func TestProfileLifecycle(t *testing.T) {
 
 func TestProfileCommandsWithoutConfig(t *testing.T) {
 	e := newCLIEnv(t, "")
-	for _, args := range [][]string{{"profile", "list"}, {"profile", "add"}, {"profile", "edit", "x"}, {"profile", "remove", "x"}, {"status"}, {"pipeline"}} {
+	for _, args := range [][]string{{"profile", "list"}, {"profile", "add"}, {"profile", "edit", "x"}, {"profile", "remove", "x"}, {"pipeline", "requests"}, {"pipeline"}} {
 		if _, err := e.run(t, "", args...); err == nil || !strings.Contains(err.Error(), "config") {
 			t.Errorf("%v without config: %v", args, err)
 		}
@@ -163,18 +163,18 @@ func TestProfileCommandsWithoutConfig(t *testing.T) {
 
 func TestListBrokers(t *testing.T) {
 	e := newCLIEnv(t, "")
-	out, err := e.run(t, "", "list-brokers")
+	out, err := e.run(t, "", "brokers", "list")
 	if err != nil {
 		t.Fatal(err)
 	}
 	mustContain(t, out, "(3 total)", "Acme Data [acme]", "https://acme.example", "Opt-out: https://globex.example/optout", "(none - needs manual follow-up)", "Category: marketing")
 
-	out, _ = e.run(t, "", "list-brokers", "--region", "us", "--missing-email")
+	out, _ = e.run(t, "", "brokers", "list", "--region", "us", "--missing-email")
 	mustContain(t, out, "1 of 3 total match", "No Email Co")
-	out, _ = e.run(t, "", "list-brokers", "--search", "GLOB", "--category", "people-search")
+	out, _ = e.run(t, "", "brokers", "list", "--search", "GLOB", "--category", "people-search")
 	mustContain(t, out, "1 of 3 total match", "Globex")
 
-	if _, err := runCLI(t, "", "--brokers", filepath.Join(t.TempDir(), "missing.yaml"), "list-brokers"); err == nil {
+	if _, err := runCLI(t, "", "--brokers", filepath.Join(t.TempDir(), "missing.yaml"), "brokers", "list"); err == nil {
 		t.Error("missing broker file accepted")
 	}
 }
@@ -182,28 +182,28 @@ func TestListBrokers(t *testing.T) {
 func TestAddBroker(t *testing.T) {
 	// Maintaining a list file (--brokers): the entry goes into it.
 	e := newCLIEnv(t, "")
-	out, err := e.run(t, lines("Corner Shop OÜ", "privacy@corner.example", "https://corner.example", "", "eu", "marketing"), "add-broker")
+	out, err := e.run(t, lines("Corner Shop OÜ", "privacy@corner.example", "https://corner.example", "", "eu", "marketing"), "brokers", "add")
 	if err != nil {
-		t.Fatalf("add-broker: %v\n%s", err, out)
+		t.Fatalf("brokers add: %v\n%s", err, out)
 	}
 	mustContain(t, out, "Added Corner Shop OÜ to broker database")
 	db, _ := broker.LoadFromFile(e.brokersPath)
 	if db.FindByID("corner-shop-ou") == nil {
 		t.Error("broker not saved to the list file")
 	}
-	if _, err := e.run(t, lines("Corner Shop OÜ", "x@corner.example", "", "", "eu", ""), "add-broker"); err == nil {
+	if _, err := e.run(t, lines("Corner Shop OÜ", "x@corner.example", "", "", "eu", ""), "brokers", "add"); err == nil {
 		t.Error("duplicate accepted")
 	}
-	if _, err := e.run(t, lines("", "", "", "", "", ""), "add-broker"); err == nil || !strings.Contains(err.Error(), "name is required") {
+	if _, err := e.run(t, lines("", "", "", "", "", ""), "brokers", "add"); err == nil || !strings.Contains(err.Error(), "name is required") {
 		t.Errorf("no name: %v", err)
 	}
-	if _, err := e.run(t, lines("Bad", "not-an-email", "", "", "mars", ""), "add-broker"); err == nil || !strings.Contains(err.Error(), "invalid broker") {
+	if _, err := e.run(t, lines("Bad", "not-an-email", "", "", "mars", ""), "brokers", "add"); err == nil || !strings.Contains(err.Error(), "invalid broker") {
 		t.Errorf("invalid: %v", err)
 	}
 
 	// --brokers pointing at a file that doesn't exist yet starts a new list.
 	fresh := filepath.Join(t.TempDir(), "new.yaml")
-	if _, err := runCLI(t, lines("Fresh", "privacy@fresh.example", "", "", "eu", ""), "--brokers", fresh, "add-broker"); err != nil {
+	if _, err := runCLI(t, lines("Fresh", "privacy@fresh.example", "", "", "eu", ""), "--brokers", fresh, "brokers", "add"); err != nil {
 		t.Fatal(err)
 	}
 	if db, err := broker.LoadFromFile(fresh); err != nil || len(db.Brokers) != 1 {
@@ -211,15 +211,15 @@ func TestAddBroker(t *testing.T) {
 	}
 
 	// Installed copy (no --brokers): the user's own entries file.
-	out, err = runCLI(t, lines("Tiny Broker", "privacy@tiny.example", "", "", "eu", ""), "add-broker")
+	out, err = runCLI(t, lines("Tiny Broker", "privacy@tiny.example", "", "", "eu", ""), "brokers", "add")
 	if err != nil {
-		t.Fatalf("installed add-broker: %v", err)
+		t.Fatalf("installed brokers add: %v", err)
 	}
 	mustContain(t, out, "to your own brokers")
 	if local, _ := broker.LoadLocal(); local.FindByID("tiny-broker") == nil {
 		t.Error("not saved to the local entries file")
 	}
-	if _, err := runCLI(t, lines("Tiny Broker", "privacy@tiny.example", "", "", "eu", ""), "add-broker"); err == nil || !strings.Contains(err.Error(), "already in the broker list") {
+	if _, err := runCLI(t, lines("Tiny Broker", "privacy@tiny.example", "", "", "eu", ""), "brokers", "add"); err == nil || !strings.Contains(err.Error(), "already in the broker list") {
 		t.Errorf("duplicate local: %v", err)
 	}
 }
@@ -244,20 +244,20 @@ func TestStatusAndPipeline(t *testing.T) {
 	_ = store.AddPendingTask(&history.PendingTask{ProfileID: "default", BrokerID: "acme", BrokerName: "Acme Data", TaskType: history.TaskCaptcha, FormURL: "https://acme.example/form"})
 	_ = store.Close()
 
-	if _, err := e.run(t, "", "status"); err == nil || !strings.Contains(err.Error(), "multiple profiles") {
-		t.Errorf("status without --profile: %v", err)
+	if _, err := e.run(t, "", "pipeline", "requests"); err == nil || !strings.Contains(err.Error(), "multiple profiles") {
+		t.Errorf("pipeline requests without --profile: %v", err)
 	}
-	out, err := e.run(t, "", "--profile", "default", "status", "--limit", "5")
+	out, err := e.run(t, "", "--profile", "default", "pipeline", "requests", "--limit", "5")
 	if err != nil {
 		t.Fatal(err)
 	}
-	mustContain(t, out, "Profile: default", "Total requests: 2", "Acme Data (gdpr, manual)", "Error: smtp 550")
+	mustContain(t, out, "Acme Data (gdpr, manual)", "Error: smtp 550")
 
 	out, err = e.run(t, "", "--profile", "default", "pipeline")
 	if err != nil {
 		t.Fatal(err)
 	}
-	mustContain(t, out, "Form required:         1", "form_required: 1", "Pending:   1", "Acme Data [captcha] - https://acme.example/form")
+	mustContain(t, out, "Profile: default", "Total requests: 2", "Form required:         1", "form_required: 1", "Pending:   1", "Acme Data [captcha] - https://acme.example/form")
 	if _, err := e.run(t, "", "pipeline"); err == nil {
 		t.Error("pipeline without --profile succeeded")
 	}
@@ -284,7 +284,7 @@ func TestPromptCountry(t *testing.T) {
 func TestStatusWithRelativeConfigPath(t *testing.T) {
 	e := newCLIEnv(t, manualConfig)
 	t.Chdir(filepath.Dir(e.cfgPath))
-	out, err := runCLI(t, "", "--config", "config.yaml", "--brokers", e.brokersPath, "--profile", "default", "status")
+	out, err := runCLI(t, "", "--config", "config.yaml", "--brokers", e.brokersPath, "--profile", "default", "pipeline")
 	if err != nil {
 		t.Fatalf("status with relative --config: %v", err)
 	}

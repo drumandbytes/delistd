@@ -111,7 +111,7 @@ Commands run by exec-ing the binary directly (the image has no shell):
 
 ```bash
 kubectl exec -it deploy/delistd -c delistd -- /usr/local/bin/delistd init
-kubectl exec deploy/delistd -c delistd -- /usr/local/bin/delistd status
+kubectl exec deploy/delistd -c delistd -- /usr/local/bin/delistd pipeline
 kubectl exec deploy/delistd -c delistd -- /usr/local/bin/delistd fill --pending
 ```
 

@@ -295,10 +295,10 @@
             {{end}}
         {{endcard}}
 
-        {{/* the same as `delistd update-brokers` */}}
+        {{/* the same as `delistd update` */}}
         {{section "refresh" "Broker List" "" "broker-list"}}
             <div class="mb-4">{{template "partials/info-row.html" (dict "Label" "In use" "Value" (print .BrokerCount " brokers" (or (and .OwnBrokers (print ", including " .OwnBrokers " you added (kept across updates)")) "")))}}</div>
-            <p class="mb-4 text-secondary text-sm" data-t>The list ships with Delistd and is updated in the public repository as brokers appear, move or shut down. Fetching it only downloads the list - nothing about you is sent. If more than 20% of the entries changed their email address, the update is refused as a safety check, and you can then apply it anyway. The download address can only be changed on the command line (<code>delistd update-brokers --url</code>), because it decides where your removal emails go.</p>
+            <p class="mb-4 text-secondary text-sm" data-t>The list ships with Delistd and is updated in the public repository as brokers appear, move or shut down. Fetching it only downloads the list - nothing about you is sent. If more than 20% of the entries changed their email address, the update is refused as a safety check, and you can then apply it anyway. The download address can only be changed on the command line (<code>delistd update --url</code>), because it decides where your removal emails go.</p>
             <form method="POST" action="/settings/brokers/update" class="cluster">
                 {{.CSRFField}}
                 <button type="submit" name="action" value="check" class="btn btn-secondary">Check for broker list updates</button>

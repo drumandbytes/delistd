@@ -76,7 +76,7 @@ func TestHandleExportDownloadsActiveProfileReport(t *testing.T) {
 	}
 }
 
-// Same as `delistd mark-bounced`: the latest sent record becomes failed.
+// Same as `delistd bounces mark`: the latest sent record becomes failed.
 func TestHandleAPIMarkBounced(t *testing.T) {
 	s := parityServer(t)
 
@@ -98,7 +98,7 @@ func TestHandleAPIMarkBounced(t *testing.T) {
 	}
 }
 
-// Same as `delistd update-brokers`, plus the running server switches to the
+// Same as `delistd update`, plus the running server switches to the
 // new list without a restart.
 func TestHandleSettingsBrokersUpdateReloadsList(t *testing.T) {
 	testenv.SetHome(t, t.TempDir())
@@ -131,7 +131,7 @@ func TestHandleSettingsBrokersUpdateReloadsList(t *testing.T) {
 	}
 }
 
-// Same as `delistd add-broker`: saved to the user's own brokers file and live
+// Same as `delistd brokers add`: saved to the user's own brokers file and live
 // in the running server's list straight away.
 func TestHandleBrokerNew(t *testing.T) {
 	testenv.SetHome(t, t.TempDir())

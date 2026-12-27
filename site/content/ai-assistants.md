@@ -31,7 +31,7 @@ Delistd sends real legal emails that contain your personal data to third parties
 
 Through `delistd mcp` (a local MCP server, experimental): read status, brokers and tasks; scan the inbox and classify new replies; preview a batch of up to 100 explicit tasks and brokers with the profile fields and email drafts; after you approve the preview, send the reviewed emails and fill and click broker forms in a visible Chrome, and record evidence. Sends still obey manual mode, dry run, the 25-day cooldown and the daily cap. Browsers can reach only the broker's own catalog hosts.
 
-Through a shell: every command in the [command reference](https://github.com/drumandbytes/delistd/blob/main/docs/commands.md). The read-only ones suit an assistant best: `status`, `pipeline`, `monitor`, `list-brokers`, `draft`, `send --dry-run`, `export` and `complaint`.
+Through a shell: every command in the [command reference](https://github.com/drumandbytes/delistd/blob/main/docs/commands.md). The read-only ones suit an assistant best: `pipeline`, `monitor`, `brokers list`, `draft`, `send --dry-run`, `export` and `complaint`.
 
 ## What it cannot do
 

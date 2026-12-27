@@ -22,7 +22,7 @@ func selectBrokers(db *broker.BrokerDatabase, args, regions, categories, skip []
 		for _, id := range args {
 			b := db.FindByID(id)
 			if b == nil {
-				return nil, fmt.Errorf("no broker with id %q (see `delistd list-brokers`)", id)
+				return nil, fmt.Errorf("no broker with id %q (see `delistd brokers list`)", id)
 			}
 			out = append(out, b.For(country))
 		}

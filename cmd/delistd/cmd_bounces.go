@@ -14,7 +14,16 @@ import (
 	"github.com/spf13/cobra"
 )
 
-func cleanupBouncesCmd() *cobra.Command {
+func bouncesCmd() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "bounces",
+		Short: "Handle broker email addresses that bounced",
+	}
+	cmd.AddCommand(bouncesMarkCmd(), bouncesClearCmd())
+	return cmd
+}
+
+func bouncesClearCmd() *cobra.Command {
 	var (
 		remove            bool
 		days              int
@@ -22,7 +31,7 @@ func cleanupBouncesCmd() *cobra.Command {
 	)
 
 	cmd := &cobra.Command{
-		Use:   "cleanup-bounces",
+		Use:   "clear",
 		Short: "Find and clear bounced broker email addresses",
 		Long: `Looks through your inbox for delivery-failure notices and finds the broker
 addresses that no longer work.
@@ -30,15 +39,15 @@ addresses that no longer work.
 A bounce usually means the company moved its privacy address, not that it is
 gone. So the broker stays in the list: only the dead address is cleared (name,
 category, website and opt-out link are kept) and the old address is noted on
-the entry. 'list-brokers --missing-email' then shows what needs a new one.
+the entry. 'brokers list --missing-email' then shows what needs a new one.
 
 Nothing is changed unless you pass --remove; without it you only see what
 would be cleared.
 
 Examples:
-  delistd cleanup-bounces                 # Show bounced emails (dry run)
-  delistd cleanup-bounces --remove        # Clear bounced addresses
-  delistd cleanup-bounces --days 30       # Look back 30 days
+  delistd bounces clear                 # Show bounced emails (dry run)
+  delistd bounces clear --remove        # Clear bounced addresses
+  delistd bounces clear --days 30       # Look back 30 days
 
 A bounce counts only when your mail server vouched for it (passing DMARC/DKIM)
 or it quotes a message Delistd sent. --include-unverified also accepts the
@@ -155,7 +164,7 @@ func runCleanupBounces(remove bool, days int, includeUnverified bool) error {
 	fmt.Println()
 	fmt.Println("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━")
 	fmt.Printf("✓ Cleared %d broker email address(es) - entries kept, ready for a new address\n", len(cleared))
-	fmt.Println("  Run 'delistd list-brokers --missing-email' to see them")
+	fmt.Println("  Run 'delistd brokers list --missing-email' to see them")
 	if maintaining {
 		fmt.Printf("  Backup saved to: %s.bak\n", brokerPath)
 	} else {
@@ -165,11 +174,11 @@ func runCleanupBounces(remove bool, days int, includeUnverified bool) error {
 	return nil
 }
 
-func markBouncedCmd() *cobra.Command {
+func bouncesMarkCmd() *cobra.Command {
 	var note string
 
 	cmd := &cobra.Command{
-		Use:   "mark-bounced <broker-id> [<broker-id>...]",
+		Use:   "mark <broker-id> [<broker-id>...]",
 		Short: "Correct the record for broker(s) whose email actually bounced",
 		Long: `'send' records a broker as sent the moment your SMTP provider accepts
 the message for delivery - that's the only signal a normal send gets. A
@@ -186,13 +195,13 @@ is not in your Sent folder. It flips that broker's most recent "sent" or
 
   - removes it from the resend wait, so the next 'delistd send'
     retries it automatically (no need for --resend)
-  - makes 'delistd status' reflect what actually happened, instead of
+  - makes 'delistd pipeline' reflect what actually happened, instead of
     claiming a delivery that didn't succeed
 
 This only corrects history - it doesn't resend anything by itself.
 
 Example:
-  delistd mark-bounced crawlbee ivy-tech-re jverify --note "contact fixed 2026-08-20"`,
+  delistd bounces mark crawlbee ivy-tech-re jverify --note "contact fixed 2026-08-20"`,
 		Args: cobra.MinimumNArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			return runMarkBounced(args, note)

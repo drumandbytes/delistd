@@ -186,7 +186,7 @@ func runInit() error {
 	fmt.Println()
 	fmt.Println("Next steps:")
 	fmt.Println("  1. Review and edit the config file if needed")
-	fmt.Println("  2. Run 'delistd list-brokers' to see available brokers")
+	fmt.Println("  2. Run 'delistd brokers list' to see available brokers")
 	if cfg.IsManualSend() {
 		fmt.Println("  3. Run 'delistd send --manual' to walk the list, or 'delistd draft <id>'")
 		fmt.Println("     to render one email; record what you send with 'delistd mark-sent'")

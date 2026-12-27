@@ -44,7 +44,7 @@ func parseID(s, what string) (int64, error) {
 
 // pipelineActionCmds are the web UI's Action Needed page and reply review, as commands.
 func pipelineActionCmds() []*cobra.Command {
-	return []*cobra.Command{pipelineRepliesCmd(), pipelineReviewCmd(), pipelineReplyAdIDCmd(), pipelineTasksCmd(), pipelineTaskCmd(), pipelineFormCmd()}
+	return []*cobra.Command{pipelineRequestsCmd(), pipelineRepliesCmd(), pipelineReviewCmd(), pipelineReplyAdIDCmd(), pipelineTasksCmd(), pipelineTaskCmd(), pipelineFormCmd()}
 }
 
 func pipelineRepliesCmd() *cobra.Command {

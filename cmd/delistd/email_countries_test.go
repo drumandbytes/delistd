@@ -24,7 +24,7 @@ func TestEmailCountriesCLI(t *testing.T) {
 		if err := os.WriteFile(e.brokersPath, []byte(list), 0o600); err != nil {
 			t.Fatal(err)
 		}
-		for _, args := range [][]string{{"list-brokers"}, {"draft", "one"}} {
+		for _, args := range [][]string{{"brokers", "list"}, {"draft", "one"}} {
 			out, err := e.run(t, "", args...)
 			if err != nil {
 				t.Fatalf("%v for %s: %v\n%s", args, country, err, out)

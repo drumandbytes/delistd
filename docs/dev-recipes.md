@@ -15,9 +15,9 @@ Toolchain: Go 1.26, Hugo 0.165.0 and golangci-lint 2.x, pinned in `mise.toml` an
 
 Entries live in `data/brokers.yaml` (and the smaller `data/brokers-verified.yaml`). Fields are in [architecture.md](architecture.md#broker).
 
-1. Find the entry, or confirm it's new: `grep -n 'id: <id>' data/brokers.yaml`, `go run ./cmd/delistd list-brokers --search <name>`.
+1. Find the entry, or confirm it's new: `grep -n 'id: <id>' data/brokers.yaml`, `go run ./cmd/delistd brokers list --search <name>`.
 2. Verify the channel yourself: fetch the broker's privacy page or registry entry and record the date and source in `notes:` (`notes: '<summary> (YYYY-MM-DD): <source>'`). A channel with no dated verification is unconfirmed.
-3. Edit the entry, or use `go run ./cmd/delistd add-broker` for a new one (it writes `./data/brokers.yaml` in a checkout).
+3. Edit the entry, or use `go run ./cmd/delistd brokers add` for a new one (it writes `./data/brokers.yaml` in a checkout).
    - Email route: `email: privacy@example.com`.
    - Form-only: `email: ""` plus `opt_out_url:`. `send` skips it; it appears as a task.
    - One-country holder: add `countries: [XX]` (upper-case ISO code) only where the broker's own reply, policy or registry entry says so, and say where in `notes:`. Unscoped single-country bureaus get a request from every profile and complain.

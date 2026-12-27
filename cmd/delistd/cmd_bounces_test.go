@@ -13,7 +13,7 @@ import (
 	"github.com/drumandbytes/delistd/internal/history"
 )
 
-// EverSent is cleanup-bounces' anti-spoofing guard: only brokers a profile
+// EverSent is the anti-spoofing guard of `bounces clear`: only brokers a profile
 // really emailed, across every profile, even when one profile's history lookup fails.
 func TestEverSentBrokerIDs(t *testing.T) {
 	store, err := history.NewStore(filepath.Join(t.TempDir(), "history.db"))

@@ -90,15 +90,16 @@ func auditBrokersCmd() *cobra.Command {
 	var failOnDead, fix bool
 
 	cmd := &cobra.Command{
-		Use:   "audit-brokers",
-		Short: "Check broker websites and email domains for signs of life",
+		Use:    "audit-brokers",
+		Hidden: true, // list maintenance; still a supported command
+		Short:  "Check broker websites and email domains for signs of life",
 		Long: `Checks each broker's email domain (MX/host lookup) and website
 (HTTP HEAD) to find entries that may have gone defunct - useful for
 maintaining a large, hand-curated broker database over time.
 
 By default this is read-only. Use the reported IDs to investigate and
 update the database manually - e.g. feed email-dead ones into
-'cleanup-bounces' (once bounce mail confirms it), or look into a
+'bounces clear' (once bounce mail confirms it), or look into a
 website-dead one before assuming it's actually gone.
 
 --fix clears the email address of every broker whose mail domain is dead
