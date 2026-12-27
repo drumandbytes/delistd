@@ -1,6 +1,5 @@
 {{- /* Copyright the Delistd contributors. SPDX-License-Identifier: MIT */ -}}
 {{ define "main" }}
-<div class="container"><p class="upgrade-note">{{ i18n "upgrade_notice" }}: <code dir="ltr">delistd update-brokers --force</code></p></div>
 {{ if ne .Language.Lang "en" }}{{ partial "home-i18n.html" . }}{{ else }}
 {{ $all := hugo.Data.brokers.brokers }}
 {{ $docs := "" }}{{ with index (where hugo.Data.docs_versions.versions "latest" true) 0 }}{{ $docs = printf "/docs/%s/getting-started/" .slug | relURL }}{{ end }}
@@ -42,6 +41,8 @@
     </div>
   </div>
 </section>
+
+{{ partial "upgrade-note.html" . }}
 
 <section class="section section--well">
   <div class="container">
