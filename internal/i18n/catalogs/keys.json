@@ -841,6 +841,7 @@
  "all send history (sent + failed + pending records)",
  "all still-listed checks",
  "bounced?",
+ "complete",
  "custom (your own text, below)",
  "every {} hours",
  "from {}",

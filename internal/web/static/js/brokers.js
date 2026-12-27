@@ -164,6 +164,7 @@
                 lastSeenBrokerId = null;
             }
             showFinished(job);
+            if (job.failed > (job.unconfirmed || 0)) $('retry-failed-btn')?.classList.remove('hidden');
             resetButtons();
             refreshList(); // catches anything the per-row updates missed (several brokers within one poll)
         }

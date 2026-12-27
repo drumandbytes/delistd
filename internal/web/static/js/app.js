@@ -21,6 +21,8 @@
 
     document.addEventListener('DOMContentLoaded', () => {
         document.querySelectorAll('dialog[data-autoshow]').forEach((d) => d.showModal());
+        // a rejected form: go to the first field to correct
+        document.querySelector('[aria-invalid="true"]')?.focus();
         // the mail-app link follows the edited subject and message
         document.querySelectorAll('a[data-mailto]').forEach((a) => {
             const form = a.closest('form');

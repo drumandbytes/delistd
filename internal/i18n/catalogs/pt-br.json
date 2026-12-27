@@ -876,5 +876,6 @@
   "Start small: email only the verified list ({} European and worldwide, {} in all)": "Comece pequeno: escreva só para a lista verificada ({} europeias e mundiais, {} no total)",
   "Start small: email only the verified list ({} companies)": "Comece pequeno: escreva só para a lista verificada ({} empresas)",
   "Change regions in Settings": "Alterar as regiões nas Configurações",
-  "Your region settings email only brokers that handle European or worldwide data. They apply to every profile, including this one outside Europe.": "Suas configurações de região enviam apenas para brokers que tratam dados europeus ou mundiais. Elas valem para todos os perfis, inclusive este, fora da Europa."
+  "Your region settings email only brokers that handle European or worldwide data. They apply to every profile, including this one outside Europe.": "Suas configurações de região enviam apenas para brokers que tratam dados europeus ou mundiais. Elas valem para todos os perfis, inclusive este, fora da Europa.",
+  "complete": "concluído"
 }

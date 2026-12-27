@@ -876,5 +876,6 @@
   "Start small: email only the verified list ({} European and worldwide, {} in all)": "Pradėkite nuo mažo: tik patikrintas sąrašas ({} Europos ir pasaulio, iš viso {})",
   "Start small: email only the verified list ({} companies)": "Pradėkite nuo mažo: tik patikrintas sąrašas ({} įmonių)",
   "Change regions in Settings": "Keisti regionus nustatymuose",
-  "Your region settings email only brokers that handle European or worldwide data. They apply to every profile, including this one outside Europe.": "Pagal regionų nustatymus laiškai siunčiami tik tarpininkams, tvarkantiems Europos ar viso pasaulio duomenis. Jie taikomi visiems profiliams, taip pat ir šiam ne Europoje."
+  "Your region settings email only brokers that handle European or worldwide data. They apply to every profile, including this one outside Europe.": "Pagal regionų nustatymus laiškai siunčiami tik tarpininkams, tvarkantiems Europos ar viso pasaulio duomenis. Jie taikomi visiems profiliams, taip pat ir šiam ne Europoje.",
+  "complete": "baigta"
 }

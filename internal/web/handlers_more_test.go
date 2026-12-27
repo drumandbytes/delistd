@@ -347,3 +347,32 @@ func TestExportPreservesProfileScope(t *testing.T) {
 		t.Error("export leaked another profile's requests")
 	}
 }
+
+func TestRetryFailedOnlyShowsWithFailures(t *testing.T) {
+	s := smokeServer(t)
+	hidden := func() bool {
+		body := serve(s, loopbackRequest(http.MethodGet, "/brokers", nil)).Body.String()
+		if !strings.Contains(body, `id="retry-failed-btn"`) {
+			t.Fatal("the page needs the button: a send that ends with failures shows it")
+		}
+		return strings.Contains(body, `class="btn btn-danger hidden"`)
+	}
+	if !hidden() {
+		t.Error("Retry Failed shows with no failed send")
+	}
+	if err := s.historyStore.Add(&history.Record{ProfileID: "default", BrokerID: s.brokers().Brokers[0].ID, BrokerName: "x", Status: history.StatusFailed}); err != nil {
+		t.Fatal(err)
+	}
+	if hidden() {
+		t.Error("Retry Failed is hidden after a failed send")
+	}
+}
+
+func TestDangerZoneStartsUnticked(t *testing.T) {
+	body := serve(smokeServer(t), loopbackRequest(http.MethodGet, "/settings", nil)).Body.String()
+	for _, v := range []string{"requests", "accounts", "listing_checks"} {
+		if !strings.Contains(body, `name="clear" value="`+v+`">`) {
+			t.Errorf("%s is missing or ticked by default", v)
+		}
+	}
+}

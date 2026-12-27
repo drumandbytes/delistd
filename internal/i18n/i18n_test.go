@@ -77,6 +77,14 @@ func TestTranslate(t *testing.T) {
 	}
 }
 
+func TestTranslateLoneDate(t *testing.T) {
+	for lang, want := range map[string]string{"de": "21. Dezember 2026 18:14", "ar": "21 ديسمبر 2026 18:14"} {
+		if got := string(Translate(lang, []byte("<p>Dec 21, 2026 6:14 PM</p>"))); !strings.Contains(got, want) {
+			t.Errorf("%s: %s, want %s", lang, got, want)
+		}
+	}
+}
+
 func TestNormalize(t *testing.T) {
 	key, vals := normalize("fr", "on 1 November 2026, 09:00 UTC to privacy@b00.example (sent)")
 	if key != "on {}, {}:{} UTC to {} (sent)" || vals[0] != "1 novembre 2026" || vals[3] != "privacy@b00.example" {
