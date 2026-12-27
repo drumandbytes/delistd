@@ -84,7 +84,7 @@ func (s *Server) handleAPISendOne(w http.ResponseWriter, r *http.Request) {
 
 	// Same rules as Send all: exclusions, regions and the resend cooldown.
 	if len(s.listBrokers(activeProfile.ID, brokerQuery{Status: "eligible", Only: []string{br.ID}, AllCountries: true})) == 0 {
-		writeFragment(w, http.StatusConflict, `<span class="text-warning">Not sent: excluded, outside your regions, or already emailed in the last 25 days.</span>`)
+		writeFragment(w, http.StatusConflict, `<span class="text-warning">Not sent: excluded, outside your regions, or still inside the wait after its last request.</span>`)
 		return
 	}
 	if s.historyStore != nil {

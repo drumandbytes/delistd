@@ -122,7 +122,7 @@ func TestSendOneRefusals(t *testing.T) {
 		}, http.StatusConflict, "outside your regions"},
 		{"cooldown", "/api/send/spokeo", func(s *Server) {
 			_ = s.historyStore.Add(&history.Record{ProfileID: "default", BrokerID: "spokeo", Status: history.StatusSent, SentAt: time.Now()})
-		}, http.StatusConflict, "last 25 days"},
+		}, http.StatusConflict, "still inside the wait"},
 		{"daily limit", "/api/send/spokeo", func(s *Server) {
 			c := *s.getConfig()
 			c.Options.DailySendLimit = 1
