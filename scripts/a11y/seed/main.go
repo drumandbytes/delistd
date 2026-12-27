@@ -75,6 +75,9 @@ func main() {
 		must(s.AddPendingTask(&history.PendingTask{ProfileID: "default", BrokerID: rows[6].id, BrokerName: fmt.Sprintf("Example Data Co %d", i+1),
 			TaskType: t, FormURL: "https://privacy.example-data.test/optout", Status: "pending", ReviewReason: "reply is ambiguous"}))
 	}
+	must(s.AddBrokerResponse(&history.BrokerResponse{ProfileID: "default", BrokerID: "radaris", BrokerName: "radaris", ResponseType: "no_data_held",
+		EmailFrom: "privacy@radaris.test", EmailSubject: "Re: Erasure request", EmailBody: "We found no records matching your details.",
+		Confidence: 0.92, NeedsReview: true, ReceivedAt: now, ProcessedAt: now, CreatedAt: now}))
 	for id, mark := range map[string]string{"facebook": history.AccountHave, "pinterest": history.AccountDeleted, "telegram": history.AccountHave} {
 		must(s.SetAccountMark("default", id, mark))
 	}

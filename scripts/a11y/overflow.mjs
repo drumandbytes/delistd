@@ -1,11 +1,13 @@
 // Copyright the Delistd contributors.
 // SPDX-License-Identifier: MIT
 
-// Layout check: for every language at 375 and 1280 px, the site home page and the
-// web UI's /settings and /accounts must have no horizontal page scroll, no text
-// clipped by an overflow:hidden box, no site header wrapped onto two lines at 1280, no button label wider than its button, and
-// no template token ({{.X}}, {X}, [X]) outside <bdi> on a right-to-left page.
-// usage: node overflow.mjs <chrome> <site-url> <ui-url>      exit 1 on any finding
+// Layout check: for every language and every width below, the site's main page
+// types and the web UI's pages must have no horizontal page scroll, no text
+// clipped by an overflow:hidden box, no site header wrapped onto two lines at
+// 1000px and up, no button label wider than its button, and no template token
+// ({{.X}}) outside <bdi> on a right-to-left page.
+// usage: node overflow.mjs <chrome> <site-url> <ui-url> <two-profile-ui-url> <first-run-ui-url>
+// exit 1 on any finding
 //
 // Allow-list (the only things that may be wider than their box):
 //   - an element with text-overflow:ellipsis that carries a title attribute (the
@@ -13,13 +15,16 @@
 //   - visually hidden elements (.visually-hidden, .sr-only).
 import puppeteer from "puppeteer-core";
 
-const [chrome, site, ui] = process.argv.slice(2);
+const [chrome, site, ui, uiTwo, uiFresh] = process.argv.slice(2);
 const langs = "en ar bg cs da de el es es-419 et fi fr hr hu id is it ja ko lt lv ms nl no pl pt pt-br ro ru sk sl sv tr vi zh".split(" ");
+const widths = [320, 375, 640, 700, 768, 840, 912, 1024, 1280]; // 912 and 1024: where the app's nav unfolds
+const sitePages = ["/", "/brokers/", "/brokers/acxiom/", "/guides/", "/guides/sending-a-gdpr-article-17-request/", "/faq/", "/privacy/", "/docs/next/getting-started/"];
+const uiPages = ["/", "/brokers", "/brokers/new", "/brokers/spokeo/email", "/pipeline", "/pipeline?view=actions", "/pipeline/responses/1", "/tasks", "/tasks/1", "/history", "/accounts", "/automation", "/settings", "/settings/profiles/new"];
 
 const probe = () => {
   const out = [];
-  const vw = innerWidth;
   const de = document.documentElement;
+  const vw = de.clientWidth; // innerWidth grows with the overflow
   const name = (e) => e.tagName.toLowerCase() + [...e.classList].slice(0, 2).map((c) => "." + c).join("");
   const text = (e) => (e.textContent || "").trim().replace(/\s+/g, " ").slice(0, 50);
   if (de.scrollWidth > vw) out.push(`page scrolls sideways (${de.scrollWidth} > ${vw})`);
@@ -52,24 +57,38 @@ const probe = () => {
   return out;
 };
 
+// Each page is loaded once per language and resized, so media queries and the
+// resize handlers run as they do on rotation or in split view.
+const jobs = langs.flatMap((lang) => [
+  ...(lang === "en" ? [{ lang, url: site + "/compare/" }] : []), // English only
+  ...sitePages.map((p) => ({ lang, url: site + (lang === "en" ? "" : "/" + lang) + p })),
+  ...uiPages.map((p) => ({ lang, base: ui, url: ui + p })),
+  { lang, base: uiTwo, url: uiTwo + "/history" },
+  ...["/setup", "/setup/profile"].map((p) => ({ lang, base: uiFresh, url: uiFresh + p })),
+]);
+
 const browser = await puppeteer.launch({ executablePath: chrome, headless: true, args: ["--no-sandbox"] });
 let failed = 0;
-for (const lang of langs) {
-  const targets = [[`${site}${lang === "en" ? "" : "/" + lang}/`, false], [`${ui}/settings`, true], [`${ui}/accounts`, true]];
-  for (const [url, isUI] of targets) {
-    for (const width of [375, 1280]) {
-      const page = await browser.newPage();
+const fail = (msg) => { failed++; console.log(msg); };
+const worker = async () => {
+  const page = await (await browser.createBrowserContext()).newPage(); // own cookies: the language is one
+  for (let job; (job = jobs.shift()); ) {
+    const { lang, base, url } = job;
+    if (base) await page.setCookie({ name: "delistd_lang", value: lang, url: base });
+    await page.setViewport({ width: widths[0], height: 900 });
+    const res = await page.goto(url, { waitUntil: "load" });
+    if (res.status() !== 200 || page.url() !== url) {
+      fail(`${lang} ${url}: got ${res.status()} ${page.url()}`);
+      continue;
+    }
+    await page.evaluate(() => document.fonts.ready);
+    for (const width of widths) {
       await page.setViewport({ width, height: 900 });
-      if (isUI) await page.setCookie({ name: "delistd_lang", value: lang, url: ui });
-      await page.goto(url, { waitUntil: "networkidle0" });
-      for (const f of await page.evaluate(probe)) {
-        failed++;
-        console.log(`${lang} ${width}px ${url}: ${f}`);
-      }
-      await page.close();
+      for (const f of await page.evaluate(probe)) fail(`${lang} ${width}px ${url}: ${f}`);
     }
   }
-}
+};
+await Promise.all(Array.from({ length: 4 }, worker));
 await browser.close();
 console.log(failed ? `${failed} layout finding(s)` : "no layout findings");
 process.exit(failed ? 1 : 0);
