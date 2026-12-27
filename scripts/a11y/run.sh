@@ -16,13 +16,16 @@ chrome=${1:-${CHROME:-$(command -v google-chrome || command -v chromium || echo 
 (cd "$root/scripts/a11y" && npm ci --silent)
 
 python3 -m http.server 4000 --directory "$work/site" >/dev/null 2>&1 & pids+=($!)
+mkdir "$work/fresh" # no config: the setup wizard
 HOME="$work/home" "$work/delistd" serve -p 3999 >"$work/serve.log" 2>&1 & pids+=($!)
-for port in 4000 3999; do
+HOME="$work/fresh" "$work/delistd" serve -p 3997 >"$work/fresh.log" 2>&1 & pids+=($!)
+for port in 4000 3999 3997; do
   for _ in $(seq 50); do curl -fs -o /dev/null "localhost:$port/" && break; sleep 0.2; done
 done
 
-site=http://localhost:4000 ui=http://localhost:3999
+site=http://localhost:4000 ui=http://localhost:3999 fresh=http://localhost:3997
 node "$root/scripts/a11y/scan.mjs" "$chrome" \
   $site/ $site/brokers/ $site/guides/ $site/docs/next/ $site/docs/next/mcp/ $site/authorities/ $site/privacy/ $site/compare/ \
-  $site/de/ $site/de/brokers/ $site/de/brokers/creditsafe/ $site/ja/brokers/creditsafe/ $site/ar/ $site/ar/brokers/ $site/ar/brokers/creditsafe/ \
-  $ui/ $ui/brokers $ui/pipeline "$ui/pipeline?view=actions" $ui/history $ui/tasks $ui/settings $ui/automation
+  $site/de/ $site/de/brokers/ $site/de/brokers/acxiom/ $site/ja/brokers/acxiom/ $site/ar/ $site/ar/brokers/ $site/ar/brokers/acxiom/ \
+  $ui/ $ui/brokers $ui/pipeline "$ui/pipeline?view=actions" $ui/history $ui/tasks $ui/settings $ui/automation \
+  $ui/accounts $ui/accounts/facebook/email $ui/brokers/spokeo/email $ui/pipeline/responses/1 $fresh/setup $fresh/setup/profile
