@@ -81,7 +81,7 @@ Kyllä. Oletuksena 450 liukuvan 24 tunnin aikana koko postilaatikolle laskettuna
 
 ### Miksi listapäivitys hylättiin?
 
-Välittäjälistan päivitys, jossa yli 20 % merkinnöistä on vaihtanut sähköpostiosoitteensa, opt-out-linkkinsä tai verkkosivustonsa taikka lisätty tai poistettu, hylätään, koska lista ratkaisee, minne henkilötietosi lähetetään sähköpostilla. Jos muutos on odotettu (myös suuri aiheellinen päivitys lasketaan), aja `delistd update-brokers --force`; verkkokäyttöliittymän painike ei koskaan pakota päivitystä.
+Välittäjälistan päivitys, jossa yli 20 % merkinnöistä on vaihtanut sähköpostiosoitteensa, opt-out-linkkinsä tai verkkosivustonsa taikka lisätty tai poistettu, hylätään, koska lista ratkaisee, minne henkilötietosi lähetetään sähköpostilla. Jos muutos on odotettu (myös suuri aiheellinen päivitys lasketaan), aja `delistd update --force`; verkkokäyttöliittymän painike ei koskaan pakota päivitystä.
 
 ## Tilit, jotka poistat itse
 

@@ -81,7 +81,7 @@ Sì. 450 per ogni periodo mobile di 24 ore per impostazione predefinita, contate
 
 ### Perché un aggiornamento dell'elenco è stato rifiutato?
 
-Un aggiornamento dell'elenco dei broker in cui più del 20% delle voci ha cambiato indirizzo email, link di opt-out o sito web, oppure è stato aggiunto o rimosso, viene rifiutato, perché è l'elenco a decidere dove vengono spediti i suoi dati personali. Se se lo aspetta (vale anche per un aggiornamento legittimo di grandi dimensioni), esegua `delistd update-brokers --force`; il pulsante dell'interfaccia web non forza mai l'aggiornamento.
+Un aggiornamento dell'elenco dei broker in cui più del 20% delle voci ha cambiato indirizzo email, link di opt-out o sito web, oppure è stato aggiunto o rimosso, viene rifiutato, perché è l'elenco a decidere dove vengono spediti i suoi dati personali. Se se lo aspetta (vale anche per un aggiornamento legittimo di grandi dimensioni), esegua `delistd update --force`; il pulsante dell'interfaccia web non forza mai l'aggiornamento.
 
 ## Account che elimina lei
 

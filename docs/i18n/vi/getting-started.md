@@ -8,7 +8,7 @@ Delistd chạy trên máy tính của chính bạn và không có máy chủ c�
 
 - **Nhà cung cấp email của bạn** (Gmail, v.v.): nhận các email mà Delistd gửi và cho phép nó đọc phản hồi, bằng mật khẩu ứng dụng của bạn.
 - **Các nhà môi giới dữ liệu**: nhận các yêu cầu xóa của bạn, trong đó có tên và mọi thông tin bạn đã nhập. Các biểu mẫu từ chối và liên kết xác nhận cũng mở các trang web của nhà môi giới. Mọi nhà môi giới bạn gửi đến đều nhận được, kể cả những bên hóa ra không giữ gì về bạn.
-- **GitHub**: chỉ khi bạn nhấp “Cập nhật danh sách nhà môi giới” (hoặc chạy `delistd update-brokers`), và khi đó Delistd tải một tệp công khai. Không có thông tin nào của bạn được gửi đi.
+- **GitHub**: chỉ khi bạn nhấp “Cập nhật danh sách nhà môi giới” (hoặc chạy `delistd update`), và khi đó Delistd tải một tệp công khai. Không có thông tin nào của bạn được gửi đi.
 - **Tác nhân AI của bạn**: chỉ khi bạn bật [tính năng MCP](mcp.md) thử nghiệm.
 
 Không có gì được gửi đến dự án Delistd, và không có theo dõi hay telemetry.

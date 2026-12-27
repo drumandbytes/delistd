@@ -23,7 +23,7 @@ Need on ainsad ühendused, mida Delistd loob. Igaüks on lähtekoodis nähtav.
 | --- | --- | --- |
 | Teie e-posti teenusepakkuja | Teie saadetud kustutamistaotlused (SMTP) ja sisselogimine vastuste lugemiseks (IMAP) | Kui saadate või otsite vastuseid |
 | Andmevahendajad | Taotlus ise: teie nimi ja sisestatud andmed, e-kirjaga teie enda postkastist. Loobumisvormid ja kinnituslingid avanevad vahendaja veebisaidil | Kui saadate, täidate vormi või kinnitate lingi |
-| GitHub (`raw.githubusercontent.com`) | Avaliku vahendajate nimekirja allalaadimine. Mitte ühtegi teie andmetükki; päring sisaldab ainult `delistd-update-brokers` | Ainult siis, kui käivitate `update-brokers` või vajutate seadete nuppu |
+| GitHub (`raw.githubusercontent.com`) | Avaliku vahendajate nimekirja allalaadimine. Mitte ühtegi teie andmetükki; päring sisaldab ainult `delistd-update-brokers` | Ainult siis, kui käivitate `delistd update` või vajutate seadete nuppu |
 | Microsoft | Sisselogimine Outlook.com, Hotmaili ja Live'i kontodele | Sisselogimisel ja tokeni uuendamisel |
 | Teie tehisintellekti assistent | Mida tööriistad tagastavad, kui käivitate `delistd mcp` ja kinnitate partii | Ainult nii kaua, kuni `delistd mcp` töötab |
 

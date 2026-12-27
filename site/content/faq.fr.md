@@ -81,7 +81,7 @@ Oui. 450 par période glissante de 24 heures par défaut, comptés pour toute la
 
 ### Pourquoi une mise à jour de la liste a-t-elle été refusée ?
 
-Une mise à jour de la liste des courtiers dans laquelle plus de 20 % des entrées ont changé d'adresse e-mail, de lien de désinscription ou de site web, ou ont été ajoutées ou supprimées, est refusée, car la liste détermine où vos données personnelles sont envoyées. Si vous vous y attendez (une mise à jour légitime de grande ampleur compte aussi), exécutez `delistd update-brokers --force` ; le bouton de l'interface web ne force jamais.
+Une mise à jour de la liste des courtiers dans laquelle plus de 20 % des entrées ont changé d'adresse e-mail, de lien de désinscription ou de site web, ou ont été ajoutées ou supprimées, est refusée, car la liste détermine où vos données personnelles sont envoyées. Si vous vous y attendez (une mise à jour légitime de grande ampleur compte aussi), exécutez `delistd update --force` ; le bouton de l'interface web ne force jamais.
 
 ## Les comptes que vous supprimez vous-même
 

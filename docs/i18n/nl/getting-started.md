@@ -8,7 +8,7 @@ Delistd draait op uw eigen computer en heeft geen server van ons. Waar uw gegeve
 
 - **Uw e-mailprovider** (Gmail enzovoort): ontvangt de e-mails die Delistd verstuurt en laat Delistd met uw app-wachtwoord de reacties lezen.
 - **De databrokers**: ontvangen uw verwijderverzoeken, die uw naam en alle gegevens bevatten die u hebt ingevuld. Opt-outformulieren en bevestigingslinks openen ook websites van brokers. Elke broker die u mailt, ontvangt ze, ook de brokers die niets over u blijken te hebben.
-- **GitHub**: alleen als u op **Databrokerlijst bijwerken** klikt (of `delistd update-brokers` uitvoert); Delistd downloadt dan een openbaar bestand. Er worden geen gegevens van u meegestuurd.
+- **GitHub**: alleen als u op **Databrokerlijst bijwerken** klikt (of `delistd update` uitvoert); Delistd downloadt dan een openbaar bestand. Er worden geen gegevens van u meegestuurd.
 - **Uw AI-agent**: alleen als u de experimentele [MCP-functie](mcp.md) inschakelt.
 
 Er gaat niets naar het Delistd-project, en er is geen tracking of telemetrie.

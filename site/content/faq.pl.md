@@ -81,7 +81,7 @@ Tak. Domyślnie 450 w kroczącym oknie 24 godzin, liczone dla całej skrzynki, w
 
 ### Dlaczego aktualizacja listy została odrzucona?
 
-Aktualizacja listy brokerów, w której ponad 20% wpisów zmieniło adres e-mail, link rezygnacji lub stronę internetową albo zostało dodanych lub usuniętych, jest odrzucana, ponieważ lista decyduje, dokąd wysyłane są dane osobowe użytkownika. Jeśli taka zmiana jest spodziewana (duża, uzasadniona aktualizacja też się liczy), należy uruchomić `delistd update-brokers --force`; przycisk w interfejsie webowym nigdy nie wymusza aktualizacji.
+Aktualizacja listy brokerów, w której ponad 20% wpisów zmieniło adres e-mail, link rezygnacji lub stronę internetową albo zostało dodanych lub usuniętych, jest odrzucana, ponieważ lista decyduje, dokąd wysyłane są dane osobowe użytkownika. Jeśli taka zmiana jest spodziewana (duża, uzasadniona aktualizacja też się liczy), należy uruchomić `delistd update --force`; przycisk w interfejsie webowym nigdy nie wymusza aktualizacji.
 
 ## Konta usuwane samodzielnie
 

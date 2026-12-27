@@ -16,7 +16,7 @@
 SQLite 기록에 있습니다. *브로커 자체*에 관한 사실만 `data/brokers.yaml`에 들어갑니다.
 여기에 검토 상태 파일이 없는 이유는 [EU-NOTES.md](../EU-NOTES.md)를 참고하세요.
 
-**미검증 발신자.** `From` 헤더는 위조할 수 있으므로, 성공이나 "보유 데이터 없음"으로 읽히는 답장은 수신 서버가 발신자를 보증했거나(`dmarc=pass`, 또는 발신자 도메인에 대한 `dkim=pass`) 답장이 Delistd가 해당 브로커에게 보낸 이메일의 `Message-ID`를 인용할 때만 신뢰합니다. 그렇지 않으면 보류됩니다. "검토 필요"로 표시해 저장하고 신뢰도를 0.5로 제한하며 요청의 상태는 바꾸지 않습니다. 파이프라인 페이지에 표시되므로 직접 읽어 보세요. `Authentication-Results` 헤더는 그 authserv-id가 받은편지함 호스트의 도메인, 알려진 제공업체 또는 `inbox.auth_server_id`와 일치할 때만 신뢰하며, DKIM은 발신자 도메인이 서명해야 합니다(`header.d`. `header.i`는 대체 수단일 때만. 완화된 정렬). 신뢰할 수 있는 헤더가 없는 메일은 위조가 아니라 미검증으로 취급합니다. "검토 완료로 표시"는 표시를 지우고, 성공 또는 보유 데이터 없음 답장이면 그 상태를 적용합니다. 검토를 마친 답장은 다시 스캔하거나 `monitor --reclassify`를 해도 다시 표시되지 않습니다. 반송 알림도 같은 검사를 받으며, Delistd가 보낸 `Message-ID`를 인용한 반송도 검증된 것으로 취급합니다. 실제 브로커 주소에 대한 그 밖의 반송은 미검증으로 보고되며 `cleanup-bounces --include-unverified`로만 지워집니다.
+**미검증 발신자.** `From` 헤더는 위조할 수 있으므로, 성공이나 "보유 데이터 없음"으로 읽히는 답장은 수신 서버가 발신자를 보증했거나(`dmarc=pass`, 또는 발신자 도메인에 대한 `dkim=pass`) 답장이 Delistd가 해당 브로커에게 보낸 이메일의 `Message-ID`를 인용할 때만 신뢰합니다. 그렇지 않으면 보류됩니다. "검토 필요"로 표시해 저장하고 신뢰도를 0.5로 제한하며 요청의 상태는 바꾸지 않습니다. 파이프라인 페이지에 표시되므로 직접 읽어 보세요. `Authentication-Results` 헤더는 그 authserv-id가 받은편지함 호스트의 도메인, 알려진 제공업체 또는 `inbox.auth_server_id`와 일치할 때만 신뢰하며, DKIM은 발신자 도메인이 서명해야 합니다(`header.d`. `header.i`는 대체 수단일 때만. 완화된 정렬). 신뢰할 수 있는 헤더가 없는 메일은 위조가 아니라 미검증으로 취급합니다. "검토 완료로 표시"는 표시를 지우고, 성공 또는 보유 데이터 없음 답장이면 그 상태를 적용합니다. 검토를 마친 답장은 다시 스캔하거나 `monitor --reclassify`를 해도 다시 표시되지 않습니다. 반송 알림도 같은 검사를 받으며, Delistd가 보낸 `Message-ID`를 인용한 반송도 검증된 것으로 취급합니다. 실제 브로커 주소에 대한 그 밖의 반송은 미검증으로 보고되며 `bounces clear --include-unverified`로만 지워집니다.
 
 **답장의 유형을 직접 정하기.** 분류기가 답장의 뜻을 알 수 없을 때("귀하에 관한 개인정보를 보유하고 있지 않습니다", "제공하신 정보와 관련된 데이터가 삭제되었습니다"), 검토 필요에서 열어 검토 페이지의 "유형 직접 설정"을 사용하세요: 완료, 보유 데이터 없음, 양식 필요, 확인 필요, 거부. 유형은 최대 신뢰도로 저장되고 표시가 지워지며, 다시 스캔하거나 `delistd monitor --reclassify`를 해도 그대로 유지되고, 브로커의 최신 요청은 그렇게 분류되어 도착한 것과 똑같이 해당 단계로 이동합니다(최신 전송보다 오래된 답장은 단계를 바꾸지 않음). CLI에서는 `delistd pipeline replies --needs-review`로 목록을 보고 `delistd pipeline review <id> [--type t]`로 하나를 처리합니다.
 
@@ -53,7 +53,7 @@ SQLite 기록에 있습니다. *브로커 자체*에 관한 사실만 `data/brok
 | 정부 발급 신분증 없이는 처리하지 않음 | - | `category: requires-id`로 설정하고 날짜가 있는 `notes:` 줄을 추가(사용자는 이 카테고리를 일괄 제외함) |
 | 클릭할 확인 / 신원 링크 | `confirmation_required` | 클릭(또는 `delistd confirm` 실행): 데이터 변경 없음. `confirm`은 브로커 자체 도메인의 `https` 링크만 엽니다 |
 | "모바일 광고 ID만 보유합니다. MAID / IDFA / AAID를 보내 주세요" | 모두(유형이 아니라 표시) | "광고 ID를 요청함"으로 표시됩니다. `delistd pipeline reply-adid <id> [--label phone] --send` 또는 검토 페이지의 "광고 ID로 답장" 상자로 답하세요. ID는 프로필의 `advertising_ids`에서 가져오며 브로커 자체 주소로 한 번만 전송됩니다. 요청 템플릿이나 `notes:`에는 절대 넣지 마세요. 이전에 저장된 답장은 `delistd monitor --reclassify` 후에 표시가 붙습니다 |
-| 반송 / 죽은 주소 | `bounced` | `delistd mark-bounced <id>`, 또는 직접 `email: ""` + 날짜가 있는 메모. 반송 때문에 실제 브로커를 삭제하지 마세요. `internal/broker/broker.go`의 `MarkEmailUnreachable`은 나중에 유효한 주소가 생길 때를 위해 기록을 남기려고 존재합니다 |
+| 반송 / 죽은 주소 | `bounced` | `delistd bounces mark <id>`, 또는 직접 `email: ""` + 날짜가 있는 메모. 반송 때문에 실제 브로커를 삭제하지 마세요. `internal/broker/broker.go`의 `MarkEmailUnreachable`은 나중에 유효한 주소가 생길 때를 위해 기록을 남기려고 존재합니다 |
 | 실제 법적 예외(FCRA / GLBA / DPPA)를 근거로 거부, 진짜 막다른 길 | `rejected` | `email: ""`로 설정하고 근거를 인용한 날짜가 있는 `notes:` 줄을 추가. 행은 유지(`goodhire` 항목 참고) |
 
 `no_data_held` 답장은 조치가 필요 없지만 먼저 확인하세요. 요청은 답장이 확신할 수 있을 때(0.7 이상)이고 검토 대상으로 표시되지 않은 경우에만 "보유 데이터 없음"으로 이동합니다. "not found"나 "no record" 같은 제목 줄만으로는 거부로 보지 않으며 본문이 판단합니다. 여전히 `rejected`로 표시되지만 기록 없음으로 읽히는 오래된 답장에는 재분류 동작(`monitor --reclassify`)을 사용하세요. 조건부 답장과 신원 확인 요청은 여전히 검토가 필요합니다.

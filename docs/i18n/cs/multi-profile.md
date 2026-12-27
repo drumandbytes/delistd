@@ -55,7 +55,7 @@ Téměř každá metoda `history.Store` přijímá `profileID` a podle něj filt
 
 ## CLI
 
-Globální příznak `--profile <id>` prochází přes `resolveProfile(cfg)` a platí pro `send`, `status`, `monitor`, `pipeline`, `fill`, `confirm`, `mark-bounced`, `export`, `draft` a `mark-sent`. `profile list|add|edit|remove` spravují záznamy. Opětovné spuštění `init` na existující konfiguraci zachová profily přidané pomocí `profile add` a udržuje záznam `default` v souladu s právě znovu zadanými poli.
+Globální příznak `--profile <id>` prochází přes `resolveProfile(cfg)` a platí pro `send`, `monitor`, `pipeline`, `fill`, `confirm`, `bounces mark`, `export`, `draft` a `mark-sent`. `profile list|add|edit|remove` spravují záznamy. Opětovné spuštění `init` na existující konfiguraci zachová profily přidané pomocí `profile add` a udržuje záznam `default` v souladu s právě znovu zadanými poli.
 
 ## Webové rozhraní
 

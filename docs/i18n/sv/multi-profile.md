@@ -55,7 +55,7 @@ Nästan varje `history.Store`-metod tar ett `profileID` och filtrerar på det. E
 
 ## CLI
 
-Den globala flaggan `--profile <id>` går via `resolveProfile(cfg)` och gäller för `send`, `status`, `monitor`, `pipeline`, `fill`, `confirm`, `mark-bounced`, `export`, `draft` och `mark-sent`. `profile list|add|edit|remove` hanterar posterna. Att köra `init` igen på en befintlig konfiguration behåller de profiler som lagts till med `profile add`, och håller en `default`-post synkad med de fält du nyss angav på nytt.
+Den globala flaggan `--profile <id>` går via `resolveProfile(cfg)` och gäller för `send`, `monitor`, `pipeline`, `fill`, `confirm`, `bounces mark`, `export`, `draft` och `mark-sent`. `profile list|add|edit|remove` hanterar posterna. Att köra `init` igen på en befintlig konfiguration behåller de profiler som lagts till med `profile add`, och håller en `default`-post synkad med de fält du nyss angav på nytt.
 
 ## Webbgränssnitt
 

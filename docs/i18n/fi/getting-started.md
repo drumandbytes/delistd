@@ -8,7 +8,7 @@ Delistd toimii omalla tietokoneellasi, eikä meillä ole palvelinta. Minne tieto
 
 - **Sähköpostipalveluntarjoajasi** (Gmail jne.): vastaanottaa Delistdin lähettämät sähköpostit ja antaa sen lukea vastaukset sovelluskohtaisella salasanallasi.
 - **Tietovälittäjät**: vastaanottavat poistopyyntösi, jotka sisältävät nimesi ja kaikki antamasi tiedot. Opt-out-lomakkeet ja vahvistuslinkit avaavat myös välittäjien verkkosivuja. Jokainen välittäjä, jolle kirjoitat, saa ne, myös ne, joilla ei lopulta ole sinusta mitään.
-- **GitHub**: vain jos napsautat "update broker list" (tai ajat `delistd update-brokers`), ja silloinkin Delistd lataa vain julkisen tiedoston. Tietojasi ei lähetetä.
+- **GitHub**: vain jos napsautat "update broker list" (tai ajat `delistd update`), ja silloinkin Delistd lataa vain julkisen tiedoston. Tietojasi ei lähetetä.
 - **Tekoälyagenttisi**: vain jos otat käyttöön kokeellisen [MCP-ominaisuuden](mcp.md).
 
 Delistd-projektille ei lähde mitään, eikä seurantaa tai telemetriaa ole.

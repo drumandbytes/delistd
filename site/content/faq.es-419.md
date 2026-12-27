@@ -81,7 +81,7 @@ Sí. 450 por cada periodo móvil de 24 horas de forma predeterminada, contados p
 
 ### ¿Por qué se rechazó una actualización de la lista?
 
-Se rechaza una actualización de la lista de corredores en la que más del 20 % de las entradas hayan cambiado de dirección de correo, de enlace de exclusión o de sitio web, o se hayan añadido o eliminado, porque la lista decide adónde se envían por correo sus datos personales. Si es lo esperado (una actualización legítima de gran tamaño también cuenta), ejecute `delistd update-brokers --force`; el botón de la interfaz web nunca fuerza la actualización.
+Se rechaza una actualización de la lista de corredores en la que más del 20 % de las entradas hayan cambiado de dirección de correo, de enlace de exclusión o de sitio web, o se hayan añadido o eliminado, porque la lista decide adónde se envían por correo sus datos personales. Si es lo esperado (una actualización legítima de gran tamaño también cuenta), ejecute `delistd update --force`; el botón de la interfaz web nunca fuerza la actualización.
 
 ## Cuentas que elimina usted mismo
 

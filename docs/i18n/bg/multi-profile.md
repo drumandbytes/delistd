@@ -55,7 +55,7 @@ profiles:
 
 ## CLI
 
-Глобалният флаг `--profile <id>` минава през `resolveProfile(cfg)` и се прилага към `send`, `status`, `monitor`, `pipeline`, `fill`, `confirm`, `mark-bounced`, `export`, `draft` и `mark-sent`. `profile list|add|edit|remove` управляват записите. Повторното изпълнение на `init` върху съществуваща конфигурация запазва профилите, добавени с `profile add`, и поддържа записа `default` синхронизиран с полетата, които току-що сте въвели отново.
+Глобалният флаг `--profile <id>` минава през `resolveProfile(cfg)` и се прилага към `send`, `monitor`, `pipeline`, `fill`, `confirm`, `bounces mark`, `export`, `draft` и `mark-sent`. `profile list|add|edit|remove` управляват записите. Повторното изпълнение на `init` върху съществуваща конфигурация запазва профилите, добавени с `profile add`, и поддържа записа `default` синхронизиран с полетата, които току-що сте въвели отново.
 
 ## Уеб интерфейс
 

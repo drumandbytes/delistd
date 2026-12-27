@@ -55,7 +55,7 @@ Peaaegu iga `history.Store` meetod võtab `profileID` ja filtreerib selle järgi
 
 ## CLI
 
-Globaalne lipp `--profile <id>` läbib `resolveProfile(cfg)` ja kehtib käskudele `send`, `status`, `monitor`, `pipeline`, `fill`, `confirm`, `mark-bounced`, `export`, `draft` ja `mark-sent`. `profile list|add|edit|remove` haldavad kirjeid. `init` uuesti käivitamine olemasoleval seadistusel säilitab käsuga `profile add` lisatud profiilid ja hoiab kirje `default` sünkroonis väljadega, mille just uuesti sisestasite.
+Globaalne lipp `--profile <id>` läbib `resolveProfile(cfg)` ja kehtib käskudele `send`, `monitor`, `pipeline`, `fill`, `confirm`, `bounces mark`, `export`, `draft` ja `mark-sent`. `profile list|add|edit|remove` haldavad kirjeid. `init` uuesti käivitamine olemasoleval seadistusel säilitab käsuga `profile add` lisatud profiilid ja hoiab kirje `default` sünkroonis väljadega, mille just uuesti sisestasite.
 
 ## Veebiliides
 

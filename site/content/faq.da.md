@@ -81,7 +81,7 @@ Ja. 450 pr. rullende 24 timer som standard, talt for hele postkassen, så to pro
 
 ### Hvorfor blev en listeopdatering afvist?
 
-En opdatering af mæglerlisten, hvor mere end 20 % af posterne har ændret e-mailadresse, fravalgslink eller websted eller er blevet tilføjet eller fjernet, afvises, fordi listen afgør, hvor dine personoplysninger sendes hen. Hvis du forventer det (en stor, legitim opdatering tæller også), så kør `delistd update-brokers --force`; knappen i webgrænsefladen gennemtvinger aldrig.
+En opdatering af mæglerlisten, hvor mere end 20 % af posterne har ændret e-mailadresse, fravalgslink eller websted eller er blevet tilføjet eller fjernet, afvises, fordi listen afgør, hvor dine personoplysninger sendes hen. Hvis du forventer det (en stor, legitim opdatering tæller også), så kør `delistd update --force`; knappen i webgrænsefladen gennemtvinger aldrig.
 
 ## Konti, du selv sletter
 

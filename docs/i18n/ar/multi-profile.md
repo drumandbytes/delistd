@@ -55,7 +55,7 @@ profiles:
 
 ## سطر الأوامر
 
-يمر الخيار العام `--profile <id>` عبر `resolveProfile(cfg)` وينطبق على `send` و`status` و`monitor` و`pipeline` و`fill` و`confirm` و`mark-bounced` و`export` و`draft` و`mark-sent`. وتدير `profile list|add|edit|remove` الإدخالات. وإعادة تشغيل `init` على إعداد موجود تُبقي الملفات الشخصية المضافة بـ `profile add`، وتُبقي إدخال `default` متزامنًا مع الحقول التي أعدت إدخالها للتو.
+يمر الخيار العام `--profile <id>` عبر `resolveProfile(cfg)` وينطبق على `send` و`monitor` و`pipeline` و`fill` و`confirm` و`bounces mark` و`export` و`draft` و`mark-sent`. وتدير `profile list|add|edit|remove` الإدخالات. وإعادة تشغيل `init` على إعداد موجود تُبقي الملفات الشخصية المضافة بـ `profile add`، وتُبقي إدخال `default` متزامنًا مع الحقول التي أعدت إدخالها للتو.
 
 ## واجهة الويب
 

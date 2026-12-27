@@ -8,7 +8,7 @@ Delistd funziona sul suo computer e non ha alcun nostro server. Ecco dove vanno 
 
 - **Il suo provider di posta** (Gmail, ecc.): riceve le email inviate da Delistd e gli permette di leggere le risposte, tramite la sua password per app.
 - **I data broker**: ricevono le sue richieste di cancellazione, che contengono il suo nome e gli eventuali dati inseriti. Anche i moduli di opt-out e i link di conferma aprono siti web dei broker. Ogni broker a cui scrive li riceve, compresi quelli che risultano non avere nulla su di lei.
-- **GitHub**: solo se fa clic su «Aggiorna l'elenco dei broker» (o esegue `delistd update-brokers`); in quel caso Delistd scarica un file pubblico. Nessuno dei suoi dati viene inviato.
+- **GitHub**: solo se fa clic su «Aggiorna l'elenco dei broker» (o esegue `delistd update`); in quel caso Delistd scarica un file pubblico. Nessuno dei suoi dati viene inviato.
 - **Il suo agente IA**: solo se attiva la [funzione MCP](mcp.md) sperimentale.
 
 Nulla arriva al progetto Delistd, e non c'è alcun tracciamento né telemetria.

@@ -81,7 +81,7 @@ Sim. Por predefinição, 450 em cada período deslizante de 24 horas, contados p
 
 ### Porque foi recusada uma atualização da lista?
 
-Uma atualização da lista de corretores em que mais de 20 % das entradas tenham mudado o endereço de e-mail, a ligação de exclusão ou o sítio web, ou tenham sido adicionadas ou removidas, é recusada, porque a lista decide para onde os seus dados pessoais são enviados. Se for esperado (uma grande atualização legítima também conta), execute `delistd update-brokers --force`; o botão da interface web nunca força.
+Uma atualização da lista de corretores em que mais de 20 % das entradas tenham mudado o endereço de e-mail, a ligação de exclusão ou o sítio web, ou tenham sido adicionadas ou removidas, é recusada, porque a lista decide para onde os seus dados pessoais são enviados. Se for esperado (uma grande atualização legítima também conta), execute `delistd update --force`; o botão da interface web nunca força.
 
 ## Contas que o próprio utilizador elimina
 

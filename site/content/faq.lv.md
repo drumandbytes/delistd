@@ -81,7 +81,7 @@ Jā. Pēc noklusējuma 450 slīdošās 24 stundās, skaitot visai pastkastei, t�
 
 ### Kāpēc saraksta atjauninājums tika noraidīts?
 
-Brokeru saraksta atjauninājums, kurā vairāk nekā 20 % ierakstu mainījuši e-pasta adresi, atteikšanās saiti vai vietni vai ir pievienoti vai noņemti, tiek noraidīts, jo saraksts nosaka, kurp tiek sūtīti jūsu personas dati. Ja to gaidāt (tāds var būt arī liels likumīgs atjauninājums), palaidiet `delistd update-brokers --force`; tīmekļa poga atjauninājumu nekad nepiemēro piespiedu kārtā.
+Brokeru saraksta atjauninājums, kurā vairāk nekā 20 % ierakstu mainījuši e-pasta adresi, atteikšanās saiti vai vietni vai ir pievienoti vai noņemti, tiek noraidīts, jo saraksts nosaka, kurp tiek sūtīti jūsu personas dati. Ja to gaidāt (tāds var būt arī liels likumīgs atjauninājums), palaidiet `delistd update --force`; tīmekļa poga atjauninājumu nekad nepiemēro piespiedu kārtā.
 
 ## Konti, ko dzēšat paši
 

@@ -81,7 +81,7 @@ Igen. Alapértelmezés szerint 450 e-mail gördülő 24 óránként, az egész p
 
 ### Miért utasította el a lista frissítését?
 
-A Delistd elutasítja az adatkereskedői lista olyan frissítését, amelyben a bejegyzések több mint 20%-ának megváltozott az e-mail-címe, a leiratkozási hivatkozása vagy a webhelye, illetve ennyi bejegyzés került be vagy ki, mert a lista határozza meg, hová mennek e-mailben az Ön személyes adatai. Ha erre számított (egy nagy, jogos frissítés is ilyen), futtassa a `delistd update-brokers --force` parancsot; a webes felület gombja soha nem kényszeríti ki.
+A Delistd elutasítja az adatkereskedői lista olyan frissítését, amelyben a bejegyzések több mint 20%-ának megváltozott az e-mail-címe, a leiratkozási hivatkozása vagy a webhelye, illetve ennyi bejegyzés került be vagy ki, mert a lista határozza meg, hová mennek e-mailben az Ön személyes adatai. Ha erre számított (egy nagy, jogos frissítés is ilyen), futtassa a `delistd update --force` parancsot; a webes felület gombja soha nem kényszeríti ki.
 
 ## Fiókok, amelyeket Ön töröl
 

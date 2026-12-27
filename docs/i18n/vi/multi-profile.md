@@ -55,7 +55,7 @@ Gần như mọi phương thức của `history.Store` đều nhận một `prof
 
 ## CLI
 
-Cờ toàn cục `--profile <id>` đi qua `resolveProfile(cfg)` và áp dụng cho `send`, `status`, `monitor`, `pipeline`, `fill`, `confirm`, `mark-bounced`, `export`, `draft` và `mark-sent`. `profile list|add|edit|remove` quản lý các mục. Chạy lại `init` trên một cấu hình hiện có sẽ giữ các hồ sơ đã thêm bằng `profile add`, và giữ mục `default` đồng bộ với các trường bạn vừa nhập lại.
+Cờ toàn cục `--profile <id>` đi qua `resolveProfile(cfg)` và áp dụng cho `send`, `monitor`, `pipeline`, `fill`, `confirm`, `bounces mark`, `export`, `draft` và `mark-sent`. `profile list|add|edit|remove` quản lý các mục. Chạy lại `init` trên một cấu hình hiện có sẽ giữ các hồ sơ đã thêm bằng `profile add`, và giữ mục `default` đồng bộ với các trường bạn vừa nhập lại.
 
 ## Giao diện web
 

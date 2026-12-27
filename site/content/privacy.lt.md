@@ -27,7 +27,7 @@ Tai vieninteliai ryšiai, kuriuos užmezga Delistd. Kiekvieną galima matyti ša
 | --- | --- | --- |
 | Jūsų el. pašto paslaugų teikėjas | Jūsų siunčiami prašymai ištrinti duomenis (SMTP) ir prisijungimas atsakymams skaityti (IMAP) | Kai siunčiate arba ieškote atsakymų |
 | Duomenų tarpininkai | Pats prašymas: jūsų vardas ir įvesti duomenys, el. paštu iš jūsų pačių pašto dėžutės. Atsisakymo formos ir patvirtinimo nuorodos atidaromos tarpininko svetainėje | Kai siunčiate, pildote formą ar patvirtinate nuorodą |
-| „GitHub“ (`raw.githubusercontent.com`) | Viešo tarpininkų sąrašo atsisiuntimas. Jokių jūsų duomenų; užklausoje nurodoma tik `delistd-update-brokers` | Tik kai paleidžiate `update-brokers` arba paspaudžiate mygtuką Nustatymuose |
+| „GitHub“ (`raw.githubusercontent.com`) | Viešo tarpininkų sąrašo atsisiuntimas. Jokių jūsų duomenų; užklausoje nurodoma tik `delistd-update-brokers` | Tik kai paleidžiate `delistd update` arba paspaudžiate mygtuką Nustatymuose |
 | „Microsoft“ | Prisijungimas „Outlook.com“, „Hotmail“ ir „Live“ paskyroms | Prisijungiant ir atnaujinant prieigos raktą |
 | Jūsų dirbtinio intelekto asistentas | Tai, ką grąžina įrankiai, jei paleidžiate `delistd mcp` ir patvirtinate partiją | Tik kol veikia `delistd mcp` |
 

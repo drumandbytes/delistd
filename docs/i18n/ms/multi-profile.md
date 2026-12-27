@@ -55,7 +55,7 @@ Hampir setiap kaedah `history.Store` menerima `profileID` dan menapis mengikutny
 
 ## CLI
 
-Bendera global `--profile <id>` melalui `resolveProfile(cfg)` dan terpakai pada `send`, `status`, `monitor`, `pipeline`, `fill`, `confirm`, `mark-bounced`, `export`, `draft` dan `mark-sent`. `profile list|add|edit|remove` menguruskan entri. Menjalankan semula `init` pada konfigurasi sedia ada mengekalkan profil yang ditambah dengan `profile add`, dan memastikan entri `default` selaras dengan medan yang baru anda masukkan semula.
+Bendera global `--profile <id>` melalui `resolveProfile(cfg)` dan terpakai pada `send`, `monitor`, `pipeline`, `fill`, `confirm`, `bounces mark`, `export`, `draft` dan `mark-sent`. `profile list|add|edit|remove` menguruskan entri. Menjalankan semula `init` pada konfigurasi sedia ada mengekalkan profil yang ditambah dengan `profile add`, dan memastikan entri `default` selaras dengan medan yang baru anda masukkan semula.
 
 ## UI web
 

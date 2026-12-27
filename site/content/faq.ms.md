@@ -81,7 +81,7 @@ Ya. 450 bagi mana-mana tempoh 24 jam secara lalai, dikira untuk seluruh peti mel
 
 ### Mengapa kemas kini senarai ditolak?
 
-Kemas kini senarai broker yang lebih daripada 20% entrinya menukar alamat e-mel, pautan tarik diri atau laman web, atau ditambah atau dibuang, akan ditolak, kerana senarai itu menentukan ke mana data peribadi anda dihantar melalui mel. Jika anda menjangkakannya (ini termasuk kemas kini besar yang sah), jalankan `delistd update-brokers --force`; butang web tidak pernah memaksa.
+Kemas kini senarai broker yang lebih daripada 20% entrinya menukar alamat e-mel, pautan tarik diri atau laman web, atau ditambah atau dibuang, akan ditolak, kerana senarai itu menentukan ke mana data peribadi anda dihantar melalui mel. Jika anda menjangkakannya (ini termasuk kemas kini besar yang sah), jalankan `delistd update --force`; butang web tidak pernah memaksa.
 
 ## Akaun yang anda padam sendiri
 

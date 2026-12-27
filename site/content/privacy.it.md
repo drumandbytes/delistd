@@ -29,7 +29,7 @@ Queste sono le uniche connessioni che Delistd stabilisce. Ciascuna è visibile n
 | --- | --- | --- |
 | Il suo provider di posta | Le email di cancellazione che lei invia (SMTP) e un accesso per leggere le risposte (IMAP) | Quando invia o cerca risposte |
 | I data broker | La richiesta stessa: il suo nome e i dati che ha inserito, via email dalla sua casella. I moduli di opt-out e i link di conferma si aprono sul sito del broker | Quando invia, compila un modulo o conferma un link |
-| GitHub (`raw.githubusercontent.com`) | Un download dell'elenco pubblico dei broker. Nessuno dei suoi dati; la richiesta indica solo `delistd-update-brokers` | Solo quando esegue `update-brokers` o preme il pulsante nelle Impostazioni |
+| GitHub (`raw.githubusercontent.com`) | Un download dell'elenco pubblico dei broker. Nessuno dei suoi dati; la richiesta indica solo `delistd-update-brokers` | Solo quando esegue `delistd update` o preme il pulsante nelle Impostazioni |
 | Microsoft | L'accesso, per gli account Outlook.com, Hotmail e Live | All'accesso e quando il token viene rinnovato |
 | Il suo assistente IA | Ciò che restituiscono gli strumenti, se esegue `delistd mcp` e approva un batch | Solo mentre `delistd mcp` è in esecuzione |
 

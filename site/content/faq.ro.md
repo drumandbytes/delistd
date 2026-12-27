@@ -81,7 +81,7 @@ Da. Implicit, 450 într-o fereastră mobilă de 24 de ore, numărate pentru înt
 
 ### De ce a fost refuzată o actualizare a listei?
 
-O actualizare a listei de brokeri în care peste 20 % dintre intrări și-au schimbat adresa de e-mail, linkul de renunțare sau site-ul, ori au fost adăugate sau eliminate, este refuzată, deoarece lista stabilește unde sunt trimise datele dvs. personale. Dacă vă așteptați la aceasta (o actualizare legitimă de mari dimensiuni intră aici), rulați `delistd update-brokers --force`; butonul din interfața web nu forțează niciodată.
+O actualizare a listei de brokeri în care peste 20 % dintre intrări și-au schimbat adresa de e-mail, linkul de renunțare sau site-ul, ori au fost adăugate sau eliminate, este refuzată, deoarece lista stabilește unde sunt trimise datele dvs. personale. Dacă vă așteptați la aceasta (o actualizare legitimă de mari dimensiuni intră aici), rulați `delistd update --force`; butonul din interfața web nu forțează niciodată.
 
 ## Conturi pe care le ștergeți dvs.
 

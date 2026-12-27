@@ -55,7 +55,7 @@ Gandrīz katra `history.Store` metode pieņem `profileID` un pēc tā filtrē. V
 
 ## CLI
 
-Globālais karodziņš `--profile <id>` iet caur `resolveProfile(cfg)` un attiecas uz `send`, `status`, `monitor`, `pipeline`, `fill`, `confirm`, `mark-bounced`, `export`, `draft` un `mark-sent`. `profile list|add|edit|remove` pārvalda ierakstus. Atkārtota `init` palaišana esošai konfigurācijai saglabā profilus, kas pievienoti ar `profile add`, un uztur ierakstu `default` sinhronizētu ar laukiem, ko tikko ievadījāt no jauna.
+Globālais karodziņš `--profile <id>` iet caur `resolveProfile(cfg)` un attiecas uz `send`, `monitor`, `pipeline`, `fill`, `confirm`, `bounces mark`, `export`, `draft` un `mark-sent`. `profile list|add|edit|remove` pārvalda ierakstus. Atkārtota `init` palaišana esošai konfigurācijai saglabā profilus, kas pievienoti ar `profile add`, un uztur ierakstu `default` sinhronizētu ar laukiem, ko tikko ievadījāt no jauna.
 
 ## Tīmekļa saskarne
 

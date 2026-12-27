@@ -55,7 +55,7 @@ Hemen her `history.Store` yöntemi bir `profileID` alır ve buna göre süzer. B
 
 ## CLI
 
-Genel `--profile <id>` bayrağı `resolveProfile(cfg)` üzerinden geçer ve `send`, `status`, `monitor`, `pipeline`, `fill`, `confirm`, `mark-bounced`, `export`, `draft` ve `mark-sent` için geçerlidir. `profile list|add|edit|remove` kayıtları yönetir. Mevcut bir yapılandırmada `init`'i yeniden çalıştırmak, `profile add` ile eklenen profilleri korur ve az önce yeniden girdiğiniz alanlarla bir `default` kaydını senkronize tutar.
+Genel `--profile <id>` bayrağı `resolveProfile(cfg)` üzerinden geçer ve `send`, `monitor`, `pipeline`, `fill`, `confirm`, `bounces mark`, `export`, `draft` ve `mark-sent` için geçerlidir. `profile list|add|edit|remove` kayıtları yönetir. Mevcut bir yapılandırmada `init`'i yeniden çalıştırmak, `profile add` ile eklenen profilleri korur ve az önce yeniden girdiğiniz alanlarla bir `default` kaydını senkronize tutar.
 
 ## Web arayüzü
 

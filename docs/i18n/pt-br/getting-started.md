@@ -8,7 +8,7 @@ O Delistd roda no seu próprio computador e não tem nenhum servidor nosso. Para
 
 - **Seu provedor de e-mail** (Gmail etc.): recebe os e-mails que o Delistd envia e permite que você leia as respostas, por meio da sua senha de app.
 - **Os data brokers**: recebem os seus pedidos de remoção, que contêm o seu nome e os dados que você informou. Os formulários de opt-out e os links de confirmação também abrem sites dos brokers. Todo broker para o qual você escreve os recebe, inclusive os que no fim não têm nada sobre você.
-- **GitHub**: apenas se você clicar em "Atualizar lista de brokers" (ou executar `delistd update-brokers`), e nesse caso o Delistd baixa um arquivo público. Nenhum dado seu é enviado.
+- **GitHub**: apenas se você clicar em "Atualizar lista de brokers" (ou executar `delistd update`), e nesse caso o Delistd baixa um arquivo público. Nenhum dado seu é enviado.
 - **Seu agente de IA**: apenas se você ativar o recurso experimental [MCP](mcp.md).
 
 Nada vai para o projeto Delistd, e não há nenhum rastreamento nem telemetria.

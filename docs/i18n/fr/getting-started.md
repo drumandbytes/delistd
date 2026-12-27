@@ -8,7 +8,7 @@ Delistd s'exécute sur votre propre ordinateur et n'a pas de serveur à nous. Vo
 
 - **Votre fournisseur de messagerie** (Gmail, etc.) : reçoit les e-mails envoyés par Delistd et lui permet de lire les réponses, grâce à votre mot de passe d'application.
 - **Les courtiers en données** : reçoivent vos demandes de suppression, qui contiennent votre nom et les informations que vous avez saisies. Les formulaires de désinscription et les liens de confirmation ouvrent aussi les sites web des courtiers. Chaque courtier contacté les reçoit, y compris ceux qui s'avèrent ne rien détenir sur vous.
-- **GitHub** : uniquement si vous cliquez sur « update broker list » (ou exécutez `delistd update-brokers`), et dans ce cas Delistd télécharge un fichier public. Aucune de vos informations n'est envoyée.
+- **GitHub** : uniquement si vous cliquez sur « update broker list » (ou exécutez `delistd update`), et dans ce cas Delistd télécharge un fichier public. Aucune de vos informations n'est envoyée.
 - **Votre agent IA** : uniquement si vous activez la [fonctionnalité MCP](mcp.md) expérimentale.
 
 Rien n'est envoyé au projet Delistd, et il n'y a ni pistage ni télémétrie.

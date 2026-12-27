@@ -81,7 +81,7 @@ Ja. 450 per rullande 24 timmar som standard, räknat för hela brevlådan, så t
 
 ### Varför avvisades en listuppdatering?
 
-En uppdatering av mäklarlistan där mer än 20 % av posterna har ändrat e-postadress, opt-out-länk eller webbplats, eller har lagts till eller tagits bort, avvisas, eftersom listan avgör vart dina personuppgifter mejlas. Om du väntar dig det (en stor legitim uppdatering räknas), kör `delistd update-brokers --force`; knappen i webbgränssnittet tvingar aldrig igenom en uppdatering.
+En uppdatering av mäklarlistan där mer än 20 % av posterna har ändrat e-postadress, opt-out-länk eller webbplats, eller har lagts till eller tagits bort, avvisas, eftersom listan avgör vart dina personuppgifter mejlas. Om du väntar dig det (en stor legitim uppdatering räknas), kör `delistd update --force`; knappen i webbgränssnittet tvingar aldrig igenom en uppdatering.
 
 ## Konton som du raderar själv
 

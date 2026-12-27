@@ -81,7 +81,7 @@ Evet. Varsayılan olarak kayan 24 saat içinde 450; sayım tüm posta kutusu iç
 
 ### Bir liste güncellemesi neden reddedildi?
 
-Kayıtların %20'sinden fazlasının e-posta adresi, kaldırma bağlantısı veya web sitesi değişen ya da eklenen veya kaldırılan bir aracı listesi güncellemesi reddedilir, çünkü kişisel verilerinizin nereye postalanacağını liste belirler. Bunu bekliyorsanız (büyük ama meşru bir güncelleme de buna girer) `delistd update-brokers --force` komutunu çalıştırın; web düğmesi asla zorlamaz.
+Kayıtların %20'sinden fazlasının e-posta adresi, kaldırma bağlantısı veya web sitesi değişen ya da eklenen veya kaldırılan bir aracı listesi güncellemesi reddedilir, çünkü kişisel verilerinizin nereye postalanacağını liste belirler. Bunu bekliyorsanız (büyük ama meşru bir güncelleme de buna girer) `delistd update --force` komutunu çalıştırın; web düğmesi asla zorlamaz.
 
 ## Kendi sildiğiniz hesaplar
 

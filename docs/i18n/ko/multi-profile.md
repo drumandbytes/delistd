@@ -55,7 +55,7 @@ profiles:
 
 ## CLI
 
-전역 `--profile <id>` 플래그는 `resolveProfile(cfg)`를 거치며 `send`, `status`, `monitor`, `pipeline`, `fill`, `confirm`, `mark-bounced`, `export`, `draft`, `mark-sent`에 적용됩니다. `profile list|add|edit|remove`는 항목을 관리합니다. 기존 설정에서 `init`을 다시 실행하면 `profile add`로 추가한 프로필이 유지되고, `default` 항목은 방금 다시 입력한 필드와 동기화된 상태로 유지됩니다.
+전역 `--profile <id>` 플래그는 `resolveProfile(cfg)`를 거치며 `send`, `monitor`, `pipeline`, `fill`, `confirm`, `bounces mark`, `export`, `draft`, `mark-sent`에 적용됩니다. `profile list|add|edit|remove`는 항목을 관리합니다. 기존 설정에서 `init`을 다시 실행하면 `profile add`로 추가한 프로필이 유지되고, `default` 항목은 방금 다시 입력한 필드와 동기화된 상태로 유지됩니다.
 
 ## 웹 UI
 

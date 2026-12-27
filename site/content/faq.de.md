@@ -81,7 +81,7 @@ Ja. Standardmäßig 450 pro gleitende 24 Stunden, gezählt für das gesamte Post
 
 ### Warum wurde ein Listen-Update abgelehnt?
 
-Ein Update der Broker-Liste, bei dem mehr als 20 % der Einträge ihre E-Mail-Adresse, ihren Opt-out-Link oder ihre Website geändert haben oder hinzugefügt oder entfernt wurden, wird abgelehnt, weil die Liste bestimmt, wohin Ihre personenbezogenen Daten gemailt werden. Wenn Sie das erwarten (auch ein großes legitimes Update zählt dazu), führen Sie `delistd update-brokers --force` aus; die Schaltfläche in der Weboberfläche erzwingt nie.
+Ein Update der Broker-Liste, bei dem mehr als 20 % der Einträge ihre E-Mail-Adresse, ihren Opt-out-Link oder ihre Website geändert haben oder hinzugefügt oder entfernt wurden, wird abgelehnt, weil die Liste bestimmt, wohin Ihre personenbezogenen Daten gemailt werden. Wenn Sie das erwarten (auch ein großes legitimes Update zählt dazu), führen Sie `delistd update --force` aus; die Schaltfläche in der Weboberfläche erzwingt nie.
 
 ## Konten, die Sie selbst löschen
 
