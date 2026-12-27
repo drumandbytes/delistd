@@ -21,15 +21,13 @@ const cfg = `profiles:
     first_name: Jane
     last_name: Doe
     email: jane@example.com
-    country: Latvia
+    country: LV
 email:
-  provider: smtp
   from: jane@example.com
   smtp:
     host: smtp.example.com
     port: 465
     username: jane@example.com
-    password: xxxxxxxxxxxxxxxx
     use_tls: true
 options:
   template: gdpr
