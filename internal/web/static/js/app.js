@@ -37,12 +37,14 @@
 
         const menu = document.querySelector('.mobile-menu');
         if (menu) {
-            menu.addEventListener('click', () => {
-                const nav = document.getElementById('mobile-nav');
-                const wasOpen = !nav.classList.contains('hidden');
-                nav.classList.toggle('hidden');
-                menu.setAttribute('aria-expanded', String(!wasOpen));
-            });
+            const nav = document.getElementById('mobile-nav');
+            const setOpen = (open) => {
+                nav.classList.toggle('hidden', !open);
+                menu.setAttribute('aria-expanded', String(open));
+            };
+            menu.addEventListener('click', () => setOpen(nav.classList.contains('hidden')));
+            // the button is hidden once the links fit the bar (rotation, split view)
+            window.addEventListener('resize', () => { if (!menu.offsetParent) setOpen(false); });
         }
 
         document.querySelectorAll('select[data-autosubmit]').forEach((sel) =>
@@ -96,7 +98,7 @@
         const text = document.getElementById('global-job-indicator-text');
         if (!el || !text) return;
         const running = job && job.status === 'running';
-        if (running) text.textContent = t('Sending {}/{}', job.sent + job.failed, job.total);
+        if (running) text.textContent = el.title = t('Sending {}/{}', job.sent + job.failed, job.total);
         el.classList.toggle('hidden', !running);
         el.classList.toggle('flex', running);
     }

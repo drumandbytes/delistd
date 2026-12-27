@@ -137,15 +137,15 @@
                         {{range .Options}}<option value="{{.Value}}"{{if .Selected}} selected{{end}}>{{.Label}}</option>{{end}}
                     </select>
                     {{end}}
-                    <label class="cursor-pointer flex gap-2 items-center select-none text-secondary text-sm whitespace-nowrap">
+                    <label class="cursor-pointer flex gap-2 items-center select-none text-secondary text-sm">
                         <input type="checkbox" name="missing_email" value="true"{{if .MissingEmail}} checked{{end}}>
                         Missing email only
                     </label>
-                    <label class="cursor-pointer flex gap-2 items-center select-none text-secondary text-sm whitespace-nowrap">
+                    <label class="cursor-pointer flex gap-2 items-center select-none text-secondary text-sm">
                         <input type="checkbox" name="show_excluded" value="true"{{if .ShowExcluded}} checked{{end}}>
                         Show excluded
                     </label>
-                    <label class="cursor-pointer flex gap-2 items-center select-none text-secondary text-sm whitespace-nowrap" title="Also list brokers that only handle countries other than your profile's. Send to All ignores this.">
+                    <label class="cursor-pointer flex gap-2 items-center select-none text-secondary text-sm" title="Also list brokers that only handle countries other than your profile's. Send to All ignores this.">
                         <input type="checkbox" name="all_countries" value="true"{{if .AllCountries}} checked{{end}}>
                         Include other countries
                     </label>
