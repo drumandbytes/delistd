@@ -49,8 +49,8 @@ func (v vendor) state(id int) reviewed {
 	return r
 }
 
-// check returns one report line per vendor that needs a look and updates only
-// those in seen, so a change that needs no action does not open an empty PR.
+// check returns one report line per vendor that needs a look. It updates seen
+// only for those, so other changes don't open an empty PR.
 func check(seen map[string]reviewed, vendors map[string]vendor, emailed map[string]bool) []string {
 	var out []string
 	for _, id := range slices.Sorted(maps.Keys(seen)) {
@@ -90,18 +90,21 @@ func check(seen map[string]reviewed, vendors map[string]vendor, emailed map[stri
 	return out
 }
 
+const (
+	brokersPath = "data/brokers.yaml"
+	seenPath    = "scripts/iab-check/vendors.json"
+)
+
 func main() {
 	gvl := flag.String("gvl", "https://vendor-list.consensu.org/v3/vendor-list.json", "vendor list URL or file")
-	brokers := flag.String("brokers", "data/brokers.yaml", "broker list")
-	seenPath := flag.String("seen", "scripts/iab-check/vendors.json", "last reviewed state, updated in place")
 	flag.Parse()
-	if err := run(*gvl, *brokers, *seenPath, os.Stdout); err != nil {
+	if err := run(*gvl); err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}
 }
 
-func run(gvl, brokersPath, seenPath string, out io.Writer) error {
+func run(gvl string) error {
 	raw, err := read(gvl)
 	if err != nil {
 		return err
@@ -132,18 +135,16 @@ func run(gvl, brokersPath, seenPath string, out io.Writer) error {
 		return fmt.Errorf("parsing %s: %w", seenPath, err)
 	}
 	for _, line := range check(seen, list.Vendors, emailed) {
-		if _, err := fmt.Fprintln(out, line); err != nil {
-			return err
-		}
+		fmt.Println(line)
 	}
-	out2, err := encode(seen)
+	out, err := encode(seen)
 	if err != nil {
 		return err
 	}
-	if bytes.Equal(out2, old) {
+	if bytes.Equal(out, old) {
 		return nil
 	}
-	return os.WriteFile(seenPath, out2, 0o600)
+	return os.WriteFile(seenPath, out, 0o600)
 }
 
 func encode(seen map[string]reviewed) ([]byte, error) {
