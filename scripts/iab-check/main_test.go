@@ -6,6 +6,7 @@ package main
 import (
 	"bytes"
 	"encoding/json"
+	"maps"
 	"os"
 	"strings"
 	"testing"
@@ -38,6 +39,28 @@ func TestCheck(t *testing.T) {
 	}
 	if again := check(seen, vendors, emailed); len(again) != 0 {
 		t.Errorf("second run reported %v", again)
+	}
+}
+
+// A change that needs no action must leave the file alone, or the weekly
+// workflow opens a PR with nothing to review.
+func TestCheckKeepsUnreportedState(t *testing.T) {
+	seen := map[string]reviewed{
+		"lost-not-emailed": {ID: 1, UserData: true},
+		"gained-emailed":   {ID: 2},
+	}
+	want := maps.Clone(seen)
+	vendors := map[string]vendor{
+		"1": {DataDeclaration: []int{3}},
+		"2": {DataDeclaration: []int{7}},
+	}
+	emailed := map[string]bool{"lost-not-emailed": false, "gained-emailed": true}
+
+	if got := check(seen, vendors, emailed); len(got) != 0 {
+		t.Errorf("reported %v", got)
+	}
+	if !maps.Equal(seen, want) {
+		t.Errorf("seen changed without a report: %v", seen)
 	}
 }
 
