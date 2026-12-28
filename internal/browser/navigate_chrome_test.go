@@ -74,17 +74,17 @@ const optOutForm = `<html><body><form method="post" action="/">
 <input type="text" id="zz" placeholder="Your city">
 <button type="submit">Submit</button></form></body></html>`
 
-// chromeBrowser is requireChrome with the full profile and the test
-// server's host allowed.
+// chromeBrowser is requireChrome with the given config, a fuller profile and
+// the test server's host allowed.
 func chromeBrowser(t *testing.T, cfg BrowserConfig) *Browser {
 	t.Helper()
-	requireChrome(t).Close()
 	p := &config.Profile{FirstName: "Test", LastName: "User", Email: "test@example.com", State: "CA", City: "Sacramento"}
 	b, err := New(cfg, p, []string{"127.0.0.1"})
 	if err != nil {
 		t.Fatal(err)
 	}
 	t.Cleanup(b.Close)
+	startOrSkip(t, b)
 	return b
 }
 
@@ -193,10 +193,8 @@ func TestNavigateAndFillBlockingCaptcha(t *testing.T) {
 		t.Error("no screenshot of the CAPTCHA gate")
 	}
 
-	cfg = chromeConfig(t)
-	cfg.WaitForUser = true
-	cfg.WaitCallback = func() error { return errors.New("user pressed q") }
-	b = chromeBrowser(t, cfg)
+	b.config.WaitForUser = true
+	b.config.WaitCallback = func() error { return errors.New("user pressed q") }
 	if res, err := b.NavigateAndFill(newOptOutSite(t, gate).URL, "acme", true); err == nil || !strings.Contains(res.ErrorMessage, "user cancelled") {
 		t.Errorf("cancelled wait: %+v, %v", res, err)
 	}
@@ -216,11 +214,9 @@ func TestNavigateAndFillFormCaptcha(t *testing.T) {
 	}
 
 	// With --wait, the user solves it and the form is submitted.
-	cfg := chromeConfig(t)
-	cfg.WaitForUser = true
 	solved := false
-	cfg.WaitCallback = func() error { solved = true; return nil }
-	b = chromeBrowser(t, cfg)
+	b.config.WaitForUser = true
+	b.config.WaitCallback = func() error { solved = true; return nil }
 	site := newOptOutSite(t, captchaForm)
 	res, err = b.NavigateAndFill(site.URL, "acme", true)
 	if err != nil || !solved || !res.Success || !res.SubmitAttempted {
@@ -230,8 +226,7 @@ func TestNavigateAndFillFormCaptcha(t *testing.T) {
 		t.Errorf("submitted form = %v", site.form())
 	}
 
-	cfg.WaitCallback = func() error { return errors.New("gave up") }
-	b = chromeBrowser(t, cfg)
+	b.config.WaitCallback = func() error { return errors.New("gave up") }
 	if res, err := b.NavigateAndFill(newOptOutSite(t, captchaForm).URL, "acme", true); err == nil || !strings.Contains(res.ErrorMessage, "user cancelled") {
 		t.Errorf("cancelled form captcha: %+v, %v", res, err)
 	}

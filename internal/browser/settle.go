@@ -23,8 +23,9 @@ const settleJS = `new Promise(function(resolve) {
 	setTimeout(done, %d);
 })`
 
-// quietPeriod is how long the page must hold still to count as settled.
-const quietPeriod = 700 * time.Millisecond
+// quietPeriod is how long the page must hold still to count as settled. A
+// variable so tests can shorten it: their fixture pages change at once or never.
+var quietPeriod = 700 * time.Millisecond
 
 // settle waits for the page to stop changing, at most limit. Scripts and
 // late requests that fill in a form or a result page used to be waited for

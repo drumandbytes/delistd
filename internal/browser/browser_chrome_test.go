@@ -121,8 +121,8 @@ func init() {
 	}
 }
 
-// requireChrome probes with a trivial navigation (Chrome launches lazily on the
-// first Run) and skips the test when no browser can start.
+// requireChrome returns a Browser with Chrome running, and skips the test when
+// no browser can start.
 func requireChrome(t *testing.T) *Browser {
 	t.Helper()
 
@@ -136,22 +136,33 @@ func requireChrome(t *testing.T) *Browser {
 
 	b, err := New(cfg, testProfile(), nil)
 	if err != nil {
-		t.Skipf("browser.New failed, skipping Chrome-dependent test: %v", err)
+		t.Fatal(err)
 	}
-
-	// Start Chrome on b.ctx itself: cancelling the context of the first Run
-	// closes the browser.
-	if err := chromedp.Do(b.ctx, chromedp.Navigate("about:blank")); err != nil {
-		b.Close()
-		// GitHub's runners ship Chrome: there a missing browser is a broken
-		// setup, not a reason to quietly skip the browser tests.
-		if os.Getenv("GITHUB_ACTIONS") == "true" {
-			t.Fatalf("Chrome unavailable in CI: %v", err)
-		}
-		t.Skipf("no usable Chrome/Chromium binary in this environment, skipping: %v", err)
-	}
-
+	startOrSkip(t, b)
 	return b
+}
+
+// startOrSkip starts b's Chrome. On GitHub's runners, which ship Chrome, a
+// launch that fails is tried again (macOS sometimes kills the first one) and
+// then fails the test: a missing browser there is a broken setup, not a reason
+// to skip.
+func startOrSkip(t *testing.T, b *Browser) {
+	t.Helper()
+	ci := os.Getenv("GITHUB_ACTIONS") == "true"
+	err := b.start()
+	for attempt := 1; ci && err != nil && attempt < 3; attempt++ {
+		t.Logf("Chrome start attempt %d: %v", attempt, err)
+		b.restartChrome()
+		err = b.start()
+	}
+	if err == nil {
+		return
+	}
+	b.Close()
+	if ci {
+		t.Fatalf("Chrome unavailable in CI: %v", err)
+	}
+	t.Skipf("no usable Chrome/Chromium binary in this environment, skipping: %v", err)
 }
 
 // End to end: a button with no submit-ish selector but matching text gets clicked.
