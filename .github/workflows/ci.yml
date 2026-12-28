@@ -17,8 +17,11 @@ permissions:
 
 jobs:
   # What did this PR touch? `code` is anything the Go build, tests or shipped
-  # binary depend on; `site` is the website, docs and their build scripts; `workflows` is the workflow files. A
-  # change to this file counts as both, so editing the gates re-tests everything.
+  # binary depend on; `platform` is the part of it that can behave differently per
+  # OS, so a broker-list or script change is tested on Linux only; `site` is the
+  # website, docs and their build scripts; `workflows` is the workflow files. A
+  # change to this file counts as all of them, so editing the gates re-tests
+  # everything.
   # Any error falls back to running everything.
   changes:
     name: Changed paths
@@ -26,6 +29,7 @@ jobs:
     timeout-minutes: 5
     outputs:
       code: ${{ steps.diff.outputs.code }}
+      platform: ${{ steps.diff.outputs.platform }}
       site: ${{ steps.diff.outputs.site }}
       workflows: ${{ steps.diff.outputs.workflows }}
     steps:
@@ -41,6 +45,7 @@ jobs:
           hit() { grep -qE "$1" <<<"$files" && echo true || echo false; }
           {
             echo "code=$(hit '^(cmd|internal|data|scripts)/|^(go\.mod|go\.sum|codecov\.yml|mise\.toml|\.github/workflows/ci\.yml)$')"
+            echo "platform=$(hit '^(cmd|internal)/|^(go\.mod|go\.sum|\.github/workflows/ci\.yml)$')"
             echo "site=$(hit '^(site|docs)/|^\.github/workflows/ci\.yml$')"
             echo "workflows=$(hit '^\.github/(workflows/|actions/|(zizmor|actionlint)\.ya?ml$)')"
           } | tee -a "$GITHUB_OUTPUT"
@@ -134,9 +139,17 @@ jobs:
   # axe-core (WCAG 2.2 A/AA, light and dark) over the website and the web UI
   # running against fictional seed data. See scripts/a11y/run.sh.
   a11y:
-    name: Accessibility
+    name: Accessibility (${{ matrix.check }})
     needs: changes
     if: needs.changes.outputs.code == 'true' || needs.changes.outputs.site == 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - check: axe
+            script: run.sh
+          - check: layout
+            script: overflow.sh
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -157,8 +170,7 @@ jobs:
         with:
           node-version: "26"
 
-      - run: scripts/a11y/run.sh
-      - run: scripts/a11y/overflow.sh
+      - run: scripts/a11y/${{ matrix.script }}
 
   # second MCP client (Inspector CLI + TS SDK, independent of the Go SDK) against
   # `delistd mcp --demo`: tools/list matches the golden file, demo calls work, an
@@ -167,7 +179,7 @@ jobs:
   mcp-interop:
     name: MCP interop
     needs: changes
-    if: needs.changes.outputs.code == 'true'
+    if: needs.changes.outputs.platform == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -202,7 +214,7 @@ jobs:
   fuzz:
     name: Fuzz untrusted input
     needs: changes
-    if: needs.changes.outputs.code == 'true'
+    if: needs.changes.outputs.platform == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -226,7 +238,7 @@ jobs:
   cross-platform:
     name: Test on ${{ matrix.os }}
     needs: changes
-    if: needs.changes.outputs.code == 'true'
+    if: needs.changes.outputs.platform == 'true'
     strategy:
       fail-fast: false
       matrix:
