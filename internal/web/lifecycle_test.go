@@ -7,6 +7,9 @@ import (
 	"context"
 	"net"
 	"net/http"
+	"os"
+	"path/filepath"
+	"runtime"
 	"strconv"
 	"strings"
 	"sync"
@@ -96,6 +99,26 @@ func TestStartPortInUse(t *testing.T) {
 	s.port = ln.Addr().(*net.TCPAddr).Port
 	if err := s.Start(); err == nil || !strings.Contains(err.Error(), "server error") {
 		t.Errorf("Start on a taken port = %v", err)
+	}
+}
+
+func TestNoBrowserEnvStopsTheLaunch(t *testing.T) {
+	if runtime.GOOS == "windows" {
+		t.Skip("the fake opener is a shell script")
+	}
+	dir := t.TempDir()
+	ran := filepath.Join(dir, "ran")
+	for _, name := range []string{"open", "xdg-open"} {
+		if err := os.WriteFile(filepath.Join(dir, name), []byte("#!/bin/sh\n: > '"+ran+"'\n"), 0o700); err != nil { //nolint:gosec // must be executable
+			t.Fatal(err)
+		}
+	}
+	t.Setenv("PATH", dir)
+	t.Setenv(NoBrowserEnv, "1")
+	OpenBrowser("http://localhost:1")
+	time.Sleep(200 * time.Millisecond)
+	if _, err := os.Stat(ran); err == nil {
+		t.Fatal("a browser was opened although " + NoBrowserEnv + " is set")
 	}
 }
 

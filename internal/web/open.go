@@ -4,14 +4,23 @@
 package web
 
 import (
+	"os"
 	"os/exec"
 	"runtime"
 )
+
+// NoBrowserEnv stops serve opening a browser. Scripts that run it with a throwaway
+// HOME must set it: a browser started from there inherits that HOME, cannot find its
+// Keychain key on macOS and deletes every cookie in the real profile.
+const NoBrowserEnv = "DELISTD_NO_BROWSER"
 
 // OpenBrowser opens url in the default browser. Tests replace it.
 //
 //nolint:gosec // fixed opener per OS; the URL is our own listen address
 var OpenBrowser = func(url string) {
+	if os.Getenv(NoBrowserEnv) != "" {
+		return
+	}
 	if name, args := browserCommand(runtime.GOOS, url); name != "" {
 		_ = exec.Command(name, args...).Start()
 	}

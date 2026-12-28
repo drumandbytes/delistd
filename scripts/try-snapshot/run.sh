@@ -3,6 +3,7 @@
 # SPDX-License-Identifier: MIT
 # Rebuild site/static/try from a fresh fictional account. Never touches ~/.delistd.
 set -euo pipefail
+export DELISTD_NO_BROWSER=1
 cd "$(dirname "$0")/../.."
 tmp=$(mktemp -d)
 port=8098
