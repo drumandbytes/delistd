@@ -64,8 +64,39 @@ func markupSource(t *testing.T) string {
 	return sb.String()
 }
 
+// classUsed looks for class as a whole name. Plain search: a regexp per class
+// over all the markup took over a minute under -race.
 func classUsed(src, class string) bool {
-	return regexp.MustCompile(`(?:^|[^\w-])` + regexp.QuoteMeta(class) + `(?:$|[^\w-])`).MatchString(src)
+	for from := 0; ; {
+		i := strings.Index(src[from:], class)
+		if i < 0 {
+			return false
+		}
+		start := from + i
+		end := start + len(class)
+		if (start == 0 || !classByte(src[start-1])) && (end == len(src) || !classByte(src[end])) {
+			return true
+		}
+		from = start + 1
+	}
+}
+
+func classByte(b byte) bool {
+	return b == '-' || b == '_' || '0' <= b && b <= '9' || 'a' <= b && b <= 'z' || 'A' <= b && b <= 'Z'
+}
+
+func TestClassUsedMatchesWholeNames(t *testing.T) {
+	for _, tc := range []struct {
+		src  string
+		want bool
+	}{
+		{"btn", true}, {`class="a btn b"`, true}, {"x.btn:hover", true}, {"btn-lg my-btn btn", true},
+		{"btn-lg", false}, {"my-btn", false}, {"btn_x", false}, {"btns", false}, {"", false},
+	} {
+		if got := classUsed(tc.src, "btn"); got != tc.want {
+			t.Errorf("classUsed(%q, btn) = %v, want %v", tc.src, got, tc.want)
+		}
+	}
 }
 
 // A utility class a template uses must have a rule: without one the element

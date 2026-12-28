@@ -33,9 +33,15 @@ const secretPrefix = "enc:v1:"
 // needed and kept in memory for the life of the process.
 const (
 	secretPrefixV2 = "enc:v2:"
-	pbkdf2Rounds   = 600_000
 	saltSize       = 16
+	fullKDFRounds  = 600_000
 )
+
+var pbkdf2Rounds = fullKDFRounds
+
+// WeakenKDFForTests makes passphrase keys cheap to derive. Call it only from a
+// test package's init: deliberately slow hashing took minutes under -race.
+func WeakenKDFForTests() { pbkdf2Rounds = 1000 }
 
 // machineID returns a stable per-machine identifier. Read once per process:
 // on macOS that is an ioreg subprocess, and every stored password asks for it.

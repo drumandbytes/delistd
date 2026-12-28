@@ -134,10 +134,13 @@ func TestJSDataHooksExistInMarkup(t *testing.T) {
 	for _, src := range jsSources(t) {
 		markup.WriteString(src)
 	}
-	all := markup.String()
+	emitted := map[string]bool{}
+	for _, m := range regexp.MustCompile(`(?:^|[^\[])data-([a-z][a-z0-9-]*)`).FindAllStringSubmatch(markup.String(), -1) {
+		emitted[m[1]] = true
+	}
 	for name, src := range jsSources(t) {
 		for _, m := range jsHook.FindAllStringSubmatch(src, -1) {
-			if !regexp.MustCompile(`(^|[^\[])data-` + m[1] + `\b`).MatchString(all) {
+			if !emitted[m[1]] {
 				t.Errorf("%s binds to [data-%s] but no template or handler emits it", name, m[1])
 			}
 		}
