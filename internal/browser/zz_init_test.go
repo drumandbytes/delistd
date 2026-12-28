@@ -3,5 +3,9 @@
 
 package browser
 
-// the fixtures are plain-http httptest servers
-func init() { plainHTTPOK = true }
+import "time"
+
+func init() {
+	plainHTTPOK = true // the fixtures are plain-http httptest servers
+	quietPeriod = 100 * time.Millisecond
+}

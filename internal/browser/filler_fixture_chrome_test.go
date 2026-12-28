@@ -60,7 +60,6 @@ func fillerProfiles() map[string]*config.Profile {
 }
 
 func TestFillerMatchesRecordedBehaviour(t *testing.T) {
-	requireChrome(t).Close()
 	got := map[string]fillerOutcome{}
 	var names []string
 	for p := range fillerPages {
@@ -69,11 +68,13 @@ func TestFillerMatchesRecordedBehaviour(t *testing.T) {
 	sort.Strings(names)
 	for pname, profile := range fillerProfiles() {
 		cfg := chromeConfig(t)
+		cfg.ScreenshotDir = "" // not checked here, and two per page add up
 		b, err := New(cfg, profile, []string{"127.0.0.1"})
 		if err != nil {
 			t.Fatal(err)
 		}
 		t.Cleanup(b.Close)
+		startOrSkip(t, b)
 		for _, page := range names {
 			site := newOptOutSite(t, fillerPages[page])
 			res, err := b.NavigateAndFill(site.URL, "acme", true)
