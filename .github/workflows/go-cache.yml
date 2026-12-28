@@ -1,0 +1,46 @@
+name: Go cache
+
+# A pull request can read caches saved on main but not those of another PR, and
+# nothing else on main runs Go on these platforms. Without this every PR starts
+# cold and saves its own copy, which filled the repository's 10 GB of cache.
+# setup-go saves under a key made from go.mod, so a run that finds the cache
+# has nothing to do.
+
+on:
+  push:
+    branches: [main]
+    paths: [go.mod, .github/workflows/go-cache.yml]
+  schedule:
+    - cron: "43 5 * * 1,4" # rebuild it if it was evicted
+  workflow_dispatch:
+
+concurrency:
+  group: go-cache
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  warm:
+    name: Warm ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        # the same list as cross-platform in ci.yml
+        os: [ubuntu-24.04-arm, macos-latest, macos-15-intel, windows-latest, windows-11-arm]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-go@v7
+        id: go
+        with:
+          go-version-file: go.mod
+
+      # compiles the tests too, without running any
+      - if: steps.go.outputs.cache-hit != 'true'
+        run: go test -run "^$" ./...
