@@ -5,6 +5,9 @@ name: Go cache
 # cold and saves its own copy, which filled the repository's 10 GB of cache.
 # setup-go saves under a key made from go.mod, so a run that finds the cache
 # has nothing to do.
+#
+# Caches cannot be overwritten, so the prune job then deletes the outdated ones:
+# GitHub only does that after 7 days without use or once the 10 GB are full.
 
 on:
   push:
@@ -44,3 +47,49 @@ jobs:
       # compiles the tests too, without running any
       - if: steps.go.outputs.cache-hit != 'true'
         run: go test -run "^$" ./...
+
+  # The race job in ci.yml restores this by the same path and key.
+  warm-race:
+    name: Warm race detector
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-go@v7
+        id: go
+        with:
+          go-version-file: go.mod
+          cache: false
+
+      - uses: actions/cache@v6
+        id: cache
+        with:
+          path: |
+            ~/.cache/go-build
+            ~/go/pkg/mod
+          key: go-race-${{ runner.os }}-${{ runner.arch }}-${{ steps.go.outputs.go-version }}-${{ hashFiles('go.mod') }}
+
+      - if: steps.cache.outputs.cache-hit != 'true'
+        run: go test -race -run "^$" ./...
+
+  prune:
+    name: Delete outdated caches
+    needs: [warm, warm-race] # never leave a platform without a cache
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: write # delete caches
+      contents: read
+      pull-requests: read # which PRs are open
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - run: scripts/prune-caches.sh --delete
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GO_MOD_HASH: ${{ hashFiles('go.mod') }} # the Go cache keys end with this

@@ -54,8 +54,51 @@ jobs:
     needs: changes
     if: needs.changes.outputs.code == 'true'
     uses: drumandbytes/reusable-actions/.github/workflows/go-ci.yml@v1
-    with:
-      test-race: true
+
+  # Every package under the race detector. The two slowest get a runner each;
+  # `rest` takes whatever the others do not name, so a new package cannot be missed.
+  race:
+    name: Race detector (${{ matrix.shard }})
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - shard: inbox
+            packages: /internal/inbox$
+          - shard: web
+            packages: /internal/web$
+          - shard: rest
+            packages: /internal/(inbox|web)$
+            invert: "true"
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-go@v7
+        id: go
+        with:
+          go-version-file: go.mod
+          cache: false # it holds no race-detector builds; go-cache.yml saves this one
+
+      - uses: actions/cache/restore@v6
+        with:
+          path: |
+            ~/.cache/go-build
+            ~/go/pkg/mod
+          key: go-race-${{ runner.os }}-${{ runner.arch }}-${{ steps.go.outputs.go-version }}-${{ hashFiles('go.mod') }}
+
+      - name: Test
+        env:
+          PACKAGES: ${{ matrix.packages }}
+          INVERT: ${{ matrix.invert }}
+        run: |
+          go list ./... | grep ${INVERT:+-v} -E "$PACKAGES" > "$RUNNER_TEMP/packages"
+          xargs go test -race < "$RUNNER_TEMP/packages"
 
   zizmor:
     needs: changes
@@ -148,8 +191,12 @@ jobs:
         include:
           - check: axe
             script: run.sh
-          - check: layout
+          - check: layout 1/2
             script: overflow.sh
+            shard: 1/2
+          - check: layout 2/2
+            script: overflow.sh
+            shard: 2/2
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -171,6 +218,8 @@ jobs:
           node-version: "26"
 
       - run: scripts/a11y/${{ matrix.script }}
+        env:
+          SHARD: ${{ matrix.shard || '1/1' }}
 
   # second MCP client (Inspector CLI + TS SDK, independent of the Go SDK) against
   # `delistd mcp --demo`: tools/list matches the golden file, demo calls work, an
@@ -205,16 +254,21 @@ jobs:
         working-directory: scripts/mcp-interop
         run: node smoke.mjs "$RUNNER_TEMP/delistd"
 
-  # The shared go-ci job covers Linux amd64. Release binaries also ship for
-  # macOS, Windows and Linux arm64, so run the tests there too (no -race:
-  # that needs cgo, and the release builds don't use it).
   # Dynamic analysis of the code that reads untrusted input: 30 seconds of Go
   # fuzzing on each target. A failure leaves the input in testdata/fuzz;
   # commit it so the ordinary tests keep checking it.
   fuzz:
-    name: Fuzz untrusted input
+    name: Fuzz (${{ matrix.target }})
     needs: changes
     if: needs.changes.outputs.platform == 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { target: reply classifier, package: inbox, func: FuzzClassifyResponse }
+          - { target: broker list parser, package: broker, func: FuzzParse }
+          - { target: broker address check, package: broker, func: FuzzIsValidEmail }
+          - { target: redirect guard, package: web, func: FuzzLocalPath }
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -226,23 +280,28 @@ jobs:
         with:
           go-version-file: go.mod
 
-      - name: Reply classifier
-        run: go test ./internal/inbox -run '^$' -fuzz '^FuzzClassifyResponse$' -fuzztime 30s
-      - name: Broker list parser
-        run: go test ./internal/broker -run '^$' -fuzz '^FuzzParse$' -fuzztime 30s
-      - name: Broker address check
-        run: go test ./internal/broker -run '^$' -fuzz '^FuzzIsValidEmail$' -fuzztime 30s
-      - name: Redirect guard
-        run: go test ./internal/web -run '^$' -fuzz '^FuzzLocalPath$' -fuzztime 30s
+      - env:
+          PACKAGE: ${{ matrix.package }}
+          FUNC: ${{ matrix.func }}
+        run: go test "./internal/$PACKAGE" -run '^$' -fuzz "^$FUNC\$" -fuzztime 30s
 
+  # The shared go-ci job covers Linux amd64. Release binaries also ship for
+  # macOS, Windows and Linux arm64, so run the tests there too (no -race:
+  # that needs cgo, and the release builds don't use it). On the three slowest
+  # the browser tests get their own runner. At most 5 macOS jobs run at once
+  # across the organisation, so split those sparingly.
   cross-platform:
-    name: Test on ${{ matrix.os }}
+    name: Test on ${{ matrix.os }}${{ matrix.shard && format(' ({0})', matrix.shard) }}
     needs: changes
     if: needs.changes.outputs.platform == 'true'
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04-arm, macos-latest, macos-15-intel, windows-latest, windows-11-arm]
+        os: [macos-15-intel, windows-latest, windows-11-arm]
+        shard: [browser, rest]
+        include:
+          - os: ubuntu-24.04-arm
+          - os: macos-latest
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     steps:
@@ -266,7 +325,16 @@ jobs:
 
       - run: go build ./...
 
-      - run: go test ./...
+      - name: Test
+        shell: bash
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          case "$SHARD" in
+            browser) go test ./internal/browser ;;
+            rest) go list ./... | grep -v '/internal/browser$' | xargs go test ;;
+            *) go test ./... ;;
+          esac
 
   vulncheck:
     name: govulncheck
@@ -313,7 +381,7 @@ jobs:
   required-checks-passed:
     name: Required checks passed
     runs-on: ubuntu-latest
-    needs: [changes, ci, zizmor, actionlint, coverage, fuzz, site, a11y, mcp-interop, cross-platform, vulncheck, commit-lint]
+    needs: [changes, ci, race, zizmor, actionlint, coverage, fuzz, site, a11y, mcp-interop, cross-platform, vulncheck, commit-lint]
     if: always()
     steps:
       - if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
