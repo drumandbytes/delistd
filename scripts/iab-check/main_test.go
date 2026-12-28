@@ -42,8 +42,7 @@ func TestCheck(t *testing.T) {
 	}
 }
 
-// A change that needs no action must leave the file alone, or the weekly
-// workflow opens a PR with nothing to review.
+// Unreported changes must not touch the file: any rewrite opens a PR.
 func TestCheckKeepsUnreportedState(t *testing.T) {
 	seen := map[string]reviewed{
 		"lost-not-emailed": {ID: 1, UserData: true},

@@ -2,7 +2,7 @@ name: Broker audit
 
 # Weekly check of each broker's mail domain and website. `--fix` clears
 # dead emails; a PR opens only if data/brokers.yaml changed. A second PR opens
-# when the IAB vendor list changed for a broker on it.
+# when an IAB vendor list change needs a review.
 
 on:
   schedule:
