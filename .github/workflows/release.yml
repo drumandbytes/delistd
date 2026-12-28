@@ -187,5 +187,5 @@ jobs:
           docker pull --platform "$PLATFORM" "$image"
           out=$(docker run --rm --platform "$PLATFORM" "$image" --version)
           echo "$out"
-          echo "$out" | grep -q "${TAG#v}" || { echo "version output does not mention ${TAG#v}"; exit 1; }
+          grep -qF "${TAG#v}" <<<"$out" || { echo "version output does not mention ${TAG#v}"; exit 1; }
           docker run --rm --platform "$PLATFORM" "$image" validate-brokers

@@ -33,7 +33,7 @@ chmod +x "$bin" 2>/dev/null || true
 
 out=$("$bin" --version)
 echo "$out"
-echo "$out" | grep -q "$version" || { echo "version output does not mention $version"; exit 1; }
+grep -qF "$version" <<<"$out" || { echo "version output does not mention $version"; exit 1; }
 "$bin" --help >/dev/null
 "$bin" validate-brokers
 echo "ok: $asset"
