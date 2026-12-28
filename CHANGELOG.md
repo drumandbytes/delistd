@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.9.3](https://github.com/drumandbytes/delistd/compare/v3.9.2...v3.9.3) (2026-12-28)
+
+
+### Bug Fixes
+
+* **audit:** stop opening IAB review PRs that have nothing to review ([3e02aeb](https://github.com/drumandbytes/delistd/commit/3e02aeb2c27b9ddbb35941ad07a5ac1013c8ff3f))
+* **brokers:** mark Thunder Monetization as global and correct its note ([2954308](https://github.com/drumandbytes/delistd/commit/29543086acf66017eec155b0738dfefb56362dbe))
+
 ## [3.9.2](https://github.com/drumandbytes/delistd/compare/v3.9.1...v3.9.2) (2026-12-28)
 
 
