@@ -21,6 +21,7 @@ func TestMain(m *testing.M) {
 		main()
 		os.Exit(0)
 	}
+	formPause, linkPause = time.Millisecond, time.Millisecond
 	os.Exit(m.Run())
 }
 

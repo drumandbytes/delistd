@@ -33,6 +33,8 @@ var newFormBrowser = func(cfg browser.BrowserConfig, p *config.Profile, domains 
 	return browser.New(cfg, p, domains)
 }
 
+var formPause = 2 * time.Second // between forms, to be gentle with the brokers; tests shorten it
+
 func fillCmd() *cobra.Command {
 	var brokerID string
 	var formURL string
@@ -168,7 +170,7 @@ func runFill(brokerID, formURL string, headless, headlessFlagSet, autoSubmit boo
 		reportFill(store, brokerDB, activeProfile, form, result)
 		fmt.Println()
 		if i < len(forms)-1 {
-			time.Sleep(2 * time.Second) // be gentle with the brokers
+			time.Sleep(formPause)
 		}
 	}
 

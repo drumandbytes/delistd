@@ -14,6 +14,8 @@ import (
 	"github.com/spf13/cobra"
 )
 
+var linkPause = time.Second // between links, to be gentle with the broker; tests shorten it
+
 func confirmCmd() *cobra.Command {
 	var confirmURL string
 	var brokerID string
@@ -117,7 +119,7 @@ func runConfirm(confirmURL, brokerID string, pending, validateDomain, dryRun boo
 		}
 		fmt.Println()
 		if i < len(links)-1 && !dryRun {
-			time.Sleep(time.Second) // be gentle with the broker
+			time.Sleep(linkPause)
 		}
 	}
 
