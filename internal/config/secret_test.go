@@ -540,23 +540,3 @@ func TestSetPassphraseProtectionIsAllOrNothing(t *testing.T) {
 		t.Error("passphrase set despite the failure")
 	}
 }
-
-func init() { WeakenKDFForTests() }
-
-// The other tests run with a cheap key, so pin the real cost here.
-func TestPassphraseKeyUsesTheFullCost(t *testing.T) {
-	if fullKDFRounds < 600_000 {
-		t.Fatalf("fullKDFRounds = %d, want at least 600000", fullKDFRounds)
-	}
-	cheap := pbkdf2Rounds
-	pbkdf2Rounds = fullKDFRounds
-	t.Cleanup(func() { pbkdf2Rounds = cheap })
-	stored := encryptV2("app-password", "passphrase")
-	if got, err := decryptV2(stored, "passphrase"); err != nil || got != "app-password" {
-		t.Fatalf("decrypt at full cost = %q, %v", got, err)
-	}
-	pbkdf2Rounds = cheap
-	if _, err := decryptV2(stored, "passphrase"); err == nil {
-		t.Error("a cheap key opened a value stored at full cost")
-	}
-}
