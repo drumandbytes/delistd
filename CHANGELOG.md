@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.9.1](https://github.com/drumandbytes/delistd/compare/v3.9.0...v3.9.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* **brokers:** remove Happydemics and stop emailing 24 ad vendors that hold no names or emails ([4ce1321](https://github.com/drumandbytes/delistd/commit/4ce13212a3237d005dd05f4386ddca1e73706266))
+
 ## [3.9.0](https://github.com/drumandbytes/delistd/compare/v3.8.4...v3.9.0) (2026-12-27)
 
 
