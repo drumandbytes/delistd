@@ -25,7 +25,7 @@ Registry registration proves broker status, so only the channel is missing.
 
 ## Not added on purpose
 
-Phone carriers (13: an opt-out of data sharing, not erasure), about 129 account platforms (belong in `data/social.yaml`), 16 China/Hong Kong/Taiwan services (outside the current focus), JJGarrett Holdings (its policy says it does not sell), and Disco and WINR (cookie sharing only).
+Phone carriers (13: an opt-out of data sharing, not erasure), about 129 account platforms (belong in `data/social.yaml`), 16 China/Hong Kong/Taiwan services (outside the current focus), JJGarrett Holdings (its policy says it does not sell), Disco and WINR (cookie sharing only), and Happydemics (ad-effectiveness surveys; added 2026-12-22 and removed 2026-12-28 after its data protection officer wrote that it is not a data broker, and its policy names contact details only for website visitors and leads).
 
 ## Other sources checked (2026-12-21)
 
