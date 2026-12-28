@@ -84,12 +84,10 @@ func checkGoldenCase(i int, c goldenCase) (problems []string) {
 	fail := func(format string, args ...any) {
 		problems = append(problems, fmt.Sprintf("case %d (%q / %q): "+format, append([]any{i, in.Subject, in.Body}, args...)...))
 	}
-	got := ClassifyResponse(&Email{From: in.From, FromName: in.FromName, FromDomain: in.FromDomain, Subject: in.Subject, Body: in.Body, HTMLBody: in.HTMLBody})
-	subject, content := emailText(&Email{Subject: in.Subject, Body: in.Body, HTMLBody: in.HTMLBody})
-	_, top, runnerUp := scoreReply(subject, content, got.URLs).top()
-	viaScoring := slices.Contains(scored[:], got.Type) && got.Confidence < 1 // not a test email
+	got, p := classify(&Email{From: in.From, FromName: in.FromName, FromDomain: in.FromDomain, Subject: in.Subject, Body: in.Body, HTMLBody: in.HTMLBody})
+	_, top, runnerUp := p.top() // no points when the reply was settled before scoring
 	switch o := c.Out; {
-	case viaScoring && top > 0 && top == runnerUp:
+	case top > 0 && top == runnerUp:
 		if !got.NeedsReview {
 			fail("tie on %d points not sent to review (type %s)", top, got.Type)
 		}

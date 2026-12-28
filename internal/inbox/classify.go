@@ -118,6 +118,13 @@ func scoreReply(subject, content string, urls ExtractedURLs) points {
 
 // ClassifyResponse decides what a reply from a broker amounts to.
 func ClassifyResponse(email *Email) ClassifiedResponse {
+	res, _ := classify(email)
+	return res
+}
+
+// classify is ClassifyResponse plus the points behind the verdict, nil when a
+// bounce, test email or no-data reply was settled before scoring.
+func classify(email *Email) (ClassifiedResponse, points) {
 	res := ClassifiedResponse{Email: email, Type: ResponseUnknown, URLs: ParseEmailURLs(email)}
 	subject, content := emailText(email)
 	res.AsksForAdID = AsksForAdID(email)
@@ -125,14 +132,14 @@ func ClassifyResponse(email *Email) ClassifiedResponse {
 	if anyPattern(testEmailPatterns, subject) || anyPattern(testEmailPatterns, content) {
 		res.Type, res.Confidence = ResponseSuccess, 1.0
 		res.Reason = "Test email from Delistd - email configuration verified"
-		return res
+		return res, nil
 	}
 
 	if isBounce(email, subject, content) {
 		res.Type, res.Confidence = ResponseBounced, 0.95
 		res.Reason = "Email delivery failed - address may be invalid"
 		res.BouncedRecipient = ExtractBouncedRecipient(email)
-		return res
+		return res, nil
 	}
 
 	if matched, review := noDataVerdict(subject, emailBody(email)); matched {
@@ -143,7 +150,7 @@ func ClassifyResponse(email *Email) ClassifiedResponse {
 			res.ConfirmURL = GetPrimaryConfirmationURL(res.URLs, email.FromDomain)
 		}
 		res.Reason = reasonFor(res.Type)
-		return res
+		return res, nil
 	}
 
 	p := scoreReply(subject, content, res.URLs)
@@ -180,7 +187,7 @@ func ClassifyResponse(email *Email) ClassifiedResponse {
 	terminal := res.Type == ResponseRejected || res.Type == ResponseSuccess || res.Type == ResponseNoData
 	res.NeedsReview = res.NeedsReview || res.Type == ResponseUnknown ||
 		res.Confidence < 0.4 || (terminal && res.Confidence < 0.7)
-	return res
+	return res, p
 }
 
 // confidenceFor is 0.85 when only one type scored, else 0.5-0.9 by how far
