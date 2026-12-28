@@ -49,7 +49,8 @@ func (v vendor) state(id int) reviewed {
 	return r
 }
 
-// check returns one report line per change and brings seen up to date.
+// check returns one report line per vendor that needs a look and updates only
+// those in seen, so a change that needs no action does not open an empty PR.
 func check(seen map[string]reviewed, vendors map[string]vendor, emailed map[string]bool) []string {
 	var out []string
 	for _, id := range slices.Sorted(maps.Keys(seen)) {
@@ -83,8 +84,8 @@ func check(seen map[string]reviewed, vendors map[string]vendor, emailed map[stri
 		}
 		if len(changes) > 0 {
 			out = append(out, fmt.Sprintf("- `%s` (vendor %d): %s.", id, old.ID, strings.Join(changes, "; ")))
+			seen[id] = now
 		}
-		seen[id] = now
 	}
 	return out
 }
