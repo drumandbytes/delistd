@@ -13266,17 +13266,6 @@ brokers:
       sources:
         - https://www.geno-media-circle.de/datenschutz.php
       researched: "2026-12-03"
-    - id: north-american-direct-marketing
-      name: North American Direct Marketing Inc.
-      email: jacqueline.collymore@nadminc.com
-      website: https://northamericandirectmarketing.com
-      region: global
-      category: marketing
-      notes: Canadian list broker (consumer and B2B lists) in Etobicoke, Ontario. Its privacy page names this address as the Privacy and Data Security Officer.
-      sources:
-        - https://northamericandirectmarketing.com/privacy
-        - https://northamericandirectmarketing.com/services
-      researched: "2026-12-03"
     - id: omnis-data
       name: Omnis Data Limited
       email: dataprotection@omnisdata.co.uk
