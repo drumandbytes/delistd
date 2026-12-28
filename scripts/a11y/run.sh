@@ -4,6 +4,7 @@
 # Builds the website and the web UI against fictional data, then runs the
 # axe-core scan over both. usage: scripts/a11y/run.sh [chrome-binary]
 set -euo pipefail
+export DELISTD_NO_BROWSER=1 # a real browser started with the HOME below would lose its logins
 root=$(cd "$(dirname "$0")/../.." && pwd)
 work=$(mktemp -d)
 pids=()

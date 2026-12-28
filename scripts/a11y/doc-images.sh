@@ -5,6 +5,7 @@
 # (and the per-language hero and wizard cards in site/static/img) as WebP,
 # against fictional seed data. Needs cwebp. usage: scripts/a11y/doc-images.sh [chrome-binary]
 set -euo pipefail
+export DELISTD_NO_BROWSER=1 # a real browser started with the HOME below would lose its logins
 root=$(cd "$(dirname "$0")/../.." && pwd)
 work=$(mktemp -d)
 pids=()
