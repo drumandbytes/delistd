@@ -10,6 +10,7 @@ import (
 	"fmt"
 	"io"
 	"io/fs"
+	"maps"
 	"path"
 	"strings"
 	"sync"
@@ -224,11 +225,19 @@ var detailsFuncs = template.FuncMap{"details": func(d EmailData, labels ...strin
 
 // NewEngine parses every embedded template.
 func NewEngine() (*Engine, error) {
+	byName, err := builtins()
+	if err != nil {
+		return nil, err
+	}
+	return &Engine{byName: maps.Clone(byName)}, nil // SetCustom changes the map
+}
+
+var builtins = sync.OnceValues(func() (map[string]*template.Template, error) {
 	entries, err := embeddedTemplates.ReadDir("templates")
 	if err != nil {
 		return nil, fmt.Errorf("read embedded templates: %w", err)
 	}
-	e := &Engine{byName: make(map[string]*template.Template, len(entries))}
+	byName := make(map[string]*template.Template, len(entries))
 	for _, entry := range entries {
 		name := strings.TrimSuffix(entry.Name(), path.Ext(entry.Name()))
 		src, err := embeddedTemplates.ReadFile(path.Join("templates", entry.Name()))
@@ -242,10 +251,10 @@ func NewEngine() (*Engine, error) {
 		if err != nil {
 			return nil, fmt.Errorf("parse template %s: %w", name, err)
 		}
-		e.byName[name] = t
+		byName[name] = t
 	}
-	return e, nil
-}
+	return byName, nil
+})
 
 // ParseCustom splits an optional leading "Subject: ..." line off body and
 // parses both as templates. subject is nil when there is no subject line.

@@ -14,6 +14,7 @@ import (
 	"net/url"
 	"slices"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/drumandbytes/delistd/internal/config"
@@ -56,7 +57,7 @@ const templateDir = "templates"
 // a shared base; each page is a clone of it plus the page's own "content"
 // block (so pages can all define "content" without clashing), and each
 // partial can also be rendered alone, as an HTMX fragment.
-func loadTemplates() (map[string]*template.Template, error) {
+var loadTemplates = sync.OnceValues(func() (map[string]*template.Template, error) {
 	base := template.New("").Funcs(templateFuncs)
 
 	layout, err := templatesFS.ReadFile(templateDir + "/layout.html")
@@ -116,7 +117,7 @@ func loadTemplates() (map[string]*template.Template, error) {
 		set[name] = page
 	}
 	return set, nil
-}
+})
 
 // writeHTML sends a rendered page. Rendering into a buffer first means a
 // template error gives a clean 500 instead of half a page followed by an
