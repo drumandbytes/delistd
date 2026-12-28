@@ -7,7 +7,7 @@
 // 1000px and up, no button label wider than its button, and no template token
 // ({{.X}}) outside <bdi> on a right-to-left page.
 // usage: node overflow.mjs <chrome> <site-url> <ui-url> <two-profile-ui-url> <first-run-ui-url>
-// exit 1 on any finding
+// exit 1 on any finding. SHARD=1/2 checks every second language, starting with the first.
 //
 // Allow-list (the only things that may be wider than their box):
 //   - an element with text-overflow:ellipsis that carries a title attribute (the
@@ -16,7 +16,9 @@
 import puppeteer from "puppeteer-core";
 
 const [chrome, site, ui, uiTwo, uiFresh] = process.argv.slice(2);
-const langs = "en ar bg cs da de el es es-419 et fi fr hr hu id is it ja ko lt lv ms nl no pl pt pt-br ro ru sk sl sv tr vi zh".split(" ");
+const [shard, shards] = (process.env.SHARD || "1/1").split("/").map(Number);
+if (!(shard >= 1 && shard <= shards)) throw new Error(`bad SHARD ${process.env.SHARD}`);
+const langs = "en ar bg cs da de el es es-419 et fi fr hr hu id is it ja ko lt lv ms nl no pl pt pt-br ro ru sk sl sv tr vi zh".split(" ").filter((_, i) => i % shards === shard - 1);
 const widths = [320, 375, 640, 700, 768, 840, 912, 1024, 1280]; // 912 and 1024: where the app's nav unfolds
 const sitePages = ["/", "/brokers/", "/brokers/acxiom/", "/guides/", "/guides/sending-a-gdpr-article-17-request/", "/faq/", "/privacy/", "/docs/next/getting-started/"];
 const uiPages = ["/", "/brokers", "/brokers/new", "/brokers/spokeo/email", "/pipeline", "/pipeline?view=actions", "/pipeline/responses/1", "/tasks", "/tasks/1", "/history", "/accounts", "/automation", "/settings", "/settings/profiles/new"];
