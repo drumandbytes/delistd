@@ -639,11 +639,6 @@
     "user_provided_data": false,
     "privacy": "https://www.gumgum.com/terms-and-policies/privacy-policy"
   },
-  "happydemics": {
-    "gvl_id": 550,
-    "user_provided_data": true,
-    "privacy": "https://happydemics.com/en/terms_and_conditions"
-  },
   "hivestack": {
     "gvl_id": 626,
     "user_provided_data": false,
