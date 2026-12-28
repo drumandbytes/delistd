@@ -15230,9 +15230,9 @@ brokers:
       email: ""
       website: https://thunder-monetize.com/
       opt_out_url: https://thunder-monetize.com/privacy
-      region: eu
+      region: global
       category: device-id-only
-      notes: 'Address published at https://thunder-monetize.com/privacy (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. Device IDs only (2026-12-25): On rereading, its policy does not say it stores names, email addresses or phone numbers of the people it profiles (website visitors, business contacts and hashed values do not count), so email to dpo.sg@thunder-monetize.com was stopped.'
+      notes: 'Address published at https://thunder-monetize.com/privacy (2026-12-22). On the IAB vendor list; sets no cookies and handles device IDs and IP addresses only during the ad request, so a request may match nothing. Device IDs only (2026-12-25): On rereading, its policy does not say it stores names, email addresses or phone numbers of the people it profiles (website visitors, business contacts and hashed values do not count), so email to dpo.sg@thunder-monetize.com was stopped. Reread 2026-12-28: the policy rules out names, email addresses (plain or hashed) and phone numbers, and covers rights in the US, Canada and Brazil, hence global.'
     - id: titan-ads
       name: Titan Ads
       email: ""
