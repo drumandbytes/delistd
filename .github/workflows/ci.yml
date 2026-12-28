@@ -64,14 +64,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - shard: inbox
-            packages: /internal/inbox$
-          - shard: web
-            packages: /internal/web$
-          - shard: rest
-            packages: /internal/(inbox|web)$
-            invert: "true"
+        shard: [inbox, web, rest]
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -93,12 +86,14 @@ jobs:
           key: go-race-${{ runner.os }}-${{ runner.arch }}-${{ steps.go.outputs.go-version }}-${{ hashFiles('go.mod') }}
 
       - name: Test
+        shell: bash # with pipefail
         env:
-          PACKAGES: ${{ matrix.packages }}
-          INVERT: ${{ matrix.invert }}
+          SHARD: ${{ matrix.shard }}
         run: |
-          go list ./... | grep ${INVERT:+-v} -E "$PACKAGES" > "$RUNNER_TEMP/packages"
-          xargs go test -race < "$RUNNER_TEMP/packages"
+          case "$SHARD" in
+            rest) go list ./... | grep -vE '/internal/(inbox|web)$' | xargs go test -race ;;
+            *) go test -race "./internal/$SHARD" ;;
+          esac
 
   zizmor:
     needs: changes
@@ -219,7 +214,7 @@ jobs:
 
       - run: scripts/a11y/${{ matrix.script }}
         env:
-          SHARD: ${{ matrix.shard || '1/1' }}
+          SHARD: ${{ matrix.shard }}
 
   # second MCP client (Inspector CLI + TS SDK, independent of the Go SDK) against
   # `delistd mcp --demo`: tools/list matches the golden file, demo calls work, an

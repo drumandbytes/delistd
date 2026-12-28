@@ -28,9 +28,8 @@ const worker = async () => {
       axe.run({ runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] } }));
     for (const v of violations) {
       failed++;
-      // one write per violation, so the workers' reports do not mix
-      const nodes = v.nodes.slice(0, 3).map((n) => `    ${n.target.join(" ")}\n    ${n.failureSummary.split("\n").slice(0, 2).join(" | ")}`);
-      console.log([`${url} [${scheme}] ${v.id} (${v.impact}): ${v.help}`, ...nodes].join("\n"));
+      console.log(`${url} [${scheme}] ${v.id} (${v.impact}): ${v.help}`);
+      for (const n of v.nodes.slice(0, 3)) console.log(`    ${n.target.join(" ")}\n    ${n.failureSummary.split("\n").slice(0, 2).join(" | ")}`);
     }
     await context.close();
   }

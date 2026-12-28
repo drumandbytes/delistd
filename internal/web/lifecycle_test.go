@@ -7,9 +7,6 @@ import (
 	"context"
 	"net"
 	"net/http"
-	"os"
-	"path/filepath"
-	"runtime"
 	"strconv"
 	"strings"
 	"sync"
@@ -102,30 +99,15 @@ func TestStartPortInUse(t *testing.T) {
 	}
 }
 
-func TestNoBrowserEnvStopsTheLaunch(t *testing.T) {
-	if runtime.GOOS == "windows" {
-		t.Skip("the fake opener is a shell script")
-	}
-	dir := t.TempDir()
-	ran := filepath.Join(dir, "ran")
-	for _, name := range []string{"open", "xdg-open"} {
-		if err := os.WriteFile(filepath.Join(dir, name), []byte("#!/bin/sh\n: > '"+ran+"'\n"), 0o700); err != nil { //nolint:gosec // must be executable
-			t.Fatal(err)
-		}
-	}
-	t.Setenv("PATH", dir)
-	t.Setenv(NoBrowserEnv, "1")
-	OpenBrowser("http://localhost:1")
-	time.Sleep(200 * time.Millisecond)
-	if _, err := os.Stat(ran); err == nil {
-		t.Fatal("a browser was opened although " + NoBrowserEnv + " is set")
-	}
-}
-
 func TestBrowserCommand(t *testing.T) {
+	t.Setenv(noBrowserEnv, "")
 	for goos, want := range map[string]string{"darwin": "open", "linux": "xdg-open", "windows": "cmd", "plan9": ""} {
 		if cmd, _ := browserCommand(goos, "http://localhost:8080"); cmd != want {
 			t.Errorf("%s: %q, want %q", goos, cmd, want)
 		}
+	}
+	t.Setenv(noBrowserEnv, "1")
+	if cmd, _ := browserCommand("darwin", "http://localhost:8080"); cmd != "" {
+		t.Errorf("%s set: %q, want no command", noBrowserEnv, cmd)
 	}
 }
