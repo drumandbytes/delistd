@@ -2,7 +2,8 @@
 # Copyright the Delistd contributors.
 # SPDX-License-Identifier: MIT
 # Builds the website and the web UI against fictional data, then runs the layout
-# check (scripts/a11y/overflow.mjs) in every language. usage: scripts/a11y/overflow.sh [chrome-binary]
+# check (scripts/a11y/overflow.mjs) in every language
+# (SHARD=1/2 for half of them). usage: scripts/a11y/overflow.sh [chrome-binary]
 set -euo pipefail
 export DELISTD_NO_BROWSER=1 # a real browser started with the HOME below would lose its logins
 root=$(cd "$(dirname "$0")/../.." && pwd)
