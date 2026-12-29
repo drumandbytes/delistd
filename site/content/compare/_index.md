@@ -37,7 +37,7 @@ Prices are the entry price shown on each vendor's own page on 3 December 2026, i
 | [PrivacyDuck](/compare/privacyduck/) | $299/year per household | PrivacyDuck staff ("real people") | 400+ brokers and people-search sites | Not read | Not shown |
 | **Delistd** | Free, MIT licence | You, from your own email account | 1,642 brokers in a public list; it emails over 800 of them with the whole list selected | On your machine only | Not applicable |
 
-Counts are vendor claims and are not the same measure. Delistd's 1,642 is a list you can read, and 1,110 of those brokers have an email address. How many it emails depends on your country, because brokers that only handle other countries are skipped: 825 to 873 in the 28 countries we tried with the whole list selected (29 December 2026). It links over 200 more opt-out forms that you complete yourself.
+Counts are vendor claims and are not the same measure. Delistd's 1,642 is a list you can read, and 1,088 of those brokers have an email address. How many it emails depends on your country, because brokers that only handle other countries are skipped: 802 to 851 in the 28 countries we tried with the whole list selected (29 December 2026). It links over 200 more opt-out forms that you complete yourself.
 
 ## What a paid service gives you
 

@@ -25,13 +25,13 @@ grep -c '^      countries:' data/brokers.yaml                   # scoped to a co
 
 "Over 800" brokers emailed (README, home page and meta descriptions in every language, FAQ answer in every language, compare pages, `site/hugo.toml`, `head-seo.html`, `docs/getting-started.md` and translations) is what a dry run sends for one profile with the whole list.
 
-`TestPublicBrokerCounts` checks these rounded claims for every country, plus "1,400+" listed, "over 200" forms and "over 300" verified. If it fails, fix the list or lower the claim everywhere above. It prints the current range (825 to 873 emailed on 2026-12-29):
+`TestPublicBrokerCounts` checks these rounded claims for every country, plus "1,400+" listed, "over 200" forms and "over 300" verified. If it fails, fix the list or lower the claim everywhere above. It prints the current range (802 to 851 emailed on 2026-12-29):
 
 ```bash
 go test ./cmd/delistd -run TestPublicBrokerCounts -v
 ```
 
-On 2026-12-29 the list has 1,642 entries: 1,110 with an email address, 532 without (497 of those with an `opt_out_url`, 232 of them `device-id-only`; 35 with neither), and 352 scoped by `countries:`. `data/brokers-verified.yaml` has 344, `data/authorities.yaml` 61 and `data/social.yaml` 1,589 services. If a prune takes the total below 1,400, lower the claim everywhere in the same change (the English pages and `site/hugo.toml`, `site/layouts/index.html`, `site/layouts/partials/head-seo.html`, the setup page template, `AGENTS.md`); translated pages carry their own rounded number and are updated by their maintainers. The compare pages quote the total (`1,642`), and `compare/_index.md` also the `1,110` and the dry-run range: update them when the list changes materially and leave each competitor's figure as sourced. No test checks the exact figures.
+On 2026-12-29 the list has 1,642 entries: 1,088 with an email address, 554 without (519 of those with an `opt_out_url`, 250 of them `device-id-only`; 35 with neither), and 352 scoped by `countries:`. `data/brokers-verified.yaml` has 344, `data/authorities.yaml` 61 and `data/social.yaml` 1,589 services. If a prune takes the total below 1,400, lower the claim everywhere in the same change (the English pages and `site/hugo.toml`, `site/layouts/index.html`, `site/layouts/partials/head-seo.html`, the setup page template, `AGENTS.md`); translated pages carry their own rounded number and are updated by their maintainers. The compare pages quote the total (`1,642`), and `compare/_index.md` also the `1,088` and the dry-run range: update them when the list changes materially and leave each competitor's figure as sourced. No test checks the exact figures.
 
 ## Country scope
 
