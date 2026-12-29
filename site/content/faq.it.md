@@ -57,7 +57,7 @@ No. Invia richieste ai broker del suo elenco che corrispondono al suo Paese e al
 
 ### Quanti broker ci sono nell'elenco?
 
-Più di 1.300: 1.371 voci alla versione 3.7. 1.093 hanno un indirizzo email a cui Delistd scrive. 278 non ne hanno: 229 di queste hanno un modulo di opt-out che compila lei, e 49 oggi non hanno alcun canale funzionante. Circa 260 voci detengono i dati di un solo Paese e vengono saltate per i profili di altri Paesi. Un elenco più piccolo, controllato a mano, di 81 broker è disponibile con `send --list verified`. L'[elenco dei broker](/it/brokers/) li mostra tutti.
+Più di 1.400. Con l'intero elenco selezionato, Delistd scrive a più di 800 di loro e fornisce i link ai moduli di opt-out di oltre 200 altri, che compila lei. La maggior parte dei restanti tratta solo altri Paesi, oppure conosce le persone solo tramite cookie o ID del dispositivo, quindi una richiesta con il nome non trova nulla. Un elenco più piccolo, controllato a mano, di oltre 300 broker è disponibile con `send --list verified`. L'[elenco dei broker](/it/brokers/) li mostra tutti.
 
 ### Quale lettera viene inviata?
 

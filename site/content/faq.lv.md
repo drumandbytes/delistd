@@ -57,7 +57,7 @@ Nē. Tas sūta pieprasījumus tiem saraksta brokeriem, kas atbilst jūsu valstij
 
 ### Cik brokeru ir sarakstā?
 
-Vairāk nekā 1300: versijā 3.7 ir 1371 ieraksti. 1093 ir e-pasta adrese, uz kuru Delistd sūta. 278 tādas nav: 229 no tiem ir atteikšanās veidlapa, ko aizpildāt paši, un 49 pašlaik nav neviena strādājoša ceļa. Aptuveni 260 ieraksti glabā vienas valsts datus un tiek izlaisti profiliem citās valstīs. Mazāks, ar roku pārbaudīts 81 brokera saraksts ir pieejams ar `send --list verified`. [Brokeru katalogā](/lv/brokers/) ir redzami visi.
+Vairāk nekā 1400. Ja izvēlēts viss saraksts, Delistd nosūta e-pastu vairāk nekā 800 no tiem un vēl vairāk nekā 200 norāda saiti uz atteikšanās veidlapu, ko aizpildāt paši. Lielākā daļa pārējo apstrādā tikai citu valstu datus vai pazīst cilvēkus tikai pēc sīkdatnes vai ierīces ID, tāpēc pieprasījums ar vārdu neko neatrod. Mazāks, ar roku pārbaudīts saraksts ar vairāk nekā 300 brokeriem ir pieejams ar `send --list verified`. [Brokeru katalogā](/lv/brokers/) ir redzami visi.
 
 ### Kura vēstule tiek sūtīta?
 

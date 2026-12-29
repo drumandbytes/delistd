@@ -57,7 +57,7 @@ Ne. Šalje zahtjeve posrednicima sa svog popisa koji odgovaraju vašoj zemlji i 
 
 ### Koliko je posrednika na popisu?
 
-Više od 1300: 1371 unosa u verziji 3.7. Njih 1093 ima e-adresu na koju Delistd šalje. 278 je nema: 229 od njih ima obrazac za odjavu koji ispunjavate sami, a 49 trenutačno nema nijedan put koji radi. Oko 260 unosa čuva podatke samo jedne zemlje i preskače se za profile iz drugih zemalja. Manji, ručno provjeren popis od 81 posrednika dostupan je putem `send --list verified`. [Imenik posrednika](/hr/brokers/) prikazuje sve.
+Više od 1400. Kad je odabran cijeli popis, Delistd šalje e-poštu na više od 800 njih i daje poveznice na obrasce za odjavu za još više od 200, koje ispunjavate sami. Većina ostalih obrađuje samo druge zemlje ili poznaje ljude samo po kolačiću ili ID-u uređaja, pa zahtjev s imenom ne pronalazi ništa. Manji, ručno provjeren popis s više od 300 posrednika dostupan je putem `send --list verified`. [Imenik posrednika](/hr/brokers/) prikazuje sve.
 
 ### Koje se pismo šalje?
 

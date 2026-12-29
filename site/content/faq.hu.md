@@ -57,7 +57,7 @@ Nem. A listáján szereplő, az országának és beállításainak megfelelő ad
 
 ### Hány adatkereskedő van a listán?
 
-Több mint 1300: a 3.7-es verzióban 1371 bejegyzés. 1093-nek van olyan e-mail-címe, amelyre a Delistd küld. 278-nek nincs: közülük 229-nak leiratkozási űrlapja van, amelyet Ön tölt ki, 49-nek pedig jelenleg nincs működő elérhetősége. Mintegy 260 bejegyzés egyetlen ország adatait kezeli, és a más országbeli profiloknál kimarad. Egy kisebb, kézzel ellenőrzött, 81 adatkereskedőből álló lista a `send --list verified` kapcsolóval érhető el. Az [adatkereskedői jegyzék](/hu/brokers/) mindegyiket megmutatja.
+Több mint 1400. A teljes lista kiválasztásakor a Delistd több mint 800-nak küld e-mailt, további több mint 200-hoz pedig megadja a leiratkozási űrlap hivatkozását, amelyet Ön tölt ki. A többiek nagy része csak más országok adatait kezeli, vagy csak süti- vagy eszközazonosító alapján ismeri az embereket, így a név szerinti kérelem nem talál semmit. Egy kisebb, kézzel ellenőrzött, több mint 300 adatkereskedőből álló lista a `send --list verified` kapcsolóval érhető el. Az [adatkereskedői jegyzék](/hu/brokers/) mindegyiket megmutatja.
 
 ### Melyik levelet küldi?
 

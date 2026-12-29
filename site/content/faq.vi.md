@@ -57,7 +57,7 @@ Không. Nó gửi yêu cầu đến các nhà môi giới trong danh sách phù 
 
 ### Danh sách có bao nhiêu nhà môi giới?
 
-Hơn 1.300: 1.371 mục ở phiên bản 3.7. 1.093 mục có địa chỉ email để Delistd gửi đến. 278 mục không có: 229 trong số đó có biểu mẫu từ chối để bạn tự hoàn tất, và 49 mục hiện chưa có đường liên hệ nào hoạt động. Khoảng 260 mục chỉ nắm giữ dữ liệu của một quốc gia và bị bỏ qua với các hồ sơ ở quốc gia khác. Một danh sách nhỏ hơn gồm 81 nhà môi giới đã được kiểm tra thủ công có sẵn qua `send --list verified`. [Danh bạ nhà môi giới](/vi/brokers/) liệt kê tất cả.
+Hơn 1.400. Khi chọn toàn bộ danh sách, Delistd gửi email đến hơn 800 nhà môi giới trong số đó và dẫn liên kết tới biểu mẫu từ chối của hơn 200 nhà môi giới khác để bạn tự hoàn tất. Phần lớn số còn lại chỉ xử lý dữ liệu của quốc gia khác, hoặc chỉ nhận biết người dùng qua cookie hay ID thiết bị, nên yêu cầu theo tên sẽ không tìm thấy gì. Một danh sách nhỏ hơn gồm hơn 300 nhà môi giới đã được kiểm tra thủ công có sẵn qua `send --list verified`. [Danh bạ nhà môi giới](/vi/brokers/) liệt kê tất cả.
 
 ### Thư nào được gửi đi?
 

@@ -57,7 +57,7 @@ Nee. Het stuurt verzoeken naar de brokers in zijn lijst die bij uw land en inste
 
 ### Hoeveel brokers staan er in de lijst?
 
-Meer dan 1.300: 1.371 vermeldingen in versie 3.7. 1.093 hebben een e-mailadres waarnaar Delistd verstuurt. 278 hebben er geen: 229 daarvan hebben een opt-outformulier dat u zelf invult, en voor 49 is er op dit moment geen werkende route. Ongeveer 260 vermeldingen bevatten alleen gegevens uit één land en worden overgeslagen voor profielen in andere landen. Een kleinere, met de hand gecontroleerde lijst van 81 brokers is beschikbaar via `send --list verified`. De [brokerlijst](/nl/brokers/) toont ze allemaal.
+Meer dan 1.400. Met de hele lijst geselecteerd mailt Delistd er meer dan 800 en linkt het naar de opt-outformulieren van ruim 200 andere, die u zelf invult. De meeste overige verwerken alleen gegevens uit andere landen, of kennen mensen alleen via een cookie of apparaat-ID, zodat een verzoek op naam niets oplevert. Een kleinere, met de hand gecontroleerde lijst van meer dan 300 brokers is beschikbaar via `send --list verified`. De [brokerlijst](/nl/brokers/) toont ze allemaal.
 
 ### Welke brief wordt verstuurd?
 
