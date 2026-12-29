@@ -14426,7 +14426,7 @@ brokers:
       website: https://www.appier.com/
       region: global
       category: marketing
-      notes: Address published at https://www.appier.com/en/about/privacy-policy/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing.
+      notes: 'Address published at https://www.appier.com/en/about/privacy-policy/ (2026-12-22). On the IAB vendor list. Address kept (2026-12-29): its policy lists email addresses among the data its ad services collect.'
     - id: arago
       name: Arago
       email: ""
@@ -14511,7 +14511,7 @@ brokers:
       website: https://www.b2bmg.com/
       region: eu
       category: marketing
-      notes: 'Address published at https://www.b2bmg.com/en/data-privacy/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. Scope: Germany'
+      notes: 'Address published at https://www.b2bmg.com/en/data-privacy/ (2026-12-22). On the IAB vendor list. Scope: Germany. Address kept (2026-12-29): its policy says it processes names, business email addresses and phone numbers for telemarketing and marketing emails.'
       countries:
         - DE
     - id: basis-global-technologies-inc
@@ -14528,7 +14528,7 @@ brokers:
       website: https://dataservices.bertelsmann.de/
       region: eu
       category: marketing
-      notes: 'Address published at https://dataservices.bertelsmann.de/privacystatement/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. Scope: Germany'
+      notes: 'Address published at https://dataservices.bertelsmann.de/privacystatement/ (2026-12-22). On the IAB vendor list. Scope: Germany. Address kept (2026-12-29): its policy says it turns names and addresses into an ID and deletes them, but it answers access requests and honours objections itself.'
       countries:
         - DE
     - id: bidberry-srl
@@ -14585,7 +14585,7 @@ brokers:
       website: https://www.byatlas.com/
       region: global
       category: marketing
-      notes: Address published at https://www.byatlas.com/policies#w-tabs-0-data-w-pane-1 (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing.
+      notes: 'Address published at https://www.byatlas.com/policies#w-tabs-0-data-w-pane-1 (2026-12-22). On the IAB vendor list. Address kept (2026-12-29): its policy says it stores email addresses (encrypted) and can find data by them.'
     - id: bytebrew-inc
       name: ByteBrew, Inc.
       email: ""
@@ -14622,11 +14622,12 @@ brokers:
       notes: 'Address published at https://cluep.com/privacy/notice (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. Device IDs only (2026-12-25): On rereading, its policy does not say it stores names, email addresses or phone numbers of the people it profiles (website visitors, business contacts and hashed values do not count), so email to privacy@cluep.com was stopped.'
     - id: collective-audience-the-odyssey-sas
       name: Collective Audience - The Odyssey SAS
-      email: dpo@collectiveaudience.co
+      email: ""
       website: https://collectiveaudience.co/
+      opt_out_url: https://collectiveaudience.co/legal/privacy
       region: eu
-      category: marketing
-      notes: 'Address published at https://collectiveaudience.co/legal/privacy (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. Scope: France'
+      category: device-id-only
+      notes: 'On the IAB vendor list. Scope: France. Policy checked 2026-12-29: the policy describes profiles built on cookie IDs, and form data handled for its partners, so email to dpo@collectiveaudience.co was stopped.'
       countries:
         - FR
     - id: covatic-ltd
@@ -14681,7 +14682,7 @@ brokers:
       website: https://www.dianomi.com/
       region: global
       category: marketing
-      notes: Address published at https://www.dianomi.com/legal/privacy.epl (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing.
+      notes: 'Address published at https://www.dianomi.com/legal/privacy.epl (2026-12-22). On the IAB vendor list. Address kept (2026-12-29): its policy lists names and contact details, and it verifies requests by them.'
     - id: digital-matter-uab
       name: Digital Matter, UAB
       email: ""
@@ -14714,7 +14715,7 @@ brokers:
       website: https://doceree.com/
       region: global
       category: marketing
-      notes: Address published at https://doceree.com/privacy-policy (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing.
+      notes: 'Address published at https://doceree.com/privacy-policy (2026-12-22). On the IAB vendor list. Address kept (2026-12-29): its policy lists names, contact details and prescribing patterns of healthcare professionals.'
     - id: dorvan-srl
       name: Dorvan Srl
       email: ""
@@ -14735,11 +14736,12 @@ brokers:
       notes: 'Address published at https://www.encoredigitalmedia.net/privacy-policy (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. IAB review (2026-12-23): The policy says it collects no name or email, so email to privacy@encoredigitalmedia.net was stopped.'
     - id: ermes
       name: ERMES
-      email: dpo@ermes.ai
+      email: ""
       website: https://www.ermes.ai/
+      opt_out_url: https://www.ermes.ai/politique-confidentialite.html
       region: eu
-      category: marketing
-      notes: 'Address published at https://www.ermes.ai/politique-confidentialite.html (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. Scope: France'
+      category: device-id-only
+      notes: 'On the IAB vendor list. Scope: France. Policy checked 2026-12-29: the policy says names and email addresses are hashed on receipt and the originals deleted, so email to dpo@ermes.ai was stopped.'
       countries:
         - FR
     - id: eskimi
@@ -14782,7 +14784,7 @@ brokers:
       website: https://www.geminidirect.de/
       region: eu
       category: marketing
-      notes: 'Address published at https://www.geminidirect.de/datenschutz (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. Scope: Germany'
+      notes: 'Address published at https://www.geminidirect.de/datenschutz (2026-12-22). On the IAB vendor list. Scope: Germany. Address kept (2026-12-29): its policy says it processes personal data from public sources and commercial databases for direct mail and keeps its own suppression list.'
       countries:
         - DE
     - id: iion-digital-pty-ltd
@@ -14933,7 +14935,7 @@ brokers:
       website: https://numberly.com/
       region: eu
       category: marketing
-      notes: 'Address published at https://numberly.com/en/privacy/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing. Scope: France'
+      notes: 'Address published at https://numberly.com/en/privacy/ (2026-12-22). On the IAB vendor list. Scope: France. Address kept (2026-12-29): its policy says it sends marketing by email and SMS, though not outright that it stores the addresses. It asks for proof of identity.'
       countries:
         - FR
     - id: onprospects-ltd
@@ -14950,7 +14952,7 @@ brokers:
       website: https://www.openweb.com/
       region: global
       category: marketing
-      notes: Address published at https://www.openweb.com/legal-and-privacy/privacy/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing.
+      notes: 'Address published at https://www.openweb.com/legal-and-privacy/privacy/ (2026-12-22). On the IAB vendor list. Address kept (2026-12-29): its policy says it collects names, email addresses and phone numbers of commenting users.'
     - id: orange-click-media-commerce-ltd
       name: ORANGE CLICK MEDIA & COMMERCE LTD
       email: ""
@@ -15107,7 +15109,7 @@ brokers:
       website: https://samhub.io/
       region: eu
       category: marketing
-      notes: Address published at https://samhub.io/privacy-center/privacy-policy/ (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing.
+      notes: 'Address published at https://samhub.io/privacy-center/privacy-policy/ (2026-12-22). On the IAB vendor list. Address kept (2026-12-29): its policy lists names, home addresses, email addresses and phone numbers, some from third parties.'
     - id: sevio-solutions-srl
       name: Sevio Solutions SRL
       email: ""
