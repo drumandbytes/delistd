@@ -12,7 +12,9 @@
 <title>{{ partial "page-title.html" . }}</title>
 <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
 <link rel="canonical" href="{{ .Permalink }}">
-{{ range .AllTranslations }}<link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">
+{{- /* Google takes only two-letter country codes, so es-419 is announced as the largest Latin American countries */ -}}
+{{ range $t := .AllTranslations }}{{ range cond (eq .Language.Lang "es-419") (slice "es-mx" "es-ar" "es-co" "es-cl" "es-pe") (slice .Language.Lang) }}<link rel="alternate" hreflang="{{ . }}" href="{{ $t.Permalink }}">
+{{ end -}}
 {{ if eq .Language.Lang "en" }}<link rel="alternate" hreflang="x-default" href="{{ .Permalink }}">
 {{ end }}{{ end }}
 {{ with .Params.robots }}<meta name="robots" content="{{ . }}">{{ end }}

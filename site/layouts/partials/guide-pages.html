@@ -68,7 +68,7 @@ with the adapter as the context. A guide gets a page in a language only when its
       "kind" "page"
       "path" .id
       "title" (i18n "guide_title" (dict "Name" .name) | string)
-      "description" ($desc | string | strings.Truncate 160)
+      "description" ($desc | string | strings.Truncate 158)
       "params" $params
       "content" (dict "mediaType" "text/markdown" "value" (partial "guide-body.md" $data))
     }}
@@ -85,7 +85,7 @@ thin per-broker pages it replaced, as Hugo aliases: Cloudflare's _redirects is t
   {{ $title := i18n (printf "guide_merged_%s" (replace $slug "-" "_")) }}
   {{ $body := "" }}
   {{ range $cats }}{{ $body = printf "%s%s\n\n" $body (i18n (printf "guide_cat_%s" .)) }}{{ end }}
-  {{ $desc := i18n (printf "guide_cat_%s" (index $cats 0)) | strings.Truncate 160 }}
+  {{ $desc := i18n (printf "guide_cat_%s" (index $cats 0)) | strings.Truncate 158 }}
   {{ $body = printf "%s| %s | %s | %s |\n|---|---|---|\n" $body (i18n "home_sheet_broker") (i18n "home_sheet_region") (i18n "home_sheet_optout") }}
   {{ $aliases := slice }}
   {{ range $rows }}

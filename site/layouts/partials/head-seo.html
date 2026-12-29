@@ -86,6 +86,7 @@
       "url" .Permalink
       "isPartOf" (dict "@type" "WebSite" "name" "Delistd" "url" .Site.BaseURL)
   -}}
+  {{- if not .Lastmod.IsZero -}}{{- $ld = merge $ld (dict "dateModified" (.Lastmod.Format "2006-01-02")) -}}{{- end -}}
 {{- end -}}
 <script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>
 {{- /* Breadcrumbs mirror the visible Home / Section crumb on broker and guide pages. */ -}}
