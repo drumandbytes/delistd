@@ -14248,11 +14248,12 @@ brokers:
         - FR
     - id: 8pod-inc
       name: 8pod Inc.
-      email: privacy@8pod.com
+      email: ""
       website: https://marketing.8pod.com/
+      opt_out_url: https://marketing.8pod.com/privacy-policy
       region: eu
-      category: marketing
-      notes: Address published at https://marketing.8pod.com/privacy-policy (2026-12-22). On the IAB vendor list; cookie-based, so a request may match nothing.
+      category: device-id-only
+      notes: 'On the IAB vendor list. Policy checked 2026-12-29: ad profiles use pseudonymous cookie IDs. It holds names and email addresses only from enquiries, forms and job applications; if you sent it any, write to privacy@8pod.com yourself.'
     - id: accurat
       name: Accurat
       email: ""
