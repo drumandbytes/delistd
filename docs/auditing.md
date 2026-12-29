@@ -23,7 +23,7 @@ grep -c '^    - id:' data/brokers.yaml                          # total entries
 grep -c '^      countries:' data/brokers.yaml                   # scoped to a country
 ```
 
-"Over 800" brokers emailed (README, home page and meta descriptions in every language, compare pages, `site/hugo.toml`, `head-seo.html`, `docs/getting-started.md` and translations) is what a dry run sends for one profile with the whole list.
+"Over 800" brokers emailed (README, home page and meta descriptions in every language, FAQ answer in every language, compare pages, `site/hugo.toml`, `head-seo.html`, `docs/getting-started.md` and translations) is what a dry run sends for one profile with the whole list.
 
 On 2026-12-29 that was 825 (AE, MX, TR) to 873 (GB) across 28 countries. Recheck with a scratch config without `options.regions`, and lower the claim if any country drops below 800:
 

@@ -57,7 +57,7 @@ Ne. Posílá žádosti zprostředkovatelům ze svého seznamu, kteří odpovída
 
 ### Kolik zprostředkovatelů je na seznamu?
 
-Přes 1 300: ve verzi 3.7 je to 1 371 záznamů. 1 093 má e-mailovou adresu, na kterou Delistd odesílá. 278 žádnou nemá: 229 z nich má formulář pro odhlášení, který vyplníte sami, a 49 dnes nemá žádnou funkční cestu. Asi 260 záznamů uchovává údaje jen z jedné země a pro profily z jiných zemí se přeskakují. Menší, ručně zkontrolovaný seznam 81 zprostředkovatelů je dostupný přes `send --list verified`. Všechny ukazuje [adresář zprostředkovatelů](/cs/brokers/).
+Přes 1 400. Při výběru celého seznamu Delistd pošle e-mail více než 800 z nich a u více než 200 dalších odkáže na formulář pro odhlášení, který vyplníte sami. Většina ostatních se týká jen jiných zemí nebo zná lidi pouze podle cookie či ID zařízení, takže žádost podle jména nic nenajde. Menší, ručně zkontrolovaný seznam více než 300 zprostředkovatelů je dostupný přes `send --list verified`. Všechny ukazuje [adresář zprostředkovatelů](/cs/brokers/).
 
 ### Který dopis se odesílá?
 

@@ -57,7 +57,7 @@ Nie. Posiela žiadosti sprostredkovateľom zo svojho zoznamu, ktorí zodpovedaj�
 
 ### Koľko sprostredkovateľov je v zozname?
 
-Viac ako 1 300: 1 371 záznamov vo verzii 3.7. 1 093 má e-mailovú adresu, na ktorú Delistd posiela žiadosti. 278 ju nemá: 229 z nich má formulár na odhlásenie, ktorý vyplníte sami, a 49 dnes nemá žiadnu funkčnú cestu. Približne 260 záznamov uchováva údaje jedinej krajiny a pri profiloch z iných krajín sa preskakujú. Menší, ručne overený zoznam 81 sprostredkovateľov je dostupný cez `send --list verified`. Všetkých zobrazuje [adresár sprostredkovateľov](/brokers/).
+Viac ako 1 400. Pri výbere celého zoznamu Delistd pošle e-mail viac ako 800 z nich a pri viac ako 200 ďalších odkáže na formulár na odhlásenie, ktorý vyplníte sami. Väčšina ostatných sa týka len iných krajín alebo pozná ľudí iba podľa cookie či ID zariadenia, takže žiadosť podľa mena nič nenájde. Menší, ručne overený zoznam viac ako 300 sprostredkovateľov je dostupný cez `send --list verified`. Všetkých zobrazuje [adresár sprostredkovateľov](/sk/brokers/).
 
 ### Ktorý list sa odosiela?
 

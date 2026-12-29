@@ -57,7 +57,7 @@ Hayır. Listesindeki, ülkenize ve ayarlarınıza uyan aracılara talep gönderi
 
 ### Listede kaç aracı var?
 
-1.300'ün üzerinde: 3.7 sürümünde 1.371 kayıt. 1.093'unun Delistd'in gönderim yaptığı bir e-posta adresi var. 278'sinin yok: bunlardan 229'inin sizin kendiniz doldurduğunuz bir kaldırma formu var, 49'unun ise bugün çalışan bir yolu yok. Yaklaşık 260 kayıt tek bir ülkenin verisini tutar ve başka ülkelerdeki profiller için atlanır. Daha küçük, elle denetlenmiş 81 aracılık bir liste `send --list verified` ile kullanılabilir. [Aracı dizini](/tr/brokers/) hepsini gösterir.
+1.400'ün üzerinde. Tüm liste seçildiğinde Delistd bunların 800'den fazlasına e-posta gönderir ve 200'den fazlası için de sizin kendiniz doldurduğunuz kaldırma formlarının bağlantısını verir. Geri kalanların çoğu yalnızca başka ülkelerle ilgilenir veya kişileri yalnızca çerez ya da cihaz kimliğiyle tanır; bu yüzden adla yapılan bir talep hiçbir şey bulmaz. Daha küçük, elle denetlenmiş, 300'den fazla aracı içeren bir liste `send --list verified` ile kullanılabilir. [Aracı dizini](/tr/brokers/) hepsini gösterir.
 
 ### Hangi mektup gönderilir?
 

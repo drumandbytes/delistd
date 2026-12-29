@@ -57,7 +57,7 @@ Nej. Det sender anmodninger til de mæglere på listen, der passer til dit land 
 
 ### Hvor mange mæglere er der på listen?
 
-Over 1.300: 1.371 poster i version 3.7. 1.093 har en e-mailadresse, som Delistd sender til. 278 har ingen: 229 af dem har en fravalgsformular, du selv udfylder, og 49 har i dag ingen fungerende vej. Omkring 260 poster har kun data fra ét land og springes over for profiler i andre lande. En mindre, håndkontrolleret liste med 81 mæglere fås med `send --list verified`. [Mæglerregisteret](/da/brokers/) viser dem alle.
+Over 1.400. Med hele listen valgt sender Delistd mail til over 800 af dem og linker til fravalgsformularer for over 200 mere, som du selv udfylder. De fleste af resten dækker kun andre lande eller kender kun folk via cookie- eller enheds-id, så en anmodning med navn finder ingenting. En mindre, håndkontrolleret liste med over 300 mæglere fås med `send --list verified`. [Mæglerregisteret](/da/brokers/) viser dem alle.
 
 ### Hvilket brev sendes?
 

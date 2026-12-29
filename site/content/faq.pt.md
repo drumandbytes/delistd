@@ -57,7 +57,7 @@ Não. Envia pedidos aos corretores da sua lista que correspondem ao seu país e 
 
 ### Quantos corretores há na lista?
 
-Mais de 1300: 1371 entradas na versão 3.7. 1093 têm um endereço de e-mail para o qual o Delistd envia. 278 não têm nenhum: 229 destes têm um formulário de exclusão que é preenchido pelo próprio utilizador, e 49 não têm hoje nenhuma via que funcione. Cerca de 260 entradas guardam dados de um só país e são ignoradas para perfis de outros países. Uma lista mais pequena, verificada à mão, com 81 corretores está disponível através de `send --list verified`. O [diretório de corretores](/pt/brokers/) mostra todos.
+Mais de 1400. Com toda a lista selecionada, o Delistd envia e-mail a mais de 800 deles e indica as ligações para os formulários de exclusão de mais de 200 outros, que são preenchidos pelo próprio utilizador. A maioria dos restantes trata apenas de outros países ou só conhece as pessoas por cookie ou identificador do dispositivo, pelo que um pedido com o nome não encontra nada. Uma lista mais pequena, verificada à mão, com mais de 300 corretores está disponível através de `send --list verified`. O [diretório de corretores](/pt/brokers/) mostra todos.
 
 ### Que carta é enviada?
 
