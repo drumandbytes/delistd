@@ -168,3 +168,4 @@ guide_desc_global = "de AVG of de CCPA is van toepassing, afhankelijk van waar u
 guide_desc_letter = "Bevat een verzendklare verzoekbrief."
 guide_desc_checked = "Gecontroleerd op {{ .Date }}."
 upgrade_notice = "Gebruikt u een versie ouder dan 3.8.0? Oudere versies mailen bedrijven die niets met uw verzoek kunnen doen. Werk bij, of voer dit uit"
+home_title = "Delistd: gratis uw gegevens laten wissen bij databrokers"
