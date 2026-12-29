@@ -126,7 +126,7 @@ Delistd vă propune apoi să trimiteți un **e-mail de test** către dvs. înși
 3. Apăsați **Trimiteți tuturor**. Mai întâi vi se cere să confirmați câte companii vor primi acum un e-mail. Delistd trimite până la 450 de e-mailuri pe zi (puțin sub limita Gmail) și continuă la următoarea rulare până când a fost contactat fiecare broker.
 4. Lăsați-l în pace câteva zile. **Panou de control** arată cine a răspuns și ce are nevoie de dvs.
 
-**Trimiteți tuturor** trimite e-mail brokerilor care primesc cereri prin e-mail (peste 1.000 din cei peste 1.400 din listă). Ceilalți acceptă doar un formular de renunțare pe propriul site; pagina **Brokeri** îi marchează și oferă linkul către formular, pe care îl completați dvs.
+**Trimiteți tuturor** trimite e-mail brokerilor care primesc cereri prin e-mail (peste 800 cu toată lista). Ceilalți acceptă doar un formular de renunțare pe propriul site; pagina **Brokeri** îi marchează și oferă linkul către formular, pe care îl completați dvs.
 
 Unii brokeri răspund cu un link pe care trebuie să dați clic sau cu un formular de completat. Delistd le listează pe pagina **Flux**, așa că puteți vedea ce are nevoie de dvs. [Răspunsurile brokerilor](broker-replies.md) explică ce înseamnă fiecare tip de răspuns.
 

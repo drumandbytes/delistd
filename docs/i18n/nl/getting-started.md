@@ -126,7 +126,7 @@ Delistd biedt dan aan een **testmail** naar uzelf te sturen. Klik erop, controle
 3. Klik op **Naar alle verzenden**. U bevestigt eerst hoeveel bedrijven nu een e-mail krijgen. Delistd verstuurt tot 450 e-mails per dag (net onder de limiet van Gmail) en gaat bij de volgende run verder tot elke broker is aangeschreven.
 4. Laat het een paar dagen met rust. Het **Dashboard** toont wie heeft gereageerd en wat uw aandacht nodig heeft.
 
-Naar alle verzenden mailt de brokers die verzoeken per e-mail accepteren (meer dan 1.000 van de 1.400+ in de lijst). De rest accepteert alleen een opt-outformulier op de eigen site; de pagina **Databrokers** markeert ze en linkt het formulier, en die vult u zelf in.
+Naar alle verzenden mailt de brokers die verzoeken per e-mail accepteren (meer dan 800 met de hele lijst). De rest accepteert alleen een opt-outformulier op de eigen site; de pagina **Databrokers** markeert ze en linkt het formulier, en die vult u zelf in.
 
 Sommige brokers antwoorden met een link om op te klikken of een formulier om in te vullen. Delistd toont die op de pagina **Pipeline**, zodat u kunt zien wat iets van u vraagt. [Brokerreacties](broker-replies.md) legt uit wat elk type reactie betekent.
 

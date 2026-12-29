@@ -8,7 +8,7 @@ faq:
   - q: "Is there a free alternative to Incogni or DeleteMe?"
     a: "Delistd is free and open source (MIT). It sends GDPR and CCPA removal requests to the brokers in its list from your own email account, so no third party holds your details. You do the setup and handle replies that need action, and it does not scan the web for where your data appears."
   - q: "Are the broker counts of these services comparable?"
-    a: "No. Each service counts something different: sites it covers, people-search sites only, sites it can search for, or brokers in a list. The comparison table below says what each figure counts, and none of them are the same measure as Delistd's list of 1,371 brokers."
+    a: "No. Each service counts something different: sites it covers, people-search sites only, sites it can search for, or brokers in a list. The comparison table below says what each figure counts, and none of them are the same measure as Delistd's list of 1,642 brokers."
   - q: "Do I need to give Incogni, DeleteMe, Optery or Privacy Bee my personal details?"
     a: "Yes. To find and remove your records, each service collects identifiers such as your name, address and date of birth, and acts for you through an authorization you sign or accept. Delistd keeps your profile on your own machine instead."
   - q: "Are there other open-source tools for removing your data from brokers?"
@@ -35,9 +35,9 @@ Prices are the entry price shown on each vendor's own page on 3 December 2026, i
 | [Kanary](/compare/kanary/) | $250/year per account | Kanary, as managed removals | A site list; no count read | Not read | Not shown |
 | [EasyOptOuts](/compare/easyoptouts/) | $19.99/year | EasyOptOuts, fully automated | 200+ brokers and people-search sites | Not read | 150 days |
 | [PrivacyDuck](/compare/privacyduck/) | $299/year per household | PrivacyDuck staff ("real people") | 400+ brokers and people-search sites | Not read | Not shown |
-| **Delistd** | Free, MIT licence | You, from your own email account | 1,371 brokers in a public list; 1,093 have an email address it sends to | On your machine only | Not applicable |
+| **Delistd** | Free, MIT licence | You, from your own email account | 1,642 brokers in a public list; it emails over 800 of them with the whole list selected | On your machine only | Not applicable |
 
-Counts are vendor claims and are not the same measure. Delistd's 1,371 is a list you can read; the 1,093 with an email address are the ones it sends to automatically, 229 more have an opt-out form you complete yourself, and 49 have neither.
+Counts are vendor claims and are not the same measure. Delistd's 1,642 is a list you can read, and 1,112 of those brokers have an email address. How many it emails depends on your country, because brokers that only handle other countries are skipped: 825 to 873 in the 28 countries we tried with the whole list selected (29 December 2026). It links over 200 more opt-out forms that you complete yourself.
 
 ## What a paid service gives you
 
@@ -73,13 +73,13 @@ Paid services are not the only alternative. These are the other open-source tool
 | Licence | MIT | MIT | AGPL-3.0 |
 | Who sends the requests | You, from your own mailbox | You, from your own mailbox, or by pasting into pages it prepares for you | The platform, through form specs and plugins run by a browser worker; email is used to track confirmations |
 | Scans for your listings | No | No | Yes ("broker discovery") |
-| What its coverage number counts | 1,371 brokers in a public list; 1,093 with an email address it sends to | The README gives "600 and more", "more than 700" and "nearly 900"; its data files also list platforms and apps | 80 built-in broker modules, extendable with plugins |
+| What its coverage number counts | 1,642 brokers in a public list; it emails over 800 of them with the whole list selected | The README gives "600 and more", "more than 700" and "nearly 900"; its data files also list platforms and apps | 80 built-in broker modules, extendable with plugins |
 | Letters and law | GDPR, UK GDPR, CCPA and other templates, in the broker's language where a translation exists | Letters under the law where you live (it lists GDPR, UK GDPR and others) | GDPR, UK GDPR, CCPA, LGPD and PIPEDA letters, in 17 language packs |
 | Agent support | An experimental MCP server | A stdio MCP server | None found |
 | Aimed at | One person or household, EU/EEA first | One person, many jurisdictions; its broker list comes from US registries | Families, and institutions such as libraries and schools |
 | Paid option from the same author | Optional [paid setup](/support/) | A hosted paid service, "Agent Garrett", is promoted in its README | None found |
 
-Counts are not the same measure. Delistd's 1,371 is a list you can read; f*ck data brokers counts registry entries and platforms; OpenOptOut counts modules that can submit a form.
+Counts are not the same measure. Delistd's 1,642 is a list you can read; f*ck data brokers counts registry entries and platforms; OpenOptOut counts modules that can submit a form.
 
 ### Where each open-source tool is stronger
 

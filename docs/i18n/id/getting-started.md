@@ -126,7 +126,7 @@ Delistd lalu menawarkan untuk mengirim **email uji** ke diri Anda sendiri. Klik 
 3. Klik **Kirim ke Semua**. Anda diminta mengonfirmasi terlebih dahulu berapa banyak perusahaan yang akan menerima email sekarang. Delistd mengirim hingga 450 email per hari (tepat di bawah batas Gmail) dan melanjutkan pada proses berikutnya sampai setiap broker telah dihubungi.
 4. Biarkan selama beberapa hari. **Dasbor** menampilkan siapa yang membalas dan apa yang memerlukan Anda.
 
-Kirim ke Semua mengirim email ke broker yang menerima permintaan lewat email (lebih dari 1.000 dari 1.400+ dalam daftar). Sisanya hanya menerima formulir opt-out di situs mereka sendiri; halaman **Broker** menandainya dan menautkan formulirnya, dan Anda menyelesaikannya sendiri.
+Kirim ke Semua mengirim email ke broker yang menerima permintaan lewat email (lebih dari 800 dengan seluruh daftar). Sisanya hanya menerima formulir opt-out di situs mereka sendiri; halaman **Broker** menandainya dan menautkan formulirnya, dan Anda menyelesaikannya sendiri.
 
 Sebagian broker menjawab dengan tautan untuk diklik atau formulir untuk diisi. Delistd mencantumkannya di halaman **Alur**, sehingga Anda dapat melihat apa yang memerlukan Anda. [Balasan broker](broker-replies.md) menjelaskan arti setiap jenis balasan.
 

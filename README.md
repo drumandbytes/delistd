@@ -16,7 +16,7 @@
 > [!IMPORTANT]
 > Running a version older than 3.8.0? Older versions email companies that cannot act on your request. Upgrade, or run `delistd update-brokers --force` (older versions refuse the new list without `--force`).
 
-Delistd emails about 1,100 data brokers a GDPR or CCPA removal request from your own mailbox and tracks every reply. Companies you have never heard of collect your home address, phone number and relatives' names, and sell them on; this asks them to stop. It is free and open source, and your details stay on your computer until you send them to a broker.
+Delistd emails over 800 data brokers a GDPR or CCPA removal request from your own mailbox and tracks every reply. Companies you have never heard of collect your home address, phone number and relatives' names, and sell them on; this asks them to stop. It is free and open source, and your details stay on your computer until you send them to a broker.
 
 1. Answer a few questions in the setup wizard (about ten minutes): your name, where you live and an email account to send from.
 2. Check the scope and send. Delistd shows how many companies would get an email and which of your details each letter carries, then emails every broker in scope using the GDPR or CCPA template you pick.
@@ -47,7 +47,7 @@ Not technical? Start with the [step-by-step setup guide](docs/getting-started.md
 
 ## What to expect
 
-Many brokers act on the email alone. Others reply with a confirmation link, an opt-out form or an identity check. Delistd sends the emails, reads the replies, and shows exactly what needs you (the Pipeline and Tasks pages, or `delistd pipeline`). It can email up to roughly 1,100 brokers (of the 1,400+ in the list) that take requests by email, tracks every reply, and lists the rest as forms to complete; you handle the confirmation links and forms. How many you email depends on your country and settings.
+Many brokers act on the email alone. Others reply with a confirmation link, an opt-out form or an identity check. Delistd sends the emails, reads the replies, and shows exactly what needs you (the Pipeline and Tasks pages, or `delistd pipeline`). With the whole list selected, it emails over 800 of the 1,400+ brokers and lists the ones that only take a form. The others handle different countries or need a manual step. Setup in an EU, EEA or UK country starts with European and worldwide brokers only; you can switch to the whole list before the first send.
 
 - Most brokers comply. GDPR and CCPA oblige them, and many honour requests anyway.
 - It takes time. Brokers have 30-45 days depending on the law.
@@ -173,7 +173,7 @@ Many services (social media, shopping, dating, travel) don't take a removal emai
 | Price | €71.88/year (Standard) or €143.88/year (Unlimited), billed annually | $129/year for one person | Free, MIT licence |
 | Who sends the requests | Incogni | DeleteMe | You, from your own email account |
 | Where your details are kept | With the service | With the service | On your machine only |
-| Coverage | 420+ broker sites | Automated plus manual custom removals | 1,400+ brokers worldwide in a published list you can extend (about 1,100 with an email address it sends to) |
+| Coverage | 420+ broker sites | Automated plus manual custom removals | 1,400+ brokers worldwide in a published list you can extend (it emails over 800 of them with the whole list selected) |
 
 A paid service saves you time and handles replies and ID checks; Delistd is free and you stay in control. Prices read on 3 December 2026 from each service's own pricing page (Incogni shows euros, DeleteMe the US dollar price); the [full comparison](https://delistd.dev/compare/?ref=delistd-readme) has the details, sources and when a paid service is the better choice.
 
