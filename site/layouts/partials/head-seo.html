@@ -52,7 +52,6 @@
   -}}
   {{- if not .Lastmod.IsZero -}}{{- $ld = merge $ld (dict "dateModified" (.Lastmod.Format "2006-01-02")) -}}{{- end -}}
 {{- else if and .IsPage (eq .Section "docs") -}}
-  {{- /* the versioned docs are technical documentation */ -}}
   {{- $ld = dict
       "@context" "https://schema.org"
       "@type" "Article"

@@ -1,18 +1,16 @@
 // Copyright the Delistd contributors.
 // SPDX-License-Identifier: MIT
 
-// docs-versions writes the versioned documentation pages for the site.
+// site-docs writes the site's documentation pages from docs/*.md at the latest
+// release's tag, so the site never describes a feature nobody can install yet.
 //
-// The newest release line of the latest and the previous major version gets a
-// snapshot of the user-facing docs taken from its newest tag, plus a "next"
-// snapshot of the working tree. Only the latest release is published in every
-// language. Hugo then builds all of them in one pass with the same layout.
-//
-//	go run ./scripts/docs-versions            # writes site/content/docs/*, site/data/docs_versions.json
+//	go run ./scripts/site-docs            # writes site/content/docs/*, site/data/docs.json
+//	go run ./scripts/site-docs -worktree  # unreleased docs, for previews and layout checks
 package main
 
 import (
 	"encoding/json"
+	"errors"
 	"flag"
 	"fmt"
 	"log"
@@ -28,69 +26,37 @@ import (
 // pages are the user-facing docs. Developer notes stay out of the site.
 var pages = []string{"getting-started", "commands", "multi-profile", "mcp", "stability", "broker-replies", "account-checklist", "configuration", "ui-cli-parity"}
 
-// sitePages are docs that live as top-level site pages instead of versioned doc pages.
+// sitePages are docs that live as top-level site pages instead of under /docs/.
 var sitePages = map[string]string{"languages": "/languages/", "templates": "/templates/", "security": "/security/", "ai-assistants": "/ai-assistants/"}
 
-// Translations are published for these pages of the latest release only, from docs/i18n/<lang>/<page>.md.
+// Translations are published for these pages only, from docs/i18n/<lang>/<page>.md.
 var translatedPages = []string{"getting-started", "commands", "multi-profile", "broker-replies", "stability"}
 
 var siteLangs = strings.Fields("bg cs da de el es et fi fr hr hu is it lt lv nl no pl pt ro ru sk sl sv ar es-419 id ja ko ms pt-br tr vi zh")
 
 const repoURL = "https://github.com/drumandbytes/delistd"
 
-type Version struct {
-	Slug   string   `json:"slug"`
-	Label  string   `json:"label"`
-	Status string   `json:"status"` // nightly or stable
-	Latest bool     `json:"latest,omitempty"`
-	Pages  []string `json:"pages"`
-	ref    string   // git tag, or "" for the working tree
-}
-
-// semver is major, minor, patch.
-type semver [3]int
-
-// Prerelease tags don't match: only stable releases get docs.
+// Prerelease tags don't match: they are not what people install.
 var tagRe = regexp.MustCompile(`^v(\d+)\.(\d+)\.(\d+)$`)
 
-func parseTag(tag string) (v semver, ok bool) {
-	m := tagRe.FindStringSubmatch(tag)
-	if m == nil {
-		return v, false
-	}
-	for i := range v {
-		v[i], _ = strconv.Atoi(m[i+1])
-	}
-	return v, true
-}
-
-// selectVersions returns the dropdown entries: next, then the newest stable
-// minor line of the latest and the previous major, newest first.
-// site/layouts/index.redirects sends every other version to the latest.
-func selectVersions(tags []string) []Version {
-	type tagged struct {
-		tag string
-		v   semver
-	}
-	var releases []tagged
+// latestTag returns the newest stable release tag, or "" when there is none.
+func latestTag(tags []string) string {
+	var best string
+	var top [3]int
 	for _, tag := range tags {
-		// 0.x predates the 1.x stability promise; its docs are not worth a version.
-		if v, ok := parseTag(tag); ok && v[0] > 0 {
-			releases = append(releases, tagged{tag, v})
-		}
-	}
-	slices.SortFunc(releases, func(a, b tagged) int { return slices.Compare(b.v[:], a.v[:]) })
-
-	out := []Version{{Slug: "next", Label: "Nightly", Status: "nightly"}}
-	for i, t := range releases {
-		major, minor := t.v[0], t.v[1]
-		if i > 0 && (releases[i-1].v[0] == major || major < releases[0].v[0]-1) {
+		m := tagRe.FindStringSubmatch(tag)
+		if m == nil {
 			continue
 		}
-		slug := fmt.Sprintf("%d.%d", major, minor)
-		out = append(out, Version{Slug: slug, Label: slug, Status: "stable", Latest: i == 0, ref: t.tag})
+		var v [3]int
+		for i := range v {
+			v[i], _ = strconv.Atoi(m[i+1])
+		}
+		if best == "" || slices.Compare(v[:], top[:]) > 0 {
+			best, top = tag, v
+		}
 	}
-	return out
+	return best
 }
 
 var descRe = regexp.MustCompile(`<!--\s*description:\s*(.*?)\s*-->\n*`)
@@ -102,7 +68,8 @@ var (
 
 // render turns one markdown doc into a Hugo page. The first heading becomes the
 // page title, and relative links are pointed at the site or at GitHub.
-func render(name, body string, v Version, lang string) string {
+// ref is the git tag the doc comes from, or "main".
+func render(name, body, ref, lang string) string {
 	lines := strings.Split(body, "\n")
 	title := name
 	for i, l := range lines {
@@ -113,10 +80,6 @@ func render(name, body string, v Version, lang string) string {
 		}
 	}
 	text := strings.Join(lines, "\n")
-	ref := "main"
-	if v.ref != "" {
-		ref = v.ref
-	}
 	known := map[string]bool{}
 	for _, p := range pages {
 		known[p] = true
@@ -147,7 +110,7 @@ func render(name, body string, v Version, lang string) string {
 			if slices.Contains(translatedPages, p) {
 				prefix = "/" + lang + "/docs/"
 			}
-			text = strings.ReplaceAll(text, "](../"+p+"/", "]("+prefix+v.Slug+"/"+p+"/")
+			text = strings.ReplaceAll(text, "](../"+p+"/", "]("+prefix+p+"/")
 		}
 	}
 
@@ -157,10 +120,7 @@ func render(name, body string, v Version, lang string) string {
 	if description != "" {
 		fmt.Fprintf(&fm, "description: %s\n", strconv.Quote(description))
 	}
-	fmt.Fprintf(&fm, "docs_version: %s\ndocs_page: %s\n", strconv.Quote(v.Slug), strconv.Quote(name))
-	if !v.Latest {
-		fm.WriteString("robots: noindex\nsitemap:\n  disable: true\n")
-	}
+	fmt.Fprintf(&fm, "weight: %d\n", slices.Index(pages, name)+1)
 	fm.WriteString("---\n\n")
 	return fm.String() + strings.TrimLeft(text, "\n")
 }
@@ -177,7 +137,7 @@ var docDescriptions = map[string]string{
 	"configuration":     "Every config.yaml key Delistd reads: profile, mail, sending limits, browser automation and web UI settings, with defaults.",
 	"ui-cli-parity":     "What the Delistd web UI and the command line can each do, and what is deliberately available on only one side.",
 	"multi-profile":     "Send and track removal requests for more than one person from a single Delistd install, with fully separate history per profile.",
-	"stability":         "What Delistd's semantic versioning promises in 1.x: the config, CLI, data and API surface that will not break between minor releases.",
+	"stability":         "What Delistd's semantic versioning promises: the config, CLI, data and API surface that will not break within a major version.",
 }
 
 func git(repo string, args ...string) ([]byte, error) {
@@ -186,86 +146,82 @@ func git(repo string, args ...string) ([]byte, error) {
 	return cmd.Output()
 }
 
-func readDoc(repo string, v Version, page string) ([]byte, bool) {
-	if v.ref == "" {
+// readDoc reads docs/<page>.md at the tag, or from the working tree when tag is "".
+func readDoc(repo, tag, page string) ([]byte, bool) {
+	if tag == "" {
 		b, err := os.ReadFile(filepath.Join(repo, "docs", page+".md"))
 		return b, err == nil
 	}
-	b, err := git(repo, "show", v.ref+":docs/"+page+".md")
+	b, err := git(repo, "show", tag+":docs/"+page+".md")
 	return b, err == nil
 }
 
-func run(repo, siteDir string) error {
-	raw, err := git(repo, "tag", "--list", "v*")
-	if err != nil {
-		return fmt.Errorf("list tags: %w", err)
+func run(repo, siteDir string, worktree bool) error {
+	tag, ref, version := "", "main", "main"
+	if !worktree {
+		raw, err := git(repo, "tag", "--list", "v*")
+		if err != nil {
+			return fmt.Errorf("list tags: %w", err)
+		}
+		tag = latestTag(strings.Fields(string(raw)))
+		if tag == "" {
+			return errors.New("no release tag found: run git fetch --tags, or pass -worktree")
+		}
+		ref, version = tag, strings.TrimPrefix(tag, "v")
 	}
-	versions := selectVersions(strings.Fields(string(raw)))
 
 	content := filepath.Join(siteDir, "content", "docs")
-	entries, _ := os.ReadDir(content)
-	for _, e := range entries { // drop stale snapshots; _index.md stays
-		if e.IsDir() {
+	if err := os.MkdirAll(content, 0o750); err != nil {
+		return err
+	}
+	entries, err := os.ReadDir(content)
+	if err != nil {
+		return err
+	}
+	for _, e := range entries { // drop the last run's pages; the hand-written _index files stay
+		if !strings.HasPrefix(e.Name(), "_index.") {
 			if err := os.RemoveAll(filepath.Join(content, e.Name())); err != nil {
 				return err
 			}
 		}
 	}
 
-	for i := range versions {
-		v := &versions[i]
-		v.Pages = []string{}
-		dir := filepath.Join(content, v.Slug)
-		if err := os.MkdirAll(dir, 0o750); err != nil {
-			return err
+	write := func(src, dst, page, lang string) error {
+		body, ok := readDoc(repo, tag, src)
+		if !ok {
+			return nil // not in this release
 		}
-		for _, page := range pages {
-			body, ok := readDoc(repo, *v, page)
-			if !ok {
-				continue
-			}
-			if err := os.WriteFile(filepath.Join(dir, page+".md"), []byte(render(page, string(body), *v, "")), 0o600); err != nil {
-				return err
-			}
-			v.Pages = append(v.Pages, page)
-		}
-		if v.Latest {
-			for _, page := range translatedPages {
-				for _, lang := range siteLangs {
-					body, ok := readDoc(repo, *v, "i18n/"+lang+"/"+page)
-					if !ok {
-						continue
-					}
-					if err := os.WriteFile(filepath.Join(dir, page+"."+lang+".md"), []byte(render(page, string(body), *v, lang)), 0o600); err != nil {
-						return err
-					}
-				}
-			}
-		}
-		index := fmt.Sprintf("---\ntitle: %s\ndescription: %s\ndocs_version: %s\ndocs_status: %s\n", strconv.Quote("Delistd "+v.Label+" documentation"), strconv.Quote("Documentation for Delistd "+v.Label+": commands and configuration, broker replies, multi-profile setup, MCP automation and the stability policy."), strconv.Quote(v.Slug), strconv.Quote(v.Status))
-		if !v.Latest {
-			index += "robots: noindex\nsitemap:\n  disable: true\n"
-		}
-		if err := os.WriteFile(filepath.Join(dir, "_index.md"), []byte(index+"---\n"), 0o600); err != nil {
+		return os.WriteFile(filepath.Join(content, dst+".md"), []byte(render(page, string(body), ref, lang)), 0o600)
+	}
+	for _, page := range pages {
+		if err := write(page, page, page, ""); err != nil {
 			return err
 		}
 	}
+	for _, page := range translatedPages {
+		for _, lang := range siteLangs {
+			if err := write("i18n/"+lang+"/"+page, page+"."+lang, page, lang); err != nil {
+				return err
+			}
+		}
+	}
 
-	data, err := json.MarshalIndent(map[string]any{"versions": versions}, "", "  ")
+	data, err := json.Marshal(map[string]string{"version": version})
 	if err != nil {
 		return err
 	}
 	if err := os.MkdirAll(filepath.Join(siteDir, "data"), 0o750); err != nil {
 		return err
 	}
-	return os.WriteFile(filepath.Join(siteDir, "data", "docs_versions.json"), append(data, '\n'), 0o600)
+	return os.WriteFile(filepath.Join(siteDir, "data", "docs.json"), append(data, '\n'), 0o600)
 }
 
 func main() {
 	repo := flag.String("repo", ".", "repository root")
 	site := flag.String("site", "site", "Hugo site directory")
+	worktree := flag.Bool("worktree", false, "use the working tree's docs instead of the latest release's")
 	flag.Parse()
-	if err := run(*repo, filepath.Join(*repo, *site)); err != nil {
+	if err := run(*repo, filepath.Join(*repo, *site), *worktree); err != nil {
 		log.Fatal(err)
 	}
 }

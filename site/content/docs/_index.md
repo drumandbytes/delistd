@@ -1,11 +1,10 @@
 ---
-title: "Documentation"
-description: "Delistd documentation: the latest stable release, the last release of the previous major version, and the nightly build from main."
-robots: "noindex, follow"
-sitemap:
-  disable: true
+title: "Delistd documentation"
+description: "Documentation for the latest Delistd release: setup guide, commands, configuration, broker replies, more than one person, MCP and the stability policy."
 ---
 
-This page sends you to the latest stable release. Other versions are listed
-below. Stable releases are frozen snapshots taken from each release's tag, and
-Nightly follows `main` and can change at any time.
+On an older version? Only the latest release is maintained, so update first:
+[download it](https://github.com/drumandbytes/delistd/releases/latest). If you
+can't yet, pick your version under
+[tags on GitHub](https://github.com/drumandbytes/delistd/tags) and open its
+`docs` folder.

@@ -26,14 +26,3 @@
     });
   });
 })();
-
-// The docs version picker: a CSP without inline handlers means no onchange attribute.
-(function () {
-  var pick = document.getElementById("docs-version");
-  if (!pick) return;
-  pick.addEventListener("change", function () {
-    // the options are our own /docs/... paths: resolve against this page and only follow one on this origin
-    var to = new URL(pick.value, location.href);
-    if (to.origin === location.origin && to.pathname.indexOf("/docs/") === 0) location.assign(to.pathname);
-  });
-})();

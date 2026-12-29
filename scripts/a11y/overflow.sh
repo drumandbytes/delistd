@@ -13,7 +13,7 @@ trap 'kill "${pids[@]}" 2>/dev/null || true; rm -rf "$work"' EXIT
 
 chrome=${1:-${CHROME:-$(command -v google-chrome || command -v chromium || echo "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")}}
 
-"$root/site/build.sh" -d "$work/site" >/dev/null
+DOCS_WORKTREE=1 "$root/site/build.sh" -d "$work/site" >/dev/null
 (cd "$root" && go build -o "$work/delistd" ./cmd/delistd && go run ./scripts/a11y/seed "$work/home")
 (cd "$root/scripts/a11y" && npm ci --silent)
 
