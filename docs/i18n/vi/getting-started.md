@@ -126,7 +126,7 @@ Sau đó Delistd đề nghị gửi một **email thử** cho chính bạn. Hãy
 3. Nhấp **Gửi cho tất cả**. Trước tiên, bạn được yêu cầu xác nhận số công ty sẽ nhận email ngay bây giờ. Delistd gửi tối đa 450 email mỗi ngày (ngay dưới giới hạn của Gmail) và tiếp tục ở lần chạy sau cho đến khi mọi nhà môi giới đã được liên hệ.
 4. Cứ để yên vài ngày. **Bảng điều khiển** cho thấy ai đã phản hồi và điều gì cần đến bạn.
 
-Gửi cho tất cả sẽ gửi email cho các nhà môi giới nhận yêu cầu qua email (hơn 1.000 trong số hơn 1.400 trong danh sách). Số còn lại chỉ nhận biểu mẫu từ chối trên trang web của họ; trang **Nhà môi giới** đánh dấu chúng và dẫn liên kết tới biểu mẫu, và bạn tự hoàn tất những biểu mẫu đó.
+Gửi cho tất cả sẽ gửi email cho các nhà môi giới nhận yêu cầu qua email (hơn 800 với toàn bộ danh sách). Số còn lại chỉ nhận biểu mẫu từ chối trên trang web của họ; trang **Nhà môi giới** đánh dấu chúng và dẫn liên kết tới biểu mẫu, và bạn tự hoàn tất những biểu mẫu đó.
 
 Một số nhà môi giới trả lời bằng một liên kết để nhấp hoặc một biểu mẫu để điền. Delistd liệt kê những mục này trên trang **Quy trình**, để bạn thấy điều gì cần đến mình. [Phản hồi của nhà môi giới](broker-replies.md) giải thích ý nghĩa của từng loại phản hồi.
 

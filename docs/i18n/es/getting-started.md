@@ -126,7 +126,7 @@ Delistd le ofrece entonces enviarse un **correo de prueba**. Púlselo, revise su
 3. Pulse **Enviar a todos**. Primero se le pide que confirme cuántas empresas recibirán un correo ahora. Delistd envía hasta 450 correos al día (justo por debajo del límite de Gmail) y continúa en la siguiente ejecución hasta que se haya contactado con todos los corredores.
 4. Déjelo así unos días. El **Panel** muestra quién ha respondido y qué requiere su atención.
 
-«Enviar a todos» envía correo a los corredores que aceptan solicitudes por correo electrónico (más de 1.000 de los más de 1.400 de la lista). El resto solo acepta un formulario de exclusión en su propio sitio; la página Corredores los marca y enlaza el formulario, y usted lo completa a mano.
+«Enviar a todos» envía correo a los corredores que aceptan solicitudes por correo electrónico (más de 800 con toda la lista). El resto solo acepta un formulario de exclusión en su propio sitio; la página Corredores los marca y enlaza el formulario, y usted lo completa a mano.
 
 Algunos corredores responden con un enlace en el que pulsar o un formulario que rellenar. Delistd los enumera en la página **Flujo**, para que vea qué requiere su atención. [Respuestas de los corredores](broker-replies.md) explica qué significa cada tipo de respuesta.
 

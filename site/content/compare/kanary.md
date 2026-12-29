@@ -41,7 +41,7 @@ The page marks weekly and daily scans, weekly requests, custom removals, address
 
 ## What the numbers mean
 
-The pricing page points to a site list rather than giving a count in the part read for this comparison, so there is no figure to compare with Delistd's 1,371 brokers (1,093 with an email address it sends to, 229 with a form).
+The pricing page points to a site list rather than giving a count in the part read for this comparison, so there is no figure to compare with Delistd's 1,642 brokers (with the whole list selected, it emails over 800 and links the forms for over 200 more).
 
 ## Where your details go
 

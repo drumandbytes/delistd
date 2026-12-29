@@ -126,7 +126,7 @@ Delistd kemudian menawarkan untuk menghantar **e-mel ujian** kepada anda sendiri
 3. Klik **Hantar kepada Semua**. Anda diminta mengesahkan dahulu bilangan syarikat yang akan menerima e-mel sekarang. Delistd menghantar sehingga 450 e-mel sehari (sedikit di bawah had Gmail) dan menyambung pada larian seterusnya sehingga setiap broker dihubungi.
 4. Tunggu beberapa hari. **Papan Pemuka** menunjukkan siapa yang membalas dan apa yang memerlukan tindakan anda.
 
-Hantar kepada Semua menghantar e-mel kepada broker yang menerima permintaan melalui e-mel (lebih 1,000 daripada 1,400+ dalam senarai). Selebihnya hanya menerima borang penyingkiran di laman mereka sendiri; halaman **Broker** menandakannya dan memaut borang itu, dan anda melengkapkannya sendiri.
+Hantar kepada Semua menghantar e-mel kepada broker yang menerima permintaan melalui e-mel (lebih 800 dengan keseluruhan senarai). Selebihnya hanya menerima borang penyingkiran di laman mereka sendiri; halaman **Broker** menandakannya dan memaut borang itu, dan anda melengkapkannya sendiri.
 
 Sesetengah broker menjawab dengan pautan untuk diklik atau borang untuk diisi. Delistd menyenaraikannya pada halaman **Aliran Kerja**, supaya anda boleh melihat apa yang memerlukan tindakan anda. [Balasan broker](broker-replies.md) menerangkan maksud setiap jenis balasan.
 

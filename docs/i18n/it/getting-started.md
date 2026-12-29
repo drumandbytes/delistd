@@ -126,7 +126,7 @@ Delistd propone poi di inviare un'**email di prova** a lei stesso. Ci faccia cli
 3. Faccia clic su **Invia a tutti**. Prima le viene chiesto di confermare quante aziende riceveranno un'email ora. Delistd invia fino a 450 email al giorno (appena sotto il limite di Gmail) e prosegue alla successiva esecuzione finché tutti i broker non sono stati contattati.
 4. Lo lasci lavorare per qualche giorno. Il **Pannello** mostra chi ha risposto e cosa richiede il suo intervento.
 
-Invia a tutti scrive via email ai broker che accettano richieste per email (oltre 1.000 dei 1.400+ dell'elenco). Gli altri accettano solo un modulo di opt-out sul proprio sito; la pagina **Broker** li segnala e collega il modulo, e lo compila lei stesso.
+Invia a tutti scrive via email ai broker che accettano richieste per email (oltre 800 con l'intero elenco). Gli altri accettano solo un modulo di opt-out sul proprio sito; la pagina **Broker** li segnala e collega il modulo, e lo compila lei stesso.
 
 Alcuni broker rispondono con un link da cliccare o un modulo da compilare. Delistd li elenca nella pagina **Pipeline**, così può vedere cosa richiede il suo intervento. [Risposte dei broker](broker-replies.md) spiega cosa significa ogni tipo di risposta.
 

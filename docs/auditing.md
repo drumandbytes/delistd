@@ -23,9 +23,15 @@ grep -c '^    - id:' data/brokers.yaml                          # total entries
 grep -c '^      countries:' data/brokers.yaml                   # scoped to a country
 ```
 
-The sentences that say Delistd emails or sends to "over 1,000" brokers (README, the home page lead and meta description in every language, `site/hugo.toml`, `head-seo.html`) rest on the 1,093 entries that have an email address. If a prune takes that below 1,000, lower it in the same change.
+"Over 800" brokers emailed (README, home page and meta descriptions in every language, compare pages, `site/hugo.toml`, `head-seo.html`, `docs/getting-started.md` and translations) is what a dry run sends for one profile with the whole list.
 
-At 3.7.0 the list has 1,371 entries: 1,093 with an email address `send` mails, 278 without (229 of those with an `opt_out_url` form, 49 with neither), and 258 scoped by `countries:`. `data/brokers-verified.yaml` has 81, `data/authorities.yaml` 61 and `data/social.yaml` 1,589 services. If a prune takes the total below 1,400, lower the claim everywhere in the same change (the English pages and `site/hugo.toml`, `site/layouts/index.html`, `site/layouts/partials/head-seo.html`, the setup page template, `AGENTS.md`); translated pages carry their own rounded number and are updated by their maintainers. The compare pages quote the exact figures (`1,371`, `1,093`, `229`, `49`): update them when the list changes materially and leave each competitor's figure as sourced. The floor the tests enforce is lower (`MinSaneBrokerCount`, 200), so a failing claim is only caught by this check.
+On 2026-12-29 that was 825 (AE, MX, TR) to 873 (GB) across 28 countries. Recheck with a scratch config without `options.regions`, and lower the claim if any country drops below 800:
+
+```bash
+./delistd --config /path/to/scratch.yaml send --dry-run | tail -1
+```
+
+On 2026-12-29 the list has 1,642 entries: 1,112 with an email address, 530 without (495 of those with an `opt_out_url`, 230 of them `device-id-only`; 35 with neither), and 352 scoped by `countries:`. `data/brokers-verified.yaml` has 344, `data/authorities.yaml` 61 and `data/social.yaml` 1,589 services. If a prune takes the total below 1,400, lower the claim everywhere in the same change (the English pages and `site/hugo.toml`, `site/layouts/index.html`, `site/layouts/partials/head-seo.html`, the setup page template, `AGENTS.md`); translated pages carry their own rounded number and are updated by their maintainers. The compare pages quote the total (`1,642`), and `compare/_index.md` also the `1,112` and the dry-run range: update them when the list changes materially and leave each competitor's figure as sourced. The floor the tests enforce is lower (`MinSaneBrokerCount`, 200), so a failing claim is only caught by this check.
 
 ## Country scope
 

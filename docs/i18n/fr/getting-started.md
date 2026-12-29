@@ -126,7 +126,7 @@ Delistd propose ensuite de vous envoyer un **e-mail de test**. Cliquez dessus, v
 3. Cliquez sur **Envoyer à tous**. Il vous est d'abord demandé de confirmer combien d'entreprises recevront un e-mail maintenant. Delistd envoie jusqu'à 450 e-mails par jour (juste sous la limite de Gmail) et continue à la prochaine exécution jusqu'à ce que chaque courtier ait été contacté.
 4. Laissez faire quelques jours. Le **Tableau de bord** indique qui a répondu et ce qui demande votre attention.
 
-Envoyer à tous envoie des e-mails aux courtiers qui acceptent les demandes par e-mail (plus de 1 000 des plus de 1 400 de la liste). Les autres n'acceptent qu'un formulaire de désinscription sur leur propre site ; la page Courtiers les signale et renvoie vers le formulaire, que vous remplissez vous-même.
+Envoyer à tous envoie des e-mails aux courtiers qui acceptent les demandes par e-mail (plus de 800 avec la liste complète). Les autres n'acceptent qu'un formulaire de désinscription sur leur propre site ; la page Courtiers les signale et renvoie vers le formulaire, que vous remplissez vous-même.
 
 Certains courtiers répondent par un lien sur lequel cliquer ou un formulaire à remplir. Delistd les liste sur la page **Pipeline**, afin que vous voyiez ce qui requiert votre action. [Réponses des courtiers](broker-replies.md) explique ce que signifie chaque type de réponse.
 
