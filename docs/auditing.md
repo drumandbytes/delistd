@@ -23,7 +23,7 @@ grep -c '^    - id:' data/brokers.yaml                          # total entries
 grep -c '^      countries:' data/brokers.yaml                   # scoped to a country
 ```
 
-"Over 800" brokers emailed (README, home page and meta descriptions in every language, FAQ answer in every language, compare pages, `site/hugo.toml`, `head-seo.html`, `docs/getting-started.md` and translations) is what a dry run sends for one profile with the whole list.
+"Over 800" brokers emailed (README, home page and meta descriptions in every language, FAQ answer in every language, compare pages, `site/hugo.toml`, `head-seo.html`, the share image `site/static/og.png`, `docs/getting-started.md` and translations) is what a dry run sends for one profile with the whole list.
 
 `TestPublicBrokerCounts` checks these rounded claims for every country, plus "1,400+" listed, "over 200" forms and "over 300" verified. If it fails, fix the list or lower the claim everywhere above. It prints the current range (802 to 851 emailed on 2026-12-29):
 
