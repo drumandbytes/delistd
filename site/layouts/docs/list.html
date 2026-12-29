@@ -20,7 +20,7 @@
   {{ .Content }}
   <ul class="linklist">
     {{ range hugo.Data.docs_versions.versions }}
-    <li><a href="{{ printf "/docs/%s/" .slug | relURL }}">{{ .label }}</a>{{ if .latest }} (latest stable){{ else if eq .status "beta" }} (prerelease){{ else if eq .status "nightly" }} (from <code>main</code>){{ end }}</li>
+    <li><a href="{{ printf "/docs/%s/" .slug | relURL }}">{{ .label }}</a>{{ if .latest }} (latest stable){{ else if eq .status "nightly" }} (from <code>main</code>){{ end }}</li>
     {{ end }}
   </ul>
   {{ end }}

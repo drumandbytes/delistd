@@ -22,45 +22,34 @@ func slugs(vs []Version) []string {
 }
 
 func TestSelectVersions(t *testing.T) {
-	tags := []string{"v1.0.0", "v1.1.0", "v1.2.8", "v1.2.9", "v1.2.10", "v2.0.0-beta.2", "v2.0.0-beta.10", "v2.0.0-beta.1", "latest", "v1", "v0.9.0"}
+	tags := []string{"v1.0.0", "v1.1.0", "v1.2.8", "v1.2.9", "v1.2.10", "v2.0.0-beta.1", "latest", "v1", "v0.9.0"}
 	got := selectVersions(tags)
-	if want := []string{"next", "2.0-beta", "1.2", "1.1", "1.0"}; !reflect.DeepEqual(slugs(got), want) {
+	if want := []string{"next", "1.2"}; !reflect.DeepEqual(slugs(got), want) {
 		t.Fatalf("slugs = %v, want %v", slugs(got), want)
 	}
-	if got[1].ref != "v2.0.0-beta.10" || got[1].Label != "2.0 beta" || got[1].Status != "beta" {
-		t.Fatalf("beta = %+v", got[1])
-	}
-	if got[2].ref != "v1.2.10" || !got[2].Latest || got[3].Latest {
-		t.Fatalf("latest stable = %+v / %+v", got[2], got[3])
+	if got[1].ref != "v1.2.10" || !got[1].Latest {
+		t.Fatalf("latest stable = %+v", got[1])
 	}
 
-	// A beta older than the newest stable release is not offered.
-	if got := selectVersions([]string{"v1.0.0-rc.1", "v1.0.0"}); !reflect.DeepEqual(slugs(got), []string{"next", "1.0"}) {
-		t.Fatalf("stale prerelease listed: %v", slugs(got))
+	// Only the previous major keeps its last minor line; 3.10 is newer than 3.9.
+	got = selectVersions([]string{"v1.0.0", "v1.8.0", "v2.7.9", "v2.6.0", "v3.9.3", "v3.10.0"})
+	if want := []string{"next", "3.10", "2.7"}; !reflect.DeepEqual(slugs(got), want) || !got[1].Latest || got[2].Latest {
+		t.Fatalf("latest and previous major: %+v", got)
 	}
+
 	if got := selectVersions(nil); !reflect.DeepEqual(slugs(got), []string{"next"}) || got[0].Latest {
 		t.Fatalf("no tags: %v", slugs(got))
 	}
-	if got := selectVersions([]string{"v1.0.0-alpha"}); !reflect.DeepEqual(slugs(got), []string{"next", "1.0-beta"}) {
-		t.Fatalf("prerelease only: %v", slugs(got))
-	}
 }
 
-func TestCompare(t *testing.T) {
-	order := []string{"v1.0.0-alpha", "v1.0.0-alpha.1", "v1.0.0-alpha.beta", "v1.0.0-beta", "v1.0.0-beta.2", "v1.0.0-beta.11", "v1.0.0-rc.1", "v1.0.0", "v1.0.1", "v1.1.0", "v2.0.0"}
-	for i := 1; i < len(order); i++ {
-		a, _ := parseTag(order[i-1])
-		b, _ := parseTag(order[i])
-		if a.compare(b) >= 0 || b.compare(a) <= 0 {
-			t.Errorf("%s should sort before %s", order[i-1], order[i])
+func TestParseTag(t *testing.T) {
+	if v, ok := parseTag("v3.10.2"); !ok || v != (semver{3, 10, 2}) {
+		t.Errorf("v3.10.2 = %v, %v", v, ok)
+	}
+	for _, tag := range []string{"1.2.3", "v1", "v1.2", "v1.2.3-rc.1", "latest"} {
+		if _, ok := parseTag(tag); ok {
+			t.Errorf("%s accepted", tag)
 		}
-	}
-	a, _ := parseTag("v1.2.3-rc.1")
-	if a.compare(a) != 0 {
-		t.Error("a version differs from itself")
-	}
-	if _, ok := parseTag("1.2.3"); ok {
-		t.Error("tag without the v prefix accepted")
 	}
 }
 
@@ -113,7 +102,11 @@ func TestRunBuildsSnapshotsFromTags(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
+	if err := os.MkdirAll(filepath.Join(repo, "docs", "i18n", "de"), 0o750); err != nil {
+		t.Fatal(err)
+	}
 	write("commands.md", "# Commands\n\nOld text.\n")
+	write("i18n/de/commands.md", "# Befehle\n")
 	runGit(t, repo, "add", ".")
 	runGit(t, repo, "commit", "-q", "-m", "one")
 	runGit(t, repo, "tag", "v1.0.0")
@@ -121,7 +114,7 @@ func TestRunBuildsSnapshotsFromTags(t *testing.T) {
 	write("mcp.md", "# MCP\n\nExperimental.\n")
 	runGit(t, repo, "add", ".")
 	runGit(t, repo, "commit", "-q", "-m", "two")
-	runGit(t, repo, "tag", "v2.0.0-beta.1")
+	runGit(t, repo, "tag", "v2.0.0")
 	write("commands.md", "# Commands\n\nUnreleased text.\n")
 
 	site := filepath.Join(repo, "site")
@@ -144,7 +137,7 @@ func TestRunBuildsSnapshotsFromTags(t *testing.T) {
 		}
 		return string(b)
 	}
-	if !strings.Contains(read("1.0/commands.md"), "Old text.") || !strings.Contains(read("2.0-beta/commands.md"), "New text.") || !strings.Contains(read("next/commands.md"), "Unreleased text.") {
+	if !strings.Contains(read("1.0/commands.md"), "Old text.") || !strings.Contains(read("2.0/commands.md"), "New text.") || !strings.Contains(read("next/commands.md"), "Unreleased text.") {
 		t.Fatal("snapshots do not match their refs")
 	}
 	if _, err := os.Stat(filepath.Join(site, "content", "docs", "1.0", "mcp.md")); err == nil {
@@ -152,6 +145,14 @@ func TestRunBuildsSnapshotsFromTags(t *testing.T) {
 	}
 	if _, err := os.Stat(filepath.Join(site, "content", "docs", "0.1")); err == nil {
 		t.Fatal("stale snapshot kept")
+	}
+	if !strings.Contains(read("2.0/commands.de.md"), "Befehle") {
+		t.Fatal("latest release has no translation")
+	}
+	for _, slug := range []string{"next", "1.0"} {
+		if _, err := os.Stat(filepath.Join(site, "content", "docs", slug, "commands.de.md")); err == nil {
+			t.Fatalf("%s is translated", slug)
+		}
 	}
 	if read("_index.md") != "keep" || !strings.Contains(read("1.0/_index.md"), `docs_version: "1.0"`) {
 		t.Fatal("index pages wrong")
@@ -165,10 +166,10 @@ func TestRunBuildsSnapshotsFromTags(t *testing.T) {
 	if err := json.Unmarshal(raw, &data); err != nil {
 		t.Fatal(err)
 	}
-	if got := slugs(data.Versions); !reflect.DeepEqual(got, []string{"next", "2.0-beta", "1.0"}) {
+	if got := slugs(data.Versions); !reflect.DeepEqual(got, []string{"next", "2.0", "1.0"}) {
 		t.Fatalf("versions = %v", got)
 	}
-	if !reflect.DeepEqual(data.Versions[1].Pages, []string{"commands", "mcp"}) || !data.Versions[2].Latest {
+	if !reflect.DeepEqual(data.Versions[1].Pages, []string{"commands", "mcp"}) || !data.Versions[1].Latest || data.Versions[2].Latest {
 		t.Fatalf("pages/latest wrong: %+v", data.Versions)
 	}
 }
