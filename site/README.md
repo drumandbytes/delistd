@@ -23,21 +23,21 @@ It runs `delistd guides` (writes `site/data/guides.json` and `brokers.json`, whi
 
 ## Versioned docs
 
-`/docs/` has one snapshot per release line plus a nightly one, and a beta one
-while a prerelease tag is ahead of the last stable release.
-`scripts/docs-versions` builds them (`go run ./scripts/docs-versions`, which
-`build.sh` and the deploy workflow both run):
+`/docs/` has the latest release in every language, and the previous major version
+and a nightly one in English. `scripts/docs-versions` builds them
+(`go run ./scripts/docs-versions`, which `build.sh` and the deploy workflow both
+run):
 
 - `next` is the working tree, shown as **Nightly**.
-- The newest tag of each stable minor line (`1.2`, `1.1`, ...) is a frozen snapshot of
-  that tag's `docs/*.md`. The newest is marked latest and is the only one search
-  engines may index; every other version is `noindex`.
-- A prerelease tag newer than the last stable release (for example
-  `v1.5.0-beta.1`) appears as **1.5 beta** until a stable release passes it.
-- 0.x tags are skipped.
+- The latest and the previous major each get a frozen snapshot of `docs/*.md` from
+  the newest tag of their last minor line (`3.10`, `2.7`).
+- Only the latest release may be indexed by search engines; the others are `noindex`.
+- `layouts/index.redirects` sends any other version to the same page of the latest
+  release.
+- 0.x and prerelease tags are skipped.
 
 Only the user-facing pages listed in `scripts/docs-versions/main.go` are published.
-A new release triggers a deploy (`release: published`), which adds its snapshot.
+A new release triggers a deploy (`release: published`), which updates the versions.
 The version menu sits in `layouts/partials/docs-nav.html`; the snapshots and
 `data/docs_versions.json` are generated and gitignored. The build needs the release
 tags, so run `git fetch --tags` first if a version is missing locally.

@@ -17,8 +17,6 @@
 {{- with $current }}
 {{- if eq .status "nightly" }}
 <p class="docs-banner">{{ i18n "docs_banner_nightly" }}</p>
-{{- else if eq .status "beta" }}
-<p class="docs-banner">{{ i18n "docs_banner_beta" }}</p>
 {{- else if not .latest }}
 <p class="docs-banner">{{ i18n "docs_banner_old" (dict "Label" .label) }}</p>
 {{- end }}

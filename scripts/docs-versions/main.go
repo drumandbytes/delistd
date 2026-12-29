@@ -3,16 +3,15 @@
 
 // docs-versions writes the versioned documentation pages for the site.
 //
-// Every release line gets a snapshot of the user-facing docs taken from its
-// newest tag, plus a "next" snapshot of the working tree and, when a prerelease
-// is newer than the last stable release, a beta snapshot. Hugo then builds all
-// of them in one pass with the same layout.
+// The newest release line of the latest and the previous major version gets a
+// snapshot of the user-facing docs taken from its newest tag, plus a "next"
+// snapshot of the working tree. Only the latest release is published in every
+// language. Hugo then builds all of them in one pass with the same layout.
 //
 //	go run ./scripts/docs-versions            # writes site/content/docs/*, site/data/docs_versions.json
 package main
 
 import (
-	"cmp"
 	"encoding/json"
 	"flag"
 	"fmt"
@@ -32,7 +31,7 @@ var pages = []string{"getting-started", "commands", "multi-profile", "mcp", "sta
 // sitePages are docs that live as top-level site pages instead of versioned doc pages.
 var sitePages = map[string]string{"languages": "/languages/", "templates": "/templates/", "security": "/security/", "ai-assistants": "/ai-assistants/"}
 
-// translations are published for these pages only, from docs/i18n/<lang>/<page>.md.
+// Translations are published for these pages of the latest release only, from docs/i18n/<lang>/<page>.md.
 var translatedPages = []string{"getting-started", "commands", "multi-profile", "broker-replies", "stability"}
 
 var siteLangs = strings.Fields("bg cs da de el es et fi fr hr hu is it lt lv nl no pl pt ro ru sk sl sv ar es-419 id ja ko ms pt-br tr vi zh")
@@ -42,114 +41,53 @@ const repoURL = "https://github.com/drumandbytes/delistd"
 type Version struct {
 	Slug   string   `json:"slug"`
 	Label  string   `json:"label"`
-	Status string   `json:"status"` // nightly, beta or stable
+	Status string   `json:"status"` // nightly or stable
 	Latest bool     `json:"latest,omitempty"`
 	Pages  []string `json:"pages"`
 	ref    string   // git tag, or "" for the working tree
 }
 
-type semver struct {
-	major, minor, patch int
-	pre                 []string
-}
+// semver is major, minor, patch.
+type semver [3]int
 
-var tagRe = regexp.MustCompile(`^v(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?$`)
+// Prerelease tags don't match: only stable releases get docs.
+var tagRe = regexp.MustCompile(`^v(\d+)\.(\d+)\.(\d+)$`)
 
-func parseTag(tag string) (semver, bool) {
+func parseTag(tag string) (v semver, ok bool) {
 	m := tagRe.FindStringSubmatch(tag)
 	if m == nil {
-		return semver{}, false
+		return v, false
 	}
-	v := semver{}
-	v.major, _ = strconv.Atoi(m[1])
-	v.minor, _ = strconv.Atoi(m[2])
-	v.patch, _ = strconv.Atoi(m[3])
-	if m[4] != "" {
-		v.pre = strings.Split(m[4], ".")
+	for i := range v {
+		v[i], _ = strconv.Atoi(m[i+1])
 	}
 	return v, true
 }
 
-// compare orders versions by semver precedence: 2.0.0-beta.2 < 2.0.0-beta.10 < 2.0.0.
-func (a semver) compare(b semver) int {
-	for _, c := range []int{cmp.Compare(a.major, b.major), cmp.Compare(a.minor, b.minor), cmp.Compare(a.patch, b.patch)} {
-		if c != 0 {
-			return c
-		}
-	}
-	switch {
-	case len(a.pre) == 0 && len(b.pre) == 0:
-		return 0
-	case len(a.pre) == 0:
-		return 1
-	case len(b.pre) == 0:
-		return -1
-	}
-	for i := 0; i < len(a.pre) && i < len(b.pre); i++ {
-		x, xerr := strconv.Atoi(a.pre[i])
-		y, yerr := strconv.Atoi(b.pre[i])
-		var c int
-		switch {
-		case xerr == nil && yerr == nil:
-			c = cmp.Compare(x, y)
-		case xerr == nil:
-			c = -1 // numeric identifiers sort before text
-		case yerr == nil:
-			c = 1
-		default:
-			c = strings.Compare(a.pre[i], b.pre[i])
-		}
-		if c != 0 {
-			return c
-		}
-	}
-	return cmp.Compare(len(a.pre), len(b.pre))
-}
-
-// selectVersions returns the dropdown entries: next, an optional beta, then the
-// newest tag of every stable minor line, newest first.
+// selectVersions returns the dropdown entries: next, then the newest stable
+// minor line of the latest and the previous major, newest first.
+// site/layouts/index.redirects sends every other version to the latest.
 func selectVersions(tags []string) []Version {
 	type tagged struct {
 		tag string
 		v   semver
 	}
-	stable := map[[2]int]tagged{}
-	var top tagged
-	var beta *tagged
+	var releases []tagged
 	for _, tag := range tags {
 		// 0.x predates the 1.x stability promise; its docs are not worth a version.
-		v, ok := parseTag(tag)
-		if !ok || v.major == 0 {
-			continue
-		}
-		t := tagged{tag, v}
-		if len(v.pre) > 0 {
-			if beta == nil || v.compare(beta.v) > 0 {
-				beta = &t
-			}
-			continue
-		}
-		key := [2]int{v.major, v.minor}
-		if cur, ok := stable[key]; !ok || v.compare(cur.v) > 0 {
-			stable[key] = t
-		}
-		if top.tag == "" || v.compare(top.v) > 0 {
-			top = t
+		if v, ok := parseTag(tag); ok && v[0] > 0 {
+			releases = append(releases, tagged{tag, v})
 		}
 	}
+	slices.SortFunc(releases, func(a, b tagged) int { return slices.Compare(b.v[:], a.v[:]) })
 
 	out := []Version{{Slug: "next", Label: "Nightly", Status: "nightly"}}
-	// A beta only matters while it is ahead of the newest stable release.
-	if beta != nil && (top.tag == "" || beta.v.compare(top.v) > 0) {
-		out = append(out, Version{Slug: fmt.Sprintf("%d.%d-beta", beta.v.major, beta.v.minor), Label: fmt.Sprintf("%d.%d beta", beta.v.major, beta.v.minor), Status: "beta", ref: beta.tag})
-	}
-	var lines []tagged
-	for _, t := range stable {
-		lines = append(lines, t)
-	}
-	slices.SortFunc(lines, func(a, b tagged) int { return b.v.compare(a.v) })
-	for i, t := range lines {
-		slug := fmt.Sprintf("%d.%d", t.v.major, t.v.minor)
+	for i, t := range releases {
+		major, minor := t.v[0], t.v[1]
+		if i > 0 && (releases[i-1].v[0] == major || major < releases[0].v[0]-1) {
+			continue
+		}
+		slug := fmt.Sprintf("%d.%d", major, minor)
 		out = append(out, Version{Slug: slug, Label: slug, Status: "stable", Latest: i == 0, ref: t.tag})
 	}
 	return out
@@ -291,14 +229,16 @@ func run(repo, siteDir string) error {
 			}
 			v.Pages = append(v.Pages, page)
 		}
-		for _, page := range translatedPages {
-			for _, lang := range siteLangs {
-				body, ok := readDoc(repo, *v, "i18n/"+lang+"/"+page)
-				if !ok {
-					continue
-				}
-				if err := os.WriteFile(filepath.Join(dir, page+"."+lang+".md"), []byte(render(page, string(body), *v, lang)), 0o600); err != nil {
-					return err
+		if v.Latest {
+			for _, page := range translatedPages {
+				for _, lang := range siteLangs {
+					body, ok := readDoc(repo, *v, "i18n/"+lang+"/"+page)
+					if !ok {
+						continue
+					}
+					if err := os.WriteFile(filepath.Join(dir, page+"."+lang+".md"), []byte(render(page, string(body), *v, lang)), 0o600); err != nil {
+						return err
+					}
 				}
 			}
 		}
