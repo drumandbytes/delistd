@@ -194,7 +194,7 @@ brokers:
       opt_out_url: https://isapps.acxiom.com/optout/optout.aspx
       region: global
       category: marketing
-      notes: Contact email changed to askprivacy@acxiom.com (2026-11-06).
+      notes: 'Contact email changed to askprivacy@acxiom.com (2026-11-06). On the IAB vendor list. Address kept (2026-12-29): its policy lists names, addresses, email addresses and phone numbers and takes requests at this address. Acxiom Germany says no Acxiom company holds data on residents of countries other than Australia, Canada, France, Germany, Italy, Mexico and the USA, apart from healthcare professionals in Austria and Switzerland.'
       verification: Verifies identity before acting on right-to-know requests; may phone you with an authentication quiz and deletes the verification data afterwards
       sources:
         - https://www.acxiom.com/privacy/privacy-policy-www-acxiom-com/
@@ -202,11 +202,12 @@ brokers:
       guide: true
     - id: epsilon
       name: Epsilon Data Management
-      email: privacy@epsilon.com
+      email: ""
       website: https://www.epsilon.com
+      opt_out_url: https://legal.epsilon.com/dsr/
       region: global
       category: marketing
-      notes: Second EPSILON DATA MANAGEMENT LLC entry (legal.epsilon.com/dsr DSR portal, region us) merged into this one on 2026-09-12 - same company; the DSR portal is an alternate channel. Opt-out URL https://www.epsilon.com/privacy/consumer-preference-center returns 404 (2026-10-04) - cleared, needs a current form.
+      notes: 'Second EPSILON DATA MANAGEMENT LLC entry (legal.epsilon.com/dsr DSR portal, region us) merged into this one on 2026-09-12 - same company; the DSR portal is an alternate channel. Opt-out URL https://www.epsilon.com/privacy/consumer-preference-center returns 404 (2026-10-04) - cleared, needs a current form. On the IAB vendor list. Policy checked 2026-12-29: it holds names or contact details but takes requests through its form or by phone, so email to privacy@epsilon.com was stopped.'
       parent: Epsilon Data Management, LLC
       sources:
         - https://legal.epsilon.com/global-privacy-policies/
@@ -266,6 +267,19 @@ brokers:
       opt_out_url: https://liveramp.com/privacy
       region: global
       category: marketing
+      notes: 'On the IAB vendor list. Address kept (2026-12-29): its policy lists names, postal and email addresses and phone numbers. Its privacy page takes emailed requests from 11 countries, each at its own mailbox (for example ukprivacy@liveramp.com or privacy.de@liveramp.com), so the email goes only to people there and everyone else uses the page.'
+      email_countries:
+        - AR
+        - BE
+        - BR
+        - FR
+        - DE
+        - IT
+        - NL
+        - "NO"
+        - ES
+        - SE
+        - GB
       verification: Verifies identity depending on the request type; will not disclose specific information to someone it cannot verify
       response_time: Access and correction requests within 45 days
       sources:
@@ -399,6 +413,7 @@ brokers:
       opt_out_url: https://6sense.com/privacy-center/
       region: us
       category: marketing
+      notes: 'On the IAB vendor list. Address kept (2026-12-29): its policy says its business database holds names, email addresses and phone numbers, and takes requests at this address.'
     - id: open-dealer-exchange
       name: Open Dealer Exchange, LLC
       email: GRC@opendealerexchange.com
@@ -496,11 +511,12 @@ brokers:
       notes: Email jenniferv@adrearubin.com hard-bounced (2026-08-23) - recipient server rejected all delivery attempts.
     - id: adsquare-gmbh
       name: Adsquare GmbH
-      email: privacy@adsquare.com
+      email: ""
       website: https://www.adsquare.com/
+      opt_out_url: https://adsquare.com/privacy#your-rights
       region: us
-      category: marketing
-      notes: 'Opt-out URL https://adsquare.com/privacy/us_privacy_supplement/#goto-contact-us returns 404 (2026-10-04) - cleared, needs a current form. Checked 2026-12-23: https://adsquare.com/privacy/us-privacy-supplement names privacy@adsquare.com for requests (was legal@adsquare.com).'
+      category: device-id-only
+      notes: 'Opt-out URL https://adsquare.com/privacy/us_privacy_supplement/#goto-contact-us returns 404 (2026-10-04) - cleared, needs a current form. Checked 2026-12-23: https://adsquare.com/privacy/us-privacy-supplement names privacy@adsquare.com for requests (was legal@adsquare.com). On the IAB vendor list. Policy checked 2026-12-29: it says it does not process names, email addresses or phone numbers, only advertising IDs, so email to privacy@adsquare.com was stopped.'
       sources:
         - https://adsquare.com/privacy/us-privacy-supplement
       researched: "2026-12-23"
@@ -577,7 +593,7 @@ brokers:
       opt_out_url: https://privacy-optout.alikeaudience.com/
       region: us
       category: marketing
-      notes: legal@alikeaudience.com replied that address is no longer in use and gave privacy@alikeaudience.com as the current one (reply received 2026-08-20).
+      notes: 'legal@alikeaudience.com replied that address is no longer in use and gave privacy@alikeaudience.com as the current one (reply received 2026-08-20). On the IAB vendor list. Address kept (2026-12-29): its policy lists names, home addresses and phone numbers and takes opt-outs by email.'
     - id: all-good-media
       name: All Good Media LLC
       email: compliance@allgoodmediagroup.com
@@ -681,7 +697,7 @@ brokers:
       opt_out_url: https://privacyportal.onetrust.com/webform/e32c5e49-85c5-4969-bfa8-8cde49952e1f/6034339d-69de-41fc-829f-7b8b51d9fabe
       region: global
       category: marketing
-      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights (https://anteriad.com/privacy-policy).'
+      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights (https://anteriad.com/privacy-policy). On the IAB vendor list. Address kept (2026-12-29): its policy lists names, addresses, email addresses and phone numbers and takes requests at this address.'
     - id: apihub
       name: Apihub, Inc.
       email: ""
@@ -814,12 +830,12 @@ brokers:
       notes: Opt-out URL https://www.audiencerate.com/optout returns 404 (2026-10-04) - cleared, needs a current form.
     - id: predictive-pop
       name: PREDICTIVE POP Inc
-      email: privacy@audigent.com
+      email: yourprivacyrights@audigent.com
       website: https://www.audigent.com/
       opt_out_url: https://audigent.com/?optout=1
       region: global
       category: marketing
-      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights (https://audigent.com/privacypolicy/).'
+      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights (https://audigent.com/privacypolicy/). On the IAB vendor list. Address kept (2026-12-29): its platform policy lists names, postal and email addresses among the data collected, though most of what it stores identifies only a browser or device. Requests go to yourprivacyrights@audigent.com (was privacy@audigent.com).'
     - id: automotive-mastermind
       name: Automotive Mastermind
       email: ""
@@ -995,7 +1011,7 @@ brokers:
       opt_out_url: https://bombora.com/opt-out/
       region: us
       category: marketing
-      notes: 'Checked 2026-12-23: https://bombora.com/privacy-policy/ names dsars@bombora.com for requests (was legal@bombora.com).'
+      notes: 'Checked 2026-12-23: https://bombora.com/privacy-policy/ names dsars@bombora.com for requests (was legal@bombora.com). On the IAB vendor list. Address kept (2026-12-29): its policy lists email addresses among the data its service collects and takes requests at this address.'
       sources:
         - https://bombora.com/privacy-policy/
       researched: "2026-12-23"
@@ -1258,11 +1274,12 @@ brokers:
       guide: true
     - id: datanyze
       name: DATANYZE LLC
-      email: ccpa@clickagy.com
+      email: ""
       website: https://www.datanyze.com/
-      opt_out_url: https://www.datanyze.com/privacy-center
+      opt_out_url: https://www.clickagy.com/privacy-center/
       region: us
       category: marketing
+      notes: 'On the IAB vendor list. Policy checked 2026-12-29: it holds names or contact details but takes requests through its web form (the policy is that of Clickagy, the IAB vendor name behind this entry), so email to ccpa@clickagy.com was stopped.'
     - id: cognism
       name: Cognism Inc.
       email: privacy@cognism.com
@@ -1352,7 +1369,7 @@ brokers:
       opt_out_url: https://www.comscore.com/About/Privacy/Data-Subject-Rights
       region: global
       category: marketing
-      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights (https://www.comscore.com/privacy-policy).'
+      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights (https://www.comscore.com/privacy-policy). On the IAB vendor list. Address kept (2026-12-29): its research panels collect names, addresses, phone numbers and email addresses. Its website measurement (ScorecardResearch) uses only cookie and device IDs.'
       parent: Comscore, Inc.
       verification: May ask for more information to verify your identity
       sources:
@@ -1665,11 +1682,12 @@ brokers:
       researched: "2026-12-23"
     - id: demandbase
       name: Demandbase
-      email: privacy@demandbase.com
+      email: ""
       website: https://www.demandbase.com/
+      opt_out_url: https://www.demandbase.com/privacy-center.html?ketch_preferences_tab=rightsTab
       region: global
       category: marketing
-      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights (https://www.demandbase.com/privacy/).'
+      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights (https://www.demandbase.com/privacy/). On the IAB vendor list. Policy checked 2026-12-29: it holds names or contact details but takes requests through its form or by phone, and email only for questions, so email to privacy@demandbase.com was stopped.'
     - id: demand-science-group
       name: Demand Science Group, LLC
       email: dataprivacy@demandscience.com
@@ -1819,6 +1837,7 @@ brokers:
       website: https://www.dynata.com/
       region: us
       category: marketing
+      notes: 'On the IAB vendor list. Address kept (2026-12-29): its policy lists names, addresses, phone numbers and email addresses of survey panelists and takes requests at this address.'
     - id: early-warning-services
       name: Early Warning Services, LLC
       email: privacyoffice@earlywarning.com
@@ -1937,10 +1956,12 @@ brokers:
       notes: Opt-out URL https://erepublic.secure.force.com/PrivacyRequest/ returns 404 (2026-10-04) - cleared, needs a current form. The registry also lists e.Republic, LLC at the same address.
     - id: evorra
       name: Evorra Ltd
-      email: privacy@evorra.com
+      email: ""
       website: https://www.evorra.com/
+      opt_out_url: https://privacy.evorra.com/
       region: us
-      category: marketing
+      category: device-id-only
+      notes: 'On the IAB vendor list. Policy checked 2026-12-29: it lists cookie and advertising IDs and IDs derived from email addresses and phone numbers, so email to privacy@evorra.com was stopped.'
     - id: consumerbase
       name: Consumerbase LLC
       email: ""
@@ -1987,6 +2008,7 @@ brokers:
       opt_out_url: https://factori.ai/do-not-sell-my-information/
       region: us
       category: marketing
+      notes: 'On the IAB vendor list. Address kept (2026-12-29): its policy says it sends email addresses, phone numbers, names and postal addresses to ad platforms, hashed only as they leave, and takes requests at this address.'
     - id: fair-screen
       name: Fair Screen, Inc.
       email: compliance@fairscreen.com
@@ -2595,6 +2617,7 @@ brokers:
       website: https://www.trufactor.io/
       region: us
       category: marketing
+      notes: 'On the IAB vendor list. Address kept (2026-12-29): its policy says its surveys collect names, email addresses and phone numbers, and takes requests at this address. Its ad data is tied to device IDs.'
     - id: innovative-database-solutions
       name: Innovative Database Solutions, Inc.
       email: compliance@idatabasesolutions.com
@@ -2745,7 +2768,7 @@ brokers:
       opt_out_url: https://platform.fullcontact.com/your-privacy-choices
       region: us
       category: marketing
-      notes: The registry also lists J2 Global Canada Inc. at the same address.
+      notes: 'The registry also lists J2 Global Canada Inc. at the same address. On the IAB vendor list. Address kept (2026-12-29): its policy says it rents out names, postal and email addresses and phone numbers, and takes requests at this address.'
     - id: jdm-list-services
       name: JDM List Services, LLC
       email: privacy@jdmlistservices.com
@@ -2770,12 +2793,12 @@ brokers:
       notes: Privacy@jmr-media.com replied that email submissions aren't accepted - form only (reply received 2026-08-20).
     - id: jun-group-productions
       name: Jun Group Productions, LLC
-      email: ccpa@jungroup.com
+      email: ""
       website: https://www.jungroup.com/
-      opt_out_url: https://jungroup.com/ccpa
+      opt_out_url: https://jungroup.com/optout
       region: global
       category: marketing
-      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights (https://jungroup.com/privacy-policy).'
+      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights (https://jungroup.com/privacy-policy). On the IAB vendor list. Policy checked 2026-12-29: it holds names or contact details but asks for requests through its form and not by email. It says it stores nothing about people in the EEA or UK, so email to ccpa@jungroup.com was stopped.'
     - id: jverify
       name: Jverify, Inc.
       email: ""
@@ -3055,11 +3078,12 @@ brokers:
       category: marketing
     - id: liveintent
       name: LiveIntent
-      email: privacy@disqus.com
-      website: https://www.disqus.com/
-      opt_out_url: https://privacyportal-cdn.onetrust.com/dsarwebform/bc2d3301-11a5-4de5-b15e-ce796187a352/d0720d0f-d427-4a7d-a773-5d6793229f15.html
+      email: ""
+      website: https://www.liveintent.com/
+      opt_out_url: https://privacy.liveintent.com
       region: us
       category: marketing
+      notes: 'On the IAB vendor list. Policy checked 2026-12-29: it holds names or contact details but takes requests through its privacy center, and email only for questions and appeals, so email to privacy@disqus.com was stopped.'
     - id: lizdev
       name: Lizdev, Inc
       email: privacyanddatacompliancereview@lizdev.com
@@ -3120,7 +3144,7 @@ brokers:
       website: https://www.luc.id/
       region: us
       category: marketing
-      notes: 'Checked 2026-12-23: https://www.cint.com/privacy-policy/ names privacy@cint.com for requests (was privacy@luc.id).'
+      notes: 'Checked 2026-12-23: https://www.cint.com/privacy-policy/ names privacy@cint.com for requests (was privacy@luc.id). On the IAB vendor list. Address kept (2026-12-29): its policy lists names, addresses, phone numbers and email addresses of survey participants and takes requests at this address.'
       sources:
         - https://www.cint.com/privacy-policy/
       researched: "2026-12-23"
@@ -3177,6 +3201,7 @@ brokers:
       website: https://www.madisonlogic.com/
       region: us
       category: marketing
+      notes: 'On the IAB vendor list. Address kept (2026-12-29): its policy lists names, addresses, email addresses and phone numbers, some from partners, and takes requests at this address.'
     - id: magnite
       name: MAGNITE Inc
       email: ""
@@ -3274,12 +3299,12 @@ brokers:
       researched: "2026-12-23"
     - id: medianet-advertising-fz
       name: Media.Net Advertising Fz, LLC
-      email: privacy@media.net
+      email: ""
       website: https://www.media.net/
       opt_out_url: https://www.media.net/optout/
       region: global
-      category: marketing
-      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights (https://www.media.net/privacy-policy/).'
+      category: device-id-only
+      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights (https://www.media.net/privacy-policy/). On the IAB vendor list. Policy checked 2026-12-29: it says it does not receive names or email addresses, only device IDs and hashed emails, so email to privacy@media.net was stopped.'
     - id: media-resource-group
       name: Media Resource Group LLC
       email: info@mrginc.com
@@ -3347,7 +3372,7 @@ brokers:
       opt_out_url: https://www.merkle.com/en/privacy-policy/data-product-privacy-notice/control-your-personal-information.html
       region: us
       category: marketing
-      notes: Merkle is a dentsu brand for privacy-request purposes (confirmed via dentsu's privacy request form, which lists Merkle as a selectable brand) - contact routed to the group DPO rather than an individual employee address. The separate dentsu-inc entry was merged into this one. The dentsu privacy policy (updated 28 September 2026) says the controller is the dentsu company in your country (for example Merkle in the UK) and that dpo@dentsu.com will route requests to the correct entity, so this entry also covers Merkle UK. Other dentsu markets list their own mailboxes in the same policy.
+      notes: 'Merkle is a dentsu brand for privacy-request purposes (confirmed via dentsu''s privacy request form, which lists Merkle as a selectable brand) - contact routed to the group DPO rather than an individual employee address. The separate dentsu-inc entry was merged into this one. The dentsu privacy policy (updated 28 September 2026) says the controller is the dentsu company in your country (for example Merkle in the UK) and that dpo@dentsu.com will route requests to the correct entity, so this entry also covers Merkle UK. Other dentsu markets list their own mailboxes in the same policy. On the IAB vendor list. Address kept (2026-12-29): dentsu takes requests at this address, but the IAB listing links only to a cookie notice, so the data it holds was not rechecked.'
       sources:
         - https://www.merkle.com/en/privacy-policy.html
       researched: "2026-11-23"
@@ -3829,12 +3854,12 @@ brokers:
       notes: 'privacyperion@perion.com: "our product does not process direct identifiers, such as names, e-mail addresses, phone numbers... we solely process online identifiers and online activities associated with that identifier" - directs requests to the form''s "Identification" tab instead (2026-09-23).'
     - id: permutive
       name: Permutive, Inc
-      email: privacy@permutive.com
+      email: ""
       website: https://www.permutive.com/
       opt_out_url: https://permutive.com/privacy
       region: global
-      category: marketing
-      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights (https://permutive.com/privacy).'
+      category: device-id-only
+      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights (https://permutive.com/privacy). On the IAB vendor list. Policy checked 2026-12-29: it covers only business contacts and leaves the web visitors it profiles to its customers, so email to privacy@permutive.com was stopped.'
     - id: pitchbook-data
       name: Pitchbook Data, Inc.
       email: donotsell@pitchbook.com
@@ -4054,12 +4079,12 @@ brokers:
       notes: Email privacy@rampedup.io hard-bounced (2026-08-21) - address/domain invalid.
     - id: rategain-adara
       name: Rategain Adara, Inc.
-      email: dpo@adara.com
+      email: ""
       website: https://www.adara.com/
       opt_out_url: https://adara.com/opt-out/
       region: global
-      category: marketing
-      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights (https://adara.com/privacy-promise/).'
+      category: device-id-only
+      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights (https://adara.com/privacy-promise/). On the IAB vendor list. Policy checked 2026-12-29: it says it does not collect names and receives email addresses only hashed, so email to dpo@adara.com was stopped.'
     - id: ray-cdp
       name: Ray Cdp, Inc.
       email: privacy@raycdp.com
@@ -4217,11 +4242,12 @@ brokers:
       notes: Email dataprivacy_rocadvertising@simpleoptoutcompliance.com hard-bounced (2026-08-21) - address/domain invalid.
     - id: revcontent
       name: Revcontent
-      email: privacy@revcontent.com
+      email: ""
       website: https://www.revcontent.com/
+      opt_out_url: https://www.revcontent.com/legal/optout/
       region: global
-      category: marketing
-      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights (https://www.revcontent.com/policy/privacy-policy).'
+      category: device-id-only
+      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights (https://www.revcontent.com/policy/privacy-policy). On the IAB vendor list. Policy checked 2026-12-29: it lists IP addresses, device IDs and browsing data for the people it shows ads to, so email to privacy@revcontent.com was stopped.'
     - id: reveal-mobile
       name: Reveal Mobile Inc
       email: privacy@revealmobile.com
@@ -5100,6 +5126,7 @@ brokers:
       opt_out_url: https://unity.com/legal/do-not-sell-my-personal-information
       region: us
       category: marketing
+      notes: 'On the IAB vendor list. Address kept (2026-12-29): its game player policy lists names, email addresses and phone numbers and takes requests at this address.'
     - id: unmask
       name: Unmask, LLC
       email: operations@unmask.com
@@ -5208,12 +5235,12 @@ brokers:
       researched: "2026-12-23"
     - id: viant-technology
       name: Viant Technology LLC
-      email: privacy@viantinc.com
+      email: ""
       website: https://www.viantinc.com/
       opt_out_url: https://www.viantinc.com/privacy-center/
       region: global
       category: marketing
-      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights (https://www.viantinc.com/privacy-center/).'
+      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights (https://www.viantinc.com/privacy-center/). On the IAB vendor list. Policy checked 2026-12-29: it holds names or contact details but takes requests through its portal or by phone, and email only for appeals, so email to privacy@viantinc.com was stopped.'
     - id: videoamp
       name: Videoamp, Inc.
       email: ""
@@ -5357,12 +5384,12 @@ brokers:
       notes: Reply says to submit removal via this form instead of email (2026-08-21).
     - id: wunderkind
       name: Wunderkind Corporation
-      email: privacy@wunderkind.co
+      email: ""
       website: https://www.wunderkind.co/
       opt_out_url: https://www.wunderkind.co/privacy/opt-out-of-data-processing/
       region: global
-      category: marketing
-      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights (https://www.wunderkind.co/privacy).'
+      category: device-id-only
+      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights (https://www.wunderkind.co/privacy). On the IAB vendor list. Policy checked 2026-12-29: it handles email addresses only as its clients direct, and its own profiles use hashed IDs, so email to privacy@wunderkind.co was stopped.'
     - id: xactus
       name: Xactus, LLC
       email: privacy@xactus.com
@@ -5562,11 +5589,12 @@ brokers:
       language: de
     - id: adform
       name: Adform A/S
-      email: dpo@adform.com
+      email: ""
       website: https://site.adform.com/
+      opt_out_url: https://site.adform.com/privacy-center/data-subject-rights/
       region: eu
-      category: requires-id
-      notes: Added 2026-09-12 from their Privacy Center - Danish ad-tech DSP/DMP. They ask for an ID document scan to verify identity before processing the request.
+      category: device-id-only
+      notes: 'Added 2026-09-12 from their Privacy Center - Danish ad-tech DSP/DMP. They ask for an ID document scan to verify identity before processing the request. On the IAB vendor list. Policy checked 2026-12-29: it lists cookie and advertising IDs, IP addresses and data tied to them, so email to dpo@adform.com was stopped.'
     - id: criteo
       name: Criteo SA
       email: ""
@@ -5704,7 +5732,7 @@ brokers:
       opt_out_url: https://www.adprime.com/privacy-policy
       region: global
       category: marketing
-      notes: 'From the California data-broker registry (2026); contact details as the broker filed them. Region global 2026-12-23: the policy gives EU or UK residents data rights (https://www.adprime.com/privacy-policy).'
+      notes: 'From the California data-broker registry (2026); contact details as the broker filed them. Region global 2026-12-23: the policy gives EU or UK residents data rights (https://www.adprime.com/privacy-policy). On the IAB vendor list. Address kept (2026-12-29): its policy lists names, postal and email addresses and phone numbers of healthcare professionals and takes requests at this address. Data on patients is pseudonymous.'
     - id: adstra-llc
       name: Adstra LLC
       email: privacy.officer@adstradata.com
@@ -5723,12 +5751,12 @@ brokers:
       notes: 'From the California data-broker registry (2026); contact details as the broker filed them. Region global 2026-12-23: the policy gives EU or UK residents data rights (https://www.toptopleads.com/privacy-policy).'
     - id: adswizz-inc
       name: AdsWizz, Inc.
-      email: ccpa-drop@adswizz.com
+      email: ""
       website: https://www.adswizz.com
-      opt_out_url: https://www.adswizz.com
+      opt_out_url: https://www.adswizz.com/privacy-policy/
       region: us
-      category: marketing
-      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+      category: device-id-only
+      notes: 'From the California data-broker registry (2026); contact details as the broker filed them. On the IAB vendor list. Policy checked 2026-12-29: it says it does not collect names, addresses, email addresses or phone numbers in its ad service, so email to ccpa-drop@adswizz.com was stopped.'
     - id: aggknowledge-inc
       name: AggKnowledge Inc.
       email: privacy@aggknowledge.ai
@@ -6789,12 +6817,12 @@ brokers:
       researched: "2026-12-23"
     - id: ogury-ltd
       name: Ogury Ltd
-      email: legal@ogury.co
+      email: ""
       website: https://ogury.com
       opt_out_url: https://privacy.ogury.com/
       region: global
-      category: marketing
-      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+      category: device-id-only
+      notes: 'From the California data-broker registry (2026); contact details as the broker filed them. On the IAB vendor list. Policy checked 2026-12-29: it says it does not know names, email addresses or phone numbers, so email to legal@ogury.co was stopped.'
     - id: onfocus-sas
       name: Onfocus SAS
       email: ""
@@ -6882,12 +6910,12 @@ brokers:
       notes: From the Oregon data-broker registry (2026); contact details as the broker filed them. The registry also lists Plug Chargers LLC at the same address.
     - id: podible-inc
       name: Podible Inc
-      email: privacy@podscribe.com
+      email: ""
       website: https://www.podscribe.com
       opt_out_url: https://podscribe.com/privacy
       region: us
-      category: marketing
-      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+      category: device-id-only
+      notes: 'From the California data-broker registry (2026); contact details as the broker filed them. On the IAB vendor list. Policy checked 2026-12-29: it covers only visitors and customers of its own website and says nothing about the podcast listeners it measures, so email to privacy@podscribe.com was stopped.'
     - id: possiblenow-inc
       name: POSSIBLENOW INC
       email: californiadrop@possiblenowmarketing.com
@@ -7331,12 +7359,12 @@ brokers:
       notes: From the California data-broker registry (2026); contact details as the broker filed them.
     - id: zeta-global
       name: Zeta Global
-      email: privacy@zetaglobal.com
+      email: ""
       website: https://www.zetaglobal.com
       opt_out_url: https://privacyportal-cdn.onetrust.com/dsarwebform/bc2d3301-11a5-4de5-b15e-ce796187a352/d0720d0f-d427-4a7d-a773-5d6793229f15.html
       region: us
       category: marketing
-      notes: From the California and Oregon data-broker registries (2026); contact details as the broker filed them.
+      notes: 'From the California and Oregon data-broker registries (2026); contact details as the broker filed them. On the IAB vendor list. Policy checked 2026-12-29: it holds names or contact details but takes requests through its form, and email only for questions and appeals, so email to privacy@zetaglobal.com was stopped.'
     - id: zoom-communications-inc
       name: ZOOM COMMUNICATIONS INC
       email: privacy@zoom.us
@@ -7378,7 +7406,7 @@ brokers:
       opt_out_url: https://www.acxiom.co.uk/privacy/
       region: eu
       category: marketing
-      notes: A separate UK controller from the existing `acxiom` entry (its own privacy notice and registered company).
+      notes: 'A separate UK controller from the existing `acxiom` entry (its own privacy notice and registered company). On the IAB vendor list. Address kept (2026-12-29): its privacy notice describes consumer data from the open electoral register and other lists. Acxiom Germany says no Acxiom company holds data on UK residents, so it may answer that it has nothing.'
       countries:
         - GB
       parent: Acxiom Limited
@@ -7404,7 +7432,7 @@ brokers:
       opt_out_url: https://www.experianmarketingservices.digital/OptOut/OptOut
       region: eu
       category: marketing
-      notes: 'Marketing databases only: Experian UK''s FAQ gives customerservices@uk.experian.com for deleting marketing data, but says opting out (it keeps a minimal suppression record) works better than deletion, which does not stop the data returning. Credit reference data is kept under a legal basis and is not covered. A separate UK controller from `experian-marketing`.'
+      notes: 'Marketing databases only: Experian UK''s FAQ gives customerservices@uk.experian.com for deleting marketing data, but says opting out (it keeps a minimal suppression record) works better than deletion, which does not stop the data returning. Credit reference data is kept under a legal basis and is not covered. A separate UK controller from `experian-marketing`. On the IAB vendor list. Address kept (2026-12-29): the FAQ quoted above names this address for deleting marketing data.'
       countries:
         - GB
       parent: Experian Ltd
@@ -8055,7 +8083,7 @@ brokers:
       opt_out_url: https://privacy.italiaonline.it/dpo/form-contatto-dpo
       region: eu
       category: people-search
-      notes: 'Operator of the Italian phone and business directories (PagineGialle, PagineBianche business section, Virgilio Aziende, reverse phone search), Italiaonline S.p.A., Via del Bosco Rinnovato 8, 20057 Assago (MI). Its directory privacy notice (updated July 2026, re-read 2026-11-22) says rights under GDPR arts. 15-21 go to info@italiaonline.it or the DPO contact form; PEC italiaonline@pec-italiaonline.it. Important limit: listings that come from the single national telephone database (DBU) can only be changed or deleted by your telephone operator, which is the controller there; Italiaonline acts only after the operator updates the DBU, and the change then flows into the directory automatically. So send DBU-sourced removals to your operator, and use Italiaonline for listings it published from other sources (list providers, company website, social pages) or collected itself. Deletion follows revocation or objection within the legal time limits; no deadline is stated.'
+      notes: 'Operator of the Italian phone and business directories (PagineGialle, PagineBianche business section, Virgilio Aziende, reverse phone search), Italiaonline S.p.A., Via del Bosco Rinnovato 8, 20057 Assago (MI). Its directory privacy notice (updated July 2026, re-read 2026-11-22) says rights under GDPR arts. 15-21 go to info@italiaonline.it or the DPO contact form; PEC italiaonline@pec-italiaonline.it. Important limit: listings that come from the single national telephone database (DBU) can only be changed or deleted by your telephone operator, which is the controller there; Italiaonline acts only after the operator updates the DBU, and the change then flows into the directory automatically. So send DBU-sourced removals to your operator, and use Italiaonline for listings it published from other sources (list providers, company website, social pages) or collected itself. Deletion follows revocation or objection within the legal time limits; no deadline is stated. On the IAB vendor list. Address kept (2026-12-29): the directory notice quoted above covers published names and phone numbers and takes requests at this address.'
       countries:
         - IT
       language: it
@@ -8720,12 +8748,12 @@ brokers:
       researched: "2026-11-18"
     - id: emetriq
       name: emetriq
-      email: datenschutz@emetriq.com
+      email: ""
       website: https://www.emetriq.com
       opt_out_url: https://www.emetriq.com/opt-out/
       region: eu
-      category: marketing
-      notes: German audience-data marketplace holding pseudonymous cookie and ad-ID browsing profiles (no names or addresses); the policy lists erasure among the rights via this mailbox and an opt-out cookie page.
+      category: device-id-only
+      notes: 'German audience-data marketplace holding pseudonymous cookie and ad-ID browsing profiles (no names or addresses); the policy lists erasure among the rights via this mailbox and an opt-out cookie page. On the IAB vendor list. Policy checked 2026-12-29: it says it records no names or addresses, only random cookie and advertising IDs, so email to datenschutz@emetriq.com was stopped.'
       parent: Deutsche Telekom
       sources:
         - https://www.emetriq.com/datenschutz/
@@ -9644,7 +9672,7 @@ brokers:
       opt_out_url: https://www.acxiom.de/datenschutzanfragen/
       region: eu
       category: marketing
-      notes: German marketing-data company, Acxiom Deutschland GmbH, Speicherstraße 57-59, 60327 Frankfurt am Main, a separate controller from the US and UK Acxiom entries (it passes data to Acxiom LLC in the US and Acxiom Ltd in the UK). Its website privacy notice names its data protection officer, Dr. Sachiko Scheuing, at datenschutz@acxiom.com, and a general contact info-germany@acxiom.com; it says rights requests (objection, consent withdrawal, access) go by post to Acxiom Deutschland GmbH, Datenschutz, Speicherstraße 59, 60327 Frankfurt, or through its online form at /datenschutzanfragen/. It gives access information by post only, to be sure only the right person gets it, so do not expect a reply by email. The notice covers website visitors; it does not describe its marketing database or give retention periods for it, so say in the request that you want your data deleted from any marketing data it holds. Complaints go to the Hessian data protection commissioner in Wiesbaden.
+      notes: 'German marketing-data company, Acxiom Deutschland GmbH, Speicherstraße 57-59, 60327 Frankfurt am Main, a separate controller from the US and UK Acxiom entries (it passes data to Acxiom LLC in the US and Acxiom Ltd in the UK). Its website privacy notice names its data protection officer, Dr. Sachiko Scheuing, at datenschutz@acxiom.com, and a general contact info-germany@acxiom.com; it says rights requests (objection, consent withdrawal, access) go by post to Acxiom Deutschland GmbH, Datenschutz, Speicherstraße 59, 60327 Frankfurt, or through its online form at /datenschutzanfragen/. It gives access information by post only, to be sure only the right person gets it, so do not expect a reply by email. The notice covers website visitors; it does not describe its marketing database or give retention periods for it, so say in the request that you want your data deleted from any marketing data it holds. Complaints go to the Hessian data protection commissioner in Wiesbaden. On the IAB vendor list. Address kept (2026-12-29): its request page lets people write by email instead of using the form.'
       countries:
         - DE
       language: de
@@ -9985,7 +10013,7 @@ brokers:
       website: https://www.solocal.com
       region: eu
       category: marketing
-      notes: French local-business marketing group behind Pages Jaunes, Solocal Group, 204 rond-point du Pont de Sèvres, 92649 Boulogne-Billancourt Cedex. Its privacy page (updated 9 July 2026) names the data protection officer at dpo@solocal.com, or by post to Solocal Group, DPO at that address, for access, erasure, rectification, restriction, objection, portability and post-mortem directives; it may ask for proof of identity. It collects and shares professionals' data (name, role, company, email, phone) with partners and advertisers who use it as separate controllers for prospecting, on a legitimate-interest basis with an opposition link in the notification email, so also object to those partners. It is also co-controller with LBC France (leboncoin) for prospecting professional advertisers and handles those rights requests. Marketing data is kept 3 years. No response deadline is stated; complaints go to the CNIL.
+      notes: 'French local-business marketing group behind Pages Jaunes, Solocal Group, 204 rond-point du Pont de Sèvres, 92649 Boulogne-Billancourt Cedex. Its privacy page (updated 9 July 2026) names the data protection officer at dpo@solocal.com, or by post to Solocal Group, DPO at that address, for access, erasure, rectification, restriction, objection, portability and post-mortem directives; it may ask for proof of identity. It collects and shares professionals'' data (name, role, company, email, phone) with partners and advertisers who use it as separate controllers for prospecting, on a legitimate-interest basis with an opposition link in the notification email, so also object to those partners. It is also co-controller with LBC France (leboncoin) for prospecting professional advertisers and handles those rights requests. Marketing data is kept 3 years. No response deadline is stated; complaints go to the CNIL. On the IAB vendor list. Address kept (2026-12-29): the policy blocked automated reading, so this rests on the reading of 2026-11-23 above.'
       countries:
         - FR
       language: fr
@@ -11374,11 +11402,12 @@ brokers:
       researched: "2026-12-05"
     - id: weborama
       name: Weborama
-      email: privacy@weborama.com
+      email: ""
       website: https://www.weborama.com
+      opt_out_url: https://www.weborama.com/privacy
       region: eu
-      category: marketing
-      notes: French ad-targeting data company.
+      category: device-id-only
+      notes: 'French ad-targeting data company. On the IAB vendor list. Policy checked 2026-12-29: it says it collects no names, email addresses or phone numbers and asks for its cookie ID to find a person, so email to privacy@weborama.com was stopped.'
       sources:
         - https://www.weborama.com/privacy
       researched: "2026-12-05"
@@ -13595,7 +13624,7 @@ brokers:
       website: https://www.prismamedia.com
       region: eu
       category: marketing
-      notes: 'Address published at https://www.prismamedia.com/espace-confidentialite/ (2026-12-21). Evidence it sells or rents personal data: https://www.prismamedia.com/espace-confidentialite/'
+      notes: 'Address published at https://www.prismamedia.com/espace-confidentialite/ (2026-12-21). Evidence it sells or rents personal data: https://www.prismamedia.com/espace-confidentialite/. On the IAB vendor list. Address kept (2026-12-29): its policy lists names, postal and email addresses and phone numbers and takes requests at this address.'
     - id: tresor-du-patrimoine
       name: Trésor du Patrimoine
       email: rgpd@tresordupatrimoine.fr
@@ -14047,11 +14076,12 @@ brokers:
       notes: Registered as a data broker in the Texas registry; address published at https://alwaysondata.com/privacypolicy (2026-12-21).
     - id: deimos-signals
       name: Deimos Signals
-      email: legal@deimos-signals.com
+      email: ""
       website: https://www.deimos-signals.com
+      opt_out_url: https://www.deimos-signals.com/opt-out
       region: global
-      category: marketing
-      notes: Registered as a data broker in the Texas registry; address published at https://www.deimos-signals.com/privacy-center (2026-12-21).
+      category: device-id-only
+      notes: 'Registered as a data broker in the Texas registry; address published at https://www.deimos-signals.com/privacy-center (2026-12-21). On the IAB vendor list. Policy checked 2026-12-29: it says it never collects names, email addresses or phone numbers, only device IDs and hashed emails, so email to legal@deimos-signals.com was stopped.'
     - id: credit-bureau-singapore
       name: Credit Bureau (Singapore) Pte Ltd
       email: consumer_services@creditbureau.com.sg
@@ -14153,12 +14183,12 @@ brokers:
       notes: Privacy preferences page linked from https://advertising.amazon.com/legal/privacy-notice (2026-12-21); it handles ad-preference choices and no privacy mailbox is published there. On the IAB Europe vendor list.
     - id: quantcast
       name: Quantcast
-      email: dpo@quantcast.com
+      email: ""
       website: https://www.quantcast.com/
       opt_out_url: https://legal.quantcast.com/
       region: eu
-      category: marketing
-      notes: Address published at https://legal.quantcast.com/ (2026-12-21) as the European Data Protection Officer for people in the EEA, UK or Switzerland; the same page lists opt-out routes for other regions. On the IAB Europe vendor list.
+      category: device-id-only
+      notes: 'Address published at https://legal.quantcast.com/ (2026-12-21) as the European Data Protection Officer for people in the EEA, UK or Switzerland; the same page lists opt-out routes for other regions. On the IAB Europe vendor list. Policy checked 2026-12-29: it says its cookie and device IDs cannot be linked to a person, so email to dpo@quantcast.com was stopped.'
     - id: the-trade-desk
       name: The Trade Desk
       email: ""
@@ -15760,7 +15790,7 @@ brokers:
       website: https://www.simpli.fi/
       region: us
       category: marketing
-      notes: Address published at https://www.simpli.fi/website-privacy-policy (2026-12-22). Listed on the DAA participating-companies page; ad-tech, so a request may match only cookie or device IDs.
+      notes: 'Address published at https://www.simpli.fi/website-privacy-policy (2026-12-22). Listed on the DAA participating-companies page; ad-tech, so a request may match only cookie or device IDs. On the IAB vendor list. Address kept (2026-12-29): its services policy lists email and postal addresses among the data on ad users and takes requests at this address.'
     - id: sonobi
       name: Sonobi
       email: privacy@sonobi.com
