@@ -12,7 +12,7 @@ trap 'kill "${pids[@]}" 2>/dev/null || true; rm -rf "$work"' EXIT
 
 chrome=${1:-${CHROME:-$(command -v google-chrome || command -v chromium || echo "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")}}
 
-"$root/site/build.sh" -d "$work/site" >/dev/null
+DOCS_WORKTREE=1 "$root/site/build.sh" -d "$work/site" >/dev/null
 (cd "$root" && go build -o "$work/delistd" ./cmd/delistd && go run ./scripts/a11y/seed "$work/home")
 (cd "$root/scripts/a11y" && npm ci --silent)
 
@@ -26,7 +26,7 @@ done
 
 site=http://localhost:4000 ui=http://localhost:3999 fresh=http://localhost:3997
 node "$root/scripts/a11y/scan.mjs" "$chrome" \
-  $site/ $site/brokers/ $site/guides/ $site/docs/next/ $site/docs/next/mcp/ $site/authorities/ $site/privacy/ $site/compare/ \
+  $site/ $site/brokers/ $site/guides/ $site/docs/ $site/docs/mcp/ $site/authorities/ $site/privacy/ $site/compare/ \
   $site/de/ $site/de/brokers/ $site/de/brokers/acxiom/ $site/ja/brokers/acxiom/ $site/ar/ $site/ar/brokers/ $site/ar/brokers/acxiom/ \
   $ui/ $ui/brokers $ui/pipeline "$ui/pipeline?view=actions" $ui/history $ui/tasks $ui/settings $ui/automation \
   $ui/accounts $ui/accounts/facebook/email $ui/brokers/spokeo/email $ui/pipeline/responses/1 $fresh/setup $fresh/setup/profile

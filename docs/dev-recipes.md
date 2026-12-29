@@ -77,7 +77,7 @@ The UI is English in the templates and translated afterwards from `internal/i18n
 8. Layout: `scripts/a11y/overflow.sh [chrome]` loads the site's main page types and the app's pages (one and two profiles, and the setup wizard) in all 35 languages at nine widths from 320 to 1280 px and fails on sideways page scroll, text clipped by an `overflow: hidden` box, a button label wider than its button, and an unisolated `{{.Token}}` on a right-to-left page. Allow-list (in the header of `scripts/a11y/overflow.mjs`): an ellipsized element that carries a `title`. A long translated label should wrap or ellipsize in CSS, not be shortened. Add a new page to its URL list too.
 9. Browser tests (`internal/browser`, `internal/mcpserver`) use Chrome or Chromium. They look for one on `PATH`, in `/Applications`, then in a Playwright download (`npx playwright install chromium`); set `DELISTD_TEST_CHROME=/path/to/chrome` to pick another, otherwise they skip. CI requires it.
 
-A new language also needs an entry in `i18n.Names`, `docs/languages.md`, the site's `site/i18n/<lang>.toml` and `hugo.toml` language block, and the `siteLangs` list in `scripts/docs-versions/main.go`.
+A new language also needs an entry in `i18n.Names`, `docs/languages.md`, the site's `site/i18n/<lang>.toml`, `site/content/docs/_index.<lang>.md` and `hugo.toml` language block, and the `siteLangs` list in `scripts/site-docs/main.go`.
 
 ## Act on a broker reply
 

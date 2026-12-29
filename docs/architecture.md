@@ -34,7 +34,7 @@ internal/
 data/              brokers.yaml (1,642 entries on 2026-12-29: 1,088 with an email, 554 without, 352 scoped
                    by country; embedded via embed.go), brokers-verified.yaml (344), authorities.yaml (61),
                    social.yaml (account deletion checklist, 1,589 services)
-scripts/           covgate (CI coverage gate), docs-versions, import-registries,
+scripts/           covgate (CI coverage gate), site-docs, import-registries,
                    a11y/ (axe scan)
 site/              the Hugo site (delistd.dev)
 docs/              reference docs; EU-NOTES.md has the GDPR notes

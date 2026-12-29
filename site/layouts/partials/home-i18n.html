@@ -2,7 +2,7 @@
 {{- /* Home page for the translated languages: the hero text comes from the page's
        front matter (hero) and body (_index.<lang>.md), links point at what exists in this language. */ -}}
 {{ $all := hugo.Data.brokers.brokers }}
-{{ $docs := "" }}{{ with index (where hugo.Data.docs_versions.versions "latest" true) 0 }}{{ $docs = printf "/%s/docs/%s/getting-started/" $.Language.Lang .slug | relURL }}{{ end }}
+{{ $docs := "/docs/getting-started/" | relLangURL }}
 <section class="hero">
   <div class="container">
     <div class="hero-grid">

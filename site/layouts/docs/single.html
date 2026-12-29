@@ -2,9 +2,9 @@
 {{ define "main" }}
 <div class="doc-layout">
 <article class="prose">
-  <p class="crumb"><a href="{{ "/" | relLangURL }}">{{ i18n "crumb_home" }}</a> <span class="sep" aria-hidden="true">/</span> <a href="{{ partial "docs-home.html" . }}">{{ i18n "crumb_docs" }}</a>{{ with .Params.docs_version }} <span class="sep" aria-hidden="true">/</span> <a href="{{ printf "/docs/%s/" . | relURL }}">{{ . }}</a>{{ end }}</p>
-  {{ partial "docs-nav.html" . }}
+  <p class="crumb"><a href="{{ "/" | relLangURL }}">{{ i18n "crumb_home" }}</a> <span class="sep" aria-hidden="true">/</span> <a href="{{ "/docs/" | relLangURL }}">{{ i18n "crumb_docs" }}</a></p>
   <h1>{{ .Title }}</h1>
+  {{ partial "docs-latest.html" . }}
   {{ .Content }}
 </article>
 {{ partial "toc.html" . }}

@@ -13,7 +13,6 @@
 //   - an element with text-overflow:ellipsis that carries a title attribute (the
 //     full text is on hover), e.g. the site's nav search label;
 //   - visually hidden elements (.visually-hidden, .sr-only).
-import { readFileSync } from "node:fs";
 import puppeteer from "puppeteer-core";
 
 const [chrome, site, ui, uiTwo, uiFresh] = process.argv.slice(2);
@@ -21,12 +20,7 @@ const [shard, shards] = (process.env.SHARD || "1/1").split("/").map(Number);
 if (!(shard >= 1 && shard <= shards)) throw new Error(`bad SHARD ${process.env.SHARD}`);
 const langs = "en ar bg cs da de el es es-419 et fi fr hr hu id is it ja ko lt lv ms nl no pl pt pt-br ro ru sk sl sv tr vi zh".split(" ").filter((_, i) => i % shards === shard - 1);
 const widths = [320, 375, 640, 700, 768, 840, 912, 1024, 1280]; // 912 and 1024: where the app's nav unfolds
-const sitePages = ["/", "/brokers/", "/brokers/acxiom/", "/guides/", "/guides/sending-a-gdpr-article-17-request/", "/faq/", "/privacy/"];
-// Nightly docs exist in English only; the other languages have the latest release's.
-const { versions } = JSON.parse(readFileSync(new URL("../../site/data/docs_versions.json", import.meta.url)));
-const latest = versions.find((v) => v.latest)?.slug;
-if (!latest) throw new Error("no released docs version: run git fetch --tags");
-const docsPage = (lang) => `/docs/${lang === "en" ? "next" : latest}/getting-started/`;
+const sitePages = ["/", "/brokers/", "/brokers/acxiom/", "/guides/", "/guides/sending-a-gdpr-article-17-request/", "/faq/", "/privacy/", "/docs/", "/docs/getting-started/"];
 const uiPages = ["/", "/brokers", "/brokers/new", "/brokers/spokeo/email", "/pipeline", "/pipeline?view=actions", "/pipeline/responses/1", "/tasks", "/tasks/1", "/history", "/accounts", "/automation", "/settings", "/settings/profiles/new"];
 
 const probe = () => {
@@ -69,7 +63,7 @@ const probe = () => {
 // resize handlers run as they do on rotation or in split view.
 const jobs = langs.flatMap((lang) => [
   ...(lang === "en" ? [{ lang, url: site + "/compare/" }] : []), // English only
-  ...[...sitePages, docsPage(lang)].map((p) => ({ lang, url: site + (lang === "en" ? "" : "/" + lang) + p })),
+  ...sitePages.map((p) => ({ lang, url: site + (lang === "en" ? "" : "/" + lang) + p })),
   ...uiPages.map((p) => ({ lang, base: ui, url: ui + p })),
   { lang, base: uiTwo, url: uiTwo + "/history" },
   ...["/setup", "/setup/profile"].map((p) => ({ lang, base: uiFresh, url: uiFresh + p })),

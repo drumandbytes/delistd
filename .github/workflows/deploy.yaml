@@ -8,7 +8,7 @@ on:
     branches: [main]
     paths:
       - "docs/**"
-      - "scripts/docs-versions/**"
+      - "scripts/site-docs/**"
       - "data/brokers.yaml"
       - "data/authorities.yaml"
       - "data/social.yaml"
@@ -20,7 +20,7 @@ on:
       - "internal/template/templates/**"
       - "internal/broker/**"
       - ".github/workflows/deploy.yaml"
-  # A new release adds a docs snapshot.
+  # A new release updates the docs.
   release:
     types: [published]
   workflow_dispatch:
@@ -39,10 +39,10 @@ jobs:
       - uses: actions/checkout@v7
         with:
           # A release event checks out the release's tag. Publish main's site
-          # anyway, so an old or pre-release tag cannot replace Nightly with its own content.
+          # anyway, so re-publishing an old release cannot put an old site online.
           ref: main
           persist-credentials: false
-          fetch-depth: 0 # the docs snapshots read every release tag
+          fetch-depth: 0 # the docs come from the latest release tag
 
       # No module cache: another ref's cache could end up in the published site.
       - uses: actions/setup-go@v7
@@ -58,7 +58,7 @@ jobs:
       - name: Generate content
         run: |
           go run ./cmd/delistd guides --output site/data
-          go run ./scripts/docs-versions
+          go run ./scripts/site-docs
           mkdir -p site/data
           cp data/authorities.yaml site/data/authorities.yaml
           cp data/social.yaml site/data/social.yaml

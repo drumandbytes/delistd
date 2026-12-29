@@ -2,20 +2,17 @@
 {{- /* Main navigation: on a wide screen the first four entries sit in the bar and the
        rest under "More"; at 70rem and below they are all in one menu. */ -}}
 {{ $page := . }}
-{{ $docs := "" }}{{ range hugo.Data.docs_versions.versions }}{{ if .latest }}{{ $docs = printf "/docs/%s/" .slug }}{{ end }}{{ end }}
 {{ $items := slice }}
 {{ if ne .Language.Lang "en" }}
   {{ $lang := .Language.Lang }}
   {{ range slice (dict "k" "nav_brokers" "u" "/brokers/") (dict "k" "nav_guides" "u" "/guides/") (dict "k" "nav_compare" "u" "/compare/") (dict "k" "nav_docs" "u" "/docs/") (dict "k" "nav_accounts" "u" "/accounts/") (dict "k" "nav_authorities" "u" "/authorities/") (dict "k" "nav_support" "u" "/support/") (dict "k" "nav_demo" "u" "/try/") }}
-    {{ $u := .u }}{{ if and (eq .k "nav_docs") $docs }}{{ $u = $docs }}{{ end }}
-    {{ $to := partial "loc-page.html" (dict "page" $page "path" $u) }}
+    {{ $to := partial "loc-page.html" (dict "page" $page "path" .u) }}
     {{ if eq .k "nav_demo" }}{{ $to = dict "url" (printf "/try/%s/" $lang | relURL) }}{{ else if eq .k "nav_brokers" }}{{ $to = dict "url" (partial "brokers-url.html" $page) }}{{ end }}
     {{ $items = $items | append (merge $to (dict "label" (i18n .k) "active" false)) }}
   {{ end }}
 {{ else }}
   {{ range .Site.Menus.main }}
-    {{ $u := .URL }}{{ if and (eq .Name "Docs") $docs }}{{ $u = $docs }}{{ end }}
-    {{ $items = $items | append (dict "label" .Name "url" ($u | relLangURL) "active" ($page.IsMenuCurrent "main" .)) }}
+    {{ $items = $items | append (dict "label" .Name "url" (.URL | relLangURL) "active" ($page.IsMenuCurrent "main" .)) }}
   {{ end }}
 {{ end }}
 {{ $primary := first 4 $items }}

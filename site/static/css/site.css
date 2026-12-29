@@ -245,8 +245,7 @@ html:not([lang="en"]) .hero h1 { font-size: var(--text-display-s); max-width: 18
 .guide-links { columns: 3; column-gap: var(--space-xl); }
 .guide-links li { break-inside: avoid; }
 
-.docs-bar { display: flex; align-items: center; gap: var(--space-sm); margin: 0 0 var(--space-lg); color: var(--color-muted); font-size: var(--text-sm); }
-.docs-bar select, .filters select, .filters input[type=search] { min-height: 44px; padding: 0 var(--space-md); border: var(--rule-hair) solid var(--color-muted); border-radius: var(--radius-pill); background: var(--color-cotton); color: var(--color-ink); font-size: var(--text-md); }
+.filters select, .filters input[type=search] { min-height: 44px; padding: 0 var(--space-md); border: var(--rule-hair) solid var(--color-muted); border-radius: var(--radius-pill); background: var(--color-cotton); color: var(--color-ink); font-size: var(--text-md); }
 .docs-banner { border-radius: var(--radius-pill); background: var(--color-paper-2); border: var(--rule-hair) solid var(--color-rule-2); padding: var(--space-sm) var(--space-md); font-size: var(--text-md); color: var(--color-ink-2); }
 .filters { display: flex; gap: var(--space-md); flex-wrap: wrap; align-items: center; margin: var(--space-lg) 0 var(--space-sm); }
 .filters input[type=search] { min-width: 260px; }
