@@ -1,5 +1,21 @@
 # Changelog
 
+## [3.10.0](https://github.com/drumandbytes/delistd/compare/v3.9.3...v3.10.0) (2026-12-29)
+
+
+### Features
+
+* **site:** translate the home page title into every language ([6f6c257](https://github.com/drumandbytes/delistd/commit/6f6c257a7a1d1f64292b34b5174e8fcccee4c810))
+
+
+### Bug Fixes
+
+* **brokers:** recheck the last 12 IAB vendors with a may-match-nothing note ([f652f54](https://github.com/drumandbytes/delistd/commit/f652f54310f95605996443bd9c2b104ee3b58d1d))
+* **brokers:** recheck the other 46 IAB vendors we email ([4f2d8a8](https://github.com/drumandbytes/delistd/commit/4f2d8a887d647917d70a3ee77fd1e4cb0be05288))
+* **brokers:** stop emailing 8pod, which profiles by cookie ID only ([f558e2c](https://github.com/drumandbytes/delistd/commit/f558e2c2c96e350d8ca44a85cdea0351ade30342))
+* **site:** announce Latin American Spanish with country codes Google accepts ([c1335d2](https://github.com/drumandbytes/delistd/commit/c1335d291fb73b22c6a43a8f0173d6977eba252a))
+* **site:** say 800+ brokers in the share image ([51066e4](https://github.com/drumandbytes/delistd/commit/51066e4f04532d4212c4adc1ae8180baddef1209))
+
 ## [3.9.3](https://github.com/drumandbytes/delistd/compare/v3.9.2...v3.9.3) (2026-12-28)
 
 
