@@ -170,3 +170,4 @@ guide_desc_other = "{{ .Where }} の居住者のデータのみを保有して�
 guide_desc_letter = "そのまま送れるリクエスト書面付き。"
 guide_desc_checked = "{{ .Date }} 確認済み。"
 upgrade_notice = "3.8.0より古いバージョンをお使いですか。古いバージョンは、ご依頼に対応できない企業にもメールを送ります。アップグレードするか、次を実行してください"
+home_title = "Delistd: データブローカーから個人情報を削除（無料・オープンソース）"

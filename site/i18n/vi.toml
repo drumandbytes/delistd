@@ -171,3 +171,4 @@ guide_desc_other = "Họ chỉ lưu giữ dữ liệu của cư dân {{ .Where }
 guide_desc_letter = "Có kèm thư yêu cầu soạn sẵn."
 guide_desc_checked = "Kiểm tra ngày {{ .Date }}."
 upgrade_notice = "Bạn đang dùng phiên bản cũ hơn 3.8.0? Các phiên bản cũ gửi email đến những công ty không thể xử lý yêu cầu của bạn. Hãy nâng cấp, hoặc chạy"
+home_title = "Delistd: xóa dữ liệu khỏi các nhà môi giới dữ liệu, miễn phí"
