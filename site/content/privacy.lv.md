@@ -27,7 +27,7 @@ Tas izriet no tā, kā rīks ir uzbūvēts, un to var pārbaudīt pirmkodā.
 | --- | --- | --- |
 | Jūsu e-pasta pakalpojumu sniedzējs | Jūsu nosūtītie dzēšanas pieprasījumi (SMTP) un pieteikšanās atbilžu lasīšanai (IMAP) | Kad sūtāt vai meklējat atbildes |
 | Datu brokeri | Pats pieprasījums: jūsu vārds un ievadītā informācija, pa e-pastu no jūsu pašu pastkastes. Atteikšanās veidlapas un apstiprinājuma saites tiek atvērtas brokera vietnē | Kad sūtāt, aizpildāt veidlapu vai apstiprināt saiti |
-| GitHub (`raw.githubusercontent.com`) | Publiskā brokeru saraksta lejupielāde. Nekādu jūsu datu; pieprasījumā norādīts tikai `delistd-update-brokers` | Tikai tad, kad palaižat `delistd update` vai nospiežat pogu Iestatījumos |
+| GitHub (`github.com`, `release-assets.githubusercontent.com`) | Publiskā brokeru saraksta lejupielāde. Nekādu jūsu datu; pieprasījumā norādīts tikai `delistd-update-brokers` | Tikai tad, kad palaižat `delistd update` vai nospiežat pogu Iestatījumos |
 | Microsoft | Pieteikšanās Outlook.com, Hotmail un Live kontiem | Pieteikšanās brīdī un kad marķieris tiek atjaunots |
 | Jūsu MI asistents | Ko atgriež rīki, ja palaižat `delistd mcp` un apstiprināt partiju | Tikai tik ilgi, kamēr darbojas `delistd mcp` |
 

@@ -86,7 +86,7 @@ Mail passwords are stored encrypted (`enc:v1:...`); see [security.md](security.m
 
 ## Brokers
 
-The broker database (`data/brokers.yaml`) is compiled into the binary; `delistd update` pulls a fresh copy into `~/.delistd/brokers.yaml`. Add one with `delistd brokers add` or by hand:
+The broker database (`data/brokers.yaml`) is compiled into the binary; `delistd update` fetches a signed newer copy into `~/.delistd/data-release.json`. Add one with `delistd brokers add` or by hand:
 
 ```yaml
 - id: example-broker

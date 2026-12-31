@@ -89,6 +89,12 @@ The names from before 3.9 are gone. Typing one gives an "unknown command" error 
 
 The flags are the same. `delistd schedule status`, `audit-brokers` and `validate-brokers` are not affected.
 
+## Updating the lists
+
+`delistd update` now fetches a signed release with the broker list, the account checklist and the authorities, and refuses anything that is not signed with a Delistd key. It connects to `github.com` and `release-assets.githubusercontent.com` instead of `raw.githubusercontent.com`; change this if you allow outbound hosts one by one.
+
+`--url` still takes the address of a `brokers.yaml` of your own, which is not signed. A script that passed the old default address should drop `--url`.
+
 ## MCP server
 
 `delistd mcp` is no longer experimental. The tools' names, arguments and results are part of the [stability contract](stability.md) from 4.0. Nothing changed in them, so your client setup and approval entries stay as they are.

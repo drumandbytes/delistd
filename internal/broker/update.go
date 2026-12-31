@@ -4,6 +4,7 @@
 package broker
 
 import (
+	"cmp"
 	"context"
 	"errors"
 	"fmt"
@@ -16,13 +17,16 @@ import (
 	"strings"
 	"time"
 
+	"github.com/drumandbytes/delistd/internal/dataset"
+	"github.com/drumandbytes/delistd/internal/dpa"
 	"github.com/drumandbytes/delistd/internal/fsutil"
+	"github.com/drumandbytes/delistd/internal/social"
 )
 
 // DefaultUpdateURL is where `delistd update` and the web UI's update button
-// fetch the current list from. Every 1.x release reads it, so the format may
-// only gain optional fields (docs/stability.md).
-const DefaultUpdateURL = "https://raw.githubusercontent.com/drumandbytes/delistd/main/data/brokers.yaml"
+// fetch the signed lists from. Releases up to 3.x read data/brokers.yaml on the
+// main branch instead, so its format may only gain optional fields.
+const DefaultUpdateURL = dataset.ReleaseURL
 
 // ErrBulkChange is Update refusing a list that changes too many entries; force overrides it.
 var ErrBulkChange = errors.New("refusing to replace the local copy")
@@ -40,6 +44,10 @@ type UpdateResult struct {
 	// removed (0 when nothing was downloaded).
 	EmailsChanged int
 	Path          string
+	// Issued is the date of the signed release, zero for an unsigned source.
+	Issued time.Time
+	// Changes is everything a signed release changed, in all lists.
+	Changes []dataset.Change
 }
 
 func etagPath() string {
@@ -103,12 +111,133 @@ func secureSource(u *url.URL) error {
 	return fmt.Errorf("broker list URL must use https: %s", u.Redacted())
 }
 
-// Update fetches url into UserBrokersPath, conditionally (If-None-Match on the
+// Update replaces the lists with the ones at url. A url ending in "/" is the
+// folder of a signed release (updateSigned). Any other is one unsigned YAML
+// file the user chose (updateFrom).
+func Update(ctx context.Context, url string, checkOnly, force bool) (UpdateResult, error) {
+	if strings.HasSuffix(url, "/") {
+		return updateSigned(ctx, url, checkOnly, force)
+	}
+	return updateFrom(ctx, url, checkOnly, force)
+}
+
+func httpClient() *http.Client {
+	return &http.Client{Timeout: 30 * time.Second, CheckRedirect: func(next *http.Request, via []*http.Request) error {
+		if len(via) >= 10 {
+			return errors.New("too many redirects")
+		}
+		return secureSource(next.URL)
+	}}
+}
+
+// updateSigned installs a signed release of all the lists. The signature says
+// who made it; the validators and the bulk-change check still apply.
+func updateSigned(ctx context.Context, base string, checkOnly, force bool) (UpdateResult, error) {
+	res := UpdateResult{Before: CurrentCount(), Path: dataset.Path()}
+	if local, err := LoadLocal(); err == nil {
+		res.Own = len(local.Brokers)
+	}
+	u, err := url.Parse(base)
+	if err != nil {
+		return res, fmt.Errorf("bad URL: %w", err)
+	}
+	if err := secureSource(u); err != nil {
+		return res, err
+	}
+	// a list from --url hides the published one until this update removes it
+	_, err = os.Stat(UserBrokersPath())
+	custom := err == nil && !downloadedIsStale()
+
+	p, err := dataset.Client{HTTP: httpClient(), Base: base, BuiltIn: embeddedListDate(), Now: time.Now}.Check(ctx)
+	if err != nil {
+		return res, err
+	}
+	res.Changed = p != nil || custom
+	if checkOnly {
+		return res, nil
+	}
+	if p != nil {
+		if err := installRelease(ctx, p, force, &res); err != nil {
+			return res, err
+		}
+	}
+	// also when nothing changed: a leftover from 3.x would keep warning that it is ignored
+	for _, old := range []string{UserBrokersPath(), etagPath(), stampPath()} {
+		if err := os.Remove(old); err != nil && !os.IsNotExist(err) {
+			return res, fmt.Errorf("saved the lists, but an older broker list is in the way: %w", err)
+		}
+	}
+	if res.Changed {
+		res.Count = CurrentCount()
+	}
+	return res, nil
+}
+
+func installRelease(ctx context.Context, p *dataset.Pending, force bool, res *UpdateResult) error {
+	files, bundle, err := p.Fetch(ctx)
+	if err != nil {
+		return err
+	}
+	if err := CheckLists(files); err != nil {
+		return fmt.Errorf("refusing to replace the local copy - %w", err)
+	}
+	cur := dataset.Current().Files
+	for _, l := range [][2][]byte{{cur.Brokers, files.Brokers}, {cur.BrokersVerified, files.BrokersVerified}} {
+		old, err := Parse(l[0])
+		if err != nil {
+			return err
+		}
+		now, err := Parse(l[1])
+		if err != nil {
+			return err
+		}
+		n := emailsChanged(old, now)
+		res.EmailsChanged = max(res.EmailsChanged, n)
+		if err := checkBulk(n, len(old.Brokers), force); err != nil {
+			return err
+		}
+	}
+	if res.Changes, err = dataset.Diff(cur, files); err != nil {
+		return err
+	}
+	res.Issued = p.Manifest.IssuedAt
+	return p.Save(bundle)
+}
+
+var errTruncated = errors.New("looks truncated")
+
+// CheckLists runs every list of a release through its validator. The signing
+// tool uses it too, so it cannot publish what clients refuse.
+func CheckLists(f dataset.Files) error {
+	if _, err := Validate(f.Brokers, MinSaneBrokerCount); err != nil {
+		return err
+	}
+	if _, err := Validate(f.BrokersVerified, MinVerifiedBrokerCount); err != nil {
+		return fmt.Errorf("verified list: %w", err)
+	}
+	if list, err := social.Parse(f.Social); err != nil || len(list) < social.MinSaneCount {
+		return fmt.Errorf("account checklist: %d entries: %w", len(list), cmp.Or(err, errTruncated))
+	}
+	if list, err := dpa.Parse(f.Authorities); err != nil || len(list) < dpa.MinSaneCount {
+		return fmt.Errorf("authorities: %d entries: %w", len(list), cmp.Or(err, errTruncated))
+	}
+	return nil
+}
+
+func checkBulk(changed, of int, force bool) error {
+	if !force && of > 0 && float64(changed) > MaxEmailChangeShare*float64(of) {
+		return fmt.Errorf("%w - %d of %d entries changed their email address (more than %.0f%%); if that is expected, run `delistd update --force`",
+			ErrBulkChange, changed, of, MaxEmailChangeShare*100)
+	}
+	return nil
+}
+
+// updateFrom fetches url into UserBrokersPath, conditionally (If-None-Match on the
 // last ETag), and only after Validate accepts it - a truncated or malformed
 // download never replaces the working copy. A download that changes the email,
 // links or ids of more than MaxEmailChangeShare of the current entries is refused unless
 // force is set; the result says how many changed.
-func Update(ctx context.Context, url string, checkOnly, force bool) (UpdateResult, error) {
+func updateFrom(ctx context.Context, url string, checkOnly, force bool) (UpdateResult, error) {
 	res := UpdateResult{Before: CurrentCount(), Path: UserBrokersPath()}
 	if local, err := LoadLocal(); err == nil {
 		res.Own = len(local.Brokers)
@@ -130,13 +259,7 @@ func Update(ctx context.Context, url string, checkOnly, force bool) (UpdateResul
 	}
 	req.Header.Set("User-Agent", "delistd-update-brokers")
 
-	client := &http.Client{Timeout: 30 * time.Second, CheckRedirect: func(next *http.Request, via []*http.Request) error {
-		if len(via) >= 10 {
-			return fmt.Errorf("too many redirects")
-		}
-		return secureSource(next.URL)
-	}}
-	resp, err := client.Do(req)
+	resp, err := httpClient().Do(req)
 	if err != nil {
 		return res, fmt.Errorf("request failed: %w", err)
 	}
@@ -162,11 +285,10 @@ func Update(ctx context.Context, url string, checkOnly, force bool) (UpdateResul
 	if err != nil {
 		return res, fmt.Errorf("refusing to replace the local copy - %w", err)
 	}
-	if cur, err := loadPublished(); err == nil && len(cur.Brokers) > 0 {
+	if cur, err := loadPublished(); err == nil {
 		res.EmailsChanged = emailsChanged(cur, db)
-		if !force && float64(res.EmailsChanged) > MaxEmailChangeShare*float64(len(cur.Brokers)) {
-			return res, fmt.Errorf("%w - %d of %d entries changed their email address (more than %.0f%%); if that is expected, run `delistd update --force`",
-				ErrBulkChange, res.EmailsChanged, len(cur.Brokers), MaxEmailChangeShare*100)
+		if err := checkBulk(res.EmailsChanged, len(cur.Brokers), force); err != nil {
+			return res, err
 		}
 	}
 	if err := os.MkdirAll(filepath.Dir(res.Path), 0o700); err != nil {

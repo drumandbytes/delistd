@@ -23,7 +23,7 @@ Toto sú jediné spojenia, ktoré Delistd nadväzuje. Každé je vidieť v zdroj
 | --- | --- | --- |
 | Váš poskytovateľ e-mailu | Žiadosti o odstránenie, ktoré odosielate (SMTP), a prihlásenie na čítanie odpovedí (IMAP) | Keď odosielate alebo hľadáte odpovede |
 | Sprostredkovatelia údajov | Samotná žiadosť: vaše meno a údaje, ktoré ste zadali, e-mailom z vašej vlastnej schránky. Formuláre na odhlásenie a potvrdzovacie odkazy sa otvárajú na webe sprostredkovateľa | Keď odosielate, vypĺňate formulár alebo potvrdzujete odkaz |
-| GitHub (`raw.githubusercontent.com`) | Stiahnutie verejného zoznamu sprostredkovateľov. Žiadne vaše údaje; požiadavka uvádza iba `delistd-update-brokers` | Iba keď spustíte `delistd update` alebo stlačíte tlačidlo v Nastaveniach |
+| GitHub (`github.com`, `release-assets.githubusercontent.com`) | Stiahnutie verejného zoznamu sprostredkovateľov. Žiadne vaše údaje; požiadavka uvádza iba `delistd-update-brokers` | Iba keď spustíte `delistd update` alebo stlačíte tlačidlo v Nastaveniach |
 | Microsoft | Prihlásenie pre účty Outlook.com, Hotmail a Live | Pri prihlásení a pri obnove tokenu |
 | Váš AI asistent | Čo vracajú nástroje, ak spustíte `delistd mcp` a schválite dávku | Iba kým beží `delistd mcp` |
 

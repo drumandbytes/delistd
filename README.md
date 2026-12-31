@@ -112,7 +112,7 @@ Setup, the fake-data demo, the tool list and how approval works: [docs/mcp.md](d
 | `delistd export` | Evidence report (HTML/JSON) of every request and reply, for a DPA or noyb complaint |
 | `delistd brokers list` | Show the 1,400+ brokers minus those that only handle other countries than your profile's (`--all-countries` shows all) |
 | `delistd config list` / `get` / `set` | Read and change settings without editing `config.yaml` |
-| `delistd brokers add` / `update` | Add a broker of your own; refresh the list from this repo |
+| `delistd brokers add` / `update` | Add a broker of your own; fetch the latest signed lists |
 | `delistd bounces mark` / `bounces clear` | Correct the record for brokers whose email bounced; clear dead addresses (keeps the entry) |
 | `delistd audit-brokers` / `validate-brokers` | Check broker sites and domains for signs of life; structural check of a list |
 | `delistd schedule` / `auto` | Run sends and inbox checks every `schedule.interval_hours` hours (6 by default) via the OS, or in the foreground |

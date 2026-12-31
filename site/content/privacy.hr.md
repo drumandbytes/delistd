@@ -23,7 +23,7 @@ Ovo su jedine veze koje Delistd uspostavlja. Svaka je vidljiva u izvornom kodu.
 | --- | --- | --- |
 | Vaš pružatelj e-pošte | Zahtjevi za brisanje koje šaljete (SMTP) i prijava za čitanje odgovora (IMAP) | Kada šaljete ili tražite odgovore |
 | Posrednici podataka | Sam zahtjev: vaše ime i podaci koje ste unijeli, e-poštom iz vašeg sandučića. Obrasci za odjavu i poveznice za potvrdu otvaraju se na web-stranici posrednika | Kada šaljete, ispunjavate obrazac ili potvrđujete poveznicu |
-| GitHub (`raw.githubusercontent.com`) | Preuzimanje javnog popisa posrednika. Nijedan vaš podatak; zahtjev navodi samo `delistd-update-brokers` | Samo kada pokrenete `delistd update` ili pritisnete gumb u Postavkama |
+| GitHub (`github.com`, `release-assets.githubusercontent.com`) | Preuzimanje javnog popisa posrednika. Nijedan vaš podatak; zahtjev navodi samo `delistd-update-brokers` | Samo kada pokrenete `delistd update` ili pritisnete gumb u Postavkama |
 | Microsoft | Prijava, za račune Outlook.com, Hotmail i Live | Pri prijavi i kada se token obnavlja |
 | Vaš AI asistent | Ono što alati vraćaju, ako pokrenete `delistd mcp` i odobrite skupinu | Samo dok `delistd mcp` radi |
 

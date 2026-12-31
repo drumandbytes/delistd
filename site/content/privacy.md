@@ -25,7 +25,7 @@ These are the only connections Delistd makes. Each one is visible in the source.
 | --- | --- | --- |
 | Your mail provider | The removal emails you send (SMTP), and a login to read the replies (IMAP) | When you send, or scan for replies |
 | The data brokers | The request itself: your name and the details you entered, by email from your own mailbox. Opt-out forms and confirmation links open on the broker's own site | When you send, fill a form or confirm a link |
-| GitHub (`raw.githubusercontent.com`) | A download of the public broker list. None of your details; the request only says `delistd-update-brokers` | Only when you run `delistd update` or press the button in Settings |
+| GitHub (`github.com`, `release-assets.githubusercontent.com`) | A download of the public broker list. None of your details; the request only says `delistd-update-brokers` | Only when you run `delistd update` or press the button in Settings |
 | Microsoft | The sign-in, for Outlook.com, Hotmail and Live accounts | At sign-in and when the token refreshes |
 | Your AI assistant | What the tools return, if you run `delistd mcp` and approve a batch | Only while `delistd mcp` is running |
 

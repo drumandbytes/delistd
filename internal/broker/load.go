@@ -16,6 +16,7 @@ import (
 
 	"github.com/drumandbytes/delistd/data"
 	"github.com/drumandbytes/delistd/internal/datadir"
+	"github.com/drumandbytes/delistd/internal/dataset"
 )
 
 // Parse unmarshals a broker YAML document and drops the invalid URLs from it.
@@ -40,8 +41,9 @@ func LoadFromFile(path string) (*BrokerDatabase, error) {
 	return Parse(raw)
 }
 
-// UserBrokersPath is where `delistd update` writes a refreshed list;
-// Load prefers it to the embedded one. Empty when there is no home directory.
+// UserBrokersPath is where `delistd update --url` writes a list from a source
+// of the user's choice; Load prefers it to the published one. Empty when there
+// is no home directory.
 func UserBrokersPath() string {
 	home, err := os.UserHomeDir()
 	if err != nil {
@@ -51,7 +53,8 @@ func UserBrokersPath() string {
 }
 
 // Load resolves the list from, in order: overridePath (the --brokers flag),
-// the copy `delistd update` wrote, the list embedded in the binary. Everything but an
+// the copy `delistd update --url` wrote, the signed release `delistd update`
+// fetched, the list embedded in the binary. Everything but an
 // explicit --brokers file also gets the user's own entries (local.go) merged on
 // top. Nothing is looked up in ./data.
 func Load(overridePath string) (*BrokerDatabase, error) {
@@ -71,7 +74,7 @@ func loadPublished() (*BrokerDatabase, error) {
 			warnStaleDownload(p)
 		}
 	}
-	return Parse(data.BrokersYAML)
+	return Parse(dataset.Current().Brokers)
 }
 
 func stampPath() string {
@@ -131,7 +134,7 @@ func warnStaleDownload(path string) {
 
 // LoadList is Load for the commands that work on the configured list (send,
 // draft, fill, confirm, monitor, export, and the web UI): --brokers, then
-// options.broker_file, then the embedded verified list when listName is
+// options.broker_file, then the verified list when listName is
 // "verified", else Load. Audit, guides and `delistd update` call Load, never this.
 func LoadList(overridePath, configPath, listName string) (*BrokerDatabase, error) {
 	switch {
@@ -140,7 +143,7 @@ func LoadList(overridePath, configPath, listName string) (*BrokerDatabase, error
 	case configPath != "":
 		return withLocal(LoadFromFile(configPath))
 	case strings.EqualFold(listName, "verified"):
-		return withLocal(Parse(data.BrokersVerifiedYAML))
+		return withLocal(Parse(dataset.Current().BrokersVerified))
 	}
 	return Load("")
 }

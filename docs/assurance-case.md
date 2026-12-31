@@ -19,7 +19,7 @@ Delistd does not defend against an attacker who already runs code as the user: t
 | Mail passwords and OAuth tokens | `config.yaml`, encrypted (`internal/config/secret.go`), mode 0600 in a 0700 directory |
 | Name, address and other details sent to brokers | `config.yaml`; copies in outgoing mail in the user's mailbox |
 | History of requests, replies and the account checklist | `history.db`, per profile |
-| The broker list (where the data is sent) | `data/brokers.yaml`, embedded, and an optional downloaded copy |
+| The broker list (where the data is sent) | `data/brokers.yaml`, embedded, and an optional downloaded signed release |
 
 ## Trust boundaries
 
@@ -27,7 +27,7 @@ Delistd does not defend against an attacker who already runs code as the user: t
 |---|---|---|
 | Inbound mail | Broker replies and bounces; the `From` header is forgeable | The reply classifier and the history store (`internal/inbox`, `internal/bounces`) |
 | Links in replies and broker pages | The page and every redirect | `confirm` and `fill` (`internal/inbox/urls.go`, `internal/browser`) |
-| The downloaded broker list | The file on GitHub, in transit and on disk | The broker store (`internal/broker`) |
+| The downloaded broker list | The release on GitHub, in transit and on disk | The signature check (`internal/dataset`) and the broker store (`internal/broker`) |
 | The browser to the local web server | Any web page open on the same machine | `internal/web` (host check, `Sec-Fetch-Site`, body cap, security headers) |
 | An AI agent to the MCP server | The agent and anything it read | `internal/mcpserver` (batch approval gate) |
 | The release download | The network and the mirror | The release workflow's signed provenance attestation |
@@ -39,7 +39,9 @@ Delistd does not defend against an attacker who already runs code as the user: t
 | A forged reply says "no data held" so the user stops chasing a broker | A success-looking reply from a sender nobody vouched for is held for review with its confidence capped; it counts only with a DMARC or DKIM pass (from an `Authentication-Results` header trusted only when its authserv-id matches the inbox host) or when it quotes a `Message-ID` Delistd sent | `internal/inbox/verify.go`; tests in `internal/inbox` |
 | A forged bounce dead-lists a working broker address | A bounce counts only with a DMARC or DKIM pass or a quoted `Message-ID`; everything else is reported as unverified and not cleared | `internal/bounces` |
 | A link in a reply leads to a phishing or internal page | `confirm` opens only `https` links on the sending broker's own domain, follows at most 10 redirects, checks every hop and refuses private and localhost addresses | `internal/inbox/urls.go` |
-| A poisoned broker list redirects mail to an attacker | The list is validated and size-capped before it replaces anything, and an update that changes more than 20% of addresses or adds more than 20% new brokers is refused without `--force`; an old download cannot override a newer embedded list | `internal/broker/validate.go`, `cmd/delistd/cmd_update_brokers.go` and their tests |
+| A poisoned broker list redirects mail to an attacker | `delistd update` installs only a release signed with a key that is not on GitHub; the list is validated and size-capped before it replaces anything, and an update that changes more than 20% of addresses or adds more than 20% new brokers is refused without `--force`; an old download cannot override a newer embedded list | `internal/dataset`, `internal/broker/update.go`, `validate.go` and their tests |
+| An old or withheld list release keeps users on bad addresses | A release older than the last one seen is refused. Withholding is not detected: users keep their last list | `internal/dataset/store.go`; `TestCheckAndSave` |
+| The list signing key is stolen | The backup key revokes it and outranks it, whatever date the thief used; an update prints the addresses that changed. Users who updated in between are exposed until they update again | `internal/dataset/release.go`; [data-releases.md](data-releases.md) |
 | Header injection through a recipient or subject | Addresses are validated and an address or subject containing CR or LF is rejected before the message is built | `internal/broker/validate.go`, `internal/email`; CRLF tests |
 | A web page tries to drive the local UI (CSRF, DNS rebinding) | The `Host` header must be loopback or listed; state-changing requests are checked with `Sec-Fetch-Site` (`http.CrossOriginProtection`); the UI binds to 127.0.0.1 by default | `internal/web/hosts.go`, `routes.go`, `middleware.go` |
 | A poisoned broker list points the "still listed?" link at an attacker's page | A `search_url` must be https, use only known placeholders and sit on the broker's own website domain; the loader drops an invalid one. Delistd never fetches it | `internal/broker/search.go`, `validate.go` |
@@ -54,7 +56,7 @@ Delistd does not defend against an attacker who already runs code as the user: t
 | Principle | How it applies |
 |---|---|
 | Least privilege | The mailbox login for replies is read-only (IMAP); the release job has only the permissions it needs; the container runs distroless as non-root. |
-| Fail-safe defaults | The UI binds to loopback; unverified replies change nothing; a failed write of a send record blocks a second send; `delistd update` refuses large changes by default. |
+| Fail-safe defaults | The UI binds to loopback; unverified replies change nothing; a failed write of a send record blocks a second send; `delistd update` refuses unsigned releases, and large changes by default. |
 | Economy of mechanism | No server, no account system and no database server: a single binary and local files. |
 | Complete mediation | Host and `Sec-Fetch-Site` checks run on every request; every redirect target passes `localPath()`; every link is checked at every hop. |
 | Open design | Open source, with the model documented here and in [security.md](security.md). |

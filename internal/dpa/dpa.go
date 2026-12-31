@@ -2,17 +2,17 @@
 // SPDX-License-Identifier: MIT
 
 // Package dpa exposes the worldwide privacy / data-protection authority
-// reference embedded from data/authorities.yaml.
+// reference from data/authorities.yaml.
 package dpa
 
 import (
 	"fmt"
+	"net/url"
 	"slices"
 	"strings"
-	"sync"
 
-	"github.com/drumandbytes/delistd/data"
 	"github.com/drumandbytes/delistd/internal/country"
+	"github.com/drumandbytes/delistd/internal/dataset"
 	"gopkg.in/yaml.v3"
 )
 
@@ -36,15 +36,33 @@ type file struct {
 	Authorities []Authority `yaml:"authorities"`
 }
 
-// All is parsed once; the slice returned is the caller's own copy.
-func All() []Authority { return slices.Clone(builtin()) }
+// MinSaneCount is the size below which a downloaded list is taken to be truncated.
+const MinSaneCount = 40
 
-var builtin = sync.OnceValue(func() []Authority {
+// Parse reads an authorities file. Complaints go to the websites in it, so
+// every entry needs an https one.
+func Parse(raw []byte) ([]Authority, error) {
 	var f file
-	if err := yaml.Unmarshal(data.AuthoritiesYAML, &f); err != nil {
-		return nil
+	if err := yaml.Unmarshal(raw, &f); err != nil {
+		return nil, fmt.Errorf("parse authorities: %w", err)
 	}
-	return f.Authorities
+	for _, a := range f.Authorities {
+		if a.Code == "" || a.Authority == "" {
+			return nil, fmt.Errorf("authority %q: needs a code and a name", a.Country)
+		}
+		if u, err := url.Parse(a.Website); err != nil || u.Scheme != "https" || u.Host == "" {
+			return nil, fmt.Errorf("authority %q: website must be an https URL", a.Code)
+		}
+	}
+	return f.Authorities, nil
+}
+
+// All is parsed once per version; the slice returned is the caller's own copy.
+func All() []Authority { return slices.Clone(current()) }
+
+var current = dataset.Parsed(func(f dataset.Files) []Authority {
+	list, _ := Parse(f.Authorities) // checked by the tests and by `delistd update`
+	return list
 })
 
 // ForCountry looks an authority up by the ISO code or country name a profile
