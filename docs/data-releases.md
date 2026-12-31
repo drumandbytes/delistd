@@ -18,13 +18,15 @@ It does this:
 
 1. Fetches `origin/main` and reads the four files in `data/` from that commit, so uncommitted local edits are never released.
 2. Runs the checks the app runs, and stops if a list is broken.
-3. Downloads the last release, verifies it, and prints what changed. Every address and link that changed or is new is shown in full. Letters that only look Latin show as `\u....`. Other fields are listed by name.
+3. Downloads the last release through `gh`, verifies it, and prints what changed. Every address and link that changed or is new is shown in full. Letters that only look Latin show as `\u....`. Other fields are listed by name.
 4. Asks `Sign and publish this? [y/N]`.
 5. Gets the key from KeePassXC (Touch ID), signs, checks the result the way the app will, and publishes a GitHub release in `drumandbytes/delistd-data`.
 
 Read the addresses in step 3. That review is what stops a bad change that was merged into `main`. For each one ask whether the domain belongs to that company, and whether you remember merging it.
 
 `--out <folder>` signs without publishing. Users keep their last list for as long as nothing new is published, so there is no deadline.
+
+Every Monday the `Data release reminder` workflow opens or updates one issue while `main` has list changes that are not released, and closes it once they are. It holds no key and publishes nothing. `data-release pending` prints the same list.
 
 ## First-time setup
 
@@ -42,13 +44,13 @@ Read the addresses in step 3. That review is what stops a bad change that was me
    data-release keygen | pbcopy
    ```
 
-   Save it in KeePassXC as the password of an entry called `DELISTD_DATA_KEY` in the group `env/delistd-data`. If you use a clipboard manager, delete it from there.
+   Save it in KeePassXC as the password of an entry called `DELISTD_DATA_KEY` in the group `env/delistd-data`, with the URL `https://delistd-data.kp-env.invalid` (`kp-env` finds entries by it). Then empty the clipboard (`pbcopy </dev/null`), and if you use a clipboard manager, delete the key from there. The public key is not secret.
 
 3. Make the backup key with the same command. Save it in Apple Passwords, and not in KeePassXC: losing or leaking one store must not take both keys.
 
 4. Put both public keys in `releaseKeys` in `internal/dataset/keys.go`, the active one first. The order matters: a later key can revoke an earlier one, never the other way round.
 
-5. Create the public repository `drumandbytes/delistd-data` with a README, and turn on immutable releases. It is separate so that its "latest" release is never an app release.
+5. Create the repository `drumandbytes/delistd-data` (it is in `dnb-tf`) and turn on immutable releases in its settings, under General, Releases. It is separate so that its "latest" release is never an app release. While it is private, signing and publishing work, but `delistd update` finds nothing: make it public before 4.0 is released.
 
 6. Reinstall the tool, check both keys, then publish the first release. For the backup key, copy it from Apple Passwords first:
 
@@ -89,4 +91,4 @@ Within `schema` 1 the YAML may gain optional fields. An older app refuses a list
 
 The app keeps one file, `~/.delistd/data-release.json`, and verifies it each time it loads it. After an app upgrade the lists built into the new version are used until the next update.
 
-`data/brokers.yaml` on `main` stays where it is: Delistd up to 3.x downloads that file directly, unsigned.
+The lists are still edited in `data/` in the delistd repository and built into every app release, so a new install works without a download. `delistd-data` holds only the signed releases. `data/brokers.yaml` on `main` stays where it is: Delistd up to 3.x downloads that file directly, unsigned.

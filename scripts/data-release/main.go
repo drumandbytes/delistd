@@ -23,7 +23,6 @@ import (
 	"os/exec"
 	"path/filepath"
 	"regexp"
-	"slices"
 	"strings"
 	"time"
 
@@ -34,6 +33,7 @@ import (
 const usage = `usage: data-release <command> [flags]
 
   sign       review what changed since the last release, sign it and publish it
+  pending    list what a new release would change, as Markdown; print nothing when up to date
   keygen     make a key: the private key goes to stdout (pipe it to pbcopy), the public one to stderr
   check-key  say whether the stored key is one Delistd trusts
 `
@@ -56,7 +56,7 @@ func run(args []string, in io.Reader, out, errOut io.Writer) error {
 	fs.StringVar(&o.ref, "ref", "origin/main", "what to release")
 	fs.StringVar(&o.keyCmd, "key-cmd", "kp-env delistd-data", "command that prints the private key")
 	fs.StringVar(&o.repo, "repo", "drumandbytes/delistd-data", "repository to publish in")
-	fs.StringVar(&o.base, "previous", dataset.ReleaseURL, "folder of the last release")
+	fs.StringVar(&o.base, "previous", "", "URL of the folder with the last release (default: the latest one in --repo, through gh)")
 	fs.StringVar(&o.outDir, "out", "", "write the signed files to this folder and publish nothing")
 	fs.StringVar(&o.revoke, "revoke", "", "comma-separated key ids to revoke (needs the backup key)")
 	if err := fs.Parse(args[1:]); err != nil {
@@ -65,6 +65,8 @@ func run(args []string, in io.Reader, out, errOut io.Writer) error {
 	switch args[0] {
 	case "sign":
 		return o.sign(context.Background())
+	case "pending":
+		return o.pending(context.Background())
 	case "keygen":
 		return keygen(out, errOut)
 	case "check-key":
@@ -103,8 +105,7 @@ func (o options) sign(ctx context.Context) error {
 		return err
 	}
 
-	client := dataset.Client{HTTP: &http.Client{Timeout: time.Minute}, Base: o.base, Now: o.now}
-	prev, old, err := client.Latest(ctx)
+	prev, old, err := o.latest(ctx)
 	switch {
 	case errors.Is(err, dataset.ErrNoRelease):
 		fmt.Fprintln(o.out, "No earlier release found, so every entry counts as new.")
@@ -153,13 +154,78 @@ func (o options) sign(ctx context.Context) error {
 	return o.publish(m, manifest, bundle, len(changes))
 }
 
+// latest fetches and verifies the last release. It goes through gh, which can
+// also read the repository while it is private.
+func (o options) latest(ctx context.Context) (dataset.Manifest, dataset.Files, error) {
+	client := dataset.Client{HTTP: &http.Client{Timeout: time.Minute}, Base: o.base, Now: o.now}
+	if o.base != "" {
+		return client.Latest(ctx)
+	}
+	// listing first keeps "none yet" apart from a failed download
+	list := exec.CommandContext(ctx, "gh", "release", "list", "--repo", o.repo, "--exclude-drafts", "--limit", "1", "--json", "tagName", "--jq", ".[].tagName")
+	list.Stderr = os.Stderr
+	tags, err := list.Output()
+	if err != nil {
+		return dataset.Manifest{}, dataset.Files{}, fmt.Errorf("gh release list: %w", err)
+	}
+	if len(strings.TrimSpace(string(tags))) == 0 {
+		return dataset.Manifest{}, dataset.Files{}, dataset.ErrNoRelease
+	}
+	dir, err := os.MkdirTemp("", "delistd-data-")
+	if err != nil {
+		return dataset.Manifest{}, dataset.Files{}, err
+	}
+	defer func() { _ = os.RemoveAll(dir) }()
+	get := exec.CommandContext(ctx, "gh", "release", "download", "--repo", o.repo, "--dir", dir, "--pattern", dataset.ManifestName, "--pattern", dataset.BundleName)
+	get.Stderr = os.Stderr
+	if err := get.Run(); err != nil {
+		return dataset.Manifest{}, dataset.Files{}, fmt.Errorf("gh release download: %w", err)
+	}
+	client.HTTP = &http.Client{Transport: http.NewFileTransport(http.Dir(dir))}
+	client.Base = "file:///"
+	return client.Latest(ctx)
+}
+
+// maxPending keeps the reminder inside GitHub's issue size limit.
+const maxPending = 200
+
+// pending is the CI reminder: what is on main but not released yet.
+func (o options) pending(ctx context.Context) error {
+	files, err := o.lists(o.ref)
+	if err != nil {
+		return err
+	}
+	_, old, err := o.latest(ctx)
+	if err != nil && !errors.Is(err, dataset.ErrNoRelease) {
+		return fmt.Errorf("last release: %w", err)
+	}
+	changes, err := dataset.Diff(old, files)
+	if err != nil || len(changes) == 0 {
+		return err
+	}
+	routes := dataset.Routes(changes)
+	fmt.Fprintf(o.out, "`main` has list changes that are not released yet (%d, %d of them to addresses and links). Users get them after `data-release sign` (docs/data-releases.md).\n", len(changes), len(routes))
+	if len(routes) == 0 {
+		return nil
+	}
+	fmt.Fprint(o.out, "\n```\n")
+	for _, c := range routes[:min(len(routes), maxPending)] {
+		fmt.Fprintln(o.out, strings.ReplaceAll(c.String(), "```", "` ` `"))
+	}
+	if n := len(routes) - maxPending; n > 0 {
+		fmt.Fprintf(o.out, "and %d more\n", n)
+	}
+	fmt.Fprintln(o.out, "```")
+	return nil
+}
+
 // review prints every address and link that changed, in full, and counts the rest.
 func review(w io.Writer, m dataset.Manifest, changes []dataset.Change) {
 	fmt.Fprintf(w, "This release: %.12s\n", m.SourceCommit)
 	if len(m.RevokedKeys) > 0 {
 		fmt.Fprintf(w, "REVOKES: %s\n", strings.Join(m.RevokedKeys, ", "))
 	}
-	routes := slices.DeleteFunc(slices.Clone(changes), func(c dataset.Change) bool { return !c.Route })
+	routes := dataset.Routes(changes)
 	fmt.Fprintf(w, "\nAddresses and links that changed (%d). These decide where personal data goes:\n", len(routes))
 	for _, c := range routes {
 		fmt.Fprintln(w, "  "+c.String())

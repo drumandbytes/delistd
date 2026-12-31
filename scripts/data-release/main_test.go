@@ -8,11 +8,13 @@ import (
 	"context"
 	"crypto/ed25519"
 	"encoding/base64"
+	"errors"
 	"net/http"
 	"net/http/httptest"
 	"os"
 	"os/exec"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"testing"
 	"time"
@@ -155,5 +157,76 @@ func TestKeygenAndCheckKey(t *testing.T) {
 		if err := run(bad, strings.NewReader(""), &out, &out); err == nil {
 			t.Errorf("run(%v) succeeded", bad)
 		}
+	}
+}
+
+// The last release comes through gh, which can read a private repository.
+func TestLatestThroughGh(t *testing.T) {
+	if runtime.GOOS == "windows" {
+		t.Skip("uses a shell script as gh")
+	}
+	pub, key, _ := ed25519.GenerateKey(nil)
+	t.Cleanup(dataset.SetTrustedKeys(pub))
+	f := dataset.Files{Brokers: data.BrokersYAML, BrokersVerified: data.BrokersVerifiedYAML, Social: data.SocialYAML, Authorities: data.AuthoritiesYAML}
+	manifest, bundle, err := dataset.Build(f, dataset.Manifest{IssuedAt: time.Now().UTC().Truncate(time.Second)}, key)
+	if err != nil {
+		t.Fatal(err)
+	}
+	bin := t.TempDir()
+	for name, b := range map[string][]byte{dataset.ManifestName: manifest, dataset.BundleName: bundle} {
+		if err := os.WriteFile(filepath.Join(bin, name), b, 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	gh := func(list string) {
+		script := "#!/bin/sh\nif [ \"$2\" = list ]; then " + list + "; exit; fi\nwhile [ \"$1\" != --dir ]; do shift; done\ncp " + bin + "/manifest.json " + bin + "/bundle.json.gz \"$2\"\n"
+		if err := os.WriteFile(filepath.Join(bin, "gh"), []byte(script), 0o700); err != nil { //nolint:gosec // a test script must be executable
+			t.Fatal(err)
+		}
+	}
+	t.Setenv("PATH", bin+string(os.PathListSeparator)+os.Getenv("PATH"))
+	o := options{repo: "x/y", now: time.Now}
+
+	gh("true")
+	if _, _, err := o.latest(context.Background()); !errors.Is(err, dataset.ErrNoRelease) {
+		t.Errorf("empty repository: %v", err)
+	}
+	gh("false")
+	if _, _, err := o.latest(context.Background()); err == nil || errors.Is(err, dataset.ErrNoRelease) {
+		t.Errorf("a failing gh must not look like an empty repository: %v", err)
+	}
+	gh("echo data-1")
+	if _, got, err := o.latest(context.Background()); err != nil || got.Hash() != f.Hash() {
+		t.Errorf("latest: %v", err)
+	}
+
+	// pending compares that release with a commit
+	repo := t.TempDir()
+	_ = os.MkdirAll(filepath.Join(repo, "data"), 0o700)
+	commit := func(brokers []byte) string {
+		t.Helper()
+		for name, b := range map[string][]byte{"brokers.yaml": brokers, "brokers-verified.yaml": f.BrokersVerified, "social.yaml": f.Social, "authorities.yaml": f.Authorities} {
+			if err := os.WriteFile(filepath.Join(repo, "data", name), b, 0o600); err != nil {
+				t.Fatal(err)
+			}
+		}
+		for _, args := range [][]string{{"init", "-q"}, {"add", "."}, {"commit", "-qm", "data"}} {
+			if out, err := exec.Command("git", append([]string{"-C", repo, "-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false", "-c", "core.autocrlf=false"}, args...)...).CombinedOutput(); err != nil {
+				t.Fatalf("git %v: %v\n%s", args, err, out)
+			}
+		}
+		var out bytes.Buffer
+		o.dir, o.ref, o.out = repo, "HEAD", &out
+		if err := o.pending(context.Background()); err != nil {
+			t.Fatal(err)
+		}
+		return out.String()
+	}
+	if out := commit(f.Brokers); out != "" {
+		t.Errorf("up to date, but pending printed %q", out)
+	}
+	out := commit(append(bytes.Clone(f.Brokers), []byte("    - {id: brand-new, name: Brand New, email: privacy@new.example, region: eu}\n")...))
+	if !strings.Contains(out, "(1, 1 of them") || !strings.Contains(out, "privacy@new.example") {
+		t.Errorf("pending = %q", out)
 	}
 }

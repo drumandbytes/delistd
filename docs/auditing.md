@@ -217,3 +217,7 @@ Two checks, both also wired into CI:
 `deadcode` and `staticcheck` report false positives for anything reached only through `text/template` reflection (a template calling `{{.SomeMethod}}`). Grep the `.html` templates for `{{[^}]*SomeSymbol[^}]*}}` before deleting what they flag, not a plain substring ("Country" contains "Count"). Before removing something, confirm it has no caller with `deadcode` plus a grep; what was removed and why is in the git history, so look there before rewriting a helper from scratch.
 
 Two tests catch drift for you: `go test ./internal/web -run 'TestStylesheetClasses|TestTemplateUtility'` flags CSS rules and template classes that no longer match, ([architecture.md](architecture.md#web-ui-static-assets)).
+
+## Getting list changes to users
+
+A merged change reaches users with the next app release, or sooner through a signed list release: `data-release sign` ([data-releases.md](data-releases.md)). A weekly workflow keeps an issue open while there are unreleased changes.
