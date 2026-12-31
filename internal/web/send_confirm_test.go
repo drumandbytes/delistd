@@ -119,11 +119,15 @@ func TestReviewAndSendInRealBrowser(t *testing.T) {
 		}
 		return got
 	}
+	// asked anew each time: a click that navigates destroys the page a script waits in
 	until := func(js string) {
 		t.Helper()
-		if got := eval(`new Promise((done) => { let n = 0; const i = setInterval(() => { if ((` + js + `) || ++n > 200) { clearInterval(i); done(n > 200 ? 'never' : ''); } }, 50); })`); got != "" {
-			t.Fatalf("never happened: %s\n%s", js, eval(`document.querySelector('main').innerText`))
+		for deadline := time.Now().Add(20 * time.Second); time.Now().Before(deadline); time.Sleep(50 * time.Millisecond) {
+			if ok, err := chromedp.Run(ctx, chromedp.Evaluate[bool](`Boolean(`+js+`)`)); err == nil && ok {
+				return
+			}
 		}
+		t.Fatalf("never happened: %s\n%s", js, eval(`document.querySelector('main').innerText`))
 	}
 	const now = `document.querySelector('.send-summary .big').textContent`
 
