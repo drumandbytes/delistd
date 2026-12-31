@@ -23,7 +23,7 @@ Ezek az egyedüli kapcsolatok, amelyeket a Delistd létesít. Mindegyik láthat�
 | --- | --- | --- |
 | E-mail-szolgáltatója | Az Ön által küldött törlési kérelmek (SMTP), és egy bejelentkezés a válaszok olvasásához (IMAP) | Amikor küld vagy válaszokat keres |
 | Az adatkereskedők | Maga a kérelem: az Ön neve és a megadott adatok, e-mailben az Ön saját postaládájából. A leiratkozási űrlapok és a megerősítő hivatkozások az adatkereskedő weboldalán nyílnak meg | Amikor küld, űrlapot tölt ki vagy hivatkozást erősít meg |
-| GitHub (`github.com`, `release-assets.githubusercontent.com`) | A nyilvános adatkereskedő-lista letöltése. Az Ön adataiból semmi; a kérés csak annyit tartalmaz: `delistd-update-brokers` | Csak ha futtatja az `delistd update` parancsot, vagy megnyomja a gombot a Beállításokban. Ha bekapcsolja az új listákról szóló értesítést (alapértelmezés szerint ki van kapcsolva), a Delistd naponta egyszer is kérdez. |
+| GitHub (`github.com`, `release-assets.githubusercontent.com`) | A nyilvános adatkereskedő-lista letöltése. Az Ön adataiból semmi; a kérés csak annyit tartalmaz: `delistd-update-brokers` | Csak ha futtatja az `delistd update` parancsot, vagy megnyomja a gombot a Beállításokban. Ha bekapcsolja az új listákról szóló értesítést (alapértelmezés szerint ki van kapcsolva), a Delistd naponta egyszer is kérdez. A Delistdhez csatlakoztatott MI-asszisztens is kérdezhet. |
 | Microsoft | A bejelentkezés Outlook.com-, Hotmail- és Live-fiókokhoz | Bejelentkezéskor és a token megújításakor |
 | Az Ön MI-asszisztense | Amit az eszközök visszaadnak, ha futtatja a `delistd mcp` parancsot, és jóváhagy egy köteget | Csak amíg a `delistd mcp` fut |
 

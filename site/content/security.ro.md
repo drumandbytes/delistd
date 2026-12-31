@@ -11,7 +11,7 @@ Delistd rulează pe propriul dumneavoastră computer. Această pagină explică 
 
 - Cererile de ștergere pleacă din contul dumneavoastră de e-mail către brokeri. Delistd citește răspunsurile cu o autentificare în propria dumneavoastră căsuță poștală.
 - Formularele de renunțare și linkurile de confirmare se deschid pe site-ul brokerului însuși.
-- GitHub primește o cerere pentru lista publică de brokeri atunci când solicitați o actualizare. Nu se trimite niciun detaliu despre dumneavoastră. Dacă activați notificarea despre liste noi (dezactivată implicit), Delistd întreabă și o dată pe zi.
+- GitHub primește o cerere pentru lista publică de brokeri atunci când solicitați o actualizare. Nu se trimite niciun detaliu despre dumneavoastră. Dacă activați notificarea despre liste noi (dezactivată implicit), Delistd întreabă și o dată pe zi. Și un asistent AI conectat la Delistd poate face această interogare.
 - Conturile Outlook.com se autentifică direct la Microsoft.
 - Nimic nu ajunge la proiectul Delistd. Nu există cont, sincronizare sau telemetrie.
 

@@ -66,7 +66,7 @@ A reply is mail from the internet and the `From` header is free to forge.
 The list decides where your personal data is mailed, so updates are guarded:
 
 - `delistd update` installs only a release signed with an Ed25519 key built into the app. The private keys are not on GitHub, so taking over the repository is not enough to publish a list. `--force` does not skip this check. It also refuses a release older than the last one it saw, and it checks the saved copy again each time it loads it. What a signature cannot stop is a stolen key or a bad change the maintainer missed: `delistd update` therefore prints the addresses and links that changed. How releases are signed, and how a key is revoked, is in [data-releases.md](data-releases.md).
-- `update --url` with a YAML file is your own unsigned source, and none of the above applies to it.
+- `update --url` with a YAML file is your own unsigned source, and the signature and release-age checks do not apply to it.
 - A downloaded list is validated (structure, ids, a minimum entry count, plausible addresses and URLs) before it replaces anything, and is capped at 8 MiB.
 - `delistd update` refuses an update in which more than 20% of the existing entries changed their email, `opt_out_url` or website domains, counting every id added or removed, and says to run `delistd update --force` if that is expected. An update that adds over 20% new brokers needs `--force` too. The web UI has no force button; it shows the refusal.
 - After you upgrade the app, the lists built into it win over an older download until the next `delistd update`, so an old download cannot pin the list.

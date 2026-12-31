@@ -11,7 +11,7 @@ Delistd berjalan pada komputer anda sendiri. Halaman ini menerangkan apa yang di
 
 - E-mel permintaan pemadaman dihantar dari akaun e-mel anda kepada broker. Delistd membaca balasan dengan log masuk ke peti mel anda sendiri.
 - Borang tarik diri dan pautan pengesahan dibuka di laman web broker itu sendiri.
-- GitHub menerima permintaan untuk senarai broker awam apabila anda meminta kemas kini. Tiada butiran anda dihantar. Jika anda menghidupkan pemberitahuan senarai baharu (dimatikan secara lalai), Delistd juga bertanya sekali sehari.
+- GitHub menerima permintaan untuk senarai broker awam apabila anda meminta kemas kini. Tiada butiran anda dihantar. Jika anda menghidupkan pemberitahuan senarai baharu (dimatikan secara lalai), Delistd juga bertanya sekali sehari. Pembantu AI yang disambungkan kepada Delistd juga boleh bertanya.
 - Akaun Outlook.com log masuk terus dengan Microsoft.
 - Tiada apa-apa dihantar kepada projek Delistd. Tiada akaun, penyegerakan atau telemetri.
 

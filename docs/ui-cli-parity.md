@@ -47,7 +47,7 @@ The web UI is available in 35 languages (footer picker, else the browser's langu
 
 ## Through MCP
 
-`delistd mcp` is not a third way to do everything. An agent works through removal tasks inside a batch a person approved. `cmd/delistd/parity_test.go` gives every command its MCP tools or the reason there are none.
+`delistd mcp` covers less than the CLI and the web UI: an agent works through removal tasks inside a batch a person approved. `cmd/delistd/parity_test.go` gives every command its MCP tools or the reason there are none.
 
 | CLI | MCP tools |
 |---|---|

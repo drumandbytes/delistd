@@ -4,7 +4,7 @@ For the maintainer: how the broker list, the account checklist and the authoriti
 
 Users get them with `delistd update`. It installs only a release signed with a key built into the app, because the list decides where people's personal data is mailed. The signing key is on the maintainer's computer and never on GitHub, so someone who takes over the GitHub account, the repository or a workflow still cannot publish a list the app accepts.
 
-> The two keys do not exist yet. Until they are in `internal/dataset/keys.go`, `delistd update` refuses every release. 4.0 must not ship before that ([First-time setup](#first-time-setup)).
+> The two keys do not exist yet. Until they are in `internal/dataset/keys.go`, `delistd update` refuses every release. 4.0 must not ship before that, and `TestReleaseKeys` fails the release PR until both are there ([First-time setup](#first-time-setup)).
 
 ## Publish a release
 
@@ -30,7 +30,7 @@ Every Monday the `Data release reminder` workflow opens or updates one issue whi
 
 ## First-time setup
 
-1. Install the signing tool from a commit you have reviewed:
+1. Install the signing tool from your normal checkout, at a merged commit you have reviewed:
 
    ```bash
    go install ./scripts/data-release

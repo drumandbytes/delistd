@@ -28,7 +28,7 @@ Estas são as únicas conexões que o Delistd faz. Cada uma é visível no códi
 | --- | --- | --- |
 | Seu provedor de e-mail | Os e-mails de exclusão que você envia (SMTP) e um login para ler as respostas (IMAP) | Quando você envia ou procura respostas |
 | Os brokers de dados | O próprio pedido: seu nome e os dados que você informou, por e-mail a partir da sua própria caixa de entrada. Os formulários de exclusão e os links de confirmação abrem no site do broker | Quando você envia, preenche um formulário ou confirma um link |
-| GitHub (`github.com`, `release-assets.githubusercontent.com`) | Um download da lista pública de brokers. Nenhum dado seu; a solicitação só informa `delistd-update-brokers` | Somente quando você executa `delistd update` ou aperta o botão em Configurações. Se você ativar o aviso de listas novas (desativado por padrão), o Delistd também pergunta uma vez por dia. |
+| GitHub (`github.com`, `release-assets.githubusercontent.com`) | Um download da lista pública de brokers. Nenhum dado seu; a solicitação só informa `delistd-update-brokers` | Somente quando você executa `delistd update` ou aperta o botão em Configurações. Se você ativar o aviso de listas novas (desativado por padrão), o Delistd também pergunta uma vez por dia. Um assistente de IA conectado ao Delistd também pode fazer essa consulta. |
 | Microsoft | O login, para contas Outlook.com, Hotmail e Live | No login e quando o token é renovado |
 | Seu assistente de IA | O que as ferramentas retornam, se você executar `delistd mcp` e aprovar um lote | Somente enquanto `delistd mcp` estiver em execução |
 

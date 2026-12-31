@@ -11,7 +11,7 @@ Delistd radi na vašem računalu. Ova stranica opisuje što čuva, što šalje i
 
 - Zahtjevi za brisanje šalju se s vašeg računa e-pošte posrednicima. Delistd čita odgovore prijavom u vaš poštanski sandučić.
 - Obrasci za odjavu i poveznice za potvrdu otvaraju se na web-stranici samog posrednika.
-- GitHub prima zahtjev za javni popis posrednika kada zatražite ažuriranje. Nijedan vaš podatak se ne šalje. Ako uključite obavijest o novim popisima (zadano je isključena), Delistd pita i jednom dnevno.
+- GitHub prima zahtjev za javni popis posrednika kada zatražite ažuriranje. Nijedan vaš podatak se ne šalje. Ako uključite obavijest o novim popisima (zadano je isključena), Delistd pita i jednom dnevno. Upit može poslati i AI asistent povezan s Delistdom.
 - Računi Outlook.com prijavljuju se izravno kod Microsofta.
 - Ništa se ne šalje projektu Delistd. Nema računa, sinkronizacije ni telemetrije.
 
