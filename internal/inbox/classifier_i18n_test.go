@@ -207,7 +207,7 @@ func TestMultilingualBounceAndQuotes(t *testing.T) {
 	}
 	// a quoted request must not count as the broker's own words
 	body := "Wir melden uns.\n\nAm 3. Dezember 2026 schrieb Max Mustermann:\n> Bitte bestätigen Sie, dass Sie keine personenbezogenen Daten zu mir gespeichert haben."
-	if matched, _ := noDataVerdict("Re: Löschantrag", body); matched {
+	if matched, _ := noDataVerdict(newText("Re: Löschantrag"), newText(noDataReplyText(body))); matched {
 		t.Error("quoted German original counted as a no-data reply")
 	}
 }

@@ -3,14 +3,12 @@
 
 package inbox
 
-import "regexp"
-
 // Brokers that hold only device IDs answer an erasure request by asking for
 // one. The acronyms are matched case-sensitively ("maid" is also a word); the
 // spelled-out phrases cover the languages the classifier has rules for, and
 // other languages fall back on the acronyms, which brokers keep in English.
 // It's a flag, not a response type; a person decides what to do with the reply.
-var adIDPattern = regexp.MustCompile(`\b(?:MAIDs?|IDFAs?|AAIDs?|GAIDs?|AdIDs?)\b|(?i:` +
+var adIDPattern = newPattern(`\b(?:MAIDs?|IDFAs?|AAIDs?|GAIDs?|AdIDs?)\b|(?i:` +
 	`\badvertising[ -](?:id|identifier)s?|\bad(?:vertiser)?[ -]id\b|\b(?:mobile|device)[ -]advertising[ -](?:id|identifier)s?|` +
 	`werbe-?(?:id|kennung|identifikator|identifier)|identifiant publicitaire|` +
 	`identificador (?:de )?publicidad|identificador publicitário|identificador de publicidade|` +
@@ -23,8 +21,8 @@ var adIDPattern = regexp.MustCompile(`\b(?:MAIDs?|IDFAs?|AAIDs?|GAIDs?|AdIDs?)\b
 	`reklaami-?id|reklaamitunnus|reklāmas identifikators|reklamos identifikatori|` +
 	`reklam kimliği|рекламн\p{L}+ [иi]дентиф\p{L}+|рекламний ідентифікатор|διαφημιστικ\p{L}+ αναγνωριστικ\p{L}+)`)
 
-// AsksForAdID reports whether the broker's own text, not the request it
-// quotes, asks for a mobile advertising ID.
-func AsksForAdID(e *Email) bool {
-	return adIDPattern.MatchString(e.Subject + "\n" + noDataReplyText(emailBody(e)))
+// asksForAdID reports whether the broker's own text, not the request it
+// quotes (see noDataReplyText), asks for a mobile advertising ID.
+func asksForAdID(subject, reply string) bool {
+	return adIDPattern.match(newText(subject + "\n" + reply))
 }

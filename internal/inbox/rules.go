@@ -4,7 +4,6 @@
 package inbox
 
 import (
-	"regexp"
 	"strings"
 )
 
@@ -13,12 +12,12 @@ import (
 // case-insensitive. Each phrase that matches adds one point to its list's
 // category, so splitting or merging phrases changes scores: the golden test
 // in classifier_golden_test.go pins that.
-func phrases(list ...string) []*regexp.Regexp {
-	out := make([]*regexp.Regexp, len(list))
+func phrases(list ...string) []pattern {
+	out := make([]pattern, len(list))
 	for i, p := range list {
 		p = strings.ReplaceAll(p, " ", `\s+`)
 		p = strings.ReplaceAll(p, "_", `\s*`)
-		out[i] = regexp.MustCompile("(?i)" + p)
+		out[i] = newPattern("(?i)" + p)
 	}
 	return out
 }

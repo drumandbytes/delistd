@@ -37,7 +37,8 @@ type goldenCase struct {
 	}
 }
 
-func TestClassifierMatchesGolden(t *testing.T) {
+func loadGolden(t *testing.T) []goldenCase {
+	t.Helper()
 	f, err := os.Open("testdata/classifier_golden.json.gz")
 	if err != nil {
 		t.Fatal(err)
@@ -51,6 +52,11 @@ func TestClassifierMatchesGolden(t *testing.T) {
 	if err := json.NewDecoder(zr).Decode(&cases); err != nil {
 		t.Fatal(err)
 	}
+	return cases
+}
+
+func TestClassifierMatchesGolden(t *testing.T) {
+	cases := loadGolden(t)
 	// the cases are independent; spread them over the CPUs, which matters
 	// under -race where this is the slowest test in the package
 	workers := runtime.GOMAXPROCS(0)

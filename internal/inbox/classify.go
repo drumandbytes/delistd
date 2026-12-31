@@ -27,11 +27,11 @@ var scored = [...]ResponseType{
 
 type points map[ResponseType]int
 
-func count(list []*regexp.Regexp, texts ...string) int {
+func count(list []pattern, texts ...text) int {
 	n := 0
-	for _, re := range list {
+	for _, p := range list {
 		for _, t := range texts {
-			if re.MatchString(t) {
+			if p.match(t) {
 				n++
 				break
 			}
@@ -49,13 +49,16 @@ var (
 )
 
 // countSuccess is count for the success lists, skipping negated matches.
-func countSuccess(list []*regexp.Regexp, texts ...string) int {
+func countSuccess(list []pattern, texts ...text) int {
 	n := 0
-	for _, re := range list {
+	for _, p := range list {
 	found:
 		for _, t := range texts {
-			for _, m := range re.FindAllStringIndex(t, -1) {
-				if !successNegatedBefore.MatchString(t[:m[0]]) && !successNegatedAfter.MatchString(t[m[1]:]) {
+			if !p.possible(t) {
+				continue
+			}
+			for _, m := range p.re.FindAllStringIndex(t.raw, -1) {
+				if !successNegatedBefore.MatchString(t.raw[:m[0]]) && !successNegatedAfter.MatchString(t.raw[m[1]:]) {
 					n++
 					break found
 				}
@@ -66,7 +69,7 @@ func countSuccess(list []*regexp.Regexp, texts ...string) int {
 }
 
 // subjectPoints scores the subject-only phrase lists.
-func (p points) addSubject(subject string) {
+func (p points) addSubject(subject text) {
 	p[ResponsePending] += subjectPoints * count(subjectPendingPatterns, subject)
 	p[ResponseRejected] += subjectPoints * count(subjectRejectionPatterns, subject)
 	p[ResponseSuccess] += subjectPoints * countSuccess(subjectSuccessPatterns, subject)
@@ -90,16 +93,16 @@ func (p points) top() (ResponseType, int, int) {
 }
 
 // emailText is the lowercase text the phrases run against.
-func emailText(e *Email) (subject, content string) {
-	content = e.Body
-	if content == "" {
-		content = PlainText(e.HTMLBody)
+func emailText(e *Email) (subject, content text) {
+	body := e.Body
+	if body == "" {
+		body = PlainText(e.HTMLBody)
 	}
-	return strings.ToLower(e.Subject), strings.ToLower(content)
+	return newText(strings.ToLower(e.Subject)), newText(strings.ToLower(body))
 }
 
 // scoreReply awards points to each type for the phrases and links in a reply.
-func scoreReply(subject, content string, urls ExtractedURLs) points {
+func scoreReply(subject, content text, urls ExtractedURLs) points {
 	p := points{}
 	p.addSubject(subject)
 	p[ResponseSuccess] += countSuccess(successPatterns, content, subject)
@@ -127,7 +130,9 @@ func ClassifyResponse(email *Email) ClassifiedResponse {
 func classify(email *Email) (ClassifiedResponse, points) {
 	res := ClassifiedResponse{Email: email, Type: ResponseUnknown, URLs: ParseEmailURLs(email)}
 	subject, content := emailText(email)
-	res.AsksForAdID = AsksForAdID(email)
+	// the broker's own words, without the request it quotes
+	reply := noDataReplyText(emailBody(email))
+	res.AsksForAdID = asksForAdID(email.Subject, reply)
 
 	if anyPattern(testEmailPatterns, subject) || anyPattern(testEmailPatterns, content) {
 		res.Type, res.Confidence = ResponseSuccess, 1.0
@@ -142,7 +147,7 @@ func classify(email *Email) (ClassifiedResponse, points) {
 		return res, nil
 	}
 
-	if matched, review := noDataVerdict(subject, emailBody(email)); matched {
+	if matched, review := noDataVerdict(subject, newText(reply)); matched {
 		res.Type, res.Confidence, res.NeedsReview = ResponseNoData, 0.85, review
 		if review {
 			res.Confidence = 0.5
@@ -169,7 +174,7 @@ func classify(email *Email) (ClassifiedResponse, points) {
 		// two types on equal points is a coin toss the next reader should see
 		res.NeedsReview = top == runnerUp
 	default:
-		if t, ok := lexiconVerdict(subject, content); ok {
+		if t, ok := lexiconVerdict(subject.raw, content.raw); ok {
 			res.Type, res.Confidence = t, lexiconConfidence
 		} else if len(res.URLs.ConfirmationURLs) > 0 {
 			res.Type, res.Confidence = ResponseConfirmationRequired, 0.5
@@ -202,14 +207,14 @@ func confidenceFor(top, runnerUp int) float64 {
 
 // ClassifyBySubjectOnly classifies from a subject line alone, for records
 // whose body was not kept.
-func ClassifyBySubjectOnly(subject string) (ResponseType, float64, bool) {
-	if matched, review := noDataVerdict(subject, ""); matched {
+func ClassifyBySubjectOnly(line string) (ResponseType, float64, bool) {
+	if matched, review := noDataVerdict(newText(line), text{}); matched {
 		if review {
 			return ResponseNoData, 0.5, true
 		}
 		return ResponseNoData, 0.7, false
 	}
-	subject = strings.ToLower(subject)
+	subject := newText(strings.ToLower(line))
 
 	p := points{}
 	p.addSubject(subject)
@@ -229,7 +234,7 @@ func ClassifyBySubjectOnly(subject string) (ResponseType, float64, bool) {
 
 // isBounce is true for a mail-system sender with any bounce wording, or for
 // wording strong enough on its own.
-func isBounce(e *Email, subject, content string) bool {
+func isBounce(e *Email, subject, content text) bool {
 	from, name := strings.ToLower(e.From), strings.ToLower(e.FromName)
 	fromMailSystem := false
 	for _, s := range bounceSenders {
@@ -239,11 +244,11 @@ func isBounce(e *Email, subject, content string) bool {
 		}
 	}
 	score := 0
-	for _, re := range bouncePatterns {
-		if re.MatchString(subject) {
+	for _, p := range bouncePatterns {
+		if p.match(subject) {
 			score += 2
 		}
-		if re.MatchString(content) {
+		if p.match(content) {
 			score++
 		}
 	}
