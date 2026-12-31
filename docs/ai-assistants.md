@@ -89,7 +89,7 @@ An assistant with a shell can use any command in [commands.md](commands.md). The
 - It cannot solve a CAPTCHA, sign in, or upload an ID. It stops and asks you.
 - It cannot prove a broker deleted anything. A sent email means SMTP accepted it; a form receipt means the broker's page said it accepted the request ([mcp.md](mcp.md#evidence-interruptions-and-privacy)).
 - It cannot give legal advice. Letters and complaints are drafts; read them before they go out.
-- MCP covers brokers and tasks. The account deletion checklist, `export`, `complaint` and `delistd update` are CLI or web only.
+- MCP covers brokers and tasks. The account deletion checklist, `export`, `complaint` and installing lists (`delistd update`) are CLI or web only.
 
 ## Set up
 

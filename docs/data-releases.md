@@ -85,10 +85,10 @@ A release has two files:
 - `manifest.json`: a JSON envelope with the manifest as base64 bytes and its Ed25519 signatures. The signature covers `delistd-data-v1\n` followed by those bytes. The manifest has the format version (`schema`), the date, the source commit, the SHA-256 of the lists and any revoked key ids.
 - `bundle.json.gz`: the four YAML files from `data/`, as one JSON object.
 
-The app refuses a release that is older than the last one it saw, dated more than 48 hours ahead, not matching its hash, or over the size limits. `--force` skips only the check for more than 20% changed entries.
+The app refuses a release that is older than the last one it saw, dated more than 48 hours ahead, not matching its hash, or over the size limits. It ignores one issued before the commit the app was built from, because the built-in lists are newer. `--force` skips only the check for more than 20% changed entries.
 
 Within `schema` 1 the YAML may gain optional fields. An older app refuses a list with a value it doesn't know, such as a new region or checklist category, so adding one needs a new `schema`.
 
-The app keeps one file, `~/.delistd/data-release.json`, and verifies it each time it loads it. After an app upgrade the lists built into the new version are used until the next update.
+The app keeps one file, `~/.delistd/data-release.json`, and verifies it each time it loads it. After an app upgrade the lists built into the new version are used until the user installs a release newer than the app.
 
 The lists are still edited in `data/` in the delistd repository and built into every app release, so a new install works without a download. `delistd-data` holds only the signed releases. `data/brokers.yaml` on `main` stays where it is: Delistd up to 3.x downloads that file directly, unsigned.
