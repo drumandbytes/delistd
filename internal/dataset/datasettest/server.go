@@ -10,9 +10,11 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"path"
+	"regexp"
 	"testing"
 	"time"
 
+	"github.com/drumandbytes/delistd/data"
 	"github.com/drumandbytes/delistd/internal/dataset"
 )
 
@@ -29,16 +31,18 @@ type Server struct {
 	manifest, bundle []byte
 }
 
-// New serves files. Set a scratch home first (testenv.SetHome).
-func New(t testing.TB, files dataset.Files) *Server {
+// New swaps the built-in lists for Small and serves them plus the broker
+// entries (see WithBrokers). Set a scratch home first (testenv.SetHome).
+func New(t testing.TB, entries string) *Server {
 	t.Helper()
+	t.Cleanup(dataset.SetBuiltIn(Small()))
 	pub, key, err := ed25519.GenerateKey(nil)
 	if err != nil {
 		t.Fatal(err)
 	}
 	t.Cleanup(dataset.SetTrustedKeys(pub))
 	s := &Server{Key: key, Issued: time.Now().UTC().Truncate(time.Second)}
-	s.Publish(t, files)
+	s.Publish(t, WithBrokers(entries))
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		s.Hits++
 		switch name := path.Base(r.URL.Path); {
@@ -65,6 +69,22 @@ func (s *Server) Publish(t testing.TB, files dataset.Files) {
 	if s.manifest, s.bundle, err = dataset.Build(files, dataset.Manifest{IssuedAt: s.Issued}, s.Key); err != nil {
 		t.Fatal(err)
 	}
+}
+
+// Small returns the start of each shipped list: enough entries to pass the
+// checks for a truncated one, few enough to parse quickly.
+func Small() dataset.Files {
+	return dataset.Files{
+		Brokers: first(300, data.BrokersYAML), BrokersVerified: first(40, data.BrokersVerifiedYAML),
+		Social: first(220, data.SocialYAML), Authorities: data.AuthoritiesYAML,
+	}
+}
+
+var entry = regexp.MustCompile(`(?m)^ +- id:`)
+
+func first(n int, list []byte) []byte {
+	at := entry.FindAllIndex(list, n+1)
+	return bytes.Clone(list[:at[n][0]])
 }
 
 // WithBrokers returns the lists in use plus entries, in brokers.yaml syntax

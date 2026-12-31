@@ -88,6 +88,8 @@ func KeyID(k ed25519.PublicKey) string {
 	return hex.EncodeToString(sum[:8])
 }
 
+var compression = gzip.BestCompression // SetTrustedKeys
+
 // Build signs files as a release and returns the two files to publish.
 func Build(files Files, m Manifest, keys ...ed25519.PrivateKey) (manifest, bundle []byte, err error) {
 	m.Schema, m.SHA256 = Schema, files.Hash()
@@ -103,7 +105,7 @@ func Build(files Files, m Manifest, keys ...ed25519.PrivateKey) (manifest, bundl
 		return nil, nil, err
 	}
 	var buf bytes.Buffer
-	zw, _ := gzip.NewWriterLevel(&buf, gzip.BestCompression)
+	zw, _ := gzip.NewWriterLevel(&buf, compression)
 	if _, err := zw.Write(files.content()); err != nil {
 		return nil, nil, err
 	}

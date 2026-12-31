@@ -31,11 +31,8 @@ func newKey(t *testing.T) (ed25519.PublicKey, ed25519.PrivateKey) {
 
 var day = time.Date(2027, 3, 1, 9, 0, 0, 0, time.UTC)
 
-func lists(note string) Files {
-	f := embedded().Files
-	f.Brokers = append(bytes.Clone(f.Brokers), []byte("# "+note+"\n")...)
-	return f
-}
+// Nothing in this package looks inside the lists, so small ones will do.
+func lists(note string) Files { return Files{Brokers: []byte("# " + note + "\n")} }
 
 // Without keys `delistd update` refuses every release, so 4.0 must not ship
 // without them. release-please bumps the manifest in the release PR.

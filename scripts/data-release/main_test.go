@@ -20,8 +20,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/drumandbytes/delistd/data"
 	"github.com/drumandbytes/delistd/internal/dataset"
+	"github.com/drumandbytes/delistd/internal/dataset/datasettest"
 )
 
 // keyCmd prints the key the way kp-env does.
@@ -32,6 +32,32 @@ func keyCmd(t *testing.T, k ed25519.PrivateKey) string {
 		t.Fatal(err)
 	}
 	return "cat " + p
+}
+
+// newRepo makes a git repository and returns its folder and a func that commits
+// data/ with the given brokers.yaml.
+func newRepo(t *testing.T) (string, func(brokers []byte)) {
+	t.Helper()
+	repo := t.TempDir()
+	git := func(args ...string) {
+		t.Helper()
+		if out, err := exec.Command("git", append([]string{"-C", repo, "-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false", "-c", "core.autocrlf=false"}, args...)...).CombinedOutput(); err != nil {
+			t.Fatalf("git %v: %v\n%s", args, err, out)
+		}
+	}
+	git("init", "-q")
+	_ = os.MkdirAll(filepath.Join(repo, "data"), 0o700)
+	f := datasettest.Small()
+	return repo, func(brokers []byte) {
+		t.Helper()
+		for name, b := range map[string][]byte{"brokers.yaml": brokers, "brokers-verified.yaml": f.BrokersVerified, "social.yaml": f.Social, "authorities.yaml": f.Authorities} {
+			if err := os.WriteFile(filepath.Join(repo, "data", name), b, 0o600); err != nil {
+				t.Fatal(err)
+			}
+		}
+		git("add", ".")
+		git("commit", "-qm", "data")
+	}
 }
 
 func TestSign(t *testing.T) {
@@ -45,26 +71,8 @@ func TestSign(t *testing.T) {
 	_, stranger, _ := ed25519.GenerateKey(nil)
 	t.Cleanup(dataset.SetTrustedKeys(pub, backup))
 
-	repo := t.TempDir()
-	git := func(args ...string) {
-		t.Helper()
-		if out, err := exec.Command("git", append([]string{"-C", repo, "-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false", "-c", "core.autocrlf=false"}, args...)...).CombinedOutput(); err != nil {
-			t.Fatalf("git %v: %v\n%s", args, err, out)
-		}
-	}
-	commit := func(brokers []byte) {
-		t.Helper()
-		_ = os.MkdirAll(filepath.Join(repo, "data"), 0o700)
-		for name, b := range map[string][]byte{"brokers.yaml": brokers, "brokers-verified.yaml": data.BrokersVerifiedYAML, "social.yaml": data.SocialYAML, "authorities.yaml": data.AuthoritiesYAML} {
-			if err := os.WriteFile(filepath.Join(repo, "data", name), b, 0o600); err != nil {
-				t.Fatal(err)
-			}
-		}
-		git("add", ".")
-		git("commit", "-qm", "data")
-	}
-	git("init", "-q")
-	commit(data.BrokersYAML)
+	repo, commit := newRepo(t)
+	commit(datasettest.Small().Brokers)
 
 	published := t.TempDir()
 	srv := httptest.NewServer(http.FileServer(http.Dir(published)))
@@ -105,7 +113,7 @@ func TestSign(t *testing.T) {
 		t.Errorf("unchanged: %v\n%s", err, out)
 	}
 
-	commit(append(bytes.Clone(data.BrokersYAML), []byte("    - {id: brand-new, name: Brand New, email: privacy@new.example, region: eu}\n")...))
+	commit(append(bytes.Clone(datasettest.Small().Brokers), []byte("    - {id: brand-new, name: Brand New, email: privacy@new.example, region: eu}\n")...))
 	out, err := sign("y\n", key, "")
 	if err != nil || !strings.Contains(out, "that changed (1)") || !strings.Contains(out, "email=privacy@new.example") {
 		t.Fatalf("second release: %v\n%s", err, out)
@@ -168,7 +176,7 @@ func TestLatestThroughGh(t *testing.T) {
 	}
 	pub, key, _ := ed25519.GenerateKey(nil)
 	t.Cleanup(dataset.SetTrustedKeys(pub))
-	f := dataset.Files{Brokers: data.BrokersYAML, BrokersVerified: data.BrokersVerifiedYAML, Social: data.SocialYAML, Authorities: data.AuthoritiesYAML}
+	f := datasettest.Small()
 	manifest, bundle, err := dataset.Build(f, dataset.Manifest{IssuedAt: time.Now().UTC().Truncate(time.Second)}, key)
 	if err != nil {
 		t.Fatal(err)
@@ -202,20 +210,10 @@ func TestLatestThroughGh(t *testing.T) {
 	}
 
 	// pending compares that release with a commit
-	repo := t.TempDir()
-	_ = os.MkdirAll(filepath.Join(repo, "data"), 0o700)
-	commit := func(brokers []byte) string {
+	repo, commit := newRepo(t)
+	pending := func(brokers []byte) string {
 		t.Helper()
-		for name, b := range map[string][]byte{"brokers.yaml": brokers, "brokers-verified.yaml": f.BrokersVerified, "social.yaml": f.Social, "authorities.yaml": f.Authorities} {
-			if err := os.WriteFile(filepath.Join(repo, "data", name), b, 0o600); err != nil {
-				t.Fatal(err)
-			}
-		}
-		for _, args := range [][]string{{"init", "-q"}, {"add", "."}, {"commit", "-qm", "data"}} {
-			if out, err := exec.Command("git", append([]string{"-C", repo, "-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false", "-c", "core.autocrlf=false"}, args...)...).CombinedOutput(); err != nil {
-				t.Fatalf("git %v: %v\n%s", args, err, out)
-			}
-		}
+		commit(brokers)
 		var out bytes.Buffer
 		o.dir, o.ref, o.out = repo, "HEAD", &out
 		if err := o.pending(context.Background()); err != nil {
@@ -223,10 +221,10 @@ func TestLatestThroughGh(t *testing.T) {
 		}
 		return out.String()
 	}
-	if out := commit(f.Brokers); out != "" {
+	if out := pending(f.Brokers); out != "" {
 		t.Errorf("up to date, but pending printed %q", out)
 	}
-	out := commit(append(bytes.Clone(f.Brokers), []byte("    - {id: brand-new, name: Brand New, email: privacy@new.example, region: eu}\n")...))
+	out := pending(append(bytes.Clone(f.Brokers), []byte("    - {id: brand-new, name: Brand New, email: privacy@new.example, region: eu}\n")...))
 	if !strings.Contains(out, "(1, 1 of them") || !strings.Contains(out, "privacy@new.example") {
 		t.Errorf("pending = %q", out)
 	}
@@ -234,7 +232,7 @@ func TestLatestThroughGh(t *testing.T) {
 	for i := range 20 {
 		fmt.Fprintf(&many, "    - {id: long%d, name: Long, email: l@new.example, region: eu, opt_out_url: \"https://new.example/%s\"}\n", i, strings.Repeat("x", 10_000))
 	}
-	out = commit(append(bytes.Clone(f.Brokers), many.Bytes()...))
+	out = pending(append(bytes.Clone(f.Brokers), many.Bytes()...))
 	if len(out) > 65_536 || !strings.Contains(out, "and 15 more") {
 		t.Errorf("%d bytes for a GitHub issue, ends %q", len(out), out[max(0, len(out)-40):])
 	}
