@@ -901,5 +901,11 @@
   "Start small: email only the verified list ({} companies)": "Începeți cu puțin: doar lista verificată ({} companii)",
   "Change regions in Settings": "Schimbați regiunile în Setări",
   "Your region settings email only brokers that handle European or worldwide data. They apply to every profile, including this one outside Europe.": "Setările dvs. de regiune trimit e-mailuri numai brokerilor care prelucrează date europene sau mondiale. Se aplică tuturor profilurilor, inclusiv acestuia din afara Europei.",
-  "complete": "finalizat"
+  "complete": "finalizat",
+ "The check results come from {}, which Delistd does not know. If that is your own mail server, add its name in the inbox settings. If it is not, the sender may have written them.": "Rezultatele verificării provin de la {}, un server pe care Delistd nu îl cunoaște. Dacă este propriul dumneavoastră server de e-mail, adăugați-i numele în setările căsuței de intrare. Dacă nu este, e posibil să le fi scris expeditorul.",
+ "The check results do not name a server Delistd knows, so the sender may have written them.": "Rezultatele verificării nu indică un server cunoscut de Delistd, așa că e posibil să le fi scris expeditorul.",
+ "Why the sender could not be verified": "De ce nu a putut fi verificat expeditorul",
+ "Your mail server added no check results to this email, so nothing confirms who sent it.": "Serverul dumneavoastră de e-mail nu a adăugat rezultate de verificare la acest e-mail, așa că nimic nu confirmă cine l-a trimis.",
+ "Your mail server checked the sender, and neither DMARC nor DKIM passed for the sender's domain.": "Serverul dumneavoastră de e-mail a verificat expeditorul, iar pentru domeniul acestuia nu a trecut nici DMARC, nici DKIM.",
+ "iCloud's check results are incomplete or in an order Delistd does not expect.": "Rezultatele verificării iCloud sunt incomplete sau într-o ordine la care Delistd nu se așteaptă."
 }

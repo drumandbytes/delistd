@@ -86,6 +86,9 @@ you: unverified senders and low-confidence classifications.`,
 					if r.EmailSubject != "" {
 						fmt.Printf("       %s\n", r.EmailSubject)
 					}
+					if why := history.HeldText(r.HeldReason); r.Unverified && why != "" {
+						fmt.Printf("       Sender not verified: %s\n", why)
+					}
 				}
 				if total > len(rows) {
 					fmt.Printf("\nShowing %d of %d. Raise --limit to see more.\n", len(rows), total)

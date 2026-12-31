@@ -202,9 +202,14 @@ func TestMarkReviewedAppliesSuccessReply(t *testing.T) {
 	}
 	resp := &history.BrokerResponse{ProfileID: "default", BrokerID: "spokeo", BrokerName: "Spokeo", ResponseType: "success",
 		EmailFrom: "privacy@spokeo.com", EmailSubject: "Done", EmailBody: "Your data was removed.", Confidence: 0.9,
-		NeedsReview: true, Unverified: true, ReceivedAt: time.Now()}
+		NeedsReview: true, Unverified: true, HeldReason: history.HeldUnknownServer + "mx.other.example", ReceivedAt: time.Now()}
 	if err := s.historyStore.AddBrokerResponse(resp); err != nil {
 		t.Fatal(err)
+	}
+	const why = "The check results come from mx.other.example"
+	path := fmt.Sprintf("/pipeline/responses/%d", resp.ID)
+	if page := do(t, s, http.MethodGet, path, false).Body.String(); !strings.Contains(page, why) {
+		t.Error("review page does not say why the reply was held")
 	}
 	if rec := do(t, s, http.MethodPost, fmt.Sprintf("/api/pipeline/responses/%d/reviewed", resp.ID), true); rec.Code != http.StatusOK {
 		t.Fatalf("reviewed: %d %s", rec.Code, rec.Body.String())
@@ -212,9 +217,9 @@ func TestMarkReviewedAppliesSuccessReply(t *testing.T) {
 	if stats, _ := s.historyStore.GetPipelineStats("default"); stats[history.PipelineConfirmed] != 1 {
 		t.Errorf("pipeline after review = %v, want the request confirmed", stats)
 	}
-	page := do(t, s, http.MethodGet, fmt.Sprintf("/pipeline/responses/%d", resp.ID), false).Body.String()
-	if !strings.Contains(page, "Review Response") {
-		t.Error("review page missing")
+	page := do(t, s, http.MethodGet, path, false).Body.String()
+	if !strings.Contains(page, "Review Response") || strings.Contains(page, why) {
+		t.Error("review page missing, or it still explains a cleared flag")
 	}
 }
 

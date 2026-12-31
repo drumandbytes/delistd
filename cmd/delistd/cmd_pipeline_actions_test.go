@@ -43,7 +43,7 @@ func TestPipelineRepliesReviewAndSetType(t *testing.T) {
 		if err := s.Add(sentRecord("acme", history.StatusSent)); err != nil {
 			t.Fatal(err)
 		}
-		a := &history.BrokerResponse{ProfileID: "default", BrokerID: "acme", BrokerName: "Acme Data", ResponseType: "success", EmailSubject: "Done", NeedsReview: true, Confidence: 0.4, ReceivedAt: time.Now().Add(time.Hour)}
+		a := &history.BrokerResponse{ProfileID: "default", BrokerID: "acme", BrokerName: "Acme Data", ResponseType: "success", EmailSubject: "Done", NeedsReview: true, Unverified: true, HeldReason: history.HeldNoResults, Confidence: 0.4, ReceivedAt: time.Now().Add(time.Hour)}
 		b := &history.BrokerResponse{ProfileID: "default", BrokerID: "globex", BrokerName: "Globex", ResponseType: "unknown", EmailSubject: "Hello", ReceivedAt: time.Now()}
 		for _, r := range []*history.BrokerResponse{a, b} {
 			if err := s.AddBrokerResponse(r); err != nil {
@@ -57,7 +57,7 @@ func TestPipelineRepliesReviewAndSetType(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	mustContain(t, out, "Acme Data", "[needs review]")
+	mustContain(t, out, "Acme Data", "[needs review]", "Sender not verified: Your mail server added no check results")
 	if strings.Contains(out, "Globex") {
 		t.Errorf("--needs-review listed a settled reply:\n%s", out)
 	}

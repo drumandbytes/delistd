@@ -901,5 +901,11 @@
   "Start small: email only the verified list ({} companies)": "Klein anfangen: nur die geprüfte Liste anschreiben ({} Unternehmen)",
   "Change regions in Settings": "Regionen in den Einstellungen ändern",
   "Your region settings email only brokers that handle European or worldwide data. They apply to every profile, including this one outside Europe.": "Ihre Regionseinstellungen schreiben nur Broker an, die europäische oder weltweite Daten verarbeiten. Sie gelten für jedes Profil, auch für dieses außerhalb Europas.",
-  "complete": "abgeschlossen"
+  "complete": "abgeschlossen",
+ "The check results come from {}, which Delistd does not know. If that is your own mail server, add its name in the inbox settings. If it is not, the sender may have written them.": "Die Prüfergebnisse stammen von {}, einem Server, den Delistd nicht kennt. Falls das Ihr eigener Mailserver ist, tragen Sie seinen Namen in den Posteingangs-Einstellungen ein. Falls nicht, kann der Absender sie selbst geschrieben haben.",
+ "The check results do not name a server Delistd knows, so the sender may have written them.": "Die Prüfergebnisse nennen keinen Server, den Delistd kennt. Der Absender kann sie also selbst geschrieben haben.",
+ "Why the sender could not be verified": "Warum der Absender nicht verifiziert werden konnte",
+ "Your mail server added no check results to this email, so nothing confirms who sent it.": "Ihr Mailserver hat dieser E-Mail keine Prüfergebnisse hinzugefügt, daher bestätigt nichts, wer sie gesendet hat.",
+ "Your mail server checked the sender, and neither DMARC nor DKIM passed for the sender's domain.": "Ihr Mailserver hat den Absender geprüft, und für dessen Domain war weder DMARC noch DKIM erfolgreich.",
+ "iCloud's check results are incomplete or in an order Delistd does not expect.": "Die Prüfergebnisse von iCloud sind unvollständig oder in einer Reihenfolge, die Delistd nicht erwartet."
 }

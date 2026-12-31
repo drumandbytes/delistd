@@ -18,10 +18,10 @@ func (s *Store) AddBrokerResponse(resp *BrokerResponse) error {
 	now := time.Now()
 	result, err := s.exec(`
 		INSERT INTO broker_responses (profile_id, broker_id, broker_name, response_type, email_from, email_subject, email_body,
-			form_url, confirm_url, confidence, needs_review, unverified, asks_ad_id, received_at, processed_at, created_at, message_id)
-		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+			form_url, confirm_url, confidence, needs_review, unverified, asks_ad_id, received_at, processed_at, created_at, message_id, held_reason)
+		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
 		resp.ProfileID, resp.BrokerID, resp.BrokerName, resp.ResponseType, resp.EmailFrom, resp.EmailSubject, resp.EmailBody,
-		resp.FormURL, resp.ConfirmURL, resp.Confidence, boolInt(resp.NeedsReview), boolInt(resp.Unverified), boolInt(resp.AsksAdID), resp.ReceivedAt, now, now, resp.MessageID)
+		resp.FormURL, resp.ConfirmURL, resp.Confidence, boolInt(resp.NeedsReview), boolInt(resp.Unverified), boolInt(resp.AsksAdID), resp.ReceivedAt, now, now, resp.MessageID, resp.HeldReason)
 	if err != nil {
 		return fmt.Errorf("failed to insert broker response: %w", err)
 	}
@@ -41,12 +41,12 @@ func (s *Store) AddBrokerResponseIfNew(resp *BrokerResponse) (inserted bool, err
 	// one statement, so two scans racing cannot both pass the existence check
 	result, err := s.exec(`
 		INSERT INTO broker_responses (profile_id, broker_id, broker_name, response_type, email_from, email_subject, email_body,
-			form_url, confirm_url, confidence, needs_review, unverified, asks_ad_id, received_at, processed_at, created_at, message_id)
-		SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
+			form_url, confirm_url, confidence, needs_review, unverified, asks_ad_id, received_at, processed_at, created_at, message_id, held_reason)
+		SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
 		WHERE NOT EXISTS (SELECT 1 FROM broker_responses
 			WHERE profile_id = ? AND broker_id = ? AND email_subject = ? AND received_at = ?)`,
 		resp.ProfileID, resp.BrokerID, resp.BrokerName, resp.ResponseType, resp.EmailFrom, resp.EmailSubject, resp.EmailBody,
-		resp.FormURL, resp.ConfirmURL, resp.Confidence, boolInt(resp.NeedsReview), boolInt(resp.Unverified), boolInt(resp.AsksAdID), resp.ReceivedAt, now, now, resp.MessageID,
+		resp.FormURL, resp.ConfirmURL, resp.Confidence, boolInt(resp.NeedsReview), boolInt(resp.Unverified), boolInt(resp.AsksAdID), resp.ReceivedAt, now, now, resp.MessageID, resp.HeldReason,
 		resp.ProfileID, resp.BrokerID, resp.EmailSubject, resp.ReceivedAt)
 	if err != nil {
 		return false, fmt.Errorf("failed to insert broker response: %w", err)
@@ -70,9 +70,9 @@ func (s *Store) AddBrokerResponseIfNew(resp *BrokerResponse) (inserted bool, err
 // the variant of the column list that leaves the body out.
 const (
 	brokerResponseCols = `id, profile_id, broker_id, broker_name, response_type, email_from, email_subject, email_body,
-		form_url, confirm_url, confidence, needs_review, unverified, received_at, processed_at, created_at, reviewed, asks_ad_id`
+		form_url, confirm_url, confidence, needs_review, unverified, received_at, processed_at, created_at, reviewed, asks_ad_id, held_reason`
 	brokerResponseColsNoBody = `id, profile_id, broker_id, broker_name, response_type, email_from, email_subject, '' AS email_body,
-		form_url, confirm_url, confidence, needs_review, unverified, received_at, processed_at, created_at, reviewed, asks_ad_id`
+		form_url, confirm_url, confidence, needs_review, unverified, received_at, processed_at, created_at, reviewed, asks_ad_id, held_reason`
 )
 
 func scanBrokerResponse(row scanner) (*BrokerResponse, error) {
@@ -80,7 +80,7 @@ func scanBrokerResponse(row scanner) (*BrokerResponse, error) {
 	var review, unverified, reviewed, asksAdID int
 	var received, processed, created, body, formURL, confirmURL sql.NullString
 	if err := row.Scan(&r.ID, &r.ProfileID, &r.BrokerID, &r.BrokerName, &r.ResponseType, &r.EmailFrom, &r.EmailSubject, &body,
-		&formURL, &confirmURL, &r.Confidence, &review, &unverified, &received, &processed, &created, &reviewed, &asksAdID); err != nil {
+		&formURL, &confirmURL, &r.Confidence, &review, &unverified, &received, &processed, &created, &reviewed, &asksAdID, &r.HeldReason); err != nil {
 		return nil, err
 	}
 	r.EmailBody, r.FormURL, r.ConfirmURL = body.String, formURL.String, confirmURL.String
@@ -150,9 +150,9 @@ func (s *Store) UpdateBrokerResponseClassification(id int64, profileID string, r
 }
 
 // SetBrokerResponseUnverified records whether the reply's sender was
-// unverified when it was classified. Another profile's reply is left alone.
-func (s *Store) SetBrokerResponseUnverified(id int64, profileID string, unverified bool) error {
-	if _, err := s.exec(`UPDATE broker_responses SET unverified = ? WHERE id = ? AND profile_id = ?`, boolInt(unverified), id, normalizeProfileID(profileID)); err != nil {
+// unverified when it was classified, and why. Another profile's reply is left alone.
+func (s *Store) SetBrokerResponseUnverified(id int64, profileID string, unverified bool, heldReason string) error {
+	if _, err := s.exec(`UPDATE broker_responses SET unverified = ?, held_reason = ? WHERE id = ? AND profile_id = ?`, boolInt(unverified), heldReason, id, normalizeProfileID(profileID)); err != nil {
 		return fmt.Errorf("failed to update broker response: %w", err)
 	}
 	return nil

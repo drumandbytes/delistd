@@ -901,5 +901,11 @@
   "Start small: email only the verified list ({} companies)": "Byrjaðu smátt: aðeins staðfesti listinn ({} fyrirtæki)",
   "Change regions in Settings": "Breyta svæðum í stillingum",
   "Your region settings email only brokers that handle European or worldwide data. They apply to every profile, including this one outside Europe.": "Svæðisstillingarnar þínar senda aðeins á miðlara sem vinna með evrópsk eða alþjóðleg gögn. Þær gilda um alla prófíla, líka þennan utan Evrópu.",
-  "complete": "lokið"
+  "complete": "lokið",
+ "The check results come from {}, which Delistd does not know. If that is your own mail server, add its name in the inbox settings. If it is not, the sender may have written them.": "Niðurstöður athugunarinnar koma frá {}, sem Delistd þekkir ekki. Ef það er þinn eigin póstþjónn skaltu bæta heiti hans við í stillingum pósthólfsins. Ef ekki gæti sendandinn hafa skrifað þær.",
+ "The check results do not name a server Delistd knows, so the sender may have written them.": "Niðurstöður athugunarinnar nefna ekki þjón sem Delistd þekkir, svo sendandinn gæti hafa skrifað þær.",
+ "Why the sender could not be verified": "Hvers vegna ekki tókst að staðfesta sendandann",
+ "Your mail server added no check results to this email, so nothing confirms who sent it.": "Póstþjónninn þinn bætti engum niðurstöðum athugunar við þennan tölvupóst, svo ekkert staðfestir hver sendi hann.",
+ "Your mail server checked the sender, and neither DMARC nor DKIM passed for the sender's domain.": "Póstþjónninn þinn athugaði sendandann og hvorki DMARC né DKIM stóðst fyrir lén sendandans.",
+ "iCloud's check results are incomplete or in an order Delistd does not expect.": "Niðurstöður athugunar frá iCloud eru ófullnægjandi eða í röð sem Delistd býst ekki við."
 }

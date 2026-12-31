@@ -901,5 +901,11 @@
   "Start small: email only the verified list ({} companies)": "Küçük başlayın: yalnızca doğrulanmış listeye gönderin ({} şirket)",
   "Change regions in Settings": "Bölgeleri Ayarlar'dan değiştirin",
   "Your region settings email only brokers that handle European or worldwide data. They apply to every profile, including this one outside Europe.": "Bölge ayarlarınız yalnızca Avrupa veya dünya çapında veri işleyen aracılara e-posta gönderir. Bu ayarlar, Avrupa dışındaki bu profil dâhil tüm profiller için geçerlidir.",
-  "complete": "tamamlandı"
+  "complete": "tamamlandı",
+ "The check results come from {}, which Delistd does not know. If that is your own mail server, add its name in the inbox settings. If it is not, the sender may have written them.": "Denetim sonuçları {} sunucusundan geliyor ve Delistd bu sunucuyu tanımıyor. Bu sizin kendi posta sunucunuzsa adını gelen kutusu ayarlarına ekleyin. Değilse sonuçları gönderen yazmış olabilir.",
+ "The check results do not name a server Delistd knows, so the sender may have written them.": "Denetim sonuçlarında Delistd'nin tanıdığı bir sunucu belirtilmiyor, bu nedenle sonuçları gönderen yazmış olabilir.",
+ "Why the sender could not be verified": "Gönderen neden doğrulanamadı",
+ "Your mail server added no check results to this email, so nothing confirms who sent it.": "Posta sunucunuz bu e-postaya denetim sonucu eklemedi, bu nedenle kimin gönderdiğini doğrulayan bir şey yok.",
+ "Your mail server checked the sender, and neither DMARC nor DKIM passed for the sender's domain.": "Posta sunucunuz göndereni denetledi ve gönderenin alan adı için ne DMARC ne de DKIM başarılı oldu.",
+ "iCloud's check results are incomplete or in an order Delistd does not expect.": "iCloud'un denetim sonuçları eksik veya Delistd'nin beklemediği bir sırada."
 }

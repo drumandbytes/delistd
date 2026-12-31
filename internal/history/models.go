@@ -92,9 +92,10 @@ type BrokerResponse struct {
 	ConfirmURL   string // the confirmation link in the reply, if any
 	Confidence   float64
 	NeedsReview  bool
-	Unverified   bool // arrived with no passing DMARC/DKIM and outside our thread; stays under review
-	Reviewed     bool // a person marked it reviewed: its status was applied, and a rescan leaves it alone
-	AsksAdID     bool // the broker's own text asks for a mobile advertising ID
+	Unverified   bool   // arrived with no passing DMARC/DKIM and outside our thread; stays under review
+	HeldReason   string // Held*: why an Unverified reply's sender was not vouched for; empty when unknown
+	Reviewed     bool   // a person marked it reviewed: its status was applied, and a rescan leaves it alone
+	AsksAdID     bool   // the broker's own text asks for a mobile advertising ID
 	ReceivedAt   time.Time
 	ProcessedAt  time.Time
 	CreatedAt    time.Time

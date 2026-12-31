@@ -901,5 +901,11 @@
   "Start small: email only the verified list ({} companies)": "Mula secara kecil: hanya senarai disahkan ({} syarikat)",
   "Change regions in Settings": "Tukar wilayah dalam Tetapan",
   "Your region settings email only brokers that handle European or worldwide data. They apply to every profile, including this one outside Europe.": "Tetapan wilayah anda hanya menghantar kepada broker yang mengendalikan data Eropah atau seluruh dunia. Ia terpakai pada setiap profil, termasuk profil ini di luar Eropah.",
-  "complete": "selesai"
+  "complete": "selesai",
+ "The check results come from {}, which Delistd does not know. If that is your own mail server, add its name in the inbox settings. If it is not, the sender may have written them.": "Hasil semakan datang daripada {}, yang tidak dikenali oleh Delistd. Jika itu pelayan mel anda sendiri, tambahkan namanya dalam tetapan peti masuk. Jika bukan, pengirim mungkin telah menulisnya.",
+ "The check results do not name a server Delistd knows, so the sender may have written them.": "Hasil semakan tidak menamakan pelayan yang dikenali oleh Delistd, jadi pengirim mungkin telah menulisnya.",
+ "Why the sender could not be verified": "Sebab pengirim tidak dapat disahkan",
+ "Your mail server added no check results to this email, so nothing confirms who sent it.": "Pelayan mel anda tidak menambah hasil semakan pada e-mel ini, jadi tiada apa-apa yang mengesahkan siapa pengirimnya.",
+ "Your mail server checked the sender, and neither DMARC nor DKIM passed for the sender's domain.": "Pelayan mel anda telah menyemak pengirim, dan DMARC mahupun DKIM tidak lulus untuk domain pengirim.",
+ "iCloud's check results are incomplete or in an order Delistd does not expect.": "Hasil semakan iCloud tidak lengkap atau dalam susunan yang tidak dijangka oleh Delistd."
 }

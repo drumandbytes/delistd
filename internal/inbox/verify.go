@@ -83,13 +83,18 @@ func hostIs(host, suffix string) bool { return host == suffix || strings.HasSuff
 // iCloud writes one header per check, spf last (issue #572 and public samples,
 // no Apple doc), and reportedly leaves a sender's forged ones in place. So there
 // the block down to spf is read, and only when it is complete and in order.
-func receiverAuthResults(cfg config.InboxConfig, values []string) string {
+//
+// When it returns nothing, held is the history.Held* reason.
+func receiverAuthResults(cfg config.InboxConfig, values []string) (results, held string) {
 	if len(values) == 0 {
-		return ""
+		return "", history.HeldNoResults
 	}
 	host := strings.ToLower(strings.TrimSpace(cfg.Server))
 	if !slices.ContainsFunc(icloudHosts, func(h string) bool { return hostIs(host, h) }) {
-		return trustedAuthResults(cfg, values[0])
+		if results = trustedAuthResults(cfg, values[0]); results == "" {
+			return "", history.HeldUnknownServer + authServerName(values[0])
+		}
+		return results, ""
 	}
 	var block []string
 	var ids string
@@ -104,9 +109,26 @@ func receiverAuthResults(cfg config.InboxConfig, values []string) string {
 		}
 	}
 	if !icloudBlock.MatchString(ids) {
+		return "", history.HeldICloudOrder
+	}
+	return strings.Join(block, "; "), ""
+}
+
+var hostname = regexp.MustCompile(`^[a-z0-9-]+(\.[a-z0-9-]+)+$`)
+
+// authServerName is the authserv-id of an untrusted header, or "" unless it is
+// a plain hostname: the sender may have written it, and it is shown to the user.
+func authServerName(value string) string {
+	id, _, _ := strings.Cut(strings.ToLower(value), ";")
+	fields := strings.Fields(id)
+	if len(fields) == 0 {
 		return ""
 	}
-	return strings.Join(block, "; ")
+	name := strings.TrimSuffix(fields[0], ".")
+	if len(name) > 100 || !hostname.MatchString(name) {
+		return ""
+	}
+	return name
 }
 
 // trustedAuthResults returns the Authentication-Results value when the inbox
@@ -176,10 +198,9 @@ func markUnverified(store *history.Store, profileID string, e *Email, c *Classif
 	}
 	c.NeedsReview = true
 	c.Confidence = min(c.Confidence, 0.5)
-	if e.ThreadMatched {
-		c.Reason += " (sender is not the broker's own domain and not verified: no passing DMARC/DKIM; it quotes our message, which is how it was matched; review before trusting)"
-	} else {
-		c.Reason += " (sender not verified: no passing DMARC/DKIM and no reply to our message; review before trusting)"
+	c.HeldReason = e.AuthHeld
+	if e.AuthResults != "" {
+		c.HeldReason = history.HeldNotPassed
 	}
 	return true
 }

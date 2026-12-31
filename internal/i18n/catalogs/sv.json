@@ -901,5 +901,11 @@
   "Start small: email only the verified list ({} companies)": "Börja smått: mejla bara den verifierade listan ({} företag)",
   "Change regions in Settings": "Ändra regioner i Inställningar",
   "Your region settings email only brokers that handle European or worldwide data. They apply to every profile, including this one outside Europe.": "Dina regioninställningar skickar bara till mäklare som hanterar europeiska eller världsomspännande uppgifter. De gäller alla profiler, även denna utanför Europa.",
-  "complete": "klart"
+  "complete": "klart",
+ "The check results come from {}, which Delistd does not know. If that is your own mail server, add its name in the inbox settings. If it is not, the sender may have written them.": "Kontrollresultaten kommer från {}, som Delistd inte känner till. Om det är din egen e-postserver lägger du till dess namn i inkorgens inställningar. Om det inte är det kan avsändaren ha skrivit dem.",
+ "The check results do not name a server Delistd knows, so the sender may have written them.": "Kontrollresultaten anger ingen server som Delistd känner till, så avsändaren kan ha skrivit dem.",
+ "Why the sender could not be verified": "Varför avsändaren inte kunde verifieras",
+ "Your mail server added no check results to this email, so nothing confirms who sent it.": "Din e-postserver lade inte till några kontrollresultat i det här mejlet, så inget bekräftar vem som skickade det.",
+ "Your mail server checked the sender, and neither DMARC nor DKIM passed for the sender's domain.": "Din e-postserver kontrollerade avsändaren, och varken DMARC eller DKIM godkändes för avsändarens domän.",
+ "iCloud's check results are incomplete or in an order Delistd does not expect.": "Kontrollresultaten från iCloud är ofullständiga eller i en ordning som Delistd inte förväntar sig."
 }

@@ -166,7 +166,7 @@ func RecordReplyForProfile(store *history.Store, e *Email, profileID string, rec
 				classified.FormURL, classified.ConfirmURL, classified.Confidence, classified.NeedsReview); err != nil {
 				return classified, ReplySeen, err
 			}
-			if err := store.SetBrokerResponseUnverified(existing.ID, existing.ProfileID, unverified); err != nil {
+			if err := store.SetBrokerResponseUnverified(existing.ID, existing.ProfileID, unverified, classified.HeldReason); err != nil {
 				return classified, ReplySeen, err
 			}
 			if err := store.SetBrokerResponseAsksAdID(existing.ID, existing.ProfileID, classified.AsksForAdID); err != nil {
@@ -199,6 +199,7 @@ func RecordReplyForProfile(store *history.Store, e *Email, profileID string, rec
 		Confidence:   classified.Confidence,
 		NeedsReview:  classified.NeedsReview,
 		Unverified:   unverified,
+		HeldReason:   classified.HeldReason,
 		AsksAdID:     classified.AsksForAdID,
 		MessageID:    e.MessageID,
 		ReceivedAt:   e.ReceivedAt,

@@ -186,7 +186,8 @@ func TestReceiverAuthResults(t *testing.T) {
 		{"self-hosted forged second header", "imap.host.example", "mx.host.example", []string{"mx.host.example; dmarc=fail", "mx.host.example; dmarc=pass"}, false},
 		{"none", "imap.mail.me.com", "", nil, false},
 	} {
-		e := &Email{FromDomain: "acme.example", AuthResults: receiverAuthResults(config.InboxConfig{Server: tc.server, AuthServerID: tc.authID}, tc.values)}
+		results, _ := receiverAuthResults(config.InboxConfig{Server: tc.server, AuthServerID: tc.authID}, tc.values)
+		e := &Email{FromDomain: "acme.example", AuthResults: results}
 		if got := e.Authenticated(); got != tc.want {
 			t.Errorf("%s: authenticated = %v, want %v (read %q)", tc.name, got, tc.want, e.AuthResults)
 		}

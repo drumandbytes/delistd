@@ -901,5 +901,11 @@
   "Start small: email only the verified list ({} companies)": "Začnite z majhnim: samo preverjeni seznam ({} podjetij)",
   "Change regions in Settings": "Spremenite regije v nastavitvah",
   "Your region settings email only brokers that handle European or worldwide data. They apply to every profile, including this one outside Europe.": "Vaše nastavitve regij pošiljajo sporočila le posrednikom, ki obdelujejo evropske ali svetovne podatke. Veljajo za vse profile, tudi za tega zunaj Evrope.",
-  "complete": "dokončano"
+  "complete": "dokončano",
+ "The check results come from {}, which Delistd does not know. If that is your own mail server, add its name in the inbox settings. If it is not, the sender may have written them.": "Rezultati preverjanja so s strežnika {}, ki ga Delistd ne pozna. Če je to vaš poštni strežnik, dodajte njegovo ime v nastavitvah prejete pošte. Če ni, jih je morda napisal pošiljatelj.",
+ "The check results do not name a server Delistd knows, so the sender may have written them.": "Rezultati preverjanja ne navajajo strežnika, ki ga Delistd pozna, zato jih je morda napisal pošiljatelj.",
+ "Why the sender could not be verified": "Zakaj pošiljatelja ni bilo mogoče preveriti",
+ "Your mail server added no check results to this email, so nothing confirms who sent it.": "Vaš poštni strežnik temu e-sporočilu ni dodal rezultatov preverjanja, zato nič ne potrjuje, kdo ga je poslal.",
+ "Your mail server checked the sender, and neither DMARC nor DKIM passed for the sender's domain.": "Vaš poštni strežnik je preveril pošiljatelja in za njegovo domeno nista uspela ne DMARC ne DKIM.",
+ "iCloud's check results are incomplete or in an order Delistd does not expect.": "Rezultati preverjanja storitve iCloud so nepopolni ali v vrstnem redu, ki ga Delistd ne pričakuje."
 }

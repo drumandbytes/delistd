@@ -901,5 +901,11 @@
   "Start small: email only the verified list ({} companies)": "Aloita pienesti: vain varmennettu luettelo ({} yritystä)",
   "Change regions in Settings": "Muuta alueita asetuksissa",
   "Your region settings email only brokers that handle European or worldwide data. They apply to every profile, including this one outside Europe.": "Alueasetustesi mukaan sähköposti lähtee vain välittäjille, jotka käsittelevät eurooppalaisia tai maailmanlaajuisia tietoja. Asetukset koskevat jokaista profiilia, myös tätä Euroopan ulkopuolista.",
-  "complete": "valmis"
+  "complete": "valmis",
+ "The check results come from {}, which Delistd does not know. If that is your own mail server, add its name in the inbox settings. If it is not, the sender may have written them.": "Tarkistustulokset ovat palvelimelta {}, jota Delistd ei tunne. Jos se on oma sähköpostipalvelimesi, lisää sen nimi saapuneiden asetuksiin. Jos ei ole, lähettäjä on voinut kirjoittaa ne itse.",
+ "The check results do not name a server Delistd knows, so the sender may have written them.": "Tarkistustuloksissa ei mainita palvelinta, jonka Delistd tuntee, joten lähettäjä on voinut kirjoittaa ne itse.",
+ "Why the sender could not be verified": "Miksi lähettäjää ei voitu vahvistaa",
+ "Your mail server added no check results to this email, so nothing confirms who sent it.": "Sähköpostipalvelimesi ei lisännyt tähän viestiin tarkistustuloksia, joten mikään ei vahvista, kuka sen lähetti.",
+ "Your mail server checked the sender, and neither DMARC nor DKIM passed for the sender's domain.": "Sähköpostipalvelimesi tarkisti lähettäjän, eikä DMARC eikä DKIM mennyt läpi lähettäjän verkkotunnukselle.",
+ "iCloud's check results are incomplete or in an order Delistd does not expect.": "iCloudin tarkistustulokset ovat puutteelliset tai järjestyksessä, jota Delistd ei odota."
 }

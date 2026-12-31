@@ -901,5 +901,11 @@
   "Start small: email only the verified list ({} companies)": "Začněte v malém: jen ověřený seznam ({} firem)",
   "Change regions in Settings": "Změnit regiony v nastavení",
   "Your region settings email only brokers that handle European or worldwide data. They apply to every profile, including this one outside Europe.": "Vaše nastavení regionů posílá e-maily jen zprostředkovatelům, kteří pracují s evropskými nebo celosvětovými údaji. Platí pro všechny profily, i pro tento mimo Evropu.",
-  "complete": "hotovo"
+  "complete": "hotovo",
+ "The check results come from {}, which Delistd does not know. If that is your own mail server, add its name in the inbox settings. If it is not, the sender may have written them.": "Výsledky kontroly pocházejí od {}, který Delistd nezná. Pokud je to váš vlastní poštovní server, přidejte jeho název v nastavení doručené pošty. Pokud není, mohl je napsat odesílatel.",
+ "The check results do not name a server Delistd knows, so the sender may have written them.": "Výsledky kontroly neuvádějí server, který Delistd zná, takže je mohl napsat odesílatel.",
+ "Why the sender could not be verified": "Proč nebylo možné odesílatele ověřit",
+ "Your mail server added no check results to this email, so nothing confirms who sent it.": "Váš poštovní server k tomuto e-mailu nepřidal žádné výsledky kontroly, takže nic nepotvrzuje, kdo jej odeslal.",
+ "Your mail server checked the sender, and neither DMARC nor DKIM passed for the sender's domain.": "Váš poštovní server odesílatele zkontroloval a pro jeho doménu neprošla kontrola DMARC ani DKIM.",
+ "iCloud's check results are incomplete or in an order Delistd does not expect.": "Výsledky kontroly iCloudu jsou neúplné nebo v pořadí, které Delistd nečeká."
 }

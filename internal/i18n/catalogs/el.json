@@ -901,5 +901,11 @@
   "Start small: email only the verified list ({} companies)": "Ξεκινήστε μικρά: μόνο η επαληθευμένη λίστα ({} εταιρείες)",
   "Change regions in Settings": "Αλλαγή περιοχών στις Ρυθμίσεις",
   "Your region settings email only brokers that handle European or worldwide data. They apply to every profile, including this one outside Europe.": "Οι ρυθμίσεις περιοχής στέλνουν μόνο σε μεσίτες που χειρίζονται ευρωπαϊκά ή παγκόσμια δεδομένα. Ισχύουν για κάθε προφίλ, και για αυτό εκτός Ευρώπης.",
-  "complete": "ολοκληρώθηκε"
+  "complete": "ολοκληρώθηκε",
+ "The check results come from {}, which Delistd does not know. If that is your own mail server, add its name in the inbox settings. If it is not, the sender may have written them.": "Τα αποτελέσματα του ελέγχου προέρχονται από τον διακομιστή {}, τον οποίο το Delistd δεν γνωρίζει. Αν είναι ο δικός σας διακομιστής αλληλογραφίας, προσθέστε το όνομά του στις ρυθμίσεις εισερχομένων. Αν δεν είναι, μπορεί να τα έγραψε ο αποστολέας.",
+ "The check results do not name a server Delistd knows, so the sender may have written them.": "Τα αποτελέσματα του ελέγχου δεν αναφέρουν διακομιστή που γνωρίζει το Delistd, οπότε μπορεί να τα έγραψε ο αποστολέας.",
+ "Why the sender could not be verified": "Γιατί δεν ήταν δυνατή η επαλήθευση του αποστολέα",
+ "Your mail server added no check results to this email, so nothing confirms who sent it.": "Ο διακομιστής αλληλογραφίας σας δεν πρόσθεσε αποτελέσματα ελέγχου σε αυτό το email, οπότε τίποτα δεν επιβεβαιώνει ποιος το έστειλε.",
+ "Your mail server checked the sender, and neither DMARC nor DKIM passed for the sender's domain.": "Ο διακομιστής αλληλογραφίας σας έλεγξε τον αποστολέα και ούτε το DMARC ούτε το DKIM πέτυχε για τον τομέα του.",
+ "iCloud's check results are incomplete or in an order Delistd does not expect.": "Τα αποτελέσματα ελέγχου του iCloud είναι ελλιπή ή σε σειρά που το Delistd δεν αναμένει."
 }

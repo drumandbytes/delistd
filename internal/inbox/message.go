@@ -25,13 +25,14 @@ var referencesSection = &imap.BodySectionName{
 	Peek:         true,
 }
 
-func (m *Monitor) parseHeaders(msg *imap.Message) (refs []string, authResults string) {
+func (m *Monitor) parseHeaders(msg *imap.Message) (refs []string, authResults, authHeld string) {
 	raw := msg.GetBody(referencesSection)
 	if raw == nil {
-		return nil, ""
+		return nil, "", ""
 	}
 	hdr, _ := textproto.NewReader(bufio.NewReader(io.LimitReader(raw, 64<<10))).ReadMIMEHeader()
-	return strings.Fields(hdr.Get("References")), receiverAuthResults(m.config, hdr.Values("Authentication-Results"))
+	authResults, authHeld = receiverAuthResults(m.config, hdr.Values("Authentication-Results"))
+	return strings.Fields(hdr.Get("References")), authResults, authHeld
 }
 
 var messageIDHeader = regexp.MustCompile(`(?im)^message-id:[ \t]*<[^<>\s]+>`)
@@ -59,8 +60,8 @@ func (m *Monitor) parseMessage(msg *imap.Message, section *imap.BodySectionName)
 	if msg == nil || msg.Envelope == nil {
 		return nil, nil
 	}
-	refs, authResults := m.parseHeaders(msg)
-	e := &Email{References: refs, AuthResults: authResults, UID: msg.Uid, MessageID: msg.Envelope.MessageId, InReplyTo: msg.Envelope.InReplyTo, Subject: msg.Envelope.Subject, ReceivedAt: msg.Envelope.Date, Arrived: msg.InternalDate}
+	refs, authResults, authHeld := m.parseHeaders(msg)
+	e := &Email{References: refs, AuthResults: authResults, AuthHeld: authHeld, UID: msg.Uid, MessageID: msg.Envelope.MessageId, InReplyTo: msg.Envelope.InReplyTo, Subject: msg.Envelope.Subject, ReceivedAt: msg.Envelope.Date, Arrived: msg.InternalDate}
 	if e.ReceivedAt.IsZero() {
 		e.ReceivedAt = e.Arrived // no Date header: the server's arrival time keeps status and dedupe working
 	}
