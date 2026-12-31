@@ -4,13 +4,19 @@
 package main
 
 import (
+	"bytes"
+	"crypto/ed25519"
+	"fmt"
 	"net/http"
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
+	"time"
 
 	"github.com/drumandbytes/delistd/internal/broker"
+	"github.com/drumandbytes/delistd/internal/dataset"
 	"github.com/drumandbytes/delistd/internal/testenv"
 )
 
@@ -82,4 +88,36 @@ func itoa(i int) string {
 		i /= 10
 	}
 	return string(b)
+}
+
+func TestUpdatePrintsChangedRoutes(t *testing.T) {
+	testenv.SetHome(t, t.TempDir())
+	pub, key, err := ed25519.GenerateKey(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(dataset.SetTrustedKeys(pub))
+	f := dataset.Current().Files
+	var extra strings.Builder
+	for i := range maxChangesShown + 2 {
+		fmt.Fprintf(&extra, "    - {id: extra%02d, name: Extra, email: e%d@example.com, region: eu}\n", i, i)
+	}
+	f.Brokers = append(bytes.Clone(f.Brokers), extra.String()...)
+	manifest, bundle, err := dataset.Build(f, dataset.Manifest{IssuedAt: time.Now()}, key)
+	if err != nil {
+		t.Fatal(err)
+	}
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if strings.HasSuffix(r.URL.Path, dataset.ManifestName) {
+			_, _ = w.Write(manifest)
+			return
+		}
+		_, _ = w.Write(bundle)
+	}))
+	defer srv.Close()
+	out, err := runCLI(t, "", "update", "--url", srv.URL+"/")
+	if err != nil {
+		t.Fatal(err)
+	}
+	mustContain(t, out, "Signed release of", "brokers/extra00 added", "e0@example.com", "and 2 more")
 }

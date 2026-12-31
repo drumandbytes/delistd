@@ -23,7 +23,7 @@ Delistd가 만드는 연결은 이것뿐입니다. 각 연결은 소스 코드�
 | --- | --- | --- |
 | 사용자의 메일 제공업체 | 사용자가 보내는 삭제 요청 이메일(SMTP)과 회신을 읽기 위한 로그인(IMAP) | 보내거나 회신을 확인할 때 |
 | 데이터 브로커 | 요청 자체: 이름과 입력한 정보를 사용자 본인의 사서함에서 이메일로 보냅니다. 옵트아웃 양식과 확인 링크는 브로커의 사이트에서 열립니다 | 보내거나, 양식을 작성하거나, 링크를 확인할 때 |
-| GitHub(`raw.githubusercontent.com`) | 공개 브로커 목록 다운로드. 사용자의 정보는 없으며, 요청에는 `delistd-update-brokers`만 적힙니다 | `delistd update`를 실행하거나 설정의 버튼을 누를 때만 |
+| GitHub(`github.com`, `release-assets.githubusercontent.com`) | 공개 브로커 목록 다운로드. 사용자의 정보는 없으며, 요청에는 `delistd-update-brokers`만 적힙니다 | `delistd update`를 실행하거나 설정의 버튼을 누를 때만 |
 | Microsoft | Outlook.com, Hotmail, Live 계정의 로그인 | 로그인할 때와 토큰이 갱신될 때 |
 | AI 어시스턴트 | `delistd mcp`를 실행하고 배치를 승인한 경우 도구가 반환하는 내용 | `delistd mcp`가 실행되는 동안만 |
 

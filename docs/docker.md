@@ -85,7 +85,7 @@ Everything is in `/home/nonroot/.delistd` inside the container, which is the
 | `history.db` | every request sent and reply received |
 | `machine-id` | the key material for the encrypted passwords (see below) |
 | `screenshots/` | `fill` screenshots |
-| `brokers.yaml` | written by `delistd update` |
+| `data-release.json` | written by `delistd update` |
 
 Back it up with Delistd stopped, so `history.db` (SQLite in WAL mode) isn't
 copied mid-write. Run it from a folder outside the delistd checkout so the

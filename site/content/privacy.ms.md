@@ -28,7 +28,7 @@ Inilah satu-satunya sambungan yang dibuat Delistd. Setiap satu boleh dilihat dal
 | --- | --- | --- |
 | Penyedia e-mel anda | E-mel pemadaman yang anda hantar (SMTP), dan log masuk untuk membaca balasan (IMAP) | Apabila anda menghantar atau menyemak balasan |
 | Broker data | Permintaan itu sendiri: nama anda dan butiran yang anda masukkan, melalui e-mel dari peti mel anda sendiri. Borang tarik diri dan pautan pengesahan dibuka di laman broker | Apabila anda menghantar, mengisi borang atau mengesahkan pautan |
-| GitHub (`raw.githubusercontent.com`) | Muat turun senarai broker awam. Tiada butiran anda; permintaan hanya menyebut `delistd-update-brokers` | Hanya apabila anda menjalankan `delistd update` atau menekan butang dalam Tetapan |
+| GitHub (`github.com`, `release-assets.githubusercontent.com`) | Muat turun senarai broker awam. Tiada butiran anda; permintaan hanya menyebut `delistd-update-brokers` | Hanya apabila anda menjalankan `delistd update` atau menekan butang dalam Tetapan |
 | Microsoft | Log masuk, untuk akaun Outlook.com, Hotmail dan Live | Semasa log masuk dan apabila token diperbaharui |
 | Pembantu AI anda | Apa yang dipulangkan oleh alat, jika anda menjalankan `delistd mcp` dan meluluskan satu kelompok | Hanya semasa `delistd mcp` berjalan |
 

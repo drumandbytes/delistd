@@ -27,7 +27,7 @@ hvaða gagnamiðlurum þeir hafa skrifað, því við fáum aldrei neitt af þv�
 | --- | --- | --- |
 | Tölvupóstveitan þín | Eyðingarbeiðnirnar sem þú sendir (SMTP) og innskráning til að lesa svörin (IMAP) | Þegar þú sendir eða leitar að svörum |
 | Gagnamiðlararnir | Beiðnin sjálf: nafnið þitt og upplýsingarnar sem þú slóst inn, með tölvupósti úr þínu eigin pósthólfi. Afskráningareyðublöð og staðfestingartenglar opnast á vefsvæði miðlarans | Þegar þú sendir, fyllir út eyðublað eða staðfestir tengil |
-| GitHub (`raw.githubusercontent.com`) | Niðurhal á opinbera listanum yfir gagnamiðlara. Engar upplýsingar um þig; beiðnin tilgreinir aðeins `delistd-update-brokers` | Aðeins þegar þú keyrir `delistd update` eða ýtir á hnappinn í Stillingum |
+| GitHub (`github.com`, `release-assets.githubusercontent.com`) | Niðurhal á opinbera listanum yfir gagnamiðlara. Engar upplýsingar um þig; beiðnin tilgreinir aðeins `delistd-update-brokers` | Aðeins þegar þú keyrir `delistd update` eða ýtir á hnappinn í Stillingum |
 | Microsoft | Innskráningin, fyrir Outlook.com-, Hotmail- og Live-reikninga | Við innskráningu og þegar aðgangslykillinn er endurnýjaður |
 | Gervigreindaraðstoðarmaðurinn þinn | Það sem verkfærin skila, ef þú keyrir `delistd mcp` og samþykkir lotu | Aðeins á meðan `delistd mcp` er í gangi |
 
