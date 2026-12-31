@@ -39,7 +39,7 @@ type automationView struct {
 	Next      time.Time // zero when nothing is scheduled
 	Message   string
 	Success   bool
-	Gated     bool // a profile has not confirmed its first send yet
+	Gated     bool // a profile has not done its first send yet
 }
 
 type intervalChoice struct {

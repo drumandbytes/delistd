@@ -28,11 +28,3 @@ func TestSignInCheckErrorWrapsCause(t *testing.T) {
 		t.Errorf("Error() = %q, Is = %v", e.Error(), errors.Is(e, cause))
 	}
 }
-
-func TestSendAllRateLimited(t *testing.T) {
-	s := smokeServer(t)
-	s.rateLimiter = NewRateLimiter(0, time.Minute)
-	if rec := post(t, s, "/api/send-all", nil); rec.Code != http.StatusTooManyRequests {
-		t.Errorf("send-all: %d", rec.Code)
-	}
-}

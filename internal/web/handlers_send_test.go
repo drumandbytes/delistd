@@ -164,8 +164,8 @@ func TestSendOneRateLimited(t *testing.T) {
 	if rec := post(t, s, "/api/send/spokeo", nil); rec.Code != http.StatusTooManyRequests {
 		t.Errorf("status = %d, want 429", rec.Code)
 	}
-	if rec := post(t, s, "/api/send-all", nil); rec.Code != http.StatusTooManyRequests {
-		t.Errorf("send-all status = %d, want 429", rec.Code)
+	if rec := post(t, s, "/send", nil); rec.Code != http.StatusTooManyRequests {
+		t.Errorf("bulk send status = %d, want 429", rec.Code)
 	}
 }
 
@@ -178,20 +178,12 @@ func decodeJSON(t *testing.T, rec *httptest.ResponseRecorder) map[string]any {
 	return m
 }
 
-func TestSendAllRunsJobToCompletion(t *testing.T) {
+func TestBulkSendRunsJobToCompletion(t *testing.T) {
 	relay := smtptest.Start(t)
 	relay.Reject("dpo@acme.example", true)
 	s := sendServer(t, relay)
 
-	rec := post(t, s, "/api/send-all", nil)
-	if rec.Code != http.StatusOK {
-		t.Fatalf("send-all: %d %s", rec.Code, rec.Body.String())
-	}
-	body := decodeJSON(t, rec)
-	if body["total"] != float64(2) { // noemail is skipped
-		t.Errorf("total = %v, want 2", body["total"])
-	}
-	job := s.jobManager.Get(body["job_id"].(string))
+	job := sentJob(t, s, sendReviewed(t, s, nil))
 	if st := waitForJob(t, job); st != JobStatusCompleted {
 		t.Fatalf("job status = %s", st)
 	}
@@ -205,13 +197,13 @@ func TestSendAllRunsJobToCompletion(t *testing.T) {
 
 	// With spokeo now inside its cooldown and acme failed, "eligible"
 	// picks only the failed one back up.
-	rec = post(t, s, "/api/send-all", url.Values{"status": {"never"}})
-	if rec.Code != http.StatusBadRequest || !strings.Contains(rec.Body.String(), "No brokers matching status") {
+	rec := sendReviewed(t, s, url.Values{"status": {"never"}})
+	if rec.Code != http.StatusBadRequest || !strings.Contains(rec.Body.String(), "No company matches these choices") {
 		t.Errorf("never after a full run: %d %s", rec.Code, rec.Body.String())
 	}
 }
 
-func TestSendAllRefusals(t *testing.T) {
+func TestBulkSendRefusals(t *testing.T) {
 	relay := smtptest.Start(t)
 	cases := []struct {
 		name   string
@@ -233,9 +225,9 @@ func TestSendAllRefusals(t *testing.T) {
 		}, http.StatusBadRequest, "dry_run"},
 		{"bad status", url.Values{"status": {"sometimes"}}, nil, http.StatusBadRequest, "Status must be"},
 		{"unknown ids", url.Values{"broker_ids": {"spokeo, ghost"}}, nil, http.StatusBadRequest, "Unknown broker IDs: ghost"},
-		{"nothing failed", url.Values{"status": {"failed"}}, nil, http.StatusBadRequest, "No failed brokers"},
-		{"only email-less", url.Values{"broker_ids": {"noemail"}}, nil, http.StatusBadRequest, "No pending brokers"},
-		{"active job", nil, func(s *Server) { s.jobManager.Create(1, "default") }, http.StatusConflict, "already in progress"},
+		{"nothing failed", url.Values{"status": {"failed"}}, nil, http.StatusBadRequest, "No company matches"},
+		{"only email-less", url.Values{"broker_ids": {"noemail"}}, nil, http.StatusBadRequest, "No company is due"},
+		{"active job", nil, func(s *Server) { s.jobManager.Create(1, "default") }, http.StatusConflict, "already running"},
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {
@@ -243,7 +235,7 @@ func TestSendAllRefusals(t *testing.T) {
 			if c.mutate != nil {
 				c.mutate(s)
 			}
-			rec := post(t, s, "/api/send-all", c.form)
+			rec := sendReviewed(t, s, c.form)
 			if rec.Code != c.code || !strings.Contains(rec.Body.String(), c.want) {
 				t.Errorf("got %d %s, want %d containing %q", rec.Code, rec.Body.String(), c.code, c.want)
 			}

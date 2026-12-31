@@ -66,8 +66,8 @@ func (s *Server) cycleDue() bool {
 
 // startCycle launches one cycle in the background. It returns false if one
 // started by this server is still running or a web send job is active.
-// cycleMu makes that check and a "Send all" job start mutually exclusive
-// (see handleAPISendAll), so the two can't pick the same brokers at once.
+// cycleMu makes that check and a bulk send start mutually exclusive
+// (see startSendJob), so the two can't pick the same brokers at once.
 func (s *Server) startCycle() bool {
 	s.cycleMu.Lock()
 	if s.cycleRunning || s.jobManager.AnyActive() {

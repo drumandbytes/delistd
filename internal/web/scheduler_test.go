@@ -109,8 +109,8 @@ func TestSendAllRefusedWhileCycleRuns(t *testing.T) {
 	}
 	defer release()
 
-	w := httptest.NewRecorder()
-	s.handleAPISendAll(w, httptest.NewRequest(http.MethodPost, "/api/send-all", nil))
+	s.configPath = filepath.Join(t.TempDir(), "config.yaml")
+	w := sendReviewed(t, s, nil)
 	if w.Code != http.StatusConflict {
 		t.Fatalf("status %d, want 409: %s", w.Code, w.Body.String())
 	}

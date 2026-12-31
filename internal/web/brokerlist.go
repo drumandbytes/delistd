@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"github.com/drumandbytes/delistd/internal/broker"
+	"github.com/drumandbytes/delistd/internal/config"
 	"github.com/drumandbytes/delistd/internal/history"
 )
 
@@ -75,6 +76,11 @@ func clean(s string) string { return strings.ToLower(strings.TrimSpace(s)) }
 // listBrokers applies q the same way the CLI's broker filter does: config
 // exclusions, the profile's country and the configured regions all count.
 func (s *Server) listBrokers(profileID string, q brokerQuery) []BrokerWithStatus {
+	return s.listBrokersWith(s.getConfig(), profileID, q)
+}
+
+// listBrokersWith is listBrokers under settings that need not be saved yet.
+func (s *Server) listBrokersWith(cfg *config.Config, profileID string, q brokerQuery) []BrokerWithStatus {
 	var statuses map[string]history.BrokerStatus
 	if s.historyStore != nil {
 		statuses, _ = s.historyStore.GetAllBrokerStatuses(profileID)
@@ -85,7 +91,7 @@ func (s *Server) listBrokers(profileID string, q brokerQuery) []BrokerWithStatus
 	var fields broker.SearchFields
 	manual := false
 	var recheck time.Duration
-	if cfg := s.getConfig(); cfg != nil {
+	if cfg != nil {
 		if p, err := cfg.GetProfile(profileID); err == nil {
 			country = p.Country
 			fields = p.SearchFields()
@@ -98,7 +104,7 @@ func (s *Server) listBrokers(profileID string, q brokerQuery) []BrokerWithStatus
 		recheck = cfg.Options.ResendRecheck()
 	}
 
-	excludedCategories := lowerSet(s.getConfig().SkippedCategories([]string{q.Category}, q.Only), true)
+	excludedCategories := lowerSet(cfg.SkippedCategories([]string{q.Category}, q.Only), true)
 
 	search, category, region, status := clean(q.Search), clean(q.Category), clean(q.Region), clean(q.Status)
 	only, skip := broker.Set(q.Only), broker.Set(q.Skip)

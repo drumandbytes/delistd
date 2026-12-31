@@ -1,0 +1,152 @@
+{{- /* Copyright the Delistd contributors. SPDX-License-Identifier: MIT */ -}}
+{{define "content"}}
+<div class="mb-6">
+    <h1 class="page-title">Review before sending</h1>
+    <p class="lede">Nothing is sent until you press Send. A sent email cannot be taken back.</p>
+</div>
+{{with .Review}}
+<!-- Any change asks the server for the page again, so every number is counted
+     there. Without JavaScript, Enter in a field does the same. -->
+<form id="send-review" class="two-pane" method="POST" action="/send" hx-get="/send" hx-trigger="change" hx-target="#send-review" hx-select="#send-review" hx-swap="outerHTML">
+    <button type="submit" formmethod="get" class="sr-only" tabindex="-1">Recount</button>
+    <input type="hidden" name="answered" value="1">
+    <input type="hidden" name="reviewed" value="{{.Reviewed}}">
+    <div class="space-y-5">
+        {{if .Error}}<p class="alert alert-error" role="alert">{{.Error}}</p>{{end}}
+        <section class="card review-card" aria-labelledby="who">
+            <h2 id="who">1. Who gets an email</h2>
+            <p class="note">Delistd does not know which companies hold your data. It asks every company you choose, and many will answer that they have nothing.</p>
+            {{if .Scopes}}
+            <fieldset class="mt-2">
+                <legend class="sr-only">Who should get your requests?</legend>
+                {{range .Scopes}}
+                <label class="choice">
+                    <input type="radio" id="scope-{{.Value}}" name="scope" value="{{.Value}}"{{if .Checked}} checked{{end}}>
+                    <span>
+                        {{if eq .Value "eu"}}Companies that handle European or worldwide data{{else if eq .Value "all"}}Every company in the list{{else if eq .Value "verified"}}Only the checked list{{else}}As in your settings{{end}}
+                        <span class="block note" data-t>{{.Count}} companies.</span>
+                        {{if .Recommended}}<span class="block note">Recommended for your country.</span>{{end}}
+                        {{if eq .Value "all"}}<span class="block note">Includes companies that mainly hold data on people in the United States.</span>{{end}}
+                        {{if eq .Value "verified"}}<span class="block note">A shorter list of data brokers whose contact address has been checked.</span>{{end}}
+                    </span>
+                </label>
+                {{end}}
+            </fieldset>
+            <p class="note mt-2">Your choice is saved in Settings, and automatic runs use it too.</p>
+            {{else}}
+            <p class="note mt-2" data-t>The regions and the broker list are shared by all your profiles. <a href="/settings">Change them in Settings</a></p>
+            {{end}}
+            {{if .OutsideRegions}}<p class="alert alert-warning mt-2" role="note">Your region settings email only brokers that handle European or worldwide data. They apply to every profile, including this one outside Europe.</p>{{end}}
+            {{if .Filtered}}
+            <p class="alert alert-info mt-2">Limited to the search and filters you set on the Brokers page: <span translate="no">{{.Search}} {{.Category}} {{.Region}}</span> <a href="/send" class="underline">Remove them</a></p>
+            <input type="hidden" name="search" value="{{.Search}}"><input type="hidden" name="category" value="{{.Category}}"><input type="hidden" name="region" value="{{.Region}}">
+            {{end}}
+            {{if or .Waiting .NoEmail .OtherCountries .Excluded}}
+            <p class="note mt-3">Left out:</p>
+            <ul class="note list-disc list-inside">
+                {{if .Waiting}}<li data-t>{{.Waiting}} already asked, too recently to ask again</li>{{end}}
+                {{if .NoEmail}}<li data-t>{{.NoEmail}} with no email address, most of them take requests only through their own form</li>{{end}}
+                {{if .OtherCountries}}<li data-t>{{.OtherCountries}} that only handle other countries</li>{{end}}
+                {{if .Excluded}}<li data-t>{{.Excluded}} that your settings exclude, by name or by category</li>{{end}}
+            </ul>
+            {{end}}
+            {{if .Names}}
+            <details id="send-names" class="mt-3">
+                <summary class="cursor-pointer font-medium text-secondary text-sm" data-t>See all {{.Total}}</summary>
+                <ul class="name-list mt-2" translate="no" tabindex="0">{{range .Names}}<li>{{.}}</li>{{end}}</ul>
+            </details>
+            {{end}}
+            <details id="send-more" class="mt-3"{{if or .BrokerIDs .ExcludeIDs (ne .Status "eligible")}} open{{end}}>
+                <summary class="cursor-pointer font-medium text-secondary text-sm">More options</summary>
+                <div class="space-y-4 mt-3">
+                    <div>
+                        <label for="send-status" class="label">History</label>
+                        <select id="send-status" name="status" class="input">
+                            <option value="eligible"{{if eq .Status "eligible"}} selected{{end}}>Companies that can be asked now</option>
+                            <option value="never"{{if eq .Status "never"}} selected{{end}}>Only companies never asked</option>
+                            <option value="failed"{{if eq .Status "failed"}} selected{{end}}>Only companies where the last email failed</option>
+                            <option value="all"{{if eq .Status "all"}} selected{{end}}>All of them, even if asked recently</option>
+                        </select>
+                        {{if eq .Status "all"}}<p class="alert alert-warning mt-2" role="note">This also emails companies that still have time to answer your last request.</p>{{end}}
+                    </div>
+                    <div>
+                        <label for="send-broker-ids" class="label">Only these broker IDs</label>
+                        <input id="send-broker-ids" name="broker_ids" class="input" value="{{.BrokerIDs}}" placeholder="spokeo, pipl">
+                    </div>
+                    <div>
+                        <label for="send-exclude-ids" class="label">Leave out these broker IDs</label>
+                        <input id="send-exclude-ids" name="exclude_ids" class="input" value="{{.ExcludeIDs}}" placeholder="broker-a, broker-b">
+                    </div>
+                </div>
+            </details>
+        </section>
+
+        <section class="card review-card" aria-labelledby="what">
+            <h2 id="what">2. What each company receives</h2>
+            <p class="note mb-3">Every company gets these details, including the ones that hold nothing about you.</p>
+            <dl class="facts">{{range .Facts}}<dt>{{.Label}}</dt><dd translate="no">{{.Value}}</dd>{{end}}</dl>
+            {{if .CanMinimal}}
+            <label class="choice mt-2">
+                <input type="checkbox" id="send-minimal" name="minimal_details" value="1"{{if .Minimal}} checked{{end}}>
+                <span>Send only my name, email and country <span class="block note">Some companies will reply asking for more.</span></span>
+            </label>
+            {{end}}
+            <p class="note mt-2"><a href="/settings">Change my details</a></p>
+        </section>
+
+        <section class="card review-card" aria-labelledby="letter">
+            <h2 id="letter">3. The letter</h2>
+            <p class="note">Each company gets its own copy, in its own language where a translation exists.</p>
+            {{if .LetterBody}}
+            <details id="send-letter" class="mt-2">
+                <summary class="cursor-pointer font-medium text-secondary text-sm">Read the letter</summary>
+                <p class="note mt-2">This one goes to: <span translate="no">{{.LetterBroker}}</span></p>
+                <div class="letter" translate="no" dir="auto" tabindex="0"><strong>{{.LetterSubject}}</strong>
+
+{{.LetterBody}}</div>
+            </details>
+            {{end}}
+        </section>
+
+        <section class="card review-card" aria-labelledby="how">
+            <h2 id="how">4. How it goes out</h2>
+            <ul class="ledger-rows mt-2">
+                <li><span>Emails now</span><span class="num">{{.Now}}</span></li>
+                {{if .Later}}<li><span>Emails later</span><span class="num">{{.Later}}</span></li>{{end}}
+                <li><span>Daily limit</span><span class="num">{{.DailyLimit}}</span></li>
+                {{if .SentToday}}<li><span>Already sent in the last 24 hours</span><span class="num">{{.SentToday}}</span></li>{{end}}
+                {{if gt .Days 1}}<li><span>Days for the rest</span><span class="num">{{.Days}}</span></li>{{end}}
+                <li><span>Sent from</span><span class="emph" translate="no">{{.From}}</span></li>
+            </ul>
+            {{if .OfferBatch}}
+            <label class="choice mt-2">
+                <input type="checkbox" id="send-batch" name="first_batch" value="1"{{if .Batch}} checked{{end}}>
+                <span><span data-t>Start with {{$.BatchSize}} and stop</span> <span class="block note">You see what comes back before the rest go.</span></span>
+            </label>
+            {{end}}
+            {{if .Later}}<p class="note mt-2">{{if .Automation}}Automation is on, so its next runs send the rest without asking.{{else}}The rest wait until you come back here, or until you turn on automation in Settings.{{end}}</p>{{end}}
+            <p class="note mt-2">Some replies will need you: a link to open, a form to fill in or a request for proof of identity. They appear on the Pipeline page.</p>
+            <label class="choice">
+                <input type="checkbox" id="send-ignore-limit" name="ignore_daily_limit" value="true"{{if .IgnoreLimit}} checked{{end}}>
+                <span>Ignore the daily limit this time</span>
+            </label>
+            {{if .IgnoreLimit}}<p class="alert alert-warning" role="note">Sending many emails in one run can get your email account suspended by your provider. Only continue if your provider allows this volume.</p>{{end}}
+        </section>
+    </div>
+
+    <aside class="card send-summary" aria-labelledby="sum" aria-live="polite">
+        <h2 id="sum" class="font-display font-semibold only-wide text-lg text-primary">You are about to send</h2>
+        <div><span class="big">{{.Now}}</span> {{if .Later}}<span class="note" data-t>emails now, {{.Later}} later</span>{{else}}<span class="note">emails now</span>{{end}}</div>
+        {{if .Blocked}}<p class="alert alert-info">{{.Blocked}}{{if .Setup}} <a href="/setup" class="underline">Set up email</a>{{end}}</p>
+        {{else}}<p class="alert alert-warning only-wide" role="note">A sent email cannot be taken back.</p>{{end}}
+        <div class="cluster">
+            <button type="submit" id="send-now" class="btn btn-primary flex-1"{{if .Blocked}} disabled{{end}}>{{icon "send" "w-5 h-5"}}<span data-t>Send {{.Now}} emails</span></button>
+            <a href="/brokers" class="btn btn-ghost">Not now</a>
+        </div>
+        <a href="/brokers#by-hand" class="link only-wide text-sm">I would rather send them from my own mail app</a>
+    </aside>
+</form>
+{{end}}
+{{end}}
+
+{{template "layout" .}}

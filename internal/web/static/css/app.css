@@ -65,6 +65,9 @@ body {
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 button:active, .btn:active { transform: translateY(1px); }
 
+/* read out, not shown */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+
 /* ---- Surfaces ---- */
 .card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-card); box-shadow: var(--shadow); }
 
@@ -363,3 +366,31 @@ main:focus { outline: none; }
 .handoff-view:focus-within { outline:2px solid var(--accent-solid); outline-offset:2px; }
 .handoff-view canvas { display:block; width:100%; height:auto; border-radius:inherit; }
 .handoff-view textarea { position:absolute; inset:0; width:100%; height:100%; opacity:0; resize:none; font-size:16px; cursor:default; touch-action:pinch-zoom; }
+
+/* ---- Side by side from 700px, so the split sits on a fold ---- */
+.two-pane { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+@media (min-width: 43.75rem) { .two-pane { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+@media (min-width: 64rem) { .two-pane { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); } }
+
+/* a link to a fold must not land under the sticky header */
+details[id] { scroll-margin-top: 80px; }
+
+/* ---- Send review ---- */
+.review-card { padding: 24px; }
+.review-card h2 { font: 600 var(--fs-lg)/1.3 var(--font-display); color: var(--text-primary); margin-bottom: 4px; }
+.choice { display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; min-height: 44px; cursor: pointer; }
+.choice input { margin-top: 4px; flex-shrink: 0; }
+.facts { display: grid; grid-template-columns: fit-content(45%) minmax(0, 1fr); gap: 6px 16px; font-size: var(--fs-sm); }
+.facts dt { color: var(--text-muted); }
+.facts dd { margin: 0; color: var(--text-primary); overflow-wrap: anywhere; }
+.letter { margin-top: 8px; padding: 14px; max-height: 60vh; overflow: auto; background: var(--bg-elevated); border-radius: var(--radius-control); font: 400 var(--fs-caption)/1.5 var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text-secondary); }
+.name-list { max-height: 18rem; overflow: auto; font-size: var(--fs-sm); columns: 14rem; }
+.name-list li { overflow-wrap: anywhere; }
+.send-summary { padding: 24px; display: flex; flex-direction: column; gap: 12px; }
+.send-summary .big { font: 400 var(--fs-figure)/1.1 var(--font-mono); letter-spacing: -0.04em; color: var(--text-primary); }
+@media (min-width: 43.75rem) { .send-summary { position: sticky; top: 80px; align-self: start; } }
+/* phone: the button stays reachable while the details scroll */
+@media (max-width: 43.74rem) {
+    .send-summary { position: sticky; bottom: 0; z-index: 40; padding: 16px; border-radius: var(--radius-card) var(--radius-card) 0 0; box-shadow: var(--shadow-lg); }
+    .send-summary .only-wide { display: none; }
+}

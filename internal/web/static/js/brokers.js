@@ -1,7 +1,7 @@
 // Copyright the Delistd contributors.
 // SPDX-License-Identifier: MIT
 
-// The brokers page: starting a send, following its progress, and keeping the
+// The brokers page: following a send's progress, and keeping the
 // list in step. Job tracking itself is window.delistdJobPoll (layout.html);
 // this reacts to its "delistd:job-update" events.
 (function () {
@@ -10,32 +10,12 @@
     const $ = (id) => document.getElementById(id);
     // the two icons drawn into the progress card come from <template id="broker-icons">
     const icon = (k) => $('broker-icons').content.querySelector(`[data-k="${k}"]`).innerHTML;
-    const progressArea = () => $('send-all-progress');
+    const progressArea = () => $('send-progress');
     let lastSeenBrokerId = null;
 
     // the filter bar is a form, so a refresh sends its current values and the
     // search and filters survive it
     const refreshList = () => htmx.ajax('GET', '/api/brokers', {target: '#broker-list', swap: 'innerHTML', source: '#broker-filters'});
-
-    const buttons = {
-        retry: {btn: 'retry-failed-btn', text: 'retry-failed-text', spinner: 'retry-failed-spinner', label: 'Retry Failed'},
-        all: {btn: 'send-all-btn', text: 'send-all-text', spinner: 'send-all-spinner', label: 'Send to All'},
-    };
-
-    function setDisabled(disabled) {
-        for (const b of Object.values(buttons)) {
-            const el = $(b.btn);
-            if (el) el.disabled = disabled;
-        }
-    }
-
-    function resetButtons() {
-        setDisabled(false);
-        for (const b of Object.values(buttons)) {
-            if ($(b.text)) $(b.text).textContent = t(b.label);
-            if ($(b.spinner)) $(b.spinner).classList.add('hidden');
-        }
-    }
 
     function showProgressCard() {
         progressArea().innerHTML = `
@@ -112,7 +92,7 @@
                         <div>
                             <h3 class="font-semibold text-primary">${esc(t('Daily Limit Reached'))}</h3>
                             <p class="text-sm mt-1">${esc(t('Sent {} emails today.', job.sent))}</p>
-                            <p class="text-sm mt-2 text-secondary">${esc(t('{} brokers left. They go out with the next automatic run ({}), or click Send all again tomorrow.', left, '\u0001')).replace('\u0001', `<a href="/settings#automation" class="underline">${esc(t('Settings → Automation'))}</a>`)}</p>
+                            <p class="text-sm mt-2 text-secondary">${esc(t('{} brokers left. They go out with the next automatic run ({}), or press Review and send again tomorrow.', left, '\u0001')).replace('\u0001', `<a href="/settings#automation" class="underline">${esc(t('Settings → Automation'))}</a>`)}</p>
                         </div>
                     </div>
                 </div>`);
@@ -147,7 +127,6 @@
             // polling failed (the job vanished: a profile switch, or it aged
             // out), so there is no real progress to show
             showLost();
-            resetButtons();
             refreshList();
             return;
         }
@@ -165,7 +144,6 @@
             }
             showFinished(job);
             if (job.failed > (job.unconfirmed || 0)) $('retry-failed-btn')?.classList.remove('hidden');
-            resetButtons();
             refreshList(); // catches anything the per-row updates missed (several brokers within one poll)
         }
     }
@@ -175,9 +153,9 @@
         search: $('broker-search').value,
         category: document.querySelector('[name="category"]').value,
         region: document.querySelector('[name="region"]').value,
-        status: $('send-status').value,
-        broker_ids: $('send-broker-ids').value,
-        exclude_ids: $('send-exclude-ids').value,
+        status: $('hand-status').value,
+        broker_ids: $('hand-broker-ids').value,
+        exclude_ids: $('hand-exclude-ids').value,
     });
 
     async function postJSON(url, params) {
@@ -189,27 +167,6 @@
         const data = await resp.json();
         if (!resp.ok) throw new Error(data.error || t('Failed to start sending'));
         return data;
-    }
-
-    const limitText = (d) => t('The daily limit of {} leaves room for {} more today ({} already sent in the last 24 hours). The rest go out later.', d.daily_limit, Math.max(d.daily_limit - d.sent_today, 0), d.sent_today);
-
-    // `send --dry-run`: who Send to All would email now, nothing sent or saved
-    async function previewSend() {
-        try {
-            const d = await postJSON('/api/send-preview', {...bulkParams(), ignore_daily_limit: $('send-ignore-limit').checked});
-            const rows = d.brokers.map((b) => `<li>${esc(b.name + ' (' + b.email + '): ' + b.subject)}</li>`).join('');
-            const limit = d.ignore_daily_limit
-                ? t('The daily limit is ignored for this run.')
-                : limitText(d);
-            showMessage(`
-                <div class="alert alert-info">
-                    <p class="font-medium text-primary">${esc(t('Preview: Send to All would email {} of {} matching brokers now. Nothing was sent.', d.send_now, d.total))}</p>
-                    <p class="text-sm mt-1">${esc(limit)}</p>
-                    <ul class="list-disc list-inside mt-2 text-sm">${rows}</ul>
-                </div>`);
-        } catch (err) {
-            showError(err.message);
-        }
     }
 
     // `mark-sent --dry-run` (preview only) and `mark-sent` (after a count confirm)
@@ -230,70 +187,18 @@
         }
     }
 
-    // the drafts link follows the page's current filter, like `delistd draft --region ...`
-    function draftsURL() {
+    // the filter bar's current values, empty ones left out
+    function filterParams(keys) {
         const f = new FormData($('broker-filters'));
-        const p = new URLSearchParams();
-        for (const k of ['search', 'category', 'region', 'status', 'all_countries']) {
-            if (f.get(k)) p.set(k, f.get(k));
-        }
-        if ($('send-broker-ids').value.trim()) p.set('broker_ids', $('send-broker-ids').value);
-        if ($('send-exclude-ids').value.trim()) p.set('exclude_ids', $('send-exclude-ids').value);
-        return '/export/drafts.zip?' + p;
+        return new URLSearchParams(keys.filter((k) => f.get(k)).map((k) => [k, f.get(k)]));
     }
 
-    // "failed" is the Retry Failed button: only brokers whose last attempt
-    // failed. With no argument the "Advanced send filters" status applies.
-    async function startSendAll(statusOverride) {
-        const b = statusOverride === 'failed' ? buttons.retry : buttons.all;
-        setDisabled(true);
-        $(b.text).textContent = t('Starting...');
-        $(b.spinner).classList.remove('hidden');
-
-        const status = statusOverride || $('send-status').value;
-        if (status === 'all' && !confirm(t('Send to all matching brokers regardless of send history?'))) {
-            resetButtons();
-            return;
-        }
-        const ignoreLimit = $('send-ignore-limit').checked;
-        if (ignoreLimit && !confirm(t('Ignore the daily limit? Sending many emails in one run can get your email account suspended by your provider. Only continue if your provider allows this volume.'))) {
-            resetButtons();
-            return;
-        }
-        const params = {...bulkParams(), status};
-        if (ignoreLimit) params.ignore_daily_limit = 'true';
-
-        try {
-            // same parameters as the send, so the count is what goes out
-            const p = await postJSON('/api/send-preview', params);
-            if (p.send_now === 0) {
-                showMessage(`<div class="alert alert-info">${esc(limitText(p))}</div>`);
-                resetButtons();
-                return;
-            }
-            const later = p.total - p.send_now;
-            const ask = p.send_now === 1 ? t('Email {} now?', p.brokers[0].name) : t('Email {} companies now?', p.send_now);
-            if (!confirm(later ? `${ask} ${t('{} more go out later.', later)}` : ask)) {
-                resetButtons();
-                return;
-            }
-            const resp = await fetch('/api/send-all', {
-                method: 'POST',
-                headers: {'Content-Type': 'application/x-www-form-urlencoded'},
-                body: new URLSearchParams(params),
-            });
-            const data = await resp.json();
-            if (!resp.ok) {
-                showError(data.error || t('Failed to start sending'));
-                resetButtons();
-                return;
-            }
-            showProgressCard();
-            window.delistdJobPoll.start(data.job_id);
-        } catch (err) {
-            showError(t('Network error: {}', err.message));
-            resetButtons();
-        }
+    // the drafts link follows the page's current filter, like `delistd draft --region ...`
+    function draftsURL() {
+        const p = filterParams(['search', 'category', 'region', 'status', 'all_countries']);
+        if ($('hand-broker-ids').value.trim()) p.set('broker_ids', $('hand-broker-ids').value);
+        if ($('hand-exclude-ids').value.trim()) p.set('exclude_ids', $('hand-exclude-ids').value);
+        return '/export/drafts.zip?' + p;
     }
 
     async function cancelJob() {
@@ -308,19 +213,32 @@
 
     // delegated: the cancel button is drawn into the progress card
     document.addEventListener('click', (e) => {
-        const send = e.target.closest('[data-send-all]');
-        if (send) startSendAll(send.dataset.sendAll || undefined);
-        else if (e.target.closest('[data-cancel-job]')) cancelJob();
-        else if (e.target.closest('[data-send-preview]')) previewSend();
+        if (e.target.closest('[data-cancel-job]')) cancelJob();
         else if (e.target.closest('[data-mark-all]')) markAll(false);
         else if (e.target.closest('[data-mark-preview]')) markAll(true);
         else {
-            const link = e.target.closest('[data-drafts-link]');
-            if (link) link.href = draftsURL();
+            const drafts = e.target.closest('[data-drafts-link]');
+            if (drafts) drafts.href = draftsURL();
+            const send = e.target.closest('[data-send-link]');
+            if (send) send.href = '/send?' + filterParams(['search', 'category', 'region']);
         }
     });
 
     window.addEventListener('delistd:job-update', (e) => onJobUpdate(e.detail));
+
+    // The review page sends the browser here with ?job=<id>. A short job may be
+    // over by now, so follow it by id and not only while it is the active one.
+    document.addEventListener('DOMContentLoaded', () => {
+        const url = new URL(location);
+        const id = url.searchParams.get('job');
+        if (id) {
+            url.searchParams.delete('job');
+            history.replaceState(null, '', url);
+            window.delistdJobPoll.start(id);
+        }
+        // the review page links to the by-hand steps
+        if (location.hash === '#by-hand') $('by-hand').open = true;
+    });
 
     // a search/filter re-render replaces the rows: keep "Check if listed"
     // panels open for brokers that are still listed (no JS: they start closed)

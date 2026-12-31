@@ -61,8 +61,14 @@ func ChooseLetter(store *history.Store, followUp bool, tmpl, profileID string, b
 
 // Render fills the letter for the profile and broker.
 func (l Letter) Render(e *template.Engine, p config.Profile, b broker.Broker) (*template.Email, error) {
+	return l.RenderWith(e, p, b, e.Minimal())
+}
+
+// RenderWith is Render with minimal_details given, for showing a letter before
+// that choice is saved.
+func (l Letter) RenderWith(e *template.Engine, p config.Profile, b broker.Broker, minimal bool) (*template.Email, error) {
 	if l.Original.IsZero() {
-		return e.Render(l.Template, p, b)
+		return e.RenderAt(l.Template, p, b, time.Now(), minimal)
 	}
-	return e.RenderFollowUp(l.Template, p, b, l.Original)
+	return e.RenderFollowUpAt(l.Template, p, b, l.Original, time.Now(), minimal)
 }

@@ -4,7 +4,6 @@
 package web
 
 import (
-	"encoding/json"
 	"net/http"
 	"net/url"
 	"strings"
@@ -30,12 +29,7 @@ func TestSendOneShowsUnconfirmed(t *testing.T) {
 
 func TestSendAllCountsUnconfirmed(t *testing.T) {
 	s := sendServer(t, lostReplyRelay(t))
-	rec := post(t, s, "/api/send-all", url.Values{"search": {"spokeo"}})
-	var body map[string]any
-	if err := json.Unmarshal(rec.Body.Bytes(), &body); err != nil {
-		t.Fatalf("%d %s", rec.Code, rec.Body.String())
-	}
-	job := s.jobManager.Get(body["job_id"].(string))
+	job := sentJob(t, s, sendReviewed(t, s, url.Values{"search": {"spokeo"}}))
 	waitForJob(t, job)
 	if job.Unconfirmed != 1 || job.Failed != 1 || job.Sent != 0 {
 		t.Errorf("sent=%d failed=%d unconfirmed=%d", job.Sent, job.Failed, job.Unconfirmed)
