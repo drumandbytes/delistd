@@ -12591,17 +12591,19 @@ brokers:
       researched: "2026-12-17"
     - id: driven-marketing-services
       name: Driven Marketing Services Ltd (Business118)
-      email: customer.services@driven-ms.co.uk
+      email: customer.service@driven-ms.co.uk
       website: https://www.driven-ms.co.uk
+      opt_out_url: https://www.driven-ms.co.uk/contact/
       region: eu
       category: marketing
-      notes: UK B2B data supplier whose Business118 privacy policy (PDF) says it maintains "our business database of UK business location information" and provides it to clients. The policy gives its email address as customer.services@driven-ms.co.uk (used here), but its direct marketing and employee sections print customer.service@driven-ms.co.uk (no "s"), so a bounce on one spelling means try the other. It names its data protection officer as Robert Watson at Rob@driven-ms.co.uk, or by post to 50 High Street, Mold, Flintshire, CH7 1BH (2026-12-17).
+      notes: Business118 supplies UK business location data. The plural customer.services address bounced with 550 5.1.10 (recipient not found). Pages 3 and 7 of its privacy notice give customer.service@driven-ms.co.uk for marketing opt-outs and rights requests. Page 2 lists the data protection officer. The contact form requires a phone number. Checked 2026-12-31.
       countries:
         - GB
       parent: Driven Marketing Services Ltd
       sources:
         - https://www.driven-ms.co.uk/wp-content/uploads/2022/10/business-118-privacy-policy.pdf
-      researched: "2026-12-17"
+        - https://www.driven-ms.co.uk/contact/
+      researched: "2026-12-31"
     - id: electric-marketing
       name: Electric Marketing Ltd
       email: compliance@electricmarketing.co.uk
