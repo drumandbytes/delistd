@@ -96,19 +96,19 @@ func TestJournalUnrecordedAccountReplays(t *testing.T) {
 func TestSetBrokerResponseUnverifiedScopedToProfile(t *testing.T) {
 	s := newTestStore(t)
 	r := addBrokerResponseForProfile(t, s, "alice", "acme")
-	if err := s.SetBrokerResponseUnverified(r.ID, "alice", true); err != nil {
+	if err := s.SetBrokerResponseUnverified(r.ID, "alice", true, HeldNotPassed); err != nil {
 		t.Fatal(err)
 	}
-	if !findBrokerResponseByID(t, s, r.ID).Unverified {
-		t.Fatal("unverified not stored")
+	if got := findBrokerResponseByID(t, s, r.ID); !got.Unverified || got.HeldReason != HeldNotPassed {
+		t.Fatal("unverified or its reason not stored")
 	}
-	if err := s.SetBrokerResponseUnverified(r.ID, "bob", false); err != nil {
+	if err := s.SetBrokerResponseUnverified(r.ID, "bob", false, ""); err != nil {
 		t.Fatal(err)
 	}
 	if !findBrokerResponseByID(t, s, r.ID).Unverified {
 		t.Fatal("another profile cleared the flag")
 	}
-	if err := s.SetBrokerResponseUnverified(r.ID, "alice", false); err != nil {
+	if err := s.SetBrokerResponseUnverified(r.ID, "alice", false, ""); err != nil {
 		t.Fatal(err)
 	}
 	if findBrokerResponseByID(t, s, r.ID).Unverified {
@@ -255,7 +255,7 @@ func TestMoreQueriesFailOnAClosedDatabase(t *testing.T) {
 	calls := map[string]func() error{
 		"SetBrokerResponseType":       func() error { return s.SetBrokerResponseType(r.ID, "p", "success") },
 		"MarkBrokerResponseReviewed":  func() error { return s.MarkBrokerResponseReviewed(r.ID, "p") },
-		"SetBrokerResponseUnverified": func() error { return s.SetBrokerResponseUnverified(r.ID, "p", true) },
+		"SetBrokerResponseUnverified": func() error { return s.SetBrokerResponseUnverified(r.ID, "p", true, "") },
 		"UpdateBrokerResponseBody":    func() error { return s.UpdateBrokerResponseBody(r.ID, "p", "x") },
 		"AddBrokerResponse":           func() error { return s.AddBrokerResponse(&BrokerResponse{ProfileID: "p", ReceivedAt: now}) },
 		"AddBrokerResponseIfNew": func() error {

@@ -125,6 +125,8 @@ type Email struct {
 	// trusted (a sender can write one too). See receiverAuthResults and
 	// Authenticated.
 	AuthResults string
+	// AuthHeld says why AuthResults is empty (history.Held*).
+	AuthHeld string
 	// QuotedIDs are Message-ID headers found in an attached original (bounces).
 	QuotedIDs  []string
 	From       string

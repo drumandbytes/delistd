@@ -901,5 +901,11 @@
   "Start small: email only the verified list ({} companies)": "Alustage väikselt: ainult kontrollitud loend ({} ettevõtet)",
   "Change regions in Settings": "Muutke piirkondi seadetes",
   "Your region settings email only brokers that handle European or worldwide data. They apply to every profile, including this one outside Europe.": "Teie piirkonnaseaded saadavad kirju ainult vahendajatele, kes käitlevad Euroopa või ülemaailmseid andmeid. Need kehtivad kõigile profiilidele, ka sellele väljaspool Euroopat.",
-  "complete": "valmis"
+  "complete": "valmis",
+ "The check results come from {}, which Delistd does not know. If that is your own mail server, add its name in the inbox settings. If it is not, the sender may have written them.": "Kontrollitulemused pärinevad serverist {}, mida Delistd ei tunne. Kui see on teie enda meiliserver, lisage selle nimi postkasti seadetes. Kui ei ole, võis need kirjutada saatja ise.",
+ "The check results do not name a server Delistd knows, so the sender may have written them.": "Kontrollitulemused ei nimeta serverit, mida Delistd tunneb, seega võis need kirjutada saatja ise.",
+ "Why the sender could not be verified": "Miks saatjat ei õnnestunud kinnitada",
+ "Your mail server added no check results to this email, so nothing confirms who sent it.": "Teie meiliserver ei lisanud sellele kirjale kontrollitulemusi, seega ei kinnita miski, kes selle saatis.",
+ "Your mail server checked the sender, and neither DMARC nor DKIM passed for the sender's domain.": "Teie meiliserver kontrollis saatjat ning saatja domeeni puhul ei õnnestunud ei DMARC ega DKIM.",
+ "iCloud's check results are incomplete or in an order Delistd does not expect.": "iCloudi kontrollitulemused on puudulikud või järjekorras, mida Delistd ei oota."
 }

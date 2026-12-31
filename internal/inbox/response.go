@@ -28,7 +28,8 @@ type ClassifiedResponse struct {
 	Confidence       float64
 	Reason           string
 	NeedsReview      bool
-	AsksForAdID      bool // the broker wants a mobile advertising ID; see asksForAdID
+	HeldReason       string // history.Held*: why the sender counts as unverified, when it does
+	AsksForAdID      bool   // the broker wants a mobile advertising ID; see asksForAdID
 }
 
 // Summary counts classified responses by type.

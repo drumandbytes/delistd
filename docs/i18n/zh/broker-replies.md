@@ -10,7 +10,7 @@
 
 每个请求的状态（已发送、已确认收到、已确认、已逾期）保存在您的邮箱和 SQLite 历史记录中，而不在这个仓库里。只有关于*经纪商本身*的事实才写入 `data/brokers.yaml`。为什么这里没有复核状态文件，请参阅 [EU-NOTES.md](../EU-NOTES.md)。
 
-**未验证的发件人。** `From` 头可以伪造，所以看起来是成功或“未持有数据”的回复，只有在接收服务器为发件人担保（`dmarc=pass`，或发件人域名的 `dkim=pass`），或回复引用了 Delistd 发给该经纪商的某封邮件的 `Message-ID` 时才会被信任。否则它会被留待复核：以 "needs review" 保存，置信度上限为 0.5，请求的状态不变；流程页面会显示它供您阅读。只有当 `Authentication-Results` 头的 authserv-id 与收件主机的域名、某个已知服务商或 `inbox.auth_server_id` 一致时，才会采信该头，并且 DKIM 必须由发件人的域名签名（`header.d`；`header.i` 仅作后备；宽松对齐）。没有可信头的邮件算作未验证，而不是伪造。“标记为已复核” 会清除标记，对于成功或无数据的回复还会应用相应状态；已复核的回复不会被重新扫描或 `monitor --reclassify` 再次标记。退信通知也要通过同样的检查，引用了 Delistd 所发 `Message-ID` 的退信同样算作已验证；针对真实经纪商地址的其他退信会被报告为未验证，只有使用 `bounces clear --include-unverified` 才会被清除。
+**未验证的发件人。** `From` 头可以伪造，所以看起来是成功或“未持有数据”的回复，只有在接收服务器为发件人担保（`dmarc=pass`，或发件人域名的 `dkim=pass`），或回复引用了 Delistd 发给该经纪商的某封邮件的 `Message-ID` 时才会被信任。否则它会被留待复核：以 "needs review" 保存，置信度上限为 0.5，请求的状态不变；流程页面会显示它供您阅读。只有当 `Authentication-Results` 头的 authserv-id 与收件主机的域名、某个已知服务商或 `inbox.auth_server_id` 一致时，才会采信该头，并且 DKIM 必须由发件人的域名签名（`header.d`；`header.i` 仅作后备；宽松对齐）。没有可信头的邮件算作未验证，而不是伪造。“标记为已复核” 会清除标记，对于成功或无数据的回复还会应用相应状态；已复核的回复不会被重新扫描或 `monitor --reclassify` 再次标记。退信通知也要通过同样的检查，引用了 Delistd 所发 `Message-ID` 的退信同样算作已验证；针对真实经纪商地址的其他退信会被报告为未验证，只有使用 `bounces clear --include-unverified` 才会被清除。回复页面和 `delistd pipeline replies` 会说明其发件人未通过验证的原因。
 
 **自行设定回复的类型。** 当分类器无法判断一封回复的含义时（“We do not hold any personal data about you”“The data related to the details you provided has been deleted”），请从“需要复核”打开它，在复核页面使用 “自行设置类型”：已完成、未持有数据、需要表单、需要确认或已拒绝。该类型以完全置信度保存，标记被清除，重新扫描或 `delistd monitor --reclassify` 不会改动它，经纪商的最新请求会进入对应阶段，就像这封回复一开始就被如此分类一样（早于最新一次发送的回复不改变阶段）。命令行中可用 `delistd pipeline replies --needs-review` 列出它们，用 `delistd pipeline review <id> [--type t]` 处理其中一封。
 

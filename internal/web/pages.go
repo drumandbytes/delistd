@@ -325,6 +325,9 @@ func (s *Server) responsePage(w http.ResponseWriter, r *http.Request, label, adI
 		return
 	}
 	data := map[string]interface{}{"Title": "Review Response", "Response": response}
+	if response.Unverified {
+		data["HeldText"] = history.HeldText(response.HeldReason)
+	}
 	if response.AsksAdID {
 		s.addAdIDDraft(data, store, np, response, label, adIDError)
 	}

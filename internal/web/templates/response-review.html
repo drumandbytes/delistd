@@ -57,6 +57,10 @@
                         <dt class="note-xs">Confidence</dt>
                         <dd class="text-primary text-sm">{{percent .Response.Confidence}}</dd>
                     </div>
+                    {{if .HeldText}}<div>
+                        <dt class="note-xs">Why the sender could not be verified</dt>
+                        <dd class="text-primary text-sm">{{.HeldText}}</dd>
+                    </div>{{end}}
                 </dl>
                 {{if and (eq .Response.ResponseType "no_data_held") (not .Response.NeedsReview)}}<p class="mt-4 note">This is a normal answer. Delistd asks without knowing which companies hold your data. There is nothing for you to do.</p>{{end}}
                 {{if .Response.NeedsReview}}

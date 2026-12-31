@@ -901,5 +901,11 @@
   "Start small: email only the verified list ({} companies)": "Sāciet ar mazumiņu: tikai pārbaudītais saraksts ({} uzņēmumi)",
   "Change regions in Settings": "Mainīt reģionus iestatījumos",
   "Your region settings email only brokers that handle European or worldwide data. They apply to every profile, including this one outside Europe.": "Jūsu reģionu iestatījumi sūta e-pastus tikai brokeriem, kas apstrādā Eiropas vai visas pasaules datus. Tie attiecas uz visiem profiliem, arī uz šo ārpus Eiropas.",
-  "complete": "pabeigts"
+  "complete": "pabeigts",
+ "The check results come from {}, which Delistd does not know. If that is your own mail server, add its name in the inbox settings. If it is not, the sender may have written them.": "Pārbaudes rezultāti nāk no {}, ko Delistd nepazīst. Ja tas ir jūsu pasta serveris, pievienojiet tā nosaukumu iesūtnes iestatījumos. Ja nav, tos, iespējams, ierakstījis pats sūtītājs.",
+ "The check results do not name a server Delistd knows, so the sender may have written them.": "Pārbaudes rezultātos nav norādīts serveris, ko Delistd pazīst, tāpēc tos, iespējams, ierakstījis pats sūtītājs.",
+ "Why the sender could not be verified": "Kāpēc sūtītāju neizdevās verificēt",
+ "Your mail server added no check results to this email, so nothing confirms who sent it.": "Jūsu pasta serveris šim e-pastam nepievienoja pārbaudes rezultātus, tāpēc nekas neapstiprina, kas to nosūtīja.",
+ "Your mail server checked the sender, and neither DMARC nor DKIM passed for the sender's domain.": "Jūsu pasta serveris pārbaudīja sūtītāju, un sūtītāja domēnam nebija sekmīga ne DMARC, ne DKIM pārbaude.",
+ "iCloud's check results are incomplete or in an order Delistd does not expect.": "iCloud pārbaudes rezultāti ir nepilnīgi vai tādā secībā, kādu Delistd negaida."
 }

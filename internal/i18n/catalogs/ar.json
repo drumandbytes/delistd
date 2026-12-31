@@ -901,5 +901,11 @@
   "Start small: email only the verified list ({} companies)": "ابدأ على نطاق صغير: أرسل إلى القائمة المتحقق منها فقط ({} شركة)",
   "Change regions in Settings": "غيّر المناطق من الإعدادات",
   "Your region settings email only brokers that handle European or worldwide data. They apply to every profile, including this one outside Europe.": "إعدادات المناطق لديك تقصر الإرسال على الوسطاء الذين يتعاملون مع بيانات أوروبية أو عالمية. وهي تنطبق على كل الملفات الشخصية، بما فيها هذا الملف خارج أوروبا.",
-  "complete": "مكتمل"
+  "complete": "مكتمل",
+ "The check results come from {}, which Delistd does not know. If that is your own mail server, add its name in the inbox settings. If it is not, the sender may have written them.": "مصدر نتائج التحقق هو {}، وهو خادم لا يعرفه Delistd. إذا كان هذا خادم بريدك، فأضف اسمه في إعدادات البريد الوارد. وإذا لم يكن كذلك، فربما كتبها المرسل نفسه.",
+ "The check results do not name a server Delistd knows, so the sender may have written them.": "لا تذكر نتائج التحقق خادمًا يعرفه Delistd، لذلك ربما كتبها المرسل نفسه.",
+ "Why the sender could not be verified": "لماذا تعذّر التحقق من المرسل",
+ "Your mail server added no check results to this email, so nothing confirms who sent it.": "لم يضف خادم بريدك أي نتائج تحقق إلى هذه الرسالة، لذلك لا شيء يؤكد هوية مرسلها.",
+ "Your mail server checked the sender, and neither DMARC nor DKIM passed for the sender's domain.": "تحقق خادم بريدك من المرسل، ولم ينجح DMARC ولا DKIM لنطاق المرسل.",
+ "iCloud's check results are incomplete or in an order Delistd does not expect.": "نتائج التحقق من iCloud غير مكتملة أو بترتيب لا يتوقعه Delistd."
 }

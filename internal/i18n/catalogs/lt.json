@@ -901,5 +901,11 @@
   "Start small: email only the verified list ({} companies)": "Pradėkite nuo mažo: tik patikrintas sąrašas ({} įmonių)",
   "Change regions in Settings": "Keisti regionus nustatymuose",
   "Your region settings email only brokers that handle European or worldwide data. They apply to every profile, including this one outside Europe.": "Pagal regionų nustatymus laiškai siunčiami tik tarpininkams, tvarkantiems Europos ar viso pasaulio duomenis. Jie taikomi visiems profiliams, taip pat ir šiam ne Europoje.",
-  "complete": "baigta"
+  "complete": "baigta",
+ "The check results come from {}, which Delistd does not know. If that is your own mail server, add its name in the inbox settings. If it is not, the sender may have written them.": "Patikros rezultatai gauti iš {}, kurio „Delistd“ nepažįsta. Jei tai Jūsų pašto serveris, pridėkite jo pavadinimą gautų laiškų nustatymuose. Jei ne, juos galėjo įrašyti pats siuntėjas.",
+ "The check results do not name a server Delistd knows, so the sender may have written them.": "Patikros rezultatuose nenurodytas serveris, kurį „Delistd“ pažįsta, todėl juos galėjo įrašyti pats siuntėjas.",
+ "Why the sender could not be verified": "Kodėl nepavyko patvirtinti siuntėjo",
+ "Your mail server added no check results to this email, so nothing confirms who sent it.": "Jūsų pašto serveris prie šio laiško nepridėjo patikros rezultatų, todėl niekas nepatvirtina, kas jį išsiuntė.",
+ "Your mail server checked the sender, and neither DMARC nor DKIM passed for the sender's domain.": "Jūsų pašto serveris patikrino siuntėją, ir jo domenui nei DMARC, nei DKIM patikra nebuvo sėkminga.",
+ "iCloud's check results are incomplete or in an order Delistd does not expect.": "„iCloud“ patikros rezultatai neišsamūs arba išdėstyti „Delistd“ nelaukta tvarka."
 }

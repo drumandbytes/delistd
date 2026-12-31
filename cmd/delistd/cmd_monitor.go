@@ -303,6 +303,9 @@ func printClassifiedResponse(r inbox.ClassifiedResponse) {
 	}
 	if r.NeedsReview {
 		fmt.Printf("   ⚠️  Confidence: %.0f%% - manual review recommended\n", r.Confidence*100)
+		if why := history.HeldText(r.HeldReason); why != "" {
+			fmt.Printf("   Sender not verified: %s\n", why)
+		}
 	}
 }
 

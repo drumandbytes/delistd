@@ -901,5 +901,11 @@
   "Start small: email only the verified list ({} companies)": "Kezdje kicsiben: csak az ellenőrzött lista ({} cég)",
   "Change regions in Settings": "Régiók módosítása a Beállításokban",
   "Your region settings email only brokers that handle European or worldwide data. They apply to every profile, including this one outside Europe.": "A régióbeállításai alapján csak azok az adatkereskedők kapnak e-mailt, amelyek európai vagy világméretű adatokat kezelnek. Minden profilra érvényesek, erre az Európán kívülire is.",
-  "complete": "kész"
+  "complete": "kész",
+ "The check results come from {}, which Delistd does not know. If that is your own mail server, add its name in the inbox settings. If it is not, the sender may have written them.": "Az ellenőrzési eredmények innen származnak: {}. Ezt a kiszolgálót a Delistd nem ismeri. Ha ez az Ön saját levelezőkiszolgálója, adja meg a nevét a bejövő levelek beállításaiban. Ha nem az, lehet, hogy a feladó írta őket.",
+ "The check results do not name a server Delistd knows, so the sender may have written them.": "Az ellenőrzési eredmények nem neveznek meg olyan kiszolgálót, amelyet a Delistd ismer, ezért lehet, hogy a feladó írta őket.",
+ "Why the sender could not be verified": "Miért nem sikerült ellenőrizni a feladót",
+ "Your mail server added no check results to this email, so nothing confirms who sent it.": "Az Ön levelezőkiszolgálója nem adott ellenőrzési eredményt ehhez az e-mailhez, ezért semmi sem igazolja, ki küldte.",
+ "Your mail server checked the sender, and neither DMARC nor DKIM passed for the sender's domain.": "Az Ön levelezőkiszolgálója ellenőrizte a feladót, és a feladó domainjére sem a DMARC, sem a DKIM nem volt sikeres.",
+ "iCloud's check results are incomplete or in an order Delistd does not expect.": "Az iCloud ellenőrzési eredményei hiányosak, vagy a Delistd által nem várt sorrendben vannak."
 }

@@ -901,5 +901,11 @@
   "Start small: email only the verified list ({} companies)": "Mulai dari yang kecil: hanya daftar terverifikasi ({} perusahaan)",
   "Change regions in Settings": "Ubah wilayah di Pengaturan",
   "Your region settings email only brokers that handle European or worldwide data. They apply to every profile, including this one outside Europe.": "Pengaturan wilayah Anda hanya mengirim ke broker yang menangani data Eropa atau seluruh dunia. Ini berlaku untuk semua profil, termasuk yang ini di luar Eropa.",
-  "complete": "selesai"
+  "complete": "selesai",
+ "The check results come from {}, which Delistd does not know. If that is your own mail server, add its name in the inbox settings. If it is not, the sender may have written them.": "Hasil pemeriksaan berasal dari {}, yang tidak dikenal Delistd. Jika itu server email Anda sendiri, tambahkan namanya di pengaturan kotak masuk. Jika bukan, pengirim mungkin yang menulisnya.",
+ "The check results do not name a server Delistd knows, so the sender may have written them.": "Hasil pemeriksaan tidak menyebutkan server yang dikenal Delistd, jadi pengirim mungkin yang menulisnya.",
+ "Why the sender could not be verified": "Mengapa pengirim tidak dapat diverifikasi",
+ "Your mail server added no check results to this email, so nothing confirms who sent it.": "Server email Anda tidak menambahkan hasil pemeriksaan ke email ini, jadi tidak ada yang memastikan siapa pengirimnya.",
+ "Your mail server checked the sender, and neither DMARC nor DKIM passed for the sender's domain.": "Server email Anda memeriksa pengirim, dan baik DMARC maupun DKIM tidak lolos untuk domain pengirim.",
+ "iCloud's check results are incomplete or in an order Delistd does not expect.": "Hasil pemeriksaan iCloud tidak lengkap atau urutannya tidak sesuai dengan yang diharapkan Delistd."
 }

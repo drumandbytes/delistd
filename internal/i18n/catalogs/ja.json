@@ -901,5 +901,11 @@
   "Start small: email only the verified list ({} companies)": "まず小規模に: 確認済みリストのみに送信（{} 社）",
   "Change regions in Settings": "設定で地域を変更する",
   "Your region settings email only brokers that handle European or worldwide data. They apply to every profile, including this one outside Europe.": "地域の設定により、欧州または全世界のデータを扱うブローカーにのみ送信されます。この設定は、欧州以外のこのプロフィールを含むすべてのプロフィールに適用されます。",
-  "complete": "完了"
+  "complete": "完了",
+ "The check results come from {}, which Delistd does not know. If that is your own mail server, add its name in the inbox settings. If it is not, the sender may have written them.": "検証結果は {} によるものですが、Delistd はこのサーバーを認識していません。ご自身のメールサーバーである場合は、受信トレイの設定でその名前を追加してください。そうでない場合は、送信者が書き込んだ可能性があります。",
+ "The check results do not name a server Delistd knows, so the sender may have written them.": "検証結果に Delistd が認識しているサーバーの名前がないため、送信者が書き込んだ可能性があります。",
+ "Why the sender could not be verified": "送信者を確認できなかった理由",
+ "Your mail server added no check results to this email, so nothing confirms who sent it.": "お使いのメールサーバーがこのメールに検証結果を付けていないため、送信者が誰かを裏付けるものがありません。",
+ "Your mail server checked the sender, and neither DMARC nor DKIM passed for the sender's domain.": "お使いのメールサーバーが送信者を検証しましたが、送信者のドメインについて DMARC も DKIM も合格しませんでした。",
+ "iCloud's check results are incomplete or in an order Delistd does not expect.": "iCloud の検証結果が不完全か、Delistd の想定と異なる順序になっています。"
 }

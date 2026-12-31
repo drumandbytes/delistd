@@ -901,5 +901,11 @@
   "Start small: email only the verified list ({} companies)": "Започнете с малко: само проверения списък ({} фирми)",
   "Change regions in Settings": "Променете регионите в настройките",
   "Your region settings email only brokers that handle European or worldwide data. They apply to every profile, including this one outside Europe.": "Настройките ви за региони изпращат само до брокери, които обработват европейски или световни данни. Те важат за всеки профил, включително този извън Европа.",
-  "complete": "завършено"
+  "complete": "завършено",
+ "The check results come from {}, which Delistd does not know. If that is your own mail server, add its name in the inbox settings. If it is not, the sender may have written them.": "Резултатите от проверката идват от {}, който Delistd не познава. Ако това е Вашият пощенски сървър, добавете името му в настройките на входящата поща. Ако не е, възможно е да ги е написал подателят.",
+ "The check results do not name a server Delistd knows, so the sender may have written them.": "Резултатите от проверката не посочват сървър, който Delistd познава, така че е възможно да ги е написал подателят.",
+ "Why the sender could not be verified": "Защо подателят не можа да бъде потвърден",
+ "Your mail server added no check results to this email, so nothing confirms who sent it.": "Вашият пощенски сървър не е добавил резултати от проверка към този имейл, така че нищо не потвърждава кой го е изпратил.",
+ "Your mail server checked the sender, and neither DMARC nor DKIM passed for the sender's domain.": "Вашият пощенски сървър провери подателя и нито DMARC, нито DKIM са успешни за домейна на подателя.",
+ "iCloud's check results are incomplete or in an order Delistd does not expect.": "Резултатите от проверката на iCloud са непълни или в ред, който Delistd не очаква."
 }

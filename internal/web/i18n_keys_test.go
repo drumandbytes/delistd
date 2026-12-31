@@ -17,6 +17,7 @@ import (
 	"testing"
 
 	"github.com/drumandbytes/delistd/internal/country"
+	"github.com/drumandbytes/delistd/internal/history"
 	"github.com/drumandbytes/delistd/internal/i18n"
 )
 
@@ -113,6 +114,9 @@ func goFragments() []string {
 		"<p>The Japanese PPC takes complaints about businesses by telephone only (03-6457-9849, in Japanese, weekdays 9:30-17:30) and does not accept them by email, post or in person. The Japanese file is a set of notes to read out on that call, not a letter to send.</p>",
 		`<strong>Could not file the reply:</strong>`,
 		`<span class="text-success text-sm"><strong>Filed under 1.</strong> Classified as 1.</span>`,
+	}
+	for _, r := range []string{history.HeldNoResults, history.HeldUnknownServer, history.HeldUnknownServer + "{}", history.HeldICloudOrder, history.HeldNotPassed} {
+		out = append(out, "<dd>"+history.HeldText(r)+"</dd>")
 	}
 	for _, a := range inboxActions {
 		out = append(out, "<p>"+a.Label+"</p><p>"+a.Tip+"</p>")

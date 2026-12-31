@@ -901,5 +901,11 @@
   "Start small: email only the verified list ({} companies)": "Bắt đầu nhỏ: chỉ gửi đến danh sách đã xác minh ({} công ty)",
   "Change regions in Settings": "Đổi khu vực trong Cài đặt",
   "Your region settings email only brokers that handle European or worldwide data. They apply to every profile, including this one outside Europe.": "Cài đặt khu vực của bạn chỉ gửi thư cho các nhà môi giới xử lý dữ liệu châu Âu hoặc toàn cầu. Cài đặt này áp dụng cho mọi hồ sơ, kể cả hồ sơ này ở ngoài châu Âu.",
-  "complete": "hoàn thành"
+  "complete": "hoàn thành",
+ "The check results come from {}, which Delistd does not know. If that is your own mail server, add its name in the inbox settings. If it is not, the sender may have written them.": "Kết quả kiểm tra đến từ {}, máy chủ mà Delistd không biết. Nếu đó là máy chủ thư của chính bạn, hãy thêm tên của máy chủ trong phần cài đặt hộp thư đến. Nếu không, người gửi có thể đã tự viết các kết quả này.",
+ "The check results do not name a server Delistd knows, so the sender may have written them.": "Kết quả kiểm tra không nêu tên máy chủ nào mà Delistd biết, nên người gửi có thể đã tự viết các kết quả này.",
+ "Why the sender could not be verified": "Vì sao không thể xác minh người gửi",
+ "Your mail server added no check results to this email, so nothing confirms who sent it.": "Máy chủ thư của bạn không thêm kết quả kiểm tra vào email này, nên không có gì xác nhận ai đã gửi.",
+ "Your mail server checked the sender, and neither DMARC nor DKIM passed for the sender's domain.": "Máy chủ thư của bạn đã kiểm tra người gửi, và cả DMARC lẫn DKIM đều không đạt đối với tên miền của người gửi.",
+ "iCloud's check results are incomplete or in an order Delistd does not expect.": "Kết quả kiểm tra của iCloud không đầy đủ hoặc theo thứ tự mà Delistd không mong đợi."
 }

@@ -901,5 +901,11 @@
   "Start small: email only the verified list ({} companies)": "Klein beginnen: mail alleen de geverifieerde lijst ({} bedrijven)",
   "Change regions in Settings": "Regio's wijzigen bij Instellingen",
   "Your region settings email only brokers that handle European or worldwide data. They apply to every profile, including this one outside Europe.": "Uw regio-instellingen mailen alleen brokers die Europese of wereldwijde gegevens verwerken. Ze gelden voor elk profiel, ook dit profiel buiten Europa.",
-  "complete": "voltooid"
+  "complete": "voltooid",
+ "The check results come from {}, which Delistd does not know. If that is your own mail server, add its name in the inbox settings. If it is not, the sender may have written them.": "De controleresultaten komen van {}, een server die Delistd niet kent. Is dat uw eigen mailserver, voeg de naam dan toe in de instellingen van het postvak. Zo niet, dan kan de afzender ze zelf hebben geschreven.",
+ "The check results do not name a server Delistd knows, so the sender may have written them.": "De controleresultaten noemen geen server die Delistd kent, dus de afzender kan ze zelf hebben geschreven.",
+ "Why the sender could not be verified": "Waarom de afzender niet kon worden geverifieerd",
+ "Your mail server added no check results to this email, so nothing confirms who sent it.": "Uw mailserver heeft geen controleresultaten aan deze e-mail toegevoegd, dus niets bevestigt wie hem heeft verzonden.",
+ "Your mail server checked the sender, and neither DMARC nor DKIM passed for the sender's domain.": "Uw mailserver heeft de afzender gecontroleerd, en DMARC noch DKIM is geslaagd voor het domein van de afzender.",
+ "iCloud's check results are incomplete or in an order Delistd does not expect.": "De controleresultaten van iCloud zijn onvolledig of staan in een volgorde die Delistd niet verwacht."
 }
