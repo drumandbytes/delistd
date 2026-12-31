@@ -45,7 +45,7 @@ func TestEveryTemplateParses(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, name := range []string{"dashboard.html", "brokers.html", "partials/broker-list.html", "setup/welcome.html"} {
+	for _, name := range []string{"home.html", "brokers.html", "partials/broker-list.html", "setup/welcome.html"} {
 		if set[name] == nil {
 			t.Errorf("template %s missing", name)
 		}

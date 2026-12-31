@@ -94,10 +94,10 @@ type pipelineView struct {
 
 func pipelineLabel(kind string) string {
 	labels := map[string]string{
-		"email_sent": "Email sent", "unconfirmed": "May have been sent", "awaiting_response": "Awaiting response", "form_required": "Form required",
+		"email_sent": "Waiting for a reply", "unconfirmed": "May have been sent", "awaiting_response": "Waiting for a reply", "form_required": "Form required",
 		"form_filled": "Form filled", "awaiting_captcha": "Awaiting CAPTCHA", "captcha_solved": "CAPTCHA solved",
-		"awaiting_confirmation": "Awaiting confirmation", "confirmed": "Confirmed", "success": "Deletion confirmed",
-		"no_data_held": "No data held", "rejected": "Rejected", "failed": "Failed", "pending": "Processing",
+		"awaiting_confirmation": "Awaiting confirmation", "confirmed": "Confirmed removal", "success": "Confirmed removal",
+		"no_data_held": "Holds nothing about you", "rejected": "Refused", "failed": "Failed", "pending": "Processing",
 		"unknown": "Unknown", "bounced": "Bounced", "manual_form": "Form required", "form": "Form required",
 		"confirmation_required": "Confirmation required", "confirm": "Confirmation required", "confirmation": "Confirmation required",
 		"captcha": "CAPTCHA", "review": "Needs review",
@@ -160,16 +160,29 @@ func (s *Server) loadPipelineStats(profileID string) (PipelineStats, history.Act
 	return stats, actions, nil
 }
 
+// Waiting counts the requests nobody has answered yet: a sent email, and one
+// the broker only acknowledged.
+func (p PipelineStats) Waiting() int { return p.EmailSent + p.AwaitingResponse }
+
+// hasStage reports whether a request belongs under the status filter. The two
+// stages that only wait for a reply share one name, so either finds both.
+func (f pipelineFilter) hasStage(st history.PipelineStatus) bool {
+	waiting := func(v string) bool {
+		return v == string(history.PipelineEmailSent) || v == string(history.PipelineAwaitingResponse)
+	}
+	return f.Status == "" || f.Status == string(st) || waiting(f.Status) && waiting(string(st))
+}
+
 func newPipelineView(f pipelineFilter, stats PipelineStats) pipelineView {
-	v := pipelineView{Filter: f, Heading: "Action Required"}
+	v := pipelineView{Filter: f, Heading: "Needs you"}
 	for _, card := range []struct {
 		label, status string
 		count         int
 	}{
-		{"Email Sent", "email_sent", stats.EmailSent}, {"Awaiting Response", "awaiting_response", stats.AwaitingResponse},
+		{"Waiting for a reply", "awaiting_response", stats.Waiting()},
 		{"Form Required", "form_required", stats.FormRequired}, {"Awaiting Confirm", "awaiting_confirmation", stats.AwaitingConfirmation},
-		{"Confirmed", "confirmed", stats.Confirmed}, {"No data held", "no_data_held", stats.NoData}, {"Rejected", "rejected", stats.Rejected},
-		{"Pending Tasks", "actions", stats.PendingTasks}, {"Needs Review", "review", stats.NeedsReview},
+		{"Confirmed removal", "confirmed", stats.Confirmed}, {"Holds nothing about you", "no_data_held", stats.NoData}, {"Refused", "rejected", stats.Rejected},
+		{"Needs you", "actions", stats.PendingTasks}, {"Needs Review", "review", stats.NeedsReview},
 	} {
 		cf := pipelineFilter{View: "requests", Status: card.status, Search: f.Search, Page: 1}
 		active := f.View == "requests" && f.Status == card.status
@@ -240,7 +253,7 @@ func (s *Server) pipelineResults(profileID string, f pipelineFilter, stats Pipel
 				return v, err
 			}
 			for _, r := range requests {
-				if (f.Status != "" && string(r.PipelineStatus) != f.Status) || !matches(r.BrokerName, r.BrokerID, r.Email) {
+				if !f.hasStage(r.PipelineStatus) || !matches(r.BrokerName, r.BrokerID, r.Email) {
 					continue
 				}
 				v.Items = append(v.Items, pipelineItem{BrokerName: r.BrokerName, BrokerID: r.BrokerID, Kind: string(r.PipelineStatus), Label: pipelineLabel(string(r.PipelineStatus)), Subject: r.Email, URL: "/brokers?search=" + url.QueryEscape(r.BrokerName), Action: "View broker", At: r.SentAt, ID: r.ID})
@@ -375,5 +388,5 @@ var pipelineSteps = []struct{ Lead, Rest template.HTML }{
 	{"Send removal requests", ` from the <a href="/brokers" class="text-accent hover:underline">Brokers</a> page`},
 	{"Wait for responses", " (usually 1-7 days)"},
 	{`Click "Scan Inbox"`, ` to fetch broker emails and extract opt-out form links (emails are moved to a "Delistd" folder)`},
-	{`Check "Action Required"`, " below for forms that need manual completion"},
+	{`Check "Needs you"`, " below for forms that need manual completion"},
 }

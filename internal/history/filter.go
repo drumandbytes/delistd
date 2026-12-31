@@ -24,6 +24,11 @@ func MatchesFilter(filter string, st *BrokerStatus, now time.Time, recheck time.
 	return true
 }
 
+// ResendDue is when a broker that is not "eligible" yet becomes so.
+func ResendDue(st *BrokerStatus, recheck time.Duration) time.Time {
+	return st.LastSent.Add(resendWait(st, recheck))
+}
+
 // resendWait is how long after a successful send the broker stays out of
 // "eligible", by where its reply stands. A rejection is treated like a pending
 // answer: it gets the deadline wait, not the long re-check. A bounce or failed

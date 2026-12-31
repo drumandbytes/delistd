@@ -1,0 +1,99 @@
+{{- /* Copyright the Delistd contributors. SPDX-License-Identifier: MIT */ -}}
+{{define "content"}}
+<h1 class="page-title mb-6">Hello, {{.Profile.FirstName}}</h1>
+
+<div id="home"{{if eq .State "sending"}} hx-get="/" hx-trigger="every 5s" hx-select="#home" hx-swap="outerHTML"{{end}}>
+    <section class="card mb-6 now-card" aria-labelledby="now">
+        {{if eq .State "sending"}}
+        <span class="badge badge-neutral">Sending</span>
+        <h2 id="now">{{.JobDone}} of {{.JobTotal}} emails handled</h2>
+        <progress value="{{.JobDone}}" max="{{.JobTotal}}" aria-labelledby="now"></progress>
+        <p>You can close this page; sending continues as long as Delistd is running.</p>
+        <a id="now-go" href="/brokers" class="btn btn-secondary">See progress or stop</a>
+
+        {{else if eq .State "todo"}}
+        <span class="badge badge-warning">Needs you</span>
+        <h2 id="now">{{if eq .TaskCount 1}}One thing needs you{{else}}{{.TaskCount}} things need you{{end}}</h2>
+        <ul class="ledger-rows now-list">
+            {{range .Tasks}}<li><span><span class="emph">{{.Broker}}</span><span class="block note">{{.What}}</span></span><a href="{{.Href}}" class="btn btn-secondary btn-sm">{{.Action}}</a></li>{{end}}
+        </ul>
+        <a href="/tasks" class="btn btn-primary">See everything that needs you</a>
+
+        {{else if eq .State "first"}}
+        <span class="badge badge-neutral">Nothing has been sent yet</span>
+        {{if .Manual}}
+        <h2 id="now">Send your requests from your own mail app</h2>
+        <p>{{.FirstTotal}} companies take requests by email. Delistd writes each letter; you send it and mark it as sent.</p>
+        <a href="/brokers#by-hand" class="btn btn-primary">Get the letters</a>
+        {{else}}
+        <h2 id="now">Review who gets your request, then send the first {{.BatchSize}}</h2>
+        <p>Delistd would email {{.FirstTotal}} companies. You see the list, the letter and your details first. A sent email cannot be taken back.</p>
+        <div class="cluster">
+            <a href="/send" class="btn btn-primary">Review and send</a>
+            <a href="/brokers" class="btn btn-ghost">Look at the list first</a>
+        </div>
+        {{end}}
+
+        {{else}}
+        <span class="badge badge-success">Nothing needs you</span>
+        <h2 id="now">{{if eq .Silent 0}}No company still owes you an answer{{else if eq .Silent 1}}One company has not answered yet{{else}}{{.Silent}} companies have not answered yet{{end}}</h2>
+        {{if .Silent}}<p>They usually have about a month to reply.</p>{{end}}
+        {{if .Inbox}}{{if .Automation}}<p>Delistd checks your inbox for replies by itself.</p>{{end}}
+        {{else}}<p data-t>Delistd does not read your inbox, so you have to enter replies yourself. <a href="/settings" class="link">Set up inbox monitoring</a></p>{{end}}
+        {{if .Counts.Ready}}<p>{{if eq .Counts.Ready 1}}One company is due for an email.{{else}}{{.Counts.Ready}} companies are due for an email.{{end}}{{if and .Automation (not .Manual)}} The next automatic run sends to them.{{end}}</p>
+        {{else if .Counts.NextN}}<p>{{if eq .Counts.NextN 1}}One company can be asked again from {{formatDate .Counts.NextOn}}.{{else}}{{.Counts.NextN}} companies can be asked again from {{formatDate .Counts.NextOn}}.{{end}}</p>{{end}}
+        {{if or .Counts.Ready .Inbox}}
+        <div class="cluster">
+            {{if .Counts.Ready}}<a href="{{if .Manual}}/brokers#by-hand{{else}}/send{{end}}" class="btn btn-primary">{{if .Manual}}Get the letters{{else}}Review and send{{end}}</a>{{end}}
+            {{if .Inbox}}<button type="button" class="btn btn-secondary" hx-post="/api/inbox/scan" hx-target="#scan-result" hx-swap="innerHTML" hx-disabled-elt="this">Check for replies now</button>{{end}}
+        </div>
+        <div id="scan-result" aria-live="polite"></div>
+        {{end}}
+        {{end}}
+    </section>
+
+    {{if .NewerLists}}
+    <a href="/settings#broker-list" class="callout mb-6">
+        <span class="font-medium">Newer lists of brokers, accounts and authorities are out</span>
+        <span class="btn btn-primary">See what changed</span>
+    </a>
+    {{else if .AskListNotice}}
+    <form method="POST" action="/api/notices/ack" class="card mb-6 p-6">
+        {{.CSRFField}}
+        <input type="hidden" name="id" value="update-notice">
+        <h2 class="emph mb-2">Tell me when new lists are out</h2>
+        <p class="note mb-4">Delistd asks GitHub at most once a day whether newer lists of brokers, accounts and authorities are published. Nothing about you is sent, and nothing is installed until you update.</p>
+        <div class="cluster">
+            <button type="submit" name="enable" value="1" class="btn btn-primary">Turn on</button>
+            <button type="submit" name="enable" value="0" class="btn btn-secondary">No, thanks</button>
+        </div>
+    </form>
+    {{end}}
+
+    {{if .Standing}}
+    <div class="two-pane">
+        <section class="card p-6" aria-labelledby="stand">
+            <h2 id="stand" class="font-display font-semibold mb-3 text-lg text-primary">Where things stand</h2>
+            <ul class="ledger-rows">
+                {{range .Standing}}<li>{{if .Href}}<a href="{{.Href}}"><span>{{.Label}}</span><span class="num{{if .Class}} {{.Class}}{{end}}">{{.Value}}</span></a>{{else}}<span>{{.Label}}</span><span class="num">{{.Value}}</span>{{end}}</li>{{end}}
+            </ul>
+            <p class="mt-3 note">With your settings, Delistd can email {{.Counts.Reachable}} companies.</p>
+            {{if .Counts.FormOnly}}<p class="note" data-t>{{.Counts.FormOnly}} more have no email address, most of them take requests only through their own form. <a href="/brokers?missing_email=true" class="link">See them</a></p>{{end}}
+            {{if .Counts.OtherOnly}}<p class="note">{{.Counts.OtherOnly}} only handle other countries.</p>{{end}}
+        </section>
+
+        <section class="card p-6" aria-labelledby="latest">
+            <div class="flex items-center justify-between mb-3">
+                <h2 id="latest" class="font-display font-semibold text-lg text-primary">Latest</h2>
+                <a href="/history" class="hover:underline text-accent text-sm">All history</a>
+            </div>
+            <ul class="ledger-rows">
+                {{range .Latest}}<li><span class="min-w-0"><span class="emph">{{.Broker}}</span> <span class="note">{{formatDate .At}}</span></span><span class="badge {{.Badge}}">{{.Label}}</span></li>{{end}}
+            </ul>
+        </section>
+    </div>
+    {{end}}
+</div>
+{{end}}
+
+{{template "layout" .}}

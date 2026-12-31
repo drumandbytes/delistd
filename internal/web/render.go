@@ -218,7 +218,7 @@ func returnPath(u *url.URL) string {
 // navItems are the main navigation links. Title is the page title that marks
 // a link as the current one.
 var navItems = []struct{ Href, Label, Title string }{
-	{"/", "Dashboard", "Dashboard"},
+	{"/", "Home", "Home"},
 	{"/brokers", "Brokers", "Data Brokers"},
 	{"/pipeline", "Pipeline", "Pipeline"},
 	{"/history", "History", "History"},

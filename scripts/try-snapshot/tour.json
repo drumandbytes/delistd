@@ -167,7 +167,7 @@
   "finish": "Finish",
   "hint": "Try it, then press Next.",
   "s1t": "Your overview",
-  "s1x": "The dashboard shows the brokers Delistd knows ({brokers}), the requests sent and those still pending. This account is fictional.",
+  "s1x": "Home shows the one thing to do now and where your requests stand. Delistd knows {brokers} brokers. This account is fictional.",
   "s2t": "Every broker, searchable",
   "s2x": "Search all {brokers} brokers by name, email or category. Type “spo” in the search box.",
   "s3t": "Replies, sorted",

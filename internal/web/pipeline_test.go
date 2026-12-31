@@ -73,7 +73,7 @@ func TestPipelineEighteenReviewsWithoutTaskRecords(t *testing.T) {
 	w := httptest.NewRecorder()
 	s.handleTasks(w, httptest.NewRequest("GET", "/tasks", nil))
 	if w.Code != 200 || strings.Count(w.Body.String(), `class="action-item `) != 18 {
-		t.Fatal("Action Needed and Pipeline disagree")
+		t.Fatal("The task page and Pipeline disagree")
 	}
 }
 
@@ -128,7 +128,7 @@ func TestPipelineResponseSearchFiltersBeforePaging(t *testing.T) {
 		{"?view=responses", 50, "62 results"},
 		{"?view=responses&page=2", 12, "Page 2 of 2"},
 		{"?view=responses&q=DISTINCTIVE", 1, "Distinctive"},
-		{"?view=responses&type=no_data_held&q=100%25_literal", 1, "No data held"},
+		{"?view=responses&type=no_data_held&q=100%25_literal", 1, "Holds nothing about you"},
 		{"?view=responses&type=rejected&q=Distinctive", 0, "No matching results"},
 		{"?view=responses&type=no_data_held&needs_review=true", 0, "No matching results"},
 		{"?view=responses&page=10000000000000000", 50, "62 results"},
@@ -226,6 +226,6 @@ func TestPipelineActionsListConfirmationLinks(t *testing.T) {
 	s.handleTasks(w, httptest.NewRequest("GET", "/tasks", nil))
 	// the row the pipeline links to
 	if !strings.Contains(w.Body.String(), `id="confirm-nyne"`) {
-		t.Error("Action Needed has no row for the link")
+		t.Error("The task page has no row for the link")
 	}
 }

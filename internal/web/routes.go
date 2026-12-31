@@ -67,7 +67,7 @@ func (s *Server) setupRouter() *chi.Mux {
 
 func (s *Server) pageRoutes() []route {
 	return []route{
-		{mGet, "/", s.handleDashboard},
+		{mGet, "/", s.handleHome},
 		{mGet, "/healthz", s.handleHealthz},
 
 		{mGet, "/brokers", s.handleBrokers},

@@ -9,7 +9,7 @@ import (
 	"github.com/drumandbytes/delistd/internal/history"
 )
 
-// The Action Needed page lists several kinds of work in one list. They are
+// The "Needs you" page lists several kinds of work in one list. They are
 // turned into the same shape here so the template draws every row the same way.
 
 const timeFormat = "Jan 2, 2006 3:04 PM"

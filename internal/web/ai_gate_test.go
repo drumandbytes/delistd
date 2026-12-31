@@ -27,8 +27,8 @@ func TestAIProvidersAreOptIn(t *testing.T) {
 	if n := s.brokerTotal(); n != 1 {
 		t.Errorf("brokerTotal = %d, want 1", n)
 	}
-	if st := s.getStats("default"); st.TotalBrokers != 1 {
-		t.Errorf("stats total = %d", st.TotalBrokers)
+	if c := s.countHome(cfg, "default"); c.Reachable != 1 {
+		t.Errorf("reachable = %d", c.Reachable)
 	}
 	if n := ids(brokerQuery{Category: "ai-provider"}); n != 1 {
 		t.Errorf("explicit category filter: %d, want 1", n)

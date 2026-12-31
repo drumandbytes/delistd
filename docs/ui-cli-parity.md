@@ -22,7 +22,7 @@ The web UI is available in 35 languages (footer picker, else the browser's langu
 | Add brokers | `brokers add` | Add broker |
 | Check for and apply broker list updates | `update --check`, `--force` | Settings, Broker List: Check, Update, and Apply anyway after a refusal |
 | See which addresses and links an update changes | `update --check`, `update` | Settings, Broker List, after Check and Update |
-| Notice when newer lists are out (off by default) | `config set options.update_notice true`; printed by `send`, `pipeline`, `brokers list` and `auto` | Settings, "Tell me when new lists are out"; asked once on the dashboard, then shown there |
+| Notice when newer lists are out (off by default) | `config set options.update_notice true`; printed by `send`, `pipeline`, `brokers list` and `auto` | Settings, "Tell me when new lists are out"; asked once on Home, then shown there |
 | Read replies | `monitor [--days]` | Inbox scan and rescan, with a days field |
 | Attach an unmatched reply to a broker | `monitor --unmatched`, `monitor --attach <message-id> --broker <id>` | Pipeline, Unmatched replies (days field) lists them; File under this broker attaches one after you type the broker's name. MCP can list them (`list_unmatched_replies`) but never attach: attaching vouches for a sender |
 | Pipeline status | `pipeline` | Pipeline |
