@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.10.2](https://github.com/drumandbytes/delistd/compare/v3.10.1...v3.10.2) (2026-12-31)
+
+
+### Bug Fixes
+
+* **inbox:** recognise confirmation links, opt-outs and two acknowledgments ([d083bf4](https://github.com/drumandbytes/delistd/commit/d083bf4caf3c4e38d481a06b82a05eaa175141df))
+* **pipeline:** list confirmation links and close tasks once a broker is done ([bcdc92e](https://github.com/drumandbytes/delistd/commit/bcdc92e47fbf94ddbdacb7d6a2d870faef3a2ce4))
+
 ## [3.10.1](https://github.com/drumandbytes/delistd/compare/v3.10.0...v3.10.1) (2026-12-31)
 
 
