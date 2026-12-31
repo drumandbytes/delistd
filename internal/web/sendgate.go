@@ -137,7 +137,7 @@ func (s *Server) handleAPISendGate(w http.ResponseWriter, r *http.Request) {
 			http.Error(w, "failed to save configuration: "+err.Error(), http.StatusInternalServerError)
 			return
 		}
-		s.config.Store(&newCfg)
+		s.useConfig(&newCfg)
 		if startSmall {
 			s.brokerDB.Store(gate.verified)
 		}

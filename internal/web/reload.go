@@ -48,8 +48,18 @@ func (s *Server) refreshConfig() {
 		log.Printf("config reload: %v", err)
 		return
 	}
-	s.config.Store(cfg)
+	s.useConfig(cfg)
 	s.cfgStamp = fileStamp(s.configPath) // Load may have migrated and rewritten the file
+}
+
+// useConfig makes cfg current for the letters too: the template engine keeps its
+// own copy of the options that shape them (minimal_details, english_copy, the
+// custom template).
+func (s *Server) useConfig(cfg *config.Config) {
+	s.config.Store(cfg)
+	if err := s.tmplEngine.UseConfig(cfg); err != nil {
+		log.Printf("config reload: custom template: %v", err)
+	}
 }
 
 // saveConfig writes cfg and remembers the resulting file version, so the web
