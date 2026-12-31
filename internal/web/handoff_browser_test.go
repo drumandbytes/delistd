@@ -52,7 +52,7 @@ func TestHandoffEndpointsInRealBrowser(t *testing.T) {
 	}
 	id := string(chromedp.FromContext(page).Target.TargetID)
 
-	s, _ := snapshotServer(t)
+	s := smokeServer(t)
 	s.dataDir = t.TempDir()
 	defer s.views.closeAll()
 	t.Setenv("DELISTD_CHROME_URL", "http://127.0.0.1:"+port)
