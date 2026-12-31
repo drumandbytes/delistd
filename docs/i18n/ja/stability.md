@@ -36,7 +36,7 @@ Delistd は[セマンティックバージョニング](https://semver.org/)に�
 
 以下は 3.x ではまだ動作します。Delistd はそれぞれについて注意を表示しますが、お使いの設定に当てはまる場合に限ります(設定ページでは 1 つ目と 3 つ目も表示されます)。すでに最新の設定であれば、何も表示されません。
 
-- **他のリージョンと併用した `global`**: `options.regions` または `--region` での `[eu, global]` のような指定。現在は `global` があるとリストがすべてのブローカーに一致します。4.0 ではそうならなくなり、`[eu, global]` は `[eu]` と同じ動作になります。EU だけを意図していた場合は `global` を削除してください。グローバルのブローカーはどのリージョン設定でもすでに含まれており、空のリストは引き続きすべてを意味します。
+- **他のリージョンと併用した `global`**: `options.regions` または `--region` での `[eu, global]` のような指定。現在は `global` があるとリストがすべてのブローカーに一致します。4.0 ではそうならなくなり、`[eu, global]` は `[eu]` と同じ動作になります。`[global]` だけを指定すると、グローバルのブローカーのみが選択されます。EU だけを意図していた場合は `global` を削除してください。グローバルのブローカーはどのリージョン設定でもすでに含まれており、空のリストは引き続きすべてを意味します。
 - **1.x の設定ファイルと旧名称の Eraser。** 4.0 では、1.x の `config.yaml` の変換(3.x での読み込みではすでに変換され、`config.yaml.1x.bak` が残ります)、旧キー `eraser/config-secret/v1` で保護されたメールパスワードの読み取り、Eraser の名前でインストールされた OS のスケジュールの検出が行われなくなります。3.x での読み込み時に、そのようなパスワードは現在のキーで自動的に保存し直されます。保存できない場合(読み取り専用またはパスフレーズ保護の設定)は、設定ページまたは `delistd init` でパスワードを入力し直してください。古いスケジュールは `delistd schedule install` で置き換えてください。
 - **`~/.eraser` データディレクトリ。** 4.0 は `~/.delistd` のみを参照します。データが `~/.eraser` にあると通知された場合は、`mv ~/.eraser ~/.delistd` を実行してください。
 - **古いコマンド名。**`update-brokers` → `update`, `list-brokers` → `brokers list`, `add-broker` → `brokers add`, `mark-bounced` → `bounces mark`, `cleanup-bounces` → `bounces clear`, `status` → `pipeline` / `pipeline requests`。古い名前は 4.0 で削除されるまで同じ動作をします。スクリプト内の名前を変更してください。`audit-brokers` と `validate-brokers` は廃止されません。`--help` に表示されなくなるだけです。

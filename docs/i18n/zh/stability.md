@@ -36,7 +36,7 @@ Delistd 遵循[语义化版本](https://semver.org/)。可能破坏现有可用�
 
 以下各项在 3.x 中仍可使用。Delistd 会为每一项打印一条提示，并且只在它适用于您的设置时才打印（设置页面也会显示第一项和第三项）。已经是最新的设置不会看到任何提示。
 
-- **`global` 与其他地区并列**，出现在 `options.regions` 或 `--region` 中，例如 `[eu, global]`。目前 `global` 会让列表匹配所有经纪商。在 4.0 中它不再如此，因此 `[eu, global]` 的效果与 `[eu]` 相同。如果您只想选择 EU，请删除 `global`；无论选择哪个地区组合，global 经纪商本来就已包含在内，空列表仍表示所有人。
+- **`global` 与其他地区并列**，出现在 `options.regions` 或 `--region` 中，例如 `[eu, global]`。目前 `global` 会让列表匹配所有经纪商。在 4.0 中它不再如此，因此 `[eu, global]` 的效果与 `[eu]` 相同。单独使用 `[global]` 只会选择 global 经纪商。如果您只想选择 EU，请删除 `global`；无论选择哪个地区组合，global 经纪商本来就已包含在内，空列表仍表示所有人。
 - **1.x 配置文件和旧的 Eraser 名称。** 4.0 不再转换 1.x 的 `config.yaml`（3.x 中的每次加载已经会这样做，并保留 `config.yaml.1x.bak`），不再读取用旧的 `eraser/config-secret/v1` 密钥加密保存的邮箱密码，也不再检测以 Eraser 名称安装的系统计划任务。3.x 的加载会自动用当前密钥重新保存这样的密码；如果无法保存（配置为只读或受口令保护），请在设置中或通过 `delistd init` 重新输入密码。请用 `delistd schedule install` 替换旧的计划任务。
 - **`~/.eraser` 数据目录。** 4.0 只在 `~/.delistd` 中查找。如果提示说您的数据位于 `~/.eraser`，请运行 `mv ~/.eraser ~/.delistd`。
 - **旧的命令名称。**`update-brokers` → `update`, `list-brokers` → `brokers list`, `add-broker` → `brokers add`, `mark-bounced` → `bounces mark`, `cleanup-bounces` → `bounces clear`, `status` → `pipeline` / `pipeline requests`。在 4.0 移除旧名称之前，它们的作用不变；请在您的脚本中更改它们。`audit-brokers` 和 `validate-brokers` 不会被移除：它们只是不再显示在 `--help` 中。
