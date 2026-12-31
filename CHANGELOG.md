@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.10.1](https://github.com/drumandbytes/delistd/compare/v3.10.0...v3.10.1) (2026-12-31)
+
+
+### Bug Fixes
+
+* **inbox:** accept iCloud's authentication results only as a complete block ([6a263a5](https://github.com/drumandbytes/delistd/commit/6a263a5bba5a64d4ba5a54550fec417a394a5c94))
+* **inbox:** read iCloud's separate authentication result headers ([e5e0491](https://github.com/drumandbytes/delistd/commit/e5e049132c486f7a6904271127067081cc10c91f)), refs [#572](https://github.com/drumandbytes/delistd/issues/572)
+
 ## [3.10.0](https://github.com/drumandbytes/delistd/compare/v3.9.3...v3.10.0) (2026-12-29)
 
 
