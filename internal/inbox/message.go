@@ -31,10 +31,7 @@ func (m *Monitor) parseHeaders(msg *imap.Message) (refs []string, authResults st
 		return nil, ""
 	}
 	hdr, _ := textproto.NewReader(bufio.NewReader(io.LimitReader(raw, 64<<10))).ReadMIMEHeader()
-	// The receiving server prepends its own result, so the first one is the
-	// one to read; later ones may have come with the message. A server that
-	// adds none leaves only the sender's, which trustedAuthResults rejects.
-	return strings.Fields(hdr.Get("References")), trustedAuthResults(m.config, hdr.Get("Authentication-Results"))
+	return strings.Fields(hdr.Get("References")), receiverAuthResults(m.config, hdr.Values("Authentication-Results"))
 }
 
 var messageIDHeader = regexp.MustCompile(`(?im)^message-id:[ \t]*<[^<>\s]+>`)
