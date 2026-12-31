@@ -181,6 +181,7 @@ func TestRunBare(t *testing.T) {
 }
 
 func TestBareDelistdStartsWebUI(t *testing.T) {
+	t.Setenv("HOME", t.TempDir()) // no --config: keep out of the real one
 	orig := serveFn
 	t.Cleanup(func() { serveFn = orig })
 	var port int

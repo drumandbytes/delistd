@@ -858,7 +858,6 @@
  "{},{}+ Data Brokers": "{} {}+ duomenų tarpininkų",
  "· {} hidden - they only handle countries other than <a/>": "· paslėpta: {} - jie tvarko tik kitas šalis nei <a/>",
  "← Back to Action Needed": "← Atgal į Reikia veiksmų",
- "Your data is in <a/>. Delistd {}.{} only looks in <b/>, so move it before upgrading: <c/>": "Jūsų duomenys yra <a/>. Delistd {}.{} ieško tik <b/>, todėl prieš atnaujindami juos perkelkite: <c/>",
  "(what you marked when you searched a broker yourself)": "(ką pažymėjote, kai patys ieškojote pas tarpininką)",
  "all still-listed checks": "visi patikrinimai „vis dar įrašyta“",
  "Add a note (optional)": "Pridėkite pastabą (neprivaloma)",

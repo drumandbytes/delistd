@@ -858,7 +858,6 @@
  "{},{}+ Data Brokers": "Peste {}.{} de brokeri de date",
  "· {} hidden - they only handle countries other than <a/>": "· {} ascunși – gestionează doar alte țări decât <a/>",
  "← Back to Action Needed": "← Înapoi la Acțiune necesară",
- "Your data is in <a/>. Delistd {}.{} only looks in <b/>, so move it before upgrading: <c/>": "Datele dvs. sunt în <a/>. Delistd {}.{} caută doar în <b/>, așadar mutați-le înainte de actualizare: <c/>",
  "(what you marked when you searched a broker yourself)": "(ce ați marcat când ați căutat chiar dumneavoastră la un broker)",
  "all still-listed checks": "toate verificările „încă listat”",
  "Add a note (optional)": "Adăugați o notă (opțional)",

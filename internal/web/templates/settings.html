@@ -6,7 +6,6 @@
         <p class="lede">Manage your profile and email configuration</p>
     </div>
 
-    {{if .LegacyDataDir}}<p class="alert alert-warning mb-6" role="status" data-t>Your data is in <code>~/.eraser</code>. Delistd 4.0 only looks in <code>~/.delistd</code>, so move it before upgrading: <code>mv ~/.eraser ~/.delistd</code></p>{{end}}
     <div class="gap-6 grid grid-cols-1 lg:grid-cols-2">
         {{section "users" "Profiles" ""}}
             <div class="mb-6 space-y-3">

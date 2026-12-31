@@ -10,22 +10,18 @@ import (
 	"path/filepath"
 )
 
-// Of returns ~/.delistd, unless the pre-rename ~/.eraser holds a config and
-// ~/.delistd does not, which keeps existing setups (and Docker volumes still
-// mounted at the old path) working without moving any data.
-func Of(home string) string {
-	next := filepath.Join(home, ".delistd")
-	if has(next) {
-		return next
-	}
-	if legacy := filepath.Join(home, ".eraser"); has(legacy) {
-		return legacy
-	}
-	return next
-}
+// Of returns ~/.delistd.
+func Of(home string) string { return filepath.Join(home, ".delistd") }
 
-// IsLegacy reports whether dir is the pre-rename ~/.eraser.
-func IsLegacy(dir string) bool { return filepath.Base(dir) == ".eraser" }
+// Unmoved returns ~/.eraser when it still holds a config or history and
+// ~/.delistd holds neither, else "". Delistd up to 3.x read that directory;
+// starting empty instead would forget what was sent and mail everyone again.
+func Unmoved(home string) string {
+	if old := filepath.Join(home, ".eraser"); has(old) && !has(Of(home)) {
+		return old
+	}
+	return ""
+}
 
 func has(dir string) bool {
 	for _, f := range []string{"config.yaml", "history.db"} {

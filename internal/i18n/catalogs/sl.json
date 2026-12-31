@@ -858,7 +858,6 @@
  "{},{}+ Data Brokers": "{}.{}+ posrednikov podatkov",
  "· {} hidden - they only handle countries other than <a/>": "· {} skritih – ne obravnavajo države <a/>, ampak samo druge",
  "← Back to Action Needed": "← Nazaj na Potrebno ukrepanje",
- "Your data is in <a/>. Delistd {}.{} only looks in <b/>, so move it before upgrading: <c/>": "Vaši podatki so v <a/>. Delistd {}.{} išče samo v <b/>, zato jih pred nadgradnjo premaknite: <c/>",
  "(what you marked when you searched a broker yourself)": "(kar ste označili, ko ste sami iskali pri posredniku)",
  "all still-listed checks": "vsa preverjanja »še vedno navedeno«",
  "Add a note (optional)": "Dodajte opombo (neobvezno)",

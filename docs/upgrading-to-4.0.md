@@ -59,3 +59,17 @@ rm ~/Library/LaunchAgents/com.drumandbytes.eraser.auto.plist
 systemctl --user disable --now eraser-auto.timer
 rm ~/.config/systemd/user/eraser-auto.timer ~/.config/systemd/user/eraser-auto.service
 ```
+
+## The `~/.eraser` directory
+
+4.0 only uses `~/.delistd`. If `~/.eraser` still holds a config or history and `~/.delistd` holds neither, every command stops and says so, because starting empty would forget which brokers you already wrote to. Move the directory:
+
+```bash
+mv ~/.eraser ~/.delistd
+```
+
+If an empty `~/.delistd` already exists, move the contents into it instead. If you use the OS schedule, run `delistd schedule install` afterwards: the installed job names the old config path. In Docker or Kubernetes, change the mount path of your volume from `/home/nonroot/.eraser` to `/home/nonroot/.delistd`.
+
+## Passwords stored before 2.3
+
+Mail passwords saved under the Eraser name were sealed with a different key. 3.x re-seals them the first time it loads the config, except when the file is read-only or protected by a passphrase. 4.0 cannot open one that was never re-sealed: it warns that it can't decrypt the password. Enter it again in Settings or with `delistd init`.

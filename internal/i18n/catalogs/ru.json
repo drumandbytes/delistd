@@ -858,7 +858,6 @@
  "{},{}+ Data Brokers": "{}{}+ брокеров данных",
  "· {} hidden - they only handle countries other than <a/>": "· скрыто: {} - они принимают запросы только из других стран (не <a/>)",
  "← Back to Action Needed": "← Назад к разделу «Требуется действие»",
- "Your data is in <a/>. Delistd {}.{} only looks in <b/>, so move it before upgrading: <c/>": "Ваши данные находятся в <a/>. Delistd {}.{} ищет только в <b/>, поэтому перенесите их перед обновлением: <c/>",
  "(what you marked when you searched a broker yourself)": "(что вы отметили, когда сами искали себя у брокера)",
  "all still-listed checks": "все проверки «всё ещё в списке»",
  "Add a note (optional)": "Добавьте заметку (необязательно)",

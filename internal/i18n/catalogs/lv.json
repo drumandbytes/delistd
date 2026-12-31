@@ -858,7 +858,6 @@
  "{},{}+ Data Brokers": "{} {}+ datu brokeri",
  "· {} hidden - they only handle countries other than <a/>": "· {} paslēpti - tie apstrādā tikai citas valstis, nevis <a/>",
  "← Back to Action Needed": "← Atpakaļ uz Nepieciešamo darbību",
- "Your data is in <a/>. Delistd {}.{} only looks in <b/>, so move it before upgrading: <c/>": "Jūsu dati atrodas <a/>. Delistd {}.{} meklē tikai <b/>, tāpēc pirms jaunināšanas pārvietojiet tos: <c/>",
  "(what you marked when you searched a broker yourself)": "(ko atzīmējāt, kad paši meklējāt pie brokera)",
  "all still-listed checks": "visas pārbaudes „joprojām atrodams”",
  "Add a note (optional)": "Pievienojiet piezīmi (neobligāti)",

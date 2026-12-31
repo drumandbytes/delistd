@@ -9,14 +9,12 @@ import (
 	"fmt"
 	"io"
 	"os"
-	"path/filepath"
 	"runtime"
 	"strings"
 
 	"github.com/drumandbytes/delistd/internal/broker"
 	"github.com/drumandbytes/delistd/internal/config"
 	"github.com/drumandbytes/delistd/internal/datadir"
-	"github.com/drumandbytes/delistd/internal/deprecate"
 	"github.com/spf13/cobra"
 )
 
@@ -82,10 +80,18 @@ hold about you, by email from your own account.
 It has templates for GDPR, CCPA, Colorado Privacy Act (CPA) and a generic request, and works with any
 SMTP provider (Gmail, Proton Mail Bridge, Fastmail and others).`,
 	}
-	rootCmd.PersistentPreRun = func(cmd *cobra.Command, args []string) {
-		if datadir.IsLegacy(filepath.Dir(resolveConfigPath())) {
-			deprecate.Warn(cmd.ErrOrStderr(), "legacy-datadir", deprecate.LegacyDataDir)
+	rootCmd.PersistentPreRunE = func(*cobra.Command, []string) error {
+		if cfgFile != "" {
+			return nil
 		}
+		home, err := os.UserHomeDir()
+		if err != nil {
+			return nil // config.DefaultConfigPath copes without one
+		}
+		if old := datadir.Unmoved(home); old != "" {
+			return fmt.Errorf("your data is in %s, which Delistd 4.0 no longer reads; move everything in it to %s and run this again (see https://github.com/drumandbytes/delistd/blob/main/docs/upgrading-to-4.0.md)", old, datadir.Of(home))
+		}
+		return nil
 	}
 	// Bare `delistd` (e.g. double-clicking the binary) starts the web UI, which
 	// opens the browser. Subcommands and --help behave as before.
