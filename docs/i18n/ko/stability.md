@@ -36,7 +36,7 @@ Delistd는 [유의적 버전](https://semver.org/)을 따릅니다. 잘 작동�
 
 아래 항목은 3.x에서는 아직 작동합니다. Delistd는 항목마다 안내를 표시하며, 사용자의 설정에 해당할 때만 표시합니다(설정 페이지에서는 첫 번째와 세 번째도 보여 줍니다). 이미 최신인 설정에서는 아무것도 표시되지 않습니다.
 
-- **다른 지역과 함께 쓴 `global`**: `options.regions` 또는 `--region`에서 `[eu, global]`처럼 지정한 경우. 현재는 `global`이 있으면 목록이 모든 브로커와 일치합니다. 4.0에서는 그렇지 않게 되어 `[eu, global]`이 `[eu]`와 똑같이 동작합니다. EU만 의도하셨다면 `global`을 제거하세요. 전 세계 브로커는 어떤 지역 설정에서도 이미 포함되어 있으며, 빈 목록은 계속 모든 대상을 뜻합니다.
+- **다른 지역과 함께 쓴 `global`**: `options.regions` 또는 `--region`에서 `[eu, global]`처럼 지정한 경우. 현재는 `global`이 있으면 목록이 모든 브로커와 일치합니다. 4.0에서는 그렇지 않게 되어 `[eu, global]`이 `[eu]`와 똑같이 동작합니다. `[global]`만 지정하면 전 세계 브로커만 선택됩니다. EU만 의도하셨다면 `global`을 제거하세요. 전 세계 브로커는 어떤 지역 설정에서도 이미 포함되어 있으며, 빈 목록은 계속 모든 대상을 뜻합니다.
 - **1.x 설정 파일과 이전 이름 Eraser.** 4.0은 1.x `config.yaml` 변환(3.x에서 로드하면 이미 변환되며 `config.yaml.1x.bak`을 남깁니다), 이전 `eraser/config-secret/v1` 키로 봉인된 메일 비밀번호 읽기, Eraser 이름으로 설치된 OS 예약 감지를 더 이상 하지 않습니다. 3.x에서 로드하면 이런 비밀번호는 현재 키로 자동으로 다시 저장됩니다. 저장할 수 없는 경우(읽기 전용이거나 암호로 보호된 설정)에는 설정 페이지에서 또는 `delistd init`으로 비밀번호를 다시 입력하세요. 이전 예약은 `delistd schedule install`로 교체하세요.
 - **`~/.eraser` 데이터 디렉터리.** 4.0은 `~/.delistd`만 확인합니다. 안내에 데이터가 `~/.eraser`에 있다고 나오면 `mv ~/.eraser ~/.delistd`를 실행하세요.
 - **이전 명령 이름.** `update-brokers` → `update`, `list-brokers` → `brokers list`, `add-broker` → `brokers add`, `mark-bounced` → `bounces mark`, `cleanup-bounces` → `bounces clear`, `status` → `pipeline` / `pipeline requests`. 이전 이름은 4.0에서 제거될 때까지 동일하게 작동합니다. 스크립트에서 이름을 바꾸십시오. `audit-brokers` 및 `validate-brokers` 명령은 없어지지 않으며, `--help`에 더 이상 표시되지 않을 뿐입니다.
