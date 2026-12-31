@@ -10289,7 +10289,7 @@ brokers:
       opt_out_url: https://www.clodura.ai/privacy-policy/
       region: global
       category: marketing
-      notes: 'Email read from the broker''s own page (see sources[0]); opt_out_url from the cvs0 list, HTTP 200. Region global 2026-12-23: the policy gives EU or UK residents data rights (Purpose).'
+      notes: 'Email read from the broker''s own page (see sources[0]); opt_out_url from the cvs0 list, HTTP 200. Region global 2026-12-23: the policy gives EU or UK residents data rights (Purpose). Web form needs a recheck (2026-12-31): submitting https://www.clodura.ai/do-not-sell-my-info/, linked from the privacy policy, was reported to return HTTP 405 with no receipt (issue #598). Use the email address; https://www.clodura.ai/gdpr/ still lists it.'
       sources:
         - https://www.clodura.ai/gdpr/
         - https://www.clodura.ai/privacy-policy/
