@@ -4650,10 +4650,12 @@ brokers:
       opt_out_url: https://snov.io/do-not-sell-my-personal-information
       region: global
       category: marketing
-      notes: 'Region global (2026-12-17): its policy appoints an EU representative under Article 27 GDPR and records a legitimate interest assessment for processing third-party data. Its policy also names an external DPO (Privacity GmbH) at snovio_dpo@snov.io and the EU/EEA representative representative@privacity.de.'
+      notes: The web form describes California CCPA requests. For GDPR requests, including deletion, contact help@snov.io or the external DPO (Privacity GmbH) at snovio_dpo@snov.io. The policy names representative@privacity.de as the EU/EEA representative and describes a legitimate interest assessment for third-party data. Checked 2026-12-31.
       sources:
         - https://snov.io/privacy-policy
-      researched: "2026-12-17"
+        - https://snov.io/gdpr
+        - https://snov.io/do-not-sell-my-personal-information
+      researched: "2026-12-31"
     - id: social-catfish
       name: SOCIAL CATFISH LLC
       email: welcome@socialcatfish.com
