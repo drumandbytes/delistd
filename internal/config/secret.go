@@ -93,14 +93,8 @@ func randomBytes(n int) []byte {
 	return b
 }
 
-func machineKey() cipher.AEAD { return machineKeyFor("delistd/config-secret/v1") }
-
-// legacyMachineKey opens passwords stored before the rename; they are
-// re-encrypted under machineKey the next time the config is saved.
-func legacyMachineKey() cipher.AEAD { return machineKeyFor("eraser/config-secret/v1") }
-
-func machineKeyFor(info string) cipher.AEAD {
-	key, _ := hkdf.Key(sha256.New, machineSecret(), []byte(info), "aes-256-gcm", 32)
+func machineKey() cipher.AEAD {
+	key, _ := hkdf.Key(sha256.New, machineSecret(), []byte("delistd/config-secret/v1"), "aes-256-gcm", 32)
 	return aeadFor(key)
 }
 
@@ -118,35 +112,24 @@ func encryptSecret(plain string) string {
 	return secretPrefix + base64.StdEncoding.EncodeToString(gcm.Seal(nonce, nonce, []byte(plain), nil))
 }
 
-// decryptSecret returns plaintext values (legacy configs) unchanged.
+// decryptSecret returns plaintext values unchanged.
 func decryptSecret(s string) (string, error) {
-	plain, _, err := decryptSecretFlag(s)
-	return plain, err
-}
-
-// decryptSecretFlag is like decryptSecret, plus whether only the pre-rename key
-// opened it.
-func decryptSecretFlag(s string) (plain string, legacy bool, err error) {
 	if !strings.HasPrefix(s, secretPrefix) {
-		return s, false, nil
+		return s, nil
 	}
 	raw, err := base64.StdEncoding.DecodeString(strings.TrimPrefix(s, secretPrefix))
 	if err != nil {
-		return "", false, fmt.Errorf("corrupt encrypted password: %w", err)
+		return "", fmt.Errorf("corrupt encrypted password: %w", err)
 	}
 	gcm := machineKey()
 	if len(raw) < gcm.NonceSize() {
-		return "", false, errors.New("corrupt encrypted password")
+		return "", errors.New("corrupt encrypted password")
 	}
-	opened, err := gcm.Open(nil, raw[:gcm.NonceSize()], raw[gcm.NonceSize():], nil)
+	plain, err := gcm.Open(nil, raw[:gcm.NonceSize()], raw[gcm.NonceSize():], nil)
 	if err != nil {
-		legacy = true
-		opened, err = legacyMachineKey().Open(nil, raw[:gcm.NonceSize()], raw[gcm.NonceSize():], nil)
+		return "", errors.New("can't decrypt the stored password on this machine")
 	}
-	if err != nil {
-		return "", false, errors.New("can't decrypt the stored password on this machine")
-	}
-	return string(opened), legacy, nil
+	return string(plain), nil
 }
 
 // eachSecret calls fn on every stored password: the shared SMTP and inbox ones

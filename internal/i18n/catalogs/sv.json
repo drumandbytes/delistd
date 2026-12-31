@@ -858,7 +858,6 @@
  "{},{}+ Data Brokers": "{} {}+ datamäklare",
  "· {} hidden - they only handle countries other than <a/>": "· {} dolda – de hanterar bara andra länder än <a/>",
  "← Back to Action Needed": "← Tillbaka till Åtgärd krävs",
- "Your data is in <a/>. Delistd {}.{} only looks in <b/>, so move it before upgrading: <c/>": "Dina data finns i <a/>. Delistd {}.{} letar bara i <b/>, så flytta dem före uppgraderingen: <c/>",
  "(what you marked when you searched a broker yourself)": "(det du markerade när du själv sökte hos en mäklare)",
  "all still-listed checks": "alla kontroller av ”fortfarande listad”",
  "Add a note (optional)": "Lägg till en anteckning (valfritt)",

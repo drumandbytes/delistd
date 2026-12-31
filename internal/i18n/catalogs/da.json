@@ -858,7 +858,6 @@
  "{},{}+ Data Brokers": "{}.{}+ datamæglere",
  "· {} hidden - they only handle countries other than <a/>": "· {} skjult - de håndterer kun andre lande end <a/>",
  "← Back to Action Needed": "← Tilbage til Handling påkrævet",
- "Your data is in <a/>. Delistd {}.{} only looks in <b/>, so move it before upgrading: <c/>": "Dine data ligger i <a/>. Delistd {}.{} leder kun i <b/>, så flyt dem, før du opgraderer: <c/>",
  "(what you marked when you searched a broker yourself)": "(hvad du markerede, da du selv søgte hos en mægler)",
  "all still-listed checks": "alle tjek af \"stadig opført\"",
  "Add a note (optional)": "Tilføj en note (valgfrit)",

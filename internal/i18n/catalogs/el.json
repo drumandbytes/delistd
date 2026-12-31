@@ -858,7 +858,6 @@
  "{},{}+ Data Brokers": "{}.{}+ μεσίτες δεδομένων",
  "· {} hidden - they only handle countries other than <a/>": "· {} κρυφοί - χειρίζονται μόνο χώρες εκτός από <a/>",
  "← Back to Action Needed": "← Πίσω στις απαιτούμενες ενέργειες",
- "Your data is in <a/>. Delistd {}.{} only looks in <b/>, so move it before upgrading: <c/>": "Τα δεδομένα σας βρίσκονται στο <a/>. Το Delistd {}.{} ψάχνει μόνο στο <b/>, γι' αυτό μετακινήστε τα πριν από την αναβάθμιση: <c/>",
  "(what you marked when you searched a broker yourself)": "(όσα σημειώσατε όταν αναζητήσατε μόνοι σας σε έναν μεσίτη)",
  "all still-listed checks": "όλοι οι έλεγχοι «εμφανίζεστε ακόμη»",
  "Add a note (optional)": "Προσθέστε σημείωση (προαιρετικό)",

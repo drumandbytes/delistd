@@ -858,7 +858,6 @@
  "{},{}+ Data Brokers": "{}.{}+ Datenbroker",
  "· {} hidden - they only handle countries other than <a/>": "· {} ausgeblendet - sie bearbeiten nur andere Länder als <a/>",
  "← Back to Action Needed": "← Zurück zu Handlungsbedarf",
- "Your data is in <a/>. Delistd {}.{} only looks in <b/>, so move it before upgrading: <c/>": "Ihre Daten liegen in <a/>. Delistd {}.{} sucht nur in <b/>, verschieben Sie sie daher vor dem Upgrade: <c/>",
  "(what you marked when you searched a broker yourself)": "(was Sie markiert haben, als Sie selbst bei einem Broker gesucht haben)",
  "all still-listed checks": "alle Prüfungen „weiterhin gelistet“",
  "Add a note (optional)": "Notiz hinzufügen (optional)",

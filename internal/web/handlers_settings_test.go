@@ -551,20 +551,3 @@ func TestScopeChoicesReadGlobalLikeInRegions(t *testing.T) {
 		}
 	}
 }
-
-func TestSettingsEraserDirNote(t *testing.T) {
-	page := func(dataDir string) string {
-		s := newTestServer(t, testConfig())
-		if dataDir != "" {
-			s.dataDir = dataDir
-		}
-		return do(t, s, http.MethodGet, "/settings", false).Body.String()
-	}
-	const eraser = "Your data is in"
-	if !strings.Contains(page(filepath.Join(t.TempDir(), ".eraser")), eraser) {
-		t.Error("~/.eraser should show the note")
-	}
-	if strings.Contains(page(""), eraser) {
-		t.Error("a current data dir must not show the note")
-	}
-}

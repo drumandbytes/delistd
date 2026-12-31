@@ -837,7 +837,6 @@
  "Your Information",
  "Your OS has no supported scheduler, so automation runs while this app is open (or run \u003ca/\u003e in a terminal).",
  "Your configuration has been saved locally.",
- "Your data is in \u003ca/\u003e. Delistd {}.{} only looks in \u003cb/\u003e, so move it before upgrading: \u003cc/\u003e",
  "Your information",
  "Your mail passwords are protected by a passphrase. Enter it once to start sending and checking your inbox.",
  "Your own broker list (file path, optional)",

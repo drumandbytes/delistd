@@ -360,6 +360,7 @@ func TestAuditCheckerHeadFallsBackToGet(t *testing.T) {
 }
 
 func TestValidateBrokers(t *testing.T) {
+	t.Setenv("HOME", t.TempDir()) // no --config: keep out of the real one
 	out, err := runCLI(t, "", "validate-brokers")
 	if err != nil {
 		t.Fatal(err)

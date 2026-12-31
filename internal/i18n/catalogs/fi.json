@@ -858,7 +858,6 @@
  "{},{}+ Data Brokers": "Yli {} {} tietovälittäjää",
  "· {} hidden - they only handle countries other than <a/>": "· {} piilotettu - ne käsittelevät vain muita maita kuin <a/>",
  "← Back to Action Needed": "← Takaisin kohtaan Toimia tarvitaan",
- "Your data is in <a/>. Delistd {}.{} only looks in <b/>, so move it before upgrading: <c/>": "Tietonne ovat kansiossa <a/>. Delistd {}.{} etsii vain kansiosta <b/>, joten siirtäkää ne ennen päivitystä: <c/>",
  "(what you marked when you searched a broker yourself)": "(mitä merkitsit, kun hait itse tietovälittäjän sivustolta)",
  "all still-listed checks": "kaikki ”edelleen listattu” -tarkistukset",
  "Add a note (optional)": "Lisää muistiinpano (valinnainen)",

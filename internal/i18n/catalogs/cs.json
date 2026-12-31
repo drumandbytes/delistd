@@ -858,7 +858,6 @@
  "{},{}+ Data Brokers": "{},{}+ zprostředkovatelů dat",
  "· {} hidden - they only handle countries other than <a/>": "· {} skryto - zpracovávají pouze jiné země než <a/>",
  "← Back to Action Needed": "← Zpět na Vyžaduje akci",
- "Your data is in <a/>. Delistd {}.{} only looks in <b/>, so move it before upgrading: <c/>": "Vaše data jsou v <a/>. Delistd {}.{} hledá jen v <b/>, proto je před aktualizací přesuňte: <c/>",
  "(what you marked when you searched a broker yourself)": "(co jste označili, když jste u zprostředkovatele hledali sami)",
  "all still-listed checks": "všechny kontroly „stále uvedeno“",
  "Add a note (optional)": "Přidejte poznámku (volitelné)",

@@ -858,7 +858,6 @@
  "{},{}+ Data Brokers": "{}.{}+ gagnamiðlarar",
  "· {} hidden - they only handle countries other than <a/>": "· {} faldir - þeir sinna aðeins öðrum löndum en <a/>",
  "← Back to Action Needed": "← Til baka í Aðgerða þörf",
- "Your data is in <a/>. Delistd {}.{} only looks in <b/>, so move it before upgrading: <c/>": "Gögnin þín eru í <a/>. Delistd {}.{} leitar aðeins í <b/>, svo færðu þau áður en þú uppfærir: <c/>",
  "(what you marked when you searched a broker yourself)": "(það sem þú merktir eftir eigin leit hjá gagnamiðlara)",
  "all still-listed checks": "allar athuganir „enn á skrá“",
  "Add a note (optional)": "Bæta við athugasemd (valfrjálst)",

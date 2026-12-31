@@ -858,7 +858,6 @@
  "{},{}+ Data Brokers": "{},{}+ 家数据经纪商",
  "· {} hidden - they only handle countries other than <a/>": "· 已隐藏 {} 个 - 它们只处理 <a/> 以外的国家/地区",
  "← Back to Action Needed": "← 返回需要处理",
- "Your data is in <a/>. Delistd {}.{} only looks in <b/>, so move it before upgrading: <c/>": "您的数据位于 <a/>。Delistd {}.{} 只会在 <b/> 中查找，因此请在升级前移动：<c/>",
  "(what you marked when you searched a broker yourself)": "（您亲自在经纪商处搜索时所做的标记）",
  "all still-listed checks": "全部“仍被列出”检查记录",
  "Add a note (optional)": "添加备注（可选）",
