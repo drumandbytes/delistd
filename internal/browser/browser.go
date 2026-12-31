@@ -53,11 +53,22 @@ func New(cfg BrowserConfig, profile *config.Profile, allowedDomains []string) (*
 		cfg.RemoteURL = os.Getenv(config.ChromeURLEnv)
 	}
 	allocCtx, allocCancel := newAllocator(cfg)
-	ctx, cancel := chromedp.NewContext(allocCtx)
+	ctx, cancel := newPageContext(allocCtx, cfg)
 	return &Browser{
 		config: cfg, profile: profile, allowedDomains: allowedDomains,
 		allocCtx: allocCtx, allocCancel: allocCancel, ctx: ctx, cancel: cancel,
 	}, nil
+}
+
+// newPageContext is the context of the browser's tab. In a remote Chrome the tab
+// gets a browser context of its own, which Chrome disposes of when the
+// connection drops: a killed process (Ctrl+C at a CAPTCHA) would otherwise
+// leave its tab, with the filled form and cookies, in the sidecar for good.
+func newPageContext(allocCtx context.Context, cfg BrowserConfig) (context.Context, context.CancelFunc) {
+	if cfg.RemoteURL != "" {
+		return chromedp.NewContext(allocCtx, chromedp.WithNewBrowserContext())
+	}
+	return chromedp.NewContext(allocCtx)
 }
 
 // newAllocator attaches to a remote Chrome (a container, say) or sets up a local
@@ -151,7 +162,7 @@ func (b *Browser) restartChrome() {
 	case <-done:
 	case <-time.After(closeWait):
 	}
-	b.ctx, b.cancel = chromedp.NewContext(b.allocCtx)
+	b.ctx, b.cancel = newPageContext(b.allocCtx, b.config)
 }
 
 // closeDialog accepts every alert, confirm, prompt and beforeunload. An open
