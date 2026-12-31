@@ -86,6 +86,16 @@
         if (e.detail.xhr.status === 500 && e.detail.target.hasAttribute('data-swap-errors')) e.detail.shouldSwap = true;
     });
 
+    // A swapped-in copy of a section starts with its folds closed: reopen the ones that were open.
+    let openFolds = [];
+    document.body.addEventListener('htmx:beforeSwap', (e) => {
+        openFolds = [...e.detail.target.querySelectorAll('details[id][open]')].map((d) => d.id);
+    });
+    document.body.addEventListener('htmx:afterSettle', () => {
+        openFolds.forEach((id) => { const d = document.getElementById(id); if (d) d.open = true; });
+        openFolds = [];
+    });
+
     // Job polling. The job runs on the server whatever is watching it. A page
     // that starts a job calls window.delistdJobPoll.start(id) and listens for
     // the "delistd:job-update" event on window, so there is one poll loop per

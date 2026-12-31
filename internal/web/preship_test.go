@@ -104,7 +104,7 @@ func TestSendAllWhileCancelledJobStillFinishing(t *testing.T) {
 	}
 	defer release()
 
-	rec := post(t, s, "/api/send-all", nil)
+	rec := sendReviewed(t, s, nil)
 	if rec.Code != http.StatusConflict || !strings.Contains(rec.Body.String(), "previous send is still finishing") {
 		t.Fatalf("lock held, no cycle: %d %s", rec.Code, rec.Body.String())
 	}
@@ -112,7 +112,7 @@ func TestSendAllWhileCancelledJobStillFinishing(t *testing.T) {
 	s.cycleMu.Lock()
 	s.cycleRunning = true
 	s.cycleMu.Unlock()
-	rec = post(t, s, "/api/send-all", nil)
+	rec = sendReviewed(t, s, nil)
 	if rec.Code != http.StatusConflict || !strings.Contains(rec.Body.String(), "automatic run is sending") {
 		t.Errorf("cycle running: %d %s", rec.Code, rec.Body.String())
 	}

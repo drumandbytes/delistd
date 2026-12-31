@@ -15,8 +15,8 @@ The web UI is available in 35 languages (footer picker, else the browser's langu
 | Check whether a broker you contacted still lists you: a search link opened in your own browser, then your own mark (listed, not found, unsure) | `listed`, `listed mark <broker> --listed\|--not-found\|--unsure` | Brokers page, "Check if listed" (not built yet) |
 | Account deletion email for services that take requests by email (opt-in), with replies matched in a scan | `social <name> --email [--send]` | Accounts tab, "Write the deletion email" |
 | Browse brokers, with country scope | `brokers list` (hides out-of-scope for `--profile`; `--all-countries`) | Brokers (badges, "N hidden", "Include other countries") |
-| First-send step | prints a notice, never asks, so unattended runs keep working | asks once per profile before the first send and before automation |
-| Send removal requests | `send` (`--dry-run`, `--ignore-daily-limit`, `--broker`, `--exclude`, `--status`, `--resend`, `--manual`) | Send, Send to All, Preview Send to All, the daily-limit checkbox; a broker named by id is sent to even outside the profile's country |
+| First-send step | prints a notice, never asks, so unattended runs keep working | every bulk send goes through the review page (`/send`); a profile's first send must, before a single Send or automation works |
+| Send removal requests | `send` (`--dry-run`, `--ignore-daily-limit`, `--broker`, `--exclude`, `--status`, `--resend`, `--manual`) | Send on a broker's row; the review page (`/send`) for more than one, with the same filters, counts, letter and daily-limit checkbox; a broker named by id is sent to even outside the profile's country |
 | Hand-send requests, one or many | `draft`, `mark-sent` (broker ids, `--region`, `--category`, `--dry-run`) | per-broker email page and Mark sent in either send mode; Mark all shown as sent (with a preview); drafts download follows the filter |
 | Mark a bounce, with a note | `bounces mark [--note]` | Mark bounced (asks for a note) |
 | Add brokers | `brokers add` | Add broker |
@@ -72,7 +72,8 @@ Not offered to an agent, on purpose:
 | Page | What it is | CLI counterpart |
 |---|---|---|
 | Dashboard (`/`) | Welcome, response pipeline, coverage progress, recent activity | `pipeline` |
-| Brokers (`/brokers`) | List with filters, per-broker send, exclude, mark sent or bounced, Send to All, the email page (`/brokers/<id>/email`), drafts download, "+ Add broker" (`/brokers/new`) | `brokers list`, `send`, `draft`, `mark-sent`, `bounces mark`, `brokers add` |
+| Brokers (`/brokers`) | List with filters, per-broker send, exclude, mark sent or bounced, the email page (`/brokers/<id>/email`), drafts download, "+ Add broker" (`/brokers/new`) | `brokers list`, `send`, `draft`, `mark-sent`, `bounces mark`, `brokers add` |
+| Review before sending (`/send`) | Who gets an email, which details, the letter and the pace, recounted on every change; Send starts it | `send`, `send --dry-run` |
 | Pipeline (`/pipeline`) | Status cards, response filters and search, response review and setting a reply's type by hand (`/pipeline/responses/<id>`), inbox scan, rescan, reclassify, bounce check, unmatched replies and filing one under a broker | `pipeline`, `monitor`, `bounces clear` |
 | Tasks (`/tasks`) and Forms (`/forms`) | What needs you: forms, confirmation links, notes, screenshots, a helper per task; complete or skip | `fill`, `pipeline` |
 | History (`/history`) | Every request; Export evidence (`/export`), Complaint letters (`/export/complaints.zip`) | `pipeline requests`, `export`, `complaint` |

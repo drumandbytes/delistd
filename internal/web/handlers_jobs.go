@@ -10,7 +10,6 @@ import (
 	"html/template"
 	"log"
 	"net/http"
-	"slices"
 	"strings"
 	"time"
 
@@ -68,7 +67,7 @@ func (s *Server) handleAPISendOne(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// Held for the send, so a cycle or Send all can't pick this broker too.
+	// Held for the send, so a cycle or a bulk send can't pick this broker too.
 	s.cycleMu.Lock()
 	release, locked, lockErr := schedule.TryLock(s.dataDir)
 	busy := lockErr != nil || !locked || s.cycleRunning || s.jobManager.GetActive(activeProfile.ID) != nil
@@ -82,7 +81,7 @@ func (s *Server) handleAPISendOne(w http.ResponseWriter, r *http.Request) {
 	}
 	defer release()
 
-	// Same rules as Send all: exclusions, regions and the resend cooldown.
+	// Same rules as a bulk send: exclusions, regions and the resend cooldown.
 	if len(s.listBrokers(activeProfile.ID, brokerQuery{Status: "eligible", Only: []string{br.ID}, AllCountries: true})) == 0 {
 		writeFragment(w, http.StatusConflict, `<span class="text-warning">Not sent: excluded, outside your regions, or still inside the wait after its last request.</span>`)
 		return
@@ -156,107 +155,8 @@ func splitBrokerIDs(value string) []string {
 	})
 }
 
-func (s *Server) handleAPISendAll(w http.ResponseWriter, r *http.Request) {
-	w.Header().Set("Content-Type", "application/json")
-
-	// Rate limiting - prevent abuse of bulk email sending
-	if !s.rateLimiter.Allow(rateKey(r, "send-all")) {
-		w.WriteHeader(http.StatusTooManyRequests)
-		_ = json.NewEncoder(w).Encode(map[string]string{"error": "Rate limit exceeded. Please wait before sending another batch."})
-		return
-	}
-
-	activeProfile := s.activeProfile(r)
-
-	if activeJob := s.jobManager.GetActive(activeProfile.ID); activeJob != nil {
-		w.WriteHeader(http.StatusConflict)
-		_ = json.NewEncoder(w).Encode(map[string]interface{}{
-			"error":  "A send job is already in progress",
-			"job_id": activeJob.ID,
-		})
-		return
-	}
-
-	cfg := s.getConfig()
-	if cfg == nil {
-		w.WriteHeader(http.StatusBadRequest)
-		_ = json.NewEncoder(w).Encode(map[string]string{"error": "Email not configured. Please configure email settings first."})
-		return
-	}
-	emailCfg := cfg.EmailForProfile(activeProfile)
-	if !emailCfg.Configured() {
-		w.WriteHeader(http.StatusBadRequest)
-		_ = json.NewEncoder(w).Encode(map[string]string{"error": "Email not configured. Please configure email settings first."})
-		return
-	}
-	if cfg.Options.DryRun {
-		w.WriteHeader(http.StatusBadRequest)
-		_ = json.NewEncoder(w).Encode(map[string]string{"error": "Web sending is disabled while options.dry_run is true."})
-		return
-	}
-
-	if s.sendGated(cfg, activeProfile.ID) {
-		w.WriteHeader(http.StatusConflict)
-		_ = json.NewEncoder(w).Encode(map[string]string{"error": sendGateMessage})
-		return
-	}
-
-	limitFormBody(w, r)
-	toSend, errMsg := s.sendSelection(r, activeProfile.ID)
-	if errMsg != "" {
-		w.WriteHeader(http.StatusBadRequest)
-		_ = json.NewEncoder(w).Encode(map[string]string{"error": errMsg})
-		return
-	}
-
-	// Create email sender (validate config before starting job)
-	sender := email.NewSMTPSender(emailCfg.SMTP, emailCfg.From)
-
-	// GetActive above is only a fast-fail; CreateIfNoActive re-checks under the lock
-	// An automatic cycle (in-app, CLI or OS job) sends to the same brokers;
-	// running both at once could email a broker twice. Checked under cycleMu
-	// so the in-app scheduler can't start one between this check and the
-	// job existing.
-	s.cycleMu.Lock()
-	release, locked, lockErr := schedule.TryLock(s.dataDir)
-	cycleRunning := s.cycleRunning
-	if lockErr != nil || !locked || cycleRunning {
-		s.cycleMu.Unlock()
-		if locked {
-			release()
-		}
-		msg := "An automatic run is sending right now. Try again once it finishes."
-		if lockErr == nil && !locked && !cycleRunning {
-			// Cancel frees the job slot at once, but the cancelled job keeps the lock until its in-flight send ends.
-			msg = "The previous send is still finishing, try again in a few seconds."
-		}
-		w.WriteHeader(http.StatusConflict)
-		_ = json.NewEncoder(w).Encode(map[string]string{"error": msg})
-		return
-	}
-	job, created := s.jobManager.CreateIfNoActive(len(toSend), activeProfile.ID)
-	s.cycleMu.Unlock()
-	if !created {
-		release()
-		w.WriteHeader(http.StatusConflict)
-		_ = json.NewEncoder(w).Encode(map[string]interface{}{
-			"error":  "A send job is already in progress",
-			"job_id": job.ID,
-		})
-		return
-	}
-
-	job.ignoreLimit = r.FormValue("ignore_daily_limit") == "true"
-	go s.processSendJob(job, toSend, sender, release)
-
-	_ = json.NewEncoder(w).Encode(map[string]interface{}{
-		"job_id": job.ID,
-		"total":  len(toSend),
-	})
-}
-
-// bulkQuery reads the filters shared by Send to all, its preview and bulk Mark
-// sent from the form. An empty status becomes defaultStatus. The message is
+// bulkQuery reads the filters shared by the send review page, bulk Mark sent and
+// the drafts download from the form. An empty status becomes defaultStatus. The message is
 // non-empty when the request names an unknown status or broker.
 func (s *Server) bulkQuery(r *http.Request, defaultStatus string) (brokerQuery, string) {
 	status := strings.ToLower(strings.TrimSpace(r.FormValue("status")))
@@ -276,85 +176,6 @@ func (s *Server) bulkQuery(r *http.Request, defaultStatus string) (brokerQuery, 
 	}, ""
 }
 
-// sendSelection is who Send to all would mail, in send order. Bulk send never
-// targets missing-email or excluded brokers: there's nowhere to send, and
-// exclusion means "don't send to this one". all_countries is ignored, like the CLI.
-func (s *Server) sendSelection(r *http.Request, profileID string) ([]BrokerWithStatus, string) {
-	q, errMsg := s.bulkQuery(r, "eligible")
-	if errMsg != "" {
-		return nil, errMsg
-	}
-	toSend := slices.DeleteFunc(s.listBrokers(profileID, q), func(b BrokerWithStatus) bool { return strings.TrimSpace(b.Email) == "" })
-	history.SortBySendPriority(toSend, func(b BrokerWithStatus) time.Time { return b.lastSentAt })
-
-	if len(toSend) == 0 {
-		switch q.Status {
-		case "eligible":
-			return nil, "No pending brokers to send to."
-		case "failed":
-			return nil, "No failed brokers to retry."
-		}
-		return nil, fmt.Sprintf("No brokers matching status %q to send to.", q.Status)
-	}
-	return toSend, ""
-}
-
-const sendPreviewRows = 10
-
-// handleAPISendPreview is `send --dry-run`: what Send to all would mail right
-// now. It sends nothing and writes no history.
-func (s *Server) handleAPISendPreview(w http.ResponseWriter, r *http.Request) {
-	w.Header().Set("Content-Type", "application/json")
-	fail := func(code int, msg string) {
-		w.WriteHeader(code)
-		_ = json.NewEncoder(w).Encode(map[string]string{"error": msg})
-	}
-	cfg := s.getConfig()
-	if cfg == nil {
-		fail(http.StatusBadRequest, "Email not configured. Please configure email settings first.")
-		return
-	}
-	limitFormBody(w, r)
-	active := s.activeProfile(r)
-	toSend, errMsg := s.sendSelection(r, active.ID)
-	if errMsg != "" {
-		fail(http.StatusBadRequest, errMsg)
-		return
-	}
-
-	limit := effectiveDailyLimit(cfg)
-	today := 0
-	if s.historyStore != nil {
-		today, _ = s.historyStore.CountSentSinceProfiles(cfg.MailboxProfileIDs(active), time.Now().Add(-24*time.Hour))
-	}
-	now := len(toSend)
-	ignore := r.FormValue("ignore_daily_limit") == "true"
-	if !ignore {
-		now = min(now, max(limit-today, 0))
-	}
-
-	type row struct {
-		ID      string `json:"id"`
-		Name    string `json:"name"`
-		Email   string `json:"email"`
-		Subject string `json:"subject"`
-	}
-	rows := make([]row, 0, sendPreviewRows)
-	for _, b := range toSend[:min(now, sendPreviewRows)] {
-		rw := row{ID: b.ID, Name: b.Name, Email: b.Email}
-		if e, err := s.letterFor(active, b.Broker).Render(s.tmplEngine, active.Profile, b.Broker); err == nil {
-			rw.Subject = e.Subject
-		} else {
-			rw.Subject = "(template error: " + err.Error() + ")"
-		}
-		rows = append(rows, rw)
-	}
-	_ = json.NewEncoder(w).Encode(map[string]any{
-		"total": len(toSend), "send_now": now, "daily_limit": limit, "sent_today": today,
-		"ignore_daily_limit": ignore, "brokers": rows,
-	})
-}
-
 // effectiveDailyLimit is the configured limit if positive, else the default.
 // Shared by the banner and processSendJob so they can't disagree.
 func effectiveDailyLimit(cfg *config.Config) int {
@@ -366,7 +187,7 @@ func effectiveDailyLimit(cfg *config.Config) int {
 
 // processSendJob runs in a background goroutine to send emails. It owns the
 // cycle lock until it returns, even after Cancel marks the job cancelled, so
-// a second Send all or a cycle can't overlap a send still in flight.
+// a second bulk send or a cycle can't overlap a send still in flight.
 func (s *Server) processSendJob(job *Job, toSend []BrokerWithStatus, sender *email.SMTPSender, release func()) {
 	defer release()
 	cfg := s.getConfig()
@@ -390,7 +211,7 @@ func (s *Server) processSendJob(job *Job, toSend []BrokerWithStatus, sender *ema
 	job.SetDailyLimit(dailyLimit)
 
 	// count the real rolling 24h (like the CLI's CountSentSince), or the limit
-	// resets on every resume or second "Send all" the same day
+	// resets on every resume or second bulk send the same day
 	alreadySentToday := 0
 	if s.historyStore != nil {
 		if n, err := s.historyStore.CountSentSinceProfiles(cfg.MailboxProfileIDs(activeProfile), time.Now().Add(-24*time.Hour)); err == nil {
@@ -444,7 +265,7 @@ func (s *Server) processSendJob(job *Job, toSend []BrokerWithStatus, sender *ema
 
 	switch res.Stop {
 	case email.StopDailyLimit:
-		next := "Click Send all again tomorrow to send the rest, or turn on automation in Settings."
+		next := "Press Review and send again tomorrow for the rest, or turn on automation in Settings."
 		if s.inAppScheduling() || s.osInstalled() {
 			next = "Automation will send the rest once the limit frees up."
 		}

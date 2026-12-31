@@ -8,89 +8,15 @@
             <p class="lede">{{.Total}} brokers in database</p>
         </div>
         <div class="flex flex-wrap gap-2 items-center sm:ml-auto">
-        <a href="/export/drafts.zip" data-drafts-link class="btn btn-secondary" title="One .eml file for each broker in the list below that has an email address, following the search and filters. Open each in your mail app and send it yourself, then use Mark sent. Nothing is sent from here.">Download drafts (.zip)</a>
-        <button type="button" id="mark-all-btn" data-mark-all class="btn btn-secondary" title="Record every broker in the list below as emailed by you from your own mail app. Nothing is sent from here.">Mark all shown as sent</button>
         <a href="/brokers/new" class="btn btn-secondary" title="Add a broker that's missing from the list - kept on your machine, safe from list updates">+ Add broker</a>
         {{if not .ManualMode}}
-        <div class="flex flex-wrap gap-2">
-            <button
-                id="retry-failed-btn"
-                class="btn btn-danger{{if not .HasFailed}} hidden{{end}}"
-                data-send-all="failed"
-                title="Re-send to brokers whose last attempt failed"
-            >
-                {{icon "refresh" "w-5 h-5"}}
-                <span id="retry-failed-text">Retry Failed</span>
-                <span id="retry-failed-spinner" class="hidden">
-                    <span class="spinner"></span>
-                </span>
-            </button>
-            <button
-                id="send-all-btn"
-                class="btn btn-primary"
-                data-send-all=""
-                {{if .Gate}}disabled title="Confirm “Before your first send” below first."{{end}}
-            >
-                {{icon "send" "w-5 h-5"}}
-                <span id="send-all-text">Send to All</span>
-                <span id="send-all-spinner" class="hidden">
-                    <span class="spinner"></span>
-                </span>
-            </button>
-        </div>
+        <a href="/send?status=failed" id="retry-failed-btn" class="btn btn-secondary{{if not .HasFailed}} hidden{{end}}">{{icon "refresh" "w-5 h-5"}}Retry failed</a>
+        <a href="/send" id="send-btn" data-send-link class="btn btn-primary">{{icon "send" "w-5 h-5"}}Review and send</a>
         {{end}}
         </div>
     </div>
 
     {{if .OutsideRegions}}<p class="alert alert-warning mb-6" role="note">Your region settings email only brokers that handle European or worldwide data. They apply to every profile, including this one outside Europe. <a href="/settings" class="underline">Change regions in Settings</a></p>{{end}}
-    {{with .Gate}}
-    <form method="POST" action="/api/send-gate" class="alert alert-warning mb-6">
-        <strong class="block">Before your first send</strong>
-        <p class="mt-1" data-t>With these settings Delistd would email {{.Now}} companies, at most {{.DailyLimit}} a day.</p>
-        <p class="mt-1">Not all of them hold your data, and a sent email cannot be taken back.</p>
-        {{if .AskScope}}
-        <fieldset class="mt-3">
-            <legend class="font-medium">Who should get your requests?</legend>
-            <label class="flex gap-2 items-start mt-1">
-                <input type="radio" name="scope" value="eu" class="mt-1" required{{if .EUPicked}} checked{{end}}>
-                <span data-t>Only brokers that handle European or worldwide data ({{.Region}} companies)</span>
-            </label>
-            <label class="flex gap-2 items-start mt-1">
-                <input type="radio" name="scope" value="all" class="mt-1" required>
-                <span data-t>Every broker in the list, including those that mainly hold data on people in the United States ({{.Total}} companies)</span>
-            </label>
-        </fieldset>
-        {{end}}
-        {{if .Verified}}
-        <label class="flex gap-2 items-start mt-3">
-            <input type="checkbox" name="start_small" value="1" class="mt-1">
-            <span>
-                {{if .AskScope}}<span data-t>Start small: email only the verified list ({{.VerifiedRegion}} European and worldwide, {{.Verified}} in all)</span>
-                {{else}}<span data-t>Start small: email only the verified list ({{.Verified}} companies)</span>{{end}}
-                <span class="block text-muted text-xs">A shorter list of data brokers whose contact address has been checked. You can switch to the full list later in Settings.</span>
-            </span>
-        </label>
-        {{end}}
-        <div class="flex gap-2 mt-3">
-            <button type="submit" class="btn btn-primary">Save and allow sending</button>
-        </div>
-        <details class="mt-3">
-            <summary class="cursor-pointer font-medium">What gets sent</summary>
-            <p class="mt-1">Delistd does not know which companies hold your data. It emails every company in its list that matches your settings, and many of them will reply that they have nothing about you.</p>
-            <p class="mt-1">Each of them receives a letter with these details, including the companies that hold nothing:</p>
-            <ul class="mt-1">{{range .Fields}}<li>{{.}}</li>{{end}}</ul>
-            <p class="mt-1">Some replies need you: a confirmation link to open, a form to fill in or a request for proof of identity. Delistd lists them on the Pipeline page.</p>
-            {{if .Choices}}
-            <label class="flex gap-2 items-start mt-3">
-                <input type="checkbox" name="minimal_details" value="1" class="mt-1"{{if .Minimal}} checked{{end}}>
-                <span>Send only the details needed to find my records <span class="block text-muted text-xs">Letters carry just your name, email and country, with no address, phone, date of birth or other names. Some brokers will reply asking for more.</span></span>
-            </label>
-            {{end}}
-            <p class="mt-3">To see who would get an email first, open Advanced send filters below and press Preview Send to All. You can change all of this later in Settings.</p>
-        </details>
-    </form>
-    {{end}}
-
     {{if .ManualMode}}
     <div class="alert alert-info mb-6">
         <div class="row-top">
@@ -104,24 +30,8 @@
     </div>
     {{end}}
 
-    <!-- Daily limit info banner -->
-    {{if and (not .ManualMode) (gt .Filtered .DailyLimit)}}
-    <div class="alert alert-info mb-6">
-        <div class="row-top">
-            {{icon "info" "w-5 h-5 flex-shrink-0 mt-0.5"}}
-            <div>
-                <p class="text-sm" data-t>
-                    <strong>Sending {{.Filtered}} emails will take several days.</strong>
-                    To avoid email provider rate limits, Delistd sends up to {{.DailyLimit}} emails per day.
-                    The rest go out with the next automatic run (<a href="/settings#automation" class="underline">Settings &rarr; Automation</a>), or click Send all again the next day.
-                </p>
-            </div>
-        </div>
-    </div>
-    {{end}}
-
     <!-- Send progress area -->
-    <div class="mb-6" id="send-all-progress"></div>
+    <div class="mb-6" id="send-progress"></div>
 
     <div class="card mb-6 p-4">
         <form id="broker-filters" hx-get="/api/brokers" hx-target="#broker-list" hx-trigger="change, submit, keyup changed delay:300ms from:#broker-search">
@@ -145,19 +55,20 @@
                         <input type="checkbox" name="show_excluded" value="true"{{if .ShowExcluded}} checked{{end}}>
                         Show excluded
                     </label>
-                    <label class="cursor-pointer flex gap-2 items-center select-none text-secondary text-sm" title="Also list brokers that only handle countries other than your profile's. Send to All ignores this.">
+                    <label class="cursor-pointer flex gap-2 items-center select-none text-secondary text-sm" title="Also list brokers that only handle countries other than your profile's. A bulk send ignores this.">
                         <input type="checkbox" name="all_countries" value="true"{{if .AllCountries}} checked{{end}}>
                         Include other countries
                     </label>
                 </div>
             </div>
         </form>
-        <details class="mt-4">
-            <summary class="cursor-pointer font-medium text-secondary text-sm">Advanced send filters</summary>
+        <details id="by-hand" class="mt-4"{{if .ManualMode}} open{{end}}>
+            <summary class="cursor-pointer font-medium text-secondary text-sm">Send from my own mail app</summary>
+            <p class="note mt-2">Download the letters for the brokers in the list below, open each in your mail app and send it yourself. Then record them as sent, so Delistd can follow the replies. Nothing is sent from here.</p>
             <div class="gap-3 grid grid-cols-1 md:grid-cols-3 mt-3">
                 <div>
-                    <label for="send-status" class="block mb-1 text-muted text-xs">History status</label>
-                    <select id="send-status" class="input">
+                    <label for="hand-status" class="block mb-1 text-muted text-xs">History status</label>
+                    <select id="hand-status" class="input">
                         <option value="eligible">Eligible (can be emailed now)</option>
                         <option value="never">Never sent</option>
                         <option value="failed">Last attempt failed</option>
@@ -165,26 +76,19 @@
                     </select>
                 </div>
                 <div>
-                    <label for="send-broker-ids" class="block mb-1 text-muted text-xs">Only broker IDs</label>
-                    <input id="send-broker-ids" class="input" placeholder="spokeo, pipl">
+                    <label for="hand-broker-ids" class="block mb-1 text-muted text-xs">Only broker IDs</label>
+                    <input id="hand-broker-ids" class="input" placeholder="spokeo, pipl">
                 </div>
                 <div>
-                    <label for="send-exclude-ids" class="block mb-1 text-muted text-xs">Exclude broker IDs</label>
-                    <input id="send-exclude-ids" class="input" placeholder="broker-a, broker-b">
+                    <label for="hand-exclude-ids" class="block mb-1 text-muted text-xs">Exclude broker IDs</label>
+                    <input id="hand-exclude-ids" class="input" placeholder="broker-a, broker-b">
                 </div>
             </div>
-            <p class="mt-2 text-muted text-xs">Search, category, and region above are also applied. “All” ignores send history; review the list before sending.</p>
-            {{if not .ManualMode}}
-            <label class="cursor-pointer flex gap-2 items-center mt-3 select-none text-secondary text-sm">
-                <input type="checkbox" id="send-ignore-limit">
-                Ignore the daily send limit ({{.DailyLimit}} a day)
-            </label>
-            {{end}}
+            <p class="mt-2 text-muted text-xs">Search, category, and region above are also applied.</p>
             <div class="flex flex-wrap gap-2 mt-3">
-                {{if not .ManualMode}}
-                <button type="button" id="send-preview-btn" data-send-preview class="btn btn-secondary btn-sm" title="Show who Send to All would email now. Nothing is sent and nothing is saved.">Preview Send to All</button>
-                {{end}}
+                <a href="/export/drafts.zip" data-drafts-link class="btn btn-secondary btn-sm">Download drafts (.zip)</a>
                 <button type="button" id="mark-preview-btn" data-mark-preview class="btn btn-secondary btn-sm" title="Show which brokers Mark all shown as sent would record. Nothing is saved.">Preview Mark all shown as sent</button>
+                <button type="button" id="mark-all-btn" data-mark-all class="btn btn-secondary btn-sm">Mark all shown as sent</button>
             </div>
         </details>
     </div>
@@ -193,11 +97,6 @@
          markup lives in partials/broker-list.html and is exactly what
          GET /api/brokers swaps back into this div. -->
     <div id="broker-list" class="card overflow-hidden" aria-live="polite">{{template "partials/broker-list.html" .}}</div>
-
-    <!-- Help text -->
-    <p class="mt-6 text-center text-muted text-sm">
-        Narrow the list with search and filters before you send.
-    </p>
 </div>
 
 <template id="broker-icons">

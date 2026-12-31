@@ -75,6 +75,9 @@ func (s *Server) pageRoutes() []route {
 		{mPost, "/brokers/new", s.handleBrokerNew},
 		{mGet, "/brokers/{brokerID}/email", s.handleBrokerEmail},
 
+		{mGet, "/send", s.handleSendReview},
+		{mPost, "/send", s.handleSend},
+
 		{mGet, "/history", s.handleHistory},
 		{mGet, "/accounts", s.handleAccounts},
 		{mPost, "/accounts/{platformID}/mark", s.handleAccountMark},
@@ -156,8 +159,6 @@ func (s *Server) apiRoutes() []route {
 		{mDelete, "/history", s.handleAPIDeleteAllHistory},
 
 		{mPost, "/send/{brokerID}", long(s.handleAPISendOne)},
-		{mPost, "/send-all", s.handleAPISendAll},
-		{mPost, "/send-preview", s.handleAPISendPreview},
 		{mPost, "/mark-sent", s.handleAPIMarkSentMany},
 		{mGet, "/job/active", s.handleAPIJobActive},
 		{mGet, "/job/{jobID}/status", s.handleAPIJobStatus},
@@ -178,6 +179,5 @@ func (s *Server) apiRoutes() []route {
 		{mPost, "/profile", s.handleAPISwitchProfile},
 		{mPost, "/lang", s.handleAPISetLang},
 		{mPost, "/notices/ack", s.handleAPIAckNotice},
-		{mPost, "/send-gate", s.handleAPISendGate},
 	}
 }

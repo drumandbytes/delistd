@@ -35,18 +35,18 @@ func get(t *testing.T, s *Server, target string) *httptest.ResponseRecorder {
 }
 
 // A broker named by a click is sent to even outside the profile's countries,
-// while Send to all keeps skipping it.
+// while a bulk send keeps skipping it.
 func TestSendOneNamedBrokerOutsideCountry(t *testing.T) {
 	relay := smtptest.Start(t)
 	s := sendServer(t, relay)
 	s.brokers().FindByID("spokeo").Countries = []string{"DE"}
 	s.getConfig().Profiles[0].Country = "FR"
 
-	if rec := post(t, s, "/api/send-all", url.Values{"search": {"spokeo"}}); rec.Code != http.StatusBadRequest {
-		t.Fatalf("send-all picked an out-of-country broker: %d %s", rec.Code, rec.Body.String())
+	if rec := sendReviewed(t, s, url.Values{"search": {"spokeo"}}); rec.Code != http.StatusBadRequest {
+		t.Fatalf("the bulk send picked an out-of-country broker: %d %s", rec.Code, rec.Body.String())
 	}
 	if len(relay.Recipients()) != 0 {
-		t.Fatalf("send-all mailed %v", relay.Recipients())
+		t.Fatalf("the bulk send mailed %v", relay.Recipients())
 	}
 	rec := post(t, s, "/api/send/spokeo", nil)
 	if rec.Code != http.StatusOK || !strings.Contains(rec.Body.String(), "Sent") {
@@ -119,38 +119,6 @@ func TestMarkSentManyPreviewThenRecord(t *testing.T) {
 	}
 }
 
-func TestSendPreviewSendsAndWritesNothing(t *testing.T) {
-	relay := smtptest.Start(t)
-	s := sendServer(t, relay)
-	c := *s.getConfig()
-	c.Options.DailySendLimit = 1
-	s.config.Store(&c)
-
-	rec := post(t, s, "/api/send-preview", nil)
-	m := jsonBody(t, rec)
-	if rec.Code != http.StatusOK || m["total"] != float64(2) || m["send_now"] != float64(1) || m["daily_limit"] != float64(1) {
-		t.Fatalf("preview = %d %v", rec.Code, m)
-	}
-	rows := m["brokers"].([]any)
-	if len(rows) != 1 || rows[0].(map[string]any)["subject"] == "" || rows[0].(map[string]any)["email"] == "" {
-		t.Fatalf("rows = %v", rows)
-	}
-
-	m = jsonBody(t, post(t, s, "/api/send-preview", url.Values{"ignore_daily_limit": {"true"}}))
-	if m["send_now"] != float64(2) {
-		t.Errorf("ignoring the limit: send_now = %v, want 2", m["send_now"])
-	}
-	if rec := post(t, s, "/api/send-preview", url.Values{"status": {"bogus"}}); rec.Code != http.StatusBadRequest {
-		t.Errorf("bad status = %d", rec.Code)
-	}
-	if got := relay.Recipients(); len(got) != 0 {
-		t.Errorf("preview mailed %v", got)
-	}
-	if recs, _ := s.historyStore.GetAllRequests("default"); len(recs) != 0 {
-		t.Errorf("preview wrote history: %v", recs)
-	}
-}
-
 func TestProcessSendJobIgnoreDailyLimit(t *testing.T) {
 	relay := smtptest.Start(t)
 	s := sendServer(t, relay)
@@ -218,7 +186,7 @@ func TestDraftsZipHonoursFilter(t *testing.T) {
 func TestBrokersPageOffersHandRouteInSMTPMode(t *testing.T) {
 	s := smokeServer(t)
 	body := get(t, s, "/brokers").Body.String()
-	for _, want := range []string{"Send by hand", "/api/brokers/spokeo/mark-sent", `id="mark-all-btn"`, `id="send-ignore-limit"`, `id="send-preview-btn"`, `name="all_countries"`, "data-drafts-link"} {
+	for _, want := range []string{"Send by hand", "/api/brokers/spokeo/mark-sent", `id="mark-all-btn"`, `href="/send"`, `name="all_countries"`, "data-drafts-link"} {
 		if !strings.Contains(body, want) {
 			t.Errorf("brokers page missing %q", want)
 		}

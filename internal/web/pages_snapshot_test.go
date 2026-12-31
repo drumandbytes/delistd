@@ -227,6 +227,7 @@ func snapshotPaths() []string {
 		"/api/brokers", "/api/brokers?status=sent", "/api/brokers?search=zzz", "/api/brokers?limit=100&category=credit",
 		"/api/brokers/b01/status", "/api/brokers/nope/status",
 		"/brokers/new", "/brokers/b01/email", "/brokers/nope/email",
+		"/send", "/send?answered=1&status=all&search=broker&ignore_daily_limit=true",
 		"/history", "/history?status=sent", "/history?status=failed",
 		"/settings", "/settings/profiles/new", "/settings/profiles/default/edit", "/settings/profiles/nope/edit",
 		"/pipeline", "/pipeline?status=confirmed", "/pipeline?status=awaiting_response", "/pipeline?view=actions", "/pipeline?type=pending", "/pipeline?needs_review=true", "/pipeline?search=ticket",

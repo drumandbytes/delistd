@@ -119,12 +119,12 @@ Delistd then offers to send a **test email** to yourself. Click it, check your i
 
 ## Step 6: Send your first requests
 
-1. Open **Brokers** in the top menu and read **Before your first send**. It shows how many companies would get an email and which of your details each letter carries. Delistd does not know which of them hold your data: many will answer that they hold nothing, and a sent email cannot be taken back.
-2. Choose who gets your requests, optionally tick **Send only the details needed to find my records**, and press **Save and allow sending**. To look first, open **Advanced send filters** and press **Preview Send to All**.
-3. Click **Send to All**. It first asks you to confirm how many companies get an email now. Delistd sends up to 450 emails per day (just under Gmail's limit) and continues on the next run until every broker has been contacted.
+1. Open **Brokers** in the top menu and press **Review and send**. Nothing is sent yet.
+2. Go through the page. It shows who would get an email, which of your details each letter carries, the letter itself, and how many emails go out now and later. Delistd does not know which companies hold your data: many will answer that they hold nothing, and a sent email cannot be taken back. Every choice recounts the numbers. Tick **Send only my name, email and country** to share as little as possible.
+3. Press **Send**. Your first send stops after 10 emails, so you can see what comes back; untick **Start with 10 and stop** to send more. For the rest, press **Review and send** again. Delistd sends up to 450 emails per day (just under Gmail's limit).
 4. Leave it be for a few days. The **Dashboard** shows who replied and what needs you.
 
-Send to All emails the brokers that take requests by email (over 750 with the whole list). The rest only take an opt-out form on their own site; the Brokers page marks them and links the form, and you complete those yourself.
+A send goes to the brokers that take requests by email (over 750 with the whole list). The rest only take an opt-out form on their own site; the Brokers page marks them and links the form, and you complete those yourself.
 
 Some brokers answer with a link to click or a form to fill in. Delistd lists these on the **Pipeline** page, so you can see what needs you. [Broker replies](broker-replies.md) explains what each reply type means.
 

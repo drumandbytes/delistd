@@ -112,8 +112,8 @@ func TestBrokersPageManualMode(t *testing.T) {
 	if !strings.Contains(body, "/brokers/acme/email") {
 		t.Error("brokers page missing the per-row Email link")
 	}
-	if strings.Contains(body, `id="send-all-btn"`) {
-		t.Error("Send to All button should be hidden in manual mode")
+	if strings.Contains(body, `href="/send"`) {
+		t.Error("Review and send button should be hidden in manual mode")
 	}
 }
 

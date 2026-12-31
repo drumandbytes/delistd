@@ -89,7 +89,7 @@ var commandParity = map[string]parity{
 	"delistd schedule install":      {web: []string{"POST /settings/automation"}},
 	"delistd schedule remove":       {web: []string{"POST /settings/automation"}},
 	"delistd schedule status":       {web: []string{"GET /settings", "Settings > Automation: Installed, Last run, Next run"}},
-	"delistd send":                  {web: []string{"POST /api/send-all", "POST /api/send/{brokerID}", "POST /api/send-preview"}},
+	"delistd send":                  {web: []string{"GET /send", "POST /send", "POST /api/send/{brokerID}"}},
 	"delistd serve":                 {oneSided: "starts the web UI, the other surface"},
 	"delistd social":                {web: []string{"GET /accounts", "POST /accounts/{platformID}/mark", "POST /accounts/{platformID}/email"}},
 	"delistd test-email":            {web: []string{"POST /setup/test/send"}},

@@ -5,7 +5,6 @@ package web
 
 import (
 	"net/http"
-	"net/http/httptest"
 	"net/url"
 	"path/filepath"
 	"slices"
@@ -31,10 +30,8 @@ func TestFirstSendIsGated(t *testing.T) {
 	relay := smtptest.Start(t)
 	s := gatedServer(t, relay)
 
-	for _, target := range []string{"/api/send-all", "/api/send/spokeo"} {
-		if rec := post(t, s, target, nil); rec.Code != http.StatusConflict {
-			t.Errorf("%s: %d %s", target, rec.Code, rec.Body.String())
-		}
+	if rec := post(t, s, "/api/send/spokeo", nil); rec.Code != http.StatusConflict || !strings.Contains(rec.Body.String(), `href="/send"`) {
+		t.Errorf("row Send: %d %s", rec.Code, rec.Body.String())
 	}
 	for _, action := range []string{"enable", "run"} {
 		rec := post(t, s, "/settings/automation", url.Values{"action": {action}})
@@ -46,12 +43,10 @@ func TestFirstSendIsGated(t *testing.T) {
 		t.Fatal("a gated profile sent or scheduled")
 	}
 
-	if rec := post(t, s, "/api/send-gate", nil); rec.Code != http.StatusBadRequest {
-		t.Errorf("no scope picked: %d", rec.Code)
+	if rec := post(t, s, "/send", url.Values{"scope": {"eu"}}); rec.Code != http.StatusConflict || len(relay.Recipients()) != 0 {
+		t.Errorf("a send nobody reviewed: %d", rec.Code)
 	}
-	if rec := post(t, s, "/api/send-gate", url.Values{"scope": {"eu"}, "minimal_details": {"1"}}); rec.Code != http.StatusSeeOther {
-		t.Fatalf("confirm: %d %s", rec.Code, rec.Body.String())
-	}
+	waitForJob(t, sentJob(t, s, sendReviewed(t, s, url.Values{"scope": {"eu"}, "minimal_details": {"1"}})))
 	opts := s.getConfig().Options
 	if !slices.Equal(opts.Regions, []string{"eu"}) || !opts.MinimalDetails || !slices.Contains(opts.NoticesSeen, sendGateID(config.DefaultProfileID)) {
 		t.Errorf("options = %+v", opts)
@@ -77,63 +72,6 @@ func TestSendGateSkipsProfilesThatSent(t *testing.T) {
 	}
 }
 
-func TestSendGateReportsBadFormAndSaveFailure(t *testing.T) {
-	s := gatedServer(t, smtptest.Start(t))
-
-	req := loopbackRequest(http.MethodPost, "/api/send-gate", strings.NewReader("%zz"))
-	req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
-	rec := httptest.NewRecorder()
-	s.setupRouter().ServeHTTP(rec, req)
-	if rec.Code != http.StatusBadRequest {
-		t.Errorf("bad form: %d", rec.Code)
-	}
-
-	s.configPath = unwritableConfigPath(t)
-	if rec := post(t, s, "/api/send-gate", url.Values{"scope": {"all"}}); rec.Code != http.StatusInternalServerError {
-		t.Errorf("unwritable config: %d %s", rec.Code, rec.Body.String())
-	}
-	if !s.sendGated(s.getConfig(), config.DefaultProfileID) {
-		t.Error("a failed save must leave the gate in place")
-	}
-}
-
-func TestSendGateStartSmall(t *testing.T) {
-	s := gatedServer(t, smtptest.Start(t))
-	p := s.getConfig().GetProfiles()[0]
-	if g := s.sendGateFor(s.getConfig(), p); g.Verified == 0 || g.VerifiedRegion > g.Verified {
-		t.Fatalf("gate = %+v", g)
-	}
-	before := len(s.brokers().Brokers)
-	if rec := post(t, s, "/api/send-gate", url.Values{"scope": {"all"}, "start_small": {"1"}}); rec.Code != http.StatusSeeOther {
-		t.Fatalf("confirm: %d %s", rec.Code, rec.Body.String())
-	}
-	if s.getConfig().Options.BrokerList != "verified" || len(s.brokers().Brokers) == before {
-		t.Errorf("list = %q, %d brokers loaded", s.getConfig().Options.BrokerList, len(s.brokers().Brokers))
-	}
-}
-
-func TestSendGatePreselectsNarrowedRegions(t *testing.T) {
-	s := gatedServer(t, smtptest.Start(t))
-	cfg := *s.getConfig()
-	cfg.Options.Regions = []string{"eu"}
-	s.config.Store(&cfg)
-
-	p := cfg.GetProfiles()[0]
-	g := s.sendGateFor(&cfg, p)
-	if !g.EUPicked || g.Now != g.Region || g.Total < g.Region {
-		t.Fatalf("gate = %+v", g)
-	}
-	if !g.AskScope {
-		t.Skip("the test list has no US-only broker to choose about")
-	}
-	if rec := post(t, s, "/api/send-gate", url.Values{"scope": {"all"}}); rec.Code != http.StatusSeeOther {
-		t.Fatalf("confirm: %d %s", rec.Code, rec.Body.String())
-	}
-	if r := s.getConfig().Options.Regions; len(r) != 0 {
-		t.Errorf("choosing every broker kept regions %v", r)
-	}
-}
-
 func TestOutsideRegionsWarning(t *testing.T) {
 	cfg := &config.Config{Options: config.Options{Regions: []string{"eu"}}}
 	for country, want := range map[string]bool{"US": true, "Switzerland": true, "Latvia": false, "United Kingdom": false, "IS": false, "": false} {
@@ -146,7 +84,7 @@ func TestOutsideRegionsWarning(t *testing.T) {
 	}
 }
 
-// The choice on the first-send card has to reach the letters of that first
+// The choice on the review page has to reach the letters of that first
 // send, not only config.yaml.
 func TestMinimalDetailsReachTheNextLetter(t *testing.T) {
 	relay := smtptest.Start(t)
@@ -174,7 +112,7 @@ func TestMinimalDetailsReachTheNextLetter(t *testing.T) {
 	if !leaks(letter()) {
 		t.Fatal("the full letter should carry the address")
 	}
-	if rec := post(t, s, "/api/send-gate", url.Values{"scope": {"all"}, "minimal_details": {"1"}}); rec.Code != http.StatusSeeOther {
+	if rec := sendReviewed(t, s, url.Values{"scope": {"all"}, "minimal_details": {"1"}}); rec.Code != http.StatusSeeOther {
 		t.Fatalf("confirm: %d %s", rec.Code, rec.Body.String())
 	}
 	if body := letter(); leaks(body) {

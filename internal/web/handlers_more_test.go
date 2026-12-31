@@ -350,7 +350,7 @@ func TestRetryFailedOnlyShowsWithFailures(t *testing.T) {
 		if !strings.Contains(body, `id="retry-failed-btn"`) {
 			t.Fatal("the page needs the button: a send that ends with failures shows it")
 		}
-		return strings.Contains(body, `class="btn btn-danger hidden"`)
+		return strings.Contains(body, `class="btn btn-secondary hidden"`)
 	}
 	if !hidden() {
 		t.Error("Retry Failed shows with no failed send")

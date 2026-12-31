@@ -21,7 +21,7 @@ if (!(shard >= 1 && shard <= shards)) throw new Error(`bad SHARD ${process.env.S
 const langs = "en ar bg cs da de el es es-419 et fi fr hr hu id is it ja ko lt lv ms nl no pl pt pt-br ro ru sk sl sv tr vi zh".split(" ").filter((_, i) => i % shards === shard - 1);
 const widths = [320, 375, 640, 700, 768, 840, 912, 1024, 1280]; // 912 and 1024: where the app's nav unfolds
 const sitePages = ["/", "/brokers/", "/brokers/acxiom/", "/guides/", "/guides/sending-a-gdpr-article-17-request/", "/faq/", "/privacy/", "/docs/", "/docs/getting-started/"];
-const uiPages = ["/", "/brokers", "/brokers/new", "/brokers/spokeo/email", "/pipeline", "/pipeline?view=actions", "/pipeline/responses/1", "/tasks", "/tasks/1", "/history", "/accounts", "/automation", "/settings", "/settings/profiles/new"];
+const uiPages = ["/", "/brokers", "/send", "/brokers/new", "/brokers/spokeo/email", "/pipeline", "/pipeline?view=actions", "/pipeline/responses/1", "/tasks", "/tasks/1", "/history", "/accounts", "/automation", "/settings", "/settings/profiles/new"];
 
 const probe = () => {
   const out = [];

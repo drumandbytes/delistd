@@ -192,10 +192,8 @@ func (s *Server) handleBrokers(w http.ResponseWriter, r *http.Request) {
 		"Filtered":       len(all),
 		"CountryHidden":  hidden,
 		"Country":        country,
-		"DailyLimit":     effectiveDailyLimit(cfg),
 		"ManualMode":     cfg != nil && cfg.IsManualSend(),
 		"HasFailed":      len(s.listBrokers(profileID, brokerQuery{Status: "failed"})) > 0,
-		"Gate":           s.sendGateFor(cfg, s.activeProfile(r)),
 		"OutsideRegions": outsideRegions(cfg, s.activeProfile(r).Country),
 	})
 }
