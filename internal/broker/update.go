@@ -4,6 +4,7 @@
 package broker
 
 import (
+	"bytes"
 	"cmp"
 	"context"
 	"errors"
@@ -49,10 +50,6 @@ type UpdateResult struct {
 	// Changes is everything a signed release changes, in all lists. A check and
 	// a refusal fill it too.
 	Changes []dataset.Change
-}
-
-func etagPath() string {
-	return filepath.Join(filepath.Dir(UserBrokersPath()), "brokers.etag")
 }
 
 // MaxEmailChangeShare is the share of entries whose address, links or id may
@@ -177,7 +174,8 @@ func updateSigned(ctx context.Context, base string, checkOnly, force bool) (Upda
 		return res, nil
 	}
 	// also when nothing changed: a leftover from 3.x would keep warning that it is ignored
-	for _, old := range []string{UserBrokersPath(), etagPath(), stampPath()} {
+	etag := filepath.Join(filepath.Dir(UserBrokersPath()), "brokers.etag") // written by 3.x
+	for _, old := range []string{UserBrokersPath(), etag, stampPath()} {
 		if err := os.Remove(old); err != nil && !os.IsNotExist(err) {
 			return res, fmt.Errorf("saved the lists, but an older broker list is in the way: %w", err)
 		}
@@ -249,9 +247,9 @@ func checkBulk(changed, of int, force bool) error {
 	return nil
 }
 
-// updateFrom fetches url into UserBrokersPath, conditionally (If-None-Match on the
-// last ETag), and only after Validate accepts it - a truncated or malformed
-// download never replaces the working copy. A download that changes the email,
+// updateFrom fetches url into UserBrokersPath if it differs from the copy in use,
+// and only after Validate accepts it: a truncated or malformed download never
+// replaces the working copy. A download that changes the email,
 // links or ids of more than MaxEmailChangeShare of the current entries is refused unless
 // force is set; the result says how many changed.
 func updateFrom(ctx context.Context, url string, checkOnly, force bool) (UpdateResult, error) {
@@ -267,13 +265,6 @@ func updateFrom(ctx context.Context, url string, checkOnly, force bool) (UpdateR
 	if err := secureSource(req.URL); err != nil {
 		return res, err
 	}
-	// the ETag only vouches for a file that is still here and still current
-	if _, err := os.Stat(res.Path); err != nil || downloadedIsStale() {
-		_ = os.Remove(etagPath())
-	}
-	if saved, _ := os.ReadFile(etagPath()); len(saved) > 0 {
-		req.Header.Set("If-None-Match", strings.TrimSpace(string(saved)))
-	}
 	req.Header.Set("User-Agent", "delistd-update-brokers")
 
 	resp, err := httpClient().Do(req)
@@ -282,21 +273,19 @@ func updateFrom(ctx context.Context, url string, checkOnly, force bool) (UpdateR
 	}
 	defer func() { _ = resp.Body.Close() }()
 
-	switch resp.StatusCode {
-	case http.StatusNotModified:
-		return res, nil
-	case http.StatusOK:
-	default:
+	if resp.StatusCode != http.StatusOK {
 		return res, fmt.Errorf("unexpected response: %s", resp.Status)
+	}
+	body, err := io.ReadAll(io.LimitReader(resp.Body, 8<<20))
+	if err != nil {
+		return res, fmt.Errorf("failed to read response: %w", err)
+	}
+	if saved, err := os.ReadFile(res.Path); err == nil && customList() && bytes.Equal(saved, body) {
+		return res, nil
 	}
 	res.Changed = true
 	if checkOnly {
 		return res, nil
-	}
-
-	body, err := io.ReadAll(io.LimitReader(resp.Body, 8<<20))
-	if err != nil {
-		return res, fmt.Errorf("failed to read response: %w", err)
 	}
 	db, err := Validate(body, MinSaneBrokerCount)
 	if err != nil {
@@ -318,9 +307,6 @@ func updateFrom(ctx context.Context, url string, checkOnly, force bool) (UpdateR
 		// an old stamp would mark the fresh file stale; without one it is judged by its age
 		_ = os.Remove(stampPath())
 		return res, fmt.Errorf("saved the list but could not record its version stamp: %w", err)
-	}
-	if etag := resp.Header.Get("ETag"); etag != "" {
-		_ = fsutil.WriteFileAtomic(etagPath(), []byte(etag), 0o644)
 	}
 	res.Count = len(db.Brokers)
 	return res, nil

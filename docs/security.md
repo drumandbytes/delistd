@@ -32,7 +32,7 @@ Everything is under `~/.delistd` (or the directory in `--config`):
 
 - `config.yaml`, mode 0600 in a 0700 directory: your profiles, options and mail settings. Loading it warns and corrects looser permissions.
 - `history.db` (SQLite): requests, replies, tasks, pipeline stage, account checklist marks, the account emails you sent and your "still listed?" checks, per profile. Account marks and listing checks live here and never in the config, because they show where you have accounts or where your data is.
-- `data-release.json`, `brokers.local.yaml`, `dead-emails.yaml`: the downloaded lists, your own entries and cleared addresses. `brokers.yaml`, `brokers.stamp` and `brokers.etag` exist only if you used `update --url` with a file of your choice.
+- `data-release.json`, `brokers.local.yaml`, `dead-emails.yaml`: the downloaded lists, your own entries and cleared addresses. `brokers.yaml` and `brokers.stamp` exist only if you used `update --url` with a file of your choice.
 - `list-check.json`: when the optional daily check last ran and what it found.
 - `auto.lock`, `auto-state.json`, `auto.log`: unattended cycles.
 

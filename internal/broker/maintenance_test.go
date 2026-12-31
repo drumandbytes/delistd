@@ -31,13 +31,8 @@ func saneList(n int, extra string) string {
 
 func TestUpdate(t *testing.T) {
 	testenv.SetHome(t, t.TempDir())
-	body, etag, status := saneList(MinSaneBrokerCount, ""), `"v1"`, http.StatusOK
+	body, status := saneList(MinSaneBrokerCount, ""), http.StatusOK
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if r.Header.Get("If-None-Match") == etag {
-			w.WriteHeader(http.StatusNotModified)
-			return
-		}
-		w.Header().Set("ETag", etag)
 		w.WriteHeader(status)
 		_, _ = w.Write([]byte(body))
 	}))
@@ -65,17 +60,15 @@ func TestUpdate(t *testing.T) {
 	if CurrentCount() != MinSaneBrokerCount {
 		t.Errorf("CurrentCount after update = %d", CurrentCount())
 	}
-	if saved, _ := os.ReadFile(etagPath()); string(saved) != etag {
-		t.Errorf("etag file = %q", saved)
-	}
 
-	// Same ETag: 304, nothing changes.
-	if res, err := Update(context.Background(), srv.URL, false, false); err != nil || res.Changed {
-		t.Errorf("unchanged = %+v, %v", res, err)
+	for _, check := range []bool{true, false} {
+		if res, err := Update(context.Background(), srv.URL, check, false); err != nil || res.Changed {
+			t.Errorf("same file, check %v = %+v, %v", check, res, err)
+		}
 	}
 
 	// A truncated download never replaces the working copy.
-	body, etag = saneList(5, ""), `"v2"`
+	body = saneList(5, "")
 	if _, err := Update(context.Background(), srv.URL, false, false); err == nil || !strings.Contains(err.Error(), "refusing to replace") {
 		t.Errorf("truncated list: %v", err)
 	}
@@ -288,11 +281,6 @@ func TestUpdateRefusesMassEmailChange(t *testing.T) {
 func TestUpdateRestoresDeletedFileAndIgnoresStaleDownload(t *testing.T) {
 	testenv.SetHome(t, t.TempDir())
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if r.Header.Get("If-None-Match") == `"v1"` {
-			w.WriteHeader(http.StatusNotModified)
-			return
-		}
-		w.Header().Set("ETag", `"v1"`)
 		_, _ = w.Write([]byte(saneList(MinSaneBrokerCount, "")))
 	}))
 	defer srv.Close()
@@ -303,7 +291,6 @@ func TestUpdateRestoresDeletedFileAndIgnoresStaleDownload(t *testing.T) {
 		t.Fatal("download not in use")
 	}
 
-	// deleted file: the stored ETag must not turn the refetch into a 304
 	if err := os.Remove(UserBrokersPath()); err != nil {
 		t.Fatal(err)
 	}
@@ -321,7 +308,7 @@ func TestUpdateRestoresDeletedFileAndIgnoresStaleDownload(t *testing.T) {
 	if CurrentCount() == MinSaneBrokerCount {
 		t.Error("stale download still overrides the embedded list")
 	}
-	// ...and the next update fetches again despite the ETag
+	// ...until the next update, though the file is the same
 	if res, err := Update(context.Background(), srv.URL, false, true); err != nil || !res.Changed {
 		t.Fatalf("after upgrade: %+v, %v", res, err)
 	}

@@ -191,13 +191,8 @@ func TestSettingsBrokersUpdateOutcomes(t *testing.T) {
 	// Close to the embedded list, so the bulk-change safety check passes.
 	var list strings.Builder
 	list.Write(data.BrokersYAML)
-	status, etag := http.StatusOK, `"v1"`
+	status := http.StatusOK
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if status == http.StatusOK && r.Header.Get("If-None-Match") == etag {
-			w.WriteHeader(http.StatusNotModified)
-			return
-		}
-		w.Header().Set("ETag", etag)
 		w.WriteHeader(status)
 		_, _ = w.Write([]byte(list.String()))
 	}))
@@ -227,7 +222,7 @@ func TestSettingsBrokersUpdateOutcomes(t *testing.T) {
 	}
 
 	// A fresh list, but the --brokers override it reloads from is gone.
-	status, etag = http.StatusOK, `"v2"`
+	status = http.StatusOK
 	list.WriteString("    - {id: extra, name: Extra, email: extra@example.com, region: eu}\n")
 	s.BrokerOverride = filepath.Join(t.TempDir(), "gone.yaml")
 	if body := update(s); !strings.Contains(body, "reloading failed") {
