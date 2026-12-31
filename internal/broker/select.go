@@ -4,6 +4,7 @@
 package broker
 
 import (
+	"maps"
 	"slices"
 	"strings"
 
@@ -63,14 +64,24 @@ func ForCountry(brokers []Broker, profileCountry string) []Broker {
 }
 
 // InRegions reports whether b is in scope for a configured region set (lower-case
-// keys). An empty set, or one with "global", means every broker, and global
-// brokers are in scope for any set.
+// keys). An empty set means every broker, and global brokers are in scope for
+// any set, so "global" next to another region adds nothing.
 func (b Broker) InRegions(set map[string]bool) bool {
-	if len(set) == 0 || set["global"] {
+	if len(set) == 0 {
 		return true
 	}
 	r := strings.ToLower(b.Region)
 	return r == "global" || set[r]
+}
+
+// ScopeRegions is regions as InRegions reads them: lower-cased, sorted, and
+// without a "global" that stands next to another region.
+func ScopeRegions(regions []string) []string {
+	set := Set(regions)
+	if len(set) > 1 {
+		delete(set, "global")
+	}
+	return slices.Sorted(maps.Keys(set))
 }
 
 // Filter keeps the brokers in the given regions (none means all), minus those
@@ -97,7 +108,7 @@ func (db *BrokerDatabase) RegionCounts(profileCountry string) (all, eu int) {
 
 // EUOnly reports whether the configured regions are just "eu": European and worldwide brokers.
 func EUOnly(regions []string) bool {
-	return len(regions) == 1 && strings.EqualFold(regions[0], "eu")
+	return slices.Equal(ScopeRegions(regions), []string{"eu"})
 }
 
 // Select narrows the list by ID, exact region and category (an empty filter

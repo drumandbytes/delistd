@@ -518,6 +518,7 @@ func TestSettingsEnglishCopyDrivesTheDraftPreview(t *testing.T) {
 		t.Fatal("copy on before it was switched on")
 	}
 	form := validOptions()
+	form.Del("regions") // Spokeo is a US broker
 	form.Set("template", "gdpr")
 	form.Set("broker_list", "full")
 	form.Set("english_copy_form", "1")
@@ -528,19 +529,25 @@ func TestSettingsEnglishCopyDrivesTheDraftPreview(t *testing.T) {
 	}
 }
 
-func TestSettingsGlobalRegionsNote(t *testing.T) {
-	page := func(regions []string) string {
+func TestScopeChoicesReadGlobalLikeInRegions(t *testing.T) {
+	for _, tc := range []struct {
+		regions []string
+		checked string
+		custom  bool
+	}{
+		{nil, "", false},
+		{[]string{"eu"}, "eu", false},
+		{[]string{"EU", "global"}, "eu", false},
+		{[]string{"global", "us"}, "us", false},
+		{[]string{"us", "global", "eu"}, "eu,us", true},
+		{[]string{"global"}, "global", true},
+	} {
 		cfg := testConfig()
-		cfg.Options.Regions = regions
-		return do(t, newTestServer(t, cfg), http.MethodGet, "/settings", false).Body.String()
-	}
-	const global = "stops matching every broker"
-	if b := page([]string{"eu", "global"}); !strings.Contains(b, global) {
-		t.Error("eu+global should show the note")
-	}
-	for _, r := range [][]string{nil, {"global"}, {"eu"}} {
-		if strings.Contains(page(r), global) {
-			t.Errorf("regions %v must not show the note", r)
+		cfg.Options.Regions = tc.regions
+		for _, c := range scopeChoices(cfg) {
+			if c.Checked && (c.Value != tc.checked || (c.Custom != "") != tc.custom) {
+				t.Errorf("%v checks %+v, want %q", tc.regions, c, tc.checked)
+			}
 		}
 	}
 }

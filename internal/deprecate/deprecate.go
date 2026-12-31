@@ -8,7 +8,6 @@ package deprecate
 import (
 	"fmt"
 	"io"
-	"strings"
 	"sync"
 )
 
@@ -35,30 +34,7 @@ func Reset() {
 	clear(seen)
 }
 
-// GlobalWithOthers reports a region list that has "global" next to another
-// region: [global] alone or a list without it is fine.
-func GlobalWithOthers(regions []string) bool {
-	hasGlobal, others := false, false
-	for _, r := range regions {
-		if strings.EqualFold(strings.TrimSpace(r), "global") {
-			hasGlobal = true
-		} else if strings.TrimSpace(r) != "" {
-			others = true
-		}
-	}
-	return hasGlobal && others
-}
-
-// CheckRegions warns once when regions mixes "global" with others.
-func CheckRegions(w io.Writer, regions []string) {
-	if GlobalWithOthers(regions) {
-		Warn(w, "global-regions", GlobalRegions)
-	}
-}
-
 const (
-	// GlobalRegions: region list mixing "global" with others.
-	GlobalRegions = "The region list (options.regions or --region) has \"global\" together with other regions. Today that reaches every broker; in Delistd 4.0 \"global\" stops matching every broker, so [eu, global] will behave like [eu]. Remove \"global\" if you meant only EU. Global brokers are already included for any region set."
 	// LegacyDataDir: data directory still named ~/.eraser.
 	LegacyDataDir = "Your data is in ~/.eraser. Delistd 4.0 only looks in ~/.delistd, so move it before upgrading: mv ~/.eraser ~/.delistd"
 	// LegacyKey: password that could not be re-sealed under the current key.

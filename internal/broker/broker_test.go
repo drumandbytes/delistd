@@ -193,7 +193,9 @@ func TestDomainsAndInRegions(t *testing.T) {
 		want   bool
 	}{
 		{"us", nil, true},
-		{"us", set("global"), true},
+		{"us", set("global"), false},
+		{"global", set("global"), true},
+		{"us", set("eu", "global"), false},
 		{"us", set("eu"), false},
 		{"EU", set("eu"), true},
 		{"global", set("eu"), true},
@@ -204,16 +206,32 @@ func TestDomainsAndInRegions(t *testing.T) {
 	}
 }
 
-// "global" in a region set matches every broker, so [eu, global] filters nothing.
-func TestGlobalInRegionsMatchesEverything(t *testing.T) {
+// Up to 3.x "global" in a region set matched every broker.
+func TestGlobalInRegionsAddsNothing(t *testing.T) {
 	db := &BrokerDatabase{Brokers: []Broker{
 		{ID: "a", Region: "us"}, {ID: "b", Region: "eu"}, {ID: "c", Region: "global"},
 	}}
-	if n := len(db.Filter([]string{"eu", "global"}, nil, nil)); n != 3 {
-		t.Errorf("[eu, global] kept %d, want all 3", n)
+	for _, tc := range []struct {
+		regions []string
+		want    string
+	}{
+		{nil, "abc"},
+		{[]string{"eu"}, "bc"},
+		{[]string{"eu", "global"}, "bc"},
+		{[]string{"US", "Global"}, "ac"},
+		{[]string{"us", "eu", "global"}, "abc"},
+		{[]string{"global"}, "c"},
+	} {
+		got := ""
+		for _, b := range db.Filter(tc.regions, nil, nil) {
+			got += b.ID
+		}
+		if got != tc.want {
+			t.Errorf("%v kept %q, want %q", tc.regions, got, tc.want)
+		}
 	}
-	if n := len(db.Filter([]string{"eu"}, nil, nil)); n != 2 {
-		t.Errorf("[eu] kept %d, want 2 (eu + global)", n)
+	if !EUOnly([]string{"Global", "EU"}) || EUOnly([]string{"global"}) || EUOnly([]string{"eu", "us"}) || EUOnly(nil) {
+		t.Error("EUOnly must read [eu, global] as [eu]")
 	}
 }
 

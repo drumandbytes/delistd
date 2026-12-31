@@ -7,7 +7,6 @@ import (
 	"io"
 	"os"
 	"path/filepath"
-	"strings"
 	"testing"
 
 	"github.com/drumandbytes/delistd/internal/deprecate"
@@ -31,17 +30,4 @@ func stderrOfList(t *testing.T, dir string, args ...string) string {
 	_ = null.Close()
 	out, _ := io.ReadAll(r)
 	return string(out)
-}
-
-func TestWarnsOnlyWhenGlobalRegionApplies(t *testing.T) {
-	current := t.TempDir()
-	if out := stderrOfList(t, current, "--region", "eu", "--region", "global"); !strings.Contains(out, "Delistd 4.0") {
-		t.Errorf("--region eu,global should warn:\n%s", out)
-	}
-	if out := stderrOfList(t, current, "--region", "eu"); out != "" {
-		t.Errorf("--region eu must be silent:\n%s", out)
-	}
-	if out := stderrOfList(t, current, "--region", "global"); out != "" {
-		t.Errorf("--region global alone must be silent:\n%s", out)
-	}
 }
