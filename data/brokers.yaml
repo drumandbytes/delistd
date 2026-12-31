@@ -1195,10 +1195,15 @@ brokers:
       name: CHOREOGRAPH LLC
       email: privacy@choreograph.com
       website: https://www.choreograph.com/
-      opt_out_url: https://amer-cpp.choreograph.com/manage-your-data/do-not-sell
+      opt_out_url: https://www.choreograph.com/pages/global-privacy-policy
       region: global
       category: marketing
-      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights ((or).'
+      notes: The global policy links to both portals. For the UK, choose United Kingdom at https://cpp.choreograph.com/manage-your-data for withdrawal or deletion. For the Americas, use https://amer-cpp.choreograph.com/manage-your-data/do-not-sell for the sale and sharing opt-out. Checked 2026-12-31.
+      sources:
+        - https://www.choreograph.com/pages/global-privacy-policy
+        - https://cpp.choreograph.com/manage-your-data
+        - https://amer-cpp.choreograph.com/manage-your-data/do-not-sell
+      researched: "2026-12-31"
     - id: cic-mortgage-credit
       name: CIC Mortgage Credit, Inc
       email: compliance@ciccredit.com
