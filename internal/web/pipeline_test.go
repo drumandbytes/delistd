@@ -208,3 +208,24 @@ func TestResponsePreviewUnicodeMatch(t *testing.T) {
 		t.Fatalf("preview missed Unicode search: %q", got)
 	}
 }
+
+func TestPipelineActionsListConfirmationLinks(t *testing.T) {
+	s := pipelineTestServer(t)
+	sent := time.Now().Add(-time.Hour)
+	if err := s.historyStore.Add(&history.Record{ProfileID: "default", BrokerID: "nyne", BrokerName: "Nyne", Status: history.StatusSent, SentAt: sent}); err != nil {
+		t.Fatal(err)
+	}
+	pipelineReply(t, s, history.BrokerResponse{BrokerID: "nyne", BrokerName: "Nyne", ResponseType: "confirmation_required",
+		ConfirmURL: "https://nyne.example/verify?t=1", EmailSubject: "Confirm your request", ReceivedAt: sent.Add(time.Minute)})
+	for query, want := range map[string]bool{"": true, "?q=nyne": true, "?q=nobody": false, "?needs_review=true": false} {
+		if got := strings.Contains(pipelineGET(s, "/pipeline"+query, true).Body.String(), `/tasks#confirm-nyne`); got != want {
+			t.Errorf("%q: listed = %v, want %v", query, got, want)
+		}
+	}
+	w := httptest.NewRecorder()
+	s.handleTasks(w, httptest.NewRequest("GET", "/tasks", nil))
+	// the row the pipeline links to
+	if !strings.Contains(w.Body.String(), `id="confirm-nyne"`) {
+		t.Error("Action Needed has no row for the link")
+	}
+}
