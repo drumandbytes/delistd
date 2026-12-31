@@ -137,6 +137,7 @@ CREATE INDEX IF NOT EXISTS idx_pt_broker_id ON pending_tasks(broker_id);
 CREATE INDEX IF NOT EXISTS idx_pt_task_type ON pending_tasks(task_type);
 CREATE INDEX IF NOT EXISTS idx_pt_status ON pending_tasks(status);
 CREATE INDEX IF NOT EXISTS idx_pt_profile_id ON pending_tasks(profile_id);
+CREATE INDEX IF NOT EXISTS idx_pt_profile_broker ON pending_tasks(profile_id, broker_id);
 `
 
 func (s *Store) migrate() error {
