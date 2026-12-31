@@ -280,5 +280,41 @@
   "subject": "Thank you for your email to Nielsen's Privacy Team Re: Personal Data Removal Request",
   "body": "",
   "want": "pending"
+ },
+ {
+  "name": "German acknowledgment naming the company (#578)",
+  "subject": "Re: Personal Data Removal Request",
+  "body": "Ihre Nachricht ist bei der Muster GmbH & Co. KG eingegangen. Wir kümmern uns gern um Ihr Anliegen und melden uns zeitnah mit einer Antwort bei Ihnen.",
+  "want": "pending"
+ },
+ {
+  "name": "French acknowledgment (#578)",
+  "subject": "Re: Personal Data Removal Request",
+  "body": "Nous vous confirmons la bonne réception de votre message et vous remercions de nous avoir contactés.",
+  "want": "pending"
+ },
+ {
+  "name": "Nyne.ai - one-click verification link (#579)",
+  "subject": "Confirm your Nyne.ai privacy request",
+  "body": "Click the link below to confirm your request.\nhttps://nyne.ai/privacy-request-form/verify?t=abc123\nTo start a new request, please use our privacy form: https://nyne.ai/privacy-request-form/",
+  "want": "confirmation_required"
+ },
+ {
+  "name": "AtData - opted out (#580)",
+  "subject": "Your recent privacy request",
+  "body": "We received your request, and have opted-out the information you\nprovided from our system.",
+  "want": "success"
+ },
+ {
+  "name": "AtData - use the form (#580)",
+  "subject": "Automatic answer",
+  "body": "To submit a data opt-out, deletion or access request, please use our data privacy form: https://atdata.com/ccpa-form",
+  "want": "form_required"
+ },
+ {
+  "name": "opt-out still to come",
+  "subject": "Your privacy request",
+  "body": "We received your request. Once verified, you will be opted out from our database.",
+  "want": "pending"
  }
 ]

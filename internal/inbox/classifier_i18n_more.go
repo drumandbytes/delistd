@@ -43,7 +43,8 @@ var i18nMore = []langRules{
 			`wenden sie sich (bitte )?an (den|die) (verantwortlichen|auftraggeber)`,
 		},
 		pending: []string{
-			`ihre (anfrage|nachricht|e-?mail) (ist|wurde) (bei uns )?(eingegangen|eingetroffen)`,
+			`ihre (anfrage|nachricht|e-?mail) (ist|wurde) (bei [^!?]{1,60}? )?(eingegangen|eingetroffen)`,
+			`melden uns (zeitnah|umgehend|schnellstmöglich|in kürze|so schnell wie möglich)|kümmern uns (gerne? |zeitnah |umgehend )?um ihr`,
 			`binnen (von )?(30 tagen|eines monats|vier wochen)`,
 			`vorgangsnummer|ticketnummer|aktenzeichen|referenznummer`,
 			`(bearbeiten|prüfen) (wir )?(ihre|ihr) (anfrage|anliegen)`,
@@ -92,6 +93,7 @@ var i18nMore = []langRules{
 			`(sous|dans un délai de) (30 jours|trente jours)`,
 			`numéro (de (dossier|ticket|demande|référence))`,
 			`accuse[ns]? réception`,
+			`confirm(e|ons|er) (la )?(bonne )?réception de votre (message|demande|courrier|courriel|e-?mail)`,
 			`votre demande (a|est) (bien )?(été )?(transmise|enregistrée|prise en charge)`,
 			`(nous )?(traitons|examinons) votre demande`,
 			`(en congé|absente?) (jusqu['’]au|du)`,
