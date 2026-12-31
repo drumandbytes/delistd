@@ -28,7 +28,7 @@ Estas são as únicas ligações que o Delistd estabelece. Cada uma é visível 
 | --- | --- | --- |
 | O seu fornecedor de correio | Os e-mails de eliminação que envia (SMTP) e um início de sessão para ler as respostas (IMAP) | Quando envia ou procura respostas |
 | Os corretores de dados | O próprio pedido: o seu nome e os dados que introduziu, por e-mail a partir da sua própria caixa de correio. Os formulários de exclusão e as ligações de confirmação abrem-se no sítio do corretor | Quando envia, preenche um formulário ou confirma uma ligação |
-| GitHub (`github.com`, `release-assets.githubusercontent.com`) | Uma transferência da lista pública de corretores. Nenhum dos seus dados; o pedido indica apenas `delistd-update-brokers` | Apenas quando executa `delistd update` ou prime o botão nas Definições |
+| GitHub (`github.com`, `release-assets.githubusercontent.com`) | Uma transferência da lista pública de corretores. Nenhum dos seus dados; o pedido indica apenas `delistd-update-brokers` | Apenas quando executa `delistd update` ou prime o botão nas Definições. Se ativar o aviso de listas novas (desativado por predefinição), o Delistd também pergunta uma vez por dia. |
 | Microsoft | O início de sessão, para contas Outlook.com, Hotmail e Live | No início de sessão e quando o token é renovado |
 | O seu assistente de IA | O que as ferramentas devolvem, se executar `delistd mcp` e aprovar um lote | Apenas enquanto `delistd mcp` estiver em execução |
 

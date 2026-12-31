@@ -11,7 +11,7 @@ Uma versão principal, porque os dois pontos abaixo passam a fazer parte do [con
 
 **A lista de corretores como lançamento de dados.** Hoje a lista é um ficheiro YAML obtido do ramo principal. O plano:
 
-- A lista de corretores, a lista para eliminar contas e a lista de autoridades de proteção de dados são publicadas como lançamentos datados, numerados e assinados. O YAML continua a ser a fonte que os colaboradores editam; a CI compila-o num pacote compacto.
+- A lista de corretores, a lista para eliminar contas e a lista de autoridades de proteção de dados são publicadas como lançamentos datados, numerados e assinados. O YAML continua a ser a fonte que os colaboradores editam; o responsável pelo projeto assina cada versão no seu próprio computador.
 - Atualizar passa a ser «obter o novo lançamento», com uma nota do que mudou, e já não precisa de uma nova versão da aplicação.
 - Um aviso opcional de que saiu uma lista nova. Vem desativado e pergunta uma só vez. Ativá-lo significa que a aplicação obtém um ficheiro pequeno no máximo uma vez por dia, e a [página de privacidade](/pt/privacy/) vai dizê-lo. Sem ele, nada é contactado a menos que prima o botão de atualizar.
 

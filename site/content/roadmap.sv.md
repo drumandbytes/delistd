@@ -11,7 +11,7 @@ En större version, eftersom båda punkterna nedan blir en del av [stabilitetsko
 
 **Datamäklarlistan som datautgåva.** Idag är listan en YAML-fil som hämtas från huvudgrenen. Planen:
 
-- Datamäklarlistan, checklistan för att radera konton och listan över dataskyddsmyndigheter publiceras som daterade, versionerade, signerade utgåvor. YAML förblir källan som bidragsgivare redigerar; CI bygger ett kompakt paket av den.
+- Datamäklarlistan, checklistan för att radera konton och listan över dataskyddsmyndigheter publiceras som daterade, versionerade, signerade utgåvor. YAML förblir källan som bidragsgivare redigerar; projektets underhållare signerar varje utgåva på sin egen dator.
 - Att uppdatera blir ”hämta den nya utgåvan”, med en anteckning om vad som har ändrats, och kräver ingen ny appversion längre.
 - En valfri avisering om att en ny lista finns. Den är avstängd som standard och frågar en gång. Slår du på den hämtar appen en liten fil högst en gång per dag, och [integritetssidan](/sv/privacy/) kommer att säga det. Utan den kontaktas inget om du inte trycker på uppdateringsknappen.
 

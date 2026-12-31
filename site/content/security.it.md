@@ -11,7 +11,7 @@ Delistd gira sul suo computer. Questa pagina spiega che cosa conserva, che cosa 
 
 - Le email di richiesta di cancellazione partono dal suo account di posta verso i broker. Delistd legge le risposte con un accesso alla sua casella.
 - I moduli di opt-out e i link di conferma si aprono sul sito del broker stesso.
-- GitHub riceve una richiesta dell'elenco pubblico dei broker quando lei chiede un aggiornamento. Nessuno dei suoi dati viene inviato.
+- GitHub riceve una richiesta dell'elenco pubblico dei broker quando lei chiede un aggiornamento. Nessuno dei suoi dati viene inviato. Se attiva l'avviso sui nuovi elenchi (disattivato per impostazione predefinita), Delistd lo chiede anche una volta al giorno.
 - Gli account Outlook.com accedono direttamente con Microsoft.
 - Nulla va al progetto Delistd. Non ci sono account, sincronizzazione o telemetria.
 
@@ -32,7 +32,7 @@ Ascolta solo su localhost e non ha un login. Rifiuta le richieste per altri nomi
 
 ## L'elenco dei broker
 
-L'elenco decide dove vengono spediti i suoi dati. Un aggiornamento viene convalidato prima di sostituire qualsiasi cosa e Delistd rifiuta un aggiornamento in cui più del 20% dei broker esistenti ha cambiato indirizzo email, link di opt-out o sito web (o è stato aggiunto o rimosso), a meno che lei non passi `--force`. Dopo un aggiornamento di Delistd, l'elenco incluso nella nuova versione prevale su un download più vecchio finché non aggiorna di nuovo.
+Gli aggiornamenti sono firmati. Delistd rifiuta gli elenchi non firmati con la sua chiave e questo controllo non può essere disattivato. L'elenco decide dove vengono spediti i suoi dati. Un aggiornamento viene convalidato prima di sostituire qualsiasi cosa e Delistd rifiuta un aggiornamento in cui più del 20% dei broker esistenti ha cambiato indirizzo email, link di opt-out o sito web (o è stato aggiunto o rimosso), a meno che lei non passi `--force`. Dopo un aggiornamento di Delistd, l'elenco incluso nella nuova versione prevale su un download più vecchio finché non aggiorna di nuovo.
 
 ## Limiti di invio
 

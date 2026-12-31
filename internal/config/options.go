@@ -50,6 +50,9 @@ type Options struct {
 	// the like). Off by default: most users never used these services and a
 	// sent letter cannot be recalled.
 	AIProviders bool `yaml:"ai_providers,omitempty"`
+	// UpdateNotice asks GitHub once a day whether newer lists are out and says
+	// so. Off by default: without it Delistd connects only when asked to.
+	UpdateNotice bool `yaml:"update_notice,omitempty"`
 	// NoticesSeen lists the one-off notices the user has dismissed.
 	NoticesSeen []string `yaml:"notices_seen,omitempty"`
 	// CustomTemplate is the body of the user-written "custom" template (Go

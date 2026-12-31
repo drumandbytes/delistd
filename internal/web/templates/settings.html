@@ -210,6 +210,10 @@
                         <span>Include AI companies in the broker list <span class="block text-muted text-xs">Also sends a GDPR access, erasure and objection letter to the AI companies in the list, such as OpenAI and Anthropic. The letter is in English. Tick this only if you have used their services or are worried about them. A sent letter cannot be recalled.</span></span>
                     </label>
                     <label class="flex gap-2 items-start text-secondary">
+                        <input type="checkbox" name="update_notice" value="1" class="mt-1"{{if .Config.Options.UpdateNotice}} checked{{end}}>
+                        <span>Tell me when new lists are out <span class="block text-muted text-xs">Delistd asks GitHub at most once a day whether newer lists of brokers, accounts and authorities are published. Nothing about you is sent, and nothing is installed until you update.</span></span>
+                    </label>
+                    <label class="flex gap-2 items-start text-secondary">
                         <input type="checkbox" name="manual_send" value="1" class="mt-1"{{if .Config.IsManualSend}} checked{{end}}>
                         <span>I send the emails myself <span class="block text-muted text-xs">Delistd renders each email for you to send from your own mail client and you mark it sent. No email account needed; any saved one is kept.</span></span>
                     </label>
@@ -296,6 +300,7 @@
         {{section "refresh" "Broker List" "" "broker-list"}}
             <div class="mb-4">{{template "partials/info-row.html" (dict "Label" "In use" "Value" (print .BrokerCount " brokers" (or (and .OwnBrokers (print ", including " .OwnBrokers " you added (kept across updates)")) "")))}}</div>
             <p class="mb-4 text-secondary text-sm" data-t>The list ships with Delistd and is updated in the public repository as brokers appear, move or shut down. Fetching it only downloads the list - nothing about you is sent. If more than 20% of the entries changed their email address, the update is refused as a safety check, and you can then apply it anyway. The download address can only be changed on the command line (<code>delistd update --url</code>), because it decides where your removal emails go.</p>
+            <p class="mb-4 text-secondary text-sm">Updates are signed. Delistd refuses lists that are not signed with its key, and this check cannot be turned off.</p>
             <form method="POST" action="/settings/brokers/update" class="cluster">
                 {{.CSRFField}}
                 <button type="submit" name="action" value="check" class="btn btn-secondary">Check for broker list updates</button>
@@ -311,6 +316,14 @@
             </form>
             {{end}}
             {{template "partials/flash.html" (dict "Text" .BrokersMessage "OK" .BrokersSuccess)}}
+            {{with .ListChanges}}
+            <h3 class="emph mb-2 mt-4">Changed addresses and links ({{$.ListChangesTotal}})</h3>
+            <ul class="space-y-2 text-sm">
+                {{range .}}<li>{{if eq .Kind "added"}}<span class="badge badge-success">Added</span>{{else if eq .Kind "removed"}}<span class="badge badge-error">Removed</span>{{else}}<span class="badge badge-neutral">Changed</span>{{end}}
+                    <span class="break-all" translate="no"><strong>{{.Entry}}</strong> {{.Field}} {{.Was}}{{if and .Was .Now}} → {{end}}{{.Now}}</span></li>{{end}}
+            </ul>
+            {{if $.ListChangesMore}}<p class="mt-2 note">{{$.ListChangesMore}} more</p>{{end}}
+            {{end}}
         {{endcard}}
 
         <div class="border-error card p-6">

@@ -11,7 +11,7 @@ Una versione maggiore, perché i due punti qui sotto entrano nel [contratto di s
 
 **L'elenco dei broker come rilascio di dati.** Oggi l'elenco è un file YAML scaricato dal ramo principale. Il piano:
 
-- L'elenco dei broker, la checklist per eliminare gli account e l'elenco delle autorità per la protezione dei dati vengono pubblicati come rilasci datati, numerati e firmati. Lo YAML resta la fonte che i collaboratori modificano; la CI lo compila in un pacchetto compatto.
+- L'elenco dei broker, la checklist per eliminare gli account e l'elenco delle autorità per la protezione dei dati vengono pubblicati come rilasci datati, numerati e firmati. Lo YAML resta la fonte che i collaboratori modificano; il manutentore firma ogni release sul proprio computer.
 - Aggiornare diventa «scaricare il nuovo rilascio», con una nota su cosa è cambiato, senza bisogno di una nuova versione dell'app.
 - Un avviso facoltativo quando esce un nuovo elenco. È disattivato per impostazione predefinita e chiede una sola volta. Attivarlo significa che l'app scarica un piccolo file al massimo una volta al giorno, e la [pagina sulla privacy](/it/privacy/) lo dirà. Senza, non viene contattato nulla finché non preme il pulsante di aggiornamento.
 

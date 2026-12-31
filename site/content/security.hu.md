@@ -11,7 +11,7 @@ A Delistd az Ön saját számítógépén fut. Ez az oldal leírja, mit őriz me
 
 - A törlési kérelmek az Ön e-mail-fiókjából mennek az adatkereskedőknek. A Delistd a válaszokat az Ön saját postaládájába történő bejelentkezéssel olvassa.
 - A leiratkozási űrlapok és a megerősítő hivatkozások az adatkereskedő saját weboldalán nyílnak meg.
-- A GitHub kérést kap a nyilvános adatkereskedő-listára, amikor frissítést kér. Az Ön adataiból semmit nem küld el.
+- A GitHub kérést kap a nyilvános adatkereskedő-listára, amikor frissítést kér. Az Ön adataiból semmit nem küld el. Ha bekapcsolja az új listákról szóló értesítést (alapértelmezés szerint ki van kapcsolva), a Delistd naponta egyszer is kérdez.
 - Az Outlook.com-fiókok közvetlenül a Microsofttal jelentkeznek be.
 - A Delistd projekthez semmi sem kerül. Nincs fiók, szinkronizálás vagy telemetria.
 
@@ -32,7 +32,7 @@ Csak a localhoston figyel, és nincs bejelentkezés. Elutasítja a más gazdagé
 
 ## Az adatkereskedők listája
 
-A lista dönti el, hová megy az Ön adata e-mailben. A frissítést érvényesíti, mielőtt bármit lecserélne, és a Delistd elutasítja azt a frissítést, amelyben a meglévő adatkereskedők több mint 20%-a megváltoztatta e-mail-címét, leiratkozási hivatkozását vagy weboldalát (vagy hozzáadták, illetve eltávolították őket), kivéve ha megadja a `--force` kapcsolót. A Delistd frissítése után az új verzióba épített lista elsőbbséget élvez egy régebbi letöltéssel szemben, amíg újra nem frissít.
+A frissítések alá vannak írva. A Delistd elutasítja azokat a listákat, amelyeket nem az ő kulcsával írtak alá, és ez az ellenőrzés nem kapcsolható ki. A lista dönti el, hová megy az Ön adata e-mailben. A frissítést érvényesíti, mielőtt bármit lecserélne, és a Delistd elutasítja azt a frissítést, amelyben a meglévő adatkereskedők több mint 20%-a megváltoztatta e-mail-címét, leiratkozási hivatkozását vagy weboldalát (vagy hozzáadták, illetve eltávolították őket), kivéve ha megadja a `--force` kapcsolót. A Delistd frissítése után az új verzióba épített lista elsőbbséget élvez egy régebbi letöltéssel szemben, amíg újra nem frissít.
 
 ## Küldési korlátok
 

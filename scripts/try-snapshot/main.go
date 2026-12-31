@@ -83,7 +83,7 @@ func seed(dir string) error {
 		Profiles: []config.NamedProfile{{ID: "default", Profile: config.Profile{FirstName: "Alex", LastName: "Example", Email: "alex.example@example.invalid", Country: "DE", City: "Berlin"}}},
 		Email:    config.EmailConfig{From: "alex.example@example.invalid", SMTP: config.SMTPConfig{Host: "smtp.example.invalid", Port: 587, Username: "alex.example@example.invalid"}},
 		Inbox:    config.InboxConfig{Enabled: true, Server: "imap.example.invalid", Port: 993, Email: "alex.example@example.invalid", Folder: "INBOX"},
-		Options:  config.Options{Template: "gdpr", BrokerFile: brokerPath, DailySendLimit: 50},
+		Options:  config.Options{Template: "gdpr", BrokerFile: brokerPath, DailySendLimit: 50, NoticesSeen: []string{"update-notice"}},
 		Social:   config.SocialPrefs{Enabled: &enabled},
 	}
 	cfgPath := filepath.Join(dir, "config.yaml")

@@ -36,6 +36,10 @@ func (s *Server) handleAPIAckNotice(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	id := r.FormValue("id")
+	if id == listNoticeID {
+		s.answerListNotice(w, r)
+		return
+	}
 	if _, ok := config.LookupLaw(strings.TrimPrefix(id, "law-")); !ok || !strings.HasPrefix(id, "law-") {
 		http.Error(w, "unknown notice", http.StatusBadRequest)
 		return
@@ -60,4 +64,20 @@ func (s *Server) handleAPIAckNotice(w http.ResponseWriter, r *http.Request) {
 		redirect = "/"
 	}
 	http.Redirect(w, r, redirect, http.StatusSeeOther)
+}
+
+// answerListNotice stores the answer to the dashboard's one-time question.
+func (s *Server) answerListNotice(w http.ResponseWriter, r *http.Request) {
+	defer s.lockConfig()()
+	if cfg := s.getConfig(); cfg != nil {
+		newCfg := *cfg
+		markListNoticeAsked(&newCfg.Options)
+		newCfg.Options.UpdateNotice = r.FormValue("enable") == "1"
+		if err := s.saveConfig(&newCfg); err != nil {
+			http.Error(w, "failed to save configuration: "+err.Error(), http.StatusInternalServerError)
+			return
+		}
+		s.config.Store(&newCfg)
+	}
+	http.Redirect(w, r, "/", http.StatusSeeOther)
 }

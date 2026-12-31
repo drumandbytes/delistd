@@ -10,6 +10,24 @@
         <a href="/brokers" class="btn btn-primary">Send Removal Requests</a>
     </div>
 
+    {{if .NewerLists}}
+    <a href="/settings#broker-list" class="callout mb-8">
+        <span class="font-medium">Newer lists of brokers, accounts and authorities are out</span>
+        <span class="btn btn-primary">See what changed</span>
+    </a>
+    {{else if .AskListNotice}}
+    <form method="POST" action="/api/notices/ack" class="card mb-8 p-6">
+        {{.CSRFField}}
+        <input type="hidden" name="id" value="update-notice">
+        <h2 class="emph mb-2">Tell me when new lists are out</h2>
+        <p class="note mb-4">Delistd asks GitHub at most once a day whether newer lists of brokers, accounts and authorities are published. Nothing about you is sent, and nothing is installed until you update.</p>
+        <div class="cluster">
+            <button type="submit" name="enable" value="1" class="btn btn-primary">Turn on</button>
+            <button type="submit" name="enable" value="0" class="btn btn-secondary">No, thanks</button>
+        </div>
+    </form>
+    {{end}}
+
     <ul class="figures mb-8">
         {{range .Figures}}
         <li><a href="{{.Href}}" class="figure-link">

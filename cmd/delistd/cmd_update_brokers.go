@@ -7,11 +7,12 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"slices"
+	"os"
 	"strings"
 	"time"
 
 	"github.com/drumandbytes/delistd/internal/broker"
+	"github.com/drumandbytes/delistd/internal/config"
 	"github.com/drumandbytes/delistd/internal/dataset"
 	"github.com/spf13/cobra"
 )
@@ -36,7 +37,9 @@ keys built into this binary and refuses anything else.
 brokers.yaml of your choice. The YAML file is not signed, so only use a source
 you trust.
 
-The app itself is not updated. Never runs automatically.`,
+The app itself is not updated. Never runs automatically. To hear about new
+lists, turn on options.update_notice (delistd config set options.update_notice
+true): Delistd then asks GitHub at most once a day.`,
 		RunE: func(cmd *cobra.Command, args []string) error {
 			return runUpdateBrokers(url, check, force)
 		},
@@ -55,6 +58,9 @@ var errUpdateAvailable = errors.New("broker list update available")
 func runUpdateBrokers(url string, check, force bool) error {
 	res, err := broker.Update(context.Background(), url, check, force)
 	if err != nil {
+		if errors.Is(err, broker.ErrBulkChange) {
+			printChanges(res.Changes)
+		}
 		return err
 	}
 	if !res.Changed {
@@ -63,6 +69,7 @@ func runUpdateBrokers(url string, check, force bool) error {
 	}
 	if check {
 		fmt.Println("⬆️  A newer broker list is available. Run `delistd update` to fetch it.")
+		printChanges(res.Changes)
 		return errUpdateAvailable // main exits 1 (stability.md)
 	}
 	fmt.Println("⬇️  Broker list updated")
@@ -87,7 +94,7 @@ const maxChangesShown = 40
 // printChanges lists the addresses and links that moved: where requests and the
 // browser go from now on.
 func printChanges(all []dataset.Change) {
-	routes := slices.DeleteFunc(slices.Clone(all), func(c dataset.Change) bool { return !c.Route })
+	routes := dataset.Routes(all)
 	if len(routes) == 0 {
 		return
 	}
@@ -99,3 +106,23 @@ func printChanges(all []dataset.Change) {
 		fmt.Printf("   and %d more\n", n)
 	}
 }
+
+// printListNotice says when newer lists are out, for users who turned
+// options.update_notice on. It never fails the command it is part of.
+func printListNotice() {
+	cfg, err := config.LoadWithoutPasswords(resolveConfigPath())
+	if err != nil || !cfg.Options.UpdateNotice {
+		return
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+	if err := broker.CheckForNotice(ctx, listsURL, time.Now()); err != nil {
+		fmt.Fprintf(os.Stderr, "⚠️  %v\n", err)
+	}
+	if issued, ok := broker.NewerLists(); ok {
+		fmt.Fprintf(os.Stderr, "⬆️  Newer lists are out (%s). `delistd update --check` shows what changed, `delistd update` installs them.\n", issued.Format(time.DateOnly))
+	}
+}
+
+// listsURL is a var so tests can point the notice at a local server.
+var listsURL = broker.DefaultUpdateURL

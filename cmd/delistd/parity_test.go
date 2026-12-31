@@ -4,8 +4,10 @@
 package main
 
 import (
+	"maps"
 	"os"
 	"path/filepath"
+	"regexp"
 	"sort"
 	"strings"
 	"testing"
@@ -296,4 +298,134 @@ func TestParityDocNamesTheOneSidedItems(t *testing.T) {
 			t.Errorf("docs/ui-cli-parity.md does not mention the one-sided flag %q (%s)", flag, key)
 		}
 	}
+}
+
+// Why a command has no MCP tool. An agent finishes removal tasks inside a batch
+// a person approved; anything that widens what it may do stays with the person.
+const (
+	mcpSettings = "settings and profiles decide what an agent may do and send"
+	mcpPerson   = "a person's own judgement, mark or approval"
+	mcpRecords  = "reports and records for the person, not a step of a removal task"
+	mcpSetup    = "setup, scheduling or another surface"
+	mcpRepo     = "repository tooling"
+)
+
+// mcpParity gives each command its MCP tools, or the reason there are none.
+var mcpParity = map[string]struct {
+	tools []string
+	none  string
+}{
+	"delistd brokers list":   {tools: []string{"list_brokers"}},
+	"delistd confirm":        {tools: []string{"open_task", "observe_page", "record_result"}},
+	"delistd draft":          {tools: []string{"prepare_batch"}},
+	"delistd fill":           {tools: []string{"open_task", "observe_page", "get_screenshot", "browser_action", "record_result"}},
+	"delistd monitor":        {tools: []string{"scan_inbox", "list_unmatched_replies"}},
+	"delistd pipeline":       {tools: []string{"get_status"}},
+	"delistd pipeline task":  {tools: []string{"record_result"}},
+	"delistd pipeline form":  {tools: []string{"record_result"}},
+	"delistd pipeline tasks": {tools: []string{"list_tasks", "get_task"}},
+	"delistd send":           {tools: []string{"prepare_batch", "begin_batch", "send_email", "retry_action", "end_batch"}},
+	"delistd update":         {tools: []string{"check_list_update"}},
+
+	"delistd brokers":               {none: mcpRecords},
+	"delistd brokers add":           {none: mcpSettings},
+	"delistd config":                {none: mcpSettings},
+	"delistd config add":            {none: mcpSettings},
+	"delistd config get":            {none: mcpSettings},
+	"delistd config list":           {none: mcpSettings},
+	"delistd config rm":             {none: mcpSettings},
+	"delistd config secret":         {none: mcpSettings},
+	"delistd config set":            {none: mcpSettings},
+	"delistd oauth":                 {none: mcpSettings},
+	"delistd oauth login":           {none: mcpSettings},
+	"delistd passphrase":            {none: mcpSettings},
+	"delistd passphrase clear":      {none: mcpSettings},
+	"delistd passphrase set":        {none: mcpSettings},
+	"delistd profile":               {none: mcpSettings},
+	"delistd profile add":           {none: mcpSettings},
+	"delistd profile edit":          {none: mcpSettings},
+	"delistd profile list":          {none: mcpSettings},
+	"delistd profile remove":        {none: mcpSettings},
+	"delistd bounces":               {none: mcpPerson},
+	"delistd bounces clear":         {none: mcpPerson},
+	"delistd bounces mark":          {none: mcpPerson},
+	"delistd history":               {none: mcpPerson},
+	"delistd history clear":         {none: mcpPerson},
+	"delistd history delete-failed": {none: mcpPerson},
+	"delistd listed":                {none: mcpPerson},
+	"delistd listed mark":           {none: mcpPerson},
+	"delistd mark-sent":             {none: mcpPerson},
+	"delistd mcp approve":           {none: mcpPerson},
+	"delistd mcp pending":           {none: mcpPerson},
+	"delistd pipeline reply-adid":   {none: mcpPerson},
+	"delistd pipeline review":       {none: mcpPerson},
+	"delistd social":                {none: mcpPerson},
+	"delistd complaint":             {none: mcpRecords},
+	"delistd export":                {none: mcpRecords},
+	"delistd pipeline replies":      {none: mcpRecords},
+	"delistd pipeline requests":     {none: mcpRecords},
+	"delistd auto":                  {none: mcpSetup},
+	"delistd healthcheck":           {none: mcpSetup},
+	"delistd init":                  {none: mcpSetup},
+	"delistd mcp":                   {none: mcpSetup},
+	"delistd schedule":              {none: mcpSetup},
+	"delistd schedule install":      {none: mcpSetup},
+	"delistd schedule remove":       {none: mcpSetup},
+	"delistd schedule status":       {none: mcpSetup},
+	"delistd serve":                 {none: mcpSetup},
+	"delistd test-email":            {none: mcpSetup},
+	"delistd audit-brokers":         {none: mcpRepo},
+	"delistd guides":                {none: mcpRepo},
+	"delistd validate-brokers":      {none: mcpRepo},
+}
+
+// Every command says which MCP tools do the same or why none does, and every
+// tool belongs to a command, so none of the three surfaces drifts unnoticed.
+func TestEveryCommandHasMCPToolsOrAReason(t *testing.T) {
+	raw, err := os.ReadFile(filepath.Join("..", "..", "internal", "mcpserver", "testdata", "surface.golden.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	unused := map[string]bool{}
+	for _, m := range regexp.MustCompile(`\bregister\(s, "([a-z_]+)"`).FindAllStringSubmatch(mcpSource(t), -1) {
+		unused[m[1]] = true
+		if !strings.Contains(string(raw), `"`+m[1]+`"`) {
+			t.Errorf("tool %s is not in the golden file", m[1])
+		}
+	}
+	known := maps.Clone(unused)
+	seen := map[string]bool{}
+	walkCommands(newRootCmd(), func(path string, _ *cobra.Command, _ []string) {
+		if path == "delistd" {
+			return
+		}
+		seen[path] = true
+		p, ok := mcpParity[path]
+		if !ok || (len(p.tools) == 0) == (p.none == "") {
+			t.Errorf("%q needs MCP tools or a reason in mcpParity", path)
+		}
+		for _, tool := range p.tools {
+			if !known[tool] {
+				t.Errorf("%q names the MCP tool %q, which does not exist", path, tool)
+			}
+			delete(unused, tool)
+		}
+	})
+	for path := range mcpParity {
+		if !seen[path] {
+			t.Errorf("mcpParity has %q, which is no longer a command: remove it", path)
+		}
+	}
+	for tool := range unused {
+		t.Errorf("no command names the MCP tool %q", tool)
+	}
+}
+
+func mcpSource(t *testing.T) string {
+	t.Helper()
+	src, err := os.ReadFile(filepath.Join("..", "..", "internal", "mcpserver", "server.go"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	return string(src)
 }

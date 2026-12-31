@@ -21,6 +21,8 @@ The web UI is available in 35 languages (footer picker, else the browser's langu
 | Mark a bounce, with a note | `bounces mark [--note]` | Mark bounced (asks for a note) |
 | Add brokers | `brokers add` | Add broker |
 | Check for and apply broker list updates | `update --check`, `--force` | Settings, Broker List: Check, Update, and Apply anyway after a refusal |
+| See which addresses and links an update changes | `update --check`, `update` | Settings, Broker List, after Check and Update |
+| Notice when newer lists are out (off by default) | `config set options.update_notice true`; printed by `send`, `pipeline`, `brokers list` and `auto` | Settings, "Tell me when new lists are out"; asked once on the dashboard, then shown there |
 | Read replies | `monitor [--days]` | Inbox scan and rescan, with a days field |
 | Attach an unmatched reply to a broker | `monitor --unmatched`, `monitor --attach <message-id> --broker <id>` | Pipeline, Unmatched replies (days field) lists them; File under this broker attaches one after you type the broker's name. MCP can list them (`list_unmatched_replies`) but never attach: attaching vouches for a sender |
 | Pipeline status | `pipeline` | Pipeline |
@@ -42,6 +44,27 @@ The web UI is available in 35 languages (footer picker, else the browser's langu
 | Drafts to send by hand, in bulk | `draft -o dir` | Brokers, Download drafts (.zip) |
 | Settings (`options.*`, `inbox.*`, `pipeline.*`, `schedule.*`, `social.*`, `email.*`) | `config list\|get\|set`, `config add\|rm` for lists, `config secret` for mail passwords | Settings (Request Options, Browser Automation, Inbox Monitoring, Automation, Edit Email Settings) |
 | Config edited elsewhere | read on each run | reloaded automatically while serving |
+
+## Through MCP
+
+`delistd mcp` is not a third way to do everything. An agent works through removal tasks inside a batch a person approved. `cmd/delistd/parity_test.go` gives every command its MCP tools or the reason there are none.
+
+| CLI | MCP tools |
+|---|---|
+| `pipeline` | `get_status` |
+| `pipeline tasks`, `pipeline task`, `pipeline form` | `list_tasks`, `get_task`, `record_result` |
+| `brokers list` | `list_brokers` |
+| `draft`, `send` | `prepare_batch`, `begin_batch`, `send_email`, `retry_action`, `end_batch` |
+| `fill`, `confirm` | `open_task`, `observe_page`, `get_screenshot`, `browser_action`, `record_result` |
+| `monitor`, `monitor --unmatched` | `scan_inbox`, `list_unmatched_replies` |
+| `update --check` | `check_list_update`; `get_status` has `newer_lists` |
+
+Not offered to an agent, on purpose:
+
+- **Installing lists, settings, profiles, passwords, adding brokers.** They decide where mail goes and what the agent may do.
+- **Your own marks and approvals**: `mark-sent`, `bounces`, `listed`, `social`, `pipeline review`, `pipeline reply-adid`, `history`, `mcp approve`.
+- **Reports for you**: `export`, `complaint`, `pipeline replies`, `pipeline requests`.
+- **Setup and scheduling**: `init`, `schedule`, `auto`, `test-email`.
 
 ## Web UI pages
 

@@ -54,6 +54,7 @@ deletion or hold no data (options.resend_after_days). Run it again - the same da
 a large broker list; already-sent brokers are automatically skipped, so it's
 safe to just re-run 'delistd send' until it reports nothing left to do.`,
 		RunE: func(cmd *cobra.Command, args []string) error {
+			printListNotice()
 			return runSend()
 		},
 		Args: cobra.NoArgs,

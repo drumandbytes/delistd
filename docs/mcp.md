@@ -124,6 +124,7 @@ form state live only for the current browser session.
 | Tools | Purpose |
 | --- | --- |
 | `get_status`, `list_brokers`, `list_tasks`, `get_task` | Inspect the selected profile, eligible brokers, task details, source replies, and previous attempts. Lists are paginated: `offset` and `limit` (at most 100; a larger value is clamped), and `next_offset` is present only when another page exists. `list_brokers` returns `id`, `name`, `has_email`, `website`, `opt_out_url`, `region`, `category`, `countries` and `language` for each broker; the address itself and the research notes are not part of it. |
+| `check_list_update` | Read-only: ask GitHub whether a newer signed release of the lists is out, and return the addresses and links it would change (at most 100, with `total_changes`). It installs nothing: a person runs `delistd update` or presses the button in Settings, because the list decides where mail goes. `get_status` has `newer_lists`, which is true when you turned on `options.update_notice` and the last daily check found a release. |
 | `prepare_batch`, `begin_batch`, `end_batch` | Preview explicit work, start it once approved in Delistd, and revoke authorization. |
 | `scan_inbox` | Read the configured inbox and classify replies for the selected owner; never archive or open links. |
 | `list_unmatched_replies` | Read-only: recent mail that looks like a reply but matched no broker, for the person to attach with `delistd monitor --attach`. There is deliberately no attach tool: attaching vouches for a sender. |
@@ -234,7 +235,7 @@ or sending through another UI is outside its duplicate protection.
   makes the server reject mistyped argument names. Upstream tracks the bug
   (googleapis/python-genai #2476). Until a release fixes it, strip the keyword
   from your client-side copy of each tool before converting; the server and its
-  schemas are unchanged. Against `delistd mcp --demo` this converts all 16
+  schemas are unchanged. Against `delistd mcp --demo` this converts all 17
   tools and keeps `enum` and `required` (the SDK itself drops `minItems` and
   `maxItems`). Whether the Gemini API accepts the result was not tested.
   [examples/gemini_mcp_tools.py](../examples/gemini_mcp_tools.py) runs it:

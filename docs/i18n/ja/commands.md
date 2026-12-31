@@ -37,7 +37,7 @@ go test ./...                       # test
 | `bounces mark <broker-id>... [--note text]` / `bounces clear [--days 30] [--remove] [--include-unverified]` | メールがバウンスしたときに記録を修正します。バウンスしたアドレスを見つけて削除します(`--remove` なしでは一覧表示のみ)。受信サーバーが保証した(DMARC/DKIM が通った)バウンス、または Delistd が送った `Message-ID` を引用しているバウンスは検証済みとして扱われ、それ以外は未検証として一覧に出て、`--include-unverified` を付けない限り削除されません(Web UI は一覧を表示し、チェックを付けたアドレスのみを削除します) |
 | `audit-brokers [--region] [--category] [--timeout 10] [--fail-on-dead] [--fix]` | MX とウェブサイトの稼働確認。`--fix` は無効なメールドメインを消去します |
 | `validate-brokers [file]` | 構造チェック(ID、名前、地域、メール、URL。問題があると終了コードが 0 以外)。引数なしで組み込みの両方の一覧を確認します |
-| `update [--check] [--force] [--url u]` | 最新の一覧を取得します(条件付き。`~/.delistd/data-release.json` に書き込みます)。エントリの20%を超えて、メールアドレス、`opt_out_url`、ウェブサイトのドメイン(`fill`/`confirm` の許可リスト)が変更された一覧は、追加または削除された id もすべて数えたうえで、`--force` を付けない限り拒否します。新しいブローカーが20%を超えて追加される正当な更新にも `--force` が必要です。`--check` は何も書き込まず、更新がある場合は 1 で終了します |
+| `update [--check] [--force] [--url u]` | 最新の一覧を取得します(条件付き。`~/.delistd/data-release.json` に書き込みます)。エントリの20%を超えて、メールアドレス、`opt_out_url`、ウェブサイトのドメイン(`fill`/`confirm` の許可リスト)が変更された一覧は、追加または削除された id もすべて数えたうえで、`--force` を付けない限り拒否します。新しいブローカーが20%を超えて追加される正当な更新にも `--force` が必要です。`--check` は何も書き込まず、更新がある場合は 1 で終了します。`delistd update` がインストールするのは、署名された一覧のリリースだけです。`--url` を使うと、ご自身で選んだ署名のない `brokers.yaml` も受け付けます。 |
 | `auto [--once] [--every 6h]` | 無人サイクル: すべてのプロファイルで期限の来たものを送信し、受信トレイをスキャンします。`--every` の既定値は `schedule.interval_hours` です |
 | `schedule install\|remove\|status` | launchd または systemd に、`schedule.interval_hours` 時間ごと(既定は6時間。1、2、3、4、6、8、12、24 から選択)に `auto --once` を実行させます |
 | `passphrase set\|clear` | 保存されたメールパスワードの追加の保護([README](../README.md#security)) |

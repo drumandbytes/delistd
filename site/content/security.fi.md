@@ -11,7 +11,7 @@ Delistd toimii omalla tietokoneellasi. Tällä sivulla kerrotaan, mitä se säil
 
 - Poistopyynnöt lähtevät sähköpostitililtäsi tietovälittäjille. Delistd lukee vastaukset omaan postilaatikkoosi kirjautumalla.
 - Opt-out-lomakkeet ja vahvistuslinkit avautuvat välittäjän omalla verkkosivustolla.
-- GitHub saa pyynnön julkisesta välittäjäluettelosta, kun pyydät päivitystä. Mitään tietojasi ei lähetetä.
+- GitHub saa pyynnön julkisesta välittäjäluettelosta, kun pyydät päivitystä. Mitään tietojasi ei lähetetä. Jos otatte käyttöön ilmoituksen uusista luetteloista (oletuksena pois käytöstä), Delistd kysyy lisäksi kerran päivässä.
 - Outlook.com-tilit kirjautuvat suoraan Microsoftiin.
 - Mitään ei lähde Delistd-projektille. Tiliä, synkronointia tai telemetriaa ei ole.
 
@@ -32,7 +32,7 @@ Se kuuntelee vain localhostia eikä siinä ole kirjautumista. Se hylkää pyynn�
 
 ## Välittäjäluettelo
 
-Luettelo ratkaisee, minne tietosi lähetetään sähköpostilla. Päivitys tarkistetaan ennen kuin se korvaa mitään, ja Delistd hylkää päivityksen, jossa yli 20 % olemassa olevista välittäjistä on vaihtanut sähköpostiosoitteensa, opt-out-linkkinsä tai verkkosivustonsa (tai on lisätty tai poistettu), ellet anna valitsinta `--force`. Delistdin päivityksen jälkeen uuteen versioon sisäänrakennettu luettelo on ensisijainen vanhempaan lataukseen nähden, kunnes päivität uudelleen.
+Päivitykset on allekirjoitettu. Delistd hylkää luettelot, joita ei ole allekirjoitettu sen avaimella, eikä tätä tarkistusta voi poistaa käytöstä. Luettelo ratkaisee, minne tietosi lähetetään sähköpostilla. Päivitys tarkistetaan ennen kuin se korvaa mitään, ja Delistd hylkää päivityksen, jossa yli 20 % olemassa olevista välittäjistä on vaihtanut sähköpostiosoitteensa, opt-out-linkkinsä tai verkkosivustonsa (tai on lisätty tai poistettu), ellet anna valitsinta `--force`. Delistdin päivityksen jälkeen uuteen versioon sisäänrakennettu luettelo on ensisijainen vanhempaan lataukseen nähden, kunnes päivität uudelleen.
 
 ## Lähetysrajat
 

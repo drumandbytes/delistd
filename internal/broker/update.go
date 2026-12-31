@@ -46,7 +46,8 @@ type UpdateResult struct {
 	Path          string
 	// Issued is the date of the signed release, zero for an unsigned source.
 	Issued time.Time
-	// Changes is everything a signed release changed, in all lists.
+	// Changes is everything a signed release changes, in all lists. A check and
+	// a refusal fill it too.
 	Changes []dataset.Change
 }
 
@@ -130,6 +131,21 @@ func httpClient() *http.Client {
 	}}
 }
 
+// customList reports whether a list from --url is in use. It hides the
+// published one until a plain update removes it.
+func customList() bool {
+	_, err := os.Stat(UserBrokersPath())
+	return err == nil && !downloadedIsStale()
+}
+
+func releaseClient(base string) (dataset.Client, error) {
+	u, err := url.Parse(base)
+	if err != nil {
+		return dataset.Client{}, fmt.Errorf("bad URL: %w", err)
+	}
+	return dataset.Client{HTTP: httpClient(), Base: base, BuiltIn: embeddedListDate(), Now: time.Now}, secureSource(u)
+}
+
 // updateSigned installs a signed release of all the lists. The signature says
 // who made it; the validators and the bulk-change check still apply.
 func updateSigned(ctx context.Context, base string, checkOnly, force bool) (UpdateResult, error) {
@@ -137,29 +153,28 @@ func updateSigned(ctx context.Context, base string, checkOnly, force bool) (Upda
 	if local, err := LoadLocal(); err == nil {
 		res.Own = len(local.Brokers)
 	}
-	u, err := url.Parse(base)
-	if err != nil {
-		return res, fmt.Errorf("bad URL: %w", err)
-	}
-	if err := secureSource(u); err != nil {
-		return res, err
-	}
-	// a list from --url hides the published one until this update removes it
-	_, err = os.Stat(UserBrokersPath())
-	custom := err == nil && !downloadedIsStale()
-
-	p, err := dataset.Client{HTTP: httpClient(), Base: base, BuiltIn: embeddedListDate(), Now: time.Now}.Check(ctx)
+	client, err := releaseClient(base)
 	if err != nil {
 		return res, err
 	}
-	res.Changed = p != nil || custom
-	if checkOnly {
-		return res, nil
+	p, err := client.Check(ctx)
+	if err != nil {
+		return res, err
 	}
+	res.Changed = p != nil || customList()
 	if p != nil {
-		if err := installRelease(ctx, p, force, &res); err != nil {
+		bundle, err := reviewRelease(ctx, p, force || checkOnly, &res)
+		if err != nil {
 			return res, err
 		}
+		if !checkOnly {
+			if err := p.Save(bundle); err != nil {
+				return res, err
+			}
+		}
+	}
+	if checkOnly {
+		return res, nil
 	}
 	// also when nothing changed: a leftover from 3.x would keep warning that it is ignored
 	for _, old := range []string{UserBrokersPath(), etagPath(), stampPath()} {
@@ -173,35 +188,37 @@ func updateSigned(ctx context.Context, base string, checkOnly, force bool) (Upda
 	return res, nil
 }
 
-func installRelease(ctx context.Context, p *dataset.Pending, force bool, res *UpdateResult) error {
+// reviewRelease downloads a release, runs the checks and records in res what it
+// changes. It writes nothing.
+func reviewRelease(ctx context.Context, p *dataset.Pending, force bool, res *UpdateResult) ([]byte, error) {
 	files, bundle, err := p.Fetch(ctx)
 	if err != nil {
-		return err
+		return nil, err
 	}
 	if err := CheckLists(files); err != nil {
-		return fmt.Errorf("refusing to replace the local copy - %w", err)
+		return nil, fmt.Errorf("refusing to replace the local copy - %w", err)
 	}
 	cur := dataset.Current().Files
+	res.Issued = p.Manifest.IssuedAt
+	if res.Changes, err = dataset.Diff(cur, files); err != nil {
+		return nil, err
+	}
 	for _, l := range [][2][]byte{{cur.Brokers, files.Brokers}, {cur.BrokersVerified, files.BrokersVerified}} {
 		old, err := Parse(l[0])
 		if err != nil {
-			return err
+			return nil, err
 		}
 		now, err := Parse(l[1])
 		if err != nil {
-			return err
+			return nil, err
 		}
 		n := emailsChanged(old, now)
 		res.EmailsChanged = max(res.EmailsChanged, n)
 		if err := checkBulk(n, len(old.Brokers), force); err != nil {
-			return err
+			return nil, err
 		}
 	}
-	if res.Changes, err = dataset.Diff(cur, files); err != nil {
-		return err
-	}
-	res.Issued = p.Manifest.IssuedAt
-	return p.Save(bundle)
+	return bundle, nil
 }
 
 var errTruncated = errors.New("looks truncated")

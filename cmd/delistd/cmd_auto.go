@@ -140,6 +140,7 @@ func runAutoCycle(mode string) error {
 
 	start := time.Now()
 	fmt.Printf("━━ Delistd cycle %s ━━\n", start.Format("2006-01-02 15:04:05"))
+	printListNotice()
 	cycleErr := autoCycle(cfgPath, start)
 
 	state := schedule.State{LastRun: start, Mode: mode, Sent: sentSince(cfgPath, start)}

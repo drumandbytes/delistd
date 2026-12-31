@@ -11,7 +11,7 @@ Suurväljalase, sest mõlemast allolevast punktist saab [stabiilsuslepingu](http
 
 **Vahendajate loend andmeväljalasena.** Praegu on loend YAML-fail, mis tõmmatakse põhiharust. Plaan:
 
-- Vahendajate loend, kontode kustutamise kontrollnimekiri ja andmekaitseasutuste loend avaldatakse kuupäevastatud, versioonitud ja allkirjastatud väljalasetena. YAML jääb allikaks, mida kaasautorid muudavad; CI koostab sellest kompaktse paketi.
+- Vahendajate loend, kontode kustutamise kontrollnimekiri ja andmekaitseasutuste loend avaldatakse kuupäevastatud, versioonitud ja allkirjastatud väljalasetena. YAML jääb allikaks, mida kaasautorid muudavad; projekti haldaja allkirjastab iga väljalaske oma arvutis.
 - Uuendamisest saab „tõmba uus väljalase“ koos märkusega muutuste kohta ning see ei vaja enam uut rakenduseversiooni.
 - Valikuline teade, et ilmus uus loend. See on vaikimisi väljas ja küsib ühe korra. Sisselülitamine tähendab, et rakendus tõmbab ühe väikese faili kõige rohkem kord päevas ja [privaatsuslehel](/et/privacy/) on see kirjas. Ilma selleta ei võeta kellegagi ühendust, kui te uuendamisnuppu ei vajuta.
 

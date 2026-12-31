@@ -35,6 +35,7 @@ func brokersListCmd() *cobra.Command {
 		Short: "List the data brokers Delistd knows about",
 		Long:  "Shows every broker a removal request can go to.",
 		RunE: func(cmd *cobra.Command, args []string) error {
+			printListNotice()
 			return runListBrokers(regions, categories, search, missingEmail, allCountries)
 		},
 	}

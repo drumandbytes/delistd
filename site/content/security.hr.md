@@ -11,7 +11,7 @@ Delistd radi na vašem računalu. Ova stranica opisuje što čuva, što šalje i
 
 - Zahtjevi za brisanje šalju se s vašeg računa e-pošte posrednicima. Delistd čita odgovore prijavom u vaš poštanski sandučić.
 - Obrasci za odjavu i poveznice za potvrdu otvaraju se na web-stranici samog posrednika.
-- GitHub prima zahtjev za javni popis posrednika kada zatražite ažuriranje. Nijedan vaš podatak se ne šalje.
+- GitHub prima zahtjev za javni popis posrednika kada zatražite ažuriranje. Nijedan vaš podatak se ne šalje. Ako uključite obavijest o novim popisima (zadano je isključena), Delistd pita i jednom dnevno.
 - Računi Outlook.com prijavljuju se izravno kod Microsofta.
 - Ništa se ne šalje projektu Delistd. Nema računa, sinkronizacije ni telemetrije.
 
@@ -32,7 +32,7 @@ Sluša samo na localhostu i nema prijavu. Odbija zahtjeve za druge nazive hostov
 
 ## Popis posrednika
 
-Popis određuje kamo se šalju vaši podaci. Ažuriranje se provjerava prije nego išta zamijeni, a Delistd odbija ažuriranje u kojem je više od 20 % postojećih posrednika promijenilo adresu e-pošte, poveznicu za odjavu ili web-stranicu (ili je dodano ili uklonjeno), osim ako navedete `--force`. Nakon nadogradnje Delistda popis ugrađen u novu verziju ima prednost pred starijim preuzimanjem dok ponovno ne ažurirate.
+Ažuriranja su potpisana. Delistd odbija popise koji nisu potpisani njegovim ključem i ta se provjera ne može isključiti. Popis određuje kamo se šalju vaši podaci. Ažuriranje se provjerava prije nego išta zamijeni, a Delistd odbija ažuriranje u kojem je više od 20 % postojećih posrednika promijenilo adresu e-pošte, poveznicu za odjavu ili web-stranicu (ili je dodano ili uklonjeno), osim ako navedete `--force`. Nakon nadogradnje Delistda popis ugrađen u novu verziju ima prednost pred starijim preuzimanjem dok ponovno ne ažurirate.
 
 ## Ograničenja slanja
 

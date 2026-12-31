@@ -422,6 +422,9 @@ func (s *Server) handleSettingsOptions(w http.ResponseWriter, r *http.Request) {
 	o.MinimalDetails = r.FormValue("minimal_details") != ""
 	o.FollowUp = r.FormValue("followup") != ""
 	o.AIProviders = r.FormValue("ai_providers") != ""
+	if o.UpdateNotice = r.FormValue("update_notice") != ""; o.UpdateNotice {
+		markListNoticeAsked(o) // turning it off again must not bring the question back
+	}
 	if r.Form.Has("english_copy_form") { // a post from an older page leaves it alone
 		o.EnglishCopy = nil
 		for _, k := range config.EnglishCopyKinds {
@@ -541,8 +544,8 @@ func inboxFormView(cfg *config.Config) mailFormView {
 	return v
 }
 
-// handleSettingsBrokersUpdate is `delistd update`: fetch the published
-// list into ~/.delistd/brokers.yaml, then reload the list this server uses.
+// handleSettingsBrokersUpdate is `delistd update`: install the newest signed
+// release of the lists, then reload the broker list this server uses.
 // action=check only reports (--check); force=1 is --force. The source URL is
 // not settable here: it decides where removal emails go.
 func (s *Server) handleSettingsBrokersUpdate(w http.ResponseWriter, r *http.Request) {
@@ -553,7 +556,9 @@ func (s *Server) handleSettingsBrokersUpdate(w http.ResponseWriter, r *http.Requ
 	defer cancel()
 	res, err := broker.Update(ctx, s.brokerUpdateURL, check, force)
 	if errors.Is(err, broker.ErrBulkChange) {
-		s.renderSettings(w, r, map[string]interface{}{"BrokersForce": true, "BrokersChanged": res.EmailsChanged, "BrokersBefore": res.Before})
+		data := listChanges(res.Changes)
+		data["BrokersForce"], data["BrokersChanged"], data["BrokersBefore"] = true, res.EmailsChanged, res.Before
+		s.renderSettings(w, r, data)
 		return
 	}
 	if err != nil {
@@ -565,7 +570,9 @@ func (s *Server) handleSettingsBrokersUpdate(w http.ResponseWriter, r *http.Requ
 		return
 	}
 	if check {
-		s.renderBrokersMessage(w, r, "A newer broker list is available. Nothing was changed yet; use Update broker list to fetch it.", true)
+		data := listChanges(res.Changes)
+		data["BrokersMessage"], data["BrokersSuccess"] = "A newer broker list is available. Nothing was changed yet; use Update broker list to fetch it.", true
+		s.renderSettings(w, r, data)
 		return
 	}
 
@@ -585,7 +592,9 @@ func (s *Server) handleSettingsBrokersUpdate(w http.ResponseWriter, r *http.Requ
 	if s.BrokerOverride != "" || opts.BrokerFile != "" || strings.EqualFold(opts.BrokerList, "verified") {
 		msg += " Your setup sends to a different list (--brokers, broker_file or the verified list), so the brokers used for sending didn't change."
 	}
-	s.renderBrokersMessage(w, r, msg, true)
+	data := listChanges(res.Changes)
+	data["BrokersMessage"], data["BrokersSuccess"] = msg, true
+	s.renderSettings(w, r, data)
 }
 
 func (s *Server) renderBrokersMessage(w http.ResponseWriter, r *http.Request, message string, success bool) {

@@ -11,7 +11,7 @@ Ana sürüm, çünkü aşağıdaki iki madde de [kararlılık sözleşmesinin](h
 
 **Aracı listesi bir veri sürümü olarak.** Bugün liste, ana daldan indirilen bir YAML dosyası. Plan:
 
-- Aracı listesi, hesap silme kontrol listesi ve veri koruma makamları listesi tarihli, sürümlü, imzalı sürümler olarak yayımlanır. YAML, katkıda bulunanların düzenlediği kaynak olarak kalır; CI bundan kompakt bir paket üretir.
+- Aracı listesi, hesap silme kontrol listesi ve veri koruma makamları listesi tarihli, sürümlü, imzalı sürümler olarak yayımlanır. YAML, katkıda bulunanların düzenlediği kaynak olarak kalır; projenin sorumlusu her sürümü kendi bilgisayarında imzalar.
 - Güncelleme “yeni sürümü indir” olur, neyin değiştiğine dair bir notla gelir ve artık yeni bir uygulama sürümü gerektirmez.
 - Yeni bir liste çıktığını bildiren isteğe bağlı bir bildirim. Varsayılan olarak kapalıdır ve bir kez sorar. Açarsanız uygulama günde en fazla bir kez küçük bir dosya indirir ve [gizlilik sayfası](/tr/privacy/) bunu belirtir. Bildirim olmadan, güncelleme düğmesine basmadıkça hiçbir yere bağlanılmaz.
 

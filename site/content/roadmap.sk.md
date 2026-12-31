@@ -11,7 +11,7 @@ Hlavné vydanie, pretože oba body nižšie sa stanú súčasťou [zmluvy o stab
 
 **Zoznam sprostredkovateľov ako dátové vydanie.** Dnes je zoznam súbor YAML sťahovaný z hlavnej vetvy. Plán:
 
-- Zoznam sprostredkovateľov, kontrolný zoznam na zmazanie účtov a zoznam úradov na ochranu osobných údajov sa budú vydávať ako datované, verziované a podpísané vydania. YAML zostane zdrojom, ktorý upravujú prispievatelia; CI z neho zostaví kompaktný balík.
+- Zoznam sprostredkovateľov, kontrolný zoznam na zmazanie účtov a zoznam úradov na ochranu osobných údajov sa budú vydávať ako datované, verziované a podpísané vydania. YAML zostane zdrojom, ktorý upravujú prispievatelia; správca projektu podpisuje každé vydanie na vlastnom počítači.
 - Aktualizácia bude „stiahnuť nové vydanie“ s poznámkou, čo sa zmenilo, a už nebude potrebovať novú verziu aplikácie.
 - Voliteľné upozornenie, že vyšiel nový zoznam. Je predvolene vypnuté a opýta sa raz. Zapnutie znamená, že aplikácia stiahne jeden malý súbor najviac raz denne, a [stránka o súkromí](/sk/privacy/) to uvedie. Bez neho sa nič nekontaktuje, kým nestlačíte tlačidlo aktualizácie.
 

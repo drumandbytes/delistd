@@ -11,7 +11,7 @@ Lielais izdevums, jo abi punkti zemāk kļūst par daļu no [stabilitātes līgu
 
 **Brokeru saraksts kā datu izdevums.** Šobrīd saraksts ir YAML fails, ko lejupielādē no galvenā zara. Plāns:
 
-- Brokeru saraksts, kontu dzēšanas kontrolsaraksts un datu aizsardzības iestāžu saraksts tiks publicēti kā datēti, versionēti, parakstīti izdevumi. YAML paliek avots, ko rediģē līdzstrādnieki; CI no tā sagatavo kompaktu paketi.
+- Brokeru saraksts, kontu dzēšanas kontrolsaraksts un datu aizsardzības iestāžu saraksts tiks publicēti kā datēti, versionēti, parakstīti izdevumi. YAML paliek avots, ko rediģē līdzstrādnieki; projekta uzturētājs katru izdevumu paraksta savā datorā.
 - Atjaunināšana kļūst par “lejupielādējiet jauno izdevumu” ar piezīmi par izmaiņām, un tai vairs nevajag jaunu lietotnes versiju.
 - Izvēles paziņojums, ka iznācis jauns saraksts. Pēc noklusējuma tas ir izslēgts un pajautā vienu reizi. Ieslēdzot lietotne lejupielādē vienu nelielu failu ne biežāk kā reizi dienā, un [privātuma lapa](/lv/privacy/) to norādīs. Bez tā nekas netiek kontaktēts, kamēr nenospiežat atjaunināšanas pogu.
 

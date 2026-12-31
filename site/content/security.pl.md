@@ -11,7 +11,7 @@ Delistd działa na Państwa własnym komputerze. Ta strona opisuje, co przechowu
 
 - Wnioski o usunięcie danych trafiają z Państwa konta pocztowego do brokerów. Delistd odczytuje odpowiedzi, logując się do Państwa własnej skrzynki.
 - Formularze rezygnacji i linki potwierdzające otwierają się na stronie samego brokera.
-- GitHub otrzymuje żądanie publicznej listy brokerów, gdy zażądają Państwo aktualizacji. Żadne Państwa dane nie są wysyłane.
+- GitHub otrzymuje żądanie publicznej listy brokerów, gdy zażądają Państwo aktualizacji. Żadne Państwa dane nie są wysyłane. Po włączeniu powiadomienia o nowych listach (domyślnie wyłączone) Delistd pyta także raz dziennie.
 - Konta Outlook.com logują się bezpośrednio w Microsoft.
 - Nic nie trafia do projektu Delistd. Nie ma konta, synchronizacji ani telemetrii.
 
@@ -32,7 +32,7 @@ Nasłuchuje tylko na localhost i nie ma logowania. Odrzuca żądania skierowane 
 
 ## Lista brokerów
 
-Lista decyduje, dokąd wysyłane są Państwa dane. Aktualizacja jest sprawdzana, zanim cokolwiek zastąpi, a Delistd odrzuca aktualizację, w której ponad 20% istniejących brokerów zmieniło adres e-mail, link rezygnacji lub stronę (albo zostało dodanych lub usuniętych), chyba że podadzą Państwo `--force`. Po uaktualnieniu Delistd lista wbudowana w nową wersję ma pierwszeństwo przed starszym pobraniem, dopóki nie zaktualizują Państwo ponownie.
+Aktualizacje są podpisane. Delistd odrzuca listy, które nie są podpisane jego kluczem, a tej kontroli nie można wyłączyć. Lista decyduje, dokąd wysyłane są Państwa dane. Aktualizacja jest sprawdzana, zanim cokolwiek zastąpi, a Delistd odrzuca aktualizację, w której ponad 20% istniejących brokerów zmieniło adres e-mail, link rezygnacji lub stronę (albo zostało dodanych lub usuniętych), chyba że podadzą Państwo `--force`. Po uaktualnieniu Delistd lista wbudowana w nową wersję ma pierwszeństwo przed starszym pobraniem, dopóki nie zaktualizują Państwo ponownie.
 
 ## Limity wysyłki
 

@@ -11,7 +11,7 @@ Hlavní vydání, protože oba body níže se stanou součástí [smlouvy o stab
 
 **Seznam zprostředkovatelů jako datové vydání.** Dnes je seznam soubor YAML stahovaný z hlavní větve. Plán:
 
-- Seznam zprostředkovatelů, kontrolní seznam pro mazání účtů a seznam úřadů pro ochranu osobních údajů se budou vydávat jako datovaná, verzovaná a podepsaná vydání. YAML zůstane zdrojem, který upravují přispěvatelé; CI z něj sestaví kompaktní balíček.
+- Seznam zprostředkovatelů, kontrolní seznam pro mazání účtů a seznam úřadů pro ochranu osobních údajů se budou vydávat jako datovaná, verzovaná a podepsaná vydání. YAML zůstane zdrojem, který upravují přispěvatelé; správce projektu podepisuje každé vydání na vlastním počítači.
 - Aktualizace bude „stáhnout nové vydání“ s poznámkou, co se změnilo, a už nebude potřebovat novou verzi aplikace.
 - Volitelné upozornění, že vyšel nový seznam. Je ve výchozím stavu vypnuté a zeptá se jednou. Zapnutí znamená, že aplikace stáhne jeden malý soubor nejvýše jednou denně, a [stránka o soukromí](/cs/privacy/) to uvede. Bez něj se nic nekontaktuje, dokud nestisknete tlačítko aktualizace.
 

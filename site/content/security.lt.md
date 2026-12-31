@@ -11,7 +11,7 @@ Delistd veikia jūsų pačių kompiuteryje. Šis puslapis aprašo, ką jis saugo
 
 - Prašymai ištrinti duomenis iš jūsų el. pašto paskyros siunčiami tarpininkams. Atsakymus Delistd skaito prisijungdamas prie jūsų paties pašto dėžutės.
 - Atsisakymo formos ir patvirtinimo nuorodos atidaromos paties tarpininko svetainėje.
-- „GitHub“ gauna užklausą dėl viešo tarpininkų sąrašo, kai prašote atnaujinimo. Jokie jūsų duomenys nesiunčiami.
+- „GitHub“ gauna užklausą dėl viešo tarpininkų sąrašo, kai prašote atnaujinimo. Jokie jūsų duomenys nesiunčiami. Jei įjungsite pranešimą apie naujus sąrašus (pagal numatytuosius nustatymus išjungtas), Delistd taip pat klaus kartą per dieną.
 - „Outlook.com“ paskyros prisijungia tiesiogiai prie „Microsoft“.
 - Delistd projektui nesiunčiama nieko. Nėra paskyros, sinchronizavimo ar telemetrijos.
 
@@ -32,7 +32,7 @@ Ji klauso tik localhost ir neturi prisijungimo. Atmeta užklausas kitiems pagrin
 
 ## Tarpininkų sąrašas
 
-Sąrašas nusprendžia, kur siunčiami jūsų duomenys. Atnaujinimas patikrinamas prieš ką nors pakeičiant, o Delistd atmeta atnaujinimą, kuriame daugiau nei 20 % esamų tarpininkų pakeitė el. pašto adresą, atsisakymo nuorodą ar svetainę (arba buvo pridėti ar pašalinti), nebent nurodytumėte `--force`. Atnaujinus Delistd, į naują versiją įtrauktas sąrašas turi pirmenybę prieš senesnį atsisiuntimą, kol vėl atnaujinsite.
+Naujiniai yra pasirašyti. Delistd atmeta sąrašus, kurie nepasirašyti jo raktu, ir šios patikros išjungti negalima. Sąrašas nusprendžia, kur siunčiami jūsų duomenys. Atnaujinimas patikrinamas prieš ką nors pakeičiant, o Delistd atmeta atnaujinimą, kuriame daugiau nei 20 % esamų tarpininkų pakeitė el. pašto adresą, atsisakymo nuorodą ar svetainę (arba buvo pridėti ar pašalinti), nebent nurodytumėte `--force`. Atnaujinus Delistd, į naują versiją įtrauktas sąrašas turi pirmenybę prieš senesnį atsisiuntimą, kol vėl atnaujinsite.
 
 ## Siuntimo apribojimai
 

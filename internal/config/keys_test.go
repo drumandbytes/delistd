@@ -101,6 +101,7 @@ func TestKeysSetAndGet(t *testing.T) {
 		"options.minimal_details":      {"true", "true"},
 		"options.followup":             {"true", "true"},
 		"options.ai_providers":         {"true", "true"},
+		"options.update_notice":        {"true", "true"},
 		"options.english_copy":         {"Complaint, removal", "removal,complaint"},
 		"social.enabled":               {"no", "false"},
 		"social.categories":            {"Dating, shopping", "dating,shopping"},

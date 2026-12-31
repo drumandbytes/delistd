@@ -78,6 +78,8 @@ options:
   # letters cannot be recalled. `--category ai-provider` or `--broker <id>`
   # selects them for one run without this.
   # ai_providers: true
+  # Ask GitHub once a day whether newer lists are out and show a notice (default: off)
+  # update_notice: true
 
   rate_limit_ms: 2000             # pause between emails, in milliseconds
 

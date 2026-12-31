@@ -11,7 +11,7 @@ Rilis mayor, karena kedua butir di bawah menjadi bagian dari [kontrak stabilitas
 
 **Daftar broker sebagai rilis data.** Saat ini daftar berupa berkas YAML yang diambil dari cabang utama. Rencananya:
 
-- Daftar broker, daftar periksa penghapusan akun, dan daftar otoritas perlindungan data diterbitkan sebagai rilis bertanggal, berversi, dan bertanda tangan. YAML tetap menjadi sumber yang diedit kontributor; CI mengompilasinya menjadi paket ringkas.
+- Daftar broker, daftar periksa penghapusan akun, dan daftar otoritas perlindungan data diterbitkan sebagai rilis bertanggal, berversi, dan bertanda tangan. YAML tetap menjadi sumber yang diedit kontributor; pengelola proyek menandatangani setiap rilis di komputernya sendiri.
 - Pembaruan menjadi “ambil rilis baru”, disertai catatan apa yang berubah, dan tidak lagi memerlukan versi aplikasi baru.
 - Pemberitahuan opsional bahwa ada daftar baru. Nonaktif secara bawaan dan hanya bertanya sekali. Jika diaktifkan, aplikasi mengambil satu berkas kecil paling sering sekali sehari, dan [halaman privasi](/id/privacy/) akan menyebutkannya. Tanpa itu, tidak ada yang dihubungi kecuali Anda menekan tombol pembaruan.
 

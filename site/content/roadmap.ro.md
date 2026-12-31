@@ -11,7 +11,7 @@ O versiune majoră, deoarece ambele puncte de mai jos devin parte din [contractu
 
 **Lista de brokeri ca lansare de date.** Astăzi lista este un fișier YAML descărcat din ramura principală. Planul:
 
-- Lista de brokeri, lista pentru ștergerea conturilor și lista autorităților de protecție a datelor vor fi publicate ca lansări datate, versionate și semnate. YAML rămâne sursa pe care o editează contribuitorii; CI o compilează într-un pachet compact.
+- Lista de brokeri, lista pentru ștergerea conturilor și lista autorităților de protecție a datelor vor fi publicate ca lansări datate, versionate și semnate. YAML rămâne sursa pe care o editează contribuitorii; responsabilul proiectului semnează fiecare versiune pe propriul computer.
 - Actualizarea devine „descarcă noua lansare”, cu o notă despre ce s-a schimbat, și nu mai cere o nouă versiune a aplicației.
 - O notificare opțională că a apărut o listă nouă. Este dezactivată implicit și întreabă o singură dată. Activarea înseamnă că aplicația descarcă un fișier mic cel mult o dată pe zi, iar [pagina de confidențialitate](/ro/privacy/) va spune asta. Fără ea, nu se contactează nimic decât dacă apăsați butonul de actualizare.
 

@@ -27,6 +27,23 @@ type statusOut struct {
 	BatchActive     bool                           `json:"batch_active"`
 	Demo            bool                           `json:"demo"`
 	DemoConfigPath  string                         `json:"demo_config_path,omitempty"`
+	NewerLists      bool                           `json:"newer_lists" jsonschema:"True when the user turned on the notice and the last daily check found newer lists"`
+}
+
+type listChangeOut struct {
+	List  string `json:"list"`
+	Entry string `json:"entry"`
+	Field string `json:"field" jsonschema:"Empty when the whole entry is added or removed"`
+	Was   string `json:"was"`
+	Now   string `json:"now"`
+}
+
+type listUpdateOut struct {
+	Available    bool            `json:"available"`
+	Issued       string          `json:"issued,omitempty" jsonschema:"Date of the release"`
+	Changes      []listChangeOut `json:"changes" jsonschema:"Changed addresses and links, at most 100"`
+	TotalChanges int             `json:"total_changes"`
+	Note         string          `json:"note,omitempty"`
 }
 
 type listBrokersOut struct {
@@ -145,7 +162,7 @@ type retryOut struct {
 
 // outputTypes maps tool name to result type.
 var outputTypes = map[string]any{
-	"get_status": statusOut{}, "list_brokers": listBrokersOut{}, "list_tasks": listTasksOut{}, "get_task": getTaskOut{},
+	"get_status": statusOut{}, "check_list_update": listUpdateOut{}, "list_brokers": listBrokersOut{}, "list_tasks": listTasksOut{}, "get_task": getTaskOut{},
 	"prepare_batch": prepareOut{}, "begin_batch": beginOut{}, "end_batch": endOut{}, "scan_inbox": scanOut{},
 	"list_unmatched_replies": unmatchedOut{}, "send_email": sendOut{}, "open_task": pageOut{}, "observe_page": pageOut{},
 	"get_screenshot": screenshotOut{}, "browser_action": pageOut{}, "record_result": recordOut{}, "retry_action": retryOut{},

@@ -11,7 +11,7 @@ Stór útgáfa, því báðir liðirnir hér að neðan verða hluti af [stöðu
 
 **Listi gagnamiðlara sem gagnaútgáfa.** Í dag er listinn YAML-skrá sem sótt er af aðalgreininni. Áætlunin:
 
-- Listi gagnamiðlara, gátlistinn til að eyða aðgöngum og listi persónuverndaryfirvalda eru gefin út sem dagsettar, útgáfumerktar og undirritaðar útgáfur. YAML er áfram heimildin sem þátttakendur breyta; CI býr til þjappaðan pakka úr henni.
+- Listi gagnamiðlara, gátlistinn til að eyða aðgöngum og listi persónuverndaryfirvalda eru gefin út sem dagsettar, útgáfumerktar og undirritaðar útgáfur. YAML er áfram heimildin sem þátttakendur breyta; umsjónarmaður verkefnisins undirritar hverja útgáfu á eigin tölvu.
 - Uppfærsla verður „sæktu nýju útgáfuna“ með athugasemd um hvað breyttist og þarf ekki lengur nýja appútgáfu.
 - Valfrjáls tilkynning um að nýr listi sé kominn út. Hún er sjálfgefið slökkt og spyr einu sinni. Ef kveikt er á henni sækir appið eina litla skrá í mesta lagi einu sinni á dag og [persónuverndarsíðan](/is/privacy/) mun segja frá því. Án hennar er ekkert haft samband nema þú ýtir á uppfærsluhnappinn.
 

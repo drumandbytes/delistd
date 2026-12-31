@@ -11,7 +11,7 @@ Keluaran utama, kerana kedua-dua perkara di bawah menjadi sebahagian daripada [k
 
 **Senarai broker sebagai keluaran data.** Hari ini senarai itu ialah fail YAML yang diambil daripada cabang utama. Rancangannya:
 
-- Senarai broker, senarai semak pemadaman akaun dan senarai pihak berkuasa perlindungan data diterbitkan sebagai keluaran bertarikh, berversi dan bertandatangan. YAML kekal sebagai sumber yang disunting penyumbang; CI menyusunnya menjadi satu pakej padat.
+- Senarai broker, senarai semak pemadaman akaun dan senarai pihak berkuasa perlindungan data diterbitkan sebagai keluaran bertarikh, berversi dan bertandatangan. YAML kekal sebagai sumber yang disunting penyumbang; penyelenggara projek menandatangani setiap keluaran pada komputernya sendiri.
 - Kemas kini menjadi “ambil keluaran baharu”, dengan nota tentang apa yang berubah, dan tidak lagi memerlukan versi aplikasi baharu.
 - Pemberitahuan pilihan bahawa senarai baharu telah keluar. Ia dimatikan secara lalai dan bertanya sekali. Jika dihidupkan, aplikasi mengambil satu fail kecil paling kerap sekali sehari, dan [halaman privasi](/ms/privacy/) akan menyatakannya. Tanpanya, tiada apa dihubungi melainkan anda menekan butang kemas kini.
 

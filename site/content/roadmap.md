@@ -11,7 +11,7 @@ A major release, because both items below become part of the [stability contract
 
 **Broker list as a data release.** Today the list is a YAML file fetched from the main branch. The plan:
 
-- The broker list, the account deletion checklist and the list of data protection authorities are published as dated, versioned, signed releases. YAML stays the source that contributors edit; CI compiles it into a compact bundle.
+- The broker list, the account deletion checklist and the list of data protection authorities are published as dated, versioned, signed releases. YAML stays the source that contributors edit; the maintainer signs each release on their own computer.
 - Updating becomes “pull the new release”, with a note of what changed, and it no longer needs a new app version.
 - An optional notice that a new list is out. It is off by default and asks once. Turning it on means the app fetches one small file at most once a day, and the [privacy page](/privacy/) will say so. Without it, nothing is contacted unless you press the update button.
 

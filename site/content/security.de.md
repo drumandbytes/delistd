@@ -11,7 +11,7 @@ Delistd läuft auf Ihrem eigenen Rechner. Diese Seite beschreibt, was es speiche
 
 - Die Löschanfragen gehen von Ihrem E-Mail-Konto an die Broker. Antworten liest Delistd mit einem Login auf Ihr eigenes Postfach.
 - Opt-out-Formulare und Bestätigungslinks öffnen sich auf der eigenen Website des Brokers.
-- GitHub erhält eine Anfrage nach der öffentlichen Broker-Liste, wenn Sie ein Update anfordern. Ihre Angaben werden dabei nicht übermittelt.
+- GitHub erhält eine Anfrage nach der öffentlichen Broker-Liste, wenn Sie ein Update anfordern. Ihre Angaben werden dabei nicht übermittelt. Wenn Sie den Hinweis auf neue Listen einschalten (standardmäßig aus), fragt Delistd zusätzlich einmal am Tag nach.
 - Outlook.com-Konten melden sich direkt bei Microsoft an.
 - Nichts geht an das Delistd-Projekt. Es gibt kein Konto, keine Synchronisierung und keine Telemetrie.
 
@@ -32,7 +32,7 @@ Sie lauscht nur auf localhost und hat keinen Login. Sie weist Anfragen für ande
 
 ## Die Broker-Liste
 
-Die Liste bestimmt, wohin Ihre Daten gemailt werden. Ein Update wird geprüft, bevor es etwas ersetzt, und Delistd lehnt ein Update ab, bei dem mehr als 20 % der vorhandenen Broker ihre E-Mail-Adresse, ihren Opt-out-Link oder ihre Website geändert haben (oder hinzugefügt oder entfernt wurden), es sei denn, Sie übergeben `--force`. Nach einem Upgrade von Delistd hat die in die neue Version eingebaute Liste Vorrang vor einem älteren Download, bis Sie wieder aktualisieren.
+Updates sind signiert. Delistd lehnt Listen ab, die nicht mit seinem Schlüssel signiert sind, und diese Prüfung lässt sich nicht abschalten. Die Liste bestimmt, wohin Ihre Daten gemailt werden. Ein Update wird geprüft, bevor es etwas ersetzt, und Delistd lehnt ein Update ab, bei dem mehr als 20 % der vorhandenen Broker ihre E-Mail-Adresse, ihren Opt-out-Link oder ihre Website geändert haben (oder hinzugefügt oder entfernt wurden), es sei denn, Sie übergeben `--force`. Nach einem Upgrade von Delistd hat die in die neue Version eingebaute Liste Vorrang vor einem älteren Download, bis Sie wieder aktualisieren.
 
 ## Sendelimits
 

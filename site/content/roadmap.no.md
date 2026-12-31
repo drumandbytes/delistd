@@ -11,7 +11,7 @@ En stor utgivelse, fordi begge punktene under blir en del av [stabilitetskontrak
 
 **Meglerlisten som datautgivelse.** I dag er listen en YAML-fil som hentes fra hovedgrenen. Planen:
 
-- Meglerlisten, sjekklisten for sletting av kontoer og listen over personvernmyndigheter utgis som daterte, versjonerte, signerte utgivelser. YAML er fortsatt kilden bidragsytere redigerer; CI bygger en kompakt pakke av den.
+- Meglerlisten, sjekklisten for sletting av kontoer og listen over personvernmyndigheter utgis som daterte, versjonerte, signerte utgivelser. YAML er fortsatt kilden bidragsytere redigerer; prosjektets vedlikeholder signerer hver utgivelse på sin egen datamaskin.
 - Oppdatering blir til «hent den nye utgivelsen», med et notat om hva som har endret seg, og krever ikke lenger en ny appversjon.
 - Et valgfritt varsel om at det finnes en ny liste. Det er av som standard og spør én gang. Slår du det på, henter appen en liten fil høyst én gang i døgnet, og [personvernsiden](/no/privacy/) vil si det. Uten det kontaktes ingenting med mindre du trykker på oppdateringsknappen.
 

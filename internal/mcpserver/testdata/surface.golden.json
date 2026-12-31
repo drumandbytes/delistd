@@ -221,6 +221,77 @@
     }
   },
   {
+    "name": "check_list_update",
+    "description": "Ask GitHub whether newer lists of brokers, accounts and authorities are out, and what addresses and links they would change. Installs nothing: only the person can, with delistd update or in Settings.",
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
+    "inputSchema": {
+      "additionalProperties": false,
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "available": {
+          "type": "boolean"
+        },
+        "changes": {
+          "description": "Changed addresses and links, at most 100",
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "entry": {
+                "type": "string"
+              },
+              "field": {
+                "description": "Empty when the whole entry is added or removed",
+                "type": "string"
+              },
+              "list": {
+                "type": "string"
+              },
+              "now": {
+                "type": "string"
+              },
+              "was": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "list",
+              "entry",
+              "field",
+              "was",
+              "now"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "issued": {
+          "description": "Date of the release",
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        },
+        "total_changes": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "available",
+        "changes",
+        "total_changes"
+      ],
+      "type": "object"
+    }
+  },
+  {
     "name": "end_batch",
     "description": "Close all browser tabs and revoke the active batch authorization.",
     "annotations": {
@@ -330,6 +401,10 @@
         "name": {
           "type": "string"
         },
+        "newer_lists": {
+          "description": "True when the user turned on the notice and the last daily check found newer lists",
+          "type": "boolean"
+        },
         "pipeline": {
           "additionalProperties": {
             "type": "integer"
@@ -348,7 +423,8 @@
         "email_configured",
         "inbox_configured",
         "batch_active",
-        "demo"
+        "demo",
+        "newer_lists"
       ],
       "type": "object"
     }
