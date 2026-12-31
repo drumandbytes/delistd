@@ -858,7 +858,6 @@
  "{},{}+ Data Brokers": "{} {}+ брокери на данни",
  "· {} hidden - they only handle countries other than <a/>": "· {} скрити - те обработват само държави, различни от <a/>",
  "← Back to Action Needed": "← Обратно към „Нужно действие“",
- "An OS schedule installed under the old Eraser name is still set up, but the <a/> command is gone in {}.{}, so it no longer runs. Use <b>Schedule with my OS</b> below to replace it. Delistd {}.{} stops detecting it.": "План на ОС, инсталиран под старото име Eraser, все още е настроен, но командата <a/> вече не съществува във версия {}.{}, затова не се изпълнява. Използвайте <b>Планирайте чрез ОС</b> по-долу, за да го замените. Delistd {}.{} вече няма да го открива.",
  "Your data is in <a/>. Delistd {}.{} only looks in <b/>, so move it before upgrading: <c/>": "Данните ви са в <a/>. Delistd {}.{} търси само в <b/>, затова ги преместете преди надграждането: <c/>",
  "(what you marked when you searched a broker yourself)": "(какво сте отбелязали, когато сте търсили сами при брокер)",
  "all still-listed checks": "всички проверки „все още е в списъка“",

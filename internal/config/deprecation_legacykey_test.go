@@ -42,8 +42,8 @@ func TestLoadReencryptsLegacyKeyPassword(t *testing.T) {
 	if _, legacy, err := decryptSecretFlag(stored.Email.SMTP.Password); err != nil || legacy {
 		t.Errorf("saved value should open with the current key (legacy=%v err=%v)", legacy, err)
 	}
-	if _, err := os.Stat(p + ".1x.bak"); err == nil {
-		t.Error("a key re-seal is not a 1.x migration; no backup expected")
+	if _, err := os.Stat(p + ".bak"); err == nil {
+		t.Error("a key re-seal leaves no backup")
 	}
 	// next load: nothing legacy left
 	if out := stderrOf(t, func() { _, _ = Load(p) }); out != "" {

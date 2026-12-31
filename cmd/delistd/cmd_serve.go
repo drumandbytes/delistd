@@ -61,6 +61,9 @@ func runServeWithHosts(port int, listen string, allowedHostsRaw string) error {
 	var cfg *config.Config
 	if _, err := os.Stat(configPath); err == nil {
 		cfg, err = config.Load(configPath)
+		if errors.Is(err, config.ErrOldFormat) {
+			return err // the setup wizard would save over it
+		}
 		if err != nil {
 			fmt.Printf("⚠️  Config exists but failed to load: %v\n", err)
 			fmt.Println("The setup wizard will help you reconfigure.")

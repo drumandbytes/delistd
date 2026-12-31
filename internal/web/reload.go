@@ -49,7 +49,7 @@ func (s *Server) refreshConfig() {
 		return
 	}
 	s.config.Store(cfg)
-	s.cfgStamp = fileStamp(s.configPath) // Load may have migrated and rewritten the file
+	s.cfgStamp = fileStamp(s.configPath) // Load may have encrypted a password and rewritten the file
 }
 
 // saveConfig writes cfg and remembers the resulting file version, so the web

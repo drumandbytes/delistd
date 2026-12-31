@@ -858,7 +858,6 @@
  "{},{}+ Data Brokers": "{},{}+ sprostredkovateľov údajov",
  "· {} hidden - they only handle countries other than <a/>": "· {} skrytých – spracúvajú iba iné krajiny ako <a/>",
  "← Back to Action Needed": "← Späť na Vyžaduje akciu",
- "An OS schedule installed under the old Eraser name is still set up, but the <a/> command is gone in {}.{}, so it no longer runs. Use <b>Schedule with my OS</b> below to replace it. Delistd {}.{} stops detecting it.": "Plán OS nainštalovaný pod starým názvom Eraser je stále nastavený, ale príkaz <a/> vo verzii {}.{} už neexistuje, takže sa nespúšťa. Nahraďte ho pomocou <b>Naplánovať v mojom OS</b> nižšie. Delistd {}.{} ho prestane rozpoznávať.",
  "Your data is in <a/>. Delistd {}.{} only looks in <b/>, so move it before upgrading: <c/>": "Vaše dáta sú v <a/>. Delistd {}.{} hľadá iba v <b/>, preto ich pred aktualizáciou presuňte: <c/>",
  "(what you marked when you searched a broker yourself)": "(čo ste označili, keď ste u sprostredkovateľa hľadali sami)",
  "all still-listed checks": "všetky kontroly „stále uvedené“",

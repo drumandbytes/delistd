@@ -858,7 +858,6 @@
  "{},{}+ Data Brokers": "{},{}+ Broker Data",
  "· {} hidden - they only handle countries other than <a/>": "· {} disembunyikan - ia hanya mengendalikan negara selain <a/>",
  "← Back to Action Needed": "← Kembali ke Tindakan Diperlukan",
- "An OS schedule installed under the old Eraser name is still set up, but the <a/> command is gone in {}.{}, so it no longer runs. Use <b>Schedule with my OS</b> below to replace it. Delistd {}.{} stops detecting it.": "Jadual OS yang dipasang di bawah nama lama Eraser masih ditetapkan, tetapi arahan <a/> telah dibuang dalam {}.{}, jadi ia tidak lagi berjalan. Gunakan <b>Jadualkan dengan OS saya</b> di bawah untuk menggantikannya. Delistd {}.{} tidak lagi mengesannya.",
  "Your data is in <a/>. Delistd {}.{} only looks in <b/>, so move it before upgrading: <c/>": "Data anda berada di <a/>. Delistd {}.{} hanya mencari di <b/>, jadi alihkannya sebelum menaik taraf: <c/>",
  "(what you marked when you searched a broker yourself)": "(apa yang anda tandakan semasa anda sendiri mencari di laman broker)",
  "all still-listed checks": "semua semakan “masih disenaraikan”",

@@ -20,10 +20,11 @@ func writeTestConfig(t *testing.T, body string) string {
 }
 
 const minimalConfig = `
-profile:
-  first_name: Test
-  last_name: User
-  email: test@example.com
+profiles:
+  - id: default
+    first_name: Test
+    last_name: User
+    email: test@example.com
 email:
   provider: smtp
   from: test@example.com
@@ -312,13 +313,14 @@ func TestLoadFillsInboxServerFromProviderPreset(t *testing.T) {
 	}
 }
 
-// A pre-0.11 config: legacy profile: block, provider: smtp, explicit use_tls,
-// inbox provider without server, and since-removed pipeline keys.
-const legacyConfig = `
-profile:
-  first_name: Jane
-  last_name: Doe
-  email: jane@example.org
+// Keys since removed (provider: smtp, pipeline.auto_*), explicit use_tls and an
+// inbox provider without a server.
+const olderConfig = `
+profiles:
+  - id: default
+    first_name: Jane
+    last_name: Doe
+    email: jane@example.org
 email:
   provider: smtp
   from: jane@example.org
@@ -343,8 +345,8 @@ pipeline:
   browser_timeout_sec: 30
 `
 
-func TestLegacyConfigLoadsAndSavesInCurrentFormat(t *testing.T) {
-	cfg, err := Load(writeTestConfig(t, legacyConfig))
+func TestOlderConfigLoadsAndSavesInCurrentFormat(t *testing.T) {
+	cfg, err := Load(writeTestConfig(t, olderConfig))
 	if err != nil {
 		t.Fatalf("Load: %v", err)
 	}
@@ -352,7 +354,7 @@ func TestLegacyConfigLoadsAndSavesInCurrentFormat(t *testing.T) {
 		t.Fatalf("Validate: %v", err)
 	}
 	if p := cfg.PrimaryProfile(); p.ID != DefaultProfileID || p.FirstName != "Jane" || len(cfg.Profiles) != 1 {
-		t.Fatalf("legacy profile: not moved into profiles: %+v", cfg.Profiles)
+		t.Fatalf("profiles = %+v", cfg.Profiles)
 	}
 	if cfg.Inbox.Server != "imap.gmail.com" || !cfg.Email.SMTP.TLS() {
 		t.Fatalf("inbox/tls defaults lost: %+v %+v", cfg.Inbox, cfg.Email.SMTP)
@@ -363,7 +365,7 @@ func TestLegacyConfigLoadsAndSavesInCurrentFormat(t *testing.T) {
 		t.Fatalf("Save: %v", err)
 	}
 	raw, _ := os.ReadFile(path)
-	for _, gone := range []string{"\nprofile:", "auto_confirm", "auto_fill_forms", "dry_run", "regions"} {
+	for _, gone := range []string{"provider: smtp", "auto_confirm", "auto_fill_forms", "dry_run", "regions"} {
 		if strings.Contains(string(raw), gone) {
 			t.Errorf("saved config still has %q:\n%s", gone, raw)
 		}

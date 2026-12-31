@@ -858,7 +858,6 @@
  "{},{}+ Data Brokers": "{}.{}+ Databrokers",
  "· {} hidden - they only handle countries other than <a/>": "· {} verborgen - ze verwerken alleen andere landen dan <a/>",
  "← Back to Action Needed": "← Terug naar Actie vereist",
- "An OS schedule installed under the old Eraser name is still set up, but the <a/> command is gone in {}.{}, so it no longer runs. Use <b>Schedule with my OS</b> below to replace it. Delistd {}.{} stops detecting it.": "Een besturingssysteemplanning die onder de oude naam Eraser is geïnstalleerd, staat nog ingesteld, maar het commando <a/> is verdwenen in {}.{}, dus het draait niet meer. Gebruik hieronder <b>Plannen met mijn besturingssysteem</b> om die te vervangen. Delistd {}.{} detecteert het niet meer.",
  "Your data is in <a/>. Delistd {}.{} only looks in <b/>, so move it before upgrading: <c/>": "Uw gegevens staan in <a/>. Delistd {}.{} kijkt alleen in <b/>, dus verplaats ze vóór het upgraden: <c/>",
  "(what you marked when you searched a broker yourself)": "(wat u hebt gemarkeerd toen u zelf bij een broker zocht)",
  "all still-listed checks": "alle controles ‘nog vermeld’",

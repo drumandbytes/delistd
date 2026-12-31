@@ -858,7 +858,6 @@
  "{},{}+ Data Brokers": "{} {}+ datu brokeri",
  "· {} hidden - they only handle countries other than <a/>": "· {} paslēpti - tie apstrādā tikai citas valstis, nevis <a/>",
  "← Back to Action Needed": "← Atpakaļ uz Nepieciešamo darbību",
- "An OS schedule installed under the old Eraser name is still set up, but the <a/> command is gone in {}.{}, so it no longer runs. Use <b>Schedule with my OS</b> below to replace it. Delistd {}.{} stops detecting it.": "Ar veco nosaukumu Eraser instalētais OS plānojums joprojām ir iestatīts, taču komanda <a/> versijā {}.{} ir noņemta, tāpēc tas vairs nedarbojas. Izmantojiet tālāk esošo <b>Plānot ar manu OS</b>, lai to aizstātu. Delistd {}.{} to vairs neatpazīs.",
  "Your data is in <a/>. Delistd {}.{} only looks in <b/>, so move it before upgrading: <c/>": "Jūsu dati atrodas <a/>. Delistd {}.{} meklē tikai <b/>, tāpēc pirms jaunināšanas pārvietojiet tos: <c/>",
  "(what you marked when you searched a broker yourself)": "(ko atzīmējāt, kad paši meklējāt pie brokera)",
  "all still-listed checks": "visas pārbaudes „joprojām atrodams”",

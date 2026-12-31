@@ -858,7 +858,6 @@
  "{},{}+ Data Brokers": "{}.{} data brokers",
  "· {} hidden - they only handle countries other than <a/>": "· {} ocultos – eles só tratam de países diferentes de <a/>",
  "← Back to Action Needed": "← Voltar para Ação necessária",
- "An OS schedule installed under the old Eraser name is still set up, but the <a/> command is gone in {}.{}, so it no longer runs. Use <b>Schedule with my OS</b> below to replace it. Delistd {}.{} stops detecting it.": "Um agendamento do SO instalado com o nome antigo Eraser ainda está configurado, mas o comando <a/> não existe mais na versão {}.{}, então ele não é mais executado. Use <b>Agendar com o meu SO</b> abaixo para substituí-lo. O Delistd {}.{} deixa de detectá-lo.",
  "Your data is in <a/>. Delistd {}.{} only looks in <b/>, so move it before upgrading: <c/>": "Seus dados estão em <a/>. O Delistd {}.{} só procura em <b/>, então mova-os antes de atualizar: <c/>",
  "(what you marked when you searched a broker yourself)": "(o que você marcou ao pesquisar por conta própria em um broker)",
  "all still-listed checks": "todas as verificações de “ainda consta”",

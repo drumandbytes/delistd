@@ -76,7 +76,7 @@ The file is YAML. Unknown keys are ignored, so a newer config still loads on an 
 | `social.categories` | Categories the default checklist views show (empty = all) |
 | `social.email` | Allow the account deletion email composer (default off) |
 
-Mail passwords are stored encrypted (`enc:v1:...`); see [security.md](security.md). A config from 1.x is migrated on first load; see [stability.md](stability.md).
+Mail passwords are stored encrypted (`enc:v1:...`); see [security.md](security.md). A password you write into the file by hand is encrypted the next time a command that uses it runs; the original stays as `config.yaml.bak` with its passwords blanked. A config from 1.x is no longer read; see [upgrading-to-4.0.md](upgrading-to-4.0.md#1x-config-files).
 
 ### Timeouts and limits
 

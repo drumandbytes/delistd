@@ -86,8 +86,8 @@ func checkFilePermissions(path string) error {
 	return nil
 }
 
-// Load reads and decrypts the config at path, fills the defaults and upgrades
-// a 1.x file in place (migrate.go).
+// Load reads and decrypts the config at path, fills the defaults and encrypts
+// a plain-text password on disk (seal.go).
 func Load(path string) (*Config, error) { return load(path, true) }
 
 // LoadWithoutPasswords is Load for commands that never log in to a mail
@@ -110,10 +110,16 @@ func load(path string, decrypt bool) (*Config, error) {
 		return nil, fmt.Errorf("failed to parse config file: %w", err)
 	}
 
+	if err := checkFormat(raw, &cfg); err != nil {
+		return nil, err
+	}
+
 	cfg.applyDefaults()
+	cfg.normalizeCountries()
 	plaintext, legacyKey := cfg.decryptPasswords(decrypt)
-	saved := migrateFrom1x(path, raw, &cfg, plaintext, decrypt)
-	if legacyKey && !saved && !reencryptLegacy(path, raw, &cfg) {
+	if plaintext && decrypt {
+		sealPlaintext(path, raw, &cfg)
+	} else if legacyKey && !reencryptLegacy(path, raw, &cfg) {
 		deprecate.Warn(os.Stderr, "legacy-key", deprecate.LegacyKey)
 	}
 	cfg.applyInboxDefaults()

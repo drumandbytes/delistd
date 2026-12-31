@@ -858,7 +858,6 @@
  "{},{}+ Data Brokers": "{}.{}+ gagnamiðlarar",
  "· {} hidden - they only handle countries other than <a/>": "· {} faldir - þeir sinna aðeins öðrum löndum en <a/>",
  "← Back to Action Needed": "← Til baka í Aðgerða þörf",
- "An OS schedule installed under the old Eraser name is still set up, but the <a/> command is gone in {}.{}, so it no longer runs. Use <b>Schedule with my OS</b> below to replace it. Delistd {}.{} stops detecting it.": "Tímasetning stýrikerfis sem var sett upp undir gamla nafninu Eraser er enn til staðar, en skipunin <a/> er horfin í {}.{}, svo hún keyrir ekki lengur. Notaðu <b>Tímasetja með stýrikerfinu mínu</b> hér að neðan til að skipta henni út. Delistd {}.{} greinir hana ekki lengur.",
  "Your data is in <a/>. Delistd {}.{} only looks in <b/>, so move it before upgrading: <c/>": "Gögnin þín eru í <a/>. Delistd {}.{} leitar aðeins í <b/>, svo færðu þau áður en þú uppfærir: <c/>",
  "(what you marked when you searched a broker yourself)": "(það sem þú merktir eftir eigin leit hjá gagnamiðlara)",
  "all still-listed checks": "allar athuganir „enn á skrá“",
