@@ -17,7 +17,7 @@
     <section class="card mt-6 p-6" aria-labelledby="pipeline-results-heading">
         <nav class="pipeline-tabs" aria-label="Pipeline views">
             <a class="btn {{if eq .Filter.View "actions"}}btn-primary{{else}}btn-secondary{{end}}" {{if eq .Filter.View "actions"}}aria-current="page"{{end}}
-               href="{{.ActionsURL}}" hx-get="{{.ActionsURL}}" hx-target="#pipeline-content" hx-swap="outerHTML" hx-push-url="true" hx-sync="#pipeline-content:replace">Action Required</a>
+               href="{{.ActionsURL}}" hx-get="{{.ActionsURL}}" hx-target="#pipeline-content" hx-swap="outerHTML" hx-push-url="true" hx-sync="#pipeline-content:replace">Needs you</a>
             <a class="btn {{if eq .Filter.View "responses"}}btn-primary{{else}}btn-secondary{{end}}" {{if eq .Filter.View "responses"}}aria-current="page"{{end}}
                href="{{.ResponsesURL}}" hx-get="{{.ResponsesURL}}" hx-target="#pipeline-content" hx-swap="outerHTML" hx-push-url="true" hx-sync="#pipeline-content:replace">Responses</a>
             <a class="btn {{if eq .Filter.View "requests"}}btn-primary{{else}}btn-secondary{{end}}" {{if eq .Filter.View "requests"}}aria-current="page"{{end}}
@@ -42,9 +42,9 @@
                     <option value="">All types</option>
                     <option value="form_required" {{if eq .Filter.Type "form_required"}}selected{{end}}>Form Required</option>
                     <option value="confirmation_required" {{if eq .Filter.Type "confirmation_required"}}selected{{end}}>Confirmation Required</option>
-                    <option value="success" {{if eq .Filter.Type "success"}}selected{{end}}>Deletion Confirmed</option>
-                    <option value="no_data_held" {{if eq .Filter.Type "no_data_held"}}selected{{end}}>No data held</option>
-                    <option value="rejected" {{if eq .Filter.Type "rejected"}}selected{{end}}>Rejected</option>
+                    <option value="success" {{if eq .Filter.Type "success"}}selected{{end}}>Confirmed removal</option>
+                    <option value="no_data_held" {{if eq .Filter.Type "no_data_held"}}selected{{end}}>Holds nothing about you</option>
+                    <option value="rejected" {{if eq .Filter.Type "rejected"}}selected{{end}}>Refused</option>
                     <option value="pending" {{if eq .Filter.Type "pending"}}selected{{end}}>Processing</option>
                     <option value="bounced" {{if eq .Filter.Type "bounced"}}selected{{end}}>Bounced</option>
                     <option value="unknown" {{if eq .Filter.Type "unknown"}}selected{{end}}>Unknown</option>
@@ -56,16 +56,15 @@
                 <label for="pipeline-status" class="note-xs">Request status</label>
                 <select id="pipeline-status" name="status" class="form-input">
                     <option value="">All statuses</option>
-                    <option value="email_sent" {{if eq .Filter.Status "email_sent"}}selected{{end}}>Email sent</option>
-                    <option value="awaiting_response" {{if eq .Filter.Status "awaiting_response"}}selected{{end}}>Awaiting response</option>
+                    <option value="awaiting_response" {{if or (eq .Filter.Status "awaiting_response") (eq .Filter.Status "email_sent")}}selected{{end}}>Waiting for a reply</option>
                     <option value="form_required" {{if eq .Filter.Status "form_required"}}selected{{end}}>Form required</option>
                     <option value="form_filled" {{if eq .Filter.Status "form_filled"}}selected{{end}}>Form filled</option>
                     <option value="awaiting_captcha" {{if eq .Filter.Status "awaiting_captcha"}}selected{{end}}>Awaiting CAPTCHA</option>
                     <option value="captcha_solved" {{if eq .Filter.Status "captcha_solved"}}selected{{end}}>CAPTCHA solved</option>
                     <option value="awaiting_confirmation" {{if eq .Filter.Status "awaiting_confirmation"}}selected{{end}}>Awaiting confirmation</option>
-                    <option value="confirmed" {{if eq .Filter.Status "confirmed"}}selected{{end}}>Confirmed</option>
-                    <option value="no_data_held" {{if eq .Filter.Status "no_data_held"}}selected{{end}}>No data held</option>
-                    <option value="rejected" {{if eq .Filter.Status "rejected"}}selected{{end}}>Rejected</option>
+                    <option value="confirmed" {{if eq .Filter.Status "confirmed"}}selected{{end}}>Confirmed removal</option>
+                    <option value="no_data_held" {{if eq .Filter.Status "no_data_held"}}selected{{end}}>Holds nothing about you</option>
+                    <option value="rejected" {{if eq .Filter.Status "rejected"}}selected{{end}}>Refused</option>
                     <option value="failed" {{if eq .Filter.Status "failed"}}selected{{end}}>Failed</option>
                 </select>
             </div>

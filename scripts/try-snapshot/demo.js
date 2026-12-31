@@ -113,7 +113,7 @@
 
   // Tour
   var steps = [
-    { page: '', sel: 'ul.figures' },
+    { page: '', sel: '#home' },
     { page: 'brokers/', sel: '#broker-filters', wait: true },
     { page: 'pipeline/', sel: '#pipeline-content' },
     { page: 'tasks/', sel: '#items-list' },

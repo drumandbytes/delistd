@@ -14,14 +14,6 @@ import (
 	"github.com/drumandbytes/delistd/internal/history"
 )
 
-// Stats are the dashboard's headline numbers.
-type Stats struct {
-	TotalBrokers int
-	Sent         int
-	Failed       int
-	Pending      int
-}
-
 // BrokerWithStatus is a broker plus what the active profile's history says
 // about it.
 type BrokerWithStatus struct {
@@ -33,6 +25,7 @@ type BrokerWithStatus struct {
 	ManualMode bool // send_mode is manual: rows offer "Email" and "Mark sent" instead of "Send"
 	Waiting    bool // emailed within its resend wait: the row offers no Send
 	lastSentAt time.Time
+	dueAt      time.Time // when Waiting ends
 
 	// "Check if listed": only for people-search and background-check brokers
 	// the profile has contacted. CheckLink is built per render from the
@@ -152,6 +145,9 @@ func (s *Server) listBrokersWith(cfg *config.Config, profileID string, q brokerQ
 			}
 		}
 		row.Waiting = !history.MatchesFilter("eligible", st, now, recheck)
+		if row.Waiting {
+			row.dueAt = history.ResendDue(st, recheck)
+		}
 		if !history.MatchesFilter(status, st, now, recheck) {
 			continue
 		}
@@ -168,6 +164,16 @@ func (s *Server) listBrokersWith(cfg *config.Config, profileID string, q brokerQ
 		out = append(out, row)
 	}
 	return out
+}
+
+// reachable counts the brokers a bulk send can email.
+func reachable(rows []BrokerWithStatus) (n int) {
+	for _, b := range rows {
+		if !b.Excluded && strings.TrimSpace(b.Email) != "" {
+			n++
+		}
+	}
+	return n
 }
 
 // brokerFor is the broker with id as the active profile may contact it, or nil.
@@ -255,26 +261,6 @@ func (s *Server) categoryFilters() []string {
 
 func (s *Server) getUniqueRegions() []string {
 	return s.uniqueValues(func(b broker.Broker) string { return b.Region })
-}
-
-func (s *Server) getStats(profileID string) Stats {
-	st := Stats{TotalBrokers: s.brokerTotal()}
-	var requests int // also holds unconfirmed sends, which are not pending
-	if s.historyStore != nil {
-		if total, sent, failed, err := s.historyStore.GetStats(profileID); err == nil {
-			requests, st.Sent, st.Failed = total, sent, failed
-		}
-	}
-	st.Pending = max(st.TotalBrokers-requests, 0)
-	return st
-}
-
-func (s *Server) getRecentHistory(profileID string, limit int) []history.Record {
-	if s.historyStore == nil {
-		return nil
-	}
-	records, _ := s.historyStore.GetRecentRequests(profileID, limit)
-	return records
 }
 
 // listingCounts counts brokers whose newest check is "listed" and newer than

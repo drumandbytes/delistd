@@ -69,7 +69,7 @@ func TestCSPHasNoInlineScript(t *testing.T) {
 	}
 }
 
-// A row action on the Action Needed page drops the row and fires tasks-changed;
+// A row action on the "Needs you" page drops the row and fires tasks-changed;
 // #tasks-live then refetches /tasks, so counts, pills and the empty state follow.
 func TestTasksPageRefreshesAfterRowAction(t *testing.T) {
 	s := smokeServer(t)

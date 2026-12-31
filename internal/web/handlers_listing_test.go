@@ -198,7 +198,7 @@ func TestListingFlowMakesNoOutboundRequestOrLog(t *testing.T) {
 	}
 }
 
-func TestDashboardListingLines(t *testing.T) {
+func TestHomeListingLines(t *testing.T) {
 	s := listingServer(t)
 	if p := do(t, s, http.MethodGet, "/", false).Body.String(); strings.Contains(p, "Not found when checked") {
 		t.Error("lines shown before any check")
@@ -206,8 +206,8 @@ func TestDashboardListingLines(t *testing.T) {
 	sendRecord(t, s, "default", "spokeo", time.Now().Add(-40*24*time.Hour))
 	_ = s.historyStore.AddListingCheck("default", "spokeo", history.CheckListed, "")
 	p := do(t, s, http.MethodGet, "/", false).Body.String()
-	if !strings.Contains(p, "Listed again") || !strings.Contains(p, "Not found when checked") {
-		t.Error("lines missing after a check")
+	if !strings.Contains(p, "Listed again") || strings.Contains(p, "Not found when checked") {
+		t.Error("want the line with a count, and only that one")
 	}
 }
 

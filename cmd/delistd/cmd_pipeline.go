@@ -80,7 +80,7 @@ func runPipelineStatus(cfg *config.Config, profileID string, store *history.Stor
 	tasks, err := store.GetPendingTasks(profileID, "", "pending")
 	if err == nil && len(tasks) > 0 {
 		fmt.Println()
-		fmt.Println("🎯 Action Required:")
+		fmt.Println("🎯 Needs you:")
 		for _, task := range tasks {
 			fmt.Printf("  • %s [%s] - %s\n", task.BrokerName, task.TaskType, task.FormURL)
 		}

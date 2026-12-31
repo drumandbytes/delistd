@@ -41,6 +41,7 @@ func (s *Server) handleAPIBrokers(w http.ResponseWriter, r *http.Request) {
 		"CountryHidden": hidden,
 		"Country":       country,
 		"Filtered":      len(brokers),
+		"Reachable":     reachable(brokers),
 		"Total":         s.brokerTotal(),
 		"ShowExcluded":  q.ShowExcluded,
 	})
@@ -366,8 +367,8 @@ func (s *Server) scanInbox(w http.ResponseWriter, r *http.Request, opt inbox.Sca
 				<div>Form required: <span class="font-semibold">%d</span></div>
 				<div>Confirm required: <span class="font-semibold">%d</span></div>
 				<div>Pending: <span class="font-semibold">%d</span></div>
-				<div>Rejected: <span class="font-semibold">%d</span></div>
-				<div>No data held: <span class="font-semibold">%d</span></div>
+				<div>Refused: <span class="font-semibold">%d</span></div>
+				<div>Holds nothing about you: <span class="font-semibold">%d</span></div>
 				<div>Unknown: <span class="font-semibold">%d</span></div>
 			</div>
 			<p class="mt-2 text-sm">
@@ -418,8 +419,8 @@ func (s *Server) handleAPIReclassify(w http.ResponseWriter, r *http.Request) {
 			</div>
 			<div class="mt-2 text-sm grid grid-cols-3 gap-2">
 				<div>Pending: <span class="font-semibold">%d</span></div>
-				<div>Rejected: <span class="font-semibold">%d</span></div>
-				<div>No data held: <span class="font-semibold">%d</span></div>
+				<div>Refused: <span class="font-semibold">%d</span></div>
+				<div>Holds nothing about you: <span class="font-semibold">%d</span></div>
 				<div>Success: <span class="font-semibold">%d</span></div>
 				<div>Form required: <span class="font-semibold">%d</span></div>
 				<div>Confirm required: <span class="font-semibold">%d</span></div>

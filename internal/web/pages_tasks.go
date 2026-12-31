@@ -14,7 +14,7 @@ import (
 	"github.com/go-chi/chi/v5"
 )
 
-// The "forms" routes predate the unified Action Needed page; the list moved
+// The "forms" routes predate the unified "Needs you" page; the list moved
 // to /tasks and the two actions now set the pipeline stage.
 func (s *Server) handleForms(w http.ResponseWriter, r *http.Request) {
 	http.Redirect(w, r, "/tasks", http.StatusFound)
@@ -44,7 +44,7 @@ func (s *Server) settleForm(w http.ResponseWriter, r *http.Request, stage histor
 	http.Redirect(w, r, "/tasks", http.StatusFound)
 }
 
-// tasksChanged answers a row action from the Action Needed page: the row is
+// tasksChanged answers a row action from the "Needs you" page: the row is
 // dropped (empty swap) and the HX-Trigger makes #tasks-live refetch its counts,
 // filter pills and empty state (tasks.html).
 func tasksChanged(w http.ResponseWriter) {
@@ -114,7 +114,7 @@ func (s *Server) handleTasks(w http.ResponseWriter, r *http.Request) {
 	items, cut := limitItems(items, limit)
 	completedCount := completedTasks + filled
 	s.renderWithCSRF(w, r, "tasks.html", map[string]interface{}{
-		"Title":      "Action Needed",
+		"Title":      "Needs you",
 		"HowTo":      taskHowTo,
 		"Items":      items,
 		"HasPending": hasPending,
@@ -201,7 +201,7 @@ func (s *Server) handleTaskSkip(w http.ResponseWriter, r *http.Request) {
 	s.finishTask(w, r, "skipped")
 }
 
-// finishTask records the outcome. A row on the Action Needed page (HTMX) gets
+// finishTask records the outcome. A row on the "Needs you" page (HTMX) gets
 // tasksChanged; the detail and helper forms are sent on to the helper page.
 // Failures answer with a small HTML fragment, since HTMX swaps the response
 // into the page.

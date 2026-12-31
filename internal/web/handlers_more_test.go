@@ -324,8 +324,8 @@ func TestRenderUnknownTemplates(t *testing.T) {
 	if rec.Code != http.StatusInternalServerError {
 		t.Errorf("renderWithCSRF: %d", rec.Code)
 	}
-	if got := s.getRecentHistory("default", 5); got != nil {
-		t.Errorf("getRecentHistory without a db = %v", got)
+	if got := s.latest("default", 5); got != nil {
+		t.Errorf("latest without a db = %v", got)
 	}
 }
 
