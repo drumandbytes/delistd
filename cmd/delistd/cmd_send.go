@@ -16,7 +16,6 @@ import (
 
 	"github.com/drumandbytes/delistd/internal/broker"
 	"github.com/drumandbytes/delistd/internal/config"
-	"github.com/drumandbytes/delistd/internal/deprecate"
 	"github.com/drumandbytes/delistd/internal/email"
 	"github.com/drumandbytes/delistd/internal/history"
 	"github.com/drumandbytes/delistd/internal/schedule"
@@ -129,7 +128,6 @@ func profileBrokers(cfg *config.Config, activeProfile config.NamedProfile) ([]br
 		return nil, fmt.Errorf("unknown broker ID(s): %s", strings.Join(unknown, ", "))
 	}
 
-	deprecate.CheckRegions(os.Stderr, regions)
 	excluded := append(append([]string{}, cfg.Options.ExcludedBrokers...), excludedIDs...)
 	brokers := brokerDB.Select(brokerIDs, regions, categories, excluded, cfg.SkippedCategories(categories, brokerIDs))
 	// --region is an exact filter; without it options.regions scopes the list

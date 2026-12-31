@@ -18,7 +18,6 @@ import (
 	"github.com/drumandbytes/delistd/internal/config"
 	"github.com/drumandbytes/delistd/internal/country"
 	"github.com/drumandbytes/delistd/internal/datadir"
-	"github.com/drumandbytes/delistd/internal/deprecate"
 	"github.com/drumandbytes/delistd/internal/schedule"
 	emaTemplate "github.com/drumandbytes/delistd/internal/template"
 )
@@ -286,7 +285,7 @@ type scopeChoice struct {
 func scopeChoices(cfg *config.Config) []scopeChoice {
 	current := ""
 	if cfg != nil {
-		current = strings.ToLower(strings.Join(cfg.Options.Regions, ","))
+		current = strings.Join(broker.ScopeRegions(cfg.Options.Regions), ",")
 	}
 	out := []scopeChoice{
 		{Value: "", Label: "Every broker in the list"},
@@ -509,7 +508,6 @@ func (s *Server) renderSettings(w http.ResponseWriter, r *http.Request, extra ma
 		"Browser":     browserSettingsView(cfg),
 	}
 	data["LegacyDataDir"] = datadir.IsLegacy(s.dataDir)
-	data["GlobalRegions"] = cfg != nil && deprecate.GlobalWithOthers(cfg.Options.Regions)
 	data["InboxFolders"], data["InboxAutoArchive"] = inboxFolderFields(cfg)
 	if cfg != nil {
 		data["SocialOn"], data["SocialCategories"] = cfg.Social.On(), socialCategoryChoices(cfg.Social)

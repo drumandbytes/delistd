@@ -859,7 +859,6 @@
  "· {} hidden - they only handle countries other than <a/>": "· {} مخفي - يتعاملون فقط مع دول غير <a/>",
  "← Back to Action Needed": "← العودة إلى إجراء مطلوب",
  "An OS schedule installed under the old Eraser name is still set up, but the <a/> command is gone in {}.{}, so it no longer runs. Use <b>Schedule with my OS</b> below to replace it. Delistd {}.{} stops detecting it.": "لا تزال جدولة نظام التشغيل المثبّتة باسم Eraser القديم قائمة، لكن الأمر <a/> لم يعد موجودًا في {}.{}، لذا لم يعد يعمل. استخدم <b>الجدولة عبر نظام التشغيل</b> أدناه لاستبدالها. لن يعود Delistd {}.{} يكتشفها.",
- "Global is checked together with other regions, which today reaches every broker. In Delistd {}.{} global stops matching every broker, so EU plus global will behave like EU only. Uncheck global if you meant only EU. Global brokers are already included for any region set.": "يُحدَّد global مع مناطق أخرى، وهذا يشمل اليوم كل الوسطاء. في Delistd {}.{} لن يطابق global كل الوسطاء، فيصبح الاتحاد الأوروبي مع global مثل الاتحاد الأوروبي وحده. ألغِ تحديد global إذا كنتم تقصدون الاتحاد الأوروبي فقط. الوسطاء العالميون مشمولون أصلًا لأي مجموعة مناطق.",
  "Your data is in <a/>. Delistd {}.{} only looks in <b/>, so move it before upgrading: <c/>": "بياناتكم موجودة في <a/>. لا يبحث Delistd {}.{} إلا في <b/>، لذا انقلوها قبل الترقية: <c/>",
  "(what you marked when you searched a broker yourself)": "(ما وضعتَ عليه علامة عند البحث بنفسك لدى وسيط)",
  "all still-listed checks": "جميع عمليات التحقق من «لا يزال مدرجًا»",
