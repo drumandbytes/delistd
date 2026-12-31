@@ -203,7 +203,7 @@ func reportFill(store *history.Store, db *broker.BrokerDatabase, profile config.
 	}
 
 	switch {
-	case result.CaptchaFound:
+	case result.CaptchaFound && !result.SubmitAttempted: // solved during --wait and sent: nothing left to do
 		fmt.Printf("       🤖 CAPTCHA detected: %s\n", result.CaptchaType)
 		// the helper page copies these into the form by hand
 		profileJSON, _ := json.Marshal(map[string]string{
