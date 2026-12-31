@@ -7,15 +7,20 @@
 package evidence
 
 import (
+	"bytes"
+	"encoding/json"
+	"errors"
 	"fmt"
-	"github.com/drumandbytes/delistd/internal/country"
 	"html/template"
+	"io"
+	"iter"
 	"slices"
 	"strings"
 	"time"
 
 	"github.com/drumandbytes/delistd/internal/broker"
 	"github.com/drumandbytes/delistd/internal/config"
+	"github.com/drumandbytes/delistd/internal/country"
 	"github.com/drumandbytes/delistd/internal/dpa"
 	"github.com/drumandbytes/delistd/internal/history"
 	emailtmpl "github.com/drumandbytes/delistd/internal/template"
@@ -77,6 +82,24 @@ type RequestEvidence struct {
 	Error           string    `json:"error,omitempty"`
 	RenderedSubject string    `json:"reconstructed_subject,omitempty"`
 	RenderedBody    string    `json:"reconstructed_body,omitempty"`
+
+	letter func() (*emailtmpl.Email, error) // rebuilds the email; nil when the broker is gone from the list
+}
+
+// WithLetters returns the broker with its emails rebuilt. Build leaves them out:
+// they are most of a report's size, and only the export shows them.
+func (b BrokerEvidence) WithLetters() BrokerEvidence {
+	b.Requests = slices.Clone(b.Requests)
+	for i := range b.Requests {
+		q := &b.Requests[i]
+		if q.letter == nil {
+			continue
+		}
+		if email, err := q.letter(); err == nil {
+			q.RenderedSubject, q.RenderedBody = email.Subject, email.Body
+		}
+	}
+	return b
 }
 
 type ResponseEvidence struct {
@@ -257,23 +280,18 @@ func Build(
 				Error:      req.Error,
 			}
 			if b != nil {
-				// A plain "gdpr" record predates localized letters: it was sent in English.
-				eb := *b
-				eb.Language = ""
-				at := req.SentAt
+				at, original := req.SentAt, lastOriginal
 				if at.IsZero() {
 					at = now
 				}
-				var email *emailtmpl.Email
-				var err error
-				if history.IsFollowUp(req.Template) {
-					email, err = engine.RenderFollowUpAt(req.Template, profile, eb, lastOriginal, at, req.Minimal)
-				} else {
-					email, err = engine.RenderAt(req.Template, profile, eb, at, req.Minimal)
-				}
-				if err == nil {
-					re.RenderedSubject = email.Subject
-					re.RenderedBody = email.Body
+				re.letter = func() (*emailtmpl.Email, error) {
+					// A plain "gdpr" record predates localized letters: it was sent in English.
+					eb := *b
+					eb.Language = ""
+					if history.IsFollowUp(req.Template) {
+						return engine.RenderFollowUpAt(req.Template, profile, eb, original, at, req.Minimal)
+					}
+					return engine.RenderAt(req.Template, profile, eb, at, req.Minimal)
 				}
 			}
 			be.Requests = append(be.Requests, re)
@@ -384,22 +402,63 @@ func joinAddress(p config.Profile) string {
 	return strings.Join(parts, ", ")
 }
 
-// RenderHTML renders the printable report.
-func RenderHTML(report EvidenceReport) ([]byte, error) {
-	t, err := template.New("evidence").Funcs(template.FuncMap{
-		"date":     func(t time.Time) string { return t.Format("2 January 2006") },
-		"datetime": func(t time.Time) string { return t.Format("2 January 2006, 15:04 MST") },
-		"pct":      func(f float64) string { return fmt.Sprintf("%.0f%%", f*100) },
-		"nonzero":  func(t time.Time) bool { return !t.IsZero() },
-	}).Parse(evidenceHTMLTemplate)
+var htmlReport = template.Must(template.New("evidence").Funcs(template.FuncMap{
+	"date":     func(t time.Time) string { return t.Format("2 January 2006") },
+	"datetime": func(t time.Time) string { return t.Format("2 January 2006, 15:04 MST") },
+	"pct":      func(f float64) string { return fmt.Sprintf("%.0f%%", f*100) },
+	"nonzero":  func(t time.Time) bool { return !t.IsZero() },
+}).Parse(evidenceHTMLTemplate))
+
+// WriteHTML writes the printable report. Each broker's emails are rebuilt as
+// it is written, so years of history never sit in memory as text.
+func WriteHTML(w io.Writer, report EvidenceReport) error {
+	return htmlReport.Execute(w, struct {
+		EvidenceReport
+		Brokers iter.Seq[BrokerEvidence]
+	}{report, func(yield func(BrokerEvidence) bool) {
+		for _, b := range report.Brokers {
+			if !yield(b.WithLetters()) {
+				return
+			}
+		}
+	}})
+}
+
+// WriteJSON writes the report as indented JSON, one broker at a time.
+func WriteJSON(w io.Writer, report EvidenceReport) error {
+	brokers := report.Brokers
+	report.Brokers = nil
+	frame, err := json.MarshalIndent(report, "", "  ")
 	if err != nil {
-		return nil, err
+		return err
 	}
-	var buf strings.Builder
-	if err := t.Execute(&buf, report); err != nil {
-		return nil, err
+	if len(brokers) == 0 {
+		_, err = w.Write(frame)
+		return err
 	}
-	return []byte(buf.String()), nil
+	// a quote inside a value is escaped, so only the real key matches
+	head, tail, ok := bytes.Cut(frame, []byte("\n  \"brokers\": null"))
+	if !ok {
+		return errors.New("evidence report has no brokers field")
+	}
+	if _, err := fmt.Fprintf(w, "%s\n  \"brokers\": [", head); err != nil {
+		return err
+	}
+	for i, b := range brokers {
+		sep := ",\n    "
+		if i == 0 {
+			sep = "\n    "
+		}
+		data, err := json.MarshalIndent(b.WithLetters(), "    ", "  ")
+		if err != nil {
+			return err
+		}
+		if _, err := fmt.Fprintf(w, "%s%s", sep, data); err != nil {
+			return err
+		}
+	}
+	_, err = fmt.Fprintf(w, "\n  ]%s", tail)
+	return err
 }
 
 const evidenceHTMLTemplate = `<!DOCTYPE html>

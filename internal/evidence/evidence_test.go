@@ -5,6 +5,8 @@ package evidence
 
 import (
 	"encoding/json"
+	"errors"
+	"io"
 	"strings"
 	"testing"
 	"time"
@@ -48,7 +50,8 @@ func findBroker(t *testing.T, rep EvidenceReport, id string) *BrokerEvidence {
 	t.Helper()
 	for i := range rep.Brokers {
 		if rep.Brokers[i].BrokerID == id {
-			return &rep.Brokers[i]
+			b := rep.Brokers[i].WithLetters()
+			return &b
 		}
 	}
 	t.Fatalf("no evidence for broker %q", id)
@@ -274,7 +277,16 @@ func TestNoDataEvidenceRequiresConfidentReply(t *testing.T) {
 	}
 }
 
-func TestRenderHTML(t *testing.T) {
+func html(t *testing.T, rep EvidenceReport) string {
+	t.Helper()
+	var buf strings.Builder
+	if err := WriteHTML(&buf, rep); err != nil {
+		t.Fatalf("WriteHTML: %v", err)
+	}
+	return buf.String()
+}
+
+func TestWriteHTML(t *testing.T) {
 	now := time.Date(2026, 6, 1, 12, 0, 0, 0, time.UTC)
 	p := testProfile()
 	p.Phone = "+371 2000 0000"
@@ -296,11 +308,7 @@ func TestRenderHTML(t *testing.T) {
 	rep := Build(p, requests, responses, testBrokerDB(), testEngine(t), time.Time{}, now)
 	rep.ProfileID = "jane"
 
-	out, err := RenderHTML(rep)
-	if err != nil {
-		t.Fatalf("RenderHTML: %v", err)
-	}
-	html := string(out)
+	out := html(t, rep)
 	for _, want := range []string{
 		"Jane Doe", "also J. Doe", "jane.alt@example.com", "2 Old Rd, Jurmala", "1990-01-01",
 		"2000 0001", "profile <code>jane</code>",
@@ -310,27 +318,24 @@ func TestRenderHTML(t *testing.T) {
 		"https://globex.example/optout", "https://globex.example/confirm",
 		rep.Authority.Website, // complaint pointer for the past-deadline broker
 	} {
-		if !strings.Contains(html, want) {
+		if !strings.Contains(out, want) {
 			t.Errorf("html missing %q", want)
 		}
 	}
-	if strings.Contains(html, "<script>alert(1)</script>") {
+	if strings.Contains(out, "<script>alert(1)</script>") {
 		t.Error("reply body was not HTML-escaped")
 	}
 }
 
-func TestRenderHTMLNoReplies(t *testing.T) {
+func TestWriteHTMLNoReplies(t *testing.T) {
 	rep := Build(config.Profile{FirstName: "A", Email: "a@example.com"},
 		[]history.Record{{BrokerID: "acme", Template: "gdpr", Status: history.StatusFailed}},
 		nil, testBrokerDB(), testEngine(t), time.Time{}, time.Now())
-	out, err := RenderHTML(rep)
-	if err != nil {
-		t.Fatalf("RenderHTML: %v", err)
-	}
-	if !strings.Contains(string(out), "No reply recorded.") {
+	out := html(t, rep)
+	if !strings.Contains(out, "No reply recorded.") {
 		t.Error("missing no-reply placeholder")
 	}
-	if strings.Contains(string(out), "Date of birth") {
+	if strings.Contains(out, "Date of birth") {
 		t.Error("blank optional fields should be omitted")
 	}
 }
@@ -566,5 +571,66 @@ func TestListingChecksFieldIsAdditiveJSON(t *testing.T) {
 	data, _ = json.Marshal(rep)
 	if !strings.Contains(string(data), `"listing_checks":[{"broker_id":"acme","result":"listed","checked_at":`) {
 		t.Errorf("shape: %s", data)
+	}
+}
+
+// The streamed JSON is the same document MarshalIndent would write.
+func TestWriteJSONMatchesMarshalIndent(t *testing.T) {
+	now := time.Date(2026, 6, 1, 12, 0, 0, 0, time.UTC)
+	p := testProfile()
+	p.City = "\n  \"brokers\": null" // looks like the key, once unescaped
+	requests := []history.Record{
+		{BrokerID: "acme", BrokerName: "Acme Data", Email: "privacy@acme.example", Template: "gdpr", Status: history.StatusSent, SentAt: now.AddDate(0, -3, 0)},
+		{BrokerID: "globex", BrokerName: "Globex", Template: "gdpr", Status: history.StatusFailed, SentAt: now},
+	}
+	responses := []history.BrokerResponse{{BrokerID: "globex", ResponseType: "pending", EmailBody: "<b>\"hi\"</b>", ReceivedAt: now}}
+	for name, reqs := range map[string][]history.Record{"none": nil, "one": requests[:1], "two": requests} {
+		rep := Build(p, reqs, responses, testBrokerDB(), testEngine(t), time.Time{}, now)
+		full := rep
+		full.Brokers = nil
+		for _, b := range rep.Brokers {
+			full.Brokers = append(full.Brokers, b.WithLetters())
+		}
+		want, err := json.MarshalIndent(full, "", "  ")
+		if err != nil {
+			t.Fatal(err)
+		}
+		var got strings.Builder
+		if err := WriteJSON(&got, rep); err != nil {
+			t.Fatal(err)
+		}
+		if got.String() != string(want) {
+			t.Errorf("%s: streamed JSON differs:\n%s\nwant:\n%s", name, got.String(), want)
+		}
+		if name == "two" && !strings.Contains(got.String(), "reconstructed_body") {
+			t.Error("no rebuilt letters")
+		}
+	}
+}
+
+type failAfter int
+
+func (n *failAfter) Write(p []byte) (int, error) {
+	if *n -= failAfter(len(p)); *n < 0 {
+		return 0, errors.New("disk full")
+	}
+	return len(p), nil
+}
+
+// A full disk or a closed browser must not look like a finished report.
+func TestWriteReportReturnsWriteErrors(t *testing.T) {
+	rep := Build(testProfile(), []history.Record{{BrokerID: "acme", Template: "gdpr", Status: history.StatusSent, SentAt: time.Now()}},
+		nil, testBrokerDB(), testEngine(t), time.Time{}, time.Now())
+	for name, write := range map[string]func(io.Writer, EvidenceReport) error{"html": WriteHTML, "json": WriteJSON} {
+		var size strings.Builder
+		if err := write(&size, rep); err != nil {
+			t.Fatal(err)
+		}
+		for _, room := range []int{0, size.Len() / 2, size.Len() - 1} {
+			n := failAfter(room)
+			if err := write(&n, rep); err == nil {
+				t.Errorf("%s: no error with room for %d of %d bytes", name, room, size.Len())
+			}
+		}
 	}
 }

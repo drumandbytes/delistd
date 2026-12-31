@@ -81,7 +81,7 @@ func (s *Server) pageRoutes() []route {
 		{mGet, "/accounts/{platformID}/email", s.handleAccountEmail},
 		{mPost, "/accounts/{platformID}/email", long(s.handleAccountEmailSend)},
 		{mPost, "/accounts/{platformID}/login", s.handleAccountLogin},
-		{mGet, "/export", s.handleExport},
+		{mGet, "/export", long(s.handleExport)},
 		{mGet, "/export/drafts.zip", s.handleDraftsZip},
 		{mGet, "/export/complaints.zip", s.handleComplaintsZip},
 
