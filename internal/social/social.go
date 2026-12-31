@@ -107,8 +107,8 @@ const MinSaneCount = 200
 // All returns the checklist in use, or nil if it is invalid (the tests and
 // `delistd update` make sure it never is).
 //
-// Parsed once per version; the slice is a copy, but entries share their inner slices, so
-// treat those as read-only.
+// Parsed once per version; the slice is a copy, but entries share their inner
+// slices, so treat those as read-only.
 func All() []Platform { return slices.Clone(current()) }
 
 var current = dataset.Parsed(func(f dataset.Files) []Platform {

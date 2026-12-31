@@ -133,9 +133,9 @@ func load(path string) (saved, error) {
 type Client struct {
 	HTTP *http.Client
 	Base string // ReleaseURL, or a test server; ends in a slash
-	// BuiltIn is the date (YYYY-MM-DD) of the lists in this binary: a release
-	// issued before it is older than what the user already has.
-	BuiltIn string
+	// BuiltIn dates the lists in this binary: a release issued before it is
+	// older than what the user already has.
+	BuiltIn time.Time
 	Now     func() time.Time
 }
 
@@ -190,7 +190,7 @@ func (c Client) Check(ctx context.Context) (*Pending, error) {
 	if m.SHA256 == cur.Hash() && len(revoked) == len(prev.Revoked) {
 		return nil, nil
 	}
-	if cur.Release == nil && m.IssuedAt.UTC().Format(time.DateOnly) < c.BuiltIn {
+	if cur.Release == nil && m.IssuedAt.Before(c.BuiltIn) {
 		return nil, nil
 	}
 	return &Pending{Manifest: m, client: c, raw: raw, revoked: revoked}, nil

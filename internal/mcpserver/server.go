@@ -314,13 +314,13 @@ func (s *Service) checkListUpdate(ctx context.Context, _ emptyInput) (map[string
 	routes := dataset.Routes(res.Changes)
 	rows := make([]map[string]any, 0, maxListChanges)
 	for _, c := range routes[:min(len(routes), maxListChanges)] {
-		rows = append(rows, map[string]any{"list": c.List, "entry": c.Entry, "field": c.Field, "was": c.Was, "now": c.Now})
+		rows = append(rows, map[string]any{"list": c.List, "entry": c.Entry, "field": c.Field, "was": dataset.Escape(c.Was), "now": dataset.Escape(c.Now)})
 	}
 	out["available"], out["changes"], out["total_changes"] = true, rows, len(routes)
 	if !res.Issued.IsZero() {
 		out["issued"] = res.Issued.Format(time.DateOnly)
 	}
-	out["note"] = "Only the person can install it: delistd update, or Settings, Broker List in the web UI. Installing ends an approved batch if it changes a broker in it."
+	out["note"] = "Only the person can install it: delistd update, or Settings, Broker List in the web UI. Installing ends an approved batch if it changes the broker list in use."
 	return out, nil
 }
 

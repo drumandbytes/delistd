@@ -141,16 +141,14 @@ func Verify(raw []byte, trusted []ed25519.PublicKey, revoked []string) (Manifest
 	if err := json.Unmarshal(raw, &env); err != nil {
 		return m, "", fmt.Errorf("the release manifest is damaged: %w", err)
 	}
-	signer, below := "", []string{}
+	signer, below, ids := "", 0, make([]string, len(trusted))
 	for i, k := range trusted {
 		id := KeyID(k)
+		ids[i] = id
 		if !slices.Contains(revoked, id) && slices.ContainsFunc(env.Signatures, func(s signature) bool {
 			return s.Key == id && ed25519.Verify(k, signed(env.Payload), s.Sig)
 		}) {
-			signer, below = id, nil
-			for _, lower := range trusted[:i] {
-				below = append(below, KeyID(lower))
-			}
+			signer, below = id, i
 		}
 	}
 	if signer == "" {
@@ -159,7 +157,7 @@ func Verify(raw []byte, trusted []ed25519.PublicKey, revoked []string) (Manifest
 	if err := json.Unmarshal(env.Payload, &m); err != nil {
 		return m, "", fmt.Errorf("the release manifest is damaged: %w", err)
 	}
-	m.RevokedKeys = slices.DeleteFunc(m.RevokedKeys, func(id string) bool { return !slices.Contains(below, id) })
+	m.RevokedKeys = slices.DeleteFunc(m.RevokedKeys, func(id string) bool { return !slices.Contains(ids[:below], id) })
 	if m.Schema > Schema {
 		return m, signer, ErrNewerFormat
 	}

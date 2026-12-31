@@ -252,6 +252,11 @@ func TestConfigDigestCoversSendingAccount(t *testing.T) {
 	if configDigest(&c, prof, db) != base {
 		t.Error("a rotated password changed the digest")
 	}
+	c = *cfg
+	c.Options.UpdateNotice = !c.Options.UpdateNotice
+	if configDigest(&c, prof, db) != base {
+		t.Error("the notice about new lists changed the digest")
+	}
 }
 
 func TestEnglishCopyInPrepareAndDigest(t *testing.T) {

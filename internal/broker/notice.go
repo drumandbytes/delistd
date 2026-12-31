@@ -53,29 +53,35 @@ func CheckForNotice(ctx context.Context, base string, now time.Time) error {
 		return nil
 	}
 	next := listCheck{Checked: now, InUse: dataset.Current().Hash()}
+	if prev.InUse == next.InUse {
+		next.Newer = prev.Newer
+	}
 	client, err := releaseClient(base)
 	if err != nil {
 		return err
 	}
-	p, checkErr := client.Check(ctx)
-	switch {
-	case checkErr != nil && prev.InUse == next.InUse:
-		next.Newer = prev.Newer
-	case p != nil:
+	// before connecting: a folder that cannot be written must not mean a request every minute
+	if err := next.save(); err != nil {
+		return err
+	}
+	p, err := client.Check(ctx)
+	if err != nil {
+		return fmt.Errorf("checking for newer lists: %w", err)
+	}
+	next.Newer = time.Time{}
+	if p != nil {
 		next.Newer = p.Manifest.IssuedAt
 	}
-	raw, err := json.Marshal(next)
+	return next.save()
+}
+
+func (c listCheck) save() error {
+	raw, err := json.Marshal(c)
 	if err != nil {
 		return err
 	}
 	if err := os.MkdirAll(filepath.Dir(listCheckPath()), 0o700); err != nil {
 		return err
 	}
-	if err := fsutil.WriteFileAtomic(listCheckPath(), raw, 0o600); err != nil {
-		return err
-	}
-	if checkErr != nil {
-		return fmt.Errorf("checking for newer lists: %w", checkErr)
-	}
-	return nil
+	return fsutil.WriteFileAtomic(listCheckPath(), raw, 0o600)
 }

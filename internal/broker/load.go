@@ -11,6 +11,7 @@ import (
 	"path/filepath"
 	"strings"
 	"sync"
+	"time"
 
 	"gopkg.in/yaml.v3"
 
@@ -54,9 +55,9 @@ func UserBrokersPath() string {
 
 // Load resolves the list from, in order: overridePath (the --brokers flag),
 // the copy `delistd update --url` wrote, the signed release `delistd update`
-// fetched, the list embedded in the binary. Everything but an
-// explicit --brokers file also gets the user's own entries (local.go) merged on
-// top. Nothing is looked up in ./data.
+// fetched, the list embedded in the binary. Everything but an explicit --brokers
+// file also gets the user's own entries (local.go) merged on top. Nothing is
+// looked up in ./data.
 func Load(overridePath string) (*BrokerDatabase, error) {
 	if overridePath != "" {
 		return LoadFromFile(overridePath)
@@ -116,6 +117,20 @@ func embeddedListDate() string {
 		}
 	}
 	return newest
+}
+
+// commitDate is when the released commit was made (RFC 3339), set with -ldflags
+// by .goreleaser.yaml and the Dockerfile. Empty in other builds.
+var commitDate string
+
+// builtInDate dates the lists in this binary. Without commitDate it is the
+// newest research date, which can be days too early.
+func builtInDate() time.Time {
+	if t, err := time.Parse(time.RFC3339, commitDate); err == nil {
+		return t
+	}
+	t, _ := time.Parse(time.DateOnly, embeddedListDate())
+	return t
 }
 
 var staleHint sync.Once

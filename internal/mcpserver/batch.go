@@ -127,11 +127,11 @@ func (s *Service) begin(_ context.Context, in beginInput) (map[string]any, error
 }
 
 // configDigest covers what decides where mail goes, from which account, and what it says. Secrets
-// and bookkeeping that change on their own (a rotated OAuth token, notices_seen)
-// stay out, or an approved batch would die for nothing.
+// and bookkeeping that change on their own (a rotated OAuth token, notices_seen), or
+// decide nothing about a batch (update_notice), stay out, or an approved batch would die for nothing.
 func configDigest(cfg *config.Config, p config.NamedProfile, db *broker.BrokerDatabase) string {
 	opts := cfg.Options
-	opts.NoticesSeen = nil
+	opts.NoticesSeen, opts.UpdateNotice = nil, false
 	// the sending account: who mails and through which server, never the password or token
 	mail := cfg.EmailForProfile(p)
 	acct := []any{mail.From, mail.SMTP.Host, mail.SMTP.Port, mail.SMTP.Username, mail.SMTP.Auth, mail.SMTP.ClientID, mail.SMTP.TLS()}

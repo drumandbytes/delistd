@@ -9,6 +9,7 @@ import (
 	"crypto/ed25519"
 	"encoding/base64"
 	"errors"
+	"fmt"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -228,5 +229,13 @@ func TestLatestThroughGh(t *testing.T) {
 	out := commit(append(bytes.Clone(f.Brokers), []byte("    - {id: brand-new, name: Brand New, email: privacy@new.example, region: eu}\n")...))
 	if !strings.Contains(out, "(1, 1 of them") || !strings.Contains(out, "privacy@new.example") {
 		t.Errorf("pending = %q", out)
+	}
+	var many bytes.Buffer
+	for i := range 20 {
+		fmt.Fprintf(&many, "    - {id: long%d, name: Long, email: l@new.example, region: eu, opt_out_url: \"https://new.example/%s\"}\n", i, strings.Repeat("x", 10_000))
+	}
+	out = commit(append(bytes.Clone(f.Brokers), many.Bytes()...))
+	if len(out) > 65_536 || !strings.Contains(out, "and 15 more") {
+		t.Errorf("%d bytes for a GitHub issue, ends %q", len(out), out[max(0, len(out)-40):])
 	}
 }

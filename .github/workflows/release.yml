@@ -143,6 +143,7 @@ jobs:
           tags=${tags%$'\n'}
           {
             echo "version=$version"
+            echo "commit_date=$(git log -1 --format=%cI)"
             echo "tags<<EOF"
             echo "$tags"
             echo "EOF"
@@ -154,7 +155,9 @@ jobs:
           context: .
           target: delistd
           platforms: linux/amd64,linux/arm64
-          build-args: VERSION=${{ steps.tags.outputs.version }}
+          build-args: |
+            VERSION=${{ steps.tags.outputs.version }}
+            COMMIT_DATE=${{ steps.tags.outputs.commit_date }}
           tags: ${{ steps.tags.outputs.tags }}
           push: true
           provenance: mode=max

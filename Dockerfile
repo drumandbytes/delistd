@@ -23,11 +23,12 @@ RUN --mount=type=cache,target=/go/pkg/mod go mod download
 
 COPY . .
 ARG VERSION=dev
+ARG COMMIT_DATE=
 ARG TARGETOS TARGETARCH
 # Same flags as .goreleaser.yaml: pure Go (modernc SQLite), no cgo.
 RUN --mount=type=cache,target=/go/pkg/mod \
     --mount=type=cache,target=/root/.cache/go-build \
-    CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} go build -trimpath -ldflags "-s -w -X main.version=${VERSION}" -o /out/delistd ./cmd/delistd
+    CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} go build -trimpath -ldflags "-s -w -X main.version=${VERSION} -X github.com/drumandbytes/delistd/internal/broker.commitDate=${COMMIT_DATE}" -o /out/delistd ./cmd/delistd
 # The data directory, pre-created so a new named volume inherits its owner
 # (distroless has no shell to mkdir or chown with).
 RUN install -d -m 0700 -o 65532 -g 65532 /rootfs/home/nonroot/.delistd
