@@ -11,7 +11,7 @@ Delistd kører på din egen computer. Denne side beskriver, hvad det gemmer, hva
 
 - Sletningsanmodningerne sendes fra din mailkonto til mæglerne. Delistd læser svar med et login til din egen postkasse.
 - Opt-out-formularer og bekræftelseslinks åbnes på mæglerens eget websted.
-- GitHub modtager en anmodning om den offentlige mæglerliste, når du beder om en opdatering. Ingen af dine oplysninger sendes. Hvis beskeden om nye lister slås til (den er slået fra som standard), spørger Delistd også én gang om dagen.
+- GitHub modtager en anmodning om den offentlige mæglerliste, når du beder om en opdatering. Ingen af dine oplysninger sendes. Hvis beskeden om nye lister slås til (den er slået fra som standard), spørger Delistd også én gang om dagen. En AI-assistent, der er forbundet med Delistd, kan også spørge.
 - Outlook.com-konti logger ind direkte hos Microsoft.
 - Intet sendes til Delistd-projektet. Der er ingen konto, synkronisering eller telemetri.
 

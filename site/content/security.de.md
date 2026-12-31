@@ -11,7 +11,7 @@ Delistd läuft auf Ihrem eigenen Rechner. Diese Seite beschreibt, was es speiche
 
 - Die Löschanfragen gehen von Ihrem E-Mail-Konto an die Broker. Antworten liest Delistd mit einem Login auf Ihr eigenes Postfach.
 - Opt-out-Formulare und Bestätigungslinks öffnen sich auf der eigenen Website des Brokers.
-- GitHub erhält eine Anfrage nach der öffentlichen Broker-Liste, wenn Sie ein Update anfordern. Ihre Angaben werden dabei nicht übermittelt. Wenn Sie den Hinweis auf neue Listen einschalten (standardmäßig aus), fragt Delistd zusätzlich einmal am Tag nach.
+- GitHub erhält eine Anfrage nach der öffentlichen Broker-Liste, wenn Sie ein Update anfordern. Ihre Angaben werden dabei nicht übermittelt. Wenn Sie den Hinweis auf neue Listen einschalten (standardmäßig aus), fragt Delistd zusätzlich einmal am Tag nach. Auch ein mit Delistd verbundener KI-Assistent kann nachfragen.
 - Outlook.com-Konten melden sich direkt bei Microsoft an.
 - Nichts geht an das Delistd-Projekt. Es gibt kein Konto, keine Synchronisierung und keine Telemetrie.
 

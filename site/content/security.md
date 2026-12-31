@@ -9,7 +9,7 @@ Delistd runs on your own computer. This page says what it keeps, what it sends a
 
 - The removal emails go from your mail account to the brokers. Delistd reads replies with a login to your own mailbox.
 - Opt-out forms and confirmation links open on the broker's own website.
-- GitHub receives a request for the public broker list when you ask for an update. None of your details are sent. If you turn on the notice about new lists (off by default), Delistd also asks once a day.
+- GitHub receives a request for the public broker list when you ask for an update. None of your details are sent. If you turn on the notice about new lists (off by default), Delistd also asks once a day. An AI assistant connected to Delistd can also ask.
 - Outlook.com accounts sign in with Microsoft directly.
 - Nothing goes to the Delistd project. There is no account, sync or telemetry.
 

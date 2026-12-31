@@ -29,7 +29,7 @@ Det er de eneste forbindelser, Delistd opretter. Hver enkelt kan ses i kildekode
 | --- | --- | --- |
 | Din mailudbyder | De sletningsanmodninger, du sender (SMTP), og et login til at læse svarene (IMAP) | Når du sender eller søger efter svar |
 | Datamæglerne | Selve anmodningen: dit navn og de oplysninger, du har indtastet, pr. mail fra din egen postkasse. Opt-out-formularer og bekræftelseslinks åbnes på mæglerens eget websted | Når du sender, udfylder en formular eller bekræfter et link |
-| GitHub (`github.com`, `release-assets.githubusercontent.com`) | Et download af den offentlige mæglerliste. Ingen af dine oplysninger; anmodningen siger kun `delistd-update-brokers` | Kun når du kører `delistd update` eller trykker på knappen i Indstillinger. Hvis beskeden om nye lister slås til (den er slået fra som standard), spørger Delistd også én gang om dagen. |
+| GitHub (`github.com`, `release-assets.githubusercontent.com`) | Et download af den offentlige mæglerliste. Ingen af dine oplysninger; anmodningen siger kun `delistd-update-brokers` | Kun når du kører `delistd update` eller trykker på knappen i Indstillinger. Hvis beskeden om nye lister slås til (den er slået fra som standard), spørger Delistd også én gang om dagen. En AI-assistent, der er forbundet med Delistd, kan også spørge. |
 | Microsoft | Login, for Outlook.com-, Hotmail- og Live-konti | Ved login og når tokenet fornyes |
 | Din AI-assistent | Hvad værktøjerne returnerer, hvis du kører `delistd mcp` og godkender en batch | Kun mens `delistd mcp` kører |
 

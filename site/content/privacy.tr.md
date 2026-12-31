@@ -23,7 +23,7 @@ Delistd'in kurduğu tek bağlantılar bunlardır. Her biri kaynak kodunda görü
 | --- | --- | --- |
 | E-posta sağlayıcınız | Gönderdiğiniz silme talepleri (SMTP) ve yanıtları okumak için bir oturum açma (IMAP) | Gönderdiğinizde veya yanıt aradığınızda |
 | Veri aracıları | Talebin kendisi: adınız ve girdiğiniz bilgiler, kendi posta kutunuzdan e-posta ile. Kaldırma formları ve onay bağlantıları aracının sitesinde açılır | Gönderdiğinizde, form doldurduğunuzda veya bir bağlantıyı onayladığınızda |
-| GitHub (`github.com`, `release-assets.githubusercontent.com`) | Herkese açık aracı listesinin indirilmesi. Bilgilerinizden hiçbiri yok; istek yalnızca `delistd-update-brokers` der | Yalnızca `delistd update` çalıştırdığınızda veya Ayarlar'daki düğmeye bastığınızda. Yeni liste bildirimini açarsanız (varsayılan olarak kapalıdır) Delistd ayrıca günde bir kez sorar. |
+| GitHub (`github.com`, `release-assets.githubusercontent.com`) | Herkese açık aracı listesinin indirilmesi. Bilgilerinizden hiçbiri yok; istek yalnızca `delistd-update-brokers` der | Yalnızca `delistd update` çalıştırdığınızda veya Ayarlar'daki düğmeye bastığınızda. Yeni liste bildirimini açarsanız (varsayılan olarak kapalıdır) Delistd ayrıca günde bir kez sorar. Delistd'e bağlı bir yapay zekâ asistanı da sorabilir. |
 | Microsoft | Outlook.com, Hotmail ve Live hesapları için oturum açma | Oturum açarken ve belirteç yenilendiğinde |
 | Yapay zekâ asistanınız | `delistd mcp` çalıştırıp bir toplu işlemi onaylarsanız araçların döndürdükleri | Yalnızca `delistd mcp` çalışırken |
 

@@ -11,7 +11,7 @@ Delistd kendi bilgisayarınızda çalışır. Bu sayfa neyi sakladığını, ney
 
 - Silme talepleri e-posta hesabınızdan aracılara gider. Delistd yanıtları kendi posta kutunuza oturum açarak okur.
 - Kaldırma formları ve onay bağlantıları aracının kendi web sitesinde açılır.
-- Güncelleme istediğinizde GitHub herkese açık aracı listesi için bir istek alır. Hiçbir bilginiz gönderilmez. Yeni liste bildirimini açarsanız (varsayılan olarak kapalıdır) Delistd ayrıca günde bir kez sorar.
+- Güncelleme istediğinizde GitHub herkese açık aracı listesi için bir istek alır. Hiçbir bilginiz gönderilmez. Yeni liste bildirimini açarsanız (varsayılan olarak kapalıdır) Delistd ayrıca günde bir kez sorar. Delistd'e bağlı bir yapay zekâ asistanı da sorabilir.
 - Outlook.com hesapları doğrudan Microsoft ile oturum açar.
 - Delistd projesine hiçbir şey gönderilmez. Hesap, eşitleme veya telemetri yoktur.
 

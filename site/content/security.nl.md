@@ -11,7 +11,7 @@ Delistd draait op uw eigen computer. Deze pagina legt uit wat het bewaart, wat h
 
 - De verwijderverzoeken gaan vanaf uw e-mailaccount naar de brokers. Delistd leest reacties met een login op uw eigen mailbox.
 - Opt-outformulieren en bevestigingslinks openen op de eigen website van de broker.
-- GitHub ontvangt een verzoek om de openbare brokerlijst wanneer u een update opvraagt. Er worden geen gegevens van u meegestuurd. Als u de melding over nieuwe lijsten inschakelt (standaard uit), vraagt Delistd dit ook één keer per dag.
+- GitHub ontvangt een verzoek om de openbare brokerlijst wanneer u een update opvraagt. Er worden geen gegevens van u meegestuurd. Als u de melding over nieuwe lijsten inschakelt (standaard uit), vraagt Delistd dit ook één keer per dag. Ook een met Delistd verbonden AI-assistent kan dit opvragen.
 - Outlook.com-accounts melden zich rechtstreeks bij Microsoft aan.
 - Er gaat niets naar het Delistd-project. Er is geen account, geen synchronisatie en geen telemetrie.
 

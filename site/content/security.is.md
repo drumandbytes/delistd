@@ -11,7 +11,7 @@ Delistd keyrir á þinni eigin tölvu. Þessi síða lýsir því hvað það ge
 
 - Beiðnir um eyðingu fara af tölvupóstreikningi þínum til gagnamiðlaranna. Delistd les svör með innskráningu í þitt eigið pósthólf.
 - Afskráningareyðublöð og staðfestingartenglar opnast á vefsvæði gagnamiðlarans sjálfs.
-- GitHub fær beiðni um opinbera listann yfir gagnamiðlara þegar þú biður um uppfærslu. Engar upplýsingar um þig eru sendar. Ef þú kveikir á tilkynningu um nýja lista (sjálfgefið er slökkt á henni) spyr Delistd líka einu sinni á dag.
+- GitHub fær beiðni um opinbera listann yfir gagnamiðlara þegar þú biður um uppfærslu. Engar upplýsingar um þig eru sendar. Ef þú kveikir á tilkynningu um nýja lista (sjálfgefið er slökkt á henni) spyr Delistd líka einu sinni á dag. Gervigreindaraðstoð sem er tengd við Delistd getur líka spurt.
 - Outlook.com-reikningar skrá sig inn beint hjá Microsoft.
 - Ekkert fer til Delistd-verkefnisins. Það er enginn notandareikningur, samstilling eða fjarmæling.
 
