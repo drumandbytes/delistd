@@ -271,7 +271,7 @@ func TestSetReplyTypeRejectsBadInput(t *testing.T) {
 		t.Error("the type select has no required placeholder")
 	}
 	path := fmt.Sprintf("/api/pipeline/responses/%d/type", resp.ID)
-	for _, typ := range []string{"", "bounced", "pending", "nonsense"} {
+	for _, typ := range []string{"", "bounced", "unknown", "nonsense"} {
 		if rec := post(t, s, path, url.Values{"type": {typ}}); rec.Code != http.StatusBadRequest {
 			t.Errorf("type %q: %d, want 400", typ, rec.Code)
 		}

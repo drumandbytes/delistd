@@ -24,7 +24,7 @@ The web UI is available in 35 languages (footer picker, else the browser's langu
 | Read replies | `monitor [--days]` | Inbox scan and rescan, with a days field |
 | Attach an unmatched reply to a broker | `monitor --unmatched`, `monitor --attach <message-id> --broker <id>` | Pipeline, Unmatched replies (days field) lists them; File under this broker attaches one after you type the broker's name. MCP can list them (`list_unmatched_replies`) but never attach: attaching vouches for a sender |
 | Pipeline status | `pipeline` | Pipeline |
-| What needs you: forms, tasks, replies to review | `pipeline tasks`, `pipeline task <id> complete\|skip`, `pipeline form <broker> complete\|skip` | Tasks, Forms |
+| What needs you: forms, confirmation links, tasks, replies to review | `pipeline tasks`, `pipeline task <id> complete\|skip`, `pipeline form <broker> complete\|skip` | Tasks, Forms |
 | Answer a broker that asks for a mobile advertising ID | `pipeline reply-adid <id> [--label] [--send]` | Response review, "Reply with advertising ID" |
 | Read stored replies, accept a held one, or set its type by hand | `pipeline replies`, `pipeline review <id> [--type]` | Pipeline, response review |
 | Open the confirmation links brokers emailed | `confirm --broker\|--pending\|--dry-run` | Pipeline: "Open it for me" on a reply, "Open the waiting confirmation links" |

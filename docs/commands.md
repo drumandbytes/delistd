@@ -21,8 +21,8 @@ Every command except `profile`, `config` and `brokers add` accepts a global `--p
 | `pipeline` / `pipeline requests [--limit 20]` | History and stats; which brokers need follow-up |
 | `pipeline replies [--needs-review] [--type t] [--search s] [--limit 50]` | List stored broker replies (the web UI's pipeline page) with the ids `pipeline review` takes |
 | `pipeline reply-adid <reply-id> [--label phone] [--send] [--reset]` | Answer a broker that asked for a mobile advertising ID (MAID/IDFA/AAID): shows the reply, and with `--send` mails it after you confirm. Only to the broker's own address, once per ID; `pipeline replies` marks the replies that ask |
-| `pipeline review <reply-id> [--type t]` | Accept a held reply, or decide its type yourself (success, no_data_held, form_required, confirmation_required, rejected). The type is stored with full confidence and the broker's request moves to the matching stage |
-| `pipeline tasks [--all]` | What needs you: forms to fill, tasks, replies to review (the Action Needed page) |
+| `pipeline review <reply-id> [--type t]` | Accept a held reply, or decide its type yourself (success, no_data_held, pending, form_required, confirmation_required, rejected). The type is stored with full confidence and the broker's request moves to the matching stage |
+| `pipeline tasks [--all]` | What needs you: forms to fill, links to confirm, tasks, replies to review (the Action Needed page) |
 | `pipeline task <id> complete\|skip`, `pipeline form <broker-id> complete\|skip` | Settle a task or a form you handled by hand. `form complete` moves the broker to confirmed, `skip` to rejected |
 | `history delete-failed`, `history clear [--what requests,accounts,listing_checks] [--yes]` | The web UI's Danger Zone: delete failed send records, or the whole send history and/or the account checklist marks. Asks first unless `--yes`. Never touches the broker list, config or classified replies |
 | `test-email [--to addr]` | Send one test message through the profile's SMTP account (the setup wizard's last step) |

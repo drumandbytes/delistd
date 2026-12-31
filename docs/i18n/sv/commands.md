@@ -23,8 +23,8 @@ Varje kommando utom `profile`, `config` och `brokers add` accepterar en global `
 | `pipeline` / `pipeline requests [--limit 20]` | Historik och statistik; vilka mäklare som behöver uppföljning |
 | `pipeline replies [--needs-review] [--type t] [--search s] [--limit 50]` | Lista sparade mäklarsvar (webbgränssnittets sida Flöde) med de id som `pipeline review` tar |
 | `pipeline reply-adid <reply-id> [--label phone] [--send] [--reset]` | Svara en mäklare som bett om ett mobilt reklam-ID (MAID/IDFA/AAID): visar svaret, och med `--send` mejlas det efter att du bekräftat. Bara till mäklarens egen adress, en gång per ID; `pipeline replies` markerar de svar som ber om ett |
-| `pipeline review <reply-id> [--type t]` | Godkänn ett svar som väntar på granskning, eller bestäm dess typ själv (success, no_data_held, form_required, confirmation_required, rejected). Typen sparas med full säkerhet och mäklarens begäran flyttas till motsvarande steg |
-| `pipeline tasks [--all]` | Det som kräver dig: formulär att fylla i, uppgifter, svar att granska (sidan Åtgärd krävs) |
+| `pipeline review <reply-id> [--type t]` | Godkänn ett svar som väntar på granskning, eller bestäm dess typ själv (success, no_data_held, pending, form_required, confirmation_required, rejected). Typen sparas med full säkerhet och mäklarens begäran flyttas till motsvarande steg |
+| `pipeline tasks [--all]` | Det som kräver dig: formulär att fylla i, bekräftelselänkar, uppgifter, svar att granska (sidan Åtgärd krävs) |
 | `pipeline task <id> complete\|skip`, `pipeline form <broker-id> complete\|skip` | Avsluta en uppgift eller ett formulär som du hanterat för hand. `form complete` flyttar mäklaren till confirmed, `skip` till rejected |
 | `history delete-failed`, `history clear [--what requests,accounts,listing_checks] [--yes]` | Webbgränssnittets Farozon: ta bort misslyckade utskicksposter, eller hela utskickshistoriken och/eller markeringarna i kontochecklistan. Frågar först om inte `--yes` anges. Rör aldrig mäklarlistan, konfigurationen eller klassificerade svar |
 | `test-email [--to addr]` | Skicka ett testmeddelande via profilens SMTP-konto (installationsguidens sista steg) |

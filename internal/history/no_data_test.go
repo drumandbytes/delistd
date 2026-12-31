@@ -193,7 +193,7 @@ func TestNoDataResolutionUsesInstantsAndPreservesTaskHistory(t *testing.T) {
 		task.Status = status
 		tasks = append(tasks, task)
 	}
-	if err := s.ResolveNoData("default", "acme", true); err != nil {
+	if err := s.ResolveFinalReply("default", "acme", true); err != nil {
 		t.Fatal(err)
 	}
 	latest, err := s.LatestRequests("default")
@@ -241,7 +241,7 @@ func TestNoDataReclassifyResolvesAfterMigration(t *testing.T) {
 	if err := s.MigrateNoData(func(BrokerResponse) (bool, float64, bool) { return true, 0.85, false }); err != nil {
 		t.Fatal(err)
 	}
-	if err := s.ResolveNoData("default", "acme", true); err != nil {
+	if err := s.ResolveFinalReply("default", "acme", true); err != nil {
 		t.Fatal(err)
 	}
 	reqs, _ := s.LatestRequests("default")
@@ -293,7 +293,7 @@ func TestResolveNoDataCases(t *testing.T) {
 					t.Fatal(err)
 				}
 			}
-			if err := s.ResolveNoData("default", "acme", tc.reclassified); err != nil {
+			if err := s.ResolveFinalReply("default", "acme", tc.reclassified); err != nil {
 				t.Fatal(err)
 			}
 			reqs, _ := s.LatestRequests("default")
@@ -306,7 +306,7 @@ func TestResolveNoDataCases(t *testing.T) {
 
 func TestResolveNoDataNoRepliesIsNoop(t *testing.T) {
 	s := newTestStore(t)
-	if err := s.ResolveNoData("default", "nobody", true); err != nil {
+	if err := s.ResolveFinalReply("default", "nobody", true); err != nil {
 		t.Fatal(err)
 	}
 }
