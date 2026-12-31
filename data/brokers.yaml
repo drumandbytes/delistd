@@ -1944,7 +1944,11 @@ brokers:
       opt_out_url: https://www.eprodirect.com/do-not-sell-my-personal-information/
       region: global
       category: marketing
-      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights (https://www.eprodirect.com/privacy-policy/).'
+      notes: The sale and rental opt-out form is for California residents. For GDPR requests, see Exercising of Your GDPR Data Protection Rights in the privacy policy. Its Contact Us section lists team@eprodirect.com. Checked 2026-12-31.
+      sources:
+        - https://www.eprodirect.com/privacy-policy/
+        - https://www.eprodirect.com/do-not-sell-my-personal-information/
+      researched: "2026-12-31"
     - id: equimine
       name: Equimine
       email: privacyinquiry@propstream.com
