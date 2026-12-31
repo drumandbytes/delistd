@@ -77,7 +77,7 @@ func TestUpdatePrintsChangedRoutes(t *testing.T) {
 	for i := range maxChangesShown + 2 {
 		fmt.Fprintf(&extra, "    - {id: extra%02d, name: Extra, email: e%d@example.com, region: eu}\n", i, i)
 	}
-	srv := datasettest.New(t, datasettest.WithBrokers(extra.String()))
+	srv := datasettest.New(t, extra.String())
 	out, err := runCLI(t, "", "update", "--url", srv.URL)
 	if err != nil {
 		t.Fatal(err)

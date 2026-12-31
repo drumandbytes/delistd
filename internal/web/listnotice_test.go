@@ -16,7 +16,7 @@ import (
 
 func TestListNoticeAndChanges(t *testing.T) {
 	testenv.SetHome(t, t.TempDir())
-	srv := datasettest.New(t, datasettest.WithBrokers("    - {id: brand-new, name: \"<b>New</b>\", email: privacy@new.example, region: eu}\n"))
+	srv := datasettest.New(t, "    - {id: brand-new, name: \"<b>New</b>\", email: privacy@new.example, region: eu}\n")
 
 	s := smokeServer(t)
 	s.brokerUpdateURL = srv.URL

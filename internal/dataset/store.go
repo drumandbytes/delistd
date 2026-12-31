@@ -4,6 +4,7 @@
 package dataset
 
 import (
+	"compress/gzip"
 	"context"
 	"crypto/ed25519"
 	"encoding/json"
@@ -54,14 +55,15 @@ type Lists struct {
 	Release *Manifest
 }
 
-var embedded = sync.OnceValue(func() *Lists {
-	return &Lists{Files: Files{
-		Brokers: data.BrokersYAML, BrokersVerified: data.BrokersVerifiedYAML,
-		Social: data.SocialYAML, Authorities: data.AuthoritiesYAML,
-	}}
+var embedded, embeddedHash = builtIn(Files{
+	Brokers: data.BrokersYAML, BrokersVerified: data.BrokersVerifiedYAML,
+	Social: data.SocialYAML, Authorities: data.AuthoritiesYAML,
 })
 
-var embeddedHash = sync.OnceValue(func() string { return embedded().Hash() })
+func builtIn(f Files) (lists func() *Lists, hash func() string) {
+	l := &Lists{Files: f}
+	return func() *Lists { return l }, sync.OnceValue(l.Hash)
+}
 
 var cache struct {
 	sync.Mutex
@@ -276,12 +278,23 @@ func (c Client) get(ctx context.Context, name string, limit int64) ([]byte, erro
 	return b, nil
 }
 
-// SetTrustedKeys replaces the built-in keys until the returned func runs. For tests.
+// SetTrustedKeys replaces the built-in keys until the returned func runs. For
+// tests, so Build also compresses fast from then on: under the race detector the
+// best level takes seconds per release.
 func SetTrustedKeys(keys ...ed25519.PublicKey) (restore func()) {
 	old := trusted
+	compression = gzip.BestSpeed
 	trusted = func() []ed25519.PublicKey { return keys }
 	cache.Lock()
 	cache.lists = nil
 	cache.Unlock()
 	return func() { trusted = old }
+}
+
+// SetBuiltIn replaces the built-in lists until the returned func runs. For
+// tests: parsing the real ones takes seconds under the race detector.
+func SetBuiltIn(f Files) (restore func()) {
+	lists, hash := embedded, embeddedHash
+	embedded, embeddedHash = builtIn(f)
+	return func() { embedded, embeddedHash = lists, hash }
 }

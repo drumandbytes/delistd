@@ -107,7 +107,7 @@ func downloadedIsStale() bool {
 
 // embeddedListDate is the newest `researched` date in the embedded list, the
 // closest thing to a build date for it ("" when none).
-func embeddedListDate() string {
+var embeddedListDate = sync.OnceValue(func() string {
 	newest := ""
 	if db, err := Parse(data.BrokersYAML); err == nil {
 		for _, b := range db.Brokers {
@@ -117,7 +117,7 @@ func embeddedListDate() string {
 		}
 	}
 	return newest
-}
+})
 
 // commitDate is when the released commit was made (RFC 3339), set with -ldflags
 // by .goreleaser.yaml and the Dockerfile. Empty in other builds.

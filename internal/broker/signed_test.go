@@ -21,9 +21,17 @@ import (
 
 const brandNew = "    - {id: brand-new, name: Brand New, email: privacy@new.example, region: eu}\n"
 
+// The other tests use shortened lists; a release is made of the real ones.
+func TestShippedListsPassTheReleaseChecks(t *testing.T) {
+	testenv.SetHome(t, t.TempDir())
+	if err := CheckLists(dataset.Current().Files); err != nil {
+		t.Error(err)
+	}
+}
+
 func TestSignedUpdate(t *testing.T) {
 	testenv.SetHome(t, t.TempDir())
-	srv := datasettest.New(t, dataset.Current().Files)
+	srv := datasettest.New(t, "")
 	srv.Other = []byte(saneList(MinSaneBrokerCount, "")) // the unsigned file
 	base := srv.URL
 	update := func(url string, check, force bool) (UpdateResult, error) {
@@ -92,12 +100,17 @@ func TestSignedUpdate(t *testing.T) {
 	} {
 		f := next
 		c.break_(&f)
-		srv.Publish(t, f)
-		if _, err := update(base, false, true); err == nil || !strings.Contains(err.Error(), c.want) {
+		if err := CheckLists(f); err == nil || !strings.Contains(err.Error(), c.want) {
 			t.Errorf("%s: %v, want an error with %q", name, err, c.want)
 		}
 	}
 	f := next
+	f.Social = nil
+	srv.Publish(t, f)
+	if _, err := update(base, false, true); err == nil || !strings.Contains(err.Error(), "account checklist") {
+		t.Errorf("a broken list with --force: %v", err)
+	}
+	f = next
 	f.Brokers = bytes.ReplaceAll(shipped.Brokers, []byte("@"), []byte("@x."))
 	srv.Publish(t, f)
 	if _, err := update(base, false, false); !errors.Is(err, ErrBulkChange) {
@@ -121,7 +134,7 @@ func TestSignedUpdate(t *testing.T) {
 
 func TestListNotice(t *testing.T) {
 	testenv.SetHome(t, t.TempDir())
-	srv := datasettest.New(t, datasettest.WithBrokers(brandNew))
+	srv := datasettest.New(t, brandNew)
 	now := srv.Issued
 	check := func(at time.Time) error { return CheckForNotice(context.Background(), srv.URL, at) }
 	newer := func() bool { _, ok := NewerLists(); return ok }
@@ -155,7 +168,7 @@ func TestListNotice(t *testing.T) {
 // An unwritable folder must not turn "once a day" into a request every minute.
 func TestListNoticeRecordsBeforeConnecting(t *testing.T) {
 	testenv.SetHome(t, t.TempDir())
-	srv := datasettest.New(t, datasettest.WithBrokers(brandNew))
+	srv := datasettest.New(t, brandNew)
 	if err := os.MkdirAll(listCheckPath(), 0o700); err != nil { // a folder where the file belongs
 		t.Fatal(err)
 	}
@@ -167,14 +180,14 @@ func TestListNoticeRecordsBeforeConnecting(t *testing.T) {
 // A release older than the app must not bring back what the app dropped.
 func TestReleaseOlderThanTheBuild(t *testing.T) {
 	testenv.SetHome(t, t.TempDir())
-	srv := datasettest.New(t, datasettest.WithBrokers(brandNew))
+	srv := datasettest.New(t, brandNew)
 	t.Cleanup(func() { commitDate = "" })
 	commitDate = srv.Issued.Add(time.Second).Format(time.RFC3339)
 	if res, err := Update(context.Background(), srv.URL, false, false); err != nil || res.Changed {
 		t.Errorf("older than the build: %+v, %v", res, err)
 	}
 	commitDate = srv.Issued.Add(-time.Second).Format(time.RFC3339)
-	if res, err := Update(context.Background(), srv.URL, false, false); err != nil || !res.Changed {
+	if res, err := Update(context.Background(), srv.URL, true, false); err != nil || !res.Changed {
 		t.Errorf("newer than the build: %+v, %v", res, err)
 	}
 	// the linker ignores a wrong -X name without a word

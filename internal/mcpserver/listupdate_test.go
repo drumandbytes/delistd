@@ -15,7 +15,7 @@ import (
 
 func TestCheckListUpdate(t *testing.T) {
 	testenv.SetHome(t, t.TempDir())
-	srv := datasettest.New(t, datasettest.WithBrokers("    - {id: brand-new, name: Brand New, email: \"privacy@n\\u0435w.example\", region: eu}\n"))
+	srv := datasettest.New(t, "    - {id: brand-new, name: Brand New, email: \"privacy@n\\u0435w.example\", region: eu}\n")
 
 	s := testService(t)
 	s.opts.ListsURL = srv.URL
