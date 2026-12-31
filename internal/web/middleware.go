@@ -6,7 +6,21 @@ package web
 import (
 	"net/http"
 	"strings"
+
+	"github.com/go-chi/chi/v5/middleware"
 )
+
+// logRequests leaves out the handoff's frames and mouse moves, several a second.
+func logRequests(next http.Handler) http.Handler {
+	logged := middleware.Logger(next)
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if strings.HasPrefix(r.URL.Path, "/handoff/") {
+			next.ServeHTTP(w, r)
+			return
+		}
+		logged.ServeHTTP(w, r)
+	})
+}
 
 // Forms are small; cap the body ParseForm may buffer so a broken or hostile
 // client cannot make a handler hold an unbounded one in memory.

@@ -13,6 +13,7 @@ type BrowserConfig struct {
 	Headless       bool
 	Timeout        time.Duration
 	ScreenshotDir  string
+	HandoffDir     string // where a page in a remote Chrome is offered to the web UI (HandoffDir); empty: never
 	UserAgent      string
 	WindowWidth    int
 	WindowHeight   int

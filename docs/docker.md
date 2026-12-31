@@ -162,16 +162,34 @@ for your use, and put its token in the URL) or Chrome on your desktop started
 with `--remote-debugging-port`. Delistd sets the user agent and window size
 itself on a remote browser.
 
-The browser is always headless, so what you lose against the desktop app:
+### Solving a CAPTCHA yourself
 
-- `fill --wait` (solve a CAPTCHA by hand in the browser window). A form with a
-  CAPTCHA becomes a manual task in the web UI, as it does in headless mode on
-  the desktop.
-- `delistd mcp`'s visible-browser handoff. When the agent stops for a CAPTCHA,
-  login or ID step ([mcp.md](mcp.md)), there's no window to finish it in:
-  do that broker's form yourself in your own browser and complete the task in
-  the web UI's Tasks page. `mcp` in Docker suits the brokers whose forms need
-  no intervention.
+The browser has no window, so the web UI shows its page instead. Keep the web UI
+running, start a fill that waits, and open the address it prints when it stops at a
+CAPTCHA:
+
+```bash
+docker compose --profile browser run --rm delistd fill --pending --submit --wait
+```
+
+Click and type in the picture, then press Enter in the terminal. `delistd mcp`
+hands over the same way: finish the step on that page and tell the agent to
+continue. Delistd never solves a CAPTCHA itself.
+
+- Only a page that waits for you right now can be watched or clicked, and only
+  from the web UI in a browser. Like the rest of the web UI it has no login, so
+  anyone who can open the UI can use it. Over plain HTTP on a LAN, what you type
+  there is readable on the network.
+- Chrome sends a picture only when the page changes, and only while you watch.
+- The printed address is the one you last opened the web UI at
+  (`http://localhost:8080` until you have opened it).
+- If the form asks for a file, a file field appears above the picture. The file (up
+  to 10 MB) goes from memory into the form; Delistd writes no copy.
+- Each fill gets a private browser context in the remote Chrome, removed when the
+  fill ends or is killed. It doesn't see cookies or sign-ins you already have in a
+  Chrome you attach yourself.
+- `delistd mcp` blocks every host outside the broker's own, CAPTCHA services
+  included ([mcp.md](mcp.md)), so a reCAPTCHA or hCaptcha form needs `fill --wait`.
 
 Delistd's own limits on browser automation still apply: it only navigates to the
 selected broker's domains (see [mcp.md](mcp.md)). Compose sets `shm_size: 1gb`

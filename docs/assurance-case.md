@@ -71,6 +71,7 @@ Delistd does not defend against an attacker who already runs code as the user: t
 | Weak or hard-coded credentials (CWE-798, 327) | No default credentials; only standard-library crypto (AES-256-GCM, HKDF-SHA256, PBKDF2 with 600,000 rounds); `crypto/rand` for salts, nonces and tokens |
 | Path and file handling (CWE-22, 732) | Config and backups are written 0600 in a 0700 directory and loosened permissions are corrected on load; the CLI deliberately opens only files the user names |
 | SSRF and open redirect (CWE-918, 601) | Private and localhost addresses refused for every fetched link; `localPath()` for redirects |
+| Remote browser control from another page (CWE-352) | `/handoff` needs a header another site can't send without a CORS preflight, and reaches only the pages listed as waiting; the list is keyed by validated target ids |
 | Dependency vulnerabilities (CWE-1395) | Dependabot with auto-merge, and `govulncheck` on every PR and weekly |
 | Leaked secrets (CWE-540) | `gitleaks` history scan, GitHub secret scanning and push protection |
 | Memory safety | Go; no cgo (`CGO_ENABLED=0`) |

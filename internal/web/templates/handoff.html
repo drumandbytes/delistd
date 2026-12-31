@@ -1,0 +1,41 @@
+{{- /* Copyright the Delistd contributors. SPDX-License-Identifier: MIT */ -}}
+{{define "content"}}
+<div class="space-y-6">{{/* no entrance animation: it moves the picture under the first clicks */}}
+    <div>
+        <h1 class="font-bold font-display text-2xl text-primary">Finish a form</h1>
+        <p class="lede">When a form stops for a CAPTCHA or another check and the browser has no window, as in Docker, you finish it here.</p>
+    </div>
+
+    {{if .Current}}
+    {{if gt (len .Waiting) 1}}
+    <nav class="card p-4 cluster" aria-label="Waiting pages">
+        {{range .Waiting}}<a class="btn btn-secondary" href="/handoff?page={{.ID}}"{{if eq .ID $.Current.ID}} aria-current="page"{{end}}>{{.Host}}</a>{{end}}
+    </nav>
+    {{end}}
+    <section class="card p-4 space-y-4">
+        <h2 id="handoff-host" class="font-semibold text-lg text-primary">{{.Current.Host}}</h2>
+        <p id="handoff-help" class="note">Click and type in the picture. When you are done, press Enter in the terminal or tell your AI assistant to continue. Esc moves the keyboard out of the picture.</p>
+        <form id="handoff-file" class="space-y-4" hidden>
+            <label for="handoff-file-input" class="note">The form asks for a file (up to 10 MB). Delistd puts it into the form and keeps no copy.</label>
+            <div class="cluster">
+                <input type="file" id="handoff-file-input" required>
+                <button type="submit" class="btn btn-primary">Add to the form</button>
+            </div>
+            <p id="handoff-file-error" class="note" role="alert" hidden>The file could not be added. Check its size and try again.</p>
+        </form>
+        <div class="handoff-view" id="handoff" data-id="{{.Current.ID}}">
+            <canvas></canvas>
+            <textarea aria-labelledby="handoff-host" aria-describedby="handoff-help" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
+        </div>
+        <p id="handoff-ended" class="note" role="status" hidden>This page is no longer waiting. <a href="/handoff">Check for another one</a></p>
+    </section>
+    {{else}}
+    <div class="card p-6" id="handoff-empty">
+        <p class="text-secondary">No form is waiting for you.</p>
+    </div>
+    {{end}}
+</div>
+<script src="/static/js/handoff.js"></script>
+{{end}}
+
+{{template "layout" .}}

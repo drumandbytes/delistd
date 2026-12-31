@@ -34,6 +34,7 @@ The web UI is available in 35 languages (footer picker, else the browser's langu
 | Complaint letters to the authority | `complaint [--lang] [broker...]` | History, complaint form (language, broker pick) |
 | Automation | `auto`, `schedule` | Settings, Automation |
 | Passphrase for mail passwords | `passphrase set\|clear` | Settings, Passphrase; `/unlock` page |
+| Solve a CAPTCHA by hand | `fill --wait` (in the open Chrome window) | Finish a form (`/handoff`), only with a remote Chrome |
 | Agent batch approvals | `mcp approve` | Automation approvals |
 | Re-run the reply classifier | `monitor --reclassify` | Pipeline, Reclassify |
 | Clear dead broker addresses (bounces) | `bounces clear [--days] [--remove] [--include-unverified]` | Pipeline, Check bounces (days field), Clear; an unverified bounce is cleared only after you tick it |
@@ -53,6 +54,7 @@ The web UI is available in 35 languages (footer picker, else the browser's langu
 | History (`/history`) | Every request; Export evidence (`/export`), Complaint letters (`/export/complaints.zip`) | `pipeline requests`, `export`, `complaint` |
 | Accounts (`/accounts`) | The account deletion checklist, marks, the optional deletion email (`/accounts/<id>/email`) | `social` |
 | Automation (`/automation`) | Approve or review batches an MCP agent proposed | `mcp approve`, `mcp pending` |
+| Finish a form (`/handoff`) | The page a form stopped on in a remote Chrome, to click, type and add a file by hand; opened from the address `fill --wait` prints | the Chrome window |
 | Settings (`/settings`) | Mail account and inbox, request options, broker list update, Profiles, Automation, Account Checklist, Passphrase, Danger Zone | `init`, `profile`, `passphrase`, `schedule`, `update` |
 | Setup wizard (`/setup`) | Welcome, your information, email, test email, complete | `init` |
 | Unlock (`/unlock`) | Asks for the passphrase when one is set | prompt at startup |

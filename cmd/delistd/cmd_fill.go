@@ -81,7 +81,7 @@ Examples:
 	cmd.Flags().BoolVar(&autoSubmit, "submit", false, "Submit the form once it is filled in")
 	cmd.Flags().StringVar(&screenshotDir, "screenshots", "", "Where screenshots are saved (default: screenshots in the data directory)")
 	cmd.Flags().BoolVar(&pending, "pending", false, "Fill every form the pipeline is waiting on")
-	cmd.Flags().BoolVar(&waitForCaptcha, "wait", false, "Pause at a CAPTCHA until you have solved it (needs --headless=false)")
+	cmd.Flags().BoolVar(&waitForCaptcha, "wait", false, "Pause at a CAPTCHA until you have solved it (needs --headless=false, or a remote Chrome and the web UI)")
 
 	return cmd
 }
@@ -120,11 +120,12 @@ func runFill(brokerID, formURL string, headless, headlessFlagSet, autoSubmit boo
 	browserCfg := browser.DefaultConfig()
 	browserCfg.Headless = headless
 	browserCfg.ScreenshotDir = screenshotDir
+	browserCfg.HandoffDir = browser.HandoffDir(filepath.Dir(resolveConfigPath()))
 	if cfg.Pipeline.BrowserTimeoutSec > 0 {
 		browserCfg.Timeout = time.Duration(cfg.Pipeline.BrowserTimeoutSec) * time.Second
 	}
 	if waitForCaptcha {
-		if headless {
+		if headless && !browser.RemoteConfigured() {
 			fmt.Println("⚠️  Warning: --wait requires --headless=false to be useful")
 		}
 		browserCfg.WaitForUser = true
@@ -185,7 +186,11 @@ func runFill(brokerID, formURL string, headless, headlessFlagSet, autoSubmit boo
 // waitForEnter is what --wait does at a CAPTCHA: ask, then block until Enter.
 func waitForEnter() error {
 	fmt.Println()
-	fmt.Println("       ⏸️  CAPTCHA detected! Solve it in the browser window.")
+	if browser.RemoteConfigured() {
+		fmt.Println("       ⏸️  CAPTCHA detected! Solve it in the web UI: " + browser.WebAddress(filepath.Dir(resolveConfigPath())) + "/handoff")
+	} else {
+		fmt.Println("       ⏸️  CAPTCHA detected! Solve it in the browser window.")
+	}
 	fmt.Println("       Press ENTER when done (or Ctrl+C to cancel)...")
 	fmt.Println()
 	_, err := bufio.NewReader(os.Stdin).ReadString('\n')

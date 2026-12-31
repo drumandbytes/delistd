@@ -357,3 +357,9 @@ main:focus { outline: none; }
 /* one-time question shown as a modal on the first page view */
 .prompt-dialog { max-width: 28rem; margin: auto; color: inherit; }
 .prompt-dialog::backdrop { background: rgb(0 0 0 / 0.5); }
+/* the remote browser's page on /handoff: a clear text field lies over the picture */
+.handoff-view { position:relative; border:1px solid var(--border); border-radius:var(--radius-control); background:var(--bg-elevated); }
+.handoff-view[hidden] { display:none; }
+.handoff-view:focus-within { outline:2px solid var(--accent-solid); outline-offset:2px; }
+.handoff-view canvas { display:block; width:100%; height:auto; border-radius:inherit; }
+.handoff-view textarea { position:absolute; inset:0; width:100%; height:100%; opacity:0; resize:none; font-size:16px; cursor:default; touch-action:pinch-zoom; }
