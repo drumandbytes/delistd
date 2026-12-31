@@ -2917,9 +2917,12 @@ brokers:
       email: privacy@vizio.com
       website: https://vizio.com
       opt_out_url: https://privacyportal-cdn.onetrust.com/dsarwebform/41aebd10-58ee-4c98-9dd5-aa66c9be664a/0099df9c-c0aa-4bf7-bd5f-7f4ff46768f6.html
-      region: global
+      region: us
       category: marketing
-      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+      notes: California data-broker registry entry. VIZIO describes its US data practices. Its web form lists the United Kingdom but a UK request was declined as outside the supported jurisdiction. Checked 2026-12-31.
+      sources:
+        - https://www.vizio.com/en/terms/privacy-policy
+      researched: "2026-12-31"
     - id: voxtur-data-services
       name: Voxtur Data Services
       email: chad.brown@benutech.com
