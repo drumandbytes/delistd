@@ -75,7 +75,7 @@ Paid services are not the only alternative. These are the other open-source tool
 | Scans for your listings | No | No | Yes ("broker discovery") |
 | What its coverage number counts | 1,642 brokers in a public list; it emails over 800 of them with the whole list selected | The README gives "600 and more", "more than 700" and "nearly 900"; its data files also list platforms and apps | 80 built-in broker modules, extendable with plugins |
 | Letters and law | GDPR, UK GDPR, CCPA and other templates, in the broker's language where a translation exists | Letters under the law where you live (it lists GDPR, UK GDPR and others) | GDPR, UK GDPR, CCPA, LGPD and PIPEDA letters, in 17 language packs |
-| Agent support | An experimental MCP server | A stdio MCP server | None found |
+| Agent support | A local MCP server | A stdio MCP server | None found |
 | Aimed at | One person or household, EU/EEA first | One person, many jurisdictions; its broker list comes from US registries | Families, and institutions such as libraries and schools |
 | Paid option from the same author | Optional [paid setup](/support/) | A hosted paid service, "Agent Garrett", is promoted in its README | None found |
 

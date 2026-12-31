@@ -9,7 +9,7 @@ Delistd teče na vašem računalniku in nima našega strežnika. Kam gredo vaši
 - **Vaš ponudnik e-pošte** (Gmail itd.): prejme e-pošto, ki jo pošlje Delistd, in mu omogoča branje odgovorov z vašim geslom za aplikacijo.
 - **Posredniki podatkov**: prejmejo vaše zahteve za izbris, ki vsebujejo vaše ime in vse podatke, ki ste jih vnesli. Obrazci za odjavo in potrditvene povezave odprejo tudi spletne strani posrednikov. Prejme jih vsak posrednik, ki mu pišete, tudi tisti, za katere se izkaže, da o vas nimajo ničesar.
 - **GitHub**: samo če kliknete »Posodobite seznam posrednikov« (ali zaženete `delistd update`), in tedaj Delistd prenese javno datoteko. Nobeni vaši podatki se ne pošljejo.
-- **Vaš agent z umetno inteligenco**: samo če vklopite eksperimentalno [funkcijo MCP](mcp.md).
+- **Vaš agent z umetno inteligenco**: samo če vklopite [funkcijo MCP](mcp.md).
 
 Nič ne gre projektu Delistd in ni sledenja ali telemetrije.
 

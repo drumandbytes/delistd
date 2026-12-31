@@ -9,7 +9,7 @@ Delistd kjører på din egen datamaskin og har ingen server hos oss. Slik går d
 - **E-postleverandøren din** (Gmail osv.): mottar e-postene Delistd sender og lar det lese svar, ved hjelp av app-passordet ditt.
 - **Datameglerne**: mottar forespørslene dine om sletting, som inneholder navnet ditt og eventuelle opplysninger du har lagt inn. Reservasjonsskjemaer og bekreftelseslenker åpner også meglernes nettsteder. Alle meglere du skriver til får dem, også de som viser seg ikke å ha noe om deg.
 - **GitHub**: bare hvis du klikker «Oppdater datameglerlisten» (eller kjører `delistd update`), og da laster Delistd ned en offentlig fil. Ingen av opplysningene dine sendes.
-- **KI-agenten din**: bare hvis du slår på den eksperimentelle [MCP-funksjonen](mcp.md).
+- **KI-agenten din**: bare hvis du slår på [MCP-funksjonen](mcp.md).
 
 Ingenting går til Delistd-prosjektet, og det finnes ingen sporing eller telemetri.
 

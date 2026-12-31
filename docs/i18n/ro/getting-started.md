@@ -9,7 +9,7 @@ Delistd rulează pe propriul dvs. computer și nu are un server de-al nostru. Î
 - **Furnizorul dvs. de e-mail** (Gmail etc.): primește e-mailurile trimise de Delistd și îi permite acestuia să citească răspunsurile, folosind parola dvs. de aplicație.
 - **Brokerii de date**: primesc cererile dvs. de ștergere, care conțin numele dvs. și orice detalii ați introdus. Formularele de renunțare și linkurile de confirmare deschid, de asemenea, site-urile brokerilor. Fiecare broker căruia îi scrieți le primește, inclusiv cei care se dovedesc a nu avea nimic despre dvs.
 - **GitHub**: doar dacă apăsați „Actualizați lista de brokeri” (sau rulați `delistd update`), iar atunci Delistd descarcă un fișier public. Nu se trimite niciun detaliu al dvs.
-- **Agentul dvs. AI**: doar dacă activați [funcția MCP](mcp.md) experimentală.
+- **Agentul dvs. AI**: doar dacă activați [funcția MCP](mcp.md).
 
 Nimic nu ajunge la proiectul Delistd și nu există urmărire sau telemetrie.
 

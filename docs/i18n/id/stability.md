@@ -20,13 +20,13 @@ Halaman ini mendefinisikan apa yang dimaksud dengan â€œpenyiapan yang berfungsiâ
 - **`history.db`**: peningkatan versi bermigrasi otomatis saat pertama kali dijalankan tanpa langkah manual. Kolom hanya ditambahkan; `broker_responses.reviewed`, `broker_responses.unverified`, dan `removal_requests.minimal` (0 untuk baris sebelum kolom itu ada) adalah tambahan semacam itu. Menurunkan ke versi lama setelah peningkatan tidak didukung.
 - **Format `brokers.yaml`** (`id`, `name`, `email`, `website`, `opt_out_url`, `region`, `category`, `notes`, serta `countries`, `language` dan `search_url` yang opsional): `delistd update` pada rilis 3.x/4.x mana pun mengambil daftar terkini dari `main`, jadi formatnya hanya boleh bertambah kolom opsional. Sebuah `id` cocok dengan `[A-Za-z0-9][A-Za-z0-9._-]*` (yang dikirim bersama Delistd huruf kecil); nama berkas draf dan tangkapan layar untuk id dengan huruf kapital adalah id berhuruf kecil ditambah hash pendek. Daftar `options.broker_file` milik Anda sendiri tetap valid.
 - **Nama kolom `delistd export --format json`**: kolom dapat ditambahkan, tidak pernah diganti nama atau dihapus. Alat yang memproses laporan bukti dapat mengandalkannya. Versi 1.3 menambahkan `pipeline_set_by` serta respons dan nilai alur `no_data_held`; setiap permintaan membawa `minimal` (apakah surat dikirim dengan `minimal_details`; false untuk baris lama); konsumen sebaiknya mengabaikan nilai yang tidak mereka kenal.
+- **`delistd mcp`**: nama, argumen, dan hasil alat, serta subperintah `approve`/`pending`. Alat baru, argumen opsional, dan kolom hasil dapat ditambahkan.
 
 ## Tidak tercakup: dapat berubah di rilis mana pun
 
 - Antarmuka web: halaman, rute, endpoint HTMX, dan tata letaknya. Ini antarmuka lokal, bukan API.
 - Keluaran CLI yang dapat dibaca manusia: tabel, emoji, dan redaksi. Gunakan `export --format json` untuk apa pun yang dibaca mesin.
 - Redaksi surat permintaan penghapusan dan surat pengaduan beserta terjemahannya, serta teks antarmuka web yang diterjemahkan. Redaksi ini terus diperbaiki seiring balasan broker menunjukkan apa yang berhasil.
-- `delistd mcp` (server MCP, nama dan argumen alatnya, serta subperintah `approve`/`pending`). Fitur ini eksperimental dan di luar kontrak stabilitas sampai dipromosikan ke sini.
 - Isi daftar broker, `data/social.yaml` (daftar periksa penghapusan akun), `data/authorities.yaml`, dan preset penyedia email pada penyiapan. Preset hanya mengisi kolom di awal, jadi preset yang berubah tidak pernah mengubah konfigurasi yang tersimpan.
 - Perintah tersembunyi, seperti `guides`, generator halaman situs web proyek.
 - Paket Go di bawah `internal/`. Delistd adalah program, bukan pustaka.

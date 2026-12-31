@@ -20,13 +20,13 @@ Delistd fylgir [semantic versioning](https://semver.org/). Breyting sem gæti br
 - **`history.db`**: uppfærslur flytja gögnin sjálfkrafa við fyrstu keyrslu án handvirks skrefs. Dálkum er aðeins bætt við; `broker_responses.reviewed`, `broker_responses.unverified` og `removal_requests.minimal` (0 fyrir raðir frá því áður en hann varð til) eru slíkar viðbætur. Að fara aftur í eldri útgáfu eftir uppfærslu er ekki stutt.
 - **Snið `brokers.yaml`** (`id`, `name`, `email`, `website`, `opt_out_url`, `region`, `category`, `notes`, og valfrjálsu `countries`, `language` og `search_url`): `delistd update` á hvaða 3.x/4.x-útgáfu sem er sækir núverandi lista úr `main`, svo sniðið má aðeins fá valfrjálsa reiti. `id` samsvarar `[A-Za-z0-9][A-Za-z0-9._-]*` (þau sem fylgja með eru með lágstöfum); skráarheiti draga og skjámynda fyrir auðkenni með hástöfum er auðkennið með lágstöfum að viðbættu stuttu tætigildi. Þínir eigin `options.broker_file`-listar haldast gildir.
 - **Reitaheiti `delistd export --format json`**: reiti má bæta við, aldrei endurnefna eða fjarlægja. Verkfæri sem vinna úr sönnunarskýrslunni geta treyst á þau. 1.3 bætti við `pipeline_set_by` og `no_data_held`-svarinu og pipeline-gildinu; hver beiðni ber `minimal` (hvort bréfið var sent með `minimal_details`; false fyrir eldri raðir); notendur gagnanna ættu að hunsa gildi sem þeir þekkja ekki.
+- **`delistd mcp`**: heiti, færibreytur og niðurstöður verkfæra og undirskipanirnar `approve`/`pending`. Ný verkfæri, valfrjálsar færibreytur og niðurstöðureitir geta bæst við.
 
 ## Ekki tryggt: getur breyst í hvaða útgáfu sem er
 
 - Vefviðmótið: síður þess, slóðir, HTMX-endapunktar og útlit. Það er staðbundið viðmót, ekki API.
 - Læsilegt úttak skipanalínu: töflur, emoji og orðalag. Notaðu `export --format json` fyrir allt sem vélar lesa.
 - Orðalag bréfa um eyðingarbeiðnir og kvartanir og þýðingar þeirra, og þýddur texti vefviðmótsins. Það er bætt eftir því sem svör gagnamiðlara kenna okkur hvað virkar.
-- `delistd mcp` (MCP-þjónninn, heiti verkfæra hans og færibreytur, og undirskipanirnar `approve`/`pending`). Hann er á tilraunastigi og utan stöðugleikasamningsins þar til honum er lyft upp hingað.
 - Efni lista gagnamiðlara, `data/social.yaml` (gátlisti um eyðingu reikninga), `data/authorities.yaml` og forstillinga póstþjónustuaðila í uppsetningunni. Forstillingar fylla aðeins út reiti fyrirfram, svo breytt forstilling breytir aldrei vistuðum stillingum.
 - Faldar skipanir, svo sem `guides`, síðugerðarforrit vefs verkefnisins.
 - Go-pakkar undir `internal/`. Delistd er forrit, ekki forritasafn.

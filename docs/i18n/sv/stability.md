@@ -19,13 +19,13 @@ Den här sidan definierar vad som räknas som "en fungerande uppsättning".
 - **`history.db`**: uppgraderingar migrerar automatiskt vid första körningen utan manuellt steg. Kolumner läggs bara till; `broker_responses.reviewed`, `broker_responses.unverified` och `removal_requests.minimal` (0 för rader från innan kolumnen fanns) är sådana tillägg. Att nedgradera till en äldre version efter en uppgradering stöds inte.
 - **Formatet för `brokers.yaml`** (`id`, `name`, `email`, `website`, `opt_out_url`, `region`, `category`, `notes` och de valfria `countries`, `language` och `search_url`): `delistd update` på vilken 3.x/4.x-utgåva som helst hämtar den aktuella listan från `main`, så formatet får bara få valfria fält. Ett `id` matchar `[A-Za-z0-9][A-Za-z0-9._-]*` (de medföljande är i gemener); filnamnet för utkast och skärmbilder för ett id med versaler är id:t i gemener plus en kort hash. Dina egna listor i `options.broker_file` förblir giltiga.
 - **Fältnamnen i `delistd export --format json`**: fält kan läggas till, aldrig döpas om eller tas bort. Verktyg som bearbetar underlagsrapporten kan lita på dem. 1.3 lade till `pipeline_set_by` samt svaret och pipeline-värdet `no_data_held`; varje begäran har `minimal` (om brevet skickades med `minimal_details`; false för äldre rader); konsumenter bör ignorera värden de inte känner till.
+- **`delistd mcp`**: verktygens namn, argument och resultat samt underkommandona `approve`/`pending`. Nya verktyg, valfria argument och resultatfält kan tillkomma.
 
 ## Omfattas inte: kan ändras i vilken utgåva som helst
 
 - Webbgränssnittet: dess sidor, rutter, HTMX-slutpunkter och layout. Det är ett lokalt gränssnitt, inte ett API.
 - Läsbar CLI-utdata: tabeller, emoji och formuleringar. Använd `export --format json` för allt som läses maskinellt.
 - Formuleringarna i raderings- och klagomålsbreven och deras översättningar samt webbgränssnittets översatta text. De förbättras allteftersom mäklarsvar lär oss vad som fungerar.
-- `delistd mcp` (MCP-servern, dess verktygsnamn och argument, och dess underkommandon `approve`/`pending`). Den är experimentell och ligger utanför stabilitetsavtalet tills den flyttas hit.
 - Innehållet i mäklarlistorna, i `data/social.yaml` (checklistan för kontoradering), i `data/authorities.yaml` och i förvalen för e-postleverantörer i installationen. Förvalen fyller bara i fält i förväg, så ett ändrat förval ändrar aldrig en sparad konfiguration.
 - Dolda kommandon, som `guides`, projektwebbplatsens sidgenerator.
 - Go-paket under `internal/`. Delistd är ett program, inte ett bibliotek.

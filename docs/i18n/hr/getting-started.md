@@ -9,7 +9,7 @@ Delistd radi na vašem vlastitom računalu i nema naš poslužitelj. Kamo idu va
 - **Vaš pružatelj e-pošte** (Gmail itd.): prima e-poruke koje Delistd šalje i omogućuje mu čitanje odgovora, uz vašu lozinku za aplikaciju.
 - **Posrednici podataka**: primaju vaše zahtjeve za uklanjanje, koji sadrže vaše ime i sve podatke koje ste unijeli. To je svrha alata. Obrasci za odjavu i poveznice za potvrdu također otvaraju web-stranice posrednika. Dobiva ih svaki posrednik kojem pišete, i oni za koje se pokaže da o vama nemaju ništa.
 - **GitHub**: samo ako kliknete "update broker list" (ili pokrenete `delistd update`), a tada Delistd preuzima javnu datoteku. Nijedan vaš podatak se ne šalje.
-- **Vaš AI agent**: samo ako uključite eksperimentalnu [značajku MCP](mcp.md).
+- **Vaš AI agent**: samo ako uključite [značajku MCP](mcp.md).
 
 Ništa ne odlazi projektu Delistd i nema praćenja ni telemetrije.
 

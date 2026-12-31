@@ -18,13 +18,13 @@ This page defines what counts as "a working setup".
 - **`history.db`**: upgrades migrate automatically on first run with no manual step. Columns are only added; `broker_responses.reviewed`, `broker_responses.unverified` and `removal_requests.minimal` (0 for rows from before it existed) are such additions. Downgrading to an older version after an upgrade isn't supported.
 - **`brokers.yaml` format** (`id`, `name`, `email`, `website`, `opt_out_url`, `region`, `category`, `notes`, and the optional `countries`, `language` and `search_url`): `delistd update` on any 3.x/4.x release fetches the current list from `main`, so the format may only gain optional fields. An `id` matches `[A-Za-z0-9][A-Za-z0-9._-]*` (the shipped ones are lowercase); the draft and screenshot file name for an id with capitals is the lower-cased id plus a short hash. Your own `options.broker_file` lists stay valid.
 - **`delistd export --format json`** field names: fields may be added, never renamed or removed. Tools that process the evidence report can rely on them. 1.3 added `pipeline_set_by` and the `no_data_held` response and pipeline value; each request carries `minimal` (whether the letter was sent with `minimal_details`; false for older rows); consumers should ignore values they don't know.
+- **`delistd mcp`**: the tools' names, arguments and results, and the `approve`/`pending` subcommands. New tools, optional arguments and result fields may be added. The wording of descriptions and messages is not covered ([mcp.md](mcp.md#what-the-interface-promises)).
 
 ## Not covered: may change in any release
 
 - The web UI: its pages, routes, HTMX endpoints and layout. It's a local interface, not an API.
 - Human-readable CLI output: tables, emoji and wording. Use `export --format json` for anything machine-read.
 - The wording of the removal-request and complaint letters and their translations, and the web UI's translated text. It's improved as broker replies teach us what works.
-- `delistd mcp` (the MCP server, its tool names and arguments, and its `approve`/`pending` subcommands). It is experimental and outside the stability contract until it is promoted here.
 - The contents of the broker lists, of `data/social.yaml` (the account deletion checklist), of `data/authorities.yaml` and of the mail-provider presets in setup. Presets only prefill fields, so a changed preset never alters a saved config.
 - Hidden commands, such as `guides`, the project website's page generator.
 - Go packages under `internal/`. Delistd is a program, not a library.

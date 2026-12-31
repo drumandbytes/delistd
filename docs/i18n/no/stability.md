@@ -20,13 +20,13 @@ Denne siden definerer hva som regnes som «et fungerende oppsett».
 - **`history.db`**: oppgraderinger migrerer automatisk ved første kjøring uten manuelle steg. Kolonner legges bare til; `broker_responses.reviewed`, `broker_responses.unverified` og `removal_requests.minimal` (0 for rader fra før den fantes) er slike tillegg. Å nedgradere til en eldre versjon etter en oppgradering støttes ikke.
 - **`brokers.yaml`-formatet** (`id`, `name`, `email`, `website`, `opt_out_url`, `region`, `category`, `notes`, og de valgfrie `countries`, `language` og `search_url`): `delistd update` på en hvilken som helst 3.x/4.x-utgivelse henter den gjeldende listen fra `main`, så formatet kan bare få valgfrie felt. En `id` samsvarer med `[A-Za-z0-9][A-Za-z0-9._-]*` (de medfølgende er med små bokstaver); filnavnet på utkastet og skjermbildet for en id med store bokstaver er id-en med små bokstaver pluss en kort hash. Dine egne lister i `options.broker_file` forblir gyldige.
 - **Feltnavnene i `delistd export --format json`**: felt kan legges til, aldri omdøpes eller fjernes. Verktøy som behandler bevisrapporten kan stole på dem. 1.3 la til `pipeline_set_by` og svaret og pipeline-verdien `no_data_held`; hver forespørsel har `minimal` (om brevet ble sendt med `minimal_details`; false for eldre rader); forbrukere bør ignorere verdier de ikke kjenner.
+- **`delistd mcp`**: navnene, argumentene og resultatene til verktøyene og underkommandoene `approve`/`pending`. Nye verktøy, valgfrie argumenter og resultatfelt kan komme til.
 
 ## Ikke dekket: kan endres i enhver utgivelse
 
 - Nettgrensesnittet: sidene, rutene, HTMX-endepunktene og utformingen. Det er et lokalt grensesnitt, ikke et API.
 - Lesbar CLI-utdata: tabeller, emoji og ordlyd. Bruk `export --format json` for alt som skal leses maskinelt.
 - Ordlyden i brevene med forespørsel om sletting og klagebrevene og oversettelsene av dem, og den oversatte teksten i nettgrensesnittet. Den forbedres etter hvert som svar fra meglere lærer oss hva som virker.
-- `delistd mcp` (MCP-serveren, verktøynavnene og argumentene, og underkommandoene `approve`/`pending`). Den er eksperimentell og utenfor stabilitetskontrakten til den løftes hit.
 - Innholdet i meglerlistene, i `data/social.yaml` (sjekklisten for kontosletting), i `data/authorities.yaml` og i forhåndsinnstillingene for e-postleverandører i oppsettet. Forhåndsinnstillinger fyller bare ut felt, så en endret forhåndsinnstilling endrer aldri en lagret konfigurasjon.
 - Skjulte kommandoer, som `guides`, sidegeneratoren til prosjektets nettsted.
 - Go-pakker under `internal/`. Delistd er et program, ikke et bibliotek.

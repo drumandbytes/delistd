@@ -20,13 +20,13 @@ Ez az oldal meghatározza, mi számít „működő beállításnak”.
 - **`history.db`**: a frissítések az első futtatáskor automatikusan migrálnak, kézi lépés nélkül. Oszlopok csak hozzáadódnak; ilyen bővítés a `broker_responses.reviewed`, a `broker_responses.unverified` és a `removal_requests.minimal` (a bevezetése előtti soroknál 0). A frissítés utáni visszalépés régebbi verzióra nem támogatott.
 - **A `brokers.yaml` formátuma** (`id`, `name`, `email`, `website`, `opt_out_url`, `region`, `category`, `notes` és a nem kötelező `countries`, `language` és `search_url`): az `delistd update` bármely 3.x/4.x kiadáson a jelenlegi listát tölti le a `main` ágról, így a formátum csak nem kötelező mezőkkel bővülhet. Az `id` a `[A-Za-z0-9][A-Za-z0-9._-]*` mintának felel meg (a szállított azonosítók kisbetűsek); nagybetűt tartalmazó azonosítónál a piszkozat és a képernyőkép fájlneve a kisbetűsített azonosító és egy rövid hash. Az Ön saját `options.broker_file` listái érvényesek maradnak.
 - **A `delistd export --format json`** mezőnevei: mezők hozzáadhatók, de soha nem nevezhetők át vagy távolíthatók el. A bizonyítékjelentést feldolgozó eszközök számíthatnak rájuk. Az 1.3 hozzáadta a `pipeline_set_by` mezőt és a `no_data_held` választ és folyamatértéket; minden kérelem tartalmazza a `minimal` mezőt (a levél `minimal_details` beállítással ment-e ki; régebbi soroknál false); a feldolgozó programoknak figyelmen kívül kell hagyniuk az általuk nem ismert értékeket.
+- **`delistd mcp`**: az eszközök neve, argumentumai és eredményei, valamint az `approve`/`pending` alparancsok. Új eszközök, választható argumentumok és eredménymezők hozzáadódhatnak.
 
 ## Nem terjed ki rá: bármely kiadásban változhat
 
 - A webes felület: oldalai, útvonalai, HTMX-végpontjai és elrendezése. Ez helyi felület, nem API.
 - Az ember által olvasható parancssori kimenet: táblázatok, emojik és megfogalmazás. Bármihez, amit gép olvas, használja az `export --format json` parancsot.
 - A törlési kérelem- és panaszlevelek megfogalmazása és fordításaik, valamint a webes felület lefordított szövege. Folyamatosan javul, ahogy az adatkereskedői válaszok megtanítják, mi működik.
-- A `delistd mcp` (az MCP-szerver, eszköznevei és argumentumai, valamint az `approve`/`pending` alparancsai). Kísérleti, és addig kívül esik a stabilitási szerződésen, amíg ide elő nem léptetik.
 - Az adatkereskedői listák, a `data/social.yaml` (a fiók törlési ellenőrzőlistája), a `data/authorities.yaml` és a beállításban szereplő levelezőszolgáltatói előbeállítások tartalma. Az előbeállítások csak kitöltik a mezőket, így egy megváltozott előbeállítás sosem módosít mentett konfigurációt.
 - Rejtett parancsok, például a `guides`, a projekt weboldalának oldalgenerátora.
 - Az `internal/` alatti Go-csomagok. A Delistd program, nem könyvtár.

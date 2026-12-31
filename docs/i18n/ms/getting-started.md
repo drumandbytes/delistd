@@ -9,7 +9,7 @@ Delistd berjalan pada komputer anda sendiri dan tidak mempunyai pelayan kami. Ke
 - **Penyedia e-mel anda** (Gmail, dll.): menerima e-mel yang dihantar Delistd dan membenarkannya membaca balasan, menggunakan kata laluan apl anda.
 - **Broker data**: menerima permintaan pemadaman anda, yang mengandungi nama anda dan sebarang butiran yang anda masukkan. Itulah tujuan alat ini. Borang tarik diri dan pautan pengesahan juga membuka laman web broker. Setiap broker yang anda tulisi menerimanya, termasuk yang rupa-rupanya tidak menyimpan apa-apa tentang anda.
 - **GitHub**: hanya jika anda mengklik "Kemas kini senarai broker" (atau menjalankan `delistd update`), dan ketika itu Delistd memuat turun fail awam. Tiada butiran anda dihantar.
-- **Ejen AI anda**: hanya jika anda menghidupkan [ciri MCP](mcp.md) yang eksperimen.
+- **Ejen AI anda**: hanya jika anda menghidupkan [ciri MCP](mcp.md).
 
 Tiada apa-apa dihantar kepada projek Delistd, dan tiada penjejakan atau telemetri.
 

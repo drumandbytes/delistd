@@ -9,7 +9,7 @@ Delistd töötab teie enda arvutis ja meil ei ole selle jaoks serverit. Kuhu tei
 - **Teie e-posti pakkuja** (Gmail jne): saab Delistdi saadetud kirjad ja lubab sel teie rakenduse parooliga vastuseid lugeda.
 - **Andmevahendajad**: saavad teie kustutamistaotlused, mis sisaldavad teie nime ja kõiki teie sisestatud andmeid. Loobumisvormid ja kinnituslingid avavad samuti vahendajate veebisaite. Iga vahendaja, kellele kirjutate, saab need, ka need, kellel ei olegi teie kohta midagi.
 - **GitHub**: ainult siis, kui klõpsate „Uuenda andmevahendajate nimekirja“ (või käivitate `delistd update`), ja siis laadib Delistd alla avaliku faili. Teie andmeid ei saadeta.
-- **Teie tehisintellekti agent**: ainult siis, kui lülitate sisse eksperimentaalse [MCP funktsiooni](mcp.md).
+- **Teie tehisintellekti agent**: ainult siis, kui lülitate sisse [MCP funktsiooni](mcp.md).
 
 Delistdi projektile ei lähe midagi ning jälgimist ega telemeetriat ei ole.
 

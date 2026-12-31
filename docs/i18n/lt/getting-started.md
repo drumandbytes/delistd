@@ -9,7 +9,7 @@ Delistd veikia jūsų pačių kompiuteryje ir neturi mūsų serverio. Kur keliau
 - **Jūsų el. pašto paslaugų teikėjas** (Gmail ir kt.): gauna Delistd siunčiamus laiškus ir leidžia jam skaityti atsakymus, naudojant jūsų programos slaptažodį.
 - **Duomenų tarpininkai**: gauna jūsų pašalinimo prašymus, kuriuose yra jūsų vardas ir bet kokie jūsų įvesti duomenys. Atsisakymo formos ir patvirtinimo nuorodos taip pat atveria tarpininkų svetaines. Juos gauna kiekvienas tarpininkas, kuriam rašote, taip pat ir tie, kurie, kaip paaiškėja, apie jus nieko neturi.
 - **GitHub**: tik jei spustelėsite „Atnaujinti tarpininkų sąrašą“ (arba paleisite `delistd update`), ir tada Delistd atsisiunčia viešą failą. Jokie jūsų duomenys nesiunčiami.
-- **Jūsų DI agentas**: tik jei įjungsite eksperimentinę [MCP funkciją](mcp.md).
+- **Jūsų DI agentas**: tik jei įjungsite [MCP funkciją](mcp.md).
 
 Delistd projektui nekeliauja nieko, nėra jokio sekimo ar telemetrijos.
 

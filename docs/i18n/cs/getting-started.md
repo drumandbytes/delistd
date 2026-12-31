@@ -9,7 +9,7 @@ Delistd běží na vašem vlastním počítači a nemá žádný náš server. K
 - **Váš poskytovatel e-mailu** (Gmail apod.): přijímá e-maily, které Delistd odesílá, a umožňuje mu číst odpovědi, a to pomocí vašeho hesla aplikace.
 - **Zprostředkovatelé dat**: přijímají vaše žádosti o výmaz, které obsahují vaše jméno a všechny údaje, které jste zadali. Formuláře pro odhlášení a potvrzovací odkazy také otevírají weby zprostředkovatelů. Dostane je každý zprostředkovatel, kterému píšete, i ti, u nichž se ukáže, že o vás nic nemají.
 - **GitHub**: jen pokud kliknete na „Aktualizovat seznam zprostředkovatelů“ (nebo spustíte `delistd update`); Delistd pak stáhne veřejný soubor. Žádné vaše údaje se neodesílají.
-- **Váš AI agent**: jen pokud zapnete experimentální [funkci MCP](mcp.md).
+- **Váš AI agent**: jen pokud zapnete [funkci MCP](mcp.md).
 
 Nic nejde projektu Delistd a neexistuje žádné sledování ani telemetrie.
 

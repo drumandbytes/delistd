@@ -20,13 +20,13 @@ Bu sayfa, “çalışan bir kurulum”un ne sayıldığını tanımlar.
 - **`history.db`**: yükseltmeler ilk çalıştırmada elle bir adım olmadan otomatik olarak taşınır. Sütunlar yalnızca eklenir; `broker_responses.reviewed`, `broker_responses.unverified` ve `removal_requests.minimal` (öncesinden kalan satırlar için 0) bu tür eklemelerdir. Bir yükseltmeden sonra eski bir sürüme geri dönmek desteklenmez.
 - **`brokers.yaml` biçimi** (`id`, `name`, `email`, `website`, `opt_out_url`, `region`, `category`, `notes` ve isteğe bağlı `countries`, `language` ve `search_url`): herhangi bir 3.x/4.x sürümünde `delistd update`, güncel listeyi `main`'den getirir; bu yüzden biçim yalnızca isteğe bağlı alanlar kazanabilir. Bir `id`, `[A-Za-z0-9][A-Za-z0-9._-]*` ile eşleşir (gönderilenler küçük harflidir); büyük harf içeren bir kimlik için taslak ve ekran görüntüsü dosya adı, küçük harfli kimlik artı kısa bir karmadır. Kendi `options.broker_file` listeleriniz geçerli kalır.
 - **`delistd export --format json`** alan adları: alanlar eklenebilir, asla yeniden adlandırılmaz veya kaldırılmaz. Kanıt raporunu işleyen araçlar bunlara güvenebilir. 1.3, `pipeline_set_by` ile `no_data_held` yanıtını ve hat değerini ekledi; her talep `minimal` taşır (mektubun `minimal_details` ile gönderilip gönderilmediği; eski satırlar için false); tüketiciler bilmedikleri değerleri yok saymalıdır.
+- **`delistd mcp`**: araçların adları, bağımsız değişkenleri ve sonuçları ile `approve`/`pending` alt komutları. Yeni araçlar, isteğe bağlı bağımsız değişkenler ve sonuç alanları eklenebilir.
 
 ## Kapsanmayanlar: her sürümde değişebilir
 
 - Web arayüzü: sayfaları, rotaları, HTMX uç noktaları ve düzeni. Yerel bir arayüzdür, API değildir.
 - İnsan tarafından okunabilir CLI çıktısı: tablolar, emoji ve ifadeler. Makine tarafından okunan her şey için `export --format json` kullanın.
 - Silme talebi ve şikâyet mektuplarının ifadesi, çevirileri ve web arayüzünün çevrilmiş metni. Aracı yanıtları neyin işe yaradığını öğrettikçe iyileştirilir.
-- `delistd mcp` (MCP sunucusu, araç adları ve bağımsız değişkenleri ile `approve`/`pending` alt komutları). Deneyseldir ve kararlı kapsama alınana kadar kararlılık sözleşmesinin dışındadır.
 - Aracı listelerinin, `data/social.yaml` (hesap silme kontrol listesi) ve `data/authorities.yaml` dosyalarının ve kurulumdaki posta sağlayıcısı ön ayarlarının içeriği. Ön ayarlar yalnızca alanları önceden doldurur; bu yüzden değişen bir ön ayar kayıtlı bir yapılandırmayı asla değiştirmez.
 - Proje web sitesinin sayfa üreticisi `guides` gibi gizli komutlar.
 - `internal/` altındaki Go paketleri. Delistd bir programdır, kütüphane değildir.

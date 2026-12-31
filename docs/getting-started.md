@@ -7,7 +7,7 @@ Delistd runs on your own computer and has no server of ours. Where your data goe
 - **Your email provider** (Gmail, etc.): receives the emails Delistd sends and lets it read replies, using your app password.
 - **The data brokers**: receive your removal requests, which contain your name and any details you entered. Every broker you email gets them, including those that turn out to hold nothing about you. Opt-out forms and confirmation links also open broker websites.
 - **GitHub**: only if you click "update broker list" (or run `delistd update`), and then Delistd downloads a public file. None of your details are sent.
-- **Your AI agent**: only if you turn on the experimental [MCP feature](mcp.md).
+- **Your AI agent**: only if you turn on the [MCP feature](mcp.md).
 
 Nothing goes to the Delistd project, and there is no tracking or telemetry.
 

@@ -20,13 +20,13 @@ Delistd 遵循[语义化版本](https://semver.org/)。可能破坏现有可用�
 - **`history.db`**：升级会在首次运行时自动迁移，无需手动步骤。列只会增加；`broker_responses.reviewed`、`broker_responses.unverified` 和 `removal_requests.minimal`（此前的行为 0）就是这样的新增。升级后降级到旧版本不受支持。
 - **`brokers.yaml` 格式**（`id`、`name`、`email`、`website`、`opt_out_url`、`region`、`category`、`notes`，以及可选的 `countries`、`language` 和 `search_url`）：任何 3.x/4.x 版本上的 `delistd update` 都会从 `main` 获取当前列表，因此该格式只能新增可选字段。`id` 匹配 `[A-Za-z0-9][A-Za-z0-9._-]*`（内置的都是小写）；含大写字母的 id，其草稿和截图文件名是小写化的 id 加一个简短的哈希。您自己的 `options.broker_file` 列表仍然有效。
 - **`delistd export --format json`** 的字段名：字段可以新增，但绝不会被重命名或移除。处理证据报告的工具可以依赖它们。1.3 新增了 `pipeline_set_by` 以及 `no_data_held` 回复和流程值；每个请求带有 `minimal`（该信函是否以 `minimal_details` 发出；较旧的行为 false）；使用方应忽略自己不认识的值。
+- **`delistd mcp`**：工具的名称、参数和结果，以及 `approve`/`pending` 子命令。可能会新增工具、可选参数和结果字段。
 
 ## 不在保证范围内：任何版本都可能更改
 
 - 网页界面：它的页面、路由、HTMX 端点和布局。它是本地界面，而不是 API。
 - 面向人类阅读的命令行输出：表格、表情符号和措辞。凡是需要机器读取的内容，请使用 `export --format json`。
 - 删除请求信和投诉信及其译文的措辞，以及网页界面翻译后的文字。随着经纪商的回复让我们了解什么有效，它会不断改进。
-- `delistd mcp`（MCP 服务器、其工具名称和参数，以及它的 `approve`/`pending` 子命令）。它是实验性的，在被升级到本页之前不在稳定性承诺范围之内。
 - 经纪商列表的内容、`data/social.yaml`（账户删除清单）和 `data/authorities.yaml` 的内容，以及设置中邮件服务商预设的内容。预设只预填字段，因此预设的更改绝不会改变已保存的配置。
 - 隐藏命令，例如 `guides`，即项目网站的页面生成器。
 - `internal/` 下的 Go 包。Delistd 是一个程序，而不是一个库。

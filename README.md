@@ -93,9 +93,9 @@ Delistd sends from your own account over SMTP and can read replies over IMAP. Pi
 
 Gmail, Proton Mail (via Bridge), Fastmail, mailbox.org, Posteo, iCloud, Amazon SES and Outlook.com (Sign in with Microsoft) are built in, and any other SMTP server works. The provider table, sending limits, the 6-hour automation and the no-credentials mode where you send by hand are in [docs/email-providers.md](docs/email-providers.md).
 
-## Let a local AI agent handle follow-ups (experimental)
+## Let a local AI agent handle follow-ups
 
-`delistd mcp` connects Delistd to Codex over local STDIO. Ask it to "handle my pending removal tasks", review the proposed batch, and approve it in Delistd (the web UI's **Automation** page, or `delistd mcp approve`). The agent can open confirmation links, fill forms, inspect receipts and save notes and screenshots in the **Tasks** page; email sending uses your settings, templates, limits and history. Codex supplies the AI, so there is no separate API key. CAPTCHAs, logins, identity checks, uncertain submissions and unexpected destinations still need you, and a completed form means the request was accepted, not that data was erased. Chrome or Chromium is required for forms. Experimental: commands and tools may change in a minor release.
+`delistd mcp` connects Delistd to Codex over local STDIO. Ask it to "handle my pending removal tasks", review the proposed batch, and approve it in Delistd (the web UI's **Automation** page, or `delistd mcp approve`). The agent can open confirmation links, fill forms, inspect receipts and save notes and screenshots in the **Tasks** page; email sending uses your settings, templates, limits and history. Codex supplies the AI, so there is no separate API key. CAPTCHAs, logins, identity checks, uncertain submissions and unexpected destinations still need you, and a completed form means the request was accepted, not that data was erased. Chrome or Chromium is required for forms.
 
 Setup, the fake-data demo, the tool list and how approval works: [docs/mcp.md](docs/mcp.md). Tried it? [Tell us how it went](https://github.com/drumandbytes/delistd/issues/new?template=mcp_feedback.yml).
 
@@ -119,7 +119,7 @@ Setup, the fake-data demo, the tool list and how approval works: [docs/mcp.md](d
 | `delistd passphrase set` / `clear` | Add or remove a passphrase on stored mail passwords ([security](#security)) |
 | `delistd profile add` / `list` / `edit` / `remove` | Extra profiles, e.g. a household member ([docs/multi-profile.md](docs/multi-profile.md)) |
 | `delistd oauth login` | Sign in to Outlook.com |
-| `delistd mcp` | Local AI-agent server (experimental) |
+| `delistd mcp` | Local AI-agent server |
 | `delistd social` | The account deletion checklist: where to delete an account, 1,589 services ([docs/account-checklist.md](docs/account-checklist.md)) |
 | `delistd complaint` | GDPR Article 77 complaint letters to your authority for brokers that ignored you, in 24 languages |
 | `delistd serve` | The web interface (port 8080; `-p 3000` for another port) |

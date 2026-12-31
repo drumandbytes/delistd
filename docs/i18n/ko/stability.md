@@ -20,13 +20,13 @@ Delistd는 [유의적 버전](https://semver.org/)을 따릅니다. 잘 작동�
 - **`history.db`**: 업그레이드는 처음 실행할 때 수동 작업 없이 자동으로 마이그레이션됩니다. 열은 추가만 되며, `broker_responses.reviewed`, `broker_responses.unverified`, `removal_requests.minimal`(생기기 전의 행은 0)이 그런 추가입니다. 업그레이드 후 이전 버전으로 다운그레이드하는 것은 지원되지 않습니다.
 - **`brokers.yaml` 형식**(`id`, `name`, `email`, `website`, `opt_out_url`, `region`, `category`, `notes`, 선택적 `countries`, `language`와 `search_url`): 모든 3.x/4.x 릴리스의 `delistd update`는 `main`에서 현재 목록을 가져오므로 형식은 선택 필드만 추가될 수 있습니다. `id`는 `[A-Za-z0-9][A-Za-z0-9._-]*`와 일치해야 합니다(배포되는 것은 소문자). 대문자가 있는 id의 초안 및 스크린샷 파일 이름은 소문자로 바꾼 id에 짧은 해시를 붙인 것입니다. 직접 만든 `options.broker_file` 목록은 계속 유효합니다.
 - **`delistd export --format json`** 필드 이름: 필드는 추가될 수 있지만 이름이 바뀌거나 제거되지 않습니다. 증빙 보고서를 처리하는 도구는 이를 믿고 사용할 수 있습니다. 1.3에서 `pipeline_set_by`와 `no_data_held` 응답 및 파이프라인 값이 추가되었고, 각 요청에는 `minimal`(서한이 `minimal_details`로 전송되었는지. 이전 행은 false)이 담깁니다. 소비하는 쪽은 모르는 값을 무시해야 합니다.
+- **`delistd mcp`**: 도구의 이름, 인수, 결과와 `approve`/`pending` 하위 명령. 새 도구, 선택적 인수, 결과 필드가 추가될 수 있습니다.
 
 ## 대상 아님: 어떤 릴리스에서든 바뀔 수 있음
 
 - 웹 UI: 페이지, 라우트, HTMX 엔드포인트, 레이아웃. 로컬 인터페이스이지 API가 아닙니다.
 - 사람이 읽는 CLI 출력: 표, 이모지, 문구. 기계가 읽는 용도에는 `export --format json`을 사용하세요.
 - 삭제 요청 및 민원 서한의 문구와 그 번역, 그리고 웹 UI의 번역된 텍스트. 브로커의 답장에서 무엇이 효과적인지 배우며 개선됩니다.
-- `delistd mcp`(MCP 서버, 도구 이름과 인수, `approve`/`pending` 하위 명령). 실험적이며 여기로 승격되기 전까지는 안정성 계약 밖입니다.
 - 브로커 목록, `data/social.yaml`(계정 삭제 체크리스트), `data/authorities.yaml`, 설정의 메일 제공업체 프리셋 내용. 프리셋은 필드를 미리 채울 뿐이므로 프리셋이 바뀌어도 저장된 설정은 바뀌지 않습니다.
 - 프로젝트 웹사이트의 페이지 생성기인 `guides` 같은 숨겨진 명령.
 - `internal/` 아래의 Go 패키지. Delistd는 라이브러리가 아니라 프로그램입니다.
