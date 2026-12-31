@@ -28,7 +28,7 @@ type ClassifiedResponse struct {
 	Confidence       float64
 	Reason           string
 	NeedsReview      bool
-	AsksForAdID      bool // the broker wants a mobile advertising ID; see AsksForAdID
+	AsksForAdID      bool // the broker wants a mobile advertising ID; see asksForAdID
 }
 
 // Summary counts classified responses by type.

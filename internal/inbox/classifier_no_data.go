@@ -17,34 +17,34 @@ func emailBody(email *Email) string {
 
 // A broker reporting no records is different from refusing an erasure request.
 // These patterns are also used when upgrading saved replies.
-var noDataPatterns = []*regexp.Regexp{
-	regexp.MustCompile(`(?i)\b(have|hold|store)\s+no\s+(matching\s+)?(personal\s+)?(data|information|records?)\s+(about|for|on|of|concerning|relating\s+to)\s+(you|your)\b`),
-	regexp.MustCompile(`(?i)(we\s+)?(do\s+not|don't)\s+(have|hold|store)\s+(any\s+)?(personal\s+)?(data|information|records?)\s+(about|for|on|of|relating\s+to)\s+you`),
-	regexp.MustCompile(`(?i)no\s+(matching\s+)?(records?|data|information)\s+(was\s+|were\s+)?found`),
-	regexp.MustCompile(`(?i)(you|your\s+(data|information|email|name|address))\s+(was\s+|were\s+|is\s+|are\s+)?not\s+(found|identified)\s+in\s+our\s+(system|database|records)`),
-	regexp.MustCompile(`(?i)(do\s+not|don't)\s+have\s+(any\s+)?records?\s+(of|for|about)\s+(you|your)`),
-	regexp.MustCompile(`(?i)no\s+(matching\s+)?record\s+(of\s+)?(a\s+)?report`),
-	regexp.MustCompile(`(?i)(do\s+not|don't)\s+have\s+(any\s+)?record\s+of\s+(a\s+)?report`),
-	regexp.MustCompile(`(?i)maintains?\s+no\s+(files?|records?|data)`),
-	regexp.MustCompile(`(?i)(we\s+)?(have\s+)?no\s+data\s+(linked|associated|related)\s+to\s+(your|this)`),
-	regexp.MustCompile(`(?i)has\s+never\s+existed\s+in\s+our\s+database`),
-	regexp.MustCompile(`(?i)(your\s+)?(email|name|address|information)\s+was\s+not\s+identified`),
+var noDataPatterns = []pattern{
+	newPattern(`(?i)\b(have|hold|store)\s+no\s+(matching\s+)?(personal\s+)?(data|information|records?)\s+(about|for|on|of|concerning|relating\s+to)\s+(you|your)\b`),
+	newPattern(`(?i)(we\s+)?(do\s+not|don't)\s+(have|hold|store)\s+(any\s+)?(personal\s+)?(data|information|records?)\s+(about|for|on|of|relating\s+to)\s+you`),
+	newPattern(`(?i)no\s+(matching\s+)?(records?|data|information)\s+(was\s+|were\s+)?found`),
+	newPattern(`(?i)(you|your\s+(data|information|email|name|address))\s+(was\s+|were\s+|is\s+|are\s+)?not\s+(found|identified)\s+in\s+our\s+(system|database|records)`),
+	newPattern(`(?i)(do\s+not|don't)\s+have\s+(any\s+)?records?\s+(of|for|about)\s+(you|your)`),
+	newPattern(`(?i)no\s+(matching\s+)?record\s+(of\s+)?(a\s+)?report`),
+	newPattern(`(?i)(do\s+not|don't)\s+have\s+(any\s+)?record\s+of\s+(a\s+)?report`),
+	newPattern(`(?i)maintains?\s+no\s+(files?|records?|data)`),
+	newPattern(`(?i)(we\s+)?(have\s+)?no\s+data\s+(linked|associated|related)\s+to\s+(your|this)`),
+	newPattern(`(?i)has\s+never\s+existed\s+in\s+our\s+database`),
+	newPattern(`(?i)(your\s+)?(email|name|address|information)\s+was\s+not\s+identified`),
 }
 
-var subjectNoDataPatterns = []*regexp.Regexp{
-	regexp.MustCompile(`(?i)\bno\s+(matching\s+)?(records?|data)(\s+(held|found|stored))?\b`),
-	regexp.MustCompile(`(?i)(deletion|removal|erasure).{0,60}not\s+found`),
-	regexp.MustCompile(`(?i)unable\s+to\s+(locate|find)\s+your\s+(data|records?|information|profile)`),
+var subjectNoDataPatterns = []pattern{
+	newPattern(`(?i)\bno\s+(matching\s+)?(records?|data)(\s+(held|found|stored))?\b`),
+	newPattern(`(?i)(deletion|removal|erasure).{0,60}not\s+found`),
+	newPattern(`(?i)unable\s+to\s+(locate|find)\s+your\s+(data|records?|information|profile)`),
 }
 
 // Conditional statements and requests for proof are not a completed search.
-var uncertainNoDataPattern = regexp.MustCompile(`(?i)\b(if|unless|may|might|could|would|si|falls|wenn|peut-être|vielleicht)\b.{0,80}\b(no|not|keine|aucune)\b|\b(cannot|can't|unable\s+to)\s+(locate|find|identify|verify)\b`)
+var uncertainNoDataPattern = newPattern(`(?i)\b(if|unless|may|might|could|would|si|falls|wenn|peut-être|vielleicht)\b.{0,80}\b(no|not|keine|aucune)\b|\b(cannot|can't|unable\s+to)\s+(locate|find|identify|verify)\b`)
 var quotedReplyPattern = regexp.MustCompile(`(?im)^\s*(on .+ wrote:|from:|sent:|de :|von:|le .+écrit\s*:|-{2,}\s*(original message|forwarded message))`)
 var blockquotePattern = regexp.MustCompile(`(?is)<blockquote\b[^>]*>.*?</blockquote>`)
 
-func anyPattern(patterns []*regexp.Regexp, text string) bool {
+func anyPattern(patterns []pattern, t text) bool {
 	for _, p := range patterns {
-		if p.MatchString(text) {
+		if p.match(t) {
 			return true
 		}
 	}
@@ -70,8 +70,7 @@ func noDataReplyText(content string) string {
 // noDataVerdict returns a separate, conservative terminal verdict. Generic
 // acknowledgments and footer URLs don't outweigh a clear no-records reply;
 // competing instructions, a refusal, or a deletion claim require review.
-func noDataVerdict(subject, content string) (matched, review bool) {
-	content = noDataReplyText(content)
+func noDataVerdict(subject, content text) (matched, review bool) {
 	bodyMatch := anyPattern(noDataPatterns, content)
 	matched = bodyMatch || anyPattern(subjectNoDataPatterns, subject)
 	if !matched {
@@ -79,8 +78,8 @@ func noDataVerdict(subject, content string) (matched, review bool) {
 	}
 	// An acknowledgment repeating a no-records subject is not a final answer.
 	review = (!bodyMatch && (anyPattern(pendingPatterns, content) || anyPattern(subjectPendingPatterns, subject))) ||
-		uncertainNoDataPattern.MatchString(content) || uncertainNoDataPattern.MatchString(subject) ||
-		(content == "" && strings.Contains(strings.ToLower(subject), "not found")) ||
+		uncertainNoDataPattern.match(content) || uncertainNoDataPattern.match(subject) ||
+		(content.raw == "" && strings.Contains(strings.ToLower(subject.raw), "not found")) ||
 		anyPattern(formRequiredPatterns, content) || anyPattern(confirmationPatterns, content) ||
 		anyPattern(rejectionPatterns, content) || anyPattern(successPatterns, content) ||
 		anyPattern(subjectRejectionPatterns, subject) || anyPattern(subjectFormPatterns, subject) ||

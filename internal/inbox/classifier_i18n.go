@@ -565,7 +565,7 @@ var i18nRules = []langRules{
 
 // uniPhrases is phrases() for the language lists. Go's \w is ASCII-only, so
 // "zákonn\w+" silently fails on "zákonnú"; here \w means any letter or digit.
-func uniPhrases(list []string) []*regexp.Regexp {
+func uniPhrases(list []string) []pattern {
 	out := make([]string, len(list))
 	for i, p := range list {
 		out[i] = strings.ReplaceAll(p, `\w`, `[\p{L}\p{N}_]`)
@@ -640,7 +640,7 @@ func init() {
 	successNegatedBefore = regexp.MustCompile(`(?:` + wordAlt(slices.Concat([]string{"not", "never", "unable", "cannot", "can't", "couldn't", "won't", "will", "once", "pending", "until"}, negation)) +
 		`)[^.!?;\n]{0,40}$`)
 	// "if/may ... no/none" is a hedge, not a finding
-	uncertainNoDataPattern = regexp.MustCompile(uncertainNoDataPattern.String() +
+	uncertainNoDataPattern = newPattern(uncertainNoDataPattern.re.String() +
 		`|` + hedgedPair(conditional, negative))
 	quotedReplyPattern = regexp.MustCompile(`(?im)^\s*(on .+ wrote:|from:|sent:|de :|von:|le .+écrit\s*:|` + join(quote) +
 		`|-{2,}\s*(original message|forwarded message))`)
