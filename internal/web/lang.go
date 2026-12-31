@@ -122,7 +122,8 @@ func (t *translatingWriter) decide() {
 		return
 	}
 	t.mode = 2
-	if strings.HasPrefix(t.Header().Get("Content-Type"), "text/html") && t.Header().Get("Content-Encoding") == "" {
+	h := t.Header()
+	if strings.HasPrefix(h.Get("Content-Type"), "text/html") && h.Get("Content-Encoding") == "" && !strings.HasPrefix(h.Get("Content-Disposition"), "attachment") {
 		t.mode = 1
 	}
 }

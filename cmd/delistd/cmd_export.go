@@ -4,8 +4,10 @@
 package main
 
 import (
-	"encoding/json"
+	"bufio"
+	"errors"
 	"fmt"
+	"io"
 	"os"
 	"time"
 
@@ -120,22 +122,11 @@ func runExport(opts exportOptions) error {
 		path = fmt.Sprintf("delistd-evidence-%s-%s.%s", activeProfile.ID, time.Now().Format("2006-01-02"), ext)
 	}
 
-	var data []byte
+	write := evidence.WriteHTML
 	if opts.format == "json" {
-		data, err = json.MarshalIndent(report, "", "  ")
-		if err != nil {
-			return fmt.Errorf("failed to encode JSON: %w", err)
-		}
-	} else {
-		data, err = evidence.RenderHTML(report)
-		if err != nil {
-			return fmt.Errorf("failed to render HTML: %w", err)
-		}
+		write = evidence.WriteJSON
 	}
-
-	// The report contains the data subject's identity details - same 0600 as
-	// every other personal-data file this tool writes.
-	if err := os.WriteFile(path, data, 0o600); err != nil {
+	if err := writeReport(path, report, write); err != nil {
 		return fmt.Errorf("failed to write %s: %w", path, err)
 	}
 
@@ -157,4 +148,21 @@ func runExport(opts exportOptions) error {
 		}
 	}
 	return nil
+}
+
+// writeReport creates or overwrites path. It writes in place, not through a
+// temporary file, so -o /dev/stdout keeps working.
+func writeReport(path string, report evidence.EvidenceReport, write func(io.Writer, evidence.EvidenceReport) error) error {
+	// The report contains the data subject's identity details - same 0600 as
+	// every other personal-data file this tool writes.
+	f, err := os.OpenFile(path, os.O_WRONLY|os.O_CREATE|os.O_TRUNC, 0o600)
+	if err != nil {
+		return err
+	}
+	w := bufio.NewWriter(f)
+	err = write(w, report)
+	if err == nil {
+		err = w.Flush()
+	}
+	return errors.Join(err, f.Close())
 }

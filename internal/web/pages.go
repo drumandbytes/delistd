@@ -5,9 +5,9 @@ package web
 
 import (
 	"archive/zip"
-	"encoding/json"
 	"fmt"
 	"io"
+	"log"
 	"net/http"
 	"strconv"
 	"strings"
@@ -314,35 +314,30 @@ func (s *Server) handleExport(w http.ResponseWriter, r *http.Request) {
 	}
 	profile := s.activeProfile(r)
 	now := exportNow()
-	report, ok := s.evidenceReport(w, profile, since, now)
+	report, ok := s.evidenceReport(w, profile, since, now, true)
 	if !ok {
 		return
 	}
-	var err error
-
-	contentType := "text/html; charset=utf-8"
-	var body []byte
+	contentType, write := "text/html; charset=utf-8", evidence.WriteHTML
 	if format == "json" {
-		contentType = "application/json"
-		body, err = json.MarshalIndent(report, "", "  ")
-	} else {
-		body, err = evidence.RenderHTML(report)
-	}
-	if err != nil {
-		http.Error(w, "Failed to render report: "+err.Error(), http.StatusInternalServerError)
-		return
+		contentType, write = "application/json", evidence.WriteJSON
 	}
 	w.Header().Set("Content-Type", contentType)
 	w.Header().Set("Content-Disposition", fmt.Sprintf(`attachment; filename="delistd-evidence-%s-%s.%s"`, profile.ID, now.Format("2006-01-02"), format))
-	_, _ = w.Write(body) //nolint:gosec // a generated report sent as an attachment
+	if err := write(w, report); err != nil {
+		// The download has begun, so no error page can follow. Cutting the
+		// connection makes the browser report a failed download, not keep half a report.
+		log.Printf("Evidence export stopped: %v", err)
+		panic(http.ErrAbortHandler)
+	}
 }
 
 // exportNow is the clock the evidence report's deadlines are measured against; tests pin it.
 var exportNow = time.Now
 
 // evidenceReport builds the profile's evidence report, writing the HTTP error itself on failure.
-func (s *Server) evidenceReport(w http.ResponseWriter, profile config.NamedProfile, since, now time.Time) (evidence.EvidenceReport, bool) {
-	report, msg := s.buildEvidence(profile, since, now)
+func (s *Server) evidenceReport(w http.ResponseWriter, profile config.NamedProfile, since, now time.Time, bodies bool) (evidence.EvidenceReport, bool) {
+	report, msg := s.buildEvidence(profile, since, now, bodies)
 	if msg != "" {
 		http.Error(w, msg, http.StatusInternalServerError)
 		return evidence.EvidenceReport{}, false
@@ -351,7 +346,8 @@ func (s *Server) evidenceReport(w http.ResponseWriter, profile config.NamedProfi
 }
 
 // buildEvidence returns a non-empty message when the report cannot be built.
-func (s *Server) buildEvidence(profile config.NamedProfile, since, now time.Time) (evidence.EvidenceReport, string) {
+// Only the export prints reply bodies; without them the read is much lighter.
+func (s *Server) buildEvidence(profile config.NamedProfile, since, now time.Time, bodies bool) (evidence.EvidenceReport, string) {
 	store := s.historyStore
 	if store == nil {
 		return evidence.EvidenceReport{}, "History database not available"
@@ -360,7 +356,12 @@ func (s *Server) buildEvidence(profile config.NamedProfile, since, now time.Time
 	if err != nil {
 		return evidence.EvidenceReport{}, "Failed to read requests: " + err.Error()
 	}
-	responses, err := store.GetBrokerResponsesForExport(profile.ID)
+	var responses []history.BrokerResponse
+	if bodies {
+		responses, err = store.GetBrokerResponsesForExport(profile.ID)
+	} else {
+		responses, err = store.GetBrokerResponses(profile.ID, "", false, -1)
+	}
 	if err != nil {
 		return evidence.EvidenceReport{}, "Failed to read responses: " + err.Error()
 	}
@@ -389,7 +390,7 @@ type complaintForm struct {
 }
 
 func (s *Server) complaintForm(r *http.Request) complaintForm {
-	report, msg := s.buildEvidence(s.activeProfile(r), time.Time{}, exportNow())
+	report, msg := s.buildEvidence(s.activeProfile(r), time.Time{}, exportNow(), false)
 	if msg != "" {
 		return complaintForm{}
 	}
@@ -413,7 +414,7 @@ func (s *Server) complaintForm(r *http.Request) complaintForm {
 // authority's language unless ?lang= says otherwise.
 func (s *Server) handleComplaintsZip(w http.ResponseWriter, r *http.Request) {
 	now := exportNow()
-	report, ok := s.evidenceReport(w, s.activeProfile(r), time.Time{}, now)
+	report, ok := s.evidenceReport(w, s.activeProfile(r), time.Time{}, now, false)
 	if !ok {
 		return
 	}

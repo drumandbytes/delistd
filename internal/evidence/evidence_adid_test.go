@@ -20,11 +20,7 @@ func TestReportNeverHoldsAdvertisingID(t *testing.T) {
 		AdvertisingIDs: []config.AdvertisingID{{Label: "phone", ID: id}}}
 	rep := Build(p, nil, nil, testBrokerDB(), testEngine(t), time.Time{}, time.Now())
 	js, _ := json.Marshal(rep)
-	html, err := RenderHTML(rep)
-	if err != nil {
-		t.Fatal(err)
-	}
-	if strings.Contains(string(js), id) || strings.Contains(string(html), id) {
+	if strings.Contains(string(js), id) || strings.Contains(html(t, rep), id) {
 		t.Error("the advertising ID reached the evidence report")
 	}
 }
