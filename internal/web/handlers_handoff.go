@@ -164,7 +164,7 @@ func (s *Server) handleHandoffFrame(w http.ResponseWriter, r *http.Request) {
 	default:
 		w.Header().Set("Content-Type", "image/jpeg")
 		w.Header().Set("X-Frame", strconv.FormatInt(seq, 10))
-		_, _ = w.Write(img)
+		_, _ = w.Write(img) //nolint:gosec // a JPEG screenshot, sent as image/jpeg
 	}
 }
 

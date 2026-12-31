@@ -261,7 +261,7 @@ func TestKilledProcessLeavesNoTab(t *testing.T) {
 		select {} // killed by the parent
 	}
 	remoteURL := remoteChrome(t)
-	cmd := exec.Command(os.Args[0], "-test.run", "^TestKilledProcessLeavesNoTab$")
+	cmd := exec.Command(os.Args[0], "-test.run", "^TestKilledProcessLeavesNoTab$") //nolint:gosec // this test binary
 	cmd.Env = append(os.Environ(), "DELISTD_TEST_ABANDON="+remoteURL)
 	out, err := cmd.StdoutPipe()
 	if err != nil {
