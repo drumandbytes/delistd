@@ -71,6 +71,7 @@ func (p points) addSubject(subject string) {
 	p[ResponseRejected] += subjectPoints * count(subjectRejectionPatterns, subject)
 	p[ResponseSuccess] += subjectPoints * countSuccess(subjectSuccessPatterns, subject)
 	p[ResponseFormRequired] += subjectPoints * count(subjectFormPatterns, subject)
+	p[ResponseConfirmationRequired] += subjectPoints * count(subjectConfirmationPatterns, subject)
 }
 
 // top returns the winning type, its points and the runner-up's points

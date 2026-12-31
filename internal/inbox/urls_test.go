@@ -86,3 +86,22 @@ func TestPrimaryURLsCompareTheHostNotTheWholeURL(t *testing.T) {
 		t.Error("suffix without a dot, or empty domain, matched")
 	}
 }
+
+// A link that finishes a request must not be offered as the form to fill in.
+func TestOneTimeConfirmLinkIsNotAForm(t *testing.T) {
+	for link, form := range map[string]bool{
+		"https://nyne.ai/privacy-request-form/verify?t=abc": false,
+		"https://x.example/opt-out/confirm/abc123":          false,
+		"https://nyne.ai/privacy-request-form/":             true,
+		"https://x.example/opt-out/verify":                  true, // no token: a step of the form
+		"https://x.example/opt-out?step=verify":             true,
+	} {
+		u := ParseEmailURLs(&Email{Body: "Go to " + link})
+		if (len(u.FormURLs) == 1) != form {
+			t.Errorf("%s: form links %q, want a form: %v", link, u.FormURLs, form)
+		}
+		if !form && GetPrimaryConfirmationURL(u, "") != link {
+			t.Errorf("%s is not the confirmation link", link)
+		}
+	}
+}
