@@ -68,8 +68,10 @@ var providerAuthIDs = []struct{ hosts, ids []string }{
 }
 
 var (
-	icloudHosts   = []string{"me.com", "icloud.com", "mac.com"}
-	icloudAuthIDs = []string{"bimi.icloud.com", "arc.icloud.com", "dmarc.icloud.com", "dkim-verifier.icloud.com", "spf.icloud.com"} // top to bottom
+	icloudHosts = []string{"me.com", "icloud.com", "mac.com"}
+	// authserv-ids top to bottom; older mail lacks bimi and arc, and each DKIM
+	// signature gets its own header
+	icloudBlock = regexp.MustCompile(`^(bimi\.icloud\.com;)?(arc\.icloud\.com;)?dmarc\.icloud\.com;(dkim-verifier\.icloud\.com;)+spf\.icloud\.com;$`)
 )
 
 func hostIs(host, suffix string) bool { return host == suffix || strings.HasSuffix(host, "."+suffix) }
@@ -78,8 +80,9 @@ func hostIs(host, suffix string) bool { return host == suffix || strings.HasSuff
 // prepends them, so only the topmost value is read: a sender can put a trusted
 // id on the ones below.
 //
-// iCloud writes one header per check (issue #572, no Apple doc), so there the
-// known ids are read in that order, each once. Anything else ends the block.
+// iCloud writes one header per check, spf last (issue #572 and public samples,
+// no Apple doc), and reportedly leaves a sender's forged ones in place. So there
+// the block down to spf is read, and only when it is complete and in order.
 func receiverAuthResults(cfg config.InboxConfig, values []string) string {
 	if len(values) == 0 {
 		return ""
@@ -89,16 +92,19 @@ func receiverAuthResults(cfg config.InboxConfig, values []string) string {
 		return trustedAuthResults(cfg, values[0])
 	}
 	var block []string
-	left := icloudAuthIDs
+	var ids string
 	for _, v := range values {
 		v = trustedAuthResults(cfg, v)
 		id, _, _ := strings.Cut(strings.ToLower(v), ";")
-		i := slices.Index(left, strings.TrimSpace(id))
-		if i < 0 {
+		id = strings.TrimSpace(id) + ";"
+		ids += id
+		block = append(block, v)
+		if v == "" || id == "spf.icloud.com;" {
 			break
 		}
-		left = left[i+1:]
-		block = append(block, v)
+	}
+	if !icloudBlock.MatchString(ids) {
+		return ""
 	}
 	return strings.Join(block, "; ")
 }
