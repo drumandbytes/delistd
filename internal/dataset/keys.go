@@ -11,8 +11,7 @@ import (
 
 // releaseKeys are the public keys a release may be signed with, in rising rank:
 // the active key, then the backup, which can revoke it (docs/data-releases.md).
-// With none, `delistd update` refuses
-// every release.
+// With none, `delistd update` refuses every release.
 //
 // TODO: add the two real keys before 4.0 ships.
 var releaseKeys = []string{}

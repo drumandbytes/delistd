@@ -4,49 +4,27 @@
 package web
 
 import (
-	"bytes"
 	"context"
-	"crypto/ed25519"
 	"net/http"
-	"net/http/httptest"
 	"net/url"
-	"path"
 	"strings"
 	"testing"
-	"time"
 
-	"github.com/drumandbytes/delistd/internal/dataset"
+	"github.com/drumandbytes/delistd/internal/dataset/datasettest"
 	"github.com/drumandbytes/delistd/internal/testenv"
 )
 
 func TestListNoticeAndChanges(t *testing.T) {
 	testenv.SetHome(t, t.TempDir())
-	pub, key, _ := ed25519.GenerateKey(nil)
-	t.Cleanup(dataset.SetTrustedKeys(pub))
-	next := dataset.Current().Files
-	next.Brokers = append(bytes.Clone(next.Brokers), []byte("    - {id: brand-new, name: \"<b>New</b>\", email: privacy@new.example, region: eu}\n")...)
-	manifest, bundle, err := dataset.Build(next, dataset.Manifest{IssuedAt: time.Now().UTC().Truncate(time.Second)}, key)
-	if err != nil {
-		t.Fatal(err)
-	}
-	hits := 0
-	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		hits++
-		if path.Base(r.URL.Path) == dataset.ManifestName {
-			_, _ = w.Write(manifest)
-			return
-		}
-		_, _ = w.Write(bundle)
-	}))
-	defer srv.Close()
+	srv := datasettest.New(t, datasettest.WithBrokers("    - {id: brand-new, name: \"<b>New</b>\", email: privacy@new.example, region: eu}\n"))
 
 	s := smokeServer(t)
-	s.brokerUpdateURL = srv.URL + "/"
+	s.brokerUpdateURL = srv.URL
 	home := func() string { return do(t, s, http.MethodGet, "/", false).Body.String() }
 	const question, news = "No, thanks", "Newer lists of brokers"
 
 	s.refreshListNotice(context.Background())
-	if hits != 0 {
+	if srv.Hits != 0 {
 		t.Fatal("connected although the notice is off")
 	}
 	if !strings.Contains(home(), question) {
@@ -58,8 +36,8 @@ func TestListNoticeAndChanges(t *testing.T) {
 	}
 	post(t, s, "/api/notices/ack", url.Values{"id": {listNoticeID}, "enable": {"1"}})
 	s.refreshListNotice(context.Background())
-	if hits != 1 || !strings.Contains(home(), news) {
-		t.Errorf("no notice on the dashboard after %d requests", hits)
+	if srv.Hits != 1 || !strings.Contains(home(), news) {
+		t.Errorf("no notice on the dashboard after %d requests", srv.Hits)
 	}
 
 	for _, action := range []string{"check", "apply"} {

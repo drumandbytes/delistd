@@ -186,8 +186,8 @@ func (o options) latest(ctx context.Context) (dataset.Manifest, dataset.Files, e
 	return client.Latest(ctx)
 }
 
-// maxPending keeps the reminder inside GitHub's issue size limit.
-const maxPending = 200
+// maxPending keeps the reminder inside GitHub's issue limit of 65,536 characters.
+const maxPending = 60_000 // bytes
 
 // pending is the CI reminder: what is on main but not released yet.
 func (o options) pending(ctx context.Context) error {
@@ -209,11 +209,14 @@ func (o options) pending(ctx context.Context) error {
 		return nil
 	}
 	fmt.Fprint(o.out, "\n```\n")
-	for _, c := range routes[:min(len(routes), maxPending)] {
-		fmt.Fprintln(o.out, strings.ReplaceAll(c.String(), "```", "` ` `"))
-	}
-	if n := len(routes) - maxPending; n > 0 {
-		fmt.Fprintf(o.out, "and %d more\n", n)
+	size := 0
+	for i, c := range routes {
+		line := strings.ReplaceAll(c.String(), "```", "` ` `") + "\n"
+		if size += len(line); size > maxPending {
+			fmt.Fprintf(o.out, "and %d more\n", len(routes)-i)
+			break
+		}
+		fmt.Fprint(o.out, line)
 	}
 	fmt.Fprintln(o.out, "```")
 	return nil

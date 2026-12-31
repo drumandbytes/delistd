@@ -12,6 +12,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"os"
+	"strconv"
 	"strings"
 	"testing"
 	"time"
@@ -36,9 +37,24 @@ func lists(note string) Files {
 	return f
 }
 
-func TestReleaseKeysParse(t *testing.T) {
-	if got := len(builtInKeys()); got != len(releaseKeys) {
-		t.Errorf("%d keys parsed, want %d", got, len(releaseKeys))
+// Without keys `delistd update` refuses every release, so 4.0 must not ship
+// without them. release-please bumps the manifest in the release PR.
+func TestReleaseKeys(t *testing.T) {
+	keys := builtInKeys()
+	if len(keys) != len(releaseKeys) {
+		t.Errorf("%d keys parsed, want %d", len(keys), len(releaseKeys))
+	}
+	raw, err := os.ReadFile("../../.release-please-manifest.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var version map[string]string
+	if err := json.Unmarshal(raw, &version); err != nil {
+		t.Fatal(err)
+	}
+	major, _, _ := strings.Cut(version["."], ".")
+	if n, err := strconv.Atoi(major); err != nil || n >= 4 && (len(keys) < 2 || keys[0].Equal(keys[1])) {
+		t.Errorf("version %q needs the active and the backup key in keys.go (docs/data-releases.md)", version["."])
 	}
 }
 
@@ -163,7 +179,7 @@ func TestCheckAndSave(t *testing.T) {
 	srv := httptest.NewServer(s)
 	defer srv.Close()
 	now := day.AddDate(0, 0, 10)
-	c := Client{HTTP: srv.Client(), Base: srv.URL + "/", BuiltIn: "2027-01-01", Now: func() time.Time { return now }}
+	c := Client{HTTP: srv.Client(), Base: srv.URL + "/", BuiltIn: day.Add(-time.Hour), Now: func() time.Time { return now }}
 	ctx := context.Background()
 
 	publish := func(f Files, m Manifest, k ed25519.PrivateKey) {
@@ -207,6 +223,8 @@ func TestCheckAndSave(t *testing.T) {
 	current("same lists as the built-in ones")
 	publish(lists("old"), Manifest{IssuedAt: day.AddDate(-1, 0, 0)}, activeKey)
 	current("older than the built-in lists")
+	publish(lists("old"), Manifest{IssuedAt: day.Add(-2 * time.Hour)}, activeKey)
+	current("released on the day of the build, but before it")
 
 	parses := 0
 	parsed := Parsed(func(f Files) int { parses++; return len(f.Brokers) })
@@ -285,11 +303,11 @@ func TestLatest(t *testing.T) {
 
 func TestDiff(t *testing.T) {
 	old := Files{
-		Brokers:     []byte("brokers:\n  - {id: a, name: A, email: a@a.example, notes: hi}\n  - {id: gone, name: Gone, email: g@g.example}\n"),
+		Brokers:     []byte("brokers:\n  - {id: a, name: A, email: a@a.example, notes: hi, \"\\e[2Kx\": 1}\n  - {id: gone, name: Gone, email: g@g.example}\n"),
 		Authorities: []byte("authorities:\n  - {code: LV, authority: DVI, website: https://dvi.example}\n"),
 	}
 	now := Files{
-		Brokers:     []byte("brokers:\n  - {id: a, name: A, email: a@\u0430.example, notes: see https://x.example now}\n  - {id: new, name: New, email: n@n.example, future_link: https://f.example}\n"),
+		Brokers:     []byte("brokers:\n  - {id: a, name: A, email: a@\u0430.example, notes: see https://x.example now, \"\\e[2Kx\": 2}\n  - {id: new, name: New, email: n@n.example, future_link: https://f.example}\n"),
 		Authorities: []byte("authorities:\n  - {code: LV, authority: DVI, website: https://evil.example}\n"),
 	}
 	changes, err := Diff(old, now)
@@ -305,6 +323,7 @@ func TestDiff(t *testing.T) {
 		got = append(got, s)
 	}
 	want := []string{
+		`brokers/a "\x1b[2Kx": "1" -> "2"`,
 		`! brokers/a email: "a@a.example" -> "a@\u0430.example"`,
 		`brokers/a notes: "hi" -> "see https://x.example now"`,
 		`! brokers/gone removed: "Gone email=g@g.example"`,

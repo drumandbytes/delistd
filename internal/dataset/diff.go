@@ -17,8 +17,8 @@ import (
 // Change is one difference between two versions of a list.
 type Change struct {
 	List  string // brokers, brokers_verified, social, authorities
-	Entry string // the entry's id or code
-	Field string // "" when the whole entry was added or removed
+	Entry string // the entry's id or code, through Escape
+	Field string // through Escape; "" when the whole entry was added or removed
 	Was   string
 	Now   string
 	// Route is true when an address or link changed: the fields that decide
@@ -28,6 +28,14 @@ type Change struct {
 
 // Quote shows look-alike letters and control characters as escapes.
 func Quote(s string) string { return strconv.QuoteToASCII(s) }
+
+// Escape is Quote for text that rarely needs it: printable ASCII stays as it is.
+func Escape(s string) string {
+	if q := Quote(s); q != `"`+s+`"` {
+		return q
+	}
+	return s
+}
 
 // Routes keeps only the changes to addresses and links.
 func Routes(all []Change) []Change {
@@ -71,12 +79,12 @@ func Diff(old, now Files) ([]Change, error) {
 			was, had := a[id]
 			is, has := b[id]
 			if had != has {
-				out = append(out, Change{List: l.name, Entry: id, Was: routes(was), Now: routes(is), Route: true})
+				out = append(out, Change{List: l.name, Entry: Escape(id), Was: routes(was), Now: routes(is), Route: true})
 				continue
 			}
 			for _, f := range keysOf(was, is) {
 				if was[f] != is[f] {
-					out = append(out, Change{l.name, id, f, was[f], is[f], isRoute(was[f]) || isRoute(is[f])})
+					out = append(out, Change{l.name, Escape(id), Escape(f), was[f], is[f], isRoute(was[f]) || isRoute(is[f])})
 				}
 			}
 		}

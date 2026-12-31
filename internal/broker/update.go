@@ -31,9 +31,9 @@ const DefaultUpdateURL = dataset.ReleaseURL
 // ErrBulkChange is Update refusing a list that changes too many entries; force overrides it.
 var ErrBulkChange = errors.New("refusing to replace the local copy")
 
-// UpdateResult reports what Update did. Changed is false when the server
-// answered 304 (nothing new); with checkOnly, Changed means "an update is
-// available" and nothing was written.
+// UpdateResult reports what Update did. Changed is false when there is
+// nothing new; with checkOnly, Changed means "an update is available" and
+// nothing was written.
 type UpdateResult struct {
 	Changed bool
 	Before  int // entries in the published list before the update
@@ -143,7 +143,7 @@ func releaseClient(base string) (dataset.Client, error) {
 	if err != nil {
 		return dataset.Client{}, fmt.Errorf("bad URL: %w", err)
 	}
-	return dataset.Client{HTTP: httpClient(), Base: base, BuiltIn: embeddedListDate(), Now: time.Now}, secureSource(u)
+	return dataset.Client{HTTP: httpClient(), Base: base, BuiltIn: builtInDate(), Now: time.Now}, secureSource(u)
 }
 
 // updateSigned installs a signed release of all the lists. The signature says
