@@ -7,6 +7,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"net/url"
+	"path/filepath"
 	"slices"
 	"strings"
 	"testing"
@@ -142,5 +143,52 @@ func TestOutsideRegionsWarning(t *testing.T) {
 	}
 	if outsideRegions(&config.Config{}, "US") {
 		t.Error("warned with no region settings")
+	}
+}
+
+// The choice on the first-send card has to reach the letters of that first
+// send, not only config.yaml.
+func TestMinimalDetailsReachTheNextLetter(t *testing.T) {
+	relay := smtptest.Start(t)
+	s := gatedServer(t, relay)
+	s.configPath = filepath.Join(t.TempDir(), "config.yaml")
+	cfg := *s.getConfig()
+	cfg.Profiles = slices.Clone(cfg.Profiles)
+	cfg.Profiles[0].Address, cfg.Profiles[0].Phone = "Secret Street 1", "+371 5550100"
+	if err := s.saveConfig(&cfg); err != nil {
+		t.Fatal(err)
+	}
+	s.config.Store(&cfg)
+	letter := func() string {
+		t.Helper()
+		p, b := s.getConfig().GetProfiles()[0], *s.brokers().FindByID("spokeo")
+		m, err := s.letterFor(p, b).Render(s.tmplEngine, p.Profile, b)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return m.Body
+	}
+	leaks := func(body string) bool {
+		return strings.Contains(body, "Secret Street") || strings.Contains(body, "5550100")
+	}
+	if !leaks(letter()) {
+		t.Fatal("the full letter should carry the address")
+	}
+	if rec := post(t, s, "/api/send-gate", url.Values{"scope": {"all"}, "minimal_details": {"1"}}); rec.Code != http.StatusSeeOther {
+		t.Fatalf("confirm: %d %s", rec.Code, rec.Body.String())
+	}
+	if body := letter(); leaks(body) {
+		t.Errorf("minimal details were chosen, but the letter says:\n%s", body)
+	}
+
+	// config.yaml edited outside the web UI
+	full := *s.getConfig()
+	full.Options.MinimalDetails = false
+	if err := config.Save(s.configPath, &full); err != nil {
+		t.Fatal(err)
+	}
+	s.refreshConfig()
+	if !leaks(letter()) {
+		t.Error("an outside edit of minimal_details did not reach the letter")
 	}
 }
