@@ -101,6 +101,23 @@ func formItem(f history.FormWithStatus) actionItem {
 	}
 }
 
+func confirmItem(r history.BrokerResponse) actionItem {
+	return actionItem{
+		ID: "confirm-" + r.BrokerID, Type: "confirmation", Status: "pending", Title: r.BrokerName,
+		Chips: []chip{{chipInfo, "Confirmation"}},
+		Lines: []itemLine{
+			{lineSubj, r.EmailSubject, ""},
+			{lineLink, r.ConfirmURL, r.ConfirmURL},
+			{lineMuted, "Received " + r.ReceivedAt.Format(timeFormat), ""},
+		},
+		Actions: []itemAction{
+			{Label: "Open", Class: btnSmall + " btn-secondary", Icon: "external-link", Href: r.ConfirmURL, External: true},
+			{Label: "Done", Class: btnSmall + " btn-primary", Icon: "check", Post: "/forms/" + r.BrokerID + "/complete", Confirm: "Mark this task as complete?"},
+			{Aria: "Skip", Class: "btn btn-ghost text-xs px-2 py-1.5", Icon: "chevron-double-right", Post: "/forms/" + r.BrokerID + "/skip", Confirm: "Skip this item?"},
+		},
+	}
+}
+
 func taskItem(t history.PendingTask) actionItem {
 	it := actionItem{
 		Type: taskFilterType(t.TaskType), Status: t.Status, Title: t.BrokerName,
@@ -150,13 +167,16 @@ func finishedItem(typ, title, what string) actionItem {
 }
 
 // buildActionItems lists the page's rows in display order: pending forms,
-// tasks, reviews, then the finished ones that stay hidden until the Completed
+// confirmation links, tasks, reviews, then the finished ones that stay hidden until the Completed
 // filter is chosen. pending says whether any visible row exists.
-func buildActionItems(forms []history.FormWithStatus, tasks []history.PendingTask, reviews []history.BrokerResponse, completed []history.PendingTask) (items []actionItem, pending bool) {
+func buildActionItems(forms []history.FormWithStatus, confirms []history.BrokerResponse, tasks []history.PendingTask, reviews []history.BrokerResponse, completed []history.PendingTask) (items []actionItem, pending bool) {
 	for _, f := range forms {
 		if f.Status == "pending" {
 			items = append(items, formItem(f))
 		}
+	}
+	for _, r := range confirms {
+		items = append(items, confirmItem(r))
 	}
 	for _, t := range tasks {
 		items = append(items, taskItem(t))

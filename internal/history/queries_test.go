@@ -551,7 +551,7 @@ func TestClosedStoreReturnsErrors(t *testing.T) {
 	_, errs["EnsureAutomationTask"] = s.EnsureAutomationTask("", "a", "A", TaskManualForm, "https://a.example/f", "human")
 	errs["UpdateAutomationTask"] = s.UpdateAutomationTask("", 1, "human", "", "n", "", false)
 	errs["MigrateNoData"] = s.MigrateNoData(func(BrokerResponse) (bool, float64, bool) { return false, 0, false })
-	errs["ResolveNoData"] = s.ResolveNoData("", "a", true)
+	errs["ResolveFinalReply"] = s.ResolveFinalReply("", "a", true)
 
 	for name, err := range errs {
 		if err == nil {

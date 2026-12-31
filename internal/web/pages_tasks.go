@@ -108,7 +108,7 @@ func (s *Server) handleTasks(w http.ResponseWriter, r *http.Request) {
 		_, filled, captcha, failedForms, skips, _ = store.GetFormStats(active.ID)
 	}
 
-	items, hasPending := buildActionItems(forms, actions.Tasks, actions.Reviews, completedList)
+	items, hasPending := buildActionItems(forms, actions.Confirms, actions.Tasks, actions.Reviews, completedList)
 	completedCount := completedTasks + filled
 	s.renderWithCSRF(w, r, "tasks.html", map[string]interface{}{
 		"Title":      "Action Needed",

@@ -23,8 +23,8 @@ go test ./...                       # test
 | `pipeline` / `pipeline requests [--limit 20]` | 履歴と統計、フォローアップが必要なブローカー |
 | `pipeline replies [--needs-review] [--type t] [--search s] [--limit 50]` | 保存済みのブローカーの返信(Web UI のパイプラインページ)を、`pipeline review` が受け取る id とともに一覧表示します |
 | `pipeline reply-adid <reply-id> [--label phone] [--send] [--reset]` | モバイル広告 ID(MAID/IDFA/AAID)を求めてきたブローカーに返信します。返信を表示し、`--send` を付けると確認後にメールで送ります。ブローカー自身のアドレスにのみ、ID ごとに 1 回だけ送られます。求めている返信には `pipeline replies` で印が付きます |
-| `pipeline review <reply-id> [--type t]` | 保留中の返信を承認するか、その種類(success、no_data_held、form_required、confirmation_required、rejected)をご自身で決めます。種類は最大の信頼度で保存され、ブローカーのリクエストは対応する段階に進みます |
-| `pipeline tasks [--all]` | ご自身の対応が必要なもの: 入力するフォーム、タスク、確認する返信(「要対応」ページ) |
+| `pipeline review <reply-id> [--type t]` | 保留中の返信を承認するか、その種類(success、no_data_held、pending、form_required、confirmation_required、rejected)をご自身で決めます。種類は最大の信頼度で保存され、ブローカーのリクエストは対応する段階に進みます |
+| `pipeline tasks [--all]` | ご自身の対応が必要なもの: 入力するフォーム、確認リンク、タスク、確認する返信(「要対応」ページ) |
 | `pipeline task <id> complete\|skip`、`pipeline form <broker-id> complete\|skip` | 手作業で対応したタスクやフォームを確定します。`form complete` はブローカーを confirmed に、`skip` は rejected に移します |
 | `history delete-failed`、`history clear [--what requests,accounts,listing_checks] [--yes]` | Web UI の「危険な操作」: 失敗した送信記録、または送信履歴全体やアカウントチェックリストのマークを削除します。`--yes` を付けない限り確認します。ブローカー一覧、設定、分類済みの返信には一切触れません |
 | `test-email [--to addr]` | プロファイルの SMTP アカウントからテストメールを 1 通送信します(セットアップウィザードの最後のステップ) |

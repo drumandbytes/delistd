@@ -23,8 +23,8 @@ go test ./...                       # test
 | `pipeline` / `pipeline requests [--limit 20]` | 기록과 통계, 후속 조치가 필요한 브로커 |
 | `pipeline replies [--needs-review] [--type t] [--search s] [--limit 50]` | 저장된 브로커 답장을 나열합니다(웹 UI의 파이프라인 페이지). `pipeline review`가 받는 id가 함께 표시됩니다 |
 | `pipeline reply-adid <reply-id> [--label phone] [--send] [--reset]` | 모바일 광고 ID(MAID/IDFA/AAID)를 요청한 브로커에게 답합니다. 답장을 보여 주고, `--send`를 주면 확인 후 발송합니다. 브로커 자체 주소로만, ID당 한 번만 보내며, `pipeline replies`가 ID를 요청한 답장을 표시합니다 |
-| `pipeline review <reply-id> [--type t]` | 검토 대기 중인 답장을 수락하거나 유형(success, no_data_held, form_required, confirmation_required, rejected)을 직접 정합니다. 유형은 최대 신뢰도로 저장되고 브로커의 요청은 해당 단계로 이동합니다 |
-| `pipeline tasks [--all]` | 사용자가 처리해야 할 것: 작성할 양식, 작업, 검토할 답장(조치 필요 페이지) |
+| `pipeline review <reply-id> [--type t]` | 검토 대기 중인 답장을 수락하거나 유형(success, no_data_held, pending, form_required, confirmation_required, rejected)을 직접 정합니다. 유형은 최대 신뢰도로 저장되고 브로커의 요청은 해당 단계로 이동합니다 |
+| `pipeline tasks [--all]` | 사용자가 처리해야 할 것: 작성할 양식, 확인 링크, 작업, 검토할 답장(조치 필요 페이지) |
 | `pipeline task <id> complete\|skip`, `pipeline form <broker-id> complete\|skip` | 직접 처리한 작업이나 양식을 정리합니다. `form complete`는 브로커를 확인됨으로, `skip`은 거부됨으로 옮깁니다 |
 | `history delete-failed`, `history clear [--what requests,accounts,listing_checks] [--yes]` | 웹 UI의 위험 영역: 실패한 전송 기록을 삭제하거나, 전체 전송 기록 및/또는 계정 체크리스트 표시를 삭제합니다. `--yes`가 없으면 먼저 확인합니다. 브로커 목록, 설정, 분류된 답장은 건드리지 않습니다 |
 | `test-email [--to addr]` | 프로필의 SMTP 계정으로 테스트 메시지 한 통을 보냅니다(설정 마법사의 마지막 단계) |

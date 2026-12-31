@@ -23,8 +23,8 @@ go test ./...                       # test
 | `pipeline` / `pipeline requests [--limit 20]` | السجل والإحصاءات؛ والوسطاء الذين يحتاجون إلى متابعة |
 | `pipeline replies [--needs-review] [--type t] [--search s] [--limit 50]` | سرد ردود الوسطاء المخزَّنة (صفحة pipeline في واجهة الويب) مع المعرّفات التي يقبلها `pipeline review` |
 | `pipeline reply-adid <reply-id> [--label phone] [--send] [--reset]` | الرد على وسيط طلب معرّفًا إعلانيًا للجوال (MAID/IDFA/AAID): يعرض الرد، ومع `--send` يرسله بعد تأكيدك. إلى عنوان الوسيط نفسه فقط ومرة واحدة لكل معرّف؛ ويضع `pipeline replies` علامة على الردود التي تطلبه |
-| `pipeline review <reply-id> [--type t]` | قبول رد موسوم للمراجعة، أو تحديد نوعه بنفسك (success أو no_data_held أو form_required أو confirmation_required أو rejected). يُخزَّن النوع بثقة كاملة وينتقل طلب الوسيط إلى المرحلة المقابلة |
-| `pipeline tasks [--all]` | ما يحتاج إليك: نماذج تملؤها ومهام وردود للمراجعة (صفحة «إجراء مطلوب») |
+| `pipeline review <reply-id> [--type t]` | قبول رد موسوم للمراجعة، أو تحديد نوعه بنفسك (success أو no_data_held أو pending أو form_required أو confirmation_required أو rejected). يُخزَّن النوع بثقة كاملة وينتقل طلب الوسيط إلى المرحلة المقابلة |
+| `pipeline tasks [--all]` | ما يحتاج إليك: نماذج تملؤها وروابط تأكيد تفتحها ومهام وردود للمراجعة (صفحة «إجراء مطلوب») |
 | `pipeline task <id> complete\|skip`, `pipeline form <broker-id> complete\|skip` | تسوية مهمة أو نموذج عالجتَه يدويًا. ينقل `form complete` الوسيط إلى مؤكَّد، و`skip` إلى مرفوض |
 | `history delete-failed`, `history clear [--what requests,accounts,listing_checks] [--yes]` | «منطقة الخطر» في واجهة الويب: حذف سجلات الإرسال الفاشلة، أو كل سجل الإرسال و/أو علامات قائمة الحسابات. يسأل أولًا ما لم يُستخدم `--yes`. ولا يمسّ قائمة الوسطاء ولا التهيئة ولا الردود المصنَّفة أبدًا |
 | `test-email [--to addr]` | إرسال بريد اختباري واحد عبر حساب SMTP للملف الشخصي (الخطوة الأخيرة في معالج الإعداد) |
