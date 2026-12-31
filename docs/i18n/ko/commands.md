@@ -37,7 +37,7 @@ go test ./...                       # test
 | `bounces mark <broker-id>... [--note text]` / `bounces clear [--days 30] [--remove] [--include-unverified]` | 이메일이 반송되었을 때 기록을 바로잡습니다. 반송된 주소를 찾아 지웁니다(`--remove` 없이는 나열만 함). 수신 서버가 보증했거나(DMARC/DKIM 통과) Delistd가 보낸 `Message-ID`를 인용한 반송은 검증된 것으로 취급하며, 그 외는 미검증으로 나열되고 `--include-unverified`를 주지 않으면 지워지지 않습니다(웹 UI는 미검증 항목을 나열하고 사용자가 선택한 주소만 지웁니다) |
 | `audit-brokers [--region] [--category] [--timeout 10] [--fail-on-dead] [--fix]` | MX 및 웹사이트 생존 확인. `--fix`는 죽은 이메일 도메인을 정리 |
 | `validate-brokers [file]` | 구조 검사(id, 이름, 지역, 이메일, URL. 문제가 있으면 0이 아닌 종료 코드). 인수가 없으면 내장 목록 둘 다 검사 |
-| `update [--check] [--force] [--url u]` | 최신 목록을 가져옵니다(조건부, `~/.delistd/data-release.json`에 기록). 이메일, `opt_out_url` 또는 웹사이트 도메인(`fill`/`confirm` 허용 목록)이 바뀐 항목이 20%를 넘는 목록은 `--force`가 없으면 거부합니다. 추가되거나 제거된 id도 모두 바뀐 항목으로 셉니다. 새 브로커가 20%를 넘게 추가되는 정당한 업데이트도 `--force`가 필요합니다. `--check`는 아무것도 쓰지 않으며 업데이트가 있으면 1로 종료합니다 |
+| `update [--check] [--force] [--url u]` | 최신 목록을 가져옵니다(조건부, `~/.delistd/data-release.json`에 기록). 이메일, `opt_out_url` 또는 웹사이트 도메인(`fill`/`confirm` 허용 목록)이 바뀐 항목이 20%를 넘는 목록은 `--force`가 없으면 거부합니다. 추가되거나 제거된 id도 모두 바뀐 항목으로 셉니다. 새 브로커가 20%를 넘게 추가되는 정당한 업데이트도 `--force`가 필요합니다. `--check`는 아무것도 쓰지 않으며 업데이트가 있으면 1로 종료합니다. `delistd update`는 서명된 목록 릴리스만 설치하며, `--url`을 사용하면 직접 선택한 서명되지 않은 `brokers.yaml`도 받습니다. |
 | `auto [--once] [--every 6h]` | 무인 주기 실행: 모든 프로필에 대해 기한이 된 요청을 전송한 다음 받은편지함 스캔. `--every`의 기본값은 `schedule.interval_hours`입니다 |
 | `schedule install\|remove\|status` | launchd 또는 systemd가 `schedule.interval_hours`시간마다 `auto --once`를 실행하게 함(기본값 6. 1, 2, 3, 4, 6, 8, 12 또는 24 중 선택) |
 | `passphrase set\|clear` | 저장된 메일 비밀번호에 대한 추가 보호 장치([README](../README.md#security)) |

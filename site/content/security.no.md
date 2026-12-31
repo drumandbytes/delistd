@@ -11,7 +11,7 @@ Delistd kjører på din egen datamaskin. Denne siden forklarer hva det lagrer, h
 
 - Slettingsforespørslene sendes fra e-postkontoen din til meglerne. Delistd leser svar med en pålogging til din egen postboks.
 - Reservasjonsskjemaer og bekreftelseslenker åpnes på meglerens eget nettsted.
-- GitHub mottar en forespørsel om den offentlige meglerlisten når du ber om en oppdatering. Ingen av opplysningene dine sendes.
+- GitHub mottar en forespørsel om den offentlige meglerlisten når du ber om en oppdatering. Ingen av opplysningene dine sendes. Hvis du slår på varselet om nye lister (av som standard), spør Delistd også én gang om dagen.
 - Outlook.com-kontoer logger inn direkte hos Microsoft.
 - Ingenting sendes til Delistd-prosjektet. Det finnes ingen konto, synkronisering eller telemetri.
 
@@ -32,7 +32,7 @@ Det lytter bare på localhost og har ingen pålogging. Det avviser forespørsler
 
 ## Meglerlisten
 
-Listen avgjør hvor dataene dine sendes. En oppdatering valideres før den erstatter noe, og Delistd avviser en oppdatering der mer enn 20 % av de eksisterende meglerne har endret e-postadresse, reservasjonslenke eller nettsted (eller er lagt til eller fjernet), med mindre du oppgir `--force`. Etter en oppgradering av Delistd har listen som er innebygd i den nye versjonen, forrang over en eldre nedlasting til du oppdaterer igjen.
+Oppdateringer er signert. Delistd avviser lister som ikke er signert med nøkkelen dens, og denne kontrollen kan ikke slås av. Listen avgjør hvor dataene dine sendes. En oppdatering valideres før den erstatter noe, og Delistd avviser en oppdatering der mer enn 20 % av de eksisterende meglerne har endret e-postadresse, reservasjonslenke eller nettsted (eller er lagt til eller fjernet), med mindre du oppgir `--force`. Etter en oppgradering av Delistd har listen som er innebygd i den nye versjonen, forrang over en eldre nedlasting til du oppdaterer igjen.
 
 ## Sendegrenser
 

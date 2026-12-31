@@ -11,7 +11,7 @@ Ein Hauptrelease, weil beide Punkte unten Teil des [Stabilitätsvertrags](https:
 
 **Broker-Liste als Daten-Release.** Heute ist die Liste eine YAML-Datei, die vom Hauptzweig geladen wird. Der Plan:
 
-- Die Broker-Liste, die Checkliste zum Löschen von Konten und die Liste der Datenschutzbehörden werden als datierte, versionierte, signierte Releases veröffentlicht. YAML bleibt die Quelle, die Mitwirkende bearbeiten; die CI erzeugt daraus ein kompaktes Paket.
+- Die Broker-Liste, die Checkliste zum Löschen von Konten und die Liste der Datenschutzbehörden werden als datierte, versionierte, signierte Releases veröffentlicht. YAML bleibt die Quelle, die Mitwirkende bearbeiten; der Maintainer signiert jedes Release auf seinem eigenen Computer.
 - Aktualisieren heißt dann „das neue Release holen“, mit einem Hinweis, was sich geändert hat, und braucht keine neue App-Version mehr.
 - Ein optionaler Hinweis, dass eine neue Liste erschienen ist. Er ist standardmäßig aus und fragt einmal nach. Wer ihn einschaltet, lässt die App höchstens einmal täglich eine kleine Datei abrufen; die [Datenschutzseite](/de/privacy/) wird das sagen. Ohne ihn wird nichts kontaktiert, solange Sie nicht auf die Aktualisieren-Schaltfläche drücken.
 

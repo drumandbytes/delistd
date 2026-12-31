@@ -11,7 +11,7 @@ Delistd töötab teie enda arvutis. See leht selgitab, mida see hoiab, mida saad
 
 - Kustutamistaotlused lähevad teie e-posti kontolt vahendajatele. Delistd loeb vastuseid, logides sisse teie enda postkasti.
 - Loobumisvormid ja kinnituslingid avanevad vahendaja enda veebisaidil.
-- GitHub saab päringu avaliku vahendajate nimekirja kohta, kui küsite uuendust. Teie andmeid ei saadeta.
+- GitHub saab päringu avaliku vahendajate nimekirja kohta, kui küsite uuendust. Teie andmeid ei saadeta. Kui lülitate sisse uute nimekirjade teavituse (vaikimisi väljas), küsib Delistd ka kord päevas.
 - Outlook.com kontod logivad sisse otse Microsoftis.
 - Delistd-projektile ei lähe midagi. Kontot, sünkroonimist ega telemeetriat ei ole.
 
@@ -32,7 +32,7 @@ See kuulab ainult localhosti ja sisselogimist ei ole. See lükkab tagasi päring
 
 ## Vahendajate nimekiri
 
-Nimekiri otsustab, kuhu teie andmed e-postiga saadetakse. Uuendus valideeritakse enne mis tahes asendamist ning Delistd lükkab tagasi uuenduse, milles üle 20 % olemasolevatest vahendajatest on muutnud e-posti aadressi, loobumislinki või veebisaiti (või on lisatud või eemaldatud), kui te ei anna lülitit `--force`. Pärast Delistdi uuendamist on uude versiooni sisseehitatud nimekiri tähtsam kui vanem allalaadimine, kuni uuendate uuesti.
+Uuendused on allkirjastatud. Delistd keeldub nimekirjadest, mis ei ole allkirjastatud tema võtmega, ja seda kontrolli ei saa välja lülitada. Nimekiri otsustab, kuhu teie andmed e-postiga saadetakse. Uuendus valideeritakse enne mis tahes asendamist ning Delistd lükkab tagasi uuenduse, milles üle 20 % olemasolevatest vahendajatest on muutnud e-posti aadressi, loobumislinki või veebisaiti (või on lisatud või eemaldatud), kui te ei anna lülitit `--force`. Pärast Delistdi uuendamist on uude versiooni sisseehitatud nimekiri tähtsam kui vanem allalaadimine, kuni uuendate uuesti.
 
 ## Saatmispiirangud
 

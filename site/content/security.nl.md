@@ -11,7 +11,7 @@ Delistd draait op uw eigen computer. Deze pagina legt uit wat het bewaart, wat h
 
 - De verwijderverzoeken gaan vanaf uw e-mailaccount naar de brokers. Delistd leest reacties met een login op uw eigen mailbox.
 - Opt-outformulieren en bevestigingslinks openen op de eigen website van de broker.
-- GitHub ontvangt een verzoek om de openbare brokerlijst wanneer u een update opvraagt. Er worden geen gegevens van u meegestuurd.
+- GitHub ontvangt een verzoek om de openbare brokerlijst wanneer u een update opvraagt. Er worden geen gegevens van u meegestuurd. Als u de melding over nieuwe lijsten inschakelt (standaard uit), vraagt Delistd dit ook één keer per dag.
 - Outlook.com-accounts melden zich rechtstreeks bij Microsoft aan.
 - Er gaat niets naar het Delistd-project. Er is geen account, geen synchronisatie en geen telemetrie.
 
@@ -32,7 +32,7 @@ Ze luistert alleen op localhost en heeft geen login. Ze weigert verzoeken voor a
 
 ## De brokerlijst
 
-De lijst bepaalt waarheen uw gegevens worden gemaild. Een update wordt gevalideerd voordat ze iets vervangt, en Delistd weigert een update waarin meer dan 20% van de bestaande brokers hun e-mailadres, opt-outlink of website hebben gewijzigd (of zijn toegevoegd of verwijderd), tenzij u `--force` meegeeft. Na een upgrade van Delistd gaat de lijst die in de nieuwe versie is ingebouwd voor op een oudere download, tot u opnieuw bijwerkt.
+Updates zijn ondertekend. Delistd weigert lijsten die niet met zijn sleutel zijn ondertekend, en deze controle kan niet worden uitgeschakeld. De lijst bepaalt waarheen uw gegevens worden gemaild. Een update wordt gevalideerd voordat ze iets vervangt, en Delistd weigert een update waarin meer dan 20% van de bestaande brokers hun e-mailadres, opt-outlink of website hebben gewijzigd (of zijn toegevoegd of verwijderd), tenzij u `--force` meegeeft. Na een upgrade van Delistd gaat de lijst die in de nieuwe versie is ingebouwd voor op een oudere download, tot u opnieuw bijwerkt.
 
 ## Verzendlimieten
 

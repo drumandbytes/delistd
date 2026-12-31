@@ -77,7 +77,10 @@ func (s *Server) handleDashboard(w http.ResponseWriter, r *http.Request) {
 
 	again, gone := s.listingCounts(active.ID)
 
+	newerLists, askListNotice := listNotice(s.getConfig())
 	s.renderWithCSRF(w, r, "dashboard.html", map[string]interface{}{
+		"NewerLists":    newerLists,
+		"AskListNotice": askListNotice,
 		"Title":         "Dashboard",
 		"Profile":       active.Profile,
 		"RecentHistory": s.getRecentHistory(active.ID, 10),

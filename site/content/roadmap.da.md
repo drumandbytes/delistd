@@ -11,7 +11,7 @@ En stor udgivelse, fordi begge punkter nedenfor bliver en del af [stabilitetskon
 
 **Mæglerlisten som dataudgivelse.** I dag er listen en YAML-fil, der hentes fra hovedgrenen. Planen:
 
-- Mæglerlisten, tjeklisten til sletning af konti og listen over databeskyttelsesmyndigheder udgives som daterede, versionerede, signerede udgivelser. YAML forbliver kilden, som bidragydere redigerer; CI bygger en kompakt pakke ud af den.
+- Mæglerlisten, tjeklisten til sletning af konti og listen over databeskyttelsesmyndigheder udgives som daterede, versionerede, signerede udgivelser. YAML forbliver kilden, som bidragydere redigerer; projektets vedligeholder signerer hver udgivelse på sin egen computer.
 - Opdatering bliver til “hent den nye udgivelse”, med en note om, hvad der er ændret, og kræver ikke længere en ny appversion.
 - En valgfri besked om, at der er en ny liste. Den er slået fra som standard og spørger én gang. Slår du den til, henter appen en lille fil højst én gang om dagen, og [privatlivssiden](/da/privacy/) kommer til at sige det. Uden den kontaktes intet, medmindre du trykker på opdateringsknappen.
 

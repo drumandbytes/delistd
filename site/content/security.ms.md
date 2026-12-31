@@ -11,7 +11,7 @@ Delistd berjalan pada komputer anda sendiri. Halaman ini menerangkan apa yang di
 
 - E-mel permintaan pemadaman dihantar dari akaun e-mel anda kepada broker. Delistd membaca balasan dengan log masuk ke peti mel anda sendiri.
 - Borang tarik diri dan pautan pengesahan dibuka di laman web broker itu sendiri.
-- GitHub menerima permintaan untuk senarai broker awam apabila anda meminta kemas kini. Tiada butiran anda dihantar.
+- GitHub menerima permintaan untuk senarai broker awam apabila anda meminta kemas kini. Tiada butiran anda dihantar. Jika anda menghidupkan pemberitahuan senarai baharu (dimatikan secara lalai), Delistd juga bertanya sekali sehari.
 - Akaun Outlook.com log masuk terus dengan Microsoft.
 - Tiada apa-apa dihantar kepada projek Delistd. Tiada akaun, penyegerakan atau telemetri.
 
@@ -32,7 +32,7 @@ Ia hanya mendengar pada localhost dan tiada log masuk. Ia menolak permintaan unt
 
 ## Senarai broker
 
-Senarai menentukan ke mana data anda dihantar melalui e-mel. Kemas kini disahkan sebelum menggantikan apa-apa, dan Delistd menolak kemas kini yang lebih 20% broker sedia ada telah menukar alamat e-mel, pautan tarik diri atau laman web mereka (atau ditambah atau dialih keluar), melainkan anda menggunakan `--force`. Selepas anda menaik taraf Delistd, senarai yang terbina dalam versi baharu diutamakan berbanding muat turun yang lebih lama sehingga anda mengemas kini semula.
+Kemas kini ditandatangani. Delistd menolak senarai yang tidak ditandatangani dengan kuncinya, dan semakan ini tidak boleh dimatikan. Senarai menentukan ke mana data anda dihantar melalui e-mel. Kemas kini disahkan sebelum menggantikan apa-apa, dan Delistd menolak kemas kini yang lebih 20% broker sedia ada telah menukar alamat e-mel, pautan tarik diri atau laman web mereka (atau ditambah atau dialih keluar), melainkan anda menggunakan `--force`. Selepas anda menaik taraf Delistd, senarai yang terbina dalam versi baharu diutamakan berbanding muat turun yang lebih lama sehingga anda mengemas kini semula.
 
 ## Had penghantaran
 

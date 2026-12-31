@@ -155,6 +155,8 @@ func TestResultsMatchOutputSchemas(t *testing.T) {
 	check("scan_inbox", o, err)
 	o, err = s.listUnmatched(ctx, emptyInput{})
 	check("list_unmatched_replies", o, err)
+	o, err = s.checkListUpdate(ctx, emptyInput{})
+	check("check_list_update", o, err)
 	o, err = s.send(ctx, sendInput{id, "one"})
 	check("send_email", o, err)
 }
@@ -204,7 +206,7 @@ func TestInputSchemasAcceptSamples(t *testing.T) {
 	good := map[string][]m{
 		"get_status": {{}}, "list_brokers": {{}, {"offset": 0, "limit": 10}}, "list_tasks": {{}}, "get_task": {{"task_id": "t"}},
 		"prepare_batch": {{"task_ids": ids(1)}, {"broker_ids": ids(100)}, {"task_ids": ids(1), "broker_ids": ids(1)}},
-		"begin_batch":   {{"batch_id": "b"}}, "end_batch": {{"batch_id": "b"}}, "scan_inbox": {{}}, "list_unmatched_replies": {{}},
+		"begin_batch":   {{"batch_id": "b"}}, "end_batch": {{"batch_id": "b"}}, "scan_inbox": {{}}, "list_unmatched_replies": {{}}, "check_list_update": {{}},
 		"send_email": {{"batch_id": "b", "broker_id": "x"}}, "open_task": {{"batch_id": "b", "task_id": "t"}},
 		"observe_page": {{"batch_id": "b", "task_id": "t"}}, "get_screenshot": {{"batch_id": "b", "task_id": "t"}},
 		"browser_action": {{"batch_id": "b", "task_id": "t", "snapshot_id": "s", "ref": "r", "action": "fill", "profile_field": "email"}},

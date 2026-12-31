@@ -11,7 +11,7 @@ Delistd beží na vašom vlastnom počítači. Táto stránka popisuje, čo ucho
 
 - Žiadosti o odstránenie odchádzajú z vášho e-mailového účtu sprostredkovateľom. Odpovede Delistd číta prihlásením do vašej vlastnej schránky.
 - Formuláre na odhlásenie a potvrdzovacie odkazy sa otvárajú na webe samotného sprostredkovateľa.
-- GitHub dostane požiadavku na verejný zoznam sprostredkovateľov, keď si vyžiadate aktualizáciu. Neodosielajú sa žiadne vaše údaje.
+- GitHub dostane požiadavku na verejný zoznam sprostredkovateľov, keď si vyžiadate aktualizáciu. Neodosielajú sa žiadne vaše údaje. Ak zapnete upozornenie na nové zoznamy (predvolene vypnuté), Delistd sa pýta aj raz denne.
 - Účty Outlook.com sa prihlasujú priamo u Microsoftu.
 - Projektu Delistd sa neodosiela nič. Neexistuje účet, synchronizácia ani telemetria.
 
@@ -32,7 +32,7 @@ Počúva iba na localhoste a nemá prihlásenie. Odmieta požiadavky na iné ná
 
 ## Zoznam sprostredkovateľov
 
-Zoznam určuje, kam sa vaše údaje posielajú e-mailom. Aktualizácia sa overí skôr, než čokoľvek nahradí, a Delistd odmietne aktualizáciu, v ktorej viac ako 20 % existujúcich sprostredkovateľov zmenilo e-mailovú adresu, odkaz na odhlásenie alebo web (alebo boli pridaní či odstránení), ak nezadáte `--force`. Po upgrade Delistd má zoznam zabudovaný v novej verzii prednosť pred starším stiahnutím, kým znova neaktualizujete.
+Aktualizácie sú podpísané. Delistd odmietne zoznamy, ktoré nie sú podpísané jeho kľúčom, a túto kontrolu nemožno vypnúť. Zoznam určuje, kam sa vaše údaje posielajú e-mailom. Aktualizácia sa overí skôr, než čokoľvek nahradí, a Delistd odmietne aktualizáciu, v ktorej viac ako 20 % existujúcich sprostredkovateľov zmenilo e-mailovú adresu, odkaz na odhlásenie alebo web (alebo boli pridaní či odstránení), ak nezadáte `--force`. Po upgrade Delistd má zoznam zabudovaný v novej verzii prednosť pred starším stiahnutím, kým znova neaktualizujete.
 
 ## Limity odosielania
 

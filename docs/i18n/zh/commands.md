@@ -37,7 +37,7 @@ go test ./...                       # test
 | `bounces mark <broker-id>... [--note text]` / `bounces clear [--days 30] [--remove] [--include-unverified]` | 邮件被退回时更正记录；查找并清除被退回的地址（不加 `--remove` 则只列出）。当接收服务器为退信担保（DMARC/DKIM 通过），或退信引用了 Delistd 发出的 `Message-ID` 时，该退信视为已验证；其他退信会被列为未验证，除非加 `--include-unverified`，否则不会被清除（网页界面会列出它们，只清除您勾选的地址） |
 | `audit-brokers [--region] [--category] [--timeout 10] [--fail-on-dead] [--fix]` | MX 和网站可用性检查；`--fix` 会清除失效的邮箱域名 |
 | `validate-brokers [file]` | 结构检查（id、名称、地区、邮箱、URL；出现问题时以非零状态退出）；不带参数则同时检查两个内置列表 |
-| `update [--check] [--force] [--url u]` | 获取最新列表（有条件地获取；写入 `~/.delistd/data-release.json`）。如果列表中超过 20% 的条目更改了邮箱、`opt_out_url` 或网站域名（`fill`/`confirm` 的允许列表），并把每个新增或移除的 id 也计算在内，则拒绝，除非加 `--force`；合法更新若新增了超过 20% 的经纪商，同样需要 `--force`。`--check` 不写入任何内容，有可用更新时以 1 退出 |
+| `update [--check] [--force] [--url u]` | 获取最新列表（有条件地获取；写入 `~/.delistd/data-release.json`）。如果列表中超过 20% 的条目更改了邮箱、`opt_out_url` 或网站域名（`fill`/`confirm` 的允许列表），并把每个新增或移除的 id 也计算在内，则拒绝，除非加 `--force`；合法更新若新增了超过 20% 的经纪商，同样需要 `--force`。`--check` 不写入任何内容，有可用更新时以 1 退出。`delistd update` 只安装经过签名的列表版本；使用 `--url` 时，也接受您自选的未签名 `brokers.yaml`。 |
 | `auto [--once] [--every 6h]` | 无人值守周期：为每个档案发送到期的请求，然后扫描收件箱。`--every` 默认取 `schedule.interval_hours` |
 | `schedule install\|remove\|status` | 让 launchd 或 systemd 每 `schedule.interval_hours` 小时运行一次 `auto --once`（默认 6；可选 1、2、3、4、6、8、12 或 24） |
 | `passphrase set\|clear` | 为已保存的邮箱密码增加一道保护（[README](../README.md#security)） |

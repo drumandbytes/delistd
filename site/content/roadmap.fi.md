@@ -11,7 +11,7 @@ Pääversio, koska molemmista alla olevista tulee osa [vakaussopimusta](https://
 
 **Tietovälittäjälista dataversiona.** Nyt lista on YAML-tiedosto, joka haetaan päähaarasta. Suunnitelma:
 
-- Välittäjälista, tilien poiston tarkistuslista ja tietosuojaviranomaisten luettelo julkaistaan päivättyinä, versioituina ja allekirjoitettuina julkaisuina. YAML pysyy lähteenä, jota avustajat muokkaavat; CI kokoaa siitä pienen paketin.
+- Välittäjälista, tilien poiston tarkistuslista ja tietosuojaviranomaisten luettelo julkaistaan päivättyinä, versioituina ja allekirjoitettuina julkaisuina. YAML pysyy lähteenä, jota avustajat muokkaavat; projektin ylläpitäjä allekirjoittaa jokaisen julkaisun omalla tietokoneellaan.
 - Päivittäminen tarkoittaa ”hae uusi julkaisu”, ja mukana on muistiinpano muutoksista. Se ei enää vaadi uutta sovellusversiota.
 - Valinnainen ilmoitus uudesta listasta. Se on oletuksena pois päältä ja kysyy kerran. Kun sen kytkee päälle, sovellus hakee yhden pienen tiedoston korkeintaan kerran päivässä, ja [tietosuojasivu](/fi/privacy/) kertoo asiasta. Ilman sitä mitään ei kontaktoida, ellet paina päivityspainiketta.
 

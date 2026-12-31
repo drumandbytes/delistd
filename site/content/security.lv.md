@@ -11,7 +11,7 @@ Delistd darbojas jūsu pašu datorā. Šī lapa izskaidro, ko tas glabā, ko sū
 
 - Dzēšanas pieprasījumi no jūsu e-pasta konta tiek nosūtīti brokeriem. Delistd lasa atbildes, pieslēdzoties jūsu pašu pastkastei.
 - Atteikšanās veidlapas un apstiprinājuma saites tiek atvērtas paša brokera tīmekļa vietnē.
-- GitHub saņem pieprasījumu pēc publiskā brokeru saraksta, kad pieprasāt atjauninājumu. Neviena jūsu informācija netiek nosūtīta.
+- GitHub saņem pieprasījumu pēc publiskā brokeru saraksta, kad pieprasāt atjauninājumu. Neviena jūsu informācija netiek nosūtīta. Ja ieslēgsiet paziņojumu par jauniem sarakstiem (pēc noklusējuma izslēgts), Delistd vaicās arī reizi dienā.
 - Outlook.com konti pierakstās tieši pie Microsoft.
 - Delistd projektam netiek nosūtīts nekas. Nav konta, sinhronizācijas vai telemetrijas.
 
@@ -32,7 +32,7 @@ Tā klausās tikai localhost un tai nav pieteikšanās. Tā noraida pieprasījum
 
 ## Brokeru saraksts
 
-Saraksts nosaka, uz kurieni tiek sūtīti jūsu dati. Atjauninājums tiek pārbaudīts, pirms tas kaut ko aizstāj, un Delistd noraida atjauninājumu, kurā vairāk nekā 20 % esošo brokeru ir mainījuši e-pasta adresi, atteikšanās saiti vai vietni (vai ir pievienoti vai noņemti), ja vien nenorādāt `--force`. Pēc Delistd jaunināšanas jaunajā versijā iebūvētajam sarakstam ir priekšroka pār vecāku lejupielādi, līdz atkal atjaunināt.
+Atjauninājumi ir parakstīti. Delistd noraida sarakstus, kas nav parakstīti ar tā atslēgu, un šo pārbaudi nevar izslēgt. Saraksts nosaka, uz kurieni tiek sūtīti jūsu dati. Atjauninājums tiek pārbaudīts, pirms tas kaut ko aizstāj, un Delistd noraida atjauninājumu, kurā vairāk nekā 20 % esošo brokeru ir mainījuši e-pasta adresi, atteikšanās saiti vai vietni (vai ir pievienoti vai noņemti), ja vien nenorādāt `--force`. Pēc Delistd jaunināšanas jaunajā versijā iebūvētajam sarakstam ir priekšroka pār vecāku lejupielādi, līdz atkal atjaunināt.
 
 ## Sūtīšanas ierobežojumi
 

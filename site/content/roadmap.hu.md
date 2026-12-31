@@ -11,7 +11,7 @@ Főverzió, mert az alábbi két pont a [stabilitási szerződés](https://githu
 
 **Az adatkereskedő-lista adatkiadásként.** Ma a lista egy YAML-fájl, amelyet a főágról töltenek le. A terv:
 
-- Az adatkereskedők listája, a fiókok törlésének ellenőrzőlistája és az adatvédelmi hatóságok listája keltezett, verziózott, aláírt kiadásokként jelenik meg. A YAML marad az a forrás, amelyet a közreműködők szerkesztenek; a CI ebből készít tömör csomagot.
+- Az adatkereskedők listája, a fiókok törlésének ellenőrzőlistája és az adatvédelmi hatóságok listája keltezett, verziózott, aláírt kiadásokként jelenik meg. A YAML marad az a forrás, amelyet a közreműködők szerkesztenek; a projekt karbantartója minden kiadást a saját számítógépén ír alá.
 - A frissítés annyi lesz: „töltse le az új kiadást”, a változások leírásával, és nem kell hozzá új alkalmazásverzió.
 - Választható értesítés arról, hogy új lista jelent meg. Alapból ki van kapcsolva, és egyszer rákérdez. Bekapcsolva az alkalmazás legfeljebb naponta egyszer letölt egy kis fájlt, és az [adatvédelmi oldal](/hu/privacy/) ezt ki fogja mondani. Nélküle az alkalmazás sehová sem kapcsolódik, amíg Ön meg nem nyomja a frissítés gombot.
 

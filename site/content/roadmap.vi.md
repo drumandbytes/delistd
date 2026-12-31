@@ -11,7 +11,7 @@ Một bản phát hành chính, vì cả hai mục dưới đây sẽ trở thà
 
 **Danh sách nhà môi giới như một bản phát hành dữ liệu.** Hiện nay danh sách là một tệp YAML tải từ nhánh chính. Kế hoạch:
 
-- Danh sách nhà môi giới, danh sách kiểm tra xóa tài khoản và danh sách cơ quan bảo vệ dữ liệu được công bố dưới dạng các bản phát hành có ngày, có phiên bản và có chữ ký. YAML vẫn là nguồn để người đóng góp chỉnh sửa; CI biên dịch nó thành một gói gọn nhẹ.
+- Danh sách nhà môi giới, danh sách kiểm tra xóa tài khoản và danh sách cơ quan bảo vệ dữ liệu được công bố dưới dạng các bản phát hành có ngày, có phiên bản và có chữ ký. YAML vẫn là nguồn để người đóng góp chỉnh sửa; người bảo trì dự án ký từng bản phát hành trên máy tính của chính mình.
 - Cập nhật trở thành “tải bản phát hành mới”, kèm ghi chú những gì đã đổi, và không còn cần phiên bản ứng dụng mới.
 - Một thông báo tùy chọn khi có danh sách mới. Mặc định tắt và chỉ hỏi một lần. Bật lên nghĩa là ứng dụng tải một tệp nhỏ nhiều nhất một lần mỗi ngày, và [trang quyền riêng tư](/vi/privacy/) sẽ nói rõ điều đó. Nếu không bật, sẽ không có gì được liên hệ trừ khi bạn nhấn nút cập nhật.
 

@@ -22,11 +22,13 @@ import (
 // cycleExecutable is the binary a cycle re-runs; tests swap it for a stub.
 var cycleExecutable = os.Executable
 
-// runScheduler checks once a minute whether a cycle is due, until ctx ends.
+// runScheduler checks once a minute whether a cycle or the daily list check is
+// due, until ctx ends.
 func (s *Server) runScheduler(ctx context.Context) {
 	t := time.NewTicker(time.Minute)
 	defer t.Stop()
 	for {
+		s.refreshListNotice(ctx)
 		if s.cycleDue() {
 			s.startCycle()
 		}

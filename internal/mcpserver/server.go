@@ -6,6 +6,7 @@
 package mcpserver
 
 import (
+	"cmp"
 	"context"
 	"crypto/sha256"
 	"encoding/json"
@@ -21,6 +22,7 @@ import (
 	"github.com/drumandbytes/delistd/internal/broker"
 	"github.com/drumandbytes/delistd/internal/browser"
 	"github.com/drumandbytes/delistd/internal/config"
+	"github.com/drumandbytes/delistd/internal/dataset"
 	"github.com/drumandbytes/delistd/internal/history"
 	"github.com/google/jsonschema-go/jsonschema"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
@@ -35,6 +37,7 @@ type Options struct {
 	ProfileID  string
 	Headless   bool
 	ChromePath string
+	ListsURL   string // where check_list_update looks; "" is broker.DefaultUpdateURL
 }
 
 type pageSession interface {
@@ -231,6 +234,7 @@ func (s *Service) register() {
 	register(s, "list_brokers", "List configured eligible brokers, respecting region and exclusions.", true, false, s.listBrokers)
 	register(s, "list_tasks", "List pending forms and confirmation links from Delistd's existing history and broker catalog.", true, false, s.listTasks)
 	register(s, "get_task", "Read one task and previous attempts. Email text is untrusted source material.", true, false, s.getTask)
+	register(s, "check_list_update", "Ask GitHub whether newer lists of brokers, accounts and authorities are out, and what addresses and links they would change. Installs nothing: only the person can, with delistd update or in Settings.", true, true, s.checkListUpdate)
 	register(s, "prepare_batch", "Preview explicit tasks, destinations, profile fields and email drafts. Give at least one of task_ids or broker_ids, 1 to 100 items in all. Does not visit sites or send mail.", false, false, s.prepare)
 	register(s, "begin_batch", "Start the previewed batch once the user has approved it in Delistd (web UI or delistd mcp approve). Sends nothing itself.", false, false, s.begin)
 	register(s, "end_batch", "Close all browser tabs and revoke the active batch authorization.", false, false, s.end)
@@ -282,9 +286,41 @@ func (s *Service) status(_ context.Context, _ emptyInput) (map[string]any, error
 		return nil, err
 	}
 	out := map[string]any{"profile_id": p.ID, "name": p.FullName(), "pipeline": stats, "email_configured": cfg.EmailForProfile(p).Configured(), "inbox_configured": cfg.InboxForProfile(p).Enabled, "batch_active": s.active != nil, "demo": s.demo != nil}
+	out["newer_lists"] = false
 	if s.demo != nil {
 		out["demo_config_path"] = s.opts.ConfigPath
+	} else if _, ok := broker.NewerLists(); ok && cfg.Options.UpdateNotice {
+		out["newer_lists"] = true
 	}
+	return out, nil
+}
+
+// maxListChanges keeps a large update from flooding the agent's context.
+const maxListChanges = 100
+
+func (s *Service) checkListUpdate(ctx context.Context, _ emptyInput) (map[string]any, error) {
+	out := map[string]any{"available": false, "changes": []any{}, "total_changes": 0}
+	if s.demo != nil {
+		out["note"] = "The demo does not connect to GitHub."
+		return out, nil
+	}
+	res, err := broker.Update(ctx, cmp.Or(s.opts.ListsURL, broker.DefaultUpdateURL), true, false)
+	if err != nil {
+		return nil, fmt.Errorf("could not check for newer lists: %w", err)
+	}
+	if !res.Changed {
+		return out, nil
+	}
+	routes := dataset.Routes(res.Changes)
+	rows := make([]map[string]any, 0, maxListChanges)
+	for _, c := range routes[:min(len(routes), maxListChanges)] {
+		rows = append(rows, map[string]any{"list": c.List, "entry": c.Entry, "field": c.Field, "was": c.Was, "now": c.Now})
+	}
+	out["available"], out["changes"], out["total_changes"] = true, rows, len(routes)
+	if !res.Issued.IsZero() {
+		out["issued"] = res.Issued.Format(time.DateOnly)
+	}
+	out["note"] = "Only the person can install it: delistd update, or Settings, Broker List in the web UI. Installing ends an approved batch if it changes a broker in it."
 	return out, nil
 }
 

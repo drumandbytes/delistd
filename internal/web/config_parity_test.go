@@ -32,6 +32,7 @@ var webFields = map[string]string{
 	"options.minimal_details":      `name="minimal_details"`,
 	"options.followup":             `name="followup"`,
 	"options.ai_providers":         `name="ai_providers"`,
+	"options.update_notice":        `name="update_notice"`,
 	"options.english_copy":         `name="english_copy_removal"`,
 	"pipeline.browser_headless":    `name="browser_headless"`,
 	"pipeline.browser_timeout_sec": `name="browser_timeout_sec"`,

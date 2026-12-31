@@ -9,7 +9,7 @@ Delistd runs on your own computer. This page says what it keeps, what it sends a
 
 - The removal emails go from your mail account to the brokers. Delistd reads replies with a login to your own mailbox.
 - Opt-out forms and confirmation links open on the broker's own website.
-- GitHub receives a request for the public broker list when you ask for an update. None of your details are sent.
+- GitHub receives a request for the public broker list when you ask for an update. None of your details are sent. If you turn on the notice about new lists (off by default), Delistd also asks once a day.
 - Outlook.com accounts sign in with Microsoft directly.
 - Nothing goes to the Delistd project. There is no account, sync or telemetry.
 
@@ -30,7 +30,7 @@ It listens on localhost only and has no login. It rejects requests for other hos
 
 ## The broker list
 
-The list decides where your data is mailed. An update is validated before it replaces anything, and Delistd refuses an update in which more than 20% of the existing brokers changed their email address, opt-out link or website (or were added or removed) unless you pass `--force`. After you upgrade Delistd, the list built into the new version wins over an older download until you update again.
+Updates are signed. Delistd refuses lists that are not signed with its key, and this check cannot be turned off. The list decides where your data is mailed. An update is validated before it replaces anything, and Delistd refuses an update in which more than 20% of the existing brokers changed their email address, opt-out link or website (or were added or removed) unless you pass `--force`. After you upgrade Delistd, the list built into the new version wins over an older download until you update again.
 
 ## Sending limits
 

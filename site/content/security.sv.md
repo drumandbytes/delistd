@@ -11,7 +11,7 @@ Delistd körs på din egen dator. Den här sidan beskriver vad det sparar, vad d
 
 - Raderingsbegäranden skickas från ditt e-postkonto till mäklarna. Delistd läser svar med en inloggning till din egen brevlåda.
 - Opt out-formulär och bekräftelselänkar öppnas på mäklarens egen webbplats.
-- GitHub får en förfrågan om den offentliga mäklarlistan när du ber om en uppdatering. Inga av dina uppgifter skickas.
+- GitHub får en förfrågan om den offentliga mäklarlistan när du ber om en uppdatering. Inga av dina uppgifter skickas. Om du slår på meddelandet om nya listor (avstängt som standard) frågar Delistd också en gång om dagen.
 - Outlook.com-konton loggar in direkt hos Microsoft.
 - Ingenting skickas till Delistd-projektet. Det finns inget konto, ingen synkronisering och ingen telemetri.
 
@@ -32,7 +32,7 @@ Det lyssnar bara på localhost och har ingen inloggning. Det avvisar förfrågni
 
 ## Mäklarlistan
 
-Listan avgör vart dina uppgifter mejlas. En uppdatering valideras innan den ersätter något, och Delistd avvisar en uppdatering där mer än 20 % av de befintliga mäklarna har ändrat e-postadress, opt out-länk eller webbplats (eller lagts till eller tagits bort), om du inte anger `--force`. Efter en uppgradering av Delistd har listan som är inbyggd i den nya versionen företräde framför en äldre nedladdning tills du uppdaterar igen.
+Uppdateringar är signerade. Delistd avvisar listor som inte är signerade med dess nyckel, och den här kontrollen kan inte stängas av. Listan avgör vart dina uppgifter mejlas. En uppdatering valideras innan den ersätter något, och Delistd avvisar en uppdatering där mer än 20 % av de befintliga mäklarna har ändrat e-postadress, opt out-länk eller webbplats (eller lagts till eller tagits bort), om du inte anger `--force`. Efter en uppgradering av Delistd har listan som är inbyggd i den nya versionen företräde framför en äldre nedladdning tills du uppdaterar igen.
 
 ## Sändningsgränser
 

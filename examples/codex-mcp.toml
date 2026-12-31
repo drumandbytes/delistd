@@ -29,6 +29,9 @@ approval_mode = "prompt"
 [mcp_servers.delistd.tools.get_status]
 approval_mode = "approve"
 
+[mcp_servers.delistd.tools.check_list_update]
+approval_mode = "approve"
+
 [mcp_servers.delistd.tools.list_brokers]
 approval_mode = "approve"
 

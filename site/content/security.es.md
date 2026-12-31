@@ -11,7 +11,7 @@ Delistd se ejecuta en su propio ordenador. Esta página explica qué conserva, q
 
 - Los correos de solicitud de eliminación salen de su cuenta de correo hacia los corredores. Delistd lee las respuestas con un inicio de sesión en su propio buzón.
 - Los formularios de baja y los enlaces de confirmación se abren en el propio sitio web del corredor.
-- GitHub recibe una petición de la lista pública de corredores cuando usted solicita una actualización. No se envía ningún dato suyo.
+- GitHub recibe una petición de la lista pública de corredores cuando usted solicita una actualización. No se envía ningún dato suyo. Si activa el aviso de listas nuevas (desactivado de forma predeterminada), Delistd también consulta una vez al día.
 - Las cuentas de Outlook.com inician sesión directamente con Microsoft.
 - No se envía nada al proyecto Delistd. No hay cuenta, sincronización ni telemetría.
 
@@ -32,7 +32,7 @@ Solo escucha en localhost y no tiene inicio de sesión. Rechaza las peticiones d
 
 ## La lista de corredores
 
-La lista decide a dónde se envían sus datos por correo. Una actualización se valida antes de reemplazar nada, y Delistd rechaza una actualización en la que más del 20 % de los corredores existentes hayan cambiado su dirección de correo, enlace de baja o sitio web (o se hayan añadido o eliminado), salvo que use `--force`. Tras actualizar Delistd, la lista incluida en la nueva versión prevalece sobre una descarga anterior hasta que vuelva a actualizar.
+Las actualizaciones están firmadas. Delistd rechaza las listas que no están firmadas con su clave, y esta comprobación no se puede desactivar. La lista decide a dónde se envían sus datos por correo. Una actualización se valida antes de reemplazar nada, y Delistd rechaza una actualización en la que más del 20 % de los corredores existentes hayan cambiado su dirección de correo, enlace de baja o sitio web (o se hayan añadido o eliminado), salvo que use `--force`. Tras actualizar Delistd, la lista incluida en la nueva versión prevalece sobre una descarga anterior hasta que vuelva a actualizar.
 
 ## Límites de envío
 

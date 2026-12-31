@@ -11,7 +11,7 @@ Delistd keyrir á þinni eigin tölvu. Þessi síða lýsir því hvað það ge
 
 - Beiðnir um eyðingu fara af tölvupóstreikningi þínum til gagnamiðlaranna. Delistd les svör með innskráningu í þitt eigið pósthólf.
 - Afskráningareyðublöð og staðfestingartenglar opnast á vefsvæði gagnamiðlarans sjálfs.
-- GitHub fær beiðni um opinbera listann yfir gagnamiðlara þegar þú biður um uppfærslu. Engar upplýsingar um þig eru sendar.
+- GitHub fær beiðni um opinbera listann yfir gagnamiðlara þegar þú biður um uppfærslu. Engar upplýsingar um þig eru sendar. Ef þú kveikir á tilkynningu um nýja lista (sjálfgefið er slökkt á henni) spyr Delistd líka einu sinni á dag.
 - Outlook.com-reikningar skrá sig inn beint hjá Microsoft.
 - Ekkert fer til Delistd-verkefnisins. Það er enginn notandareikningur, samstilling eða fjarmæling.
 
@@ -32,7 +32,7 @@ Prófíllinn þinn, stillingar og saga eru skrár undir `~/.delistd`. Stillingas
 
 ## Listi gagnamiðlara
 
-Listinn ákveður hvert gögnin þín eru send. Uppfærsla er staðfest áður en hún kemur í stað nokkurs hlutar og Delistd hafnar uppfærslu þar sem meira en 20 % núverandi gagnamiðlara hafa breytt netfangi, afskráningartengli eða vefsvæði (eða verið bætt við eða fjarlægð), nema þú gefir `--force`. Eftir uppfærslu á Delistd gildir listinn sem er innbyggður í nýju útgáfuna fram yfir eldra niðurhal þar til þú uppfærir aftur.
+Uppfærslur eru undirritaðar. Delistd hafnar listum sem eru ekki undirritaðir með lykli þess og ekki er hægt að slökkva á þessari athugun. Listinn ákveður hvert gögnin þín eru send. Uppfærsla er staðfest áður en hún kemur í stað nokkurs hlutar og Delistd hafnar uppfærslu þar sem meira en 20 % núverandi gagnamiðlara hafa breytt netfangi, afskráningartengli eða vefsvæði (eða verið bætt við eða fjarlægð), nema þú gefir `--force`. Eftir uppfærslu á Delistd gildir listinn sem er innbyggður í nýju útgáfuna fram yfir eldra niðurhal þar til þú uppfærir aftur.
 
 ## Sendingarmörk
 

@@ -23,7 +23,7 @@ Inilah satu-satunya koneksi yang dibuat Delistd. Masing-masing terlihat di kode 
 | --- | --- | --- |
 | Penyedia email Anda | Email penghapusan yang Anda kirim (SMTP), dan login untuk membaca balasan (IMAP) | Saat Anda mengirim atau memeriksa balasan |
 | Para broker data | Permintaan itu sendiri: nama Anda dan data yang Anda masukkan, lewat email dari kotak surat Anda sendiri. Formulir opt-out dan tautan konfirmasi terbuka di situs broker | Saat Anda mengirim, mengisi formulir, atau mengonfirmasi tautan |
-| GitHub (`github.com`, `release-assets.githubusercontent.com`) | Unduhan daftar broker publik. Tidak ada data Anda; permintaan hanya menyebut `delistd-update-brokers` | Hanya saat Anda menjalankan `delistd update` atau menekan tombol di Pengaturan |
+| GitHub (`github.com`, `release-assets.githubusercontent.com`) | Unduhan daftar broker publik. Tidak ada data Anda; permintaan hanya menyebut `delistd-update-brokers` | Hanya saat Anda menjalankan `delistd update` atau menekan tombol di Pengaturan. Jika Anda mengaktifkan pemberitahuan daftar baru (nonaktif secara bawaan), Delistd juga bertanya sekali sehari. |
 | Microsoft | Login, untuk akun Outlook.com, Hotmail, dan Live | Saat login dan saat token diperbarui |
 | Asisten AI Anda | Apa yang dikembalikan alat, jika Anda menjalankan `delistd mcp` dan menyetujui sebuah batch | Hanya selama `delistd mcp` berjalan |
 

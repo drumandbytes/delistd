@@ -11,7 +11,7 @@ Delistd kendi bilgisayarınızda çalışır. Bu sayfa neyi sakladığını, ney
 
 - Silme talepleri e-posta hesabınızdan aracılara gider. Delistd yanıtları kendi posta kutunuza oturum açarak okur.
 - Kaldırma formları ve onay bağlantıları aracının kendi web sitesinde açılır.
-- Güncelleme istediğinizde GitHub herkese açık aracı listesi için bir istek alır. Hiçbir bilginiz gönderilmez.
+- Güncelleme istediğinizde GitHub herkese açık aracı listesi için bir istek alır. Hiçbir bilginiz gönderilmez. Yeni liste bildirimini açarsanız (varsayılan olarak kapalıdır) Delistd ayrıca günde bir kez sorar.
 - Outlook.com hesapları doğrudan Microsoft ile oturum açar.
 - Delistd projesine hiçbir şey gönderilmez. Hesap, eşitleme veya telemetri yoktur.
 
@@ -32,7 +32,7 @@ Yalnızca localhost'u dinler ve oturum açma yoktur. Başka ana makine adlarına
 
 ## Aracı listesi
 
-Liste, verilerinizin nereye e-postalanacağına karar verir. Bir güncelleme herhangi bir şeyin yerine geçmeden önce doğrulanır ve Delistd, mevcut aracıların %20'sinden fazlasının e-posta adresini, kaldırma bağlantısını veya web sitesini değiştirdiği (veya eklendiği ya da kaldırıldığı) bir güncellemeyi, siz `--force` vermedikçe reddeder. Delistd'i yükselttikten sonra, yeni sürüme gömülü liste, siz yeniden güncelleyene kadar daha eski bir indirmeye göre önceliklidir.
+Güncellemeler imzalıdır. Delistd kendi anahtarıyla imzalanmamış listeleri reddeder ve bu denetim kapatılamaz. Liste, verilerinizin nereye e-postalanacağına karar verir. Bir güncelleme herhangi bir şeyin yerine geçmeden önce doğrulanır ve Delistd, mevcut aracıların %20'sinden fazlasının e-posta adresini, kaldırma bağlantısını veya web sitesini değiştirdiği (veya eklendiği ya da kaldırıldığı) bir güncellemeyi, siz `--force` vermedikçe reddeder. Delistd'i yükselttikten sonra, yeni sürüme gömülü liste, siz yeniden güncelleyene kadar daha eski bir indirmeye göre önceliklidir.
 
 ## Gönderim sınırları
 

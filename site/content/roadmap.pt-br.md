@@ -11,7 +11,7 @@ Uma versão principal, porque os dois pontos abaixo passam a fazer parte do [con
 
 **A lista de brokers como lançamento de dados.** Hoje a lista é um arquivo YAML baixado do ramo principal. O plano:
 
-- A lista de brokers, o checklist para excluir contas e a lista de autoridades de proteção de dados são publicados como lançamentos datados, versionados e assinados. O YAML continua sendo a fonte que os colaboradores editam; a CI o compila em um pacote compacto.
+- A lista de brokers, o checklist para excluir contas e a lista de autoridades de proteção de dados são publicados como lançamentos datados, versionados e assinados. O YAML continua sendo a fonte que os colaboradores editam; o mantenedor assina cada versão no próprio computador.
 - Atualizar passa a ser “baixar o novo lançamento”, com uma nota do que mudou, e não exige mais uma nova versão do app.
 - Um aviso opcional de que saiu uma lista nova. Vem desativado e pergunta uma única vez. Ativá-lo significa que o app baixa um arquivo pequeno no máximo uma vez por dia, e a [página de privacidade](/pt-br/privacy/) vai informar isso. Sem ele, nada é contatado a menos que você clique no botão de atualizar.
 

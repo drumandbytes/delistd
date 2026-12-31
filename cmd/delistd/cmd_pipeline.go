@@ -18,6 +18,7 @@ func pipelineCmd() *cobra.Command {
 		Short:      "Show pipeline status and statistics",
 		Long:       "Show how many requests were sent, the stage each broker is at, how replies were classified and what needs you.",
 		RunE: func(cmd *cobra.Command, args []string) error {
+			printListNotice()
 			return withProfileStore(runPipelineStatus)
 		},
 	}

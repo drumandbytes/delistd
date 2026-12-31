@@ -11,7 +11,7 @@ Delistd běží na vašem vlastním počítači. Tato stránka popisuje, co ucho
 
 - Žádosti o výmaz odcházejí z vašeho e-mailového účtu zprostředkovatelům. Odpovědi Delistd čte přihlášením do vaší vlastní schránky.
 - Formuláře pro odhlášení a potvrzovací odkazy se otevírají na webu samotného zprostředkovatele.
-- GitHub obdrží požadavek na veřejný seznam zprostředkovatelů, když si vyžádáte aktualizaci. Žádné vaše údaje se neposílají.
+- GitHub obdrží požadavek na veřejný seznam zprostředkovatelů, když si vyžádáte aktualizaci. Žádné vaše údaje se neposílají. Pokud zapnete upozornění na nové seznamy (ve výchozím stavu vypnuté), Delistd se ptá také jednou denně.
 - Účty Outlook.com se přihlašují přímo u Microsoftu.
 - Projektu Delistd se neposílá nic. Neexistuje účet, synchronizace ani telemetrie.
 
@@ -32,7 +32,7 @@ Naslouchá pouze na localhostu a nemá přihlášení. Odmítá požadavky na ji
 
 ## Seznam zprostředkovatelů
 
-Seznam určuje, kam se vaše údaje posílají e-mailem. Aktualizace se ověří dříve, než cokoli nahradí, a Delistd odmítne aktualizaci, v níž více než 20 % stávajících zprostředkovatelů změnilo e-mailovou adresu, odkaz pro odhlášení nebo web (nebo byli přidáni či odebráni), pokud nezadáte `--force`. Po upgradu Delistd má seznam zabudovaný v nové verzi přednost před starším stažením, dokud znovu neaktualizujete.
+Aktualizace jsou podepsané. Delistd odmítne seznamy, které nejsou podepsané jeho klíčem, a tuto kontrolu nelze vypnout. Seznam určuje, kam se vaše údaje posílají e-mailem. Aktualizace se ověří dříve, než cokoli nahradí, a Delistd odmítne aktualizaci, v níž více než 20 % stávajících zprostředkovatelů změnilo e-mailovou adresu, odkaz pro odhlášení nebo web (nebo byli přidáni či odebráni), pokud nezadáte `--force`. Po upgradu Delistd má seznam zabudovaný v nové verzi přednost před starším stažením, dokud znovu neaktualizujete.
 
 ## Limity odesílání
 

@@ -11,7 +11,7 @@ Večja izdaja, ker bosta obe točki spodaj postali del [pogodbe o stabilnosti](h
 
 **Seznam posrednikov kot podatkovna izdaja.** Danes je seznam datoteka YAML, ki se prenese z glavne veje. Načrt:
 
-- Seznam posrednikov, kontrolni seznam za brisanje računov in seznam organov za varstvo podatkov se bodo objavljali kot datirane, različicirane, podpisane izdaje. YAML ostane vir, ki ga urejajo sodelavci; CI iz njega sestavi kompakten paket.
+- Seznam posrednikov, kontrolni seznam za brisanje računov in seznam organov za varstvo podatkov se bodo objavljali kot datirane, različicirane, podpisane izdaje. YAML ostane vir, ki ga urejajo sodelavci; vzdrževalec projekta vsako izdajo podpiše na svojem računalniku.
 - Posodobitev postane „prenesi novo izdajo“ z opombo o spremembah in ne potrebuje več nove različice aplikacije.
 - Neobvezno obvestilo, da je izšel nov seznam. Privzeto je izklopljeno in vpraša enkrat. Vklop pomeni, da aplikacija prenese eno majhno datoteko največ enkrat na dan, [stran o zasebnosti](/sl/privacy/) pa bo to navedla. Brez njega se nič ne kontaktira, dokler ne pritisnete gumba za posodobitev.
 

@@ -43,6 +43,9 @@ func mcpCmd() *cobra.Command {
 				defer cleanup()
 			}
 			defer func() { _ = s.Close() }()
+			if !demo {
+				go printListNotice() // stderr; get_status reports the result
+			}
 			fmt.Fprintln(os.Stderr, "Delistd MCP ready. Waiting for a local client; logs use stderr.")
 			err = s.MCP.Run(ctx, &mcp.StdioTransport{})
 			if ctx.Err() != nil {

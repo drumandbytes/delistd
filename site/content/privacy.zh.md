@@ -23,7 +23,7 @@ Delistd 运行在您自己的电脑上。您的档案、您联系过的经纪商
 | --- | --- | --- |
 | 您的邮件服务商 | 您发送的删除请求邮件（SMTP），以及用于读取回复的登录（IMAP） | 当您发送或查收回复时 |
 | 数据经纪商 | 请求本身：您的姓名和您填写的信息，通过您自己的邮箱以邮件发送。退出表单和确认链接在经纪商的网站上打开 | 当您发送、填写表单或确认链接时 |
-| GitHub（`github.com`, `release-assets.githubusercontent.com`） | 下载公开的经纪商列表。不含您的任何信息；请求中只写有 `delistd-update-brokers` | 仅当您运行 `delistd update` 或点击设置中的按钮时 |
+| GitHub（`github.com`, `release-assets.githubusercontent.com`） | 下载公开的经纪商列表。不含您的任何信息；请求中只写有 `delistd-update-brokers` | 仅当您运行 `delistd update` 或点击设置中的按钮时。如果您开启新列表通知（默认关闭），Delistd 还会每天查询一次。 |
 | Microsoft | Outlook.com、Hotmail 和 Live 账户的登录 | 登录时以及令牌刷新时 |
 | 您的 AI 助手 | 如果您运行 `delistd mcp` 并批准一个批次，工具返回的内容 | 仅在 `delistd mcp` 运行期间 |
 

@@ -11,7 +11,7 @@ Wydanie główne, bo oba punkty poniżej staną się częścią [kontraktu stabi
 
 **Lista brokerów jako wydanie danych.** Dziś lista to plik YAML pobierany z głównej gałęzi. Plan:
 
-- Lista brokerów, lista kontrolna usuwania kont i lista organów ochrony danych będą publikowane jako datowane, wersjonowane, podpisane wydania. YAML pozostaje źródłem, które edytują współtwórcy; CI buduje z niego zwarty pakiet.
+- Lista brokerów, lista kontrolna usuwania kont i lista organów ochrony danych będą publikowane jako datowane, wersjonowane, podpisane wydania. YAML pozostaje źródłem, które edytują współtwórcy; opiekun projektu podpisuje każde wydanie na własnym komputerze.
 - Aktualizacja oznacza „pobierz nowe wydanie” z notatką o zmianach i nie wymaga już nowej wersji aplikacji.
 - Opcjonalne powiadomienie, że jest nowa lista. Domyślnie wyłączone, pyta raz. Włączenie oznacza, że aplikacja pobiera jeden mały plik najwyżej raz dziennie, a [strona prywatności](/pl/privacy/) to opisze. Bez niego nic nie jest kontaktowane, dopóki nie zostanie kliknięty przycisk aktualizacji.
 

@@ -11,7 +11,7 @@ Pagrindinis leidimas, nes abu punktai žemiau tampa [stabilumo sutarties](https:
 
 **Tarpininkų sąrašas kaip duomenų leidimas.** Šiandien sąrašas yra YAML failas, atsisiunčiamas iš pagrindinės šakos. Planas:
 
-- Tarpininkų sąrašas, paskyrų ištrynimo kontrolinis sąrašas ir duomenų apsaugos institucijų sąrašas bus skelbiami kaip datuoti, versijuoti, pasirašyti leidimai. YAML išlieka šaltiniu, kurį redaguoja bendradarbiai; CI iš jo sukuria kompaktišką paketą.
+- Tarpininkų sąrašas, paskyrų ištrynimo kontrolinis sąrašas ir duomenų apsaugos institucijų sąrašas bus skelbiami kaip datuoti, versijuoti, pasirašyti leidimai. YAML išlieka šaltiniu, kurį redaguoja bendradarbiai; projekto prižiūrėtojas kiekvieną leidimą pasirašo savo kompiuteryje.
 - Atnaujinimas tampa „atsisiųskite naują leidimą“ su pastaba, kas pasikeitė, ir nebereikalauja naujos programos versijos.
 - Neprivalomas pranešimas, kad pasirodė naujas sąrašas. Pagal numatytuosius nustatymus išjungtas ir paklausia vieną kartą. Įjungus programa atsisiunčia vieną mažą failą ne dažniau kaip kartą per dieną, o [privatumo puslapis](/lt/privacy/) tai nurodys. Be jo su niekuo nesisiekiama, kol nepaspaudžiate atnaujinimo mygtuko.
 

@@ -26,8 +26,16 @@ type Change struct {
 	Route bool
 }
 
+// Quote shows look-alike letters and control characters as escapes.
+func Quote(s string) string { return strconv.QuoteToASCII(s) }
+
+// Routes keeps only the changes to addresses and links.
+func Routes(all []Change) []Change {
+	return slices.DeleteFunc(slices.Clone(all), func(c Change) bool { return !c.Route })
+}
+
 func (c Change) String() string {
-	q := strconv.QuoteToASCII // shows look-alike letters and control characters
+	q := Quote
 	switch {
 	case c.Field != "":
 		return fmt.Sprintf("%s/%s %s: %s -> %s", c.List, c.Entry, c.Field, q(c.Was), q(c.Now))

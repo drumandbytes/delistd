@@ -11,7 +11,7 @@ O Delistd corre no seu próprio computador. Esta página explica o que guarda, o
 
 - Os e-mails de pedido de eliminação seguem da sua conta de correio para os corretores. O Delistd lê as respostas com um início de sessão na sua própria caixa de correio.
 - Os formulários de exclusão e as ligações de confirmação abrem-se no próprio sítio do corretor.
-- O GitHub recebe um pedido da lista pública de corretores quando solicita uma atualização. Nenhum dos seus dados é enviado.
+- O GitHub recebe um pedido da lista pública de corretores quando solicita uma atualização. Nenhum dos seus dados é enviado. Se ativar o aviso de listas novas (desativado por predefinição), o Delistd também pergunta uma vez por dia.
 - As contas Outlook.com iniciam sessão diretamente na Microsoft.
 - Nada é enviado ao projeto Delistd. Não há conta, sincronização nem telemetria.
 
@@ -32,7 +32,7 @@ Só escuta em localhost e não tem início de sessão. Rejeita pedidos para outr
 
 ## A lista de corretores
 
-A lista decide para onde os seus dados são enviados por e-mail. Uma atualização é validada antes de substituir seja o que for, e o Delistd recusa uma atualização em que mais de 20 % dos corretores existentes tenham mudado o endereço de e-mail, a ligação de exclusão ou o sítio web (ou tenham sido adicionados ou removidos), a menos que indique `--force`. Depois de atualizar o Delistd, a lista incluída na nova versão prevalece sobre uma transferência mais antiga até voltar a atualizar.
+As atualizações são assinadas. O Delistd recusa listas que não estejam assinadas com a sua chave, e esta verificação não pode ser desativada. A lista decide para onde os seus dados são enviados por e-mail. Uma atualização é validada antes de substituir seja o que for, e o Delistd recusa uma atualização em que mais de 20 % dos corretores existentes tenham mudado o endereço de e-mail, a ligação de exclusão ou o sítio web (ou tenham sido adicionados ou removidos), a menos que indique `--force`. Depois de atualizar o Delistd, a lista incluída na nova versão prevalece sobre uma transferência mais antiga até voltar a atualizar.
 
 ## Limites de envio
 

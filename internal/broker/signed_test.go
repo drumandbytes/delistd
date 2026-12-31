@@ -141,3 +141,57 @@ func TestSignedUpdate(t *testing.T) {
 		t.Errorf("plain http: %v", err)
 	}
 }
+
+func TestListNotice(t *testing.T) {
+	testenv.SetHome(t, t.TempDir())
+	pub, key, _ := ed25519.GenerateKey(nil)
+	t.Cleanup(dataset.SetTrustedKeys(pub))
+
+	next := dataset.Current().Files
+	next.Brokers = append(bytes.Clone(next.Brokers), []byte("    - {id: brand-new, name: Brand New, email: privacy@new.example, region: eu}\n")...)
+	now := time.Now().UTC().Truncate(time.Second)
+	manifest, bundle, err := dataset.Build(next, dataset.Manifest{IssuedAt: now}, key)
+	if err != nil {
+		t.Fatal(err)
+	}
+	hits, down := 0, false
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		hits++
+		switch {
+		case down:
+			w.WriteHeader(http.StatusBadGateway)
+		case path.Base(r.URL.Path) == dataset.ManifestName:
+			_, _ = w.Write(manifest)
+		default:
+			_, _ = w.Write(bundle)
+		}
+	}))
+	defer srv.Close()
+	check := func(at time.Time) error { return CheckForNotice(context.Background(), srv.URL+"/", at) }
+	newer := func() bool { _, ok := NewerLists(); return ok }
+
+	if newer() || hits != 0 {
+		t.Fatal("notice before any check")
+	}
+	if err := check(now); err != nil || !newer() || hits != 1 {
+		t.Fatalf("first check: %v, newer=%v, hits=%d", err, newer(), hits)
+	}
+	if err := check(now.Add(23 * time.Hour)); err != nil || hits != 1 {
+		t.Errorf("asked twice in a day: %v, hits=%d", err, hits)
+	}
+	down = true
+	if err := check(now.Add(25 * time.Hour)); err == nil || !newer() {
+		t.Errorf("a failed check must report the error and keep the notice: %v, %v", err, newer())
+	}
+	if err := check(now.Add(26 * time.Hour)); err != nil || hits != 2 {
+		t.Errorf("a failed check was retried within a day: %v, hits=%d", err, hits)
+	}
+	down = false
+	res, err := Update(context.Background(), srv.URL+"/", true, false)
+	if err != nil || len(dataset.Routes(res.Changes)) != 1 || !newer() {
+		t.Errorf("a check must list the changes and install nothing: %+v, %v", res, err)
+	}
+	if _, err := Update(context.Background(), srv.URL+"/", false, false); err != nil || newer() {
+		t.Errorf("the notice survived the update: %v", err)
+	}
+}

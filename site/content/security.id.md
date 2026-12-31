@@ -11,7 +11,7 @@ Delistd berjalan di komputer Anda sendiri. Halaman ini menjelaskan apa yang disi
 
 - Email permintaan penghapusan dikirim dari akun email Anda ke para broker. Delistd membaca balasan dengan login ke kotak surat Anda sendiri.
 - Formulir opt-out dan tautan konfirmasi terbuka di situs web broker itu sendiri.
-- GitHub menerima permintaan untuk daftar broker publik saat Anda meminta pembaruan. Tidak ada data Anda yang dikirim.
+- GitHub menerima permintaan untuk daftar broker publik saat Anda meminta pembaruan. Tidak ada data Anda yang dikirim. Jika Anda mengaktifkan pemberitahuan daftar baru (nonaktif secara bawaan), Delistd juga bertanya sekali sehari.
 - Akun Outlook.com masuk langsung ke Microsoft.
 - Tidak ada yang dikirim ke proyek Delistd. Tidak ada akun, sinkronisasi, atau telemetri.
 
@@ -32,7 +32,7 @@ Antarmuka ini hanya mendengarkan di localhost dan tidak memiliki login. Ia menol
 
 ## Daftar broker
 
-Daftar menentukan ke mana data Anda dikirim lewat email. Pembaruan divalidasi sebelum menggantikan apa pun, dan Delistd menolak pembaruan yang lebih dari 20% broker yang ada mengubah alamat email, tautan opt-out, atau situs webnya (atau ditambahkan atau dihapus), kecuali Anda memberikan `--force`. Setelah Anda meningkatkan Delistd, daftar yang tertanam di versi baru diutamakan atas unduhan yang lebih lama sampai Anda memperbarui lagi.
+Pembaruan ditandatangani. Delistd menolak daftar yang tidak ditandatangani dengan kuncinya, dan pemeriksaan ini tidak dapat dimatikan. Daftar menentukan ke mana data Anda dikirim lewat email. Pembaruan divalidasi sebelum menggantikan apa pun, dan Delistd menolak pembaruan yang lebih dari 20% broker yang ada mengubah alamat email, tautan opt-out, atau situs webnya (atau ditambahkan atau dihapus), kecuali Anda memberikan `--force`. Setelah Anda meningkatkan Delistd, daftar yang tertanam di versi baru diutamakan atas unduhan yang lebih lama sampai Anda memperbarui lagi.
 
 ## Batas pengiriman
 

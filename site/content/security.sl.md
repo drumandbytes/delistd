@@ -11,7 +11,7 @@ Delistd teče na vašem računalniku. Ta stran opisuje, kaj hrani, kaj pošilja 
 
 - Zahteve za izbris odhajajo z vašega e-poštnega računa posrednikom. Delistd prebere odgovore s prijavo v vaš nabiralnik.
 - Obrazci za odjavo in potrditvene povezave se odprejo na spletnem mestu samega posrednika.
-- GitHub prejme zahtevo za javni seznam posrednikov, ko zahtevate posodobitev. Nobeni vaši podatki se ne pošljejo.
+- GitHub prejme zahtevo za javni seznam posrednikov, ko zahtevate posodobitev. Nobeni vaši podatki se ne pošljejo. Če vklopite obvestilo o novih seznamih (privzeto izklopljeno), Delistd vpraša tudi enkrat na dan.
 - Računi Outlook.com se prijavijo neposredno pri Microsoftu.
 - Projektu Delistd se ne pošlje nič. Računa, sinhronizacije ali telemetrije ni.
 
@@ -32,7 +32,7 @@ Posluša samo na localhostu in nima prijave. Zavrača zahteve za druga imena gos
 
 ## Seznam posrednikov
 
-Seznam določa, kam se pošiljajo vaši podatki. Posodobitev se preveri, preden karkoli nadomesti, Delistd pa zavrne posodobitev, v kateri je več kot 20 % obstoječih posrednikov spremenilo e-poštni naslov, povezavo za odjavo ali spletno mesto (ali so bili dodani ali odstranjeni), razen če podate `--force`. Po nadgradnji Delistda ima seznam, vgrajen v novo različico, prednost pred starejšim prenosom, dokler znova ne posodobite.
+Posodobitve so podpisane. Delistd zavrne sezname, ki niso podpisani z njegovim ključem, in tega preverjanja ni mogoče izklopiti. Seznam določa, kam se pošiljajo vaši podatki. Posodobitev se preveri, preden karkoli nadomesti, Delistd pa zavrne posodobitev, v kateri je več kot 20 % obstoječih posrednikov spremenilo e-poštni naslov, povezavo za odjavo ali spletno mesto (ali so bili dodani ali odstranjeni), razen če podate `--force`. Po nadgradnji Delistda ima seznam, vgrajen v novo različico, prednost pred starejšim prenosom, dokler znova ne posodobite.
 
 ## Omejitve pošiljanja
 

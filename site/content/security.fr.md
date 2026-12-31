@@ -11,7 +11,7 @@ Delistd s'exécute sur votre propre ordinateur. Cette page indique ce qu'il cons
 
 - Les e-mails de demande de suppression partent de votre compte de messagerie vers les courtiers. Delistd lit les réponses avec une connexion à votre propre boîte aux lettres.
 - Les formulaires de désinscription et les liens de confirmation s'ouvrent sur le site du courtier lui-même.
-- GitHub reçoit une requête pour la liste publique des courtiers lorsque vous demandez une mise à jour. Aucune de vos informations n'est envoyée.
+- GitHub reçoit une requête pour la liste publique des courtiers lorsque vous demandez une mise à jour. Aucune de vos informations n'est envoyée. Si vous activez l'avis de nouvelles listes (désactivé par défaut), Delistd pose aussi la question une fois par jour.
 - Les comptes Outlook.com se connectent directement à Microsoft.
 - Rien n'est transmis au projet Delistd. Il n'y a ni compte, ni synchronisation, ni télémétrie.
 
@@ -32,7 +32,7 @@ Elle n'écoute que sur localhost et n'a pas d'écran de connexion. Elle rejette 
 
 ## La liste des courtiers
 
-La liste détermine où vos données sont envoyées par e-mail. Une mise à jour est validée avant de remplacer quoi que ce soit, et Delistd refuse une mise à jour dans laquelle plus de 20 % des courtiers existants ont changé d'adresse e-mail, de lien de désinscription ou de site web (ou ont été ajoutés ou supprimés), sauf si vous passez `--force`. Après une mise à niveau de Delistd, la liste intégrée à la nouvelle version l'emporte sur un téléchargement plus ancien jusqu'à la prochaine mise à jour.
+Les mises à jour sont signées. Delistd refuse les listes qui ne sont pas signées avec sa clé, et cette vérification ne peut pas être désactivée. La liste détermine où vos données sont envoyées par e-mail. Une mise à jour est validée avant de remplacer quoi que ce soit, et Delistd refuse une mise à jour dans laquelle plus de 20 % des courtiers existants ont changé d'adresse e-mail, de lien de désinscription ou de site web (ou ont été ajoutés ou supprimés), sauf si vous passez `--force`. Après une mise à niveau de Delistd, la liste intégrée à la nouvelle version l'emporte sur un téléchargement plus ancien jusqu'à la prochaine mise à jour.
 
 ## Limites d'envoi
 

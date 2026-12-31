@@ -8,7 +8,7 @@ What Delistd stores, what leaves your machine, and which checks stand between un
 |---|---|---|
 | Your mail provider | The removal emails (SMTP); a read-only login for replies (IMAP) | Sending and scanning |
 | The brokers | The request: your name and the details you entered. Forms and confirmation links open on the broker's own site | Sending, `fill`, `confirm` |
-| GitHub | A download of the public lists (`github.com`, which redirects to `release-assets.githubusercontent.com`); none of your details | Only when you run `delistd update` or press the Settings button |
+| GitHub | A download of the public lists (`github.com`, which redirects to `release-assets.githubusercontent.com`); none of your details | Only when you run `delistd update`, press the Settings button or an agent calls `check_list_update`, and once a day if you turn on `options.update_notice` (off by default) |
 | Microsoft | The OAuth sign-in, for Outlook.com accounts | `oauth login` and token refresh |
 | Your AI agent | What the MCP tools return | Only with `delistd mcp` running and a batch you approved |
 
@@ -33,6 +33,7 @@ Everything is under `~/.delistd` (or the directory in `--config`):
 - `config.yaml`, mode 0600 in a 0700 directory: your profiles, options and mail settings. Loading it warns and corrects looser permissions.
 - `history.db` (SQLite): requests, replies, tasks, pipeline stage, account checklist marks, the account emails you sent and your "still listed?" checks, per profile. Account marks and listing checks live here and never in the config, because they show where you have accounts or where your data is.
 - `data-release.json`, `brokers.local.yaml`, `dead-emails.yaml`: the downloaded lists, your own entries and cleared addresses. `brokers.yaml`, `brokers.stamp` and `brokers.etag` exist only if you used `update --url` with a file of your choice.
+- `list-check.json`: when the optional daily check last ran and what it found.
 - `auto.lock`, `auto-state.json`, `auto.log`: unattended cycles.
 
 Settings, Danger Zone, "Clear selected data" deletes history and checklist data.

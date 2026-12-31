@@ -11,7 +11,7 @@ Een grote release, omdat beide punten hieronder onderdeel worden van het [stabil
 
 **De brokerlijst als datarelease.** Nu is de lijst een YAML-bestand dat van de hoofdtak wordt gehaald. Het plan:
 
-- De brokerlijst, de checklist voor het verwijderen van accounts en de lijst van gegevensbeschermingsautoriteiten worden gepubliceerd als gedateerde, genummerde, ondertekende releases. YAML blijft de bron die bijdragers bewerken; de CI maakt er een compact pakket van.
+- De brokerlijst, de checklist voor het verwijderen van accounts en de lijst van gegevensbeschermingsautoriteiten worden gepubliceerd als gedateerde, genummerde, ondertekende releases. YAML blijft de bron die bijdragers bewerken; de beheerder ondertekent elke release op zijn eigen computer.
 - Bijwerken wordt “de nieuwe release ophalen”, met een notitie over wat er veranderd is, en vraagt geen nieuwe appversie meer.
 - Een optionele melding dat er een nieuwe lijst is. Standaard staat die uit en er wordt één keer gevraagd. Aanzetten betekent dat de app hooguit één keer per dag een klein bestand ophaalt, en de [privacypagina](/nl/privacy/) zal dat vermelden. Zonder melding wordt er niets benaderd tenzij u op de updateknop drukt.
 
