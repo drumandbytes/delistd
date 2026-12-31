@@ -3237,7 +3237,11 @@ brokers:
       opt_out_url: https://www.marinusanalytics.com/do-not-sell-my-personal-information
       region: global
       category: marketing
-      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights (https://www.marinusanalytics.com/privacy-policy).'
+      notes: The web form is for California residents only. The notice for the EEA, UK and Switzerland directs rights requests to privacy@marinusanalytics.com. Checked 2026-12-31.
+      sources:
+        - https://www.marinusanalytics.com/privacy-notice-for-european-residents
+        - https://www.marinusanalytics.com/do-not-sell-my-personal-information
+      researched: "2026-12-31"
     - id: market-force
       name: Market Force Corporation
       email: privacy@marketforcecorp.com
