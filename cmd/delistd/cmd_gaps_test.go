@@ -166,6 +166,7 @@ func TestFillResults(t *testing.T) {
 	stub := &stubBrowser{results: map[string]*browser.FormResult{
 		"https://acme.example/captcha": {CaptchaFound: true, CaptchaType: "hcaptcha", FieldsFilled: []string{"email"}, FieldsMissing: []string{"phone"}, ScreenshotPath: "acme.png"},
 		"https://acme.example/submit":  {SubmitAttempted: true, Success: true, FieldsFilled: []string{"email", "name"}},
+		"https://acme.example/solved":  {CaptchaFound: true, CaptchaType: "hcaptcha", SubmitAttempted: true, Success: true},
 		"https://acme.example/filled":  {Success: true, FieldsFilled: []string{"email"}},
 		"https://acme.example/partial": {ErrorMessage: "submit failed: no button"},
 	}}
@@ -182,7 +183,7 @@ func TestFillResults(t *testing.T) {
 		t.Fatal(err)
 	}
 	store, _ := history.NewStore(history.DBPathFor(e.cfgPath))
-	for _, path := range []string{"captcha", "submit", "filled", "partial"} {
+	for _, path := range []string{"captcha", "submit", "solved", "filled", "partial"} {
 		_ = store.AddBrokerResponse(&history.BrokerResponse{ProfileID: "default", BrokerID: "acme", BrokerName: "Acme Data",
 			ResponseType: "form_required", FormURL: "https://acme.example/" + path, EmailSubject: path})
 	}
@@ -192,8 +193,8 @@ func TestFillResults(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	mustContain(t, out, "Forms to process: 4", "CAPTCHA detected: hcaptcha", "Created CAPTCHA task", "Missing profile data for: phone",
-		"Screenshot: acme.png", "Form submitted!", "Form filled (not submitted)", "Processed 4 forms")
+	mustContain(t, out, "Forms to process: 5", "CAPTCHA detected: hcaptcha", "Created CAPTCHA task", "Missing profile data for: phone",
+		"Screenshot: acme.png", "Form submitted!", "Form filled (not submitted)", "Processed 5 forms")
 	if gotCfg.Headless || gotCfg.Timeout != 12*time.Second || !strings.HasSuffix(gotCfg.ScreenshotDir, filepath.Join(".delistd", "screenshots")) {
 		t.Errorf("browser config = %+v", gotCfg)
 	}
@@ -203,7 +204,7 @@ func TestFillResults(t *testing.T) {
 			t.Errorf("allowlist for an acme form = %v", d)
 		}
 	}
-	if len(stub.domains) != 4 {
+	if len(stub.domains) != 5 {
 		t.Errorf("allowlist set %d times, want once per form", len(stub.domains))
 	}
 	store, _ = history.NewStore(history.DBPathFor(e.cfgPath))
