@@ -1,0 +1,50 @@
+name: Data release reminder
+
+# Weekly: keeps one issue open while main has list changes that users don't have
+# yet. Signing happens on the maintainer's computer (docs/data-releases.md); this
+# workflow has no key and publishes nothing.
+
+on:
+  schedule:
+    - cron: "47 6 * * 1" # Mondays 06:47 UTC, after broker-audit
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: data-release-reminder
+
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TITLE: List changes are waiting for a data release
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+
+      - run: go run ./scripts/data-release pending --ref HEAD > pending.md
+
+      - name: Open, update or close the issue
+        run: |
+          issue=$(gh issue list --state open --author app/github-actions --limit 100 --json number,title \
+            --jq 'map(select(.title == env.TITLE)) | .[0].number // empty')
+          if [ -s pending.md ]; then
+            if [ -n "$issue" ]; then
+              gh issue edit "$issue" --body-file pending.md
+            else
+              gh issue create --title "$TITLE" --body-file pending.md
+            fi
+          elif [ -n "$issue" ]; then
+            gh issue close "$issue" --comment "Everything on main is released."
+          fi
