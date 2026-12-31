@@ -192,3 +192,27 @@ func TestTestEmail(t *testing.T) {
 		t.Error("a rejected login should fail")
 	}
 }
+
+func TestPipelineTasksListsConfirmationLinks(t *testing.T) {
+	e := newCLIEnv(t, oneProfile)
+	const link = "https://spokeo.example/opt-out/verify?t=1"
+	e.seedHistory(t, func(s *history.Store) {
+		rec := sentRecord("spokeo", history.StatusSent)
+		if err := s.Add(rec); err != nil {
+			t.Fatal(err)
+		}
+		if err := s.AddBrokerResponse(&history.BrokerResponse{ProfileID: rec.ProfileID, BrokerID: "spokeo", BrokerName: "Spokeo",
+			ResponseType: "confirmation_required", ConfirmURL: link, Confidence: 0.85, ReceivedAt: rec.SentAt.Add(time.Second)}); err != nil {
+			t.Fatal(err)
+		}
+	})
+	if out, err := e.run(t, "", "pipeline", "tasks"); err != nil || !strings.Contains(out, link) || !strings.Contains(out, "Links to confirm") {
+		t.Errorf("err=%v\n%s", err, out)
+	}
+	if out, err := e.run(t, "", "pipeline", "form", "spokeo", "complete"); err != nil {
+		t.Fatalf("%v\n%s", err, out)
+	}
+	if out, _ := e.run(t, "", "pipeline", "tasks"); strings.Contains(out, link) {
+		t.Errorf("a finished link is still listed:\n%s", out)
+	}
+}
