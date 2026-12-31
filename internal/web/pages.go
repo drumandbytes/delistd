@@ -9,6 +9,7 @@ import (
 	"io"
 	"log"
 	"net/http"
+	"net/url"
 	"strconv"
 	"strings"
 	"time"
@@ -112,11 +113,14 @@ const brokerPageSize = 50
 // pageOfBrokers returns the rows to render for ?limit=, which grows by
 // brokerPageSize each time "Show more" is pressed.
 func pageOfBrokers(r *http.Request, all []BrokerWithStatus) (rows []BrokerWithStatus, limit int) {
-	limit = brokerPageSize
-	if n, err := strconv.Atoi(r.URL.Query().Get("limit")); err == nil && n > limit {
-		limit = n
-	}
+	limit = rowLimit(r, brokerPageSize)
 	return all[:min(limit, len(all))], limit
+}
+
+// rowLimit is ?limit=, at least the page's own size.
+func rowLimit(r *http.Request, size int) int {
+	n, _ := strconv.Atoi(r.URL.Query().Get("limit"))
+	return max(n, size)
 }
 
 // brokerQueryFrom reads the brokers page's filters from the URL.
@@ -198,31 +202,62 @@ type figure struct {
 	Label, Value, Class string
 }
 
+const historyPageSize = 50
+
+// pager is the "Showing 1–50 of 420" line with Previous and Next under a long list.
+type pager struct {
+	Total, Start, End, Page, Pages int
+	PreviousURL, NextURL           string
+}
+
+// newPager is the pager for ?page= of total rows; a page past the end is the
+// last one. link builds the address of another page.
+func newPager(r *http.Request, total, size int, link func(page int) string) pager {
+	p := pager{Total: total, Pages: max((total+size-1)/size, 1)}
+	n, _ := strconv.Atoi(r.URL.Query().Get("page"))
+	p.Page = min(max(n, 1), p.Pages)
+	p.Start, p.End = min((p.Page-1)*size+1, total), min(p.Page*size, total)
+	if p.Page > 1 {
+		p.PreviousURL = link(p.Page - 1)
+	}
+	if p.Page < p.Pages {
+		p.NextURL = link(p.Page + 1)
+	}
+	return p
+}
+
 func (s *Server) handleHistory(w http.ResponseWriter, r *http.Request) {
 	filter := r.URL.Query().Get("status")
-	records := s.getRecentHistory(s.activeProfile(r).ID, 1000)
-	if filter == "sent" || filter == "failed" {
-		var kept []history.Record
-		for _, rec := range records {
-			if string(rec.Status) == filter {
-				kept = append(kept, rec)
-			}
-		}
-		records = kept
+	if filter != "sent" && filter != "failed" {
+		filter = ""
 	}
+	profileID := s.activeProfile(r).ID
 
-	sent, failed := 0, 0
-	for _, rec := range records {
-		switch rec.Status {
-		case history.StatusSent:
-			sent++
-		case history.StatusFailed:
-			failed++
+	// the figures always cover the whole history, whatever tab or page is shown
+	var records []history.Record
+	var total, sent, failed int
+	var pages pager
+	if store := s.historyStore; store != nil {
+		var err error
+		if total, sent, failed, err = store.GetStats(profileID); err != nil {
+			http.Error(w, "Failed to read history: "+err.Error(), http.StatusInternalServerError)
+			return
+		}
+		pages = newPager(r, map[string]int{"": total, "sent": sent, "failed": failed}[filter], historyPageSize, func(page int) string {
+			q := url.Values{"page": {strconv.Itoa(page)}}
+			if filter != "" {
+				q.Set("status", filter)
+			}
+			return "/history?" + q.Encode()
+		})
+		if records, err = store.RequestPage(profileID, history.Status(filter), historyPageSize, (pages.Page-1)*historyPageSize); err != nil {
+			http.Error(w, "Failed to read history: "+err.Error(), http.StatusInternalServerError)
+			return
 		}
 	}
 	rate := 0
-	if len(records) > 0 {
-		rate = (sent*100 + len(records)/2) / len(records) // rounded
+	if total > 0 {
+		rate = (sent*100 + total/2) / total // rounded
 	}
 
 	tabs := []struct{ Label, Href, Key string }{{"All", "/history", ""}, {"Sent", "/history?status=sent", "sent"}, {"Failed", "/history?status=failed", "failed"}}
@@ -230,10 +265,11 @@ func (s *Server) handleHistory(w http.ResponseWriter, r *http.Request) {
 		"Title":        "History",
 		"Complaint":    s.complaintForm(r),
 		"History":      records,
+		"Pager":        pages,
 		"StatusFilter": filter,
 		"Tabs":         tabs,
 		"Figures": []figure{
-			{"Total Requests", strconv.Itoa(len(records)), "text-primary"},
+			{"Total Requests", strconv.Itoa(total), "text-primary"},
 			{"Successful", strconv.Itoa(sent), "text-success"},
 			{"Failed", strconv.Itoa(failed), "text-error"},
 			{"Success Rate", strconv.Itoa(rate) + "%", "text-primary"},

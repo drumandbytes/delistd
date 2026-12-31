@@ -46,7 +46,6 @@ var templateFuncs = template.FuncMap{
 	"profileForm": profileFormFor,
 	"spinner":     spinner,
 	"add":         func(a, b int) int { return a + b },
-	"sub":         func(a, b int) int { return a - b },
 	// percent shows a 0..1 confidence as a whole-number percentage
 	"percent": func(f float64) string { return fmt.Sprintf("%.0f%%", f*100) },
 }

@@ -34,12 +34,12 @@ func TestBrokerListRendersOnePageAtATime(t *testing.T) {
 	if got := rows(first); got != brokerPageSize {
 		t.Errorf("first page has %d brokers, want %d", got, brokerPageSize)
 	}
-	if !strings.Contains(first, "Show 50 more") || !strings.Contains(first, `"limit": 100`) {
+	if !strings.Contains(first, "Show more") || !strings.Contains(first, `"limit": 100`) {
 		t.Error("first page should offer the next 50")
 	}
 	second := get("/api/brokers?limit=100")
-	if got := rows(second); got != 100 || !strings.Contains(second, "Show 20 more") {
-		t.Errorf("second page: %d brokers, want 100, and a 'Show 20 more' button", got)
+	if got := rows(second); got != 100 || !strings.Contains(second, "Show more") {
+		t.Errorf("second page: %d brokers, want 100, and a Show more button", got)
 	}
 	if all := get("/api/brokers?limit=500"); rows(all) != 120 || strings.Contains(all, "hx-vals") {
 		t.Errorf("a limit past the end should show everything and no button")

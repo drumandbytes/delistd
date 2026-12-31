@@ -15,6 +15,11 @@
             const show = type === 'completed' ? finished : !finished && (type === 'all' || item.dataset.type === type);
             item.classList.toggle('hidden', !show);
         }
+        const more = document.getElementById('more-items');
+        if (more) {
+            const cut = more.dataset.more.split(' ');
+            more.classList.toggle('hidden', !(type === 'all' ? cut.some((k) => k !== 'completed') : cut.includes(type)));
+        }
     }
 
     // delegated: #tasks-live is replaced after every row action
