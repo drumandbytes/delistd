@@ -8518,7 +8518,7 @@ brokers:
       name: Prospeo
       email: privacy@prospeo.io
       website: https://www.prospeo.io
-      opt_out_url: https://prospeo.io/opt-out
+      opt_out_url: https://prospeo.io/optout
       region: global
       category: marketing
       notes: 'B2B email and phone finder with its own contact dataset; the notice cites GDPR Art. 14(5)(b) and offers an opt-out/deletion form or email, honouring Art. 21 objections. Region global (2026-12-17): run by Defastra Tech Inc. (Toronto); the notice has EU and UK representatives alongside US state-law and Canadian sections, so its dataset is not Europe-only.'
