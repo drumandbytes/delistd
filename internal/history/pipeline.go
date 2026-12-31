@@ -5,17 +5,21 @@ package history
 
 import (
 	"strings"
+	"time"
 )
 
 // ActionItems feeds the action rows and counters on both web pages. A form that
 // has a task shows once; reviews stand alone and aren't limited to type "unknown".
 type ActionItems struct {
-	Forms   []FormWithStatus
-	Tasks   []PendingTask
-	Reviews []BrokerResponse
+	Forms    []FormWithStatus
+	Confirms []BrokerResponse // replies whose confirmation link still has to be opened
+	Tasks    []PendingTask
+	Reviews  []BrokerResponse
 }
 
-func (a ActionItems) Total() int { return len(a.Forms) + len(a.Tasks) + len(a.Reviews) }
+func (a ActionItems) Total() int {
+	return len(a.Forms) + len(a.Confirms) + len(a.Tasks) + len(a.Reviews)
+}
 
 func (a ActionItems) NeedsReview() int {
 	n := len(a.Reviews)
@@ -70,13 +74,59 @@ func (s *Store) GetActionItems(profileID string) (ActionItems, error) {
 			withTask[t.BrokerID] = true
 		}
 	}
+	if a.Confirms, err = s.openConfirmations(profileID, a.Tasks); err != nil {
+		return a, err
+	}
+	confirms := make(map[string]BrokerResponse, len(a.Confirms))
+	for _, c := range a.Confirms {
+		confirms[c.BrokerID] = c
+	}
 	for _, f := range forms {
+		// the broker has the form already and now waits for its link
+		if c, ok := confirms[f.BrokerID]; ok && !f.DetectedAt.After(c.CreatedAt) {
+			continue
+		}
 		if f.Status == "pending" && !withTask[f.BrokerID] {
 			a.Forms = append(a.Forms, f)
 		}
 	}
 	a.Reviews, err = s.GetBrokerResponses(profileID, "", true, -1)
 	return a, err
+}
+
+// openConfirmations lists the newest reply per broker that carries a
+// confirmation link nobody has dealt with: it answers the latest request, the
+// request has not ended, and no confirmation task or review covers it.
+func (s *Store) openConfirmations(profileID string, tasks []PendingTask) ([]BrokerResponse, error) {
+	replies, err := s.GetBrokerResponses(profileID, "confirmation_required", false, -1)
+	if err != nil || len(replies) == 0 {
+		return nil, err
+	}
+	requests, err := s.LatestRequests(profileID)
+	if err != nil {
+		return nil, err
+	}
+	open := make(map[string]time.Time, len(requests))
+	for _, r := range requests {
+		if PipelineRank(r.PipelineStatus) <= PipelineRank(PipelineAwaitingConfirmation) {
+			open[r.BrokerID] = r.SentAt.Truncate(time.Second)
+		}
+	}
+	for _, t := range tasks {
+		if t.TaskType == TaskConfirm {
+			delete(open, t.BrokerID)
+		}
+	}
+	var out []BrokerResponse
+	for _, r := range replies {
+		sent, ok := open[r.BrokerID]
+		if !ok || r.NeedsReview || r.ConfirmURL == "" || r.ReceivedAt.Before(sent) {
+			continue
+		}
+		delete(open, r.BrokerID) // newest first: older links are superseded
+		out = append(out, r)
+	}
+	return out, nil
 }
 
 // ResponseQuery searches the entire active profile before applying pagination.

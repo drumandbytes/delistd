@@ -23,8 +23,8 @@ go test ./...                       # test
 | `pipeline` / `pipeline requests [--limit 20]` | Geçmiş ve istatistikler; hangi aracıların takip gerektirdiği |
 | `pipeline replies [--needs-review] [--type t] [--search s] [--limit 50]` | Kayıtlı aracı yanıtlarını (web arayüzünün Hat sayfası) `pipeline review` komutunun aldığı kimliklerle listeler |
 | `pipeline reply-adid <reply-id> [--label phone] [--send] [--reset]` | Mobil reklam kimliği (MAID/IDFA/AAID) isteyen bir aracıya yanıt verir: yanıtı gösterir ve `--send` ile siz onayladıktan sonra postalar. Yalnızca aracının kendi adresine ve her kimlik için bir kez; `pipeline replies` bunu isteyen yanıtları işaretler |
-| `pipeline review <reply-id> [--type t]` | İncelemeye alınmış bir yanıtı kabul eder veya türünü kendiniz belirler (success, no_data_held, form_required, confirmation_required, rejected). Tür tam güvenle saklanır ve aracının talebi ilgili aşamaya geçer |
-| `pipeline tasks [--all]` | Sizden ne beklendiği: doldurulacak formlar, görevler, incelenecek yanıtlar (Eylem Gerekli sayfası) |
+| `pipeline review <reply-id> [--type t]` | İncelemeye alınmış bir yanıtı kabul eder veya türünü kendiniz belirler (success, no_data_held, pending, form_required, confirmation_required, rejected). Tür tam güvenle saklanır ve aracının talebi ilgili aşamaya geçer |
+| `pipeline tasks [--all]` | Sizden ne beklendiği: doldurulacak formlar, onay bağlantıları, görevler, incelenecek yanıtlar (Eylem Gerekli sayfası) |
 | `pipeline task <id> complete\|skip`, `pipeline form <broker-id> complete\|skip` | Elle hallettiğiniz bir görevi veya formu sonuçlandırır. `form complete` aracıyı onaylandı aşamasına, `skip` reddedildi aşamasına taşır |
 | `history delete-failed`, `history clear [--what requests,accounts,listing_checks] [--yes]` | Web arayüzünün Tehlikeli Bölge bölümü: başarısız gönderim kayıtlarını ya da tüm gönderim geçmişini ve/veya hesap kontrol listesi işaretlerini siler. `--yes` yoksa önce sorar. Aracı listesine, yapılandırmaya veya sınıflandırılmış yanıtlara asla dokunmaz |
 | `test-email [--to addr]` | Profilin SMTP hesabı üzerinden tek bir test iletisi gönderir (kurulum sihirbazının son adımı) |

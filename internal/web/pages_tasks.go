@@ -109,7 +109,7 @@ func (s *Server) handleTasks(w http.ResponseWriter, r *http.Request) {
 		_, filled, captcha, failedForms, skips, _ = store.GetFormStats(active.ID)
 	}
 
-	items, hasPending := buildActionItems(forms, actions.Tasks, actions.Reviews, completedList)
+	items, hasPending := buildActionItems(forms, actions.Confirms, actions.Tasks, actions.Reviews, completedList)
 	limit := rowLimit(r, taskPageSize)
 	items, cut := limitItems(items, limit)
 	completedCount := completedTasks + filled

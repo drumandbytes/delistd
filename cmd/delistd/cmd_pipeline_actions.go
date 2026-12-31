@@ -151,7 +151,7 @@ func pipelineTasksCmd() *cobra.Command {
 	var all bool
 	cmd := &cobra.Command{
 		Use:   "tasks",
-		Short: "List what needs you: forms to fill, tasks, replies to review (the web UI's Action Needed page)",
+		Short: "List what needs you: forms to fill, links to confirm, tasks, replies to review (the web UI's Action Needed page)",
 		Args:  cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
 			return withProfileStore(func(_ *config.Config, profileID string, store *history.Store) error {
@@ -166,6 +166,12 @@ func pipelineTasksCmd() *cobra.Command {
 					fmt.Println("📝 Forms to fill (finish with `delistd pipeline form <broker-id> complete|skip`):")
 					for _, f := range items.Forms {
 						fmt.Printf("  %-24s %s\n", f.BrokerID, f.FormURL)
+					}
+				}
+				if len(items.Confirms) > 0 {
+					fmt.Println("🔗 Links to confirm (open one with `delistd confirm --broker <broker-id>`, or finish with `delistd pipeline form <broker-id> complete|skip`):")
+					for _, r := range items.Confirms {
+						fmt.Printf("  %-24s %s\n", r.BrokerID, r.ConfirmURL)
 					}
 				}
 				if len(items.Tasks) > 0 {

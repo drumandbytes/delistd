@@ -260,6 +260,12 @@ func (s *Server) pipelineResults(profileID string, f pipelineFilter, stats Pipel
 				}
 				v.Items = append(v.Items, pipelineItem{BrokerName: form.BrokerName, BrokerID: form.BrokerID, Kind: "form", Label: "Form required", Subject: form.EmailSubject, URL: "/tasks#form-" + form.BrokerID, Action: "View form", FormURL: form.FormURL, At: form.DetectedAt, ID: form.ResponseID})
 			}
+			for _, r := range actions.Confirms {
+				if f.NeedsReview || (!matches(r.BrokerName, r.BrokerID, r.EmailSubject) && !matching[r.ID]) {
+					continue
+				}
+				v.Items = append(v.Items, pipelineItem{BrokerName: r.BrokerName, BrokerID: r.BrokerID, Kind: r.ResponseType, Label: pipelineLabel(r.ResponseType), Subject: r.EmailSubject, URL: "/tasks#confirm-" + r.BrokerID, Action: "View task", At: r.ReceivedAt, ID: r.ID})
+			}
 			for _, task := range actions.Tasks {
 				review := task.TaskType == history.TaskReview
 				if (f.NeedsReview && !review) || !matches(task.BrokerName, task.BrokerID, task.Notes, string(task.TaskType)) {

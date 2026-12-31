@@ -67,7 +67,7 @@ func TestStoredLinks(t *testing.T) {
 }
 
 func TestManualReplyTypes(t *testing.T) {
-	if got := ManualReplyTypes(); len(got) != 5 {
+	if got := ManualReplyTypes(); len(got) != 6 {
 		t.Errorf("ManualReplyTypes = %v", got)
 	}
 }

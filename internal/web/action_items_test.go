@@ -47,9 +47,10 @@ func TestBuildActionItemsOrdersAndFiltersRows(t *testing.T) {
 		{ID: 2, BrokerName: "D", TaskType: history.TaskManualForm, Status: "pending", FormURL: "https://d.example", CreatedAt: now},
 	}
 	reviews := []history.BrokerResponse{{ID: 7, BrokerName: "E", ReceivedAt: now, ResponseType: "rejected"}}
+	confirms := []history.BrokerResponse{{ID: 8, BrokerID: "g", BrokerName: "G", ReceivedAt: now, ConfirmURL: "https://g.example/verify?t=1"}}
 	done := []history.PendingTask{{ID: 3, BrokerName: "F", TaskType: history.TaskConfirm}}
 
-	items, pending := buildActionItems(forms, tasks, reviews, done)
+	items, pending := buildActionItems(forms, confirms, tasks, reviews, done)
 	if !pending {
 		t.Error("pending rows exist")
 	}
@@ -57,8 +58,8 @@ func TestBuildActionItemsOrdersAndFiltersRows(t *testing.T) {
 	for _, it := range items {
 		titles = append(titles, it.Title)
 	}
-	if got := strings.Join(titles, ","); got != "A,C,D,E,F,B" {
-		t.Errorf("order = %s, want pending form, tasks, review, completed task, filled form (A,C,D,E,F,B)", got)
+	if got := strings.Join(titles, ","); got != "A,G,C,D,E,F,B" {
+		t.Errorf("order = %s, want pending form, confirmation link, tasks, review, completed task, filled form (A,G,C,D,E,F,B)", got)
 	}
 
 	byTitle := map[string]actionItem{}
@@ -67,6 +68,9 @@ func TestBuildActionItemsOrdersAndFiltersRows(t *testing.T) {
 	}
 	if a := byTitle["A"].Actions; len(a) != 3 || !a[0].External || a[1].Post != "/forms/a/complete" || a[2].Post != "/forms/a/skip" {
 		t.Errorf("form actions: %+v", a)
+	}
+	if a := byTitle["G"].Actions; a[0].Href != "https://g.example/verify?t=1" || a[1].Post != "/forms/g/complete" || a[2].Post != "/forms/g/skip" {
+		t.Errorf("confirmation actions: %+v", a)
 	}
 	if a := byTitle["C"].Actions[0]; a.Href != "/tasks/1/helper" {
 		t.Errorf("captcha task opens the helper, got %+v", a)
@@ -81,7 +85,7 @@ func TestBuildActionItemsOrdersAndFiltersRows(t *testing.T) {
 		t.Error("finished rows are marked done")
 	}
 
-	if _, pending := buildActionItems(nil, nil, nil, done); pending {
+	if _, pending := buildActionItems(nil, nil, nil, nil, done); pending {
 		t.Error("finished rows alone are not pending")
 	}
 }

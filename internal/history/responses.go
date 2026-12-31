@@ -194,6 +194,7 @@ func (s *Store) MarkBrokerResponseReviewed(id int64, profileID string) error {
 // manualReplyStatus maps the reply types a person may assign by hand to the
 // stage the broker's latest request moves to.
 var manualReplyStatus = map[string]PipelineStatus{
+	"pending":               PipelineAwaitingResponse,
 	"success":               PipelineConfirmed,
 	"no_data_held":          PipelineNoData,
 	"form_required":         PipelineFormRequired,
@@ -240,7 +241,7 @@ func (s *Store) SetBrokerResponseType(id int64, profileID, responseType string) 
 // alone (a no-data reply resolves its tasks regardless).
 func (s *Store) applyReplyStatus(r *BrokerResponse, responseType string) error {
 	if responseType == "no_data_held" {
-		return s.ResolveNoData(r.ProfileID, r.BrokerID, false)
+		return s.ResolveFinalReply(r.ProfileID, r.BrokerID, false)
 	}
 	bs, err := s.GetBrokerStatus(r.ProfileID, r.BrokerID)
 	if err != nil || r.ReceivedAt.Before(bs.LastSent.Truncate(time.Second)) {
@@ -251,7 +252,10 @@ func (s *Store) applyReplyStatus(r *BrokerResponse, responseType string) error {
 		r.ProfileID, r.BrokerID, r.ID, r.ReceivedAt).Scan(&newer); err != nil || newer > 0 {
 		return err
 	}
-	return s.OverridePipelineStatus(r.ProfileID, r.BrokerID, manualReplyStatus[responseType])
+	if err := s.OverridePipelineStatus(r.ProfileID, r.BrokerID, manualReplyStatus[responseType]); err != nil || responseType != "success" {
+		return err
+	}
+	return s.ResolveFinalReply(r.ProfileID, r.BrokerID, false)
 }
 
 // GetAllBrokerResponses returns every reply of every profile, for
