@@ -2,7 +2,7 @@
 
 One install can send and track removal requests for more than one identity (a spouse, a family member) from the same config, broker list and inbox, with each profile's history, pipeline status and send jobs kept separate. Most installs need only the profile `delistd init` creates; everything below matters once you run `delistd profile add`.
 
-A single-profile install needs no changes. Its one entry in `profiles:` has `id: default`. In the history, a `profile_id TEXT NOT NULL DEFAULT 'default'` column was added to `removal_requests`, `broker_responses` and `pending_tasks`, which back-fills every old row; `TestMigrationBackfillsExistingRowsToDefaultProfile` checks that.
+A single-profile install needs no changes. In the history, a `profile_id TEXT NOT NULL DEFAULT 'default'` column was added to `removal_requests`, `broker_responses` and `pending_tasks`, which back-fills every old row; `TestMigrationBackfillsExistingRowsToDefaultProfile` checks that.
 
 ## Config
 

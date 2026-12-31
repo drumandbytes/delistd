@@ -4,7 +4,7 @@
 
 一个安装可以从同一份配置、经纪商列表和收件箱出发，为不止一个身份（配偶、家人）发送并追踪删除请求，而每个档案的历史记录、流程状态和发送任务都相互独立。大多数安装只需要 `delistd init` 创建的那个档案；一旦运行 `delistd profile add`，下面的内容就都用得上了。
 
-单档案安装无需任何更改。`config.Load` 会把旧版（0.11 之前）顶层的 `profile:` 块移入 `profiles:` 并设为 `id: default`，同时把原文件保存为 `config.yaml.1x.bak`。在历史记录中，`removal_requests`、`broker_responses` 和 `pending_tasks` 增加了一列 `profile_id TEXT NOT NULL DEFAULT 'default'`，为每一条旧记录回填该值；`TestMigrationBackfillsExistingRowsToDefaultProfile` 会检查这一点。
+单档案安装无需任何更改。在历史记录中，`removal_requests`、`broker_responses` 和 `pending_tasks` 增加了一列 `profile_id TEXT NOT NULL DEFAULT 'default'`，为每一条旧记录回填该值；`TestMigrationBackfillsExistingRowsToDefaultProfile` 会检查这一点。
 
 ## 配置
 

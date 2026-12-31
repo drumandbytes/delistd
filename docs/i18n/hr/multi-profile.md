@@ -4,7 +4,7 @@
 
 Jedna instalacija može slati i pratiti zahtjeve za uklanjanje za više od jednog identiteta (supružnika, člana obitelji) iz iste konfiguracije, popisa posrednika i sandučića, pri čemu su povijest, status postupka i poslovi slanja svakog profila odvojeni. Većini instalacija treba samo profil koji izrađuje `delistd init`; sve niže postaje važno čim pokrenete `delistd profile add`.
 
-Instalacija s jednim profilom ne treba nikakve promjene. `config.Load` premješta naslijeđeni vrhnji blok `profile:` (prije 0.11) u `profiles:` kao `id: default` i čuva original kao `config.yaml.1x.bak`. U povijesti je tablicama `removal_requests`, `broker_responses` i `pending_tasks` dodan stupac `profile_id TEXT NOT NULL DEFAULT 'default'`, koji popunjava svaki stari redak; to provjerava `TestMigrationBackfillsExistingRowsToDefaultProfile`.
+Instalacija s jednim profilom ne treba nikakve promjene. U povijesti je tablicama `removal_requests`, `broker_responses` i `pending_tasks` dodan stupac `profile_id TEXT NOT NULL DEFAULT 'default'`, koji popunjava svaki stari redak; to provjerava `TestMigrationBackfillsExistingRowsToDefaultProfile`.
 
 ## Konfiguracija
 

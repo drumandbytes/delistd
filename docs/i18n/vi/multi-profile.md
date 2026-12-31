@@ -4,7 +4,7 @@
 
 Một bản cài có thể gửi và theo dõi yêu cầu xóa cho nhiều hơn một danh tính (vợ/chồng, một thành viên gia đình) từ cùng một cấu hình, danh sách nhà môi giới và hộp thư đến, với lịch sử, trạng thái quy trình và các tác vụ gửi của từng hồ sơ được giữ riêng. Hầu hết các bản cài chỉ cần hồ sơ mà `delistd init` tạo ra; mọi thứ bên dưới chỉ có ý nghĩa khi bạn chạy `delistd profile add`.
 
-Một bản cài chỉ có một hồ sơ không cần thay đổi gì. `config.Load` chuyển khối `profile:` cấp cao nhất cũ (trước 0.11) vào `profiles:` dưới dạng `id: default` và giữ bản gốc là `config.yaml.1x.bak`. Trong lịch sử, một cột `profile_id TEXT NOT NULL DEFAULT 'default'` đã được thêm vào `removal_requests`, `broker_responses` và `pending_tasks`, điền bù cho mọi dòng cũ; `TestMigrationBackfillsExistingRowsToDefaultProfile` kiểm tra điều đó.
+Một bản cài chỉ có một hồ sơ không cần thay đổi gì. Trong lịch sử, một cột `profile_id TEXT NOT NULL DEFAULT 'default'` đã được thêm vào `removal_requests`, `broker_responses` và `pending_tasks`, điền bù cho mọi dòng cũ; `TestMigrationBackfillsExistingRowsToDefaultProfile` kiểm tra điều đó.
 
 ## Cấu hình
 

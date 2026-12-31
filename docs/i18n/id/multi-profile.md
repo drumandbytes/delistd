@@ -4,7 +4,7 @@
 
 Satu instalasi dapat mengirim dan melacak permintaan penghapusan untuk lebih dari satu identitas (pasangan, anggota keluarga) dari konfigurasi, daftar broker, dan kotak masuk yang sama, dengan riwayat, status alur, dan job pengiriman setiap profil dipisahkan. Sebagian besar instalasi hanya memerlukan profil yang dibuat `delistd init`; semua yang di bawah ini penting begitu Anda menjalankan `delistd profile add`.
 
-Instalasi dengan satu profil tidak memerlukan perubahan apa pun. `config.Load` memindahkan blok `profile:` tingkat atas versi lama (sebelum 0.11) ke `profiles:` sebagai `id: default` dan menyimpan aslinya sebagai `config.yaml.1x.bak`. Di riwayat, kolom `profile_id TEXT NOT NULL DEFAULT 'default'` ditambahkan ke `removal_requests`, `broker_responses`, dan `pending_tasks`, yang mengisi ulang setiap baris lama; `TestMigrationBackfillsExistingRowsToDefaultProfile` memeriksanya.
+Instalasi dengan satu profil tidak memerlukan perubahan apa pun. Di riwayat, kolom `profile_id TEXT NOT NULL DEFAULT 'default'` ditambahkan ke `removal_requests`, `broker_responses`, dan `pending_tasks`, yang mengisi ulang setiap baris lama; `TestMigrationBackfillsExistingRowsToDefaultProfile` memeriksanya.
 
 ## Konfigurasi
 

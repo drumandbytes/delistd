@@ -8,8 +8,7 @@ Delistd ievēro [semantisko versiju numerāciju](https://semver.org/). Izmaiņai
 
 ## Stabils: nesabojāsies galvenās versijas ietvaros
 
-- **`config.yaml`**: katra atslēga shēmā [configuration.md](configuration.md#every-key) un [commands.md](commands.md#configuration), tostarp `social.*`, `inbox.account_replies` un `options.no_local_law`. Konfigurācija, kas darbojas 3.0, turpina ielādēties un darboties tāpat katrā 3.x. Jaunas atslēgas ir neobligātas un pēc noklusējuma uzvedas kā iepriekš; viena šāda papildinoša atslēga ir `inbox.auth_server_id`. Vecāki formāti joprojām ielādējas un nākamajā saglabāšanā tiek pārrakstīti pašreizējā formā:
-  - 1.x formāti tiek migrēti pirmajā ielādē (oriģināls tiek saglabāts kā `config.yaml.1x.bak`): augšējā līmeņa bloks `profile:` pirms 0.11 kļūst par `profiles: [{id: default}]`, un brīvā teksta `country` kļūst par ISO kodu
+- **`config.yaml`**: katra atslēga shēmā [configuration.md](configuration.md#every-key) un [commands.md](commands.md#configuration), tostarp `social.*`, `inbox.account_replies` un `options.no_local_law`. Konfigurācija, kas darbojas 4.0, turpina ielādēties un darboties tāpat katrā 4.x. Jaunas atslēgas ir neobligātas un pēc noklusējuma uzvedas kā iepriekš; viena šāda papildinoša atslēga ir `inbox.auth_server_id`. Vecāki formāti joprojām ielādējas un nākamajā saglabāšanā tiek pārrakstīti pašreizējā formā:
   - `email.provider` vairs netiek lasīts; tas izkrīt nākamajā saglabāšanā
   - `smtp.use_tls` var iestatīt tieši
   - `options.english_copy` (neobligāts saraksts, papildinošs): ja tā nav vai tas ir tukšs, vēstules paliek kā iepriekš, tikai vietējā valodā
@@ -19,7 +18,7 @@ Delistd ievēro [semantisko versiju numerāciju](https://semver.org/). Izmaiņai
   - Izejas kodi: 0 nozīmē sekmes, nenulles nozīmē kļūmi. Divi karodziņi tos izmanto apzināti: `delistd update --check` beidzas ar 1, kad pieejams atjauninājums, un `audit-brokers --fail-on-dead` beidzas ar nenulles kodu, kad brokeris nedarbojas. `fill` un `confirm` beidzas ar nenulles kodu, kad neizdevās katrs palaišanas elements, un `delistd update` beidzas ar nenulles kodu, kad noraida sarakstu, kurā vairāk nekā 20 % ierakstu mainījuši e-pasta adresi, `opt_out_url`, vietnes domēnu vai id (`--force` to piemēro).
   - Atcelts karodziņš turpina darboties, ar brīdinājumu par novecošanu, līdz nākamajai galvenajai versijai. (`monitor --once` tika atcelts 1.x un noņemts 2.0; `auto --once` ir cits, pašreizējs karodziņš.)
 - **`history.db`**: jauninājumi migrē automātiski pirmajā palaišanā bez manuāla soļa. Kolonnas tiek tikai pievienotas; šādi papildinājumi ir `broker_responses.reviewed`, `broker_responses.unverified` un `removal_requests.minimal` (0 rindām, kas radušās pirms tās). Atgriešanās pie vecākas versijas pēc jauninājuma netiek atbalstīta.
-- **`brokers.yaml` formāts** (`id`, `name`, `email`, `website`, `opt_out_url`, `region`, `category`, `notes` un neobligātie `countries`, `language` un `search_url`): `delistd update` jebkurā 3.x izlaidē ielādē pašreizējo sarakstu no `main`, tāpēc formāts var iegūt tikai neobligātus laukus. Katrs `id` atbilst `[A-Za-z0-9][A-Za-z0-9._-]*` (piegādātie ir ar mazajiem burtiem); melnraksta un ekrānuzņēmuma faila nosaukums tādam id, kurā ir lielie burti, ir id mazajiem burtiem plus īss jaucējkods. Jūsu pašu `options.broker_file` saraksti paliek derīgi.
+- **`brokers.yaml` formāts** (`id`, `name`, `email`, `website`, `opt_out_url`, `region`, `category`, `notes` un neobligātie `countries`, `language` un `search_url`): `delistd update` jebkurā 3.x/4.x izlaidē ielādē pašreizējo sarakstu no `main`, tāpēc formāts var iegūt tikai neobligātus laukus. Katrs `id` atbilst `[A-Za-z0-9][A-Za-z0-9._-]*` (piegādātie ir ar mazajiem burtiem); melnraksta un ekrānuzņēmuma faila nosaukums tādam id, kurā ir lielie burti, ir id mazajiem burtiem plus īss jaucējkods. Jūsu pašu `options.broker_file` saraksti paliek derīgi.
 - **`delistd export --format json`** lauku nosaukumi: laukus var pievienot, nekad pārdēvēt vai noņemt. Rīki, kas apstrādā pierādījumu pārskatu, var uz tiem paļauties. 1.3 pievienoja `pipeline_set_by` un atbildi un procesa vērtību `no_data_held`; katram pieprasījumam ir lauks `minimal` (vai vēstule nosūtīta ar `minimal_details`; vecākām rindām false); patērētājiem jāignorē vērtības, kuras tie nezina.
 
 ## Nav aptverts: var mainīties jebkurā izlaidē
@@ -32,14 +31,9 @@ Delistd ievēro [semantisko versiju numerāciju](https://semver.org/). Izmaiņai
 - Slēptās komandas, piemēram, `guides`, projekta vietnes lapu ģenerators.
 - Go pakotnes zem `internal/`. Delistd ir programma, nevis bibliotēka.
 
-## Delistd 4.0 tiks noņemts
+## Noņemts versijā 4.0
 
-Šīs lietas 3.x versijās vēl darbojas. Delistd par katru izdrukā piezīmi, un tikai tad, ja tas attiecas uz Jūsu iestatījumiem (iestatījumu lapa rāda arī pirmo un trešo). Ja iestatījumi jau ir aktuāli, neko neredzēsiet.
-
-- **`global` blakus citiem reģioniem** `options.regions` vai `--region`, piemēram, `[eu, global]`. Šobrīd `global` liek sarakstam atbilst visiem brokeriem. 4.0 versijā tā vairs nebūs, tāpēc `[eu, global]` darbosies kā `[eu]`. `[global]` viens pats atlasīs tikai globālos brokerus. Noņemiet `global`, ja bijāt domājis tikai ES; globālie brokeri jau ir iekļauti jebkurai reģionu kopai, un tukšs saraksts joprojām nozīmē visus.
-- **1.x konfigurācijas faili un vecais Eraser nosaukums.** 4.0 vairs nepārveido 1.x `config.yaml` (jebkura 3.x ielāde to jau dara un saglabā `config.yaml.1x.bak`), vairs nelasa pasta paroli, kas aizzīmogota ar veco `eraser/config-secret/v1` atslēgu, un vairs neatpazīst OS grafiku, kas instalēts ar Eraser nosaukumu. 3.x ielāde šādu paroli pati atkārtoti saglabā ar pašreizējo atslēgu; ja tas neizdodas (konfigurācija tikai lasāma vai aizsargāta ar paroles frāzi), ievadiet paroli vēlreiz iestatījumos vai ar `delistd init`. Veco grafiku aizstājiet ar `delistd schedule install`.
-- **Datu direktorija `~/.eraser`.** 4.0 meklē tikai `~/.delistd`. Ja piezīmē teikts, ka Jūsu dati atrodas `~/.eraser`, izpildiet `mv ~/.eraser ~/.delistd`.
-- **Vecie komandu nosaukumi.** `update-brokers` → `update`, `list-brokers` → `brokers list`, `add-broker` → `brokers add`, `mark-bounced` → `bounces mark`, `cleanup-bounces` → `bounces clear`, `status` → `pipeline` / `pipeline requests`. Vecie nosaukumi dara to pašu, līdz 4.0 tos noņems; nomainiet tos savos skriptos. `audit-brokers` un `validate-brokers` nepazūd: tās tikai vairs netiek rādītas `--help` izvadē.
+[upgrading-to-4.0.md](upgrading-to-4.0.md) uzskaita, ko 4.0 noņēma un kas jāmaina.
 
 ## Pārdēvēšana no Eraser uz Delistd
 

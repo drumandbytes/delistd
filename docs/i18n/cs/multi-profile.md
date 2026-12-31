@@ -4,7 +4,7 @@
 
 Jedna instalace může odesílat a sledovat žádosti o výmaz pro více než jednu identitu (manžela či manželku, člena rodiny) ze stejné konfigurace, seznamu zprostředkovatelů a schránky, přičemž historie, stav pipeline a odesílací úlohy každého profilu zůstávají oddělené. Většině instalací stačí profil, který vytvoří `delistd init`; vše níže se týká až chvíle, kdy spustíte `delistd profile add`.
 
-Instalace s jediným profilem nepotřebuje žádné změny. `config.Load` přesune starší blok `profile:` na nejvyšší úrovni (před 0.11) do `profiles:` jako `id: default` a původní uloží jako `config.yaml.1x.bak`. V historii byl do `removal_requests`, `broker_responses` a `pending_tasks` přidán sloupec `profile_id TEXT NOT NULL DEFAULT 'default'`, který doplní každý starý řádek; kontroluje to `TestMigrationBackfillsExistingRowsToDefaultProfile`.
+Instalace s jediným profilem nepotřebuje žádné změny. V historii byl do `removal_requests`, `broker_responses` a `pending_tasks` přidán sloupec `profile_id TEXT NOT NULL DEFAULT 'default'`, který doplní každý starý řádek; kontroluje to `TestMigrationBackfillsExistingRowsToDefaultProfile`.
 
 ## Konfigurace
 

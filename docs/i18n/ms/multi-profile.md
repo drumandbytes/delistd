@@ -4,7 +4,7 @@
 
 Satu pemasangan boleh menghantar dan menjejak permintaan pemadaman untuk lebih daripada satu identiti (pasangan, ahli keluarga) daripada konfigurasi, senarai broker dan peti masuk yang sama, dengan sejarah, status aliran kerja dan tugas penghantaran setiap profil dipisahkan. Kebanyakan pemasangan hanya memerlukan profil yang dicipta `delistd init`; semua di bawah ini penting sebaik sahaja anda menjalankan `delistd profile add`.
 
-Pemasangan satu profil tidak memerlukan sebarang perubahan. `config.Load` memindahkan blok `profile:` peringkat atas yang lama (pra-0.11) ke dalam `profiles:` sebagai `id: default` dan menyimpan yang asal sebagai `config.yaml.1x.bak`. Dalam sejarah, lajur `profile_id TEXT NOT NULL DEFAULT 'default'` ditambah pada `removal_requests`, `broker_responses` dan `pending_tasks`, yang mengisi semula setiap baris lama; `TestMigrationBackfillsExistingRowsToDefaultProfile` menyemaknya.
+Pemasangan satu profil tidak memerlukan sebarang perubahan. Dalam sejarah, lajur `profile_id TEXT NOT NULL DEFAULT 'default'` ditambah pada `removal_requests`, `broker_responses` dan `pending_tasks`, yang mengisi semula setiap baris lama; `TestMigrationBackfillsExistingRowsToDefaultProfile` menyemaknya.
 
 ## Konfigurasi
 

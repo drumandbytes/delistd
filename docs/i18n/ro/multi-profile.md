@@ -4,7 +4,7 @@
 
 O singură instalare poate trimite și urmări cereri de ștergere pentru mai multe identități (un soț/o soție, o rudă) folosind aceeași configurație, aceeași listă de brokeri și aceeași căsuță de e-mail, istoricul, starea fluxului și joburile de trimitere ale fiecărui profil fiind păstrate separat. Majoritatea instalărilor au nevoie doar de profilul creat de `delistd init`; tot ce urmează contează abia după ce rulați `delistd profile add`.
 
-O instalare cu un singur profil nu necesită nicio modificare. `config.Load` mută un bloc `profile:` vechi, de la nivelul superior (dinainte de 0.11), în `profiles:` ca `id: default` și păstrează originalul ca `config.yaml.1x.bak`. În istoric, o coloană `profile_id TEXT NOT NULL DEFAULT 'default'` a fost adăugată la `removal_requests`, `broker_responses` și `pending_tasks`, ceea ce completează retroactiv fiecare rând vechi; `TestMigrationBackfillsExistingRowsToDefaultProfile` verifică acest lucru.
+O instalare cu un singur profil nu necesită nicio modificare. În istoric, o coloană `profile_id TEXT NOT NULL DEFAULT 'default'` a fost adăugată la `removal_requests`, `broker_responses` și `pending_tasks`, ceea ce completează retroactiv fiecare rând vechi; `TestMigrationBackfillsExistingRowsToDefaultProfile` verifică acest lucru.
 
 ## Configurare
 

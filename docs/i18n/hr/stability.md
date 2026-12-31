@@ -8,8 +8,7 @@ Ova stranica definira što se smatra "postojećim postavljanjem".
 
 ## Stabilno: neće se slomiti unutar glavne verzije
 
-- **`config.yaml`**: svaki ključ u shemi u [configuration.md](configuration.md#every-key) i [commands.md](commands.md#konfiguracija), uključujući `social.*`, `inbox.account_replies` i `options.no_local_law`. Konfiguracija koja radi na 3.0 nastavlja se učitavati i ponašati jednako na svakoj 3.x. Novi ključevi su neobavezni i zadano zadržavaju staro ponašanje; `inbox.auth_server_id` jedan je takav dodani ključ. Stariji formati i dalje se učitavaju i prepisuju u trenutačni oblik pri sljedećem spremanju:
-  - formati 1.x migriraju se pri prvom učitavanju (original se čuva kao `config.yaml.1x.bak`): vrhnji blok `profile:` iz razdoblja prije 0.11 postaje `profiles: [{id: default}]`, a `country` u slobodnom tekstu postaje ISO kôd
+- **`config.yaml`**: svaki ključ u shemi u [configuration.md](configuration.md#every-key) i [commands.md](commands.md#konfiguracija), uključujući `social.*`, `inbox.account_replies` i `options.no_local_law`. Konfiguracija koja radi na 4.0 nastavlja se učitavati i ponašati jednako na svakoj 4.x. Novi ključevi su neobavezni i zadano zadržavaju staro ponašanje; `inbox.auth_server_id` jedan je takav dodani ključ. Stariji formati i dalje se učitavaju i prepisuju u trenutačni oblik pri sljedećem spremanju:
   - `email.provider` se više ne čita; ispada pri sljedećem spremanju
   - `smtp.use_tls` može se postaviti izričito
   - `options.english_copy` (neobavezan popis, dodan naknadno): ako ga nema ili je prazan, pisma ostaju kao prije, samo na lokalnom jeziku
@@ -19,7 +18,7 @@ Ova stranica definira što se smatra "postojećim postavljanjem".
   - Izlazni kodovi: 0 znači uspjeh, a vrijednost različita od nule neuspjeh. Dvije zastavice koriste ih namjerno: `delistd update --check` izlazi s 1 kad je dostupno ažuriranje, a `audit-brokers --fail-on-dead` izlazi s vrijednošću različitom od nule kad je posrednik mrtav. `fill` i `confirm` izlaze s vrijednošću različitom od nule kad je svaka stavka u pokretanju propala, a `delistd update` izlazi s vrijednošću različitom od nule kad odbije popis u kojem je više od 20 % unosa promijenilo e-adresu, `opt_out_url`, domene web-stranice ili id (`--force` ga primjenjuje).
   - Povučena zastavica nastavlja raditi, uz upozorenje o zastarjelosti, do sljedeće glavne verzije. (`monitor --once` povučena je u 1.x i uklonjena u 2.0; `auto --once` je druga, trenutačna zastavica.)
 - **`history.db`**: nadogradnje se migriraju automatski pri prvom pokretanju bez ručnog koraka. Stupci se samo dodaju; `broker_responses.reviewed`, `broker_responses.unverified` i `removal_requests.minimal` (0 za retke nastale prije nego što je stupac postojao) takvi su dodaci. Vraćanje na stariju verziju nakon nadogradnje nije podržano.
-- **Format `brokers.yaml`** (`id`, `name`, `email`, `website`, `opt_out_url`, `region`, `category`, `notes` te neobavezni `countries`, `language` i `search_url`): `delistd update` na bilo kojem izdanju 3.x dohvaća trenutačni popis iz `main`, pa format smije dobiti samo neobavezna polja. `id` odgovara izrazu `[A-Za-z0-9][A-Za-z0-9._-]*` (isporučeni su napisani malim slovima); naziv datoteke nacrta i snimke zaslona za id s velikim slovima jest id malim slovima uz kratki hash. Vaši vlastiti popisi `options.broker_file` ostaju valjani.
+- **Format `brokers.yaml`** (`id`, `name`, `email`, `website`, `opt_out_url`, `region`, `category`, `notes` te neobavezni `countries`, `language` i `search_url`): `delistd update` na bilo kojem izdanju 3.x/4.x dohvaća trenutačni popis iz `main`, pa format smije dobiti samo neobavezna polja. `id` odgovara izrazu `[A-Za-z0-9][A-Za-z0-9._-]*` (isporučeni su napisani malim slovima); naziv datoteke nacrta i snimke zaslona za id s velikim slovima jest id malim slovima uz kratki hash. Vaši vlastiti popisi `options.broker_file` ostaju valjani.
 - **Nazivi polja `delistd export --format json`**: polja se mogu dodavati, nikad preimenovati ni uklanjati. Alati koji obrađuju izvješće s dokazima mogu se osloniti na njih. Verzija 1.3 dodala je `pipeline_set_by` te odgovor i vrijednost postupka `no_data_held`; svaki zahtjev nosi `minimal` (je li pismo poslano uz `minimal_details`; false za starije retke); potrošači bi trebali zanemariti vrijednosti koje ne poznaju.
 
 ## Nije obuhvaćeno: može se promijeniti u bilo kojem izdanju
@@ -32,14 +31,9 @@ Ova stranica definira što se smatra "postojećim postavljanjem".
 - Skrivene naredbe, poput `guides`, generatora stranica projektne web-stranice.
 - Go paketi pod `internal/`. Delistd je program, a ne biblioteka.
 
-## Uklanja se u Delistdu 4.0
+## Uklonjeno u 4.0
 
-Ovo i dalje radi u 3.x. Delistd ispisuje napomenu o svakoj stavci, i to samo kada se odnosi na vaše postavljanje (stranica Postavke prikazuje i prvu i treću). Postavljanje koje je već ažurno ne vidi ništa.
-
-- **`global` uz druge regije** u `options.regions` ili `--region`, na primjer `[eu, global]`. Danas `global` čini da popis obuhvaća sve posrednike. U 4.0 to više ne čini, pa se `[eu, global]` ponaša kao `[eu]`. Sam `[global]` odabire samo globalne posrednike. Uklonite `global` ako ste mislili samo na EU; globalni posrednici već su uključeni za bilo koji skup regija, a prazan popis i dalje znači sve.
-- **Konfiguracijske datoteke 1.x i stari naziv Eraser.** 4.0 prestaje pretvarati `config.yaml` iz 1.x (svako učitavanje u 3.x to već radi i čuva `config.yaml.1x.bak`), prestaje čitati lozinku e-pošte zapečaćenu starim ključem `eraser/config-secret/v1` i prestaje prepoznavati raspored operacijskog sustava instaliran pod nazivom Eraser. Učitavanje u 3.x samo ponovno sprema takvu lozinku pod trenutačnim ključem; ako to ne uspije (konfiguracija samo za čitanje ili zaštićena zaporkom), ponovno unesite lozinku u Postavkama ili naredbom `delistd init`. Stari raspored zamijenite naredbom `delistd schedule install`.
-- **Direktorij podataka `~/.eraser`.** 4.0 traži samo u `~/.delistd`. Ako napomena kaže da su vaši podaci u `~/.eraser`, pokrenite `mv ~/.eraser ~/.delistd`.
-- **Stari nazivi naredbi.** `update-brokers` → `update`, `list-brokers` → `brokers list`, `add-broker` → `brokers add`, `mark-bounced` → `bounces mark`, `cleanup-bounces` → `bounces clear`, `status` → `pipeline` / `pipeline requests`. Stari nazivi rade isto dok ih 4.0 ne ukloni; promijenite ih u svojim skriptama. `audit-brokers` i `validate-brokers` ne nestaju: samo se više ne prikazuju u `--help`.
+[upgrading-to-4.0.md](upgrading-to-4.0.md) navodi što je 4.0 uklonio i što trebate promijeniti.
 
 ## Preimenovanje Eraser → Delistd
 

@@ -4,7 +4,7 @@
 
 Egy telepítés egynél több azonosság (házastárs, családtag) törlési kérelmeit is küldheti és követheti ugyanabból a konfigurációból, adatkereskedői listából és postaládából, úgy, hogy az egyes profilok előzményei, folyamatállapota és küldési feladatai külön maradnak. A legtöbb telepítésnek csak a `delistd init` által létrehozott profil kell; az alábbiak akkor számítanak, ha a `delistd profile add` parancsot használja.
 
-Az egyprofilos telepítésen nem kell változtatni. A `config.Load` a régi (0.11 előtti) legfelső szintű `profile:` blokkot a `profiles:` alá helyezi `id: default` azonosítóval, az eredetit pedig `config.yaml.1x.bak` néven megtartja. Az előzményekben a `removal_requests`, a `broker_responses` és a `pending_tasks` táblához egy `profile_id TEXT NOT NULL DEFAULT 'default'` oszlop került, amely minden régi sort kitölt; ezt a `TestMigrationBackfillsExistingRowsToDefaultProfile` ellenőrzi.
+Az egyprofilos telepítésen nem kell változtatni. Az előzményekben a `removal_requests`, a `broker_responses` és a `pending_tasks` táblához egy `profile_id TEXT NOT NULL DEFAULT 'default'` oszlop került, amely minden régi sort kitölt; ezt a `TestMigrationBackfillsExistingRowsToDefaultProfile` ellenőrzi.
 
 ## Konfiguráció
 

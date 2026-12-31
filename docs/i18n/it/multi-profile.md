@@ -4,7 +4,7 @@
 
 Una sola installazione può inviare e tracciare richieste di cancellazione per più di un'identità (un coniuge, un familiare) dalla stessa configurazione, dallo stesso elenco di broker e dalla stessa casella di posta, mantenendo separati cronologia, stato della pipeline e lavori di invio di ciascun profilo. La maggior parte delle installazioni ha bisogno solo del profilo creato da `delistd init`; tutto ciò che segue conta quando si esegue `delistd profile add`.
 
-Un'installazione con un solo profilo non richiede alcuna modifica. `config.Load` sposta un blocco `profile:` di primo livello precedente (anteriore alla 0.11) in `profiles:` come `id: default` e conserva l'originale come `config.yaml.1x.bak`. Nella cronologia è stata aggiunta una colonna `profile_id TEXT NOT NULL DEFAULT 'default'` a `removal_requests`, `broker_responses` e `pending_tasks`, che riempie tutte le righe vecchie; `TestMigrationBackfillsExistingRowsToDefaultProfile` lo verifica.
+Un'installazione con un solo profilo non richiede alcuna modifica. Nella cronologia è stata aggiunta una colonna `profile_id TEXT NOT NULL DEFAULT 'default'` a `removal_requests`, `broker_responses` e `pending_tasks`, che riempie tutte le righe vecchie; `TestMigrationBackfillsExistingRowsToDefaultProfile` lo verifica.
 
 ## Configurazione
 
