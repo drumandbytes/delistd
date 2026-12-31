@@ -23,7 +23,7 @@ func TestMigrationsFailOnAClosedDatabase(t *testing.T) {
 		"MigrateNoData": func() error {
 			return s.MigrateNoData(func(BrokerResponse) (bool, float64, bool) { return true, 1, true })
 		},
-		"ResolveNoData": func() error { return s.ResolveNoData("p", "b", true) },
+		"ResolveFinalReply": func() error { return s.ResolveFinalReply("p", "b", true) },
 	}
 	for name, step := range steps {
 		if err := step(); err == nil {

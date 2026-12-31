@@ -23,8 +23,8 @@ Alle kommandoer unntatt `profile`, `config` og `brokers add` godtar et globalt `
 | `pipeline` / `pipeline requests [--limit 20]` | Historikk og statistikk; hvilke meglere som trenger oppfølging |
 | `pipeline replies [--needs-review] [--type t] [--search s] [--limit 50]` | List lagrede svar fra meglere (nettgrensesnittets Pipeline-side) med ID-ene `pipeline review` tar |
 | `pipeline reply-adid <reply-id> [--label phone] [--send] [--reset]` | Svar en megler som ba om en mobil annonserings-ID (MAID/IDFA/AAID): viser svaret, og med `--send` sender den det etter at du har bekreftet. Bare til meglerens egen adresse, én gang per ID; `pipeline replies` markerer svarene som ber om det |
-| `pipeline review <reply-id> [--type t]` | Godta et holdt svar, eller bestem typen selv (success, no_data_held, form_required, confirmation_required, rejected). Typen lagres med full tillit, og meglerens forespørsel flyttes til det tilsvarende steget |
-| `pipeline tasks [--all]` | Hva som trenger deg: skjemaer som skal fylles ut, oppgaver, svar som skal gjennomgås (siden Handling kreves) |
+| `pipeline review <reply-id> [--type t]` | Godta et holdt svar, eller bestem typen selv (success, no_data_held, pending, form_required, confirmation_required, rejected). Typen lagres med full tillit, og meglerens forespørsel flyttes til det tilsvarende steget |
+| `pipeline tasks [--all]` | Hva som trenger deg: skjemaer som skal fylles ut, bekreftelseslenker, oppgaver, svar som skal gjennomgås (siden Handling kreves) |
 | `pipeline task <id> complete\|skip`, `pipeline form <broker-id> complete\|skip` | Avslutt en oppgave eller et skjema du har tatt hånd om selv. `form complete` flytter megleren til bekreftet, `skip` til avvist |
 | `history delete-failed`, `history clear [--what requests,accounts,listing_checks] [--yes]` | Faresonen i nettgrensesnittet: slett mislykkede sendingsposter, eller hele sendehistorikken og/eller merkene i kontosjekklisten. Spør først med mindre `--yes`. Rører aldri meglerlisten, konfigurasjonen eller klassifiserte svar |
 | `test-email [--to addr]` | Send én test-e-post gjennom profilens SMTP-konto (siste steg i oppsettsveiviseren) |

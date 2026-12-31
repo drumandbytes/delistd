@@ -119,7 +119,7 @@ func TestSetBrokerResponseUnverifiedScopedToProfile(t *testing.T) {
 func TestSetBrokerResponseTypeGuards(t *testing.T) {
 	s := newTestStore(t)
 	r := addBrokerResponseForProfile(t, s, "alice", "acme")
-	if err := s.SetBrokerResponseType(r.ID, "alice", "pending"); !errors.Is(err, ErrBadReplyType) {
+	if err := s.SetBrokerResponseType(r.ID, "alice", "bounced"); !errors.Is(err, ErrBadReplyType) {
 		t.Errorf("unassignable type err = %v, want ErrBadReplyType", err)
 	}
 	if err := s.SetBrokerResponseType(r.ID, "alice", ""); !errors.Is(err, ErrBadReplyType) {

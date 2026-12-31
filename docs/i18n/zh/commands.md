@@ -23,8 +23,8 @@ go test ./...                       # test
 | `pipeline` / `pipeline requests [--limit 20]` | 历史记录和统计；哪些经纪商需要跟进 |
 | `pipeline replies [--needs-review] [--type t] [--search s] [--limit 50]` | 列出已保存的经纪商回复（网页界面的 pipeline 页面），并给出 `pipeline review` 所需的 id |
 | `pipeline reply-adid <reply-id> [--label phone] [--send] [--reset]` | 答复索要移动广告 ID（MAID/IDFA/AAID）的经纪商：显示该回复，加 `--send` 则在您确认后发送。只发往该经纪商自己的地址，每个 ID 只发一次；`pipeline replies` 会标出提出此要求的回复 |
-| `pipeline review <reply-id> [--type t]` | 接受一封留待复核的回复，或由您自己决定其类型（success、no_data_held、form_required、confirmation_required、rejected）。该类型以完全置信度保存，经纪商的请求随之进入对应阶段 |
-| `pipeline tasks [--all]` | 需要您处理的事项：待填写的表单、任务、待复核的回复（“需要处理”页面） |
+| `pipeline review <reply-id> [--type t]` | 接受一封留待复核的回复，或由您自己决定其类型（success、no_data_held、pending、form_required、confirmation_required、rejected）。该类型以完全置信度保存，经纪商的请求随之进入对应阶段 |
+| `pipeline tasks [--all]` | 需要您处理的事项：待填写的表单、确认链接、任务、待复核的回复（“需要处理”页面） |
 | `pipeline task <id> complete\|skip`, `pipeline form <broker-id> complete\|skip` | 处理您已手动完成的任务或表单。`form complete` 把经纪商移到已确认，`skip` 移到已拒绝 |
 | `history delete-failed`, `history clear [--what requests,accounts,listing_checks] [--yes]` | 网页界面的“危险区域”：删除失败的发送记录，或删除全部发送历史和/或账户清单的标记。除非加 `--yes`，否则会先询问。绝不会改动经纪商列表、配置或已分类的回复 |
 | `test-email [--to addr]` | 通过档案的 SMTP 账户发送一封测试邮件（设置向导的最后一步） |

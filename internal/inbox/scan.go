@@ -177,8 +177,8 @@ func RecordReplyForProfile(store *history.Store, e *Email, profileID string, rec
 					return classified, ReplyUpdated, err
 				}
 			}
-			if classified.Type == ResponseNoData {
-				if err := store.ResolveNoData(profileID, e.BrokerID, true); err != nil {
+			if settles(classified.Type) {
+				if err := store.ResolveFinalReply(profileID, e.BrokerID, true); err != nil {
 					return classified, ReplyUpdated, err
 				}
 			}
@@ -207,17 +207,21 @@ func RecordReplyForProfile(store *history.Store, e *Email, profileID string, rec
 		return classified, ReplySeen, err
 	}
 	if !inserted {
-		if classified.Type == ResponseNoData {
-			err = store.ResolveNoData(profileID, e.BrokerID, true)
+		if settles(classified.Type) {
+			err = store.ResolveFinalReply(profileID, e.BrokerID, true)
 		}
 		return classified, ReplySeen, err
 	}
 	// No matching request row is fine: the reply still counts.
-	if classified.Type == ResponseNoData {
-		if err := store.ResolveNoData(profileID, e.BrokerID, false); err != nil {
+	if settles(classified.Type) {
+		if err := store.ResolveFinalReply(profileID, e.BrokerID, false); err != nil {
 			return classified, ReplyNew, err
 		}
-	} else if bs, err := store.GetBrokerStatus(profileID, e.BrokerID); err == nil && !unverified &&
+	}
+	if classified.Type == ResponseNoData {
+		return classified, ReplyNew, nil
+	}
+	if bs, err := store.GetBrokerStatus(profileID, e.BrokerID); err == nil && !unverified &&
 		!e.ReceivedAt.Before(bs.LastSent.Truncate(time.Second)) {
 		// a reply older than the latest send answers an earlier request, not
 		// the re-sent one (mail dates have whole seconds, hence the truncate)
@@ -225,6 +229,9 @@ func RecordReplyForProfile(store *history.Store, e *Email, profileID string, rec
 	}
 	return classified, ReplyNew, nil
 }
+
+// settles: the reply ends the request, so older open tasks for it are done.
+func settles(t ResponseType) bool { return t == ResponseSuccess || t == ResponseNoData }
 
 func pipelineStatusFor(t ResponseType) history.PipelineStatus {
 	switch t {

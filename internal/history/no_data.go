@@ -15,7 +15,7 @@ import (
 type NoDataClassifier func(BrokerResponse) (bool, float64, bool)
 
 // MigrateNoData reclassifies saved replies once, atomically across profiles.
-// It only relabels replies; resolving requests is left to ResolveNoData and the
+// It only relabels replies; resolving requests is left to ResolveFinalReply and the
 // reclassify action. Claiming the version inside the write transaction also
 // serializes two app processes upgrading the same database. A failed migration
 // is retryable.
@@ -86,25 +86,36 @@ func (s *Store) MigrateNoData(classify NoDataClassifier) error {
 	return tx.Commit()
 }
 
-// ResolveNoData reconciles only a confident, latest no-data reply. Call after
-// inserting or reclassifying a reply; repeated calls are safe.
-func (s *Store) ResolveNoData(profileID, brokerID string, reclassified bool) error {
+// finalReplies are the reply types that end a request: the stage it moves to
+// and the note left on the open tasks the reply makes pointless.
+var finalReplies = map[string]struct {
+	stage PipelineStatus
+	note  string
+}{
+	"no_data_held": {PipelineNoData, "Resolved: broker reports no data held."},
+	"success":      {PipelineConfirmed, "Resolved: broker confirms the removal."},
+}
+
+// ResolveFinalReply settles the broker's request and closes its older open
+// tasks when the latest reply is a final one that is confident or accepted by a
+// person. Call after inserting or reclassifying a reply; repeated calls are safe.
+func (s *Store) ResolveFinalReply(profileID, brokerID string, reclassified bool) error {
 	tx, err := s.db.Begin()
 	if err != nil {
 		return err
 	}
 	defer func() { _ = tx.Rollback() }()
 	// Obtain the writer lock before reading, avoiding a WAL read/write upgrade.
-	if _, err := tx.Exec(`UPDATE broker_responses SET response_type = response_type WHERE profile_id = ? AND broker_id = ? AND response_type = 'no_data_held'`, normalizeProfileID(profileID), brokerID); err != nil {
+	if _, err := tx.Exec(`UPDATE broker_responses SET response_type = response_type WHERE profile_id = ? AND broker_id = ? AND response_type IN ('no_data_held', 'success')`, normalizeProfileID(profileID), brokerID); err != nil {
 		return err
 	}
-	if err := resolveNoData(tx, normalizeProfileID(profileID), brokerID, reclassified); err != nil {
+	if err := resolveFinalReply(tx, normalizeProfileID(profileID), brokerID, reclassified); err != nil {
 		return err
 	}
 	return tx.Commit()
 }
 
-func resolveNoData(tx *sql.Tx, profileID, brokerID string, upgrading bool) error {
+func resolveFinalReply(tx *sql.Tx, profileID, brokerID string, upgrading bool) error {
 	replyRows, err := tx.Query(`SELECT `+brokerResponseCols+` FROM broker_responses WHERE profile_id = ? AND broker_id = ?`, profileID, brokerID)
 	if err != nil {
 		return err
@@ -125,7 +136,11 @@ func resolveNoData(tx *sql.Tx, profileID, brokerID string, upgrading bool) error
 	if err != nil {
 		return err
 	}
-	if r == nil || r.ResponseType != "no_data_held" || r.NeedsReview || r.Confidence < 0.7 || r.ReceivedAt.IsZero() {
+	if r == nil || r.NeedsReview || (r.Confidence < 0.7 && !r.Reviewed) || r.ReceivedAt.IsZero() {
+		return nil
+	}
+	final, ok := finalReplies[r.ResponseType]
+	if !ok {
 		return nil
 	}
 	var requestID int64
@@ -158,14 +173,17 @@ func resolveNoData(tx *sql.Tx, profileID, brokerID string, upgrading bool) error
 
 	// There is no pipeline updated_at in legacy databases. On upgrade, only
 	// replace the old classifier's no-record outcomes; preserve manual progress.
-	switch PipelineStatus(status.String) {
-	case "", PipelineEmailSent, PipelineAwaitingResponse, PipelineRejected, PipelineNoData:
-	case PipelineFormRequired, PipelineAwaitingConfirmation, PipelineAwaitingCaptcha:
-		if upgrading {
+	// Confirmed outranks every other stage, so a success needs no such care.
+	if final.stage != PipelineConfirmed {
+		switch PipelineStatus(status.String) {
+		case "", PipelineEmailSent, PipelineAwaitingResponse, PipelineRejected, PipelineNoData:
+		case PipelineFormRequired, PipelineAwaitingConfirmation, PipelineAwaitingCaptcha:
+			if upgrading {
+				return nil
+			}
+		default:
 			return nil
 		}
-	default:
-		return nil
 	}
 	// SQLite cannot compare every legacy Go timestamp representation with
 	// julianday(). Read typed times and compare instants, including time zones.
@@ -198,14 +216,16 @@ func resolveNoData(tx *sql.Tx, profileID, brokerID string, upgrading bool) error
 	if later {
 		return nil
 	}
-	if _, err := tx.Exec(`UPDATE removal_requests SET pipeline_status = 'no_data_held' WHERE id = ? AND profile_id = ?`, requestID, profileID); err != nil {
+	// a stage this reply changed is no longer the work of whoever set the old one
+	if _, err := tx.Exec(`UPDATE removal_requests SET pipeline_status = ?,
+		pipeline_actor = CASE WHEN pipeline_status = ? THEN pipeline_actor ELSE '' END WHERE id = ? AND profile_id = ?`, final.stage, final.stage, requestID, profileID); err != nil {
 		return err
 	}
 	// Keep the work and its notes as history; don't pretend a form was submitted.
 	for _, id := range superseded {
 		if _, err := tx.Exec(`UPDATE pending_tasks SET status = 'completed', completed_at = ?, notes =
-            CASE WHEN COALESCE(notes, '') = '' THEN 'Resolved: broker reports no data held.' ELSE notes || char(10) || 'Resolved: broker reports no data held.' END
-            WHERE id = ? AND profile_id = ? AND status = 'pending'`, r.ReceivedAt.UTC(), id, profileID); err != nil {
+            CASE WHEN COALESCE(notes, '') = '' THEN ? ELSE notes || char(10) || ? END
+            WHERE id = ? AND profile_id = ? AND status = 'pending'`, r.ReceivedAt.UTC(), final.note, final.note, id, profileID); err != nil {
 			return err
 		}
 	}

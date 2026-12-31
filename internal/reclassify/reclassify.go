@@ -106,8 +106,8 @@ func Run(ctx context.Context, store *history.Store, inboxes []config.InboxConfig
 		} else {
 			sum.Unchanged++
 		}
-		if newType == inbox.ResponseNoData {
-			if err := store.ResolveNoData(resp.ProfileID, resp.BrokerID, true); err != nil {
+		if newType == inbox.ResponseNoData || newType == inbox.ResponseSuccess {
+			if err := store.ResolveFinalReply(resp.ProfileID, resp.BrokerID, true); err != nil {
 				return nil, fmt.Errorf("failed to reconcile response: %w", err)
 			}
 		}
