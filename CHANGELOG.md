@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.10.3](https://github.com/drumandbytes/delistd/compare/v3.10.2...v3.10.3) (2026-12-31)
+
+
+### Bug Fixes
+
+* **web:** leave the address and phone out when minimal details are chosen before the first send ([0347cc7](https://github.com/drumandbytes/delistd/commit/0347cc7adf44daaa061ec05027b19848f73f0ccc))
+
 ## [3.10.2](https://github.com/drumandbytes/delistd/compare/v3.10.1...v3.10.2) (2026-12-31)
 
 
