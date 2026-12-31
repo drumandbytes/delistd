@@ -57,6 +57,8 @@ type Server struct {
 	rateLimiter  *RateLimiter
 	unlockLimit  *RateLimiter // wrong passphrases from all clients together: behind a proxy every client shares one address
 	jobManager   *JobManager
+	views        handoffViews
+	webAddress   atomic.Value // string: the last one rememberAddress saved
 	port         int
 
 	brokerUpdateURL string // broker.DefaultUpdateURL; tests point it at a local server
@@ -190,6 +192,7 @@ func (s *Server) Shutdown(ctx context.Context) error {
 	if s.stopScheduler != nil {
 		s.stopScheduler()
 	}
+	s.views.closeAll()
 	if s.httpServer == nil {
 		return nil
 	}

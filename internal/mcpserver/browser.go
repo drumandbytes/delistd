@@ -7,6 +7,7 @@ import (
 	"context"
 	"crypto/rand"
 	"fmt"
+	"path/filepath"
 	"regexp"
 	"strings"
 	"time"
@@ -95,6 +96,7 @@ func (s *Service) openTask(ctx context.Context, in openInput) (map[string]any, e
 	cfg.ExecutablePath = s.opts.ChromePath
 	cfg.Timeout = 30 * time.Second
 	cfg.ScreenshotDir = s.screenshotDir()
+	cfg.HandoffDir = browser.HandoffDir(filepath.Dir(s.opts.ConfigPath))
 	br, err := s.newPage(cfg, &p.Profile.Profile, policy)
 	if err != nil {
 		return nil, err

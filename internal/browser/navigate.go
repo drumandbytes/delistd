@@ -160,7 +160,12 @@ func (b *Browser) canWaitForUser() bool { return b.config.WaitForUser && b.confi
 // until they say they are done.
 func (b *Browser) waitForUser(result *FormResult, what, ask string) error {
 	fmt.Printf("⚠️  %s\n", what)
-	fmt.Printf("   %s\n", ask)
+	if !RemoteConfigured() { // a remote Chrome has no window; the callback says where to go
+		fmt.Printf("   %s\n", ask)
+	}
+	if u, err := url.Parse(result.URL); err == nil && b.offerHandoff(u.Hostname()) {
+		defer b.withdrawHandoff()
+	}
 	if err := b.config.WaitCallback(); err != nil {
 		result.ErrorMessage = fmt.Sprintf("user cancelled: %v", err)
 		return err

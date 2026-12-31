@@ -11,6 +11,7 @@ import (
 	"fmt"
 	"net"
 	"net/url"
+	"path/filepath"
 	"strings"
 	"sync"
 	"time"
@@ -390,6 +391,12 @@ func (s *AutomationSession) Observe(caller context.Context) (*Snapshot, error) {
 		snap.Blocker = s.blocked
 	}
 	s.mu.Unlock()
+	s.b.withdrawHandoff()
+	if snap.Blocker != "" {
+		if u, err := url.Parse(current); err == nil && s.b.offerHandoff(u.Hostname()) {
+			snap.Blocker += " This Chrome has no window: the user can reach the page at " + WebAddress(filepath.Dir(s.b.config.HandoffDir)) + "/handoff."
+		}
+	}
 	if s.b.config.ScreenshotDir != "" && !snap.SensitiveControls {
 		name, err := s.b.takeScreenshotQuality(ctx, "mcp", rand.Text(), 100)
 		if err != nil {

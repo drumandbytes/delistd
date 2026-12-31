@@ -38,6 +38,8 @@ type Browser struct {
 	closeOnce sync.Once
 
 	dialogsHandled bool // closeDialog is listening on ctx
+
+	handoffFile string // set while the web UI may show this page (offerHandoff)
 }
 
 // extraAllocatorOptions is appended to every launch. Tests use it to run Chrome
@@ -194,6 +196,7 @@ const closeWait = 5 * time.Second
 // after it, because that waits on the same one-shot signal and would hang.
 func (b *Browser) Close() {
 	b.closeOnce.Do(func() {
+		b.withdrawHandoff()
 		done := make(chan struct{})
 		go func() {
 			_ = chromedp.Cancel(b.ctx)

@@ -42,13 +42,14 @@ const (
 func (s *Server) setupRouter() *chi.Mux {
 	r := chi.NewRouter()
 
-	r.Use(middleware.Logger)
+	r.Use(logRequests)
 	r.Use(middleware.Recoverer)
 	r.Use(s.reloadConfigOnChange)
 	r.Use(s.requireUnlock)
 	r.Use(middleware.Compress(5))
 	r.Use(translate)
 	r.Use(s.requireAllowedHost)
+	r.Use(s.rememberAddress)
 	r.Use(securityHeaders)
 	// CrossOriginProtection checks Sec-Fetch-Site (Origin as the fallback)
 	// rather than tokens. A DNS-rebound name still looks same-origin to it,
@@ -106,6 +107,11 @@ func (s *Server) pageRoutes() []route {
 		{mPost, "/pipeline/responses/{responseID}/reply-adid", long(s.handleAdIDReply)},
 		{mGet, "/automation", s.handleAutomation},
 		{mPost, "/automation/approve", s.handleAutomationApprove},
+
+		{mGet, "/handoff", s.handleHandoff},
+		{mGet, "/handoff/{id}/frame", s.handleHandoffFrame},
+		{mPost, "/handoff/{id}/input", s.handleHandoffInput},
+		{mPost, "/handoff/{id}/file", long(s.handleHandoffFile)},
 
 		{mGet, "/tasks", s.handleTasks},
 		{mGet, "/tasks/{taskID}", s.handleTaskDetail},
