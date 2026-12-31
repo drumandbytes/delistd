@@ -19,13 +19,13 @@ Questa pagina definisce cosa si intende per «configurazione funzionante».
 - **`history.db`**: gli aggiornamenti eseguono la migrazione automaticamente al primo avvio, senza interventi manuali. Le colonne vengono solo aggiunte; `broker_responses.reviewed`, `broker_responses.unverified` e `removal_requests.minimal` (0 per le righe precedenti alla sua introduzione) sono aggiunte di questo tipo. Il downgrade a una versione precedente dopo un aggiornamento non è supportato.
 - **Formato di `brokers.yaml`** (`id`, `name`, `email`, `website`, `opt_out_url`, `region`, `category`, `notes` e i facoltativi `countries`, `language` e `search_url`): `delistd update` su qualsiasi release 3.x/4.x scarica da `main` l'elenco corrente, quindi il formato può solo acquisire campi facoltativi. Un `id` corrisponde a `[A-Za-z0-9][A-Za-z0-9._-]*` (quelli distribuiti sono in minuscolo); il nome del file della bozza e dello screenshot per un id con maiuscole è l'id in minuscolo più un breve hash. Le sue liste `options.broker_file` restano valide.
 - **Nomi dei campi di `delistd export --format json`**: i campi possono essere aggiunti, mai rinominati o rimossi. Gli strumenti che elaborano il rapporto delle prove possono contare su di essi. La 1.3 ha aggiunto `pipeline_set_by` e la risposta e il valore di pipeline `no_data_held`; ogni richiesta riporta `minimal` (se la lettera è stata inviata con `minimal_details`; false per le righe più vecchie); chi li consuma deve ignorare i valori che non conosce.
+- **`delistd mcp`**: i nomi, gli argomenti e i risultati degli strumenti e i sottocomandi `approve`/`pending`. Possono aggiungersi nuovi strumenti, argomenti facoltativi e campi dei risultati.
 
 ## Non coperto: può cambiare in qualsiasi release
 
 - L'interfaccia web: le sue pagine, i percorsi, gli endpoint HTMX e il layout. È un'interfaccia locale, non un'API.
 - L'output della CLI leggibile dalle persone: tabelle, emoji e formulazioni. Usi `export --format json` per tutto ciò che deve essere letto da una macchina.
 - La formulazione delle lettere di richiesta di cancellazione e di reclamo e delle loro traduzioni, e il testo tradotto dell'interfaccia web. Viene migliorata man mano che le risposte dei broker ci insegnano cosa funziona.
-- `delistd mcp` (il server MCP, i nomi e gli argomenti dei suoi strumenti e i suoi sottocomandi `approve`/`pending`). È sperimentale ed è fuori dal contratto di stabilità finché non verrà promosso qui.
 - Il contenuto degli elenchi dei broker, di `data/social.yaml` (la checklist per eliminare gli account), di `data/authorities.yaml` e dei preset dei provider di posta nella configurazione. I preset precompilano solo dei campi, quindi un preset modificato non altera mai una configurazione salvata.
 - I comandi nascosti, come `guides`, il generatore di pagine del sito web del progetto.
 - I pacchetti Go sotto `internal/`. Delistd è un programma, non una libreria.

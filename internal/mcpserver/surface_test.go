@@ -32,8 +32,8 @@ const surfaceGolden = "testdata/surface.golden.json"
 //
 // review the diff of testdata/surface.golden.json, and describe the change
 // (a rename or removed field is breaking for clients) in the commit body and in
-// docs/mcp.md. Additions are allowed; renames, removals and re-typing are not,
-// once the surface is promoted from experimental.
+// docs/mcp.md. The surface is stable (docs/stability.md):
+// additions are allowed; renames, removals and re-typing need a major version.
 func TestSurfaceGolden(t *testing.T) {
 	s := testService(t)
 	ctx := context.Background()

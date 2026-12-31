@@ -20,13 +20,13 @@ Delistd ievēro [semantisko versiju numerāciju](https://semver.org/). Izmaiņai
 - **`history.db`**: jauninājumi migrē automātiski pirmajā palaišanā bez manuāla soļa. Kolonnas tiek tikai pievienotas; šādi papildinājumi ir `broker_responses.reviewed`, `broker_responses.unverified` un `removal_requests.minimal` (0 rindām, kas radušās pirms tās). Atgriešanās pie vecākas versijas pēc jauninājuma netiek atbalstīta.
 - **`brokers.yaml` formāts** (`id`, `name`, `email`, `website`, `opt_out_url`, `region`, `category`, `notes` un neobligātie `countries`, `language` un `search_url`): `delistd update` jebkurā 3.x/4.x izlaidē ielādē pašreizējo sarakstu no `main`, tāpēc formāts var iegūt tikai neobligātus laukus. Katrs `id` atbilst `[A-Za-z0-9][A-Za-z0-9._-]*` (piegādātie ir ar mazajiem burtiem); melnraksta un ekrānuzņēmuma faila nosaukums tādam id, kurā ir lielie burti, ir id mazajiem burtiem plus īss jaucējkods. Jūsu pašu `options.broker_file` saraksti paliek derīgi.
 - **`delistd export --format json`** lauku nosaukumi: laukus var pievienot, nekad pārdēvēt vai noņemt. Rīki, kas apstrādā pierādījumu pārskatu, var uz tiem paļauties. 1.3 pievienoja `pipeline_set_by` un atbildi un procesa vērtību `no_data_held`; katram pieprasījumam ir lauks `minimal` (vai vēstule nosūtīta ar `minimal_details`; vecākām rindām false); patērētājiem jāignorē vērtības, kuras tie nezina.
+- **`delistd mcp`**: rīku nosaukumi, argumenti un rezultāti un apakškomandas `approve`/`pending`. Var tikt pievienoti jauni rīki, neobligāti argumenti un rezultātu lauki.
 
 ## Nav aptverts: var mainīties jebkurā izlaidē
 
 - Tīmekļa saskarne: tās lapas, maršruti, HTMX galapunkti un izkārtojums. Tā ir lokāla saskarne, nevis API.
 - Cilvēkam lasāma CLI izvade: tabulas, emocijzīmes un formulējumi. Visam, ko lasa mašīna, izmantojiet `export --format json`.
 - Dzēšanas pieprasījumu un sūdzību vēstuļu formulējumi un to tulkojumi, kā arī tīmekļa saskarnes tulkotie teksti. Tie tiek uzlaboti, kad brokeru atbildes iemāca, kas darbojas.
-- `delistd mcp` (MCP serveris, tā rīku nosaukumi un argumenti un tā apakškomandas `approve`/`pending`). Tas ir eksperimentāls un ārpus stabilitātes līguma, kamēr nav šeit pārcelts.
 - Brokeru sarakstu, `data/social.yaml` (kontu dzēšanas kontrolsaraksts), `data/authorities.yaml` un pasta pakalpojumu sniedzēju sagatavju saturs iestatīšanā. Sagataves tikai iepriekš aizpilda laukus, tāpēc mainīta sagatave nekad nemaina saglabātu konfigurāciju.
 - Slēptās komandas, piemēram, `guides`, projekta vietnes lapu ģenerators.
 - Go pakotnes zem `internal/`. Delistd ir programma, nevis bibliotēka.

@@ -20,7 +20,7 @@ Read the doc relevant to what you're touching rather than everything up front.
 - [docs/ui-cli-parity.md](docs/ui-cli-parity.md): what the web UI and the CLI can each do, and what is deliberately one-sided.
 - [docs/docker.md](docs/docker.md) and [docs/kubernetes.md](docs/kubernetes.md): the distroless image on `ghcr.io/drumandbytes/delistd` with a Chromium sidecar, and a single-pod manifest (keep to one replica, don't expose the UI, no NFS for `history.db`).
 - [docs/outlook.md](docs/outlook.md) and [docs/oauth-app.md](docs/oauth-app.md): Outlook.com sign-in with OAuth, and the shared Microsoft app (registration, monitoring, rotation/abuse runbook).
-- [docs/mcp.md](docs/mcp.md): the experimental `delistd mcp` agent server.
+- [docs/mcp.md](docs/mcp.md): the `delistd mcp` agent server.
 - [docs/ai-assistants.md](docs/ai-assistants.md): using Delistd with an AI assistant: risks, what an agent can and cannot do, setup, a safe workflow and prompts. Read it before connecting an agent to a real config.
 - [docs/dev-recipes.md](docs/dev-recipes.md): step-by-step checklists with exact commands and guarding tests for the recurring changes (broker, letter template, UI text and language, broker reply, release, pre-merge checks). Project skills for Claude Code are in `.claude/skills/`.
 - [docs/security.md](docs/security.md): what Delistd stores, what leaves your machine, the checks on untrusted input, and how to verify a release download (`gh attestation verify`). Its "What leaves your machine" table, the same section on `site/content/privacy.md` and the list in `site/content/security.md` must match the code: if you add any outbound connection (an update check, a new host), change all three, and the privacy page's "nothing else is contacted" claim with them.

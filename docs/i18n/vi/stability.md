@@ -20,13 +20,13 @@ Trang này định nghĩa thế nào được tính là “một thiết lập �
 - **`history.db`**: các bản nâng cấp tự động di chuyển dữ liệu ở lần chạy đầu tiên mà không cần bước thủ công. Các cột chỉ được thêm vào; `broker_responses.reviewed`, `broker_responses.unverified` và `removal_requests.minimal` (0 cho các dòng có từ trước khi nó tồn tại) là những bổ sung như vậy. Hạ cấp xuống phiên bản cũ hơn sau khi nâng cấp không được hỗ trợ.
 - **Định dạng `brokers.yaml`** (`id`, `name`, `email`, `website`, `opt_out_url`, `region`, `category`, `notes`, và `countries`, `language` cùng `search_url` tùy chọn): `delistd update` trên mọi bản 3.x/4.x tải danh sách hiện tại từ `main`, nên định dạng chỉ có thể được thêm các trường tùy chọn. Một `id` khớp với `[A-Za-z0-9][A-Za-z0-9._-]*` (các id đi kèm đều viết thường); tên tệp bản nháp và ảnh chụp màn hình của một id có chữ hoa là id viết thường cộng một mã băm ngắn. Các danh sách `options.broker_file` của riêng bạn vẫn hợp lệ.
 - Tên trường của **`delistd export --format json`**: các trường có thể được thêm, không bao giờ bị đổi tên hay gỡ bỏ. Các công cụ xử lý báo cáo bằng chứng có thể dựa vào chúng. 1.3 đã thêm `pipeline_set_by` cùng phản hồi và giá trị quy trình `no_data_held`; mỗi yêu cầu mang `minimal` (thư có được gửi với `minimal_details` hay không; false cho các dòng cũ hơn); bên tiêu thụ nên bỏ qua các giá trị mà họ không biết.
+- **`delistd mcp`**: tên, đối số và kết quả của các công cụ, cùng các lệnh con `approve`/`pending`. Có thể thêm công cụ mới, đối số tùy chọn và trường kết quả.
 
 ## Không được bảo đảm: có thể thay đổi ở bất kỳ bản phát hành nào
 
 - Giao diện web: các trang, route, endpoint HTMX và bố cục của nó. Đó là giao diện cục bộ, không phải API.
 - Đầu ra CLI dành cho người đọc: bảng, emoji và cách diễn đạt. Hãy dùng `export --format json` cho bất cứ thứ gì máy đọc.
 - Cách diễn đạt của các thư yêu cầu xóa và thư khiếu nại cùng bản dịch của chúng, và văn bản đã dịch của giao diện web. Nó được cải thiện khi các phản hồi của nhà môi giới cho chúng tôi biết điều gì hiệu quả.
-- `delistd mcp` (máy chủ MCP, tên công cụ và đối số của nó, cùng các lệnh con `approve`/`pending`). Nó đang ở giai đoạn thử nghiệm và nằm ngoài cam kết về tính ổn định cho đến khi được nâng cấp vào trang này.
 - Nội dung của các danh sách nhà môi giới, của `data/social.yaml` (danh sách kiểm tra xóa tài khoản), của `data/authorities.yaml` và của các cấu hình sẵn cho nhà cung cấp thư trong phần thiết lập. Cấu hình sẵn chỉ điền trước các trường, nên một cấu hình sẵn thay đổi không bao giờ làm thay đổi cấu hình đã lưu.
 - Các lệnh ẩn, chẳng hạn `guides`, trình tạo trang của trang web dự án.
 - Các gói Go dưới `internal/`. Delistd là một chương trình, không phải một thư viện.

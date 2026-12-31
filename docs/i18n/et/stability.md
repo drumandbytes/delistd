@@ -19,13 +19,13 @@ See leht defineerib, mida loetakse "toimivaks seadistuseks".
 - **`history.db`**: uuendused migreeruvad esimesel käivitusel automaatselt ilma käsitsi sammuta. Veerge ainult lisatakse; `broker_responses.reviewed`, `broker_responses.unverified` ja `removal_requests.minimal` (0 ridadel, mis pärinevad ajast enne selle olemasolu) on sellised lisandused. Vanemale versioonile tagasipöördumine pärast uuendust ei ole toetatud.
 - **`brokers.yaml` formaat** (`id`, `name`, `email`, `website`, `opt_out_url`, `region`, `category`, `notes` ning valikulised `countries`, `language` ja `search_url`): `delistd update` mis tahes 3.x/4.x väljalaskel toob praeguse nimekirja harust `main`, seega võib formaat ainult lisada valikulisi välju. `id` vastab mustrile `[A-Za-z0-9][A-Za-z0-9._-]*` (kaasasolevad on väiketähtedega); suurtähti sisaldava id mustandi ja ekraanipildi failinimi on väiketäheline id koos lühikese räsiga. Teie enda `options.broker_file` nimekirjad jäävad kehtima.
 - **`delistd export --format json`** väljanimed: välju võib lisada, kunagi ei nimetata ümber ega eemaldata. Tööriistad, mis tõenditearuannet töötlevad, võivad neile loota. 1.3 lisas `pipeline_set_by` ning vastuse ja töövoo väärtuse `no_data_held`; iga taotlus kannab välja `minimal` (kas kiri saadeti sättega `minimal_details`; vanematel ridadel false); tarbijad peaksid ignoreerima väärtusi, mida nad ei tunne.
+- **`delistd mcp`**: tööriistade nimed, argumendid ja tulemused ning alamkäsud `approve`/`pending`. Lisanduda võib uusi tööriistu, valikulisi argumente ja tulemuse välju.
 
 ## Ei kuulu katte alla: võib muutuda igas väljalaskes
 
 - Veebiliides: selle lehed, marsruudid, HTMX lõpp-punktid ja paigutus. See on kohalik liides, mitte API.
 - Inimloetav CLI väljund: tabelid, emoji ja sõnastus. Kõige jaoks, mida masin loeb, kasutage `export --format json`.
 - Kustutamistaotluse ja kaebuse kirjade ning nende tõlgete sõnastus ning veebiliidese tõlgitud tekst. Seda parandatakse, kui vahendajate vastused õpetavad, mis toimib.
-- `delistd mcp` (MCP server, selle tööriistade nimed ja argumendid ning alamkäsud `approve`/`pending`). See on eksperimentaalne ja jääb stabiilsuslepingust välja, kuni see siia üle viiakse.
 - Vahendajate nimekirjade, faili `data/social.yaml` (konto kustutamise kontrollnimekiri), faili `data/authorities.yaml` ja seadistuses olevate e-posti pakkujate eelseadete sisu. Eelseaded ainult eeltäidavad välju, seega muudetud eelseade ei muuda kunagi salvestatud seadistust.
 - Peidetud käsud, nagu `guides`, projekti veebisaidi lehtede generaator.
 - Go paketid kataloogi `internal/` all. Delistd on programm, mitte teek.

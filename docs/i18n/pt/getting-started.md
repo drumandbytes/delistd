@@ -9,7 +9,7 @@ O Delistd corre no seu próprio computador e não tem nenhum servidor nosso. Par
 - **O seu fornecedor de e-mail** (Gmail, etc.): recebe os e-mails que o Delistd envia e permite-lhe ler as respostas, através da sua palavra-passe de aplicação.
 - **Os corretores de dados (data brokers)**: recebem os seus pedidos de remoção, que contêm o seu nome e quaisquer dados que tenha introduzido. Os formulários de opt-out e as ligações de confirmação abrem também sites dos corretores. Todos os corretores a quem escreve os recebem, incluindo os que afinal não têm nada sobre si.
 - **GitHub**: apenas se clicar em "Atualizar lista de corretores" (ou executar `delistd update`), e nesse caso o Delistd transfere um ficheiro público. Nenhum dos seus dados é enviado.
-- **O seu agente de IA**: apenas se ativar a funcionalidade experimental [MCP](mcp.md).
+- **O seu agente de IA**: apenas se ativar a funcionalidade [MCP](mcp.md).
 
 Nada vai para o projeto Delistd, e não existe qualquer rastreamento ou telemetria.
 

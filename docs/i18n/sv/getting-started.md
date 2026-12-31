@@ -9,7 +9,7 @@ Delistd körs på din egen dator och har ingen server från oss. Så här tar di
 - **Din e-postleverantör** (Gmail m.fl.): tar emot de mejl som Delistd skickar och låter det läsa svar, med hjälp av ditt applösenord.
 - **Datamäklarna**: tar emot dina raderingsbegäranden, som innehåller ditt namn och alla uppgifter du angett. Avregistreringsformulär och bekräftelselänkar öppnar också mäklarnas webbplatser. Varje mäklare du skriver till får dem, även de som visar sig inte ha något om dig.
 - **GitHub**: bara om du klickar på "Uppdatera datamäklarlistan" (eller kör `delistd update`), och då laddar Delistd ned en offentlig fil. Inga av dina uppgifter skickas.
-- **Din AI-agent**: bara om du slår på den experimentella [MCP-funktionen](mcp.md).
+- **Din AI-agent**: bara om du slår på [MCP-funktionen](mcp.md).
 
 Ingenting går till Delistd-projektet, och det finns ingen spårning eller telemetri.
 

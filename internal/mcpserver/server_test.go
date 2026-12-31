@@ -131,7 +131,7 @@ func TestMCPTransportDiscoverySchemasAndCredentialRedaction(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer func() { _ = cs.Close() }()
-	if info := cs.InitializeResult().ServerInfo; info.Name != "delistd" || info.Version != Version || !strings.Contains(info.Title, "experimental") {
+	if info := cs.InitializeResult().ServerInfo; info.Name != "delistd" || info.Version != Version || info.Title != "Delistd" {
 		t.Fatalf("server info = %+v", info)
 	}
 	list, err := cs.ListTools(ctx, nil)

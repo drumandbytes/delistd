@@ -20,13 +20,13 @@ Halaman ini mentakrifkan apa yang dikira sebagai "persediaan yang berfungsi".
 - **`history.db`**: pangkalan data dimigrasikan secara automatik pada larian pertama selepas naik taraf, tanpa langkah manual. Lajur hanya ditambah; `broker_responses.reviewed`, `broker_responses.unverified` dan `removal_requests.minimal` (0 bagi baris sebelum ia wujud) ialah tambahan sedemikian. Menurunkan ke versi lebih lama selepas peningkatan tidak disokong.
 - **Format `brokers.yaml`** (`id`, `name`, `email`, `website`, `opt_out_url`, `region`, `category`, `notes`, serta `countries`, `language` dan `search_url` pilihan): `delistd update` pada mana-mana keluaran 3.x/4.x mengambil senarai semasa daripada `main`, jadi format hanya boleh menambah medan pilihan. `id` sepadan dengan `[A-Za-z0-9][A-Za-z0-9._-]*` (yang dihantar bersama berhuruf kecil); nama fail draf dan tangkapan skrin bagi id berhuruf besar ialah id berhuruf kecil ditambah cincangan pendek. Senarai `options.broker_file` anda sendiri kekal sah.
 - Nama medan **`delistd export --format json`**: medan boleh ditambah, tidak pernah dinamakan semula atau dialih keluar. Alat yang memproses laporan bukti boleh bergantung padanya. 1.3 menambah `pipeline_set_by` dan respons serta nilai aliran kerja `no_data_held`; setiap permintaan membawa `minimal` (sama ada surat dihantar dengan `minimal_details`; false bagi baris lama); pengguna harus mengabaikan nilai yang tidak mereka kenali.
+- **`delistd mcp`**: nama, hujah dan hasil alat, serta subperintah `approve`/`pending`. Alat baharu, hujah pilihan dan medan hasil boleh ditambah.
 
 ## Tidak dilindungi: boleh berubah dalam mana-mana keluaran
 
 - UI web: halamannya, laluan, titik akhir HTMX dan reka letak. Ia antara muka setempat, bukan API.
 - Output CLI yang boleh dibaca manusia: jadual, emoji dan perkataan. Gunakan `export --format json` untuk apa-apa yang dibaca mesin.
 - Perkataan surat permintaan pemadaman dan aduan serta terjemahannya, dan teks terjemahan UI web. Ia ditambah baik apabila balasan broker mengajar kami apa yang berkesan.
-- `delistd mcp` (pelayan MCP, nama dan hujah alatnya, dan subperintah `approve`/`pending`nya). Ia eksperimen dan di luar kontrak kestabilan sehingga ia dinaikkan taraf di sini.
 - Kandungan senarai broker, `data/social.yaml` (senarai semak pemadaman akaun), `data/authorities.yaml` dan pratetap penyedia mel dalam persediaan. Pratetap hanya mengisi medan terlebih dahulu, jadi pratetap yang berubah tidak pernah mengubah konfigurasi yang disimpan.
 - Perintah tersembunyi, seperti `guides`, penjana halaman laman web projek.
 - Pakej Go di bawah `internal/`. Delistd ialah program, bukan perpustakaan.

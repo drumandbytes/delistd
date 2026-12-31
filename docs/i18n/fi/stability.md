@@ -19,13 +19,13 @@ Tämä sivu määrittelee, mitä "toimivalla käyttöönotolla" tarkoitetaan.
 - **`history.db`**: päivitykset migroituvat automaattisesti ensimmäisellä ajolla ilman manuaalista vaihetta. Sarakkeita vain lisätään; `broker_responses.reviewed`, `broker_responses.unverified` ja `removal_requests.minimal` (0 riveillä, jotka ovat ajalta ennen saraketta) ovat tällaisia lisäyksiä. Paluuta vanhempaan versioon päivityksen jälkeen ei tueta.
 - **`brokers.yaml`-muoto** (`id`, `name`, `email`, `website`, `opt_out_url`, `region`, `category`, `notes` sekä valinnaiset `countries`, `language` ja `search_url`): `delistd update` millä tahansa 3.x/4.x-julkaisulla hakee nykyisen listan haarasta `main`, joten muoto voi vain saada valinnaisia kenttiä. `id` noudattaa muotoa `[A-Za-z0-9][A-Za-z0-9._-]*` (mukana toimitetut ovat pienaakkosin); isoja kirjaimia sisältävän id:n luonnos- ja näyttökuvatiedoston nimi on pienaakkosiksi muutettu id ja lyhyt tiiviste. Omat `options.broker_file` -listasi pysyvät päteviä.
 - **`delistd export --format json`** -kenttien nimet: kenttiä voidaan lisätä, mutta ei koskaan nimetä uudelleen tai poistaa. Todisteraporttia käsittelevät työkalut voivat luottaa niihin. Versio 1.3 lisäsi `pipeline_set_by`-kentän sekä `no_data_held`-vastauksen ja pipeline-arvon; jokaisessa pyynnössä on `minimal` (lähetettiinkö kirje asetuksella `minimal_details`; vanhemmilla riveillä false); tietojen käyttäjien tulee ohittaa arvot, joita ne eivät tunne.
+- **`delistd mcp`**: työkalujen nimet, argumentit ja tulokset sekä `approve`/`pending`-aliskomennot. Uusia työkaluja, valinnaisia argumentteja ja tuloskenttiä voidaan lisätä.
 
 ## Ei katettu: voi muuttua missä tahansa julkaisussa
 
 - Verkkokäyttöliittymä: sen sivut, reitit, HTMX-päätepisteet ja asettelu. Se on paikallinen käyttöliittymä, ei rajapinta.
 - Ihmisluettava komentorivitulostus: taulukot, emojit ja sanamuoto. Käytä `export --format json` kaikkeen koneluettavaan.
 - Poistopyyntö- ja valituskirjeiden sekä niiden käännösten sanamuoto sekä verkkokäyttöliittymän käännetty teksti. Sitä parannetaan sitä mukaa, kun välittäjien vastaukset opettavat, mikä toimii.
-- `delistd mcp` (MCP-palvelin, sen työkalujen nimet ja argumentit sekä sen `approve`/`pending`-aliskomennot). Se on kokeellinen ja vakaussopimuksen ulkopuolella, kunnes se nostetaan tänne.
 - Välittäjälistojen, tiedoston `data/social.yaml` (tilinpoiston tarkistuslista) ja tiedoston `data/authorities.yaml` sisältö sekä käyttöönoton sähköpostipalveluntarjoajien esiasetukset. Esiasetukset vain esitäyttävät kenttiä, joten muuttunut esiasetus ei koskaan muuta tallennettua asetustiedostoa.
 - Piilotetut komennot, kuten `guides`, projektin verkkosivuston sivugeneraattori.
 - Go-paketit hakemiston `internal/` alla. Delistd on ohjelma, ei kirjasto.

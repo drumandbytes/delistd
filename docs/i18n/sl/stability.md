@@ -20,13 +20,13 @@ Ta stran opredeljuje, kaj šteje za »delujočo nastavitev«.
 - **`history.db`**: nadgradnje se ob prvem zagonu preselijo samodejno, brez ročnega koraka. Stolpci se samo dodajajo; `broker_responses.reviewed`, `broker_responses.unverified` in `removal_requests.minimal` (0 za vrstice iz časa pred njim) so taki dodatki. Vrnitev na starejšo različico po nadgradnji ni podprta.
 - **Oblika `brokers.yaml`** (`id`, `name`, `email`, `website`, `opt_out_url`, `region`, `category`, `notes` ter neobvezna `countries`, `language` in `search_url`): `delistd update` na kateri koli izdaji 3.x/4.x prenese trenutni seznam iz `main`, zato sme oblika pridobiti le neobvezna polja. `id` ustreza vzorcu `[A-Za-z0-9][A-Za-z0-9._-]*` (priloženi so z malimi črkami); ime datoteke osnutka in posnetka zaslona za id z velikimi črkami je id z malimi črkami in kratko zgoščeno vrednostjo. Vaši lastni seznami `options.broker_file` ostanejo veljavni.
 - **Imena polj `delistd export --format json`**: polja se lahko dodajo, nikoli preimenujejo ali odstranijo. Orodja, ki obdelujejo poročilo o dokazih, se lahko zanesejo nanje. 1.3 je dodal `pipeline_set_by` ter odgovor in vrednost poteka `no_data_held`; vsaka zahteva nosi `minimal` (ali je bilo pismo poslano z `minimal_details`; false za starejše vrstice); programi, ki izvoz berejo, naj ignorirajo vrednosti, ki jih ne poznajo.
+- **`delistd mcp`**: imena, argumenti in rezultati orodij ter podukaza `approve`/`pending`. Dodajo se lahko nova orodja, neobvezni argumenti in polja rezultatov.
 
 ## Ni zajeto: se lahko spremeni v kateri koli izdaji
 
 - Spletni vmesnik: njegove strani, poti, končne točke HTMX in postavitev. Je lokalni vmesnik, ne API.
 - Človeku berljiv izpis CLI: tabele, emoji in besedilo. Za vse, kar bere stroj, uporabite `export --format json`.
 - Besedilo predlog zahtev za izbris in pritožb, njihovi prevodi in prevedeno besedilo spletnega vmesnika. Izboljšuje se, ko nas odgovori posrednikov naučijo, kaj deluje.
-- `delistd mcp` (strežnik MCP, imena njegovih orodij in argumenti ter podukaza `approve`/`pending`). Je eksperimentalen in zunaj pogodbe o stabilnosti, dokler ni povišan sem.
 - Vsebina seznamov posrednikov, `data/social.yaml` (kontrolni seznam za izbris računov), `data/authorities.yaml` in prednastavitev ponudnikov pošte v nastavitvi. Prednastavitve samo vnaprej izpolnijo polja, zato spremenjena prednastavitev nikoli ne spremeni shranjene konfiguracije.
 - Skriti ukazi, kot je `guides`, generator strani projektne spletne strani.
 - Paketi Go pod `internal/`. Delistd je program, ne knjižnica.

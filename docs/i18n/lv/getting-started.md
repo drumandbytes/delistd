@@ -9,7 +9,7 @@ Delistd darbojas jūsu pašu datorā, un mums nav sava servera. Kur nonāk jūsu
 - **Jūsu e-pasta pakalpojumu sniedzējs** (Gmail u. c.): saņem e-pastus, ko sūta Delistd, un ļauj tam lasīt atbildes, izmantojot jūsu lietotnes paroli.
 - **Datu brokeri**: saņem jūsu dzēšanas pieprasījumus, kuros ir jūsu vārds un visi jūsu ievadītie dati. Atteikšanās veidlapas un apstiprinājuma saites arī atver brokeru vietnes. Tos saņem katrs brokeris, kuram rakstāt, arī tie, kuru rīcībā par jums nekā nav.
 - **GitHub**: tikai tad, ja noklikšķināt uz “Atjaunināt brokeru sarakstu” (vai palaižat `delistd update`), un tad Delistd lejupielādē publisku failu. Neviens jūsu datu elements netiek nosūtīts.
-- **Jūsu AI aģents**: tikai tad, ja ieslēdzat eksperimentālo [MCP funkciju](mcp.md).
+- **Jūsu AI aģents**: tikai tad, ja ieslēdzat [MCP funkciju](mcp.md).
 
 Delistd projektam netiek nosūtīts nekas, un nav ne izsekošanas, ne telemetrijas.
 

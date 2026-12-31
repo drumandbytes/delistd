@@ -20,13 +20,13 @@ Delistd laikosi [semantinio versijavimo](https://semver.org/). Pakeitimui, galin
 - **`history.db`**: atnaujinimai perkeliami automatiškai pirmą kartą paleidus, be rankinio žingsnio. Stulpeliai tik pridedami; `broker_responses.reviewed`, `broker_responses.unverified` ir `removal_requests.minimal` (0 eilutėms, sukurtoms iki jo atsiradimo) yra tokie papildymai. Grįžti prie senesnės versijos po atnaujinimo nepalaikoma.
 - **`brokers.yaml` formatas** (`id`, `name`, `email`, `website`, `opt_out_url`, `region`, `category`, `notes` ir neprivalomi `countries`, `language` ir `search_url`): bet kurio 3.x/4.x leidimo `delistd update` gauna dabartinį sąrašą iš `main`, todėl formatas gali tik įgyti neprivalomų laukų. Reikšmė `id` atitinka `[A-Za-z0-9][A-Za-z0-9._-]*` (pateikiamame sąraše jie rašomi mažosiomis raidėmis); juodraščio ir ekrano nuotraukos failo pavadinimas, kai id turi didžiųjų raidžių, yra id mažosiomis raidėmis ir trumpa maišos reikšmė. Jūsų pačių `options.broker_file` sąrašai lieka galioti.
 - **`delistd export --format json`** laukų pavadinimai: laukai gali būti pridedami, bet niekada pervadinami ar pašalinami. Įrankiai, apdorojantys įrodymų ataskaitą, gali pasikliauti jais. 1.3 pridėjo `pipeline_set_by` ir atsakymo bei proceso reikšmę `no_data_held`; kiekvienas prašymas turi `minimal` (ar laiškas išsiųstas su `minimal_details`; senesnėms eilutėms false); ataskaitą skaitančios programos turėtų ignoruoti joms nežinomas reikšmes.
+- **`delistd mcp`**: įrankių pavadinimai, argumentai ir rezultatai bei subkomandos `approve`/`pending`. Gali atsirasti naujų įrankių, neprivalomų argumentų ir rezultatų laukų.
 
 ## Neapima: gali keistis bet kuriame leidime
 
 - Žiniatinklio sąsaja: jos puslapiai, maršrutai, HTMX galiniai taškai ir išdėstymas. Tai vietinė sąsaja, o ne API.
 - Žmogui skirta CLI išvestis: lentelės, emoji ir formuluotės. Viskam, ką skaito mašinos, naudokite `export --format json`.
 - Pašalinimo prašymų ir skundų laiškų formuluotė bei jų vertimai, taip pat žiniatinklio sąsajos išversti tekstai. Ji tobulinama, kai tarpininkų atsakymai parodo, kas veikia.
-- `delistd mcp` (MCP serveris, jo įrankių pavadinimai ir argumentai bei subkomandos `approve`/`pending`). Jis eksperimentinis ir nepatenka į stabilumo sutartį, kol čia nebus perkeltas.
 - Tarpininkų sąrašų, `data/social.yaml` (paskyrų ištrynimo kontrolinis sąrašas), `data/authorities.yaml` ir sąrankoje esančių pašto paslaugų teikėjų šablonų turinys. Šablonai tik iš anksto užpildo laukus, todėl pasikeitęs šablonas niekada nekeičia išsaugotos konfigūracijos.
 - Paslėptos komandos, pvz., `guides`, projekto svetainės puslapių generatorius.
 - Go paketai po `internal/`. Delistd yra programa, o ne biblioteka.

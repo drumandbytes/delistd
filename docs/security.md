@@ -75,7 +75,7 @@ The list decides where your personal data is mailed, so updates are guarded:
 
 ## Agent access
 
-`delistd mcp` is experimental. Batches and retries start only after you approve a stored preview, once and for 15 minutes, bound to the preview's contents. Browser actions are limited to the selected broker's own hosts. See [mcp.md](mcp.md).
+With `delistd mcp`, batches and retries start only after you approve a stored preview, once and for 15 minutes, bound to the preview's contents. Browser actions are limited to the selected broker's own hosts. See [mcp.md](mcp.md).
 
 ## Reporting a problem
 

@@ -9,7 +9,7 @@ Delistd keyrir á þinni eigin tölvu og hefur engan þjón á okkar vegum. Hver
 - **Póstþjónustan þín** (Gmail o.s.frv.): tekur við tölvupóstunum sem Delistd sendir og leyfir því að lesa svör, með forritslykilorðinu þínu.
 - **Gagnamiðlararnir**: fá eyðingarbeiðnirnar þínar, sem innihalda nafn þitt og þær upplýsingar sem þú slóst inn. Það er tilgangur forritsins. Afþökkunareyðublöð og staðfestingartenglar opna einnig vefi gagnamiðlara. Allir miðlarar sem þú skrifar fá þær, líka þeir sem reynast ekki eiga neitt um þig.
 - **GitHub**: aðeins ef þú smellir á „update broker list“ (eða keyrir `delistd update`), og þá sækir Delistd opna skrá. Engar upplýsingar um þig eru sendar.
-- **Gervigreindarfulltrúinn þinn**: aðeins ef þú kveikir á tilraunaeiginleikanum [MCP](mcp.md).
+- **Gervigreindarfulltrúinn þinn**: aðeins ef þú kveikir á eiginleikanum [MCP](mcp.md).
 
 Ekkert fer til Delistd-verkefnisins og engin rakning eða fjarmæling á sér stað.
 

@@ -1,9 +1,5 @@
 # Local MCP automation
 
-> **Experimental.** This feature is new: its commands,
-> tool names and arguments may change in a future minor release without a major
-> version bump. See [stability](stability.md).
-
 > **Risks.** This lets an AI agent work with a tool that sends real legal
 > emails containing your personal data. Sent mail cannot be recalled, the agent
 > can misread a reply or pick the wrong broker, profile or letter, and a reply or
@@ -139,7 +135,7 @@ form state live only for the current browser session.
 
 ## What the interface promises
 
-The tool list is checked by a golden test (`internal/mcpserver/testdata/surface.golden.json`, run by `go test ./...`). It covers every tool name, argument name, type, required-ness and allowed value, every output field name and type, the tool annotations and the descriptions. A change to any of them fails the test until the golden file is updated on purpose, so the interface cannot drift by accident. Adding a tool, an optional argument, an enum value or an output field is allowed; renaming or removing one is a breaking change. The wording of `instructions`, `note`, `approve_with` and error messages is not covered: read them, do not parse them. Schemas stay plain so every client accepts them: no root `oneOf`/`anyOf`/`allOf` (Claude rejects the whole tool list over one), no type unions such as `["null","array"]`, only `type`, `properties`, `required` and simple keywords like `enum`, `minItems` and `maxItems`. `TestSchemasArePortable` enforces this, so rules like "exactly one of" live in descriptions and runtime checks. `delistd mcp` stays experimental until it is promoted: the test makes a change visible, it does not yet promise none. [stability.md](stability.md) has not changed.
+The tool list is checked by a golden test (`internal/mcpserver/testdata/surface.golden.json`, run by `go test ./...`). It covers every tool name, argument name, type, required-ness and allowed value, every output field name and type, the tool annotations and the descriptions. A change to any of them fails the test until the golden file is updated on purpose, so the interface cannot drift by accident. Adding a tool, an optional argument, an enum value or an output field is allowed; renaming or removing one is a breaking change. The wording of `instructions`, `note`, `approve_with` and error messages is not covered: read them, do not parse them. Schemas stay plain so every client accepts them: no root `oneOf`/`anyOf`/`allOf` (Claude rejects the whole tool list over one), no type unions such as `["null","array"]`, only `type`, `properties`, `required` and simple keywords like `enum`, `minItems` and `maxItems`. `TestSchemasArePortable` enforces this, so rules like "exactly one of" live in descriptions and runtime checks. Since 4.0 this is part of the [stability contract](stability.md): a breaking change needs a new major version.
 
 ### Upgrading the MCP interface
 
@@ -215,8 +211,6 @@ coordinates MCP actions, while manually submitting a form in another browser
 or sending through another UI is outside its duplicate protection.
 
 ## Known limits
-
-This feature is experimental. Known limits:
 
 - **Tested on fixtures and the demo, not on real broker forms.** CI runs the
   MCP server tests and the demo form workflow on Linux, macOS and Windows (the

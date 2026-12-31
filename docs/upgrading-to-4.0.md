@@ -88,3 +88,7 @@ The names from before 3.9 are gone. Typing one gives an "unknown command" error 
 | `delistd status` | `delistd pipeline` for the totals, `delistd pipeline requests` for the recent requests |
 
 The flags are the same. `delistd schedule status`, `audit-brokers` and `validate-brokers` are not affected.
+
+## MCP server
+
+`delistd mcp` is no longer experimental. The tools' names, arguments and results are part of the [stability contract](stability.md) from 4.0. Nothing changed in them, so your client setup and approval entries stay as they are.

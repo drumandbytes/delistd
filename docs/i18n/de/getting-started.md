@@ -9,7 +9,7 @@ Delistd läuft auf Ihrem eigenen Computer und hat keinen Server von uns. Wohin I
 - **Ihr E-Mail-Anbieter** (Gmail usw.): erhält die E-Mails, die Delistd sendet, und lässt es Antworten lesen, mithilfe Ihres App-Passworts.
 - **Die Datenbroker**: erhalten Ihre Löschanfragen, die Ihren Namen und alle von Ihnen eingegebenen Angaben enthalten. Opt-out-Formulare und Bestätigungslinks öffnen ebenfalls Websites der Broker. Jeder angeschriebene Broker erhält sie, auch wenn sich herausstellt, dass er nichts über Sie speichert.
 - **GitHub**: nur, wenn Sie auf „Broker-Liste aktualisieren“ klicken (oder `delistd update` ausführen), und dann lädt Delistd eine öffentliche Datei herunter. Ihre Angaben werden dabei nicht gesendet.
-- **Ihr KI-Agent**: nur, wenn Sie die experimentelle [MCP-Funktion](mcp.md) einschalten.
+- **Ihr KI-Agent**: nur, wenn Sie die [MCP-Funktion](mcp.md) einschalten.
 
 An das Delistd-Projekt geht nichts, und es gibt kein Tracking und keine Telemetrie.
 

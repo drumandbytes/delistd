@@ -163,4 +163,4 @@ Paste these as they are, and adjust the details. They assume the CLI or MCP is c
 
 Step-by-step checklists with the commands and the tests that guard each change are in [dev-recipes.md](dev-recipes.md). The repository also ships four project skills for Claude Code under `.claude/skills/` (`delistd-broker-replies`, `delistd-audit`, `delistd-add-broker`, `delistd-i18n-update`). They follow the same rules: never send mail from an agent session, never push or open a pull request unless you ask, Conventional Commits with a scope, no attribution trailers. [AGENTS.md](../AGENTS.md) is the entry point for any agent working in the repository.
 
-`delistd mcp` is experimental: its tool names, arguments and behaviour can change in a minor release ([stability.md](stability.md)). The machine-readable summary of these docs is at [delistd.dev/llms-full.txt](https://delistd.dev/llms-full.txt).
+The names, arguments and results of the `delistd mcp` tools don't break within a major version ([stability.md](stability.md)). The machine-readable summary of these docs is at [delistd.dev/llms-full.txt](https://delistd.dev/llms-full.txt).

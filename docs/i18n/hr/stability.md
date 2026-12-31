@@ -20,13 +20,13 @@ Ova stranica definira što se smatra "postojećim postavljanjem".
 - **`history.db`**: nadogradnje se migriraju automatski pri prvom pokretanju bez ručnog koraka. Stupci se samo dodaju; `broker_responses.reviewed`, `broker_responses.unverified` i `removal_requests.minimal` (0 za retke nastale prije nego što je stupac postojao) takvi su dodaci. Vraćanje na stariju verziju nakon nadogradnje nije podržano.
 - **Format `brokers.yaml`** (`id`, `name`, `email`, `website`, `opt_out_url`, `region`, `category`, `notes` te neobavezni `countries`, `language` i `search_url`): `delistd update` na bilo kojem izdanju 3.x/4.x dohvaća trenutačni popis iz `main`, pa format smije dobiti samo neobavezna polja. `id` odgovara izrazu `[A-Za-z0-9][A-Za-z0-9._-]*` (isporučeni su napisani malim slovima); naziv datoteke nacrta i snimke zaslona za id s velikim slovima jest id malim slovima uz kratki hash. Vaši vlastiti popisi `options.broker_file` ostaju valjani.
 - **Nazivi polja `delistd export --format json`**: polja se mogu dodavati, nikad preimenovati ni uklanjati. Alati koji obrađuju izvješće s dokazima mogu se osloniti na njih. Verzija 1.3 dodala je `pipeline_set_by` te odgovor i vrijednost postupka `no_data_held`; svaki zahtjev nosi `minimal` (je li pismo poslano uz `minimal_details`; false za starije retke); potrošači bi trebali zanemariti vrijednosti koje ne poznaju.
+- **`delistd mcp`**: nazivi, argumenti i rezultati alata te podnaredbe `approve`/`pending`. Mogu se dodati novi alati, neobavezni argumenti i polja rezultata.
 
 ## Nije obuhvaćeno: može se promijeniti u bilo kojem izdanju
 
 - Web-sučelje: njegove stranice, rute, HTMX krajnje točke i izgled. To je lokalno sučelje, a ne API.
 - CLI izlaz čitljiv ljudima: tablice, emoji i formulacije. Za sve što čita stroj upotrijebite `export --format json`.
 - Formulacije pisama zahtjeva za uklanjanje i pritužbi te njihovih prijevoda, kao i prevedeni tekst web-sučelja. Poboljšavaju se kako nas odgovori posrednika uče što djeluje.
-- `delistd mcp` (MCP poslužitelj, nazivi i argumenti njegovih alata te podnaredbe `approve`/`pending`). Eksperimentalan je i izvan ugovora o stabilnosti dok se ovdje ne promakne.
 - Sadržaj popisa posrednika, datoteke `data/social.yaml` (kontrolni popis za brisanje računa), datoteke `data/authorities.yaml` i unaprijed zadanih postavki pružatelja e-pošte pri postavljanju. Unaprijed zadane postavke samo predpopunjavaju polja, pa promijenjena postavka nikad ne mijenja spremljenu konfiguraciju.
 - Skrivene naredbe, poput `guides`, generatora stranica projektne web-stranice.
 - Go paketi pod `internal/`. Delistd je program, a ne biblioteka.

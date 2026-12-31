@@ -9,7 +9,7 @@ A Delistd az Ön saját számítógépén fut, és nincs hozzá saját szerverü
 - **Az e-mail-szolgáltatója** (Gmail stb.): megkapja a Delistd által küldött e-maileket, és az alkalmazásjelszó segítségével engedi a válaszok olvasását.
 - **Az adatkereskedők**: megkapják az Ön törlési kérelmeit, amelyek tartalmazzák a nevét és az Ön által megadott adatokat. A leiratkozási űrlapok és megerősítő hivatkozások is adatkereskedői weboldalakat nyitnak meg. Minden megkeresett adatkereskedő megkapja őket, azok is, amelyekről kiderül, hogy semmit sem tárolnak Önről.
 - **GitHub**: csak ha rákattint az „update broker list” gombra (vagy futtatja a `delistd update` parancsot), és ilyenkor a Delistd egy nyilvános fájlt tölt le. Az Ön adataiból semmi nem megy el.
-- **Az MI-ügynöke**: csak ha bekapcsolja a kísérleti [MCP funkciót](mcp.md).
+- **Az MI-ügynöke**: csak ha bekapcsolja a [MCP funkciót](mcp.md).
 
 A Delistd projekthez semmi nem jut el, és nincs követés vagy telemetria.
 

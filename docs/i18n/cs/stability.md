@@ -19,13 +19,13 @@ Tato stránka definuje, co se považuje za „funkční nastavení“.
 - **`history.db`**: aktualizace se při prvním spuštění migrují automaticky bez ručního kroku. Sloupce se pouze přidávají; takovými doplňky jsou `broker_responses.reviewed`, `broker_responses.unverified` a `removal_requests.minimal` (0 u řádků z doby před jeho zavedením). Návrat na starší verzi po aktualizaci není podporován.
 - **Formát `brokers.yaml`** (`id`, `name`, `email`, `website`, `opt_out_url`, `region`, `category`, `notes` a volitelná `countries`, `language` a `search_url`): `delistd update` na jakémkoli vydání 3.x/4.x stáhne aktuální seznam z `main`, takže formát může získat jen volitelná pole. Hodnota `id` odpovídá `[A-Za-z0-9][A-Za-z0-9._-]*` (dodávané jsou malými písmeny); název souboru konceptu a snímku obrazovky pro id s velkými písmeny je id převedené na malá písmena plus krátký hash. Vaše vlastní seznamy `options.broker_file` zůstávají platné.
 - **Názvy polí `delistd export --format json`**: pole mohou přibývat, nikdy se nepřejmenují ani neodeberou. Nástroje zpracovávající zprávu s důkazy se na ně mohou spolehnout. Verze 1.3 přidala `pipeline_set_by` a odpověď i hodnotu pipeline `no_data_held`; každá žádost nese `minimal` (zda byl dopis odeslán s `minimal_details`; false u starších řádků); nástroje, které data čtou, by měly ignorovat hodnoty, které neznají.
+- **`delistd mcp`**: názvy nástrojů, jejich argumenty a výsledky a podpříkazy `approve`/`pending`. Mohou přibýt nové nástroje, volitelné argumenty a pole výsledků.
 
 ## Nepokryto: může se změnit v jakémkoli vydání
 
 - Webové rozhraní: jeho stránky, trasy, koncové body HTMX a rozvržení. Je to místní rozhraní, ne API.
 - Čitelný výstup CLI: tabulky, emoji a formulace. Pro cokoli strojově čteného použijte `export --format json`.
 - Znění šablon žádostí o výmaz a stížností, jejich překladů a přeložený text webového rozhraní. Zlepšuje se, jak nás odpovědi zprostředkovatelů učí, co funguje.
-- `delistd mcp` (server MCP, názvy jeho nástrojů a argumenty a jeho podpříkazy `approve`/`pending`). Je experimentální a mimo záruku stability, dokud sem nebude povýšen.
 - Obsah seznamů zprostředkovatelů, `data/social.yaml` (kontrolní seznam pro smazání účtů), `data/authorities.yaml` a předvoleb poskytovatelů pošty v nastavení. Předvolby jen předvyplňují pole, takže změněná předvolba nikdy nezmění uloženou konfiguraci.
 - Skryté příkazy, například `guides`, generátor stránek webu projektu.
 - Balíčky Go pod `internal/`. Delistd je program, ne knihovna.

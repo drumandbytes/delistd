@@ -19,13 +19,13 @@ Diese Seite definiert, was als „funktionierendes Setup“ gilt.
 - **`history.db`**: Upgrades migrieren beim ersten Start automatisch, ohne manuellen Schritt. Spalten werden nur hinzugefügt; `broker_responses.reviewed`, `broker_responses.unverified` und `removal_requests.minimal` (0 für Zeilen aus der Zeit davor) sind solche Ergänzungen. Ein Downgrade auf eine ältere Version nach einem Upgrade wird nicht unterstützt.
 - **Format von `brokers.yaml`** (`id`, `name`, `email`, `website`, `opt_out_url`, `region`, `category`, `notes` und die optionalen `countries`, `language` und `search_url`): `delistd update` holt in jedem 3.x/4.x-Release die aktuelle Liste von `main`, das Format darf also nur optionale Felder hinzugewinnen. Eine `id` entspricht `[A-Za-z0-9][A-Za-z0-9._-]*` (die mitgelieferten sind kleingeschrieben); der Dateiname von Entwurf und Screenshot für eine ID mit Großbuchstaben ist die kleingeschriebene ID plus ein kurzer Hash. Ihre eigenen Listen in `options.broker_file` bleiben gültig.
 - **Feldnamen von `delistd export --format json`**: Felder dürfen hinzukommen, aber nie umbenannt oder entfernt werden. Werkzeuge, die den Nachweisbericht verarbeiten, können sich darauf verlassen. 1.3 fügte `pipeline_set_by` sowie die Antwort und den Pipeline-Wert `no_data_held` hinzu; jede Anfrage trägt `minimal` (ob das Schreiben mit `minimal_details` gesendet wurde; false für ältere Zeilen); Konsumenten sollten Werte ignorieren, die sie nicht kennen.
+- **`delistd mcp`**: die Namen, Argumente und Ergebnisse der Tools sowie die Unterbefehle `approve`/`pending`. Neue Tools, optionale Argumente und Ergebnisfelder können hinzukommen.
 
 ## Nicht abgedeckt: kann sich in jedem Release ändern
 
 - Die Weboberfläche: ihre Seiten, Routen, HTMX-Endpunkte und ihr Layout. Sie ist eine lokale Oberfläche, keine API.
 - Menschenlesbare CLI-Ausgabe: Tabellen, Emoji und Formulierungen. Nutzen Sie `export --format json` für alles, was maschinell gelesen wird.
 - Der Wortlaut der Vorlagen für Löschanfragen und Beschwerdeschreiben samt ihrer Übersetzungen sowie der übersetzte Text der Weboberfläche. Er wird verbessert, wenn uns Broker-Antworten zeigen, was funktioniert.
-- `delistd mcp` (der MCP-Server, seine Tool-Namen und Argumente sowie seine Unterbefehle `approve`/`pending`). Er ist experimentell und liegt außerhalb des Stabilitätsversprechens, bis er hier aufgenommen wird.
 - Der Inhalt der Broker-Listen, von `data/social.yaml` (die Checkliste zur Kontolöschung), von `data/authorities.yaml` und der Mail-Anbieter-Voreinstellungen in der Einrichtung. Voreinstellungen füllen nur Felder vor, eine geänderte Voreinstellung verändert also nie eine gespeicherte Konfiguration.
 - Versteckte Befehle, etwa `guides`, der Seitengenerator der Projektwebsite.
 - Go-Pakete unter `internal/`. Delistd ist ein Programm, keine Bibliothek.
