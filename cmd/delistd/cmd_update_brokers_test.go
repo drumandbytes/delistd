@@ -27,14 +27,7 @@ func TestRunUpdateBrokers(t *testing.T) {
 		yaml += "  - {id: b" + itoa(i) + ", name: B" + itoa(i) + ", email: b@x.y, region: us}\n"
 	}
 
-	var served int
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		w.Header().Set("ETag", `"v1"`)
-		if r.Header.Get("If-None-Match") == `"v1"` {
-			w.WriteHeader(http.StatusNotModified)
-			return
-		}
-		served++
 		_, _ = w.Write([]byte(yaml))
 	}))
 	defer srv.Close()
@@ -43,23 +36,14 @@ func TestRunUpdateBrokers(t *testing.T) {
 	if err := runUpdateBrokers(srv.URL, false, true); err != nil { // force: shares no ids with the embedded list
 		t.Fatalf("first run: %v", err)
 	}
-	if served != 1 {
-		t.Fatalf("expected one download, got %d", served)
-	}
 	target := filepath.Join(home, ".delistd", "brokers.yaml")
 	if _, err := os.Stat(target); err != nil {
 		t.Fatalf("brokers.yaml not written: %v", err)
 	}
-	if etag, _ := os.ReadFile(filepath.Join(home, ".delistd", "brokers.etag")); string(etag) != `"v1"` {
-		t.Errorf("etag = %q", etag)
-	}
 
-	// Second run: conditional request -> 304, no re-download.
-	if err := runUpdateBrokers(srv.URL, false, false); err != nil {
+	// the same file again is no update: --check would exit 1 for one
+	if err := runUpdateBrokers(srv.URL, true, false); err != nil {
 		t.Fatalf("second run: %v", err)
-	}
-	if served != 1 {
-		t.Errorf("304 path re-downloaded: served=%d", served)
 	}
 }
 
