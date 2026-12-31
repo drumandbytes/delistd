@@ -15793,11 +15793,12 @@ brokers:
       notes: 'Address published at https://www.simpli.fi/website-privacy-policy (2026-12-22). Listed on the DAA participating-companies page; ad-tech, so a request may match only cookie or device IDs. On the IAB vendor list. Address kept (2026-12-29): its services policy lists email and postal addresses among the data on ad users and takes requests at this address.'
     - id: sonobi
       name: Sonobi
-      email: privacy@sonobi.com
+      email: ""
       website: https://www.sonobi.com/
+      opt_out_url: https://optout.aboutads.info/
       region: global
       category: marketing
-      notes: 'Address published at https://sonobi.com/privacy-policy-to-california-residents/ (2026-12-22). Listed on the DAA participating-companies page; ad-tech, so a request may match only cookie or device IDs. Region global 2026-12-23: the policy gives EU or UK residents data rights ((i.e.,). Address kept (2026-12-28): its policy says it may obtain email addresses from client sites and apps.'
+      notes: 'Address published at https://sonobi.com/privacy-policy-to-california-residents/ (2026-12-22). Listed on the DAA participating-companies page; ad-tech, so a request may match only cookie or device IDs. Region global 2026-12-23: the policy gives EU or UK residents data rights ((i.e.,). Address kept (2026-12-28): its policy says it may obtain email addresses from client sites and apps. Email cleared (2026-12-31): privacy@sonobi.com bounced (550 5.2.1, account inactive, issue #592), though https://sonobi.com/privacy-policy/ still names it. The opt-out link is the portal that policy names; it covers ad cookies in the browser, not deletion. The policy also gives privacy@analyticpartners.com for marketing opt-outs, but that is another company''s domain, so do not use it.'
     - id: steelhouse
       name: MNTN (SteelHouse)
       email: ""
