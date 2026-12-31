@@ -50,6 +50,17 @@ Splitting the data into its own package, updated separately from the tool, is a 
 
 Brokers other lists have and `brokers.yaml` does not: [broker-leads.md](broker-leads.md). Registry coverage is already close to complete (California checked against the live registry on 2026-12-21: no gaps; Oregon and Texas rows remain unchecked).
 
+## 7. Say exactly why a reply was held as unverified
+
+A held reply only says "no passing DMARC/DKIM", which covers several different situations. Naming the one that applies tells the user what to fix, and would have made issue #572 (iCloud) quick to diagnose. It would also show if iCloud changes its header order, which Apple does not document.
+
+- Causes to tell apart: no `Authentication-Results` header; a header whose authserv-id is not trusted (name the id and point to `inbox.auth_server_id`); an iCloud block that is incomplete or out of order; a trusted header where neither DMARC nor DKIM passed.
+- Put it in the reason already stored with a held reply (`markUnverified` in `internal/inbox/verify.go`), so it needs no new setting or column.
+- The id comes from the email. Show it only if it looks like a hostname, and cap its length.
+- Check first: whether the reason text goes through the web UI's translations.
+- Left out: a debug flag (it only helps if it was on beforehand, and pasted logs could expose addresses), and a record of how accepted replies were verified, which probably needs a new column.
+- Size: small. A candidate for 4.0.
+
 ## Not doing
 
 Star-request copy and upsell text in the README; a multi-backend mail layer beyond what exists (Outlook OAuth, app passwords); a second MCP server (`delistd mcp` covers it).
