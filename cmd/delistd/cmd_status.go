@@ -11,27 +11,6 @@ import (
 	"github.com/spf13/cobra"
 )
 
-// statusCmd is the pre-3.9 name of `pipeline` totals plus `pipeline requests`.
-func statusCmd() *cobra.Command {
-	cmd := &cobra.Command{
-		Use:   "status",
-		Short: "Show removal request history and statistics",
-		Long:  "Display recent removal requests and overall statistics.",
-	}
-	limit := requestLimitFlag(cmd)
-	cmd.RunE = func(cmd *cobra.Command, args []string) error {
-		return withProfileStore(func(cfg *config.Config, profileID string, store *history.Store) error {
-			fmt.Println("📊 Delistd Statistics")
-			printProfileHeader(cfg, profileID)
-			if err := printRequestTotals(store, profileID); err != nil {
-				return err
-			}
-			return printRecentRequests(store, profileID, *limit)
-		})
-	}
-	return cmd
-}
-
 func pipelineRequestsCmd() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "requests",

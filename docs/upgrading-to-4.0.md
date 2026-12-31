@@ -73,3 +73,18 @@ If an empty `~/.delistd` already exists, move the contents into it instead. If y
 ## Passwords stored before 2.3
 
 Mail passwords saved under the Eraser name were sealed with a different key. 3.x re-seals them the first time it loads the config, except when the file is read-only or protected by a passphrase. 4.0 cannot open one that was never re-sealed: it warns that it can't decrypt the password. Enter it again in Settings or with `delistd init`.
+
+## Old command names
+
+The names from before 3.9 are gone. Typing one gives an "unknown command" error that suggests the new group. Change them in scripts and cron jobs:
+
+| Removed | Use instead |
+|---|---|
+| `delistd update-brokers` | `delistd update` |
+| `delistd list-brokers` | `delistd brokers list` |
+| `delistd add-broker` | `delistd brokers add` |
+| `delistd mark-bounced <id>` | `delistd bounces mark <id>` |
+| `delistd cleanup-bounces` | `delistd bounces clear` |
+| `delistd status` | `delistd pipeline` for the totals, `delistd pipeline requests` for the recent requests |
+
+The flags are the same. `delistd schedule status`, `audit-brokers` and `validate-brokers` are not affected.

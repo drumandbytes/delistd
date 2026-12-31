@@ -27,7 +27,7 @@ Read the doc relevant to what you're touching rather than everything up front.
 - [docs/assurance-case.md](docs/assurance-case.md): the threat model, trust boundaries and design argument behind security.md. Update its threat table when a check on untrusted input is added, changed or removed.
 - [docs/stability.md](docs/stability.md): what a major version promises not to break (config keys, CLI flags, `history.db`, `brokers.yaml`, export JSON). Check before renaming or removing any of them.
 - [docs/ideas.md](docs/ideas.md): parked ideas with size and first checks (form preflight, reply answers, plus-addressing, SSO). [docs/broker-leads.md](docs/broker-leads.md): unverified broker leads to check before adding.
-- [docs/upgrading-to-3.0.md](docs/upgrading-to-3.0.md): what 3.0 removed and what to change.
+- [docs/upgrading-to-3.0.md](docs/upgrading-to-3.0.md) and [docs/upgrading-to-4.0.md](docs/upgrading-to-4.0.md): what each major release removed and what to change.
 
 ## Quick Start
 

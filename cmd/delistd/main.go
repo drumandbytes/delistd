@@ -115,7 +115,6 @@ SMTP provider (Gmail, Proton Mail Bridge, Fastmail and others).`,
 	} {
 		rootCmd.AddCommand(build())
 	}
-	addRenamedCommands(rootCmd)
 	return rootCmd
 }
 
