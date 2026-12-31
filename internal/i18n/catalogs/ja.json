@@ -654,6 +654,7 @@
  "Setup progress": "セットアップの進捗",
  "Show": "表示",
  "Show excluded": "除外分を表示",
+ "Show more": "さらに表示",
  "Show the routes for": "経路を表示する対象:",
  "Show which brokers Mark all shown as sent would record. Nothing is saved.": "「表示中のすべてを送信済みにする」で記録されるブローカーを表示します。何も保存されません。",
  "Show who Send to All would email now. Nothing is sent and nothing is saved.": "「すべてに送信」で今すぐメールが送信される宛先を表示します。何も送信されず、何も保存されません。",

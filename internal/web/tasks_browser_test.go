@@ -5,6 +5,7 @@ package web
 
 import (
 	"context"
+	"fmt"
 	"net/http/httptest"
 	"os"
 	"testing"
@@ -56,6 +57,58 @@ func TestTasksPageRefreshesInRealBrowser(t *testing.T) {
 		t.Fatal(err)
 	}
 	run(chromedp.Click(`#items-list button[hx-post]`), chromedp.WaitVisible(`#empty-state`))
+}
+
+// "Show more" belongs to the chosen filter, and pressing it keeps that filter.
+func TestTasksShowMoreInRealBrowser(t *testing.T) {
+	s := smokeServer(t)
+	cfg := *s.getConfig()
+	answered := true
+	cfg.Social.Enabled = &answered
+	s.config.Store(&cfg)
+	add := func(n int, kind history.TaskType) {
+		for i := range n {
+			if err := s.historyStore.AddPendingTask(&history.PendingTask{ProfileID: "default", BrokerID: fmt.Sprintf("%s-%d", kind, i), BrokerName: "Broker", TaskType: kind, FormURL: "https://x.example/f"}); err != nil {
+				t.Fatal(err)
+			}
+		}
+	}
+	add(taskPageSize+5, history.TaskCaptcha)
+	add(1, history.TaskManualForm)
+	srv := httptest.NewServer(s.setupRouter())
+	defer srv.Close()
+	ctx, cancel := context.WithTimeout(startChrome(t), 90*time.Second)
+	defer cancel()
+
+	// the state is read as "visible captcha rows, visible other rows, button shown"
+	const state = `(() => {
+		const seen = [...document.querySelectorAll('.action-item:not(.hidden)')];
+		const more = document.querySelector('#more-items:not(.hidden)');
+		return [seen.filter((e) => e.dataset.type === 'captcha').length, seen.filter((e) => e.dataset.type !== 'captcha').length > 0, more !== null].join();
+	})()`
+	pick := func(filter string) string {
+		return `document.querySelector('.filter-btn[data-filter="` + filter + `"]').click(), ` + state
+	}
+	if err := chromedp.Do(ctx, chromedp.Navigate(srv.URL+"/tasks"), chromedp.WaitVisible(`#more-items button`)); err != nil {
+		t.Fatal(err)
+	}
+	for _, c := range []struct{ name, js, want string }{
+		{"all", state, "50,true,true"},
+		{"form", pick("form"), "0,true,false"},
+		{"completed", pick("completed"), "0,false,false"},
+		{"captcha", pick("captcha"), "50,false,true"},
+	} {
+		if got, err := chromedp.Run(ctx, chromedp.Evaluate[string](c.js)); err != nil || got != c.want {
+			t.Fatalf("%s: %q, want %q (%v)", c.name, got, c.want, err)
+		}
+	}
+	more := `new Promise((done) => {
+		document.body.addEventListener('htmx:afterSettle', () => setTimeout(() => done(` + state + `), 0), {once: true});
+		document.querySelector('#more-items button').click();
+	})`
+	if got, err := chromedp.Run(ctx, chromedp.Evaluate[string](more, chromedp.EvalAwaitPromise)); err != nil || got != "55,false,false" {
+		t.Fatalf("after Show more: %q, want all 55 captchas, still filtered, no button (%v)", got, err)
+	}
 }
 
 // startChrome returns a context with Chrome already attached. A missing Chrome

@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"html/template"
 	"net/http"
+	"strings"
 
 	"github.com/drumandbytes/delistd/internal/history"
 	"github.com/go-chi/chi/v5"
@@ -109,12 +110,17 @@ func (s *Server) handleTasks(w http.ResponseWriter, r *http.Request) {
 	}
 
 	items, hasPending := buildActionItems(forms, actions.Tasks, actions.Reviews, completedList)
+	limit := rowLimit(r, taskPageSize)
+	items, cut := limitItems(items, limit)
 	completedCount := completedTasks + filled
 	s.renderWithCSRF(w, r, "tasks.html", map[string]interface{}{
 		"Title":      "Action Needed",
 		"HowTo":      taskHowTo,
 		"Items":      items,
 		"HasPending": hasPending,
+		"Limit":      limit,
+		"PageSize":   taskPageSize,
+		"Cut":        strings.Join(cut, " "),
 		"Figures": []taskFigure{
 			{"Total Action Items", actions.Total(), ""},
 			{"Forms to Fill", actions.FormsToFill(), "form"},

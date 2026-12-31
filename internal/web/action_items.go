@@ -149,6 +149,35 @@ func finishedItem(typ, title, what string) actionItem {
 		Lines: []itemLine{{lineMuted, what, ""}}, Done: true}
 }
 
+// taskPageSize is how many rows of each filter the page renders at first; the
+// filters work in the browser, so every one needs its own rows there.
+const taskPageSize = 50
+
+// filterKey is the filter button that shows the row.
+func (i actionItem) filterKey() string {
+	if i.Hidden() {
+		return "completed"
+	}
+	return i.Type
+}
+
+// limitItems keeps the first limit rows of each filter. cut names the filters
+// that have more.
+func limitItems(items []actionItem, limit int) (shown []actionItem, cut []string) {
+	n := map[string]int{}
+	for _, it := range items {
+		key := it.filterKey()
+		n[key]++
+		switch {
+		case n[key] <= limit:
+			shown = append(shown, it)
+		case n[key] == limit+1:
+			cut = append(cut, key)
+		}
+	}
+	return shown, cut
+}
+
 // buildActionItems lists the page's rows in display order: pending forms,
 // tasks, reviews, then the finished ones that stay hidden until the Completed
 // filter is chosen. pending says whether any visible row exists.

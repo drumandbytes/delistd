@@ -1,0 +1,11 @@
+{{- /* Copyright the Delistd contributors. SPDX-License-Identifier: MIT */ -}}
+{{if gt .Pages 1}}
+<nav class="mt-6 pipeline-pagination" aria-label="Results pages">
+    <span class="note">Showing {{.Start}}–{{.End}} of {{.Total}}</span>
+    <div class="flex gap-3 items-center">
+        {{if .PreviousURL}}<a href="{{.PreviousURL}}" class="btn btn-secondary" rel="prev">Previous</a>{{end}}
+        <span class="note-xs">Page {{.Page}} of {{.Pages}}</span>
+        {{if .NextURL}}<a href="{{.NextURL}}" class="btn btn-secondary" rel="next">Next</a>{{end}}
+    </div>
+</nav>
+{{end}}

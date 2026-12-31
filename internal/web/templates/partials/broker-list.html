@@ -98,7 +98,7 @@
         hx-get="/api/brokers" hx-target="#broker-list" hx-swap="innerHTML"
         hx-vals='{"limit": {{add .Limit 50}}}'
         hx-include="#broker-filters">
-        Show {{if gt (sub .Filtered (len .Brokers)) 50}}50{{else}}{{sub .Filtered (len .Brokers)}}{{end}} more
+        Show more
     </button>
 </div>
 {{end}}

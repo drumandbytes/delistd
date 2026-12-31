@@ -49,9 +49,20 @@ func scanRecord(row scanner) (*Record, error) {
 
 // GetRecentRequests returns the newest requests of a profile, at most limit.
 func (s *Store) GetRecentRequests(profileID string, limit int) ([]Record, error) {
+	return s.RequestPage(profileID, "", limit, 0)
+}
+
+// RequestPage returns one page of a profile's requests, newest first,
+// optionally only those with one status.
+func (s *Store) RequestPage(profileID string, status Status, limit, offset int) ([]Record, error) {
+	where, args := "profile_id = ?", []any{normalizeProfileID(profileID)}
+	if status != "" {
+		where += " AND status = ?"
+		args = append(args, string(status))
+	}
 	rows, err := s.query(`
 		SELECT id, profile_id, broker_id, broker_name, email, template, status, message_id, error, sent_at, created_at, sent_method
-		FROM removal_requests WHERE profile_id = ? ORDER BY sent_at DESC, id DESC LIMIT ?`, normalizeProfileID(profileID), limit)
+		FROM removal_requests WHERE `+where+` ORDER BY sent_at DESC, id DESC LIMIT ? OFFSET ?`, append(args, limit, offset)...)
 	if err != nil {
 		return nil, fmt.Errorf("failed to query records: %w", err)
 	}

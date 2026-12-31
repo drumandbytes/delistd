@@ -75,5 +75,5 @@ The language picker is in the footer on every page. There is also `/healthz` for
 | `auto --every` | CLI only | A custom foreground-loop interval. The web UI offers the intervals that divide a day (`schedule.interval_hours`) |
 | `send --list` | CLI only | A one-run list override. Settings (`options.broker_list`) gives the same capability |
 | `listed --format json` | CLI only | Machine-readable form of the same list; the Brokers page is the readable one |
-| `pipeline requests --limit` | CLI only | The History page shows the newest 1000 requests, the export holds the whole history |
+| `pipeline requests --limit` | CLI only | The History page pages through every request, 50 at a time |
 | The CLI's own output language | CLI only | English only; letters follow the broker's and the authority's language on both surfaces |

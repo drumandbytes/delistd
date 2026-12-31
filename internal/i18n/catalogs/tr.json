@@ -654,6 +654,7 @@
  "Setup progress": "Kurulum ilerlemesi",
  "Show": "Gösterin",
  "Show excluded": "Hariç tutulanları gösterin",
+ "Show more": "Daha fazla göster",
  "Show the routes for": "Şunun için yolları gösterin",
  "Show which brokers Mark all shown as sent would record. Nothing is saved.": "Gösterilenlerin tümünü gönderildi olarak işaretleyin işleminin hangi aracıları kaydedeceğini gösterir. Hiçbir şey kaydedilmez.",
  "Show who Send to All would email now. Nothing is sent and nothing is saved.": "Tümüne Gönderin işleminin şimdi kime e-posta göndereceğini gösterir. Hiçbir şey gönderilmez ve hiçbir şey kaydedilmez.",
