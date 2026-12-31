@@ -3177,13 +3177,6 @@ brokers:
       opt_out_url: https://m1-data.com/unsubscribe/
       region: us
       category: marketing
-    - id: machintel
-      name: Machintel Inc.
-      email: privacy@machintel.com
-      website: https://www.machintel.com/
-      region: global
-      category: marketing
-      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights (https://machintel.com/privacy-and-security-trust-center/).'
     - id: madhive
       name: Madhive, Inc.
       email: ""
