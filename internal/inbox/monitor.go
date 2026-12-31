@@ -120,9 +120,10 @@ type Email struct {
 	MessageID  string
 	InReplyTo  string   // the Message-ID this mail answers
 	References []string // Message-IDs of the thread so far
-	// AuthResults is the inbox server's own Authentication-Results header;
-	// empty when it adds none or its authserv-id is not trusted (a sender can
-	// write one too). See trustedAuthResults and Authenticated.
+	// AuthResults is what the inbox server itself wrote in
+	// Authentication-Results; empty when it adds none or its authserv-id is not
+	// trusted (a sender can write one too). See receiverAuthResults and
+	// Authenticated.
 	AuthResults string
 	// QuotedIDs are Message-ID headers found in an attached original (bounces).
 	QuotedIDs  []string

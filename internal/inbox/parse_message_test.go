@@ -135,7 +135,8 @@ func TestTrustedAuthResults(t *testing.T) {
 		{"fastmail unlisted", "imap.fastmail.com", "", "mx5.messagingengine.com; dkim=pass", false},
 		{"fastmail with auth_server_id", "imap.fastmail.com", "messagingengine.com", "mx5.messagingengine.com; dkim=pass", true},
 		{"outlook with an unknown id", "outlook.office365.com", "", "spf.protection.outlook.com; dmarc=pass", false},
-		{"icloud not allowlisted", "imap.mail.me.com", "", "mx.icloud.com; dmarc=pass", false},
+		{"icloud", "imap.mail.me.com", "", "dmarc.icloud.com; dmarc=pass", true},
+		{"icloud id on another host", "imap.host.example", "", "dmarc.icloud.com; dmarc=pass", false},
 		{"yahoo", "imap.mail.yahoo.com", "", "mta1310.mail.bf1.yahoo.com; dkim=pass", true},
 		{"outlook without id", "outlook.office365.com", "", "spf=pass smtp.mailfrom=x; dmarc=pass", true},
 		{"override", "imap.host.example", "relay.other.example", "relay.other.example; dmarc=pass", true},
@@ -145,6 +146,41 @@ func TestTrustedAuthResults(t *testing.T) {
 		got := trustedAuthResults(config.InboxConfig{Server: tc.server, AuthServerID: tc.authID}, tc.value) != ""
 		if got != tc.want {
 			t.Errorf("%s: trusted = %v, want %v", tc.name, got, tc.want)
+		}
+	}
+}
+
+func TestReceiverAuthResults(t *testing.T) {
+	const (
+		bimi, arc = "bimi.icloud.com; bimi=none", "arc.icloud.com; arc=none"
+		dmarcOK   = "dmarc.icloud.com; dmarc=pass header.from=acme.example"
+		dmarcNone = "dmarc.icloud.com; dmarc=none header.from=acme.example"
+		dkimOK    = "dkim-verifier.icloud.com; dkim=pass (2048-bit key) header.d=acme.example header.i=@acme.example"
+		dkimNone  = "dkim-verifier.icloud.com; dkim=none"
+		spf       = "spf.icloud.com; spf=pass smtp.mailfrom=acme.example"
+	)
+	for _, tc := range []struct {
+		name, server, authID string
+		values               []string
+		want                 bool
+	}{
+		{"icloud dmarc", "imap.mail.me.com", "", []string{bimi, arc, dmarcOK, dkimNone, spf}, true},
+		{"icloud dkim", "imap.mail.me.com", "", []string{bimi, arc, dmarcNone, dkimOK, spf}, true},
+		{"icloud with auth_server_id", "imap.mail.me.com", "icloud.com", []string{bimi, arc, dmarcOK, dkimOK, spf}, true},
+		{"icloud nothing passes", "imap.mail.me.com", "", []string{bimi, arc, dmarcNone, dkimNone, spf}, false},
+		{"icloud forged below the block", "imap.mail.me.com", "", []string{bimi, arc, dmarcNone, dkimNone, spf, dmarcOK}, false},
+		{"icloud forged dkim on an unsigned mail", "imap.mail.me.com", "", []string{bimi, arc, dmarcNone, spf, dkimOK}, false},
+		{"icloud forged repeat without spf", "imap.mail.me.com", "", []string{bimi, arc, dmarcNone, dmarcOK}, false},
+		{"icloud forged unknown icloud.com id without spf", "imap.mail.me.com", "", []string{bimi, arc, dmarcNone, dkimNone, "x.icloud.com; dmarc=pass"}, false},
+		{"icloud forged repeat with a version", "imap.mail.me.com", "", []string{bimi, arc, dmarcNone, "dmarc.icloud.com 1; dmarc=pass"}, false},
+		{"icloud forged below an untrusted id", "imap.mail.me.com", "", []string{bimi, "mx.evil.example; dmarc=pass", dmarcOK}, false},
+		{"gmail forged second header", "imap.gmail.com", "", []string{"mx.google.com; spf=pass", "mx.google.com; dmarc=pass"}, false},
+		{"self-hosted forged second header", "imap.host.example", "mx.host.example", []string{"mx.host.example; dmarc=fail", "mx.host.example; dmarc=pass"}, false},
+		{"none", "imap.mail.me.com", "", nil, false},
+	} {
+		e := &Email{FromDomain: "acme.example", AuthResults: receiverAuthResults(config.InboxConfig{Server: tc.server, AuthServerID: tc.authID}, tc.values)}
+		if got := e.Authenticated(); got != tc.want {
+			t.Errorf("%s: authenticated = %v, want %v (read %q)", tc.name, got, tc.want, e.AuthResults)
 		}
 	}
 }
@@ -165,6 +201,9 @@ func TestParseMessageIgnoresForgedAuthResults(t *testing.T) {
 	}
 	if e := arrive("imap.host.example", "Authentication-Results: mx.host.example; dmarc=pass"); !e.Authenticated() {
 		t.Errorf("own server's header ignored: %q", e.AuthResults)
+	}
+	if e := arrive("imap.mail.me.com", "Authentication-Results: bimi.icloud.com; bimi=none\r\nAuthentication-Results: dmarc.icloud.com; dmarc=pass header.from=broker.example"); !e.Authenticated() {
+		t.Errorf("iCloud's second header ignored: %q", e.AuthResults)
 	}
 }
 

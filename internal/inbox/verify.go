@@ -59,13 +59,49 @@ var providerAuthIDs = []struct{ hosts, ids []string }{
 	// No vendor doc publishes these ids; google.com is from real headers quoted by
 	// third parties (mx.google.com). Fastmail: no first-party source, so no entry.
 	{[]string{"gmail.com", "googlemail.com", "google.com"}, []string{"google.com"}},
-	// mtaNNNN.mail.<dc>.yahoo.com from public mailing-list archives. AOL, iCloud,
+	// mtaNNNN.mail.<dc>.yahoo.com from public mailing-list archives. AOL,
 	// Fastmail, Proton and consumer Outlook: no verifiable id, so no entry; set
-	// inbox.auth_server_id. (aol.com/me.com hosts still match their own domain.)
+	// inbox.auth_server_id. (aol.com hosts still match their own domain.)
 	{[]string{"yahoo.com", "ymail.com"}, []string{"yahoo.com"}},
+	// See receiverAuthResults.
+	{icloudHosts, []string{"icloud.com"}},
 }
 
+var (
+	icloudHosts   = []string{"me.com", "icloud.com", "mac.com"}
+	icloudAuthIDs = []string{"bimi.icloud.com", "arc.icloud.com", "dmarc.icloud.com", "dkim-verifier.icloud.com", "spf.icloud.com"} // top to bottom
+)
+
 func hostIs(host, suffix string) bool { return host == suffix || strings.HasSuffix(host, "."+suffix) }
+
+// receiverAuthResults returns the results the inbox server itself wrote. It
+// prepends them, so only the topmost value is read: a sender can put a trusted
+// id on the ones below.
+//
+// iCloud writes one header per check (issue #572, no Apple doc), so there the
+// known ids are read in that order, each once. Anything else ends the block.
+func receiverAuthResults(cfg config.InboxConfig, values []string) string {
+	if len(values) == 0 {
+		return ""
+	}
+	host := strings.ToLower(strings.TrimSpace(cfg.Server))
+	if !slices.ContainsFunc(icloudHosts, func(h string) bool { return hostIs(host, h) }) {
+		return trustedAuthResults(cfg, values[0])
+	}
+	var block []string
+	left := icloudAuthIDs
+	for _, v := range values {
+		v = trustedAuthResults(cfg, v)
+		id, _, _ := strings.Cut(strings.ToLower(v), ";")
+		i := slices.Index(left, strings.TrimSpace(id))
+		if i < 0 {
+			break
+		}
+		left = left[i+1:]
+		block = append(block, v)
+	}
+	return strings.Join(block, "; ")
+}
 
 // trustedAuthResults returns the Authentication-Results value when the inbox
 // server wrote it, else "". The header is believed only when its authserv-id
