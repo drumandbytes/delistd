@@ -1,5 +1,14 @@
 # Changelog
 
+## [3.10.4](https://github.com/drumandbytes/delistd/compare/v3.10.3...v3.10.4) (2026-12-31)
+
+
+### Bug Fixes
+
+* **brokers:** note that the Clodura.AI web form needs a recheck ([edc1822](https://github.com/drumandbytes/delistd/commit/edc1822843654ad245f6db8bc90db3c3aa102fb1)), refs [#598](https://github.com/drumandbytes/delistd/issues/598)
+* **brokers:** stop emailing Sonobi, whose privacy mailbox is inactive ([d1b25a2](https://github.com/drumandbytes/delistd/commit/d1b25a25e0b2db525734d52804b5b0b7d062fc5c)), refs [#592](https://github.com/drumandbytes/delistd/issues/592)
+* **brokers:** update the Firmen-Radar privacy address ([5a03426](https://github.com/drumandbytes/delistd/commit/5a034264b051ae45aed12ed7100f1c233786a59f)), refs [#593](https://github.com/drumandbytes/delistd/issues/593)
+
 ## [3.10.3](https://github.com/drumandbytes/delistd/compare/v3.10.2...v3.10.3) (2026-12-31)
 
 
