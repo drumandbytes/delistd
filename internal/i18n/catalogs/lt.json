@@ -858,7 +858,6 @@
  "{},{}+ Data Brokers": "{} {}+ duomenų tarpininkų",
  "· {} hidden - they only handle countries other than <a/>": "· paslėpta: {} - jie tvarko tik kitas šalis nei <a/>",
  "← Back to Action Needed": "← Atgal į Reikia veiksmų",
- "An OS schedule installed under the old Eraser name is still set up, but the <a/> command is gone in {}.{}, so it no longer runs. Use <b>Schedule with my OS</b> below to replace it. Delistd {}.{} stops detecting it.": "Operacinės sistemos tvarkaraštis, įdiegtas pagal seną pavadinimą Eraser, vis dar nustatytas, bet komanda <a/> pašalinta versijoje {}.{}, todėl jis nebeveikia. Naudokite <b>Planuoti per mano OS</b> žemiau, kad jį pakeistumėte. Delistd {}.{} jo nebeaptiks.",
  "Your data is in <a/>. Delistd {}.{} only looks in <b/>, so move it before upgrading: <c/>": "Jūsų duomenys yra <a/>. Delistd {}.{} ieško tik <b/>, todėl prieš atnaujindami juos perkelkite: <c/>",
  "(what you marked when you searched a broker yourself)": "(ką pažymėjote, kai patys ieškojote pas tarpininką)",
  "all still-listed checks": "visi patikrinimai „vis dar įrašyta“",

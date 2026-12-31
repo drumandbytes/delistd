@@ -858,7 +858,6 @@
  "{},{}+ Data Brokers": "Yli {} {} tietovälittäjää",
  "· {} hidden - they only handle countries other than <a/>": "· {} piilotettu - ne käsittelevät vain muita maita kuin <a/>",
  "← Back to Action Needed": "← Takaisin kohtaan Toimia tarvitaan",
- "An OS schedule installed under the old Eraser name is still set up, but the <a/> command is gone in {}.{}, so it no longer runs. Use <b>Schedule with my OS</b> below to replace it. Delistd {}.{} stops detecting it.": "Vanhalla Eraser-nimellä asennettu käyttöjärjestelmän ajastus on yhä olemassa, mutta komentoa <a/> ei enää ole versiossa {}.{}, joten se ei enää suoritu. Korvaa se käyttämällä alla olevaa kohtaa <b>Ajasta käyttöjärjestelmälläni</b>. Delistd {}.{} ei enää tunnista sitä.",
  "Your data is in <a/>. Delistd {}.{} only looks in <b/>, so move it before upgrading: <c/>": "Tietonne ovat kansiossa <a/>. Delistd {}.{} etsii vain kansiosta <b/>, joten siirtäkää ne ennen päivitystä: <c/>",
  "(what you marked when you searched a broker yourself)": "(mitä merkitsit, kun hait itse tietovälittäjän sivustolta)",
  "all still-listed checks": "kaikki ”edelleen listattu” -tarkistukset",

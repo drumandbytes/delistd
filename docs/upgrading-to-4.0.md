@@ -20,3 +20,42 @@ delistd config set options.regions ""
 ```
 
 Requests already sent stay in your history. `--region` on the command line does not change: it has always been an exact filter.
+
+## 1.x config files
+
+4.0 does not convert a `config.yaml` written by 1.x. It recognises one by its top-level `profile:` block, stops with a message and leaves the file alone. To convert it, either load it once with any 3.x release (run a command that sends or reads mail, or open the web UI), or edit it yourself:
+
+```yaml
+# 1.x
+profile:
+  first_name: Jane
+  last_name: Doe
+```
+
+```yaml
+# 2.x and later
+profiles:
+  - id: default
+    first_name: Jane
+    last_name: Doe
+```
+
+Keep `id: default`: your history is stored under it.
+
+A country written as a name (`country: Germany`) still works. Delistd reads it as the ISO code and writes the code the next time it saves the file.
+
+A mail password written into the file in plain text is still encrypted on the next load. The backup it leaves is now called `config.yaml.bak`. An existing `config.yaml.1x.bak` is not used by anything; you can delete it.
+
+## A schedule installed under the Eraser name
+
+Before 2.4 the OS schedule ran the `eraser` command, which has been gone since 3.0. 4.0 no longer looks for such a job, and `delistd schedule install` and `remove` no longer clean it up. If you still have one, remove it by hand and run `delistd schedule install`:
+
+```bash
+# macOS
+launchctl bootout gui/$(id -u)/com.drumandbytes.eraser.auto
+rm ~/Library/LaunchAgents/com.drumandbytes.eraser.auto.plist
+
+# Linux
+systemctl --user disable --now eraser-auto.timer
+rm ~/.config/systemd/user/eraser-auto.timer ~/.config/systemd/user/eraser-auto.service
+```

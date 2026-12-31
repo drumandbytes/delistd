@@ -858,7 +858,6 @@
  "{},{}+ Data Brokers": "{} {}+ datameglere",
  "· {} hidden - they only handle countries other than <a/>": "· {} skjult – de håndterer bare andre land enn <a/>",
  "← Back to Action Needed": "← Tilbake til Handling kreves",
- "An OS schedule installed under the old Eraser name is still set up, but the <a/> command is gone in {}.{}, so it no longer runs. Use <b>Schedule with my OS</b> below to replace it. Delistd {}.{} stops detecting it.": "En OS-tidsplan som ble installert under det gamle navnet Eraser er fortsatt satt opp, men kommandoen <a/> er borte i {}.{}, så den kjører ikke lenger. Bruk <b>Planlegg med operativsystemet mitt</b> nedenfor for å erstatte den. Delistd {}.{} oppdager det ikke lenger.",
  "Your data is in <a/>. Delistd {}.{} only looks in <b/>, so move it before upgrading: <c/>": "Dataene dine ligger i <a/>. Delistd {}.{} ser bare i <b/>, så flytt dem før du oppgraderer: <c/>",
  "(what you marked when you searched a broker yourself)": "(det du markerte da du selv søkte hos en megler)",
  "all still-listed checks": "alle sjekker av «fortsatt oppført»",

@@ -858,7 +858,6 @@
  "{},{}+ Data Brokers": "{}.{}+ Veri Aracısı",
  "· {} hidden - they only handle countries other than <a/>": "· {} gizli – yalnızca <a/> dışındaki ülkelerle ilgilenirler",
  "← Back to Action Needed": "← Eylem Gerekli'ye Dönün",
- "An OS schedule installed under the old Eraser name is still set up, but the <a/> command is gone in {}.{}, so it no longer runs. Use <b>Schedule with my OS</b> below to replace it. Delistd {}.{} stops detecting it.": "Eski Eraser adıyla kurulmuş bir işletim sistemi zamanlaması hâlâ duruyor, ancak <a/> komutu {}.{} sürümünde kaldırıldığı için artık çalışmıyor. Değiştirmek için aşağıdaki <b>İşletim sistemimle zamanlayın</b> seçeneğini kullanın. Delistd {}.{} bunu artık algılamaz.",
  "Your data is in <a/>. Delistd {}.{} only looks in <b/>, so move it before upgrading: <c/>": "Verileriniz <a/> içinde. Delistd {}.{} yalnızca <b/> içine bakar; bu yüzden yükseltmeden önce taşıyın: <c/>",
  "(what you marked when you searched a broker yourself)": "(bir aracıda kendiniz arama yaptığınızda işaretledikleriniz)",
  "all still-listed checks": "tüm “hâlâ listede” kontrolleri",

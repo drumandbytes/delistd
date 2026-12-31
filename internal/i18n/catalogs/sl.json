@@ -858,7 +858,6 @@
  "{},{}+ Data Brokers": "{}.{}+ posrednikov podatkov",
  "· {} hidden - they only handle countries other than <a/>": "· {} skritih – ne obravnavajo države <a/>, ampak samo druge",
  "← Back to Action Needed": "← Nazaj na Potrebno ukrepanje",
- "An OS schedule installed under the old Eraser name is still set up, but the <a/> command is gone in {}.{}, so it no longer runs. Use <b>Schedule with my OS</b> below to replace it. Delistd {}.{} stops detecting it.": "Razpored OS, nameščen pod starim imenom Eraser, je še vedno nastavljen, vendar ukaza <a/> v različici {}.{} ni več, zato se ne izvaja. Za zamenjavo uporabite <b>Razporedite z mojim OS</b> spodaj. Delistd {}.{} ga ne bo več zaznal.",
  "Your data is in <a/>. Delistd {}.{} only looks in <b/>, so move it before upgrading: <c/>": "Vaši podatki so v <a/>. Delistd {}.{} išče samo v <b/>, zato jih pred nadgradnjo premaknite: <c/>",
  "(what you marked when you searched a broker yourself)": "(kar ste označili, ko ste sami iskali pri posredniku)",
  "all still-listed checks": "vsa preverjanja »še vedno navedeno«",

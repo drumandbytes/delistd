@@ -30,10 +30,11 @@ func TestRunExportEndToEnd(t *testing.T) {
 `), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	if err := os.WriteFile(cfgPath, []byte(`profile:
-  first_name: Jane
-  last_name: Doe
-  email: jane@example.com
+	if err := os.WriteFile(cfgPath, []byte(`profiles:
+  - id: default
+    first_name: Jane
+    last_name: Doe
+    email: jane@example.com
 email:
   provider: smtp
   from: jane@example.com

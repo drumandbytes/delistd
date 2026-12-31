@@ -70,7 +70,6 @@
  "Also sends a GDPR access, erasure and objection letter to the AI companies in the list, such as OpenAI and Anthropic. The letter is in English. Tick this only if you have used their services or are worried about them. A sent letter cannot be recalled.",
  "Amazon SES (send only)",
  "An AI agent prepared these batches. Nothing is sent or opened until you approve one here, or run \u003ca/\u003e. Each approval works once, for {} minutes.",
- "An OS schedule installed under the old Eraser name is still set up, but the \u003ca/\u003e command is gone in {}.{}, so it no longer runs. Use \u003cb\u003eSchedule with my OS\u003c/b\u003e below to replace it. Delistd {}.{} stops detecting it.",
  "An extra gate on your stored mail passwords",
  "App password",
  "App, Bridge or SMTP password",

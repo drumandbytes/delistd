@@ -73,7 +73,7 @@ func TestPasswordsAreEncryptedOnDiskAndRoundTrip(t *testing.T) {
 	}
 }
 
-func TestPlaintextPasswordsMigrateAndBackupHasNone(t *testing.T) {
+func TestPlaintextPasswordsAreEncryptedAndBackupHasNone(t *testing.T) {
 	withMachineID(t, "machine-one")
 	p := writeCfg(t, secretCfg)
 	cfg, err := Load(p)
@@ -83,7 +83,7 @@ func TestPlaintextPasswordsMigrateAndBackupHasNone(t *testing.T) {
 	if cfg.Email.SMTP.Password != "shared-smtp-secret" || cfg.Profiles[0].Mail.Inbox.Password != "profile-imap-secret" {
 		t.Fatal("passwords must be usable in memory")
 	}
-	for name, path := range map[string]string{"config": p, "backup": p + ".1x.bak"} {
+	for name, path := range map[string]string{"config": p, "backup": p + ".bak"} {
 		raw, err := os.ReadFile(path)
 		if err != nil {
 			t.Fatalf("%s: %v", name, err)

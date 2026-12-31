@@ -105,10 +105,11 @@ func writeManualFixtures(t *testing.T) (cfgPath string) {
 `), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	if err := os.WriteFile(cfgPath, []byte(`profile:
-  first_name: Jane
-  last_name: Doe
-  email: jane@example.com
+	if err := os.WriteFile(cfgPath, []byte(`profiles:
+  - id: default
+    first_name: Jane
+    last_name: Doe
+    email: jane@example.com
 options:
   template: gdpr
   send_mode: manual
