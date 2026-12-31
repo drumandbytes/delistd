@@ -17,8 +17,9 @@ import (
 
 func brokersCmd() *cobra.Command {
 	cmd := &cobra.Command{
-		Use:   "brokers",
-		Short: "List the data brokers Delistd knows about, or add one",
+		Use:        "brokers",
+		SuggestFor: []string{"list-brokers", "add-broker"}, // names until 4.0
+		Short:      "List the data brokers Delistd knows about, or add one",
 	}
 	cmd.AddCommand(brokersListCmd(), brokersAddCmd())
 	return cmd

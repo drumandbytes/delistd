@@ -16,8 +16,9 @@ import (
 
 func bouncesCmd() *cobra.Command {
 	cmd := &cobra.Command{
-		Use:   "bounces",
-		Short: "Handle broker email addresses that bounced",
+		Use:        "bounces",
+		SuggestFor: []string{"mark-bounced", "cleanup-bounces"}, // names until 4.0
+		Short:      "Handle broker email addresses that bounced",
 	}
 	cmd.AddCommand(bouncesMarkCmd(), bouncesClearCmd())
 	return cmd

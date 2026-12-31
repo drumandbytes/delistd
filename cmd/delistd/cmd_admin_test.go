@@ -244,13 +244,6 @@ func TestStatusAndPipeline(t *testing.T) {
 	_ = store.AddPendingTask(&history.PendingTask{ProfileID: "default", BrokerID: "acme", BrokerName: "Acme Data", TaskType: history.TaskCaptcha, FormURL: "https://acme.example/form"})
 	_ = store.Close()
 
-	// the pre-3.9 name still prints the totals and the requests
-	old, err := e.run(t, "", "--profile", "default", "status", "--limit", "5")
-	if err != nil {
-		t.Fatal(err)
-	}
-	mustContain(t, old, "Profile: default", "Total requests: 2", "Acme Data (gdpr, manual)", "Error: smtp 550")
-
 	if _, err := e.run(t, "", "pipeline", "requests"); err == nil || !strings.Contains(err.Error(), "multiple profiles") {
 		t.Errorf("pipeline requests without --profile: %v", err)
 	}

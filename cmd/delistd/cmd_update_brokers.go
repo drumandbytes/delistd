@@ -20,8 +20,9 @@ func updateCmd() *cobra.Command {
 	)
 
 	cmd := &cobra.Command{
-		Use:   "update",
-		Short: "Fetch the latest broker list from the public repository",
+		Use:        "update",
+		SuggestFor: []string{"update-brokers"}, // names until 4.0
+		Short:      "Fetch the latest broker list from the public repository",
 		Long: `Download a fresh data/brokers.yaml from the public repo into
 ~/.delistd/brokers.yaml, which then takes precedence over the copy built into
 this binary. The request is conditional (If-None-Match): if nothing has

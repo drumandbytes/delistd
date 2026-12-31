@@ -13,9 +13,10 @@ import (
 
 func pipelineCmd() *cobra.Command {
 	cmd := &cobra.Command{
-		Use:   "pipeline",
-		Short: "Show pipeline status and statistics",
-		Long:  "Show how many requests were sent, the stage each broker is at, how replies were classified and what needs you.",
+		Use:        "pipeline",
+		SuggestFor: []string{"status"}, // names until 4.0
+		Short:      "Show pipeline status and statistics",
+		Long:       "Show how many requests were sent, the stage each broker is at, how replies were classified and what needs you.",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			return withProfileStore(runPipelineStatus)
 		},
