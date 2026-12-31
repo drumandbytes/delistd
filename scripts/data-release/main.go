@@ -30,13 +30,12 @@ import (
 	"github.com/drumandbytes/delistd/internal/dataset"
 )
 
-const usage = `usage: data-release <command> [flags]
+var errUsage = errors.New(`usage: data-release <command> [flags]
 
   sign       review what changed since the last release, sign it and publish it
   pending    list what a new release would change, as Markdown; print nothing when up to date
   keygen     make a key: the private key goes to stdout (pipe it to pbcopy), the public one to stderr
-  check-key  say whether the stored key is one Delistd trusts
-`
+  check-key  say whether the stored key is one Delistd trusts`)
 
 func main() {
 	if err := run(os.Args[1:], os.Stdin, os.Stdout, os.Stderr); err != nil {
@@ -47,7 +46,7 @@ func main() {
 
 func run(args []string, in io.Reader, out, errOut io.Writer) error {
 	if len(args) == 0 {
-		return errors.New(usage)
+		return errUsage
 	}
 	o := options{in: in, out: out, now: time.Now}
 	fs := flag.NewFlagSet(args[0], flag.ContinueOnError)
@@ -72,7 +71,7 @@ func run(args []string, in io.Reader, out, errOut io.Writer) error {
 	case "check-key":
 		return o.checkKey()
 	}
-	return errors.New(usage)
+	return errUsage
 }
 
 type options struct {
@@ -82,6 +81,8 @@ type options struct {
 	out io.Writer
 	now func() time.Time
 }
+
+func (o options) printf(format string, args ...any) { _, _ = fmt.Fprintf(o.out, format, args...) }
 
 func (o options) sign(ctx context.Context) error {
 	if o.ref == "origin/main" {
@@ -108,15 +109,15 @@ func (o options) sign(ctx context.Context) error {
 	prev, old, err := o.latest(ctx)
 	switch {
 	case errors.Is(err, dataset.ErrNoRelease):
-		fmt.Fprintln(o.out, "No earlier release found, so every entry counts as new.")
+		o.printf("No earlier release found, so every entry counts as new.\n")
 	case err != nil:
 		return fmt.Errorf("last release: %w", err)
 	case !m.IssuedAt.After(prev.IssuedAt) && o.revoke == "":
 		return fmt.Errorf("the last release is dated %s, which is not before now; check this computer's clock", prev.IssuedAt)
 	default:
-		fmt.Fprintf(o.out, "Last release: %s (%.12s)\n", prev.IssuedAt.Format(time.DateTime), prev.SourceCommit)
+		o.printf("Last release: %s (%.12s)\n", prev.IssuedAt.Format(time.DateTime), prev.SourceCommit)
 		if prev.SHA256 == files.Hash() && o.revoke == "" {
-			fmt.Fprintln(o.out, "Nothing changed since. Nothing to release.")
+			o.printf("Nothing changed since. Nothing to release.\n")
 			return nil
 		}
 	}
@@ -124,9 +125,9 @@ func (o options) sign(ctx context.Context) error {
 	if err != nil {
 		return err
 	}
-	review(o.out, m, changes)
+	o.review(m, changes)
 
-	fmt.Fprint(o.out, "\nSign and publish this? [y/N] ")
+	o.printf("\nSign and publish this? [y/N] ")
 	answer, _ := bufio.NewReader(o.in).ReadString('\n')
 	if strings.ToLower(strings.TrimSpace(answer)) != "y" {
 		return errors.New("not signed")
@@ -150,7 +151,7 @@ func (o options) sign(ctx context.Context) error {
 	if _, err := got.Open(bundle); err != nil {
 		return err
 	}
-	fmt.Fprintf(o.out, "Signed with key %s.\n", id)
+	o.printf("Signed with key %s.\n", id)
 	return o.publish(m, manifest, bundle, len(changes))
 }
 
@@ -162,7 +163,7 @@ func (o options) latest(ctx context.Context) (dataset.Manifest, dataset.Files, e
 		return client.Latest(ctx)
 	}
 	// listing first keeps "none yet" apart from a failed download
-	list := exec.CommandContext(ctx, "gh", "release", "list", "--repo", o.repo, "--exclude-drafts", "--limit", "1", "--json", "tagName", "--jq", ".[].tagName")
+	list := exec.CommandContext(ctx, "gh", "release", "list", "--repo", o.repo, "--exclude-drafts", "--limit", "1", "--json", "tagName", "--jq", ".[].tagName") //nolint:gosec // no shell; the maintainer's own flags
 	list.Stderr = os.Stderr
 	tags, err := list.Output()
 	if err != nil {
@@ -176,7 +177,7 @@ func (o options) latest(ctx context.Context) (dataset.Manifest, dataset.Files, e
 		return dataset.Manifest{}, dataset.Files{}, err
 	}
 	defer func() { _ = os.RemoveAll(dir) }()
-	get := exec.CommandContext(ctx, "gh", "release", "download", "--repo", o.repo, "--dir", dir, "--pattern", dataset.ManifestName, "--pattern", dataset.BundleName)
+	get := exec.CommandContext(ctx, "gh", "release", "download", "--repo", o.repo, "--dir", dir, "--pattern", dataset.ManifestName, "--pattern", dataset.BundleName) //nolint:gosec // no shell; the maintainer's own flags
 	get.Stderr = os.Stderr
 	if err := get.Run(); err != nil {
 		return dataset.Manifest{}, dataset.Files{}, fmt.Errorf("gh release download: %w", err)
@@ -204,39 +205,39 @@ func (o options) pending(ctx context.Context) error {
 		return err
 	}
 	routes := dataset.Routes(changes)
-	fmt.Fprintf(o.out, "`main` has list changes that are not released yet (%d, %d of them to addresses and links). Users get them after `data-release sign` (docs/data-releases.md).\n", len(changes), len(routes))
+	o.printf("`main` has list changes that are not released yet (%d, %d of them to addresses and links). Users get them after `data-release sign` (docs/data-releases.md).\n", len(changes), len(routes))
 	if len(routes) == 0 {
 		return nil
 	}
-	fmt.Fprint(o.out, "\n```\n")
+	o.printf("\n```\n")
 	size := 0
 	for i, c := range routes {
 		line := strings.ReplaceAll(c.String(), "```", "` ` `") + "\n"
 		if size += len(line); size > maxPending {
-			fmt.Fprintf(o.out, "and %d more\n", len(routes)-i)
+			o.printf("and %d more\n", len(routes)-i)
 			break
 		}
-		fmt.Fprint(o.out, line)
+		o.printf("%s", line)
 	}
-	fmt.Fprintln(o.out, "```")
+	o.printf("```\n")
 	return nil
 }
 
 // review prints every address and link that changed, in full, and counts the rest.
-func review(w io.Writer, m dataset.Manifest, changes []dataset.Change) {
-	fmt.Fprintf(w, "This release: %.12s\n", m.SourceCommit)
+func (o options) review(m dataset.Manifest, changes []dataset.Change) {
+	o.printf("This release: %.12s\n", m.SourceCommit)
 	if len(m.RevokedKeys) > 0 {
-		fmt.Fprintf(w, "REVOKES: %s\n", strings.Join(m.RevokedKeys, ", "))
+		o.printf("REVOKES: %s\n", strings.Join(m.RevokedKeys, ", "))
 	}
 	routes := dataset.Routes(changes)
-	fmt.Fprintf(w, "\nAddresses and links that changed (%d). These decide where personal data goes:\n", len(routes))
+	o.printf("\nAddresses and links that changed (%d). These decide where personal data goes:\n", len(routes))
 	for _, c := range routes {
-		fmt.Fprintln(w, "  "+c.String())
+		o.printf("  %s\n", c)
 	}
-	fmt.Fprintf(w, "\nOther changes (%d):\n", len(changes)-len(routes))
+	o.printf("\nOther changes (%d):\n", len(changes)-len(routes))
 	for _, c := range changes {
 		if !c.Route {
-			fmt.Fprintf(w, "  %s/%s %s\n", c.List, c.Entry, c.Field)
+			o.printf("  %s/%s %s\n", c.List, c.Entry, c.Field)
 		}
 	}
 }
@@ -256,12 +257,12 @@ func (o options) publish(m dataset.Manifest, manifest, bundle []byte, changes in
 		return err
 	}
 	if o.outDir != "" {
-		fmt.Fprintf(o.out, "Wrote %s and %s. Nothing was published.\n", mf, bf)
+		o.printf("Wrote %s and %s. Nothing was published.\n", mf, bf)
 		return nil
 	}
 	tag := "data-" + m.IssuedAt.Format("20060102-150405")
 	notes := fmt.Sprintf("%d changes. Built from https://github.com/drumandbytes/delistd/tree/%s/data", changes, m.SourceCommit)
-	cmd := exec.Command("gh", "release", "create", tag, mf, bf, "--repo", o.repo, "--title", m.IssuedAt.Format(time.DateOnly), "--notes", notes, "--latest")
+	cmd := exec.Command("gh", "release", "create", tag, mf, bf, "--repo", o.repo, "--title", m.IssuedAt.Format(time.DateOnly), "--notes", notes, "--latest") //nolint:gosec // no shell; the maintainer's own flags
 	cmd.Stdout, cmd.Stderr = o.out, os.Stderr
 	return cmd.Run()
 }
@@ -282,7 +283,7 @@ func (o options) lists(commit string) (dataset.Files, error) {
 }
 
 func (o options) git(args ...string) ([]byte, error) {
-	cmd := exec.Command("git", append([]string{"-C", o.dir}, args...)...)
+	cmd := exec.Command("git", append([]string{"-C", o.dir}, args...)...) //nolint:gosec // no shell; the maintainer's own flags
 	cmd.Stderr = os.Stderr
 	b, err := cmd.Output()
 	if err != nil {
@@ -301,7 +302,7 @@ func (o options) key() (ed25519.PrivateKey, string, error) {
 	if len(words) == 0 {
 		return nil, "", errors.New("--key-cmd is empty")
 	}
-	cmd := exec.Command(words[0], words[1:]...)
+	cmd := exec.Command(words[0], words[1:]...) //nolint:gosec // the command the maintainer names
 	cmd.Stderr = os.Stderr
 	raw, err := cmd.Output()
 	if err != nil {
@@ -326,7 +327,7 @@ func (o options) checkKey() error {
 	}
 	for i, k := range dataset.TrustedKeys() {
 		if dataset.KeyID(k) == id {
-			fmt.Fprintf(o.out, "Key %s is trusted (number %d of %d; the last is the backup).\n", id, i+1, len(dataset.TrustedKeys()))
+			o.printf("Key %s is trusted (number %d of %d; the last is the backup).\n", id, i+1, len(dataset.TrustedKeys()))
 			return nil
 		}
 	}
@@ -343,7 +344,9 @@ func keygen(out, errOut io.Writer) error {
 	if err != nil {
 		return err
 	}
-	fmt.Fprintf(errOut, "Public key: %s\nKey id:     %s\n", base64.StdEncoding.EncodeToString(pub), dataset.KeyID(pub))
+	if _, err := fmt.Fprintf(errOut, "Public key: %s\nKey id:     %s\n", base64.StdEncoding.EncodeToString(pub), dataset.KeyID(pub)); err != nil {
+		return err
+	}
 	_, err = fmt.Fprint(out, base64.StdEncoding.EncodeToString(priv.Seed()))
 	return err
 }

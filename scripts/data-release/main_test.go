@@ -41,7 +41,7 @@ func newRepo(t *testing.T) (string, func(brokers []byte)) {
 	repo := t.TempDir()
 	git := func(args ...string) {
 		t.Helper()
-		if out, err := exec.Command("git", append([]string{"-C", repo, "-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false", "-c", "core.autocrlf=false"}, args...)...).CombinedOutput(); err != nil {
+		if out, err := exec.Command("git", append([]string{"-C", repo, "-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false", "-c", "core.autocrlf=false"}, args...)...).CombinedOutput(); err != nil { //nolint:gosec // fixed arguments
 			t.Fatalf("git %v: %v\n%s", args, err, out)
 		}
 	}
