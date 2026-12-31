@@ -4,7 +4,7 @@
 
 En installation kan skicka och spåra raderingsbegäranden för mer än en identitet (en make eller maka, en familjemedlem) från samma konfiguration, datamäklarlista och inkorg, där varje profils historik, pipeline-status och utskicksjobb hålls åtskilda. De flesta installationer behöver bara den profil som `delistd init` skapar; allt nedan spelar roll först när du kör `delistd profile add`.
 
-En installation med en enda profil behöver inga ändringar. `config.Load` flyttar ett äldre `profile:`-block på högsta nivån (före 0.11) till `profiles:` som `id: default` och behåller originalet som `config.yaml.1x.bak`. I historiken lades kolumnen `profile_id TEXT NOT NULL DEFAULT 'default'` till i `removal_requests`, `broker_responses` och `pending_tasks`, vilket fyller i alla gamla rader; `TestMigrationBackfillsExistingRowsToDefaultProfile` kontrollerar det.
+En installation med en enda profil behöver inga ändringar. I historiken lades kolumnen `profile_id TEXT NOT NULL DEFAULT 'default'` till i `removal_requests`, `broker_responses` och `pending_tasks`, vilket fyller i alla gamla rader; `TestMigrationBackfillsExistingRowsToDefaultProfile` kontrollerar det.
 
 ## Konfiguration
 

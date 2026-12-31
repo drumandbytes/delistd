@@ -4,7 +4,7 @@
 
 Vienas diegimas gali siųsti ir sekti pašalinimo prašymus daugiau nei vienai tapatybei (sutuoktiniui, šeimos nariui) naudodamas tą pačią konfigūraciją, tarpininkų sąrašą ir gautuosius, o kiekvieno profilio istorija, proceso būsena ir siuntimo užduotys išlieka atskiros. Daugumai diegimų pakanka profilio, kurį sukuria `delistd init`; viskas, kas aprašyta toliau, svarbu tik tada, kai paleidžiate `delistd profile add`.
 
-Vieno profilio diegimui jokių pakeitimų nereikia. `config.Load` perkelia senąjį viršutinio lygio bloką `profile:` (iki 0.11) į `profiles:` kaip `id: default` ir originalą pasilieka kaip `config.yaml.1x.bak`. Istorijoje lentelėms `removal_requests`, `broker_responses` ir `pending_tasks` pridėtas stulpelis `profile_id TEXT NOT NULL DEFAULT 'default'`, kuris užpildo kiekvieną senąją eilutę; tai tikrina `TestMigrationBackfillsExistingRowsToDefaultProfile`.
+Vieno profilio diegimui jokių pakeitimų nereikia. Istorijoje lentelėms `removal_requests`, `broker_responses` ir `pending_tasks` pridėtas stulpelis `profile_id TEXT NOT NULL DEFAULT 'default'`, kuris užpildo kiekvieną senąją eilutę; tai tikrina `TestMigrationBackfillsExistingRowsToDefaultProfile`.
 
 ## Konfigūracija
 

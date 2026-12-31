@@ -4,7 +4,7 @@
 
 Üks install võib saata ja jälgida kustutamistaotlusi rohkem kui ühe identiteedi (abikaasa, pereliikme) eest samast seadistusest, vahendajate nimekirjast ja sisendkaustast, kusjuures iga profiili ajalugu, töövoo staatus ja saatmistööd hoitakse eraldi. Enamik installe vajab ainult profiili, mille loob `delistd init`; kõik allpool oleva muutub oluliseks, kui käivitate `delistd profile add`.
 
-Ühe profiiliga install ei vaja mingeid muudatusi. `config.Load` viib vana ülemise taseme `profile:` ploki (enne 0.11) üle jaotisse `profiles:` kui `id: default` ja hoiab originaali nime all `config.yaml.1x.bak`. Ajaloos lisati tabelitesse `removal_requests`, `broker_responses` ja `pending_tasks` veerg `profile_id TEXT NOT NULL DEFAULT 'default'`, mis täidab tagasiulatuvalt kõik vanad read; seda kontrollib `TestMigrationBackfillsExistingRowsToDefaultProfile`.
+Ühe profiiliga install ei vaja mingeid muudatusi. Ajaloos lisati tabelitesse `removal_requests`, `broker_responses` ja `pending_tasks` veerg `profile_id TEXT NOT NULL DEFAULT 'default'`, mis täidab tagasiulatuvalt kõik vanad read; seda kontrollib `TestMigrationBackfillsExistingRowsToDefaultProfile`.
 
 ## Seadistus
 

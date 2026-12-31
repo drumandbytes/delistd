@@ -4,7 +4,7 @@
 
 Én installasjon kan sende og følge opp forespørsler om sletting for mer enn én identitet (en ektefelle, et familiemedlem) fra samme konfigurasjon, meglerliste og innboks, med atskilt historikk, pipeline-status og sendejobber for hver profil. De fleste installasjoner trenger bare profilen `delistd init` oppretter; alt nedenfor får betydning når du kjører `delistd profile add`.
 
-En installasjon med én profil trenger ingen endringer. `config.Load` flytter en eldre `profile:`-blokk på toppnivå (før 0.11) inn i `profiles:` som `id: default` og beholder originalen som `config.yaml.1x.bak`. I historikken ble kolonnen `profile_id TEXT NOT NULL DEFAULT 'default'` lagt til i `removal_requests`, `broker_responses` og `pending_tasks`, som fyller ut alle gamle rader; `TestMigrationBackfillsExistingRowsToDefaultProfile` kontrollerer det.
+En installasjon med én profil trenger ingen endringer. I historikken ble kolonnen `profile_id TEXT NOT NULL DEFAULT 'default'` lagt til i `removal_requests`, `broker_responses` og `pending_tasks`, som fyller ut alle gamle rader; `TestMigrationBackfillsExistingRowsToDefaultProfile` kontrollerer det.
 
 ## Konfigurasjon
 

@@ -4,7 +4,7 @@
 
 Една инсталация може да изпраща и следи искания за изтриване за повече от една идентичност (съпруг/съпруга, член на семейството) от същата конфигурация, списък с брокери и входяща поща, като историята, статусът в pipeline и задачите за изпращане на всеки профил се пазят отделно. Повечето инсталации се нуждаят само от профила, който създава `delistd init`; всичко по-долу има значение, щом изпълните `delistd profile add`.
 
-Инсталация с един профил не изисква промени. `config.Load` премества наследения блок `profile:` на най-горно ниво (преди 0.11) в `profiles:` като `id: default` и запазва оригинала като `config.yaml.1x.bak`. В историята към `removal_requests`, `broker_responses` и `pending_tasks` е добавена колона `profile_id TEXT NOT NULL DEFAULT 'default'`, която попълва всеки стар ред; `TestMigrationBackfillsExistingRowsToDefaultProfile` проверява това.
+Инсталация с един профил не изисква промени. В историята към `removal_requests`, `broker_responses` и `pending_tasks` е добавена колона `profile_id TEXT NOT NULL DEFAULT 'default'`, която попълва всеки стар ред; `TestMigrationBackfillsExistingRowsToDefaultProfile` проверява това.
 
 ## Конфигурация
 

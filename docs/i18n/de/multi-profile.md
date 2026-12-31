@@ -4,7 +4,7 @@
 
 Eine Installation kann Löschanfragen für mehr als eine Identität (einen Ehepartner, ein Familienmitglied) aus derselben Konfiguration, Broker-Liste und demselben Postfach senden und verfolgen, wobei Verlauf, Pipeline-Status und Sendeaufträge jedes Profils getrennt bleiben. Die meisten Installationen brauchen nur das Profil, das `delistd init` anlegt; alles Folgende ist relevant, sobald Sie `delistd profile add` ausführen.
 
-Eine Installation mit einem einzigen Profil braucht keine Änderungen. `config.Load` verschiebt einen alten `profile:`-Block auf oberster Ebene (vor 0.11) als `id: default` nach `profiles:` und behält das Original als `config.yaml.1x.bak`. Im Verlauf wurde den Tabellen `removal_requests`, `broker_responses` und `pending_tasks` eine Spalte `profile_id TEXT NOT NULL DEFAULT 'default'` hinzugefügt, die jede alte Zeile nachträglich füllt; `TestMigrationBackfillsExistingRowsToDefaultProfile` prüft das.
+Eine Installation mit einem einzigen Profil braucht keine Änderungen. Im Verlauf wurde den Tabellen `removal_requests`, `broker_responses` und `pending_tasks` eine Spalte `profile_id TEXT NOT NULL DEFAULT 'default'` hinzugefügt, die jede alte Zeile nachträglich füllt; `TestMigrationBackfillsExistingRowsToDefaultProfile` prüft das.
 
 ## Konfiguration
 

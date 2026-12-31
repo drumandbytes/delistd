@@ -4,7 +4,7 @@
 
 Eén installatie kan verwijderverzoeken versturen en bijhouden voor meer dan één identiteit (een partner, een familielid) vanuit dezelfde configuratie, brokerlijst en inbox, waarbij de geschiedenis, pipelinestatus en verzendtaken van elk profiel gescheiden blijven. De meeste installaties hebben genoeg aan het profiel dat `delistd init` aanmaakt; alles hieronder doet ertoe zodra u `delistd profile add` uitvoert.
 
-Een installatie met één profiel hoeft niets te wijzigen. `config.Load` verplaatst een verouderd `profile:`-blok op het bovenste niveau (van vóór 0.11) naar `profiles:` als `id: default` en bewaart het origineel als `config.yaml.1x.bak`. In de geschiedenis is aan `removal_requests`, `broker_responses` en `pending_tasks` een kolom `profile_id TEXT NOT NULL DEFAULT 'default'` toegevoegd, die elke oude rij aanvult; `TestMigrationBackfillsExistingRowsToDefaultProfile` controleert dat.
+Een installatie met één profiel hoeft niets te wijzigen. In de geschiedenis is aan `removal_requests`, `broker_responses` en `pending_tasks` een kolom `profile_id TEXT NOT NULL DEFAULT 'default'` toegevoegd, die elke oude rij aanvult; `TestMigrationBackfillsExistingRowsToDefaultProfile` controleert dat.
 
 ## Configuratie
 

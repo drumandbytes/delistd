@@ -4,7 +4,7 @@
 
 Одна установка может отправлять и отслеживать запросы на удаление для нескольких личностей (супруг, член семьи) из одной конфигурации, одного списка брокеров и одного почтового ящика, при этом история, статус обработки и задания отправки каждого профиля хранятся отдельно. Большинству установок достаточно профиля, который создаёт `delistd init`; всё описанное ниже важно, только когда вы выполняете `delistd profile add`.
 
-Установка с одним профилем не требует никаких изменений. `config.Load` переносит устаревший блок `profile:` верхнего уровня (до 0.11) в `profiles:` как `id: default` и сохраняет оригинал как `config.yaml.1x.bak`. В истории в таблицы `removal_requests`, `broker_responses` и `pending_tasks` добавлен столбец `profile_id TEXT NOT NULL DEFAULT 'default'`, который заполняет все старые строки; это проверяет `TestMigrationBackfillsExistingRowsToDefaultProfile`.
+Установка с одним профилем не требует никаких изменений. В истории в таблицы `removal_requests`, `broker_responses` и `pending_tasks` добавлен столбец `profile_id TEXT NOT NULL DEFAULT 'default'`, который заполняет все старые строки; это проверяет `TestMigrationBackfillsExistingRowsToDefaultProfile`.
 
 ## Конфигурация
 

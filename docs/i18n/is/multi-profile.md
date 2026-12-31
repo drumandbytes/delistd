@@ -4,7 +4,7 @@
 
 Ein uppsetning getur sent og fylgst með eyðingarbeiðnum fyrir fleiri en eitt auðkenni (maka, fjölskyldumeðlim) úr sömu stillingum, sama lista yfir gagnamiðlara og sama pósthólfi, þar sem saga, stöðuferli og sendiverk hvers prófíls eru aðskilin. Flestar uppsetningar þurfa aðeins prófílinn sem `delistd init` býr til; allt hér að neðan skiptir máli þegar þú keyrir `delistd profile add`.
 
-Uppsetning með einum prófíl þarfnast engra breytinga. `config.Load` flytur eldri `profile:`-blokk á efsta stigi (fyrir 0.11) yfir í `profiles:` sem `id: default` og heldur upprunalegu skránni sem `config.yaml.1x.bak`. Í sögunni var dálknum `profile_id TEXT NOT NULL DEFAULT 'default'` bætt við `removal_requests`, `broker_responses` og `pending_tasks`, sem fyllir út allar gamlar raðir; `TestMigrationBackfillsExistingRowsToDefaultProfile` athugar það.
+Uppsetning með einum prófíl þarfnast engra breytinga. Í sögunni var dálknum `profile_id TEXT NOT NULL DEFAULT 'default'` bætt við `removal_requests`, `broker_responses` og `pending_tasks`, sem fyllir út allar gamlar raðir; `TestMigrationBackfillsExistingRowsToDefaultProfile` athugar það.
 
 ## Stillingar
 

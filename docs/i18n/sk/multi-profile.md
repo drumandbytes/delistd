@@ -4,7 +4,7 @@
 
 Jedna inštalácia môže odosielať a sledovať žiadosti o odstránenie pre viac ako jednu identitu (manžel či manželka, člen rodiny) z tej istej konfigurácie, zoznamu sprostredkovateľov a schránky, pričom história, stav pipeline a úlohy odosielania každého profilu zostávajú oddelené. Väčšina inštalácií potrebuje len profil, ktorý vytvorí `delistd init`; všetko nižšie sa týka až chvíle, keď spustíte `delistd profile add`.
 
-Inštalácia s jedným profilom nepotrebuje žiadne zmeny. `config.Load` presunie starší blok `profile:` na najvyššej úrovni (pred 0.11) do `profiles:` ako `id: default` a pôvodný ponechá ako `config.yaml.1x.bak`. V histórii sa do `removal_requests`, `broker_responses` a `pending_tasks` pridal stĺpec `profile_id TEXT NOT NULL DEFAULT 'default'`, ktorý doplní všetky staré riadky; kontroluje to `TestMigrationBackfillsExistingRowsToDefaultProfile`.
+Inštalácia s jedným profilom nepotrebuje žiadne zmeny. V histórii sa do `removal_requests`, `broker_responses` a `pending_tasks` pridal stĺpec `profile_id TEXT NOT NULL DEFAULT 'default'`, ktorý doplní všetky staré riadky; kontroluje to `TestMigrationBackfillsExistingRowsToDefaultProfile`.
 
 ## Konfigurácia
 

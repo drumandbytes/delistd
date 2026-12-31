@@ -4,7 +4,7 @@
 
 Viena instalācija var sūtīt un izsekot dzēšanas pieprasījumus vairāk nekā vienai identitātei (laulātajam, ģimenes loceklim) no vienas konfigurācijas, brokeru saraksta un iesūtnes, saglabājot katra profila vēsturi, procesa statusu un sūtīšanas uzdevumus atsevišķi. Lielākajai daļai instalāciju vajag tikai profilu, ko izveido `delistd init`; viss turpmāk minētais ir svarīgs, tiklīdz palaižat `delistd profile add`.
 
-Instalācijai ar vienu profilu izmaiņas nav vajadzīgas. `config.Load` pārceļ mantoto augšējā līmeņa bloku `profile:` (pirms 0.11) uz `profiles:` kā `id: default` un saglabā oriģinālu kā `config.yaml.1x.bak`. Vēsturē tabulām `removal_requests`, `broker_responses` un `pending_tasks` pievienota kolonna `profile_id TEXT NOT NULL DEFAULT 'default'`, kas aizpilda visas vecās rindas; to pārbauda `TestMigrationBackfillsExistingRowsToDefaultProfile`.
+Instalācijai ar vienu profilu izmaiņas nav vajadzīgas. Vēsturē tabulām `removal_requests`, `broker_responses` un `pending_tasks` pievienota kolonna `profile_id TEXT NOT NULL DEFAULT 'default'`, kas aizpilda visas vecās rindas; to pārbauda `TestMigrationBackfillsExistingRowsToDefaultProfile`.
 
 ## Konfigurācija
 

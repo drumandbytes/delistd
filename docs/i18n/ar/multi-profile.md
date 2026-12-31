@@ -4,7 +4,7 @@
 
 يمكن لتثبيت واحد إرسال طلبات الإزالة وتتبّعها لأكثر من هوية (زوج أو زوجة، أو أحد أفراد الأسرة) من الإعداد وقائمة الوسطاء وصندوق الوارد نفسها، مع بقاء سجل كل ملف شخصي وحالة مساره ومهام إرساله منفصلة. ومعظم التثبيتات لا تحتاج إلا إلى الملف الشخصي الذي ينشئه `delistd init`؛ وكل ما يلي يهمّ حين تشغّل `delistd profile add`.
 
-لا يحتاج تثبيت بملف شخصي واحد إلى أي تغيير. تنقل `config.Load` كتلة `profile:` القديمة ذات المستوى الأعلى (قبل 0.11) إلى `profiles:` بصيغة `id: default` وتحتفظ بالأصل باسم `config.yaml.1x.bak`. وفي السجل، أُضيف العمود `profile_id TEXT NOT NULL DEFAULT 'default'` إلى `removal_requests` و`broker_responses` و`pending_tasks`، فيملأ كل الصفوف القديمة؛ ويتحقق `TestMigrationBackfillsExistingRowsToDefaultProfile` من ذلك.
+لا يحتاج تثبيت بملف شخصي واحد إلى أي تغيير. وفي السجل، أُضيف العمود `profile_id TEXT NOT NULL DEFAULT 'default'` إلى `removal_requests` و`broker_responses` و`pending_tasks`، فيملأ كل الصفوف القديمة؛ ويتحقق `TestMigrationBackfillsExistingRowsToDefaultProfile` من ذلك.
 
 ## الإعداد
 

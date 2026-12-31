@@ -4,7 +4,7 @@
 
 Une même installation peut envoyer et suivre des demandes de suppression pour plusieurs identités (un conjoint, un membre de la famille) à partir de la même config, de la même liste de courtiers et de la même boîte de réception, l'historique, l'état du pipeline et les tâches d'envoi de chaque profil restant séparés. La plupart des installations n'ont besoin que du profil créé par `delistd init` ; tout ce qui suit compte dès que vous exécutez `delistd profile add`.
 
-Une installation à un seul profil n'a besoin d'aucun changement. `config.Load` déplace un ancien bloc `profile:` de niveau supérieur (antérieur à 0.11) dans `profiles:` avec `id: default` et conserve l'original sous `config.yaml.1x.bak`. Dans l'historique, une colonne `profile_id TEXT NOT NULL DEFAULT 'default'` a été ajoutée à `removal_requests`, `broker_responses` et `pending_tasks`, ce qui renseigne toutes les anciennes lignes ; `TestMigrationBackfillsExistingRowsToDefaultProfile` le vérifie.
+Une installation à un seul profil n'a besoin d'aucun changement. Dans l'historique, une colonne `profile_id TEXT NOT NULL DEFAULT 'default'` a été ajoutée à `removal_requests`, `broker_responses` et `pending_tasks`, ce qui renseigne toutes les anciennes lignes ; `TestMigrationBackfillsExistingRowsToDefaultProfile` le vérifie.
 
 ## Config
 

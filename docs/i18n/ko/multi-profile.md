@@ -4,7 +4,7 @@
 
 하나의 설치본에서 같은 설정, 브로커 목록, 받은편지함으로 둘 이상의 신원(배우자, 가족)에 대한 삭제 요청을 보내고 추적할 수 있으며, 프로필마다 기록, 파이프라인 상태, 전송 작업은 분리되어 유지됩니다. 대부분의 설치본에는 `delistd init`이 만드는 프로필 하나면 충분하며, 아래 내용은 `delistd profile add`를 실행하게 되면 중요해집니다.
 
-단일 프로필 설치본은 아무것도 바꿀 필요가 없습니다. `config.Load`는 예전(0.11 이전) 최상위 `profile:` 블록을 `id: default`로 `profiles:`에 옮기고 원본을 `config.yaml.1x.bak`으로 보관합니다. 기록에서는 `removal_requests`, `broker_responses`, `pending_tasks`에 `profile_id TEXT NOT NULL DEFAULT 'default'` 열이 추가되어 기존의 모든 행이 채워지며, `TestMigrationBackfillsExistingRowsToDefaultProfile`이 이를 확인합니다.
+단일 프로필 설치본은 아무것도 바꿀 필요가 없습니다. 기록에서는 `removal_requests`, `broker_responses`, `pending_tasks`에 `profile_id TEXT NOT NULL DEFAULT 'default'` 열이 추가되어 기존의 모든 행이 채워지며, `TestMigrationBackfillsExistingRowsToDefaultProfile`이 이를 확인합니다.
 
 ## 설정
 

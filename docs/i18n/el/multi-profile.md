@@ -4,7 +4,7 @@
 
 Μία εγκατάσταση μπορεί να στέλνει και να παρακολουθεί αιτήματα διαγραφής για περισσότερες από μία ταυτότητες (σύζυγο, μέλος της οικογένειας) από το ίδιο config, την ίδια λίστα μεσιτών και το ίδιο inbox, με το ιστορικό, την κατάσταση pipeline και τις εργασίες αποστολής κάθε προφίλ ξεχωριστά. Οι περισσότερες εγκαταστάσεις χρειάζονται μόνο το προφίλ που δημιουργεί το `delistd init`· όσα ακολουθούν έχουν σημασία μόλις εκτελέσετε `delistd profile add`.
 
-Μια εγκατάσταση με ένα προφίλ δεν χρειάζεται αλλαγές. Το `config.Load` μεταφέρει μια παλαιά ενότητα `profile:` ανώτατου επιπέδου (πριν από την 0.11) στο `profiles:` ως `id: default` και κρατά το πρωτότυπο ως `config.yaml.1x.bak`. Στο ιστορικό προστέθηκε μια στήλη `profile_id TEXT NOT NULL DEFAULT 'default'` στους πίνακες `removal_requests`, `broker_responses` και `pending_tasks`, η οποία συμπληρώνει αναδρομικά κάθε παλιά γραμμή· το `TestMigrationBackfillsExistingRowsToDefaultProfile` το ελέγχει.
+Μια εγκατάσταση με ένα προφίλ δεν χρειάζεται αλλαγές. Στο ιστορικό προστέθηκε μια στήλη `profile_id TEXT NOT NULL DEFAULT 'default'` στους πίνακες `removal_requests`, `broker_responses` και `pending_tasks`, η οποία συμπληρώνει αναδρομικά κάθε παλιά γραμμή· το `TestMigrationBackfillsExistingRowsToDefaultProfile` το ελέγχει.
 
 ## Config
 

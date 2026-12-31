@@ -4,7 +4,7 @@
 
 1つのインストールで、同じ設定、ブローカー一覧、受信トレイを使って、複数の人物(配偶者、家族)の削除リクエストを送信・追跡できます。各プロファイルの履歴、パイプラインのステータス、送信ジョブは分離されて保持されます。ほとんどのインストールでは、`delistd init` が作成するプロファイルだけで足ります。以下の内容は、`delistd profile add` を実行するようになってから関係してきます。
 
-プロファイルが1つのインストールでは、何も変更する必要はありません。`config.Load` は、旧形式(0.11 より前)の最上位の `profile:` ブロックを `id: default` として `profiles:` に移し、元のものを `config.yaml.1x.bak` として保持します。履歴では、`removal_requests`、`broker_responses`、`pending_tasks` に `profile_id TEXT NOT NULL DEFAULT 'default'` 列が追加され、既存のすべての行が埋め戻されます。`TestMigrationBackfillsExistingRowsToDefaultProfile` がそれを検証します。
+プロファイルが1つのインストールでは、何も変更する必要はありません。履歴では、`removal_requests`、`broker_responses`、`pending_tasks` に `profile_id TEXT NOT NULL DEFAULT 'default'` 列が追加され、既存のすべての行が埋め戻されます。`TestMigrationBackfillsExistingRowsToDefaultProfile` がそれを検証します。
 
 ## 設定
 

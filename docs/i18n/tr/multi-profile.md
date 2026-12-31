@@ -4,7 +4,7 @@
 
 Bir kurulum, aynı yapılandırmadan, aracı listesinden ve gelen kutusundan birden fazla kimlik (bir eş, bir aile üyesi) için silme taleplerini gönderebilir ve izleyebilir; her profilin geçmişi, hat durumu ve gönderim işleri ayrı tutulur. Çoğu kurulum yalnızca `delistd init`'in oluşturduğu profile ihtiyaç duyar; aşağıdakilerin hepsi `delistd profile add` komutunu çalıştırdığınızda önem kazanır.
 
-Tek profilli bir kurulum için değişiklik gerekmez. `config.Load`, eski bir üst düzey `profile:` bloğunu (0.11 öncesi) `id: default` olarak `profiles:` içine taşır ve özgün dosyayı `config.yaml.1x.bak` olarak saklar. Geçmişte `removal_requests`, `broker_responses` ve `pending_tasks` tablolarına `profile_id TEXT NOT NULL DEFAULT 'default'` sütunu eklendi; bu, eski her satırı doldurur; `TestMigrationBackfillsExistingRowsToDefaultProfile` bunu denetler.
+Tek profilli bir kurulum için değişiklik gerekmez. Geçmişte `removal_requests`, `broker_responses` ve `pending_tasks` tablolarına `profile_id TEXT NOT NULL DEFAULT 'default'` sütunu eklendi; bu, eski her satırı doldurur; `TestMigrationBackfillsExistingRowsToDefaultProfile` bunu denetler.
 
 ## Yapılandırma
 
