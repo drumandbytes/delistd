@@ -102,7 +102,7 @@ func ParseEmailURLs(email *Email) ExtractedURLs {
 			continue
 		}
 		out.AllURLs = append(out.AllURLs, u)
-		if formScore(lower) > 0 {
+		if formScore(lower) > 0 && !oneTimeConfirmLink(u) {
 			out.FormURLs = append(out.FormURLs, u)
 		}
 		if containsAny(lower, confirmHints) {
@@ -113,6 +113,24 @@ func ParseEmailURLs(email *Email) ExtractedURLs {
 		}
 	}
 	return out
+}
+
+// oneTimeConfirmLink is true for a link that finishes a request already made,
+// such as /privacy-request-form/verify?t=TOKEN. Its path can look like the form
+// it came from, but the form itself would start the request over.
+func oneTimeConfirmLink(rawURL string) bool {
+	u, err := url.Parse(rawURL)
+	if err != nil {
+		return false
+	}
+	segments := strings.Split(strings.Trim(strings.ToLower(u.Path), "/"), "/")
+	for i, s := range segments {
+		switch s {
+		case "verify", "verification", "confirm", "confirmation", "validate", "activate":
+			return u.RawQuery != "" || i < len(segments)-1 // a token follows
+		}
+	}
+	return false
 }
 
 // linksInHTML returns every <a href>, then any bare URLs in the visible text.

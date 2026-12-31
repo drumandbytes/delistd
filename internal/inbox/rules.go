@@ -37,6 +37,8 @@ var (
 		`(has|have) been marked for removal`,
 		`(data|information|records?|profile) (has|have) been permanently (deleted|removed)`,
 		`request to exercise your [\w\s-]{0,60}? has been completed`,
+		`(we|and) have (now |also )?opted[\s-]?out (the|your|this)`,
+		`(we|and|been) (have )?opted[\s-]?out [^.]{0,60}from our (systems?|databases?|records|files|lists?)`,
 	)
 
 	// the broker wants a web form instead of email
@@ -135,6 +137,11 @@ var (
 		`opt[\s-]?out instructions`,
 		`removal instructions`,
 		`how to (opt[\s-]?out|remove)`,
+	)
+
+	// "Confirm your Acme privacy request"
+	subjectConfirmationPatterns = phrases(
+		`^(re: )?(please )?(confirm|verify) your .{0,40}(request|email|identity|opt[\s-]?out)`,
 	)
 
 	// refusal wording in a subject line
