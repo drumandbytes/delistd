@@ -4,7 +4,12 @@
 
 <div id="home"{{if eq .State "sending"}} hx-get="/" hx-trigger="every 5s" hx-select="#home" hx-swap="outerHTML"{{end}}>
     <section class="card mb-6 now-card" aria-labelledby="now">
-        {{if eq .State "sending"}}
+        {{if eq .State "unreadable"}}
+        <span class="badge badge-error">Problem</span>
+        <h2 id="now">Delistd could not read your history</h2>
+        <p>Restart Delistd. If this page stays, the program's log says why.</p>
+
+        {{else if eq .State "sending"}}
         <span class="badge badge-neutral">Sending</span>
         <h2 id="now">{{.JobDone}} of {{.JobTotal}} emails handled</h2>
         <progress value="{{.JobDone}}" max="{{.JobTotal}}" aria-labelledby="now"></progress>
@@ -21,6 +26,7 @@
 
         {{else if eq .State "first"}}
         <span class="badge badge-neutral">Nothing has been sent yet</span>
+        {{if .Counts.Failed}}<p class="alert alert-error">{{if eq .Counts.Failed 1}}One email failed to send.{{else}}{{.Counts.Failed}} emails failed to send.{{end}} <a href="/history?status=failed" class="underline">See why</a></p>{{end}}
         {{if .Manual}}
         <h2 id="now">Send your requests from your own mail app</h2>
         <p>{{.FirstTotal}} companies take requests by email. Delistd writes each letter; you send it and mark it as sent.</p>
@@ -40,7 +46,7 @@
         {{if .Silent}}<p>They usually have about a month to reply.</p>{{end}}
         {{if .Inbox}}{{if .Automation}}<p>Delistd checks your inbox for replies by itself.</p>{{end}}
         {{else}}<p data-t>Delistd does not read your inbox, so you have to enter replies yourself. <a href="/settings" class="link">Set up inbox monitoring</a></p>{{end}}
-        {{if .Counts.Ready}}<p>{{if eq .Counts.Ready 1}}One company is due for an email.{{else}}{{.Counts.Ready}} companies are due for an email.{{end}}{{if and .Automation (not .Manual)}} The next automatic run sends to them.{{end}}</p>
+        {{if .Counts.Ready}}<p>{{if eq .Counts.Ready 1}}One company is due for an email.{{else}}{{.Counts.Ready}} companies are due for an email.{{end}}{{if and .Automation (not .Manual) (not .DryRun)}} The next automatic run sends to them.{{end}}</p>
         {{else if .Counts.NextN}}<p>{{if eq .Counts.NextN 1}}One company can be asked again from {{formatDate .Counts.NextOn}}.{{else}}{{.Counts.NextN}} companies can be asked again from {{formatDate .Counts.NextOn}}.{{end}}</p>{{end}}
         {{if or .Counts.Ready .Inbox}}
         <div class="cluster">

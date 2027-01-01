@@ -14,7 +14,7 @@ import (
 	"github.com/drumandbytes/delistd/internal/dataset"
 )
 
-// listNoticeID marks options.update_notice as asked: the dashboard offers it
+// listNoticeID marks options.update_notice as asked: Home offers it
 // once and takes no for an answer.
 const listNoticeID = "update-notice"
 

@@ -123,3 +123,49 @@ func TestWaitingFilterListsBothStages(t *testing.T) {
 		}
 	}
 }
+
+func TestHomeFailedSends(t *testing.T) {
+	s := smokeServer(t)
+	add := func(st history.Status, id string, ago time.Duration) {
+		t.Helper()
+		if err := s.historyStore.Add(&history.Record{ProfileID: "default", BrokerID: id, BrokerName: id, Email: "x@example.com", Status: st, SentAt: time.Now().Add(-ago)}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	add(history.StatusFailed, "spokeo", 2*time.Hour)
+	wantIn(t, home(t, s), "Nothing has been sent yet", "One email failed to send.", `href="/history?status=failed"`)
+
+	add(history.StatusSent, "beenverified", time.Hour)
+	wantIn(t, home(t, s), "One company has not answered yet", "Failed to send", `href="/brokers?status=failed"`)
+	for path, want := range map[string]bool{"awaiting_response": false, "failed": true} {
+		if got := strings.Contains(do(t, s, http.MethodGet, "/pipeline?status="+path, false).Body.String(), `search=spokeo"`); got != want {
+			t.Errorf("pipeline %s lists the failed send: %v", path, got)
+		}
+	}
+
+	add(history.StatusSent, "spokeo", time.Minute)
+	page := home(t, s)
+	wantIn(t, page, "2 companies have not answered yet")
+	wantNotIn(t, page, "Failed to send")
+}
+
+func TestHomePromisesNoAutomaticSendInDryRun(t *testing.T) {
+	s := smokeServer(t)
+	sendRecord(t, s, "default", "spokeo", time.Now())
+	cfg := *s.getConfig()
+	cfg.Schedule.Enabled = true
+	s.config.Store(&cfg)
+	wantIn(t, home(t, s), "The next automatic run sends to them.")
+	dry := cfg
+	dry.Options.DryRun = true
+	s.config.Store(&dry)
+	wantNotIn(t, home(t, s), "The next automatic run sends to them.")
+}
+
+func TestHomeSaysWhenHistoryIsUnreadable(t *testing.T) {
+	s := smokeServer(t)
+	_ = s.historyStore.Close()
+	page := home(t, s)
+	wantIn(t, page, "Delistd could not read your history")
+	wantNotIn(t, page, "Nothing needs you", "Where things stand")
+}

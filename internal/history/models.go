@@ -78,6 +78,15 @@ type Record struct {
 	Minimal        bool           // the letter carried only name, email and country (options.minimal_details at send time)
 }
 
+// Stage is PipelineStatus for counting and listing: a request that never went
+// out is failed, although it is stored with the stage a sent one starts at.
+func (r Record) Stage() PipelineStatus {
+	if r.Status == StatusFailed && r.PipelineStatus == PipelineEmailSent {
+		return PipelineFailed
+	}
+	return r.PipelineStatus
+}
+
 type BrokerResponse struct {
 	ID           int64
 	ProfileID    string

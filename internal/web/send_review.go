@@ -193,6 +193,7 @@ func (s *Server) reviewSend(r *http.Request) sendReview {
 	v.countLeftOut(s, active, q)
 	v.pace(s, active)
 	v.letter(s, active)
+	v.fingerprint(active)
 
 	emailCfg := cfg.EmailForProfile(active)
 	switch {
@@ -263,12 +264,17 @@ func (v *sendReview) pace(s *Server, active config.NamedProfile) {
 	}
 	v.Later = v.Total - v.Now
 	v.Days = (v.Later + v.DailyLimit - 1) / v.DailyLimit
+}
 
+// fingerprint covers everything the page states about the send: who, how many,
+// from which address, and with which details in which letter.
+func (v *sendReview) fingerprint(active config.NamedProfile) {
 	sum := crc32.NewIEEE()
 	for _, b := range v.toSend {
 		_, _ = fmt.Fprintln(sum, b.ID)
 	}
 	_, _ = fmt.Fprintln(sum, active.ID, v.Total, v.Now, v.Minimal, v.cfg.Options.Regions, v.cfg.Options.BrokerList)
+	_, _ = fmt.Fprintf(sum, "%q %q %q", v.From, v.Template, v.Facts)
 	v.Reviewed = fmt.Sprintf("%08x", sum.Sum32())
 }
 

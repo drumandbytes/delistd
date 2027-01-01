@@ -5,6 +5,7 @@ package web
 
 import (
 	"fmt"
+	"log"
 	"net/http"
 	"strings"
 	"time"
@@ -23,6 +24,7 @@ type homeCounts struct {
 	Reachable int // in scope, not excluded, with an email address
 	Ready     int // of those, due for an email now
 	FormOnly  int // in scope without an email address
+	Failed    int // their last email failed
 	OtherOnly int // only handle other countries than the profile's
 
 	NextOn time.Time // the first day one of the rest is due again; zero when none is waiting
@@ -33,6 +35,9 @@ func (s *Server) countHome(cfg *config.Config, profileID string) homeCounts {
 	var c homeCounts
 	c.OtherOnly, _ = s.countryHidden(profileID)
 	for _, b := range s.listBrokersWith(cfg, profileID, brokerQuery{}) {
+		if b.Status == string(history.StatusFailed) {
+			c.Failed++
+		}
 		if strings.TrimSpace(b.Email) == "" {
 			c.FormOnly++
 			continue
@@ -120,8 +125,10 @@ func (s *Server) latest(profileID string, limit int) []homeEvent {
 }
 
 // homeState picks the one card Home shows, most urgent first.
-func homeState(sending, needsYou, first bool) string {
+func homeState(unreadable, sending, needsYou, first bool) string {
 	switch {
+	case unreadable:
+		return "unreadable"
 	case sending:
 		return "sending"
 	case needsYou:
@@ -139,14 +146,17 @@ func (s *Server) handleHome(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	active := s.activeProfile(r)
-	pipe, actions, _ := s.loadPipelineStats(active.ID)
+	pipe, actions, err := s.loadPipelineStats(active.ID)
+	if err != nil {
+		log.Printf("Home: %v", err)
+	}
 	first := s.neverSent(active.ID)
 	counts := s.countHome(cfg, active.ID)
 
 	data := map[string]any{
 		"Title": "Home", "Profile": active.Profile,
 		"Counts": counts, "Silent": pipe.Waiting(), "Tasks": homeTasks(actions, homeTodo), "TaskCount": pipe.PendingTasks,
-		"Manual": cfg.IsManualSend(), "Automation": s.inAppScheduling() || s.osInstalled(), "Inbox": s.inboxConfigured(r),
+		"Manual": cfg.IsManualSend(), "Automation": s.inAppScheduling() || s.osInstalled(), "DryRun": cfg.Options.DryRun, "Inbox": s.inboxConfigured(r),
 		"Latest": s.latest(active.ID, 5), "BatchSize": firstBatchSize,
 	}
 	data["NewerLists"], data["AskListNotice"] = listNotice(cfg)
@@ -155,7 +165,7 @@ func (s *Server) handleHome(w http.ResponseWriter, r *http.Request) {
 	if job != nil {
 		job.locked(func() { data["JobDone"], data["JobTotal"] = job.Sent+job.Failed, job.Total })
 	}
-	state := homeState(job != nil, pipe.PendingTasks > 0, first)
+	state := homeState(err != nil, job != nil, pipe.PendingTasks > 0, first)
 	data["State"] = state
 	if state == "first" {
 		// the review page may start from a narrower recommendation than the settings
@@ -164,7 +174,7 @@ func (s *Server) handleHome(w http.ResponseWriter, r *http.Request) {
 			data["FirstTotal"] = s.reviewSend(r).Total
 		}
 	}
-	if !first {
+	if !first && err == nil {
 		data["Standing"] = s.standing(active.ID, counts, pipe)
 	}
 	s.renderWithCSRF(w, r, "home.html", data)
@@ -191,13 +201,9 @@ func (s *Server) standing(profileID string, c homeCounts, pipe PipelineStats) []
 		{"/pipeline?status=no_data_held", "Holds nothing about you", "", pipe.NoData},
 		{"/pipeline?status=rejected", "Refused", "", pipe.Rejected},
 	}
-	failed := 0
-	if s.historyStore != nil {
-		_, _, failed, _ = s.historyStore.GetStats(profileID)
-	}
 	again, gone := s.listingCounts(profileID) // the person's own marks
 	for _, r := range []ledgerRow{
-		{"/history?status=failed", "Failed to send", "text-error", failed},
+		{"/brokers?status=failed", "Failed to send", "text-error", c.Failed},
 		{"", "Listed again", "", again},
 		{"", "Not found when checked", "", gone},
 	} {

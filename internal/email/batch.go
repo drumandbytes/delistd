@@ -34,7 +34,7 @@ const (
 )
 
 // Batch sends removal requests to a list of brokers one by one. The CLI's
-// `send` and the web UI's "Send all" job both run on it, so they cannot drift
+// `send` and the web UI's bulk send both run on it, so they cannot drift
 // apart on skipping, the daily budget, the auth cutoff or the pacing.
 type Batch struct {
 	Sender   *SMTPSender

@@ -63,7 +63,7 @@ func resendWait(st *BrokerStatus, recheck time.Duration) time.Duration {
 }
 
 // IsSendFilter reports whether s names a status filter a send may use:
-// `send --status` and the web "Send all" accept only these four.
+// `send --status` and the web review page accept only these four.
 func IsSendFilter(s string) bool {
 	switch s {
 	case "eligible", "never", "failed", "all":
