@@ -18,10 +18,11 @@ DOCS_WORKTREE=1 "$root/site/build.sh" -d "$work/site" >/dev/null
 (cd "$root/scripts/a11y" && npm ci --silent)
 
 python3 -m http.server 4000 --directory "$work/site" >/dev/null 2>&1 & pids+=($!)
-# a second home with two profiles (the nav gains the switcher), and an empty one for the setup wizard
+# a second home with two profiles (the nav gains the switcher) that sends by hand, and an empty one for the setup wizard
 cp -R "$work/home" "$work/two"
 mkdir "$work/fresh"
 HOME="$work/two" "$work/delistd" profile add --id spouse --first-name Alexandra --last-name Longname-Example --email alex@example.com --country LV >/dev/null
+HOME="$work/two" "$work/delistd" config set options.send_mode manual >/dev/null
 HOME="$work/home" "$work/delistd" serve -p 3999 >"$work/serve.log" 2>&1 & pids+=($!)
 HOME="$work/two" "$work/delistd" serve -p 3998 >"$work/two.log" 2>&1 & pids+=($!)
 HOME="$work/fresh" "$work/delistd" serve -p 3997 >"$work/fresh.log" 2>&1 & pids+=($!)
