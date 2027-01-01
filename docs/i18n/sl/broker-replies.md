@@ -47,7 +47,7 @@ Klasifikacije ustrezajo `ResponseType` v `internal/inbox/response.go`.
 |---|---|---|
 | Izbris opravljen / izključeno iz prikaza / »vaših podatkov ne hranimo več« | `success` | nič: arhivirajte pošto |
 | »Ni zapisa / ni ujemanja z vami« pri pravem posredniku | `no_data_held` (Podatki se ne hranijo) | nič: še vedno je pravi posrednik, prihodnje ponovno zbiranje vas lahko znova uvrsti |
-| »Nismo posrednik podatkov« / »samo B2B, ni v obsegu« | `rejected` | odstranite vnos iz `data/brokers.yaml`, nato preverite spodnjo mejo števila (spodaj) |
+| »Nismo posrednik podatkov« / »samo B2B, ni v obsegu« | `rejected` | preverite njegov pravilnik o zasebnosti. Če nima podatkov o ljudeh razen lastnih strank: odstranite vnos iz `data/brokers.yaml`, nato preverite spodnjo mejo števila (spodaj). Če hrani ljudi samo v njihovi službeni vlogi: nastavite `b2b: true` in dodajte opombo z datumom. Če podjetje B2B prosi za umik s seznama: odstranite ga in zabeležite v [broker-leads.md](broker-leads.md#removed-at-the-companys-request) |
 | »Tega ne obdelujemo po e-pošti - uporabite naš spletni obrazec / portal« | `form_required` | nastavite `email: ""`, nastavite/osvežite `opt_out_url` na obrazec, ki ga navedejo, dodajte datirano vrstico `notes:` |
 | »Podatke hranimo samo za državo X; nehajte nam pošiljati zahteve od drugod« | - | nastavite `countries: [XX]` (koda ISO) in dodajte datirano vrstico `notes:`; če zahtevajo odstranitev, raje odstranite vnos |
 | Ne ukrepa brez uradnega osebnega dokumenta | - | nastavite `category: requires-id`, dodajte datirano vrstico `notes:` (uporabniki to kategorijo izključijo skupinsko) |

@@ -48,7 +48,7 @@ Pengelasan sepadan dengan `ResponseType` dalam `internal/inbox/response.go`.
 |---|---|---|
 | Pemadaman selesai / disekat / "kami tidak lagi menyimpan data anda" | `success` | tiada: arkibkan mel |
 | "Tiada rekod / tiada padanan untuk anda" daripada broker yang tulen | `no_data_held` (Tiada data disimpan) | tiada: mereka masih broker sebenar, pengikisan semula pada masa depan mungkin menyenaraikan anda lagi |
-| "Kami bukan broker data" / "B2B sahaja, di luar skop" | `rejected` | alih keluar entri daripada `data/brokers.yaml`, kemudian semak had minimum bilangan (di bawah) |
+| "Kami bukan broker data" / "B2B sahaja, di luar skop" | `rejected` | semak dasar privasinya. Jika ia tidak menyimpan data orang selain pelanggannya sendiri: alih keluar entri daripada `data/brokers.yaml`, kemudian semak had minimum bilangan (di bawah). Jika ia hanya menyimpan orang dalam peranan kerja mereka: tetapkan `b2b: true` dan tambah nota bertarikh. Jika syarikat B2B meminta dikeluarkan daripada senarai: alih keluar dan catatkan dalam [broker-leads.md](broker-leads.md#removed-at-the-companys-request) |
 | "Kami tidak akan memproses ini melalui e-mel - gunakan borang / portal web kami" | `form_required` | tetapkan `email: ""`, tetapkan/segarkan `opt_out_url` kepada borang yang mereka namakan, tambah baris `notes:` bertarikh |
 | "Kami hanya menyimpan data untuk negara X; berhenti menghantar permintaan dari tempat lain kepada kami" | - | tetapkan `countries: [XX]` (kod ISO) dan tambah baris `notes:` bertarikh; alih keluar entri sebaliknya jika mereka meminta penyingkiran |
 | Tidak akan bertindak tanpa dokumen ID kerajaan | - | tetapkan `category: requires-id`, tambah baris `notes:` bertarikh (pengguna mengecualikan kategori ini secara pukal) |

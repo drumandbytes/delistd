@@ -49,7 +49,7 @@ Klasyfikacje odpowiadają `ResponseType` w `internal/inbox/response.go`.
 |---|---|---|
 | Usunięcie wykonane / zablokowane / „nie przechowujemy już Państwa danych” | `success` | brak: zarchiwizować wiadomość |
 | „Brak rekordu / brak dopasowania do Państwa” od prawdziwego brokera | `no_data_held` (Brak przechowywanych danych) | brak: nadal jest prawdziwym brokerem, przyszłe ponowne zeskanowanie może znów wpisać daną osobę |
-| „Nie jesteśmy brokerem danych” / „tylko B2B, poza zakresem” | `rejected` | usunąć wpis z `data/brokers.yaml`, a potem sprawdzić dolny próg liczby (poniżej) |
+| „Nie jesteśmy brokerem danych” / „tylko B2B, poza zakresem” | `rejected` | sprawdzić politykę prywatności firmy. Jeśli nie ma danych osób innych niż jej klienci: usunąć wpis z `data/brokers.yaml`, a potem sprawdzić dolny próg liczby (poniżej). Jeśli ma osoby tylko w ich roli zawodowej: ustawić `b2b: true` i dodać notatkę z datą. Jeśli firma B2B prosi o usunięcie z listy: usunąć ją i odnotować w [broker-leads.md](broker-leads.md#removed-at-the-companys-request) |
 | „Nie przetwarzamy tego e-mailem - proszę użyć naszego formularza / portalu” | `form_required` | ustawić `email: ""`, ustawić/odświeżyć `opt_out_url` na wskazany formularz, dodać datowaną linię `notes:` |
 | „Przechowujemy dane tylko dla kraju X; prosimy nie wysyłać nam wniosków z innych miejsc” | - | ustawić `countries: [XX]` (kod ISO) i dodać datowaną linię `notes:`; zamiast tego usunąć wpis, jeśli proszą o usunięcie |
 | Nie podejmie działań bez dokumentu tożsamości wydanego przez państwo | - | ustawić `category: requires-id`, dodać datowaną linię `notes:` (użytkownicy wykluczają tę kategorię zbiorczo) |

@@ -40,7 +40,7 @@ De classificaties komen overeen met `ResponseType` in `internal/inbox/response.g
 |---|---|---|
 | Verwijdering gedaan / onderdrukt / "wij bewaren uw gegevens niet meer" | `success` | geen: archiveer de e-mail |
 | "Geen dossier / geen match voor u" van een echte broker | `no_data_held` (Geen gegevens in bezit) | geen: het blijft een echte broker, een latere scrape kan u opnieuw opnemen |
-| "Wij zijn geen databroker" / "alleen B2B, buiten bereik" | `rejected` | verwijder de vermelding uit `data/brokers.yaml` en controleer dan de ondergrens van het aantal (hieronder) |
+| "Wij zijn geen databroker" / "alleen B2B, buiten bereik" | `rejected` | controleer de privacyverklaring. Als het bedrijf geen gegevens heeft van mensen buiten de eigen klanten: verwijder de vermelding uit `data/brokers.yaml` en controleer dan de ondergrens van het aantal (hieronder). Als het mensen alleen in hun zakelijke rol bewaart: stel `b2b: true` in en voeg een gedateerde notitie toe. Als een B2B-bedrijf van de lijst wil: verwijder het en leg het vast in [broker-leads.md](broker-leads.md#removed-at-the-companys-request) |
 | "Wij verwerken dit niet per e-mail - gebruik ons webformulier / portaal" | `form_required` | zet `email: ""`, stel `opt_out_url` in of ververs het naar het formulier dat ze noemen en voeg een gedateerde `notes:`-regel toe |
 | "Wij bewaren alleen gegevens voor land X; stop met het sturen van verzoeken van elders" | - | zet `countries: [XX]` (ISO-code) en voeg een gedateerde `notes:`-regel toe; verwijder de vermelding in plaats daarvan als ze om verwijdering vragen |
 | Handelt niet zonder een overheidsidentiteitsbewijs | - | zet `category: requires-id`, voeg een gedateerde `notes:`-regel toe (gebruikers sluiten deze categorie in bulk uit) |

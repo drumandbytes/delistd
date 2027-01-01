@@ -48,7 +48,7 @@ Sınıflandırmalar `internal/inbox/response.go` içindeki `ResponseType` ile e�
 |---|---|---|
 | Silme yapıldı / bastırıldı / “artık verilerinizi tutmuyoruz” | `success` | yok: postayı arşivleyin |
 | Gerçek bir aracıdan “sizinle ilgili kayıt yok / eşleşme yok” | `no_data_held` (Veri tutulmuyor) | yok: hâlâ gerçek bir aracıdır, gelecekteki bir yeniden tarama sizi yeniden listeleyebilir |
-| “Biz bir veri aracısı değiliz” / “yalnızca B2B, kapsam dışı” | `rejected` | kaydı `data/brokers.yaml` dosyasından kaldırın, ardından sayı tabanını denetleyin (aşağıda) |
+| “Biz bir veri aracısı değiliz” / “yalnızca B2B, kapsam dışı” | `rejected` | şirketin gizlilik bildirimini inceleyin. Kendi müşterileri dışında kişi verisi tutmuyorsa: kaydı `data/brokers.yaml` dosyasından kaldırın, ardından sayı tabanını denetleyin (aşağıda). Kişileri yalnızca iş rollerinde tutuyorsa: `b2b: true` ayarlayın ve tarihli bir not ekleyin. Bir B2B şirketi listeden çıkarılmak isterse: kaldırın ve [broker-leads.md](broker-leads.md#removed-at-the-companys-request) dosyasına kaydedin |
 | “Bunu e-postayla işlemeyiz - web formumuzu / portalımızı kullanın” | `form_required` | `email: ""` ayarlayın, belirttikleri forma `opt_out_url` ayarlayın/yenileyin, tarihli bir `notes:` satırı ekleyin |
 | “Yalnızca X ülkesi için veri tutuyoruz; başka yerlerden bize talep göndermeyi bırakın” | - | `countries: [XX]` (ISO kodu) ayarlayın ve tarihli bir `notes:` satırı ekleyin; kaldırılmayı isterlerse bunun yerine kaydı kaldırın |
 | Resmi kimlik belgesi olmadan işlem yapmayacak | - | `category: requires-id` ayarlayın, tarihli bir `notes:` satırı ekleyin (kullanıcılar bu kategoriyi toplu olarak hariç tutar) |

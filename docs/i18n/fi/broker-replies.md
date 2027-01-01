@@ -49,7 +49,7 @@ Luokitukset vastaavat `ResponseType`-tyyppiä tiedostossa `internal/inbox/respon
 |---|---|---|
 | Poisto tehty / estolistalla / ”emme enää säilytä tietojasi” | `success` | ei mitään: arkistoi viesti |
 | ”Ei tietuetta / ei osumaa” aidolta välittäjältä | `no_data_held` (Ei tietoja säilytetty) | ei mitään: se on yhä aito välittäjä, ja myöhempi uudelleenkeruu voi listata sinut taas |
-| ”Emme ole tietovälittäjä” / ”vain B2B, ei soveltamisalassa” | `rejected` | poista merkintä tiedostosta `data/brokers.yaml` ja tarkista sitten määrän alaraja (alla) |
+| ”Emme ole tietovälittäjä” / ”vain B2B, ei soveltamisalassa” | `rejected` | tarkista yrityksen tietosuojaseloste. Jos sillä ei ole tietoja muista ihmisistä kuin omista asiakkaistaan: poista merkintä tiedostosta `data/brokers.yaml` ja tarkista sitten määrän alaraja (alla). Jos se säilyttää ihmisiä vain heidän työroolissaan: aseta `b2b: true` ja lisää päivätty huomautus. Jos B2B-yritys pyytää poistoa luettelosta: poista se ja kirjaa se tiedostoon [broker-leads.md](broker-leads.md#removed-at-the-companys-request) |
 | ”Emme käsittele tätä sähköpostitse - käytä verkkolomakettamme / portaaliamme” | `form_required` | aseta `email: ""`, aseta/päivitä `opt_out_url` välittäjän nimeämään lomakkeeseen, lisää päivätty `notes:`-rivi |
 | ”Säilytämme vain maan X tietoja; lopeta pyyntöjen lähettäminen muualta” | - | aseta `countries: [XX]` (ISO-koodi) ja lisää päivätty `notes:`-rivi; poista merkintä sen sijaan, jos välittäjä pyytää poistamista |
 | Ei toimi ilman viranomaisen myöntämää henkilöllisyysasiakirjaa | - | aseta `category: requires-id`, lisää päivätty `notes:`-rivi (käyttäjät sulkevat tämän luokan pois kerralla) |

@@ -48,7 +48,7 @@ Klasifikasi sesuai dengan `ResponseType` di `internal/inbox/response.go`.
 |---|---|---|
 | Penghapusan selesai / dimasukkan ke daftar supresi / “kami tidak lagi menyimpan data Anda” | `success` | tidak ada: arsipkan email |
 | “Tidak ada catatan / tidak ada kecocokan untuk Anda” dari broker yang asli | `no_data_held` (Tidak menyimpan data) | tidak ada: mereka tetap broker sungguhan, pengambilan data ulang di kemudian hari mungkin mencantumkan Anda lagi |
-| “Kami bukan broker data” / “hanya B2B, di luar cakupan” | `rejected` | hapus entri dari `data/brokers.yaml`, lalu periksa batas bawah jumlah (di bawah) |
+| “Kami bukan broker data” / “hanya B2B, di luar cakupan” | `rejected` | periksa kebijakan privasinya. Jika tidak menyimpan data orang selain pelanggannya sendiri: hapus entri dari `data/brokers.yaml`, lalu periksa batas bawah jumlah (di bawah). Jika hanya menyimpan orang dalam peran pekerjaannya: setel `b2b: true` dan tambahkan catatan bertanggal. Jika perusahaan B2B meminta dikeluarkan dari daftar: hapus dan catat di [broker-leads.md](broker-leads.md#removed-at-the-companys-request) |
 | “Kami tidak memproses ini lewat email - gunakan formulir / portal web kami” | `form_required` | atur `email: ""`, atur/segarkan `opt_out_url` ke formulir yang mereka sebutkan, tambahkan baris `notes:` bertanggal |
 | “Kami hanya menyimpan data untuk negara X; berhenti mengirimi kami permintaan dari tempat lain” | - | atur `countries: [XX]` (kode ISO) dan tambahkan baris `notes:` bertanggal; hapus entrinya jika mereka meminta penghapusan |
 | Tidak mau bertindak tanpa dokumen identitas pemerintah | - | atur `category: requires-id`, tambahkan baris `notes:` bertanggal (pengguna mengecualikan kategori ini secara massal) |

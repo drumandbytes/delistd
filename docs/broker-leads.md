@@ -27,6 +27,23 @@ Registry registration proves broker status, so only the channel is missing.
 
 Phone carriers (13: an opt-out of data sharing, not erasure), about 129 account platforms (belong in `data/social.yaml`), 16 China/Hong Kong/Taiwan services (outside the current focus), JJGarrett Holdings (its policy says it does not sell), Disco and WINR (cookie sharing only), and Happydemics (ad-effectiveness surveys; added 2026-12-22 and removed 2026-12-28 after its data protection officer wrote that it is not a data broker, and its policy names contact details only for website visitors and leads).
 
+## Second look at the other opt-out list (2027-01-01)
+
+Compared again with the same open-source list, by domain and name. Not checked yet, so these are leads, not facts:
+
+- **DACH list sellers and lead generators:** Address-Base, adpublisher, cohaga, Hofstetter Partners Direct, Inside Lead, interfon adress, orthdirekt, REXAGO, TT Online Marketing, vitalox, VSG Direktwerbung.
+- **France:** Live Data Solutions, myLIST, Wellpack, and mail-order or press companies that rent out customer files (Damart, France Loisirs, La Vie, Léon Fargues, REDER, Sélection Reader's Digest, Traditions du Périgord, Viniphile).
+- **Elsewhere:** SUPEReROI (AdressFakta, SE), North American Direct Marketing, Techsalerator, DataLeadSupply, Datavanta, Latest Mailing Database, Klarsen.
+- **Probably `b2b`:** B2B DataMart, FrescoData, India Biz Data, LeadSetu, Pipeline 360, Popl, SS Base, TodosBiz.
+
+## Removed at the company's request
+
+B2B companies that asked to be taken off the list. Don't add them back from a registry, another list or an import.
+
+| Company | Domain | Removed | Why |
+|---|---|---|---|
+| B2B-Datenbank.de | b2b-datenbank.de | 2026-12-26 | Asked to be removed: it handles only B2B data |
+
 ## Other sources checked (2026-12-21)
 
 - **Liveness audit** (`delistd audit-brokers`, whole list, no `--fix`): 1,185 alive, 0 dead mail domains, 24 unreachable websites, 245 inconclusive. None of the 69 entries added that day was flagged. The 24 unreachable sites are older entries, still to be reviewed.

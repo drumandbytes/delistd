@@ -47,7 +47,7 @@ Klasifikacijos atitinka `ResponseType` faile `internal/inbox/response.go`.
 |---|---|---|
 | Ištrinta / nuslopinta / „nebeturime jūsų duomenų“ | `success` | nieko: suarchyvuokite laišką |
 | „Nėra įrašo / neradome jūsų“ iš tikro tarpininko | `no_data_held` (Duomenų nelaikoma) | nieko: jie vis dar tikras tarpininkas, vėlesnis pakartotinis surinkimas gali jus vėl įtraukti |
-| „Nesame duomenų tarpininkas“ / „tik B2B, ne mūsų sritis“ | `rejected` | pašalinkite įrašą iš `data/brokers.yaml`, tada patikrinkite skaičiaus ribą (žemiau) |
+| „Nesame duomenų tarpininkas“ / „tik B2B, ne mūsų sritis“ | `rejected` | patikrinkite jo privatumo politiką. Jei jis neturi duomenų apie žmones, išskyrus savo klientus: pašalinkite įrašą iš `data/brokers.yaml`, tada patikrinkite skaičiaus ribą (žemiau). Jei turi žmones tik pagal jų darbo pareigas: nustatykite `b2b: true` ir pridėkite pastabą su data. Jei B2B įmonė prašo išbraukti ją iš sąrašo: pašalinkite ją ir įrašykite į [broker-leads.md](broker-leads.md#removed-at-the-companys-request) |
 | „Šio prašymo el. paštu netvarkome – naudokite mūsų formą / portalą“ | `form_required` | nustatykite `email: ""`, nustatykite/atnaujinkite `opt_out_url` į jų nurodytą formą, pridėkite datuotą eilutę `notes:` |
 | „Turime duomenis tik apie šalį X; nustokite siųsti mums prašymus iš kitur“ | - | nustatykite `countries: [XX]` (ISO kodas) ir pridėkite datuotą eilutę `notes:`; jei jie prašo pašalinti, vietoj to pašalinkite įrašą |
 | Nesiims veiksmų be valstybės išduoto asmens dokumento | - | nustatykite `category: requires-id`, pridėkite datuotą eilutę `notes:` (naudotojai šią kategoriją atmeta masiškai) |
