@@ -18,6 +18,16 @@ const AIProviderCategory = "ai-provider"
 // default lists skip them; --category or --broker still selects them.
 const DeviceIDCategory = "device-id-only"
 
+// B2BCategory selects the brokers marked b2b, whatever their own category. It
+// works wherever a category does and is gated by options.b2b.
+const B2BCategory = "b2b"
+
+// InCategories reports whether b's category, or its B2B mark, is in set
+// (lower-case keys).
+func (b Broker) InCategories(set map[string]bool) bool {
+	return set[strings.ToLower(b.Category)] || b.B2B && set[B2BCategory]
+}
+
 // checkCategories have a person-name search page.
 var checkCategories = []string{"people-search", "background-check"}
 

@@ -333,7 +333,7 @@ func (s *Service) listBrokers(_ context.Context, in listInput) (map[string]any, 
 	a, b := window(in, len(bs))
 	out := make([]brokerOut, 0, b-a)
 	for _, x := range bs[a:b] {
-		out = append(out, brokerOut{ID: x.ID, Name: x.Name, HasEmail: x.Email != "", Website: x.Website, OptOutURL: x.OptOutURL, Region: x.Region, Category: x.Category, Countries: x.Countries, Language: x.Language})
+		out = append(out, brokerOut{ID: x.ID, Name: x.Name, HasEmail: x.Email != "", Website: x.Website, OptOutURL: x.OptOutURL, Region: x.Region, Category: x.Category, B2B: x.B2B, Countries: x.Countries, Language: x.Language})
 	}
 	return paged("brokers", out, len(bs), b), nil
 }
@@ -348,6 +348,7 @@ type brokerOut struct {
 	OptOutURL string   `json:"opt_out_url,omitempty"`
 	Region    string   `json:"region"`
 	Category  string   `json:"category,omitempty"`
+	B2B       bool     `json:"b2b,omitempty"`
 	Countries []string `json:"countries,omitempty"`
 	Language  string   `json:"language,omitempty"`
 }

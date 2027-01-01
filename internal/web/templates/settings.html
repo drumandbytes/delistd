@@ -210,6 +210,10 @@
                         <span>Include AI companies in the broker list <span class="block text-muted text-xs">Also sends a GDPR access, erasure and objection letter to the AI companies in the list, such as OpenAI and Anthropic. The letter is in English. Tick this only if you have used their services or are worried about them. A sent letter cannot be recalled.</span></span>
                     </label>
                     <label class="flex gap-2 items-start text-secondary">
+                        <input type="checkbox" name="b2b" value="1" class="mt-1"{{if .Config.Options.B2B}} checked{{end}}>
+                        <span>Include companies that hold work contact details <span class="block text-muted text-xs">Some companies sell the contact details of people at work: name, job title, work email and phone. Delistd skips them unless you tick this. Tick it if your work details could be in such a list.</span></span>
+                    </label>
+                    <label class="flex gap-2 items-start text-secondary">
                         <input type="checkbox" name="update_notice" value="1" class="mt-1"{{if .Config.Options.UpdateNotice}} checked{{end}}>
                         <span>Tell me when new lists are out <span class="block text-muted text-xs">Delistd asks GitHub at most once a day whether newer lists of brokers, accounts and authorities are published. Nothing about you is sent, and nothing is installed until you update.</span></span>
                     </label>

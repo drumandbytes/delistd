@@ -1,6 +1,18 @@
 # Upgrading to 4.0
 
-4.0 removes the things [stability.md](stability.md) listed as going away. The latest 3.x prints a note for each one that applies to your setup, so the easiest path is: upgrade to the latest 3.x, run any command that sends or reads mail (or open the web UI), act on the notes, then upgrade to 4.0. If you see no notes, there is nothing to do.
+4.0 removes the things [stability.md](stability.md) listed as going away. The latest 3.x prints a note for each one that applies to your setup, so the easiest path is: upgrade to the latest 3.x, run any command that sends or reads mail (or open the web UI), act on the notes, then upgrade to 4.0. If you see no notes, only the next section can matter to you.
+
+## Companies that hold only work contact details
+
+Some companies sell the contact details of people at work: name, job title, work email and phone. The broker list can now mark them `b2b`, and 4.0 does not write to a marked broker unless you ask it to. 3.x ignores the mark and writes to them like any other broker.
+
+To keep writing to them:
+
+```bash
+delistd config set options.b2b true
+```
+
+Or tick "Include companies that hold work contact details" in Settings. Requests already sent stay in your history, and replies to them are still read.
 
 ## `global` in the region list
 

@@ -50,6 +50,9 @@ type Options struct {
 	// the like). Off by default: most users never used these services and a
 	// sent letter cannot be recalled.
 	AIProviders bool `yaml:"ai_providers,omitempty"`
+	// B2B opts in to the brokers marked b2b, which hold people only in their
+	// work role. Off by default.
+	B2B bool `yaml:"b2b,omitempty"`
 	// UpdateNotice asks GitHub once a day whether newer lists are out and says
 	// so. Off by default: without it Delistd connects only when asked to.
 	UpdateNotice bool `yaml:"update_notice,omitempty"`

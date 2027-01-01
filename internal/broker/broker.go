@@ -31,6 +31,9 @@ type Broker struct {
 	Region    string `yaml:"region"`             // us, eu or global
 	Category  string `yaml:"category,omitempty"` // people-search, marketing, background-check, ...
 	Notes     string `yaml:"notes,omitempty"`
+	// B2B marks a broker that holds people only in their work role (name, job
+	// title, work email or phone). See B2BCategory.
+	B2B bool `yaml:"b2b,omitempty"`
 	// Countries limits the broker to people connected to these countries (ISO
 	// 3166-1 alpha-2, e.g. ["DE"]): it holds one market's data and asks not to
 	// be sent requests from elsewhere. Empty means everyone.

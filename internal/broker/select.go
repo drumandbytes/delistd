@@ -101,7 +101,7 @@ func (db *BrokerDatabase) Filter(regions, excluded, excludedCategories []string)
 // RegionCounts is how many brokers a profile in profileCountry would mail with
 // no regions set versus with only "eu" set (global brokers count in both).
 func (db *BrokerDatabase) RegionCounts(profileCountry string) (all, eu int) {
-	gate := []string{AIProviderCategory, DeviceIDCategory} // see config.DefaultGate
+	gate := []string{AIProviderCategory, B2BCategory, DeviceIDCategory} // see config.DefaultGate
 	return len(ForCountry(db.Filter(nil, nil, gate), profileCountry)),
 		len(ForCountry(db.Filter([]string{"eu"}, nil, gate), profileCountry))
 }
@@ -119,11 +119,11 @@ func (db *BrokerDatabase) Select(ids, regions, categories, excluded, excludedCat
 
 	var out []Broker
 	for _, b := range db.Brokers {
-		id, name, region, category := strings.ToLower(b.ID), strings.ToLower(b.Name), strings.ToLower(b.Region), strings.ToLower(b.Category)
+		id, name, region := strings.ToLower(b.ID), strings.ToLower(b.Name), strings.ToLower(b.Region)
 		switch {
-		case skipNames[id], skipNames[name], skipCategories[category]:
+		case skipNames[id], skipNames[name], b.InCategories(skipCategories):
 		case len(want["id"]) > 0 && !want["id"][id]:
-		case len(want["category"]) > 0 && !want["category"][category]:
+		case len(want["category"]) > 0 && !b.InCategories(want["category"]):
 		case len(want["region"]) > 0 && !want["region"][region]:
 		default:
 			out = append(out, b)

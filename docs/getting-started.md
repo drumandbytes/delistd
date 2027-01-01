@@ -99,7 +99,7 @@ The page walks you through three screens.
   <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-profile-light.webp" alt="Your Information screen" width="420">
 </picture>
 
-**2. Your Information.** Enter your name, email address and, ideally, your address and country. Brokers match requests to records using these, so the more accurate they are, the more records get found. Each company you email receives the fields you fill in, so the optional ones are a trade-off. This stays on your computer. Optional fields (phone, date of birth, former names) help but are not required.
+**2. Your Information.** Enter your name, email address and, ideally, your address and country. Brokers match requests to records using these, so the more accurate they are, the more records get found. Each company you email receives the fields you fill in, so the optional ones are a trade-off. This stays on your computer. Optional fields (phone, date of birth, former names) help but are not required. The box at the end adds companies that hold work contact details (name, job title, work email and phone). They are skipped unless you tick it, and you can change it later in **Settings**.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/docs/images/wizard-email-dark.webp">

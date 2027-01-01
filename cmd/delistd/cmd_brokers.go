@@ -156,6 +156,9 @@ func runListBrokers(regions, categories []string, search string, missingEmail, a
 		if b.Category != "" {
 			fmt.Printf("  📁 Category: %s\n", b.Category)
 		}
+		if b.B2B {
+			fmt.Println("  💼 B2B: holds people only in their work role")
+		}
 	}
 
 	return nil

@@ -78,6 +78,10 @@ options:
   # letters cannot be recalled. `--category ai-provider` or `--broker <id>`
   # selects them for one run without this.
   # ai_providers: true
+  # Also write to companies that hold only work contact details: name, job
+  # title, work email and phone (default: off). `--category b2b` or
+  # `--broker <id>` selects them for one run without this.
+  # b2b: true
   # Ask GitHub once a day whether newer lists are out and show a notice (default: off)
   # update_notice: true
 
