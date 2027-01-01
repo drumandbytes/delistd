@@ -57,7 +57,7 @@ Ei. Se lähettää pyyntöjä niille luettelonsa välittäjille, jotka vastaavat
 
 ### Montako tietovälittäjää listassa on?
 
-Yli 1 400. Kun koko luettelo on valittuna, Delistd lähettää sähköpostia yli 800 välittäjälle ja linkittää opt-out-lomakkeen yli 200 muulle; ne täytät itse. Useimmat muut käsittelevät vain muiden maiden tietoja tai tunnistavat ihmiset vain evästeen tai laitetunnisteen perusteella, joten nimellä tehty pyyntö ei löydä mitään. Pienempi, käsin tarkistettu yli 300 välittäjän lista on käytettävissä komennolla `send --list verified`. [Välittäjähakemisto](/fi/brokers/) näyttää ne kaikki.
+Yli 1 400. Kun koko luettelo on valittuna, Delistd lähettää sähköpostia yli 750 välittäjälle ja linkittää opt-out-lomakkeen yli 200 muulle; ne täytät itse. Useimmat muut käsittelevät vain muiden maiden tietoja tai tunnistavat ihmiset vain evästeen tai laitetunnisteen perusteella, joten nimellä tehty pyyntö ei löydä mitään. Pienempi, käsin tarkistettu yli 300 välittäjän lista on käytettävissä komennolla `send --list verified`. [Välittäjähakemisto](/fi/brokers/) näyttää ne kaikki.
 
 ### Mikä kirje lähetetään?
 

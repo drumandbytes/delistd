@@ -126,7 +126,7 @@ Delistd vám potom ponúkne odoslanie **testovacieho e-mailu** sebe. Kliknite na
 3. Kliknite na **Odoslať všetkým**. Najprv budete požiadaní o potvrdenie, koľko spoločností teraz dostane e-mail. Delistd odošle až 450 e-mailov denne (tesne pod limitom Gmailu) a pri ďalšom spustení pokračuje, kým nie je oslovený každý sprostredkovateľ.
 4. Niekoľko dní to nechajte tak. **Nástenka** zobrazuje, kto odpovedal a čo vyžaduje vás.
 
-**Odoslať všetkým** píše sprostredkovateľom, ktorí prijímajú žiadosti e-mailom (viac ako 800 pri celom zozname). Ostatní prijímajú len formulár na odhlásenie na vlastnom webe; stránka **Sprostredkovatelia** ich označí a odkáže na formulár, ktorý vyplníte sami.
+**Odoslať všetkým** píše sprostredkovateľom, ktorí prijímajú žiadosti e-mailom (viac ako 750 pri celom zozname). Ostatní prijímajú len formulár na odhlásenie na vlastnom webe; stránka **Sprostredkovatelia** ich označí a odkáže na formulár, ktorý vyplníte sami.
 
 Niektorí sprostredkovatelia odpovedajú odkazom na kliknutie alebo formulárom na vyplnenie. Delistd ich uvádza na stránke **Priebeh**, takže vidíte, čo vyžaduje vás. [Odpovede sprostredkovateľov](broker-replies.md) vysvetľujú, čo jednotlivé typy odpovedí znamenajú.
 

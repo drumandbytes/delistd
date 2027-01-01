@@ -126,7 +126,7 @@ Delistd ardından kendinize bir **test e-postası** göndermeyi önerir. Tıklay
 3. **Tümüne Gönderin**'e tıklayın. Önce şu anda kaç şirkete e-posta gönderileceğini onaylamanız istenir. Delistd günde en fazla 450 e-posta gönderir (Gmail'in sınırının hemen altında) ve her aracıya ulaşılana kadar bir sonraki çalıştırmada devam eder.
 4. Birkaç gün kendi haline bırakın. **Gösterge Paneli**, kimin yanıt verdiğini ve nelerin sizden işlem beklediğini gösterir.
 
-Tümüne Gönderin, e-postayla talep kabul eden aracılara e-posta gönderir (tüm listeyle 800'den fazla). Geri kalanlar yalnızca kendi sitelerindeki bir kaldırma formunu kabul eder; **Aracılar** sayfası onları işaretler ve formun bağlantısını verir, bunları kendiniz tamamlarsınız.
+Tümüne Gönderin, e-postayla talep kabul eden aracılara e-posta gönderir (tüm listeyle 750'den fazla). Geri kalanlar yalnızca kendi sitelerindeki bir kaldırma formunu kabul eder; **Aracılar** sayfası onları işaretler ve formun bağlantısını verir, bunları kendiniz tamamlarsınız.
 
 Bazı aracılar tıklanacak bir bağlantı veya doldurulacak bir formla yanıt verir. Delistd bunları **Hat** sayfasında listeler; böylece nelerin sizden işlem beklediğini görebilirsiniz. [Aracı yanıtları](broker-replies.md) her yanıt türünün ne anlama geldiğini açıklar.
 

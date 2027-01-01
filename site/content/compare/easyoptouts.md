@@ -22,7 +22,7 @@ One Personal Plan at $19.99 a year. It lists removal from 200+ high-visibility d
 
 ## What the number means
 
-"200+ high-visibility" brokers and people-search sites is the page's description of its list. Delistd's list is public: 1,642 brokers. With the whole list selected, it emails over 800 of them and links the forms for over 200 more. A larger list is not automatically better for you; a short list of the sites that matter to your country can serve you well.
+"200+ high-visibility" brokers and people-search sites is the page's description of its list. Delistd's list is public: 1,642 brokers. With the whole list selected, it emails over 750 of them and links the forms for over 200 more. A larger list is not automatically better for you; a short list of the sites that matter to your country can serve you well.
 
 ## Where your details go
 

@@ -57,7 +57,7 @@ Ne. Jis siunčia prašymus tiems sąrašo tarpininkams, kurie atitinka jūsų š
 
 ### Kiek tarpininkų yra sąraše?
 
-Daugiau nei 1 400. Pasirinkus visą sąrašą, „Delistd“ siunčia el. laiškus daugiau nei 800 iš jų ir pateikia nuorodas į dar daugiau nei 200 tarpininkų atsisakymo formas, kurias užpildote patys. Dauguma likusių tvarko tik kitų šalių duomenis arba atpažįsta žmones tik pagal slapuką ar įrenginio ID, todėl prašymas pagal vardą nieko neranda. Mažesnį, rankiniu būdu patikrintą daugiau nei 300 tarpininkų sąrašą galima pasirinkti su `send --list verified`. Visi jie rodomi [tarpininkų kataloge](/lt/brokers/).
+Daugiau nei 1 400. Pasirinkus visą sąrašą, „Delistd“ siunčia el. laiškus daugiau nei 750 iš jų ir pateikia nuorodas į dar daugiau nei 200 tarpininkų atsisakymo formas, kurias užpildote patys. Dauguma likusių tvarko tik kitų šalių duomenis arba atpažįsta žmones tik pagal slapuką ar įrenginio ID, todėl prašymas pagal vardą nieko neranda. Mažesnį, rankiniu būdu patikrintą daugiau nei 300 tarpininkų sąrašą galima pasirinkti su `send --list verified`. Visi jie rodomi [tarpininkų kataloge](/lt/brokers/).
 
 ### Kuris laiškas siunčiamas?
 
