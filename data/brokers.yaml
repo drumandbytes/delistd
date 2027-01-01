@@ -8525,7 +8525,7 @@ brokers:
       opt_out_url: https://www.caci.co.uk/data-privacy/privacy-policy/gdpr-suppression-form/
       region: eu
       category: marketing
-      notes: 'Holds UK consumer name-and-address data with actual, modelled and inferred attributes (Acorn segmentation, edited electoral register copy); compliance mailbox handles opt-out, erasure and objection, and the DPO is dpo@caci.co.uk; you stay on a suppression list after erasure. Rechecked 2026-12-17: /data-privacy/consumer-hub now redirects to a section of the privacy policy; the suppression form for removal from its products and client mailings is /data-privacy/privacy-policy/gdpr-suppression-form/. GB scope inferred because it is a UK company holding UK consumer name-and-address data (Acorn, edited electoral register).'
+      notes: 'Holds UK consumer name-and-address data with actual, modelled and inferred attributes (Acorn segmentation, edited electoral register copy); compliance mailbox handles opt-out, erasure and objection, and the DPO is dpo@caci.co.uk; you stay on a suppression list after erasure. Rechecked 2026-12-17: /data-privacy/consumer-hub now redirects to a section of the privacy policy; the suppression form for removal from its products and client mailings is /data-privacy/privacy-policy/gdpr-suppression-form/. 2026-12-31: one user reported that the form rejected a valid email address on submission (#602, not reproduced); if that happens, write to compliance@caci.co.uk, which the privacy policy still gives on 2027-01-01. GB scope inferred because it is a UK company holding UK consumer name-and-address data (Acorn, edited electoral register).'
       countries:
         - GB
       parent: CACI Limited
