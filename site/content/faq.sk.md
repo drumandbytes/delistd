@@ -57,7 +57,7 @@ Nie. Posiela žiadosti sprostredkovateľom zo svojho zoznamu, ktorí zodpovedaj�
 
 ### Koľko sprostredkovateľov je v zozname?
 
-Viac ako 1 400. Pri výbere celého zoznamu Delistd pošle e-mail viac ako 800 z nich a pri viac ako 200 ďalších odkáže na formulár na odhlásenie, ktorý vyplníte sami. Väčšina ostatných sa týka len iných krajín alebo pozná ľudí iba podľa cookie či ID zariadenia, takže žiadosť podľa mena nič nenájde. Menší, ručne overený zoznam viac ako 300 sprostredkovateľov je dostupný cez `send --list verified`. Všetkých zobrazuje [adresár sprostredkovateľov](/sk/brokers/).
+Viac ako 1 400. Pri výbere celého zoznamu Delistd pošle e-mail viac ako 750 z nich a pri viac ako 200 ďalších odkáže na formulár na odhlásenie, ktorý vyplníte sami. Väčšina ostatných sa týka len iných krajín alebo pozná ľudí iba podľa cookie či ID zariadenia, takže žiadosť podľa mena nič nenájde. Menší, ručne overený zoznam viac ako 300 sprostredkovateľov je dostupný cez `send --list verified`. Všetkých zobrazuje [adresár sprostredkovateľov](/sk/brokers/).
 
 ### Ktorý list sa odosiela?
 

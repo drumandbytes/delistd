@@ -126,7 +126,7 @@ Seejärel pakub Delistd saata endale **testkirja**. Klõpsake seda, vaadake oma 
 3. Klõpsake **Saada kõigile**. Kõigepealt palutakse teil kinnitada, mitu ettevõtet nüüd e-kirja saab. Delistd saadab kuni 450 kirja päevas (veidi alla Gmaili piiri) ja jätkab järgmisel käivitusel, kuni kõigi vahendajatega on ühendust võetud.
 4. Jätke see mõneks päevaks rahule. **Töölaud** näitab, kes on vastanud ja mis vajab teid.
 
-„Saada kõigile“ saadab e-kirju vahendajatele, kes võtavad taotlusi vastu e-posti teel (kogu loendi puhul üle 800). Ülejäänud võtavad vastu ainult loobumisvormi oma saidil; leht **Andmevahendajad** märgib need ja lingib vormi, ning täidate need ise.
+„Saada kõigile“ saadab e-kirju vahendajatele, kes võtavad taotlusi vastu e-posti teel (kogu loendi puhul üle 750). Ülejäänud võtavad vastu ainult loobumisvormi oma saidil; leht **Andmevahendajad** märgib need ja lingib vormi, ning täidate need ise.
 
 Mõned vahendajad vastavad lingiga, mida klõpsata, või vormiga, mida täita. Delistd loetleb need lehel **Töövoog**, et näeksite, mis vajab teid. [Vahendajate vastused](broker-replies.md) selgitab, mida iga vastuse tüüp tähendab.
 

@@ -126,7 +126,7 @@ Tada Delistd pasiūlo išsiųsti **bandomąjį laišką** jums pačiam. Spustel�
 3. Spustelėkite **Siųsti visiems**. Pirmiausia paprašoma patvirtinti, kiek įmonių dabar gaus laišką. Delistd per dieną išsiunčia iki 450 laiškų (kiek mažiau nei Gmail riba) ir kitą kartą paleistas tęsia, kol bus susisiekta su kiekvienu tarpininku.
 4. Kelias dienas palikite ramybėje. **Skydelis** parodo, kas atsakė ir kam reikia jūsų.
 
-„Siųsti visiems“ išsiunčia laiškus tarpininkams, kurie priima prašymus el. paštu (daugiau nei 800 su visu sąrašu). Likusieji priima tik atsisakymo formą savo svetainėje; puslapis „Tarpininkai“ juos pažymi ir nurodo formos nuorodą, o tokias formas užpildote patys.
+„Siųsti visiems“ išsiunčia laiškus tarpininkams, kurie priima prašymus el. paštu (daugiau nei 750 su visu sąrašu). Likusieji priima tik atsisakymo formą savo svetainėje; puslapis „Tarpininkai“ juos pažymi ir nurodo formos nuorodą, o tokias formas užpildote patys.
 
 Kai kurie tarpininkai atsako nuoroda, kurią reikia spustelėti, arba forma, kurią reikia užpildyti. Delistd išvardija juos puslapyje **Eiga**, kad matytumėte, ko reikia iš jūsų. [Tarpininkų atsakymai](broker-replies.md) paaiškina, ką reiškia kiekvienas atsakymo tipas.
 

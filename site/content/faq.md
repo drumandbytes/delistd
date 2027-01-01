@@ -57,7 +57,7 @@ No. It sends requests to the brokers in its list that match your country and set
 
 ### How many brokers are in the list?
 
-Over 1,400. With the whole list selected, Delistd emails over 800 of them and links opt-out forms for over 200 more, which you complete yourself. Most of the rest only handle other countries, or know people only by cookie or device ID, so a request by name finds nothing. A smaller hand-checked list of over 300 brokers is available through `send --list verified`. The [broker directory](/brokers/) shows every one.
+Over 1,400. With the whole list selected, Delistd emails over 750 of them and links opt-out forms for over 200 more, which you complete yourself. Most of the rest only handle other countries, or know people only by cookie or device ID, so a request by name finds nothing. A smaller hand-checked list of over 300 brokers is available through `send --list verified`. The [broker directory](/brokers/) shows every one.
 
 ### Which letter is sent?
 

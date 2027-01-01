@@ -126,7 +126,7 @@ Następnie Delistd proponuje wysłanie **testowej wiadomości** do użytkownika.
 3. Proszę kliknąć **Wyślij do wszystkich**. Najpierw pojawi się prośba o potwierdzenie, ile firm otrzyma teraz e-mail. Delistd wysyła do 450 wiadomości dziennie (tuż poniżej limitu Gmaila) i kontynuuje przy następnym uruchomieniu, aż skontaktuje się z każdym brokerem.
 4. Proszę zostawić to na kilka dni. **Pulpit** pokazuje, kto odpowiedział i co wymaga uwagi Pana/Pani.
 
-„Wyślij do wszystkich” wysyła e-maile do brokerów, którzy przyjmują wnioski e-mailem (ponad 800 przy całej liście). Pozostali przyjmują tylko formularz rezygnacji na własnej stronie; strona Brokerzy oznacza ich i linkuje formularz, a wypełnia się je samodzielnie.
+„Wyślij do wszystkich” wysyła e-maile do brokerów, którzy przyjmują wnioski e-mailem (ponad 750 przy całej liście). Pozostali przyjmują tylko formularz rezygnacji na własnej stronie; strona Brokerzy oznacza ich i linkuje formularz, a wypełnia się je samodzielnie.
 
 Niektórzy brokerzy odpowiadają linkiem do kliknięcia lub formularzem do wypełnienia. Delistd wyświetla je na stronie **Przebieg**, aby było widać, co wymaga uwagi. [Odpowiedzi brokerów](broker-replies.md) wyjaśniają, co oznacza każdy typ odpowiedzi.
 

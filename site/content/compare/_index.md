@@ -35,7 +35,7 @@ Prices are the entry price shown on each vendor's own page on 3 December 2026, i
 | [Kanary](/compare/kanary/) | $250/year per account | Kanary, as managed removals | A site list; no count read | Not read | Not shown |
 | [EasyOptOuts](/compare/easyoptouts/) | $19.99/year | EasyOptOuts, fully automated | 200+ brokers and people-search sites | Not read | 150 days |
 | [PrivacyDuck](/compare/privacyduck/) | $299/year per household | PrivacyDuck staff ("real people") | 400+ brokers and people-search sites | Not read | Not shown |
-| **Delistd** | Free, MIT licence | You, from your own email account | 1,642 brokers in a public list; it emails over 800 of them with the whole list selected | On your machine only | Not applicable |
+| **Delistd** | Free, MIT licence | You, from your own email account | 1,642 brokers in a public list; it emails over 750 of them with the whole list selected | On your machine only | Not applicable |
 
 Counts are vendor claims and are not the same measure. Delistd's 1,642 is a list you can read, and 1,088 of those brokers have an email address. How many it emails depends on your country, because brokers that only handle other countries are skipped: 802 to 851 in the 28 countries we tried with the whole list selected (29 December 2026). It links over 200 more opt-out forms that you complete yourself.
 
@@ -73,7 +73,7 @@ Paid services are not the only alternative. These are the other open-source tool
 | Licence | MIT | MIT | AGPL-3.0 |
 | Who sends the requests | You, from your own mailbox | You, from your own mailbox, or by pasting into pages it prepares for you | The platform, through form specs and plugins run by a browser worker; email is used to track confirmations |
 | Scans for your listings | No | No | Yes ("broker discovery") |
-| What its coverage number counts | 1,642 brokers in a public list; it emails over 800 of them with the whole list selected | The README gives "600 and more", "more than 700" and "nearly 900"; its data files also list platforms and apps | 80 built-in broker modules, extendable with plugins |
+| What its coverage number counts | 1,642 brokers in a public list; it emails over 750 of them with the whole list selected | The README gives "600 and more", "more than 700" and "nearly 900"; its data files also list platforms and apps | 80 built-in broker modules, extendable with plugins |
 | Letters and law | GDPR, UK GDPR, CCPA and other templates, in the broker's language where a translation exists | Letters under the law where you live (it lists GDPR, UK GDPR and others) | GDPR, UK GDPR, CCPA, LGPD and PIPEDA letters, in 17 language packs |
 | Agent support | An experimental MCP server | A stdio MCP server | None found |
 | Aimed at | One person or household, EU/EEA first | One person, many jurisdictions; its broker list comes from US registries | Families, and institutions such as libraries and schools |

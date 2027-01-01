@@ -57,7 +57,7 @@ Non. Il envoie des demandes aux courtiers de sa liste qui correspondent à votre
 
 ### Combien de courtiers la liste contient-elle ?
 
-Plus de 1 400. Avec la liste complète sélectionnée, Delistd écrit à plus de 800 d'entre eux et fournit les liens vers les formulaires de désinscription de plus de 200 autres, que vous remplissez vous-même. La plupart des autres ne concernent que d'autres pays, ou ne connaissent les personnes que par un cookie ou un identifiant d'appareil : une demande par nom n'y trouve rien. Une liste plus petite de plus de 300 courtiers, vérifiée à la main, est disponible avec `send --list verified`. L'[annuaire des courtiers](/fr/brokers/) les présente tous.
+Plus de 1 400. Avec la liste complète sélectionnée, Delistd écrit à plus de 750 d'entre eux et fournit les liens vers les formulaires de désinscription de plus de 200 autres, que vous remplissez vous-même. La plupart des autres ne concernent que d'autres pays, ou ne connaissent les personnes que par un cookie ou un identifiant d'appareil : une demande par nom n'y trouve rien. Une liste plus petite de plus de 300 courtiers, vérifiée à la main, est disponible avec `send --list verified`. L'[annuaire des courtiers](/fr/brokers/) les présente tous.
 
 ### Quelle lettre est envoyée ?
 

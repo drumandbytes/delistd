@@ -57,7 +57,7 @@ Nej. Det skickar begäranden till de mäklare i listan som matchar ditt land och
 
 ### Hur många mäklare finns i listan?
 
-Över 1 400. Med hela listan vald mejlar Delistd över 800 av dem och länkar till opt-out-formulär för över 200 till, som du fyller i själv. De flesta övriga hanterar bara andra länder, eller känner bara till personer via kakor eller enhets-ID, så en begäran med namn hittar ingenting. En mindre, handkontrollerad lista med över 300 mäklare finns via `send --list verified`. [Datamäklarkatalogen](/sv/brokers/) visar alla.
+Över 1 400. Med hela listan vald mejlar Delistd över 750 av dem och länkar till opt-out-formulär för över 200 till, som du fyller i själv. De flesta övriga hanterar bara andra länder, eller känner bara till personer via kakor eller enhets-ID, så en begäran med namn hittar ingenting. En mindre, handkontrollerad lista med över 300 mäklare finns via `send --list verified`. [Datamäklarkatalogen](/sv/brokers/) visar alla.
 
 ### Vilket brev skickas?
 
