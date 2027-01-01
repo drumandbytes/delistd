@@ -178,8 +178,9 @@ func TestListingFlowMakesNoOutboundRequestOrLog(t *testing.T) {
 	oldT, oldC := http.DefaultTransport, http.DefaultClient
 	http.DefaultTransport, http.DefaultClient = ct, &http.Client{Transport: ct}
 	var logs bytes.Buffer
+	oldLog := log.Writer()
 	log.SetOutput(&logs)
-	t.Cleanup(func() { http.DefaultTransport, http.DefaultClient = oldT, oldC; log.SetOutput(log.Writer()) })
+	t.Cleanup(func() { http.DefaultTransport, http.DefaultClient = oldT, oldC; log.SetOutput(oldLog) })
 
 	s := listingServer(t)
 	sendRecord(t, s, "default", "spokeo", time.Now().Add(-40*24*time.Hour))
