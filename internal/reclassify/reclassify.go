@@ -117,27 +117,38 @@ func Run(ctx context.Context, store *history.Store, inboxes []config.InboxConfig
 	return sum, nil
 }
 
-// backfillBodies fetches recent mail from every inbox (INBOX and the archive
-// folder) and stores the body of each response that has none, matching on
-// broker, subject and received time. It updates responses in place and returns how many.
+// How far back backfill looks for message bodies. The inbox holds recent
+// arrivals, but auto-archive moves every processed reply to the archive folder,
+// so a reply can be months old there; a short archive window would leave the
+// older backlog stuck on subject-only classification after a reclassify.
+const (
+	inboxBackfillDays   = 30
+	archiveBackfillDays = 365
+)
+
+// backfillBodies fetches mail from every inbox (recent mail from INBOX, up to a
+// year from the archive folder) and stores the body of each response that has
+// none, matching on broker, subject and received time. It updates responses in
+// place and returns how many.
 func backfillBodies(ctx context.Context, store *history.Store, inboxes []config.InboxConfig, brokers []broker.Broker, responses []history.BrokerResponse) int {
 	var all []inbox.Email
 	for _, inboxCfg := range inboxes {
 		monitor := inbox.NewMonitor(inboxCfg, brokers)
 		monitor.LoadThreads(store)
-		fetchCtx, cancel := context.WithTimeout(ctx, 60*time.Second)
+		// A year of archived mail can take longer to pull than recent inbox mail.
+		fetchCtx, cancel := context.WithTimeout(ctx, 120*time.Second)
 		if err := monitor.Connect(fetchCtx); err != nil {
 			log.Printf("Warning: failed to connect to IMAP for body fetch: %v", err)
 			cancel()
 			continue
 		}
-		if emails, err := monitor.FetchBrokerEmails(fetchCtx, 30); err != nil {
+		if emails, err := monitor.FetchBrokerEmails(fetchCtx, inboxBackfillDays); err != nil {
 			log.Printf("Warning: failed to fetch from INBOX: %v", err)
 		} else {
 			all = append(all, emails...)
 		}
 		if inboxCfg.ArchiveFolder != "" {
-			if emails, err := monitor.FetchBrokerEmailsFromFolder(fetchCtx, inboxCfg.ArchiveFolder, 30); err != nil {
+			if emails, err := monitor.FetchBrokerEmailsFromFolder(fetchCtx, inboxCfg.ArchiveFolder, archiveBackfillDays); err != nil {
 				log.Printf("Warning: failed to fetch from archive folder: %v", err)
 			} else {
 				all = append(all, emails...)
