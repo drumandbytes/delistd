@@ -126,7 +126,7 @@ Delistd býðst þá til að senda **prófunarpóst** til þín. Smelltu á þa�
 3. Smelltu á **Senda til allra**. Fyrst ertu beðin(n) um að staðfesta hversu mörg fyrirtæki fá tölvupóst núna. Delistd sendir allt að 450 tölvupósta á dag (rétt undir mörkum Gmail) og heldur áfram í næstu keyrslu þar til haft hefur verið samband við alla gagnamiðlara.
 4. Láttu það í friði í nokkra daga. **Stjórnborð** sýnir hverjir svöruðu og hvað krefst þín.
 
-„Senda til allra“ sendir tölvupóst til gagnamiðlara sem taka við beiðnum í tölvupósti (yfir 800 með öllum listanum). Hinir taka aðeins við afþökkunareyðublaði á eigin vef; síðan **Gagnamiðlarar** merkir þá og tengir á eyðublaðið, og þú fyllir þau út sjálf(ur).
+„Senda til allra“ sendir tölvupóst til gagnamiðlara sem taka við beiðnum í tölvupósti (yfir 750 með öllum listanum). Hinir taka aðeins við afþökkunareyðublaði á eigin vef; síðan **Gagnamiðlarar** merkir þá og tengir á eyðublaðið, og þú fyllir þau út sjálf(ur).
 
 Sumir gagnamiðlarar svara með tengli til að smella á eða eyðublaði til að fylla út. Delistd telur þetta upp á síðunni **Ferli**, svo þú sjáir hvað krefst þín. [Svör gagnamiðlara](broker-replies.md) útskýrir hvað hver tegund svars þýðir.
 

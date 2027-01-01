@@ -57,7 +57,7 @@ Ne. Zahteve pošilja posrednikom s svojega seznama, ki ustrezajo vaši državi i
 
 ### Koliko posrednikov je na seznamu?
 
-Več kot 1400. Ko je izbran celoten seznam, Delistd pošlje e-pošto več kot 800 od njih in doda povezave do obrazcev za odjavo za še več kot 200, ki jih izpolnite sami. Večina preostalih obravnava samo druge države ali pozna ljudi le po piškotku ali ID-ju naprave, zato zahteva z imenom ne najde ničesar. Manjši, ročno preverjen seznam z več kot 300 posredniki je na voljo z `send --list verified`. Vse prikazuje [imenik posrednikov](/sl/brokers/).
+Več kot 1400. Ko je izbran celoten seznam, Delistd pošlje e-pošto več kot 750 od njih in doda povezave do obrazcev za odjavo za še več kot 200, ki jih izpolnite sami. Večina preostalih obravnava samo druge države ali pozna ljudi le po piškotku ali ID-ju naprave, zato zahteva z imenom ne najde ničesar. Manjši, ročno preverjen seznam z več kot 300 posredniki je na voljo z `send --list verified`. Vse prikazuje [imenik posrednikov](/sl/brokers/).
 
 ### Katero pismo se pošlje?
 

@@ -57,7 +57,7 @@ Nei. Det sender forespørsler til meglerne på listen som passer til landet og i
 
 ### Hvor mange meglere er det i listen?
 
-Over 1 400. Med hele listen valgt sender Delistd e-post til over 800 av dem og lenker til reservasjonsskjemaer for over 200 til, som du fyller ut selv. De fleste av resten gjelder bare andre land, eller kjenner folk bare via informasjonskapsel eller enhets-ID, så en forespørsel med navn finner ingenting. En mindre, håndkontrollert liste med over 300 meglere er tilgjengelig med `send --list verified`. [Megleroversikten](/no/brokers/) viser dem alle.
+Over 1 400. Med hele listen valgt sender Delistd e-post til over 750 av dem og lenker til reservasjonsskjemaer for over 200 til, som du fyller ut selv. De fleste av resten gjelder bare andre land, eller kjenner folk bare via informasjonskapsel eller enhets-ID, så en forespørsel med navn finner ingenting. En mindre, håndkontrollert liste med over 300 meglere er tilgjengelig med `send --list verified`. [Megleroversikten](/no/brokers/) viser dem alle.
 
 ### Hvilket brev sendes?
 

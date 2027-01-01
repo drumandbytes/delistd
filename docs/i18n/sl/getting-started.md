@@ -126,7 +126,7 @@ Delistd vam nato ponudi, da sebi pošlje **preizkusno e-pošto**. Kliknite jo, p
 3. Kliknite **Pošljite vsem**. Najprej morate potrditi, koliko podjetij bo zdaj prejelo e-pošto. Delistd pošlje do 450 e-poštnih sporočil na dan (tik pod Gmailovo omejitvijo) in ob naslednjem zagonu nadaljuje, dokler ni kontaktiran vsak posrednik.
 4. Pustite ga nekaj dni pri miru. **Nadzorna plošča** prikaže, kdo je odgovoril in kaj čaka na vas.
 
-**Pošljite vsem** piše posrednikom, ki sprejemajo zahteve po e-pošti (več kot 800 pri celotnem seznamu). Drugi sprejemajo le obrazec za odjavo na svojem spletnem mestu; stran **Posredniki** jih označi in poveže na obrazec, ki ga izpolnite sami.
+**Pošljite vsem** piše posrednikom, ki sprejemajo zahteve po e-pošti (več kot 750 pri celotnem seznamu). Drugi sprejemajo le obrazec za odjavo na svojem spletnem mestu; stran **Posredniki** jih označi in poveže na obrazec, ki ga izpolnite sami.
 
 Nekateri posredniki odgovorijo s povezavo, na katero morate klikniti, ali obrazcem, ki ga morate izpolniti. Delistd jih našteje na strani **Potek**, tako da vidite, kaj čaka na vas. [Odgovori posrednikov](broker-replies.md) razloži, kaj pomeni posamezna vrsta odgovora.
 

@@ -4,7 +4,7 @@
 
 ## Companies that hold only work contact details
 
-Some companies sell the contact details of people at work: name, job title, work email and phone. The broker list can now mark them `b2b`, and 4.0 does not write to a marked broker unless you ask it to. 3.x ignores the mark and writes to them like any other broker.
+Some companies sell the contact details of people at work: name, job title, work email and phone. The broker list now marks 54 of them `b2b`, such as ZoomInfo, Apollo.io, Cognism and Lusha, and 4.0 does not write to a marked broker unless you ask it to. 3.x ignores the mark and writes to them like any other broker.
 
 To keep writing to them:
 

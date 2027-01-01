@@ -126,7 +126,7 @@ Pēc tam Delistd piedāvā nosūtīt **testa e-pastu** jums pašam. Noklikšķin
 3. Noklikšķiniet uz **Sūtīt visiem**. Vispirms jums jāapstiprina, cik uzņēmumu tagad saņems e-pastu. Delistd nosūta līdz 450 e-pastiem dienā (nedaudz zem Gmail limita) un nākamajā palaišanas reizē turpina, līdz sazinājies ar katru brokeri.
 4. Atstājiet to uz dažām dienām. **Informācijas panelis** rāda, kas atbildējis un kam vajadzīga jūsu rīcība.
 
-“Sūtīt visiem” sūta e-pastus brokeriem, kas pieņem pieprasījumus pa e-pastu (vairāk nekā 800 ar visu sarakstu). Pārējie pieņem tikai atteikšanās veidlapu savā vietnē; lapa Brokeri tos atzīmē un norāda veidlapas saiti, un šīs veidlapas aizpildāt jūs paši.
+“Sūtīt visiem” sūta e-pastus brokeriem, kas pieņem pieprasījumus pa e-pastu (vairāk nekā 750 ar visu sarakstu). Pārējie pieņem tikai atteikšanās veidlapu savā vietnē; lapa Brokeri tos atzīmē un norāda veidlapas saiti, un šīs veidlapas aizpildāt jūs paši.
 
 Daži brokeri atbild ar saiti, uz kuras jānoklikšķina, vai veidlapu, kas jāaizpilda. Delistd uzskaita tos lapā **Process**, lai redzētu, kam vajadzīga jūsu uzmanība. [Brokeru atbildes](broker-replies.md) izskaidro, ko nozīmē katrs atbildes veids.
 

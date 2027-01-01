@@ -958,7 +958,8 @@ brokers:
       opt_out_url: https://www.biscred.com/do-not-sell-my-information
       region: global
       category: marketing
-      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights (https://www.biscred.com/privacy-policy).'
+      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights (https://www.biscred.com/privacy-policy). B2B (2027-01-01): its privacy notice describes only work contact data for the people in its database (https://www.biscred.com/privacy-policy).'
+      b2b: true
     - id: black-pearl-group-limited
       name: Black Pearl Group Limited
       email: privacy@blackpearl.com
@@ -1279,7 +1280,8 @@ brokers:
       opt_out_url: https://www.clickagy.com/privacy-center/
       region: us
       category: marketing
-      notes: 'On the IAB vendor list. Policy checked 2026-12-29: it holds names or contact details but takes requests through its web form (the policy is that of Clickagy, the IAB vendor name behind this entry), so email to ccpa@clickagy.com was stopped.'
+      notes: 'On the IAB vendor list. Policy checked 2026-12-29: it holds names or contact details but takes requests through its web form (the policy is that of Clickagy, the IAB vendor name behind this entry), so email to ccpa@clickagy.com was stopped. B2B (2027-01-01): its privacy notice describes only work contact data for the people in its database (https://www.zoominfo.com/legal/privacy-policy).'
+      b2b: true
     - id: cognism
       name: Cognism Inc.
       email: privacy@cognism.com
@@ -1287,7 +1289,8 @@ brokers:
       opt_out_url: https://cognism.privacy.saymine.io/cognism
       region: global
       category: marketing
-      notes: 'Rechecked 2026-12-17: the policy names privacy@cognism.com and the Privacy Centre for requests. Region global: its policy gives rights to people "based in the EU/ EEA/UK" and has a separate US state notice. Not verified from the policy text: that Cognism Limited is the controller and ICO-supervised (taken from the earlier entry).'
+      notes: 'Rechecked 2026-12-17: the policy names privacy@cognism.com and the Privacy Centre for requests. Region global: its policy gives rights to people "based in the EU/ EEA/UK" and has a separate US state notice. Not verified from the policy text: that Cognism Limited is the controller and ICO-supervised (taken from the earlier entry). B2B (2027-01-01): its privacy notice describes only work contact data for the people in its database (https://www.cognism.com/en/privacy-policy).'
+      b2b: true
       parent: Cognism Limited
       hq: London, United Kingdom (registered office)
       sources:
@@ -1670,6 +1673,8 @@ brokers:
       website: https://www.coresignal.com/
       region: us
       category: marketing
+      notes: 'B2B (2027-01-01): its privacy notice describes only work contact data for the people in its database (https://coresignal.com/data-transparency/).'
+      b2b: true
     - id: delivrai
       name: Delivr.Ai Inc
       email: privacy@delivr.ai
@@ -1695,7 +1700,8 @@ brokers:
       opt_out_url: https://demandscience.com/privacy-policy/
       region: global
       category: marketing
-      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights (of).'
+      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights (of). B2B (2027-01-01): its privacy notice describes only work contact data for the people in its database (https://demandscience.com/privacy-policy/).'
+      b2b: true
     - id: demyst-data
       name: Demyst Data, Ltd
       email: privacy@demystdata.com
@@ -1911,6 +1917,8 @@ brokers:
       website: https://www.emailmovers.com/
       region: us
       category: marketing
+      notes: 'B2B (2027-01-01): its privacy notice describes only work contact data for the people in its database (https://emailmovers.com/privacy/).'
+      b2b: true
     - id: emergescom-incorporated
       name: EMERGES.COM INCORPORATED
       email: ""
@@ -2105,7 +2113,8 @@ brokers:
       opt_out_url: https://help.instantly.ai/en/collections/9392788-instantly-privacy-center
       region: global
       category: marketing
-      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights (of).'
+      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights (of). B2B (2027-01-01): its privacy notice describes only work contact data for the people in its database (https://instantly.ai/privacy).'
+      b2b: true
     - id: foragerai
       name: Forager.Ai, LLC
       email: privacy@forager.ai
@@ -2451,7 +2460,8 @@ brokers:
       opt_out_url: https://hunter.io/claim
       region: global
       category: marketing
-      notes: 'Region global (2026-12-17): its policy has GDPR rights for EEA and UK residents who are in its database and appoints EU and UK representatives.'
+      notes: 'Region global (2026-12-17): its policy has GDPR rights for EEA and UK residents who are in its database and appoints EU and UK representatives. B2B (2027-01-01): its privacy notice describes only work contact data for the people in its database (https://hunter.io/privacy-policy).'
+      b2b: true
       sources:
         - https://hunter.io/privacy-policy
       researched: "2026-12-17"
@@ -2839,6 +2849,8 @@ brokers:
       website: https://www.klarifi.io/
       region: us
       category: marketing
+      notes: 'B2B (2027-01-01): its privacy notice describes only work contact data for the people in its database (https://klarifi.io/privacy-policy).'
+      b2b: true
     - id: kloudend
       name: KLOUDEND Inc
       email: legal@kloudend.com
@@ -2937,7 +2949,8 @@ brokers:
       opt_out_url: https://privacy.leadiq.com/privacy-center
       region: global
       category: marketing
-      notes: 'Region global (2026-12-17): its policy has a GDPR section for EEA residents and its GDPR FAQ names legitimate interest as the lawful basis for its B2B contacts database.'
+      notes: 'Region global (2026-12-17): its policy has a GDPR section for EEA residents and its GDPR FAQ names legitimate interest as the lawful basis for its B2B contacts database. B2B (2027-01-01): its privacy notice describes only work contact data for the people in its database (https://leadiq.com/legal/privacy-policy).'
+      b2b: true
       sources:
         - https://leadiq.com/legal/privacy-policy
         - https://leadiq.com/leadiq-gdpr-faq
@@ -2980,7 +2993,8 @@ brokers:
       opt_out_url: https://www.leadspace.com/do-not-sell-form
       region: us
       category: marketing
-      notes: 'Checked 2026-12-23: https://www.leadspace.com/privacy-notice names compliance_privacy@leadspace.com for requests (was privacy_registration@leadspace.com).'
+      notes: 'Checked 2026-12-23: https://www.leadspace.com/privacy-notice names compliance_privacy@leadspace.com for requests (was privacy_registration@leadspace.com). B2B (2027-01-01): its privacy notice describes only work contact data for the people in its database (https://www.leadspace.com/privacy-notice).'
+      b2b: true
       sources:
         - https://www.leadspace.com/privacy-notice
       researched: "2026-12-23"
@@ -3076,6 +3090,8 @@ brokers:
       website: https://www.livedatatechnologies.com/
       region: us
       category: marketing
+      notes: 'B2B (2027-01-01): its privacy notice describes only work contact data for the people in its database (https://www.livedatatech.com/legals).'
+      b2b: true
     - id: liveintent
       name: LiveIntent
       email: ""
@@ -3162,7 +3178,8 @@ brokers:
       opt_out_url: https://www.lusha.com/privacy-center/request-removal/
       region: global
       category: marketing
-      notes: 'Rechecked 2026-12-17: the privacy notice names privacy@lusha.com for its privacy team and DPO (the previous address was a named person''s mailbox). Region global: the notice has an EEA, UK and Switzerland section and appoints Prighter as its UK/EU representative.'
+      notes: 'Rechecked 2026-12-17: the privacy notice names privacy@lusha.com for its privacy team and DPO (the previous address was a named person''s mailbox). Region global: the notice has an EEA, UK and Switzerland section and appoints Prighter as its UK/EU representative. B2B (2027-01-01): its privacy notice describes only work contact data for the people in its database (https://www.lusha.com/legal/privacy-notice/).'
+      b2b: true
       parent: Lusha Systems Inc.
       hq: Boston, Massachusetts, USA (registered office; incorporated in Delaware)
       verification: Verifies your identity before completing a request
@@ -3183,7 +3200,8 @@ brokers:
       website: https://www.machintel.com/
       region: global
       category: marketing
-      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights (https://machintel.com/privacy-and-security-trust-center/).'
+      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights (https://machintel.com/privacy-and-security-trust-center/). B2B (2027-01-01): its privacy policy says it ended data brokerage in 2024 and did not renew its registration for 2025 (https://machintel.com/privacy-policy/, sections 8-10; https://machintel.com/do-not-sell-my-information/). Kept because it still advertises "a curated network of 550M+ B2B contacts" (https://machintel.com/demand-generation/audience-data/).'
+      b2b: true
     - id: madhive
       name: Madhive, Inc.
       email: ""
@@ -4076,7 +4094,8 @@ brokers:
       opt_out_url: https://basic.rampedup.io/app/donotsell
       region: us
       category: marketing
-      notes: Email privacy@rampedup.io hard-bounced (2026-08-21) - address/domain invalid.
+      notes: 'Email privacy@rampedup.io hard-bounced (2026-08-21) - address/domain invalid. B2B (2027-01-01): its privacy notice describes only work contact data for the people in its database (https://rampedup.io/privacy-policy-1).'
+      b2b: true
     - id: rategain-adara
       name: Rategain Adara, Inc.
       email: ""
@@ -4276,7 +4295,8 @@ brokers:
       opt_out_url: https://forms.gle/5Cab6bJcRtqVzAJS8
       region: us
       category: marketing
-      notes: Reply points to this Google Form for removal requests (2026-08-21).
+      notes: 'Reply points to this Google Form for removal requests (2026-08-21). B2B (2027-01-01): its privacy notice describes only work contact data for the people in its database (https://revenuebase.ai/privacy-policy).'
+      b2b: true
     - id: revoptimal
       name: Revoptimal, LLC
       email: privacy@revoptimal.com
@@ -4414,7 +4434,8 @@ brokers:
       opt_out_url: https://salesintel.io/opt-out/
       region: global
       category: marketing
-      notes: 'US B2B sales-intelligence database (SalesIntel Research, Inc., Vienna, Virginia). Its privacy policy (updated 2026-10-26) names support@salesintel.io as the contact for GDPR, CCPA and deletion requests and as the data protection officer address (Gary Holtz); the opt-out form at salesintel.io/opt-out/ also takes requests. It holds business contact data (name, job title, employer, business email and phone), sold or licensed to business clients, relies on legitimate interest, and says it removes home addresses and numbers. It certifies to the EU-U.S. Data Privacy Framework, so unresolved EU complaints can go to JAMS and your national authority. Responses are promised within 30 to 45 days. It is also a registered California data broker and publishes its 2025 deletion statistics: 761,431 requests, all complied with, median one day. The earlier address privacy@salesintel.io came from the broker registry and does not appear in the policy. Region global 2026-12-23: the policy gives EU or UK residents data rights (https://salesintel.io/privacy-policy/).'
+      notes: 'US B2B sales-intelligence database (SalesIntel Research, Inc., Vienna, Virginia). Its privacy policy (updated 2026-10-26) names support@salesintel.io as the contact for GDPR, CCPA and deletion requests and as the data protection officer address (Gary Holtz); the opt-out form at salesintel.io/opt-out/ also takes requests. It holds business contact data (name, job title, employer, business email and phone), sold or licensed to business clients, relies on legitimate interest, and says it removes home addresses and numbers. It certifies to the EU-U.S. Data Privacy Framework, so unresolved EU complaints can go to JAMS and your national authority. Responses are promised within 30 to 45 days. It is also a registered California data broker and publishes its 2025 deletion statistics: 761,431 requests, all complied with, median one day. The earlier address privacy@salesintel.io came from the broker registry and does not appear in the policy. Region global 2026-12-23: the policy gives EU or UK residents data rights (https://salesintel.io/privacy-policy/). B2B (2027-01-01): its privacy notice describes only work contact data for the people in its database (https://salesintel.io/privacy-policy/).'
+      b2b: true
       sources:
         - https://salesintel.io/privacy-policy/
       researched: "2026-11-19"
@@ -4424,7 +4445,8 @@ brokers:
       website: https://salutarydata.com/
       region: us
       category: marketing
-      notes: 'Opt-out URL https://salutarydata.com/privacy-opt-out-and-disclosure-form/ domain no longer resolves (2026-10-04) - cleared, needs a current form. Scoped 2026-12-23: the policy at https://salutarydata.com/privacy-policy/ says it holds data on people in the United States only.'
+      notes: 'Opt-out URL https://salutarydata.com/privacy-opt-out-and-disclosure-form/ domain no longer resolves (2026-10-04) - cleared, needs a current form. Scoped 2026-12-23: the policy at https://salutarydata.com/privacy-policy/ says it holds data on people in the United States only. B2B (2027-01-01): its privacy notice describes only work contact data for the people in its database (https://salutarydata.com/privacy-policy/).'
+      b2b: true
       countries:
         - US
     - id: free-stream-media
@@ -4637,7 +4659,8 @@ brokers:
       opt_out_url: https://snov.io/do-not-sell-my-personal-information
       region: global
       category: marketing
-      notes: 'Region global (2026-12-17): its policy appoints an EU representative under Article 27 GDPR and records a legitimate interest assessment for processing third-party data. Its policy also names an external DPO (Privacity GmbH) at snovio_dpo@snov.io and the EU/EEA representative representative@privacity.de.'
+      notes: 'Region global (2026-12-17): its policy appoints an EU representative under Article 27 GDPR and records a legitimate interest assessment for processing third-party data. Its policy also names an external DPO (Privacity GmbH) at snovio_dpo@snov.io and the EU/EEA representative representative@privacity.de. B2B (2027-01-01): its privacy notice describes only work contact data for the people in its database (https://snov.io/privacy-policy).'
+      b2b: true
       sources:
         - https://snov.io/privacy-policy
       researched: "2026-12-17"
@@ -4886,7 +4909,8 @@ brokers:
       opt_out_url: https://www.amplemarket.com/legal/do-not-sell-my-info
       region: us
       category: marketing
-      notes: Reply (2026-08-26) directed removal requests to their Removal Form (the opt_out_url above) rather than confirming email-based processing.
+      notes: 'Reply (2026-08-26) directed removal requests to their Removal Form (the opt_out_url above) rather than confirming email-based processing. B2B (2027-01-01): its privacy notice describes only work contact data for the people in its database (https://www.amplemarket.com/legal/privacy).'
+      b2b: true
     - id: tandem-marketing
       name: Tandem Marketing, LLC
       email: info@tandemmarketingnv.com
@@ -5140,7 +5164,8 @@ brokers:
       opt_out_url: https://www.uplead.com/opt-out/
       region: global
       category: marketing
-      notes: 'Rechecked 2026-12-17: the policy gives support@uplead.com for rights requests. Region global: it has a section for individuals in the EEA or the UK covering its business profile data and appoints EDPO UK Ltd under Article 27 of the UK GDPR.'
+      notes: 'Rechecked 2026-12-17: the policy gives support@uplead.com for rights requests. Region global: it has a section for individuals in the EEA or the UK covering its business profile data and appoints EDPO UK Ltd under Article 27 of the UK GDPR. B2B (2027-01-01): its privacy notice describes only work contact data for the people in its database (https://www.uplead.com/privacy/).'
+      b2b: true
       sources:
         - https://www.uplead.com/privacy/
       researched: "2026-12-17"
@@ -5191,6 +5216,8 @@ brokers:
       website: https://www.vendelux.com/
       region: us
       category: marketing
+      notes: 'B2B (2027-01-01): its privacy notice describes only work contact data for the people in its database (https://vendelux.com/privacy).'
+      b2b: true
     - id: venntel
       name: Venntel, Inc.
       email: ""
@@ -5438,7 +5465,8 @@ brokers:
       opt_out_url: https://www.apollo.io/privacy-policy/remove
       region: global
       category: marketing
-      notes: 'Zenleads was folded into/rebranded as Apollo.io - its own contact and opt-out URL already route there directly (confirmed via Apollo.io''s privacy-removal page). Region global (2026-12-17): section 11 of Apollo''s privacy policy, "Information for Residents of the European Economic Area, the UK, and Switzerland", covers people in its contributor database.'
+      notes: 'Zenleads was folded into/rebranded as Apollo.io - its own contact and opt-out URL already route there directly (confirmed via Apollo.io''s privacy-removal page). Region global (2026-12-17): section 11 of Apollo''s privacy policy, "Information for Residents of the European Economic Area, the UK, and Switzerland", covers people in its contributor database. B2B (2027-01-01): its privacy notice describes only work contact data for the people in its database (https://www.apollo.io/privacy-policy).'
+      b2b: true
       sources:
         - https://www.apollo.io/privacy-policy
       researched: "2026-12-17"
@@ -5772,7 +5800,8 @@ brokers:
       opt_out_url: https://personalinforequest.agile-ed.com/
       region: us
       category: marketing
-      notes: 'From the California and Oregon data-broker registries (2026); contact details as the broker filed them. Checked 2026-12-23: https://agile-ed.com/privacy-policy/ takes requests by a web form or phone and names no email for them. No email is sent.'
+      notes: 'From the California and Oregon data-broker registries (2026); contact details as the broker filed them. Checked 2026-12-23: https://agile-ed.com/privacy-policy/ takes requests by a web form or phone and names no email for them. No email is sent. B2B (2027-01-01): its privacy notice describes only work contact data for the people in its database (https://agile-ed.com/privacy-policy/).'
+      b2b: true
       sources:
         - https://agile-ed.com/privacy-policy/
       researched: "2026-12-23"
@@ -5968,7 +5997,8 @@ brokers:
       opt_out_url: https://www.cbinsights.com/privacy-policy
       region: global
       category: marketing
-      notes: 'From the California data-broker registry (2026); contact details as the broker filed them. Region global 2026-12-23: the policy gives EU or UK residents data rights (https://www.cbinsights.com/privacy-policy/).'
+      notes: 'From the California data-broker registry (2026); contact details as the broker filed them. Region global 2026-12-23: the policy gives EU or UK residents data rights (https://www.cbinsights.com/privacy-policy/). B2B (2027-01-01): its privacy notice describes only work contact data for the people in its database (https://www.cbinsights.com/privacy-policy/).'
+      b2b: true
     - id: circana-llc
       name: Circana, LLC
       email: privacy@circana.com
@@ -6232,7 +6262,8 @@ brokers:
       opt_out_url: https://enlyft.com/tech/check-email
       region: us
       category: marketing
-      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+      notes: 'From the California data-broker registry (2026); contact details as the broker filed them. B2B (2027-01-01): its privacy notice describes only work contact data for the people in its database (https://enlyft.com/privacy-policy).'
+      b2b: true
       researched: "2026-12-08"
     - id: equifax-information-services-llc
       name: EQUIFAX INFORMATION SERVICES LLC
@@ -6332,7 +6363,8 @@ brokers:
       opt_out_url: https://www.trustsuperset.com/dsrs?orgId=4392fc55-6b3f-4b3d-82ca-b424aa96eb2a
       region: us
       category: marketing
-      notes: From the Oregon data-broker registry (2026); contact details as the broker filed them.
+      notes: 'From the Oregon data-broker registry (2026); contact details as the broker filed them. B2B (2027-01-01): its privacy notice describes only work contact data for the people in its database (https://firmable.com/privacy-policy/).'
+      b2b: true
     - id: fog-data-science-llc
       name: Fog Data Science LLC
       email: privacy@fogdatascience.com
@@ -6621,7 +6653,8 @@ brokers:
       opt_out_url: https://www.lemlist.com/legal/privacy-policy
       region: global
       category: marketing
-      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+      notes: 'From the California data-broker registry (2026); contact details as the broker filed them. B2B (2027-01-01): its privacy notice describes only work contact data for the people in its database (https://www.lemlist.com/legal/privacy-policy).'
+      b2b: true
     - id: leverage-digital-llc
       name: LEVERAGE DIGITAL LLC
       email: privacy@leveragedigital.ai
@@ -6656,7 +6689,8 @@ brokers:
       opt_out_url: https://www.everleads.com/privacy
       region: global
       category: marketing
-      notes: 'From the California data-broker registry (2026); contact details as the broker filed them. Region global 2026-12-23: the policy gives EU or UK residents data rights (https://everleads.com/privacy).'
+      notes: 'From the California data-broker registry (2026); contact details as the broker filed them. Region global 2026-12-23: the policy gives EU or UK residents data rights (https://everleads.com/privacy). B2B (2027-01-01): its privacy notice describes only work contact data for the people in its database (https://everleads.com/privacy).'
+      b2b: true
     - id: lob-com-inc
       name: Lob.com, Inc.
       email: privacy.inbox@lob.com
@@ -6811,7 +6845,8 @@ brokers:
       opt_out_url: https://www.ocean.io/privacy
       region: us
       category: marketing
-      notes: 'From the California data-broker registry (2026); contact details as the broker filed them. Checked 2026-12-23: https://ocean.io/privacy names privacy@ocean.io for requests (was global@ocean.io).'
+      notes: 'From the California data-broker registry (2026); contact details as the broker filed them. Checked 2026-12-23: https://ocean.io/privacy names privacy@ocean.io for requests (was global@ocean.io). B2B (2027-01-01): its privacy notice describes only work contact data for the people in its database (https://www.ocean.io/privacy).'
+      b2b: true
       sources:
         - https://ocean.io/privacy
       researched: "2026-12-23"
@@ -6946,7 +6981,8 @@ brokers:
       opt_out_url: https://www.prospectbase.com/opt-out
       region: global
       category: marketing
-      notes: 'From the California data-broker registry (2026); contact details as the broker filed them. Rechecked 2026-12-17: its UK privacy policy names privacy@prospectbase.com, and /opt-out is the form for people who want to leave its database.'
+      notes: 'From the California data-broker registry (2026); contact details as the broker filed them. Rechecked 2026-12-17: its UK privacy policy names privacy@prospectbase.com, and /opt-out is the form for people who want to leave its database. B2B (2027-01-01): its privacy notice describes only work contact data for the people in its database (https://www.prospectbase.com/legal/privacy-policy-ireland).'
+      b2b: true
       sources:
         - https://www.prospectbase.com/legal/privacy-policy-uk
         - https://www.prospectbase.com/opt-out
@@ -7084,7 +7120,8 @@ brokers:
       opt_out_url: https://www.smarte.pro
       region: global
       category: marketing
-      notes: 'From the California data-broker registry (2026); contact details as the broker filed them. Region global 2026-12-23: the policy gives EU or UK residents data rights (https://www.smarte.pro/privacy-policy).'
+      notes: 'From the California data-broker registry (2026); contact details as the broker filed them. Region global 2026-12-23: the policy gives EU or UK residents data rights (https://www.smarte.pro/privacy-policy). B2B (2027-01-01): its privacy notice describes only work contact data for the people in its database (https://www.smarte.pro/privacy-policy).'
+      b2b: true
     - id: sojern-inc
       name: Sojern, Inc
       email: ""
@@ -7175,7 +7212,8 @@ brokers:
       opt_out_url: https://www.creatorwizard.com/
       region: global
       category: marketing
-      notes: 'From the Oregon data-broker registry (2026); contact details as the broker filed them. Region global 2026-12-23: the policy gives EU or UK residents data rights (https://www.creatorwizard.com/privacy-policy).'
+      notes: 'From the Oregon data-broker registry (2026); contact details as the broker filed them. Region global 2026-12-23: the policy gives EU or UK residents data rights (https://www.creatorwizard.com/privacy-policy). B2B (2027-01-01): its privacy notice describes only work contact data for the people in its database (https://www.creatorwizard.com/privacy-policy).'
+      b2b: true
     - id: truthed-inc
       name: Truthed, Inc
       email: support@truthed.com
@@ -7202,7 +7240,8 @@ brokers:
       opt_out_url: https://www.upcell.io/data-claim
       region: us
       category: marketing
-      notes: From the California and Oregon data-broker registries (2026); contact details as the broker filed them.
+      notes: 'From the California and Oregon data-broker registries (2026); contact details as the broker filed them. B2B (2027-01-01): its privacy notice describes only work contact data for the people in its database (https://www.upcell.io/legal/privacy-policy).'
+      b2b: true
     - id: ups-capital-corporation
       name: UPS Capital Corporation
       email: ""
@@ -7380,7 +7419,8 @@ brokers:
       opt_out_url: https://www.zoominfo.com/trust-center/your-privacy
       region: global
       category: marketing
-      notes: 'From the California and Oregon data-broker registries (2026); contact details as the broker filed them. Region global (2026-12-17): ZoomInfo Ireland Limited''s EEA/UK/CH privacy policy covers individuals in its directory and names the ICO for people in the UK. Verified: the main policy lists no email address and routes requests (and DPO contact) to a privacy web form at zoominfo.com/trust-center/privacy-request, so privacy@zoominfo.com is unconfirmed and the opt_out_url is the safer route. Not rechecked: the global (EEA/UK/CH) policy page.'
+      notes: 'From the California and Oregon data-broker registries (2026); contact details as the broker filed them. Region global (2026-12-17): ZoomInfo Ireland Limited''s EEA/UK/CH privacy policy covers individuals in its directory and names the ICO for people in the UK. Verified: the main policy lists no email address and routes requests (and DPO contact) to a privacy web form at zoominfo.com/trust-center/privacy-request, so privacy@zoominfo.com is unconfirmed and the opt_out_url is the safer route. Not rechecked: the global (EEA/UK/CH) policy page. B2B (2027-01-01): its privacy notice describes only work contact data for the people in its database (https://www.zoominfo.com/legal/privacy-policy).'
+      b2b: true
       sources:
         - https://www.zoominfo.com/legal/privacy-policy
         - https://www.zoominfo.com/legal/privacy-policy-global
@@ -8232,7 +8272,8 @@ brokers:
       opt_out_url: https://kaspr.privacy.saymine.io/kaspr
       region: eu
       category: marketing
-      notes: 'French contact-data tool whose policy says business profiles of non-users are shared with customers; opt-out is by a form linked in section 3 of the policy or by email. Rechecked 2026-12-17: the policy moved to /privacy-policy and its opt-out form is now the Saymine privacy portal.'
+      notes: 'French contact-data tool whose policy says business profiles of non-users are shared with customers; opt-out is by a form linked in section 3 of the policy or by email. Rechecked 2026-12-17: the policy moved to /privacy-policy and its opt-out form is now the Saymine privacy portal. B2B (2027-01-01): its privacy notice describes only work contact data for the people in its database (https://www.kaspr.io/privacy-policy).'
+      b2b: true
       parent: KASPR SAS
       sources:
         - https://www.kaspr.io/privacy-policy
@@ -8439,7 +8480,8 @@ brokers:
       website: https://albacross.com
       region: eu
       category: marketing
-      notes: Swedish B2B lead-generation platform that identifies companies and contacts from website visits (IP address, company name) for sales teams; the policy says to email support with your IP address and company name to exercise access, erasure or objection rights.
+      notes: 'Swedish B2B lead-generation platform that identifies companies and contacts from website visits (IP address, company name) for sales teams; the policy says to email support with your IP address and company name to exercise access, erasure or objection rights. B2B (2027-01-01): its privacy notice describes only work contact data for the people in its database (https://www.albacross.com/privacy-policy).'
+      b2b: true
       parent: Albacross Nordic AB
       sources:
         - https://albacross.com/privacy-policy/
@@ -8479,7 +8521,8 @@ brokers:
       website: https://www.vainu.com
       region: eu
       category: marketing
-      notes: Finnish B2B sales-data platform covering Nordic companies and their decision-makers, built from public sources; the database privacy statement directs access, rectification and erasure requests to this mailbox (DPO dpo@vainu.io) and says data removed at the original source is removed from Vainu shortly after.
+      notes: 'Finnish B2B sales-data platform covering Nordic companies and their decision-makers, built from public sources; the database privacy statement directs access, rectification and erasure requests to this mailbox (DPO dpo@vainu.io) and says data removed at the original source is removed from Vainu shortly after. B2B (2027-01-01): its privacy notice describes only work contact data for the people in its database (https://www.vainu.com/legal-stuff/database-privacy-statement/).'
+      b2b: true
       parent: Vainu Oy
       sources:
         - https://www.vainu.com/legal-stuff/database-privacy-statement/
@@ -8521,7 +8564,8 @@ brokers:
       opt_out_url: https://prospeo.io/opt-out
       region: global
       category: marketing
-      notes: 'B2B email and phone finder with its own contact dataset; the notice cites GDPR Art. 14(5)(b) and offers an opt-out/deletion form or email, honouring Art. 21 objections. Region global (2026-12-17): run by Defastra Tech Inc. (Toronto); the notice has EU and UK representatives alongside US state-law and Canadian sections, so its dataset is not Europe-only.'
+      notes: 'B2B email and phone finder with its own contact dataset; the notice cites GDPR Art. 14(5)(b) and offers an opt-out/deletion form or email, honouring Art. 21 objections. Region global (2026-12-17): run by Defastra Tech Inc. (Toronto); the notice has EU and UK representatives alongside US state-law and Canadian sections, so its dataset is not Europe-only. B2B (2027-01-01): its privacy notice describes only work contact data for the people in its database (https://prospeo.io/privacy-policy).'
+      b2b: true
       parent: Prospeo
       sources:
         - https://prospeo.io/privacy-policy
@@ -9210,7 +9254,8 @@ brokers:
       opt_out_url: https://www.leadforensics.com
       region: eu
       category: marketing
-      notes: UK B2B sales-lead tool that identifies companies visiting its customers' websites; its own marketing database holds business decision-makers (name, business email and phone, LinkedIn URL, job function, business IP and address), bought from third-party suppliers or found online, on a legitimate-interest basis. Its policy says to send access, rectification, erasure, restriction and objection requests to data-compliance@leadforensics.com or by post to Data Compliance, Lead Forensics, Building 3000, Lakeside, North Harbour, Portsmouth, PO6 3EN; it replies within 30 days, free of charge, and may ask for identity proof. After an erasure request it keeps a minimal suppression record (name, business phone and email, LinkedIn URL) so you are not contacted again, which is why restriction is offered as an alternative. Phone numbers are checked daily against TPS and CTPS, and you can also object by unsubscribing or telling a caller. Complaints go to the ICO.
+      notes: 'UK B2B sales-lead tool that identifies companies visiting its customers'' websites; its own marketing database holds business decision-makers (name, business email and phone, LinkedIn URL, job function, business IP and address), bought from third-party suppliers or found online, on a legitimate-interest basis. Its policy says to send access, rectification, erasure, restriction and objection requests to data-compliance@leadforensics.com or by post to Data Compliance, Lead Forensics, Building 3000, Lakeside, North Harbour, Portsmouth, PO6 3EN; it replies within 30 days, free of charge, and may ask for identity proof. After an erasure request it keeps a minimal suppression record (name, business phone and email, LinkedIn URL) so you are not contacted again, which is why restriction is offered as an alternative. Phone numbers are checked daily against TPS and CTPS, and you can also object by unsubscribing or telling a caller. Complaints go to the ICO. B2B (2027-01-01): its privacy notice describes only work contact data for the people in its database (https://www.leadforensics.com/compliance/privacy-policy/).'
+      b2b: true
       sources:
         - https://www.leadforensics.com/compliance/privacy-policy/
       researched: "2026-11-19"
@@ -9619,7 +9664,8 @@ brokers:
       opt_out_url: https://getprospect.com/personal-data
       region: global
       category: marketing
-      notes: 'B2B contact database run by GetProspect LLC, 30 N Gould St, STE R, Sheridan, WY 82801, USA, the sole controller of the contact records (name, job title, employer, city-level location, LinkedIn profile link, a business email it generates and verifies, sometimes a phone number). Removal is free for anyone, wherever they live: use the Personal Data page at /personal-data (enter your business email and confirm the link it sends) or email personal-data@getprospect.com with your full name and your LinkedIn profile URL or business email at your current or former employer. It cannot find a record from a personal email address (Gmail, Outlook, iCloud) or a name alone, so such a request gets a "no matching record" reply; do not send ID documents, birth dates or home addresses. It deletes the record, notifies customers who saved it, and keeps a minimal suppression record so the data is not added again. On request it tells you which customers received your data. Answers within one month (GDPR) or 45 days (US states); an EU representative (EU Rep, Ireland) is available for EU residents.'
+      notes: 'B2B contact database run by GetProspect LLC, 30 N Gould St, STE R, Sheridan, WY 82801, USA, the sole controller of the contact records (name, job title, employer, city-level location, LinkedIn profile link, a business email it generates and verifies, sometimes a phone number). Removal is free for anyone, wherever they live: use the Personal Data page at /personal-data (enter your business email and confirm the link it sends) or email personal-data@getprospect.com with your full name and your LinkedIn profile URL or business email at your current or former employer. It cannot find a record from a personal email address (Gmail, Outlook, iCloud) or a name alone, so such a request gets a "no matching record" reply; do not send ID documents, birth dates or home addresses. It deletes the record, notifies customers who saved it, and keeps a minimal suppression record so the data is not added again. On request it tells you which customers received your data. Answers within one month (GDPR) or 45 days (US states); an EU representative (EU Rep, Ireland) is available for EU residents. B2B (2027-01-01): its privacy notice describes only work contact data for the people in its database (https://getprospect.com/privacy).'
+      b2b: true
       verification: Request from the email address in the record, or confirm a link sent to the business email in the record
       response_time: One month under the GDPR, 45 days under US state laws
       sources:
@@ -10126,7 +10172,8 @@ brokers:
       opt_out_url: https://datagma.typeform.com/to/GO4U2FYy
       region: eu
       category: marketing
-      notes: French B2B data-enrichment company (professional emails, phones and job data from public sources) with a Chrome extension, Datagma, 3 boulevard de Sébastopol, 75001 Paris. Its privacy policy (updated 10 March 2025) offers an unsubscribe form (the opt_out_url) and the controller mailbox privacy@datagma.com for access, rectification, erasure, restriction, objection, portability, consent withdrawal and post-mortem directives, answered within 30 days, with identity checks if in doubt. It acts as controller for its own prospects and website visitors but as processor for customers' enrichment, in which case the customer is the controller, so also ask the customers who used your data. Opt-out requests are kept at least 3 years so they stay effective. Complaints go to the CNIL.
+      notes: 'French B2B data-enrichment company (professional emails, phones and job data from public sources) with a Chrome extension, Datagma, 3 boulevard de Sébastopol, 75001 Paris. Its privacy policy (updated 10 March 2025) offers an unsubscribe form (the opt_out_url) and the controller mailbox privacy@datagma.com for access, rectification, erasure, restriction, objection, portability, consent withdrawal and post-mortem directives, answered within 30 days, with identity checks if in doubt. It acts as controller for its own prospects and website visitors but as processor for customers'' enrichment, in which case the customer is the controller, so also ask the customers who used your data. Opt-out requests are kept at least 3 years so they stay effective. Complaints go to the CNIL. B2B (2027-01-01): its privacy notice describes only work contact data for the people in its database (https://datagma.com/en/privacy-policy).'
+      b2b: true
       countries:
         - FR
       language: fr
@@ -10289,7 +10336,8 @@ brokers:
       opt_out_url: https://www.clodura.ai/privacy-policy/
       region: global
       category: marketing
-      notes: 'Email read from the broker''s own page (see sources[0]); opt_out_url from the cvs0 list, HTTP 200. Region global 2026-12-23: the policy gives EU or UK residents data rights (Purpose).'
+      notes: 'Email read from the broker''s own page (see sources[0]); opt_out_url from the cvs0 list, HTTP 200. Region global 2026-12-23: the policy gives EU or UK residents data rights (Purpose). B2B (2027-01-01): its privacy notice describes only work contact data for the people in its database (https://www.clodura.ai/privacy-policy/).'
+      b2b: true
       sources:
         - https://www.clodura.ai/gdpr/
         - https://www.clodura.ai/privacy-policy/
@@ -11152,7 +11200,8 @@ brokers:
       website: https://www.ukmarketingmanagement.com
       region: global
       category: marketing
-      notes: UK direct marketing agency; its privacy policy calls it a "data broker and email broadcaster" and says it facilitates the licensing or selling of professional business contact information to authorised resellers. The DPO address is masked on the policy page (da**@...nt.com); this address fits the mask but the full form was not independently confirmed (2026-12-17).
+      notes: 'UK direct marketing agency; its privacy policy calls it a "data broker and email broadcaster" and says it facilitates the licensing or selling of professional business contact information to authorised resellers. The DPO address is masked on the policy page (da**@...nt.com); this address fits the mask but the full form was not independently confirmed (2026-12-17). B2B (2027-01-01): its privacy notice describes only work contact data for the people in its database (https://www.ukmarketingmanagement.com/privacy-policy/).'
+      b2b: true
       parent: UK Marketing Management Limited
       sources:
         - https://www.ukmarketingmanagement.com/privacy-policy/
@@ -12125,7 +12174,8 @@ brokers:
       opt_out_url: https://www.bedirect-online.de/datenschutz/
       region: eu
       category: marketing
-      notes: Bertelsmann address-data and direct-marketing company (Gütersloh), sister of az-direct. Its privacy page lists this address as the data protection officer (Bertelsmann SE) contact; info@bedirect.de is the controller mailbox.
+      notes: 'Bertelsmann address-data and direct-marketing company (Gütersloh), sister of az-direct. Its privacy page lists this address as the data protection officer (Bertelsmann SE) contact; info@bedirect.de is the controller mailbox. B2B (2027-01-01): its privacy notice describes only work contact data for the people in its database (https://www.bedirect-online.de/datenschutz/).'
+      b2b: true
       language: de
       parent: beDirect GmbH & Co. KG
       sources:
@@ -12274,7 +12324,8 @@ brokers:
       website: https://www.corpdata.co.uk
       region: eu
       category: marketing
-      notes: UK B2B marketing data since 1992. Its privacy statement gives this address for updating data or requesting a copy.
+      notes: 'UK B2B marketing data since 1992. Its privacy statement gives this address for updating data or requesting a copy. B2B (2027-01-01): its privacy notice describes only work contact data for the people in its database (https://www.corpdata.co.uk/about-us-privacy-statement).'
+      b2b: true
       countries:
         - GB
       sources:
@@ -12312,7 +12363,8 @@ brokers:
       website: https://datahq.co.uk
       region: eu
       category: marketing
-      notes: UK B2B marketing database (Vista). Its privacy notice says to email with "Do not contact" in the subject, giving name, organisation and business postcode.
+      notes: 'UK B2B marketing database (Vista). Its privacy notice says to email with "Do not contact" in the subject, giving name, organisation and business postcode. B2B (2027-01-01): its privacy notice describes only work contact data for the people in its database (https://datahq.co.uk/legal/privacy-notice-for-business-database).'
+      b2b: true
       countries:
         - GB
       sources:
@@ -12595,7 +12647,8 @@ brokers:
       website: https://www.driven-ms.co.uk
       region: eu
       category: marketing
-      notes: UK B2B data supplier whose Business118 privacy policy (PDF) says it maintains "our business database of UK business location information" and provides it to clients. The policy gives its email address as customer.services@driven-ms.co.uk (used here), but its direct marketing and employee sections print customer.service@driven-ms.co.uk (no "s"), so a bounce on one spelling means try the other. It names its data protection officer as Robert Watson at Rob@driven-ms.co.uk, or by post to 50 High Street, Mold, Flintshire, CH7 1BH (2026-12-17).
+      notes: 'UK B2B data supplier whose Business118 privacy policy (PDF) says it maintains "our business database of UK business location information" and provides it to clients. The policy gives its email address as customer.services@driven-ms.co.uk (used here), but its direct marketing and employee sections print customer.service@driven-ms.co.uk (no "s"), so a bounce on one spelling means try the other. It names its data protection officer as Robert Watson at Rob@driven-ms.co.uk, or by post to 50 High Street, Mold, Flintshire, CH7 1BH (2026-12-17). B2B (2027-01-01): the Business118 privacy policy covers business contacts only.'
+      b2b: true
       countries:
         - GB
       parent: Driven Marketing Services Ltd
@@ -12608,7 +12661,8 @@ brokers:
       website: https://www.electricmarketing.co.uk
       region: eu
       category: marketing
-      notes: 'B2B data compiler whose privacy notice describes "compiling a database of business contacts to be used by Electric Marketing''s clients". The contact block names Melissa Mackey as data protection officer, with this email address and a postal address (22 John St, London WC1N 2BY) that the notice does not label further (2026-12-17). Country scope from the same notice: it processes data on "decision makers and budget holders in medium-to-large organisations in the UK".'
+      notes: 'B2B data compiler whose privacy notice describes "compiling a database of business contacts to be used by Electric Marketing''s clients". The contact block names Melissa Mackey as data protection officer, with this email address and a postal address (22 John St, London WC1N 2BY) that the notice does not label further (2026-12-17). Country scope from the same notice: it processes data on "decision makers and budget holders in medium-to-large organisations in the UK". B2B (2027-01-01): its privacy notice describes only work contact data for the people in its database (https://www.electricmarketing.co.uk/privacy).'
+      b2b: true
       countries:
         - GB
       parent: Electric Marketing Limited
@@ -12683,7 +12737,8 @@ brokers:
       website: https://www.marketscan.co.uk
       region: eu
       category: marketing
-      notes: 'B2B data supplier: its privacy policy says the Marketscan Megabase is "a unique database of over 3 million UK businesses" with data licensed from Dun and Bradstreet and Corpdata, and its policy links "contacting us directly" for objections and consent withdrawal from sole traders and partnerships. The address dataprotection@marketscan.co.uk appears only in that link''s target, not as visible text, so confirm it before relying on it. Registered office: Enterprise Centre, Terminus Road, Chichester, PO19 8FY (2026-12-17).'
+      notes: 'B2B data supplier: its privacy policy says the Marketscan Megabase is "a unique database of over 3 million UK businesses" with data licensed from Dun and Bradstreet and Corpdata, and its policy links "contacting us directly" for objections and consent withdrawal from sole traders and partnerships. The address dataprotection@marketscan.co.uk appears only in that link''s target, not as visible text, so confirm it before relying on it. Registered office: Enterprise Centre, Terminus Road, Chichester, PO19 8FY (2026-12-17). B2B (2027-01-01): its privacy notice describes only work contact data for the people in its database (https://www.marketscan.co.uk/privacy-policy/).'
+      b2b: true
       parent: Marketscan Data Solutions Ltd
       sources:
         - https://www.marketscan.co.uk/privacy-policy/
@@ -12734,7 +12789,8 @@ brokers:
       opt_out_url: https://markedsdata.no/slett-mine-opplysninger/
       region: eu
       category: marketing
-      notes: Norwegian B2B prospect lists with named contacts and roles. The slett@ address (a transactional reply subdomain) is printed on its own deletion page, which also offers a form; other contacts are post@portalengruppen.no and a privacy form.
+      notes: 'Norwegian B2B prospect lists with named contacts and roles. The slett@ address (a transactional reply subdomain) is printed on its own deletion page, which also offers a form; other contacts are post@portalengruppen.no and a privacy form. B2B (2027-01-01): its privacy notice describes only work contact data for the people in its database (https://markedsdata.no/en/privacy/).'
+      b2b: true
       countries:
         - "NO"
       language: "no"
@@ -12778,7 +12834,8 @@ brokers:
       website: https://rbinformationservices.de
       region: eu
       category: marketing
-      notes: B2B address management and rental addresses. The email is the named data protection officer's address on its Datenschutz page; the general contact is contact@rbinformationservices.de.
+      notes: 'B2B address management and rental addresses. The email is the named data protection officer''s address on its Datenschutz page; the general contact is contact@rbinformationservices.de. B2B (2027-01-01): its privacy notice describes only work contact data for the people in its database (https://rbinformationservices.de/Das-Unternehmen/Datenschutz).'
+      b2b: true
       language: de
       sources:
         - https://rbinformationservices.de/Das-Unternehmen/Datenschutz
@@ -12935,7 +12992,8 @@ brokers:
       opt_out_url: https://app.outkeep.com/dont-sell-my-info
       region: us
       category: marketing
-      notes: Licenses B2B contact data and calls itself a data broker. Its legal center says the form is the only way it accepts privacy requests.
+      notes: 'Licenses B2B contact data and calls itself a data broker. Its legal center says the form is the only way it accepts privacy requests. B2B (2027-01-01): its privacy notice describes only work contact data for the people in its database (https://outkeep.com/privacy-policy/).'
+      b2b: true
       sources:
         - https://www.outkeep.com/legal
         - https://outkeep.com
@@ -13713,7 +13771,8 @@ brokers:
       website: https://www.firmen-radar.de
       region: eu
       category: financial-b2b
-      notes: 'Address published at https://www.firmen-radar.de/datenschutz (2026-12-21). Evidence it sells or rents personal data: https://www.firmen-radar.de/datenschutz'
+      notes: 'Address published at https://www.firmen-radar.de/datenschutz (2026-12-21). Evidence it sells or rents personal data: https://www.firmen-radar.de/datenschutz B2B (2027-01-01): its privacy notice describes only work contact data for the people in its database (https://www.firmen-radar.de/datenschutz).'
+      b2b: true
     - id: geomatic-a-s
       name: Geomatic A/S
       email: legal@geomatic.dk

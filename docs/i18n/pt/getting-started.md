@@ -126,7 +126,7 @@ O Delistd oferece então o envio de um **e-mail de teste** para si. Clique nessa
 3. Clique em **Enviar a todos**. Primeiro é-lhe pedido que confirme quantas empresas receberão um e-mail agora. O Delistd envia até 450 e-mails por dia (um pouco abaixo do limite do Gmail) e continua na execução seguinte até todos os corretores terem sido contactados.
 4. Deixe-o em paz durante alguns dias. O **Painel** mostra quem respondeu e o que precisa de si.
 
-O **Enviar a todos** envia e-mail aos corretores que aceitam pedidos por e-mail (mais de 800 com toda a lista). Os restantes só aceitam um formulário de opt-out no seu próprio site; a página **Corretores** assinala-os e liga ao formulário, que preenche você mesmo.
+O **Enviar a todos** envia e-mail aos corretores que aceitam pedidos por e-mail (mais de 750 com toda a lista). Os restantes só aceitam um formulário de opt-out no seu próprio site; a página **Corretores** assinala-os e liga ao formulário, que preenche você mesmo.
 
 Alguns corretores respondem com uma ligação para clicar ou um formulário para preencher. O Delistd lista-os na página **Fluxo**, para que possa ver o que precisa de si. As [respostas dos corretores](broker-replies.md) explicam o que significa cada tipo de resposta.
 

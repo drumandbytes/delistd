@@ -126,7 +126,7 @@ Delistd zatim nudi slanje **probne e-poruke** vama samima. Kliknite je, provjeri
 3. Kliknite **Pošaljite svima**. Najprije se od vas traži da potvrdite koliko će tvrtki sada dobiti e-poruku. Delistd šalje do 450 e-poruka dnevno (malo ispod Gmailova ograničenja) i nastavlja pri sljedećem pokretanju dok se ne kontaktira svaki posrednik.
 4. Pustite ga nekoliko dana. **Nadzorna ploča** prikazuje tko je odgovorio i što treba vas.
 
-Pošaljite svima šalje e-poruke posrednicima koji zahtjeve primaju e-poštom (više od 800 uz cijeli popis). Ostali primaju samo obrazac za odjavu na vlastitoj stranici; stranica **Posrednici** ih označava i povezuje na obrazac, a vi ih ispunjavate sami.
+Pošaljite svima šalje e-poruke posrednicima koji zahtjeve primaju e-poštom (više od 750 uz cijeli popis). Ostali primaju samo obrazac za odjavu na vlastitoj stranici; stranica **Posrednici** ih označava i povezuje na obrazac, a vi ih ispunjavate sami.
 
 Neki posrednici odgovaraju poveznicom na koju treba kliknuti ili obrascem koji treba ispuniti. Delistd ih navodi na stranici **Tijek**, pa vidite što treba vas. [Odgovori posrednika](broker-replies.md) objašnjavaju što znači koja vrsta odgovora.
 
