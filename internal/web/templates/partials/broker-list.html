@@ -36,6 +36,7 @@
                     {{else}}
                     <span class="text-muted">—</span>
                     {{end}}
+                    {{if .B2B}}<span class="badge badge-neutral" title="Holds people only in their work role"><span translate="no">B2B</span></span>{{end}}
                 </td>
                 <td>
                     {{if .Region}}
@@ -80,6 +81,7 @@
             {{if .Category}}
             <span class="badge badge-neutral" title="Category">{{.Category}}</span>
             {{end}}
+            {{if .B2B}}<span class="badge badge-neutral" title="Holds people only in their work role"><span translate="no">B2B</span></span>{{end}}
             {{if .Region}}
             <span class="text-muted uppercase" title="Region">{{.Region}}</span>
             {{end}}

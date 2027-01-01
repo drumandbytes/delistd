@@ -21,6 +21,7 @@ type Session struct {
 	Profile    config.Profile
 	Email      config.EmailConfig
 	ManualSend bool // sending by hand, so no SMTP account
+	B2B        bool // also contact the brokers marked b2b
 	CreatedAt  time.Time
 	ExpiresAt  time.Time
 }

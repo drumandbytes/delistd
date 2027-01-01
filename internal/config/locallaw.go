@@ -73,7 +73,7 @@ func LocalLawTemplate(c string) string {
 const AIProviderCategory = broker.AIProviderCategory
 
 // DefaultGate is the categories to skip by default: ai-provider unless the user
-// opted in (options.ai_providers), and device-id-only. Asking for a category or
+// opted in (options.ai_providers), b2b likewise (options.b2b), and device-id-only. Asking for a category or
 // naming brokers by ID lifts it. c may be nil (no config yet): the gate then applies.
 func (c *Config) DefaultGate(categories, ids []string) []string {
 	if len(ids) > 0 {
@@ -83,6 +83,9 @@ func (c *Config) DefaultGate(categories, ids []string) []string {
 	var gate []string
 	if (c == nil || !c.Options.AIProviders) && !asked[AIProviderCategory] {
 		gate = append(gate, AIProviderCategory)
+	}
+	if (c == nil || !c.Options.B2B) && !asked[broker.B2BCategory] {
+		gate = append(gate, broker.B2BCategory)
 	}
 	if !asked[broker.DeviceIDCategory] {
 		gate = append(gate, broker.DeviceIDCategory)

@@ -16,6 +16,11 @@
 
                 {{template "profile-fields" .}}
 
+                <label class="flex gap-2 items-start text-secondary">
+                    <input type="checkbox" name="b2b" value="1" class="mt-1"{{if .B2B}} checked{{end}}>
+                    <span>Include companies that hold work contact details <span class="block text-muted text-xs">Some companies sell the contact details of people at work: name, job title, work email and phone. Delistd skips them unless you tick this. Tick it if your work details could be in such a list.</span></span>
+                </label>
+
                 <!-- Navigation -->
                 <div class="flex items-center justify-between pt-6">
                     <a href="/setup" class="btn btn-ghost">

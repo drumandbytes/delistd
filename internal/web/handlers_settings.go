@@ -422,6 +422,7 @@ func (s *Server) handleSettingsOptions(w http.ResponseWriter, r *http.Request) {
 	o.MinimalDetails = r.FormValue("minimal_details") != ""
 	o.FollowUp = r.FormValue("followup") != ""
 	o.AIProviders = r.FormValue("ai_providers") != ""
+	o.B2B = r.FormValue("b2b") != ""
 	if o.UpdateNotice = r.FormValue("update_notice") != ""; o.UpdateNotice {
 		markListNoticeAsked(o) // turning it off again must not bring the question back
 	}

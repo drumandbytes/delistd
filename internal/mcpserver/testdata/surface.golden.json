@@ -590,6 +590,9 @@
           "items": {
             "additionalProperties": false,
             "properties": {
+              "b2b": {
+                "type": "boolean"
+              },
               "category": {
                 "type": "string"
               },

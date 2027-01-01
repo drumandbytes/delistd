@@ -194,3 +194,45 @@ func TestAIProvidersAreOptIn(t *testing.T) {
 		t.Error("opted in, the AI provider should be eligible")
 	}
 }
+
+func TestB2BBrokersAreOptIn(t *testing.T) {
+	s := testService(t)
+	ctx := context.Background()
+	cfg, _, db, err := s.load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	db.Brokers = append(db.Brokers,
+		broker.Broker{ID: "work-mail", Name: "Work Mail", Email: "dsar@work.example", Region: "global", Category: "marketing", B2B: true},
+		broker.Broker{ID: "work-form", Name: "Work Form", OptOutURL: "https://8.8.8.8/work", Region: "global", Category: "marketing", B2B: true})
+	if err := db.Save(cfg.Options.BrokerFile); err != nil {
+		t.Fatal(err)
+	}
+	counts := func() (brokers, tasks int) {
+		b, err := s.listBrokers(ctx, listInput{})
+		if err != nil {
+			t.Fatal(err)
+		}
+		tk, err := s.listTasks(ctx, listInput{})
+		if err != nil {
+			t.Fatal(err)
+		}
+		return b["total"].(int), tk["total"].(int)
+	}
+	if b, tk := counts(); b != 2 || tk != 0 {
+		t.Errorf("default: %d brokers, %d tasks; want 2 and 0 (B2B brokers skipped)", b, tk)
+	}
+	if eligible(cfg, db, "work-mail", "") {
+		t.Error("a B2B broker must not be eligible for a batch while the option is off")
+	}
+	cfg.Options.B2B = true
+	if err := config.Save(s.opts.ConfigPath, cfg); err != nil {
+		t.Fatal(err)
+	}
+	if b, tk := counts(); b != 4 || tk != 1 {
+		t.Errorf("opted in: %d brokers, %d tasks; want 4 and 1", b, tk)
+	}
+	if !eligible(cfg, db, "work-mail", "") {
+		t.Error("opted in, the AI provider should be eligible")
+	}
+}

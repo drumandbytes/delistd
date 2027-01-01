@@ -21,6 +21,7 @@ Entries live in `data/brokers.yaml` (and the smaller `data/brokers-verified.yaml
    - Email route: `email: privacy@example.com`.
    - Form-only: `email: ""` plus `opt_out_url:`. `send` skips it; it appears as a task.
    - One-country holder: add `countries: [XX]` (upper-case ISO code) only where the broker's own reply, policy or registry entry says so, and say where in `notes:`. Unscoped single-country bureaus get a request from every profile and complain.
+   - `b2b: true` if its privacy notice shows it holds people only in their work role (name, job title, work email or phone). Check the notice, not the company's own "we are B2B only". Leave it off if it also holds consumer data, and off credit bureaus. A company with no data on named people is not added.
    - `language: <iso639-1>` only if a `gdpr.<lang>` letter exists.
    - Category: one of `people-search`, `marketing`, `background-check`, `financial-b2b`, `data-intermediary`, `device-id-only`, `requires-id`, `ai-provider` (AI companies, opt-in through `options.ai_providers`; ChooseLetter sends them the English `ai-provider` letter, not the profile's). `financial-b2b` is credit reference, fraud prevention, identity verification and B2B data (users can exclude it via `options.excluded_categories`); put a bureau's marketing route in a separate `marketing` entry and say in `notes` what a request can achieve.
 4. Put the file in canonical form, then validate:

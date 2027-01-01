@@ -136,6 +136,16 @@ func runInit() error {
 	}
 	cfg.Options.Template = promptWithDefault(reader, "Default template ("+strings.Join(config.BuiltinTemplates, "/")+"/custom)", defaultTemplate)
 
+	fmt.Println()
+	fmt.Println("Some companies sell the contact details of people at work: name, job title, work email and phone.")
+	fmt.Println("They are skipped unless you say yes.")
+	current := "no"
+	if cfg.Options.B2B {
+		current = "yes"
+	}
+	answer := strings.ToLower(promptWithDefault(reader, "Include companies that hold work contact details (yes/no)", current))
+	cfg.Options.B2B = answer == "y" || answer == "yes"
+
 	if cfg.Options.RateLimitMs == 0 {
 		cfg.Options.RateLimitMs = 2000
 	}

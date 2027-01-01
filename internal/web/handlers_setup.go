@@ -35,6 +35,7 @@ func (s *Server) handleSetupProfile(w http.ResponseWriter, r *http.Request) {
 				"Title":   "Setup - Profile",
 				"Step":    "profile",
 				"Profile": profile,
+				"B2B":     r.FormValue("b2b") != "",
 				"Errors":  errors,
 			}
 			s.renderWithCSRF(w, r, "setup/profile.html", data)
@@ -57,6 +58,7 @@ func (s *Server) handleSetupProfile(w http.ResponseWriter, r *http.Request) {
 		s.updateSession(r, func(sess *Session) {
 			sess.Step = "email"
 			sess.Profile = profile
+			sess.B2B = r.FormValue("b2b") != ""
 		})
 		http.Redirect(w, r, "/setup/email", http.StatusFound)
 		return
@@ -64,16 +66,18 @@ func (s *Server) handleSetupProfile(w http.ResponseWriter, r *http.Request) {
 
 	session := s.getSession(r)
 	var profile config.Profile
+	var b2b bool
 	if session != nil {
-		profile = session.Profile
+		profile, b2b = session.Profile, session.B2B
 	}
 	if cfg := s.getConfig(); profile.FirstName == "" && cfg != nil && cfg.HasProfile() {
-		profile = cfg.PrimaryProfile().Profile // re-running setup: start from what's saved
+		profile, b2b = cfg.PrimaryProfile().Profile, cfg.Options.B2B // re-running setup: start from what's saved
 	}
 	data := map[string]interface{}{
 		"Title":   "Setup - Profile",
 		"Step":    "profile",
 		"Profile": profile,
+		"B2B":     b2b,
 	}
 	s.renderWithCSRF(w, r, "setup/profile.html", data)
 }
@@ -270,6 +274,7 @@ func (s *Server) handleSetupComplete(w http.ResponseWriter, r *http.Request) {
 			cfg.Options.Regions = []string{"eu"}
 		}
 	}
+	cfg.Options.B2B = session.B2B
 	cfg.Email = session.Email
 	cfg.Options.SendMode = ""
 	if session.ManualSend {

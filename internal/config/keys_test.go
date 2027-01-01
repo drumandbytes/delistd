@@ -101,6 +101,7 @@ func TestKeysSetAndGet(t *testing.T) {
 		"options.minimal_details":      {"true", "true"},
 		"options.followup":             {"true", "true"},
 		"options.ai_providers":         {"true", "true"},
+		"options.b2b":                  {"true", "true"},
 		"options.update_notice":        {"true", "true"},
 		"options.english_copy":         {"Complaint, removal", "removal,complaint"},
 		"social.enabled":               {"no", "false"},
@@ -167,26 +168,28 @@ func TestDefaultGate(t *testing.T) {
 		cats, ids []string
 		want      string
 	}{
-		{"no config", nilCfg, nil, nil, "ai-provider,device-id-only"},
-		{"other category", &Config{}, []string{"marketing"}, nil, "ai-provider,device-id-only"},
-		{"asked for ai", &Config{}, []string{"People-Search", "AI-Provider"}, nil, "device-id-only"},
-		{"asked for device ids", &Config{}, []string{"Device-ID-Only"}, nil, "ai-provider"},
+		{"no config", nilCfg, nil, nil, "ai-provider,b2b,device-id-only"},
+		{"other category", &Config{}, []string{"marketing"}, nil, "ai-provider,b2b,device-id-only"},
+		{"asked for ai", &Config{}, []string{"People-Search", "AI-Provider"}, nil, "b2b,device-id-only"},
+		{"asked for device ids", &Config{}, []string{"Device-ID-Only"}, nil, "ai-provider,b2b"},
 		{"explicit id", &Config{}, nil, []string{"openai"}, ""},
-		{"opted in to ai", on, nil, nil, "device-id-only"},
+		{"opted in to ai", on, nil, nil, "b2b,device-id-only"},
+		{"asked for b2b", &Config{}, []string{"B2B"}, nil, "ai-provider,device-id-only"},
+		{"opted in to b2b", &Config{Options: Options{B2B: true}}, nil, nil, "ai-provider,device-id-only"},
 	} {
 		if got := strings.Join(tc.c.DefaultGate(tc.cats, tc.ids), ","); got != tc.want {
 			t.Errorf("%s: gate = %q, want %q", tc.name, got, tc.want)
 		}
 	}
 	excl := &Config{Options: Options{ExcludedCategories: []string{"requires-id"}}}
-	if got := strings.Join(excl.SkippedCategories(nil, nil), ","); got != "requires-id,ai-provider,device-id-only" {
+	if got := strings.Join(excl.SkippedCategories(nil, nil), ","); got != "requires-id,ai-provider,b2b,device-id-only" {
 		t.Errorf("SkippedCategories = %q", got)
 	}
 }
 
 func TestSkippedCategoriesNilConfig(t *testing.T) {
 	var c *Config
-	if got := c.SkippedCategories(nil, nil); strings.Join(got, ",") != "ai-provider,device-id-only" {
+	if got := c.SkippedCategories(nil, nil); strings.Join(got, ",") != "ai-provider,b2b,device-id-only" {
 		t.Errorf("nil config skips %v, want just the default gate", got)
 	}
 }

@@ -123,7 +123,7 @@ form state live only for the current browser session.
 
 | Tools | Purpose |
 | --- | --- |
-| `get_status`, `list_brokers`, `list_tasks`, `get_task` | Inspect the selected profile, eligible brokers, task details, source replies, and previous attempts. Lists are paginated: `offset` and `limit` (at most 100; a larger value is clamped), and `next_offset` is present only when another page exists. `list_brokers` returns `id`, `name`, `has_email`, `website`, `opt_out_url`, `region`, `category`, `countries` and `language` for each broker; the address itself and the research notes are not part of it. |
+| `get_status`, `list_brokers`, `list_tasks`, `get_task` | Inspect the selected profile, eligible brokers, task details, source replies, and previous attempts. Lists are paginated: `offset` and `limit` (at most 100; a larger value is clamped), and `next_offset` is present only when another page exists. `list_brokers` returns `id`, `name`, `has_email`, `website`, `opt_out_url`, `region`, `category`, `countries`, `language` and, for a broker that holds only work contact details, `b2b` for each broker; the address itself and the research notes are not part of it. |
 | `check_list_update` | Read-only: ask GitHub whether a newer signed release of the lists is out, and return the addresses and links it would change (at most 100, with `total_changes`). It installs nothing: a person runs `delistd update` or presses the button in Settings, because the list decides where mail goes. `get_status` has `newer_lists`, which is true when you turned on `options.update_notice` and the last daily check found a release. |
 | `prepare_batch`, `begin_batch`, `end_batch` | Preview explicit work, start it once approved in Delistd, and revoke authorization. |
 | `scan_inbox` | Read the configured inbox and classify replies for the selected owner; never archive or open links. |
@@ -151,7 +151,7 @@ Everything below changed after 3.7.0, in one release, so clients and approval en
 | `open_task`, `observe_page`, `browser_action`, `record_result`: `ui_task_id` | removed; use `task_id` |
 | `send_email` results: `skipped: "cooldown" \| "daily limit"`, `dry_run: true`, `demo: true`, `needs_user: <text>`; manual send mode was an error | `sent` and `outcome` always; `reason` `cooldown`, `daily_limit` or `manual_send`; `outcome` `dry_run` or `demo`; `problem: <text>` |
 | `open_task` failure `needs_user: <text>` | `problem: <text>` (`needs_user` now only means a person must act) |
-| `list_brokers` rows: Go field names (`ID`, `OptOutURL`, `Sources`, ...) | `id`, `name`, `has_email`, `website`, `opt_out_url`, `region`, `category`, `countries`, `language` |
+| `list_brokers` rows: Go field names (`ID`, `OptOutURL`, `Sources`, ...) | `id`, `name`, `has_email`, `website`, `opt_out_url`, `region`, `category`, `b2b`, `countries`, `language` |
 | `list_brokers`, `list_tasks`: `next_offset` always present | present only when another page exists |
 | `action`, `outcome`, `profile_field` described in prose | JSON Schema enums |
 | `delistd mcp approve <plan_id>` | `delistd mcp approve <id>` (same value) |

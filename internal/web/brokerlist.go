@@ -116,14 +116,14 @@ func (s *Server) listBrokers(profileID string, q brokerQuery) []BrokerWithStatus
 			continue
 		}
 		excluded := excludedKeys[id] || excludedKeys[strings.ToLower(b.Name)] ||
-			excludedCategories[strings.ToLower(b.Category)] || skip[id]
+			b.InCategories(excludedCategories) || skip[id]
 		if excluded && !q.ShowExcluded {
 			continue
 		}
 		if search != "" && !containsAnyFold(search, id, b.Name, b.Email) {
 			continue
 		}
-		if category != "" && strings.ToLower(b.Category) != category {
+		if category != "" && !b.InCategories(map[string]bool{category: true}) {
 			continue
 		}
 		if (!q.AllCountries && !b.AppliesTo(country)) || !b.InRegions(regions) {
@@ -214,7 +214,7 @@ func (s *Server) brokerTotal() int {
 	n := len(s.brokers().Brokers)
 	gate := broker.Set(s.getConfig().DefaultGate(nil, nil))
 	for _, b := range s.brokers().Brokers {
-		if gate[strings.ToLower(b.Category)] {
+		if b.InCategories(gate) {
 			n--
 		}
 	}
@@ -235,6 +235,16 @@ func (s *Server) uniqueValues(get func(broker.Broker) string) []string {
 
 func (s *Server) getUniqueCategories() []string {
 	return s.uniqueValues(func(b broker.Broker) string { return b.Category })
+}
+
+// categoryFilters is what the category filter offers: the categories, and b2b
+// when a broker carries the mark.
+func (s *Server) categoryFilters() []string {
+	cats := s.getUniqueCategories()
+	if slices.ContainsFunc(s.brokers().Brokers, func(b broker.Broker) bool { return b.B2B }) && !slices.Contains(cats, broker.B2BCategory) {
+		cats = append(cats, broker.B2BCategory)
+	}
+	return cats
 }
 
 func (s *Server) getUniqueRegions() []string {
