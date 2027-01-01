@@ -60,7 +60,7 @@ func TestEnglishCopyFollowUp(t *testing.T) {
 	de := broker.Broker{Name: "Acme", Language: "de"}
 	orig := time.Date(2026, 3, 5, 0, 0, 0, 0, time.UTC)
 	on := copyEngine(t, false, true)
-	got, err := on.RenderFollowUp("gdpr-followup", copyProfile, de, orig)
+	got, err := on.RenderFollowUpAt("gdpr-followup", copyProfile, de, orig, time.Now(), false)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -78,7 +78,7 @@ func TestEnglishCopyFollowUp(t *testing.T) {
 	if err != nil || !strings.Contains(at.Body, EnglishSeparator) {
 		t.Errorf("RenderFollowUpAt: %v\n%s", err, at.Body)
 	}
-	off, _ := copyEngine(t, true, false).RenderFollowUp("gdpr-followup", copyProfile, de, orig)
+	off, _ := copyEngine(t, true, false).RenderFollowUpAt("gdpr-followup", copyProfile, de, orig, time.Now(), false)
 	if strings.Contains(off.Body, EnglishSeparator) {
 		t.Error("followup kind off still added the copy")
 	}
@@ -127,7 +127,7 @@ func TestEnglishCopyEveryLanguageAndMinimal(t *testing.T) {
 			var got *Email
 			var err error
 			if followUp {
-				got, err = e.RenderFollowUp("gdpr-followup", p, b, orig)
+				got, err = e.RenderFollowUpAt("gdpr-followup", p, b, orig, time.Now(), e.Minimal())
 			} else {
 				got, err = e.Render("gdpr", p, b)
 			}

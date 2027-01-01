@@ -42,7 +42,7 @@ func TestLocalizedFollowUp(t *testing.T) {
 		Address: "Brīvības iela 1", Country: "DE", AdditionalEmails: []string{"x@example.org"}, NameVariants: []string{"M. Popens"},
 	}
 	orig := time.Date(2026, 3, 5, 10, 0, 0, 0, time.UTC)
-	english, err := e.RenderFollowUp("gdpr-followup", p, broker.Broker{Name: "Acme"}, orig)
+	english, err := e.RenderFollowUpAt("gdpr-followup", p, broker.Broker{Name: "Acme"}, orig, time.Now(), false)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -67,7 +67,7 @@ func TestLocalizedFollowUp(t *testing.T) {
 		}
 	}
 	for _, lang := range langs {
-		got, err := e.RenderFollowUp("gdpr-followup", p, broker.Broker{Name: "Acme", Language: lang}, orig)
+		got, err := e.RenderFollowUpAt("gdpr-followup", p, broker.Broker{Name: "Acme", Language: lang}, orig, time.Now(), false)
 		if err != nil {
 			t.Fatalf("%s: %v", lang, err)
 		}
@@ -95,7 +95,7 @@ func TestLocalizedFollowUp(t *testing.T) {
 		}
 	}
 	// no language variant: English
-	fb, _ := e.RenderFollowUp("gdpr-followup", p, broker.Broker{Name: "Acme", Language: "xx"}, orig)
+	fb, _ := e.RenderFollowUpAt("gdpr-followup", p, broker.Broker{Name: "Acme", Language: "xx"}, orig, time.Now(), false)
 	if fb.Template != "gdpr-followup" {
 		t.Errorf("fallback template %q", fb.Template)
 	}
@@ -161,7 +161,7 @@ func TestFollowUpHonorsMinimal(t *testing.T) {
 	p := config.Profile{FirstName: "Jane", LastName: "Doe", Email: "jane@example.org", Country: "DE", AdditionalEmails: []string{"other@example.org"}, NameVariants: []string{"J. Doe"}}
 	orig := time.Now().AddDate(0, -2, 0)
 	e.SetMinimal(true)
-	m, err := e.RenderFollowUp("gdpr-followup", p, broker.Broker{Name: "Acme"}, orig)
+	m, err := e.RenderFollowUpAt("gdpr-followup", p, broker.Broker{Name: "Acme"}, orig, time.Now(), true)
 	if err != nil {
 		t.Fatal(err)
 	}
