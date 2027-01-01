@@ -391,13 +391,8 @@ func (e *Engine) Minimal() bool {
 	return e.minimal
 }
 
-// RenderFollowUp fills a follow-up template (FollowUpName) that refers to the
-// request sent at original.
-func (e *Engine) RenderFollowUp(name string, profile config.Profile, b broker.Broker, original time.Time) (*Email, error) {
-	return e.render(name, profile, b, time.Now(), original, e.Minimal())
-}
-
-// RenderFollowUpAt is RenderFollowUp dated at, like RenderAt.
+// RenderFollowUpAt fills a follow-up template (FollowUpName) that refers to the
+// request sent at original. at and minimal are as in RenderAt.
 func (e *Engine) RenderFollowUpAt(name string, profile config.Profile, b broker.Broker, original, at time.Time, minimal bool) (*Email, error) {
 	return e.render(name, profile, b, at, original, minimal)
 }
