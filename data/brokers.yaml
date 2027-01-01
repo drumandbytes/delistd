@@ -2953,11 +2953,12 @@ brokers:
       researched: "2026-12-17"
     - id: leadloft
       name: Leadloft Inc.
-      email: privacy@leadloft.com
+      email: ""
       website: https://www.leadloft.com/
+      opt_out_url: https://www.leadloft.com/user-agreements/personal-data
       region: global
       category: marketing
-      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights (associated).'
+      notes: 'Submit by hand only: its personal data request page says "We do not honor automated requests". Fill in the form yourself, or write to privacy@leadloft.com yourself; the privacy policy gives both routes. Email cleared 2027-01-01 so Delistd does not send to it automatically; the address is not reported dead (#601). Region global 2026-12-23: the policy gives EU or UK residents data rights (associated).'
     - id: lead-me-media
       name: LEAD ME MEDIA LLC
       email: ""
