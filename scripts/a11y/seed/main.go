@@ -31,7 +31,6 @@ email:
     use_tls: true
 options:
   template: gdpr
-  send_mode: manual
 social:
   enabled: true
 `

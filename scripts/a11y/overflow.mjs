@@ -65,7 +65,7 @@ const jobs = langs.flatMap((lang) => [
   ...(lang === "en" ? [{ lang, url: site + "/compare/" }] : []), // English only
   ...sitePages.map((p) => ({ lang, url: site + (lang === "en" ? "" : "/" + lang) + p })),
   ...uiPages.map((p) => ({ lang, base: ui, url: ui + p })),
-  { lang, base: uiTwo, url: uiTwo + "/history" },
+  ...["/", "/brokers", "/history"].map((p) => ({ lang, base: uiTwo, url: uiTwo + p })),
   ...["/setup", "/setup/profile"].map((p) => ({ lang, base: uiFresh, url: uiFresh + p })),
 ]);
 
