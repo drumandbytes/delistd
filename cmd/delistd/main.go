@@ -113,7 +113,7 @@ SMTP provider (Gmail, Proton Mail Bridge, Fastmail and others).`,
 
 	for _, build := range []func() *cobra.Command{
 		initCmd, sendCmd, serveCmd, mcpCmd, brokersCmd,
-		monitorCmd, pipelineCmd, fillCmd, confirmCmd, bouncesCmd,
+		monitorCmd, pipelineCmd, fillCmd, confirmCmd, checkformCmd, bouncesCmd,
 		auditBrokersCmd, profileCmd, exportCmd, complaintCmd, draftCmd, markSentCmd, updateCmd,
 		validateBrokersCmd, guidesCmd, healthcheckCmd, autoCmd, scheduleCmd, passphraseCmd, oauthCmd, socialCmd, configCmd, historyCmd, testEmailCmd, listedCmd,
 	} {
