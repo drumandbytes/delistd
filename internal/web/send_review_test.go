@@ -45,7 +45,13 @@ func sendReviewed(t *testing.T, s *Server, form url.Values) *httptest.ResponseRe
 		t.Fatalf("no review form:\n%s", page)
 	}
 	q.Set("reviewed", m[1])
-	return post(t, s, "/send", q)
+	rec := post(t, s, "/send", q)
+	if _, id, ok := strings.Cut(rec.Header().Get("Location"), "/brokers?job="); ok {
+		// A job that outlives its test cannot record its sends, and the process
+		// then skips those brokers in every later test.
+		t.Cleanup(func() { waitForJob(t, s.jobManager.Get(id)) })
+	}
+	return rec
 }
 
 // sentJob is the job a sendReviewed response started.
