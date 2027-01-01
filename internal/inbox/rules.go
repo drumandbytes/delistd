@@ -109,6 +109,12 @@ var (
 		`(this )?(email|inbox) (address )?(is )?not (a )?(mechanism|intended) (for|to)`,
 		`not intended for (the )?(submission|handling) of privacy`,
 		`will not be considered a valid submission`,
+		// not-a-broker / out-of-scope refusals seen in real replies
+		`(we are|we're|are|is) not (a )?data broker`,
+		`(we are|we're|are|is) (a |an )?(trade|industry) association`,
+		`not subject to (the )?(ccpa|gdpr|cpra)`,
+		`(ccpa|gdpr|cpra)[^.]{0,25}(does not|doesn't|do not) apply`,
+		`(request|this)[^.]{0,20}(is |falls )?(outside|beyond) (the |our )?(scope|jurisdiction)`,
 	)
 
 	// acknowledgement, ticket, auto-reply, or "we will follow up"
