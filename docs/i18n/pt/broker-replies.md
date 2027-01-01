@@ -48,7 +48,7 @@ As classificações correspondem a `ResponseType` em `internal/inbox/response.go
 |---|---|---|
 | Eliminação concluída / suprimido / "já não temos os seus dados" | `success` | nenhuma: arquive o e-mail |
 | "Sem registo / sem correspondência consigo" por parte de um corretor genuíno | `no_data_held` (sem dados) | nenhuma: continua a ser um corretor real, uma nova recolha futura pode voltar a listá-lo |
-| "Não somos um corretor de dados" / "Apenas B2B, fora do âmbito" | `rejected` | remova a entrada de `data/brokers.yaml` e depois verifique o limite mínimo de contagem (abaixo) |
+| "Não somos um corretor de dados" / "Apenas B2B, fora do âmbito" | `rejected` | verifique a política de privacidade. Se a empresa não tiver dados de pessoas além dos próprios clientes: remova a entrada de `data/brokers.yaml` e depois verifique o limite mínimo de contagem (abaixo). Se só tiver pessoas na sua função profissional: defina `b2b: true` e acrescente uma nota datada. Se uma empresa B2B pedir para sair da lista: remova-a e registe-a em [broker-leads.md](broker-leads.md#removed-at-the-companys-request) |
 | "Não tratamos isto por e-mail - use o nosso formulário web / portal" | `form_required` | defina `email: ""`, defina/atualize `opt_out_url` com o formulário que indicam e acrescente uma linha de `notes:` datada |
 | "Só detemos dados do país X; deixem de nos enviar pedidos de outros países" | - | defina `countries: [XX]` (código ISO) e acrescente uma linha de `notes:` datada; remova antes a entrada se pedirem a remoção |
 | Não age sem um documento de identificação oficial | - | defina `category: requires-id`, acrescente uma linha de `notes:` datada (os utilizadores excluem esta categoria em bloco) |

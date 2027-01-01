@@ -47,7 +47,7 @@ Klasifikācijas atbilst `ResponseType` failā `internal/inbox/response.go`.
 |---|---|---|
 | Dzēšana veikta / apspiesta / “mums vairs nav jūsu datu” | `success` | nekas: arhivējiet e-pastu |
 | “Nav ieraksta / nav atbilstības jums” no īsta brokera | `no_data_held` (“Dati netiek glabāti”) | nekas: tas joprojām ir īsts brokeris, nākotnē atkārtota datu vākšana var jūs atkal iekļaut |
-| “Mēs neesam datu brokeris” / “tikai B2B, ārpus darbības jomas” | `rejected` | noņemiet ierakstu no `data/brokers.yaml`, pēc tam pārbaudiet skaita slieksni (tālāk) |
+| “Mēs neesam datu brokeris” / “tikai B2B, ārpus darbības jomas” | `rejected` | pārbaudiet uzņēmuma privātuma politiku. Ja tam nav datu par cilvēkiem, izņemot pašu klientus: noņemiet ierakstu no `data/brokers.yaml`, pēc tam pārbaudiet skaita slieksni (tālāk). Ja tas glabā cilvēkus tikai viņu darba lomā: iestatiet `b2b: true` un pievienojiet piezīmi ar datumu. Ja B2B uzņēmums lūdz to izņemt no saraksta: noņemiet to un pierakstiet failā [broker-leads.md](broker-leads.md#removed-at-the-companys-request) |
 | “Mēs to neapstrādāsim pa e-pastu - izmantojiet mūsu tīmekļa veidlapu / portālu” | `form_required` | iestatiet `email: ""`, iestatiet/atsvaidziniet `opt_out_url` uz viņu nosaukto veidlapu, pievienojiet datētu `notes:` rindu |
 | “Mums ir dati tikai par valsti X; pārtrauciet sūtīt mums pieprasījumus no citurienes” | - | iestatiet `countries: [XX]` (ISO kods) un pievienojiet datētu `notes:` rindu; ja viņi lūdz dzēšanu, tā vietā noņemiet ierakstu |
 | Neizpildīs bez valdības izdota personu apliecinoša dokumenta | - | iestatiet `category: requires-id`, pievienojiet datētu `notes:` rindu (lietotāji šo kategoriju izslēdz masveidā) |

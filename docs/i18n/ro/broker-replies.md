@@ -48,7 +48,7 @@ Clasificările corespund lui `ResponseType` din `internal/inbox/response.go`.
 |---|---|---|
 | Ștergere făcută / suprimat / „nu mai deținem datele dvs.” | `success` | niciuna: arhivați mesajul |
 | „Nu există înregistrare / nicio potrivire pentru dvs.” de la un broker autentic | `no_data_held` („Nu deține date”) | niciuna: rămâne un broker real, o viitoare re-colectare vă poate înscrie din nou |
-| „Nu suntem un broker de date” / „doar B2B, în afara domeniului” | `rejected` | eliminați intrarea din `data/brokers.yaml`, apoi verificați pragul minim al numărului de brokeri (mai jos) |
+| „Nu suntem un broker de date” / „doar B2B, în afara domeniului” | `rejected` | verificați politica de confidențialitate. Dacă firma nu deține date despre persoane în afara propriilor clienți: eliminați intrarea din `data/brokers.yaml`, apoi verificați pragul minim al numărului de brokeri (mai jos). Dacă deține persoane doar în rolul lor profesional: setați `b2b: true` și adăugați o notă datată. Dacă o firmă B2B cere să fie scoasă din listă: eliminați-o și consemnați-o în [broker-leads.md](broker-leads.md#removed-at-the-companys-request) |
 | „Nu procesăm aceasta prin e-mail - folosiți formularul / portalul nostru web” | `form_required` | setați `email: ""`, setați/reîmprospătați `opt_out_url` la formularul indicat de ei, adăugați o linie `notes:` datată |
 | „Deținem date doar pentru țara X; nu ne mai trimiteți cereri din altă parte” | - | setați `countries: [XX]` (cod ISO) și adăugați o linie `notes:` datată; eliminați în schimb intrarea dacă cer eliminarea |
 | Nu acționează fără un document de identitate emis de stat | - | setați `category: requires-id`, adăugați o linie `notes:` datată (utilizatorii exclud această categorie în masă) |

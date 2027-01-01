@@ -1,6 +1,6 @@
 # Ideas and parked work
 
-Things worth building that nobody has started. Nothing here is a promise; [roadmap](../site/content/roadmap.md) is the public list. Each entry says why, a rough size and what to check first. Move an entry into code (and delete it here) when it ships. Source: a read-through of another open-source opt-out tool on 2026-12-21; the ideas are re-derived, none of its code or text is reused.
+Things worth building that nobody has started. Nothing here is a promise; [roadmap](../site/content/roadmap.md) is the public list. Each entry says why, a rough size and what to check first. Move an entry into code (and delete it here) when it ships. Source: a read-through of another open-source opt-out tool on 2026-12-21, repeated on 2027-01-01; the ideas are re-derived, none of its code or text is reused.
 
 ## 1. `checkform`: read a broker form before you open it
 
@@ -49,6 +49,20 @@ Splitting the data into its own package, updated separately from the tool, is a 
 ## 6. Data leads
 
 Brokers other lists have and `brokers.yaml` does not: [broker-leads.md](broker-leads.md). Registry coverage is already close to complete (California checked against the live registry on 2026-12-21: no gaps; Oregon and Texas rows remain unchecked).
+
+## 7. Match every address at a domain only you use
+
+Some people give each company its own address at their own domain. Listing them all is impractical, so the letter could also ask for records under any address ending in that domain.
+
+- One optional profile setting, one sentence in every letter and language. Refuse shared mail domains (gmail.com and the like), and warn that anyone else with an address there would be covered too.
+- It tells every broker the domain. Many can only search exact addresses, so the known ones must still be listed.
+- Size: small in code; the cost is the sentence in every letter.
+
+## 8. What to do about leftover search results
+
+After a people-search page is gone, search engines can keep showing the old snippet. A short guide, linked from a confirmed removal, could say how to ask Google and Bing to refresh it.
+
+- Check each engine's current form first. Docs and site text only, in every language.
 
 ## Not doing
 

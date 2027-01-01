@@ -47,7 +47,7 @@ Các phân loại khớp với `ResponseType` trong `internal/inbox/response.go`
 |---|---|---|
 | Đã xóa xong / đã chặn / “chúng tôi không còn giữ dữ liệu của bạn” | `success` | không có: lưu trữ thư |
 | “Không có hồ sơ / không khớp với bạn” từ một nhà môi giới thật | `no_data_held` (Không giữ dữ liệu) | không có: họ vẫn là nhà môi giới thật, một lần thu thập lại trong tương lai có thể liệt kê bạn trở lại |
-| “Chúng tôi không phải nhà môi giới dữ liệu” / “Chỉ B2B, không thuộc phạm vi” | `rejected` | xóa mục khỏi `data/brokers.yaml`, rồi kiểm tra ngưỡng số lượng (bên dưới) |
+| “Chúng tôi không phải nhà môi giới dữ liệu” / “Chỉ B2B, không thuộc phạm vi” | `rejected` | kiểm tra chính sách quyền riêng tư của công ty. Nếu công ty không có dữ liệu về ai ngoài khách hàng của mình: xóa mục khỏi `data/brokers.yaml`, rồi kiểm tra ngưỡng số lượng (bên dưới). Nếu công ty chỉ giữ dữ liệu về mọi người trong vai trò công việc: đặt `b2b: true` và thêm ghi chú có ngày. Nếu một công ty B2B yêu cầu rút khỏi danh sách: xóa và ghi lại trong [broker-leads.md](broker-leads.md#removed-at-the-companys-request) |
 | “Chúng tôi sẽ không xử lý việc này qua email - hãy dùng biểu mẫu web / cổng của chúng tôi” | `form_required` | đặt `email: ""`, đặt/làm mới `opt_out_url` thành biểu mẫu họ nêu, thêm một dòng `notes:` có ghi ngày |
 | “Chúng tôi chỉ giữ dữ liệu cho quốc gia X; hãy ngừng gửi yêu cầu từ nơi khác cho chúng tôi” | - | đặt `countries: [XX]` (mã ISO) và thêm một dòng `notes:` có ghi ngày; hoặc xóa mục đó nếu họ yêu cầu được gỡ |
 | Không xử lý nếu không có giấy tờ tùy thân do chính phủ cấp | - | đặt `category: requires-id`, thêm một dòng `notes:` có ghi ngày (người dùng loại trừ hàng loạt danh mục này) |

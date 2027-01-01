@@ -50,7 +50,7 @@ Klassifikatsioonid vastavad `ResponseType` failis `internal/inbox/response.go`.
 |---|---|---|
 | Kustutamine tehtud / allasurutud / "me ei hoia enam teie andmeid" | `success` | pole vaja: arhiveerige kiri |
 | "Kirjet pole / teiega sobivust ei leitud" tõeliselt vahendajalt | `no_data_held` („Andmeid ei hoita“) | pole vaja: nad on endiselt tõeline vahendaja, hilisem uuesti kraapimine võib teid uuesti nimekirja lisada |
-| "Me ei ole andmevahendaja" / "ainult B2B, ei kuulu ulatusse" | `rejected` | eemaldage kirje failist `data/brokers.yaml`, seejärel kontrollige arvu alampiiri (allpool) |
+| "Me ei ole andmevahendaja" / "ainult B2B, ei kuulu ulatusse" | `rejected` | kontrollige ettevõtte privaatsusteadet. Kui tal pole andmeid inimeste kohta peale oma klientide: eemaldage kirje failist `data/brokers.yaml`, seejärel kontrollige arvu alampiiri (allpool). Kui ta hoiab inimesi ainult nende tööalases rollis: määrake `b2b: true` ja lisage kuupäevaga märge. Kui B2B-ettevõte palub end nimekirjast eemaldada: eemaldage ta ja märkige ta faili [broker-leads.md](broker-leads.md#removed-at-the-companys-request) |
 | "Me ei töötle seda e-posti teel - kasutage meie veebivormi / portaali" | `form_required` | määrake `email: ""`, määrake/värskendage `opt_out_url` nende nimetatud vormile, lisage kuupäevastatud rida `notes:` |
 | "Me hoiame andmeid ainult riigi X kohta; lõpetage mujalt taotluste saatmine" | - | määrake `countries: [XX]` (ISO kood) ja lisage kuupäevastatud rida `notes:`; kui nad paluvad eemaldamist, eemaldage kirje hoopis |
 | Ei tegutse ilma valitsuse isikut tõendava dokumendita | - | määrake `category: requires-id`, lisage kuupäevastatud rida `notes:` (kasutajad jätavad selle kategooria hulgi välja) |

@@ -40,7 +40,7 @@ Le classificazioni corrispondono a `ResponseType` in `internal/inbox/response.go
 |---|---|---|
 | Cancellazione eseguita / soppressione / «non deteniamo più i suoi dati» | `success` | nessuna: archiviare la posta |
 | «Nessun record / nessuna corrispondenza» da un broker autentico | `no_data_held` (Nessun dato conservato) | nessuna: resta un vero broker, una futura nuova raccolta potrebbe elencarla di nuovo |
-| «Non siamo un data broker» / «solo B2B, fuori ambito» | `rejected` | rimuovere la voce da `data/brokers.yaml`, poi controllare la soglia minima del conteggio (sotto) |
+| «Non siamo un data broker» / «solo B2B, fuori ambito» | `rejected` | controllare la sua informativa sulla privacy. Se non detiene dati di persone oltre ai propri clienti: rimuovere la voce da `data/brokers.yaml`, poi controllare la soglia minima del conteggio (sotto). Se detiene persone solo nel loro ruolo lavorativo: impostare `b2b: true` e aggiungere una nota datata. Se un'azienda B2B chiede di essere tolta dall'elenco: rimuoverla e annotarla in [broker-leads.md](broker-leads.md#removed-at-the-companys-request) |
 | «Non elaboriamo questo per email - usi il nostro modulo web / portale» | `form_required` | impostare `email: ""`, impostare/aggiornare `opt_out_url` con il modulo indicato, aggiungere una riga `notes:` datata |
 | «Deteniamo dati solo per il Paese X; smettete di inviarci richieste da altrove» | - | impostare `countries: [XX]` (codice ISO) e aggiungere una riga `notes:` datata; rimuovere invece la voce se chiedono la rimozione |
 | Non agiscono senza un documento d'identità governativo | - | impostare `category: requires-id`, aggiungere una riga `notes:` datata (gli utenti escludono questa categoria in blocco) |

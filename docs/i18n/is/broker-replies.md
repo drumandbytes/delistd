@@ -48,7 +48,7 @@ Flokkanir samsvara `ResponseType` í `internal/inbox/response.go`.
 |---|---|---|
 | Eyðingu lokið / bælt / „við höfum ekki lengur gögnin þín“ | `success` | engin: geymdu póstinn í skjalasafni |
 | „Engin færsla / engin samsvörun fyrir þig“ frá raunverulegum gagnamiðlara | `no_data_held` (engin gögn geymd) | engin: þeir eru enn raunverulegur gagnamiðlari, ný skröpun síðar gæti skráð þig aftur |
-| „Við erum ekki gagnamiðlari“ / „aðeins B2B, utan gildissviðs“ | `rejected` | fjarlægðu færsluna úr `data/brokers.yaml` og athugaðu svo fjöldamörkin (hér að neðan) |
+| „Við erum ekki gagnamiðlari“ / „aðeins B2B, utan gildissviðs“ | `rejected` | skoðaðu persónuverndarstefnu fyrirtækisins. Ef það geymir engin gögn um fólk umfram eigin viðskiptavini: fjarlægðu færsluna úr `data/brokers.yaml` og athugaðu svo fjöldamörkin (hér að neðan). Ef það geymir fólk aðeins í starfshlutverki þess: settu `b2b: true` og bættu við dagsettri athugasemd. Ef B2B-fyrirtæki biður um að fara af listanum: fjarlægðu það og skráðu það í [broker-leads.md](broker-leads.md#removed-at-the-companys-request) |
 | „Við afgreiðum þetta ekki með tölvupósti - notaðu vefeyðublaðið / gáttina okkar“ | `form_required` | stilltu `email: ""`, stilltu/endurnýjaðu `opt_out_url` á eyðublaðið sem þeir nefna, bættu við dagsettri `notes:`-línu |
 | „Við geymum aðeins gögn fyrir landið X; hættið að senda okkur beiðnir annars staðar frá“ | - | stilltu `countries: [XX]` (ISO-kóði) og bættu við dagsettri `notes:`-línu; fjarlægðu frekar færsluna ef þeir biðja um að vera fjarlægðir |
 | Vilja ekki bregðast við án opinberra skilríkja | - | stilltu `category: requires-id`, bættu við dagsettri `notes:`-línu (notendur útiloka þennan flokk í lotu) |

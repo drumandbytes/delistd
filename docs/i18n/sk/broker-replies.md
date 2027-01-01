@@ -49,7 +49,7 @@ Klasifikácie zodpovedajú `ResponseType` v `internal/inbox/response.go`.
 |---|---|---|
 | Vymazanie hotové / potlačené / „už o vás neuchovávame údaje“ | `success` | žiadna: archivujte e-mail |
 | „Žiadny záznam / žiadna zhoda s vami“ od skutočného sprostredkovateľa | `no_data_held` („Žiadne uchovávané údaje“) | žiadna: stále je to skutočný sprostredkovateľ, budúce nové zozbieranie vás môže znova uviesť |
-| „Nie sme sprostredkovateľ údajov“ / „len B2B, mimo rozsahu“ | `rejected` | odstráňte záznam z `data/brokers.yaml` a potom skontrolujte spodnú hranicu počtu (nižšie) |
+| „Nie sme sprostredkovateľ údajov“ / „len B2B, mimo rozsahu“ | `rejected` | skontrolujte jeho zásady ochrany osobných údajov. Ak nemá údaje o ľuďoch okrem vlastných zákazníkov: odstráňte záznam z `data/brokers.yaml` a potom skontrolujte spodnú hranicu počtu (nižšie). Ak má ľudí len v ich pracovnej úlohe: nastavte `b2b: true` a pridajte datovanú poznámku. Ak B2B spoločnosť žiada o vyradenie zo zoznamu: odstráňte ju a zapíšte do [broker-leads.md](broker-leads.md#removed-at-the-companys-request) |
 | „Týmto e-mailom to nespracujeme - použite náš webový formulár / portál“ | `form_required` | nastavte `email: ""`, nastavte/obnovte `opt_out_url` na formulár, ktorý uvádzajú, pridajte riadok `notes:` s dátumom |
 | „Uchovávame údaje len pre krajinu X; prestaňte nám posielať žiadosti z iných krajín“ | - | nastavte `countries: [XX]` (kód ISO) a pridajte riadok `notes:` s dátumom; ak žiadajú odstránenie, záznam radšej odstráňte |
 | Nekoná bez dokladu totožnosti vydaného štátom | - | nastavte `category: requires-id`, pridajte riadok `notes:` s dátumom (používatelia túto kategóriu hromadne vylučujú) |

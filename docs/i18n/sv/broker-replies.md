@@ -48,7 +48,7 @@ Klassificeringarna motsvarar `ResponseType` i `internal/inbox/response.go`.
 |---|---|---|
 | Radering klar / undertryckt / "vi har inte längre dina uppgifter" | `success` | ingen: arkivera mejlet |
 | "Ingen post / ingen matchning för dig" från en genuin mäklare | `no_data_held` (Inga uppgifter lagras) | ingen: de är fortfarande en riktig mäklare, en framtida omskrapning kan lista dig igen |
-| "Vi är ingen datamäklare" / "endast B2B, utanför omfattningen" | `rejected` | ta bort posten från `data/brokers.yaml`, kontrollera sedan antalsgolvet (nedan) |
+| "Vi är ingen datamäklare" / "endast B2B, utanför omfattningen" | `rejected` | kontrollera företagets integritetspolicy. Om det inte har uppgifter om andra än sina egna kunder: ta bort posten från `data/brokers.yaml`, kontrollera sedan antalsgolvet (nedan). Om det bara har personer i deras yrkesroll: sätt `b2b: true` och lägg till en daterad anteckning. Om ett B2B-företag ber att få tas bort från listan: ta bort det och notera det i [broker-leads.md](broker-leads.md#removed-at-the-companys-request) |
 | "Vi behandlar inte detta via e-post - använd vårt webbformulär / vår portal" | `form_required` | sätt `email: ""`, sätt/uppdatera `opt_out_url` till formuläret de anger, lägg till en daterad `notes:`-rad |
 | "Vi har bara uppgifter om land X; sluta skicka begäranden till oss från andra håll" | - | sätt `countries: [XX]` (ISO-kod) och lägg till en daterad `notes:`-rad; ta i stället bort posten om de ber om borttagning |
 | Agerar inte utan en statlig ID-handling | - | sätt `category: requires-id`, lägg till en daterad `notes:`-rad (användare utesluter den kategorin i bulk) |

@@ -49,7 +49,7 @@ Klasifikacije odgovaraju `ResponseType` u `internal/inbox/response.go`.
 |---|---|---|
 | Brisanje obavljeno / suzbijeno / "više ne držimo vaše podatke" | `success` | nema: arhivirajte poruku |
 | "Nema zapisa / nema podudaranja za vas" od pravog posrednika | `no_data_held` (Ne čuva podatke) | nema: i dalje su pravi posrednik, buduće ponovno prikupljanje podataka može vas ponovno navesti |
-| "Mi nismo posrednik podataka" / "samo B2B, izvan opsega" | `rejected` | uklonite unos iz `data/brokers.yaml`, zatim provjerite donju granicu broja (niže) |
+| "Mi nismo posrednik podataka" / "samo B2B, izvan opsega" | `rejected` | provjerite njegovu politiku privatnosti. Ako nema podataka o osobama osim vlastitih kupaca: uklonite unos iz `data/brokers.yaml`, zatim provjerite donju granicu broja (niže). Ako ima osobe samo u njihovoj poslovnoj ulozi: postavite `b2b: true` i dodajte datiranu bilješku. Ako B2B tvrtka traži da je uklonite s popisa: uklonite je i zabilježite u [broker-leads.md](broker-leads.md#removed-at-the-companys-request) |
 | "Ovo ne obrađujemo e-poštom - upotrijebite naš web-obrazac / portal" | `form_required` | postavite `email: ""`, postavite/osvježite `opt_out_url` na obrazac koji navode, dodajte datirani redak u `notes:` |
 | "Držimo podatke samo za zemlju X; prestanite nam slati zahtjeve iz drugih" | - | postavite `countries: [XX]` (ISO kôd) i dodajte datirani redak u `notes:`; umjesto toga uklonite unos ako traže uklanjanje |
 | Neće postupiti bez službene osobne isprave | - | postavite `category: requires-id`, dodajte datirani redak u `notes:` (korisnici skupno isključuju ovu kategoriju) |

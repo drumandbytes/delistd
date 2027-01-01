@@ -48,7 +48,7 @@ Las clasificaciones coinciden con `ResponseType` en `internal/inbox/response.go`
 |---|---|---|
 | Supresión realizada / suprimido / «ya no conservamos sus datos» | `success` | ninguna: archive el correo |
 | «Sin registro / sin coincidencia con usted» de un corredor genuino | `no_data_held` («Sin datos conservados») | ninguna: siguen siendo un corredor real, una futura extracción puede volver a incluirle |
-| «No somos un corredor de datos» / «solo B2B, fuera de alcance» | `rejected` | elimine la entrada de `data/brokers.yaml` y después compruebe el mínimo de recuento (más abajo) |
+| «No somos un corredor de datos» / «solo B2B, fuera de alcance» | `rejected` | compruebe su política de privacidad. Si no tiene datos de personas aparte de sus propios clientes: elimine la entrada de `data/brokers.yaml` y después compruebe el mínimo de recuento (más abajo). Si solo tiene personas en su función profesional: ponga `b2b: true` y añada una nota con fecha. Si una empresa B2B pide salir de la lista: elimínela y anótela en [broker-leads.md](broker-leads.md#removed-at-the-companys-request) |
 | «No procesaremos esto por correo: use nuestro formulario web / portal» | `form_required` | establezca `email: ""`, establezca/actualice `opt_out_url` con el formulario que indican, agregue una línea `notes:` con fecha |
 | «Solo conservamos datos del país X; dejen de enviarnos solicitudes de otros lugares» | - | establezca `countries: [XX]` (código ISO) y agregue una línea `notes:` con fecha; elimine la entrada en su lugar si piden la eliminación |
 | No actuará sin un documento de identidad oficial | - | establezca `category: requires-id`, agregue una línea `notes:` con fecha (los usuarios excluyen esta categoría en bloque) |

@@ -46,7 +46,7 @@ Classifications match `ResponseType` in `internal/inbox/response.go`.
 |---|---|---|
 | Deletion done / suppressed / "we no longer hold your data" | `success` | none: archive the mail |
 | "No record / no match for you" from a genuine broker | `no_data_held` (No data held) | none: they're still a real broker, a future re-scrape may list you again |
-| "We are not a data broker" / "B2B only, not in scope" | `rejected` | remove the entry from `data/brokers.yaml`, then check the count floor (below) |
+| "We are not a data broker" / "B2B only, not in scope" | `rejected` | check its privacy notice and its sales pages, not just the reply. If it holds no data on people beyond its own customers: remove the entry from `data/brokers.yaml`, then check the count floor (below). If it holds people only in their work role: set `b2b: true` and add a dated `notes:` line; that includes a former broker that still advertises such data. If a B2B company asks to be taken off the list: remove it and record it in [broker-leads.md](broker-leads.md#removed-at-the-companys-request) |
 | "We won't process this by email - use our web form / portal" | `form_required` | set `email: ""`, set/refresh `opt_out_url` to the form they name, add a dated `notes:` line |
 | "We only hold data for country X; stop sending us requests from elsewhere" | - | set `countries: [XX]` (ISO code) and add a dated `notes:` line; remove the entry instead if they ask for removal |
 | Won't act without a government-ID document | - | set `category: requires-id`, add a dated `notes:` line (users exclude this category in bulk) |

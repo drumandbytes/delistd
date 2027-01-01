@@ -48,7 +48,7 @@ Klassificeringerne svarer til `ResponseType` i `internal/inbox/response.go`.
 |---|---|---|
 | Sletning gennemført / undertrykt / "vi har ikke længere dine data" | `success` | ingen: arkivér mailen |
 | "Ingen post / intet match for dig" fra en ægte mægler | `no_data_held` („Ingen data opbevaret“) | ingen: de er stadig en rigtig mægler, de kan senere lægge dig på listen igen |
-| "Vi er ikke en datamægler" / "kun B2B, uden for omfanget" | `rejected` | fjern posten fra `data/brokers.yaml`, og kontrollér derefter bundgrænsen for antal (nedenfor) |
+| "Vi er ikke en datamægler" / "kun B2B, uden for omfanget" | `rejected` | tjek virksomhedens privatlivspolitik. Hvis den ikke har oplysninger om andre personer end egne kunder: fjern posten fra `data/brokers.yaml`, og kontrollér derefter bundgrænsen for antal (nedenfor). Hvis den kun har personer i deres arbejdsrolle: sæt `b2b: true`, og tilføj en dateret note. Hvis en B2B-virksomhed beder om at komme af listen: fjern den, og notér den i [broker-leads.md](broker-leads.md#removed-at-the-companys-request) |
 | "Vi behandler ikke dette pr. mail - brug vores webformular / portal" | `form_required` | sæt `email: ""`, sæt/opdatér `opt_out_url` til den formular, de nævner, tilføj en dateret `notes:`-linje |
 | "Vi har kun data for land X; stop med at sende os anmodninger andre steder fra" | - | sæt `countries: [XX]` (ISO-kode) og tilføj en dateret `notes:`-linje; fjern i stedet posten, hvis de beder om fjernelse |
 | Handler ikke uden et offentligt id-dokument | - | sæt `category: requires-id`, tilføj en dateret `notes:`-linje (brugere udelukker denne kategori samlet) |
