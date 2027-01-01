@@ -71,7 +71,7 @@ Not offered to an agent, on purpose:
 
 | Page | What it is | CLI counterpart |
 |---|---|---|
-| Dashboard (`/`) | Welcome, response pipeline, coverage progress, recent activity | `pipeline` |
+| Home (`/`) | The one thing to do now, where your requests stand, the latest requests | `pipeline` |
 | Brokers (`/brokers`) | List with filters, per-broker send, exclude, mark sent or bounced, the email page (`/brokers/<id>/email`), drafts download, "+ Add broker" (`/brokers/new`) | `brokers list`, `send`, `draft`, `mark-sent`, `bounces mark`, `brokers add` |
 | Review before sending (`/send`) | Who gets an email, which details, the letter and the pace, recounted on every change; Send starts it | `send`, `send --dry-run` |
 | Pipeline (`/pipeline`) | Status cards, response filters and search, response review and setting a reply's type by hand (`/pipeline/responses/<id>`), inbox scan, rescan, reclassify, bounce check, unmatched replies and filing one under a broker | `pipeline`, `monitor`, `bounces clear` |

@@ -85,7 +85,7 @@ func TestAutomationReviewStatsDoNotDoubleCountTasks(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	got := s.getPipelineStats("default")
+	got, _, _ := s.loadPipelineStats("default")
 	if got.PendingTasks != 3 || got.NeedsReview != 2 || got.Confirmed != 0 {
 		t.Fatalf("stats = %+v", got)
 	}

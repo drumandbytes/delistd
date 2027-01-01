@@ -187,8 +187,6 @@ summary { min-height: 24px; }
     h1 { overflow-wrap: anywhere; hyphens: auto; hyphenate-limit-chars: 16; }
 }
 
-/* ---- Quick links ---- */
-
 /* ---- Tables: sentence-case heads, mono only for numerals ---- */
 .table { width: 100%; border-collapse: collapse; }
 .table th { text-align: start; padding: 10px 14px; font-size: var(--fs-caption); font-weight: 500; color: var(--text-muted); background: var(--bg-elevated); border-bottom: 1px solid var(--border); }

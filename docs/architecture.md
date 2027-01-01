@@ -182,6 +182,6 @@ IMAP timeouts (`internal/inbox/monitor.go`): 30 seconds to dial, TLS and read th
 2. Load the broker list, then narrow it by region, category, exclusions and the profile's country (`broker.Select`, `broker.ForCountry`).
 3. Keep brokers that match the `--status` filter (`history.MatchesFilter`, shared with the web Brokers page) and order them never-sent first, then oldest send (`history.SortBySendPriority`).
 4. Cap the list at `options.daily_send_limit` per rolling 24h, counting sends from every profile that shares the SMTP account (`Config.MailboxProfileIDs`).
-5. `email.Batch` renders each email, sends it over SMTP, stores the result in SQLite tagged with the profile, paces the sends, and stops after three authentication failures in a row. The CLI `send` and the web "Send all" job both run on it.
+5. `email.Batch` renders each email, sends it over SMTP, stores the result in SQLite tagged with the profile, paces the sends, and stops after three authentication failures in a row. The CLI `send` and the web UI's bulk send both run on it.
 
 `send` skips brokers still inside their resend wait (per profile), so re-running is always safe. The wait follows the latest request's pipeline stage (`history.MatchesFilter`): 31 days (`AwaitingWait`) when awaiting a reply or rejected, 180 days (`ConfirmedRecheck`, or `options.resend_after_days`) once `confirmed` or `no_data_held`, and the 25-day `ResendCooldown` after a bounce. `ResendCooldown` itself still guards the paths with no pipeline to consult: account mail, the unrecorded-send journal, batch and MCP sends.

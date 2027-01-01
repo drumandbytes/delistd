@@ -177,6 +177,21 @@ func TestSendRefusesWhatWasNotReviewed(t *testing.T) {
 			t.Errorf("%s changed after the review: %d", name, rec.Code)
 		}
 	}
+	shown := s.getConfig()
+	for name, change := range map[string]func(*config.Config){
+		"address": func(c *config.Config) { c.Profiles[0].Address = "New Street 99" },
+		"sender":  func(c *config.Config) { c.Email.From = "other@example.com" },
+		"letter":  func(c *config.Config) { c.Options.Template = "generic" },
+	} {
+		cfg := *shown
+		cfg.Profiles = slices.Clone(cfg.Profiles)
+		change(&cfg)
+		s.config.Store(&cfg)
+		if rec := post(t, s, "/send", q); rec.Code != http.StatusConflict {
+			t.Errorf("%s changed in another tab: %d", name, rec.Code)
+		}
+	}
+	s.config.Store(shown)
 	s.brokers().Brokers = append(s.brokers().Brokers, broker.Broker{ID: "new", Name: "New", Email: "x@new.example", Region: "eu"})
 	if rec := post(t, s, "/send", q); rec.Code != http.StatusConflict {
 		t.Errorf("a longer list: %d", rec.Code)

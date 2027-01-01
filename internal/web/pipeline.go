@@ -253,10 +253,10 @@ func (s *Server) pipelineResults(profileID string, f pipelineFilter, stats Pipel
 				return v, err
 			}
 			for _, r := range requests {
-				if !f.hasStage(r.PipelineStatus) || !matches(r.BrokerName, r.BrokerID, r.Email) {
+				if !f.hasStage(r.Stage()) || !matches(r.BrokerName, r.BrokerID, r.Email) {
 					continue
 				}
-				v.Items = append(v.Items, pipelineItem{BrokerName: r.BrokerName, BrokerID: r.BrokerID, Kind: string(r.PipelineStatus), Label: pipelineLabel(string(r.PipelineStatus)), Subject: r.Email, URL: "/brokers?search=" + url.QueryEscape(r.BrokerName), Action: "View broker", At: r.SentAt, ID: r.ID})
+				v.Items = append(v.Items, pipelineItem{BrokerName: r.BrokerName, BrokerID: r.BrokerID, Kind: string(r.Stage()), Label: pipelineLabel(string(r.Stage())), Subject: r.Email, URL: "/brokers?search=" + url.QueryEscape(r.BrokerName), Action: "View broker", At: r.SentAt, ID: r.ID})
 			}
 		} else {
 			var matching map[int64]bool

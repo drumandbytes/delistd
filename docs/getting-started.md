@@ -122,7 +122,7 @@ Delistd then offers to send a **test email** to yourself. Click it, check your i
 1. Open **Brokers** in the top menu and press **Review and send**. Nothing is sent yet.
 2. Go through the page. It shows who would get an email, which of your details each letter carries, the letter itself, and how many emails go out now and later. Delistd does not know which companies hold your data: many will answer that they hold nothing, and a sent email cannot be taken back. Every choice recounts the numbers. Tick **Send only my name, email and country** to share as little as possible.
 3. Press **Send**. Your first send stops after 10 emails, so you can see what comes back; untick **Start with 10 and stop** to send more. For the rest, press **Review and send** again. Delistd sends up to 450 emails per day (just under Gmail's limit).
-4. Leave it be for a few days. The **Dashboard** shows who replied and what needs you.
+4. Leave it be for a few days. **Home** shows what needs you and where your requests stand.
 
 A send goes to the brokers that take requests by email (over 750 with the whole list). The rest only take an opt-out form on their own site; the Brokers page marks them and links the form, and you complete those yourself.
 

@@ -484,7 +484,7 @@ func (s *Store) GetPipelineStats(profileID string) (map[PipelineStatus]int, erro
 	}
 	stats := map[PipelineStatus]int{}
 	for _, r := range latest {
-		stats[r.PipelineStatus]++
+		stats[r.Stage()]++
 	}
 	return stats, nil
 }

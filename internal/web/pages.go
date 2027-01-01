@@ -209,7 +209,7 @@ func (s *Server) handleHistory(w http.ResponseWriter, r *http.Request) {
 	})
 }
 
-// PipelineStats are the pipeline dashboard's counters.
+// PipelineStats are the counts on Home and Pipeline.
 type PipelineStats struct {
 	EmailSent            int
 	AwaitingResponse     int
@@ -224,11 +224,6 @@ type PipelineStats struct {
 	Failed               int
 	PendingTasks         int
 	NeedsReview          int
-}
-
-func (s *Server) getPipelineStats(profileID string) PipelineStats {
-	stats, _, _ := s.loadPipelineStats(profileID)
-	return stats
 }
 
 func (s *Server) handleResponseReview(w http.ResponseWriter, r *http.Request) {

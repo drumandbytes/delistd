@@ -66,7 +66,7 @@ func (s *Server) handleAPIAckNotice(w http.ResponseWriter, r *http.Request) {
 	http.Redirect(w, r, redirect, http.StatusSeeOther)
 }
 
-// answerListNotice stores the answer to the dashboard's one-time question.
+// answerListNotice stores the answer to Home's one-time question.
 func (s *Server) answerListNotice(w http.ResponseWriter, r *http.Request) {
 	defer s.lockConfig()()
 	if cfg := s.getConfig(); cfg != nil {

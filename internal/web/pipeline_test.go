@@ -56,7 +56,7 @@ func TestPipelineEighteenReviewsWithoutTaskRecords(t *testing.T) {
 	for i := range 18 {
 		pipelineReply(t, s, history.BrokerResponse{BrokerID: fmt.Sprint(i), BrokerName: fmt.Sprintf("Review broker %02d", i), ResponseType: "pending", NeedsReview: true})
 	}
-	stats := s.getPipelineStats("default")
+	stats, _, _ := s.loadPipelineStats("default")
 	if stats.PendingTasks != 18 || stats.NeedsReview != 18 {
 		t.Fatalf("stats=%+v", stats)
 	}
