@@ -57,7 +57,7 @@ Tidak. Delistd mengirim permintaan ke broker dalam daftarnya yang sesuai dengan 
 
 ### Berapa banyak broker dalam daftar?
 
-Lebih dari 1.400. Dengan seluruh daftar dipilih, Delistd mengirim email ke lebih dari 800 di antaranya dan menautkan formulir opt-out untuk lebih dari 200 lainnya, yang Anda isi sendiri. Sebagian besar sisanya hanya menangani negara lain, atau mengenali orang hanya lewat cookie atau ID perangkat, sehingga permintaan berdasarkan nama tidak menemukan apa pun. Daftar yang lebih kecil dan diperiksa secara manual berisi lebih dari 300 broker, tersedia lewat `send --list verified`. [Direktori broker](/id/brokers/) menampilkan semuanya.
+Lebih dari 1.400. Dengan seluruh daftar dipilih, Delistd mengirim email ke lebih dari 750 di antaranya dan menautkan formulir opt-out untuk lebih dari 200 lainnya, yang Anda isi sendiri. Sebagian besar sisanya hanya menangani negara lain, atau mengenali orang hanya lewat cookie atau ID perangkat, sehingga permintaan berdasarkan nama tidak menemukan apa pun. Daftar yang lebih kecil dan diperiksa secara manual berisi lebih dari 300 broker, tersedia lewat `send --list verified`. [Direktori broker](/id/brokers/) menampilkan semuanya.
 
 ### Surat mana yang dikirim?
 

@@ -126,7 +126,7 @@ A Delistd ezután felajánlja, hogy **tesztlevelet** küld Önnek. Kattintson r�
 3. Kattintson a **Küldés mindenkinek** gombra. Először meg kell erősítenie, hány cég kap most e-mailt. A Delistd naponta legfeljebb 450 e-mailt küld (valamivel a Gmail korlátja alatt), és a következő futtatáskor folytatja, amíg minden adatkereskedőt meg nem keresett.
 4. Hagyja békén néhány napig. Az **Irányítópult** megmutatja, ki válaszolt, és mi igényel Öntől valamit.
 
-A „Küldés mindenkinek” azokat az adatkereskedőket keresi meg e-mailben, amelyek e-mailben fogadnak kérelmet (a teljes listával több mint 800). A többi csak a saját oldalán lévő leiratkozási űrlapot fogadja el; az **Adatkereskedők** oldal megjelöli ezeket, és megadja az űrlap hivatkozását, a kitöltést Ön végzi el.
+A „Küldés mindenkinek” azokat az adatkereskedőket keresi meg e-mailben, amelyek e-mailben fogadnak kérelmet (a teljes listával több mint 750). A többi csak a saját oldalán lévő leiratkozási űrlapot fogadja el; az **Adatkereskedők** oldal megjelöli ezeket, és megadja az űrlap hivatkozását, a kitöltést Ön végzi el.
 
 Egyes adatkereskedők egy kattintandó hivatkozással vagy kitöltendő űrlappal válaszolnak. A Delistd ezeket a **Folyamat** oldalon listázza, így látja, mi vár Önre. Az [Adatkereskedői válaszok](broker-replies.md) elmagyarázza az egyes választípusok jelentését.
 

@@ -57,7 +57,7 @@ Nie. Wysyła wnioski do brokerów ze swojej listy, którzy pasują do Państwa k
 
 ### Ilu brokerów jest na liście?
 
-Ponad 1400. Po wybraniu całej listy Delistd wysyła e-maile do ponad 800 z nich i podaje linki do formularzy rezygnacji ponad 200 kolejnych, które wypełnia się samodzielnie. Większość pozostałych dotyczy tylko innych krajów albo zna ludzi wyłącznie po pliku cookie lub identyfikatorze urządzenia, więc wniosek z imieniem i nazwiskiem niczego nie znajdzie. Mniejsza, ręcznie sprawdzona lista ponad 300 brokerów jest dostępna przez `send --list verified`. Wszystkie wpisy pokazuje [katalog brokerów](/pl/brokers/).
+Ponad 1400. Po wybraniu całej listy Delistd wysyła e-maile do ponad 750 z nich i podaje linki do formularzy rezygnacji ponad 200 kolejnych, które wypełnia się samodzielnie. Większość pozostałych dotyczy tylko innych krajów albo zna ludzi wyłącznie po pliku cookie lub identyfikatorze urządzenia, więc wniosek z imieniem i nazwiskiem niczego nie znajdzie. Mniejsza, ręcznie sprawdzona lista ponad 300 brokerów jest dostępna przez `send --list verified`. Wszystkie wpisy pokazuje [katalog brokerów](/pl/brokers/).
 
 ### Które pismo jest wysyłane?
 

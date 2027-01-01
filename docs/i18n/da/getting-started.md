@@ -126,7 +126,7 @@ Delistd tilbyder derefter at sende en **testmail** til dig selv. Klik på den, t
 3. Klik på **Send til alle**. Du bliver først bedt om at bekræfte, hvor mange virksomheder der får en mail nu. Delistd sender op til 450 mails om dagen (lige under Gmails grænse) og fortsætter ved næste kørsel, indtil alle mæglere er kontaktet.
 4. Lad det være i nogle dage. **Oversigt** viser, hvem der har svaret, og hvad der kræver dig.
 
-Send til alle sender mail til de mæglere, der tager imod anmodninger pr. mail (over 800 med hele listen). De øvrige tager kun imod en afmeldingsformular på deres eget websted; siden Mæglere markerer dem og linker til formularen, og dem udfylder du selv.
+Send til alle sender mail til de mæglere, der tager imod anmodninger pr. mail (over 750 med hele listen). De øvrige tager kun imod en afmeldingsformular på deres eget websted; siden Mæglere markerer dem og linker til formularen, og dem udfylder du selv.
 
 Nogle mæglere svarer med et link, du skal klikke på, eller en formular, du skal udfylde. Delistd lister dem på siden **Pipeline**, så du kan se, hvad der kræver dig. [Mæglersvar](broker-replies.md) forklarer, hvad hver svartype betyder.
 

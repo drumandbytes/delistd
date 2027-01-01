@@ -15,7 +15,7 @@ import (
 // The README, site and setup guide quote these floors in every language. If
 // this fails, fix the list or lower the claim: docs/auditing.md says where.
 func TestPublicBrokerCounts(t *testing.T) {
-	const minListed, overVerified, overEmailed, overForms = 1400, 300, 800, 200
+	const minListed, overVerified, overEmailed, overForms = 1400, 300, 750, 200
 
 	db, err := broker.LoadFromFile("../../data/brokers.yaml")
 	if err != nil {

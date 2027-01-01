@@ -57,7 +57,7 @@ Nu. Trimite cereri brokerilor din listă care corespund țării și setărilor d
 
 ### Câți brokeri sunt în listă?
 
-Peste 1.400. Cu toată lista selectată, Delistd trimite e-mail către peste 800 dintre ei și oferă linkuri către formularele de renunțare pentru alți peste 200, pe care le completați dvs. Majoritatea celorlalți se ocupă doar de alte țări sau cunosc persoanele doar după un cookie sau ID-ul dispozitivului, așa că o cerere cu numele nu găsește nimic. O listă mai mică, verificată manual, de peste 300 de brokeri este disponibilă prin `send --list verified`. [Directorul de brokeri](/ro/brokers/) îi arată pe toți.
+Peste 1.400. Cu toată lista selectată, Delistd trimite e-mail către peste 750 dintre ei și oferă linkuri către formularele de renunțare pentru alți peste 200, pe care le completați dvs. Majoritatea celorlalți se ocupă doar de alte țări sau cunosc persoanele doar după un cookie sau ID-ul dispozitivului, așa că o cerere cu numele nu găsește nimic. O listă mai mică, verificată manual, de peste 300 de brokeri este disponibilă prin `send --list verified`. [Directorul de brokeri](/ro/brokers/) îi arată pe toți.
 
 ### Ce scrisoare se trimite?
 

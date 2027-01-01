@@ -57,7 +57,7 @@ Nein. Es sendet Anträge an die Broker seiner Liste, die zu Ihrem Land und Ihren
 
 ### Wie viele Broker stehen auf der Liste?
 
-Mehr als 1.400. Bei Auswahl der gesamten Liste schreibt Delistd mehr als 800 davon per E-Mail an und verlinkt für mehr als 200 weitere die Opt-out-Formulare, die Sie selbst ausfüllen. Die meisten übrigen betreffen nur andere Länder oder kennen Personen nur über Cookie- oder Geräte-IDs, sodass ein Antrag mit Namen nichts findet. Eine kleinere, von Hand geprüfte Liste mit mehr als 300 Brokern steht über `send --list verified` zur Verfügung. Das [Broker-Verzeichnis](/de/brokers/) zeigt alle.
+Mehr als 1.400. Bei Auswahl der gesamten Liste schreibt Delistd mehr als 750 davon per E-Mail an und verlinkt für mehr als 200 weitere die Opt-out-Formulare, die Sie selbst ausfüllen. Die meisten übrigen betreffen nur andere Länder oder kennen Personen nur über Cookie- oder Geräte-IDs, sodass ein Antrag mit Namen nichts findet. Eine kleinere, von Hand geprüfte Liste mit mehr als 300 Brokern steht über `send --list verified` zur Verfügung. Das [Broker-Verzeichnis](/de/brokers/) zeigt alle.
 
 ### Welches Schreiben wird gesendet?
 

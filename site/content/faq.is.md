@@ -57,7 +57,7 @@ Nei. Það sendir beiðnir til þeirra miðlara á listanum sem falla að landin
 
 ### Hve margir gagnamiðlarar eru á listanum?
 
-Yfir 1.400. Þegar allur listinn er valinn sendir Delistd tölvupóst til yfir 800 þeirra og vísar á afskráningareyðublöð hjá yfir 200 til viðbótar, sem þú fyllir út sjálf(ur). Flestir hinna sinna aðeins öðrum löndum eða þekkja fólk aðeins af vafraköku eða auðkenni tækis, svo beiðni með nafni finnur ekkert. Minni, handyfirfarinn listi með yfir 300 gagnamiðlurum fæst með `send --list verified`. [Skráin yfir gagnamiðlara](/is/brokers/) sýnir þá alla.
+Yfir 1.400. Þegar allur listinn er valinn sendir Delistd tölvupóst til yfir 750 þeirra og vísar á afskráningareyðublöð hjá yfir 200 til viðbótar, sem þú fyllir út sjálf(ur). Flestir hinna sinna aðeins öðrum löndum eða þekkja fólk aðeins af vafraköku eða auðkenni tækis, svo beiðni með nafni finnur ekkert. Minni, handyfirfarinn listi með yfir 300 gagnamiðlurum fæst með `send --list verified`. [Skráin yfir gagnamiðlara](/is/brokers/) sýnir þá alla.
 
 ### Hvaða bréf er sent?
 

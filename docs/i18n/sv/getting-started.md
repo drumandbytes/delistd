@@ -126,7 +126,7 @@ Delistd erbjuder sedan att skicka ett **testmejl** till dig själv. Klicka på d
 3. Klicka på **Skicka till alla**. Först ombeds du bekräfta hur många företag som får mejl nu. Delistd skickar upp till 450 mejl per dag (strax under Gmails gräns) och fortsätter vid nästa körning tills varje mäklare har kontaktats.
 4. Låt det vara i några dagar. **Översikt** visar vem som svarat och vad som kräver dig.
 
-Skicka till alla mejlar de mäklare som tar emot begäranden via e-post (över 800 med hela listan). Resten tar bara emot ett avregistreringsformulär på sin egen webbplats; sidan Datamäklare markerar dem och länkar formuläret, och dem fyller du i själv.
+Skicka till alla mejlar de mäklare som tar emot begäranden via e-post (över 750 med hela listan). Resten tar bara emot ett avregistreringsformulär på sin egen webbplats; sidan Datamäklare markerar dem och länkar formuläret, och dem fyller du i själv.
 
 Vissa mäklare svarar med en länk att klicka på eller ett formulär att fylla i. Delistd listar dessa på sidan **Flöde**, så att du ser vad som kräver dig. [Mäklarsvar](broker-replies.md) förklarar vad varje svarstyp betyder.
 
