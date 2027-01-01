@@ -44,6 +44,12 @@ func TestNegatedSuccessIsNotSuccess(t *testing.T) {
 		{Subject: "Your data was not deleted"},
 		{Subject: "Account could not be deleted"},
 		{Subject: "Re: your request", Body: "Your data will be deleted once you verify your identity. Your request has been processed pending verification."},
+		// verb-object completion wordings must still be dropped when a future
+		// or conditional word precedes them, so the added success phrases can
+		// not close a request a broker has only promised to action.
+		{Subject: "Re: your request", Body: "Once you verify your identity, we will delete the data we hold and remove you from our database."},
+		{Subject: "Re: your request", Body: "We will complete our deletion of your records within 30 days and no further action is needed now."},
+		{Subject: "Re: your request", Body: "To have us delete the data we hold, please complete the form on our privacy portal."},
 	} {
 		got := ClassifyResponse(&e)
 		if got.Type == ResponseSuccess && !got.NeedsReview {
