@@ -113,7 +113,20 @@ func TestHandoffEndpointsInRealBrowser(t *testing.T) {
 	}
 
 	closePage()
-	do(http.MethodGet, "frame", "", http.StatusGone)
+	// The server hears that the tab closed on its own connection to Chrome, which
+	// can be a moment later. Until then it may still serve the last picture.
+	for deadline := time.Now().Add(10 * time.Second); ; time.Sleep(50 * time.Millisecond) {
+		r := loopbackRequest(http.MethodGet, "/handoff/"+id+"/frame", nil)
+		r.Header.Set("X-Handoff", "1")
+		rec := httptest.NewRecorder()
+		router.ServeHTTP(rec, r)
+		if rec.Code == http.StatusGone {
+			break
+		}
+		if time.Now().After(deadline) {
+			t.Fatalf("frame of a closed page = %d, want %d", rec.Code, http.StatusGone)
+		}
+	}
 	if _, err := os.Stat(note); !os.IsNotExist(err) {
 		t.Error("a closed page is still offered")
 	}
