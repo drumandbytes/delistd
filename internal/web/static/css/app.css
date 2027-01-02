@@ -390,3 +390,5 @@ details[id] { scroll-margin-top: 80px; }
   .broker-table { display: block; }
   .broker-cards { display: none; }
 }
+[dir="rtl"] .flip-rtl { transform: scaleX(-1); }
+[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; }

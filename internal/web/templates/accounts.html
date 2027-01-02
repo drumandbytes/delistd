@@ -12,7 +12,7 @@
                         {{range .Steps}}<a href="{{.URL}}" target="_blank" rel="noopener noreferrer" class="btn {{if eq .Kind "delete"}}btn-secondary{{else}}btn-ghost{{end}} text-sm" title="{{.Label}}">{{.Kind}}</a>{{end}}
                     </div>
                 </div>
-                {{if .Notes}}<p class="mt-1 note">{{.Notes}}</p>{{end}}
+                {{if .Notes}}<p dir="auto" class="mt-1 note">{{.Notes}}</p>{{end}}
                 {{if .Researched}}<p class="mt-1 note text-xs">Checked {{.Researched}} from {{.SourcesText}}.</p>{{end}}
                 {{if .Mail}}<p class="mt-2 text-sm"><a href="/accounts/{{.ID}}/email" class="link">{{template "partials/mail-note.html" .Mail}}</a></p>{{else if .CanEmail}}<p class="mt-2 text-sm"><a href="/accounts/{{.ID}}/email" class="link">Write the deletion email</a> <span class="note">(they take requests at {{.Email.Address}})</span></p>{{end}}
                 <form method="POST" action="/accounts/{{.ID}}/mark" class="cluster mt-2">

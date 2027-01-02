@@ -40,7 +40,7 @@
                     </div>
                 </dl>
                 {{if .Response.EmailBody}}
-                <div class="bg-elevated break-words p-4 rounded-lg text-secondary text-sm whitespace-pre-wrap">{{.Response.EmailBody}}</div>
+                <div dir="auto" class="bg-elevated break-words p-4 rounded-lg text-secondary text-sm whitespace-pre-wrap">{{.Response.EmailBody}}</div>
                 {{else}}
                 <p class="note">Email body unavailable. Review the message in your inbox.</p>
                 {{end}}
@@ -59,7 +59,7 @@
                     <div class="cluster"><dt class="text-muted w-16">From</dt><dd class="text-primary break-words">{{.RefusalFrom}}</dd></div>
                     <div class="cluster"><dt class="text-muted w-16">Subject</dt><dd class="text-primary break-words">{{.RefusalDraft.Subject}}</dd></div>
                 </dl>
-                <pre id="email-body" class="bg-elevated border break-words mb-4 p-4 rounded-lg text-sm whitespace-pre-wrap">{{.RefusalDraft.Body}}</pre>
+                <pre dir="auto" id="email-body" class="bg-elevated border break-words mb-4 p-4 rounded-lg text-sm whitespace-pre-wrap">{{.RefusalDraft.Body}}</pre>
                 {{if .RefusalDraft.Sent}}
                 <div class="alert alert-success"><p class="text-sm">Already sent to {{.RefusalDraft.To}} for this request.</p></div>
                 {{else if .RefusalManual}}
@@ -152,7 +152,7 @@
                     <div class="cluster"><dt class="text-muted w-16">From</dt><dd class="text-primary break-words">{{.AdIDFrom}}</dd></div>
                     <div class="cluster"><dt class="text-muted w-16">Subject</dt><dd class="text-primary break-words">{{.AdIDDraft.Subject}}</dd></div>
                 </dl>
-                <pre class="bg-elevated border break-words mb-4 p-4 rounded-lg text-sm whitespace-pre-wrap">{{.AdIDDraft.Body}}</pre>
+                <pre dir="auto" class="bg-elevated border break-words mb-4 p-4 rounded-lg text-sm whitespace-pre-wrap">{{.AdIDDraft.Body}}</pre>
                 {{if .AdIDDraft.Sent}}
                 <div class="alert alert-success"><p class="text-sm">Already sent the {{.AdIDDraft.Label}} ID to {{.AdIDDraft.To}}.</p></div>
                 {{else if .AdIDManual}}

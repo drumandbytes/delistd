@@ -73,7 +73,7 @@
                         {{if .AsksAdID}}<a href="{{.URL}}" class="chip chip-info">Asks for advertising ID</a>{{end}}
                     </div>
                     {{if .Subject}}<p class="mt-1 text-secondary text-sm">{{.Subject}}</p>{{end}}
-                    {{if .Snippet}}<p class="mt-2 text-muted text-sm">{{.Snippet}}</p>{{end}}
+                    {{if .Snippet}}<p dir="auto" class="mt-2 text-muted text-sm">{{.Snippet}}</p>{{end}}
                     {{if and (eq .Kind "no_data_held") (not .NeedsReview)}}<p class="mt-2 note">This is a normal answer. Delistd asks without knowing which companies hold your data. There is nothing for you to do.</p>{{end}}
                     <p class="mt-2 text-muted text-xs">{{formatTime .At}}</p>
                 </div>
