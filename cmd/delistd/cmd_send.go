@@ -195,7 +195,7 @@ func applyDailyCap(store *history.Store, cfg *config.Config, activeProfile confi
 	}
 	limit := cfg.Options.EffectiveDailyLimit()
 	if cfg.Options.BCCSelf {
-		fmt.Printf("📅 Each email also goes to you (bcc_self), so the daily limit of %d counts as %d emails.\n", cfg.Options.DailySendLimit, limit)
+		fmt.Printf("📅 Each email also goes to you (bcc_self), so the daily limit is halved: %d → %d.\n", cfg.Options.DailySendLimit, limit)
 	}
 	budget := limit - sentLast24h
 	if autoBudget >= 0 && autoBudget < budget {

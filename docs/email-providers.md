@@ -32,4 +32,4 @@ Some providers do not put emails that Delistd sends over SMTP in the Sent folder
 
 The copies arrive in your inbox and stay there: Delistd does not move them or read them as replies. To keep them apart, add a filter at your provider for mail **from** your own address, and move it to a folder of its own. Providers that already keep sent mail, such as Gmail, may show the copy and the sent email as one.
 
-Providers can count each copy towards their sending limit, so the daily limit is halved while this is on.
+Providers can count each copy towards their sending limit, so the daily limit is halved while this is on. When you turn it off, the full limit applies at once and copies already sent are not counted: wait 24 hours before a large send, or you may pass your provider's cap.
