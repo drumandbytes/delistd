@@ -144,11 +144,8 @@ func (c *catalog) lookup(lang, text string) (string, bool) {
 	}
 	for _, p := range c.patterns {
 		if m := p.re.FindStringSubmatch(key); m != nil {
-			out := p.out
-			for _, g := range m[1:] {
-				out = strings.Replace(out, "{}", g, 1)
-			}
-			return fill(out, vals), true
+			// a group that is itself "{}" stays a slot for its number or date
+			return fill(fill(p.out, m[1:]), vals), true
 		}
 	}
 	// a date on its own needs no catalog entry
