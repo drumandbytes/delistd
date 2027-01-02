@@ -27,7 +27,7 @@ func TestTaskInstructions(t *testing.T) {
 	if !strings.Contains(note, "complete") || steps != nil {
 		t.Errorf("completed: %q %v", note, steps)
 	}
-	if _, steps := taskInstructions(history.PendingTask{TaskType: "confirmation"}); len(steps) != 4 || !strings.Contains(steps[0], "confirmation message") {
+	if _, steps := taskInstructions(history.PendingTask{TaskType: history.TaskConfirm}); len(steps) != 4 || !strings.Contains(steps[0], "confirmation message") {
 		t.Errorf("confirmation steps: %v", steps)
 	}
 	if note, steps := taskInstructions(history.PendingTask{TaskType: "something-new"}); note == "" || steps != nil {

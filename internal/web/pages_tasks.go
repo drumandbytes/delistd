@@ -198,7 +198,12 @@ func (s *Server) finishTask(w http.ResponseWriter, r *http.Request, status strin
 		tasksChanged(w)
 		return
 	}
-	http.Redirect(w, r, fmt.Sprintf("/tasks/%d/helper", id), http.StatusFound)
+	// only a CAPTCHA task has a helper page to go back to
+	page := fmt.Sprintf("/tasks/%d", id)
+	if t, _ := s.historyStore.GetPendingTaskByID(id, s.activeProfile(r).ID); t != nil && t.TaskType == history.TaskCaptcha {
+		page += "/helper"
+	}
+	http.Redirect(w, r, page, http.StatusFound)
 }
 
 // the order and wording of the profile fields the helper page offers to copy
@@ -214,7 +219,9 @@ func (s *Server) handleTaskHelper(w http.ResponseWriter, r *http.Request) {
 	}
 	profileID := s.activeProfile(r).ID
 	// stamps opened_at the first time; read the task again to show it
-	_ = s.historyStore.MarkTaskOpened(id, profileID)
+	if task.Status == "pending" {
+		_ = s.historyStore.MarkTaskOpened(id, profileID)
+	}
 	if again, _ := s.historyStore.GetPendingTaskByID(id, profileID); again != nil {
 		task = again
 	}
@@ -265,7 +272,7 @@ func taskInstructions(t history.PendingTask) (note string, steps []string) {
 			"Take appropriate action based on the response.",
 			"Mark this task complete after reviewing.",
 		}
-	case "confirmation":
+	case history.TaskConfirm:
 		return "", []string{
 			"Check your email for a confirmation message from the broker.",
 			"Click the confirmation link in the email.",
