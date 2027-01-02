@@ -43,6 +43,14 @@
                 menu.setAttribute('aria-expanded', String(open));
             };
             menu.addEventListener('click', () => setOpen(nav.classList.contains('hidden')));
+            const isOpen = () => menu.getAttribute('aria-expanded') === 'true';
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && isOpen()) { setOpen(false); menu.focus(); }
+            });
+            // tabbing past the last link closes it
+            nav.addEventListener('focusout', (e) => {
+                if (e.relatedTarget && e.relatedTarget !== menu && !nav.contains(e.relatedTarget)) setOpen(false);
+            });
             // the button is hidden once the links fit the bar (rotation, split view)
             window.addEventListener('resize', () => { if (!menu.offsetParent) setOpen(false); });
         }
