@@ -4,8 +4,10 @@
 {{ .Home.RelPermalink }}brokers/{{ $id }}/ {{ .Home.RelPermalink }}guides/opting-out-of-advertising-data-brokers/#device-ids 301
 {{- end }}
 {{- end }}
-{{- /* Brokers with no researched facts have an English page only. */ -}}
-{{- range hugo.Data.guides.guides }}
+{{- /* Brokers with no researched facts have an English page only. These had translated pages, so those addresses
+     redirect. The list is closed: a newer broker never had them, and Pages allows only 2,000 static rules. */ -}}
+{{- $hadTranslations := split "11880-de 1819 1881-no birthday-se byndle callapp canada-pages cognism creditreform-de crif cylex dasoertliche dastelefonbuch dun-bradstreet-eu editus epsilon equifax-iberica equifax-portugal experian-denmark experian-espana experian-icd-de experian-italia experian-norway eyecon fonecta gedmatch gelbeseiten getcontact hiya infobel inforegister-kreedix italiaonline ja-iceland lenso-ai lexisnexis locatefamily lursoft me-app merinfo mrkoll mtt-media-hu opendi people-trace-uk places-telefoonboek ratsit schufa syna termene-ro truecaller whoscall yasni youvia-telefoongids zlatestranky-sk" " " }}
+{{- range where hugo.Data.guides.guides "id" "in" $hadTranslations }}
 {{- $id := .id }}
 {{- range .english_in }}
 /{{ . }}/brokers/{{ $id }}/ /brokers/{{ $id }}/ 301
