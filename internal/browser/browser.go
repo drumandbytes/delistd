@@ -85,6 +85,10 @@ func newAllocator(cfg BrowserConfig) (context.Context, context.CancelFunc) {
 		chromedp.NoFirstRun,
 		chromedp.NoDefaultBrowserCheck,
 		chromedp.DisableGPU,
+		// the profile is temporary, so keep it out of the system keychain; without a
+		// login keychain (a changed HOME) macOS offers to reset it
+		chromedp.Flag("use-mock-keychain", true),
+		chromedp.Flag("password-store", "basic"),
 		chromedp.WindowSize(cfg.WindowWidth, cfg.WindowHeight),
 		chromedp.UserAgent(cfg.UserAgent),
 	}
