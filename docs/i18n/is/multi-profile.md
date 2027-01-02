@@ -1,8 +1,8 @@
-<!-- description: Sendu og fylgstu með eyðingarbeiðnum fyrir fleiri en einn einstakling úr einni Delistd-uppsetningu, með algerlega aðskilda sögu fyrir hvern prófíl. -->
+<!-- description: Sendið og fylgist með eyðingarbeiðnum fyrir fleiri en einn einstakling úr einni Delistd-uppsetningu, með algerlega aðskilda sögu fyrir hvern prófíl. -->
 
 # Margir prófílar
 
-Ein uppsetning getur sent og fylgst með eyðingarbeiðnum fyrir fleiri en eitt auðkenni (maka, fjölskyldumeðlim) úr sömu stillingum, sama lista yfir gagnamiðlara og sama pósthólfi, þar sem saga, stöðuferli og sendiverk hvers prófíls eru aðskilin. Flestar uppsetningar þurfa aðeins prófílinn sem `delistd init` býr til; allt hér að neðan skiptir máli þegar þú keyrir `delistd profile add`.
+Ein uppsetning getur sent og fylgst með eyðingarbeiðnum fyrir fleiri en eitt auðkenni (maka, fjölskyldumeðlim) úr sömu stillingum, sama lista yfir gagnamiðlara og sama pósthólfi, þar sem saga, stöðuferli og sendiverk hvers prófíls eru aðskilin. Flestar uppsetningar þurfa aðeins prófílinn sem `delistd init` býr til; allt hér að neðan skiptir máli þegar þér keyrið `delistd profile add`.
 
 Uppsetning með einum prófíl þarfnast engra breytinga. Í sögunni var dálknum `profile_id TEXT NOT NULL DEFAULT 'default'` bætt við `removal_requests`, `broker_responses` og `pending_tasks`, sem fyllir út allar gamlar raðir; `TestMigrationBackfillsExistingRowsToDefaultProfile` athugar það.
 
@@ -43,7 +43,7 @@ profiles:
 
 Hvorugur reiturinn er skylda: prófíll getur sent úr eigin reikningi og samt deilt sjálfgefna pósthólfinu, eða öfugt. Þjónustuaðilar sem aðeins senda (Amazon SES) fá aðeins `email`, svo svör þeirra falla aftur á sameiginlega pósthólfið.
 
-`EmailForProfile(p)` og `InboxForProfile(p)` skila virka reikningnum (yfirskriftinni, annars sameiginlegu blokkinni); allar sendileiðir fara í gegnum `EmailForProfile`. `ConfiguredInboxes()` telur upp hvert aðgreint virkt pósthólf yfir alla prófíla, afritalaust eftir netfangi: `delistd monitor` skannar hvert (samhliða aðeins með `--watch`; hvert pósthólf lýtur 5 mínútna skönnunartímamörkum), en skönnun, endurskönnun og endurflokkun vefviðmótsins ná aðeins yfir pósthólf virka prófílsins, svo keyrðu `monitor` fyrir þau öll. `delistd profile add|edit` og prófíleyðublöð vefsins (`partials/mail-account.html`, `mailform.go`) setja yfirskriftina með sömu forstillingum og uppsetningin.
+`EmailForProfile(p)` og `InboxForProfile(p)` skila virka reikningnum (yfirskriftinni, annars sameiginlegu blokkinni); allar sendileiðir fara í gegnum `EmailForProfile`. `ConfiguredInboxes()` telur upp hvert aðgreint virkt pósthólf yfir alla prófíla, afritalaust eftir netfangi: `delistd monitor` skannar hvert (samhliða aðeins með `--watch`; hvert pósthólf lýtur 5 mínútna skönnunartímamörkum), en skönnun, endurskönnun og endurflokkun vefviðmótsins ná aðeins yfir pósthólf virka prófílsins, svo keyrið `monitor` fyrir þau öll. `delistd profile add|edit` og prófíleyðublöð vefsins (`partials/mail-account.html`, `mailform.go`) setja yfirskriftina með sömu forstillingum og uppsetningin.
 
 ## Afmörkun ferils
 
@@ -55,7 +55,7 @@ Nánast hver `history.Store`-aðferð tekur `profileID` og síar eftir því. Ei
 
 ## Skipanalína
 
-Altæki `--profile <id>` fáninn fer í gegnum `resolveProfile(cfg)` og gildir um `send`, `monitor`, `pipeline`, `fill`, `confirm`, `bounces mark`, `export`, `draft` og `mark-sent`. `profile list|add|edit|remove` stjórna færslunum. Ef `init` er keyrt aftur á stillingum sem eru til haldast prófílar sem voru bættir við með `profile add`, og `default`-færslan er höfð í takt við reitina sem þú varst að slá inn aftur.
+Altæki `--profile <id>` fáninn fer í gegnum `resolveProfile(cfg)` og gildir um `send`, `monitor`, `pipeline`, `fill`, `confirm`, `bounces mark`, `export`, `draft` og `mark-sent`. `profile list|add|edit|remove` stjórna færslunum. Ef `init` er keyrt aftur á stillingum sem eru til haldast prófílar sem voru bættir við með `profile add`, og `default`-færslan er höfð í takt við reitina sem þér voruð að slá inn aftur.
 
 ## Vefviðmót
 
@@ -66,4 +66,4 @@ Altæki `--profile <id>` fáninn fer í gegnum `resolveProfile(cfg)` og gildir u
 
 ## Að bæta við gagnaslóð fyrir hvern prófíl
 
-Ný `history.Store`-aðferð eða vef- eða skipanalínuleið sem snertir notendasértæk gögn tekur `profileID` og síar eftir því, eins og þær sem fyrir eru. Ef gögnin koma úr sameiginlega pósthólfinu skaltu leysa úr eigandanum með `ResolveProfileForBroker` í stað þess að nota virka prófílinn.
+Ný `history.Store`-aðferð eða vef- eða skipanalínuleið sem snertir notendasértæk gögn tekur `profileID` og síar eftir því, eins og þær sem fyrir eru. Ef gögnin koma úr sameiginlega pósthólfinu skuluð þér leysa úr eigandanum með `ResolveProfileForBroker` í stað þess að nota virka prófílinn.
