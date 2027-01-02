@@ -56,7 +56,12 @@ func (s *Server) refreshConfig() {
 // own copy of the options that shape them (minimal_details, english_copy, the
 // custom template).
 func (s *Server) useConfig(cfg *config.Config) {
-	s.config.Store(cfg)
+	old := s.config.Swap(cfg)
+	if old != nil && (old.Options.BrokerFile != cfg.Options.BrokerFile || old.Options.BrokerList != cfg.Options.BrokerList) {
+		if err := s.reloadBrokers(); err != nil {
+			log.Printf("config reload: broker list: %v", err)
+		}
+	}
 	if err := s.tmplEngine.UseConfig(cfg); err != nil {
 		log.Printf("config reload: custom template: %v", err)
 	}
