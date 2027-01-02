@@ -1,3 +1,6 @@
+// Copyright the Delistd contributors.
+// SPDX-License-Identifier: MIT
+
 // Old translated broker pages, /<lang>/brokers/<id>/. A Function instead of one _redirects line
 // per language, which nearly filled Pages' 2,000 rules. Anything else falls through to the static
 // site, which skips _redirects for paths a Function serves: redirects for this pattern go here.
