@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"html"
 	"html/template"
+	"strings"
 )
 
 // Outline icons (24x24 stroke, Heroicons) drawn the same way everywhere, so a
@@ -62,6 +63,10 @@ func icon(name, class string) template.HTML {
 	paths, ok := iconPaths[name]
 	if !ok {
 		return ""
+	}
+	// arrows point along the reading direction
+	if strings.HasPrefix(name, "arrow-left") || strings.HasPrefix(name, "arrow-right") || strings.HasPrefix(name, "chevron-") {
+		class += " flip-rtl"
 	}
 	svg := fmt.Sprintf(`<svg class="%s" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">`, html.EscapeString(class))
 	for _, d := range paths {
