@@ -6,6 +6,7 @@ package browser
 import (
 	"context"
 	"fmt"
+	"log"
 	"net/url"
 	"strings"
 	"time"
@@ -17,6 +18,7 @@ const (
 	dynamicContentWait = 2 * time.Second // most a page gets to build itself after loading
 	afterFillWait      = time.Second
 	afterSubmitWait    = 2 * time.Second
+	screenshotTimeout  = 5 * time.Second
 )
 
 // NavigateAndFill opens url, fills the form it finds with the profile and, if
@@ -192,6 +194,25 @@ func (b *Browser) submit(ctx context.Context, result *FormResult, brokerID, pref
 	result.SubmitAttempted, result.Success = true, true
 	b.settle(ctx, afterSubmitWait)
 	if b.config.ScreenshotDir != "" {
-		_, _ = b.takeScreenshot(ctx, brokerID, "submitted")
+		b.shootSubmitted(ctx, brokerID)
+	}
+}
+
+// shootSubmitted saves the page after a submit. When the broker answers slowly
+// the result page can replace the form mid-capture, and Chrome then fails the
+// capture or never answers it, so each try is bounded and a lost one repeated.
+func (b *Browser) shootSubmitted(ctx context.Context, brokerID string) {
+	var err error
+	for range 3 {
+		tryCtx, cancel := context.WithTimeout(ctx, screenshotTimeout)
+		_, err = b.takeScreenshot(tryCtx, brokerID, "submitted")
+		cancel()
+		if err == nil || ctx.Err() != nil {
+			break
+		}
+		b.settle(ctx, afterSubmitWait)
+	}
+	if err != nil {
+		log.Printf("browser: no screenshot after submitting the form for %s: %v", brokerID, err)
 	}
 }
