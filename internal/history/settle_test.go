@@ -30,3 +30,23 @@ func TestSettleBrokerClosesTheLinkWithoutConfirming(t *testing.T) {
 		t.Error("opening a link does not confirm a removal")
 	}
 }
+
+func TestVerifiedIDDemandNeedsAPerson(t *testing.T) {
+	s := newTestStore(t)
+	if err := s.Add(&Record{ProfileID: "default", BrokerID: "b", BrokerName: "B", Email: "e", Template: "gdpr", Status: StatusSent, SentAt: time.Now().Add(-time.Hour)}); err != nil {
+		t.Fatal(err)
+	}
+	if err := s.AddBrokerResponse(&BrokerResponse{ProfileID: "default", BrokerID: "b", BrokerName: "B", ResponseType: "form_required", AsksIDDoc: true, ReceivedAt: time.Now()}); err != nil {
+		t.Fatal(err)
+	}
+	a, err := s.GetActionItems("default")
+	if err != nil || len(a.Reviews) != 1 {
+		t.Fatalf("a demand for ID must be listed: %+v %v", a.Reviews, err)
+	}
+	if err := s.MarkBrokerResponseReviewed(a.Reviews[0].ID, "default"); err != nil {
+		t.Fatal(err)
+	}
+	if a, _ = s.GetActionItems("default"); len(a.Reviews) != 0 {
+		t.Errorf("a reviewed demand is done with: %+v", a.Reviews)
+	}
+}
