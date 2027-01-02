@@ -254,6 +254,12 @@ func TestCheckAndSave(t *testing.T) {
 		t.Error("the recovery release is not in use")
 	}
 
+	// a release with the lists already in use still moves the date on
+	publish(lists("fixed"), Manifest{IssuedAt: now.Add(2 * time.Hour), RevokedKeys: []string{KeyID(active)}}, backupKey)
+	current("same lists, newer date")
+	publish(lists("between"), Manifest{IssuedAt: now.Add(time.Hour)}, backupKey)
+	refused("older than one seen without installing", "older release")
+
 	// tampering on disk falls back to the built-in lists
 	raw, _ := os.ReadFile(Path())
 	var sv saved
