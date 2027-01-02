@@ -22,7 +22,7 @@
 
     <!-- a row action fires tasks-changed (HX-Trigger); this region refetches itself so the
          counts, pills and empty state follow. tasks.js keeps the chosen filter across it. -->
-    <div id="tasks-live" class="space-y-6" hx-get="/todo{{if gt .Limit .PageSize}}?limit={{.Limit}}{{end}}" hx-trigger="tasks-changed from:body" hx-select="#tasks-live" hx-select-oob="#todo-count,#todo-count-menu" hx-target="this" hx-swap="outerHTML" hx-disinherit="hx-select hx-select-oob hx-target hx-swap">
+    <div id="tasks-live" class="space-y-6" hx-get="/todo{{if gt .Limit .PageSize}}?limit={{.Limit}}{{end}}" hx-trigger="tasks-changed from:body" hx-select="#tasks-live" hx-select-oob="#todo-count,#todo-count-menu" hx-target="this" hx-swap="outerHTML ignoreTitle:true" hx-disinherit="hx-select hx-select-oob hx-target hx-swap">
     {{if gt (len .Filters) 1}}
     <div class="cluster" role="group" aria-label="Filter">
         {{range .Filters}}
@@ -90,7 +90,7 @@
         {{if .Cut}}
         <!-- tasks.js hides this when the chosen filter has no more rows -->
         <div id="more-items" class="border-t p-4 text-center{{if eq .Cut "completed"}} hidden{{end}}" data-more="{{.Cut}}">
-            <button type="button" class="btn btn-secondary" hx-get="/todo?limit={{add .Limit .PageSize}}" hx-select="#tasks-live" hx-target="#tasks-live" hx-swap="outerHTML">Show more</button>
+            <button type="button" class="btn btn-secondary" hx-get="/todo?limit={{add .Limit .PageSize}}" hx-select="#tasks-live" hx-target="#tasks-live" hx-swap="outerHTML ignoreTitle:true">Show more</button>
         </div>
         {{end}}
     </div>
