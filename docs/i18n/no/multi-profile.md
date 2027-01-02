@@ -2,7 +2,7 @@
 
 # Flere profiler
 
-Én installasjon kan sende og følge opp forespørsler om sletting for mer enn én identitet (en ektefelle, et familiemedlem) fra samme konfigurasjon, meglerliste og innboks, med atskilt historikk, pipeline-status og sendejobber for hver profil. De fleste installasjoner trenger bare profilen `delistd init` oppretter; alt nedenfor får betydning når du kjører `delistd profile add`.
+Én installasjon kan sende og følge opp forespørsler om sletting for mer enn én identitet (en ektefelle, et familiemedlem) fra samme konfigurasjon, meglerliste og innboks, med atskilt historikk, pipeline-status og sendejobber for hver profil. De fleste installasjoner trenger bare profilen `delistd init` oppretter; alt nedenfor får betydning når De kjører `delistd profile add`.
 
 En installasjon med én profil trenger ingen endringer. I historikken ble kolonnen `profile_id TEXT NOT NULL DEFAULT 'default'` lagt til i `removal_requests`, `broker_responses` og `pending_tasks`, som fyller ut alle gamle rader; `TestMigrationBackfillsExistingRowsToDefaultProfile` kontrollerer det.
 
@@ -55,7 +55,7 @@ Nesten hver `history.Store`-metode tar en `profileID` og filtrerer etter den. É
 
 ## CLI
 
-Det globale flagget `--profile <id>` går gjennom `resolveProfile(cfg)` og gjelder for `send`, `monitor`, `pipeline`, `fill`, `confirm`, `bounces mark`, `export`, `draft` og `mark-sent`. `profile list|add|edit|remove` styrer oppføringene. Å kjøre `init` på nytt på en eksisterende konfigurasjon beholder profilene som er lagt til med `profile add`, og holder en `default`-oppføring i takt med feltene du nettopp skrev inn på nytt.
+Det globale flagget `--profile <id>` går gjennom `resolveProfile(cfg)` og gjelder for `send`, `monitor`, `pipeline`, `fill`, `confirm`, `bounces mark`, `export`, `draft` og `mark-sent`. `profile list|add|edit|remove` styrer oppføringene. Å kjøre `init` på nytt på en eksisterende konfigurasjon beholder profilene som er lagt til med `profile add`, og holder en `default`-oppføring i takt med feltene De nettopp skrev inn på nytt.
 
 ## Nettgrensesnitt
 
