@@ -1057,5 +1057,8 @@
  "{}. What each company receives": "{}. Ko saņem katrs uzņēmums",
  "{}. Who gets an email": "{}. Kas saņems e-pastu",
  "· {} can be emailed": "· pa e-pastu: {}",
- "← Back to Needs you": "← Atpakaļ uz „Gaida jūs”"
+ "← Back to Needs you": "← Atpakaļ uz „Gaida jūs”",
+ "Send me a copy of each email": "Sūtīt man katra e-pasta kopiju",
+ "The copy arrives in your inbox, at the address the emails are sent from. The companies do not see it. Useful if your provider does not keep sent emails in the Sent folder. Providers can count each copy as an email, so the daily limit is halved while this is on.": "Kopija pienāk jūsu iesūtnē, adresē, no kuras tiek sūtīti e-pasti. Uzņēmumi to neredz. Noder, ja jūsu pakalpojumu sniedzējs neglabā nosūtītos e-pastus mapē „Nosūtītie”. Pakalpojumu sniedzēji katru kopiju var skaitīt kā e-pastu, tāpēc, kamēr tas ir ieslēgts, dienas limits ir uz pusi mazāks.",
+ "You also get a copy of each email. The copies count towards the daily limit, so it is halved.": "Jūs saņemat arī katra e-pasta kopiju. Kopijas tiek ieskaitītas dienas limitā, tāpēc tas ir uz pusi mazāks."
 }

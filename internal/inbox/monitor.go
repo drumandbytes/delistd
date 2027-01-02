@@ -28,6 +28,7 @@ type Monitor struct {
 	client  *client.Client
 	brokers map[string]broker.Broker         // by the domain mail comes from; by full address for a free-mail broker
 	stop    func() bool                      // cancels the ctx watcher that closes the connection; see Connect
+	own     map[string]bool                  // the user's own addresses, see NewMonitor
 	threads map[string]history.MessageBroker // known Message-ID -> broker, see LoadThreads
 }
 
@@ -143,12 +144,17 @@ type Email struct {
 	// Message-ID because the sender's domain is not the broker's (a helpdesk or
 	// privacy platform answering for it).
 	ThreadMatched bool
+	// Own is set when the user's own address sent it; BrokerID is then empty.
+	Own bool
 	// ManualMatch is set when a person attached the mail to its broker: they
 	// read it, so the sender needs no further vouching.
 	ManualMatch bool
 }
 
-func NewMonitor(cfg config.InboxConfig, brokerList []broker.Broker) *Monitor {
+// NewMonitor returns a monitor for one inbox. Mail from the inbox login or an
+// address in own (config.OwnAddresses) is the user's: a copy of a letter, say.
+// It is never taken for a reply, even when the user's domain is a broker's.
+func NewMonitor(cfg config.InboxConfig, brokerList []broker.Broker, own ...string) *Monitor {
 	byDomain := map[string]broker.Broker{}
 	for _, b := range brokerList {
 		if _, host, ok := strings.Cut(b.Email, "@"); ok && !strings.Contains(host, "@") {
@@ -162,7 +168,11 @@ func NewMonitor(cfg config.InboxConfig, brokerList []broker.Broker) *Monitor {
 			byDomain[d] = b // the website's domain wins over the mail domain when they are the same
 		}
 	}
-	return &Monitor{config: cfg, brokers: byDomain}
+	mine := map[string]bool{strings.ToLower(cfg.Email): true}
+	for _, a := range own {
+		mine[strings.ToLower(a)] = true
+	}
+	return &Monitor{config: cfg, brokers: byDomain, own: mine}
 }
 
 // Variables so tests can shrink them. go-imap v1 turns Timeout into one

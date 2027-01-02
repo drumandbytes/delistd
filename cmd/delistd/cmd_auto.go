@@ -156,7 +156,7 @@ func runAutoCycle(mode string) error {
 // autoShare divides the limit among profiles using the same mailbox.
 // applyDailyCap still enforces the rolling limit when the share rounds up to one.
 func autoShare(cfg *config.Config, p config.NamedProfile) int {
-	return max(1, cfg.Options.DailySendLimit/len(cfg.MailboxProfileIDs(p)))
+	return max(1, cfg.Options.EffectiveDailyLimit()/len(cfg.MailboxProfileIDs(p)))
 }
 
 func autoCycle(cfgPath string, start time.Time) error {

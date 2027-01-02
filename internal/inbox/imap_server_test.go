@@ -492,3 +492,48 @@ func TestUnmatchedListAndAttach(t *testing.T) {
 		t.Errorf("attached reply's id not in the thread map: %v", threads)
 	}
 }
+
+// A copy of a sent letter (options.bcc_self) arrives From the user. It must not
+// be stored as a reply when the user's own domain is also a broker's.
+func TestOwnMailIsNotAReply(t *testing.T) {
+	for _, tc := range []struct {
+		name string
+		own  []string
+		want int
+	}{
+		{"own address", []string{"Me@mydomain.example"}, 0},
+		{"control: someone else on the domain", nil, 1},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			f := newIMAPFixture(t, false)
+			store, err := history.NewStore(filepath.Join(t.TempDir(), "history.db"))
+			if err != nil {
+				t.Fatal(err)
+			}
+			t.Cleanup(func() { _ = store.Close() })
+			now := time.Now()
+			if err := store.AddAccountRequest(&history.AccountRequest{ProfileID: "default", PlatformID: "svc", To: "help@mydomain.example", Status: "sent", SentAt: now.Add(-time.Hour)}); err != nil {
+				t.Fatal(err)
+			}
+			f.DeliverWithHeaders(t, "INBOX", "Me <me@mydomain.example>", "Data erasure request", "We have deleted your personal data from our systems.", now,
+				"Message-ID: <copy@mydomain.example>")
+			m := NewMonitor(f.cfg, []broker.Broker{{ID: "mine", Name: "Mine", Email: "privacy@mydomain.example"}}, tc.own...)
+			if err := m.Connect(context.Background()); err != nil {
+				t.Fatal(err)
+			}
+			t.Cleanup(func() { _ = m.Disconnect() })
+			res, err := m.ScanAndStore(context.Background(), store, ScanOptions{Days: 7})
+			if err != nil || len(res.New) != tc.want {
+				t.Errorf("stored %d replies, want %d (%v)", len(res.New), tc.want, err)
+			}
+			if tc.want == 0 {
+				if res.AccountReplies != 0 {
+					t.Errorf("the copy counted as %d account replies", res.AccountReplies)
+				}
+				if un, err := m.Unmatched(context.Background(), store, 7); err != nil || len(un) != 0 {
+					t.Errorf("the copy is offered as an unmatched reply: %+v %v", un, err)
+				}
+			}
+		})
+	}
+}

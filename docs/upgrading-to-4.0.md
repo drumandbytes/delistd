@@ -14,6 +14,10 @@ delistd config set options.b2b true
 
 Or tick "Include companies that hold work contact details" in Settings. Requests already sent stay in your history, and replies to them are still read.
 
+## A copy of each email
+
+New and off by default: `options.bcc_self` also sends each email to your own address. While it is on, the daily limit is halved. See [email-providers.md](email-providers.md#a-copy-of-each-email).
+
 ## `global` in the region list
 
 In 3.x, `global` anywhere in `options.regions` made the list match every broker. In 4.0 it is a region like the others:

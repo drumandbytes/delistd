@@ -104,6 +104,22 @@ func TestReviewCountEqualsWhatTheJobSends(t *testing.T) {
 	}
 }
 
+func TestReviewWithCopiesToSelf(t *testing.T) {
+	relay := smtptest.Start(t)
+	s := sendServer(t, relay)
+	cfg := *s.getConfig()
+	cfg.Options.DailySendLimit, cfg.Options.BCCSelf = 2, true
+	s.config.Store(&cfg)
+	page := get(t, s, "/send?"+reviewQuery(url.Values{}).Encode()).Body.String()
+	if m := summaryNow.FindStringSubmatch(page); m == nil || m[1] != "1" || !strings.Contains(page, "You also get a copy of each email") {
+		t.Errorf("the page does not show the halved limit: %v", m)
+	}
+	waitForJob(t, sentJob(t, s, sendReviewed(t, s, url.Values{})))
+	if got := relay.Recipients(); len(got) != 2 || got[1] != cfg.Email.From {
+		t.Errorf("recipients = %q, want one broker and the sender", got)
+	}
+}
+
 func TestReviewScopesAreSavedOnlyBySend(t *testing.T) {
 	relay := smtptest.Start(t)
 	s := gatedServer(t, relay)
@@ -188,6 +204,7 @@ func TestSendRefusesWhatWasNotReviewed(t *testing.T) {
 		"address": func(c *config.Config) { c.Profiles[0].Address = "New Street 99" },
 		"sender":  func(c *config.Config) { c.Email.From = "other@example.com" },
 		"letter":  func(c *config.Config) { c.Options.Template = "generic" },
+		"copy":    func(c *config.Config) { c.Options.BCCSelf = true },
 	} {
 		cfg := *shown
 		cfg.Profiles = slices.Clone(cfg.Profiles)

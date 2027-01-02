@@ -1057,5 +1057,8 @@
  "{}. What each company receives": "{}. Čo každá firma dostane",
  "{}. Who gets an email": "{}. Kto dostane e-mail",
  "· {} can be emailed": "· e-mailom: {}",
- "← Back to Needs you": "← Späť na „Čaká na vás“"
+ "← Back to Needs you": "← Späť na „Čaká na vás“",
+ "Send me a copy of each email": "Posielať mi kópiu každého e-mailu",
+ "The copy arrives in your inbox, at the address the emails are sent from. The companies do not see it. Useful if your provider does not keep sent emails in the Sent folder. Providers can count each copy as an email, so the daily limit is halved while this is on.": "Kópia príde do vašej doručenej pošty na adresu, z ktorej sa e-maily odosielajú. Spoločnosti ju nevidia. Hodí sa, ak váš poskytovateľ neukladá odoslané e-maily do priečinka odoslanej pošty. Poskytovatelia môžu každú kópiu počítať ako e-mail, preto je denný limit počas zapnutia polovičný.",
+ "You also get a copy of each email. The copies count towards the daily limit, so it is halved.": "Dostanete aj kópiu každého e-mailu. Kópie sa počítajú do denného limitu, preto je polovičný."
 }

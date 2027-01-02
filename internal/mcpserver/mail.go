@@ -32,7 +32,7 @@ func (s *Service) connectInbox(ctx context.Context) (monitor *inbox.Monitor, pro
 		return nil, "", false, fmt.Errorf("configure Inbox Monitoring in Delistd's existing Settings page")
 	}
 	ic.AutoArchive = false
-	monitor = inbox.NewMonitor(ic, db.Brokers)
+	monitor = inbox.NewMonitor(ic, db.Brokers, cfg.OwnAddresses()...)
 	if err := monitor.Connect(ctx); err != nil {
 		return nil, "", false, fmt.Errorf("inbox connection failed; check Delistd's mail settings")
 	}
@@ -111,7 +111,7 @@ func (s *Service) send(ctx context.Context, in sendInput) (map[string]any, error
 	if err != nil {
 		return nil, err
 	}
-	if count >= p.Config.Options.DailySendLimit {
+	if count >= p.Config.Options.EffectiveDailyLimit() {
 		return map[string]any{"sent": false, "outcome": "skipped", "reason": "daily_limit"}, nil
 	}
 	if wait := time.Until(p.LastSend.Add(time.Duration(p.Config.Options.RateLimitMs) * time.Millisecond)); wait > 0 {
@@ -132,7 +132,7 @@ func (s *Service) send(ctx context.Context, in sendInput) (map[string]any, error
 	if !ec.Configured() {
 		return nil, fmt.Errorf("configure email in Delistd's Settings")
 	}
-	sender := email.NewSMTPSender(ec.SMTP, ec.From)
+	sender := email.SenderFor(p.Config, ec)
 	// count bounces too: a new send must not collide with an accepted message later marked bounced
 	status, err := s.store.GetBrokerStatus(p.Profile.ID, b.ID)
 	if err != nil {

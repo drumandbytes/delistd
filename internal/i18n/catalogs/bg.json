@@ -1057,5 +1057,8 @@
  "{}. What each company receives": "{}. Какво получава всяка фирма",
  "{}. Who gets an email": "{}. Кой получава имейл",
  "· {} can be emailed": "· на {} може да се пише по имейл",
- "← Back to Needs you": "← Обратно към „Чака вас“"
+ "← Back to Needs you": "← Обратно към „Чака вас“",
+ "Send me a copy of each email": "Изпращайте ми копие от всеки имейл",
+ "The copy arrives in your inbox, at the address the emails are sent from. The companies do not see it. Useful if your provider does not keep sent emails in the Sent folder. Providers can count each copy as an email, so the daily limit is halved while this is on.": "Копието пристига във входящата ви поща, на адреса, от който се изпращат имейлите. Компаниите не го виждат. Полезно е, ако доставчикът ви не пази изпратените имейли в папка „Изпратени“. Доставчиците може да броят всяко копие като отделен имейл, затова дневният лимит се намалява наполовина, докато това е включено.",
+ "You also get a copy of each email. The copies count towards the daily limit, so it is halved.": "Получавате и копие от всеки имейл. Копията се броят към дневния лимит, затова той е намален наполовина."
 }

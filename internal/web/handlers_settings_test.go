@@ -12,6 +12,7 @@ import (
 	"net/url"
 	"os"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"testing"
 
@@ -353,6 +354,25 @@ func TestHandleSettingsOptionsMinimalDetails(t *testing.T) {
 	postOptions(t, s, validOptions())
 	if s.getConfig().Options.MinimalDetails {
 		t.Error("unticking did not clear minimal_details")
+	}
+}
+
+func TestHandleSettingsOptionsBCCSelf(t *testing.T) {
+	s := newTestServer(t, testConfig())
+	s.configPath = filepath.Join(t.TempDir(), "config.yaml")
+	form := validOptions()
+	form.Set("bcc_self", "1")
+	postOptions(t, s, form)
+	o := s.getConfig().Options
+	if !o.BCCSelf {
+		t.Fatal("bcc_self not saved")
+	}
+	if want := form.Get("daily_send_limit"); strconv.Itoa(o.DailySendLimit) != want {
+		t.Errorf("the saved limit changed to %d, want %s", o.DailySendLimit, want)
+	}
+	postOptions(t, s, validOptions())
+	if s.getConfig().Options.BCCSelf {
+		t.Error("unticking did not clear bcc_self")
 	}
 }
 

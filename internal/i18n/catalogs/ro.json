@@ -1057,5 +1057,8 @@
  "{}. What each company receives": "{}. Ce primește fiecare companie",
  "{}. Who gets an email": "{}. Cine primește un e-mail",
  "· {} can be emailed": "· {} pot fi contactate prin e-mail",
- "← Back to Needs you": "← Înapoi la „Are nevoie de dvs.”"
+ "← Back to Needs you": "← Înapoi la „Are nevoie de dvs.”",
+ "Send me a copy of each email": "Trimite-mi o copie a fiecărui e-mail",
+ "The copy arrives in your inbox, at the address the emails are sent from. The companies do not see it. Useful if your provider does not keep sent emails in the Sent folder. Providers can count each copy as an email, so the daily limit is halved while this is on.": "Copia ajunge în căsuța dvs. de e-mail, la adresa de la care se trimit e-mailurile. Companiile nu o văd. Util dacă furnizorul dvs. nu păstrează e-mailurile trimise în dosarul Trimise. Furnizorii pot număra fiecare copie ca un e-mail, așa că limita zilnică se înjumătățește cât timp opțiunea este activă.",
+ "You also get a copy of each email. The copies count towards the daily limit, so it is halved.": "Primiți și o copie a fiecărui e-mail. Copiile se numără în limita zilnică, așa că aceasta este înjumătățită."
 }

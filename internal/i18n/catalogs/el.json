@@ -1057,5 +1057,8 @@
  "{}. What each company receives": "{}. Τι λαμβάνει κάθε εταιρεία",
  "{}. Who gets an email": "{}. Ποιος λαμβάνει email",
  "· {} can be emailed": "· σε {} μπορεί να σταλεί email",
- "← Back to Needs you": "← Πίσω στο «Σας χρειάζεται»"
+ "← Back to Needs you": "← Πίσω στο «Σας χρειάζεται»",
+ "Send me a copy of each email": "Να μου στέλνεται αντίγραφο κάθε email",
+ "The copy arrives in your inbox, at the address the emails are sent from. The companies do not see it. Useful if your provider does not keep sent emails in the Sent folder. Providers can count each copy as an email, so the daily limit is halved while this is on.": "Το αντίγραφο φτάνει στα εισερχόμενά σας, στη διεύθυνση από την οποία στέλνονται τα email. Οι εταιρείες δεν το βλέπουν. Χρήσιμο αν ο πάροχός σας δεν κρατά τα απεσταλμένα email στον φάκελο Απεσταλμένα. Οι πάροχοι μπορεί να μετρούν κάθε αντίγραφο ως email, γι' αυτό το ημερήσιο όριο μειώνεται στο μισό όσο αυτό είναι ενεργό.",
+ "You also get a copy of each email. The copies count towards the daily limit, so it is halved.": "Λαμβάνετε επίσης αντίγραφο κάθε email. Τα αντίγραφα μετρούν στο ημερήσιο όριο, γι' αυτό έχει μειωθεί στο μισό."
 }

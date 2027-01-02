@@ -110,7 +110,7 @@ func Send(ctx context.Context, cfg *config.Config, store *history.Store, sender 
 	if _, err := Check(cfg, store, np, p.ID); err != nil {
 		return nil, err
 	}
-	if limit := dailyLimit(cfg); limit > 0 {
+	if limit := cfg.Options.EffectiveDailyLimit(); limit > 0 {
 		n, err := store.CountSentSinceProfiles(cfg.MailboxProfileIDs(np), time.Now().Add(-24*time.Hour))
 		if err != nil {
 			return nil, err
@@ -179,11 +179,4 @@ func MarkSent(cfg *config.Config, store *history.Store, np config.NamedProfile, 
 	rec := &history.AccountRequest{ProfileID: np.ID, PlatformID: p.ID, To: p.Email.Address, Subject: subject, Body: body,
 		Method: history.AccountMailManual, Status: "sent", SentAt: time.Now()}
 	return rec, store.AddAccountRequest(rec)
-}
-
-func dailyLimit(cfg *config.Config) int {
-	if cfg.Options.DailySendLimit > 0 {
-		return cfg.Options.DailySendLimit
-	}
-	return config.DefaultDailySendLimit
 }

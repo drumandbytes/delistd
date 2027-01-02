@@ -1057,5 +1057,8 @@
  "{}. What each company receives": "{}. Kaj prejme vsako podjetje",
  "{}. Who gets an email": "{}. Kdo prejme e-sporočilo",
  "· {} can be emailed": "· po e-pošti: {}",
- "← Back to Needs you": "← Nazaj na »Čaka na vas«"
+ "← Back to Needs you": "← Nazaj na »Čaka na vas«",
+ "Send me a copy of each email": "Pošiljaj mi kopijo vsakega e-sporočila",
+ "The copy arrives in your inbox, at the address the emails are sent from. The companies do not see it. Useful if your provider does not keep sent emails in the Sent folder. Providers can count each copy as an email, so the daily limit is halved while this is on.": "Kopija prispe v vaš nabiralnik, na naslov, s katerega se e-sporočila pošiljajo. Podjetja je ne vidijo. Uporabno, če vaš ponudnik poslanih e-sporočil ne hrani v mapi Poslano. Ponudniki lahko vsako kopijo štejejo kot e-sporočilo, zato je dnevna omejitev prepolovljena, dokler je to vklopljeno.",
+ "You also get a copy of each email. The copies count towards the daily limit, so it is halved.": "Prejmete tudi kopijo vsakega e-sporočila. Kopije se štejejo v dnevno omejitev, zato je prepolovljena."
 }

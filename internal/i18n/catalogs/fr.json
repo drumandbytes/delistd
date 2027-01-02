@@ -1057,5 +1057,8 @@
  "{}. What each company receives": "{}. Ce que reçoit chaque entreprise",
  "{}. Who gets an email": "{}. Qui reçoit un e-mail",
  "· {} can be emailed": "· {} joignables par e-mail",
- "← Back to Needs you": "← Retour à « À vous d'agir »"
+ "← Back to Needs you": "← Retour à « À vous d'agir »",
+ "Send me a copy of each email": "M'envoyer une copie de chaque e-mail",
+ "The copy arrives in your inbox, at the address the emails are sent from. The companies do not see it. Useful if your provider does not keep sent emails in the Sent folder. Providers can count each copy as an email, so the daily limit is halved while this is on.": "La copie arrive dans votre boîte de réception, à l'adresse depuis laquelle les e-mails sont envoyés. Les entreprises ne la voient pas. Utile si votre fournisseur ne conserve pas les e-mails envoyés dans le dossier des messages envoyés. Les fournisseurs peuvent compter chaque copie comme un e-mail : la limite quotidienne est donc divisée par deux tant que cette option est activée.",
+ "You also get a copy of each email. The copies count towards the daily limit, so it is halved.": "Vous recevez aussi une copie de chaque e-mail. Les copies comptent dans la limite quotidienne, qui est donc divisée par deux."
 }

@@ -83,7 +83,7 @@ func runUnmatched(days int, attach, brokerID string) error {
 
 	var errs []error
 	for _, inboxCfg := range inboxes {
-		done, err := unmatchedIn(ctx, inboxCfg, brokerDB, store, days, attach, brokerID)
+		done, err := unmatchedIn(ctx, inboxCfg, cfg.OwnAddresses(), brokerDB, store, days, attach, brokerID)
 		if done {
 			return nil
 		}
@@ -99,10 +99,10 @@ func runUnmatched(days int, attach, brokerID string) error {
 
 // unmatchedIn lists one inbox's unmatched mail, or with attach set files that
 // message under brokerID. done is true once it has been filed.
-func unmatchedIn(ctx context.Context, inboxCfg config.InboxConfig, brokerDB *broker.BrokerDatabase, store *history.Store, days int, attach, brokerID string) (done bool, _ error) {
+func unmatchedIn(ctx context.Context, inboxCfg config.InboxConfig, own []string, brokerDB *broker.BrokerDatabase, store *history.Store, days int, attach, brokerID string) (done bool, _ error) {
 	ctx, cancel := context.WithTimeout(ctx, scanTimeout)
 	defer cancel()
-	monitor := inbox.NewMonitor(inboxCfg, brokerDB.Brokers)
+	monitor := inbox.NewMonitor(inboxCfg, brokerDB.Brokers, own...)
 	if err := monitor.Connect(ctx); err != nil {
 		return false, fmt.Errorf("failed to connect to inbox %s: %w", inboxCfg.Email, err)
 	}
@@ -180,7 +180,7 @@ func runMonitor(days int, watch bool) error {
 		// A broken inbox must not hide the others.
 		var errs []error
 		for _, inboxCfg := range inboxes {
-			if err := scanInbox(ctx, inboxCfg, brokerDB, store, days, watch); err != nil {
+			if err := scanInbox(ctx, inboxCfg, cfg.OwnAddresses(), brokerDB, store, days, watch); err != nil {
 				errs = append(errs, err)
 			}
 		}
@@ -195,7 +195,7 @@ func runMonitor(days int, watch bool) error {
 		wg.Add(1)
 		go func(i int, inboxCfg config.InboxConfig) {
 			defer wg.Done()
-			errs[i] = scanInbox(ctx, inboxCfg, brokerDB, store, days, watch)
+			errs[i] = scanInbox(ctx, inboxCfg, cfg.OwnAddresses(), brokerDB, store, days, watch)
 		}(i, inboxCfg)
 	}
 	wg.Wait()
@@ -209,8 +209,8 @@ const scanTimeout = 5 * time.Minute
 
 // scanInbox classifies and stores one inbox's broker replies, and with --watch
 // keeps watching until ctx ends.
-func scanInbox(ctx context.Context, inboxCfg config.InboxConfig, brokerDB *broker.BrokerDatabase, store *history.Store, days int, watch bool) error {
-	monitor := inbox.NewMonitor(inboxCfg, brokerDB.Brokers)
+func scanInbox(ctx context.Context, inboxCfg config.InboxConfig, own []string, brokerDB *broker.BrokerDatabase, store *history.Store, days int, watch bool) error {
+	monitor := inbox.NewMonitor(inboxCfg, brokerDB.Brokers, own...)
 	if !watch {
 		var cancel context.CancelFunc
 		ctx, cancel = context.WithTimeout(ctx, scanTimeout)

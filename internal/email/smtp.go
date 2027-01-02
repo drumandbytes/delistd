@@ -10,6 +10,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"log"
 	"mime"
 	"mime/quotedprintable"
 	"net"
@@ -33,12 +34,22 @@ type Sender interface {
 type SMTPSender struct {
 	config config.SMTPConfig
 	from   string
+	// copySelf also delivers each message to its own From address (options.bcc_self).
+	copySelf bool
 }
 
 // NewSMTPSender returns a sender for the account; from is kept for callers
 // that want to show it.
 func NewSMTPSender(cfg config.SMTPConfig, from string) *SMTPSender {
 	return &SMTPSender{config: cfg, from: from}
+}
+
+// SenderFor returns the sender for real letters from ec: options.bcc_self
+// applies. Setup tests use NewSMTPSender and are never copied.
+func SenderFor(cfg *config.Config, ec config.EmailConfig) *SMTPSender {
+	s := NewSMTPSender(ec.SMTP, ec.From)
+	s.copySelf = cfg.Options.BCCSelf
+	return s
 }
 
 // Send delivers msg and reports the Message-ID it went out under.
@@ -70,7 +81,11 @@ func (s *SMTPSender) Send(ctx context.Context, msg Message) Result {
 	messageID := "<" + rand.Text() + "@" + domain + ">"
 
 	raw := []byte(formatMessage(msg, messageID, time.Now()))
-	if err := s.transact(ctx, auth, from.Address, to.Address, raw, s.config.TLS()); err != nil {
+	var copyTo string
+	if s.copySelf && !strings.EqualFold(from.Address, to.Address) {
+		copyTo = from.Address
+	}
+	if err := s.transact(ctx, auth, from.Address, to.Address, copyTo, raw, s.config.TLS()); err != nil {
 		if errors.Is(err, errNoReply) {
 			return Result{Uncertain: true, MessageID: messageID, Error: errors.New(noReplyText)}
 		}
@@ -332,8 +347,9 @@ func (s *SMTPSender) VerifyLogin(ctx context.Context) error {
 }
 
 // transact runs one SMTP transaction under ctx: login if auth is set, then
-// MAIL FROM, RCPT TO and DATA.
-func (s *SMTPSender) transact(ctx context.Context, auth smtp.Auth, from, to string, data []byte, useTLS bool) error {
+// MAIL FROM, RCPT TO and DATA. copyTo, if set, is a second envelope recipient
+// that no header names; the letter goes out even if the server refuses it.
+func (s *SMTPSender) transact(ctx context.Context, auth smtp.Auth, from, to, copyTo string, data []byte, useTLS bool) error {
 	client, stop, err := s.connect(ctx, useTLS)
 	if err != nil {
 		return err
@@ -351,6 +367,16 @@ func (s *SMTPSender) transact(ctx context.Context, auth smtp.Auth, from, to stri
 	}
 	if err := client.Rcpt(to); err != nil {
 		return &stepError{what: "recipient rejected", err: err, recipient: true}
+	}
+	if copyTo != "" {
+		if err := client.Rcpt(copyTo); err != nil {
+			code := "no reply code"
+			var tp *textproto.Error
+			if errors.As(err, &tp) {
+				code = strconv.Itoa(tp.Code)
+			}
+			log.Printf("Warning: the mail server refused the copy to your own address (%s); sending the letter without it", code)
+		}
 	}
 
 	w, err := client.Data()

@@ -1057,5 +1057,8 @@
  "{}. What each company receives": "{}. Yang diterima setiap perusahaan",
  "{}. Who gets an email": "{}. Siapa yang menerima email",
  "· {} can be emailed": "· {} dapat dikirimi email",
- "← Back to Needs you": "← Kembali ke “Membutuhkan Anda”"
+ "← Back to Needs you": "← Kembali ke “Membutuhkan Anda”",
+ "Send me a copy of each email": "Kirimi saya salinan setiap email",
+ "The copy arrives in your inbox, at the address the emails are sent from. The companies do not see it. Useful if your provider does not keep sent emails in the Sent folder. Providers can count each copy as an email, so the daily limit is halved while this is on.": "Salinan masuk ke kotak masuk Anda, di alamat pengirim email. Perusahaan tidak melihatnya. Berguna jika penyedia Anda tidak menyimpan email terkirim di folder Terkirim. Penyedia dapat menghitung setiap salinan sebagai email, jadi batas harian dikurangi separuh selama ini aktif.",
+ "You also get a copy of each email. The copies count towards the daily limit, so it is halved.": "Anda juga menerima salinan setiap email. Salinan dihitung dalam batas harian, jadi batas itu dikurangi separuh."
 }

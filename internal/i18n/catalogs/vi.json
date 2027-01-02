@@ -1057,5 +1057,8 @@
  "{}. What each company receives": "{}. Mỗi công ty nhận được gì",
  "{}. Who gets an email": "{}. Ai nhận email",
  "· {} can be emailed": "· {} có thể gửi email",
- "← Back to Needs you": "← Quay lại “Cần bạn”"
+ "← Back to Needs you": "← Quay lại “Cần bạn”",
+ "Send me a copy of each email": "Gửi cho tôi một bản sao của mỗi email",
+ "The copy arrives in your inbox, at the address the emails are sent from. The companies do not see it. Useful if your provider does not keep sent emails in the Sent folder. Providers can count each copy as an email, so the daily limit is halved while this is on.": "Bản sao đến hộp thư đến của bạn, tại địa chỉ dùng để gửi email. Các công ty không nhìn thấy bản sao này. Hữu ích nếu nhà cung cấp của bạn không lưu email đã gửi trong thư mục Đã gửi. Nhà cung cấp có thể tính mỗi bản sao là một email, nên giới hạn hằng ngày giảm một nửa khi tùy chọn này bật.",
+ "You also get a copy of each email. The copies count towards the daily limit, so it is halved.": "Bạn cũng nhận được một bản sao của mỗi email. Các bản sao được tính vào giới hạn hằng ngày, nên giới hạn này giảm một nửa."
 }

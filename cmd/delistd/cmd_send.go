@@ -193,20 +193,24 @@ func applyDailyCap(store *history.Store, cfg *config.Config, activeProfile confi
 	if err != nil {
 		return nil, fmt.Errorf("failed to check daily send count: %w", err)
 	}
-	budget := cfg.Options.DailySendLimit - sentLast24h
+	limit := cfg.Options.EffectiveDailyLimit()
+	if cfg.Options.BCCSelf {
+		fmt.Printf("📅 Each email also goes to you (bcc_self), so the daily limit of %d counts as %d emails.\n", cfg.Options.DailySendLimit, limit)
+	}
+	budget := limit - sentLast24h
 	if autoBudget >= 0 && autoBudget < budget {
 		fmt.Printf("📅 Automatic cycle: this profile's share is %d of the %d-message limit (%d already sent in the last 24h).\n",
-			autoBudget, cfg.Options.DailySendLimit, sentLast24h)
+			autoBudget, limit, sentLast24h)
 		budget = autoBudget
 	}
 	if budget <= 0 {
 		fmt.Printf("📅 Daily send limit reached (%d/%d sent in the last 24h). Run again later, or use --ignore-daily-limit to override.\n",
-			sentLast24h, cfg.Options.DailySendLimit)
+			sentLast24h, limit)
 		return nil, nil
 	}
 	if sendable := countWithEmail(brokers); budget < sendable {
 		fmt.Printf("📅 Daily send limit: sending %d of %d remaining brokers (%d already sent in the last 24h, cap is %d). Re-run later or tomorrow for the rest.\n",
-			budget, sendable, sentLast24h, cfg.Options.DailySendLimit)
+			budget, sendable, sentLast24h, limit)
 		brokers = capSends(brokers, budget)
 	}
 	return brokers, nil
@@ -407,7 +411,7 @@ func runSendWithBudget(autoBudget int) error {
 	// Initialize email sender (unless dry-run)
 	var sender *email.SMTPSender
 	if !cfg.Options.DryRun {
-		sender = email.NewSMTPSender(emailCfg.SMTP, emailCfg.From)
+		sender = email.SenderFor(cfg, emailCfg)
 	}
 
 	if cfg.Options.DryRun {

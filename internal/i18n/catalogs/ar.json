@@ -1057,5 +1057,8 @@
  "{}. What each company receives": "{}. ما تتلقاه كل شركة",
  "{}. Who gets an email": "{}. من يتلقى رسالة",
  "· {} can be emailed": "· {} يمكن مراسلتها بالبريد",
- "← Back to Needs you": "← العودة إلى «بحاجة إليك»"
+ "← Back to Needs you": "← العودة إلى «بحاجة إليك»",
+ "Send me a copy of each email": "أرسل إليّ نسخة من كل رسالة",
+ "The copy arrives in your inbox, at the address the emails are sent from. The companies do not see it. Useful if your provider does not keep sent emails in the Sent folder. Providers can count each copy as an email, so the daily limit is halved while this is on.": "تصل النسخة إلى صندوق الوارد لديك، على العنوان الذي تُرسل منه الرسائل. لا ترى الشركات هذه النسخة. يفيد ذلك إذا كان مزود بريدك لا يحفظ الرسائل المرسلة في مجلد الرسائل المرسلة. قد يحتسب مزودو البريد كل نسخة رسالةً إضافية، لذلك يُخفَّض الحد اليومي إلى النصف ما دام هذا الخيار مفعّلًا.",
+ "You also get a copy of each email. The copies count towards the daily limit, so it is halved.": "تصلك أيضًا نسخة من كل رسالة. تُحتسب النسخ ضمن الحد اليومي، لذلك خُفِّض إلى النصف."
 }

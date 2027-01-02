@@ -1057,5 +1057,8 @@
  "{}. What each company receives": "{}. Mitä kukin yritys saa",
  "{}. Who gets an email": "{}. Kuka saa viestin",
  "· {} can be emailed": "· {} tavoitettavissa sähköpostitse",
- "← Back to Needs you": "← Takaisin: Tarvitsee sinua"
+ "← Back to Needs you": "← Takaisin: Tarvitsee sinua",
+ "Send me a copy of each email": "Lähetä minulle kopio jokaisesta sähköpostista",
+ "The copy arrives in your inbox, at the address the emails are sent from. The companies do not see it. Useful if your provider does not keep sent emails in the Sent folder. Providers can count each copy as an email, so the daily limit is halved while this is on.": "Kopio saapuu postilaatikkoosi osoitteeseen, josta sähköpostit lähetetään. Yritykset eivät näe sitä. Hyödyllinen, jos palveluntarjoajasi ei säilytä lähetettyjä viestejä Lähetetyt-kansiossa. Palveluntarjoajat voivat laskea jokaisen kopion sähköpostiksi, joten päiväraja puolitetaan, kun tämä on päällä.",
+ "You also get a copy of each email. The copies count towards the daily limit, so it is halved.": "Saat myös kopion jokaisesta sähköpostista. Kopiot lasketaan päivärajaan, joten se on puolitettu."
 }

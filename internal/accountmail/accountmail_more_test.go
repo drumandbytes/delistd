@@ -121,14 +121,3 @@ func TestMarkSent(t *testing.T) {
 		t.Error("second MarkSent allowed inside the cooldown")
 	}
 }
-
-func TestDailyLimitDefault(t *testing.T) {
-	if got := dailyLimit(&config.Config{}); got != config.DefaultDailySendLimit {
-		t.Errorf("default = %d", got)
-	}
-	c := &config.Config{}
-	c.Options.DailySendLimit = 7
-	if got := dailyLimit(c); got != 7 {
-		t.Errorf("custom = %d", got)
-	}
-}

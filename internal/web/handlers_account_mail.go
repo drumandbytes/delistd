@@ -120,7 +120,7 @@ func (s *Server) handleAccountEmailSend(w http.ResponseWriter, r *http.Request) 
 		}
 		ctx, cancel := context.WithTimeout(r.Context(), 30*time.Second)
 		defer cancel()
-		rec, err = accountmail.Send(ctx, cfg, store, email.NewSMTPSender(cfg.EmailForProfile(np).SMTP, cfg.EmailForProfile(np).From), np, p, subject, body)
+		rec, err = accountmail.Send(ctx, cfg, store, email.SenderFor(cfg, cfg.EmailForProfile(np)), np, p, subject, body)
 	}
 	if errors.Is(err, email.ErrSentNotRecorded) {
 		// it went out: show the notice in place of the form so it can't be sent twice

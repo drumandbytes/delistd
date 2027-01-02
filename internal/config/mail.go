@@ -5,6 +5,8 @@ package config
 
 import (
 	"fmt"
+	"net/mail"
+	"slices"
 	"strings"
 )
 
@@ -24,6 +26,21 @@ func (c *Config) EmailForProfile(p NamedProfile) EmailConfig {
 		return *p.Mail.Email
 	}
 	return c.Email
+}
+
+// OwnAddresses lists the addresses mail from the user comes from: every
+// profile's sending address and inbox login. Bare and lower-case.
+func (c *Config) OwnAddresses() []string {
+	var out []string
+	for _, p := range c.GetProfiles() {
+		for _, s := range []string{c.EmailForProfile(p).From, c.InboxForProfile(p).Email} {
+			if a, err := mail.ParseAddress(s); err == nil {
+				out = append(out, strings.ToLower(a.Address))
+			}
+		}
+	}
+	slices.Sort(out)
+	return slices.Compact(out)
 }
 
 // MailboxProfileIDs lists the profiles that send through the same SMTP account

@@ -1057,5 +1057,8 @@
  "{}. What each company receives": "{}. Mida iga ettevõte saab",
  "{}. Who gets an email": "{}. Kes saab e-kirja",
  "· {} can be emailed": "· {} on e-postiga kättesaadavad",
- "← Back to Needs you": "← Tagasi lehele „Vajab teid“"
+ "← Back to Needs you": "← Tagasi lehele „Vajab teid“",
+ "Send me a copy of each email": "Saada mulle igast e-kirjast koopia",
+ "The copy arrives in your inbox, at the address the emails are sent from. The companies do not see it. Useful if your provider does not keep sent emails in the Sent folder. Providers can count each copy as an email, so the daily limit is halved while this is on.": "Koopia saabub teie postkasti, aadressile, millelt e-kirjad saadetakse. Ettevõtted seda ei näe. Kasulik, kui teie teenusepakkuja ei hoia saadetud e-kirju saadetud kirjade kaustas. Teenusepakkujad võivad iga koopiat e-kirjana arvestada, seega on päevalimiit poole väiksem, kuni see on sisse lülitatud.",
+ "You also get a copy of each email. The copies count towards the daily limit, so it is halved.": "Saate igast e-kirjast ka koopia. Koopiad lähevad päevalimiidi arvestusse, seega on see poole väiksem."
 }

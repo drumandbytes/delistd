@@ -326,7 +326,7 @@ func (s *Server) scanInbox(w http.ResponseWriter, r *http.Request, opt inbox.Sca
 		return
 	}
 	inboxCfg := s.getConfig().InboxForProfile(s.activeProfile(r))
-	monitor := inbox.NewMonitor(inboxCfg, s.brokers().Brokers)
+	monitor := inbox.NewMonitor(inboxCfg, s.brokers().Brokers, s.getConfig().OwnAddresses()...)
 
 	ctx, cancel := context.WithTimeout(r.Context(), timeout)
 	defer cancel()

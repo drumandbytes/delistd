@@ -42,7 +42,7 @@ func (m *Monitor) unmatchedKeep(store *history.Store, days int) (func(Email) boo
 	}
 	return func(e Email) bool {
 		_, filed := m.threads[history.NormalizeMessageID(e.MessageID)] // attached before and left in INBOX
-		return !fromBroker(e) && e.MessageID != "" && !filed && looksLikeReply(e) && (matcher == nil || !matcher.matches(e))
+		return !e.Own && !fromBroker(e) && e.MessageID != "" && !filed && looksLikeReply(e) && (matcher == nil || !matcher.matches(e))
 	}, nil
 }
 
