@@ -1057,5 +1057,8 @@
  "{}. What each company receives": "{}. Hvad hver virksomhed modtager",
  "{}. Who gets an email": "{}. Hvem der får en mail",
  "· {} can be emailed": "· {} kan kontaktes via e-mail",
- "← Back to Needs you": "← Tilbage til “Kræver dig”"
+ "← Back to Needs you": "← Tilbage til “Kræver dig”",
+ "Send me a copy of each email": "Send mig en kopi af hver e-mail",
+ "The copy arrives in your inbox, at the address the emails are sent from. The companies do not see it. Useful if your provider does not keep sent emails in the Sent folder. Providers can count each copy as an email, so the daily limit is halved while this is on.": "Kopien lander i din indbakke på den adresse, e-mailene sendes fra. Virksomhederne kan ikke se den. Nyttigt, hvis din udbyder ikke gemmer sendte e-mails i mappen Sendt. Udbydere kan tælle hver kopi som en e-mail, så den daglige grænse halveres, mens dette er slået til.",
+ "You also get a copy of each email. The copies count towards the daily limit, so it is halved.": "Du får også en kopi af hver e-mail. Kopierne tæller med i den daglige grænse, så den er halveret."
 }

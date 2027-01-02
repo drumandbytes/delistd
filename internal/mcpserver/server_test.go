@@ -359,6 +359,30 @@ func TestEmailUnknownRetryAndBounceRecovery(t *testing.T) {
 	}
 }
 
+func TestSendCopiesToSelfWithinTheHalvedLimit(t *testing.T) {
+	s := testService(t)
+	relay := smtptest.Start(t)
+	cfg, err := config.Load(s.opts.ConfigPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	cfg.Options.SendMode, cfg.Options.DailySendLimit, cfg.Options.BCCSelf = "smtp", 2, true
+	cfg.Email = relay.Email("alice@example.com")
+	if err := config.Save(s.opts.ConfigPath, cfg); err != nil {
+		t.Fatal(err)
+	}
+	id := beginTestBatch(t, s, prepareInput{BrokerIDs: []string{"one", "two"}})
+	if out, err := s.send(context.Background(), sendInput{id, "one"}); err != nil || out["sent"] != true {
+		t.Fatalf("first: %+v, %v", out, err)
+	}
+	if got := relay.Recipients(); len(got) != 2 || got[1] != "alice@example.com" {
+		t.Errorf("recipients = %q", got)
+	}
+	if out, err := s.send(context.Background(), sendInput{id, "two"}); err != nil || out["reason"] != "daily_limit" {
+		t.Errorf("second: %+v, %v", out, err)
+	}
+}
+
 func TestDemoIsolation(t *testing.T) {
 	s, cleanup, err := NewDemo(true, testenv.ChromePath())
 	if err != nil {

@@ -1057,5 +1057,8 @@
  "{}. What each company receives": "{}. Yang diterima setiap syarikat",
  "{}. Who gets an email": "{}. Siapa yang menerima e-mel",
  "· {} can be emailed": "· {} boleh dihantar e-mel",
- "← Back to Needs you": "← Kembali ke “Memerlukan anda”"
+ "← Back to Needs you": "← Kembali ke “Memerlukan anda”",
+ "Send me a copy of each email": "Hantar salinan setiap e-mel kepada saya",
+ "The copy arrives in your inbox, at the address the emails are sent from. The companies do not see it. Useful if your provider does not keep sent emails in the Sent folder. Providers can count each copy as an email, so the daily limit is halved while this is on.": "Salinan tiba di peti masuk anda, di alamat yang menghantar e-mel. Syarikat tidak melihatnya. Berguna jika penyedia anda tidak menyimpan e-mel yang dihantar dalam folder Dihantar. Penyedia boleh mengira setiap salinan sebagai e-mel, jadi had harian dikurangkan separuh semasa pilihan ini dihidupkan.",
+ "You also get a copy of each email. The copies count towards the daily limit, so it is halved.": "Anda juga menerima salinan setiap e-mel. Salinan dikira dalam had harian, jadi had itu dikurangkan separuh."
 }

@@ -62,6 +62,7 @@ The file is YAML. Unknown keys are ignored, so a newer config still loads on an 
 | `options.dry_run` | Render only, send nothing |
 | `options.rate_limit_ms` | Pause between emails (default 2000) |
 | `options.daily_send_limit` | Emails per rolling 24 hours (default 450). Counted per mailbox: profiles that send through the same SMTP host and username share it, and account deletion emails count too |
+| `options.bcc_self` | `true` also sends each email to your own sending address (`email.from`), as a copy the brokers do not see: removal letters, account deletion emails and answers to broker replies, but not the setup test. Providers can count both, so the daily limit is halved while it is on: 450 counts as 225. The saved `daily_send_limit` does not change. Default `false`. Settings, "Send me a copy of each email". Filtering the copies: [email-providers.md](email-providers.md#a-copy-of-each-email) |
 | `options.resend_after_days` | Days before re-sending to a broker that confirmed deletion or says it holds no data (0 or unset: 180). A broker that has not replied is asked again after 31 days; a bounce after 25. `--resend` ignores both |
 | `options.broker_list` | `full` (default) or `verified` |
 | `options.broker_file` | Path to your own broker list |

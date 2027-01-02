@@ -118,6 +118,7 @@
                 {{if gt .Days 1}}<li><span>Days for the rest</span><span class="num">{{.Days}}</span></li>{{end}}
                 <li><span>Sent from</span><span class="emph" translate="no">{{.From}}</span></li>
             </ul>
+            {{if .CopySelf}}<p class="note mt-2">You also get a copy of each email. The copies count towards the daily limit, so it is halved.</p>{{end}}
             {{if .OfferBatch}}
             <label class="choice mt-2">
                 <input type="checkbox" id="send-batch" name="first_batch" value="1"{{if .Batch}} checked{{end}}>

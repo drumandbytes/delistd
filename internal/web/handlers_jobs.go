@@ -87,14 +87,14 @@ func (s *Server) handleAPISendOne(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if s.historyStore != nil {
-		limit := effectiveDailyLimit(cfg)
+		limit := cfg.Options.EffectiveDailyLimit()
 		if n, err := s.historyStore.CountSentSinceProfiles(cfg.MailboxProfileIDs(activeProfile), time.Now().Add(-24*time.Hour)); err == nil && n >= limit {
 			writeFragment(w, http.StatusConflict, fmt.Sprintf(`<span class="text-warning">Daily limit of %d emails reached. Try again later.</span>`, limit))
 			return
 		}
 	}
 
-	sender := email.NewSMTPSender(emailCfg.SMTP, emailCfg.From)
+	sender := email.SenderFor(cfg, emailCfg)
 
 	ctx, cancel := context.WithTimeout(r.Context(), 30*time.Second)
 	defer cancel()
@@ -176,15 +176,6 @@ func (s *Server) bulkQuery(r *http.Request, defaultStatus string) (brokerQuery, 
 	}, ""
 }
 
-// effectiveDailyLimit is the configured limit if positive, else the default.
-// Shared by the banner and processSendJob so they can't disagree.
-func effectiveDailyLimit(cfg *config.Config) int {
-	if cfg != nil && cfg.Options.DailySendLimit > 0 {
-		return cfg.Options.DailySendLimit
-	}
-	return config.DefaultDailySendLimit
-}
-
 // processSendJob runs in a background goroutine to send emails. It owns the
 // cycle lock until it returns, even after Cancel marks the job cancelled, so
 // a second bulk send or a cycle can't overlap a send still in flight.
@@ -207,7 +198,7 @@ func (s *Server) processSendJob(job *Job, toSend []BrokerWithStatus, sender *ema
 
 	// Respect the same daily_send_limit the CLI `send` command uses, so the
 	// web UI and CLI don't disagree about how many emails/day is safe.
-	dailyLimit := effectiveDailyLimit(cfg)
+	dailyLimit := cfg.Options.EffectiveDailyLimit()
 	job.SetDailyLimit(dailyLimit)
 
 	// count the real rolling 24h (like the CLI's CountSentSince), or the limit

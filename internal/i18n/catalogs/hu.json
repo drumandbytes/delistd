@@ -1057,5 +1057,8 @@
  "{}. What each company receives": "{}. Mit kapnak a cégek",
  "{}. Who gets an email": "{}. Ki kap e-mailt",
  "· {} can be emailed": "· {} elérhető e-mailben",
- "← Back to Needs you": "← Vissza: Önre vár"
+ "← Back to Needs you": "← Vissza: Önre vár",
+ "Send me a copy of each email": "Küldjön nekem másolatot minden e-mailről",
+ "The copy arrives in your inbox, at the address the emails are sent from. The companies do not see it. Useful if your provider does not keep sent emails in the Sent folder. Providers can count each copy as an email, so the daily limit is halved while this is on.": "A másolat az Ön beérkezett levelei közé érkezik, arra a címre, amelyről az e-mailek mennek. A cégek nem látják. Akkor hasznos, ha a szolgáltatója nem őrzi meg az elküldött e-maileket az Elküldött mappában. A szolgáltatók minden másolatot külön e-mailnek számíthatnak, ezért a napi korlát a felére csökken, amíg ez be van kapcsolva.",
+ "You also get a copy of each email. The copies count towards the daily limit, so it is halved.": "Ön is kap másolatot minden e-mailről. A másolatok beleszámítanak a napi korlátba, ezért az a felére csökken."
 }

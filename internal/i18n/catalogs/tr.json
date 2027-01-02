@@ -1057,5 +1057,8 @@
  "{}. What each company receives": "{}. Her şirket ne alır",
  "{}. Who gets an email": "{}. Kimler e-posta alır",
  "· {} can be emailed": "· {} tanesine e-posta gönderilebilir",
- "← Back to Needs you": "← Geri: Sizi bekliyor"
+ "← Back to Needs you": "← Geri: Sizi bekliyor",
+ "Send me a copy of each email": "Her e-postanın bir kopyasını bana gönder",
+ "The copy arrives in your inbox, at the address the emails are sent from. The companies do not see it. Useful if your provider does not keep sent emails in the Sent folder. Providers can count each copy as an email, so the daily limit is halved while this is on.": "Kopya, e-postaların gönderildiği adresin gelen kutusuna ulaşır. Şirketler bunu görmez. Sağlayıcınız gönderilen e-postaları Gönderilenler klasöründe saklamıyorsa işinize yarar. Sağlayıcılar her kopyayı bir e-posta olarak sayabilir, bu yüzden bu açıkken günlük sınır yarıya iner.",
+ "You also get a copy of each email. The copies count towards the daily limit, so it is halved.": "Her e-postanın bir kopyasını siz de alırsınız. Kopyalar günlük sınıra dahildir, bu yüzden sınır yarıya iner."
 }

@@ -1057,5 +1057,8 @@
  "{}. What each company receives": "{}. Wat elk bedrijf ontvangt",
  "{}. Who gets an email": "{}. Wie een e-mail krijgt",
  "· {} can be emailed": "· {} per e-mail bereikbaar",
- "← Back to Needs you": "← Terug naar ‘Heeft u nodig’"
+ "← Back to Needs you": "← Terug naar ‘Heeft u nodig’",
+ "Send me a copy of each email": "Stuur mij een kopie van elke e-mail",
+ "The copy arrives in your inbox, at the address the emails are sent from. The companies do not see it. Useful if your provider does not keep sent emails in the Sent folder. Providers can count each copy as an email, so the daily limit is halved while this is on.": "De kopie komt in uw inbox, op het adres waarvandaan de e-mails worden verzonden. De bedrijven zien de kopie niet. Handig als uw provider verzonden e-mails niet in de map Verzonden bewaart. Providers kunnen elke kopie als e-mail tellen, dus de daglimiet wordt gehalveerd zolang dit aanstaat.",
+ "You also get a copy of each email. The copies count towards the daily limit, so it is halved.": "U krijgt ook een kopie van elke e-mail. De kopieën tellen mee voor de daglimiet, dus die is gehalveerd."
 }

@@ -70,7 +70,9 @@ func (m *Monitor) parseMessage(msg *imap.Message, section *imap.BodySectionName)
 		e.From, e.FromName = from.Address(), from.PersonalName
 		e.FromDomain = strings.ToLower(from.HostName)
 	}
-	if b, ok := m.brokerFor(e.From, e.FromDomain); ok {
+	if e.Own = m.own[strings.ToLower(e.From)]; e.Own {
+		// not a reply
+	} else if b, ok := m.brokerFor(e.From, e.FromDomain); ok {
 		e.BrokerID, e.BrokerName = b.ID, b.Name
 	} else if b, ok := m.threadBroker(e); ok {
 		e.BrokerID, e.BrokerName, e.ThreadMatched = b.ID, b.Name, true

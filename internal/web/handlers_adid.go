@@ -87,7 +87,7 @@ func (s *Server) handleAdIDReply(w http.ResponseWriter, r *http.Request) {
 	ctx, cancel := context.WithTimeout(r.Context(), 30*time.Second)
 	defer cancel()
 	from := cfg.EmailForProfile(np)
-	if _, err := adidreply.Send(ctx, cfg, store, email.NewSMTPSender(from.SMTP, from.From), np, d); err != nil {
+	if _, err := adidreply.Send(ctx, cfg, store, email.SenderFor(cfg, from), np, d); err != nil {
 		s.responsePage(w, r, reviewPage{label: label, adIDError: err.Error()})
 		return
 	}

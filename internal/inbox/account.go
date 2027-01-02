@@ -78,6 +78,9 @@ func (e Email) arrival() time.Time {
 // address and domain are guesses (newsletters, forged senders), so the caller
 // decides what a guess may do.
 func (m *accountMatcher) matchHow(e Email) (r history.AccountRequest, kind matchKind, ok bool) {
+	if e.Own {
+		return r, kind, false
+	}
 	for _, id := range append([]string{e.InReplyTo}, e.References...) {
 		if id == "" {
 			continue

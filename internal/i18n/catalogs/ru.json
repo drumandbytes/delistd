@@ -1057,5 +1057,8 @@
  "{}. What each company receives": "{}. Что получает каждая компания",
  "{}. Who gets an email": "{}. Кто получит письмо",
  "· {} can be emailed": "· по почте: {}",
- "← Back to Needs you": "← Назад к разделу «Ждёт вас»"
+ "← Back to Needs you": "← Назад к разделу «Ждёт вас»",
+ "Send me a copy of each email": "Отправлять мне копию каждого письма",
+ "The copy arrives in your inbox, at the address the emails are sent from. The companies do not see it. Useful if your provider does not keep sent emails in the Sent folder. Providers can count each copy as an email, so the daily limit is halved while this is on.": "Копия приходит в ваши входящие, на адрес, с которого отправляются письма. Компании её не видят. Полезно, если ваш почтовый провайдер не сохраняет отправленные письма в папке «Отправленные». Провайдеры могут считать каждую копию отдельным письмом, поэтому, пока это включено, дневной лимит уменьшается вдвое.",
+ "You also get a copy of each email. The copies count towards the daily limit, so it is halved.": "Вы также получаете копию каждого письма. Копии учитываются в дневном лимите, поэтому он уменьшен вдвое."
 }

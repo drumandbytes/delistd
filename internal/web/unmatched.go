@@ -32,7 +32,7 @@ func (s *Server) unmatchedMonitor(w http.ResponseWriter, r *http.Request) (ctx c
 		return nil, nil, 0, nil, false
 	}
 	ctx, cancel := context.WithTimeout(r.Context(), 60*time.Second)
-	m = inbox.NewMonitor(s.getConfig().InboxForProfile(s.activeProfile(r)), s.brokers().Brokers)
+	m = inbox.NewMonitor(s.getConfig().InboxForProfile(s.activeProfile(r)), s.brokers().Brokers, s.getConfig().OwnAddresses()...)
 	if err := m.Connect(ctx); err != nil {
 		cancel()
 		writeScanAlert(w, "error", "Failed to connect to inbox:", err.Error())

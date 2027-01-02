@@ -1057,5 +1057,8 @@
  "{}. What each company receives": "{}. 各社に届く内容",
  "{}. Who gets an email": "{}. メールの送信先",
  "· {} can be emailed": "· {} 社にメール可能",
- "← Back to Needs you": "← 「対応が必要」に戻る"
+ "← Back to Needs you": "← 「対応が必要」に戻る",
+ "Send me a copy of each email": "各メールのコピーを自分に送る",
+ "The copy arrives in your inbox, at the address the emails are sent from. The companies do not see it. Useful if your provider does not keep sent emails in the Sent folder. Providers can count each copy as an email, so the daily limit is halved while this is on.": "コピーは、メールの送信元アドレスの受信トレイに届きます。企業側には見えません。お使いのプロバイダが送信したメールを送信済みフォルダに残さない場合に便利です。プロバイダによってはコピーも 1 通と数えるため、オンの間は 1 日の上限が半分になります。",
+ "You also get a copy of each email. The copies count towards the daily limit, so it is halved.": "各メールのコピーがあなたにも届きます。コピーも 1 日の上限に含まれるため、上限は半分になります。"
 }

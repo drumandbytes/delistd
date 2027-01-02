@@ -1057,5 +1057,8 @@
  "{}. What each company receives": "{}. Vad varje företag får",
  "{}. Who gets an email": "{}. Vilka som får ett mejl",
  "· {} can be emailed": "· {} kan nås via e-post",
- "← Back to Needs you": "← Tillbaka till ”Behöver dig”"
+ "← Back to Needs you": "← Tillbaka till ”Behöver dig”",
+ "Send me a copy of each email": "Skicka en kopia av varje e-postmeddelande till mig",
+ "The copy arrives in your inbox, at the address the emails are sent from. The companies do not see it. Useful if your provider does not keep sent emails in the Sent folder. Providers can count each copy as an email, so the daily limit is halved while this is on.": "Kopian kommer till din inkorg, på adressen som e-postmeddelandena skickas från. Företagen ser den inte. Användbart om din leverantör inte sparar skickade meddelanden i mappen Skickat. Leverantörer kan räkna varje kopia som ett e-postmeddelande, så den dagliga gränsen halveras medan detta är på.",
+ "You also get a copy of each email. The copies count towards the daily limit, so it is halved.": "Du får också en kopia av varje e-postmeddelande. Kopiorna räknas in i den dagliga gränsen, så den är halverad."
 }

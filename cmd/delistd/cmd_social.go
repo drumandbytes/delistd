@@ -410,7 +410,7 @@ func runSocialEmail(cmd *cobra.Command, id, login string, send, sent bool) error
 		}
 		ctx, cancel := context.WithTimeout(cmd.Context(), 30*time.Second)
 		defer cancel()
-		if rec, err := accountmail.Send(ctx, cfg, store, email.NewSMTPSender(from.SMTP, from.From), np, p, draft.Subject, draft.Body); errors.Is(err, email.ErrSentNotRecorded) {
+		if rec, err := accountmail.Send(ctx, cfg, store, email.SenderFor(cfg, from), np, p, draft.Subject, draft.Body); errors.Is(err, email.ErrSentNotRecorded) {
 			went := "sent"
 			if rec.Status == string(history.StatusUnconfirmed) {
 				went = "it may have been sent"

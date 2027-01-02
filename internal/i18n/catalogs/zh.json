@@ -1057,5 +1057,8 @@
  "{}. What each company receives": "{}. 每家公司会收到什么",
  "{}. Who gets an email": "{}. 谁会收到邮件",
  "· {} can be emailed": "· {} 家可通过邮件联系",
- "← Back to Needs you": "← 返回“需要您处理”"
+ "← Back to Needs you": "← 返回“需要您处理”",
+ "Send me a copy of each email": "给我发送每封邮件的副本",
+ "The copy arrives in your inbox, at the address the emails are sent from. The companies do not see it. Useful if your provider does not keep sent emails in the Sent folder. Providers can count each copy as an email, so the daily limit is halved while this is on.": "副本会发到您的收件箱，即用于发送邮件的地址。公司看不到副本。如果您的邮件服务商不在“已发送”文件夹中保留已发送的邮件，这会很有用。服务商可能会把每份副本也算作一封邮件，因此开启期间每日上限会减半。",
+ "You also get a copy of each email. The copies count towards the daily limit, so it is halved.": "您也会收到每封邮件的副本。副本计入每日上限，因此上限减半。"
 }

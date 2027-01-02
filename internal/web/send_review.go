@@ -114,6 +114,7 @@ type sendReview struct {
 	Template, LetterBroker     string
 	LetterSubject, LetterBody  string
 	From                       string
+	CopySelf                   bool // each email also goes to From
 	Automation, OutsideRegions bool
 
 	Reviewed string // identifies what the page showed, so Send only sends that
@@ -143,7 +144,7 @@ func (s *Server) reviewSend(r *http.Request) sendReview {
 		BrokerIDs: r.FormValue("broker_ids"), ExcludeIDs: r.FormValue("exclude_ids"),
 		IgnoreLimit: r.FormValue("ignore_daily_limit") == "true", Batch: r.FormValue("first_batch") != "" || first && !answered,
 		CanMinimal: len(cfg.GetProfiles()) == 1, Minimal: cfg.Options.MinimalDetails,
-		DailyLimit: effectiveDailyLimit(&cfg), From: cfg.EmailForProfile(active).From,
+		DailyLimit: cfg.Options.EffectiveDailyLimit(), From: cfg.EmailForProfile(active).From, CopySelf: cfg.Options.BCCSelf,
 		Automation: s.inAppScheduling() || s.osInstalled(),
 		cfg:        &cfg, brokers: s.brokers(),
 	}
@@ -273,7 +274,7 @@ func (v *sendReview) fingerprint(active config.NamedProfile) {
 	for _, b := range v.toSend {
 		_, _ = fmt.Fprintln(sum, b.ID)
 	}
-	_, _ = fmt.Fprintln(sum, active.ID, v.Total, v.Now, v.Minimal, v.cfg.Options.Regions, v.cfg.Options.BrokerList)
+	_, _ = fmt.Fprintln(sum, active.ID, v.Total, v.Now, v.Minimal, v.CopySelf, v.cfg.Options.Regions, v.cfg.Options.BrokerList)
 	_, _ = fmt.Fprintf(sum, "%q %q %q", v.From, v.Template, v.Facts)
 	v.Reviewed = fmt.Sprintf("%08x", sum.Sum32())
 }
@@ -392,8 +393,9 @@ func (s *Server) confirmReview(r *http.Request, profileID string) (sendReview, e
 // startSendJob starts mailing toSend in the background. The message is
 // non-empty when another send is in the way.
 func (s *Server) startSendJob(active config.NamedProfile, toSend []BrokerWithStatus, ignoreLimit bool) (*Job, string) {
-	emailCfg := s.getConfig().EmailForProfile(active)
-	sender := email.NewSMTPSender(emailCfg.SMTP, emailCfg.From)
+	cfg := s.getConfig()
+	emailCfg := cfg.EmailForProfile(active)
+	sender := email.SenderFor(cfg, emailCfg)
 
 	// An automatic cycle (in-app, CLI or OS job) sends to the same brokers;
 	// running both at once could email a broker twice. Checked under cycleMu

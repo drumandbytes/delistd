@@ -94,6 +94,11 @@ options:
   # `--ignore-daily-limit` and `--resend` override this for one run.
   daily_send_limit: 450
 
+  # Also send each email to your own sending address, as a copy the brokers do not
+  # see. Useful if your provider does not keep sent emails in the Sent folder.
+  # Providers can count both, so this halves the daily limit (default: off).
+  # bcc_self: true
+
   # Days before re-sending to a broker that confirmed deletion or holds no data.
   # 0 or unset means 180. Brokers still waiting on a reply always wait 31 days.
   # resend_after_days: 180

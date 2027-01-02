@@ -6,7 +6,7 @@ What Delistd stores, what leaves your machine, and which checks stand between un
 
 | To | What | When |
 |---|---|---|
-| Your mail provider | The removal emails (SMTP); a read-only login for replies (IMAP) | Sending and scanning |
+| Your mail provider | The removal emails (SMTP), and a copy of each to your own address if you turn on `options.bcc_self`; a read-only login for replies (IMAP) | Sending and scanning |
 | The brokers | The request: your name and the details you entered. Forms and confirmation links open on the broker's own site | Sending, `fill`, `confirm` |
 | GitHub | A download of the public lists (`github.com`, which redirects to `release-assets.githubusercontent.com`); none of your details | Only when you run `delistd update`, press the Settings button or an agent calls `check_list_update`, and once a day if you turn on `options.update_notice` (off by default) |
 | Microsoft | The OAuth sign-in, for Outlook.com accounts | `oauth login` and token refresh |

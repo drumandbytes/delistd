@@ -119,6 +119,20 @@ func TestSendStepsStopWhenHistoryFails(t *testing.T) {
 	}
 }
 
+func TestDailyCapWithCopiesToSelf(t *testing.T) {
+	store, err := history.NewStore(filepath.Join(t.TempDir(), "history.db"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = store.Close() }()
+	cfg := &config.Config{Options: config.Options{DailySendLimit: 4, BCCSelf: true}}
+	list := []broker.Broker{{ID: "a", Email: "a@example.com"}, {ID: "b", Email: "b@example.com"}, {ID: "c", Email: "c@example.com"}}
+	got, err := applyDailyCap(store, cfg, config.NamedProfile{ID: "default"}, list, -1)
+	if err != nil || len(got) != 2 {
+		t.Errorf("%d brokers, want 2 (%v)", len(got), err)
+	}
+}
+
 func TestAutoShare(t *testing.T) {
 	separate := config.EmailConfig{SMTP: config.SMTPConfig{Host: "smtp.example.com", Username: "other"}}
 	cfg := config.Config{

@@ -110,7 +110,7 @@ func runReplyLetter(cmd *cobra.Command, arg string, send, reset bool, plan func(
 	}
 	ctx, cancel := context.WithTimeout(cmd.Context(), 30*time.Second)
 	defer cancel()
-	if err := l.send(ctx, email.NewSMTPSender(from.SMTP, from.From)); err != nil {
+	if err := l.send(ctx, email.SenderFor(cfg, from)); err != nil {
 		return err
 	}
 	fmt.Println("Sent.")

@@ -1057,5 +1057,8 @@
  "{}. What each company receives": "{}. Ką gauna kiekviena įmonė",
  "{}. Who gets an email": "{}. Kas gaus laišką",
  "· {} can be emailed": "· el. paštu: {}",
- "← Back to Needs you": "← Atgal į „Laukia jūsų“"
+ "← Back to Needs you": "← Atgal į „Laukia jūsų“",
+ "Send me a copy of each email": "Siųsti man kiekvieno el. laiško kopiją",
+ "The copy arrives in your inbox, at the address the emails are sent from. The companies do not see it. Useful if your provider does not keep sent emails in the Sent folder. Providers can count each copy as an email, so the daily limit is halved while this is on.": "Kopija ateina į jūsų gautų laiškų aplanką, adresu, iš kurio siunčiami el. laiškai. Įmonės jos nemato. Naudinga, jei jūsų paslaugų teikėjas nesaugo išsiųstų el. laiškų aplanke „Išsiųsti laiškai“. Teikėjai kiekvieną kopiją gali skaičiuoti kaip el. laišką, todėl, kol tai įjungta, dienos limitas perpus mažesnis.",
+ "You also get a copy of each email. The copies count towards the daily limit, so it is halved.": "Jūs taip pat gaunate kiekvieno el. laiško kopiją. Kopijos įskaičiuojamos į dienos limitą, todėl jis perpus mažesnis."
 }

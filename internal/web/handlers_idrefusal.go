@@ -77,7 +77,7 @@ func (s *Server) handleIDRefusal(w http.ResponseWriter, r *http.Request) {
 	}
 	ctx, cancel := context.WithTimeout(r.Context(), 30*time.Second)
 	defer cancel()
-	if _, err := idrefusal.Send(ctx, cfg, store, email.NewSMTPSender(from.SMTP, from.From), np, d); err != nil {
+	if _, err := idrefusal.Send(ctx, cfg, store, email.SenderFor(cfg, from), np, d); err != nil {
 		fail(err.Error())
 		return
 	}

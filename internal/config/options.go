@@ -22,6 +22,19 @@ var EnglishCopyKinds = []string{CopyRemoval, CopyFollowUp, CopyComplaint}
 // EnglishCopyFor reports whether kind is listed; the feature is off by default.
 func (o Options) EnglishCopyFor(kind string) bool { return slices.Contains(o.EnglishCopy, kind) }
 
+// EffectiveDailyLimit is how many letters may go out per rolling 24 hours.
+// Providers can count each recipient, so a copy to yourself halves it.
+func (o Options) EffectiveDailyLimit() int {
+	limit := o.DailySendLimit
+	if limit <= 0 {
+		limit = DefaultDailySendLimit
+	}
+	if o.BCCSelf {
+		limit = max(1, limit/2)
+	}
+	return limit
+}
+
 // ResendRecheck is ResendAfterDays as a duration; 0 lets the history package
 // pick its default.
 func (o Options) ResendRecheck() time.Duration {
@@ -71,6 +84,10 @@ type Options struct {
 	// DailySendLimit caps sends per rolling 24h to stay under the provider's
 	// limit; 0 means DefaultDailySendLimit. --ignore-daily-limit bypasses it.
 	DailySendLimit int `yaml:"daily_send_limit,omitempty"`
+	// BCCSelf also delivers every letter to the address it is sent from, for
+	// providers that keep no copy of SMTP mail in Sent. Off by default. Read the
+	// limit through EffectiveDailyLimit: the copy counts towards it.
+	BCCSelf bool `yaml:"bcc_self,omitempty"`
 	// ResendAfterDays is how long a broker that confirmed deletion or holds no
 	// data is left alone before a re-check; 0 means 180. Brokers still waiting
 	// on a reply are not asked again for 31 days regardless.

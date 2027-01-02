@@ -102,6 +102,7 @@ func TestKeysSetAndGet(t *testing.T) {
 		"options.followup":             {"true", "true"},
 		"options.ai_providers":         {"true", "true"},
 		"options.b2b":                  {"true", "true"},
+		"options.bcc_self":             {"true", "true"},
 		"options.update_notice":        {"true", "true"},
 		"options.english_copy":         {"Complaint, removal", "removal,complaint"},
 		"social.enabled":               {"no", "false"},

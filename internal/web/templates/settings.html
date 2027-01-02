@@ -218,6 +218,10 @@
                         <span>Tell me when new lists are out <span class="block text-muted text-xs">Delistd asks GitHub at most once a day whether newer lists of brokers, accounts and authorities are published. Nothing about you is sent, and nothing is installed until you update.</span></span>
                     </label>
                     <label class="flex gap-2 items-start text-secondary">
+                        <input type="checkbox" name="bcc_self" value="1" class="mt-1"{{if .Config.Options.BCCSelf}} checked{{end}}>
+                        <span>Send me a copy of each email <span class="block text-muted text-xs">The copy arrives in your inbox, at the address the emails are sent from. The companies do not see it. Useful if your provider does not keep sent emails in the Sent folder. Providers can count each copy as an email, so the daily limit is halved while this is on.</span></span>
+                    </label>
+                    <label class="flex gap-2 items-start text-secondary">
                         <input type="checkbox" name="manual_send" value="1" class="mt-1"{{if .Config.IsManualSend}} checked{{end}}>
                         <span>I send the emails myself <span class="block text-muted text-xs">Delistd renders each email for you to send from your own mail client and you mark it sent. No email account needed; any saved one is kept.</span></span>
                     </label>
