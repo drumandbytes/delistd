@@ -1,0 +1,3 @@
+{{- /* Pages that search engines get in English only: their translations got next to no search traffic.
+       They stay readable, but carry noindex, no hreflang and no sitemap entry. */ -}}
+{{- return gt (len (findRE `^/(docs|privacy|roadmap|security|support)(/|$)` .Path)) 0 -}}
