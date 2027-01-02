@@ -9,7 +9,7 @@ A Delistd az Ön saját számítógépén fut. Ez az oldal leírja, mit őriz me
 
 ## Mi hagyja el a számítógépét
 
-- A törlési kérelmek az Ön e-mail-fiókjából mennek az adatkereskedőknek. A Delistd a válaszokat az Ön saját postaládájába történő bejelentkezéssel olvassa.
+- A törlési kérelmek az Ön e-mail-fiókjából mennek az adatkereskedőknek. A Delistd a válaszokat az Ön saját postaládájába történő bejelentkezéssel olvassa. Ha bekapcsolja a másolatokat (alapértelmezés szerint ki vannak kapcsolva), minden e-mail az Ön saját címére is elmegy.
 - A leiratkozási űrlapok és a megerősítő hivatkozások az adatkereskedő saját weboldalán nyílnak meg.
 - A GitHub kérést kap a nyilvános adatkereskedő-listára, amikor frissítést kér. Az Ön adataiból semmit nem küld el. Ha bekapcsolja az új listákról szóló értesítést (alapértelmezés szerint ki van kapcsolva), a Delistd naponta egyszer is kérdez. A Delistdhez csatlakoztatott MI-asszisztens is kérdezhet.
 - Az Outlook.com-fiókok közvetlenül a Microsofttal jelentkeznek be.

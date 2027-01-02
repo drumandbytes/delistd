@@ -23,7 +23,7 @@ These are the only connections Delistd makes. Each one is visible in the source.
 
 | To | What it gets | When |
 | --- | --- | --- |
-| Your mail provider | The removal emails you send (SMTP), and a login to read the replies (IMAP) | When you send, or scan for replies |
+| Your mail provider | The removal emails you send (SMTP), and a login to read the replies (IMAP). If you turn on copies (off by default), each email also goes to your own address | When you send, or scan for replies |
 | The data brokers | The request itself: your name and the details you entered, by email from your own mailbox. Opt-out forms and confirmation links open on the broker's own site | When you send, fill a form or confirm a link |
 | GitHub (`github.com`, `release-assets.githubusercontent.com`) | A download of the public broker list. None of your details; the request only says `delistd-update-brokers` | Only when you run `delistd update` or press the button in Settings. If you turn on the notice about new lists (off by default), Delistd also asks once a day. An AI assistant connected to Delistd can also ask. |
 | Microsoft | The sign-in, for Outlook.com, Hotmail and Live accounts | At sign-in and when the token refreshes |

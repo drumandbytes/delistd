@@ -9,7 +9,7 @@ Delistd gira sul suo computer. Questa pagina spiega che cosa conserva, che cosa 
 
 ## Che cosa lascia il suo computer
 
-- Le email di richiesta di cancellazione partono dal suo account di posta verso i broker. Delistd legge le risposte con un accesso alla sua casella.
+- Le email di richiesta di cancellazione partono dal suo account di posta verso i broker. Delistd legge le risposte con un accesso alla sua casella. Se attiva le copie (disattivate per impostazione predefinita), ogni email viene inviata anche al suo indirizzo.
 - I moduli di opt-out e i link di conferma si aprono sul sito del broker stesso.
 - GitHub riceve una richiesta dell'elenco pubblico dei broker quando lei chiede un aggiornamento. Nessuno dei suoi dati viene inviato. Se attiva l'avviso sui nuovi elenchi (disattivato per impostazione predefinita), Delistd lo chiede anche una volta al giorno. Anche un assistente IA collegato a Delistd può fare questa richiesta.
 - Gli account Outlook.com accedono direttamente con Microsoft.

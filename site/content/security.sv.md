@@ -9,7 +9,7 @@ Delistd körs på din egen dator. Den här sidan beskriver vad det sparar, vad d
 
 ## Vad som lämnar din dator
 
-- Raderingsbegäranden skickas från ditt e-postkonto till mäklarna. Delistd läser svar med en inloggning till din egen brevlåda.
+- Raderingsbegäranden skickas från ditt e-postkonto till mäklarna. Delistd läser svar med en inloggning till din egen brevlåda. Om du slår på kopior (avstängt som standard) skickas varje e-postmeddelande även till din egen adress.
 - Opt out-formulär och bekräftelselänkar öppnas på mäklarens egen webbplats.
 - GitHub får en förfrågan om den offentliga mäklarlistan när du ber om en uppdatering. Inga av dina uppgifter skickas. Om du slår på meddelandet om nya listor (avstängt som standard) frågar Delistd också en gång om dagen. Även en AI-assistent som är ansluten till Delistd kan fråga.
 - Outlook.com-konton loggar in direkt hos Microsoft.

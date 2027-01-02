@@ -9,7 +9,7 @@ Delistd darbojas jūsu pašu datorā. Šī lapa izskaidro, ko tas glabā, ko sū
 
 ## Kas atstāj jūsu datoru
 
-- Dzēšanas pieprasījumi no jūsu e-pasta konta tiek nosūtīti brokeriem. Delistd lasa atbildes, pieslēdzoties jūsu pašu pastkastei.
+- Dzēšanas pieprasījumi no jūsu e-pasta konta tiek nosūtīti brokeriem. Delistd lasa atbildes, pieslēdzoties jūsu pašu pastkastei. Ja ieslēdzat kopijas (pēc noklusējuma izslēgtas), katrs e-pasts tiek nosūtīts arī uz jūsu pašu adresi.
 - Atteikšanās veidlapas un apstiprinājuma saites tiek atvērtas paša brokera tīmekļa vietnē.
 - GitHub saņem pieprasījumu pēc publiskā brokeru saraksta, kad pieprasāt atjauninājumu. Neviena jūsu informācija netiek nosūtīta. Ja ieslēgsiet paziņojumu par jauniem sarakstiem (pēc noklusējuma izslēgts), Delistd vaicās arī reizi dienā. Vaicāt var arī ar Delistd savienots MI asistents.
 - Outlook.com konti pierakstās tieši pie Microsoft.

@@ -9,7 +9,7 @@ Delistd teče na vašem računalniku. Ta stran opisuje, kaj hrani, kaj pošilja 
 
 ## Kaj zapusti vaš računalnik
 
-- Zahteve za izbris odhajajo z vašega e-poštnega računa posrednikom. Delistd prebere odgovore s prijavo v vaš nabiralnik.
+- Zahteve za izbris odhajajo z vašega e-poštnega računa posrednikom. Delistd prebere odgovore s prijavo v vaš nabiralnik. Če vklopite kopije (privzeto izklopljene), gre vsako e-sporočilo tudi na vaš lastni naslov.
 - Obrazci za odjavo in potrditvene povezave se odprejo na spletnem mestu samega posrednika.
 - GitHub prejme zahtevo za javni seznam posrednikov, ko zahtevate posodobitev. Nobeni vaši podatki se ne pošljejo. Če vklopite obvestilo o novih seznamih (privzeto izklopljeno), Delistd vpraša tudi enkrat na dan. Poizvedbo lahko pošlje tudi pomočnik UI, povezan z Delistd.
 - Računi Outlook.com se prijavijo neposredno pri Microsoftu.

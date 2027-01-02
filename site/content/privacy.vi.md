@@ -25,7 +25,7 @@ họ đã viết cho những nhà môi giới nào, vì chúng tôi không bao g
 
 | Đến | Nhận được gì | Khi nào |
 | --- | --- | --- |
-| Nhà cung cấp email của bạn | Email yêu cầu xóa bạn gửi (SMTP) và một lần đăng nhập để đọc phản hồi (IMAP) | Khi bạn gửi hoặc kiểm tra phản hồi |
+| Nhà cung cấp email của bạn | Email yêu cầu xóa bạn gửi (SMTP) và một lần đăng nhập để đọc phản hồi (IMAP). Nếu bạn bật bản sao (mặc định tắt), mỗi email cũng được gửi đến địa chỉ của chính bạn | Khi bạn gửi hoặc kiểm tra phản hồi |
 | Các nhà môi giới dữ liệu | Chính yêu cầu: tên của bạn và thông tin bạn đã nhập, qua email từ hộp thư của chính bạn. Biểu mẫu từ chối và liên kết xác nhận mở trên trang của nhà môi giới | Khi bạn gửi, điền biểu mẫu hoặc xác nhận liên kết |
 | GitHub (`github.com`, `release-assets.githubusercontent.com`) | Một lần tải danh sách nhà môi giới công khai. Không có thông tin nào của bạn; yêu cầu chỉ ghi `delistd-update-brokers` | Chỉ khi bạn chạy `delistd update` hoặc nhấn nút trong Cài đặt. Nếu quý vị bật thông báo về danh sách mới (mặc định tắt), Delistd cũng hỏi mỗi ngày một lần. Trợ lý AI được kết nối với Delistd cũng có thể hỏi. |
 | Microsoft | Việc đăng nhập, cho tài khoản Outlook.com, Hotmail và Live | Khi đăng nhập và khi token được làm mới |

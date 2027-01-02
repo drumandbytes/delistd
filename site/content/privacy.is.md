@@ -25,7 +25,7 @@ hvaða gagnamiðlurum þeir hafa skrifað, því við fáum aldrei neitt af þv�
 
 | Til | Hvað það fær | Hvenær |
 | --- | --- | --- |
-| Tölvupóstveitan þín | Eyðingarbeiðnirnar sem þú sendir (SMTP) og innskráning til að lesa svörin (IMAP) | Þegar þú sendir eða leitar að svörum |
+| Tölvupóstveitan þín | Eyðingarbeiðnirnar sem þú sendir (SMTP) og innskráning til að lesa svörin (IMAP). Ef þú kveikir á afritum (sjálfgefið er slökkt á þeim) fer hver tölvupóstur líka á þitt eigið netfang | Þegar þú sendir eða leitar að svörum |
 | Gagnamiðlararnir | Beiðnin sjálf: nafnið þitt og upplýsingarnar sem þú slóst inn, með tölvupósti úr þínu eigin pósthólfi. Afskráningareyðublöð og staðfestingartenglar opnast á vefsvæði miðlarans | Þegar þú sendir, fyllir út eyðublað eða staðfestir tengil |
 | GitHub (`github.com`, `release-assets.githubusercontent.com`) | Niðurhal á opinbera listanum yfir gagnamiðlara. Engar upplýsingar um þig; beiðnin tilgreinir aðeins `delistd-update-brokers` | Aðeins þegar þú keyrir `delistd update` eða ýtir á hnappinn í Stillingum. Ef þú kveikir á tilkynningu um nýja lista (sjálfgefið er slökkt á henni) spyr Delistd líka einu sinni á dag. Gervigreindaraðstoð sem er tengd við Delistd getur líka spurt. |
 | Microsoft | Innskráningin, fyrir Outlook.com-, Hotmail- og Live-reikninga | Við innskráningu og þegar aðgangslykillinn er endurnýjaður |

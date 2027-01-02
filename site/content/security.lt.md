@@ -9,7 +9,7 @@ Delistd veikia jūsų pačių kompiuteryje. Šis puslapis aprašo, ką jis saugo
 
 ## Kas palieka jūsų kompiuterį
 
-- Prašymai ištrinti duomenis iš jūsų el. pašto paskyros siunčiami tarpininkams. Atsakymus Delistd skaito prisijungdamas prie jūsų paties pašto dėžutės.
+- Prašymai ištrinti duomenis iš jūsų el. pašto paskyros siunčiami tarpininkams. Atsakymus Delistd skaito prisijungdamas prie jūsų paties pašto dėžutės. Jei įjungsite kopijas (pagal numatytuosius nustatymus išjungtos), kiekvienas el. laiškas bus siunčiamas ir jūsų pačių adresu.
 - Atsisakymo formos ir patvirtinimo nuorodos atidaromos paties tarpininko svetainėje.
 - „GitHub“ gauna užklausą dėl viešo tarpininkų sąrašo, kai prašote atnaujinimo. Jokie jūsų duomenys nesiunčiami. Jei įjungsite pranešimą apie naujus sąrašus (pagal numatytuosius nustatymus išjungtas), Delistd taip pat klaus kartą per dieną. Užklausą gali pateikti ir prie Delistd prijungtas DI asistentas.
 - „Outlook.com“ paskyros prisijungia tiesiogiai prie „Microsoft“.

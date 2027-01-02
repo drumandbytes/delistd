@@ -27,7 +27,7 @@ Das sind die einzigen Verbindungen, die Delistd herstellt. Jede ist im Quellcode
 
 | An | Was es erhält | Wann |
 | --- | --- | --- |
-| Ihr E-Mail-Anbieter | Die Löschanfragen, die Sie senden (SMTP), und ein Login zum Lesen der Antworten (IMAP) | Wenn Sie senden oder nach Antworten suchen |
+| Ihr E-Mail-Anbieter | Die Löschanfragen, die Sie senden (SMTP), und ein Login zum Lesen der Antworten (IMAP). Wenn Sie Kopien einschalten (standardmäßig aus), geht jede E-Mail auch an Ihre eigene Adresse | Wenn Sie senden oder nach Antworten suchen |
 | Die Datenbroker | Die Anfrage selbst: Ihr Name und die Angaben, die Sie eingegeben haben, per E-Mail aus Ihrem eigenen Postfach. Opt-out-Formulare und Bestätigungslinks öffnen sich auf der eigenen Website des Brokers | Wenn Sie senden, ein Formular ausfüllen oder einen Link bestätigen |
 | GitHub (`github.com`, `release-assets.githubusercontent.com`) | Ein Download der öffentlichen Broker-Liste. Keine Ihrer Angaben; die Anfrage enthält nur `delistd-update-brokers` | Nur wenn Sie `delistd update` ausführen oder in den Einstellungen auf die Schaltfläche klicken. Wenn Sie den Hinweis auf neue Listen einschalten (standardmäßig aus), fragt Delistd zusätzlich einmal am Tag nach. Auch ein mit Delistd verbundener KI-Assistent kann nachfragen. |
 | Microsoft | Die Anmeldung, bei Outlook.com-, Hotmail- und Live-Konten | Bei der Anmeldung und wenn das Token erneuert wird |

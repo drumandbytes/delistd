@@ -9,7 +9,7 @@ Delistd běží na vašem vlastním počítači. Tato stránka popisuje, co ucho
 
 ## Co opouští váš počítač
 
-- Žádosti o výmaz odcházejí z vašeho e-mailového účtu zprostředkovatelům. Odpovědi Delistd čte přihlášením do vaší vlastní schránky.
+- Žádosti o výmaz odcházejí z vašeho e-mailového účtu zprostředkovatelům. Odpovědi Delistd čte přihlášením do vaší vlastní schránky. Pokud zapnete kopie (ve výchozím nastavení vypnuté), každý e-mail jde i na vaši vlastní adresu.
 - Formuláře pro odhlášení a potvrzovací odkazy se otevírají na webu samotného zprostředkovatele.
 - GitHub obdrží požadavek na veřejný seznam zprostředkovatelů, když si vyžádáte aktualizaci. Žádné vaše údaje se neposílají. Pokud zapnete upozornění na nové seznamy (ve výchozím stavu vypnuté), Delistd se ptá také jednou denně. Dotaz může odeslat také AI asistent připojený k Delistd.
 - Účty Outlook.com se přihlašují přímo u Microsoftu.
