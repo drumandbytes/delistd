@@ -53,7 +53,7 @@
             {{if .Names}}
             <details id="send-names" class="mt-3">
                 <summary class="cursor-pointer font-medium text-secondary text-sm" data-t>See all {{.Total}}</summary>
-                <ul class="name-list mt-2" translate="no" tabindex="0">{{range .Names}}<li>{{.}}</li>{{end}}</ul>
+                <div class="name-list mt-2" translate="no" tabindex="0"><ul>{{range .Names}}<li>{{.}}</li>{{end}}</ul></div>
             </details>
             {{end}}
             <details id="send-more" class="mt-3"{{if or .BrokerIDs .ExcludeIDs (ne .Status "eligible")}} open{{end}}>

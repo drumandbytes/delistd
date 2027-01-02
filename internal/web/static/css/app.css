@@ -373,7 +373,8 @@ details[id] { scroll-margin-top: 80px; }
 .facts dt { color: var(--text-muted); }
 .facts dd { margin: 0; color: var(--text-primary); overflow-wrap: anywhere; }
 .letter { margin-top: 8px; padding: 14px; max-height: 60vh; overflow: auto; background: var(--bg-elevated); border-radius: var(--radius-control); font: 400 var(--fs-caption)/1.5 var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text-secondary); }
-.name-list { max-height: 18rem; overflow: auto; font-size: var(--fs-sm); columns: 14rem; }
+.name-list { max-height: 18rem; overflow: auto; font-size: var(--fs-sm); }
+.name-list ul { columns: 14rem; }
 .name-list li { overflow-wrap: anywhere; }
 .send-summary { padding: 24px; display: flex; flex-direction: column; gap: 12px; }
 .send-summary .big { font: 400 var(--fs-figure)/1.1 var(--font-mono); letter-spacing: -0.04em; color: var(--text-primary); }
