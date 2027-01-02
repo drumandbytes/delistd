@@ -1,17 +1,8 @@
-{{- /* Device-ID vendors had a guide page each; they now share one section. */ -}}
+{{- /* Device-ID vendors had a guide page each; they now share one section. Translated addresses are in
+     functions/[lang]/brokers/[id].js. */ -}}
 {{- range $id := split "adadapted alphonso azerion-us connatix-native-exchange-inc digicenter exponential-interactive hybrid-theory irys kargo-global loopme magnite matchbook-data mobilewalla mogean outlogic perion pubmatic pulsepoint quadrant-global-pte semasio stackadapt startio tapad videoamp vistar-media xad" " " }}
-{{- range hugo.Sites }}
-{{ .Home.RelPermalink }}brokers/{{ $id }}/ {{ .Home.RelPermalink }}guides/opting-out-of-advertising-data-brokers/#device-ids 301
-{{- end }}
-{{- end }}
-{{- /* Brokers with no researched facts have an English page only. These had translated pages, so those addresses
-     redirect. The list is closed: a newer broker never had them, and Pages allows only 2,000 static rules. */ -}}
-{{- $hadTranslations := split "11880-de 1819 1881-no birthday-se byndle callapp canada-pages cognism creditreform-de crif cylex dasoertliche dastelefonbuch dun-bradstreet-eu editus epsilon equifax-iberica equifax-portugal experian-denmark experian-espana experian-icd-de experian-italia experian-norway eyecon fonecta gedmatch gelbeseiten getcontact hiya infobel inforegister-kreedix italiaonline ja-iceland lenso-ai lexisnexis locatefamily lursoft me-app merinfo mrkoll mtt-media-hu opendi people-trace-uk places-telefoonboek ratsit schufa syna termene-ro truecaller whoscall yasni youvia-telefoongids zlatestranky-sk" " " }}
-{{- range where hugo.Data.guides.guides "id" "in" $hadTranslations }}
-{{- $id := .id }}
-{{- range .english_in }}
-/{{ . }}/brokers/{{ $id }}/ /brokers/{{ $id }}/ 301
-{{- end }}
+
+/brokers/{{ $id }}/ /guides/opting-out-of-advertising-data-brokers/#device-ids 301
 {{- end }}
 {{/* The docs had the version in the URL until 3.10. Wildcard rules stay last: Pages allows 100, and counts every
      rule after the first one towards that. */}}
