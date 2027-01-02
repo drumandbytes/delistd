@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.10.6](https://github.com/drumandbytes/delistd/compare/v3.10.5...v3.10.6) (2027-01-02)
+
+
+### Bug Fixes
+
+* **brokers:** note that CACI's suppression form may reject a valid email address ([72cf6ad](https://github.com/drumandbytes/delistd/commit/72cf6ad5005f84cd953b86ae77c02e15952f82da)), refs [#602](https://github.com/drumandbytes/delistd/issues/602)
+* **brokers:** stop emailing LeadLoft, which does not honor automated requests ([9b41920](https://github.com/drumandbytes/delistd/commit/9b41920096a92370d665678093d7f68756870d93)), refs [#601](https://github.com/drumandbytes/delistd/issues/601)
+
 ## [3.10.5](https://github.com/drumandbytes/delistd/compare/v3.10.4...v3.10.5) (2026-12-31)
 
 
