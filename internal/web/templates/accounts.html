@@ -33,7 +33,7 @@
 <div class="fade-in-up">
     <div class="mb-6">
         <h1 class="page-title">Accounts</h1>
-        <p class="lede">A checklist for deleting accounts you made yourself. Most can't be done by email, so each link opens the service's own page. Not legal advice.{{if .Country}} <span>Services that might apply in {{.Country}} come first; the rest follow.</span>{{end}}</p>
+        <p class="lede">A checklist for deleting accounts you made yourself. Most can't be done by email, so each link opens the service's own page. Not legal advice.{{if .Country}} <span>Services that might apply in {{countryName .Country .Lang}} come first; the rest follow.</span>{{end}}</p>
     </div>
 
     {{if .NeedsYou}}
@@ -65,7 +65,7 @@
     </div>
 
     {{if not .Groups}}
-    <div class="card p-6"><p class="text-muted">{{if .OtherGroups}}Nothing here for {{.Country}}; see the other countries below.{{else if eq .Mode "search"}}Nothing matches "{{.Query}}".{{else if eq .Mode "mine"}}No accounts marked yet. Use "I have an account" on a service to keep track of it here.{{else}}Nothing to show here. Your saved categories may hide everything; change them in Settings.{{end}}</p></div>
+    <div class="card p-6"><p class="text-muted">{{if .OtherGroups}}Nothing here for {{countryName .Country .Lang}}; see the other countries below.{{else if eq .Mode "search"}}Nothing matches "{{.Query}}".{{else if eq .Mode "mine"}}No accounts marked yet. Use "I have an account" on a service to keep track of it here.{{else}}Nothing to show here. Your saved categories may hide everything; change them in Settings.{{end}}</p></div>
     {{end}}
 
     {{template "account-groups" (dict "Groups" .Groups "Next" .Next "Other" false)}}
@@ -78,6 +78,6 @@
     </details>
     {{end}}
 
-    {{if eq .Mode "popular"}}<p class="note">Showing the popular ones{{if .HasCountry}} that might apply in {{.Country}}{{end}}. Search or pick a category to see more{{if .HasCountry}}, including services in other countries{{end}}.</p>{{end}}
+    {{if eq .Mode "popular"}}<p class="note">Showing the popular ones{{if .HasCountry}} that might apply in {{countryName .Country .Lang}}{{end}}. Search or pick a category to see more{{if .HasCountry}}, including services in other countries{{end}}.</p>{{end}}
 </div>
 {{end}}

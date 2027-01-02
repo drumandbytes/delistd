@@ -305,6 +305,7 @@
  "Flagged because the classifier was not sure, or the sender could not be verified (no DMARC or DKIM pass, and no reply to a message Delistd sent). Mark Reviewed clears the flag. For a success or no-data reply it also applies that status to the broker's request; for any other reply it changes nothing else.",
  "Folder to scan",
  "Follow progress and replies on Home",
+ "Follow-up letter",
  "For a company that holds your data but isn't in the list. It's saved on this machine only, and updating the broker list never removes it.",
  "For sending removal requests as a second identity (e.g. a spouse or family member) from this same install.",
  "For {}: {} brokers in the whole list, {} that handle European or worldwide data.",

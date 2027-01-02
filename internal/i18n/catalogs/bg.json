@@ -1110,5 +1110,6 @@
  "Please enter a valid email address": "Моля, въведете валиден имейл адрес",
  "That doesn't look like an email address": "Това не прилича на имейл адрес",
  "Use a full http(s):// address": "Използвайте пълен адрес с http(s)://",
- "{} bounce(s) were ignored: no address could be read, the address isn't in the broker list, or Delistd never emailed it.": "{} върнати имейла бяха пренебрегнати: не можа да се прочете адрес, адресът не е в списъка с брокери или Delistd никога не му е изпращал имейл."
+ "{} bounce(s) were ignored: no address could be read, the address isn't in the broker list, or Delistd never emailed it.": "{} върнати имейла бяха пренебрегнати: не можа да се прочете адрес, адресът не е в списъка с брокери или Delistd никога не му е изпращал имейл.",
+ "Follow-up letter": "Писмо напомняне"
 }

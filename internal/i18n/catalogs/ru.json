@@ -1110,5 +1110,6 @@
  "Please enter a valid email address": "Введите действительный адрес электронной почты",
  "That doesn't look like an email address": "Это не похоже на адрес электронной почты",
  "Use a full http(s):// address": "Используйте полный адрес http(s)://",
- "{} bounce(s) were ignored: no address could be read, the address isn't in the broker list, or Delistd never emailed it.": "Пропущено возвратов: {}. Не удалось прочитать адрес, адреса нет в списке брокеров или Delistd никогда не отправлял на него писем."
+ "{} bounce(s) were ignored: no address could be read, the address isn't in the broker list, or Delistd never emailed it.": "Пропущено возвратов: {}. Не удалось прочитать адрес, адреса нет в списке брокеров или Delistd никогда не отправлял на него писем.",
+ "Follow-up letter": "Повторное письмо"
 }

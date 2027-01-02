@@ -1110,5 +1110,6 @@
  "Please enter a valid email address": "有効なメールアドレスを入力してください",
  "That doesn't look like an email address": "メールアドレスではないようです",
  "Use a full http(s):// address": "http(s):// から始まる完全なアドレスを入力してください",
- "{} bounce(s) were ignored: no address could be read, the address isn't in the broker list, or Delistd never emailed it.": "{}件のバウンスを無視しました: アドレスを読み取れないか、アドレスがブローカー一覧にないか、Delistd がそのアドレスにメールを送ったことがありません。"
+ "{} bounce(s) were ignored: no address could be read, the address isn't in the broker list, or Delistd never emailed it.": "{}件のバウンスを無視しました: アドレスを読み取れないか、アドレスがブローカー一覧にないか、Delistd がそのアドレスにメールを送ったことがありません。",
+ "Follow-up letter": "督促の手紙"
 }

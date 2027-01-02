@@ -25,7 +25,7 @@
     <form action="/export/complaints.zip" method="get" class="card mb-6 p-4">
         <h2 class="emph">Complaint letters</h2>
         {{if .Supported}}
-        <p class="mt-1 note">Each letter is a GDPR Article 77 complaint to {{.Authority}}. Without a language chosen below, it is written in {{.Lang}}.</p>
+        <p class="mt-1 note">Each letter is a GDPR Article 77 complaint to {{.Authority}}. Without a language chosen below, it is written in {{langName .Lang}}.</p>
         {{else}}
         <p class="mt-1 note">Your profile country has no GDPR or UK GDPR authority, so only brokers you contacted under a local law (Brazil, Mexico, Argentina, South Africa, Japan, South Korea, Turkey, Russia, mainland China, Australia, Malaysia, Vietnam, Saudi Arabia, the United Arab Emirates, Egypt) can get a letter.</p>
         {{end}}
@@ -34,7 +34,7 @@
             <label for="complaint-lang" class="label">Language</label>
             <select id="complaint-lang" name="lang" class="input w-auto">
                 <option value="">The authority's language</option>
-                {{range .Languages}}<option value="{{.}}">{{.}}</option>{{end}}
+                {{range .Languages}}<option value="{{.}}" translate="no">{{langName .}}</option>{{end}}
             </select>
         </div>
         <fieldset class="mt-3">
@@ -91,7 +91,7 @@
                         <p class="mt-1 text-muted text-xs">{{formatTime .SentAt}}</p>
                     </div>
                 </div>
-                <div class="mt-2"><span class="badge badge-neutral text-xs">{{icon "document-text" "w-3 h-3"}} {{.Template}} template</span></div>
+                <div class="mt-2"><span class="badge badge-neutral text-xs">{{icon "document-text" "w-3 h-3"}} {{lawName .Template}} template</span>{{if isFollowUp .Template}} <span class="badge badge-neutral text-xs">Follow-up letter</span>{{end}}</div>
                 {{if .Error}}
                 <div class="border border-error flex gap-2 items-start mt-3 p-3 rounded-lg tint-error">
                     {{icon "exclamation-circle" "w-4 h-4 text-error flex-shrink-0 mt-0.5"}}

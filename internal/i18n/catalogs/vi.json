@@ -1110,5 +1110,6 @@
  "Please enter a valid email address": "Vui lòng nhập địa chỉ email hợp lệ",
  "That doesn't look like an email address": "Đó có vẻ không phải là địa chỉ email",
  "Use a full http(s):// address": "Dùng địa chỉ http(s):// đầy đủ",
- "{} bounce(s) were ignored: no address could be read, the address isn't in the broker list, or Delistd never emailed it.": "Đã bỏ qua {} thư bị trả lại: không đọc được địa chỉ, địa chỉ không có trong danh sách nhà môi giới, hoặc Delistd chưa bao giờ gửi email tới địa chỉ đó."
+ "{} bounce(s) were ignored: no address could be read, the address isn't in the broker list, or Delistd never emailed it.": "Đã bỏ qua {} thư bị trả lại: không đọc được địa chỉ, địa chỉ không có trong danh sách nhà môi giới, hoặc Delistd chưa bao giờ gửi email tới địa chỉ đó.",
+ "Follow-up letter": "Thư nhắc lại"
 }

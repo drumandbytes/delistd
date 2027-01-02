@@ -1110,5 +1110,6 @@
  "Please enter a valid email address": "Voer een geldig e-mailadres in",
  "That doesn't look like an email address": "Dat lijkt niet op een e-mailadres",
  "Use a full http(s):// address": "Gebruik een volledig http(s)://-adres",
- "{} bounce(s) were ignored: no address could be read, the address isn't in the broker list, or Delistd never emailed it.": "{} bounce(s) zijn genegeerd: er kon geen adres worden gelezen, het adres staat niet in de databrokerlijst, of Delistd heeft er nooit een e-mail naartoe gestuurd."
+ "{} bounce(s) were ignored: no address could be read, the address isn't in the broker list, or Delistd never emailed it.": "{} bounce(s) zijn genegeerd: er kon geen adres worden gelezen, het adres staat niet in de databrokerlijst, of Delistd heeft er nooit een e-mail naartoe gestuurd.",
+ "Follow-up letter": "Herinneringsbrief"
 }

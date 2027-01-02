@@ -40,6 +40,7 @@ func (s *Server) handleAPIBrokers(w http.ResponseWriter, r *http.Request) {
 		"Limit":         limit,
 		"CountryHidden": hidden,
 		"Country":       country,
+		"Lang":          requestLang(r),
 		"Filtered":      len(brokers),
 		"Reachable":     reachable(brokers),
 		"Total":         s.brokerTotal(),

@@ -1110,5 +1110,6 @@
  "Please enter a valid email address": "Ange en giltig e-postadress",
  "That doesn't look like an email address": "Det där ser inte ut som en e-postadress",
  "Use a full http(s):// address": "Använd en fullständig http(s)://-adress",
- "{} bounce(s) were ignored: no address could be read, the address isn't in the broker list, or Delistd never emailed it.": "{} studsmeddelande(n) ignorerades: ingen adress kunde läsas, adressen finns inte i datamäklarlistan eller så har Delistd aldrig mejlat den."
+ "{} bounce(s) were ignored: no address could be read, the address isn't in the broker list, or Delistd never emailed it.": "{} studsmeddelande(n) ignorerades: ingen adress kunde läsas, adressen finns inte i datamäklarlistan eller så har Delistd aldrig mejlat den.",
+ "Follow-up letter": "Uppföljningsbrev"
 }
