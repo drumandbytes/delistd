@@ -673,7 +673,7 @@ brokers:
       opt_out_url: https://www.caci.co.uk/data-privacy/privacy-policy/gdpr-suppression-form/
       region: eu
       category: marketing
-      notes: 'Holds UK consumer name-and-address data with actual, modelled and inferred attributes (Acorn segmentation, edited electoral register copy); compliance mailbox handles opt-out, erasure and objection, and the DPO is dpo@caci.co.uk; you stay on a suppression list after erasure. Rechecked 2026-12-17: /data-privacy/consumer-hub now redirects to a section of the privacy policy; the suppression form for removal from its products and client mailings is /data-privacy/privacy-policy/gdpr-suppression-form/. Verified 2026-12-17: UK consumer data and segmentation company; its policy says it provides names and addresses to clients to mail people who are not currently using their products or services. GB scope inferred because it is a UK company holding UK consumer name-and-address data (Acorn, edited electoral register).'
+      notes: 'Holds UK consumer name-and-address data with actual, modelled and inferred attributes (Acorn segmentation, edited electoral register copy); compliance mailbox handles opt-out, erasure and objection, and the DPO is dpo@caci.co.uk; you stay on a suppression list after erasure. Rechecked 2026-12-17: /data-privacy/consumer-hub now redirects to a section of the privacy policy; the suppression form for removal from its products and client mailings is /data-privacy/privacy-policy/gdpr-suppression-form/. 2026-12-31: one user reported that the form rejected a valid email address on submission (#602, not reproduced); if that happens, write to compliance@caci.co.uk, which the privacy policy still gives on 2027-01-01. Verified 2026-12-17: UK consumer data and segmentation company; its policy says it provides names and addresses to clients to mail people who are not currently using their products or services. GB scope inferred because it is a UK company holding UK consumer name-and-address data (Acorn, edited electoral register).'
       countries:
         - GB
       parent: CACI Limited
@@ -790,16 +790,18 @@ brokers:
       researched: "2026-12-17"
     - id: pmdsc
       name: PMDSC Ltd
-      email: compliance@pmdsc.co.uk
+      email: enquiries@pmdsc.co.uk
       website: https://pmdsc.co.uk
+      opt_out_url: https://pmdsc.co.uk/get-in-touch/
       region: eu
       category: data-intermediary
-      notes: 'UK lead and data broker that supplies consumer data from sources to buyers. Its privacy policy PDF also lists enquiries@pmdsc.co.uk and says it keeps a suppression file. Rechecked 2026-12-17: the homepage now links privacy policy version 2026.d (updated 25/02/2026); the older /PMDSCPrivacyPolicy.pdf is version 2024.c with a superseded registered office. Verified 2026-12-17: UK consumer data broker whose policy says it brokers the supply of personal data from sources to buyers for marketing. GB scope inferred because it is a UK lead and data broker with no non-UK data described.'
+      notes: UK consumer data broker with a suppression file. The old compliance mailbox reports it is no longer monitored. Privacy policy 2026.e lists enquiries@pmdsc.co.uk for rights requests (pp. 10-11) and asks for the subject "Unsubscribe" for marketing opt-outs (p. 13). GB scope inferred from the UK business described in the policy. Checked 2026-12-31.
       countries:
         - GB
       sources:
-        - https://pmdsc.co.uk/wp-content/uploads/2026/12/PMDSCPrivacyPolicy.2026.d_v2.pdf
-      researched: "2026-12-17"
+        - https://pmdsc.co.uk/wp-content/uploads/2026/12/PMDSC_PrivacyPolicy_2026.e.pdf
+        - https://pmdsc.co.uk/get-in-touch/
+      researched: "2026-12-31"
     - id: aura-media-group
       name: Aura Media Group (YourOffers)
       email: compliance@auramediagroup.co.uk
@@ -2928,9 +2930,12 @@ brokers:
       email: privacy@vizio.com
       website: https://vizio.com
       opt_out_url: https://privacyportal-cdn.onetrust.com/dsarwebform/41aebd10-58ee-4c98-9dd5-aa66c9be664a/0099df9c-c0aa-4bf7-bd5f-7f4ff46768f6.html
-      region: global
+      region: us
       category: marketing
-      notes: From the California data-broker registry (2026); contact details as the broker filed them.
+      notes: California data-broker registry entry. VIZIO describes its US data practices. Its web form lists the United Kingdom but a UK request was declined as outside the supported jurisdiction. Checked 2026-12-31.
+      sources:
+        - https://www.vizio.com/en/terms/privacy-policy
+      researched: "2026-12-31"
     - id: voxtur-data-services
       name: Voxtur Data Services
       email: chad.brown@benutech.com

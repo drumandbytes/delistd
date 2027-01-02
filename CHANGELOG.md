@@ -1,5 +1,51 @@
 # Changelog
 
+## [3.10.6](https://github.com/drumandbytes/delistd/compare/v3.10.5...v3.10.6) (2027-01-02)
+
+
+### Bug Fixes
+
+* **brokers:** note that CACI's suppression form may reject a valid email address ([72cf6ad](https://github.com/drumandbytes/delistd/commit/72cf6ad5005f84cd953b86ae77c02e15952f82da)), refs [#602](https://github.com/drumandbytes/delistd/issues/602)
+* **brokers:** stop emailing LeadLoft, which does not honor automated requests ([9b41920](https://github.com/drumandbytes/delistd/commit/9b41920096a92370d665678093d7f68756870d93)), refs [#601](https://github.com/drumandbytes/delistd/issues/601)
+
+## [3.10.5](https://github.com/drumandbytes/delistd/compare/v3.10.4...v3.10.5) (2026-12-31)
+
+
+### Bug Fixes
+
+* **brokers:** clarify the Snov.io GDPR and CCPA contact routes ([5e8920d](https://github.com/drumandbytes/delistd/commit/5e8920d171b2b5219ce9812505518968e13cbb69))
+* **brokers:** distinguish EproDirect GDPR contacts from its California form ([d502afb](https://github.com/drumandbytes/delistd/commit/d502afb46f0996c4560c932737debcde8f1ba508))
+* **brokers:** document the European request route for Marinus Analytics ([e96fb02](https://github.com/drumandbytes/delistd/commit/e96fb024a05e1aa6a15faed0be9cf51bdf266012))
+* **brokers:** link both Choreograph preference portals from the global entry ([5bfbe8b](https://github.com/drumandbytes/delistd/commit/5bfbe8b822a75690e14a4bec8da57ef2475903df))
+* **brokers:** point Prospeo to its live opt-out form ([84d5387](https://github.com/drumandbytes/delistd/commit/84d538786efbc7915b9e603393c35a42429ff9e2))
+* **brokers:** replace the retired PMDSC mailbox in both lists ([dfbe303](https://github.com/drumandbytes/delistd/commit/dfbe303d8ad1ea4c9657f89ba06333670b461183))
+* **brokers:** restore the US region for VIZIO using its own privacy policy ([e5d6963](https://github.com/drumandbytes/delistd/commit/e5d69637c603ccf70e9572aa70f3f28a5cd09182))
+* **brokers:** use the rights contact in the Business118 privacy notice ([548f81a](https://github.com/drumandbytes/delistd/commit/548f81a31a5519ae40de4458d17ed7be6b56c7d1))
+
+## [3.10.4](https://github.com/drumandbytes/delistd/compare/v3.10.3...v3.10.4) (2026-12-31)
+
+
+### Bug Fixes
+
+* **brokers:** note that the Clodura.AI web form needs a recheck ([edc1822](https://github.com/drumandbytes/delistd/commit/edc1822843654ad245f6db8bc90db3c3aa102fb1)), refs [#598](https://github.com/drumandbytes/delistd/issues/598)
+* **brokers:** stop emailing Sonobi, whose privacy mailbox is inactive ([d1b25a2](https://github.com/drumandbytes/delistd/commit/d1b25a25e0b2db525734d52804b5b0b7d062fc5c)), refs [#592](https://github.com/drumandbytes/delistd/issues/592)
+* **brokers:** update the Firmen-Radar privacy address ([5a03426](https://github.com/drumandbytes/delistd/commit/5a034264b051ae45aed12ed7100f1c233786a59f)), refs [#593](https://github.com/drumandbytes/delistd/issues/593)
+
+## [3.10.3](https://github.com/drumandbytes/delistd/compare/v3.10.2...v3.10.3) (2026-12-31)
+
+
+### Bug Fixes
+
+* **web:** leave the address and phone out when minimal details are chosen before the first send ([0347cc7](https://github.com/drumandbytes/delistd/commit/0347cc7adf44daaa061ec05027b19848f73f0ccc))
+
+## [3.10.2](https://github.com/drumandbytes/delistd/compare/v3.10.1...v3.10.2) (2026-12-31)
+
+
+### Bug Fixes
+
+* **inbox:** recognise confirmation links, opt-outs and two acknowledgments ([d083bf4](https://github.com/drumandbytes/delistd/commit/d083bf4caf3c4e38d481a06b82a05eaa175141df))
+* **pipeline:** list confirmation links and close tasks once a broker is done ([bcdc92e](https://github.com/drumandbytes/delistd/commit/bcdc92e47fbf94ddbdacb7d6a2d870faef3a2ce4))
+
 ## [3.10.1](https://github.com/drumandbytes/delistd/compare/v3.10.0...v3.10.1) (2026-12-31)
 
 

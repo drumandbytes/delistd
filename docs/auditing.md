@@ -25,7 +25,7 @@ grep -c '^      countries:' data/brokers.yaml                   # scoped to a co
 
 "Over 750" brokers emailed (README, home page and meta descriptions in every language, FAQ answer in every language, compare pages, `site/hugo.toml`, `head-seo.html`, the share image `site/static/og.png`, `docs/getting-started.md` and translations) is what a dry run sends for one profile with the whole list. Brokers marked `b2b` do not count: they are skipped by default.
 
-`TestPublicBrokerCounts` checks these rounded claims for every country, plus "1,400+" listed, "over 200" forms and "over 300" verified. If it fails, fix the list or lower the claim everywhere above. It prints the current range (761 to 806 emailed on 2027-01-01):
+`TestPublicBrokerCounts` checks these rounded claims for every country, plus "1,400+" listed, "over 200" forms and "over 300" verified. If it fails, fix the list or lower the claim everywhere above. It prints the current range (759 to 804 emailed on 2027-01-02):
 
 ```bash
 go test ./cmd/delistd -run TestPublicBrokerCounts -v

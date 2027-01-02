@@ -1196,10 +1196,15 @@ brokers:
       name: CHOREOGRAPH LLC
       email: privacy@choreograph.com
       website: https://www.choreograph.com/
-      opt_out_url: https://amer-cpp.choreograph.com/manage-your-data/do-not-sell
+      opt_out_url: https://www.choreograph.com/pages/global-privacy-policy
       region: global
       category: marketing
-      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights ((or).'
+      notes: The global policy links to both portals. For the UK, choose United Kingdom at https://cpp.choreograph.com/manage-your-data for withdrawal or deletion. For the Americas, use https://amer-cpp.choreograph.com/manage-your-data/do-not-sell for the sale and sharing opt-out. Checked 2026-12-31.
+      sources:
+        - https://www.choreograph.com/pages/global-privacy-policy
+        - https://cpp.choreograph.com/manage-your-data
+        - https://amer-cpp.choreograph.com/manage-your-data/do-not-sell
+      researched: "2026-12-31"
     - id: cic-mortgage-credit
       name: CIC Mortgage Credit, Inc
       email: compliance@ciccredit.com
@@ -1947,7 +1952,11 @@ brokers:
       opt_out_url: https://www.eprodirect.com/do-not-sell-my-personal-information/
       region: global
       category: marketing
-      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights (https://www.eprodirect.com/privacy-policy/).'
+      notes: The sale and rental opt-out form is for California residents. For GDPR requests, see Exercising of Your GDPR Data Protection Rights in the privacy policy. Its Contact Us section lists team@eprodirect.com. Checked 2026-12-31.
+      sources:
+        - https://www.eprodirect.com/privacy-policy/
+        - https://www.eprodirect.com/do-not-sell-my-personal-information/
+      researched: "2026-12-31"
     - id: equimine
       name: Equimine
       email: privacyinquiry@propstream.com
@@ -2957,11 +2966,12 @@ brokers:
       researched: "2026-12-17"
     - id: leadloft
       name: Leadloft Inc.
-      email: privacy@leadloft.com
+      email: ""
       website: https://www.leadloft.com/
+      opt_out_url: https://www.leadloft.com/user-agreements/personal-data
       region: global
       category: marketing
-      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights (associated).'
+      notes: 'Submit by hand only: its personal data request page says "We do not honor automated requests". Fill in the form yourself, or write to privacy@leadloft.com yourself; the privacy policy gives both routes. Email cleared 2027-01-01 so Delistd does not send to it automatically; the address is not reported dead (#601). Region global 2026-12-23: the policy gives EU or UK residents data rights (associated).'
     - id: lead-me-media
       name: LEAD ME MEDIA LLC
       email: ""
@@ -3246,7 +3256,11 @@ brokers:
       opt_out_url: https://www.marinusanalytics.com/do-not-sell-my-personal-information
       region: global
       category: marketing
-      notes: 'Region global 2026-12-23: the policy gives EU or UK residents data rights (https://www.marinusanalytics.com/privacy-policy).'
+      notes: The web form is for California residents only. The notice for the EEA, UK and Switzerland directs rights requests to privacy@marinusanalytics.com. Checked 2026-12-31.
+      sources:
+        - https://www.marinusanalytics.com/privacy-notice-for-european-residents
+        - https://www.marinusanalytics.com/do-not-sell-my-personal-information
+      researched: "2026-12-31"
     - id: market-force
       name: Market Force Corporation
       email: privacy@marketforcecorp.com
@@ -4659,11 +4673,13 @@ brokers:
       opt_out_url: https://snov.io/do-not-sell-my-personal-information
       region: global
       category: marketing
-      notes: 'Region global (2026-12-17): its policy appoints an EU representative under Article 27 GDPR and records a legitimate interest assessment for processing third-party data. Its policy also names an external DPO (Privacity GmbH) at snovio_dpo@snov.io and the EU/EEA representative representative@privacity.de. B2B (2027-01-01): its privacy notice describes only work contact data for the people in its database (https://snov.io/privacy-policy).'
+      notes: 'The web form describes California CCPA requests. For GDPR requests, including deletion, contact help@snov.io or the external DPO (Privacity GmbH) at snovio_dpo@snov.io. The policy names representative@privacity.de as the EU/EEA representative and describes a legitimate interest assessment for third-party data. Checked 2026-12-31. B2B (2027-01-01): its privacy notice describes only work contact data for the people in its database (https://snov.io/privacy-policy).'
       b2b: true
       sources:
         - https://snov.io/privacy-policy
-      researched: "2026-12-17"
+        - https://snov.io/gdpr
+        - https://snov.io/do-not-sell-my-personal-information
+      researched: "2026-12-31"
     - id: social-catfish
       name: SOCIAL CATFISH LLC
       email: welcome@socialcatfish.com
@@ -7333,9 +7349,12 @@ brokers:
       email: privacy@vizio.com
       website: https://vizio.com
       opt_out_url: https://privacyportal-cdn.onetrust.com/dsarwebform/41aebd10-58ee-4c98-9dd5-aa66c9be664a/0099df9c-c0aa-4bf7-bd5f-7f4ff46768f6.html
-      region: global
+      region: us
       category: marketing
-      notes: 'From the California data-broker registry (2026); contact details as the broker filed them. Region global 2026-12-23: the policy gives EU or UK residents data rights (https://www.exertissupplychain.com/privacy-and-data/).'
+      notes: California data-broker registry entry. VIZIO describes its US data practices. Its web form lists the United Kingdom but a UK request was declined as outside the supported jurisdiction. Checked 2026-12-31.
+      sources:
+        - https://www.vizio.com/en/terms/privacy-policy
+      researched: "2026-12-31"
     - id: voxtur-data-services
       name: Voxtur Data Services
       email: chad.brown@benutech.com
@@ -8549,7 +8568,7 @@ brokers:
       opt_out_url: https://www.caci.co.uk/data-privacy/privacy-policy/gdpr-suppression-form/
       region: eu
       category: marketing
-      notes: 'Holds UK consumer name-and-address data with actual, modelled and inferred attributes (Acorn segmentation, edited electoral register copy); compliance mailbox handles opt-out, erasure and objection, and the DPO is dpo@caci.co.uk; you stay on a suppression list after erasure. Rechecked 2026-12-17: /data-privacy/consumer-hub now redirects to a section of the privacy policy; the suppression form for removal from its products and client mailings is /data-privacy/privacy-policy/gdpr-suppression-form/. GB scope inferred because it is a UK company holding UK consumer name-and-address data (Acorn, edited electoral register).'
+      notes: 'Holds UK consumer name-and-address data with actual, modelled and inferred attributes (Acorn segmentation, edited electoral register copy); compliance mailbox handles opt-out, erasure and objection, and the DPO is dpo@caci.co.uk; you stay on a suppression list after erasure. Rechecked 2026-12-17: /data-privacy/consumer-hub now redirects to a section of the privacy policy; the suppression form for removal from its products and client mailings is /data-privacy/privacy-policy/gdpr-suppression-form/. 2026-12-31: one user reported that the form rejected a valid email address on submission (#602, not reproduced); if that happens, write to compliance@caci.co.uk, which the privacy policy still gives on 2027-01-01. GB scope inferred because it is a UK company holding UK consumer name-and-address data (Acorn, edited electoral register).'
       countries:
         - GB
       parent: CACI Limited
@@ -8561,7 +8580,7 @@ brokers:
       name: Prospeo
       email: privacy@prospeo.io
       website: https://www.prospeo.io
-      opt_out_url: https://prospeo.io/opt-out
+      opt_out_url: https://prospeo.io/optout
       region: global
       category: marketing
       notes: 'B2B email and phone finder with its own contact dataset; the notice cites GDPR Art. 14(5)(b) and offers an opt-out/deletion form or email, honouring Art. 21 objections. Region global (2026-12-17): run by Defastra Tech Inc. (Toronto); the notice has EU and UK representatives alongside US state-law and Canadian sections, so its dataset is not Europe-only. B2B (2027-01-01): its privacy notice describes only work contact data for the people in its database (https://prospeo.io/privacy-policy).'
@@ -10336,7 +10355,7 @@ brokers:
       opt_out_url: https://www.clodura.ai/privacy-policy/
       region: global
       category: marketing
-      notes: 'Email read from the broker''s own page (see sources[0]); opt_out_url from the cvs0 list, HTTP 200. Region global 2026-12-23: the policy gives EU or UK residents data rights (Purpose). B2B (2027-01-01): its privacy notice describes only work contact data for the people in its database (https://www.clodura.ai/privacy-policy/).'
+      notes: 'Email read from the broker''s own page (see sources[0]); opt_out_url from the cvs0 list, HTTP 200. Region global 2026-12-23: the policy gives EU or UK residents data rights (Purpose). Web form needs a recheck (2026-12-31): submitting https://www.clodura.ai/do-not-sell-my-info/, linked from the privacy policy, was reported to return HTTP 405 with no receipt (issue #598). Use the email address; https://www.clodura.ai/gdpr/ still lists it. B2B (2027-01-01): its privacy notice describes only work contact data for the people in its database (https://www.clodura.ai/privacy-policy/).'
       b2b: true
       sources:
         - https://www.clodura.ai/gdpr/
@@ -12643,18 +12662,20 @@ brokers:
       researched: "2026-12-17"
     - id: driven-marketing-services
       name: Driven Marketing Services Ltd (Business118)
-      email: customer.services@driven-ms.co.uk
+      email: customer.service@driven-ms.co.uk
       website: https://www.driven-ms.co.uk
+      opt_out_url: https://www.driven-ms.co.uk/contact/
       region: eu
       category: marketing
-      notes: 'UK B2B data supplier whose Business118 privacy policy (PDF) says it maintains "our business database of UK business location information" and provides it to clients. The policy gives its email address as customer.services@driven-ms.co.uk (used here), but its direct marketing and employee sections print customer.service@driven-ms.co.uk (no "s"), so a bounce on one spelling means try the other. It names its data protection officer as Robert Watson at Rob@driven-ms.co.uk, or by post to 50 High Street, Mold, Flintshire, CH7 1BH (2026-12-17). B2B (2027-01-01): the Business118 privacy policy covers business contacts only.'
+      notes: 'Business118 supplies UK business location data. The plural customer.services address bounced with 550 5.1.10 (recipient not found). Pages 3 and 7 of its privacy notice give customer.service@driven-ms.co.uk for marketing opt-outs and rights requests. Page 2 lists the data protection officer. The contact form requires a phone number. Checked 2026-12-31. B2B (2027-01-01): the Business118 privacy policy covers business contacts only.'
       b2b: true
       countries:
         - GB
       parent: Driven Marketing Services Ltd
       sources:
         - https://www.driven-ms.co.uk/wp-content/uploads/2022/10/business-118-privacy-policy.pdf
-      researched: "2026-12-17"
+        - https://www.driven-ms.co.uk/contact/
+      researched: "2026-12-31"
     - id: electric-marketing
       name: Electric Marketing Ltd
       email: compliance@electricmarketing.co.uk
@@ -12772,16 +12793,18 @@ brokers:
       researched: "2026-12-17"
     - id: pmdsc
       name: PMDSC Ltd
-      email: compliance@pmdsc.co.uk
+      email: enquiries@pmdsc.co.uk
       website: https://pmdsc.co.uk
+      opt_out_url: https://pmdsc.co.uk/get-in-touch/
       region: eu
       category: data-intermediary
-      notes: 'UK lead and data broker that supplies consumer data from sources to buyers. Its privacy policy PDF also lists enquiries@pmdsc.co.uk and says it keeps a suppression file. Rechecked 2026-12-17: the homepage now links privacy policy version 2026.d (updated 25/02/2026); the older /PMDSCPrivacyPolicy.pdf is version 2024.c with a superseded registered office. GB scope inferred because it is a UK lead and data broker with no non-UK data described.'
+      notes: UK consumer data broker with a suppression file. The old compliance mailbox reports it is no longer monitored. Privacy policy 2026.e lists enquiries@pmdsc.co.uk for rights requests (pp. 10-11) and asks for the subject "Unsubscribe" for marketing opt-outs (p. 13). GB scope inferred from the UK business described in the policy. Checked 2026-12-31.
       countries:
         - GB
       sources:
-        - https://pmdsc.co.uk/wp-content/uploads/2026/12/PMDSCPrivacyPolicy.2026.d_v2.pdf
-      researched: "2026-12-17"
+        - https://pmdsc.co.uk/wp-content/uploads/2026/12/PMDSC_PrivacyPolicy_2026.e.pdf
+        - https://pmdsc.co.uk/get-in-touch/
+      researched: "2026-12-31"
     - id: markedsdata
       name: Portalen Gruppen AS (Markedsdata)
       email: slett@reply.varsel.markedsdata.no
@@ -13767,11 +13790,11 @@ brokers:
       notes: 'Address published at https://adressbar.de/datenschutz-anfrage/ (2026-12-21). Evidence it sells or rents personal data: https://adressbar.de/datenschutz-anfrage/'
     - id: firmen-radar
       name: Firmen-Radar
-      email: datenschutz@firmen-radar.de
+      email: dsb@firmen-radar.de
       website: https://www.firmen-radar.de
       region: eu
       category: financial-b2b
-      notes: 'Address published at https://www.firmen-radar.de/datenschutz (2026-12-21). Evidence it sells or rents personal data: https://www.firmen-radar.de/datenschutz B2B (2027-01-01): its privacy notice describes only work contact data for the people in its database (https://www.firmen-radar.de/datenschutz).'
+      notes: 'Address published at https://www.firmen-radar.de/datenschutz (2026-12-21). Evidence it sells or rents personal data: https://www.firmen-radar.de/datenschutz. Address changed (2026-12-31): the page names dsb@firmen-radar.de as its data protection officer; datenschutz@firmen-radar.de still appears in the Art. 14 notice further down (issue #593). The page also says it stopped trading address data for postal advertising in mid-November 2025; kept because the same page and the home page still offer business contact data. B2B (2027-01-01): its privacy notice describes only work contact data for the people in its database (https://www.firmen-radar.de/datenschutz).'
       b2b: true
     - id: geomatic-a-s
       name: Geomatic A/S
@@ -15852,11 +15875,12 @@ brokers:
       notes: 'Address published at https://www.simpli.fi/website-privacy-policy (2026-12-22). Listed on the DAA participating-companies page; ad-tech, so a request may match only cookie or device IDs. On the IAB vendor list. Address kept (2026-12-29): its services policy lists email and postal addresses among the data on ad users and takes requests at this address.'
     - id: sonobi
       name: Sonobi
-      email: privacy@sonobi.com
+      email: ""
       website: https://www.sonobi.com/
+      opt_out_url: https://optout.aboutads.info/
       region: global
       category: marketing
-      notes: 'Address published at https://sonobi.com/privacy-policy-to-california-residents/ (2026-12-22). Listed on the DAA participating-companies page; ad-tech, so a request may match only cookie or device IDs. Region global 2026-12-23: the policy gives EU or UK residents data rights ((i.e.,). Address kept (2026-12-28): its policy says it may obtain email addresses from client sites and apps.'
+      notes: 'Address published at https://sonobi.com/privacy-policy-to-california-residents/ (2026-12-22). Listed on the DAA participating-companies page; ad-tech, so a request may match only cookie or device IDs. Region global 2026-12-23: the policy gives EU or UK residents data rights ((i.e.,). Address kept (2026-12-28): its policy says it may obtain email addresses from client sites and apps. Email cleared (2026-12-31): privacy@sonobi.com bounced (550 5.2.1, account inactive, issue #592), though https://sonobi.com/privacy-policy/ still names it. The opt-out link is the portal that policy names; it covers ad cookies in the browser, not deletion. The policy also gives privacy@analyticpartners.com for marketing opt-outs, but that is another company''s domain, so do not use it.'
     - id: steelhouse
       name: MNTN (SteelHouse)
       email: ""
