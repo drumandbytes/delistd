@@ -4,6 +4,13 @@
 {{ .Home.RelPermalink }}brokers/{{ $id }}/ {{ .Home.RelPermalink }}guides/opting-out-of-advertising-data-brokers/#device-ids 301
 {{- end }}
 {{- end }}
+{{- /* Brokers with no researched facts have an English page only. */ -}}
+{{- range hugo.Data.guides.guides }}
+{{- $id := .id }}
+{{- range .english_in }}
+/{{ . }}/brokers/{{ $id }}/ /brokers/{{ $id }}/ 301
+{{- end }}
+{{- end }}
 {{/* The docs had the version in the URL until 3.10. Wildcard rules stay last: Pages allows 100, and counts every
      rule after the first one towards that. */}}
 /docs/next/ /docs/ 301

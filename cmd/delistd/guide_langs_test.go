@@ -51,6 +51,14 @@ func TestRunGuidesTranslations(t *testing.T) {
     region: eu
     category: financial-b2b
     guide: true
+    holds: business records
+    countries: [DE]
+  - id: de-thin
+    name: Thin Bureau
+    email: info@thin.example
+    region: eu
+    category: financial-b2b
+    guide: true
     countries: [DE]
   - id: acme
     name: Acme People Finder
@@ -81,6 +89,9 @@ func TestRunGuidesTranslations(t *testing.T) {
 	de := g["de-only"]
 	if !slices.Equal(de.Langs, []string{"de"}) || de.WhereI18n["de"] != "Deutschland" || de.Window != "eu" || de.RouteKind != "email" {
 		t.Errorf("de-only: langs=%v where=%v window=%q route=%q", de.Langs, de.WhereI18n, de.Window, de.RouteKind)
+	}
+	if thin := g["de-thin"]; len(thin.Langs) != 0 || !slices.Equal(thin.EnglishIn, []string{"de"}) {
+		t.Errorf("a broker with no facts redirects to English: langs=%v english_in=%v", thin.Langs, thin.EnglishIn)
 	}
 	if a := g["acme"]; len(a.Langs) != 0 || a.Window != "us" || a.RouteKind != "email" {
 		t.Errorf("a US-only broker gets no translated page: %+v", a)
