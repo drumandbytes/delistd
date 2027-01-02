@@ -113,7 +113,7 @@ summary { min-height: 24px; }
 .chip-error { background: color-mix(in oklab, var(--error) 14%, transparent); color: var(--error); }
 .chip-info { background: var(--accent-muted); color: var(--accent); }
 .chip-success:hover, .chip-warning:hover, .chip-error:hover, .chip-info:hover, .chip-neutral:hover { background: var(--bg-elevated); }
-.chip-neutral { background: var(--bg-elevated); color: var(--text-secondary); }
+.chip-neutral { background: var(--bg-elevated); color: var(--text-secondary); box-shadow: inset 0 0 0 1px var(--border); }
 
 /* A tinted surface in one status colour: icon tiles, banners, pills. */
 .tint-info { background: var(--accent-muted); color: var(--accent); }
