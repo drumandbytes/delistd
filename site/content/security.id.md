@@ -9,7 +9,7 @@ Delistd berjalan di komputer Anda sendiri. Halaman ini menjelaskan apa yang disi
 
 ## Apa yang keluar dari komputer Anda
 
-- Email permintaan penghapusan dikirim dari akun email Anda ke para broker. Delistd membaca balasan dengan login ke kotak surat Anda sendiri.
+- Email permintaan penghapusan dikirim dari akun email Anda ke para broker. Delistd membaca balasan dengan login ke kotak surat Anda sendiri. Jika Anda mengaktifkan salinan (nonaktif secara default), setiap email juga dikirim ke alamat Anda sendiri.
 - Formulir opt-out dan tautan konfirmasi terbuka di situs web broker itu sendiri.
 - GitHub menerima permintaan untuk daftar broker publik saat Anda meminta pembaruan. Tidak ada data Anda yang dikirim. Jika Anda mengaktifkan pemberitahuan daftar baru (nonaktif secara bawaan), Delistd juga bertanya sekali sehari. Asisten AI yang terhubung ke Delistd juga dapat bertanya.
 - Akun Outlook.com masuk langsung ke Microsoft.

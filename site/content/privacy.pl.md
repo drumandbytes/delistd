@@ -21,7 +21,7 @@ To jedyne połączenia, jakie nawiązuje Delistd. Każde z nich jest widoczne w 
 
 | Dokąd | Co otrzymuje | Kiedy |
 | --- | --- | --- |
-| Państwa dostawca poczty | Wysyłane przez Państwa wnioski o usunięcie (SMTP) oraz logowanie do odczytu odpowiedzi (IMAP) | Gdy wysyłają Państwo lub sprawdzają odpowiedzi |
+| Państwa dostawca poczty | Wysyłane przez Państwa wnioski o usunięcie (SMTP) oraz logowanie do odczytu odpowiedzi (IMAP). Jeśli włączą Państwo kopie (domyślnie wyłączone), każdy e-mail trafia także na Państwa własny adres | Gdy wysyłają Państwo lub sprawdzają odpowiedzi |
 | Brokerzy danych | Sam wniosek: Państwa imię i nazwisko oraz wpisane dane, e-mailem z Państwa własnej skrzynki. Formularze rezygnacji i linki potwierdzające otwierają się na stronie brokera | Gdy wysyłają Państwo, wypełniają formularz lub potwierdzają link |
 | GitHub (`github.com`, `release-assets.githubusercontent.com`) | Pobranie publicznej listy brokerów. Żadnych Państwa danych; żądanie zawiera tylko `delistd-update-brokers` | Tylko gdy uruchamiają Państwo `delistd update` lub naciskają przycisk w Ustawieniach. Po włączeniu powiadomienia o nowych listach (domyślnie wyłączone) Delistd pyta także raz dziennie. Zapytanie może wysłać także asystent AI połączony z Delistd. |
 | Microsoft | Logowanie, dla kont Outlook.com, Hotmail i Live | Przy logowaniu i odświeżaniu tokenu |

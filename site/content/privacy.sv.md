@@ -27,7 +27,7 @@ Det här är de enda anslutningar Delistd gör. Var och en syns i källkoden.
 
 | Till | Vad den får | När |
 | --- | --- | --- |
-| Din e-postleverantör | De raderingsbegäranden du skickar (SMTP) och en inloggning för att läsa svaren (IMAP) | När du skickar eller söker efter svar |
+| Din e-postleverantör | De raderingsbegäranden du skickar (SMTP) och en inloggning för att läsa svaren (IMAP). Om du slår på kopior (avstängt som standard) skickas varje e-postmeddelande även till din egen adress | När du skickar eller söker efter svar |
 | Datamäklarna | Själva begäran: ditt namn och de uppgifter du angav, med e-post från din egen brevlåda. Opt out-formulär och bekräftelselänkar öppnas på mäklarens egen webbplats | När du skickar, fyller i ett formulär eller bekräftar en länk |
 | GitHub (`github.com`, `release-assets.githubusercontent.com`) | En nedladdning av den offentliga mäklarlistan. Inga av dina uppgifter; förfrågan anger bara `delistd-update-brokers` | Bara när du kör `delistd update` eller trycker på knappen i Inställningar. Om du slår på meddelandet om nya listor (avstängt som standard) frågar Delistd också en gång om dagen. Även en AI-assistent som är ansluten till Delistd kan fråga. |
 | Microsoft | Inloggningen, för Outlook.com-, Hotmail- och Live-konton | Vid inloggning och när token förnyas |

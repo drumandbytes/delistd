@@ -21,7 +21,7 @@ Toto jsou jediná spojení, která Delistd navazuje. Každé je vidět ve zdrojo
 
 | Kam | Co dostane | Kdy |
 | --- | --- | --- |
-| Váš poskytovatel e-mailu | Žádosti o výmaz, které odesíláte (SMTP), a přihlášení ke čtení odpovědí (IMAP) | Když odesíláte nebo hledáte odpovědi |
+| Váš poskytovatel e-mailu | Žádosti o výmaz, které odesíláte (SMTP), a přihlášení ke čtení odpovědí (IMAP). Pokud zapnete kopie (ve výchozím nastavení vypnuté), každý e-mail jde i na vaši vlastní adresu | Když odesíláte nebo hledáte odpovědi |
 | Zprostředkovatelé dat | Samotná žádost: vaše jméno a údaje, které jste zadali, e-mailem z vaší vlastní schránky. Formuláře pro odhlášení a potvrzovací odkazy se otevírají na webu zprostředkovatele | Když odesíláte, vyplňujete formulář nebo potvrzujete odkaz |
 | GitHub (`github.com`, `release-assets.githubusercontent.com`) | Stažení veřejného seznamu zprostředkovatelů. Žádné vaše údaje; požadavek uvádí jen `delistd-update-brokers` | Jen když spustíte `delistd update` nebo stisknete tlačítko v Nastavení. Pokud zapnete upozornění na nové seznamy (ve výchozím stavu vypnuté), Delistd se ptá také jednou denně. Dotaz může odeslat také AI asistent připojený k Delistd. |
 | Microsoft | Přihlášení u účtů Outlook.com, Hotmail a Live | Při přihlášení a při obnově tokenu |

@@ -25,7 +25,7 @@ Tas izriet no tā, kā rīks ir uzbūvēts, un to var pārbaudīt pirmkodā.
 
 | Uz kurieni | Ko tas saņem | Kad |
 | --- | --- | --- |
-| Jūsu e-pasta pakalpojumu sniedzējs | Jūsu nosūtītie dzēšanas pieprasījumi (SMTP) un pieteikšanās atbilžu lasīšanai (IMAP) | Kad sūtāt vai meklējat atbildes |
+| Jūsu e-pasta pakalpojumu sniedzējs | Jūsu nosūtītie dzēšanas pieprasījumi (SMTP) un pieteikšanās atbilžu lasīšanai (IMAP). Ja ieslēdzat kopijas (pēc noklusējuma izslēgtas), katrs e-pasts tiek nosūtīts arī uz jūsu pašu adresi | Kad sūtāt vai meklējat atbildes |
 | Datu brokeri | Pats pieprasījums: jūsu vārds un ievadītā informācija, pa e-pastu no jūsu pašu pastkastes. Atteikšanās veidlapas un apstiprinājuma saites tiek atvērtas brokera vietnē | Kad sūtāt, aizpildāt veidlapu vai apstiprināt saiti |
 | GitHub (`github.com`, `release-assets.githubusercontent.com`) | Publiskā brokeru saraksta lejupielāde. Nekādu jūsu datu; pieprasījumā norādīts tikai `delistd-update-brokers` | Tikai tad, kad palaižat `delistd update` vai nospiežat pogu Iestatījumos. Ja ieslēgsiet paziņojumu par jauniem sarakstiem (pēc noklusējuma izslēgts), Delistd vaicās arī reizi dienā. Vaicāt var arī ar Delistd savienots MI asistents. |
 | Microsoft | Pieteikšanās Outlook.com, Hotmail un Live kontiem | Pieteikšanās brīdī un kad marķieris tiek atjaunots |

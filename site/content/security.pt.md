@@ -9,7 +9,7 @@ O Delistd corre no seu próprio computador. Esta página explica o que guarda, o
 
 ## O que sai do seu computador
 
-- Os e-mails de pedido de eliminação seguem da sua conta de correio para os corretores. O Delistd lê as respostas com um início de sessão na sua própria caixa de correio.
+- Os e-mails de pedido de eliminação seguem da sua conta de correio para os corretores. O Delistd lê as respostas com um início de sessão na sua própria caixa de correio. Se ativar as cópias (desativadas por predefinição), cada e-mail é também enviado para o seu próprio endereço.
 - Os formulários de exclusão e as ligações de confirmação abrem-se no próprio sítio do corretor.
 - O GitHub recebe um pedido da lista pública de corretores quando solicita uma atualização. Nenhum dos seus dados é enviado. Se ativar o aviso de listas novas (desativado por predefinição), o Delistd também pergunta uma vez por dia. Um assistente de IA ligado ao Delistd também pode fazer esta consulta.
 - As contas Outlook.com iniciam sessão diretamente na Microsoft.

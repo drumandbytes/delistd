@@ -27,7 +27,7 @@ Acestea sunt singurele conexiuni pe care le face Delistd. Fiecare este vizibilă
 
 | Către | Ce primește | Când |
 | --- | --- | --- |
-| Furnizorul dumneavoastră de e-mail | Cererile de ștergere pe care le trimiteți (SMTP) și o autentificare pentru citirea răspunsurilor (IMAP) | Când trimiteți sau căutați răspunsuri |
+| Furnizorul dumneavoastră de e-mail | Cererile de ștergere pe care le trimiteți (SMTP) și o autentificare pentru citirea răspunsurilor (IMAP). Dacă activați copiile (dezactivate implicit), fiecare e-mail este trimis și la adresa dumneavoastră | Când trimiteți sau căutați răspunsuri |
 | Brokerii de date | Cererea în sine: numele dumneavoastră și datele introduse, prin e-mail din propria căsuță poștală. Formularele de renunțare și linkurile de confirmare se deschid pe site-ul brokerului | Când trimiteți, completați un formular sau confirmați un link |
 | GitHub (`github.com`, `release-assets.githubusercontent.com`) | O descărcare a listei publice de brokeri. Niciun detaliu despre dumneavoastră; cererea menționează doar `delistd-update-brokers` | Doar când rulați `delistd update` sau apăsați butonul din Setări. Dacă activați notificarea despre liste noi (dezactivată implicit), Delistd întreabă și o dată pe zi. Și un asistent AI conectat la Delistd poate face această interogare. |
 | Microsoft | Autentificarea, pentru conturile Outlook.com, Hotmail și Live | La autentificare și când tokenul este reînnoit |

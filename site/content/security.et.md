@@ -9,7 +9,7 @@ Delistd töötab teie enda arvutis. See leht selgitab, mida see hoiab, mida saad
 
 ## Mis lahkub teie arvutist
 
-- Kustutamistaotlused lähevad teie e-posti kontolt vahendajatele. Delistd loeb vastuseid, logides sisse teie enda postkasti.
+- Kustutamistaotlused lähevad teie e-posti kontolt vahendajatele. Delistd loeb vastuseid, logides sisse teie enda postkasti. Kui lülitate koopiad sisse (vaikimisi väljas), saadetakse iga e-kiri ka teie enda aadressile.
 - Loobumisvormid ja kinnituslingid avanevad vahendaja enda veebisaidil.
 - GitHub saab päringu avaliku vahendajate nimekirja kohta, kui küsite uuendust. Teie andmeid ei saadeta. Kui lülitate sisse uute nimekirjade teavituse (vaikimisi väljas), küsib Delistd ka kord päevas. Küsida võib ka Delistdiga ühendatud tehisintellekti abiline.
 - Outlook.com kontod logivad sisse otse Microsoftis.

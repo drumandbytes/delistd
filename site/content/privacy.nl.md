@@ -21,7 +21,7 @@ Dit zijn de enige verbindingen die Delistd maakt. Elke is zichtbaar in de bronco
 
 | Naar | Wat het krijgt | Wanneer |
 | --- | --- | --- |
-| Uw e-mailprovider | De verwijderverzoeken die u verstuurt (SMTP) en een login om de reacties te lezen (IMAP) | Wanneer u verstuurt of naar reacties zoekt |
+| Uw e-mailprovider | De verwijderverzoeken die u verstuurt (SMTP) en een login om de reacties te lezen (IMAP). Als u kopieën inschakelt (standaard uit), gaat elke e-mail ook naar uw eigen adres | Wanneer u verstuurt of naar reacties zoekt |
 | De databrokers | Het verzoek zelf: uw naam en de gegevens die u invulde, per e-mail vanuit uw eigen mailbox. Opt-outformulieren en bevestigingslinks openen op de eigen site van de broker | Wanneer u verstuurt, een formulier invult of een link bevestigt |
 | GitHub (`github.com`, `release-assets.githubusercontent.com`) | Een download van de openbare brokerlijst. Geen gegevens van u; het verzoek bevat alleen `delistd-update-brokers` | Alleen wanneer u `delistd update` uitvoert of op de knop in Instellingen drukt. Als u de melding over nieuwe lijsten inschakelt (standaard uit), vraagt Delistd dit ook één keer per dag. Ook een met Delistd verbonden AI-assistent kan dit opvragen. |
 | Microsoft | De aanmelding, voor Outlook.com-, Hotmail- en Live-accounts | Bij het aanmelden en wanneer het token wordt vernieuwd |

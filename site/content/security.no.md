@@ -9,7 +9,7 @@ Delistd kjører på din egen datamaskin. Denne siden forklarer hva det lagrer, h
 
 ## Hva som forlater datamaskinen din
 
-- Slettingsforespørslene sendes fra e-postkontoen din til meglerne. Delistd leser svar med en pålogging til din egen postboks.
+- Slettingsforespørslene sendes fra e-postkontoen din til meglerne. Delistd leser svar med en pålogging til din egen postboks. Hvis du slår på kopier (av som standard), sendes hver e-post også til din egen adresse.
 - Reservasjonsskjemaer og bekreftelseslenker åpnes på meglerens eget nettsted.
 - GitHub mottar en forespørsel om den offentlige meglerlisten når du ber om en oppdatering. Ingen av opplysningene dine sendes. Hvis du slår på varselet om nye lister (av som standard), spør Delistd også én gang om dagen. En AI-assistent som er koblet til Delistd, kan også spørre.
 - Outlook.com-kontoer logger inn direkte hos Microsoft.

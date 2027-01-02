@@ -9,7 +9,7 @@ O Delistd roda no seu próprio computador. Esta página explica o que ele guarda
 
 ## O que sai do seu computador
 
-- Os e-mails de pedido de exclusão saem da sua conta de e-mail para os brokers. O Delistd lê as respostas com um login na sua própria caixa de entrada.
+- Os e-mails de pedido de exclusão saem da sua conta de e-mail para os brokers. O Delistd lê as respostas com um login na sua própria caixa de entrada. Se você ativar as cópias (desativadas por padrão), cada e-mail também é enviado para o seu próprio endereço.
 - Os formulários de exclusão e os links de confirmação abrem no próprio site do broker.
 - O GitHub recebe uma solicitação da lista pública de brokers quando você pede uma atualização. Nenhum dado seu é enviado. Se você ativar o aviso de listas novas (desativado por padrão), o Delistd também pergunta uma vez por dia. Um assistente de IA conectado ao Delistd também pode fazer essa consulta.
 - As contas do Outlook.com fazem login diretamente na Microsoft.

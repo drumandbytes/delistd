@@ -9,7 +9,7 @@ Delistd se ejecuta en su propia computadora. Esta página explica qué conserva,
 
 ## Qué sale de su computadora
 
-- Los correos de solicitud de eliminación salen de su cuenta de correo hacia los corredores. Delistd lee las respuestas con un inicio de sesión en su propio buzón.
+- Los correos de solicitud de eliminación salen de su cuenta de correo hacia los corredores. Delistd lee las respuestas con un inicio de sesión en su propio buzón. Si activa las copias (desactivadas de forma predeterminada), cada correo también se envía a su propia dirección.
 - Los formularios de baja y los enlaces de confirmación se abren en el sitio web del propio corredor.
 - GitHub recibe una solicitud de la lista pública de corredores cuando usted pide una actualización. No se envía ningún dato suyo. Si activa el aviso de listas nuevas (desactivado de forma predeterminada), Delistd también consulta una vez al día. Un asistente de IA conectado a Delistd también puede hacer esta consulta.
 - Las cuentas de Outlook.com inician sesión directamente con Microsoft.

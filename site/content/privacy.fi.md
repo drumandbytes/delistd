@@ -27,7 +27,7 @@ Nämä ovat ainoat yhteydet, joita Delistd muodostaa. Jokainen näkyy lähdekood
 
 | Minne | Mitä se saa | Milloin |
 | --- | --- | --- |
-| Sähköpostipalveluntarjoajasi | Lähettämäsi poistopyynnöt (SMTP) ja kirjautuminen vastausten lukemiseen (IMAP) | Kun lähetät tai haet vastauksia |
+| Sähköpostipalveluntarjoajasi | Lähettämäsi poistopyynnöt (SMTP) ja kirjautuminen vastausten lukemiseen (IMAP). Jos otat kopiot käyttöön (oletuksena pois päältä), jokainen sähköposti lähetetään myös omaan osoitteeseesi | Kun lähetät tai haet vastauksia |
 | Tietovälittäjät | Itse pyyntö: nimesi ja antamasi tiedot sähköpostilla omasta postilaatikostasi. Opt-out-lomakkeet ja vahvistuslinkit avautuvat välittäjän omalla sivustolla | Kun lähetät, täytät lomakkeen tai vahvistat linkin |
 | GitHub (`github.com`, `release-assets.githubusercontent.com`) | Julkisen välittäjäluettelon lataus. Ei mitään tietojasi; pyynnössä lukee vain `delistd-update-brokers` | Vain kun ajat `delistd update` tai painat Asetusten painiketta. Jos otatte käyttöön ilmoituksen uusista luetteloista (oletuksena pois käytöstä), Delistd kysyy lisäksi kerran päivässä. Myös Delistdiin yhdistetty tekoälyavustaja voi tehdä kyselyn. |
 | Microsoft | Kirjautuminen Outlook.com-, Hotmail- ja Live-tileille | Kirjautuessa ja kun tunniste uusitaan |

@@ -9,7 +9,7 @@ Delistd chạy trên máy tính của chính bạn. Trang này nêu những gì 
 
 ## Điều gì rời khỏi máy tính của bạn
 
-- Email yêu cầu xóa được gửi từ tài khoản email của bạn đến các nhà môi giới. Delistd đọc phản hồi bằng cách đăng nhập vào hộp thư của chính bạn.
+- Email yêu cầu xóa được gửi từ tài khoản email của bạn đến các nhà môi giới. Delistd đọc phản hồi bằng cách đăng nhập vào hộp thư của chính bạn. Nếu bạn bật bản sao (mặc định tắt), mỗi email cũng được gửi đến địa chỉ của chính bạn.
 - Biểu mẫu từ chối và liên kết xác nhận được mở trên trang web của chính nhà môi giới.
 - GitHub nhận một yêu cầu lấy danh sách nhà môi giới công khai khi bạn yêu cầu cập nhật. Không có thông tin nào của bạn được gửi đi. Nếu quý vị bật thông báo về danh sách mới (mặc định tắt), Delistd cũng hỏi mỗi ngày một lần. Trợ lý AI được kết nối với Delistd cũng có thể hỏi.
 - Tài khoản Outlook.com đăng nhập trực tiếp với Microsoft.

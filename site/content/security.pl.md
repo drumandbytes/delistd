@@ -9,7 +9,7 @@ Delistd działa na Państwa własnym komputerze. Ta strona opisuje, co przechowu
 
 ## Co opuszcza Państwa komputer
 
-- Wnioski o usunięcie danych trafiają z Państwa konta pocztowego do brokerów. Delistd odczytuje odpowiedzi, logując się do Państwa własnej skrzynki.
+- Wnioski o usunięcie danych trafiają z Państwa konta pocztowego do brokerów. Delistd odczytuje odpowiedzi, logując się do Państwa własnej skrzynki. Jeśli włączą Państwo kopie (domyślnie wyłączone), każdy e-mail trafia także na Państwa własny adres.
 - Formularze rezygnacji i linki potwierdzające otwierają się na stronie samego brokera.
 - GitHub otrzymuje żądanie publicznej listy brokerów, gdy zażądają Państwo aktualizacji. Żadne Państwa dane nie są wysyłane. Po włączeniu powiadomienia o nowych listach (domyślnie wyłączone) Delistd pyta także raz dziennie. Zapytanie może wysłać także asystent AI połączony z Delistd.
 - Konta Outlook.com logują się bezpośrednio w Microsoft.

@@ -25,7 +25,7 @@ Estas son las únicas conexiones que realiza Delistd. Cada una se puede comproba
 
 | A | Qué recibe | Cuándo |
 | --- | --- | --- |
-| Su proveedor de correo | Los correos de supresión que envía (SMTP) y un inicio de sesión para leer las respuestas (IMAP) | Cuando envía o busca respuestas |
+| Su proveedor de correo | Los correos de supresión que envía (SMTP) y un inicio de sesión para leer las respuestas (IMAP). Si activa las copias (desactivadas de forma predeterminada), cada correo también se envía a su propia dirección | Cuando envía o busca respuestas |
 | Los corredores de datos | La solicitud en sí: su nombre y los datos que introdujo, por correo desde su propio buzón. Los formularios de baja y los enlaces de confirmación se abren en el sitio del corredor | Cuando envía, rellena un formulario o confirma un enlace |
 | GitHub (`github.com`, `release-assets.githubusercontent.com`) | Una descarga de la lista pública de corredores. Ninguno de sus datos; la petición solo indica `delistd-update-brokers` | Solo cuando ejecuta `delistd update` o pulsa el botón en Ajustes. Si activa el aviso de listas nuevas (desactivado de forma predeterminada), Delistd también consulta una vez al día. Un asistente de IA conectado a Delistd también puede hacer esta consulta. |
 | Microsoft | El inicio de sesión, para cuentas de Outlook.com, Hotmail y Live | Al iniciar sesión y cuando se renueva el token |

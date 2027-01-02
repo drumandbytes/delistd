@@ -9,7 +9,7 @@ Delistd s'exécute sur votre propre ordinateur. Cette page indique ce qu'il cons
 
 ## Ce qui quitte votre ordinateur
 
-- Les e-mails de demande de suppression partent de votre compte de messagerie vers les courtiers. Delistd lit les réponses avec une connexion à votre propre boîte aux lettres.
+- Les e-mails de demande de suppression partent de votre compte de messagerie vers les courtiers. Delistd lit les réponses avec une connexion à votre propre boîte aux lettres. Si vous activez les copies (désactivées par défaut), chaque e-mail est aussi envoyé à votre propre adresse.
 - Les formulaires de désinscription et les liens de confirmation s'ouvrent sur le site du courtier lui-même.
 - GitHub reçoit une requête pour la liste publique des courtiers lorsque vous demandez une mise à jour. Aucune de vos informations n'est envoyée. Si vous activez l'avis de nouvelles listes (désactivé par défaut), Delistd pose aussi la question une fois par jour. Un assistant IA connecté à Delistd peut aussi poser la question.
 - Les comptes Outlook.com se connectent directement à Microsoft.

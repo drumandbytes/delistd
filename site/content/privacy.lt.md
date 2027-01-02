@@ -25,7 +25,7 @@ Tai vieninteliai ryšiai, kuriuos užmezga Delistd. Kiekvieną galima matyti ša
 
 | Kam | Ką gauna | Kada |
 | --- | --- | --- |
-| Jūsų el. pašto paslaugų teikėjas | Jūsų siunčiami prašymai ištrinti duomenis (SMTP) ir prisijungimas atsakymams skaityti (IMAP) | Kai siunčiate arba ieškote atsakymų |
+| Jūsų el. pašto paslaugų teikėjas | Jūsų siunčiami prašymai ištrinti duomenis (SMTP) ir prisijungimas atsakymams skaityti (IMAP). Jei įjungsite kopijas (pagal numatytuosius nustatymus išjungtos), kiekvienas el. laiškas bus siunčiamas ir jūsų pačių adresu | Kai siunčiate arba ieškote atsakymų |
 | Duomenų tarpininkai | Pats prašymas: jūsų vardas ir įvesti duomenys, el. paštu iš jūsų pačių pašto dėžutės. Atsisakymo formos ir patvirtinimo nuorodos atidaromos tarpininko svetainėje | Kai siunčiate, pildote formą ar patvirtinate nuorodą |
 | „GitHub“ (`github.com`, `release-assets.githubusercontent.com`) | Viešo tarpininkų sąrašo atsisiuntimas. Jokių jūsų duomenų; užklausoje nurodoma tik `delistd-update-brokers` | Tik kai paleidžiate `delistd update` arba paspaudžiate mygtuką Nustatymuose. Jei įjungsite pranešimą apie naujus sąrašus (pagal numatytuosius nustatymus išjungtas), Delistd taip pat klaus kartą per dieną. Užklausą gali pateikti ir prie Delistd prijungtas DI asistentas. |
 | „Microsoft“ | Prisijungimas „Outlook.com“, „Hotmail“ ir „Live“ paskyroms | Prisijungiant ir atnaujinant prieigos raktą |
