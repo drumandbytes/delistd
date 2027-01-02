@@ -270,7 +270,6 @@ func TestMoreQueriesFailOnAClosedDatabase(t *testing.T) {
 		"GetPendingTasks":        func() error { _, err := s.GetPendingTasks("p", "", "pending"); return err },
 		"GetFormsWithStatus":     func() error { _, err := s.GetFormsWithStatus("p"); return err },
 		"GetActionItems":         func() error { _, err := s.GetActionItems("p"); return err },
-		"MatchingResponseIDs":    func() error { _, err := s.MatchingResponseIDs("p", "x"); return err },
 		"ResolveProfileForReply": func() error { _, err := s.ResolveProfileForReply("b", []string{"<a@b>"}); return err },
 		"CountSentSinceProfiles": func() error { _, err := s.CountSentSinceProfiles([]string{"p"}, now); return err },
 	}

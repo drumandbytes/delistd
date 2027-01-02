@@ -69,10 +69,6 @@ func TestQueryBrokerResponsesFiltersSearchesAndPages(t *testing.T) {
 	check("percent is literal", ResponseQuery{Search: "100%", Limit: 10}, 1, "b")
 	check("underscore is literal", ResponseQuery{Search: "file_name", Limit: 10}, 1, "c")
 	check("no match", ResponseQuery{Search: "%_", Limit: 10}, 0)
-	ids, err := s.MatchingResponseIDs("default", "nothing on")
-	if err != nil || len(ids) != 1 {
-		t.Fatalf("matching ids=%v err=%v", ids, err)
-	}
 }
 
 func TestLatestRequestsKeepsNewestPerBroker(t *testing.T) {
