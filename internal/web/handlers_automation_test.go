@@ -21,7 +21,7 @@ func TestAutomationApprovalPageAndApprove(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	rec := do(t, s, http.MethodGet, "/automation", false)
+	rec := do(t, s, http.MethodGet, "/todo", false)
 	body := rec.Body.String()
 	for _, want := range []string{"plan-1", "Acme", "privacy@beta.example", "Please delete my data."} {
 		if rec.Code != 200 || !strings.Contains(body, want) {

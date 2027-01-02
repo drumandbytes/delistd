@@ -23,7 +23,7 @@ Delistd sends real legal emails that contain your personal data to third parties
 - Use a separate mailbox, config file or profile for experiments.
 - Set `options.dry_run: true` while you learn the workflow, or `options.send_mode: manual` so Delistd never sends and you send each letter yourself.
 - Keep `options.daily_send_limit` low (for example 10) until you trust the setup. The default is 450.
-- Read every batch preview, and approve it yourself on the Automation page or with `delistd mcp approve <id>`. Never ask the assistant to approve.
+- Read every batch preview, and approve it yourself on the To do page or with `delistd mcp approve <id>`. Never ask the assistant to approve.
 - Keep per-tool approval on in your client for `begin_batch`, `retry_action`, `send_email` and `browser_action`.
 - Don't give a hosted model your `config.yaml`, your app password or `history.db`.
 

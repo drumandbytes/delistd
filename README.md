@@ -47,7 +47,7 @@ Not technical? Start with the [step-by-step setup guide](docs/getting-started.md
 
 ## What to expect
 
-Many brokers act on the email alone. Others reply with a confirmation link, an opt-out form or an identity check. Delistd sends the emails, reads the replies, and shows exactly what needs you (the Pipeline and Tasks pages, or `delistd pipeline`). With the whole list selected, it emails over 750 of the 1,400+ brokers and lists the ones that only take a form. The others handle different countries or need a manual step. Setup in an EU, EEA or UK country starts with European and worldwide brokers only; you can switch to the whole list before the first send.
+Many brokers act on the email alone. Others reply with a confirmation link, an opt-out form or an identity check. Delistd sends the emails, reads the replies, and shows exactly what needs you (the To do page, or `delistd pipeline`). With the whole list selected, it emails over 750 of the 1,400+ brokers and lists the ones that only take a form. The others handle different countries or need a manual step. Setup in an EU, EEA or UK country starts with European and worldwide brokers only; you can switch to the whole list before the first send.
 
 - Most brokers comply. GDPR and CCPA oblige them, and many honour requests anyway.
 - It takes time. Brokers have 30-45 days depending on the law.
@@ -95,7 +95,7 @@ Gmail, Proton Mail (via Bridge), Fastmail, mailbox.org, Posteo, iCloud, Amazon S
 
 ## Let a local AI agent handle follow-ups
 
-`delistd mcp` connects Delistd to Codex over local STDIO. Ask it to "handle my pending removal tasks", review the proposed batch, and approve it in Delistd (the web UI's **Automation** page, or `delistd mcp approve`). The agent can open confirmation links, fill forms, inspect receipts and save notes and screenshots in the **Tasks** page; email sending uses your settings, templates, limits and history. Codex supplies the AI, so there is no separate API key. CAPTCHAs, logins, identity checks, uncertain submissions and unexpected destinations still need you, and a completed form means the request was accepted, not that data was erased. Chrome or Chromium is required for forms.
+`delistd mcp` connects Delistd to Codex over local STDIO. Ask it to "handle my pending removal tasks", review the proposed batch, and approve it in Delistd (the web UI's **To do** page, or `delistd mcp approve`). The agent can open confirmation links, fill forms, inspect receipts and save notes and screenshots with the task; email sending uses your settings, templates, limits and history. Codex supplies the AI, so there is no separate API key. CAPTCHAs, logins, identity checks, uncertain submissions and unexpected destinations still need you, and a completed form means the request was accepted, not that data was erased. Chrome or Chromium is required for forms.
 
 Setup, the fake-data demo, the tool list and how approval works: [docs/mcp.md](docs/mcp.md). Tried it? [Tell us how it went](https://github.com/drumandbytes/delistd/issues/new?template=mcp_feedback.yml).
 
@@ -147,7 +147,7 @@ options:
   daily_send_limit: 450  # keep under your provider's cap
 ```
 
-Every key, the templates ([docs/templates.md](docs/templates.md)), the inbox section, broker filters, the verified list (344 brokers), how a broker entry looks and the Pipeline page: [docs/configuration.md](docs/configuration.md). EU residents should pick the `gdpr` template: see [EU-NOTES.md](EU-NOTES.md).
+Every key, the templates ([docs/templates.md](docs/templates.md)), the inbox section, broker filters, the verified list (344 brokers), how a broker entry looks and the To do page: [docs/configuration.md](docs/configuration.md). EU residents should pick the `gdpr` template: see [EU-NOTES.md](EU-NOTES.md).
 
 ## Account deletion checklist
 

@@ -82,13 +82,11 @@ func TestScanDaysValidation(t *testing.T) {
 	}
 }
 
-func TestPipelineDaysInputs(t *testing.T) {
-	s := inboxServer(t)
-	body := do(t, s, http.MethodGet, "/pipeline", false).Body.String()
-	for _, want := range []string{`id="scan-days"`, `value="7"`, `hx-include="#scan-days"`, `id="bounce-days"`, `value="30"`, `hx-include="#bounce-days"`} {
-		if !strings.Contains(body, want) {
-			t.Errorf("pipeline page lacks %q", want)
-		}
+// One days field serves every inbox tool, and the bounces answer reuses it.
+func TestInboxToolsShareOneDaysField(t *testing.T) {
+	body := do(t, inboxServer(t), http.MethodGet, "/todo", false).Body.String()
+	if strings.Count(body, `name="days"`) != 1 || strings.Count(body, `hx-include="#inbox-days"`) != len(inboxTools) {
+		t.Error("the tools do not share the days field")
 	}
 }
 

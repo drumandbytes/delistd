@@ -40,7 +40,7 @@ Not returned by any tool: SMTP and IMAP passwords, browser cookies, and values t
 - Do your first send yourself, in the web UI. The review page exists only there; the command line prints a notice and asks nothing.
 - Set `options.dry_run: true` while you learn the workflow. `send_email` then reports `outcome: dry_run` and sends nothing. For the strongest setting use `options.send_mode: manual`: the MCP server declines to send (`reason: manual_send`) and you send each letter yourself (`delistd draft`, then `delistd mark-sent`).
 - Keep `options.daily_send_limit` low (for example 10) until you trust the workflow. The default is 450.
-- Review every batch preview yourself, and approve it yourself: on the Automation page or with `delistd mcp approve <id>` in a terminal you typed into. Never ask the assistant to approve.
+- Review every batch preview yourself, and approve it yourself: on the To do page or with `delistd mcp approve <id>` in a terminal you typed into. Never ask the assistant to approve.
 - Keep your client's per-tool approval on for `begin_batch`, `retry_action`, `send_email` and `browser_action` ([examples/codex-mcp.toml](../examples/codex-mcp.toml) shows the Codex form).
 - Do not give a hosted model your `config.yaml`, your app password or `history.db`, and do not paste them into a chat. If it needs context, paste the reply text, with your details removed where you can.
 - One automation workflow at a time. Do not send from the web UI or another terminal while an agent batch is open.

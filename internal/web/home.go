@@ -61,13 +61,16 @@ func (s *Server) countHome(cfg *config.Config, profileID string) homeCounts {
 // homeTask is one line of the "needs you" card.
 type homeTask struct{ Broker, What, Action, Href string }
 
-func homeTasks(a history.ActionItems, limit int) []homeTask {
+func homeTasks(a history.ActionItems, batches, limit int) []homeTask {
 	var out []homeTask
+	for range batches { // first: an approval request expires
+		out = append(out, homeTask{"AI agent", "Prepared a batch for you to approve", "Review", "/todo"})
+	}
 	for _, r := range a.Confirms {
-		out = append(out, homeTask{r.BrokerName, "Sent a link you have to open", "Open task", "/tasks#confirm-" + r.BrokerID})
+		out = append(out, homeTask{r.BrokerName, "Sent a link you have to open", "Open task", "/todo#confirm-" + r.BrokerID})
 	}
 	for _, f := range a.Forms {
-		out = append(out, homeTask{f.BrokerName, "Wants its own form filled in", "Open task", "/tasks#form-" + f.BrokerID})
+		out = append(out, homeTask{f.BrokerName, "Wants its own form filled in", "Open task", "/todo#form-" + f.BrokerID})
 	}
 	for _, t := range a.Tasks {
 		what := "Wants its own form filled in"
@@ -86,7 +89,7 @@ func homeTasks(a history.ActionItems, limit int) []homeTask {
 		if r.ResponseType == "rejected" {
 			what = "Refused your request"
 		}
-		out = append(out, homeTask{r.BrokerName, what, "Read reply", fmt.Sprintf("/pipeline/responses/%d", r.ID)})
+		out = append(out, homeTask{r.BrokerName, what, "Read reply", replyPath(r.ID)})
 	}
 	return out[:min(limit, len(out))]
 }
@@ -155,7 +158,7 @@ func (s *Server) handleHome(w http.ResponseWriter, r *http.Request) {
 
 	data := map[string]any{
 		"Title": "Home", "Profile": active.Profile,
-		"Counts": counts, "Silent": pipe.Waiting(), "Tasks": homeTasks(actions, homeTodo), "TaskCount": pipe.PendingTasks,
+		"Counts": counts, "Silent": pipe.Waiting(), "Tasks": homeTasks(actions, pipe.PendingTasks-actions.Total(), homeTodo), "TaskCount": pipe.PendingTasks,
 		"Manual": cfg.IsManualSend(), "Automation": s.inAppScheduling() || s.osInstalled(), "DryRun": cfg.Options.DryRun, "Inbox": s.inboxConfigured(r),
 		"Latest": s.latest(active.ID, 5), "BatchSize": firstBatchSize,
 	}
@@ -195,11 +198,11 @@ func (s *Server) standing(profileID string, c homeCounts, pipe PipelineStats) []
 	}
 	rows := []ledgerRow{
 		{ready, "Ready to send", "", c.Ready},
-		{"/pipeline?status=awaiting_response", "Waiting for a reply", "", pipe.Waiting()},
-		{"/tasks", "Needs you", "", pipe.PendingTasks},
-		{"/pipeline?status=confirmed", "Confirmed removal", "", pipe.Confirmed},
-		{"/pipeline?status=no_data_held", "Holds nothing about you", "", pipe.NoData},
-		{"/pipeline?status=rejected", "Refused", "", pipe.Rejected},
+		{"/brokers/requests?status=awaiting_response", "Waiting for a reply", "", pipe.Waiting()},
+		{"/todo", "Needs you", "", pipe.PendingTasks},
+		{"/brokers/requests?status=confirmed", "Confirmed removal", "", pipe.Confirmed},
+		{"/brokers/requests?status=no_data_held", "Holds nothing about you", "", pipe.NoData},
+		{"/brokers/requests?status=rejected", "Refused", "", pipe.Rejected},
 	}
 	again, gone := s.listingCounts(profileID) // the person's own marks
 	for _, r := range []ledgerRow{

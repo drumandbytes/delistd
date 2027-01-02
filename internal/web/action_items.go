@@ -9,7 +9,7 @@ import (
 	"github.com/drumandbytes/delistd/internal/history"
 )
 
-// The "Needs you" page lists several kinds of work in one list. They are
+// The To do page lists several kinds of work in one list. They are
 // turned into the same shape here so the template draws every row the same way.
 
 const timeFormat = "Jan 2, 2006 3:04 PM"
@@ -37,6 +37,7 @@ type actionItem struct {
 	Type    string // what the filter buttons match: form, captcha, confirmation, review ...
 	Status  string // "completed" rows are hidden until that filter is chosen
 	Title   string
+	Href    string // where the title leads: the task or the reply behind the row
 	Chips   []chip
 	Aside   string
 	Lines   []itemLine
@@ -84,9 +85,17 @@ func taskChip(t history.TaskType) chip {
 	return chip{"chip chip-neutral", string(t)}
 }
 
+// replyPath is the page of one reply, or nothing without a reply.
+func replyPath(id int64) string {
+	if id == 0 {
+		return ""
+	}
+	return fmt.Sprintf("/pipeline/responses/%d", id)
+}
+
 func formItem(f history.FormWithStatus) actionItem {
 	return actionItem{
-		ID: "form-" + f.BrokerID, Type: "form", Status: "pending", Title: f.BrokerName,
+		ID: "form-" + f.BrokerID, Type: "form", Status: "pending", Title: f.BrokerName, Href: replyPath(f.ResponseID),
 		Chips: []chip{{chipInfo, "Form"}},
 		Lines: []itemLine{
 			{lineSubj, f.EmailSubject, ""},
@@ -94,8 +103,8 @@ func formItem(f history.FormWithStatus) actionItem {
 			{lineMuted, "Detected " + f.DetectedAt.Format(timeFormat), ""},
 		},
 		Actions: []itemAction{
-			{Label: "Open Form", Class: btnSmall + " btn-secondary", Icon: "external-link", Href: f.FormURL, External: true},
-			{Label: "Done", Class: btnSmall + " btn-primary", Icon: "check", Post: "/forms/" + f.BrokerID + "/complete", Confirm: "Mark this form as complete?"},
+			{Label: "Open Form", Class: btnSmall + " btn-primary", Icon: "external-link", Href: f.FormURL, External: true},
+			{Label: "Done", Class: btnSmall + " btn-secondary", Icon: "check", Post: "/forms/" + f.BrokerID + "/complete", Confirm: "Mark this form as complete?"},
 			{Aria: "Skip", Class: "btn btn-ghost text-xs px-2 py-1.5", Icon: "chevron-double-right", Post: "/forms/" + f.BrokerID + "/skip", Confirm: "Skip this item?"},
 		},
 	}
@@ -103,7 +112,7 @@ func formItem(f history.FormWithStatus) actionItem {
 
 func confirmItem(r history.BrokerResponse) actionItem {
 	return actionItem{
-		ID: "confirm-" + r.BrokerID, Type: "confirmation", Status: "pending", Title: r.BrokerName,
+		ID: "confirm-" + r.BrokerID, Type: "confirmation", Status: "pending", Title: r.BrokerName, Href: replyPath(r.ID),
 		Chips: []chip{{chipInfo, "Confirmation"}},
 		Lines: []itemLine{
 			{lineSubj, r.EmailSubject, ""},
@@ -111,8 +120,8 @@ func confirmItem(r history.BrokerResponse) actionItem {
 			{lineMuted, "Received " + r.ReceivedAt.Format(timeFormat), ""},
 		},
 		Actions: []itemAction{
-			{Label: "Open", Class: btnSmall + " btn-secondary", Icon: "external-link", Href: r.ConfirmURL, External: true},
-			{Label: "Done", Class: btnSmall + " btn-primary", Icon: "check", Post: "/forms/" + r.BrokerID + "/complete", Confirm: "Mark this task as complete?"},
+			{Label: "Open", Class: btnSmall + " btn-primary", Icon: "external-link", Href: r.ConfirmURL, External: true},
+			{Label: "Done", Class: btnSmall + " btn-secondary", Icon: "check", Post: "/forms/" + r.BrokerID + "/complete", Confirm: "Mark this task as complete?"},
 			{Aria: "Skip", Class: "btn btn-ghost text-xs px-2 py-1.5", Icon: "chevron-double-right", Post: "/forms/" + r.BrokerID + "/skip", Confirm: "Skip this item?"},
 		},
 	}
@@ -120,7 +129,7 @@ func confirmItem(r history.BrokerResponse) actionItem {
 
 func taskItem(t history.PendingTask) actionItem {
 	it := actionItem{
-		Type: taskFilterType(t.TaskType), Status: t.Status, Title: t.BrokerName,
+		Type: taskFilterType(t.TaskType), Status: t.Status, Title: t.BrokerName, Href: fmt.Sprintf("/tasks/%d", t.ID),
 		Chips: []chip{taskChip(t.TaskType)}, Aside: t.ActorLabel(),
 	}
 	if t.NeedsReview() {
@@ -138,16 +147,18 @@ func taskItem(t history.PendingTask) actionItem {
 	case t.TaskType == history.TaskCaptcha:
 		it.Actions = append(it.Actions, itemAction{Label: "Open Helper", Class: btnSmall + " btn-primary", Icon: "external-link", Href: fmt.Sprintf("/tasks/%d/helper", t.ID)})
 	case t.FormURL != "":
-		it.Actions = append(it.Actions, itemAction{Label: "Open", Class: btnSmall + " btn-secondary", Icon: "external-link", Href: t.FormURL, External: true})
+		it.Actions = append(it.Actions, itemAction{Label: "Open", Class: btnSmall + " btn-primary", Icon: "external-link", Href: t.FormURL, External: true})
+	default:
+		it.Actions = append(it.Actions, itemAction{Label: "Review", Class: btnSmall + " btn-primary", Icon: "eye", Href: it.Href})
 	}
-	it.Actions = append(it.Actions, itemAction{Label: "Done", Class: btnSmall + " btn-primary", Icon: "check",
+	it.Actions = append(it.Actions, itemAction{Label: "Done", Class: btnSmall + " btn-secondary", Icon: "check",
 		Post: fmt.Sprintf("/tasks/%d/complete", t.ID), Confirm: "Mark this task as complete?"})
 	return it
 }
 
 func reviewItem(r history.BrokerResponse) actionItem {
 	return actionItem{
-		Type: "review", Status: "pending", Title: r.BrokerName,
+		Type: "review", Status: "pending", Title: r.BrokerName, Href: replyPath(r.ID),
 		Chips: []chip{{chipWarn, "Needs Review"}},
 		Lines: []itemLine{
 			{lineSubj, r.EmailSubject, ""},
@@ -155,8 +166,8 @@ func reviewItem(r history.BrokerResponse) actionItem {
 			{lineMuted, "Received " + r.ReceivedAt.Format(timeFormat), ""},
 		},
 		Actions: []itemAction{
-			{Label: "Review", Class: btnSmall + " btn-secondary", Icon: "eye", Href: fmt.Sprintf("/pipeline/responses/%d", r.ID)},
-			{Label: "Done", Class: btnSmall + " btn-primary", Icon: "check", Post: fmt.Sprintf("/api/pipeline/responses/%d/reviewed", r.ID), Confirm: "Mark this as reviewed?"},
+			{Label: "Review", Class: btnSmall + " btn-primary", Icon: "eye", Href: replyPath(r.ID)},
+			{Label: "Done", Class: btnSmall + " btn-secondary", Icon: "check", Post: fmt.Sprintf("/api/pipeline/responses/%d/reviewed", r.ID), Confirm: "Mark this as reviewed?"},
 		},
 	}
 }

@@ -78,10 +78,10 @@ func TestTasksPageRefreshesAfterRowAction(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	page := do(t, s, http.MethodGet, "/tasks", false).Body.String()
+	page := do(t, s, http.MethodGet, "/todo", false).Body.String()
 	for _, want := range []string{`id="tasks-live"`, `hx-trigger="tasks-changed from:body"`, `hx-select="#tasks-live"`, `data-filter-set="form"`} {
 		if !strings.Contains(page, want) {
-			t.Errorf("/tasks lacks %s", want)
+			t.Errorf("/todo lacks %s", want)
 		}
 	}
 	if strings.Contains(page, `id="empty-state"`) {
@@ -94,7 +94,7 @@ func TestTasksPageRefreshesAfterRowAction(t *testing.T) {
 	}
 
 	// what the triggered refetch returns
-	page = do(t, s, http.MethodGet, "/tasks", true).Body.String()
+	page = do(t, s, http.MethodGet, "/todo", true).Body.String()
 	if !strings.Contains(page, `id="empty-state"`) || !strings.Contains(page, "All caught up") {
 		t.Error("refetched page lacks the empty state")
 	}

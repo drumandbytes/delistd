@@ -36,13 +36,13 @@ and enforces that batch's scope afterward.
 
 Batches and retries are approved in Delistd, not in the MCP client. `begin_batch`
 and `retry_action` only work after a person approves the preview, or the retry,
-on the Automation page of the web UI or with `delistd mcp approve <id>` in a
+on the To do page of the web UI or with `delistd mcp approve <id>` in a
 terminal. A client that auto-approves every tool therefore cannot start a batch
 or release a retry by itself.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumandbytes/delistd/main/.github/images/automation-approvals-dark.webp">
-  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/.github/images/automation-approvals-light.webp" alt="The Automation approvals page showing a pending batch with the profile fields, opt-out forms and emails the agent may use" width="800">
+  <img src="https://raw.githubusercontent.com/drumandbytes/delistd/main/.github/images/automation-approvals-light.webp" alt="The To do page showing a pending batch with the profile fields, opt-out forms and emails the agent may use" width="800">
 </picture>
 
 The separation has limits: `delistd mcp approve` refuses to run without a
@@ -99,7 +99,7 @@ Ask **“Handle my pending removal tasks.”** The agent should:
 2. Prepare explicit task IDs, and explicit broker IDs only when you also want
    new removal emails. Show you the profile fields, destinations, and email
    drafts returned by `prepare_batch`.
-3. Ask the user to approve that preview. They approve it on the Automation page
+3. Ask the user to approve that preview. They approve it on the To do page
    in the web UI, or with `delistd mcp approve <id>` (the `batch_id` from `prepare_batch`), and you then call
    `begin_batch`. Each approval starts one batch, expires after 15 minutes, and
    covers only those tasks and email recipients in that profile. `delistd mcp
@@ -167,8 +167,8 @@ Submitting completes the task. It does not remove any data. An email send means
 SMTP accepted a message. A form receipt means the request was accepted. Existing
 pipeline records move to **Awaiting response** after form acceptance, never automatically to
 **Confirmed** from a form click. The existing reply classifier still handles
-brokers' later confirmation emails. Form-only work is visible in Tasks even
-when there is no previous email record in Pipeline.
+brokers' later confirmation emails. Form-only work is visible in To do even
+when there is no previous email record.
 
 The action journal is written before a click, confirmation GET, or email send.
 If the process crashes or the result is uncertain, the agent must inspect the

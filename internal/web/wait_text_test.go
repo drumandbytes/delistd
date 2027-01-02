@@ -19,7 +19,6 @@ func TestWaitTimesInTemplatesMatchTheRules(t *testing.T) {
 	days := func(d time.Duration) string { return fmt.Sprintf("%d days", int(d.Hours()/24)) }
 	awaiting, recheck := days(history.AwaitingWait), days(history.ConfirmedRecheck)
 	for file, want := range map[string][]string{
-		"pipeline.html":       {"same broker again within " + awaiting},
 		"setup/complete.html": {"same broker again within " + awaiting},
 		"brokers/email.html":  {"skipped for " + awaiting},
 		"history.html":        {"not emailed again for " + awaiting, "the wait is " + recheck + " by default"},

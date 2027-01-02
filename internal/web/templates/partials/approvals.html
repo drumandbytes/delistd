@@ -1,20 +1,15 @@
 {{- /* Copyright the Delistd contributors. SPDX-License-Identifier: MIT */ -}}
-{{define "content"}}
-<div class="fade-in-up space-y-6">
+<div class="space-y-4">
     <div>
-        <h1 class="font-bold font-display text-2xl text-primary">Automation approvals</h1>
-        <p class="lede" data-t>An AI agent prepared these batches. Nothing is sent or opened until you approve one here, or run <code>delistd mcp approve &lt;id&gt;</code>. Each approval works once, for 15 minutes.</p>
+        <h2 class="font-display font-semibold text-lg text-primary">Automation approvals</h2>
+        <p class="note" data-t>An AI agent prepared these batches. Nothing is sent or opened until you approve one here, or run <code>delistd mcp approve &lt;id&gt;</code>. Each approval works once, for 15 minutes.</p>
     </div>
 
-    {{if not .Previews}}
-    <div class="card p-6"><p class="text-secondary">No batches are waiting for approval.</p></div>
-    {{end}}
-
-    {{range .Previews}}
+    {{range .}}
     <section class="card p-6 space-y-4">
         <div class="flex flex-wrap gap-4 items-center justify-between">
             <div>
-                <h2 class="font-semibold text-lg text-primary">Batch {{.PlanID}}</h2>
+                <h3 class="font-semibold text-lg text-primary">Batch {{.PlanID}}</h3>
                 <p class="note-xs">Profile: {{.ProfileID}}</p>
             </div>
             <form action="/automation/approve" method="POST">
@@ -27,7 +22,7 @@
 
         {{if .ProfileFields}}
         <div>
-            <h3 class="font-semibold text-primary text-sm">Profile fields the agent may use</h3>
+            <h4 class="font-semibold text-primary text-sm">Profile fields the agent may use</h4>
             <ul class="mt-1 text-secondary text-sm">
                 {{range $k, $v := .ProfileFields}}{{if $v}}<li>{{$k}}: {{$v}}</li>{{end}}{{end}}
             </ul>
@@ -36,7 +31,7 @@
 
         {{if .Tasks}}
         <div>
-            <h3 class="font-semibold text-primary text-sm">Opt-out forms</h3>
+            <h4 class="font-semibold text-primary text-sm">Opt-out forms</h4>
             <ul class="mt-1 text-secondary text-sm">
                 {{range .Tasks}}<li>{{.BrokerName}} ({{.Kind}}): <span class="break-all">{{.URL}}</span></li>{{end}}
             </ul>
@@ -45,7 +40,7 @@
 
         {{if .Emails}}
         <div>
-            <h3 class="font-semibold text-primary text-sm">Emails to send</h3>
+            <h4 class="font-semibold text-primary text-sm">Emails to send</h4>
             {{range .Emails}}
             <div class="bg-surface mt-2 p-3 rounded-lg">
                 <p class="text-primary text-sm">To: {{.To}} <span class="text-muted">from {{.From}}</span></p>
@@ -58,6 +53,3 @@
     </section>
     {{end}}
 </div>
-{{end}}
-
-{{template "layout" .}}

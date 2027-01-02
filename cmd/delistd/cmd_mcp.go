@@ -23,7 +23,7 @@ func mcpCmd() *cobra.Command {
 	var chromePath string
 	cmd := &cobra.Command{
 		Use: "mcp", Short: "Expose Delistd tasks to a local AI agent over MCP",
-		Long: "Start a local MCP server using the same configuration and history as the web UI.\nBatches and retries start only after you approve them: on the Automation page in the web UI, or with `delistd mcp approve <id>` in a terminal.\nChrome/Chromium is required for browser actions. Use --demo to try fake local forms.",
+		Long: "Start a local MCP server using the same configuration and history as the web UI.\nBatches and retries start only after you approve them: on the To do page in the web UI, or with `delistd mcp approve <id>` in a terminal.\nChrome/Chromium is required for browser actions. Use --demo to try fake local forms.",
 		RunE: func(cmd *cobra.Command, _ []string) error {
 			mcpserver.Version = version
 			ctx, stop := signal.NotifyContext(cmd.Context(), syscall.SIGINT, syscall.SIGTERM)
@@ -74,7 +74,7 @@ func mcpApproveCmd() *cobra.Command {
 		RunE: func(cmd *cobra.Command, args []string) error {
 			// an agent with a shell runs commands without a terminal
 			if !stdinIsTerminal() {
-				return fmt.Errorf("approve must be run by a person in a terminal; use the Automation page in the web UI otherwise")
+				return fmt.Errorf("approve must be run by a person in a terminal; use the To do page in the web UI otherwise")
 			}
 			store, err := openHistoryStore(history.DBPathFor(resolveConfigPath()))
 			if err != nil {

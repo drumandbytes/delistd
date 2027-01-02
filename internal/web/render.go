@@ -12,7 +12,6 @@ import (
 	"io/fs"
 	"net/http"
 	"net/url"
-	"slices"
 	"strings"
 	"sync"
 	"time"
@@ -162,7 +161,7 @@ func (s *Server) renderPartial(w http.ResponseWriter, name string, data any) {
 func (s *Server) renderWithCSRF(w http.ResponseWriter, r *http.Request, name string, data map[string]interface{}) {
 	// the CSRF check is Sec-Fetch-Site based and uses no tokens; the keys stay
 	// so a template mentioning {{.CSRFField}} still renders
-	data["Nav"] = navItems
+	accounts, todo := true, 0
 	data["CSRFField"] = template.HTML("")
 
 	// always set, even before any config exists (the first /setup visit):
@@ -182,12 +181,18 @@ func (s *Server) renderWithCSRF(w http.ResponseWriter, r *http.Request, name str
 		data["Profiles"] = cfg.GetProfiles()
 		data["ActiveProfile"] = s.activeProfile(r)
 		data["LawNotice"] = lawNoticeFor(cfg, s.activeProfile(r))
-		if !cfg.Social.On() {
-			data["Nav"] = slices.DeleteFunc(slices.Clone(navItems), func(n struct{ Href, Label, Title string }) bool { return n.Href == "/accounts" })
+		accounts = cfg.Social.On()
+		if s.historyStore != nil && cfg.HasProfile() {
+			if actions, err := s.historyStore.GetActionItems(s.activeProfile(r).ID); err == nil {
+				batches, _ := s.approvals()
+				todo = actions.Total() + len(batches)
+			}
 		}
 		// one-time question after an upgrade; not on the pages that run before there is a config
 		data["SocialPrompt"] = !cfg.Social.Asked() && !strings.HasPrefix(r.URL.Path, "/setup") && r.URL.Path != "/unlock" && len(cfg.GetProfiles()) > 0
 	}
+
+	data["Nav"], data["SubNav"], data["TodoCount"] = navFor(r.URL.Path, accounts), subNavFor(r.URL.Path), todo
 
 	t, ok := s.templates[name]
 	if !ok {
@@ -213,15 +218,4 @@ func returnPath(u *url.URL) string {
 		return u.EscapedPath()
 	}
 	return u.EscapedPath() + "?" + keep.Encode()
-}
-
-// navItems are the main navigation links. Title is the page title that marks
-// a link as the current one.
-var navItems = []struct{ Href, Label, Title string }{
-	{"/", "Home", "Home"},
-	{"/brokers", "Brokers", "Data Brokers"},
-	{"/pipeline", "Pipeline", "Pipeline"},
-	{"/history", "History", "History"},
-	{"/accounts", "Accounts", "Accounts"},
-	{"/settings", "Settings", "Settings"},
 }

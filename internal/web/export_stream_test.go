@@ -38,7 +38,7 @@ func TestHistoryPageRendersNoLetters(t *testing.T) {
 		}
 	}
 	s.tmplEngine = nil // rendering a letter would crash
-	if body := getPage(t, s, "/history").Body.String(); !strings.Contains(body, `name="broker" value="spokeo" checked`) {
+	if body := getPage(t, s, "/brokers/history").Body.String(); !strings.Contains(body, `name="broker" value="spokeo" checked`) {
 		t.Error("an overdue broker is not ticked in the complaint form")
 	}
 }

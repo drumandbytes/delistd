@@ -217,7 +217,7 @@ func TestUILanguage(t *testing.T) {
 	s := parityServer(t)
 	router := s.setupRouter()
 	get := func(accept, cookie string) string {
-		req := loopbackRequest(http.MethodGet, "/history", nil)
+		req := loopbackRequest(http.MethodGet, "/brokers/history", nil)
 		if accept != "" {
 			req.Header.Set("Accept-Language", accept)
 		}
@@ -248,7 +248,7 @@ func TestUILanguage(t *testing.T) {
 	}
 
 	rec := httptest.NewRecorder()
-	form := url.Values{"lang": {"es"}, "redirect": {"/history"}}
+	form := url.Values{"lang": {"es"}, "redirect": {"/brokers/history"}}
 	req := loopbackRequest(http.MethodPost, "/api/lang", strings.NewReader(form.Encode()))
 	req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
 	router.ServeHTTP(rec, req)
@@ -272,11 +272,11 @@ func TestLawNoticeBanner(t *testing.T) {
 	router := s.setupRouter()
 	page := func() string {
 		rec := httptest.NewRecorder()
-		router.ServeHTTP(rec, loopbackRequest(http.MethodGet, "/history", nil))
+		router.ServeHTTP(rec, loopbackRequest(http.MethodGet, "/brokers/history", nil))
 		return rec.Body.String()
 	}
 	ack := func(extra url.Values) {
-		form := url.Values{"id": {"law-lgpd"}, "redirect": {"/history"}}
+		form := url.Values{"id": {"law-lgpd"}, "redirect": {"/brokers/history"}}
 		for k, v := range extra {
 			form[k] = v
 		}

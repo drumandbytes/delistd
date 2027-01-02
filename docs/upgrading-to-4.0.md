@@ -14,6 +14,18 @@ delistd config set options.b2b true
 
 Or tick "Include companies that hold work contact details" in Settings. Requests already sent stay in your history, and replies to them are still read.
 
+## A shorter menu
+
+The web UI's menu is now Home, To do, Brokers, Accounts and Settings. Old addresses redirect, so bookmarks keep working.
+
+| 3.x | 4.0 |
+|---|---|
+| Tasks, Forms, Pipeline's Action Required, Automation approvals | To do |
+| Pipeline's Responses | To do → Replies |
+| Pipeline's Scan Inbox, Reclassify, Check bounces, Unmatched replies | To do → Inbox tools |
+| Pipeline's request list | Brokers → Requests |
+| History | Brokers → History |
+
 ## A copy of each email
 
 New and off by default: `options.bcc_self` also sends each email to your own address. While it is on, the daily limit is halved. See [email-providers.md](email-providers.md#a-copy-of-each-email).

@@ -49,7 +49,7 @@ func (s *Server) handleAPIBounces(w http.ResponseWriter, r *http.Request) {
 	}
 	if len(dead)+len(unverified) > 0 {
 		b.WriteString(`<p class="mt-3 text-sm">Clearing keeps the broker and its other details and notes the old address; use Brokers, "no email" to find them afterwards.</p>
-			<button class="btn btn-primary mt-2" hx-post="/api/inbox/bounces/clear" hx-include="#bounce-days, [name=confirm]" hx-target="#scan-result" hx-swap="innerHTML">Clear the dead and confirmed addresses</button>`)
+			<button class="btn btn-primary mt-2" hx-post="/api/inbox/bounces/clear" hx-include="#inbox-days, [name=confirm]" hx-target="#scan-result" hx-swap="innerHTML">Clear the dead and confirmed addresses</button>`)
 	}
 	skipped := 0
 	for _, it := range rep.Items {

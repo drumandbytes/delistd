@@ -41,7 +41,7 @@ func pageStrings(t *testing.T) []string {
 		}
 		for _, str := range i18n.Strings(rec.Body.Bytes()) {
 			// seeded test data, not interface text
-			if skipKey(str) || strings.Contains(str, "Broker {}") || strings.Contains(str, "unknown reply body") || !regexp.MustCompile(`\p{L}{2}`).MatchString(str) {
+			if skipKey(str) || strings.Contains(str, "Broker {}") || strings.Contains(str, " reply body") || !regexp.MustCompile(`\p{L}{2}`).MatchString(str) {
 				continue
 			}
 			seen[str] = true
@@ -128,11 +128,12 @@ func goFragments() []string {
 	for _, r := range []string{history.HeldNoResults, history.HeldUnknownServer, history.HeldUnknownServer + "{}", history.HeldICloudOrder, history.HeldNotPassed} {
 		out = append(out, "<dd>"+history.HeldText(r)+"</dd>")
 	}
-	for _, a := range inboxActions {
-		out = append(out, "<p>"+a.Label+"</p><p>"+a.Tip+"</p>")
+	// filter buttons and Home lines that depend on what waits
+	for _, k := range []string{"All", "Forms", "CAPTCHA", "Confirmation", "Needs Review", "Completed", "AI agent", "Prepared a batch for you to approve", "Unable to load this list. Please try again."} {
+		out = append(out, "<p>"+k+"</p>")
 	}
-	for _, st := range pipelineSteps {
-		out = append(out, "<span data-t><strong>"+string(st.Lead)+"</strong>"+string(st.Rest)+"</span>")
+	for _, a := range inboxTools {
+		out = append(out, "<p>"+a.Label+"</p><p>"+a.Tip+"</p>")
 	}
 	return out
 }

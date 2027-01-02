@@ -28,5 +28,5 @@ site=http://localhost:4000 ui=http://localhost:3999 fresh=http://localhost:3997
 node "$root/scripts/a11y/scan.mjs" "$chrome" \
   $site/ $site/brokers/ $site/guides/ $site/docs/ $site/docs/mcp/ $site/authorities/ $site/privacy/ $site/compare/ \
   $site/de/ $site/de/brokers/ $site/de/brokers/acxiom/ $site/ja/brokers/acxiom/ $site/ar/ $site/ar/brokers/ $site/ar/brokers/acxiom/ \
-  $ui/ $ui/brokers $ui/send $ui/pipeline "$ui/pipeline?view=actions" $ui/history $ui/tasks $ui/settings $ui/automation \
+  $ui/ $ui/brokers $ui/send $ui/brokers/requests $ui/brokers/history $ui/todo $ui/todo/replies $ui/settings \
   $ui/accounts $ui/accounts/facebook/email $ui/brokers/spokeo/email $ui/pipeline/responses/1 $fresh/setup $fresh/setup/profile

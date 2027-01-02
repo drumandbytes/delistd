@@ -40,7 +40,7 @@ func TestTasksPageRefreshesInRealBrowser(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	run(chromedp.Navigate(srv.URL+"/tasks"), chromedp.WaitVisible(`#items-list button[hx-post]`))
+	run(chromedp.Navigate(srv.URL+"/todo"), chromedp.WaitVisible(`#items-list button[hx-post]`))
 	before, err := chromedp.Run(ctx, chromedp.Evaluate[bool](`document.getElementById('empty-state') !== null`))
 	if err != nil || before {
 		t.Fatalf("empty state before the action: %v %v", before, err)
@@ -89,13 +89,12 @@ func TestTasksShowMoreInRealBrowser(t *testing.T) {
 	pick := func(filter string) string {
 		return `document.querySelector('.filter-btn[data-filter="` + filter + `"]').click(), ` + state
 	}
-	if err := chromedp.Do(ctx, chromedp.Navigate(srv.URL+"/tasks"), chromedp.WaitVisible(`#more-items button`)); err != nil {
+	if err := chromedp.Do(ctx, chromedp.Navigate(srv.URL+"/todo"), chromedp.WaitVisible(`#more-items button`)); err != nil {
 		t.Fatal(err)
 	}
 	for _, c := range []struct{ name, js, want string }{
 		{"all", state, "50,true,true"},
 		{"form", pick("form"), "0,true,false"},
-		{"completed", pick("completed"), "0,false,false"},
 		{"captcha", pick("captcha"), "50,false,true"},
 	} {
 		if got, err := chromedp.Run(ctx, chromedp.Evaluate[string](c.js)); err != nil || got != c.want {

@@ -1,4 +1,4 @@
-# Configuration, brokers and the Pipeline
+# Configuration, brokers and the To do page
 
 ## Configuration
 
@@ -119,6 +119,8 @@ The broker database (`data/brokers.yaml`) is compiled into the binary; `delistd 
 
 `--broker`, `--region`, `--category` and `--exclude` repeat or take commas. `--status eligible` (the default) skips brokers still inside their resend wait (31 days without a reply, 180 once confirmed or no data held, 25 after a bounce); `never`, `failed` and `all` select by history. The web Brokers page has the same filters.
 
-## The Pipeline
+## The To do page
 
-The Pipeline page (or `delistd pipeline`) lists what needs attention. Select a status card to see its requests or actions. **Responses** filters by response type and searches broker names, subjects and saved email bodies; **Action Required** also searches task notes. Filters live in the URL, so refresh and back/forward keep them. Clear "no records for you" replies show as **No data held**.
+The To do page (or `delistd pipeline tasks`) lists what needs you: forms, confirmation links, CAPTCHAs, replies to review and batches an AI agent prepared. The number in the menu is how many wait. Its **Replies** tab lists every reply, with a filter by type and a search over broker names, subjects and saved email bodies. **Inbox tools** at the bottom of the page scans your inbox, reads saved replies again, checks for bounces and finds replies that match no broker.
+
+Where each request stands is under Brokers → **Requests**, and everything ever sent is under Brokers → **History**. Filters live in the URL, so refresh and back/forward keep them. Clear "no records for you" replies show as **No data held**.

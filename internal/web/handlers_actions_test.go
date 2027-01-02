@@ -92,7 +92,7 @@ func TestFormCompleteAndSkip(t *testing.T) {
 			if hx && (rec.Code != http.StatusOK || rec.Header().Get("HX-Trigger") != "tasks-changed") {
 				t.Errorf("%s hx: %d %q", c.action, rec.Code, rec.Header().Get("HX-Trigger"))
 			}
-			if !hx && (rec.Code != http.StatusFound || rec.Header().Get("Location") != "/tasks") {
+			if !hx && (rec.Code != http.StatusFound || rec.Header().Get("Location") != "/todo") {
 				t.Errorf("%s: %d %q", c.action, rec.Code, rec.Header().Get("Location"))
 			}
 			recs, _ := s.historyStore.GetAllRequests("default")
@@ -215,7 +215,7 @@ func TestResponseReviewNotFound(t *testing.T) {
 		t.Fatal(err)
 	}
 	rec := do(t, s, http.MethodPost, fmt.Sprintf("/api/pipeline/responses/%d/reviewed", resp.ID), false)
-	if rec.Code != http.StatusFound || rec.Header().Get("Location") != "/tasks" {
+	if rec.Code != http.StatusFound || rec.Header().Get("Location") != "/todo" {
 		t.Errorf("non-htmx reviewed: %d %q", rec.Code, rec.Header().Get("Location"))
 	}
 }
@@ -225,8 +225,8 @@ func TestSwitchProfile(t *testing.T) {
 	cases := []struct {
 		id, redirect, wantCookie, wantLoc string
 	}{
-		{"spouse", "/history", "spouse", "/history"},
-		{"ghost", "/history", "", "/history"},
+		{"spouse", "/brokers/history", "spouse", "/brokers/history"},
+		{"ghost", "/brokers/history", "", "/brokers/history"},
 		{"spouse", "//evil.example", "spouse", "/"},
 		{"spouse", "https://evil.example", "spouse", "/"},
 		{"spouse", "", "spouse", "/"},

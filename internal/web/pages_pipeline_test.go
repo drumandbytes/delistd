@@ -14,7 +14,7 @@ import (
 )
 
 func TestPagesRedirectToSetupWithoutProfile(t *testing.T) {
-	for _, target := range []string{"/tasks", "/pipeline"} {
+	for _, target := range []string{"/todo", "/todo/replies", "/brokers/requests"} {
 		rec := do(t, newTestServer(t, &config.Config{}), http.MethodGet, target, false)
 		if rec.Code != http.StatusFound || rec.Header().Get("Location") != "/setup" {
 			t.Errorf("%s: %d %q", target, rec.Code, rec.Header().Get("Location"))
@@ -60,10 +60,10 @@ func TestPipelineNilStoreAndPageClamp(t *testing.T) {
 	if _, _, err := s.loadPipelineStats("default"); err == nil {
 		t.Error("loadPipelineStats without a db returned no error")
 	}
-	if _, err := s.pipelineResults("default", pipelineFilter{Page: 1}, PipelineStats{}, history.ActionItems{}); err == nil {
+	if _, err := s.pipelineResults("default", pipelineFilter{Page: 1}); err == nil {
 		t.Error("pipelineResults without a db returned no error")
 	}
-	rec := do(t, smokeServer(t), http.MethodGet, "/pipeline?page=99", false)
+	rec := do(t, smokeServer(t), http.MethodGet, "/todo/replies?page=99", false)
 	if rec.Code != http.StatusOK || strings.Contains(rec.Body.String(), "Unable to load") {
 		t.Errorf("out-of-range page: %d", rec.Code)
 	}
@@ -89,13 +89,13 @@ func TestNavHidesAccountsWhenChecklistOff(t *testing.T) {
 	off := false
 	cfg.Social.Enabled = &off
 	s.config.Store(&cfg)
-	if body := do(t, s, http.MethodGet, "/tasks", false).Body.String(); strings.Contains(body, `href="/accounts"`) {
+	if body := do(t, s, http.MethodGet, "/todo", false).Body.String(); strings.Contains(body, `href="/accounts"`) {
 		t.Error("accounts link shown with the checklist off")
 	}
 	on := true
 	cfg.Social.Enabled = &on
 	s.config.Store(&cfg)
-	if body := do(t, s, http.MethodGet, "/tasks", false).Body.String(); !strings.Contains(body, `href="/accounts"`) {
+	if body := do(t, s, http.MethodGet, "/todo", false).Body.String(); !strings.Contains(body, `href="/accounts"`) {
 		t.Error("accounts link missing with the checklist on")
 	}
 }

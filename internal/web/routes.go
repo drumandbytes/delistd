@@ -71,6 +71,8 @@ func (s *Server) pageRoutes() []route {
 		{mGet, "/healthz", s.handleHealthz},
 
 		{mGet, "/brokers", s.handleBrokers},
+		{mGet, "/brokers/requests", s.pipelinePage("requests", "Requests", "The newest request to each broker and where it stands")},
+		{mGet, "/brokers/history", s.handleHistory},
 		{mGet, "/brokers/new", s.handleBrokerNew},
 		{mPost, "/brokers/new", s.handleBrokerNew},
 		{mGet, "/brokers/{brokerID}/email", s.handleBrokerEmail},
@@ -78,7 +80,6 @@ func (s *Server) pageRoutes() []route {
 		{mGet, "/send", s.handleSendReview},
 		{mPost, "/send", s.handleSend},
 
-		{mGet, "/history", s.handleHistory},
 		{mGet, "/accounts", s.handleAccounts},
 		{mPost, "/accounts/{platformID}/mark", s.handleAccountMark},
 		{mPost, "/settings/social", s.handleSettingsSocial},
@@ -105,11 +106,11 @@ func (s *Server) pageRoutes() []route {
 		{mPost, "/settings/profiles/{profileID}/edit", s.handleSettingsProfileEdit},
 		{mPost, "/settings/profiles/{profileID}/delete", s.handleSettingsProfileDelete},
 
-		{mGet, "/pipeline", s.handlePipeline},
+		{mGet, "/todo", s.handleTodo},
+		{mGet, "/todo/replies", s.pipelinePage("responses", "Replies", "Every reply Delistd has read, newest first")},
 		{mGet, "/pipeline/responses/{responseID}", s.handleResponseReview},
 		{mPost, "/pipeline/responses/{responseID}/reply-adid", long(s.handleAdIDReply)},
 		{mPost, "/pipeline/responses/{responseID}/refuse-id", long(s.handleIDRefusal)},
-		{mGet, "/automation", s.handleAutomation},
 		{mPost, "/automation/approve", s.handleAutomationApprove},
 
 		{mGet, "/handoff", s.handleHandoff},
@@ -117,15 +118,20 @@ func (s *Server) pageRoutes() []route {
 		{mPost, "/handoff/{id}/input", s.handleHandoffInput},
 		{mPost, "/handoff/{id}/file", long(s.handleHandoffFile)},
 
-		{mGet, "/tasks", s.handleTasks},
 		{mGet, "/tasks/{taskID}", s.handleTaskDetail},
 		{mGet, "/tasks/{taskID}/screenshot", s.handleTaskScreenshot},
 		{mGet, "/tasks/{taskID}/helper", s.handleTaskHelper},
 		{mPost, "/tasks/{taskID}/complete", s.handleTaskComplete},
 		{mPost, "/tasks/{taskID}/skip", s.handleTaskSkip},
-		{mGet, "/forms", s.handleForms},
 		{mPost, "/forms/{brokerID}/complete", s.handleFormComplete},
 		{mPost, "/forms/{brokerID}/skip", s.handleFormSkip},
+
+		// addresses from before 4.0
+		{mGet, "/pipeline", handlePipelineMoved},
+		{mGet, "/history", movedTo("/brokers/history")},
+		{mGet, "/tasks", movedTo("/todo")},
+		{mGet, "/forms", movedTo("/todo")},
+		{mGet, "/automation", movedTo("/todo")},
 
 		{mPost, "/oauth/start", long(s.handleOAuthStart)},
 		{mGet, "/oauth/status", s.handleOAuthStatus},

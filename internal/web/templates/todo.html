@@ -1,0 +1,124 @@
+{{- /* Copyright the Delistd contributors. SPDX-License-Identifier: MIT */ -}}
+{{define "content"}}
+<div class="fade-in-up space-y-6">
+    <div class="page-head">
+        <div>
+            <h1 class="page-title">To do</h1>
+            <p class="lede">Tasks and forms requiring your attention</p>
+        </div>
+        {{if .InboxConfigured}}
+        <button type="button" class="btn btn-secondary" hx-post="/api/inbox/scan" hx-target="#scan-result" hx-swap="innerHTML" hx-disabled-elt="this">{{icon "mail" "w-5 h-5"}}Check for replies now</button>
+        {{end}}
+    </div>
+
+    {{if not .InboxConfigured}}
+    <div class="alert alert-info">
+        <p class="text-sm" data-t>To fetch new broker responses, <a href="/settings" class="link">configure inbox monitoring in Settings</a>.</p>
+    </div>
+    {{end}}
+    <div id="scan-result" role="status"></div>
+
+    {{if .Previews}}{{template "partials/approvals.html" .Previews}}{{end}}
+
+    <!-- a row action fires tasks-changed (HX-Trigger); this region refetches itself so the
+         counts, pills and empty state follow. tasks.js keeps the chosen filter across it. -->
+    <div id="tasks-live" class="space-y-6" hx-get="/todo{{if gt .Limit .PageSize}}?limit={{.Limit}}{{end}}" hx-trigger="tasks-changed from:body" hx-select="#tasks-live" hx-select-oob="#todo-count,#todo-count-menu" hx-target="this" hx-swap="outerHTML" hx-disinherit="hx-select hx-select-oob hx-target hx-swap">
+    {{if gt (len .Filters) 1}}
+    <div class="cluster" role="group" aria-label="Filter">
+        {{range .Filters}}
+        <button type="button" class="filter-btn{{if eq .Key "all"}} active{{end}}" data-filter="{{.Key}}" data-filter-set="{{.Key}}">
+            {{if .Icon}}{{icon .Icon "w-4 h-4"}}{{end}}
+            {{.Label}}
+            <span class="num">{{.Count}}</span>
+        </button>
+        {{end}}
+    </div>
+    {{end}}
+
+    {{if .WaitingLinks}}
+    <button type="button" class="btn btn-secondary" hx-post="/api/confirm-pending" hx-target="#scan-result" hx-swap="innerHTML" hx-disabled-elt="this"
+            hx-confirm="Open every confirmation link that is still waiting? Each link is opened only on its own broker's site.">
+        {{icon "link" "w-5 h-5"}}
+        Open the waiting confirmation links
+    </button>
+    {{end}}
+
+    {{if or .Items (not .Previews)}}
+    <div class="card overflow-hidden">
+        <div id="items-list" class="divide-y">
+            {{range .Items}}
+            <div {{if .ID}}id="{{.ID}}" {{end}}class="action-item p-4 transition-colors{{if .Hidden}} hidden{{end}}"
+                 data-type="{{.Type}}" data-status="{{.Status}}">
+                <div class="flex gap-4 items-start">
+                    <div class="flex-1 min-w-0">
+                        <div class="row-tight">
+                            <h2 class="font-semibold text-primary text-sm">{{if .Href}}<a href="{{.Href}}" class="hover:underline">{{.Title}}</a>{{else}}{{.Title}}{{end}}</h2>
+                            {{range .Chips}}<span class="rounded-full {{.Class}}">{{.Text}}</span>{{end}}
+                            {{if .Aside}}<span class="note-xs">{{.Aside}}</span>{{end}}
+                        </div>
+                        {{range .Lines}}{{if .Text}}
+                        <p class="{{.Class}}">{{if .Link}}<a href="{{.Link}}" target="_blank" rel="noopener noreferrer" class="hover:underline">{{.Text}}</a>{{else}}{{.Text}}{{end}}</p>
+                        {{end}}{{end}}
+                    </div>
+                    {{if .Done}}
+                    <span class="flex font-medium gap-1 items-center text-sm text-success">{{icon "check" "w-4 h-4"}} Done</span>
+                    {{else}}
+                    <div class="flex flex-shrink-0 gap-2 items-center">
+                        {{range .Actions}}
+                        {{if .Href}}
+                        <a href="{{.Href}}" class="{{.Class}}"{{if .External}} target="_blank" rel="noopener noreferrer"{{end}}>{{icon .Icon "w-4 h-4"}} {{.Label}}</a>
+                        {{else}}
+                        <button class="{{.Class}}"{{if .Aria}} aria-label="{{.Aria}}"{{end}} hx-post="{{.Post}}" hx-target="closest .action-item" hx-swap="outerHTML" hx-confirm="{{.Confirm}}">{{icon .Icon "w-4 h-4"}} {{.Label}}</button>
+                        {{end}}
+                        {{end}}
+                    </div>
+                    {{end}}
+                </div>
+            </div>
+            {{end}}
+
+            {{if not (or .HasPending .Previews)}}
+            <div class="p-12 text-center" id="empty-state">
+                <div class="flex h-16 items-center justify-center mb-4 mx-auto rounded-full tint-success w-16">
+                    {{icon "check-circle" "w-8 h-8 text-success"}}
+                </div>
+                <h2 class="font-semibold mb-2 text-lg text-primary">All caught up!</h2>
+                <p class="text-secondary">Nothing is waiting for you right now.</p>
+            </div>
+            {{end}}
+        </div>
+        {{if .Cut}}
+        <!-- tasks.js hides this when the chosen filter has no more rows -->
+        <div id="more-items" class="border-t p-4 text-center{{if eq .Cut "completed"}} hidden{{end}}" data-more="{{.Cut}}">
+            <button type="button" class="btn btn-secondary" hx-get="/todo?limit={{add .Limit .PageSize}}" hx-select="#tasks-live" hx-target="#tasks-live" hx-swap="outerHTML">Show more</button>
+        </div>
+        {{end}}
+    </div>
+    {{end}}
+    </div>
+
+    <p class="note">Done and Skip only update this task list. They do not change the broker's request status; that follows the broker's reply, found when you scan your inbox. A form you have submitted does not by itself confirm that your data was removed.</p>
+
+    {{if .InboxConfigured}}
+    <details id="inbox-tools" class="card p-4">
+        <summary class="cursor-pointer font-medium text-secondary text-sm">Inbox tools</summary>
+        <div class="mt-4">
+            <label for="inbox-days" class="label">Days to look back</label>
+            <input type="number" id="inbox-days" name="days" class="input w-20" min="1" max="365">
+            <p class="mt-1 note">Leave it empty for the usual range: 7 days for a scan, 30 days for bounces and unmatched replies.</p>
+        </div>
+        <ul class="ledger-rows mt-4">
+            {{range .InboxTools}}
+            <li>
+                <span class="min-w-0"><span class="emph">{{.Label}}</span><span class="block note">{{.Tip}}</span></span>
+                <button type="button" id="{{.ID}}-btn" class="btn btn-secondary btn-sm flex-shrink-0" aria-label="{{.Label}}" hx-post="{{.Post}}" hx-include="#inbox-days" hx-target="#scan-result" hx-swap="innerHTML show:#scan-result:top" hx-indicator="#{{.ID}}-spinner" hx-disabled-elt="this">{{spinner (print .ID "-spinner") "w-4 h-4"}}<span>Run</span></button>
+            </li>
+            {{end}}
+        </ul>
+        <p class="mt-3 note">A reply that says your data is deleted or not held, from a sender that passes neither DMARC nor DKIM and does not answer a request Delistd sent, is saved and marked Needs review. It does not change the broker's status.</p>
+    </details>
+    {{end}}
+</div>
+
+<script src="/static/js/tasks.js"></script>
+{{end}}

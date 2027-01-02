@@ -99,8 +99,8 @@ func TestRateLimiterIsPerClient(t *testing.T) {
 func TestCurrentPathKeepsQueryOnGetAndFallsHomeOnPost(t *testing.T) {
 	s := smokeServer(t)
 	rec := httptest.NewRecorder()
-	s.setupRouter().ServeHTTP(rec, loopbackRequest(http.MethodGet, "/pipeline?view=x", nil))
-	if !strings.Contains(rec.Body.String(), `name="redirect" value="/pipeline?view=x"`) {
+	s.setupRouter().ServeHTTP(rec, loopbackRequest(http.MethodGet, "/todo?view=x", nil))
+	if !strings.Contains(rec.Body.String(), `name="redirect" value="/todo?view=x"`) {
 		t.Error("GET page should carry its query string in the redirect field")
 	}
 	rec = httptest.NewRecorder()

@@ -112,12 +112,12 @@ func TestWaitingFilterListsBothStages(t *testing.T) {
 	if err := s.historyStore.UpdatePipelineStatus("default", "beenverified", history.PipelineAwaitingResponse); err != nil {
 		t.Fatal(err)
 	}
-	stats, actions, err := s.loadPipelineStats("default")
+	stats, _, err := s.loadPipelineStats("default")
 	if err != nil {
 		t.Fatal(err)
 	}
 	for _, status := range []string{"email_sent", "awaiting_response"} {
-		v, err := s.pipelineResults("default", pipelineFilter{View: "requests", Status: status, Page: 1}, stats, actions)
+		v, err := s.pipelineResults("default", pipelineFilter{View: "requests", Status: status, Page: 1})
 		if err != nil || v.Total != 2 || stats.Waiting() != 2 {
 			t.Errorf("%s: %d rows, %d counted, %v", status, v.Total, stats.Waiting(), err)
 		}
@@ -133,12 +133,12 @@ func TestHomeFailedSends(t *testing.T) {
 		}
 	}
 	add(history.StatusFailed, "spokeo", 2*time.Hour)
-	wantIn(t, home(t, s), "Nothing has been sent yet", "One email failed to send.", `href="/history?status=failed"`)
+	wantIn(t, home(t, s), "Nothing has been sent yet", "One email failed to send.", `href="/brokers/history?status=failed"`)
 
 	add(history.StatusSent, "beenverified", time.Hour)
 	wantIn(t, home(t, s), "One company has not answered yet", "Failed to send", `href="/brokers?status=failed"`)
 	for path, want := range map[string]bool{"awaiting_response": false, "failed": true} {
-		if got := strings.Contains(do(t, s, http.MethodGet, "/pipeline?status="+path, false).Body.String(), `search=spokeo"`); got != want {
+		if got := strings.Contains(do(t, s, http.MethodGet, "/brokers/requests?status="+path, false).Body.String(), `search=spokeo"`); got != want {
 			t.Errorf("pipeline %s lists the failed send: %v", path, got)
 		}
 	}

@@ -2,38 +2,18 @@
 <div id="pipeline-content" aria-live="polite" data-swap-errors>
     {{if .LoadError}}
     <div class="alert alert-error" role="alert">{{.LoadError}} <a href="{{.Filter.URL}}" class="underline">Try again</a></div>
-    {{else}}
-    <nav class="pipeline-stats" aria-label="Pipeline status filters">
-        {{range .Cards}}
-        <a href="{{.URL}}" hx-get="{{.URL}}" hx-target="#pipeline-content" hx-swap="outerHTML" hx-push-url="true"
-           hx-sync="#pipeline-content:replace" class="pipeline-stat {{if .Active}}selected{{end}}" {{if .Active}}aria-current="true"{{end}}>
-            <span class="note-xs">{{.Label}}</span>
-            <span class="num text-2xl text-primary">{{.Count}}</span>
-        </a>
-        {{end}}
-    </nav>
     {{end}}
 
     <section class="card mt-6 p-6" aria-labelledby="pipeline-results-heading">
-        <nav class="pipeline-tabs" aria-label="Pipeline views">
-            <a class="btn {{if eq .Filter.View "actions"}}btn-primary{{else}}btn-secondary{{end}}" {{if eq .Filter.View "actions"}}aria-current="page"{{end}}
-               href="{{.ActionsURL}}" hx-get="{{.ActionsURL}}" hx-target="#pipeline-content" hx-swap="outerHTML" hx-push-url="true" hx-sync="#pipeline-content:replace">Needs you</a>
-            <a class="btn {{if eq .Filter.View "responses"}}btn-primary{{else}}btn-secondary{{end}}" {{if eq .Filter.View "responses"}}aria-current="page"{{end}}
-               href="{{.ResponsesURL}}" hx-get="{{.ResponsesURL}}" hx-target="#pipeline-content" hx-swap="outerHTML" hx-push-url="true" hx-sync="#pipeline-content:replace">Responses</a>
-            <a class="btn {{if eq .Filter.View "requests"}}btn-primary{{else}}btn-secondary{{end}}" {{if eq .Filter.View "requests"}}aria-current="page"{{end}}
-               href="{{.RequestsURL}}" hx-get="{{.RequestsURL}}" hx-target="#pipeline-content" hx-swap="outerHTML" hx-push-url="true" hx-sync="#pipeline-content:replace">Requests</a>
-        </nav>
-
-        <form id="pipeline-filters" action="/pipeline" method="get" class="pipeline-filters"
-              hx-get="/pipeline" hx-target="#pipeline-content" hx-swap="outerHTML" hx-push-url="true"
+        <form id="pipeline-filters" action="{{.Filter.Path}}" method="get" class="pipeline-filters"
+              hx-get="{{.Filter.Path}}" hx-target="#pipeline-content" hx-swap="outerHTML" hx-push-url="true"
               hx-trigger="submit, change"
               hx-sync="#pipeline-content:replace" hx-indicator="#pipeline-loading">
-            <input type="hidden" name="view" value="{{.Filter.View}}">
             <div class="pipeline-search">
-                <label for="pipeline-search" class="note-xs">Search {{if eq .Filter.View "actions"}}action items{{else if eq .Filter.View "responses"}}responses{{else}}requests{{end}}</label>
+                <label for="pipeline-search" class="note-xs">Search {{if eq .Filter.View "responses"}}replies{{else}}requests{{end}}</label>
                 <input id="pipeline-search" name="q" type="search" value="{{.Filter.Search}}" class="form-input" autocomplete="off"
-                       hx-get="/pipeline" hx-trigger="input changed delay:300ms, search" hx-include="#pipeline-filters"
-                       placeholder="{{if eq .Filter.View "requests"}}Broker or email address{{else}}Broker, email text or task notes{{end}}">
+                       hx-get="{{.Filter.Path}}" hx-trigger="input changed delay:300ms, search" hx-include="#pipeline-filters"
+                       placeholder="{{if eq .Filter.View "requests"}}Broker or email address{{else}}Broker or email text{{end}}">
             </div>
             {{if eq .Filter.View "responses"}}
             <div>
@@ -97,7 +77,6 @@
                 </div>
                 <div class="pipeline-result-actions">
                     <a href="{{.URL}}" class="btn btn-secondary">{{.Action}}</a>
-                    {{if .FormURL}}<a href="{{.FormURL}}" target="_blank" rel="noopener noreferrer" class="text-accent text-xs">Open form ↗</a>{{end}}
                 </div>
             </article>
             {{else}}
@@ -105,8 +84,6 @@
             <div class="py-8 text-center">
                 {{if or .Filter.Search .Filter.Type .Filter.Status .Filter.NeedsReview}}
                 <p class="text-secondary">No matching results</p><p class="mt-2 text-muted text-sm">Try another search or clear the filters.</p>
-                {{else if eq .Filter.View "actions"}}
-                <p class="text-secondary">No action required</p><p class="mt-2 text-muted text-sm">Your pending forms, tasks and response reviews will appear here.</p>
                 {{else if eq .Filter.View "responses"}}
                 <p class="text-secondary">No responses yet</p><p class="mt-2 text-muted text-sm">Scan your inbox to check for broker responses.</p>
                 {{else}}

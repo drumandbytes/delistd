@@ -96,6 +96,14 @@
         openFolds = [];
     });
 
+    // The tab title carries the To do count, also after a swap updated it.
+    const titleCount = () => {
+        const n = Number(document.getElementById('todo-count')?.textContent);
+        document.title = (n ? `(${n}) ` : '') + document.title.replace(/^\(\d+\) /, '');
+    };
+    titleCount();
+    document.body.addEventListener('htmx:afterSettle', titleCount);
+
     // Job polling. The job runs on the server whatever is watching it. A page
     // that starts a job calls window.delistdJobPoll.start(id) and listens for
     // the "delistd:job-update" event on window, so there is one poll loop per

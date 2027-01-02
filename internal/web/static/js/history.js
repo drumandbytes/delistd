@@ -21,7 +21,7 @@
             const resp = await fetch('/api/history/failed', {method: 'DELETE'});
             const data = await resp.json();
             if (!resp.ok) throw new Error(data.error || t('Failed to clear records'));
-            show('success', `${esc(data.message)}. <a href="/history" class="underline">${esc(t('Refresh page'))}</a>`);
+            show('success', `${esc(data.message)}. <a href="/brokers/history" class="underline">${esc(t('Refresh page'))}</a>`);
         } catch (err) {
             show('error', esc(t('Error: {}', err.message)));
         }
