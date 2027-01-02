@@ -27,6 +27,17 @@ func long(h http.HandlerFunc) http.HandlerFunc {
 	}
 }
 
+// needsProfile sends a page to setup until there is someone to write for.
+func (s *Server) needsProfile(h http.HandlerFunc) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		if cfg := s.getConfig(); cfg == nil || !cfg.HasProfile() {
+			http.Redirect(w, r, "/setup", http.StatusFound)
+			return
+		}
+		h(w, r)
+	}
+}
+
 func mount(r chi.Router, routes []route) {
 	for _, rt := range routes {
 		r.Method(rt.method, rt.pattern, rt.handler)
@@ -70,17 +81,17 @@ func (s *Server) pageRoutes() []route {
 		{mGet, "/", s.handleHome},
 		{mGet, "/healthz", s.handleHealthz},
 
-		{mGet, "/brokers", s.handleBrokers},
+		{mGet, "/brokers", s.needsProfile(s.handleBrokers)},
 		{mGet, "/brokers/requests", s.pipelinePage("requests", "Requests", "The newest request to each broker and where it stands")},
-		{mGet, "/brokers/history", s.handleHistory},
-		{mGet, "/brokers/new", s.handleBrokerNew},
+		{mGet, "/brokers/history", s.needsProfile(s.handleHistory)},
+		{mGet, "/brokers/new", s.needsProfile(s.handleBrokerNew)},
 		{mPost, "/brokers/new", s.handleBrokerNew},
-		{mGet, "/brokers/{brokerID}/email", s.handleBrokerEmail},
+		{mGet, "/brokers/{brokerID}/email", s.needsProfile(s.handleBrokerEmail)},
 
 		{mGet, "/send", s.handleSendReview},
 		{mPost, "/send", s.handleSend},
 
-		{mGet, "/accounts", s.handleAccounts},
+		{mGet, "/accounts", s.needsProfile(s.handleAccounts)},
 		{mPost, "/accounts/{platformID}/mark", s.handleAccountMark},
 		{mPost, "/settings/social", s.handleSettingsSocial},
 		{mGet, "/accounts/{platformID}/email", s.handleAccountEmail},
