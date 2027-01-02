@@ -188,12 +188,28 @@ func (c Client) Check(ctx context.Context) (*Pending, error) {
 			return nil, errors.New("the server offers a different release under a date already seen")
 		}
 	}
+	seenPath := Path()
+	if seenPath != "" {
+		seenPath += ".seen"
+	}
 	cur := Current()
 	if m.SHA256 == cur.Hash() && len(revoked) == len(prev.Revoked) {
+		if seenPath != "" && os.MkdirAll(filepath.Dir(seenPath), 0o700) == nil {
+			_ = fsutil.WriteFileAtomic(seenPath, raw, 0o644) // best effort
+		}
 		return nil, nil
 	}
 	if cur.Release == nil && m.IssuedAt.Before(c.BuiltIn) {
 		return nil, nil
+	}
+	// also older than the newest release seen without installing it
+	if seenPath != "" {
+		if b, err := os.ReadFile(seenPath); err == nil {
+			if seen, _, err := Verify(b, keys, revoked); err == nil && m.IssuedAt.Before(seen.IssuedAt) {
+				return nil, fmt.Errorf("the server offers an older release (%s) than the one already seen (%s)",
+					m.IssuedAt.Format(time.DateOnly), seen.IssuedAt.Format(time.DateOnly))
+			}
+		}
 	}
 	return &Pending{Manifest: m, client: c, raw: raw, revoked: revoked}, nil
 }
