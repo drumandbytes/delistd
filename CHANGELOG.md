@@ -1,5 +1,16 @@
 # Changelog
 
+## [3.10.7](https://github.com/drumandbytes/delistd/compare/v3.10.6...v3.10.7) (2027-01-02)
+
+
+### Bug Fixes
+
+* **site:** keep broker pages without researched facts in English only ([dbae488](https://github.com/drumandbytes/delistd/commit/dbae488bed4c7f2dce7650a16a44b72ef6511b50))
+* **site:** redirect only the translated broker pages that existed ([70fdf4b](https://github.com/drumandbytes/delistd/commit/70fdf4bf6b73eb02458fa39ff5efbe71d39ab743))
+* **site:** run the redirect function only on translated broker pages ([0e7aa24](https://github.com/drumandbytes/delistd/commit/0e7aa24a2937884c7c509d5c9a5c0bd79fc412f4))
+* **site:** serve the translated broker redirects from a Pages Function ([9f2b216](https://github.com/drumandbytes/delistd/commit/9f2b216fa117774a7e7b29c04bf5d55a1eb4abf2))
+* **site:** show search engines only the English docs, privacy, security, support and roadmap pages ([b3c6abf](https://github.com/drumandbytes/delistd/commit/b3c6abf6e096ea03d6947aac0f6cd3182a802a06))
+
 ## [3.10.6](https://github.com/drumandbytes/delistd/compare/v3.10.5...v3.10.6) (2027-01-02)
 
 
