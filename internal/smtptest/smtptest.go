@@ -20,6 +20,7 @@ type Relay struct {
 
 	mu       sync.Mutex
 	rejected map[string]bool
+	hangUp   string
 	authFail bool
 	dataEnd  *string // overrides the answer to the end of DATA
 	got      []string
@@ -53,6 +54,13 @@ func (r *Relay) Reject(addr string, reject bool) {
 	r.mu.Lock()
 	defer r.mu.Unlock()
 	r.rejected[addr] = reject
+}
+
+// HangUpOn answers RCPT TO addr with 421 and closes the connection.
+func (r *Relay) HangUpOn(addr string) {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	r.hangUp = addr
 }
 
 // FailAuth answers MAIL FROM with 535, like a provider that locked the account.
@@ -129,11 +137,15 @@ func (r *Relay) serve(conn net.Conn) {
 		case strings.HasPrefix(up, "RCPT"):
 			to := strings.Trim(cmd[strings.Index(cmd, ":")+1:], "<> ")
 			r.mu.Lock()
-			rejected := r.rejected[to]
-			if !rejected {
+			rejected, hangUp := r.rejected[to], r.hangUp == to
+			if !rejected && !hangUp {
 				r.got = append(r.got, to)
 			}
 			r.mu.Unlock()
+			if hangUp {
+				reply("421 closing connection")
+				return
+			}
 			if rejected {
 				reply("550 no such user")
 			} else {

@@ -85,7 +85,11 @@ func (s *SMTPSender) Send(ctx context.Context, msg Message) Result {
 	if s.copySelf && !strings.EqualFold(from.Address, to.Address) {
 		copyTo = from.Address
 	}
-	if err := s.transact(ctx, auth, from.Address, to.Address, copyTo, raw, s.config.TLS()); err != nil {
+	err = s.transact(ctx, auth, from.Address, to.Address, copyTo, raw, s.config.TLS())
+	if errors.Is(err, errCopyDropped) { // nothing was handed over yet, so sending again is safe
+		err = s.transact(ctx, auth, from.Address, to.Address, "", raw, s.config.TLS())
+	}
+	if err != nil {
 		if errors.Is(err, errNoReply) {
 			return Result{Uncertain: true, MessageID: messageID, Error: errors.New(noReplyText)}
 		}
@@ -174,6 +178,10 @@ const (
 var errNoReply = errors.New("no reply after the message")
 
 const noReplyText = "no reply from the SMTP server after the message: check your Sent folder"
+
+// errCopyDropped: the server ended the session over the copy to the user's own
+// address, before the letter was handed over.
+var errCopyDropped = errors.New("connection lost at the copy")
 
 // errAuth marks a failure of the AUTH step. Auth failures are classified by
 // step and reply code, not by text: a broker's "550 not authorized" at RCPT
@@ -370,12 +378,15 @@ func (s *SMTPSender) transact(ctx context.Context, auth smtp.Auth, from, to, cop
 	}
 	if copyTo != "" {
 		if err := client.Rcpt(copyTo); err != nil {
-			code := "no reply code"
+			code, dropped := "no reply code", true
 			var tp *textproto.Error
 			if errors.As(err, &tp) {
-				code = strconv.Itoa(tp.Code)
+				code, dropped = strconv.Itoa(tp.Code), tp.Code == 421 // 421: the server is closing the connection
 			}
 			log.Printf("Warning: the mail server refused the copy to your own address (%s); sending the letter without it", code)
+			if dropped {
+				return errCopyDropped
+			}
 		}
 	}
 

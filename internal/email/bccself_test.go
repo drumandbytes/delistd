@@ -29,11 +29,15 @@ func TestCopyToSelf(t *testing.T) {
 		{"off", false, broker, "", []string{broker}, true},
 		{"on", true, broker, "", []string{broker, me}, true},
 		{"copy refused", true, broker, me, []string{broker}, true},
+		{"copy hangs up", true, broker, "", []string{broker, broker}, true},
 		{"broker refused", true, broker, broker, nil, false},
 		{"already to self", true, "Jane@example.org", "", []string{"Jane@example.org"}, true},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			relay := smtptest.Start(t)
+			if tc.name == "copy hangs up" {
+				relay.HangUpOn(me)
+			}
 			if tc.reject != "" {
 				relay.Reject(tc.reject, true)
 			}
@@ -46,8 +50,8 @@ func TestCopyToSelf(t *testing.T) {
 				t.Errorf("recipients = %q, want %q", got, tc.want)
 			}
 			data := strings.Join(relay.Data(), "")
-			if (data != "") != tc.success {
-				t.Errorf("letter sent = %v", data != "")
+			if want := map[bool]int{true: 1}[tc.success]; len(relay.Data()) != want {
+				t.Errorf("%d letters sent, want %d", len(relay.Data()), want)
 			}
 			if strings.Contains(strings.ToLower(data), "bcc") {
 				t.Errorf("the letter names the copy:\n%s", data)
