@@ -52,7 +52,7 @@ docs/              reference docs; EU-NOTES.md has the GDPR notes
 server is local and serves one client session. The client supplies the AI.
 `begin_batch` and `retry_action` work only after a person approves a stored
 preview (`batch_approvals`: single use, expiring, bound to the preview's digest)
-on the web UI's Automation page or with `delistd mcp approve`; the server then
+on the web UI's To do page or with `delistd mcp approve`; the server then
 enforces the resulting profile/task/broker scope. Changing settings invalidates
 that scope.
 

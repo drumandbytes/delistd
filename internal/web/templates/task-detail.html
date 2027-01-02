@@ -3,7 +3,7 @@
 <div class="fade-in-up space-y-6">
     <div class="page-head">
         <div class="flex gap-4 items-center">
-            <a href="/tasks" class="btn btn-ghost p-2" aria-label="Back to tasks">{{icon "arrow-left" "w-5 h-5"}}</a>
+            <a href="/todo" class="btn btn-ghost p-2" aria-label="Back to To do">{{icon "arrow-left" "w-5 h-5"}}</a>
             <div>
                 <h1 class="font-bold font-display text-2xl text-primary">Task Details</h1>
                 <p class="lede">{{.Task.BrokerName}}</p>
@@ -91,7 +91,7 @@
                     <a href="{{.Task.FormURL}}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary justify-start w-full">{{icon "external-link" "w-4 h-4"}} Open Form in New Tab</a>
                     {{end}}
                     <a href="/brokers?search={{.Task.BrokerID}}" class="btn btn-secondary justify-start w-full">{{icon "building" "w-4 h-4"}} View Broker Details</a>
-                    <a href="/history?broker={{.Task.BrokerID}}" class="btn btn-secondary justify-start w-full">{{icon "clock" "w-4 h-4"}} View History</a>
+                    <a href="/brokers/history" class="btn btn-secondary justify-start w-full">{{icon "clock" "w-4 h-4"}} View History</a>
                 </div>
             {{endcard}}
         </div>

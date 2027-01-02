@@ -205,7 +205,7 @@ docker run -i --rm --network delistd_default -e DELISTD_CHROME_URL=http://chrome
   -v delistd-data:/home/nonroot/.delistd "${DELISTD_IMAGE:-delistd:local}" mcp
 ```
 
-Approve batches in the web UI's Automation page (with `docker compose up`
+Approve batches in the web UI's To do page (with `docker compose up`
 running against the same volume) or with
 `docker compose run --rm delistd mcp approve <id>`.
 

@@ -5,7 +5,6 @@ package web
 
 import (
 	"fmt"
-	"html/template"
 	"net/http"
 	"net/url"
 	"sort"
@@ -21,29 +20,21 @@ import (
 
 const pipelinePageSize = 50
 
+// pipelineFilter is one of two lists: every reply (View "responses", under To
+// do) or the latest request to each broker (View "requests", under Brokers).
 type pipelineFilter struct {
 	View, Status, Type, Search string
 	NeedsReview                bool
 	Page                       int
 }
 
-func readPipelineFilter(r *http.Request) pipelineFilter {
+func readPipelineFilter(r *http.Request, view string) pipelineFilter {
 	q := r.URL.Query()
-	f := pipelineFilter{View: q.Get("view"), Status: q.Get("status"), Type: q.Get("type"), Search: strings.TrimSpace(q.Get("q")), NeedsReview: q.Get("needs_review") == "true"}
-	if f.View == "" && f.Status != "" {
-		f.View = "requests"
-	}
-	if f.View != "responses" && f.View != "requests" {
-		f.View = "actions"
-	}
-	if f.View != "responses" {
-		f.Type = ""
-	}
-	if f.View != "requests" {
-		f.Status = ""
-	}
-	if f.View == "requests" {
-		f.NeedsReview = false
+	f := pipelineFilter{View: view, Search: strings.TrimSpace(q.Get("q"))}
+	if view == "responses" {
+		f.Type, f.NeedsReview = q.Get("type"), q.Get("needs_review") == "true"
+	} else {
+		f.Status = q.Get("status")
 	}
 	f.Page, _ = strconv.Atoi(q.Get("page"))
 	if f.Page < 1 || f.Page > 1000000 {
@@ -52,8 +43,16 @@ func readPipelineFilter(r *http.Request) pipelineFilter {
 	return f
 }
 
+// Path is the page the list is on.
+func (f pipelineFilter) Path() string {
+	if f.View == "responses" {
+		return "/todo/replies"
+	}
+	return "/brokers/requests"
+}
+
 func (f pipelineFilter) URL() string {
-	q := url.Values{"view": {f.View}}
+	q := url.Values{}
 	if f.Status != "" {
 		q.Set("status", f.Status)
 	}
@@ -69,27 +68,24 @@ func (f pipelineFilter) URL() string {
 	if f.Page > 1 {
 		q.Set("page", strconv.Itoa(f.Page))
 	}
-	return "/pipeline?" + q.Encode()
+	if len(q) == 0 {
+		return f.Path()
+	}
+	return f.Path() + "?" + q.Encode()
 }
 
 type pipelineItem struct {
-	BrokerName, BrokerID, Kind, Label, Subject, Snippet, URL, Action, FormURL string
-	At                                                                        time.Time
-	ID                                                                        int64
-	NeedsReview                                                               bool
-}
-type pipelineCard struct {
-	Label, URL string
-	Count      int
-	Active     bool
+	BrokerName, BrokerID, Kind, Label, Subject, Snippet, URL, Action string
+	At                                                               time.Time
+	ID                                                               int64
+	NeedsReview                                                      bool
 }
 type pipelineView struct {
-	Filter                                                                pipelineFilter
-	Cards                                                                 []pipelineCard
-	Items                                                                 []pipelineItem
-	Total, Start, End, Pages                                              int
-	PreviousURL, NextURL, ActionsURL, ResponsesURL, RequestsURL, ClearURL string
-	Heading, LoadError                                                    string
+	Filter                         pipelineFilter
+	Items                          []pipelineItem
+	Total, Start, End, Pages       int
+	PreviousURL, NextURL, ClearURL string
+	Heading, LoadError             string
 }
 
 func pipelineLabel(kind string) string {
@@ -149,13 +145,17 @@ func (s *Server) loadPipelineStats(profileID string) (PipelineStats, history.Act
 	if err != nil {
 		return stats, actions, err
 	}
+	approvals, err := s.approvals()
+	if err != nil {
+		return stats, actions, err
+	}
 	stats = PipelineStats{
 		EmailSent: stages[history.PipelineEmailSent], AwaitingResponse: stages[history.PipelineAwaitingResponse],
 		FormRequired: stages[history.PipelineFormRequired], FormFilled: stages[history.PipelineFormFilled],
 		AwaitingCaptcha: stages[history.PipelineAwaitingCaptcha], CaptchaSolved: stages[history.PipelineCaptchaSolved],
 		AwaitingConfirmation: stages[history.PipelineAwaitingConfirmation], Confirmed: stages[history.PipelineConfirmed],
 		NoData: stages[history.PipelineNoData], Rejected: stages[history.PipelineRejected], Failed: stages[history.PipelineFailed],
-		PendingTasks: actions.Total(), NeedsReview: actions.NeedsReview(),
+		PendingTasks: actions.Total() + len(approvals), NeedsReview: actions.NeedsReview(),
 	}
 	return stats, actions, nil
 }
@@ -173,46 +173,8 @@ func (f pipelineFilter) hasStage(st history.PipelineStatus) bool {
 	return f.Status == "" || f.Status == string(st) || waiting(f.Status) && waiting(string(st))
 }
 
-func newPipelineView(f pipelineFilter, stats PipelineStats) pipelineView {
-	v := pipelineView{Filter: f, Heading: "Needs you"}
-	for _, card := range []struct {
-		label, status string
-		count         int
-	}{
-		{"Waiting for a reply", "awaiting_response", stats.Waiting()},
-		{"Form Required", "form_required", stats.FormRequired}, {"Awaiting Confirm", "awaiting_confirmation", stats.AwaitingConfirmation},
-		{"Confirmed removal", "confirmed", stats.Confirmed}, {"Holds nothing about you", "no_data_held", stats.NoData}, {"Refused", "rejected", stats.Rejected},
-		{"Needs you", "actions", stats.PendingTasks}, {"Needs Review", "review", stats.NeedsReview},
-	} {
-		cf := pipelineFilter{View: "requests", Status: card.status, Search: f.Search, Page: 1}
-		active := f.View == "requests" && f.Status == card.status
-		if card.status == "actions" || card.status == "review" {
-			cf.View, cf.Status, cf.NeedsReview = "actions", "", card.status == "review"
-			active = f.View == "actions" && f.NeedsReview == cf.NeedsReview
-		}
-		v.Cards = append(v.Cards, pipelineCard{card.label, cf.URL(), card.count, active})
-	}
-	for _, name := range []string{"actions", "responses", "requests"} {
-		u := (pipelineFilter{View: name, Search: f.Search, Page: 1}).URL()
-		switch name {
-		case "actions":
-			v.ActionsURL = u
-		case "responses":
-			v.ResponsesURL = u
-		case "requests":
-			v.RequestsURL = u
-		}
-	}
-	clear := f
-	clear.Search = ""
-	clear.Type = ""
-	clear.Status = ""
-	clear.NeedsReview = false
-	clear.Page = 1
-	v.ClearURL = clear.URL()
-	if f.View == "responses" {
-		v.Heading = "Responses"
-	}
+func newPipelineView(f pipelineFilter) pipelineView {
+	v := pipelineView{Filter: f, Heading: "Replies", ClearURL: pipelineFilter{View: f.View}.Path()}
 	if f.View == "requests" {
 		v.Heading = "Requests"
 		if f.Status != "" {
@@ -225,8 +187,8 @@ func newPipelineView(f pipelineFilter, stats PipelineStats) pipelineView {
 	return v
 }
 
-func (s *Server) pipelineResults(profileID string, f pipelineFilter, stats PipelineStats, actions history.ActionItems) (pipelineView, error) {
-	v := newPipelineView(f, stats)
+func (s *Server) pipelineResults(profileID string, f pipelineFilter) (pipelineView, error) {
+	v := newPipelineView(f)
 	if s.historyStore == nil {
 		return v, fmt.Errorf("database not available")
 	}
@@ -238,60 +200,21 @@ func (s *Server) pipelineResults(profileID string, f pipelineFilter, stats Pipel
 		v.Total = total
 		if f.Page > 1 && (f.Page-1)*pipelinePageSize >= total {
 			f.Page = 1
-			return s.pipelineResults(profileID, f, stats, actions)
+			return s.pipelineResults(profileID, f)
 		}
 		for _, r := range responses {
 			v.Items = append(v.Items, pipelineItem{BrokerName: r.BrokerName, BrokerID: r.BrokerID, Kind: r.ResponseType, Label: pipelineLabel(r.ResponseType), Subject: r.EmailSubject, Snippet: responsePreview(r.EmailBody, f.Search), URL: fmt.Sprintf("/pipeline/responses/%d", r.ID), Action: "Read response", At: r.ReceivedAt, ID: r.ID, NeedsReview: r.NeedsReview})
 		}
 	} else {
-		matches := func(parts ...string) bool {
-			return f.Search == "" || strings.Contains(strings.ToLower(strings.Join(parts, " ")), strings.ToLower(f.Search))
+		requests, err := s.historyStore.LatestRequests(profileID)
+		if err != nil {
+			return v, err
 		}
-		if f.View == "requests" {
-			requests, err := s.historyStore.LatestRequests(profileID)
-			if err != nil {
-				return v, err
+		for _, r := range requests {
+			if !f.hasStage(r.Stage()) || !containsAnyFold(strings.ToLower(f.Search), r.BrokerName, r.BrokerID, r.Email) {
+				continue
 			}
-			for _, r := range requests {
-				if !f.hasStage(r.Stage()) || !matches(r.BrokerName, r.BrokerID, r.Email) {
-					continue
-				}
-				v.Items = append(v.Items, pipelineItem{BrokerName: r.BrokerName, BrokerID: r.BrokerID, Kind: string(r.Stage()), Label: pipelineLabel(string(r.Stage())), Subject: r.Email, URL: "/brokers?search=" + url.QueryEscape(r.BrokerName), Action: "View broker", At: r.SentAt, ID: r.ID})
-			}
-		} else {
-			var matching map[int64]bool
-			if f.Search != "" {
-				var err error
-				matching, err = s.historyStore.MatchingResponseIDs(profileID, f.Search)
-				if err != nil {
-					return v, err
-				}
-			}
-			for _, form := range actions.Forms {
-				if f.NeedsReview || (!matches(form.BrokerName, form.BrokerID, form.EmailSubject) && !matching[form.ResponseID]) {
-					continue
-				}
-				v.Items = append(v.Items, pipelineItem{BrokerName: form.BrokerName, BrokerID: form.BrokerID, Kind: "form", Label: "Form required", Subject: form.EmailSubject, URL: "/tasks#form-" + form.BrokerID, Action: "View form", FormURL: form.FormURL, At: form.DetectedAt, ID: form.ResponseID})
-			}
-			for _, r := range actions.Confirms {
-				if f.NeedsReview || (!matches(r.BrokerName, r.BrokerID, r.EmailSubject) && !matching[r.ID]) {
-					continue
-				}
-				v.Items = append(v.Items, pipelineItem{BrokerName: r.BrokerName, BrokerID: r.BrokerID, Kind: r.ResponseType, Label: pipelineLabel(r.ResponseType), Subject: r.EmailSubject, URL: "/tasks#confirm-" + r.BrokerID, Action: "View task", At: r.ReceivedAt, ID: r.ID})
-			}
-			for _, task := range actions.Tasks {
-				review := task.TaskType == history.TaskReview
-				if (f.NeedsReview && !review) || !matches(task.BrokerName, task.BrokerID, task.Notes, string(task.TaskType)) {
-					continue
-				}
-				v.Items = append(v.Items, pipelineItem{BrokerName: task.BrokerName, BrokerID: task.BrokerID, Kind: string(task.TaskType), Label: pipelineLabel(string(task.TaskType)), Snippet: responsePreview(task.Notes, f.Search), URL: fmt.Sprintf("/tasks/%d", task.ID), Action: "View task", At: task.CreatedAt, ID: task.ID, NeedsReview: review})
-			}
-			for _, r := range actions.Reviews {
-				if !matches(r.BrokerName, r.BrokerID, r.EmailSubject, r.EmailFrom) && !matching[r.ID] {
-					continue
-				}
-				v.Items = append(v.Items, pipelineItem{BrokerName: r.BrokerName, BrokerID: r.BrokerID, Kind: r.ResponseType, Label: pipelineLabel(r.ResponseType), Subject: r.EmailSubject, URL: fmt.Sprintf("/pipeline/responses/%d", r.ID), Action: "Review response", At: r.ReceivedAt, ID: r.ID, NeedsReview: true})
-			}
+			v.Items = append(v.Items, pipelineItem{BrokerName: r.BrokerName, BrokerID: r.BrokerID, Kind: string(r.Stage()), Label: pipelineLabel(string(r.Stage())), Subject: r.Email, URL: "/brokers?search=" + url.QueryEscape(r.BrokerName), Action: "View broker", At: r.SentAt, ID: r.ID})
 		}
 		sort.SliceStable(v.Items, func(i, j int) bool {
 			a, b := v.Items[i], v.Items[j]
@@ -326,67 +249,47 @@ func (s *Server) pipelineResults(profileID string, f pipelineFilter, stats Pipel
 	return v, nil
 }
 
-func (s *Server) handlePipeline(w http.ResponseWriter, r *http.Request) {
-	cfg := s.getConfig()
-	if cfg == nil || !cfg.HasProfile() {
-		http.Redirect(w, r, "/setup", http.StatusFound)
-		return
-	}
-	active := s.activeProfile(r)
-	f := readPipelineFilter(r)
-	stats, actions, err := s.loadPipelineStats(active.ID)
-	v := newPipelineView(f, stats)
-	if err == nil {
-		v, err = s.pipelineResults(active.ID, f, stats, actions)
-	}
-	if err != nil {
-		v.LoadError = "Unable to load pipeline items. Please try again."
-	}
-	w.Header().Add("Vary", "HX-Request")
-	w.Header().Add("Vary", "HX-History-Restore-Request")
-	// History restoration needs the full document, not only the list fragment.
-	if r.Header.Get("HX-Request") == "true" && r.Header.Get("HX-History-Restore-Request") != "true" {
-		w.Header().Set("HX-Push-Url", v.Filter.URL())
+// pipelinePage serves one of the two lists.
+func (s *Server) pipelinePage(view, title, lede string) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		cfg := s.getConfig()
+		if cfg == nil || !cfg.HasProfile() {
+			http.Redirect(w, r, "/setup", http.StatusFound)
+			return
+		}
+		v, err := s.pipelineResults(s.activeProfile(r).ID, readPipelineFilter(r, view))
+		if err != nil {
+			v.LoadError = "Unable to load this list. Please try again."
+		}
+		w.Header().Add("Vary", "HX-Request")
+		w.Header().Add("Vary", "HX-History-Restore-Request")
+		// History restoration needs the full document, not only the list fragment.
+		if r.Header.Get("HX-Request") == "true" && r.Header.Get("HX-History-Restore-Request") != "true" {
+			w.Header().Set("HX-Push-Url", v.Filter.URL())
+			if err != nil {
+				htmlStatus(w, http.StatusInternalServerError)
+			}
+			s.renderPartial(w, "partials/pipeline-content.html", v)
+			return
+		}
 		if err != nil {
 			htmlStatus(w, http.StatusInternalServerError)
 		}
-		s.renderPartial(w, "partials/pipeline-content.html", v)
-		return
+		s.renderWithCSRF(w, r, "pipeline.html", map[string]interface{}{"Title": title, "Lede": lede, "Pipeline": v})
 	}
-	if err != nil {
-		htmlStatus(w, http.StatusInternalServerError)
-	}
-	s.renderWithCSRF(w, r, "pipeline.html", map[string]interface{}{
-		"Title": "Pipeline", "Pipeline": v, "InboxConfigured": cfg.InboxForProfile(active).Enabled,
-		"InboxActions": inboxActions, "Steps": pipelineSteps,
-	})
 }
 
-// inboxAction is one of the buttons that work on the mailbox. The tip shows on hover.
-type inboxAction struct {
-	ID, Class, Post, Label, Tip, TipWidth string
-	Icon                                  string // "" for a text-only button
-	Spinner                               string // id of the busy indicator, "" for none
-	DaysID                                string // id of the look-back input beside the button, "" for none
-	DaysDefault                           int
-}
+// inboxTool is a row of the "Inbox tools" fold. ID names its button and, with
+// "-spinner", its busy indicator.
+type inboxTool struct{ ID, Post, Label, Tip string }
 
-var inboxActions = []inboxAction{
-	{ID: "scan-inbox-btn", Class: "btn btn-primary", Post: "/api/inbox/scan", Label: "Scan Inbox", Icon: "mail", Spinner: "scan-spinner", DaysID: "scan-days", DaysDefault: 7, TipWidth: "w-72",
-		Tip: `Fetches the broker emails of the last 7 days (or the number of days you set) and extracts opt-out form links. Processed emails are automatically moved to a "Delistd" folder in your inbox. Replies from unverified senders are flagged for review and do not change a broker's status.`},
-	{ID: "reclassify-btn", Class: "btn btn-secondary", Post: "/api/inbox/reclassify", Label: "Reclassify", Icon: "refresh", Spinner: "reclassify-spinner", TipWidth: "w-64",
-		Tip: "Re-analyzes previously scanned emails to extract form URLs that may have been missed. Use if forms aren't showing up."},
-	{ID: "bounces-btn", Class: "btn btn-secondary", Post: "/api/inbox/bounces", Label: "Check bounces", DaysID: "bounce-days", DaysDefault: 30, TipWidth: "w-64",
-		Tip: "Looks for undeliverable-mail notices for brokers you emailed, and lets you clear their dead addresses. Bounces from unverified senders are listed but never cleared automatically."},
-	{ID: "unmatched-btn", Class: "btn btn-secondary", Post: "/api/inbox/unmatched", Label: "Unmatched replies", DaysID: "unmatched-days", DaysDefault: 30, TipWidth: "w-64",
-		Tip: "Lists mail that looks like a reply to a removal request but could not be matched to a broker, so you can file each one under the right broker by hand."},
-}
-
-// pipelineSteps are the numbered instructions under "How to track broker responses";
-// the markup of a step is its bold lead and the text after it.
-var pipelineSteps = []struct{ Lead, Rest template.HTML }{
-	{"Send removal requests", ` from the <a href="/brokers" class="text-accent hover:underline">Brokers</a> page`},
-	{"Wait for responses", " (usually 1-7 days)"},
-	{`Click "Scan Inbox"`, ` to fetch broker emails and extract opt-out form links (emails are moved to a "Delistd" folder)`},
-	{`Check "Needs you"`, " below for forms that need manual completion"},
+var inboxTools = []inboxTool{
+	{"scan-inbox", "/api/inbox/scan", "Scan Inbox",
+		`Fetches the broker emails of the last 7 days (or the number of days you set) and extracts opt-out form links. Processed emails are automatically moved to a "Delistd" folder in your inbox. Replies from unverified senders are flagged for review and do not change a broker's status.`},
+	{"reclassify", "/api/inbox/reclassify", "Reclassify",
+		"Re-analyzes previously scanned emails to extract form URLs that may have been missed. Use if forms aren't showing up."},
+	{"bounces", "/api/inbox/bounces", "Check bounces",
+		"Looks for undeliverable-mail notices for brokers you emailed, and lets you clear their dead addresses. Bounces from unverified senders are listed but never cleared automatically."},
+	{"unmatched", "/api/inbox/unmatched", "Unmatched replies",
+		"Lists mail that looks like a reply to a removal request but could not be matched to a broker, so you can file each one under the right broker by hand."},
 }

@@ -42,12 +42,12 @@ func pipelineReply(t *testing.T, s *Server, r history.BrokerResponse) history.Br
 }
 
 func pipelineGET(s *Server, path string, hx bool) *httptest.ResponseRecorder {
-	r := httptest.NewRequest(http.MethodGet, path, nil)
+	r := loopbackRequest(http.MethodGet, path, nil)
 	if hx {
 		r.Header.Set("HX-Request", "true")
 	}
 	w := httptest.NewRecorder()
-	s.handlePipeline(w, r)
+	s.setupRouter().ServeHTTP(w, r)
 	return w
 }
 
@@ -60,20 +60,9 @@ func TestPipelineEighteenReviewsWithoutTaskRecords(t *testing.T) {
 	if stats.PendingTasks != 18 || stats.NeedsReview != 18 {
 		t.Fatalf("stats=%+v", stats)
 	}
-	for _, hx := range []bool{false, true} {
-		w := pipelineGET(s, "/pipeline", hx)
-		body := w.Body.String()
-		if w.Code != 200 || strings.Count(body, `<article class="pipeline-result"`) != 18 || strings.Contains(body, "No action required") {
-			t.Fatalf("status=%d; result rows=%d", w.Code, strings.Count(body, `<article class="pipeline-result"`))
-		}
-		if hx && strings.Contains(body, "<!DOCTYPE") {
-			t.Error("HTMX returned a full document")
-		}
-	}
-	w := httptest.NewRecorder()
-	s.handleTasks(w, httptest.NewRequest("GET", "/tasks", nil))
-	if w.Code != 200 || strings.Count(w.Body.String(), `class="action-item `) != 18 {
-		t.Fatal("The task page and Pipeline disagree")
+	w := pipelineGET(s, "/todo", false)
+	if w.Code != 200 || strings.Count(w.Body.String(), `class="action-item `) != 18 || !strings.Contains(w.Body.String(), `id="todo-count" class="nav-count">18<`) {
+		t.Fatal("the To do page and its count in the menu disagree with the store")
 	}
 }
 
@@ -90,21 +79,13 @@ func TestPipelineActionsDeduplicateFormsAndIncludeReviewTasks(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	pipelineReply(t, s, history.BrokerResponse{BrokerID: "review-response", BrokerName: "Review successful reply", ResponseType: "success", NeedsReview: true, EmailBody: "A body-only needle for ÅSE"})
+	pipelineReply(t, s, history.BrokerResponse{BrokerID: "review-response", BrokerName: "Review successful reply", ResponseType: "success", NeedsReview: true})
 	a, err := s.historyStore.GetActionItems("default")
 	if err != nil || a.Total() != 4 || a.FormsToFill() != 2 || a.NeedsReview() != 2 {
 		t.Fatalf("actions=%+v err=%v", a, err)
 	}
-	for _, tc := range []struct {
-		query string
-		rows  int
-	}{
-		{"", 4}, {"?needs_review=true", 2}, {"?q=special+note", 1}, {"?q=body-only", 1}, {"?q=åse", 1}, {"?needs_review=true&q=special", 0},
-	} {
-		w := pipelineGET(s, "/pipeline"+tc.query, true)
-		if got := strings.Count(w.Body.String(), `<article class="pipeline-result"`); w.Code != 200 || got != tc.rows {
-			t.Errorf("%s: status=%d rows=%d want=%d", tc.query, w.Code, got, tc.rows)
-		}
+	if got := strings.Count(pipelineGET(s, "/todo", false).Body.String(), `class="action-item `); got != 4 {
+		t.Errorf("%d rows, want 4", got)
 	}
 }
 
@@ -125,21 +106,21 @@ func TestPipelineResponseSearchFiltersBeforePaging(t *testing.T) {
 		rows int
 		want string
 	}{
-		{"?view=responses", 50, "62 results"},
-		{"?view=responses&page=2", 12, "Page 2 of 2"},
-		{"?view=responses&q=DISTINCTIVE", 1, "Distinctive"},
-		{"?view=responses&type=no_data_held&q=100%25_literal", 1, "Holds nothing about you"},
-		{"?view=responses&type=rejected&q=Distinctive", 0, "No matching results"},
-		{"?view=responses&type=no_data_held&needs_review=true", 0, "No matching results"},
-		{"?view=responses&page=10000000000000000", 50, "62 results"},
+		{"", 50, "62 results"},
+		{"?page=2", 12, "Page 2 of 2"},
+		{"?q=DISTINCTIVE", 1, "Distinctive"},
+		{"?type=no_data_held&q=100%25_literal", 1, "Holds nothing about you"},
+		{"?type=rejected&q=Distinctive", 0, "No matching results"},
+		{"?type=no_data_held&needs_review=true", 0, "No matching results"},
+		{"?page=10000000000000000", 50, "62 results"},
 	} {
-		w := pipelineGET(s, "/pipeline"+tc.q, true)
+		w := pipelineGET(s, "/todo/replies"+tc.q, true)
 		body := w.Body.String()
 		if w.Code != 200 || strings.Count(body, `<article class="pipeline-result"`) != tc.rows || !strings.Contains(body, tc.want) || strings.Contains(body, "Private other profile") {
 			t.Errorf("%s: status=%d rows=%d, expected %d and %q", tc.q, w.Code, strings.Count(body, `<article class="pipeline-result"`), tc.rows, tc.want)
 		}
 	}
-	w := pipelineGET(s, "/pipeline?view=responses&type=no_data_held", false)
+	w := pipelineGET(s, "/todo/replies?type=no_data_held", false)
 	if !strings.Contains(w.Body.String(), `name="type"`) || !strings.Contains(w.Body.String(), `value="no_data_held" selected`) {
 		t.Error("response control doesn't submit or restore its selection")
 	}
@@ -150,7 +131,7 @@ func TestPipelineResponseSearchFiltersBeforePaging(t *testing.T) {
 	}
 }
 
-func TestPipelineStageCardsUseLatestRequestAndRestoreURLs(t *testing.T) {
+func TestRequestsUseLatestRequestAndRestoreURLs(t *testing.T) {
 	s := pipelineTestServer(t)
 	for _, r := range []history.Record{
 		{BrokerID: "confirmed", BrokerName: "Confirmed broker", Status: history.StatusSent, SentAt: time.Now().Add(-time.Hour)},
@@ -164,19 +145,19 @@ func TestPipelineStageCardsUseLatestRequestAndRestoreURLs(t *testing.T) {
 	if err := s.historyStore.UpdatePipelineStatus("default", "confirmed", history.PipelineConfirmed); err != nil {
 		t.Fatal(err)
 	}
-	w := pipelineGET(s, "/pipeline?status=confirmed", true)
+	w := pipelineGET(s, "/brokers/requests?status=confirmed", true)
 	body := w.Body.String()
 	if w.Code != 200 || strings.Count(body, `<article class="pipeline-result"`) != 1 || !strings.Contains(body, "Confirmed broker") || strings.Contains(body, "Waiting broker") {
 		t.Fatal("stage drill-down does not match its count")
 	}
-	if !strings.Contains(w.Header().Get("HX-Push-Url"), "status=confirmed") || !strings.Contains(body, `aria-current="true"`) {
-		t.Error("selection not reflected in URL/card")
+	if !strings.Contains(w.Header().Get("HX-Push-Url"), "status=confirmed") || !strings.Contains(body, `value="confirmed" selected`) {
+		t.Error("selection not reflected in the URL or the select")
 	}
-	r := httptest.NewRequest("GET", "/pipeline?status=confirmed", nil)
+	r := loopbackRequest("GET", "/brokers/requests?status=confirmed", nil)
 	r.Header.Set("HX-Request", "true")
 	r.Header.Set("HX-History-Restore-Request", "true")
 	restored := httptest.NewRecorder()
-	s.handlePipeline(restored, r)
+	s.setupRouter().ServeHTTP(restored, r)
 	if !strings.Contains(strings.ToLower(restored.Body.String()), "<!doctype html>") {
 		t.Error("history restore requires full document")
 	}
@@ -186,10 +167,15 @@ func TestPipelineReadFailureIsNotAnEmptyState(t *testing.T) {
 	s := pipelineTestServer(t)
 	_ = s.historyStore.Close()
 	for _, hx := range []bool{false, true} {
-		w := pipelineGET(s, "/pipeline", hx)
-		if w.Code != 500 || !strings.Contains(w.Body.String(), "Unable to load pipeline") || strings.Contains(w.Body.String(), "No action required") {
-			t.Fatal("read failure shown as all clear")
+		for _, page := range []string{"/todo/replies", "/brokers/requests"} {
+			w := pipelineGET(s, page, hx)
+			if w.Code != 500 || !strings.Contains(w.Body.String(), "Unable to load this list") || strings.Contains(w.Body.String(), "No responses yet") {
+				t.Fatal("read failure shown as an empty list")
+			}
 		}
+	}
+	if w := pipelineGET(s, "/todo", false); w.Code != 500 {
+		t.Errorf("/todo after a read failure: %d", w.Code)
 	}
 }
 
@@ -217,15 +203,8 @@ func TestPipelineActionsListConfirmationLinks(t *testing.T) {
 	}
 	pipelineReply(t, s, history.BrokerResponse{BrokerID: "nyne", BrokerName: "Nyne", ResponseType: "confirmation_required",
 		ConfirmURL: "https://nyne.example/verify?t=1", EmailSubject: "Confirm your request", ReceivedAt: sent.Add(time.Minute)})
-	for query, want := range map[string]bool{"": true, "?q=nyne": true, "?q=nobody": false, "?needs_review=true": false} {
-		if got := strings.Contains(pipelineGET(s, "/pipeline"+query, true).Body.String(), `/tasks#confirm-nyne`); got != want {
-			t.Errorf("%q: listed = %v, want %v", query, got, want)
-		}
-	}
-	w := httptest.NewRecorder()
-	s.handleTasks(w, httptest.NewRequest("GET", "/tasks", nil))
-	// the row the pipeline links to
-	if !strings.Contains(w.Body.String(), `id="confirm-nyne"`) {
-		t.Error("The task page has no row for the link")
+	// the row Home links to, and the button that opens every waiting link
+	if body := pipelineGET(s, "/todo", false).Body.String(); !strings.Contains(body, `id="confirm-nyne"`) || !strings.Contains(body, `hx-post="/api/confirm-pending"`) {
+		t.Error("The To do page has no row or no button for the link")
 	}
 }

@@ -85,12 +85,13 @@ func TestGETRoutesRenderWithoutError(t *testing.T) {
 		"/brokers",
 		"/brokers?search=spokeo&region=us&category=people-search&status=pending",
 		"/brokers?show_excluded=true&missing_email=true",
-		"/history",
-		"/history?status=failed",
+		"/brokers/history",
+		"/brokers/history?status=failed",
+		"/brokers/requests",
 		"/settings",
 		"/settings/profiles/new",
-		"/pipeline",
-		"/tasks",
+		"/todo",
+		"/todo/replies",
 		"/brokers/spokeo/email",
 		"/settings/profiles/default/edit",
 		"/api/brokers",
@@ -124,7 +125,7 @@ func TestGETRoutesRenderWithoutError(t *testing.T) {
 	}
 
 	// Routes that are intentional redirects.
-	for _, route := range []string{"/forms"} {
+	for _, route := range []string{"/forms", "/tasks", "/pipeline", "/history", "/automation"} {
 		req := loopbackRequest(http.MethodGet, route, nil)
 		rec := httptest.NewRecorder()
 		router.ServeHTTP(rec, req)

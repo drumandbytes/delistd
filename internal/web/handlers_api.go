@@ -203,7 +203,7 @@ func (s *Server) handleAPIResponses(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Unable to load responses", http.StatusInternalServerError)
 		return
 	}
-	f := readPipelineFilter(r)
+	f := readPipelineFilter(r, "responses")
 	responses, total, err := s.historyStore.QueryBrokerResponses(s.activeProfile(r).ID, history.ResponseQuery{
 		Type: r.URL.Query().Get("type"), NeedsReview: r.URL.Query().Get("needs_review") == "true", Search: f.Search, Limit: pipelinePageSize, Offset: (f.Page - 1) * pipelinePageSize,
 	})
@@ -239,7 +239,7 @@ func (s *Server) handleAPIResponseReviewed(w http.ResponseWriter, r *http.Reques
 		tasksChanged(w)
 		return
 	}
-	http.Redirect(w, r, "/tasks", http.StatusFound)
+	http.Redirect(w, r, "/todo", http.StatusFound)
 }
 
 // handleAPIResponseType is a person setting a reply's type from the review page.
@@ -268,7 +268,7 @@ func (s *Server) handleAPIResponseType(w http.ResponseWriter, r *http.Request) {
 		tasksChanged(w)
 		return
 	}
-	http.Redirect(w, r, "/tasks", http.StatusFound)
+	http.Redirect(w, r, "/todo", http.StatusFound)
 }
 
 const maxScanDays = 365
@@ -350,6 +350,7 @@ func (s *Server) scanInbox(w http.ResponseWriter, r *http.Request, opt inbox.Sca
 		return
 	}
 
+	w.Header().Set("HX-Trigger", "tasks-changed")
 	sum := res.Summary
 	updated := ""
 	if opt.Reclassify {
@@ -372,8 +373,7 @@ func (s *Server) scanInbox(w http.ResponseWriter, r *http.Request, opt inbox.Sca
 				<div>Unknown: <span class="font-semibold">%d</span></div>
 			</div>
 			<p class="mt-2 text-sm">
-				<a href="/tasks" class="underline font-medium">View action items</a> |
-				<a href="/pipeline" class="underline">Refresh page</a>
+				<a href="/todo" class="underline font-medium">View action items</a>
 			</p>
 		</div>
 	`, sum.Total, len(res.New), updated, sum.Success, sum.FormRequired, sum.ConfirmRequired, sum.Pending, sum.Rejected, sum.NoData, sum.Unknown)
@@ -410,6 +410,7 @@ func (s *Server) handleAPIReclassify(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	w.Header().Set("HX-Trigger", "tasks-changed")
 	_, _ = fmt.Fprintf(w, `
 		<div class="alert alert-success">
 			<strong>Reclassification complete!</strong> Processed %d records.
@@ -427,8 +428,7 @@ func (s *Server) handleAPIReclassify(w http.ResponseWriter, r *http.Request) {
 				<div>Unknown: <span class="font-semibold">%d</span></div>
 			</div>
 			<p class="mt-2 text-sm">
-				<a href="/tasks" class="underline font-medium">View action items</a> |
-				<a href="/pipeline" class="underline">Refresh page</a>
+				<a href="/todo" class="underline font-medium">View action items</a>
 			</p>
 		</div>
 	`, sum.Total, sum.Updated, sum.Unchanged, sum.Pending, sum.Rejected, sum.NoData, sum.Success, sum.FormRequired, sum.ConfirmRequired, sum.Unknown)

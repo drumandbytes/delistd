@@ -12,7 +12,7 @@ import (
 func TestHistoryPageExportAndComplaintForms(t *testing.T) {
 	s := parityServer(t)
 	s.getConfig().Profiles[0].Country = "DE"
-	body := do(t, s, http.MethodGet, "/history", false).Body.String()
+	body := do(t, s, http.MethodGet, "/brokers/history", false).Body.String()
 	for _, want := range []string{
 		`<form action="/export" method="get"`,
 		`name="since"`,
@@ -34,14 +34,14 @@ func TestHistoryPageExportAndComplaintForms(t *testing.T) {
 func TestHistoryPageComplaintUnsupportedCountry(t *testing.T) {
 	s := parityServer(t)
 	s.getConfig().Profiles[0].Country = "US"
-	rec := do(t, s, http.MethodGet, "/history", false)
+	rec := do(t, s, http.MethodGet, "/brokers/history", false)
 	if rec.Code != http.StatusOK || !strings.Contains(rec.Body.String(), "no GDPR or UK GDPR authority") {
 		t.Fatalf("got %d, want the page with the unsupported note", rec.Code)
 	}
 }
 
 func TestHistoryPageWithoutStoreHasNoComplaintForm(t *testing.T) {
-	rec := do(t, nilStoreServer(t), http.MethodGet, "/history", false)
+	rec := do(t, nilStoreServer(t), http.MethodGet, "/brokers/history", false)
 	if strings.Contains(rec.Body.String(), "/export/complaints.zip") {
 		t.Error("complaint form shown without a history store")
 	}

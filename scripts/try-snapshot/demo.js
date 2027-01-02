@@ -115,8 +115,8 @@
   var steps = [
     { page: '', sel: '#home' },
     { page: 'brokers/', sel: '#broker-filters', wait: true },
-    { page: 'pipeline/', sel: '#pipeline-content' },
-    { page: 'tasks/', sel: '#items-list' },
+    { page: 'todo/replies/', sel: '#pipeline-content' },
+    { page: 'todo/', sel: '#items-list' },
     { page: 'accounts/', sel: 'form[action="/accounts"]', wait: true },
     { page: 'settings/', sel: '.lang-switcher', wait: true },
     { page: '', sel: '.demo-bar', last: true }

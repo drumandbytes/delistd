@@ -27,14 +27,9 @@
         const el = e.target.closest('[data-filter-set]');
         if (el) filterItems(el.dataset.filterSet);
     });
-    document.addEventListener('keydown', (e) => {
-        const el = e.target.closest('[data-filter-set][role="button"]');
-        if (el && (e.key === 'Enter' || e.key === ' ')) {
-            e.preventDefault();
-            filterItems(el.dataset.filterSet);
-        }
-    });
     document.body.addEventListener('htmx:afterSettle', (e) => {
-        if (e.detail.target.id === 'tasks-live') filterItems(current);
+        if (e.detail.target.id !== 'tasks-live') return;
+        // a kind with no rows left has no button
+        filterItems(document.querySelector(`[data-filter="${current}"]`) ? current : 'all');
     });
 })();

@@ -34,10 +34,10 @@ func TestPipelineShowsScanButtonForProfileMailOverride(t *testing.T) {
 	}
 	t.Cleanup(func() { _ = store.Close() })
 	s.historyStore = store
-	req := httptest.NewRequest(http.MethodGet, "/pipeline", nil)
+	req := httptest.NewRequest(http.MethodGet, "/todo", nil)
 	req.AddCookie(&http.Cookie{Name: activeProfileCookie, Value: "spouse"}) //nolint:gosec // test client cookie
 	w := httptest.NewRecorder()
-	s.handlePipeline(w, req)
+	s.handleTodo(w, req)
 
 	if w.Code != http.StatusOK {
 		t.Fatalf("want 200, got %d: %s", w.Code, w.Body.String())

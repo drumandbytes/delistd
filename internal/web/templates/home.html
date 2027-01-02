@@ -22,11 +22,11 @@
         <ul class="ledger-rows now-list">
             {{range .Tasks}}<li><span><span class="emph">{{.Broker}}</span><span class="block note">{{.What}}</span></span><a href="{{.Href}}" class="btn btn-secondary btn-sm">{{.Action}}</a></li>{{end}}
         </ul>
-        <a href="/tasks" class="btn btn-primary">See everything that needs you</a>
+        <a href="/todo" class="btn btn-primary">See everything that needs you</a>
 
         {{else if eq .State "first"}}
         <span class="badge badge-neutral">Nothing has been sent yet</span>
-        {{if .Counts.Failed}}<p class="alert alert-error">{{if eq .Counts.Failed 1}}One email failed to send.{{else}}{{.Counts.Failed}} emails failed to send.{{end}} <a href="/history?status=failed" class="underline">See why</a></p>{{end}}
+        {{if .Counts.Failed}}<p class="alert alert-error">{{if eq .Counts.Failed 1}}One email failed to send.{{else}}{{.Counts.Failed}} emails failed to send.{{end}} <a href="/brokers/history?status=failed" class="underline">See why</a></p>{{end}}
         {{if .Manual}}
         <h2 id="now">Send your requests from your own mail app</h2>
         <p>{{.FirstTotal}} companies take requests by email. Delistd writes each letter; you send it and mark it as sent.</p>
@@ -91,7 +91,7 @@
         <section class="card p-6" aria-labelledby="latest">
             <div class="flex items-center justify-between mb-3">
                 <h2 id="latest" class="font-display font-semibold text-lg text-primary">Latest</h2>
-                <a href="/history" class="hover:underline text-accent text-sm">All history</a>
+                <a href="/brokers/history" class="hover:underline text-accent text-sm">All history</a>
             </div>
             <ul class="ledger-rows">
                 {{range .Latest}}<li><span class="min-w-0"><span class="emph">{{.Broker}}</span> <span class="note">{{formatDate .At}}</span></span><span class="badge {{.Badge}}">{{.Label}}</span></li>{{end}}

@@ -116,6 +116,7 @@ func (s *Server) handleAPIConfirmPending(w http.ResponseWriter, r *http.Request)
 		}
 		out += confirmAlert(done, msg)
 	}
+	w.Header().Set("HX-Trigger", "tasks-changed")
 	summary := fmt.Sprintf("%d of %d confirmation links confirmed.", confirmed, len(links))
 	writeFragment(w, http.StatusOK, confirmAlert(confirmed == len(links), summary)+out)
 }

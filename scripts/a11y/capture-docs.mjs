@@ -67,7 +67,7 @@ for (const scheme of ["light", "dark"]) {
   // full-width pages, cropped to the top of the viewport; English only (README and docs)
   await shootHero(scheme);
   for (const [path, name, height] of [
-    ["/automation", "automation-approvals", 520],
+    ["/todo", "automation-approvals", 520],
     ["/brokers", "brokers", 640],
     ["/accounts", "accounts", 640],
   ]) {

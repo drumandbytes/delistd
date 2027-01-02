@@ -159,12 +159,12 @@ func TestSetupProfileSessionCreationIsRateLimitedPerClient(t *testing.T) {
 // parameter) into its hidden redirect fields.
 func TestCurrentPathKeepsOnlyFilterParams(t *testing.T) {
 	s := smokeServer(t)
-	rec := do(t, s, http.MethodGet, "/pipeline?view=requests&status=failed&code=SECRET&state=XYZ&q=a+b", false)
+	rec := do(t, s, http.MethodGet, "/brokers/requests?status=failed&code=SECRET&state=XYZ&q=a+b", false)
 	body := rec.Body.String()
 	if strings.Contains(body, "SECRET") || strings.Contains(body, "XYZ") {
 		t.Error("non-filter query leaked into the page")
 	}
-	if !strings.Contains(body, `name="redirect" value="/pipeline?q=a&#43;b&amp;status=failed&amp;view=requests"`) {
+	if !strings.Contains(body, `name="redirect" value="/brokers/requests?q=a&#43;b&amp;status=failed"`) {
 		t.Errorf("filters not kept:\n%s", body[strings.Index(body, `name="redirect"`):][:200])
 	}
 }

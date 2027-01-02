@@ -8,17 +8,12 @@ import (
 	"fmt"
 	"html/template"
 	"net/http"
+	"slices"
 	"strings"
 
 	"github.com/drumandbytes/delistd/internal/history"
 	"github.com/go-chi/chi/v5"
 )
-
-// The "forms" routes predate the unified "Needs you" page; the list moved
-// to /tasks and the two actions now set the pipeline stage.
-func (s *Server) handleForms(w http.ResponseWriter, r *http.Request) {
-	http.Redirect(w, r, "/tasks", http.StatusFound)
-}
 
 func (s *Server) handleFormComplete(w http.ResponseWriter, r *http.Request) {
 	s.settleForm(w, r, history.PipelineConfirmed)
@@ -41,10 +36,10 @@ func (s *Server) settleForm(w http.ResponseWriter, r *http.Request, stage histor
 		tasksChanged(w)
 		return
 	}
-	http.Redirect(w, r, "/tasks", http.StatusFound)
+	http.Redirect(w, r, "/todo", http.StatusFound)
 }
 
-// tasksChanged answers a row action from the "Needs you" page: the row is
+// tasksChanged answers a row action from the To do page: the row is
 // dropped (empty swap) and the HX-Trigger makes #tasks-live refetch its counts,
 // filter pills and empty state (tasks.html).
 func tasksChanged(w http.ResponseWriter) {
@@ -52,106 +47,84 @@ func tasksChanged(w http.ResponseWriter) {
 	w.WriteHeader(http.StatusOK)
 }
 
-// taskFigure is one headline number; a Filter makes it a button for that filter.
-type taskFigure struct {
-	Label  string
-	Value  int
-	Filter string
-}
-
-// taskFilter is a filter button. A negative Count shows no number.
+// taskFilter is a button that narrows the list to one kind of row.
 type taskFilter struct {
 	Key, Label, Icon string
 	Count            int
-	Pill             string
 }
 
-func (s *Server) handleTasks(w http.ResponseWriter, r *http.Request) {
-	if cfg := s.getConfig(); cfg == nil || !cfg.HasProfile() {
+// taskFilters are the buttons for the kinds of rows there are.
+func taskFilters(items []actionItem) []taskFilter {
+	count := map[string]int{}
+	for _, it := range items {
+		count[it.filterKey()]++
+	}
+	out := []taskFilter{{Key: "all", Label: "All", Count: len(items) - count["completed"]}}
+	for _, f := range []taskFilter{
+		{Key: "form", Label: "Forms", Icon: "document-text"},
+		{Key: "captcha", Label: "CAPTCHA", Icon: "shield-check"},
+		{Key: "confirmation", Label: "Confirmation", Icon: "mail"},
+		{Key: "review", Label: "Needs Review", Icon: "eye"},
+		{Key: "completed", Label: "Completed", Icon: "check-circle"},
+	} {
+		if f.Count = count[f.Key]; f.Count > 0 {
+			out = append(out, f)
+		}
+	}
+	return out
+}
+
+func (s *Server) handleTodo(w http.ResponseWriter, r *http.Request) {
+	cfg := s.getConfig()
+	if cfg == nil || !cfg.HasProfile() {
 		http.Redirect(w, r, "/setup", http.StatusFound)
 		return
 	}
 	active := s.activeProfile(r)
-	status := r.URL.Query().Get("status")
-	if status == "" {
-		status = "pending"
+	store := s.store(w, "Database not available")
+	if store == nil {
+		return
 	}
-
-	var (
-		actions            history.ActionItems
-		forms              []history.FormWithStatus
-		completedList      []history.PendingTask
-		completedTasks     int
-		skippedTasks       int
-		filled, captcha    int
-		failedForms, skips int
-	)
-	if store := s.historyStore; store != nil {
-		var err error
-		if actions, err = store.GetActionItems(active.ID); err != nil {
-			http.Error(w, "Unable to load action items", http.StatusInternalServerError)
-			return
-		}
-		all, err := store.GetFormsWithStatus(active.ID)
-		if err != nil {
-			http.Error(w, "Unable to load forms", http.StatusInternalServerError)
-			return
-		}
-		// pending forms come only from the shared action projection
-		forms = append(forms, actions.Forms...)
-		for _, f := range all {
-			if f.Status != "pending" {
-				forms = append(forms, f)
-			}
-		}
-		completedList, _ = store.GetPendingTasks(active.ID, "", "completed")
-		_, completedTasks, skippedTasks, _ = store.GetPendingTaskStats(active.ID)
-		_, filled, captcha, failedForms, skips, _ = store.GetFormStats(active.ID)
+	actions, err := store.GetActionItems(active.ID)
+	if err != nil {
+		http.Error(w, "Unable to load action items", http.StatusInternalServerError)
+		return
 	}
+	all, err := store.GetFormsWithStatus(active.ID)
+	if err != nil {
+		http.Error(w, "Unable to load forms", http.StatusInternalServerError)
+		return
+	}
+	previews, err := s.approvals()
+	if err != nil {
+		http.Error(w, "Unable to load approvals", http.StatusInternalServerError)
+		return
+	}
+	// pending forms come only from the shared action projection
+	forms := slices.Clone(actions.Forms)
+	for _, f := range all {
+		if f.Status != "pending" {
+			forms = append(forms, f)
+		}
+	}
+	completed, _ := store.GetPendingTasks(active.ID, "", "completed")
 
-	items, hasPending := buildActionItems(forms, actions.Confirms, actions.Tasks, actions.Reviews, completedList)
+	items, hasPending := buildActionItems(forms, actions.Confirms, actions.Tasks, actions.Reviews, completed)
+	filters := taskFilters(items)
 	limit := rowLimit(r, taskPageSize)
 	items, cut := limitItems(items, limit)
-	completedCount := completedTasks + filled
-	s.renderWithCSRF(w, r, "tasks.html", map[string]interface{}{
-		"Title":      "Needs you",
-		"HowTo":      taskHowTo,
-		"Items":      items,
-		"HasPending": hasPending,
-		"Limit":      limit,
-		"PageSize":   taskPageSize,
-		"Cut":        strings.Join(cut, " "),
-		"Figures": []taskFigure{
-			{"Total Action Items", actions.Total(), ""},
-			{"Forms to Fill", actions.FormsToFill(), "form"},
-			{"Needs Review", actions.NeedsReview(), "review"},
-			{"Completed", completedCount, "completed"},
-		},
-		"Filters": []taskFilter{
-			{Key: "all", Label: "All", Count: actions.Total(), Pill: "ml-1 text-xs px-1.5 py-0.5 rounded-full bg-elevated"},
-			{Key: "form", Label: "Forms", Icon: "document-text", Count: actions.FormsToFill(), Pill: "ml-1 rounded-full " + chipInfo},
-			{Key: "captcha", Label: "CAPTCHA", Icon: "shield-check", Count: captcha, Pill: "ml-1 rounded-full " + chipWarn},
-			{Key: "confirmation", Label: "Confirmation", Icon: "mail", Count: -1},
-			{Key: "review", Label: "Needs Review", Icon: "eye", Count: actions.NeedsReview(), Pill: "ml-1 rounded-full " + chipWarn},
-			{Key: "completed", Label: "Completed", Icon: "check-circle", Count: completedCount, Pill: "ml-1 rounded-full " + chipDone},
-		},
-		"Tasks":              actions.Tasks,
-		"CompletedTasksList": completedList,
-		"Forms":              forms,
-		"ReviewItems":        actions.Reviews,
-		"TaskType":           r.URL.Query().Get("type"),
-		"Status":             status,
-		"PendingTasks":       len(actions.Tasks),
-		"CompletedTasks":     completedTasks,
-		"SkippedTasks":       skippedTasks,
-		"PendingForms":       len(actions.Forms),
-		"FilledForms":        filled,
-		"CaptchaForms":       captcha,
-		"FailedForms":        failedForms,
-		"SkippedForms":       skips,
-		"NeedsReview":        actions.NeedsReview(),
-		"FormsNeedingAction": actions.FormsToFill(),
-		"TotalActionItems":   actions.Total(),
+	s.renderWithCSRF(w, r, "todo.html", map[string]interface{}{
+		"Title":           "To do",
+		"Previews":        previews,
+		"Items":           items,
+		"HasPending":      hasPending,
+		"WaitingLinks":    len(actions.Confirms),
+		"Limit":           limit,
+		"PageSize":        taskPageSize,
+		"Cut":             strings.Join(cut, " "),
+		"Filters":         filters,
+		"InboxConfigured": cfg.InboxForProfile(active).Enabled,
+		"InboxTools":      inboxTools,
 	})
 }
 
@@ -201,7 +174,7 @@ func (s *Server) handleTaskSkip(w http.ResponseWriter, r *http.Request) {
 	s.finishTask(w, r, "skipped")
 }
 
-// finishTask records the outcome. A row on the "Needs you" page (HTMX) gets
+// finishTask records the outcome. A row on the To do page (HTMX) gets
 // tasksChanged; the detail and helper forms are sent on to the helper page.
 // Failures answer with a small HTML fragment, since HTMX swaps the response
 // into the page.
@@ -299,11 +272,4 @@ func taskInstructions(t history.PendingTask) (note string, steps []string) {
 		}
 	}
 	return "Review the task details and take appropriate action.", nil
-}
-
-// taskHowTo is the short guide under the list of tasks.
-var taskHowTo = []struct{ Title, Text string }{
-	{"Opt-Out Forms", `Some brokers require filling out an online form. Click "Open Form", enter your details, and submit.`},
-	{"CAPTCHA Forms", `Click "Solve CAPTCHA" for a helper page with copy buttons for your info. Complete the CAPTCHA, then paste your details.`},
-	{"Email Confirmations", "Check your email for confirmation links from brokers. Click the link to verify your removal request."},
 }

@@ -126,7 +126,7 @@ Delistd then offers to send a **test email** to yourself. Click it, check your i
 
 A send goes to the brokers that take requests by email (over 750 with the whole list). The rest only take an opt-out form on their own site; the Brokers page marks them and links the form, and you complete those yourself.
 
-Some brokers answer with a link to click or a form to fill in. Delistd lists these on the **Pipeline** page, so you can see what needs you. [Broker replies](broker-replies.md) explains what each reply type means.
+Some brokers answer with a link to click or a form to fill in. Delistd lists these on the **To do** page, so you can see what needs you. [Broker replies](broker-replies.md) explains what each reply type means.
 
 Your country decides the letter. EU and EEA profiles send the GDPR letter, in the language of the broker where a translation exists. The 20 countries with a local-law letter, from the United Kingdom, Brazil and Mexico to Turkey, Saudi Arabia and Singapore, get a letter written for their own law (the UK GDPR letter is in English), and Colorado residents can pick the Colorado Privacy Act letter under **Settings**. [templates.md](templates.md) has the list.
 

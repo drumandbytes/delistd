@@ -81,7 +81,7 @@ func main() {
 		must(s.SetAccountMark("default", id, mark))
 	}
 	must(s.CreateBatchApproval(history.BatchApproval{PlanID: "b7c0f3e91d2a4c58", ProfileID: "default", Digest: "d",
-		Preview:   `{"profile_fields":{"first_name":"Jane","last_name":"Doe","email":"jane@example.com","country":"Latvia"},"forms":[{"broker":"Example Data Co","url":"https://privacy.example-data.test/optout"}],"emails":[]}`,
+		Preview:   `{"profile_id":"default","profile_fields":{"first_name":"Jane","last_name":"Doe","email":"jane@example.com","country":"Latvia"},"tasks":[{"broker_name":"Example Data Co","kind":"form","url":"https://privacy.example-data.test/optout"}],"emails":[]}`,
 		ExpiresAt: now.Add(15 * time.Minute)}))
 }
 

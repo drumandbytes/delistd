@@ -180,7 +180,7 @@ func (s *Server) handleHistory(w http.ResponseWriter, r *http.Request) {
 			if filter != "" {
 				q.Set("status", filter)
 			}
-			return "/history?" + q.Encode()
+			return "/brokers/history?" + q.Encode()
 		})
 		if records, err = store.RequestPage(profileID, history.Status(filter), historyPageSize, (pages.Page-1)*historyPageSize); err != nil {
 			http.Error(w, "Failed to read history: "+err.Error(), http.StatusInternalServerError)
@@ -192,7 +192,7 @@ func (s *Server) handleHistory(w http.ResponseWriter, r *http.Request) {
 		rate = (sent*100 + total/2) / total // rounded
 	}
 
-	tabs := []struct{ Label, Href, Key string }{{"All", "/history", ""}, {"Sent", "/history?status=sent", "sent"}, {"Failed", "/history?status=failed", "failed"}}
+	tabs := []struct{ Label, Href, Key string }{{"All", "/brokers/history", ""}, {"Sent", "/brokers/history?status=sent", "sent"}, {"Failed", "/brokers/history?status=failed", "failed"}}
 	s.renderWithCSRF(w, r, "history.html", map[string]interface{}{
 		"Title":        "History",
 		"Complaint":    s.complaintForm(r),
@@ -209,7 +209,7 @@ func (s *Server) handleHistory(w http.ResponseWriter, r *http.Request) {
 	})
 }
 
-// PipelineStats are the counts on Home and Pipeline.
+// PipelineStats are the counts of requests by stage, and of what waits for the person.
 type PipelineStats struct {
 	EmailSent            int
 	AwaitingResponse     int

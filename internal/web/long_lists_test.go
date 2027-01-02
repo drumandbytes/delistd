@@ -42,14 +42,14 @@ func TestHistoryPagesAndTotals(t *testing.T) {
 		}
 	}
 	for _, c := range []struct{ target, has, hasNot, showing string }{
-		{"/history", "Broker 049", "Broker 050", "Showing 1–50 of 130"},
-		{"/history?page=2", "Broker 050", "Broker 049", "Showing 51–100 of 130"},
-		{"/history?page=3", "Broker 129", "Broker 099", "Showing 101–130 of 130"},
-		{"/history?page=99", "Broker 129", "Broker 099", "Showing 101–130 of 130"},
-		{"/history?page=-1", "Broker 000", "Broker 050", "Showing 1–50 of 130"},
-		{"/history?status=sent&page=2", "Broker 060", "Broker 052", "Showing 51–100 of 120"},
-		{"/history?status=failed", "Broker 117", "Broker 001", ""},
-		{"/history?status=bogus", "Broker 000", "Broker 050", "Showing 1–50 of 130"},
+		{"/brokers/history", "Broker 049", "Broker 050", "Showing 1–50 of 130"},
+		{"/brokers/history?page=2", "Broker 050", "Broker 049", "Showing 51–100 of 130"},
+		{"/brokers/history?page=3", "Broker 129", "Broker 099", "Showing 101–130 of 130"},
+		{"/brokers/history?page=99", "Broker 129", "Broker 099", "Showing 101–130 of 130"},
+		{"/brokers/history?page=-1", "Broker 000", "Broker 050", "Showing 1–50 of 130"},
+		{"/brokers/history?status=sent&page=2", "Broker 060", "Broker 052", "Showing 51–100 of 120"},
+		{"/brokers/history?status=failed", "Broker 117", "Broker 001", ""},
+		{"/brokers/history?status=bogus", "Broker 000", "Broker 050", "Showing 1–50 of 130"},
 	} {
 		body := getPage(t, s, c.target).Body.String()
 		if !strings.Contains(body, ">"+c.has+"<") || strings.Contains(body, ">"+c.hasNot+"<") {
@@ -62,7 +62,7 @@ func TestHistoryPagesAndTotals(t *testing.T) {
 			t.Errorf("%s: figures %q", c.target, got)
 		}
 	}
-	if body := getPage(t, s, "/history?status=sent&page=2").Body.String(); !strings.Contains(body, `href="/history?page=3&amp;status=sent"`) {
+	if body := getPage(t, s, "/brokers/history?status=sent&page=2").Body.String(); !strings.Contains(body, `href="/brokers/history?page=3&amp;status=sent"`) {
 		t.Error("the next page drops the Sent filter")
 	}
 }
@@ -81,18 +81,18 @@ func TestTasksPageLimitsRowsPerFilter(t *testing.T) {
 	rows := func(body, kind string) int {
 		return strings.Count(body, `data-type="`+kind+`" data-status="pending"`)
 	}
-	body := getPage(t, s, "/tasks").Body.String()
+	body := getPage(t, s, "/todo").Body.String()
 	if rows(body, "form") != 50 || rows(body, "captcha") != 50 {
 		t.Errorf("%d forms and %d captchas, want 50 of each", rows(body, "form"), rows(body, "captcha"))
 	}
-	if !strings.Contains(body, `hx-get="/tasks?limit=100"`) || !strings.Contains(body, `hx-get="/tasks" hx-trigger`) {
+	if !strings.Contains(body, `hx-get="/todo?limit=100"`) || !strings.Contains(body, `hx-get="/todo" hx-trigger`) {
 		t.Error("no Show more button, or the list reloads with a limit nobody asked for")
 	}
-	body = getPage(t, s, "/tasks?limit=100").Body.String()
+	body = getPage(t, s, "/todo?limit=100").Body.String()
 	if rows(body, "form") < 60 || rows(body, "captcha") < 60 || strings.Contains(body, "more-items") {
 		t.Errorf("limit=100: %d forms, %d captchas, or a button with nothing left", rows(body, "form"), rows(body, "captcha"))
 	}
-	if !strings.Contains(body, `hx-get="/tasks?limit=100" hx-trigger`) {
+	if !strings.Contains(body, `hx-get="/todo?limit=100" hx-trigger`) {
 		t.Error("a row action would shrink the list again")
 	}
 }

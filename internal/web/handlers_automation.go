@@ -28,15 +28,12 @@ type approvalPreview struct {
 	} `json:"emails"`
 }
 
-func (s *Server) handleAutomation(w http.ResponseWriter, r *http.Request) {
-	if s.historyStore == nil {
-		http.Error(w, "Database not available", http.StatusInternalServerError)
-		return
-	}
+// approvals are the batches an AI agent prepared and nobody approved yet, for
+// every profile: an agent may work for another one than the page shows.
+func (s *Server) approvals() ([]approvalPreview, error) {
 	pending, err := s.historyStore.PendingBatchApprovals()
 	if err != nil {
-		http.Error(w, "Unable to load approvals", http.StatusInternalServerError)
-		return
+		return nil, err
 	}
 	var previews []approvalPreview
 	for _, a := range pending {
@@ -47,9 +44,7 @@ func (s *Server) handleAutomation(w http.ResponseWriter, r *http.Request) {
 		p.PlanID = a.PlanID
 		previews = append(previews, p)
 	}
-	s.renderWithCSRF(w, r, "automation.html", map[string]interface{}{
-		"Title": "Automation approvals", "Previews": previews,
-	})
+	return previews, nil
 }
 
 // handleAutomationApprove approves one batch. No token: browsers can't post this
@@ -61,7 +56,7 @@ func (s *Server) handleAutomationApprove(w http.ResponseWriter, r *http.Request)
 	}
 	// a browser form always sends this; curl and scripts don't unless told to
 	if r.Header.Get("Sec-Fetch-Site") != "same-origin" {
-		http.Error(w, "Approve batches from the Automation page in your browser.", http.StatusForbidden)
+		http.Error(w, "Approve batches from the To do page in your browser.", http.StatusForbidden)
 		return
 	}
 	planID := r.FormValue("plan_id")
@@ -69,5 +64,5 @@ func (s *Server) handleAutomationApprove(w http.ResponseWriter, r *http.Request)
 		http.Error(w, "This batch is no longer waiting for approval. Prepare a new one.", http.StatusConflict)
 		return
 	}
-	http.Redirect(w, r, "/automation", http.StatusSeeOther)
+	http.Redirect(w, r, "/todo", http.StatusSeeOther)
 }

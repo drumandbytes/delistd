@@ -153,7 +153,7 @@ func TestTaskScreenshotNotFound(t *testing.T) {
 }
 
 func TestAutomationNilStore(t *testing.T) {
-	if rec := do(t, nilStoreServer(t), http.MethodGet, "/automation", false); rec.Code != http.StatusInternalServerError {
+	if rec := do(t, nilStoreServer(t), http.MethodGet, "/todo", false); rec.Code != http.StatusInternalServerError {
 		t.Errorf("GET without a db: %d", rec.Code)
 	}
 	if rec := post(t, nilStoreServer(t), "/automation/approve", url.Values{"id": {"1"}}); rec.Code != http.StatusInternalServerError {

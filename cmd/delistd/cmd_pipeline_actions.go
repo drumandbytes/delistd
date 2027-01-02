@@ -42,7 +42,7 @@ func parseID(s, what string) (int64, error) {
 	return id, nil
 }
 
-// pipelineActionCmds are the web UI's "Needs you" page and reply review, as commands.
+// pipelineActionCmds are the web UI's To do page and reply review, as commands.
 func pipelineActionCmds() []*cobra.Command {
 	return []*cobra.Command{pipelineRequestsCmd(), pipelineRepliesCmd(), pipelineReviewCmd(), pipelineReplyAdIDCmd(), pipelineRefuseIDCmd(), pipelineTasksCmd(), pipelineTaskCmd(), pipelineFormCmd()}
 }
@@ -56,7 +56,7 @@ func pipelineRepliesCmd() *cobra.Command {
 	)
 	cmd := &cobra.Command{
 		Use:   "replies",
-		Short: "List stored broker replies (the web UI's pipeline page)",
+		Short: "List stored broker replies (the web UI's Replies list)",
 		Long: `List the broker replies the inbox scan stored, newest first, with the id
 'pipeline review' takes. --needs-review shows only the replies held back for
 you: unverified senders and low-confidence classifications.`,
@@ -157,7 +157,7 @@ func pipelineTasksCmd() *cobra.Command {
 	var all bool
 	cmd := &cobra.Command{
 		Use:   "tasks",
-		Short: "List what needs you: forms to fill, links to confirm, tasks, replies to review (the web UI's 'Needs you' page)",
+		Short: "List what needs you: forms to fill, links to confirm, tasks, replies to review (the web UI's To do page)",
 		Args:  cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
 			return withProfileStore(func(_ *config.Config, profileID string, store *history.Store) error {

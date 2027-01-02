@@ -28,7 +28,7 @@
             </a>
 
             <div class="desktop-nav gap-1 h-full items-stretch">
-                {{range .Nav}}<a href="{{.Href}}" class="nav-link{{if eq $.Title .Title}} active{{end}}">{{.Label}}</a>{{end}}
+                {{range .Nav}}<a href="{{.Href}}" class="nav-link{{if .Active}} active{{end}}"{{if .Active}} aria-current="page"{{end}}>{{.Label}}{{if eq .Href "/todo"}}<span id="todo-count" class="nav-count{{if not $.TodoCount}} hidden{{end}}">{{$.TodoCount}}</span>{{end}}</a>{{end}}
             </div>
 
             <div class="row-tight">
@@ -47,7 +47,7 @@
             <div class="flex flex-col gap-1 max-w-6xl mx-auto px-4 py-3">
                 <div class="flex items-center justify-between mb-2 px-3"><span class="note">Theme</span>{{template "partials/theme-switch.html" "theme-switch-menu"}}</div>
                 {{template "partials/profile-switcher.html" (dict "Page" . "FormClass" "mb-2" "SelectClass" "w-full")}}
-                {{range .Nav}}<a href="{{.Href}}" class="nav-link-mobile{{if eq $.Title .Title}} active{{end}}">{{.Label}}</a>{{end}}
+                {{range .Nav}}<a href="{{.Href}}" class="nav-link-mobile{{if .Active}} active{{end}}"{{if .Active}} aria-current="page"{{end}}>{{.Label}}{{if eq .Href "/todo"}}<span id="todo-count-menu" class="nav-count{{if not $.TodoCount}} hidden{{end}}">{{$.TodoCount}}</span>{{end}}</a>{{end}}
             </div>
         </div>
     </nav>
@@ -66,6 +66,11 @@
                 <a href="/settings" class="btn btn-ghost">Settings</a>
             </div>
         </form>
+        {{end}}
+        {{with .SubNav}}
+        <nav class="sub-nav" aria-label="Section">
+            {{range .}}<a href="{{.Href}}"{{if .Active}} aria-current="page"{{end}}>{{.Label}}</a>{{end}}
+        </nav>
         {{end}}
         {{template "content" .}}
     </main>

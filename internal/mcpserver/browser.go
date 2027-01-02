@@ -388,7 +388,7 @@ func (s *Service) retryApproval(profileID, scope string, in retryInput) (map[str
 }
 
 func approvalRequired(id string) map[string]any {
-	return map[string]any{"approval_required": true, "approval_id": id, "approve_with": "Approve in Delistd's web UI (Automation page) or run: delistd mcp approve " + id + ". Then call retry_action again with approval_id."}
+	return map[string]any{"approval_required": true, "approval_id": id, "approve_with": "Approve in Delistd's web UI (To do page) or run: delistd mcp approve " + id + ". Then call retry_action again with approval_id."}
 }
 
 // blockerReason marks a page that needs a person, so it appears under review.
