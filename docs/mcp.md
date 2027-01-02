@@ -51,7 +51,7 @@ an agent that can run commands or drive your browser can still approve its own
 batch. Don't give the agent a shell or browser for the same session, or keep
 those tools on a prompt in your client.
 
-The agent never sees a profile's mobile advertising IDs (`advertising_ids`) and has no tool to answer a broker that asks for one; that reply is a person's click or `pipeline reply-adid --send`.
+The agent never sees a profile's mobile advertising IDs (`advertising_ids`) and has no tool to answer a broker that asks for one; that reply is a person's click or `pipeline reply-adid --send`. The letter that declines to send an identity document (`pipeline refuse-id --send`) is a person's decision too, and no tool sends it.
 
 Use `--config /absolute/path/config.yaml` if the web UI uses a non-default
 configuration. Use `--profile <id>` when several profiles exist; Delistd refuses

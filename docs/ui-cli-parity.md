@@ -28,6 +28,7 @@ The web UI is available in 35 languages (footer picker, else the browser's langu
 | Pipeline status | `pipeline` | Pipeline |
 | What needs you: forms, confirmation links, tasks, replies to review | `pipeline tasks`, `pipeline task <id> complete\|skip`, `pipeline form <broker> complete\|skip` | Tasks, Forms |
 | Answer a broker that asks for a mobile advertising ID | `pipeline reply-adid <id> [--label] [--send]` | Response review, "Reply with advertising ID" |
+| Decline a broker's demand for an identity document | `pipeline refuse-id <id> [--send]` | Response review, "Decline to send an ID document" |
 | Read stored replies, accept a held one, or set its type by hand | `pipeline replies`, `pipeline review <id> [--type]` | Pipeline, response review |
 | Open the confirmation links brokers emailed | `confirm --broker\|--pending\|--dry-run` | Pipeline: "Open it for me" on a reply, "Open the waiting confirmation links" |
 | Delete failed send records, or all history / account marks | `history delete-failed`, `history clear [--what]` | Settings, Danger Zone |
@@ -62,7 +63,7 @@ The web UI is available in 35 languages (footer picker, else the browser's langu
 Not offered to an agent, on purpose:
 
 - **Installing lists, settings, profiles, passwords, adding brokers.** They decide where mail goes and what the agent may do.
-- **Your own marks and approvals**: `mark-sent`, `bounces`, `listed`, `social`, `pipeline review`, `pipeline reply-adid`, `history`, `mcp approve`.
+- **Your own marks and approvals**: `mark-sent`, `bounces`, `listed`, `social`, `pipeline review`, `pipeline reply-adid`, `pipeline refuse-id`, `history`, `mcp approve`.
 - **Reports for you**: `export`, `complaint`, `pipeline replies`, `pipeline requests`.
 - **Setup and scheduling**: `init`, `schedule`, `auto`, `test-email`.
 
@@ -96,6 +97,7 @@ The language picker is in the footer on every page. There is also `/healthz` for
 | `update --url` | CLI only | A list source the user picks is a trust risk; the web UI fetches only the official address |
 | `confirm --url`, `confirm --validate-domain` | CLI only | Opening an arbitrary link, or skipping the broker-domain check, stays a deliberate command-line act; the web UI opens only links a stored reply carried, on that broker's own domain |
 | `pipeline reply-adid --reset` | CLI only | Frees a stuck send slot after a timed-out advertising-ID reply that was not delivered. A rare repair, so not a web button |
+| `pipeline refuse-id --reset` | CLI only | The same repair for the letter that declines an ID document |
 | `monitor --watch` | CLI only | A long-lived live watch. The web UI scans on demand and the scheduler scans every hour |
 | `auto --every` | CLI only | A custom foreground-loop interval. The web UI offers the intervals that divide a day (`schedule.interval_hours`) |
 | `send --list` | CLI only | A one-run list override. Settings (`options.broker_list`) gives the same capability |

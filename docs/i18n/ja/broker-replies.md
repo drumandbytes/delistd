@@ -52,7 +52,7 @@
 | 「当社はデータブローカーではありません」 / 「B2B のみで対象外」 | `rejected` | プライバシーポリシーを確認。自社の顧客以外の個人データを保有していない場合: `data/brokers.yaml` からエントリを削除し、件数の下限を確認(下記)。仕事上の立場の個人情報のみを保有している場合: `b2b: true` を設定し、日付付きのメモを追加。B2B 企業がリストからの削除を求めた場合: 削除して [broker-leads.md](broker-leads.md#removed-at-the-companys-request) に記録 |
 | 「メールでは処理しません - ウェブフォーム / ポータルをご利用ください」 | `form_required` | `email: ""` に設定し、指定されたフォームに `opt_out_url` を設定/更新し、日付付きの `notes:` 行を追加 |
 | 「X 国のデータのみ保有しています。他の国からのリクエストは送らないでください」 | - | `countries: [XX]`(ISO コード)を設定し、日付付きの `notes:` 行を追加。削除を求められた場合は、代わりにエントリを削除 |
-| 政府発行の身分証明書がないと対応しない | - | `category: requires-id` を設定し、日付付きの `notes:` 行を追加(ユーザーはこのカテゴリを一括で除外します) |
+| 政府発行の身分証明書がないと対応しない | - | まず `delistd pipeline refuse-id <id> --send` で断る(GDPR と UK GDPR のリクエスト)。それでも要求する場合: `category: requires-id` を設定し、日付付きの `notes:` 行を追加(ユーザーはこのカテゴリを一括で除外します) |
 | クリックする確認 / 本人確認のリンク | `confirmation_required` | クリックする(または `delistd confirm` を実行): データの変更なし。`confirm` は、ブローカー自身のドメイン上の `https` リンクのみを開きます |
 | 「モバイル広告 ID しか保有していません。MAID / IDFA / AAID を送ってください」 | 任意(種類ではなくフラグ) | 「広告 ID を求めています」とフラグが付きます。`delistd pipeline reply-adid <id> [--label phone] --send` か、確認ページの「広告 ID で返信」欄で返信します。ID はプロファイルの `advertising_ids` から取られ、ブローカー自身のアドレスにのみ 1 回送られます。リクエストのテンプレートや `notes:` には絶対に入れないでください。以前に保存された返信には、`delistd monitor --reclassify` の後にフラグが付きます |
 | 配信エラー / 無効なアドレス | `bounced` | `delistd bounces mark <id>`、または手動で `email: ""` + 日付付きのメモ。配信エラーを理由に実在のブローカーを削除してはいけません。`internal/broker/broker.go` の `MarkEmailUnreachable` は、後に有効なアドレスが見つかったときのために記録を残すためにあります |

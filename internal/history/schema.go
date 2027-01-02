@@ -21,12 +21,13 @@ var addedColumns = []string{
 	`ALTER TABLE pending_tasks ADD COLUMN actor TEXT NOT NULL DEFAULT 'human'`,
 	`ALTER TABLE pending_tasks ADD COLUMN review_reason TEXT NOT NULL DEFAULT ''`,
 	`ALTER TABLE pending_tasks ADD COLUMN opened_at DATETIME`,
-	`ALTER TABLE broker_responses ADD COLUMN unverified INTEGER NOT NULL DEFAULT 0`, // sender not vouched for when stored; reclassify keeps it under review. Rows stored before this column read as verified and cannot be backfilled
-	`ALTER TABLE broker_responses ADD COLUMN held_reason TEXT NOT NULL DEFAULT ''`,  // Held*, why the sender was unverified; empty on rows from before this column
-	`ALTER TABLE broker_responses ADD COLUMN reviewed INTEGER NOT NULL DEFAULT 0`,   // a person confirmed it; reclassify must not re-flag it
-	`ALTER TABLE broker_responses ADD COLUMN asks_ad_id INTEGER NOT NULL DEFAULT 0`, // the broker asked for a mobile advertising ID; set at classification
-	`ALTER TABLE broker_responses ADD COLUMN message_id TEXT NOT NULL DEFAULT ''`,   // the reply's own Message-ID, so a later reply in its thread finds the broker
-	`ALTER TABLE broker_responses ADD COLUMN email_body TEXT`,                       // queried everywhere but missing from the first schema
+	`ALTER TABLE broker_responses ADD COLUMN unverified INTEGER NOT NULL DEFAULT 0`,  // sender not vouched for when stored; reclassify keeps it under review. Rows stored before this column read as verified and cannot be backfilled
+	`ALTER TABLE broker_responses ADD COLUMN held_reason TEXT NOT NULL DEFAULT ''`,   // Held*, why the sender was unverified; empty on rows from before this column
+	`ALTER TABLE broker_responses ADD COLUMN reviewed INTEGER NOT NULL DEFAULT 0`,    // a person confirmed it; reclassify must not re-flag it
+	`ALTER TABLE broker_responses ADD COLUMN asks_ad_id INTEGER NOT NULL DEFAULT 0`,  // the broker asked for a mobile advertising ID; set at classification
+	`ALTER TABLE broker_responses ADD COLUMN asks_id_doc INTEGER NOT NULL DEFAULT 0`, // the broker asked for an identity document; set at classification
+	`ALTER TABLE broker_responses ADD COLUMN message_id TEXT NOT NULL DEFAULT ''`,    // the reply's own Message-ID, so a later reply in its thread finds the broker
+	`ALTER TABLE broker_responses ADD COLUMN email_body TEXT`,                        // queried everywhere but missing from the first schema
 	// rows from before profiles existed become the default profile's
 	`ALTER TABLE removal_requests ADD COLUMN profile_id TEXT NOT NULL DEFAULT '` + DefaultProfileID + `'`,
 	`ALTER TABLE broker_responses ADD COLUMN profile_id TEXT NOT NULL DEFAULT '` + DefaultProfileID + `'`,
@@ -93,6 +94,7 @@ CREATE TABLE IF NOT EXISTS broker_responses (
 	held_reason TEXT NOT NULL DEFAULT '',
 	reviewed INTEGER NOT NULL DEFAULT 0,
 	asks_ad_id INTEGER NOT NULL DEFAULT 0,
+	asks_id_doc INTEGER NOT NULL DEFAULT 0,
 	message_id TEXT NOT NULL DEFAULT '',
 	received_at DATETIME,
 	processed_at DATETIME,
@@ -116,6 +118,19 @@ CREATE TABLE IF NOT EXISTS adid_replies (
 	message_id TEXT NOT NULL DEFAULT '',
 	sent_at DATETIME NOT NULL,
 	UNIQUE (profile_id, broker_id, id_hash)
+);
+
+-- One letter declining an identity document per removal request. The row is the
+-- claim taken before sending, as in adid_replies.
+CREATE TABLE IF NOT EXISTS id_refusals (
+	id INTEGER PRIMARY KEY AUTOINCREMENT,
+	profile_id TEXT NOT NULL,
+	broker_id TEXT NOT NULL,
+	request_id INTEGER NOT NULL,
+	sent_to TEXT NOT NULL,
+	message_id TEXT NOT NULL DEFAULT '',
+	sent_at DATETIME NOT NULL,
+	UNIQUE (profile_id, broker_id, request_id)
 );
 
 CREATE TABLE IF NOT EXISTS pending_tasks (

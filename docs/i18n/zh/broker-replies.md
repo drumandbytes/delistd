@@ -43,7 +43,7 @@
 | “我们不是数据经纪商” / “仅限 B2B，不在范围内” | `rejected` | 查看其隐私政策。如果除自身客户外不持有个人数据：从 `data/brokers.yaml` 中移除该条目，然后检查数量下限（见下文）。如果仅持有个人工作身份相关的数据：设置 `b2b: true` 并添加带日期的备注。如果 B2B 公司要求从名单中移除：移除并记录在 [broker-leads.md](broker-leads.md#removed-at-the-companys-request) 中 |
 | “我们不通过邮件处理此事 - 请使用我们的网页表单 / 门户” | `form_required` | 设置 `email: ""`，将 `opt_out_url` 设置/更新为对方指定的表单，并添加一行带日期的 `notes:` |
 | “我们只持有 X 国的数据；请停止向我们发送来自其他地方的请求” | - | 设置 `countries: [XX]`（ISO 代码）并添加一行带日期的 `notes:`；如果对方要求移除，则改为移除该条目 |
-| 没有政府身份证件就不处理 | - | 设置 `category: requires-id`，添加一行带日期的 `notes:`（用户会批量排除该类别） |
+| 没有政府身份证件就不处理 | - | 先用 `delistd pipeline refuse-id <id> --send` 拒绝（GDPR 和 UK GDPR 请求）。如果对方坚持：设置 `category: requires-id`，添加一行带日期的 `notes:`（用户会批量排除该类别） |
 | 需要点击的确认 / 身份链接 | `confirmation_required` | 点击它（或运行 `delistd confirm`）：不涉及数据更改。`confirm` 只打开经纪商自己域名上的 `https` 链接 |
 | 退信 / 地址失效 | `bounced` | `delistd bounces mark <id>`，或手动设置 `email: ""` 并附带日期备注。切勿因退信而删除真正的经纪商：`internal/broker/broker.go` 中的 `MarkEmailUnreachable` 的作用就是保留该记录，以便日后补充可用地址 |
 | 依据真正的法定豁免（FCRA / GLBA / DPPA）拒绝，确属死路 | `rejected` | 设置 `email: ""`，添加一行带日期并引用依据的 `notes:`；保留该行（见 `goodhire` 条目） |
