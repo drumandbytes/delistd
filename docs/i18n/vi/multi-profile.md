@@ -2,7 +2,7 @@
 
 # Nhiều hồ sơ
 
-Một bản cài có thể gửi và theo dõi yêu cầu xóa cho nhiều hơn một danh tính (vợ/chồng, một thành viên gia đình) từ cùng một cấu hình, danh sách nhà môi giới và hộp thư đến, với lịch sử, trạng thái quy trình và các tác vụ gửi của từng hồ sơ được giữ riêng. Hầu hết các bản cài chỉ cần hồ sơ mà `delistd init` tạo ra; mọi thứ bên dưới chỉ có ý nghĩa khi bạn chạy `delistd profile add`.
+Một bản cài có thể gửi và theo dõi yêu cầu xóa cho nhiều hơn một danh tính (vợ/chồng, một thành viên gia đình) từ cùng một cấu hình, danh sách nhà môi giới và hộp thư đến, với lịch sử, trạng thái quy trình và các tác vụ gửi của từng hồ sơ được giữ riêng. Hầu hết các bản cài chỉ cần hồ sơ mà `delistd init` tạo ra; mọi thứ bên dưới chỉ có ý nghĩa khi quý vị chạy `delistd profile add`.
 
 Một bản cài chỉ có một hồ sơ không cần thay đổi gì. Trong lịch sử, một cột `profile_id TEXT NOT NULL DEFAULT 'default'` đã được thêm vào `removal_requests`, `broker_responses` và `pending_tasks`, điền bù cho mọi dòng cũ; `TestMigrationBackfillsExistingRowsToDefaultProfile` kiểm tra điều đó.
 
@@ -55,7 +55,7 @@ Gần như mọi phương thức của `history.Store` đều nhận một `prof
 
 ## CLI
 
-Cờ toàn cục `--profile <id>` đi qua `resolveProfile(cfg)` và áp dụng cho `send`, `monitor`, `pipeline`, `fill`, `confirm`, `bounces mark`, `export`, `draft` và `mark-sent`. `profile list|add|edit|remove` quản lý các mục. Chạy lại `init` trên một cấu hình hiện có sẽ giữ các hồ sơ đã thêm bằng `profile add`, và giữ mục `default` đồng bộ với các trường bạn vừa nhập lại.
+Cờ toàn cục `--profile <id>` đi qua `resolveProfile(cfg)` và áp dụng cho `send`, `monitor`, `pipeline`, `fill`, `confirm`, `bounces mark`, `export`, `draft` và `mark-sent`. `profile list|add|edit|remove` quản lý các mục. Chạy lại `init` trên một cấu hình hiện có sẽ giữ các hồ sơ đã thêm bằng `profile add`, và giữ mục `default` đồng bộ với các trường quý vị vừa nhập lại.
 
 ## Giao diện web
 

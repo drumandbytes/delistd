@@ -13,28 +13,28 @@ Stór útgáfa, því báðir liðirnir hér að neðan verða hluti af [stöðu
 
 - Listi gagnamiðlara, gátlistinn til að eyða aðgöngum og listi persónuverndaryfirvalda eru gefin út sem dagsettar, útgáfumerktar og undirritaðar útgáfur. YAML er áfram heimildin sem þátttakendur breyta; umsjónarmaður verkefnisins undirritar hverja útgáfu á eigin tölvu.
 - Uppfærsla verður „sæktu nýju útgáfuna“ með athugasemd um hvað breyttist og þarf ekki lengur nýja appútgáfu.
-- Valfrjáls tilkynning um að nýr listi sé kominn út. Hún er sjálfgefið slökkt og spyr einu sinni. Ef kveikt er á henni sækir appið eina litla skrá í mesta lagi einu sinni á dag og [persónuverndarsíðan](/is/privacy/) mun segja frá því. Án hennar er ekkert haft samband nema þú ýtir á uppfærsluhnappinn.
+- Valfrjáls tilkynning um að nýr listi sé kominn út. Hún er sjálfgefið slökkt og spyr einu sinni. Ef kveikt er á henni sækir appið eina litla skrá í mesta lagi einu sinni á dag og [persónuverndarsíðan](/is/privacy/) mun segja frá því. Án hennar er ekkert haft samband nema þér ýtið á uppfærsluhnappinn.
 
 **MCP-þjónninn hættir að vera tilraunakenndur.** `delistd mcp` verður stöðugur þegar próf hefur læst honum og hann hefur haldið í gegnum eina útgáfu: yfirborðspróf og flytjanleikapróf skema festa nöfn verkfæra, stika og skema, og CI-verk athugar hann með öðrum biðlara. Frá og með 4.0 nær samningurinn til heita, færibreyta og niðurstaðna verkfæranna.
 
 ## Ekki á döfinni
 
-- **Hýst útgáfa.** Það er enginn notandareikningur, samstilling né fjarmæling og verkefnið fær aldrei gögnin þín. Þjónusta sem geymdi upplýsingarnar þínar myndi brjóta það, svo Delistd er áfram eitthvað sem þú keyrir sjálf(ur).
+- **Hýst útgáfa.** Það er enginn notandareikningur, samstilling né fjarmæling og verkefnið fær aldrei gögnin yðar. Þjónusta sem geymdi upplýsingarnar yðar myndi brjóta það, svo Delistd er áfram eitthvað sem þér keyrið sjálf.
 - **Allt sem hefur samband við verkefnið að fyrra bragði.** Eina valfrjálsa útleiðandi athugunin á vegvísinum er tilkynningin um listann yfir gagnamiðlara hér að ofan og hún er slökkt sjálfgefið.
 
 ## Til skoðunar
 
 - **Hönnunarkerfi.** Skjalfest safn íhluta og tákna (tokens), stílleiðbeiningasíða sem sýnir hvern íhlut í öllum ástöndum og aðgengisathugun í CI. Viðmótið á þegar hlutina; þetta myndi skrá þá og halda þeim samræmdum.
-- **Stillingar viðmóts.** Fleiri valkostir um útlit og hegðun viðmótsins. Hverjir það verða er opið; segðu okkur í Discussions.
-- **Mac App Store, iPhone og iPad.** Enn sem komið er er þetta rannsókn. Mac-forrit í einangruðu umhverfi (sandbox) utan um vefviðmótið gæti takmarkað sjálfvirkni vafra og tímasettar keyrslur. iPhone og iPad eru erfiðari: iOS leyfir ekki forriti að keyra í bakgrunni eins og Delistd fylgist með pósthólfinu þínu. Undirritaðar og notariseraðar niðurhalsskrár utan verslunarinnar koma fyrst.
+- **Stillingar viðmóts.** Fleiri valkostir um útlit og hegðun viðmótsins. Hverjir það verða er opið; segið okkur í Discussions.
+- **Mac App Store, iPhone og iPad.** Enn sem komið er er þetta rannsókn. Mac-forrit í einangruðu umhverfi (sandbox) utan um vefviðmótið gæti takmarkað sjálfvirkni vafra og tímasettar keyrslur. iPhone og iPad eru erfiðari: iOS leyfir ekki forriti að keyra í bakgrunni eins og Delistd fylgist með pósthólfinu yðar. Undirritaðar og notariseraðar niðurhalsskrár utan verslunarinnar koma fyrst.
 
 ## Nýlega gefið út
 
 - Bréf fyrir Bretland og Hong Kong, svo hvert þeirra 19 landa sem hafa staðbundin persónuverndarlög fái bréf fyrir sín eigin lög (3.7).
-- Ítrekunarbréf þegar gagnamiðlari hefur ekki svarað innan frests, þar á meðal tyrknesk KVKK-útgáfa, og valkostur um að senda aðeins nafn þitt, netfang og land.
-- Svör frá öðru léni, eða frá undirléni gagnamiðlarans sjálfs, eru tengd réttri beiðni. Svör sem passa við ekkert eru birt á lista svo þú getir skráð eitt undir gagnamiðlara handvirkt, í forritinu og í gegnum MCP.
-- Fleiri breskir gagnamiðlarar, þrjú yfirvöld til viðbótar (Indónesía, Taívan, Hong Kong) og kvörtunarviðvaranir, eins og tyrknesku og japönsku skilareglurnar, á þínu eigin tungumáli.
+- Ítrekunarbréf þegar gagnamiðlari hefur ekki svarað innan frests, þar á meðal tyrknesk KVKK-útgáfa, og valkostur um að senda aðeins nafn yðar, netfang og land.
+- Svör frá öðru léni, eða frá undirléni gagnamiðlarans sjálfs, eru tengd réttri beiðni. Svör sem passa við ekkert eru birt á lista svo þér getið skráð eitt undir gagnamiðlara handvirkt, í forritinu og í gegnum MCP.
+- Fleiri breskir gagnamiðlarar, þrjú yfirvöld til viðbótar (Indónesía, Taívan, Hong Kong) og kvörtunarviðvaranir, eins og tyrknesku og japönsku skilareglurnar, á yðar eigin tungumáli.
 - Útlitsathugun í CI sem hleður vefinn og forritið á öllum 35 tungumálunum og fellur ef texti er skorinn af eða flæðir yfir.
-- Svör sem biðja um auglýsingaauðkenni í farsíma eru merkt og þú getur svarað án þess að senda það til nokkurs annars (3.5).
+- Svör sem biðja um auglýsingaauðkenni í farsíma eru merkt og þér getið svarað án þess að senda það til nokkurs annars (3.5).
 - Gátlistinn til að eyða aðgöngum, með tengli á eyðingarsíðu hverrar þjónustu.
 - [Gagnvirk sýnikennsla](/try/is/) með tilbúnum gögnum, á 35 tungumálum.

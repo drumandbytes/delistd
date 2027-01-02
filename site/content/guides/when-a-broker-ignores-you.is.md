@@ -1,6 +1,6 @@
 ---
-title: "Þegar gagnamiðlari hunsar þig"
-description: "Þegar gagnamiðlari hunsar beiðni þína: frestir, sönnunargögn sem þarf að geyma og hvernig á að kvarta til eftirlitsyfirvalds, ásamt því við hverju má búast."
+title: "Þegar gagnamiðlari hunsar yður"
+description: "Þegar gagnamiðlari hunsar beiðni yðar: frestir, sönnunargögn sem þarf að geyma og hvernig á að kvarta til eftirlitsyfirvalds, ásamt því við hverju má búast."
 ---
 
 Flestir gagnamiðlarar fara að beiðni um leið og hún berst: beiðnin sjálf, og sú ábyrgð sem hún skapar, vinnur verkið. Sumir gera það ekki, og þetta er stigmögnunarleiðin.
@@ -14,7 +14,7 @@ Flestir gagnamiðlarar fara að beiðni um leið og hún berst: beiðnin sjálf,
 - CCPA (Kalifornía): 45 dagar, má framlengja einu sinni í samtals 90 daga með tilkynningu.
 - Önnur bandarísk ríkislög: yfirleitt 45 dagar (sum 30), oft með einni framlengingu.
 
-Sjálfvirkt „við fengum póstinn þinn“ er ekki svar. Frestur er talinn liðinn þegar
+Sjálfvirkt „við fengum póstinn yðar“ er ekki svar. Frestur er talinn liðinn þegar
 tímabilið rennur út án efnislegs svars, án staðfestingar á eyðingu og án
 rökstuddrar höfnunar.
 
@@ -26,51 +26,51 @@ og skýran lista yfir ábyrgðaraðila sem eru **komnir fram yfir frest
 án efnislegs svars**. Fresturinn reiknast frá fyrstu sendingu eftir síðasta efnislega svar gagnamiðlarans; sjálfvirk endursending endurræsir hann ekki. `--format html` prentast vel í PDF til að hengja
 við kvörtun.
 
-Kvörtun er sterkari ef þú getur sýnt fram á:
+Kvörtun er sterkari ef þér getið sýnt fram á:
 
 - upphaflegu beiðnina (dagsetning, viðtakandi, fullur texti);
 - sönnun þess að hún barst (póstur sem skilaði sér ekki til baka, eða svar sem vitnar í hana);
 - hvers kyns móttökustaðfestingu eða hlutasvar, með dagsetningum;
 - daginn sem fresturinn rann út;
-- ef um höfnun er að ræða: ástæðuna sem þeir gefa upp, svo þú getir sagt hvers vegna hún heldur ekki.
+- ef um höfnun er að ræða: ástæðuna sem þeir gefa upp, svo þér getið sagt hvers vegna hún heldur ekki.
 
 `delistd export` safnar öllu þessu saman nema hráu afhendingarkvittuninni frá
-póstþjónustunni þinni; geymdu hana líka.
+póstþjónustunni yðar; geymdu hana líka.
 
 ## 3. Veldu rétta eftirlitsyfirvaldið
 
-Samkvæmt 77. gr. GDPR geturðu lagt fram kvörtun hjá eftirlitsyfirvaldi þess
-ríkis innan ESB/EES þar sem þú býrð, þar sem þú vinnur eða þar sem
+Samkvæmt 77. gr. GDPR getið þér lagt fram kvörtun hjá eftirlitsyfirvaldi þess
+ríkis innan ESB/EES þar sem þér búið, þar sem þér vinnið eða þar sem
 brotið átti sér stað, að eigin vali. [Síðan um eftirlitsyfirvöld](/is/authorities/)
-telur þær allar upp; `delistd export` nefnir einnig þá sem á við um þitt land.
+telur þær allar upp; `delistd export` nefnir einnig þá sem á við um yðar land.
 
-- Gagnamiðlarar yfir landamæri: þú leggur samt fram kvörtun hjá *þinni* stofnun. Ef
+- Gagnamiðlarar yfir landamæri: þér leggið samt fram kvörtun hjá *yðar* stofnun. Ef
   fyrirtæki starfar í mörgum ESB-ríkjum samræmir sú stofnun sig við
-  „forystueftirlitsyfirvald“ gagnamiðlarans samkvæmt einsmóttökukerfinu; þú þarft ekki
+  „forystueftirlitsyfirvald“ gagnamiðlarans samkvæmt einsmóttökukerfinu; þér þurfið ekki
   að finna út hver hún er né leggja fram kvörtun erlendis.
-- Þýskaland: fyrir kvörtun gegn einkafyrirtæki skaltu leita til eftirlitsyfirvalds
-  þíns eigin sambandsríkis (Land), ekki sambandsstofnunarinnar BfDI. Vefur
+- Þýskaland: fyrir kvörtun gegn einkafyrirtæki skuluð þér leita til eftirlitsyfirvalds
+  yðar eigin sambandsríkis (Land), ekki sambandsstofnunarinnar BfDI. Vefur
   BfDI tengir í lista yfir stofnanir sambandsríkjanna 16.
-- Bretland: kvartaðu til ICO á
+- Bretland: kvartið til ICO á
   [ico.org.uk/make-a-complaint](https://ico.org.uk/make-a-complaint/).
 
-## 4. Leggðu fram kvörtunina
+## 4. Leggið fram kvörtunina
 
 Allar stofnanir taka við kvörtunum án endurgjalds, flestar í gegnum
-netform. Láttu fylgja með:
+netform. Látið fylgja með:
 
-- auðkenni þitt og samskiptaupplýsingar;
+- auðkenni yðar og samskiptaupplýsingar;
 - nafn gagnamiðlarans og (ef þekkt) heimilisfang;
-- hvað þú baðst um og hvenær, og að þú byggðir á 17. gr.;
+- hvað þér báðuð um og hvenær, og að þér byggðuð á 17. gr.;
 - hvað þeir gerðu eða gerðu ekki, með dagsetningum;
-- PDF-skjalið úr `delistd export` og póstskrárnar þínar sem viðhengi;
-- hvað þú vilt: fyrirmæli um að þeir eyði gögnunum þínum og staðfesti það.
+- PDF-skjalið úr `delistd export` og póstskrárnar yðar sem viðhengi;
+- hvað þér viljið: fyrirmæli um að þeir eyði gögnunum yðar og staðfesti það.
 
-Þú þarft ekki lögmann og þú þarft ekki að hafa orðið fyrir tilteknu tjóni.
+Þér þurfið ekki lögmann og þér þurfið ekki að hafa orðið fyrir tilteknu tjóni.
 
 ## 5. Við hverju má búast
 
-- Stofnunin verður að upplýsa þig um framvindu innan þriggja mánaða, og þú getur
+- Stofnunin verður að upplýsa yður um framvindu innan þriggja mánaða, og þér getið
   skotið málinu til dómstóla (78. gr.) ef hún þegir eða vísar málinu frá
   án góðrar ástæðu.
 - Niðurstaðan getur verið allt frá bréfi til gagnamiðlarans (oft nóg eitt og sér),
@@ -83,7 +83,7 @@ netform. Láttu fylgja með:
 
 82. gr. GDPR veitir rétt til bóta fyrir fjárhagslegt *eða* ófjárhagslegt
 tjón (þar á meðal vanlíðan) sem hlýst af broti. Kröfur fara fyrir almenna
-einkamáladómstóla lands þíns, oft í gegnum einfaldaða málsmeðferð fyrir smærri kröfur. Fjárhæðir
+einkamáladómstóla lands yðar, oft í gegnum einfaldaða málsmeðferð fyrir smærri kröfur. Fjárhæðir
 sem dæmdar eru fyrir eina hunsaða beiðni um eyðingu eru hóflegar, en möguleikinn er fyrir hendi.
 
 ## 7. noyb og sameiginlegar leiðir
@@ -102,9 +102,9 @@ neytenda- eða persónuverndarsamtökum að höfða hópmál samkvæmt 80. gr.
   skráðra gagnamiðlara í gegnum DROP-vettvang ríkisins
   ([privacy.ca.gov/drop](https://privacy.ca.gov/drop/)). Gagnamiðlarar hafa þurft
   að afgreiða beiðnir frá 1. ágúst 2026 og hafa 45 daga til að eyða eftir að
-  samsvörun finnst. Notaðu þetta fyrst og eltu svo uppi einstaka gagnamiðlara sem hunsa þig.
+  samsvörun finnst. Notið þetta fyrst og eltið svo uppi einstaka gagnamiðlara sem hunsa yður.
 
 ---
 
-*Ekkert af þessu er lögfræðiráðgjöf. Þú berð ábyrgð á því sem þú leggur fyrir hvaða
+*Ekkert af þessu er lögfræðiráðgjöf. Þér berið ábyrgð á því sem þér leggið fyrir hvaða
 stofnun sem er.*

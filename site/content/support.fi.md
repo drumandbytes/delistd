@@ -1,6 +1,6 @@
 ---
 title: "Apua Delistdin käyttöönottoon"
-description: "Delistd on ilmainen. Jos haluat jonkun asentamaan sen kanssasi, Drumandbytes OÜ tarjoaa maksullista käyttöönotto- ja tukipalvelua yksityishenkilöille ja organisaatioille."
+description: "Delistd on ilmainen. Jos haluatte jonkun asentamaan sen kanssanne, Drumandbytes OÜ tarjoaa maksullista käyttöönotto- ja tukipalvelua yksityishenkilöille ja organisaatioille."
 ---
 
 Delistd on ilmainen ja pysyy ilmaisena: työkalu, tietovälittäjälista ja dokumentaatio ovat MIT-lisensioituja eivätkä tarvitse meiltä mitään. Tämä sivu on niille, jotka eivät halua ottaa sitä käyttöön yksin. Maksaminen ei ole koskaan pakollista, eikä työkalusta pidätetä mitään asiakkaiden hyväksi.
@@ -9,59 +9,59 @@ Palvelua tarjoaa Drumandbytes OÜ, projektin takana oleva yritys (Viro). Itse ty
 
 ## Käyttöönotto yhdelle henkilölle
 
-Kiinteän laajuinen istunto, joka tehdään etänä ja jossa sinä olet näppäimistön ääressä omalla tietokoneellasi:
+Kiinteän laajuinen istunto, joka tehdään etänä ja jossa Te olette näppäimistön ääressä omalla tietokoneellanne:
 
-- Luodaan poistopyynnöille oma postilaatikko, jotta pääpostilaatikkoasi ei tarvita lainkaan.
-- Asennetaan Delistd ja täytetään profiilisi.
-- Lähetetään ensimmäinen erä välittäjille, jotka koskevat asuinpaikkaasi.
+- Luodaan poistopyynnöille oma postilaatikko, jotta pääpostilaatikkoanne ei tarvita lainkaan.
+- Asennetaan Delistd ja täytetään profiilinne.
+- Lähetetään ensimmäinen erä välittäjille, jotka koskevat asuinpaikkaanne.
 - Näytetään, miten luetaan välittäjien vastauksia ja hoidetaan ”Toimia tarvitaan” -kohteet: vahvistuslinkit, henkilöllisyystarkistukset ja kysymykset.
-- Otetaan käyttöön valvomaton uudelleenlähetys, jotta välittäjille, jotka listaavat sinut uudelleen, kirjoitetaan taas.
+- Otetaan käyttöön valvomaton uudelleenlähetys, jotta välittäjille, jotka listaavat Teidät uudelleen, kirjoitetaan taas.
 - Yksi seurantaviesti jälkikäteen kaikesta, mikä jäi epäselväksi.
 
-Laajuus on kiinteä. Aika ei ole: etenemme sinun tahdissasi. Jos käyttöönotto osoittautuu vaativan tätä enemmän, pysähdymme ja esitämme lisätyön hinnan ennen sen tekemistä.
+Laajuus on kiinteä. Aika ei ole: etenemme Teidän tahdissanne. Jos käyttöönotto osoittautuu vaativan tätä enemmän, pysähdymme ja esitämme lisätyön hinnan ennen sen tekemistä.
 
-Tarvitset tietokoneen (macOS, Linux tai Windows) ja sähköpostitilin, jonka haluat omistaa poistopyynnöille (tai luomme uuden yhdessä).
+Tarvitsette tietokoneen (macOS, Linux tai Windows) ja sähköpostitilin, jonka haluatte omistaa poistopyynnöille (tai luomme uuden yhdessä).
 
-### Mitä jää sinulle
+### Mitä jää Teille
 
-Pidät kaikki tunnistetiedot ja kaikki tietosi. Postilaatikon salasanan syötät itse omalla koneellasi, eikä meillä ole etäyhteyttä jälkikäteen. Emme isännöi kopiotasi, tallenna tietojasi emmekä näe vastauksiasi. Siksi emme myöskään tarjoa isännöityä versiota.
+Pidätte kaikki tunnistetiedot ja kaikki tietonne. Postilaatikon salasanan syötätte itse omalla koneellanne, eikä meillä ole etäyhteyttä jälkikäteen. Emme isännöi kopiotanne, tallenna tietojanne emmekä näe vastauksianne. Siksi emme myöskään tarjoa isännöityä versiota.
 
 ### Mitä emme lupaa
 
-Välittäjät päättävät, miten ne vastaavat. Delistd lähettää pyynnöt, seuraa vastauksia ja säilyttää todisteet, mutta kukaan ei voi taata, että välittäjä poistaa tietosi. Katso [miten Delistd vertautuu maksullisiin poistopalveluihin](/compare/) ja niiden kompromissit.
+Välittäjät päättävät, miten ne vastaavat. Delistd lähettää pyynnöt, seuraa vastauksia ja säilyttää todisteet, mutta kukaan ei voi taata, että välittäjä poistaa tietonne. Katsokaa [miten Delistd vertautuu maksullisiin poistopalveluihin](/compare/) ja niiden kompromissit.
 
 ## Hinnat yksityishenkilöille
 
-Vakiokäyttöönotto maksaa 39 €: yksi henkilö, yksi Windows-, macOS- tai Linux-tietokone, kaikki yllä luetellut. Lisät lisätään vain, jos valitset ne:
+Vakiokäyttöönotto maksaa 39 €: yksi henkilö, yksi Windows-, macOS- tai Linux-tietokone, kaikki yllä luetellut. Lisät lisätään vain, jos valitsette ne:
 
 - Toinen henkilö samalla tietokoneella: 15 €
 - Epätyypillinen postilaatikko (Proton Mail Bridge, lukittu työtili): 15 €
-- Kotipalvelin, NAS tai Docker: 69 €. Se asennetaan omalle laitteistollesi ja on tavoitettavissa vain omilta laitteiltasi VPN:n, kuten Tailscalen, tai SSH-tunnelin kautta. Emme aseta verkkokäyttöliittymää julkiseen internetiin: se sisältää tietosi eikä siinä ole kirjautumista, koska se on tehty paikalliseen käyttöön.
+- Kotipalvelin, NAS tai Docker: 69 €. Se asennetaan omalle laitteistollenne ja on tavoitettavissa vain omilta laitteiltanne VPN:n, kuten Tailscalen, tai SSH-tunnelin kautta. Emme aseta verkkokäyttöliittymää julkiseen internetiin: se sisältää tietonne eikä siinä ole kirjautumista, koska se on tehty paikalliseen käyttöön.
 - Todisteiden ja valituksen läpikäynti (vientiraportti, kirjoittaminen tietosuojaviranomaiselle): 29 €
 - Lisäistunto myöhemmin: 19 €
-- Lyhyt varoitusaika: vähintään 24 tuntia etukäteen olevat ajat eivät maksa lisää. Jos tarvitset aikaa nopeammin, kirjoita meille ensin; jos mahdumme aikatauluun, lisämaksu on +10 €, ja varaus tehdään vasta sovittuamme siitä
-- Kolme kuukautta seurantaa (katso alla): 69 €
+- Lyhyt varoitusaika: vähintään 24 tuntia etukäteen olevat ajat eivät maksa lisää. Jos tarvitsette aikaa nopeammin, kirjoittakaa meille ensin; jos mahdumme aikatauluun, lisämaksu on +10 €, ja varaus tehdään vasta sovittuamme siitä
+- Kolme kuukautta seurantaa (katsokaa alla): 69 €
 
-Saat lopullisen hinnan kirjallisena ennen maksamista.
+Saatte lopullisen hinnan kirjallisena ennen maksamista.
 
 ## Pysyminen ajan tasalla
 
-Välittäjät listaavat ihmisiä uudelleen, uusia ilmestyy, ja vastauksia saapuu vielä ensimmäisen erän jälkeen. Vaikeinta on tietää, vaatiiko jokin sinulta toimia.
+Välittäjät listaavat ihmisiä uudelleen, uusia ilmestyy, ja vastauksia saapuu vielä ensimmäisen erän jälkeen. Vaikeinta on tietää, vaatiiko jokin Teiltä toimia.
 
-Tukijakso ottaa tämän pois harteiltasi. Sovimme sinulle sopivan pituuden ja rytmin, esimerkiksi muutaman kuukauden ja säännöllisen istunnon kerran kuussa. Näissä istunnoissa käymme vastaukset läpi yhdessä, hoidamme kaiken päätöstä vaativan ja pidämme asetuksesi ja poikkeuksesi ajan tasalla, jotta näet, mitä on tapahtunut ja mikä odottaa. Jakson päätyttyä voit uusia sen, muuttaa sitä tai jatkaa yksin. Työkalu ja tietosi ovat joka tapauksessa sinun.
+Tukijakso ottaa tämän pois harteiltanne. Sovimme Teille sopivan pituuden ja rytmin, esimerkiksi muutaman kuukauden ja säännöllisen istunnon kerran kuussa. Näissä istunnoissa käymme vastaukset läpi yhdessä, hoidamme kaiken päätöstä vaativan ja pidämme asetuksenne ja poikkeuksenne ajan tasalla, jotta näette, mitä on tapahtunut ja mikä odottaa. Jakson päätyttyä voitte uusia sen, muuttaa sitä tai jatkaa yksin. Työkalu ja tietonne ovat joka tapauksessa Teidän.
 
 ## Organisaatioille
 
-Tiimeille, jotka haluavat työntekijät, johtajat tai asiakkaat pois välittäjälistoilta: usean profiilin käyttöönotto, katsaus postilaatikoiden ja käyttöoikeuksien järjestelyyn, apua todisteiden viennissä compliance-väellesi, välittäjälistatyötä alueillesi sekä tukiyhteyshenkilö sovituilla vasteajoilla. Sama sääntö pätee: te käytätte sitä, me neuvomme.
+Tiimeille, jotka haluavat työntekijät, johtajat tai asiakkaat pois välittäjälistoilta: usean profiilin käyttöönotto, katsaus postilaatikoiden ja käyttöoikeuksien järjestelyyn, apua todisteiden viennissä compliance-väellenne, välittäjälistatyötä alueillenne sekä tukiyhteyshenkilö sovituilla vasteajoilla. Sama sääntö pätee: Te käytätte sitä, me neuvomme.
 
-## Ota yhteyttä
+## Ottakaa yhteyttä
 
-Kirjoita osoitteeseen [{{< param supportEmail >}}](mailto:{{< param supportEmail >}}) ja kerro:
+Kirjoittakaa osoitteeseen [{{< param supportEmail >}}](mailto:{{< param supportEmail >}}) ja kertokaa:
 
 - Onko kyse yhdestä henkilöstä, taloudesta vai organisaatiosta
-- Käyttöjärjestelmäsi (macOS, Linux, Windows tai kotipalvelin)
-- Maa tai alue, jossa asut
+- Käyttöjärjestelmänne (macOS, Linux, Windows tai kotipalvelin)
+- Maa tai alue, jossa asutte
 
-Vastauksena saat tarjouksen lopullisella hinnalla ennen maksamista tai suoran vastauksen ”tässä emme voi auttaa”. Organisaatioille tarjous annetaan sopimuksen mukaan. [Maksullisen käyttöönoton ehdot](/support/terms/) kattavat laajuuden, uudelleenajoituksen ja peruuttamisoikeuden.
+Vastauksena saatte tarjouksen lopullisella hinnalla ennen maksamista tai suoran vastauksen ”tässä emme voi auttaa”. Organisaatioille tarjous annetaan sopimuksen mukaan. [Maksullisen käyttöönoton ehdot](/support/terms/) kattavat laajuuden, uudelleenajoituksen ja peruuttamisoikeuden.
 
-Virheraportit ja ominaisuuspyynnöt ovat ilmaisia ja julkisia: [avaa issue GitHubissa](https://github.com/drumandbytes/delistd/issues/new). Ennen päätöstä herääviin kysymyksiin vastataan [UKK:ssa](/fi/faq/).
+Virheraportit ja ominaisuuspyynnöt ovat ilmaisia ja julkisia: [avatkaa issue GitHubissa](https://github.com/drumandbytes/delistd/issues/new). Ennen päätöstä herääviin kysymyksiin vastataan [UKK:ssa](/fi/faq/).

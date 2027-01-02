@@ -1,6 +1,6 @@
 ---
-title: "Når en megler ignorerer deg"
-description: "Når en datamegler ignorerer forespørselen din: frister, bevis du bør ta vare på, og hvordan du klager til en tilsynsmyndighet, med hva du kan vente."
+title: "Når en megler ignorerer Dem"
+description: "Når en datamegler ignorerer forespørselen Deres: frister, bevis De bør ta vare på, og hvordan De klager til en tilsynsmyndighet, med hva De kan vente."
 ---
 
 De fleste meglere etterkommer forespørselen når den først er mottatt: selve forespørselen, og ansvaret den medfører, gjør jobben. Noen gjør det ikke, og da er dette veien videre.
@@ -16,7 +16,7 @@ De fleste meglere etterkommer forespørselen når den først er mottatt: selve f
 - Andre amerikanske delstatslover: vanligvis 45 dager (noen 30), ofte med én
   forlengelse.
 
-En automatisk «vi har mottatt e-posten din» er ikke et svar. Fristen er oversittet
+En automatisk «vi har mottatt e-posten Deres» er ikke et svar. Fristen er oversittet
 når perioden går ut uten et reelt svar, uten bekreftelse på sletting og uten et
 begrunnet avslag.
 
@@ -28,29 +28,29 @@ løpet, og en uttrykkelig liste over de behandlingsansvarlige som er **forbi fri
 uten reelt svar**. Fristen løper fra den første sendingen etter meglerens siste reelle svar; automatiske nye sendinger starter den ikke på nytt. `--format html` skrives ut pent til PDF som vedlegg til en
 klage.
 
-En klage står sterkere hvis du kan vise:
+En klage står sterkere hvis De kan vise:
 
 - den opprinnelige forespørselen (dato, mottaker, full tekst);
 - bevis for at den ble levert (ingen returmelding, eller et svar som siterer den);
 - eventuelle kvitteringer eller delvise svar, med datoer;
 - datoen fristen gikk ut;
-- for et avslag: den oppgitte grunnen, slik at du kan si hvorfor den ikke holder.
+- for et avslag: den oppgitte grunnen, slik at De kan si hvorfor den ikke holder.
 
 `delistd export` setter sammen alt dette bortsett fra selve leveringskvitteringen
-fra e-postleverandøren din; ta vare på den også.
+fra e-postleverandøren Deres; ta vare på den også.
 
 ## 3. Velg riktig tilsynsmyndighet
 
-Etter artikkel 77 i GDPR kan du sende en klage til personvernmyndigheten i
-EU/EØS-landet der du bor, der du arbeider, eller der overtredelsen skjedde, du
+Etter artikkel 77 i GDPR kan De sende en klage til personvernmyndigheten i
+EU/EØS-landet der De bor, der De arbeider, eller der overtredelsen skjedde, De
 velger. [Siden over myndigheter](/no/authorities/) viser dem alle; `delistd export`
-nevner også den som gjelder for landet ditt.
+nevner også den som gjelder for landet Deres.
 
-- Meglere på tvers av landegrenser: du klager likevel til din *lokale* myndighet.
+- Meglere på tvers av landegrenser: De klager likevel til Deres *lokale* myndighet.
   For et selskap som opererer i flere EU-land samarbeider denne myndigheten med
-  meglerens «ledende» myndighet etter ordningen med ett kontaktpunkt; du trenger
+  meglerens «ledende» myndighet etter ordningen med ett kontaktpunkt; De trenger
   ikke finne ut hvilken det er eller klage i utlandet.
-- Tyskland: for en klage mot et privat selskap går du til tilsynsmyndigheten i din
+- Tyskland: for en klage mot et privat selskap går De til tilsynsmyndigheten i Deres
   egen delstat (Land), ikke til den føderale BfDI. BfDIs nettsted lenker til
   listen over de 16 delstatsmyndighetene.
 - Storbritannia: klag til ICO på
@@ -60,18 +60,18 @@ nevner også den som gjelder for landet ditt.
 
 Alle myndigheter tar imot klager gratis, de fleste gjennom et nettskjema. Ta med:
 
-- identifikasjons- og kontaktopplysningene dine;
+- identifikasjons- og kontaktopplysningene Deres;
 - meglerens navn og (hvis kjent) adresse;
-- hva du ba om og når, og at du støttet deg på artikkel 17;
+- hva De ba om og når, og at De støttet Dem på artikkel 17;
 - hva de gjorde eller ikke gjorde, med datoer;
-- PDF-en fra `delistd export` og e-postloggene dine som vedlegg;
-- hva du vil ha: et pålegg om at de sletter dataene dine og bekrefter det.
+- PDF-en fra `delistd export` og e-postloggene Deres som vedlegg;
+- hva De vil ha: et pålegg om at de sletter dataene Deres og bekrefter det.
 
-Du trenger ikke advokat, og du trenger ikke ha lidd noen bestemt skade.
+De trenger ikke advokat, og De trenger ikke ha lidd noen bestemt skade.
 
-## 5. Hva du kan vente
+## 5. Hva De kan vente
 
-- Myndigheten må underrette deg om fremdriften innen tre måneder, og du kan
+- Myndigheten må underrette Dem om fremdriften innen tre måneder, og De kan
   bringe saken inn for domstolene (artikkel 78) hvis den ikke svarer eller avviser saken uten god grunn.
 - Utfallet spenner fra et brev til megleren (ofte nok i seg selv), via et
   bindende pålegg om sletting, til et gebyr.
@@ -83,7 +83,7 @@ Du trenger ikke advokat, og du trenger ikke ha lidd noen bestemt skade.
 
 Artikkel 82 i GDPR gir rett til erstatning for materiell *eller* ikke-materiell
 skade (også ubehag) forårsaket av en overtredelse. Krav går gjennom de vanlige
-sivile domstolene i landet ditt, ofte via en forenklet prosedyre for småkrav.
+sivile domstolene i landet Deres, ofte via en forenklet prosedyre for småkrav.
 Beløpene som tilkjennes for én enkelt ignorert forespørsel om sletting er
 beskjedne, men muligheten finnes.
 
@@ -105,9 +105,9 @@ personvernorganisasjoner opptre på vegne av registrerte etter artikkel 80.
   ([privacy.ca.gov/drop](https://privacy.ca.gov/drop/)). Meglerne har måttet
   behandle forespørsler siden 1. august 2026 og har 45 dager på seg til å slette
   etter treff. Bruk den først, og følg deretter opp enkeltmeglere som ignorerer
-  deg.
+  Dem.
 
 ---
 
-*Ingenting av dette er juridisk rådgivning. Du er selv ansvarlig for det du sender
+*Ingenting av dette er juridisk rådgivning. De er selv ansvarlig for det De sender
 til en myndighet.*

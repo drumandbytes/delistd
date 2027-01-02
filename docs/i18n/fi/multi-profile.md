@@ -1,8 +1,8 @@
-<!-- description: Lähetä ja seuraa poistopyyntöjä useamman kuin yhden henkilön puolesta yhdestä Delistd-asennuksesta, kullakin profiililla täysin erillinen historia. -->
+<!-- description: Lähettäkää ja seuratkaa poistopyyntöjä useamman kuin yhden henkilön puolesta yhdestä Delistd-asennuksesta, kullakin profiililla täysin erillinen historia. -->
 
 # Useita profiileja
 
-Yksi asennus voi lähettää ja seurata poistopyyntöjä useammalle kuin yhdelle henkilöllisyydelle (puoliso, perheenjäsen) samasta asetustiedostosta, tietovälittäjälistasta ja postilaatikosta, niin että kunkin profiilin historia, putken tila ja lähetystyöt pidetään erillään. Useimmat asennukset tarvitsevat vain profiilin, jonka `delistd init` luo; kaikki alla oleva on merkityksellistä vasta, kun ajat `delistd profile add`.
+Yksi asennus voi lähettää ja seurata poistopyyntöjä useammalle kuin yhdelle henkilöllisyydelle (puoliso, perheenjäsen) samasta asetustiedostosta, tietovälittäjälistasta ja postilaatikosta, niin että kunkin profiilin historia, putken tila ja lähetystyöt pidetään erillään. Useimmat asennukset tarvitsevat vain profiilin, jonka `delistd init` luo; kaikki alla oleva on merkityksellistä vasta, kun ajatte `delistd profile add`.
 
 Yhden profiilin asennus ei tarvitse muutoksia. Historiaan lisättiin sarake `profile_id TEXT NOT NULL DEFAULT 'default'` tauluihin `removal_requests`, `broker_responses` ja `pending_tasks`, mikä täyttää kaikki vanhat rivit; `TestMigrationBackfillsExistingRowsToDefaultProfile` tarkistaa sen.
 
@@ -43,7 +43,7 @@ profiles:
 
 Kumpikin kenttä on valinnainen: profiili voi lähettää omalta tililtään ja silti jakaa oletuspostilaatikon tai päinvastoin. Vain lähettäviä palveluntarjoajia (Amazon SES) varten annetaan vain `email`, joten niiden vastaukset palautuvat jaettuun postilaatikkoon.
 
-`EmailForProfile(p)` ja `InboxForProfile(p)` palauttavat voimassa olevan tilin (ohitus, muuten jaettu lohko); jokainen lähetyspolku kulkee `EmailForProfile`-funktion kautta. `ConfiguredInboxes()` listaa jokaisen erillisen käytössä olevan postilaatikon profiilien yli, osoitteen mukaan duplikaatit poistettuna: `delistd monitor` skannaa jokaisen (samanaikaisesti vain `--watch`-tilassa; jokaisella postilaatikolla on 5 minuutin skannauksen aikakatkaisu), kun taas verkkokäyttöliittymän skannaus, uudelleenskannaus ja uudelleenluokittelu kattavat vain aktiivisen profiilin postilaatikon, joten aja `monitor` kaikille. `delistd profile add|edit` ja verkon profiililomakkeet (`partials/mail-account.html`, `mailform.go`) asettavat ohituksen samoilla esiasetuksilla kuin käyttöönotto.
+`EmailForProfile(p)` ja `InboxForProfile(p)` palauttavat voimassa olevan tilin (ohitus, muuten jaettu lohko); jokainen lähetyspolku kulkee `EmailForProfile`-funktion kautta. `ConfiguredInboxes()` listaa jokaisen erillisen käytössä olevan postilaatikon profiilien yli, osoitteen mukaan duplikaatit poistettuna: `delistd monitor` skannaa jokaisen (samanaikaisesti vain `--watch`-tilassa; jokaisella postilaatikolla on 5 minuutin skannauksen aikakatkaisu), kun taas verkkokäyttöliittymän skannaus, uudelleenskannaus ja uudelleenluokittelu kattavat vain aktiivisen profiilin postilaatikon, joten ajakaa `monitor` kaikille. `delistd profile add|edit` ja verkon profiililomakkeet (`partials/mail-account.html`, `mailform.go`) asettavat ohituksen samoilla esiasetuksilla kuin käyttöönotto.
 
 ## Historian rajaus
 
@@ -55,7 +55,7 @@ Lähes jokainen `history.Store`-metodi ottaa `profileID`:n ja suodattaa sen muka
 
 ## Komentorivi
 
-Globaali `--profile <id>` -lippu kulkee `resolveProfile(cfg)`-funktion kautta ja koskee komentoja `send`, `monitor`, `pipeline`, `fill`, `confirm`, `bounces mark`, `export`, `draft` ja `mark-sent`. `profile list|add|edit|remove` hallitsevat merkintöjä. `init`in ajaminen uudelleen olemassa olevalle asetustiedostolle säilyttää komennolla `profile add` lisätyt profiilit ja pitää `default`-merkinnän synkronoituna juuri uudelleen syöttämiesi kenttien kanssa.
+Globaali `--profile <id>` -lippu kulkee `resolveProfile(cfg)`-funktion kautta ja koskee komentoja `send`, `monitor`, `pipeline`, `fill`, `confirm`, `bounces mark`, `export`, `draft` ja `mark-sent`. `profile list|add|edit|remove` hallitsevat merkintöjä. `init`in ajaminen uudelleen olemassa olevalle asetustiedostolle säilyttää komennolla `profile add` lisätyt profiilit ja pitää `default`-merkinnän synkronoituna juuri uudelleen syöttämienne kenttien kanssa.
 
 ## Verkkokäyttöliittymä
 
@@ -66,4 +66,4 @@ Globaali `--profile <id>` -lippu kulkee `resolveProfile(cfg)`-funktion kautta ja
 
 ## Profiilikohtaisen datapolun lisääminen
 
-Uusi `history.Store`-metodi tai verkko- tai komentorivipolku, joka koskee käyttäjäkohtaista dataa, ottaa `profileID`:n ja suodattaa sen mukaan kuten nykyiset. Jos data tulee jaetusta postilaatikosta, selvitä omistaja funktiolla `ResolveProfileForBroker` aktiivisen profiilin käyttämisen sijaan.
+Uusi `history.Store`-metodi tai verkko- tai komentorivipolku, joka koskee käyttäjäkohtaista dataa, ottaa `profileID`:n ja suodattaa sen mukaan kuten nykyiset. Jos data tulee jaetusta postilaatikosta, selvittäkää omistaja funktiolla `ResolveProfileForBroker` aktiivisen profiilin käyttämisen sijaan.
