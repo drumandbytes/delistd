@@ -20,7 +20,9 @@
         const dark = current === 'dark' || (current === 'auto' && osDark.matches);
         document.documentElement.classList.toggle('light', !dark);
         document.querySelectorAll('[data-theme-set]').forEach((b) => {
-            b.setAttribute('aria-checked', String(b.dataset.themeSet === current));
+            const on = b.dataset.themeSet === current;
+            b.setAttribute('aria-checked', String(on));
+            b.tabIndex = on ? 0 : -1; // a radio group is one tab stop
         });
     }
 
@@ -37,6 +39,17 @@
     document.addEventListener('DOMContentLoaded', () => {
         document.querySelectorAll('[data-theme-set]').forEach((b) =>
             b.addEventListener('click', () => window.setThemeMode(b.dataset.themeSet)));
+        // arrows move between the choices and pick, as in any radio group
+        document.querySelectorAll('.theme-switch').forEach((group) => group.addEventListener('keydown', (e) => {
+            const rtl = document.documentElement.dir === 'rtl';
+            const step = { ArrowDown: 1, ArrowUp: -1, ArrowRight: rtl ? -1 : 1, ArrowLeft: rtl ? 1 : -1 }[e.key];
+            if (!step) return;
+            e.preventDefault();
+            const all = [...group.querySelectorAll('[data-theme-set]')];
+            const next = all[(all.indexOf(e.target) + step + all.length) % all.length];
+            window.setThemeMode(next.dataset.themeSet);
+            next.focus();
+        }));
         apply(); // mark the active choice now that the switch exists
     });
 })();
