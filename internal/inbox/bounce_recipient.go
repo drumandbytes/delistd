@@ -44,6 +44,9 @@ var notTheRecipient = []string{
 // ExtractBouncedRecipient returns the address a bounce notice says could not
 // be reached, or "" when it cannot tell.
 func ExtractBouncedRecipient(email *Email) string {
+	if len(email.failedRecipients) > 0 { // the mail server's own statement
+		return email.failedRecipients[0][0]
+	}
 	text := email.Body
 	if email.HTMLBody != "" {
 		text += " " + PlainText(email.HTMLBody)
@@ -64,16 +67,27 @@ func ExtractBouncedRecipient(email *Email) string {
 	return ""
 }
 
-var statusRecipient = regexp.MustCompile(`(?im)^(?:final|original)-recipient:[^;\r\n]*;[ \t]*<?(` + addrPattern + `)`)
+var (
+	statusRecipient = regexp.MustCompile(`(?im)^(final|original)-recipient:[^;\r\n]*;[ \t]*<?(` + addrPattern + `)`)
+	statusNotFailed = regexp.MustCompile(`(?im)^action:[ \t]*(?:delayed|delivered|relayed|expanded)`)
+)
 
 // statusRecipients reads a delivery-status part (RFC 3464): one block per
-// failed recipient, naming its final and perhaps its original address.
+// failed recipient. The original address, the one we mailed, comes before the
+// final one it was forwarded to.
 func statusRecipients(text string) [][]string {
 	var out [][]string
 	for _, block := range strings.Split(strings.ReplaceAll(text, "\r\n", "\n"), "\n\n") {
+		if statusNotFailed.MatchString(block) {
+			continue
+		}
 		var addrs []string
 		for _, m := range statusRecipient.FindAllStringSubmatch(block, -1) {
-			addrs = append(addrs, m[1])
+			if strings.EqualFold(m[1], "original") {
+				addrs = slices.Insert(addrs, 0, m[2])
+			} else {
+				addrs = append(addrs, m[2])
+			}
 		}
 		if len(addrs) > 0 {
 			out = append(out, addrs)
@@ -98,6 +112,7 @@ func (m *Monitor) ownCopyBounced(e *Email) bool {
 			failed = append(failed, []string{f[1]})
 		}
 	}
-	isOwn := func(addr string) bool { return m.own[strings.ToLower(addr)] }
-	return len(failed) > 0 && !slices.ContainsFunc(failed, func(addrs []string) bool { return !slices.ContainsFunc(addrs, isOwn) })
+	return len(failed) > 0 && !slices.ContainsFunc(failed, func(addrs []string) bool { return !slices.ContainsFunc(addrs, m.isOwn) })
 }
+
+func (m *Monitor) isOwn(addr string) bool { return m.own[strings.ToLower(addr)] }

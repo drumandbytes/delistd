@@ -8,6 +8,7 @@ import (
 	"os"
 	"path/filepath"
 	"runtime"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -71,6 +72,27 @@ func TestScanVerifiesBounceByQuotedMessageID(t *testing.T) {
 	rep, err = Scan(context.Background(), []config.InboxConfig{forged.Inbox}, testBrokers(), sent, 30, IncludeUnverified())
 	if err != nil || len(rep.Dead()) != 1 {
 		t.Fatalf("--include-unverified: %+v %v", rep, err)
+	}
+}
+
+// The usual NDR names the address and the original only in its report parts.
+func TestScanVerifiesBounceByAttachedOriginal(t *testing.T) {
+	srv := imaptest.StartWith(t, imaptest.Options{})
+	for _, id := range []string{"<ours-1@delistd.example>", "<guess@evil.example>"} {
+		raw := "From: Mail Delivery Subsystem <mailer-daemon@mx.example>\r\nSubject: Undeliverable\r\nDate: " + time.Now().Format(time.RFC1123Z) +
+			"\r\nMIME-Version: 1.0\r\nContent-Type: multipart/report; report-type=delivery-status; boundary=B\r\n\r\n--B\r\nContent-Type: text/plain\r\n\r\nDelivery failed.\r\n" +
+			"--B\r\nContent-Type: message/delivery-status\r\n\r\nReporting-MTA: dns; mx.example\r\n\r\nFinal-Recipient: rfc822; privacy@acme.example\r\nAction: failed\r\n" +
+			"\r\n--B\r\nContent-Type: message/rfc822\r\n\r\nMessage-ID: " + id + "\r\nSubject: Erasure request\r\n\r\nHello\r\n--B--\r\n"
+		if err := srv.Mailbox(t, "INBOX").CreateMessage(nil, time.Now(), strings.NewReader(raw)); err != nil {
+			t.Fatal(err)
+		}
+	}
+	ours := func(brokerID string, ids []string) bool {
+		return brokerID == "acme" && slices.Contains(ids, "<ours-1@delistd.example>")
+	}
+	rep, err := Scan(context.Background(), []config.InboxConfig{srv.Inbox}, testBrokers(), map[string]bool{"acme": true}, 30, WithSentLookup(ours))
+	if err != nil || len(rep.Items) != 2 || rep.Items[0].Kind != Dead || rep.Items[1].Kind != Unverified {
+		t.Fatalf("want ours dead and the forged one unverified: %+v %v", rep, err)
 	}
 }
 

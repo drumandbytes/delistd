@@ -216,19 +216,38 @@ func TestParseMessageIgnoresForgedAuthResults(t *testing.T) {
 	}
 }
 
-func TestParseMessageReadsQuotedIDFromBounceAttachment(t *testing.T) {
-	m := &Monitor{brokers: map[string]broker.Broker{}}
-	raw := "From: Mail Delivery Subsystem <mailer-daemon@mx.example>\r\nSubject: Undeliverable\r\nContent-Type: multipart/report; report-type=delivery-status; boundary=B\r\n\r\n" +
-		"--B\r\nContent-Type: text/plain\r\n\r\nfailed\r\n" +
-		"--B\r\nContent-Type: message/delivery-status\r\n\r\nFinal-Recipient: rfc822; privacy@acme.example\r\n" +
-		"--B\r\nContent-Type: text/rfc822-headers\r\n\r\nFrom: us@x\r\nMessage-ID: <Ours-9@delistd.example>\r\n\r\n--B--\r\n"
-	msg, section := messageWith(raw)
-	e, err := m.parseMessage(msg, section)
-	if err != nil {
-		t.Fatal(err)
-	}
-	if ids := e.QuotedMessageIDs(); len(ids) != 1 || ids[0] != "<Ours-9@delistd.example>" {
-		t.Errorf("ids = %v", ids)
+func TestParseMessageReadsBounceParts(t *testing.T) {
+	m := NewMonitor(config.InboxConfig{Email: "me@delistd.example"}, nil)
+	const original = "From: us@x\r\nMessage-ID: <Ours-9@delistd.example>\r\nSubject: Erasure request\r\n\r\nPlease erase my data.\r\n"
+	failed := func(addr string) string { return "Final-Recipient: rfc822; " + addr + "\r\nAction: failed\r\n" }
+	for name, tc := range map[string]struct{ status, originalType string }{
+		"headers only":            {failed("privacy@acme.example"), "text/rfc822-headers"},
+		"whole original":          {failed("privacy@acme.example"), "message/rfc822"},
+		"whole original attached": {failed("privacy@acme.example"), "message/rfc822\r\nContent-Disposition: attachment; filename=original.eml"},
+		"headers attached":        {failed("privacy@acme.example"), "text/rfc822-headers\r\nContent-Disposition: attachment"},
+		"forwarded address":       {"Final-Recipient: rfc822; box7@host.example\r\nOriginal-Recipient: rfc822;privacy@acme.example\r\nAction: failed\r\n", "message/rfc822"},
+		"own copy failed too":     {failed("me@delistd.example") + "\r\n" + failed("privacy@acme.example"), "message/rfc822"},
+		"another only delayed":    {"Final-Recipient: rfc822; slow@host.example\r\nAction: delayed\r\n\r\n" + failed("privacy@acme.example"), "message/rfc822"},
+	} {
+		t.Run(name, func(t *testing.T) {
+			msg, section := messageWith("From: Mail Delivery Subsystem <mailer-daemon@mx.example>\r\nSubject: Undeliverable\r\nContent-Type: multipart/report; report-type=delivery-status; boundary=B\r\n\r\n" +
+				"--B\r\nContent-Type: text/plain\r\n\r\nYour mail from us@sender.example failed.\r\n" +
+				"--B\r\nContent-Type: message/delivery-status\r\n\r\nReporting-MTA: dns; mx.example\r\n\r\n" + tc.status +
+				"\r\n--B\r\nContent-Type: " + tc.originalType + "\r\n\r\n" + original + "--B--\r\n")
+			e, err := m.parseMessage(msg, section)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if ids := e.QuotedMessageIDs(); len(ids) != 1 || ids[0] != "<Ours-9@delistd.example>" {
+				t.Errorf("ids = %v", ids)
+			}
+			if got := ExtractBouncedRecipient(e); got != "privacy@acme.example" {
+				t.Errorf("recipient = %q", got)
+			}
+			if strings.Contains(e.Body, "erase my data") {
+				t.Error("the attached original was read as the bounce's own text")
+			}
+		})
 	}
 }
 
