@@ -36,7 +36,7 @@
                     </div>
                     <div>
                         <dt class="note-xs">Received</dt>
-                        <dd class="text-primary text-sm">{{.Response.ReceivedAt.Format "Jan 2, 2006 3:04 PM"}}</dd>
+                        <dd class="text-primary text-sm">{{formatTime .Response.ReceivedAt}}</dd>
                     </div>
                 </dl>
                 {{if .Response.EmailBody}}

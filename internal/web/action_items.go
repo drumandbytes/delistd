@@ -100,7 +100,7 @@ func formItem(f history.FormWithStatus) actionItem {
 		Lines: []itemLine{
 			{lineSubj, f.EmailSubject, ""},
 			{lineLink, f.FormURL, f.FormURL},
-			{lineMuted, "Detected " + f.DetectedAt.Format(timeFormat), ""},
+			{lineMuted, "Detected " + f.DetectedAt.Local().Format(timeFormat), ""},
 		},
 		Actions: []itemAction{
 			{Label: "Open Form", Class: btnSmall + " btn-primary", Icon: "external-link", Href: f.FormURL, External: true},
@@ -117,7 +117,7 @@ func confirmItem(r history.BrokerResponse) actionItem {
 		Lines: []itemLine{
 			{lineSubj, r.EmailSubject, ""},
 			{lineLink, r.ConfirmURL, r.ConfirmURL},
-			{lineMuted, "Received " + r.ReceivedAt.Format(timeFormat), ""},
+			{lineMuted, "Received " + r.ReceivedAt.Local().Format(timeFormat), ""},
 		},
 		Actions: []itemAction{
 			{Label: "Open", Class: btnSmall + " btn-primary", Icon: "external-link", Href: r.ConfirmURL, External: true},
@@ -141,7 +141,7 @@ func taskItem(t history.PendingTask) actionItem {
 	if t.Notes != "" {
 		it.Lines = append(it.Lines, itemLine{noteClass, t.Notes, ""})
 	}
-	it.Lines = append(it.Lines, itemLine{stampClass, "Created " + t.CreatedAt.Format(timeFormat), ""})
+	it.Lines = append(it.Lines, itemLine{stampClass, "Created " + t.CreatedAt.Local().Format(timeFormat), ""})
 
 	switch {
 	case t.TaskType == history.TaskCaptcha:
@@ -162,7 +162,7 @@ func reviewItem(r history.BrokerResponse) actionItem {
 		Lines: []itemLine{
 			{lineSubj, r.EmailSubject, ""},
 			{"text-xs text-secondary mt-1", "Response type: " + pipelineLabel(r.ResponseType), ""},
-			{lineMuted, "Received " + r.ReceivedAt.Format(timeFormat), ""},
+			{lineMuted, "Received " + r.ReceivedAt.Local().Format(timeFormat), ""},
 		},
 		Actions: []itemAction{
 			{Label: "Review", Class: btnSmall + " btn-primary", Icon: "eye", Href: replyPath(r.ID)},
