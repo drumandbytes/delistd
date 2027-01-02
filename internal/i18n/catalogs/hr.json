@@ -1081,5 +1081,18 @@
  "Requests - Delistd": "Zahtjevi - Delistd",
  "To do - Delistd": "Za obaviti - Delistd",
  "← Back to To do": "← Natrag na „Za obaviti“",
- "Filter": "Filtar"
+ "Filter": "Filtar",
+ "Done and Skip on tasks, forms and links only update this list. Mark Reviewed on a removal or no-data reply also updates that request. A form you have submitted does not by itself confirm that your data was removed.": "„Gotovo” i „Preskočite” kod zadataka, obrazaca i poveznica ažuriraju samo ovaj popis. „Označite kao pregledano” na odgovoru o uklanjanju ili o tome da nema podataka ažurira i taj zahtjev. Poslani obrazac sam po sebi ne potvrđuje da su vaši podaci uklonjeni.",
+ "Download the letters for the companies in the list below, open each in your mail app and send it yourself. Then record them as sent, so Delistd can follow the replies. Nothing is sent from here.": "Preuzmite pisma za tvrtke s popisa u nastavku, otvorite svako u svojoj aplikaciji za poštu i pošaljite ga sami. Zatim ih zabilježite kao poslana kako bi Delistd mogao pratiti odgovore. Odavde se ništa ne šalje.",
+ "Email is not set up. Set it up first.": "E-pošta nije postavljena. Najprije je postavite.",
+ "From address": "Adresa pošiljatelja",
+ "History has no request to this broker that this reply could answer.": "U povijesti nema zahtjeva ovom posredniku na koji bi ovaj odgovor mogao odgovarati.",
+ "Open Brokers and press Review and send. It shows who would get an email, which of your details each letter carries and the letter itself. Nothing goes out until you press Send there.": "Otvorite „Posrednici” i pritisnite „Pregledajte i pošaljite”. Ondje vidite tko bi dobio poruku, koje vaše podatke sadrži svako pismo i samo pismo. Ništa se ne šalje dok ondje ne pritisnete „Pošaljite”.",
+ "Sent a link you have to open": "Poslao je poveznicu koju morate otvoriti",
+ "Some replies will need you: a link to open, a form to fill in or a request for proof of identity. They appear under To do.": "Neki će odgovori tražiti vašu radnju: otvaranje poveznice, ispunjavanje obrasca ili dokaz identiteta. Pojavljuju se na stranici „Zadaci”.",
+ "There is no such letter for this kind of request yet, only for the EU and UK GDPR.": "Takvo pismo za ovu vrstu zahtjeva još ne postoji, samo za GDPR EU-a i UK GDPR.",
+ "This list could not be loaded. Try again.": "Ovaj popis nije se mogao učitati. Pokušajte ponovno.",
+ "Too many sends in a short time. Wait a moment before sending more.": "Previše slanja u kratkom vremenu. Pričekajte trenutak prije slanja novih.",
+ "Too many sends in a short time. Wait before sending another batch.": "Previše slanja u kratkom vremenu. Pričekajte prije slanja sljedeće skupine.",
+ "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "Preostalo tvrtki: {}. Poruke kreću pri sljedećem automatskom pokretanju ({}), ili sutra ponovno pritisnite „Pregledajte i pošaljite”."
 }

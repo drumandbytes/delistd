@@ -97,7 +97,6 @@ func TestGETRoutesRenderWithoutError(t *testing.T) {
 		"/api/brokers",
 		"/api/brokers/spokeo/status",
 		"/api/job/active",
-		"/api/pipeline/responses",
 		"/setup",
 		"/setup/profile",
 		"/setup/email",

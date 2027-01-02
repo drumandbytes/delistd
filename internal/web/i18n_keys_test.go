@@ -82,7 +82,11 @@ func pageStrings(t *testing.T) []string {
 func goFragments() []string {
 	out := []string{
 		`<div class="text-error">Email not configured. Please go back to the email step.</div>`,
-		`<span>Rate limit exceeded. Please wait a moment before sending more emails.</span>`,
+		`<span>Too many sends in a short time. Wait a moment before sending more.</span>`,
+		// Home and the reply page pick these in Go
+		`<span>Sent a link you have to open</span>`,
+		`<p>History has no request to this broker that this reply could answer.</p>`,
+		`<p>There is no such letter for this kind of request yet, only for the EU and UK GDPR.</p>`,
 		`<span>Keep my own choice:</span>`,
 		`<span>Broker not found</span>`, `<span>This broker only handles other countries</span>`,
 		`<span>Email not configured. <a href="/setup">Configure now</a></span>`,
@@ -91,10 +95,10 @@ func goFragments() []string {
 		`<span>A send is running right now. Try again once it finishes.</span>`,
 		// the review page's reasons for not sending
 		`<p>` + sendGateMessage + `</p>`,
-		`<p>Email not configured. Please configure email settings first.</p>`, `<p>No company is due for an email with these choices.</p>`,
+		`<p>Email is not set up. Set it up first.</p>`, `<p>No company is due for an email with these choices.</p>`,
 		`<p>No company matches these choices.</p>`,
 		`<p>The daily limit is used up. The next emails can go out once it frees up, at most 24 hours from now.</p>`,
-		`<p>Rate limit exceeded. Please wait before sending another batch.</p>`,
+		`<p>Too many sends in a short time. Wait before sending another batch.</p>`,
 		`<p>A send is already running. Its progress is on the Brokers page.</p>`,
 		`<p>The companies or details changed since this page was shown. Check them and press Send again.</p>`,
 		`<p>The previous send is still finishing, try again in a few seconds.</p>`,
@@ -129,7 +133,7 @@ func goFragments() []string {
 		out = append(out, "<dd>"+history.HeldText(r)+"</dd>")
 	}
 	// filter buttons and Home lines that depend on what waits
-	for _, k := range []string{"All", "Forms", "CAPTCHA", "Confirmation", "Needs Review", "Completed", "AI agent", "Prepared a batch for you to approve", "Unable to load this list. Please try again."} {
+	for _, k := range []string{"All", "Forms", "CAPTCHA", "Confirmation", "Needs Review", "Completed", "AI agent", "Prepared a batch for you to approve", "This list could not be loaded. Try again."} {
 		out = append(out, "<p>"+k+"</p>")
 	}
 	for _, a := range inboxTools {
@@ -213,7 +217,7 @@ var (
 // skipKey drops strings that are data, identifiers or country names (those
 // come from the CLDR display names, not the catalogs).
 func skipKey(s string) bool {
-	if testData[s] || strings.HasPrefix(s, "Re: Personal Data Removal Request") || strings.HasPrefix(s, "GDPR ") {
+	if testData[s] || s == "fz{}" || strings.HasPrefix(s, "Re: Personal Data Removal Request") || strings.HasPrefix(s, "GDPR ") {
 		return true
 	}
 	if _, ok := country.Code(s); ok {

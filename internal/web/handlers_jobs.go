@@ -25,7 +25,7 @@ func (s *Server) handleAPISendOne(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
 	// Rate limiting - prevent abuse of email sending
 	if !s.rateLimiter.Allow(rateKey(r, "send")) {
-		writeFragment(w, http.StatusTooManyRequests, `<span class="text-warning">Rate limit exceeded. Please wait a moment before sending more emails.</span>`)
+		writeFragment(w, http.StatusTooManyRequests, `<span class="text-warning">Too many sends in a short time. Wait a moment before sending more.</span>`)
 		return
 	}
 

@@ -133,7 +133,7 @@ func (s *Server) reviewSend(r *http.Request) sendReview {
 	saved := s.getConfig()
 	active := s.activeProfile(r)
 	if saved == nil {
-		return sendReview{Blocked: "Email not configured. Please configure email settings first.", Setup: true}
+		return sendReview{Blocked: "Email is not set up. Set it up first.", Setup: true}
 	}
 	answered := r.FormValue("answered") != "" // false on the first visit: the settings and defaults apply
 	first := s.neverSent(active.ID)
@@ -200,7 +200,7 @@ func (s *Server) reviewSend(r *http.Request) sendReview {
 	switch {
 	case v.Blocked != "":
 	case !emailCfg.Configured():
-		v.Blocked, v.Setup = "Email not configured. Please configure email settings first.", true
+		v.Blocked, v.Setup = "Email is not set up. Set it up first.", true
 	case cfg.Options.DryRun:
 		v.Blocked = "Web sending is disabled while options.dry_run is true."
 	case v.Total == 0 && v.Status == "eligible":
@@ -334,7 +334,7 @@ func (s *Server) handleSend(w http.ResponseWriter, r *http.Request) {
 		s.renderSendReview(w, r, code, v)
 	}
 	if !s.rateLimiter.Allow(rateKey(r, "send-all")) {
-		refuse(http.StatusTooManyRequests, "Rate limit exceeded. Please wait before sending another batch.")
+		refuse(http.StatusTooManyRequests, "Too many sends in a short time. Wait before sending another batch.")
 		return
 	}
 	if s.jobManager.GetActive(active.ID) != nil {

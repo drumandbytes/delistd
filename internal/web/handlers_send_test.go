@@ -212,12 +212,12 @@ func TestBulkSendRefusals(t *testing.T) {
 		code   int
 		want   string
 	}{
-		{"no config", nil, func(s *Server) { s.config.Store(nil) }, http.StatusBadRequest, "Email not configured"},
+		{"no config", nil, func(s *Server) { s.config.Store(nil) }, http.StatusBadRequest, "Email is not set up"},
 		{"no smtp", nil, func(s *Server) {
 			c := *s.getConfig()
 			c.Email = config.EmailConfig{}
 			s.config.Store(&c)
-		}, http.StatusBadRequest, "Email not configured"},
+		}, http.StatusBadRequest, "Email is not set up"},
 		{"dry run", nil, func(s *Server) {
 			c := *s.getConfig()
 			c.Options.DryRun = true

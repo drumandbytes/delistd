@@ -176,6 +176,7 @@ func (s *Server) handleHome(w http.ResponseWriter, r *http.Request) {
 		if !cfg.IsManualSend() {
 			data["FirstTotal"] = s.reviewSend(r).Total
 		}
+		data["BatchSize"] = min(firstBatchSize, data["FirstTotal"].(int))
 	}
 	if !first && err == nil {
 		data["Standing"] = s.standing(active.ID, counts, pipe)

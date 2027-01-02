@@ -49,7 +49,7 @@ func TestReviewPageOffersIDRefusal(t *testing.T) {
 	if strings.Contains(page(plain), title) {
 		t.Error("offered for a reply that did not ask")
 	}
-	if !strings.Contains(page("/api/pipeline/responses"), "Asks for ID document") {
+	if !strings.Contains(page("/todo/replies"), "Asks for ID document") {
 		t.Error("the reply list lacks the chip")
 	}
 

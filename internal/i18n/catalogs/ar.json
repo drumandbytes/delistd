@@ -1081,5 +1081,18 @@
  "Requests - Delistd": "الطلبات - Delistd",
  "To do - Delistd": "المهام - Delistd",
  "← Back to To do": "← العودة إلى المهام",
- "Filter": "تصفية"
+ "Filter": "تصفية",
+ "Done and Skip on tasks, forms and links only update this list. Mark Reviewed on a removal or no-data reply also updates that request. A form you have submitted does not by itself confirm that your data was removed.": "«تم» و«تخطّي» في المهام والنماذج والروابط يحدّثان هذه القائمة فقط. أما «تحديد كمُراجَع» على ردّ يفيد بالإزالة أو بعدم وجود بيانات فيحدّث ذلك الطلب أيضاً. إرسال نموذج لا يؤكد بحد ذاته إزالة بياناتك.",
+ "Download the letters for the companies in the list below, open each in your mail app and send it yourself. Then record them as sent, so Delistd can follow the replies. Nothing is sent from here.": "نزّل الرسائل الموجهة إلى الشركات في القائمة أدناه، وافتح كلاً منها في تطبيق بريدك وأرسلها بنفسك. ثم سجّلها كمرسلة ليتمكن Delistd من متابعة الردود. لا يُرسل أي شيء من هنا.",
+ "Email is not set up. Set it up first.": "البريد الإلكتروني غير مُعدّ. قم بإعداده أولاً.",
+ "From address": "عنوان المرسِل",
+ "History has no request to this broker that this reply could answer.": "لا يوجد في السجل طلب إلى هذا الوسيط يمكن أن يكون هذا الردّ جواباً عليه.",
+ "Open Brokers and press Review and send. It shows who would get an email, which of your details each letter carries and the letter itself. Nothing goes out until you press Send there.": "افتح «الوسطاء» واضغط «المراجعة والإرسال». سترى من سيتلقى رسالة، وأي بياناتك تتضمنها كل رسالة، والرسالة نفسها. لا يخرج أي شيء حتى تضغط «إرسال» هناك.",
+ "Sent a link you have to open": "أرسل رابطاً عليك فتحه",
+ "Some replies will need you: a link to open, a form to fill in or a request for proof of identity. They appear under To do.": "ستتطلب بعض الردود إجراءً منك: رابطاً تفتحه أو نموذجاً تملؤه أو طلباً لإثبات الهوية. تظهر في صفحة «المهام».",
+ "There is no such letter for this kind of request yet, only for the EU and UK GDPR.": "لا توجد بعد رسالة من هذا النوع لهذا الصنف من الطلبات، إلا وفق اللائحة العامة لحماية البيانات في الاتحاد الأوروبي (GDPR) وفي المملكة المتحدة (UK GDPR).",
+ "This list could not be loaded. Try again.": "تعذّر تحميل هذه القائمة. حاول مرة أخرى.",
+ "Too many sends in a short time. Wait a moment before sending more.": "عمليات إرسال كثيرة جداً في وقت قصير. انتظر قليلاً قبل إرسال المزيد.",
+ "Too many sends in a short time. Wait before sending another batch.": "عمليات إرسال كثيرة جداً في وقت قصير. انتظر قبل إرسال دفعة أخرى.",
+ "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "عدد الشركات المتبقية: {}. ستُرسل رسائلها مع التشغيل التلقائي التالي ({})، أو اضغط «المراجعة والإرسال» مجدداً غداً."
 }

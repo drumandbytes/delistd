@@ -1081,5 +1081,18 @@
  "Requests - Delistd": "Pedidos - Delistd",
  "To do - Delistd": "Por fazer - Delistd",
  "← Back to To do": "← Voltar a Por fazer",
- "Filter": "Filtro"
+ "Filter": "Filtro",
+ "Done and Skip on tasks, forms and links only update this list. Mark Reviewed on a removal or no-data reply also updates that request. A form you have submitted does not by itself confirm that your data was removed.": "\"Feito\" e \"Ignorar\" em tarefas, formulários e ligações só atualizam esta lista. \"Marcar como revisto\" numa resposta de remoção ou de inexistência de dados atualiza também o respetivo pedido. Um formulário que tenha submetido não confirma, por si só, que os seus dados foram removidos.",
+ "Download the letters for the companies in the list below, open each in your mail app and send it yourself. Then record them as sent, so Delistd can follow the replies. Nothing is sent from here.": "Transfira as cartas para as empresas da lista abaixo, abra cada uma na sua aplicação de e-mail e envie-a. Depois registe-as como enviadas, para que o Delistd possa acompanhar as respostas. Nada é enviado a partir daqui.",
+ "Email is not set up. Set it up first.": "O e-mail não está configurado. Configure-o primeiro.",
+ "From address": "Endereço do remetente",
+ "History has no request to this broker that this reply could answer.": "O histórico não tem nenhum pedido a este corretor a que esta resposta possa responder.",
+ "Open Brokers and press Review and send. It shows who would get an email, which of your details each letter carries and the letter itself. Nothing goes out until you press Send there.": "Abra «Corretores» e prima «Rever e enviar». Aí vê quem receberia um e-mail, que dados seus leva cada carta e a própria carta. Nada sai até premir «Enviar» nessa página.",
+ "Sent a link you have to open": "Enviou uma ligação que tem de abrir",
+ "Some replies will need you: a link to open, a form to fill in or a request for proof of identity. They appear under To do.": "Algumas respostas vão precisar de si: uma ligação para abrir, um formulário para preencher ou um pedido de prova de identidade. Aparecem na página «Por fazer».",
+ "There is no such letter for this kind of request yet, only for the EU and UK GDPR.": "Ainda não existe uma carta assim para este tipo de pedido, apenas para o RGPD da UE e o UK GDPR.",
+ "This list could not be loaded. Try again.": "Não foi possível carregar esta lista. Tente novamente.",
+ "Too many sends in a short time. Wait a moment before sending more.": "Demasiados envios em pouco tempo. Aguarde um momento antes de enviar mais.",
+ "Too many sends in a short time. Wait before sending another batch.": "Demasiados envios em pouco tempo. Aguarde antes de enviar outro lote.",
+ "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "Faltam {} empresas. Saem na próxima execução automática ({}), ou prima «Rever e enviar» novamente amanhã."
 }

@@ -116,7 +116,7 @@
                 <li><span>Daily limit</span><span class="num">{{.DailyLimit}}</span></li>
                 {{if .SentToday}}<li><span>Already sent in the last 24 hours</span><span class="num">{{.SentToday}}</span></li>{{end}}
                 {{if gt .Days 1}}<li><span>Days for the rest</span><span class="num">{{.Days}}</span></li>{{end}}
-                <li><span>Sent from</span><span class="emph" translate="no">{{.From}}</span></li>
+                <li><span>From address</span><span class="emph" translate="no">{{.From}}</span></li>
             </ul>
             {{if .CopySelf}}<p class="note mt-2">You also get a copy of each email. The copies count towards the daily limit, so it is halved.</p>{{end}}
             {{if .OfferBatch}}
@@ -126,7 +126,7 @@
             </label>
             {{end}}
             {{if .Later}}<p class="note mt-2">{{if .Automation}}Automation is on, so its next runs send the rest without asking.{{else}}The rest wait until you come back here, or until you turn on automation in Settings.{{end}}</p>{{end}}
-            <p class="note mt-2">Some replies will need you: a link to open, a form to fill in or a request for proof of identity. They appear on the Pipeline page.</p>
+            <p class="note mt-2">Some replies will need you: a link to open, a form to fill in or a request for proof of identity. They appear under To do.</p>
             <label class="choice">
                 <input type="checkbox" id="send-ignore-limit" name="ignore_daily_limit" value="true"{{if .IgnoreLimit}} checked{{end}}>
                 <span>Ignore the daily limit this time</span>

@@ -1081,5 +1081,18 @@
  "Requests - Delistd": "リクエスト - Delistd",
  "To do - Delistd": "やること - Delistd",
  "← Back to To do": "← 「やること」に戻る",
- "Filter": "フィルター"
+ "Filter": "フィルター",
+ "Done and Skip on tasks, forms and links only update this list. Mark Reviewed on a removal or no-data reply also updates that request. A form you have submitted does not by itself confirm that your data was removed.": "タスク、フォーム、リンクの「完了」と「スキップ」は、このリストを更新するだけです。削除またはデータなしの返信で「確認済みにする」を押すと、該当するリクエストも更新されます。フォームを送信しただけでは、データが削除されたことは確認できません。",
+ "Download the letters for the companies in the list below, open each in your mail app and send it yourself. Then record them as sent, so Delistd can follow the replies. Nothing is sent from here.": "下のリストにある会社宛ての文書をダウンロードし、それぞれをメールアプリで開いてご自身で送信してください。その後、送信済みとして記録すると、Delistd が返信を追跡できます。ここからは何も送信されません。",
+ "Email is not set up. Set it up first.": "メールが設定されていません。先に設定してください。",
+ "From address": "送信元アドレス",
+ "History has no request to this broker that this reply could answer.": "この返信の対象となるこのブローカーへのリクエストは、履歴にありません。",
+ "Open Brokers and press Review and send. It shows who would get an email, which of your details each letter carries and the letter itself. Nothing goes out until you press Send there.": "「ブローカー」を開いて「確認して送信」を押してください。誰にメールが届くか、各文書にどの情報が含まれるか、文書そのものを確認できます。そこで「送信」を押すまで何も送信されません。",
+ "Sent a link you have to open": "開く必要のあるリンクを送ってきました",
+ "Some replies will need you: a link to open, a form to fill in or a request for proof of identity. They appear under To do.": "返信によっては、リンクを開く、フォームに記入する、本人確認に応じるなど、ご自身の対応が必要です。それらは「やること」ページに表示されます。",
+ "There is no such letter for this kind of request yet, only for the EU and UK GDPR.": "この種類のリクエストに対応する文書は、まだ EU の GDPR と UK GDPR 向けのものしかありません。",
+ "This list could not be loaded. Try again.": "このリストを読み込めませんでした。もう一度お試しください。",
+ "Too many sends in a short time. Wait a moment before sending more.": "短時間に送信しすぎています。しばらく待ってから送信してください。",
+ "Too many sends in a short time. Wait before sending another batch.": "短時間に送信しすぎています。次のまとまりを送信する前にお待ちください。",
+ "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "残り {} 社。次回の自動実行 ({}) で送信されます。または、明日もう一度「確認して送信」を押してください。"
 }

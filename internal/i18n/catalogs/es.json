@@ -1081,5 +1081,18 @@
  "Requests - Delistd": "Solicitudes - Delistd",
  "To do - Delistd": "Por hacer - Delistd",
  "← Back to To do": "← Volver a Por hacer",
- "Filter": "Filtro"
+ "Filter": "Filtro",
+ "Done and Skip on tasks, forms and links only update this list. Mark Reviewed on a removal or no-data reply also updates that request. A form you have submitted does not by itself confirm that your data was removed.": "«Hecho» y «Omitir» en tareas, formularios y enlaces solo actualizan esta lista. «Marcar como revisado» en una respuesta de eliminación o de que no hay datos actualiza también esa solicitud. Un formulario enviado no confirma por sí solo que sus datos se hayan eliminado.",
+ "Download the letters for the companies in the list below, open each in your mail app and send it yourself. Then record them as sent, so Delistd can follow the replies. Nothing is sent from here.": "Descargue las cartas para las empresas de la lista de abajo, abra cada una en su aplicación de correo y envíela usted. Después regístrelas como enviadas para que Delistd pueda seguir las respuestas. Desde aquí no se envía nada.",
+ "Email is not set up. Set it up first.": "El correo no está configurado. Configúrelo primero.",
+ "From address": "Dirección del remitente",
+ "History has no request to this broker that this reply could answer.": "El historial no tiene ninguna solicitud a este corredor a la que pueda responder esta respuesta.",
+ "Open Brokers and press Review and send. It shows who would get an email, which of your details each letter carries and the letter itself. Nothing goes out until you press Send there.": "Abra «Corredores» y pulse «Revisar y enviar». Allí verá quién recibiría un correo, qué datos suyos lleva cada carta y la propia carta. No sale nada hasta que pulse «Enviar» allí.",
+ "Sent a link you have to open": "Ha enviado un enlace que debe abrir",
+ "Some replies will need you: a link to open, a form to fill in or a request for proof of identity. They appear under To do.": "Algunas respuestas requerirán su intervención: un enlace que abrir, un formulario que rellenar o una petición de prueba de identidad. Aparecen en la página «Por hacer».",
+ "There is no such letter for this kind of request yet, only for the EU and UK GDPR.": "Todavía no existe una carta así para este tipo de solicitud, solo para el RGPD de la UE y el UK GDPR.",
+ "This list could not be loaded. Try again.": "No se pudo cargar esta lista. Inténtelo de nuevo.",
+ "Too many sends in a short time. Wait a moment before sending more.": "Demasiados envíos en poco tiempo. Espere un momento antes de enviar más.",
+ "Too many sends in a short time. Wait before sending another batch.": "Demasiados envíos en poco tiempo. Espere antes de enviar otro lote.",
+ "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "Quedan {} empresas. Se enviarán en la próxima ejecución automática ({}), o pulse «Revisar y enviar» de nuevo mañana."
 }

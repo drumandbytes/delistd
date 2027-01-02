@@ -5,6 +5,7 @@ package web
 
 import (
 	"context"
+	"errors"
 	"net/http"
 	"time"
 
@@ -14,6 +15,17 @@ import (
 	"github.com/drumandbytes/delistd/internal/idrefusal"
 	"github.com/go-chi/chi/v5"
 )
+
+// refusalReason is why there is no letter, as a sentence the page can translate.
+func refusalReason(err error) string {
+	switch {
+	case errors.Is(err, idrefusal.ErrNoRequest):
+		return "History has no request to this broker that this reply could answer."
+	case errors.Is(err, idrefusal.ErrNoLetter):
+		return "There is no such letter for this kind of request yet, only for the EU and UK GDPR."
+	}
+	return err.Error()
+}
 
 // addRefusalDraft fills the review page's "decline to send an ID document"
 // section: the exact mail that would go out, or why none can.
@@ -30,7 +42,7 @@ func (s *Server) addRefusalDraft(data map[string]interface{}, store *history.Sto
 	}
 	d, err := idrefusal.Plan(cfg, store, np, resp, b.For(np.Country))
 	if err != nil {
-		data["RefusalBlocked"] = err.Error()
+		data["RefusalBlocked"] = refusalReason(err)
 		return
 	}
 	data["RefusalDraft"] = d
@@ -63,7 +75,7 @@ func (s *Server) handleIDRefusal(w http.ResponseWriter, r *http.Request) {
 	}
 	d, err := idrefusal.Plan(cfg, store, np, resp, b.For(np.Country))
 	if err != nil {
-		fail(err.Error())
+		fail(refusalReason(err))
 		return
 	}
 	if d.Sent {

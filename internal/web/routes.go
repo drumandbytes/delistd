@@ -170,7 +170,6 @@ func (s *Server) apiRoutes() []route {
 		{mGet, "/job/{jobID}/status", s.handleAPIJobStatus},
 		{mPost, "/job/{jobID}/cancel", s.handleAPIJobCancel},
 
-		{mGet, "/pipeline/responses", s.handleAPIResponses},
 		{mPost, "/pipeline/responses/{responseID}/reviewed", s.handleAPIResponseReviewed},
 		{mPost, "/pipeline/responses/{responseID}/type", s.handleAPIResponseType},
 		{mPost, "/pipeline/responses/{responseID}/confirm", long(s.handleAPIResponseConfirm)},

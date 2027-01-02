@@ -1081,5 +1081,18 @@
  "Requests - Delistd": "Yêu cầu - Delistd",
  "To do - Delistd": "Việc cần làm - Delistd",
  "← Back to To do": "← Quay lại Việc cần làm",
- "Filter": "Bộ lọc"
+ "Filter": "Bộ lọc",
+ "Done and Skip on tasks, forms and links only update this list. Mark Reviewed on a removal or no-data reply also updates that request. A form you have submitted does not by itself confirm that your data was removed.": "“Xong” và “Bỏ qua” ở nhiệm vụ, biểu mẫu và liên kết chỉ cập nhật danh sách này. “Đánh dấu đã xem xét” trên thư trả lời về việc xóa hoặc không có dữ liệu cũng cập nhật yêu cầu đó. Một biểu mẫu đã gửi không tự nó xác nhận dữ liệu của bạn đã bị xóa.",
+ "Download the letters for the companies in the list below, open each in your mail app and send it yourself. Then record them as sent, so Delistd can follow the replies. Nothing is sent from here.": "Tải thư gửi các công ty trong danh sách bên dưới, mở từng thư trong ứng dụng email của bạn và tự gửi. Sau đó ghi nhận là đã gửi để Delistd theo dõi thư trả lời. Không có gì được gửi từ đây.",
+ "Email is not set up. Set it up first.": "Email chưa được thiết lập. Hãy thiết lập trước.",
+ "From address": "Địa chỉ người gửi",
+ "History has no request to this broker that this reply could answer.": "Lịch sử không có yêu cầu nào gửi nhà môi giới này mà thư trả lời này có thể đáp lại.",
+ "Open Brokers and press Review and send. It shows who would get an email, which of your details each letter carries and the letter itself. Nothing goes out until you press Send there.": "Mở “Nhà môi giới” và nhấn “Xem lại và gửi”. Ở đó bạn thấy ai sẽ nhận email, mỗi bức thư chứa thông tin nào của bạn và chính bức thư. Không có gì được gửi cho đến khi bạn nhấn “Gửi” ở đó.",
+ "Sent a link you have to open": "Đã gửi một liên kết bạn cần mở",
+ "Some replies will need you: a link to open, a form to fill in or a request for proof of identity. They appear under To do.": "Một số thư trả lời sẽ cần bạn hành động: mở liên kết, điền biểu mẫu hoặc chứng minh danh tính. Chúng xuất hiện trên trang “Việc cần làm”.",
+ "There is no such letter for this kind of request yet, only for the EU and UK GDPR.": "Chưa có thư như vậy cho loại yêu cầu này, mới chỉ có cho GDPR của EU và UK GDPR.",
+ "This list could not be loaded. Try again.": "Không tải được danh sách này. Hãy thử lại.",
+ "Too many sends in a short time. Wait a moment before sending more.": "Gửi quá nhiều lần trong thời gian ngắn. Vui lòng đợi một lát trước khi gửi thêm.",
+ "Too many sends in a short time. Wait before sending another batch.": "Gửi quá nhiều lần trong thời gian ngắn. Vui lòng đợi trước khi gửi đợt khác.",
+ "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "Còn {} công ty. Email sẽ gửi trong lượt chạy tự động tiếp theo ({}), hoặc nhấn lại “Xem lại và gửi” vào ngày mai."
 }

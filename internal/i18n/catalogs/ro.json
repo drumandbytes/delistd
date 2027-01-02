@@ -1081,5 +1081,18 @@
  "Requests - Delistd": "Cereri - Delistd",
  "To do - Delistd": "De făcut - Delistd",
  "← Back to To do": "← Înapoi la De făcut",
- "Filter": "Filtru"
+ "Filter": "Filtru",
+ "Done and Skip on tasks, forms and links only update this list. Mark Reviewed on a removal or no-data reply also updates that request. A form you have submitted does not by itself confirm that your data was removed.": "„Gata” și „Omiteți” la sarcini, formulare și linkuri actualizează doar această listă. „Marcați ca verificat” la un răspuns de ștergere sau de lipsă a datelor actualizează și cererea respectivă. Un formular trimis nu confirmă, de la sine, că datele dvs. au fost șterse.",
+ "Download the letters for the companies in the list below, open each in your mail app and send it yourself. Then record them as sent, so Delistd can follow the replies. Nothing is sent from here.": "Descărcați scrisorile pentru companiile din lista de mai jos, deschideți fiecare scrisoare în aplicația dvs. de e-mail și trimiteți-o. Apoi înregistrați-le ca trimise, pentru ca Delistd să poată urmări răspunsurile. De aici nu se trimite nimic.",
+ "Email is not set up. Set it up first.": "E-mailul nu este configurat. Configurați-l mai întâi.",
+ "From address": "Adresa expeditorului",
+ "History has no request to this broker that this reply could answer.": "Istoricul nu conține nicio cerere către acest broker la care acest răspuns ar putea răspunde.",
+ "Open Brokers and press Review and send. It shows who would get an email, which of your details each letter carries and the letter itself. Nothing goes out until you press Send there.": "Deschideți „Brokeri” și apăsați „Verificați și trimiteți”. Acolo vedeți cine ar primi un e-mail, ce date ale dvs. conține fiecare scrisoare și scrisoarea în sine. Nu pleacă nimic până nu apăsați „Trimiteți” acolo.",
+ "Sent a link you have to open": "A trimis un link pe care trebuie să îl deschideți",
+ "Some replies will need you: a link to open, a form to fill in or a request for proof of identity. They appear under To do.": "Unele răspunsuri vor avea nevoie de dvs.: un link de deschis, un formular de completat sau o cerere de dovadă a identității. Ele apar pe pagina „De făcut”.",
+ "There is no such letter for this kind of request yet, only for the EU and UK GDPR.": "Nu există încă o astfel de scrisoare pentru acest tip de cerere, doar pentru GDPR din UE și UK GDPR.",
+ "This list could not be loaded. Try again.": "Această listă nu a putut fi încărcată. Încercați din nou.",
+ "Too many sends in a short time. Wait a moment before sending more.": "Prea multe trimiteri într-un timp scurt. Așteptați puțin înainte de a trimite mai multe.",
+ "Too many sends in a short time. Wait before sending another batch.": "Prea multe trimiteri într-un timp scurt. Așteptați înainte de a trimite alt lot.",
+ "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "Au rămas {} companii. Vor primi e-mail la următoarea rulare automată ({}), sau apăsați din nou „Verificați și trimiteți” mâine."
 }

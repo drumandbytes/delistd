@@ -1081,5 +1081,18 @@
  "Requests - Delistd": "Richieste - Delistd",
  "To do - Delistd": "Da fare - Delistd",
  "← Back to To do": "← Torna a Da fare",
- "Filter": "Filtro"
+ "Filter": "Filtro",
+ "Done and Skip on tasks, forms and links only update this list. Mark Reviewed on a removal or no-data reply also updates that request. A form you have submitted does not by itself confirm that your data was removed.": "Fatto e Salta su attività, moduli e link aggiornano solo questo elenco. Segna come rivisto su una risposta di cancellazione o di assenza di dati aggiorna anche la relativa richiesta. Un modulo inviato non conferma da solo che i suoi dati siano stati rimossi.",
+ "Download the letters for the companies in the list below, open each in your mail app and send it yourself. Then record them as sent, so Delistd can follow the replies. Nothing is sent from here.": "Scarichi le lettere per le aziende nell'elenco qui sotto, le apra nella sua app di posta e le invii personalmente. Poi le registri come inviate, così Delistd può seguire le risposte. Da qui non viene inviato nulla.",
+ "Email is not set up. Set it up first.": "La posta non è configurata. La configuri prima.",
+ "From address": "Indirizzo mittente",
+ "History has no request to this broker that this reply could answer.": "La cronologia non contiene alcuna richiesta a questo broker a cui questa risposta possa rispondere.",
+ "Open Brokers and press Review and send. It shows who would get an email, which of your details each letter carries and the letter itself. Nothing goes out until you press Send there.": "Apra «Broker» e prema «Controlla e invia». Lì vedrà chi riceverebbe un'e-mail, quali suoi dati contiene ogni lettera e la lettera stessa. Non parte nulla finché non preme «Invia» in quella pagina.",
+ "Sent a link you have to open": "Ha inviato un link che deve aprire",
+ "Some replies will need you: a link to open, a form to fill in or a request for proof of identity. They appear under To do.": "Alcune risposte richiederanno il suo intervento: un link da aprire, un modulo da compilare o una richiesta di prova dell'identità. Compaiono nella pagina «Da fare».",
+ "There is no such letter for this kind of request yet, only for the EU and UK GDPR.": "Per questo tipo di richiesta non esiste ancora una lettera del genere, solo per il GDPR dell'UE e lo UK GDPR.",
+ "This list could not be loaded. Try again.": "Impossibile caricare questo elenco. Riprovi.",
+ "Too many sends in a short time. Wait a moment before sending more.": "Troppi invii in poco tempo. Attenda un momento prima di inviarne altri.",
+ "Too many sends in a short time. Wait before sending another batch.": "Troppi invii in poco tempo. Attenda prima di inviare un altro gruppo.",
+ "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "Restano {} aziende. Partiranno con la prossima esecuzione automatica ({}), oppure prema di nuovo «Controlla e invia» domani."
 }

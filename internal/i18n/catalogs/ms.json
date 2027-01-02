@@ -1081,5 +1081,18 @@
  "Requests - Delistd": "Permintaan - Delistd",
  "To do - Delistd": "Perlu dibuat - Delistd",
  "← Back to To do": "← Kembali ke Perlu dibuat",
- "Filter": "Tapis"
+ "Filter": "Tapis",
+ "Done and Skip on tasks, forms and links only update this list. Mark Reviewed on a removal or no-data reply also updates that request. A form you have submitted does not by itself confirm that your data was removed.": "Selesai dan Langkau pada tugas, borang dan pautan hanya mengemas kini senarai ini. Tandakan Telah Disemak pada balasan pemadaman atau tiada data turut mengemas kini permintaan tersebut. Borang yang telah anda serahkan tidak dengan sendirinya mengesahkan data anda telah dipadam.",
+ "Download the letters for the companies in the list below, open each in your mail app and send it yourself. Then record them as sent, so Delistd can follow the replies. Nothing is sent from here.": "Muat turun surat untuk syarikat dalam senarai di bawah, buka setiap satu dalam aplikasi mel anda dan hantar sendiri. Kemudian rekodkan sebagai dihantar, supaya Delistd dapat mengikuti balasannya. Tiada apa-apa dihantar dari sini.",
+ "Email is not set up. Set it up first.": "E-mel belum disediakan. Sediakannya dahulu.",
+ "From address": "Alamat pengirim",
+ "History has no request to this broker that this reply could answer.": "Sejarah tiada permintaan kepada broker ini yang boleh dijawab oleh balasan ini.",
+ "Open Brokers and press Review and send. It shows who would get an email, which of your details each letter carries and the letter itself. Nothing goes out until you press Send there.": "Buka “Broker” dan tekan “Semak dan hantar”. Di situ anda melihat siapa yang akan menerima e-mel, butiran anda yang terkandung dalam setiap surat, dan surat itu sendiri. Tiada apa-apa dihantar sehingga anda menekan “Hantar” di situ.",
+ "Sent a link you have to open": "Menghantar pautan yang perlu anda buka",
+ "Some replies will need you: a link to open, a form to fill in or a request for proof of identity. They appear under To do.": "Sesetengah balasan akan memerlukan tindakan anda: pautan untuk dibuka, borang untuk diisi atau permintaan bukti identiti. Semuanya muncul di halaman “Perlu dibuat”.",
+ "There is no such letter for this kind of request yet, only for the EU and UK GDPR.": "Belum ada surat sedemikian untuk jenis permintaan ini, hanya untuk GDPR EU dan UK GDPR.",
+ "This list could not be loaded. Try again.": "Senarai ini tidak dapat dimuatkan. Cuba lagi.",
+ "Too many sends in a short time. Wait a moment before sending more.": "Terlalu banyak penghantaran dalam masa yang singkat. Sila tunggu sebentar sebelum menghantar lagi.",
+ "Too many sends in a short time. Wait before sending another batch.": "Terlalu banyak penghantaran dalam masa yang singkat. Sila tunggu sebelum menghantar kumpulan seterusnya.",
+ "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "Tinggal {} syarikat. E-mel dihantar pada larian automatik seterusnya ({}), atau tekan “Semak dan hantar” sekali lagi esok."
 }

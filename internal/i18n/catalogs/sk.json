@@ -1081,5 +1081,18 @@
  "Requests - Delistd": "Žiadosti - Delistd",
  "To do - Delistd": "Na vybavenie - Delistd",
  "← Back to To do": "← Späť na Na vybavenie",
- "Filter": "Filter"
+ "Filter": "Filter",
+ "Done and Skip on tasks, forms and links only update this list. Mark Reviewed on a removal or no-data reply also updates that request. A form you have submitted does not by itself confirm that your data was removed.": "„Hotovo“ a „Preskočiť“ pri úlohách, formulároch a odkazoch aktualizujú iba tento zoznam. „Označiť ako skontrolované“ pri odpovedi o vymazaní alebo o tom, že nemajú žiadne údaje, aktualizuje aj príslušnú žiadosť. Odoslaný formulár sám osebe nepotvrdzuje, že vaše údaje boli odstránené.",
+ "Download the letters for the companies in the list below, open each in your mail app and send it yourself. Then record them as sent, so Delistd can follow the replies. Nothing is sent from here.": "Stiahnite si listy pre firmy v zozname nižšie, každý otvorte vo svojej poštovej aplikácii a sami odošlite. Potom ich zaznamenajte ako odoslané, aby Delistd mohol sledovať odpovede. Odtiaľto sa nič neodosiela.",
+ "Email is not set up. Set it up first.": "E-mail nie je nastavený. Najprv ho nastavte.",
+ "From address": "Adresa odosielateľa",
+ "History has no request to this broker that this reply could answer.": "História neobsahuje žiadnu žiadosť tomuto sprostredkovateľovi, na ktorú by táto odpoveď mohla reagovať.",
+ "Open Brokers and press Review and send. It shows who would get an email, which of your details each letter carries and the letter itself. Nothing goes out until you press Send there.": "Otvorte „Sprostredkovatelia“ a stlačte „Skontrolovať a odoslať“. Uvidíte tam, kto by dostal e-mail, ktoré vaše údaje každý list obsahuje, aj samotný list. Nič neodíde, kým tam nestlačíte „Odoslať“.",
+ "Sent a link you have to open": "Poslal odkaz, ktorý musíte otvoriť",
+ "Some replies will need you: a link to open, a form to fill in or a request for proof of identity. They appear under To do.": "Niektoré odpovede budú vyžadovať váš krok: otvoriť odkaz, vyplniť formulár alebo preukázať totožnosť. Objavia sa na stránke „Na vybavenie“.",
+ "There is no such letter for this kind of request yet, only for the EU and UK GDPR.": "Takýto list pre tento druh žiadosti zatiaľ neexistuje, iba pre GDPR v EÚ a UK GDPR.",
+ "This list could not be loaded. Try again.": "Tento zoznam sa nepodarilo načítať. Skúste to znova.",
+ "Too many sends in a short time. Wait a moment before sending more.": "Príliš veľa odoslaní v krátkom čase. Chvíľu počkajte, kým odošlete ďalšie.",
+ "Too many sends in a short time. Wait before sending another batch.": "Príliš veľa odoslaní v krátkom čase. Pred odoslaním ďalšej dávky počkajte.",
+ "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "Zostáva firiem: {}. Dostanú e-mail pri najbližšom automatickom behu ({}), alebo zajtra znova stlačte „Skontrolovať a odoslať“."
 }

@@ -83,7 +83,4 @@ func TestResponseAPIErrors(t *testing.T) {
 			t.Errorf("%s unknown response: %d", target, rec.Code)
 		}
 	}
-	if rec := do(t, nilStoreServer(t), http.MethodGet, "/api/pipeline/responses", false); rec.Code != http.StatusInternalServerError {
-		t.Errorf("list without a db: %d", rec.Code)
-	}
 }

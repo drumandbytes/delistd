@@ -1081,5 +1081,18 @@
  "Requests - Delistd": "Begäranden - Delistd",
  "To do - Delistd": "Att göra - Delistd",
  "← Back to To do": "← Tillbaka till Att göra",
- "Filter": "Filter"
+ "Filter": "Filter",
+ "Done and Skip on tasks, forms and links only update this list. Mark Reviewed on a removal or no-data reply also updates that request. A form you have submitted does not by itself confirm that your data was removed.": "”Klar” och ”Hoppa över” för uppgifter, formulär och länkar uppdaterar bara den här listan. ”Markera som granskad” på ett svar om radering eller inga uppgifter uppdaterar även den begäran. Ett inskickat formulär bekräftar inte i sig att dina uppgifter har raderats.",
+ "Download the letters for the companies in the list below, open each in your mail app and send it yourself. Then record them as sent, so Delistd can follow the replies. Nothing is sent from here.": "Ladda ner breven till företagen i listan nedan, öppna vart och ett i din e-postapp och skicka det själv. Registrera dem sedan som skickade, så att Delistd kan följa svaren. Inget skickas härifrån.",
+ "Email is not set up. Set it up first.": "E-post är inte inställd. Ställ in den först.",
+ "From address": "Avsändaradress",
+ "History has no request to this broker that this reply could answer.": "Historiken har ingen begäran till den här mäklaren som det här svaret kan vara ett svar på.",
+ "Open Brokers and press Review and send. It shows who would get an email, which of your details each letter carries and the letter itself. Nothing goes out until you press Send there.": "Öppna ”Datamäklare” och tryck på ”Granska och skicka”. Sidan visar vilka som skulle få mejl, vilka av dina uppgifter varje brev innehåller och själva brevet. Inget skickas förrän du trycker på ”Skicka” där.",
+ "Sent a link you have to open": "Har skickat en länk som du måste öppna",
+ "Some replies will need you: a link to open, a form to fill in or a request for proof of identity. They appear under To do.": "Vissa svar kräver att du agerar: en länk att öppna, ett formulär att fylla i eller en begäran om identitetsbevis. De visas på sidan ”Att göra”.",
+ "There is no such letter for this kind of request yet, only for the EU and UK GDPR.": "Det finns ännu inget sådant brev för den här typen av begäran, bara för EU:s GDPR och UK GDPR.",
+ "This list could not be loaded. Try again.": "Den här listan kunde inte läsas in. Försök igen.",
+ "Too many sends in a short time. Wait a moment before sending more.": "För många utskick på kort tid. Vänta en stund innan du skickar fler.",
+ "Too many sends in a short time. Wait before sending another batch.": "För många utskick på kort tid. Vänta innan du skickar nästa omgång.",
+ "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "{} företag kvar. De skickas med nästa automatiska körning ({}), eller tryck på ”Granska och skicka” igen i morgon."
 }

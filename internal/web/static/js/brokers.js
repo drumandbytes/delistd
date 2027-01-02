@@ -92,7 +92,7 @@
                         <div>
                             <h3 class="font-semibold text-primary">${esc(t('Daily Limit Reached'))}</h3>
                             <p class="text-sm mt-1">${esc(t('Sent {} emails today.', job.sent))}</p>
-                            <p class="text-sm mt-2 text-secondary">${esc(t('{} brokers left. They go out with the next automatic run ({}), or press Review and send again tomorrow.', left, '\u0001')).replace('\u0001', `<a href="/settings#automation" class="underline">${esc(t('Settings → Automation'))}</a>`)}</p>
+                            <p class="text-sm mt-2 text-secondary">${esc(t('{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.', left, '\u0001')).replace('\u0001', `<a href="/settings#automation" class="underline">${esc(t('Settings → Automation'))}</a>`)}</p>
                         </div>
                     </div>
                 </div>`);

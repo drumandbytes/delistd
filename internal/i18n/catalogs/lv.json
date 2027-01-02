@@ -1081,5 +1081,18 @@
  "Requests - Delistd": "Pieprasījumi - Delistd",
  "To do - Delistd": "Darāmais - Delistd",
  "← Back to To do": "← Atpakaļ uz „Darāmais”",
- "Filter": "Filtrs"
+ "Filter": "Filtrs",
+ "Done and Skip on tasks, forms and links only update this list. Mark Reviewed on a removal or no-data reply also updates that request. A form you have submitted does not by itself confirm that your data was removed.": "„Gatavs” un „Izlaist” pie uzdevumiem, veidlapām un saitēm atjaunina tikai šo sarakstu. „Atzīmēt kā pārskatītu” pie atbildes par dzēšanu vai datu neesamību atjaunina arī attiecīgo pieprasījumu. Iesniegta veidlapa pati par sevi neapstiprina, ka dati ir dzēsti.",
+ "Download the letters for the companies in the list below, open each in your mail app and send it yourself. Then record them as sent, so Delistd can follow the replies. Nothing is sent from here.": "Lejupielādējiet vēstules zemāk sarakstā esošajiem uzņēmumiem, atveriet katru savā pasta lietotnē un nosūtiet pats. Pēc tam atzīmējiet tās kā nosūtītas, lai Delistd varētu sekot atbildēm. No šejienes nekas netiek sūtīts.",
+ "Email is not set up. Set it up first.": "E-pasts nav iestatīts. Vispirms iestatiet to.",
+ "From address": "Sūtītāja adrese",
+ "History has no request to this broker that this reply could answer.": "Vēsturē nav šim brokerim sūtīta pieprasījuma, uz kuru šī atbilde varētu atbildēt.",
+ "Open Brokers and press Review and send. It shows who would get an email, which of your details each letter carries and the letter itself. Nothing goes out until you press Send there.": "Atveriet „Brokeri” un nospiediet „Pārskatīt un sūtīt”. Tur redzams, kas saņemtu e-pastu, kuri jūsu dati ir katrā vēstulē, un pati vēstule. Nekas netiek nosūtīts, kamēr tur nenospiežat „Sūtīt”.",
+ "Sent a link you have to open": "Atsūtīja saiti, kas jums jāatver",
+ "Some replies will need you: a link to open, a form to fill in or a request for proof of identity. They appear under To do.": "Dažām atbildēm būs nepieciešama jūsu rīcība: jāatver saite, jāaizpilda veidlapa vai jāapliecina identitāte. Tās parādās lapā „Darāmais”.",
+ "There is no such letter for this kind of request yet, only for the EU and UK GDPR.": "Šāda veida pieprasījumam šādas vēstules vēl nav, ir tikai ES VDAR un UK GDPR.",
+ "This list could not be loaded. Try again.": "Šo sarakstu neizdevās ielādēt. Mēģiniet vēlreiz.",
+ "Too many sends in a short time. Wait a moment before sending more.": "Pārāk daudz sūtījumu īsā laikā. Lūdzu, pagaidiet brīdi, pirms sūtāt vēl.",
+ "Too many sends in a short time. Wait before sending another batch.": "Pārāk daudz sūtījumu īsā laikā. Pagaidiet, pirms sūtāt nākamo grupu.",
+ "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "Atlikušie uzņēmumi: {}. E-pasti tiks nosūtīti nākamajā automātiskajā izpildē ({}), vai rīt vēlreiz nospiediet „Pārskatīt un sūtīt”."
 }

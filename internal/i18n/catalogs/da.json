@@ -1081,5 +1081,18 @@
  "Requests - Delistd": "Anmodninger - Delistd",
  "To do - Delistd": "Opgaver - Delistd",
  "← Back to To do": "← Tilbage til Opgaver",
- "Filter": "Filter"
+ "Filter": "Filter",
+ "Done and Skip on tasks, forms and links only update this list. Mark Reviewed on a removal or no-data reply also updates that request. A form you have submitted does not by itself confirm that your data was removed.": "Færdig og Spring over ved opgaver, formularer og links opdaterer kun denne liste. Markér som gennemgået ved et svar om fjernelse eller ingen data opdaterer også den pågældende anmodning. En indsendt formular bekræfter ikke i sig selv, at dine data er fjernet.",
+ "Download the letters for the companies in the list below, open each in your mail app and send it yourself. Then record them as sent, so Delistd can follow the replies. Nothing is sent from here.": "Hent brevene til virksomhederne på listen nedenfor, åbn hvert brev i din mailapp, og send det selv. Registrér dem derefter som sendt, så Delistd kan følge svarene. Intet sendes herfra.",
+ "Email is not set up. Set it up first.": "E-mail er ikke konfigureret. Konfigurer den først.",
+ "From address": "Afsenderadresse",
+ "History has no request to this broker that this reply could answer.": "Historikken har ingen anmodning til denne mægler, som dette svar kunne være et svar på.",
+ "Open Brokers and press Review and send. It shows who would get an email, which of your details each letter carries and the letter itself. Nothing goes out until you press Send there.": "Åbn “Mæglere”, og tryk på “Gennemse og send”. Siden viser, hvem der ville få en mail, hvilke af dine oplysninger hvert brev indeholder, og selve brevet. Intet sendes, før du trykker på “Send” dér.",
+ "Sent a link you have to open": "Har sendt et link, du skal åbne",
+ "Some replies will need you: a link to open, a form to fill in or a request for proof of identity. They appear under To do.": "Nogle svar kræver, at du gør noget: et link, du skal åbne, en formular, du skal udfylde, eller en anmodning om bevis på din identitet. De vises på siden “Opgaver”.",
+ "There is no such letter for this kind of request yet, only for the EU and UK GDPR.": "Der findes endnu ikke et sådant brev til denne type anmodning, kun til EU's og Storbritanniens GDPR.",
+ "This list could not be loaded. Try again.": "Denne liste kunne ikke indlæses. Prøv igen.",
+ "Too many sends in a short time. Wait a moment before sending more.": "For mange afsendelser på kort tid. Vent et øjeblik, før du sender flere.",
+ "Too many sends in a short time. Wait before sending another batch.": "For mange afsendelser på kort tid. Vent, før du sender næste portion.",
+ "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "{} virksomheder tilbage. De sendes med den næste automatiske kørsel ({}), eller tryk på “Gennemse og send” igen i morgen."
 }
