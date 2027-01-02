@@ -2,7 +2,7 @@
 
 # Flere profiler
 
-Én installation kan sende og følge anmodninger om sletning for mere end én identitet (en ægtefælle, et familiemedlem) fra den samme konfiguration, datamæglerliste og indbakke, med hver profils historik, pipeline-status og afsendelsesjob holdt adskilt. De fleste installationer har kun brug for den profil, `delistd init` opretter; alt nedenfor har betydning, når du kører `delistd profile add`.
+Én installation kan sende og følge anmodninger om sletning for mere end én identitet (en ægtefælle, et familiemedlem) fra den samme konfiguration, datamæglerliste og indbakke, med hver profils historik, pipeline-status og afsendelsesjob holdt adskilt. De fleste installationer har kun brug for den profil, `delistd init` opretter; alt nedenfor har betydning, når De kører `delistd profile add`.
 
 En installation med én profil kræver ingen ændringer. I historikken blev en kolonne `profile_id TEXT NOT NULL DEFAULT 'default'` tilføjet til `removal_requests`, `broker_responses` og `pending_tasks`, som udfylder alle gamle rækker; `TestMigrationBackfillsExistingRowsToDefaultProfile` kontrollerer det.
 
@@ -55,7 +55,7 @@ Næsten hver `history.Store`-metode tager et `profileID` og filtrerer efter det.
 
 ## CLI
 
-Det globale flag `--profile <id>` går gennem `resolveProfile(cfg)` og gælder for `send`, `monitor`, `pipeline`, `fill`, `confirm`, `bounces mark`, `export`, `draft` og `mark-sent`. `profile list|add|edit|remove` administrerer posterne. Hvis du kører `init` igen på en eksisterende konfiguration, beholdes de profiler, der er tilføjet med `profile add`, og en `default`-post holdes synkroniseret med de felter, du lige har indtastet igen.
+Det globale flag `--profile <id>` går gennem `resolveProfile(cfg)` og gælder for `send`, `monitor`, `pipeline`, `fill`, `confirm`, `bounces mark`, `export`, `draft` og `mark-sent`. `profile list|add|edit|remove` administrerer posterne. Hvis De kører `init` igen på en eksisterende konfiguration, beholdes de profiler, der er tilføjet med `profile add`, og en `default`-post holdes synkroniseret med de felter, De lige har indtastet igen.
 
 ## Webgrænseflade
 
