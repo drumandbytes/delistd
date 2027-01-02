@@ -16,19 +16,21 @@ import (
 )
 
 func (s *Server) handleFormComplete(w http.ResponseWriter, r *http.Request) {
-	s.settleForm(w, r, history.PipelineConfirmed)
+	s.settleForm(w, r, "completed")
 }
 
 func (s *Server) handleFormSkip(w http.ResponseWriter, r *http.Request) {
-	s.settleForm(w, r, history.PipelineRejected)
+	s.settleForm(w, r, "skipped")
 }
 
-func (s *Server) settleForm(w http.ResponseWriter, r *http.Request, stage history.PipelineStatus) {
+// settleForm takes a form or confirmation link off the To do list by recording
+// it as a finished task. A submitted form does not confirm or refuse anything.
+func (s *Server) settleForm(w http.ResponseWriter, r *http.Request, status string) {
 	store := s.store(w, "Database not available")
 	if store == nil {
 		return
 	}
-	if err := store.OverridePipelineStatus(s.activeProfile(r).ID, chi.URLParam(r, "brokerID"), stage); err != nil {
+	if err := store.SettleBroker(s.activeProfile(r).ID, chi.URLParam(r, "brokerID"), status); err != nil {
 		http.Error(w, "Failed to update status", http.StatusInternalServerError)
 		return
 	}
