@@ -14,7 +14,7 @@ import "regexp"
 var (
 	idDocPattern = newPattern(`(?i)(?:` +
 		`identity (?:document|card)|identification (?:document|card)|national id|passport|driv(?:er['’]?s?|ing) licen[sc]e|` +
-		`(?:government|state|officially)[- ]issued (?:photo )?id|photo(?:graphic)? id|proof of (?:identity|id\b)|(?:copy|scan|photo) of (?:your |an? |a valid |the )?(?:valid )?id\b|(?:your|valid) id (?:document|card|copy)|` +
+		`(?:government|state|officially)[- ]issued (?:photo )?id|photo(?:graphic)? id|proof of (?:identity|id\b)|(?:copy|scan|photo|picture) of (?:your |an? |a valid |the )?(?:valid )?id\b|(?:your|valid) id (?:document|card|copy)|` +
 		`ausweis(?:kopie|dokument|es\b|e\b|\b)|reisepass|führerschein|identitätsnachweis|` +
 		`pièce d['’]identité|carte (?:nationale )?d['’]identité|passeport|justificatif d['’]identité|permis de conduire|` +
 		`documento (?:nacional )?de identi|\bdni\b|pasaporte|cartão de cidadão|passaporte|` +
@@ -35,11 +35,11 @@ var (
 		`skilrík|vegabréf|ökuskírtein)`)
 
 	idAskPattern = newPattern(`(?i)(?:` +
-		`copy|scan|provide|send|attach|upload|submit|requir|need|must|please|` +
+		`copy|scan|provide|send|attach|upload|submit|requir|need|must|please|forward|receive|let us have|without|` +
 		`kopie|senden|schicken|übermitt|übersend|benötig|brauchen|vorleg|beifüg|hochlad|bitte|erforder|` +
 		`copie|envoy|fourni|transmett|joindre|joign|adress|nécessaire|veuillez|merci de|besoin|` +
 		`copia|cópia|env[ií]|adjunt|facilit|remit|necesit|necessit|anex|fornec|solicit|aporte|` +
-		`inviar|inviare|allegar|fornir|trasmett|necessari|richied|` +
+		`inviar|inviare|allegar|fornir|trasmett|necessari|richied|bisogno|` +
 		`stuur|sturen|nodig|vereist|toesturen|bijvoeg|verzoeken|` +
 		`kopia|kopi|skicka|bifoga|behöver|krävs|vedhæft|send|behøver|brug for|kræv|legg ved|trenger|krev|` +
 		`kopio|lähet|toimit|tarvits|liitt|vaadi|koopia|saatke|saata|esita|vaja|lisage|` +

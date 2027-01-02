@@ -123,6 +123,10 @@ func scoreReply(subject, content text, urls ExtractedURLs) points {
 // ClassifyResponse decides what a reply from a broker amounts to.
 func ClassifyResponse(email *Email) ClassifiedResponse {
 	res, _ := classify(email)
+	// a request that is done, or matched no data, has nothing left to prove
+	if res.Type == ResponseSuccess || res.Type == ResponseNoData {
+		res.AsksForIDDoc = false
+	}
 	return res
 }
 

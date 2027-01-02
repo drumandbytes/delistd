@@ -75,3 +75,22 @@ func TestAsksForIDDocLanguages(t *testing.T) {
 		}
 	}
 }
+
+func TestIDDocLessDirectWording(t *testing.T) {
+	for _, s := range []string{
+		"Before we can proceed, kindly forward us a government-issued ID.",
+		"We are unable to action this without photo identification.",
+		"Could you let us have a picture of your ID?",
+		"Your request cannot be processed until we receive proof of identity.",
+		"Per procedere abbiamo bisogno di un documento di identità.",
+	} {
+		if !asksForIDDoc(s) {
+			t.Errorf("a demand was missed: %s", s)
+		}
+	}
+	done := ClassifyResponse(&Email{Subject: "Re: Personal Data Removal Request",
+		Body: "Your data has been deleted from our records. Any identity documents you send us will be deleted too."})
+	if done.Type != ResponseSuccess || done.AsksForIDDoc {
+		t.Errorf("a finished request asks for nothing: %s %v", done.Type, done.AsksForIDDoc)
+	}
+}
