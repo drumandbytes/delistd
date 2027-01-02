@@ -129,22 +129,26 @@ type Email struct {
 	// AuthHeld says why AuthResults is empty (history.Held*).
 	AuthHeld string
 	// QuotedIDs are Message-ID headers found in an attached original (bounces).
-	QuotedIDs  []string
-	From       string
-	FromName   string // the sender's display name, e.g. "Mail Delivery System"
-	FromDomain string
-	Subject    string
-	Body       string
-	HTMLBody   string
-	ReceivedAt time.Time // the Date header: the sender sets it
-	Arrived    time.Time // IMAP INTERNALDATE, set by the server; zero if not fetched
-	BrokerID   string    // set when the sender is a known broker, or the mail quotes a request we sent
-	BrokerName string
+	QuotedIDs []string
+	// failedRecipients are the addresses each recipient block of a bounce's
+	// delivery-status part names.
+	failedRecipients [][]string
+	From             string
+	FromName         string // the sender's display name, e.g. "Mail Delivery System"
+	FromDomain       string
+	Subject          string
+	Body             string
+	HTMLBody         string
+	ReceivedAt       time.Time // the Date header: the sender sets it
+	Arrived          time.Time // IMAP INTERNALDATE, set by the server; zero if not fetched
+	BrokerID         string    // set when the sender is a known broker, or the mail quotes a request we sent
+	BrokerName       string
 	// ThreadMatched is set when the broker was found only through a quoted
 	// Message-ID because the sender's domain is not the broker's (a helpdesk or
 	// privacy platform answering for it).
 	ThreadMatched bool
-	// Own is set when the user's own address sent it; BrokerID is then empty.
+	// Own is set when the user's own address sent it, or it is a bounce of the
+	// user's copy of a letter; BrokerID is then empty.
 	Own bool
 	// ManualMatch is set when a person attached the mail to its broker: they
 	// read it, so the sender needs no further vouching.

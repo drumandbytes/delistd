@@ -537,3 +537,75 @@ func TestOwnMailIsNotAReply(t *testing.T) {
 		})
 	}
 }
+
+// The mail server may take the copy and bounce it later. That bounce quotes the
+// request, but the broker received it.
+func TestBounceOfOwnCopyIsNotTheBrokers(t *testing.T) {
+	const own, acme = "me@mydomain.example", "privacy@acme.example"
+	gmail := func(to string) string {
+		return "Address not found\nYour message wasn't delivered to " + to + " because the address couldn't be found."
+	}
+	status := func(to ...string) string {
+		b := "--x\r\nContent-Type: text/plain\r\n\r\nYour message from <" + own + "> was undeliverable. Delivery failed.\r\n--x\r\nContent-Type: message/delivery-status\r\n\r\nReporting-MTA: dns; mx.example\r\n"
+		for _, a := range to {
+			b += "\r\nFinal-Recipient: rfc822; " + a + "\r\nAction: failed\r\nStatus: 5.7.1\r\n"
+		}
+		return b + "--x--\r\n"
+	}
+	for _, tc := range []struct {
+		name, body string
+		multipart  bool
+		want       int
+	}{
+		{"text, own copy", gmail(own), false, 0},
+		{"text, broker", gmail(acme), false, 1},
+		{"text, broker, naming the sender first", "Your message from " + own + " to " + acme + " could not be delivered.", false, 1},
+		{"status part, own copy", status(own), true, 0},
+		{"status part, broker", status(acme), true, 1},
+		{"status part, both failed", status(own, acme), true, 1},
+	} {
+		for _, kind := range []string{"broker", "account"} {
+			t.Run(tc.name+"/"+kind, func(t *testing.T) {
+				f := newIMAPFixture(t, false)
+				store, err := history.NewStore(filepath.Join(t.TempDir(), "history.db"))
+				if err != nil {
+					t.Fatal(err)
+				}
+				t.Cleanup(func() { _ = store.Close() })
+				now := time.Now()
+				if kind == "broker" {
+					err = store.Add(&history.Record{ProfileID: "default", BrokerID: "acme", BrokerName: "Acme", Email: acme,
+						MessageID: "<req@mydomain.example>", Status: history.StatusSent, SentAt: now.Add(-time.Hour)})
+				} else {
+					err = store.AddAccountRequest(&history.AccountRequest{ProfileID: "default", PlatformID: "svc", To: acme,
+						MessageID: "<req@mydomain.example>", Status: "sent", SentAt: now.Add(-time.Hour)})
+				}
+				if err != nil {
+					t.Fatal(err)
+				}
+				contentType := "text/plain; charset=utf-8"
+				if tc.multipart {
+					contentType = "multipart/report; report-type=delivery-status; boundary=x"
+				}
+				raw := "In-Reply-To: <req@mydomain.example>\r\nReferences: <req@mydomain.example>\r\nFrom: Mail Delivery Subsystem <mailer-daemon@mx.example>\r\nTo: " + own +
+					"\r\nSubject: Delivery Status Notification (Failure)\r\nDate: " + now.Format(time.RFC1123Z) + "\r\nMessage-ID: <b@mx.example>\r\nMIME-Version: 1.0\r\nContent-Type: " + contentType + "\r\n\r\n" + tc.body
+				if err := f.Mailbox(t, "INBOX").CreateMessage(nil, now, strings.NewReader(raw)); err != nil {
+					t.Fatal(err)
+				}
+				m := NewMonitor(f.cfg, f.brokers, own)
+				if err := m.Connect(context.Background()); err != nil {
+					t.Fatal(err)
+				}
+				t.Cleanup(func() { _ = m.Disconnect() })
+				res, err := m.ScanAndStore(context.Background(), store, ScanOptions{Days: 7})
+				got := len(res.New)
+				if kind == "account" {
+					got = res.AccountReplies
+				}
+				if err != nil || got != tc.want {
+					t.Errorf("stored %d bounces, want %d (%v)", got, tc.want, err)
+				}
+			})
+		}
+	}
+}
