@@ -1,6 +1,6 @@
 ---
 title: "Mainonnan tietovälittäjistä poisjääminen"
-description: "Mainonnan ja tietojen täydentämisen välittäjien pitkä häntä, joka ostaa ja myy laitetunnisteitasi ja yhteystietojasi, ja miksi yksi hyvin kirjoitettu sähköposti riittää useimpiin niistä."
+description: "Mainonnan ja tietojen täydentämisen välittäjien pitkä häntä, joka ostaa ja myy laitetunnisteitanne ja yhteystietojanne, ja miksi yksi hyvin kirjoitettu sähköposti riittää useimpiin niistä."
 ---
 
 Useimmat [tietovälittäjähakemiston](/fi/brokers/) yrityksistä eivät ole
@@ -14,22 +14,22 @@ sähköposti toimii lähes kaikille.
 
 ## Toimintatapa
 
-Lähetä jokaiselle GDPR:n mukainen poistopyyntö (EU/ETA) tai CCPA:n mukainen
+Lähettäkää jokaiselle GDPR:n mukainen poistopyyntö (EU/ETA) tai CCPA:n mukainen
 poistopyyntö (Kalifornia). Delistd tekee tämän massana: `delistd send` on juuri sitä
-varten, tai voit lähettää pyynnöt käsin komennoilla `delistd draft` / `delistd send --manual`.
+varten, tai voitte lähettää pyynnöt käsin komennoilla `delistd draft` / `delistd send --manual`.
 
-Jos Delistdillä ei ole välittäjästä toimivaa sähköpostiosoitetta, etsi yrityksen
-verkkosivuilta tietosuoja- tai "tietosuojavalintasi" -sivu; Yhdysvaltain osavaltioiden
+Jos Delistdillä ei ole välittäjästä toimivaa sähköpostiosoitetta, etsikää yrityksen
+verkkosivuilta tietosuoja- tai "tietosuojavalintanne" -sivu; Yhdysvaltain osavaltioiden
 lakien piiriin kuuluvilla mainontayrityksillä sellainen on yhä useammin.
 
 ## Mitä odottaa
 
 - Monet eivät vastaa lainkaan, mutta niiden on silti toimittava.
-- Osa kertoo, ettei "tunnista" sinua, koska ne tunnistavat ihmiset evästeiden tai
-  laitetunnisteiden eikä nimen perusteella. Jos sinulla ei ole niiden seurantatunnisteita
-  (esimerkiksi estät kolmansien osapuolten evästeet), nimeesi ei välttämättä ole yhdistetty
+- Osa kertoo, ettei "tunnista" Teitä, koska ne tunnistavat ihmiset evästeiden tai
+  laitetunnisteiden eikä nimen perusteella. Jos Teillä ei ole niiden seurantatunnisteita
+  (esimerkiksi estätte kolmansien osapuolten evästeet), nimeenne ei välttämättä ole yhdistetty
   mitään, mutta pyyntö pakottaa ne silti tarkistamaan asian.
-- Muutama pyytää käyttämään tiettyä lomaketta. Käytä sitä.
+- Muutama pyytää käyttämään tiettyä lomaketta. Käyttäkää sitä.
 
 ## Laite- ja mainostunnisteet {#device-ids}
 
