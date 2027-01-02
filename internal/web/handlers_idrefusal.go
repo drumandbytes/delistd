@@ -83,6 +83,14 @@ func (s *Server) handleIDRefusal(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	from := cfg.EmailForProfile(np)
+	if r.FormValue("by_hand") != "" {
+		if err := idrefusal.MarkSent(store, d); err != nil {
+			fail(err.Error())
+			return
+		}
+		http.Redirect(w, r, "/pipeline/responses/"+chi.URLParam(r, "responseID"), http.StatusSeeOther)
+		return
+	}
 	if cfg.IsManualSend() || !from.Configured() {
 		fail("No sending account is set up (or send mode is manual): send this from your mail app.")
 		return

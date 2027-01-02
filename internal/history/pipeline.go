@@ -94,8 +94,19 @@ func (s *Store) GetActionItems(profileID string) (ActionItems, error) {
 		return a, err
 	}
 	asks, err := s.openIDDemands(profileID)
+	if err != nil {
+		return a, err
+	}
+	for i, r := range a.Reviews {
+		if !r.AsksIDDoc {
+			continue
+		}
+		if a.Reviews[i].IDLetterSent, err = s.idLetterSent(profileID, r); err != nil {
+			return a, err
+		}
+	}
 	a.Reviews = append(a.Reviews, asks...)
-	return a, err
+	return a, nil
 }
 
 // SettleBroker records that a person has dealt with a broker's form or
@@ -157,9 +168,24 @@ func (s *Store) openIDDemands(profileID string) ([]BrokerResponse, error) {
 			continue
 		}
 		delete(open, r.BrokerID)
-		out = append(out, r)
+		answered, err := s.idLetterSent(profileID, r)
+		if err != nil {
+			return nil, err
+		}
+		if !answered {
+			out = append(out, r)
+		}
 	}
 	return out, nil
+}
+
+// idLetterSent reports whether the request r answers already has its letter.
+func (s *Store) idLetterSent(profileID string, r BrokerResponse) (bool, error) {
+	req, err := s.RequestAnsweredBy(profileID, r.BrokerID, r.ReceivedAt)
+	if err != nil || req == nil {
+		return false, err
+	}
+	return s.IDRefusalSent(IDRefusal{ProfileID: profileID, BrokerID: r.BrokerID, RequestID: req.ID})
 }
 
 // openConfirmations lists the newest reply per broker that carries a

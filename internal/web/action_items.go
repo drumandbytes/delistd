@@ -172,7 +172,9 @@ func reviewItem(r history.BrokerResponse) actionItem {
 	if r.NeedsReview {
 		it.Chips = append(it.Chips, chip{chipWarn, "Needs review"})
 	}
-	if r.AsksIDDoc {
+	if r.IDLetterSent {
+		it.Chips = append(it.Chips, chip{chipDone, "ID letter sent"})
+	} else if r.AsksIDDoc {
 		it.Chips = append(it.Chips, chip{chipInfo, "Asks for ID document"})
 	}
 	if r.AsksAdID {

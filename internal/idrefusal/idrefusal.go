@@ -31,6 +31,7 @@ type Draft struct {
 	Sent              bool // this request already had its letter; Send refuses a second
 	Unverified        bool // the reply's sender is not vouched for, so it may not be from the broker
 	slot              history.IDRefusal
+	refs              []string // the request, then the reply
 }
 
 // Plan checks that resp asks for an identity document and builds the letter.
@@ -71,19 +72,28 @@ func Plan(cfg *config.Config, store *history.Store, np config.NamedProfile, resp
 		return nil, err
 	}
 	d := &Draft{To: to, Subject: replymail.Subject(resp.EmailSubject), Body: m.Body, Unverified: resp.Unverified,
-		slot: history.IDRefusal{ProfileID: np.ID, BrokerID: b.ID, RequestID: req.ID, SentTo: to}}
+		slot: history.IDRefusal{ProfileID: np.ID, BrokerID: b.ID, RequestID: req.ID, SentTo: to},
+		refs: []string{req.MessageID, resp.MessageID}}
 	d.Sent, err = store.IDRefusalSent(d.slot)
 	return d, err
 }
 
 // Send mails d once per request (see replymail.Send).
 func Send(ctx context.Context, cfg *config.Config, store *history.Store, sender email.Sender, np config.NamedProfile, d *Draft) (messageID string, err error) {
-	return replymail.Send(ctx, cfg, sender, np, replymail.Mail{To: d.To, Subject: d.Subject, Body: d.Body}, replymail.Slot{
+	return replymail.Send(ctx, cfg, sender, np, replymail.Mail{To: d.To, Subject: d.Subject, Body: d.Body, References: d.refs}, replymail.Slot{
 		Claim:    func() error { return store.ClaimIDRefusal(d.slot) },
 		Release:  func() error { return store.ReleaseIDRefusal(d.slot) },
 		Finish:   func(id string) error { return store.FinishIDRefusal(d.slot, id) },
 		ResetCmd: "pipeline refuse-id <id> --reset",
 	})
+}
+
+// MarkSent records d as sent by hand, from the user's own mail app.
+func MarkSent(store *history.Store, d *Draft) error {
+	if err := store.ClaimIDRefusal(d.slot); err != nil {
+		return err
+	}
+	return store.FinishIDRefusal(d.slot, "")
 }
 
 // Reset frees d's slot after a timed-out send that was not delivered.

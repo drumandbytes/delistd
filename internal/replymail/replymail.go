@@ -73,7 +73,10 @@ func Subject(s string) string {
 }
 
 // Mail is the letter to send.
-type Mail struct{ To, Subject, Body string }
+type Mail struct {
+	To, Subject, Body string
+	References        []string // see email.Message
+}
 
 // Slot is the history row that allows one send.
 type Slot struct {
@@ -98,7 +101,7 @@ func Send(ctx context.Context, cfg *config.Config, sender email.Sender, np confi
 	if err := slot.Claim(); err != nil {
 		return "", err
 	}
-	res := sender.Send(ctx, email.Message{To: m.To, From: from.From, Subject: m.Subject, Body: m.Body})
+	res := sender.Send(ctx, email.Message{To: m.To, From: from.From, Subject: m.Subject, Body: m.Body, References: m.References})
 	if !res.Success {
 		err := res.Error
 		if err == nil {
