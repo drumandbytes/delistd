@@ -381,7 +381,7 @@ func (s *Server) handleAPIReclassify(w http.ResponseWriter, r *http.Request) {
 	if db := s.brokers(); db != nil {
 		brokers = db.Brokers
 	}
-	sum, err := reclassify.Run(r.Context(), s.historyStore, inboxes, brokers)
+	sum, err := reclassify.Run(r.Context(), s.historyStore, inboxes, brokers, s.getConfig().OwnAddresses()...)
 	if err != nil {
 		writeScanAlert(w, "error", "Reclassification failed:", err.Error())
 		return

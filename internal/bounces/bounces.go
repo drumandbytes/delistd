@@ -73,6 +73,7 @@ type Option func(*scanOpts)
 type scanOpts struct {
 	sent              func(brokerID string, ids []string) bool
 	includeUnverified bool
+	own               []string
 }
 
 // WithSentLookup lets a bounce count as verified when the original it quotes
@@ -82,6 +83,9 @@ type scanOpts struct {
 func WithSentLookup(f func(brokerID string, ids []string) bool) Option {
 	return func(o *scanOpts) { o.sent = f }
 }
+
+// WithOwnAddresses names the user's addresses besides the inbox login.
+func WithOwnAddresses(own []string) Option { return func(o *scanOpts) { o.own = own } }
 
 // IncludeUnverified treats an unverified bounce as dead too (the user vouches).
 func IncludeUnverified() Option { return func(o *scanOpts) { o.includeUnverified = true } }
@@ -108,7 +112,7 @@ func Scan(ctx context.Context, inboxes []config.InboxConfig, brokerDB *broker.Br
 	}
 	rep := &Report{}
 	for _, inboxCfg := range inboxes {
-		monitor := inbox.NewMonitor(inboxCfg, brokerDB.Brokers)
+		monitor := inbox.NewMonitor(inboxCfg, brokerDB.Brokers, o.own...)
 		inboxCtx, cancel := context.WithTimeout(ctx, scanTimeout)
 		if err := monitor.Connect(inboxCtx); err != nil {
 			cancel()

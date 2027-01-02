@@ -27,7 +27,7 @@ type Summary struct {
 
 // Run reclassifies every saved response across all profiles. Inboxes are only
 // used to backfill missing bodies; an unreachable one is logged and skipped.
-func Run(ctx context.Context, store *history.Store, inboxes []config.InboxConfig, brokers []broker.Broker) (*Summary, error) {
+func Run(ctx context.Context, store *history.Store, inboxes []config.InboxConfig, brokers []broker.Broker, own ...string) (*Summary, error) {
 	if store == nil {
 		return nil, fmt.Errorf("database not available")
 	}
@@ -48,7 +48,7 @@ func Run(ctx context.Context, store *history.Store, inboxes []config.InboxConfig
 	}
 	if missingBodies > 0 && len(inboxes) > 0 && brokers != nil {
 		log.Printf("Found %d records missing email bodies, fetching from IMAP...", missingBodies)
-		sum.BodiesUpdated = backfillBodies(ctx, store, inboxes, brokers, responses)
+		sum.BodiesUpdated = backfillBodies(ctx, store, inboxes, brokers, responses, own)
 		log.Printf("Updated %d records with email bodies from IMAP", sum.BodiesUpdated)
 	}
 
@@ -120,10 +120,10 @@ func Run(ctx context.Context, store *history.Store, inboxes []config.InboxConfig
 // backfillBodies fetches recent mail from every inbox (INBOX and the archive
 // folder) and stores the body of each response that has none, matching on
 // broker, subject and received time. It updates responses in place and returns how many.
-func backfillBodies(ctx context.Context, store *history.Store, inboxes []config.InboxConfig, brokers []broker.Broker, responses []history.BrokerResponse) int {
+func backfillBodies(ctx context.Context, store *history.Store, inboxes []config.InboxConfig, brokers []broker.Broker, responses []history.BrokerResponse, own []string) int {
 	var all []inbox.Email
 	for _, inboxCfg := range inboxes {
-		monitor := inbox.NewMonitor(inboxCfg, brokers)
+		monitor := inbox.NewMonitor(inboxCfg, brokers, own...)
 		monitor.LoadThreads(store)
 		fetchCtx, cancel := context.WithTimeout(ctx, 60*time.Second)
 		if err := monitor.Connect(fetchCtx); err != nil {
