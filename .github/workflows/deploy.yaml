@@ -13,6 +13,7 @@ on:
       - "data/authorities.yaml"
       - "data/social.yaml"
       - "site/**"
+      - "functions/**"
       - "scripts/try-snapshot/**"
       - "internal/web/**"
       - "internal/i18n/**"
