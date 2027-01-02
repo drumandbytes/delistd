@@ -70,7 +70,7 @@ func (m *Monitor) parseMessage(msg *imap.Message, section *imap.BodySectionName)
 		e.From, e.FromName = from.Address(), from.PersonalName
 		e.FromDomain = strings.ToLower(from.HostName)
 	}
-	if e.Own = m.own[strings.ToLower(e.From)]; e.Own {
+	if e.Own = m.isOwn(e.From); e.Own {
 		// not a reply
 	} else if b, ok := m.brokerFor(e.From, e.FromDomain); ok {
 		e.BrokerID, e.BrokerName = b.ID, b.Name
@@ -91,21 +91,25 @@ func (m *Monitor) parseMessage(msg *imap.Message, section *imap.BodySectionName)
 		if err != nil { // io.EOF, or a part that cannot be read: keep what we have
 			break
 		}
-		if att, ok := part.Header.(*mail.AttachmentHeader); ok { // go-message's name for any part that is not text
-			if kind, _, _ := att.ContentType(); kind == "message/delivery-status" {
-				text, _ := io.ReadAll(io.LimitReader(part.Body, maxMIMEPartBytes))
-				e.failedRecipients = append(e.failedRecipients, statusRecipients(string(text))...)
-			}
-			continue
-		}
-		header, ok := part.Header.(*mail.InlineHeader)
+		header, ok := part.Header.(interface {
+			ContentType() (string, map[string]string, error)
+		})
 		if !ok {
 			continue
 		}
 		kind, _, _ := header.ContentType()
+		// go-message calls every part that is not text an attachment, the two
+		// standard bounce parts included
+		_, attached := part.Header.(*mail.AttachmentHeader)
+		report := kind == "message/rfc822" || kind == "text/rfc822-headers" || kind == "message/delivery-status"
+		if attached && !report {
+			continue
+		}
 		text, _ := io.ReadAll(io.LimitReader(part.Body, maxMIMEPartBytes))
 		switch {
-		case kind == "message/rfc822" || kind == "text/rfc822-headers": // a bounce's copy of what we sent
+		case kind == "message/delivery-status":
+			e.failedRecipients = append(e.failedRecipients, statusRecipients(string(text))...)
+		case report: // a bounce's copy of what we sent
 			e.QuotedIDs = append(e.QuotedIDs, messageIDHeader.FindAllString(string(text), -1)...)
 		case strings.HasPrefix(kind, "text/plain") && e.Body == "":
 			e.Body = string(text)
@@ -115,6 +119,8 @@ func (m *Monitor) parseMessage(msg *imap.Message, section *imap.BodySectionName)
 	}
 	if m.ownCopyBounced(e) {
 		e.Own, e.ThreadMatched, e.BrokerID, e.BrokerName = true, false, "", ""
+	} else {
+		e.failedRecipients = slices.DeleteFunc(e.failedRecipients, func(addrs []string) bool { return slices.ContainsFunc(addrs, m.isOwn) })
 	}
 	return e, nil
 }
