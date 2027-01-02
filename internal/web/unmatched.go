@@ -77,7 +77,7 @@ func (s *Server) handleAPIUnmatched(w http.ResponseWriter, r *http.Request) {
 				<input class="input w-64" name="broker" list="unmatched-brokers" placeholder="Broker" required>
 				<button class="btn btn-secondary" type="submit">File under this broker</button>
 			</form></li>`,
-			template.HTMLEscapeString(e.Subject), template.HTMLEscapeString(e.From), e.ReceivedAt.Format("2006-01-02"),
+			template.HTMLEscapeString(e.Subject), template.HTMLEscapeString(e.From), e.ReceivedAt.Local().Format("2006-01-02"),
 			template.HTMLEscapeString(inbox.Snippet(e, 200)), id, days)
 	}
 	b.WriteString(`</ul></div>`)

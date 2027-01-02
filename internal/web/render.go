@@ -28,8 +28,8 @@ var templatesFS embed.FS
 
 var templateFuncs = template.FuncMap{
 	"pipelineLabel": pipelineLabel,
-	"formatTime":    func(t time.Time) string { return t.Format("Jan 2, 2006 3:04 PM") },
-	"formatDate":    func(t time.Time) string { return t.Format("Jan 2, 2006") },
+	"formatTime":    func(t time.Time) string { return t.Local().Format("Jan 2, 2006 3:04 PM") },
+	"formatDate":    func(t time.Time) string { return t.Local().Format("Jan 2, 2006") },
 	"providerName":  config.ProviderName,
 	"countries":     country.All,
 	"countryCode": func(name string) string {

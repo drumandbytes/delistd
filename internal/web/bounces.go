@@ -33,7 +33,7 @@ func (s *Server) handleAPIBounces(w http.ResponseWriter, r *http.Request) {
 		b.WriteString(`<ul class="mt-2 text-sm space-y-1">`)
 		for _, it := range dead {
 			fmt.Fprintf(&b, `<li><span class="font-semibold">%s</span> - %s (%s), %s</li>`,
-				template.HTMLEscapeString(it.Email), template.HTMLEscapeString(it.Broker.Name), template.HTMLEscapeString(it.Broker.ID), it.ReceivedAt.Format("2006-01-02"))
+				template.HTMLEscapeString(it.Email), template.HTMLEscapeString(it.Broker.Name), template.HTMLEscapeString(it.Broker.ID), it.ReceivedAt.Local().Format("2006-01-02"))
 		}
 		b.WriteString(`</ul>`)
 	} else if len(unverified) == 0 {
@@ -43,7 +43,7 @@ func (s *Server) handleAPIBounces(w http.ResponseWriter, r *http.Request) {
 		b.WriteString(`<p class="mt-3 text-sm">These bounces could not be verified (no passing DMARC/DKIM and no quote of a message Delistd sent), so they could be forged. Tick an address only if you are sure it is really dead.</p><ul class="mt-2 text-sm space-y-1">`)
 		for _, it := range unverified {
 			fmt.Fprintf(&b, `<li><label><input type="checkbox" name="confirm" value="%s"> <span class="font-semibold">%s</span> - %s (%s), %s. I confirm this bounce is genuine, clear it.</label></li>`,
-				template.HTMLEscapeString(strings.ToLower(it.Email)), template.HTMLEscapeString(it.Email), template.HTMLEscapeString(it.Broker.Name), template.HTMLEscapeString(it.Broker.ID), it.ReceivedAt.Format("2006-01-02"))
+				template.HTMLEscapeString(strings.ToLower(it.Email)), template.HTMLEscapeString(it.Email), template.HTMLEscapeString(it.Broker.Name), template.HTMLEscapeString(it.Broker.ID), it.ReceivedAt.Local().Format("2006-01-02"))
 		}
 		b.WriteString(`</ul>`)
 	}

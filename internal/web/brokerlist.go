@@ -141,7 +141,7 @@ func (s *Server) listBrokersWith(cfg *config.Config, profileID string, q brokerQ
 			st = &h
 			row.Status, row.TotalSent, row.lastSentAt = string(h.Status), h.TotalSent, h.LastSent
 			if !h.LastSent.IsZero() {
-				row.LastSent = h.LastSent.Format("Jan 2, 2006")
+				row.LastSent = h.LastSent.Local().Format("Jan 2, 2006")
 			}
 		}
 		row.Waiting = !history.MatchesFilter("eligible", st, now, recheck)
@@ -157,7 +157,7 @@ func (s *Server) listBrokersWith(cfg *config.Config, profileID string, q brokerQ
 				row.CheckLink, row.CheckKind = l, "search"
 			}
 			if st.LastCheck != "" {
-				row.LastCheck, row.LastCheckDate = st.LastCheck, st.LastCheckAt.Format("2006-01-02")
+				row.LastCheck, row.LastCheckDate = st.LastCheck, st.LastCheckAt.Local().Format("2006-01-02")
 				row.ListedAgain = st.LastCheck == history.CheckListed && st.LastCheckAt.After(st.LastSent)
 			}
 		}
