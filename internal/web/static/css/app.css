@@ -384,3 +384,9 @@ details[id] { scroll-margin-top: 80px; }
     .send-summary { position: sticky; bottom: 0; z-index: 40; padding: 16px; border-radius: var(--radius-card) var(--radius-card) 0 0; box-shadow: var(--shadow-lg); }
     .send-summary .only-wide { display: none; }
 }
+/* the table's row actions need this much; narrower screens get cards */
+.broker-table { display: none; }
+@media (min-width: 80rem) {
+  .broker-table { display: block; }
+  .broker-cards { display: none; }
+}

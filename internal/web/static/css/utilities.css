@@ -213,8 +213,6 @@ img { max-width: 100%; height: auto; }
   .sm\:items-center { align-items: center; }
 }
 @media (min-width:768px) {
-  .md\:block { display: block; }
-  .md\:hidden { display: none; }
   .md\:grid-cols-3 { grid-template-columns: repeat(3,minmax(0,1fr)); }
 }
 @media (min-width:1024px) {
