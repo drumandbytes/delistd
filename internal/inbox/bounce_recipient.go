@@ -5,6 +5,7 @@ package inbox
 
 import (
 	"regexp"
+	"slices"
 	"strings"
 )
 
@@ -61,4 +62,42 @@ func ExtractBouncedRecipient(email *Email) string {
 		}
 	}
 	return ""
+}
+
+var statusRecipient = regexp.MustCompile(`(?im)^(?:final|original)-recipient:[^;\r\n]*;[ \t]*<?(` + addrPattern + `)`)
+
+// statusRecipients reads a delivery-status part (RFC 3464): one block per
+// failed recipient, naming its final and perhaps its original address.
+func statusRecipients(text string) [][]string {
+	var out [][]string
+	for _, block := range strings.Split(strings.ReplaceAll(text, "\r\n", "\n"), "\n\n") {
+		var addrs []string
+		for _, m := range statusRecipient.FindAllStringSubmatch(block, -1) {
+			addrs = append(addrs, m[1])
+		}
+		if len(addrs) > 0 {
+			out = append(out, addrs)
+		}
+	}
+	return out
+}
+
+// Wording that names only the failed address. The looser recipientCues can pick
+// the sender, which in a real broker bounce is the user.
+var failedAddress = regexp.MustCompile(`(?i)(?:(?:final|original|failed|rejected)[\s-]recipient:\s*(?:rfc822;\s*)?|(?:wasn['’]t|(?:was|could)\s+not(?:\s+be)?|couldn['’]t\s+be)\s+delivered\s+to[:\s]+|undeliverable\s+to[:\s]+|failed(?:\s+permanently)?:\s+)<?(` + addrPattern + `)`)
+
+// ownCopyBounced reports whether e is a bounce about the user's own copy of a
+// letter (options.bcc_self) only: it quotes the request, but the broker got it.
+func (m *Monitor) ownCopyBounced(e *Email) bool {
+	if subject, content := emailText(e); !isBounce(e, subject, content) {
+		return false
+	}
+	failed := e.failedRecipients
+	if len(failed) == 0 {
+		for _, f := range failedAddress.FindAllStringSubmatch(e.Body+"\n"+PlainText(e.HTMLBody), -1) {
+			failed = append(failed, []string{f[1]})
+		}
+	}
+	isOwn := func(addr string) bool { return m.own[strings.ToLower(addr)] }
+	return len(failed) > 0 && !slices.ContainsFunc(failed, func(addrs []string) bool { return !slices.ContainsFunc(addrs, isOwn) })
 }

@@ -124,7 +124,9 @@ func (m *Monitor) fetchMatching(ctx context.Context, folder string, days int, ke
 	}
 	log.Printf("%s: %d broker replies found among %d emails since %s", folder, len(wanted), len(uids), since.Format("2006-01-02"))
 
-	return m.fetchBatched(ctx, wanted, bodyBatch, []imap.FetchItem{imap.FetchEnvelope, imap.FetchUid, imap.FetchInternalDate, referencesSection.FetchItem(), section.FetchItem()}, section)
+	out, err := m.fetchBatched(ctx, wanted, bodyBatch, []imap.FetchItem{imap.FetchEnvelope, imap.FetchUid, imap.FetchInternalDate, referencesSection.FetchItem(), section.FetchItem()}, section)
+	// the body can show that a bounce is about the user's own copy
+	return slices.DeleteFunc(out, func(e Email) bool { return !keep(e) }), err
 }
 
 // fetchBatched fetches uids size at a time. A batch that fails is logged and

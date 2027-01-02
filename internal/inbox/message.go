@@ -91,9 +91,16 @@ func (m *Monitor) parseMessage(msg *imap.Message, section *imap.BodySectionName)
 		if err != nil { // io.EOF, or a part that cannot be read: keep what we have
 			break
 		}
+		if att, ok := part.Header.(*mail.AttachmentHeader); ok { // go-message's name for any part that is not text
+			if kind, _, _ := att.ContentType(); kind == "message/delivery-status" {
+				text, _ := io.ReadAll(io.LimitReader(part.Body, maxMIMEPartBytes))
+				e.failedRecipients = append(e.failedRecipients, statusRecipients(string(text))...)
+			}
+			continue
+		}
 		header, ok := part.Header.(*mail.InlineHeader)
 		if !ok {
-			continue // an attachment
+			continue
 		}
 		kind, _, _ := header.ContentType()
 		text, _ := io.ReadAll(io.LimitReader(part.Body, maxMIMEPartBytes))
@@ -105,6 +112,9 @@ func (m *Monitor) parseMessage(msg *imap.Message, section *imap.BodySectionName)
 		case strings.HasPrefix(kind, "text/html") && e.HTMLBody == "":
 			e.HTMLBody = string(text)
 		}
+	}
+	if m.ownCopyBounced(e) {
+		e.Own, e.ThreadMatched, e.BrokerID, e.BrokerName = true, false, "", ""
 	}
 	return e, nil
 }
