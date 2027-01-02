@@ -8,6 +8,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"log"
 	"os"
 	"os/signal"
 	"syscall"
@@ -84,11 +85,14 @@ func runServeWithHosts(port int, listen string, allowedHostsRaw string) error {
 		return fmt.Errorf("failed to load brokers: %w", err)
 	}
 
-	store, err := openHistoryStore(history.DBPathFor(configPath))
-	if err != nil {
-		return fmt.Errorf("failed to initialize history: %w", err)
+	// without history the UI only says so: sending could repeat what it can't record
+	store, historyErr := openHistoryStore(history.DBPathFor(configPath))
+	if historyErr != nil {
+		log.Printf("failed to open history (%s): %v", history.DBPathFor(configPath), historyErr)
+		store = nil
+	} else {
+		defer func() { _ = store.Close() }()
 	}
-	defer func() { _ = store.Close() }()
 
 	tmplEngine, err := template.NewEngine()
 	if err != nil {
@@ -110,6 +114,7 @@ func runServeWithHosts(port int, listen string, allowedHostsRaw string) error {
 	oauth.RotateHook = func(oldRefresh, newRefresh string) error {
 		return server.WithConfigLock(func() error { return saveRotatedToken(configPath, oldRefresh, newRefresh) })
 	}
+	server.HistoryUnreadable = historyErr != nil
 	server.BrokerOverride = brokerFile
 	server.ListenHost = listen
 	if allowedHostsRaw == "" {

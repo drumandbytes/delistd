@@ -43,23 +43,27 @@ type Server struct {
 
 	// State shared with the handlers. config and brokerDB are swapped whole,
 	// so read them through getConfig and brokers.
-	config       atomic.Pointer[config.Config]
-	brokerDB     atomic.Pointer[broker.BrokerDatabase]
-	configPath   string
-	dataDir      string // the config directory: schedule lock and state live here
-	reloadMu     sync.Mutex
-	cfgMu        sync.Mutex // one config read-modify-write at a time (lockConfig)
-	cfgStamp     string     // version of config.yaml the current config came from (guarded by reloadMu)
-	historyStore *history.Store
-	tmplEngine   *emailtmpl.Engine
-	templates    map[string]*template.Template
-	sessions     *SessionStore
-	rateLimiter  *RateLimiter
-	unlockLimit  *RateLimiter // wrong passphrases from all clients together: behind a proxy every client shares one address
-	jobManager   *JobManager
-	views        handoffViews
-	webAddress   atomic.Value // string: the last one rememberAddress saved
-	port         int
+	config   atomic.Pointer[config.Config]
+	brokerDB atomic.Pointer[broker.BrokerDatabase]
+
+	// HistoryUnreadable is set when history.db would not open: every page says so
+	// and nothing else runs, since a send that cannot be recorded would repeat.
+	HistoryUnreadable bool
+	configPath        string
+	dataDir           string // the config directory: schedule lock and state live here
+	reloadMu          sync.Mutex
+	cfgMu             sync.Mutex // one config read-modify-write at a time (lockConfig)
+	cfgStamp          string     // version of config.yaml the current config came from (guarded by reloadMu)
+	historyStore      *history.Store
+	tmplEngine        *emailtmpl.Engine
+	templates         map[string]*template.Template
+	sessions          *SessionStore
+	rateLimiter       *RateLimiter
+	unlockLimit       *RateLimiter // wrong passphrases from all clients together: behind a proxy every client shares one address
+	jobManager        *JobManager
+	views             handoffViews
+	webAddress        atomic.Value // string: the last one rememberAddress saved
+	port              int
 
 	brokerUpdateURL string // broker.DefaultUpdateURL; tests point it at a local server
 

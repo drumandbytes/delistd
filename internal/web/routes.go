@@ -6,6 +6,7 @@ package web
 import (
 	"io/fs"
 	"net/http"
+	"strings"
 	"time"
 
 	"github.com/go-chi/chi/v5"
@@ -38,6 +39,17 @@ func (s *Server) needsProfile(h http.HandlerFunc) http.HandlerFunc {
 	}
 }
 
+func (s *Server) requireHistory(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if !s.HistoryUnreadable || strings.HasPrefix(r.URL.Path, "/static/") {
+			next.ServeHTTP(w, r)
+			return
+		}
+		w.WriteHeader(http.StatusServiceUnavailable)
+		s.renderWithCSRF(w, r, "home.html", map[string]interface{}{"Title": "Home", "State": "unreadable"})
+	})
+}
+
 func mount(r chi.Router, routes []route) {
 	for _, rt := range routes {
 		r.Method(rt.method, rt.pattern, rt.handler)
@@ -62,6 +74,7 @@ func (s *Server) setupRouter() *chi.Mux {
 	r.Use(s.requireAllowedHost)
 	r.Use(s.rememberAddress)
 	r.Use(securityHeaders)
+	r.Use(s.requireHistory)
 	// CrossOriginProtection checks Sec-Fetch-Site (Origin as the fallback)
 	// rather than tokens. A DNS-rebound name still looks same-origin to it,
 	// which is why requireAllowedHost checks Host too.
