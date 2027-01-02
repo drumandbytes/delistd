@@ -21,8 +21,9 @@ import (
 // optOutSite serves one opt-out page and records the submitted form.
 type optOutSite struct {
 	*httptest.Server
-	mu        sync.Mutex
-	submitted map[string]string
+	mu          sync.Mutex
+	submitted   map[string]string
+	answerAfter time.Duration // how long the POST takes
 }
 
 func newOptOutSite(t *testing.T, page string) *optOutSite {
@@ -37,6 +38,7 @@ func newOptOutSite(t *testing.T, page string) *optOutSite {
 				s.submitted[k] = r.PostForm.Get(k)
 			}
 			s.mu.Unlock()
+			time.Sleep(s.answerAfter)
 			_, _ = w.Write([]byte("<html><body>Request received</body></html>"))
 			return
 		}
@@ -120,6 +122,22 @@ func TestNavigateAndFillSubmitsForm(t *testing.T) {
 	got := site.awaitForm()
 	if got["email"] != "test@example.com" || got["first_name"] != "Test" || got["last_name"] != "User" || got["state"] != "CA" {
 		t.Errorf("submitted form = %v", got)
+	}
+	if shots := screenshots(t, cfg.ScreenshotDir); len(shots) != 2 {
+		t.Errorf("screenshots = %v, want filled + submitted", shots)
+	}
+}
+
+// The answer lands while the page is being captured, which used to lose the
+// screenshot of the submitted form.
+func TestSubmittedScreenshotSurvivesSlowAnswer(t *testing.T) {
+	cfg := chromeConfig(t)
+	b := chromeBrowser(t, cfg)
+	site := newOptOutSite(t, optOutForm)
+	site.answerAfter = quietPeriod
+
+	if _, err := b.NavigateAndFill(site.URL, "acme", true); err != nil {
+		t.Fatal(err)
 	}
 	if shots := screenshots(t, cfg.ScreenshotDir); len(shots) != 2 {
 		t.Errorf("screenshots = %v, want filled + submitted", shots)
