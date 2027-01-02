@@ -13,11 +13,15 @@
 <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
 <link rel="canonical" href="{{ .Permalink }}">
 {{- /* Google takes only two-letter country codes, so es-419 is announced as the largest Latin American countries */ -}}
-{{ range $t := .AllTranslations }}{{ range cond (eq .Language.Lang "es-419") (slice "es-mx" "es-ar" "es-co" "es-cl" "es-pe") (slice .Language.Lang) }}<link rel="alternate" hreflang="{{ . }}" href="{{ $t.Permalink }}">
+{{ $englishOnly := partial "english-in-search.html" . }}
+{{- if not $englishOnly }}
+{{- range $t := .AllTranslations }}{{ range cond (eq .Language.Lang "es-419") (slice "es-mx" "es-ar" "es-co" "es-cl" "es-pe") (slice .Language.Lang) }}<link rel="alternate" hreflang="{{ . }}" href="{{ $t.Permalink }}">
 {{ end -}}
 {{ if eq .Language.Lang "en" }}<link rel="alternate" hreflang="x-default" href="{{ .Permalink }}">
 {{ end }}{{ end }}
-{{ with .Params.robots }}<meta name="robots" content="{{ . }}">{{ end }}
+{{- end }}
+{{ if and $englishOnly (ne .Language.Lang "en") }}<meta name="robots" content="noindex,follow">
+{{ else }}{{ with .Params.robots }}<meta name="robots" content="{{ . }}">{{ end }}{{ end }}
 {{ partial "head-seo.html" . }}
 <link rel="stylesheet" href="{{ "css/site.css" | relURL }}">
 <!-- No analytics beacon here on purpose. Cloudflare injects one at the edge for
