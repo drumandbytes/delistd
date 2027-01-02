@@ -17,6 +17,7 @@ import (
 	"net/mail"
 	"net/smtp"
 	"net/textproto"
+	"regexp"
 	"strconv"
 	"strings"
 	"time"
@@ -119,6 +120,8 @@ func (s *SMTPSender) authenticator(ctx context.Context) (smtp.Auth, error) {
 	return oauth.SMTPAuth(s.config.Username, token), nil
 }
 
+var msgIDRe = regexp.MustCompile(`^<[^<>\s]{1,250}>$`)
+
 // formatMessage builds the RFC 5322 message. A non-ASCII subject is encoded
 // as an RFC 2047 word, and a body that is not plain 7-bit text (accented
 // names, very long lines) is sent quoted-printable, so no server on the way
@@ -132,6 +135,17 @@ func formatMessage(msg Message, messageID string, now time.Time) string {
 	header("From", msg.From)
 	header("To", msg.To)
 	header("Subject", mime.QEncoding.Encode("utf-8", msg.Subject))
+	var refs []string
+	for _, id := range msg.References {
+		// they come from received mail, so only a well-formed one goes into a header
+		if msgIDRe.MatchString(id) {
+			refs = append(refs, id)
+		}
+	}
+	if len(refs) > 0 {
+		header("In-Reply-To", refs[len(refs)-1])
+		header("References", strings.Join(refs, "\r\n "))
+	}
 	header("MIME-Version", "1.0")
 	header("Content-Type", "text/plain; charset=utf-8")
 	if plainEnough(msg.Body) {

@@ -15,6 +15,8 @@ type Message struct {
 	From    string
 	Subject string
 	Body    string
+	// Message-IDs of the mails this one answers, oldest first
+	References []string
 }
 
 // Result is the outcome of a send. Success is false when Error is set.

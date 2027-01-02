@@ -65,6 +65,11 @@
                 {{else if .RefusalManual}}
                 <p class="mb-3 note">Sending is off (no sending account, or send mode is manual). Copy this into your mail app.</p>
                 <button type="button" class="btn btn-secondary w-full" data-copy-email data-to="{{.RefusalDraft.To}}" data-subject="{{.RefusalDraft.Subject}}">Copy email text</button>
+                <form method="POST" action="/pipeline/responses/{{.Response.ID}}/refuse-id" class="mt-2">
+                    {{.CSRFField}}
+                    <input type="hidden" name="by_hand" value="1">
+                    <button type="submit" class="btn btn-primary w-full">Mark sent</button>
+                </form>
                 {{else}}
                 <form method="POST" action="/pipeline/responses/{{.Response.ID}}/refuse-id">
                     {{.CSRFField}}

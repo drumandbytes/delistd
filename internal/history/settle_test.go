@@ -43,6 +43,20 @@ func TestVerifiedIDDemandNeedsAPerson(t *testing.T) {
 	if err != nil || len(a.Reviews) != 1 {
 		t.Fatalf("a demand for ID must be listed: %+v %v", a.Reviews, err)
 	}
+	req, err := s.RequestAnsweredBy("default", "b", time.Now())
+	if err != nil || req == nil {
+		t.Fatal(err)
+	}
+	slot := IDRefusal{ProfileID: "default", BrokerID: "b", RequestID: req.ID}
+	if err := s.ClaimIDRefusal(slot); err != nil {
+		t.Fatal(err)
+	}
+	if sent, _ := s.GetActionItems("default"); len(sent.Reviews) != 0 {
+		t.Errorf("an answered demand needs nothing more: %+v", sent.Reviews)
+	}
+	if err := s.ReleaseIDRefusal(slot); err != nil {
+		t.Fatal(err)
+	}
 	if err := s.MarkBrokerResponseReviewed(a.Reviews[0].ID, "default"); err != nil {
 		t.Fatal(err)
 	}
