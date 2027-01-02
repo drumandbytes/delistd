@@ -328,7 +328,7 @@ func runReclassify() error {
 	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGINT, syscall.SIGTERM)
 	defer stop()
 
-	sum, err := reclassify.Run(ctx, store, cfg.ConfiguredInboxes(), brokerDB.Brokers)
+	sum, err := reclassify.Run(ctx, store, cfg.ConfiguredInboxes(), brokerDB.Brokers, cfg.OwnAddresses()...)
 	if err != nil {
 		return err
 	}

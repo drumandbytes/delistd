@@ -101,7 +101,7 @@ func runCleanupBounces(remove bool, days int, includeUnverified bool) error {
 	// broker address is public, so anyone could forge an NDR and have --remove
 	// clear a real contact. Limiting to brokers we've actually emailed shrinks
 	// that to the user's own contacts.
-	opts := []bounces.Option{bounces.WithSentLookup(bounces.SentLookup(cfg, store))}
+	opts := []bounces.Option{bounces.WithSentLookup(bounces.SentLookup(cfg, store)), bounces.WithOwnAddresses(cfg.OwnAddresses())}
 	if includeUnverified {
 		opts = append(opts, bounces.IncludeUnverified())
 	}
