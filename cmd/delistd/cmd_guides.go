@@ -46,8 +46,12 @@ func hasGuide(b broker.Broker) bool {
 		return false
 	}
 	cat := strings.ToLower(b.Category)
-	researched := b.Holds != "" || b.Verification != "" || b.ResponseTime != ""
-	return b.Guide || curatedCategories[cat] || (mergedCategories[cat] != "" && researched)
+	return b.Guide || curatedCategories[cat] || (mergedCategories[cat] != "" && researched(b))
+}
+
+// researched: the entry has facts of its own, so its page says something its neighbours' don't.
+func researched(b broker.Broker) bool {
+	return b.Holds != "" || b.Verification != "" || b.ResponseTime != ""
 }
 
 // mergedEntry is one row of a shared page.
@@ -156,6 +160,7 @@ type guideEntry struct {
 
 	// What the page's sentences are picked by; the wording itself is in site/i18n.
 	Langs     []string          `json:"langs,omitempty"`      // languages with a translated page; "en" is implied
+	EnglishIn []string          `json:"english_in,omitempty"` // languages whose address redirects to the English page
 	WhereI18n map[string]string `json:"where_i18n,omitempty"` // Where, per language in Langs
 	Window    string            `json:"window"`               // eu, us, global, other: which deadline and law sentence
 	RouteKind string            `json:"route_kind"`           // both, form, email, none
@@ -336,6 +341,10 @@ func runGuides(dataDir string) error {
 		}
 		if g.Window != "other" && !emailtmpl.IsAIProvider(b) { // AI letter is English only; national-law-only brokers get no EU-language guide
 			g.Langs = guideLangs(b)
+		}
+		// Translated pages without facts of their own got next to no search traffic.
+		if !researched(b) {
+			g.Langs, g.EnglishIn = nil, g.Langs
 		}
 		for _, lang := range g.Langs {
 			if len(b.Countries) > 0 {

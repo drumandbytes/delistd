@@ -1,8 +1,8 @@
-{{- /* Device-ID vendors had a guide page each; they now share one section. */ -}}
+{{- /* Device-ID vendors had a guide page each; they now share one section. Translated addresses are in
+     functions/[lang]/brokers/[id].js. */ -}}
 {{- range $id := split "adadapted alphonso azerion-us connatix-native-exchange-inc digicenter exponential-interactive hybrid-theory irys kargo-global loopme magnite matchbook-data mobilewalla mogean outlogic perion pubmatic pulsepoint quadrant-global-pte semasio stackadapt startio tapad videoamp vistar-media xad" " " }}
-{{- range hugo.Sites }}
-{{ .Home.RelPermalink }}brokers/{{ $id }}/ {{ .Home.RelPermalink }}guides/opting-out-of-advertising-data-brokers/#device-ids 301
-{{- end }}
+
+/brokers/{{ $id }}/ /guides/opting-out-of-advertising-data-brokers/#device-ids 301
 {{- end }}
 {{/* The docs had the version in the URL until 3.10. Wildcard rules stay last: Pages allows 100, and counts every
      rule after the first one towards that. */}}
