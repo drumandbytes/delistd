@@ -94,6 +94,41 @@ func (s *Store) GetActionItems(profileID string) (ActionItems, error) {
 	return a, err
 }
 
+// SettleBroker records that a person has dealt with a broker's form or
+// confirmation link: status is "completed" or "skipped".
+func (s *Store) SettleBroker(profileID, brokerID, status string) error {
+	confirms, err := s.openConfirmations(profileID, nil)
+	if err != nil {
+		return err
+	}
+	task := PendingTask{ProfileID: profileID, BrokerID: brokerID, BrokerName: brokerID, TaskType: TaskManualForm}
+	for _, c := range confirms {
+		if c.BrokerID == brokerID {
+			task.TaskType, task.BrokerName = TaskConfirm, c.BrokerName
+		}
+	}
+	if task.TaskType == TaskManualForm {
+		forms, err := s.GetFormsWithStatus(profileID)
+		if err != nil {
+			return err
+		}
+		for _, f := range forms {
+			if f.BrokerID == brokerID {
+				task.BrokerName, task.FormURL = f.BrokerName, f.FormURL
+			}
+		}
+		if status == "completed" {
+			if err := s.UpdatePipelineStatusBy(profileID, brokerID, PipelineFormFilled, "human"); err != nil {
+				return err
+			}
+		}
+	}
+	if err := s.AddPendingTask(&task); err != nil {
+		return err
+	}
+	return s.CompletePendingTask(task.ID, profileID, status)
+}
+
 // openConfirmations lists the newest reply per broker that carries a
 // confirmation link nobody has dealt with: it answers the latest request, the
 // request has not ended, and no confirmation task or review covers it.
@@ -117,10 +152,20 @@ func (s *Store) openConfirmations(profileID string, tasks []PendingTask) ([]Brok
 			delete(open, t.BrokerID)
 		}
 	}
+	done, err := s.GetPendingTasks(profileID, TaskConfirm, "")
+	if err != nil {
+		return nil, err
+	}
+	settled := make(map[string]time.Time, len(done))
+	for _, t := range done {
+		if t.Status != "pending" && t.CreatedAt.After(settled[t.BrokerID]) {
+			settled[t.BrokerID] = t.CreatedAt
+		}
+	}
 	var out []BrokerResponse
 	for _, r := range replies {
 		sent, ok := open[r.BrokerID]
-		if !ok || r.NeedsReview || r.ConfirmURL == "" || r.ReceivedAt.Before(sent) {
+		if !ok || r.NeedsReview || r.ConfirmURL == "" || r.ReceivedAt.Before(sent) || settled[r.BrokerID].After(r.ReceivedAt) {
 			continue
 		}
 		delete(open, r.BrokerID) // newest first: older links are superseded
