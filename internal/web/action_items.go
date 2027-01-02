@@ -159,7 +159,6 @@ func taskItem(t history.PendingTask) actionItem {
 func reviewItem(r history.BrokerResponse) actionItem {
 	it := actionItem{
 		Type: "review", Status: "pending", Title: r.BrokerName, Href: replyPath(r.ID),
-		Chips: []chip{{chipWarn, "Needs review"}},
 		Lines: []itemLine{
 			{lineSubj, r.EmailSubject, ""},
 			{"text-xs text-secondary mt-1", "Response type: " + pipelineLabel(r.ResponseType), ""},
@@ -169,6 +168,9 @@ func reviewItem(r history.BrokerResponse) actionItem {
 			{Label: "Review", Class: btnSmall + " btn-primary", Icon: "eye", Href: replyPath(r.ID)},
 			{Label: "Mark Reviewed", Class: btnSmall + " btn-secondary", Icon: "check", Post: fmt.Sprintf("/api/pipeline/responses/%d/reviewed", r.ID), Confirm: "Mark this as reviewed?"},
 		},
+	}
+	if r.NeedsReview {
+		it.Chips = append(it.Chips, chip{chipWarn, "Needs review"})
 	}
 	if r.AsksIDDoc {
 		it.Chips = append(it.Chips, chip{chipInfo, "Asks for ID document"})

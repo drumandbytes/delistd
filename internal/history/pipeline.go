@@ -90,7 +90,11 @@ func (s *Store) GetActionItems(profileID string) (ActionItems, error) {
 			a.Forms = append(a.Forms, f)
 		}
 	}
-	a.Reviews, err = s.GetBrokerResponses(profileID, "", true, -1)
+	if a.Reviews, err = s.GetBrokerResponses(profileID, "", true, -1); err != nil {
+		return a, err
+	}
+	asks, err := s.openIDDemands(profileID)
+	a.Reviews = append(a.Reviews, asks...)
 	return a, err
 }
 
@@ -127,6 +131,35 @@ func (s *Store) SettleBroker(profileID, brokerID, status string) error {
 		return err
 	}
 	return s.CompletePendingTask(task.ID, profileID, status)
+}
+
+// openIDDemands lists the replies asking for an identity document that still
+// need a person and are not already listed for review.
+func (s *Store) openIDDemands(profileID string) ([]BrokerResponse, error) {
+	replies, err := s.GetBrokerResponses(profileID, "", false, -1)
+	if err != nil {
+		return nil, err
+	}
+	requests, err := s.LatestRequests(profileID)
+	if err != nil {
+		return nil, err
+	}
+	open := make(map[string]time.Time, len(requests))
+	for _, r := range requests {
+		if PipelineRank(r.PipelineStatus) < PipelineRank(PipelineFailed) {
+			open[r.BrokerID] = r.SentAt.Truncate(time.Second)
+		}
+	}
+	var out []BrokerResponse
+	for _, r := range replies {
+		sent, ok := open[r.BrokerID]
+		if !ok || !r.AsksIDDoc || r.NeedsReview || r.Reviewed || r.ReceivedAt.Before(sent) {
+			continue
+		}
+		delete(open, r.BrokerID)
+		out = append(out, r)
+	}
+	return out, nil
 }
 
 // openConfirmations lists the newest reply per broker that carries a
