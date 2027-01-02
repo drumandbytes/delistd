@@ -66,7 +66,7 @@ func taskFilters(items []actionItem) []taskFilter {
 		{Key: "form", Label: "Forms", Icon: "document-text"},
 		{Key: "captcha", Label: "CAPTCHA", Icon: "shield-check"},
 		{Key: "confirmation", Label: "Confirmation", Icon: "mail"},
-		{Key: "review", Label: "Needs Review", Icon: "eye"},
+		{Key: "review", Label: "Needs review", Icon: "eye"},
 		{Key: "completed", Label: "Completed", Icon: "check-circle"},
 	} {
 		if f.Count = count[f.Key]; f.Count > 0 {
@@ -89,12 +89,14 @@ func (s *Server) handleTodo(w http.ResponseWriter, r *http.Request) {
 	}
 	actions, err := store.GetActionItems(active.ID)
 	if err != nil {
-		http.Error(w, "Unable to load action items", http.StatusInternalServerError)
+		// Home says what is wrong with the history, inside the layout
+		http.Redirect(w, r, "/", http.StatusFound)
 		return
 	}
 	all, err := store.GetFormsWithStatus(active.ID)
 	if err != nil {
-		http.Error(w, "Unable to load forms", http.StatusInternalServerError)
+		// Home says what is wrong with the history, inside the layout
+		http.Redirect(w, r, "/", http.StatusFound)
 		return
 	}
 	previews, err := s.approvals()

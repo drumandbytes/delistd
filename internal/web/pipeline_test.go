@@ -169,7 +169,8 @@ func TestPipelineReadFailureIsNotAnEmptyState(t *testing.T) {
 			}
 		}
 	}
-	if w := pipelineGET(s, "/todo", false); w.Code != 500 {
+	// Home is the page that says the history is unreadable
+	if w := pipelineGET(s, "/todo", false); w.Code != 302 || w.Header().Get("Location") != "/" {
 		t.Errorf("/todo after a read failure: %d", w.Code)
 	}
 }

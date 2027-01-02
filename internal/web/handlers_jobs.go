@@ -237,7 +237,8 @@ func (s *Server) processSendJob(job *Job, toSend []BrokerWithStatus, sender *ema
 		Record:      s.recordOnce, // Batch retries and journals a lost record itself
 		Before:      func(_ int, b broker.Broker, sent, failed int) { job.Update(sent, failed, b.Name, b.ID) },
 		After: func(a email.Attempt) {
-			job.Update(a.Sent, a.Failed, a.Broker.Name, a.Broker.ID)
+			// no name: the pause before the next send isn't "sending to" this one
+			job.Update(a.Sent, a.Failed, "", a.Broker.ID)
 			if a.Record != nil && a.Record.Status == history.StatusUnconfirmed {
 				job.AddUnconfirmed()
 			}

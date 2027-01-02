@@ -182,7 +182,7 @@ func newPipelineView(f pipelineFilter) pipelineView {
 		}
 	}
 	if f.NeedsReview {
-		v.Heading = "Needs Review"
+		v.Heading = "Needs review"
 	}
 	return v
 }

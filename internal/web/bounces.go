@@ -58,7 +58,11 @@ func (s *Server) handleAPIBounces(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 	if skipped > 0 {
-		fmt.Fprintf(&b, `<p class="mt-2 text-xs text-muted">%d other bounce(s) were ignored: no address could be read, the address isn't in the broker list, or Delistd never emailed it.</p>`, skipped)
+		which := "other "
+		if skipped == rep.Total {
+			which = ""
+		}
+		fmt.Fprintf(&b, `<p class="mt-2 text-xs text-muted">%d %sbounce(s) were ignored: no address could be read, the address isn't in the broker list, or Delistd never emailed it.</p>`, skipped, which)
 	}
 	b.WriteString(`</div>`)
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")

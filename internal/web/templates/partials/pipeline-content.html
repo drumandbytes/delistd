@@ -20,8 +20,8 @@
                 <label for="response-filter" class="note-xs">Response type</label>
                 <select id="response-filter" name="type" class="form-input">
                     <option value="">All types</option>
-                    <option value="form_required" {{if eq .Filter.Type "form_required"}}selected{{end}}>Form Required</option>
-                    <option value="confirmation_required" {{if eq .Filter.Type "confirmation_required"}}selected{{end}}>Confirmation Required</option>
+                    <option value="form_required" {{if eq .Filter.Type "form_required"}}selected{{end}}>Form required</option>
+                    <option value="confirmation_required" {{if eq .Filter.Type "confirmation_required"}}selected{{end}}>Confirmation required</option>
                     <option value="success" {{if eq .Filter.Type "success"}}selected{{end}}>Confirmed removal</option>
                     <option value="no_data_held" {{if eq .Filter.Type "no_data_held"}}selected{{end}}>Holds nothing about you</option>
                     <option value="rejected" {{if eq .Filter.Type "rejected"}}selected{{end}}>Refused</option>
