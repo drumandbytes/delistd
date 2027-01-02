@@ -1094,5 +1094,21 @@
  "This list could not be loaded. Try again.": "Не удалось загрузить этот список. Повторите попытку.",
  "Too many sends in a short time. Wait a moment before sending more.": "Слишком много отправок за короткое время. Подождите немного, прежде чем отправлять ещё.",
  "Too many sends in a short time. Wait before sending another batch.": "Слишком много отправок за короткое время. Подождите, прежде чем отправлять следующую партию.",
- "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "Осталось компаний: {}. Письма уйдут при следующем автоматическом запуске ({}), или завтра снова нажмите «Проверить и отправить»."
+ "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "Осталось компаний: {}. Письма уйдут при следующем автоматическом запуске ({}), или завтра снова нажмите «Проверить и отправить».",
+ "A broker with this name is already in the list": "Брокер с таким названием уже есть в списке",
+ "Any provider with SMTP and IMAP access. Port {}/{} use TLS directly; other ports use STARTTLS.": "Любой провайдер с доступом по SMTP и IMAP. Порты {}/{} используют TLS напрямую; остальные порты используют STARTTLS.",
+ "Choose a country from the list": "Выберите страну из списка",
+ "Company name is required": "Укажите название компании",
+ "Done and Skip on tasks, forms and links never mark a request as confirmed or refused. Mark Reviewed on a removal or no-data reply also updates that request. A form you have submitted does not by itself confirm that your data was removed.": "«Готово» и «Пропустить» у задач, форм и ссылок никогда не отмечают запрос как подтверждённый или отклонённый. «Отметить проверенным» у ответа об удалении или об отсутствии данных обновляет и соответствующий запрос. Отправленная форма сама по себе не подтверждает, что ваши данные удалены.",
+ "Email is required": "Укажите электронную почту",
+ "Enter the address this password belongs to": "Введите адрес, к которому относится этот пароль",
+ "First name is required": "Укажите имя",
+ "Give a privacy email or an opt-out form URL": "Укажите адрес по вопросам конфиденциальности или URL формы отказа",
+ "ID letter sent": "Письмо об удостоверении личности отправлено",
+ "Last name is required": "Укажите фамилию",
+ "Pick a region": "Выберите регион",
+ "Please enter a valid email address": "Введите действительный адрес электронной почты",
+ "That doesn't look like an email address": "Это не похоже на адрес электронной почты",
+ "Use a full http(s):// address": "Используйте полный адрес http(s)://",
+ "{} bounce(s) were ignored: no address could be read, the address isn't in the broker list, or Delistd never emailed it.": "Пропущено возвратов: {}. Не удалось прочитать адрес, адреса нет в списке брокеров или Delistd никогда не отправлял на него писем."
 }

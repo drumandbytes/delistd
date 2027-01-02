@@ -1094,5 +1094,21 @@
  "This list could not be loaded. Try again.": "Den här listan kunde inte läsas in. Försök igen.",
  "Too many sends in a short time. Wait a moment before sending more.": "För många utskick på kort tid. Vänta en stund innan du skickar fler.",
  "Too many sends in a short time. Wait before sending another batch.": "För många utskick på kort tid. Vänta innan du skickar nästa omgång.",
- "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "{} företag kvar. De skickas med nästa automatiska körning ({}), eller tryck på ”Granska och skicka” igen i morgon."
+ "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "{} företag kvar. De skickas med nästa automatiska körning ({}), eller tryck på ”Granska och skicka” igen i morgon.",
+ "A broker with this name is already in the list": "Det finns redan en datamäklare med det här namnet i listan",
+ "Any provider with SMTP and IMAP access. Port {}/{} use TLS directly; other ports use STARTTLS.": "Vilken leverantör som helst med SMTP- och IMAP-åtkomst. Portarna {}/{} använder TLS direkt; andra portar använder STARTTLS.",
+ "Choose a country from the list": "Välj ett land i listan",
+ "Company name is required": "Företagsnamn krävs",
+ "Done and Skip on tasks, forms and links never mark a request as confirmed or refused. Mark Reviewed on a removal or no-data reply also updates that request. A form you have submitted does not by itself confirm that your data was removed.": "”Klar” och ”Hoppa över” för uppgifter, formulär och länkar markerar aldrig en begäran som bekräftad eller avvisad. ”Markera som granskad” på ett svar om radering eller inga uppgifter uppdaterar även den begäran. Ett inskickat formulär bekräftar inte i sig att dina uppgifter har raderats.",
+ "Email is required": "E-post krävs",
+ "Enter the address this password belongs to": "Ange adressen som det här lösenordet hör till",
+ "First name is required": "Förnamn krävs",
+ "Give a privacy email or an opt-out form URL": "Ange en e-postadress för integritetsfrågor eller en URL till ett avregistreringsformulär",
+ "ID letter sent": "Brev om id-handling skickat",
+ "Last name is required": "Efternamn krävs",
+ "Pick a region": "Välj en region",
+ "Please enter a valid email address": "Ange en giltig e-postadress",
+ "That doesn't look like an email address": "Det där ser inte ut som en e-postadress",
+ "Use a full http(s):// address": "Använd en fullständig http(s)://-adress",
+ "{} bounce(s) were ignored: no address could be read, the address isn't in the broker list, or Delistd never emailed it.": "{} studsmeddelande(n) ignorerades: ingen adress kunde läsas, adressen finns inte i datamäklarlistan eller så har Delistd aldrig mejlat den."
 }

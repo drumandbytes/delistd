@@ -1094,5 +1094,21 @@
  "This list could not be loaded. Try again.": "Senarai ini tidak dapat dimuatkan. Cuba lagi.",
  "Too many sends in a short time. Wait a moment before sending more.": "Terlalu banyak penghantaran dalam masa yang singkat. Sila tunggu sebentar sebelum menghantar lagi.",
  "Too many sends in a short time. Wait before sending another batch.": "Terlalu banyak penghantaran dalam masa yang singkat. Sila tunggu sebelum menghantar kumpulan seterusnya.",
- "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "Tinggal {} syarikat. E-mel dihantar pada larian automatik seterusnya ({}), atau tekan “Semak dan hantar” sekali lagi esok."
+ "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "Tinggal {} syarikat. E-mel dihantar pada larian automatik seterusnya ({}), atau tekan “Semak dan hantar” sekali lagi esok.",
+ "A broker with this name is already in the list": "Broker dengan nama ini sudah ada dalam senarai",
+ "Any provider with SMTP and IMAP access. Port {}/{} use TLS directly; other ports use STARTTLS.": "Mana-mana penyedia dengan akses SMTP dan IMAP. Port {}/{} menggunakan TLS secara terus; port lain menggunakan STARTTLS.",
+ "Choose a country from the list": "Pilih negara daripada senarai",
+ "Company name is required": "Nama syarikat diperlukan",
+ "Done and Skip on tasks, forms and links never mark a request as confirmed or refused. Mark Reviewed on a removal or no-data reply also updates that request. A form you have submitted does not by itself confirm that your data was removed.": "Selesai dan Langkau pada tugas, borang dan pautan tidak sekali-kali menandakan permintaan sebagai disahkan atau ditolak. Tandakan Telah Disemak pada balasan pemadaman atau tiada data turut mengemas kini permintaan tersebut. Borang yang telah anda serahkan tidak dengan sendirinya mengesahkan data anda telah dipadam.",
+ "Email is required": "E-mel diperlukan",
+ "Enter the address this password belongs to": "Masukkan alamat yang memiliki kata laluan ini",
+ "First name is required": "Nama pertama diperlukan",
+ "Give a privacy email or an opt-out form URL": "Berikan e-mel privasi atau URL borang tarik diri",
+ "ID letter sent": "Surat tentang dokumen pengenalan dihantar",
+ "Last name is required": "Nama keluarga diperlukan",
+ "Pick a region": "Pilih wilayah",
+ "Please enter a valid email address": "Sila masukkan alamat e-mel yang sah",
+ "That doesn't look like an email address": "Itu tidak kelihatan seperti alamat e-mel",
+ "Use a full http(s):// address": "Gunakan alamat http(s):// yang penuh",
+ "{} bounce(s) were ignored: no address could be read, the address isn't in the broker list, or Delistd never emailed it.": "{} e-mel melantun diabaikan: tiada alamat dapat dibaca, alamat tiada dalam senarai broker, atau Delistd tidak pernah menghantar e-mel kepadanya."
 }

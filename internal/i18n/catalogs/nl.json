@@ -1094,5 +1094,21 @@
  "This list could not be loaded. Try again.": "Deze lijst kon niet worden geladen. Probeer het opnieuw.",
  "Too many sends in a short time. Wait a moment before sending more.": "Te veel verzendingen in korte tijd. Wacht even voordat u er meer verstuurt.",
  "Too many sends in a short time. Wait before sending another batch.": "Te veel verzendingen in korte tijd. Wacht even voordat u de volgende groep verzendt.",
- "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "Nog {} bedrijven. Ze gaan uit met de volgende automatische run ({}), of klik morgen opnieuw op ‘Controleren en verzenden’."
+ "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "Nog {} bedrijven. Ze gaan uit met de volgende automatische run ({}), of klik morgen opnieuw op ‘Controleren en verzenden’.",
+ "A broker with this name is already in the list": "Er staat al een databroker met deze naam in de lijst",
+ "Any provider with SMTP and IMAP access. Port {}/{} use TLS directly; other ports use STARTTLS.": "Elke provider met SMTP- en IMAP-toegang. Poorten {}/{} gebruiken rechtstreeks TLS; andere poorten gebruiken STARTTLS.",
+ "Choose a country from the list": "Kies een land uit de lijst",
+ "Company name is required": "Bedrijfsnaam is verplicht",
+ "Done and Skip on tasks, forms and links never mark a request as confirmed or refused. Mark Reviewed on a removal or no-data reply also updates that request. A form you have submitted does not by itself confirm that your data was removed.": "Klaar en Overslaan bij taken, formulieren en links markeren een verzoek nooit als bevestigd of afgewezen. Markeren als beoordeeld bij een antwoord over verwijdering of geen gegevens werkt ook dat verzoek bij. Een formulier dat u hebt ingediend bevestigt op zichzelf niet dat uw gegevens zijn verwijderd.",
+ "Email is required": "E-mail is verplicht",
+ "Enter the address this password belongs to": "Voer het adres in waarbij dit wachtwoord hoort",
+ "First name is required": "Voornaam is verplicht",
+ "Give a privacy email or an opt-out form URL": "Geef een privacy-e-mailadres of de URL van een opt-outformulier op",
+ "ID letter sent": "Brief over identiteitsdocument verzonden",
+ "Last name is required": "Achternaam is verplicht",
+ "Pick a region": "Kies een regio",
+ "Please enter a valid email address": "Voer een geldig e-mailadres in",
+ "That doesn't look like an email address": "Dat lijkt niet op een e-mailadres",
+ "Use a full http(s):// address": "Gebruik een volledig http(s)://-adres",
+ "{} bounce(s) were ignored: no address could be read, the address isn't in the broker list, or Delistd never emailed it.": "{} bounce(s) zijn genegeerd: er kon geen adres worden gelezen, het adres staat niet in de databrokerlijst, of Delistd heeft er nooit een e-mail naartoe gestuurd."
 }

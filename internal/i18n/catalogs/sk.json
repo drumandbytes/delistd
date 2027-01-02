@@ -1094,5 +1094,21 @@
  "This list could not be loaded. Try again.": "Tento zoznam sa nepodarilo načítať. Skúste to znova.",
  "Too many sends in a short time. Wait a moment before sending more.": "Príliš veľa odoslaní v krátkom čase. Chvíľu počkajte, kým odošlete ďalšie.",
  "Too many sends in a short time. Wait before sending another batch.": "Príliš veľa odoslaní v krátkom čase. Pred odoslaním ďalšej dávky počkajte.",
- "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "Zostáva firiem: {}. Dostanú e-mail pri najbližšom automatickom behu ({}), alebo zajtra znova stlačte „Skontrolovať a odoslať“."
+ "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "Zostáva firiem: {}. Dostanú e-mail pri najbližšom automatickom behu ({}), alebo zajtra znova stlačte „Skontrolovať a odoslať“.",
+ "A broker with this name is already in the list": "Sprostredkovateľ s týmto názvom už v zozname je",
+ "Any provider with SMTP and IMAP access. Port {}/{} use TLS directly; other ports use STARTTLS.": "Ľubovoľný poskytovateľ s prístupom cez SMTP a IMAP. Porty {}/{} používajú priamo TLS; ostatné porty používajú STARTTLS.",
+ "Choose a country from the list": "Vyberte krajinu zo zoznamu",
+ "Company name is required": "Názov spoločnosti je povinný",
+ "Done and Skip on tasks, forms and links never mark a request as confirmed or refused. Mark Reviewed on a removal or no-data reply also updates that request. A form you have submitted does not by itself confirm that your data was removed.": "„Hotovo“ a „Preskočiť“ pri úlohách, formulároch a odkazoch nikdy neoznačia žiadosť ako potvrdenú ani zamietnutú. „Označiť ako skontrolované“ pri odpovedi o vymazaní alebo o tom, že nemajú žiadne údaje, aktualizuje aj príslušnú žiadosť. Odoslaný formulár sám osebe nepotvrdzuje, že vaše údaje boli odstránené.",
+ "Email is required": "E-mail je povinný",
+ "Enter the address this password belongs to": "Zadajte adresu, ku ktorej patrí toto heslo",
+ "First name is required": "Meno je povinné",
+ "Give a privacy email or an opt-out form URL": "Uveďte e-mail pre ochranu osobných údajov alebo URL formulára na odhlásenie",
+ "ID letter sent": "List k dokladu totožnosti odoslaný",
+ "Last name is required": "Priezvisko je povinné",
+ "Pick a region": "Vyberte región",
+ "Please enter a valid email address": "Zadajte, prosím, platnú e-mailovú adresu",
+ "That doesn't look like an email address": "Toto nevyzerá ako e-mailová adresa",
+ "Use a full http(s):// address": "Použite úplnú adresu http(s)://",
+ "{} bounce(s) were ignored: no address could be read, the address isn't in the broker list, or Delistd never emailed it.": "Ignorované nedoručené správy: {}. Nepodarilo sa prečítať adresu, adresa nie je v zozname sprostredkovateľov alebo na ňu Delistd nikdy neposlal e-mail."
 }

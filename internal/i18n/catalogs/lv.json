@@ -1094,5 +1094,21 @@
  "This list could not be loaded. Try again.": "Šo sarakstu neizdevās ielādēt. Mēģiniet vēlreiz.",
  "Too many sends in a short time. Wait a moment before sending more.": "Pārāk daudz sūtījumu īsā laikā. Lūdzu, pagaidiet brīdi, pirms sūtāt vēl.",
  "Too many sends in a short time. Wait before sending another batch.": "Pārāk daudz sūtījumu īsā laikā. Pagaidiet, pirms sūtāt nākamo grupu.",
- "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "Atlikušie uzņēmumi: {}. E-pasti tiks nosūtīti nākamajā automātiskajā izpildē ({}), vai rīt vēlreiz nospiediet „Pārskatīt un sūtīt”."
+ "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "Atlikušie uzņēmumi: {}. E-pasti tiks nosūtīti nākamajā automātiskajā izpildē ({}), vai rīt vēlreiz nospiediet „Pārskatīt un sūtīt”.",
+ "A broker with this name is already in the list": "Brokeris ar šādu nosaukumu jau ir sarakstā",
+ "Any provider with SMTP and IMAP access. Port {}/{} use TLS directly; other ports use STARTTLS.": "Jebkurš pakalpojumu sniedzējs ar SMTP un IMAP piekļuvi. Porti {}/{} izmanto TLS tieši; pārējie porti izmanto STARTTLS.",
+ "Choose a country from the list": "Izvēlieties valsti no saraksta",
+ "Company name is required": "Uzņēmuma nosaukums ir obligāts",
+ "Done and Skip on tasks, forms and links never mark a request as confirmed or refused. Mark Reviewed on a removal or no-data reply also updates that request. A form you have submitted does not by itself confirm that your data was removed.": "„Gatavs” un „Izlaist” pie uzdevumiem, veidlapām un saitēm nekad neatzīmē pieprasījumu kā apstiprinātu vai noraidītu. „Atzīmēt kā pārskatītu” pie atbildes par dzēšanu vai datu neesamību atjaunina arī attiecīgo pieprasījumu. Iesniegta veidlapa pati par sevi neapstiprina, ka dati ir dzēsti.",
+ "Email is required": "E-pasts ir obligāts",
+ "Enter the address this password belongs to": "Ievadiet adresi, kurai pieder šī parole",
+ "First name is required": "Vārds ir obligāts",
+ "Give a privacy email or an opt-out form URL": "Norādiet privātuma e-pasta adresi vai atteikšanās veidlapas URL",
+ "ID letter sent": "Vēstule par personu apliecinošu dokumentu nosūtīta",
+ "Last name is required": "Uzvārds ir obligāts",
+ "Pick a region": "Izvēlieties reģionu",
+ "Please enter a valid email address": "Lūdzu, ievadiet derīgu e-pasta adresi",
+ "That doesn't look like an email address": "Tas neizskatās pēc e-pasta adreses",
+ "Use a full http(s):// address": "Izmantojiet pilnu http(s):// adresi",
+ "{} bounce(s) were ignored: no address could be read, the address isn't in the broker list, or Delistd never emailed it.": "Ignorēti atlēkušie e-pasti: {}. Nevarēja nolasīt adresi, adreses nav brokeru sarakstā, vai Delistd tai nekad nav sūtījis e-pastu."
 }

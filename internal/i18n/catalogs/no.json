@@ -1094,5 +1094,21 @@
  "This list could not be loaded. Try again.": "Denne listen kunne ikke lastes inn. Prøv igjen.",
  "Too many sends in a short time. Wait a moment before sending more.": "For mange utsendelser på kort tid. Vent litt før du sender flere.",
  "Too many sends in a short time. Wait before sending another batch.": "For mange utsendelser på kort tid. Vent før du sender neste gruppe.",
- "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "{} selskaper gjenstår. De sendes med den neste automatiske kjøringen ({}), eller trykk på «Gå gjennom og send» igjen i morgen."
+ "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "{} selskaper gjenstår. De sendes med den neste automatiske kjøringen ({}), eller trykk på «Gå gjennom og send» igjen i morgen.",
+ "A broker with this name is already in the list": "En datamegler med dette navnet står allerede i listen",
+ "Any provider with SMTP and IMAP access. Port {}/{} use TLS directly; other ports use STARTTLS.": "Enhver leverandør med SMTP- og IMAP-tilgang. Port {}/{} bruker TLS direkte; andre porter bruker STARTTLS.",
+ "Choose a country from the list": "Velg et land fra listen",
+ "Company name is required": "Firmanavn er påkrevd",
+ "Done and Skip on tasks, forms and links never mark a request as confirmed or refused. Mark Reviewed on a removal or no-data reply also updates that request. A form you have submitted does not by itself confirm that your data was removed.": "Ferdig og Hopp over på oppgaver, skjemaer og lenker merker aldri en forespørsel som bekreftet eller avvist. Merk som gjennomgått på et svar om sletting eller ingen data oppdaterer også den aktuelle forespørselen. Et skjema du har sendt inn bekrefter ikke i seg selv at dataene dine er slettet.",
+ "Email is required": "E-post er påkrevd",
+ "Enter the address this password belongs to": "Skriv inn adressen dette passordet hører til",
+ "First name is required": "Fornavn er påkrevd",
+ "Give a privacy email or an opt-out form URL": "Oppgi en personvern-e-post eller URL til et reservasjonsskjema",
+ "ID letter sent": "Brev om ID-dokument sendt",
+ "Last name is required": "Etternavn er påkrevd",
+ "Pick a region": "Velg en region",
+ "Please enter a valid email address": "Skriv inn en gyldig e-postadresse",
+ "That doesn't look like an email address": "Det ser ikke ut som en e-postadresse",
+ "Use a full http(s):// address": "Bruk en fullstendig http(s)://-adresse",
+ "{} bounce(s) were ignored: no address could be read, the address isn't in the broker list, or Delistd never emailed it.": "{} returnerte e-poster ble ignorert: ingen adresse kunne leses, adressen står ikke i datameglerlisten, eller Delistd har aldri sendt e-post til den."
 }

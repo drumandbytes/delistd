@@ -1094,5 +1094,21 @@
  "This list could not be loaded. Try again.": "Această listă nu a putut fi încărcată. Încercați din nou.",
  "Too many sends in a short time. Wait a moment before sending more.": "Prea multe trimiteri într-un timp scurt. Așteptați puțin înainte de a trimite mai multe.",
  "Too many sends in a short time. Wait before sending another batch.": "Prea multe trimiteri într-un timp scurt. Așteptați înainte de a trimite alt lot.",
- "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "Au rămas {} companii. Vor primi e-mail la următoarea rulare automată ({}), sau apăsați din nou „Verificați și trimiteți” mâine."
+ "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "Au rămas {} companii. Vor primi e-mail la următoarea rulare automată ({}), sau apăsați din nou „Verificați și trimiteți” mâine.",
+ "A broker with this name is already in the list": "Există deja în listă un broker cu acest nume",
+ "Any provider with SMTP and IMAP access. Port {}/{} use TLS directly; other ports use STARTTLS.": "Orice furnizor cu acces SMTP și IMAP. Porturile {}/{} folosesc direct TLS; celelalte porturi folosesc STARTTLS.",
+ "Choose a country from the list": "Alegeți o țară din listă",
+ "Company name is required": "Numele companiei este obligatoriu",
+ "Done and Skip on tasks, forms and links never mark a request as confirmed or refused. Mark Reviewed on a removal or no-data reply also updates that request. A form you have submitted does not by itself confirm that your data was removed.": "„Gata” și „Omiteți” la sarcini, formulare și linkuri nu marchează niciodată o cerere ca confirmată sau respinsă. „Marcați ca verificat” la un răspuns de ștergere sau de lipsă a datelor actualizează și cererea respectivă. Un formular trimis nu confirmă, de la sine, că datele dvs. au fost șterse.",
+ "Email is required": "E-mailul este obligatoriu",
+ "Enter the address this password belongs to": "Introduceți adresa căreia îi aparține această parolă",
+ "First name is required": "Prenumele este obligatoriu",
+ "Give a privacy email or an opt-out form URL": "Indicați un e-mail de confidențialitate sau URL-ul unui formular de renunțare",
+ "ID letter sent": "Scrisoarea privind actul de identitate a fost trimisă",
+ "Last name is required": "Numele de familie este obligatoriu",
+ "Pick a region": "Alegeți o regiune",
+ "Please enter a valid email address": "Introduceți o adresă de e-mail validă",
+ "That doesn't look like an email address": "Aceasta nu pare a fi o adresă de e-mail",
+ "Use a full http(s):// address": "Folosiți o adresă http(s):// completă",
+ "{} bounce(s) were ignored: no address could be read, the address isn't in the broker list, or Delistd never emailed it.": "Mesaje returnate ignorate: {}. Nu s-a putut citi nicio adresă, adresa nu este în lista de brokeri sau Delistd nu i-a trimis niciodată un e-mail."
 }

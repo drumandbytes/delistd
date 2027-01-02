@@ -1094,5 +1094,21 @@
  "This list could not be loaded. Try again.": "تعذّر تحميل هذه القائمة. حاول مرة أخرى.",
  "Too many sends in a short time. Wait a moment before sending more.": "عمليات إرسال كثيرة جداً في وقت قصير. انتظر قليلاً قبل إرسال المزيد.",
  "Too many sends in a short time. Wait before sending another batch.": "عمليات إرسال كثيرة جداً في وقت قصير. انتظر قبل إرسال دفعة أخرى.",
- "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "عدد الشركات المتبقية: {}. ستُرسل رسائلها مع التشغيل التلقائي التالي ({})، أو اضغط «المراجعة والإرسال» مجدداً غداً."
+ "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "عدد الشركات المتبقية: {}. ستُرسل رسائلها مع التشغيل التلقائي التالي ({})، أو اضغط «المراجعة والإرسال» مجدداً غداً.",
+ "A broker with this name is already in the list": "يوجد وسيط بهذا الاسم في القائمة بالفعل",
+ "Any provider with SMTP and IMAP access. Port {}/{} use TLS directly; other ports use STARTTLS.": "أي مزود يتيح الوصول عبر SMTP وIMAP. يستخدم المنفذان {}/{} بروتوكول TLS مباشرة؛ وتستخدم المنافذ الأخرى STARTTLS.",
+ "Choose a country from the list": "اختر بلدًا من القائمة",
+ "Company name is required": "اسم الشركة مطلوب",
+ "Done and Skip on tasks, forms and links never mark a request as confirmed or refused. Mark Reviewed on a removal or no-data reply also updates that request. A form you have submitted does not by itself confirm that your data was removed.": "«تم» و«تخطّي» في المهام والنماذج والروابط لا يحدّدان أبدًا أي طلب على أنه مؤكَّد أو مرفوض. أما «تحديد كمُراجَع» على ردّ يفيد بالإزالة أو بعدم وجود بيانات فيحدّث ذلك الطلب أيضاً. إرسال نموذج لا يؤكد بحد ذاته إزالة بياناتك.",
+ "Email is required": "البريد الإلكتروني مطلوب",
+ "Enter the address this password belongs to": "أدخل العنوان الذي تخصه كلمة المرور هذه",
+ "First name is required": "الاسم الأول مطلوب",
+ "Give a privacy email or an opt-out form URL": "أدخل بريدًا إلكترونيًا للخصوصية أو رابط نموذج إلغاء الاشتراك",
+ "ID letter sent": "تم إرسال خطاب الهوية",
+ "Last name is required": "اسم العائلة مطلوب",
+ "Pick a region": "اختر منطقة",
+ "Please enter a valid email address": "يرجى إدخال عنوان بريد إلكتروني صالح",
+ "That doesn't look like an email address": "لا يبدو هذا عنوان بريد إلكتروني",
+ "Use a full http(s):// address": "استخدم عنوانًا كاملًا يبدأ بـ http(s)://",
+ "{} bounce(s) were ignored: no address could be read, the address isn't in the broker list, or Delistd never emailed it.": "تم تجاهل {} من الرسائل المرتدة: تعذّرت قراءة أي عنوان، أو العنوان غير موجود في قائمة الوسطاء، أو لم يرسل Delistd إليه أي بريد قط."
 }

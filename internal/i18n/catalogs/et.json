@@ -1094,5 +1094,21 @@
  "This list could not be loaded. Try again.": "Seda loendit ei õnnestunud laadida. Proovige uuesti.",
  "Too many sends in a short time. Wait a moment before sending more.": "Liiga palju saatmisi lühikese aja jooksul. Oodake hetk, enne kui saadate veel.",
  "Too many sends in a short time. Wait before sending another batch.": "Liiga palju saatmisi lühikese aja jooksul. Oodake enne järgmise partii saatmist.",
- "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "Jäänud on {} ettevõtet. E-kirjad lähevad järgmise automaatse käivitusega ({}) või vajutage homme uuesti „Vaata üle ja saada“."
+ "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "Jäänud on {} ettevõtet. E-kirjad lähevad järgmise automaatse käivitusega ({}) või vajutage homme uuesti „Vaata üle ja saada“.",
+ "A broker with this name is already in the list": "Selle nimega andmevahendaja on juba nimekirjas",
+ "Any provider with SMTP and IMAP access. Port {}/{} use TLS directly; other ports use STARTTLS.": "Iga SMTP- ja IMAP-ligipääsuga teenusepakkuja. Pordid {}/{} kasutavad otse TLS-i; muud pordid kasutavad STARTTLS-i.",
+ "Choose a country from the list": "Valige loendist riik",
+ "Company name is required": "Ettevõtte nimi on kohustuslik",
+ "Done and Skip on tasks, forms and links never mark a request as confirmed or refused. Mark Reviewed on a removal or no-data reply also updates that request. A form you have submitted does not by itself confirm that your data was removed.": "„Valmis“ ja „Jäta vahele“ ülesannete, vormide ja linkide juures ei märgi taotlust kunagi kinnitatuks ega tagasi lükatuks. „Märgi läbivaadatuks“ eemaldamise või andmete puudumise vastuse juures uuendab ka vastavat taotlust. Esitatud vorm ei tõenda iseenesest, et teie andmed on eemaldatud.",
+ "Email is required": "E-post on kohustuslik",
+ "Enter the address this password belongs to": "Sisestage aadress, millele see parool kuulub",
+ "First name is required": "Eesnimi on kohustuslik",
+ "Give a privacy email or an opt-out form URL": "Sisestage privaatsusküsimuste e-posti aadress või loobumisvormi URL",
+ "ID letter sent": "Kiri isikut tõendava dokumendi kohta saadetud",
+ "Last name is required": "Perekonnanimi on kohustuslik",
+ "Pick a region": "Valige piirkond",
+ "Please enter a valid email address": "Sisestage kehtiv e-posti aadress",
+ "That doesn't look like an email address": "See ei näe välja nagu e-posti aadress",
+ "Use a full http(s):// address": "Kasutage täielikku http(s)://-aadressi",
+ "{} bounce(s) were ignored: no address could be read, the address isn't in the broker list, or Delistd never emailed it.": "Eirati {} tagasipõrget: aadressi ei õnnestunud lugeda, aadressi pole andmevahendajate nimekirjas või Delistd pole sellele kunagi e-kirja saatnud."
 }

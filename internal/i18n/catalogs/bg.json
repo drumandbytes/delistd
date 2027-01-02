@@ -1094,5 +1094,21 @@
  "This list could not be loaded. Try again.": "Този списък не можа да се зареди. Опитайте отново.",
  "Too many sends in a short time. Wait a moment before sending more.": "Твърде много изпращания за кратко време. Изчакайте малко, преди да изпратите още.",
  "Too many sends in a short time. Wait before sending another batch.": "Твърде много изпращания за кратко време. Изчакайте, преди да изпратите следващата група.",
- "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "Остават {} фирми. Имейлите излизат със следващото автоматично изпълнение ({}), или натиснете отново „Прегледайте и изпратете“ утре."
+ "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "Остават {} фирми. Имейлите излизат със следващото автоматично изпълнение ({}), или натиснете отново „Прегледайте и изпратете“ утре.",
+ "A broker with this name is already in the list": "Брокер с това име вече е в списъка",
+ "Any provider with SMTP and IMAP access. Port {}/{} use TLS directly; other ports use STARTTLS.": "Всеки доставчик с достъп през SMTP и IMAP. Портове {}/{} ползват директно TLS; другите портове ползват STARTTLS.",
+ "Choose a country from the list": "Изберете държава от списъка",
+ "Company name is required": "Името на компанията е задължително",
+ "Done and Skip on tasks, forms and links never mark a request as confirmed or refused. Mark Reviewed on a removal or no-data reply also updates that request. A form you have submitted does not by itself confirm that your data was removed.": "„Готово“ и „Пропуснете“ при задачите, формулярите и връзките никога не отбелязват заявка като потвърдена или отхвърлена. „Маркирайте като прегледано“ при отговор за премахване или за липса на данни обновява и съответната заявка. Подадена форма сама по себе си не потвърждава, че данните ви са премахнати.",
+ "Email is required": "Имейлът е задължителен",
+ "Enter the address this password belongs to": "Въведете адреса, към който принадлежи тази парола",
+ "First name is required": "Първото име е задължително",
+ "Give a privacy email or an opt-out form URL": "Посочете имейл за поверителност или URL на формата за отказ",
+ "ID letter sent": "Писмото за документа за самоличност е изпратено",
+ "Last name is required": "Фамилното име е задължително",
+ "Pick a region": "Изберете регион",
+ "Please enter a valid email address": "Моля, въведете валиден имейл адрес",
+ "That doesn't look like an email address": "Това не прилича на имейл адрес",
+ "Use a full http(s):// address": "Използвайте пълен адрес с http(s)://",
+ "{} bounce(s) were ignored: no address could be read, the address isn't in the broker list, or Delistd never emailed it.": "{} върнати имейла бяха пренебрегнати: не можа да се прочете адрес, адресът не е в списъка с брокери или Delistd никога не му е изпращал имейл."
 }

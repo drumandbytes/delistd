@@ -1094,5 +1094,21 @@
  "This list could not be loaded. Try again.": "このリストを読み込めませんでした。もう一度お試しください。",
  "Too many sends in a short time. Wait a moment before sending more.": "短時間に送信しすぎています。しばらく待ってから送信してください。",
  "Too many sends in a short time. Wait before sending another batch.": "短時間に送信しすぎています。次のまとまりを送信する前にお待ちください。",
- "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "残り {} 社。次回の自動実行 ({}) で送信されます。または、明日もう一度「確認して送信」を押してください。"
+ "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "残り {} 社。次回の自動実行 ({}) で送信されます。または、明日もう一度「確認して送信」を押してください。",
+ "A broker with this name is already in the list": "この名前のブローカーはすでに一覧にあります",
+ "Any provider with SMTP and IMAP access. Port {}/{} use TLS directly; other ports use STARTTLS.": "SMTP と IMAP を利用できるプロバイダーならどれでも使えます。ポート {}/{} は TLS を直接使用し、その他のポートは STARTTLS を使用します。",
+ "Choose a country from the list": "一覧から国を選択してください",
+ "Company name is required": "会社名は必須です",
+ "Done and Skip on tasks, forms and links never mark a request as confirmed or refused. Mark Reviewed on a removal or no-data reply also updates that request. A form you have submitted does not by itself confirm that your data was removed.": "タスク、フォーム、リンクの「完了」と「スキップ」で、リクエストが確認済みや拒否になることはありません。削除またはデータなしの返信で「確認済みにする」を押すと、該当するリクエストも更新されます。フォームを送信しただけでは、データが削除されたことは確認できません。",
+ "Email is required": "メールは必須です",
+ "Enter the address this password belongs to": "このパスワードに対応するアドレスを入力してください",
+ "First name is required": "名は必須です",
+ "Give a privacy email or an opt-out form URL": "プライバシー用メールアドレスかオプトアウトフォームの URL を指定してください",
+ "ID letter sent": "身分証明書に関する書面を送信済み",
+ "Last name is required": "姓は必須です",
+ "Pick a region": "地域を選択してください",
+ "Please enter a valid email address": "有効なメールアドレスを入力してください",
+ "That doesn't look like an email address": "メールアドレスではないようです",
+ "Use a full http(s):// address": "http(s):// から始まる完全なアドレスを入力してください",
+ "{} bounce(s) were ignored: no address could be read, the address isn't in the broker list, or Delistd never emailed it.": "{}件のバウンスを無視しました: アドレスを読み取れないか、アドレスがブローカー一覧にないか、Delistd がそのアドレスにメールを送ったことがありません。"
 }

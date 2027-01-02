@@ -1094,5 +1094,21 @@
  "This list could not be loaded. Try again.": "Daftar ini tidak dapat dimuat. Coba lagi.",
  "Too many sends in a short time. Wait a moment before sending more.": "Terlalu banyak pengiriman dalam waktu singkat. Harap tunggu sebentar sebelum mengirim lagi.",
  "Too many sends in a short time. Wait before sending another batch.": "Terlalu banyak pengiriman dalam waktu singkat. Harap tunggu sebelum mengirim kelompok berikutnya.",
- "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "Tersisa {} perusahaan. Email dikirim pada proses otomatis berikutnya ({}), atau tekan “Tinjau dan kirim” lagi besok."
+ "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "Tersisa {} perusahaan. Email dikirim pada proses otomatis berikutnya ({}), atau tekan “Tinjau dan kirim” lagi besok.",
+ "A broker with this name is already in the list": "Broker dengan nama ini sudah ada di daftar",
+ "Any provider with SMTP and IMAP access. Port {}/{} use TLS directly; other ports use STARTTLS.": "Penyedia apa pun dengan akses SMTP dan IMAP. Port {}/{} langsung memakai TLS; port lain memakai STARTTLS.",
+ "Choose a country from the list": "Pilih negara dari daftar",
+ "Company name is required": "Nama perusahaan wajib diisi",
+ "Done and Skip on tasks, forms and links never mark a request as confirmed or refused. Mark Reviewed on a removal or no-data reply also updates that request. A form you have submitted does not by itself confirm that your data was removed.": "Selesai dan Lewati pada tugas, formulir, dan tautan tidak pernah menandai permintaan sebagai terkonfirmasi atau ditolak. Tandai Sudah Ditinjau pada balasan penghapusan atau tidak ada data juga memperbarui permintaan tersebut. Formulir yang sudah Anda kirim tidak dengan sendirinya mengonfirmasi bahwa data Anda telah dihapus.",
+ "Email is required": "Email wajib diisi",
+ "Enter the address this password belongs to": "Masukkan alamat pemilik kata sandi ini",
+ "First name is required": "Nama depan wajib diisi",
+ "Give a privacy email or an opt-out form URL": "Berikan email privasi atau URL formulir opt-out",
+ "ID letter sent": "Surat tentang dokumen identitas terkirim",
+ "Last name is required": "Nama belakang wajib diisi",
+ "Pick a region": "Pilih wilayah",
+ "Please enter a valid email address": "Masukkan alamat email yang valid",
+ "That doesn't look like an email address": "Itu tidak tampak seperti alamat email",
+ "Use a full http(s):// address": "Gunakan alamat http(s):// lengkap",
+ "{} bounce(s) were ignored: no address could be read, the address isn't in the broker list, or Delistd never emailed it.": "{} email terpental diabaikan: tidak ada alamat yang bisa dibaca, alamat tidak ada dalam daftar broker, atau Delistd tidak pernah mengirim email ke alamat itu."
 }
