@@ -2,7 +2,7 @@
 
 # Flera profiler
 
-En installation kan skicka och spåra raderingsbegäranden för mer än en identitet (en make eller maka, en familjemedlem) från samma konfiguration, datamäklarlista och inkorg, där varje profils historik, pipeline-status och utskicksjobb hålls åtskilda. De flesta installationer behöver bara den profil som `delistd init` skapar; allt nedan spelar roll först när du kör `delistd profile add`.
+En installation kan skicka och spåra raderingsbegäranden för mer än en identitet (en make eller maka, en familjemedlem) från samma konfiguration, datamäklarlista och inkorg, där varje profils historik, pipeline-status och utskicksjobb hålls åtskilda. De flesta installationer behöver bara den profil som `delistd init` skapar; allt nedan spelar roll först när ni kör `delistd profile add`.
 
 En installation med en enda profil behöver inga ändringar. I historiken lades kolumnen `profile_id TEXT NOT NULL DEFAULT 'default'` till i `removal_requests`, `broker_responses` och `pending_tasks`, vilket fyller i alla gamla rader; `TestMigrationBackfillsExistingRowsToDefaultProfile` kontrollerar det.
 
@@ -55,7 +55,7 @@ Nästan varje `history.Store`-metod tar ett `profileID` och filtrerar på det. E
 
 ## CLI
 
-Den globala flaggan `--profile <id>` går via `resolveProfile(cfg)` och gäller för `send`, `monitor`, `pipeline`, `fill`, `confirm`, `bounces mark`, `export`, `draft` och `mark-sent`. `profile list|add|edit|remove` hanterar posterna. Att köra `init` igen på en befintlig konfiguration behåller de profiler som lagts till med `profile add`, och håller en `default`-post synkad med de fält du nyss angav på nytt.
+Den globala flaggan `--profile <id>` går via `resolveProfile(cfg)` och gäller för `send`, `monitor`, `pipeline`, `fill`, `confirm`, `bounces mark`, `export`, `draft` och `mark-sent`. `profile list|add|edit|remove` hanterar posterna. Att köra `init` igen på en befintlig konfiguration behåller de profiler som lagts till med `profile add`, och håller en `default`-post synkad med de fält ni nyss angav på nytt.
 
 ## Webbgränssnitt
 

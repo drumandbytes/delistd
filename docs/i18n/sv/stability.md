@@ -17,7 +17,7 @@ Den här sidan definierar vad som räknas som "en fungerande uppsättning".
   - Slutkoder: 0 betyder lyckat och nollskild betyder misslyckat. Två flaggor använder dem avsiktligt: `delistd update --check` avslutas med 1 när en uppdatering finns, och `audit-brokers --fail-on-dead` avslutas med nollskild kod när en mäklare är död. `fill` och `confirm` avslutas med nollskild kod när varje objekt i en körning misslyckades, och `delistd update` avslutas med nollskild kod när den vägrar en lista där mer än 20 % av posterna ändrat e-postadress, `opt_out_url`, webbplatsdomäner eller id (`--force` tillämpar den).
   - En flagga som dras tillbaka fortsätter fungera, med en varning om utfasning, till nästa huvudversion. (`monitor --once` drogs tillbaka i 1.x och togs bort i 2.0; `auto --once` är en annan, aktuell flagga.)
 - **`history.db`**: uppgraderingar migrerar automatiskt vid första körningen utan manuellt steg. Kolumner läggs bara till; `broker_responses.reviewed`, `broker_responses.unverified` och `removal_requests.minimal` (0 för rader från innan kolumnen fanns) är sådana tillägg. Att nedgradera till en äldre version efter en uppgradering stöds inte.
-- **Formatet för `brokers.yaml`** (`id`, `name`, `email`, `website`, `opt_out_url`, `region`, `category`, `notes` och de valfria `countries`, `language` och `search_url`): `delistd update` på vilken 3.x-utgåva som helst hämtar den aktuella listan från `main`, så formatet får bara få valfria fält. Ett `id` matchar `[A-Za-z0-9][A-Za-z0-9._-]*` (de medföljande är i gemener); filnamnet för utkast och skärmbilder för ett id med versaler är id:t i gemener plus en kort hash. Dina egna listor i `options.broker_file` förblir giltiga. `delistd update` installerar bara signerade utgåvor av listorna; med `--url` godtar kommandot även en osignerad `brokers.yaml` som du väljer själv.
+- **Formatet för `brokers.yaml`** (`id`, `name`, `email`, `website`, `opt_out_url`, `region`, `category`, `notes` och de valfria `countries`, `language` och `search_url`): `delistd update` på vilken 3.x-utgåva som helst hämtar den aktuella listan från `main`, så formatet får bara få valfria fält. Ett `id` matchar `[A-Za-z0-9][A-Za-z0-9._-]*` (de medföljande är i gemener); filnamnet för utkast och skärmbilder för ett id med versaler är id:t i gemener plus en kort hash. Era egna listor i `options.broker_file` förblir giltiga. `delistd update` installerar bara signerade utgåvor av listorna; med `--url` godtar kommandot även en osignerad `brokers.yaml` som ni väljer själv.
 - **Fältnamnen i `delistd export --format json`**: fält kan läggas till, aldrig döpas om eller tas bort. Verktyg som bearbetar underlagsrapporten kan lita på dem. 1.3 lade till `pipeline_set_by` samt svaret och pipeline-värdet `no_data_held`; varje begäran har `minimal` (om brevet skickades med `minimal_details`; false för äldre rader); konsumenter bör ignorera värden de inte känner till.
 - **`delistd mcp`**: verktygens namn, argument och resultat samt underkommandona `approve`/`pending`. Nya verktyg, valfria argument och resultatfält kan tillkomma.
 
@@ -32,7 +32,7 @@ Den här sidan definierar vad som räknas som "en fungerande uppsättning".
 
 ## Borttaget i 4.0
 
-[upgrading-to-4.0.md](upgrading-to-4.0.md) listar vad 4.0 tog bort och vad du behöver ändra.
+[upgrading-to-4.0.md](upgrading-to-4.0.md) listar vad 4.0 tog bort och vad ni behöver ändra.
 
 ## Namnbytet från Eraser till Delistd
 
