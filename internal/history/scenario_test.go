@@ -156,8 +156,6 @@ func scenario(t *testing.T, s *Store) []logEntry {
 			rows, total, err := s.QueryBrokerResponses(p, q)
 			rec(fmt.Sprintf("QueryBrokerResponses %s %+v", p, q), []any{rows, total}, err)
 		}
-		ids, err := s.MatchingResponseIDs(p, "ticket #10")
-		rec("MatchingResponseIDs "+p, ids, err)
 	}
 	all, err := s.GetAllBrokerResponses()
 	rec("GetAllBrokerResponses", all, err)
@@ -185,8 +183,6 @@ func scenario(t *testing.T, s *Store) []logEntry {
 		rec("GetPendingTaskStats "+p, []int{a, b, c}, err)
 		fw, err := s.GetFormsWithStatus(p)
 		rec("GetFormsWithStatus "+p, fw, err)
-		x1, x2, x3, x4, x5, err := s.GetFormStats(p)
-		rec("GetFormStats "+p, []int{x1, x2, x3, x4, x5}, err)
 		ai, err := s.GetActionItems(p)
 		rec("GetActionItems "+p, ai, err)
 	}

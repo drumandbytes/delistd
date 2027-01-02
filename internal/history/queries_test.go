@@ -409,10 +409,6 @@ func TestFormsWithStatus(t *testing.T) {
 		}
 	}
 
-	pending, filled, captcha, failed, skipped, err := s.GetFormStats("a")
-	if err != nil || pending != 2 || filled != 3 || captcha != 1 || failed != 1 || skipped != 2 {
-		t.Errorf("GetFormStats = %d %d %d %d %d, %v", pending, filled, captcha, failed, skipped, err)
-	}
 	if forms, _ := s.GetFormsWithStatus("b"); len(forms) != 0 {
 		t.Errorf("profile b sees %d forms", len(forms))
 	}
@@ -526,7 +522,6 @@ func TestClosedStoreReturnsErrors(t *testing.T) {
 	_, errs["GetAllBrokerResponses"] = s.GetAllBrokerResponses()
 	_, errs["GetResponseStats"] = s.GetResponseStats("")
 	_, errs["GetFormsWithStatus"] = s.GetFormsWithStatus("")
-	_, _, _, _, _, errs["GetFormStats"] = s.GetFormStats("")
 	errs["AddPendingTask"] = s.AddPendingTask(&PendingTask{})
 	_, errs["GetPendingTasks"] = s.GetPendingTasks("", "", "")
 	_, errs["GetPendingTaskByID"] = s.GetPendingTaskByID(1, "")
@@ -537,7 +532,6 @@ func TestClosedStoreReturnsErrors(t *testing.T) {
 	_, errs["GetPipelineStats"] = s.GetPipelineStats("")
 	_, errs["LatestRequests"] = s.LatestRequests("")
 	_, _, errs["QueryBrokerResponses"] = s.QueryBrokerResponses("", ResponseQuery{Limit: 10})
-	_, errs["MatchingResponseIDs"] = s.MatchingResponseIDs("", "x")
 	_, errs["GetActionItems"] = s.GetActionItems("")
 	errs["OverridePipelineStatus"] = s.OverridePipelineStatus("", "x", PipelineConfirmed)
 	errs["CreateBatchApproval"] = s.CreateBatchApproval(BatchApproval{PlanID: "p", ExpiresAt: now})

@@ -168,23 +168,3 @@ func (s *Store) QueryBrokerResponses(profileID string, q ResponseQuery) ([]Broke
 	rows, err := s.queryBrokerResponses(`SELECT `+brokerResponseCols+` FROM broker_responses WHERE `+where+` ORDER BY received_at DESC, id DESC LIMIT ? OFFSET ?`, append(args, q.Limit, q.Offset)...)
 	return rows, total, err
 }
-
-// MatchingResponseIDs lets action searches include a form/review's underlying
-// email text without loading every body into the web response.
-func (s *Store) MatchingResponseIDs(profileID, search string) (map[int64]bool, error) {
-	where, args := responseWhere(profileID, ResponseQuery{Search: search})
-	rows, err := s.query(`SELECT id FROM broker_responses WHERE `+where, args...)
-	if err != nil {
-		return nil, err
-	}
-	defer func() { _ = rows.Close() }()
-	ids := make(map[int64]bool)
-	for rows.Next() {
-		var id int64
-		if err := rows.Scan(&id); err != nil {
-			return nil, err
-		}
-		ids[id] = true
-	}
-	return ids, rows.Err()
-}

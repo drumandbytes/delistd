@@ -184,26 +184,3 @@ func formStatus(stage PipelineStatus, taskStatus string, taskID int64) string {
 	}
 	return "pending"
 }
-
-// GetFormStats counts a profile's forms by status.
-func (s *Store) GetFormStats(profileID string) (pending, filled, captcha, failed, skipped int, err error) {
-	forms, err := s.GetFormsWithStatus(profileID)
-	if err != nil {
-		return 0, 0, 0, 0, 0, err
-	}
-	for _, f := range forms {
-		switch f.Status {
-		case "pending":
-			pending++
-		case "filled":
-			filled++
-		case "captcha":
-			captcha++
-		case "failed":
-			failed++
-		case "skipped":
-			skipped++
-		}
-	}
-	return
-}
