@@ -22,26 +22,56 @@
     </div>
 
     <div class="gap-6 grid grid-cols-1 lg:grid-cols-3">
-        <div class="card lg:col-span-2 p-6">
-            <h2 class="font-display font-semibold mb-4 text-lg text-primary">Email</h2>
-            <dl class="mb-6 space-y-3">
-                <div>
-                    <dt class="note-xs">From</dt>
-                    <dd class="text-primary text-sm">{{.Response.EmailFrom}}</dd>
-                </div>
-                <div>
-                    <dt class="note-xs">Subject</dt>
-                    <dd class="text-primary text-sm">{{.Response.EmailSubject}}</dd>
-                </div>
-                <div>
-                    <dt class="note-xs">Received</dt>
-                    <dd class="text-primary text-sm">{{.Response.ReceivedAt.Format "Jan 2, 2006 3:04 PM"}}</dd>
-                </div>
-            </dl>
-            {{if .Response.EmailBody}}
-            <div class="bg-elevated break-words p-4 rounded-lg text-secondary text-sm whitespace-pre-wrap">{{.Response.EmailBody}}</div>
-            {{else}}
-            <p class="note">Email body unavailable. Review the message in your inbox.</p>
+        <div class="lg:col-span-2 space-y-6">
+            <div class="card p-6">
+                <h2 class="font-display font-semibold mb-4 text-lg text-primary">Email</h2>
+                <dl class="mb-6 space-y-3">
+                    <div>
+                        <dt class="note-xs">From</dt>
+                        <dd class="text-primary text-sm">{{.Response.EmailFrom}}</dd>
+                    </div>
+                    <div>
+                        <dt class="note-xs">Subject</dt>
+                        <dd class="text-primary text-sm">{{.Response.EmailSubject}}</dd>
+                    </div>
+                    <div>
+                        <dt class="note-xs">Received</dt>
+                        <dd class="text-primary text-sm">{{.Response.ReceivedAt.Format "Jan 2, 2006 3:04 PM"}}</dd>
+                    </div>
+                </dl>
+                {{if .Response.EmailBody}}
+                <div class="bg-elevated break-words p-4 rounded-lg text-secondary text-sm whitespace-pre-wrap">{{.Response.EmailBody}}</div>
+                {{else}}
+                <p class="note">Email body unavailable. Review the message in your inbox.</p>
+                {{end}}
+            </div>
+            {{if .Response.AsksIDDoc}}
+            <div class="card p-6">
+                <h2 class="font-display font-semibold mb-2 text-lg text-primary">Decline to send an ID document</h2>
+                <p class="mb-4 note">This broker asks for an identity document. This letter declines and asks for a check that needs less data, such as a confirmation link. Read the broker's reply first: it may ask for more proof if it has reasonable doubts about who you are.</p>
+                {{if .RefusalError}}<div class="alert alert-error mb-4"><p class="text-sm">{{.RefusalError}}</p></div>{{end}}
+                {{if .RefusalBlocked}}
+                <div class="alert alert-info"><p class="text-sm">{{.RefusalBlocked}}</p></div>
+                {{else}}
+                {{if .RefusalDraft.Unverified}}<div class="alert alert-warning mb-4"><p class="text-sm">The sender of this reply could not be verified, so it may not come from the broker. Check it before you send.</p></div>{{end}}
+                <dl class="mb-3 text-sm">
+                    <div class="cluster"><dt class="text-muted w-16">To</dt><dd class="text-primary break-words">{{.RefusalDraft.To}}</dd></div>
+                    <div class="cluster"><dt class="text-muted w-16">From</dt><dd class="text-primary break-words">{{.RefusalFrom}}</dd></div>
+                    <div class="cluster"><dt class="text-muted w-16">Subject</dt><dd class="text-primary break-words">{{.RefusalDraft.Subject}}</dd></div>
+                </dl>
+                <pre class="bg-elevated border break-words mb-4 p-4 rounded-lg text-sm whitespace-pre-wrap">{{.RefusalDraft.Body}}</pre>
+                {{if .RefusalDraft.Sent}}
+                <div class="alert alert-success"><p class="text-sm">Already sent to {{.RefusalDraft.To}} for this request.</p></div>
+                {{else if .RefusalManual}}
+                <p class="note">Sending is off (no sending account, or send mode is manual). Copy this into your mail app.</p>
+                {{else}}
+                <form method="POST" action="/pipeline/responses/{{.Response.ID}}/refuse-id">
+                    {{.CSRFField}}
+                    <button type="submit" class="btn btn-primary w-full">Send to {{.RefusalDraft.To}}</button>
+                </form>
+                {{end}}
+                {{end}}
+            </div>
             {{end}}
         </div>
 

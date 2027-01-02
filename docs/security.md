@@ -16,7 +16,7 @@ There is no account, sync or telemetry. The project never receives anything. The
 
 ### What each company receives
 
-The letter carries your name, email address and the date, and each of these when your profile has it: other names, other email addresses, phone numbers, street address, city, state or province, postal code, country, previous addresses and date of birth. Only the Turkish KVKK letter also carries a national ID or passport number and nationality. Advertising IDs are never part of a request. With `options.minimal_details: true` the letter carries only your name, email address and country. A follow-up letter carries your names, email addresses and country.
+The letter carries your name, email address and the date, and each of these when your profile has it: other names, other email addresses, phone numbers, street address, city, state or province, postal code, country, previous addresses and date of birth. Only the Turkish KVKK letter also carries a national ID or passport number and nationality. Advertising IDs are never part of a request. With `options.minimal_details: true` the letter carries only your name, email address and country. A follow-up letter carries your names, email addresses and country. The letter that declines to send an identity document carries your name, email address and the date of your request.
 
 ## Verify a download
 

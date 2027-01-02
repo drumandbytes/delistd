@@ -303,12 +303,20 @@ func (s *Server) getPipelineStats(profileID string) PipelineStats {
 }
 
 func (s *Server) handleResponseReview(w http.ResponseWriter, r *http.Request) {
-	s.responsePage(w, r, r.URL.Query().Get("label"), "")
+	s.responsePage(w, r, reviewPage{label: r.URL.Query().Get("label")})
+}
+
+// reviewPage is what the page of one reply shows besides the reply.
+type reviewPage struct {
+	label        string // the device picked for the advertising-ID letter
+	adIDError    string // why its send failed
+	refusalError string // why the send of the ID refusal failed
 }
 
 // responsePage renders one stored reply. When the broker asked for an
-// advertising ID it also shows the reply that would answer it (see adidreply).
-func (s *Server) responsePage(w http.ResponseWriter, r *http.Request, label, adIDError string) {
+// advertising ID or an identity document it also shows the letter that would
+// answer it (see adidreply and idrefusal).
+func (s *Server) responsePage(w http.ResponseWriter, r *http.Request, p reviewPage) {
 	id, ok := urlID(r, "responseID")
 	if !ok {
 		http.Error(w, "Response not found", http.StatusNotFound)
@@ -329,7 +337,10 @@ func (s *Server) responsePage(w http.ResponseWriter, r *http.Request, label, adI
 		data["HeldText"] = history.HeldText(response.HeldReason)
 	}
 	if response.AsksAdID {
-		s.addAdIDDraft(data, store, np, response, label, adIDError)
+		s.addAdIDDraft(data, store, np, response, p.label, p.adIDError)
+	}
+	if response.AsksIDDoc {
+		s.addRefusalDraft(data, store, np, response, p.refusalError)
 	}
 	s.renderWithCSRF(w, r, "response-review.html", data)
 }

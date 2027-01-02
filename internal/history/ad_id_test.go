@@ -8,7 +8,7 @@ import (
 	"time"
 )
 
-func TestSetBrokerResponseAsksAdIDIsProfileScoped(t *testing.T) {
+func TestSetBrokerResponseAsksIsProfileScoped(t *testing.T) {
 	s := newTestStore(t)
 	r := BrokerResponse{ProfileID: "a", BrokerID: "acme", BrokerName: "Acme", ResponseType: "other", ReceivedAt: time.Now()}
 	if err := s.AddBrokerResponse(&r); err != nil {
@@ -20,24 +20,27 @@ func TestSetBrokerResponseAsksAdIDIsProfileScoped(t *testing.T) {
 		if err != nil || got == nil {
 			t.Fatalf("lookup: %v %v", got, err)
 		}
+		if got.AsksAdID != got.AsksIDDoc {
+			t.Fatalf("the flags differ: %+v", got)
+		}
 		return got.AsksAdID
 	}
 	if asks("a") {
 		t.Fatal("must start false")
 	}
-	if err := s.SetBrokerResponseAsksAdID(r.ID, "b", true); err != nil {
+	if err := s.SetBrokerResponseAsks(r.ID, "b", true, true); err != nil {
 		t.Fatal(err)
 	}
 	if asks("a") {
 		t.Error("another profile's call changed the reply")
 	}
-	if err := s.SetBrokerResponseAsksAdID(r.ID, "a", true); err != nil {
+	if err := s.SetBrokerResponseAsks(r.ID, "a", true, true); err != nil {
 		t.Fatal(err)
 	}
 	if !asks("a") {
 		t.Error("asks_ad_id not set")
 	}
-	if err := s.SetBrokerResponseAsksAdID(r.ID, "a", false); err != nil {
+	if err := s.SetBrokerResponseAsks(r.ID, "a", false, false); err != nil {
 		t.Fatal(err)
 	}
 	if asks("a") {

@@ -18,7 +18,9 @@ Phrases are `pattern` values (`pattern.go`), not bare regexps: each carries word
 
 `classifier_adid.go` sets `ClassifiedResponse.AsksForAdID` (stored as `broker_responses.asks_ad_id`) when the broker's own text, with the quoted request cut off by `noDataReplyText`, asks for a MAID/IDFA/AAID or names an advertising identifier. It is a flag, not a `ResponseType`: the reply keeps its type, and `internal/adidreply` does the answering. The acronyms match case-sensitively ("maid" is a word); the spelled-out phrases cover the languages with classifier rules, and any other language falls back on the acronyms.
 
-A profile's `advertising_ids` is read only by `adidreply`: keep it out of `template.EmailData`, the form autofill, the evidence export and the MCP tools, and keep the recipient guard (`adidreply.Recipient`: the broker's listed address or one on its own domain, never a no-reply, never a free-mail provider) and the claim-before-send row in `adid_replies` (one send per profile, broker and ID; only a hash of the ID is stored).
+`classifier_iddoc.go` sets `AsksForIDDoc` (`broker_responses.asks_id_doc`) the same way when one sentence names an identity document and asks for it, and does not say that none is wanted; `internal/idrefusal` answers it. "Verify your identity" alone is not enough, since that is often only a link to click. `TestAsksForIDDocLanguages` holds a demand and a "none needed" sentence for every language of the letter.
+
+A profile's `advertising_ids` is read only by `adidreply`: keep it out of `template.EmailData`, the form autofill, the evidence export and the MCP tools, and keep the recipient guard (`replymail.Recipient`, shared with `idrefusal`: the broker's listed address or one on its own domain, never a no-reply, never a free-mail provider) and the claim-before-send row in `adid_replies` (one send per profile, broker and ID; only a hash of the ID is stored). `id_refusals` is the same kind of row for the ID refusal: one per profile, broker and request.
 
 ## History store
 

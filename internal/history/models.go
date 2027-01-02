@@ -96,6 +96,7 @@ type BrokerResponse struct {
 	HeldReason   string // Held*: why an Unverified reply's sender was not vouched for; empty when unknown
 	Reviewed     bool   // a person marked it reviewed: its status was applied, and a rescan leaves it alone
 	AsksAdID     bool   // the broker's own text asks for a mobile advertising ID
+	AsksIDDoc    bool   // the broker's own text asks for an identity document
 	ReceivedAt   time.Time
 	ProcessedAt  time.Time
 	CreatedAt    time.Time

@@ -5,7 +5,6 @@ package web
 
 import (
 	"context"
-	"github.com/go-chi/chi/v5"
 	"net/http"
 	"time"
 
@@ -13,6 +12,7 @@ import (
 	"github.com/drumandbytes/delistd/internal/config"
 	"github.com/drumandbytes/delistd/internal/email"
 	"github.com/drumandbytes/delistd/internal/history"
+	"github.com/go-chi/chi/v5"
 )
 
 // addAdIDDraft fills the review page's "reply with advertising ID" section:
@@ -68,27 +68,27 @@ func (s *Server) handleAdIDReply(w http.ResponseWriter, r *http.Request) {
 	}
 	b := s.brokers().FindByID(resp.BrokerID)
 	if b == nil {
-		s.responsePage(w, r, label, "This broker is no longer in the broker list.")
+		s.responsePage(w, r, reviewPage{label: label, adIDError: "This broker is no longer in the broker list."})
 		return
 	}
 	d, err := adidreply.Plan(store, np, resp, b.For(np.Country), label)
 	if err != nil {
-		s.responsePage(w, r, label, err.Error())
+		s.responsePage(w, r, reviewPage{label: label, adIDError: err.Error()})
 		return
 	}
 	if d.Sent {
-		s.responsePage(w, r, label, history.ErrAdIDReplySent.Error())
+		s.responsePage(w, r, reviewPage{label: label, adIDError: history.ErrAdIDReplySent.Error()})
 		return
 	}
 	if cfg.IsManualSend() || !cfg.EmailForProfile(np).Configured() {
-		s.responsePage(w, r, label, "No sending account is set up (or send mode is manual): send this from your mail app.")
+		s.responsePage(w, r, reviewPage{label: label, adIDError: "No sending account is set up (or send mode is manual): send this from your mail app."})
 		return
 	}
 	ctx, cancel := context.WithTimeout(r.Context(), 30*time.Second)
 	defer cancel()
 	from := cfg.EmailForProfile(np)
 	if _, err := adidreply.Send(ctx, cfg, store, email.NewSMTPSender(from.SMTP, from.From), np, d); err != nil {
-		s.responsePage(w, r, label, err.Error())
+		s.responsePage(w, r, reviewPage{label: label, adIDError: err.Error()})
 		return
 	}
 	http.Redirect(w, r, "/pipeline/responses/"+chi.URLParam(r, "responseID"), http.StatusSeeOther)

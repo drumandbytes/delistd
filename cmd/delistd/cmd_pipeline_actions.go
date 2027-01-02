@@ -44,7 +44,7 @@ func parseID(s, what string) (int64, error) {
 
 // pipelineActionCmds are the web UI's Action Needed page and reply review, as commands.
 func pipelineActionCmds() []*cobra.Command {
-	return []*cobra.Command{pipelineRequestsCmd(), pipelineRepliesCmd(), pipelineReviewCmd(), pipelineReplyAdIDCmd(), pipelineTasksCmd(), pipelineTaskCmd(), pipelineFormCmd()}
+	return []*cobra.Command{pipelineRequestsCmd(), pipelineRepliesCmd(), pipelineReviewCmd(), pipelineReplyAdIDCmd(), pipelineRefuseIDCmd(), pipelineTasksCmd(), pipelineTaskCmd(), pipelineFormCmd()}
 }
 
 func pipelineRepliesCmd() *cobra.Command {
@@ -81,6 +81,9 @@ you: unverified senders and low-confidence classifications.`,
 					}
 					if r.AsksAdID {
 						flag += "  [asks for an advertising ID]"
+					}
+					if r.AsksIDDoc {
+						flag += "  [asks for an ID document]"
 					}
 					fmt.Printf("#%-5d %-26s %-22s %s%s\n", r.ID, r.BrokerName, r.ResponseType, r.ReceivedAt.Format("2006-01-02"), flag)
 					if r.EmailSubject != "" {

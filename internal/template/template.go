@@ -80,7 +80,38 @@ func init() {
 // localizable reports whether name has per-language variants, named
 // "<name>.<lang>" (gdpr.de). A broker's Language picks one; without a match the
 // English original is used.
-func localizable(name string) bool { return name == "gdpr" || name == "gdpr"+history.FollowUpSuffix }
+func localizable(name string) bool {
+	return name == "gdpr" || name == "gdpr"+history.FollowUpSuffix || name == "gdpr"+idRefusalSuffix
+}
+
+// idRefusalSuffix marks the letter that declines to send an identity document:
+// "gdpr-idrefusal", "gdpr-idrefusal.de".
+const idRefusalSuffix = "-idrefusal"
+
+// IDRefusalName is the refusal letter for an original request's template
+// ("gdpr.de" and "ai-provider" give "gdpr-idrefusal"); "" when its law has none.
+func IDRefusalName(original string) string {
+	base, _, _ := strings.Cut(original, ".")
+	if base == AIProviderName {
+		base = "gdpr"
+	}
+	name := base + idRefusalSuffix
+	if _, err := fs.Stat(embeddedTemplates, "templates/"+name+".tmpl"); err != nil {
+		return ""
+	}
+	return name
+}
+
+// RenderIDRefusal fills a refusal letter (IDRefusalName) that refers to the
+// request sent at original. options.english_copy counts it as a follow-up.
+func (e *Engine) RenderIDRefusal(name string, profile config.Profile, b broker.Broker, original time.Time) (*Email, error) {
+	return e.render(name, profile, b, time.Now(), original, e.Minimal())
+}
+
+func refersBack(name string) bool {
+	base, _, _ := strings.Cut(name, ".")
+	return history.IsFollowUp(name) || strings.HasSuffix(base, idRefusalSuffix)
+}
 
 // FollowUpName is the follow-up letter for an original request's template
 // ("gdpr", "gdpr.de" and "ukgdpr" give "gdpr-followup", "gdpr-followup",
@@ -385,7 +416,7 @@ func (e *Engine) render(name string, profile config.Profile, b broker.Broker, at
 	}
 	e.mu.RLock()
 	want := e.copyRemoval
-	if history.IsFollowUp(base) {
+	if refersBack(base) {
 		want = e.copyFollowUp
 	}
 	e.mu.RUnlock()
@@ -414,7 +445,7 @@ func (e *Engine) renderOne(name string, profile config.Profile, b broker.Broker,
 	if !ok {
 		return nil, fmt.Errorf("unknown template: %s", name)
 	}
-	if history.IsFollowUp(name) && original.IsZero() {
+	if refersBack(name) && original.IsZero() {
 		return nil, fmt.Errorf("template %s needs the date of the original request", name)
 	}
 

@@ -50,7 +50,7 @@ SQLite 기록에 있습니다. *브로커 자체*에 관한 사실만 `data/brok
 | "저희는 데이터 브로커가 아닙니다" / "B2B 전용, 범위 밖" | `rejected` | 개인정보 처리방침을 확인하세요. 자사 고객 외에 개인 데이터가 없는 경우: `data/brokers.yaml`에서 항목을 제거한 뒤 최소 개수 기준(아래)을 확인. 업무상 역할의 개인 정보만 보유한 경우: `b2b: true`를 설정하고 날짜가 있는 메모를 추가하세요. B2B 기업이 목록에서 빼 달라고 요청한 경우: 제거하고 [broker-leads.md](broker-leads.md#removed-at-the-companys-request)에 기록하세요 |
 | "이메일로는 처리하지 않습니다 - 웹 양식 / 포털을 이용하세요" | `form_required` | `email: ""`로 설정하고, `opt_out_url`을 그들이 지정한 양식으로 설정/갱신하고, 날짜가 있는 `notes:` 줄을 추가 |
 | "X 국가의 데이터만 보유합니다. 다른 곳에서의 요청은 보내지 마세요" | - | `countries: [XX]`(ISO 코드)를 설정하고 날짜가 있는 `notes:` 줄을 추가. 삭제를 요청하면 대신 항목을 제거 |
-| 정부 발급 신분증 없이는 처리하지 않음 | - | `category: requires-id`로 설정하고 날짜가 있는 `notes:` 줄을 추가(사용자는 이 카테고리를 일괄 제외함) |
+| 정부 발급 신분증 없이는 처리하지 않음 | - | 먼저 `delistd pipeline refuse-id <id> --send`(으)로 거부하세요(GDPR 및 UK GDPR 요청). 계속 요구하면: `category: requires-id`로 설정하고 날짜가 있는 `notes:` 줄을 추가(사용자는 이 카테고리를 일괄 제외함) |
 | 클릭할 확인 / 신원 링크 | `confirmation_required` | 클릭(또는 `delistd confirm` 실행): 데이터 변경 없음. `confirm`은 브로커 자체 도메인의 `https` 링크만 엽니다 |
 | "모바일 광고 ID만 보유합니다. MAID / IDFA / AAID를 보내 주세요" | 모두(유형이 아니라 표시) | "광고 ID를 요청함"으로 표시됩니다. `delistd pipeline reply-adid <id> [--label phone] --send` 또는 검토 페이지의 "광고 ID로 답장" 상자로 답하세요. ID는 프로필의 `advertising_ids`에서 가져오며 브로커 자체 주소로 한 번만 전송됩니다. 요청 템플릿이나 `notes:`에는 절대 넣지 마세요. 이전에 저장된 답장은 `delistd monitor --reclassify` 후에 표시가 붙습니다 |
 | 반송 / 죽은 주소 | `bounced` | `delistd bounces mark <id>`, 또는 직접 `email: ""` + 날짜가 있는 메모. 반송 때문에 실제 브로커를 삭제하지 마세요. `internal/broker/broker.go`의 `MarkEmailUnreachable`은 나중에 유효한 주소가 생길 때를 위해 기록을 남기려고 존재합니다 |

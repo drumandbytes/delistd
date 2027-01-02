@@ -134,6 +134,7 @@ func classify(email *Email) (ClassifiedResponse, points) {
 	// the broker's own words, without the request it quotes
 	reply := noDataReplyText(emailBody(email))
 	res.AsksForAdID = asksForAdID(email.Subject, reply)
+	res.AsksForIDDoc = asksForIDDoc(reply)
 
 	if anyPattern(testEmailPatterns, subject) || anyPattern(testEmailPatterns, content) {
 		res.Type, res.Confidence = ResponseSuccess, 1.0

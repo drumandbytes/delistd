@@ -11,16 +11,15 @@ Fetch an opt-out form without cookies or personal data and list the fields the p
 - If the form needs an ID, point at the existing `requires-id` category and the written-request route.
 - Size: medium. Approved in principle, not started.
 
-## 2. Answer the broker's reply, with a refusal ladder
+## 2. The rest of the refusal ladder
 
-Delistd classifies replies (`rejected`, `form_required`, "wants ID", "wants details") but writes nothing back, except `adidreply` for ad-ID requests. The follow-up letter (`options.followup`) is for silence only.
+`pipeline refuse-id` answers a broker that demands an identity document. Still missing: a letter that declines extra details, one that asks for a written route when a form demands an ID, and, on a second refusal, one final notice with a short deadline before the existing `complaint`.
 
-Proposal: one drafted answer per reply type (declines to send ID, declines extra details, asks for a written route when a form demands ID), then, on a second refusal, one final notice with a short deadline, then the existing `complaint`.
-
-- Reuse the `adidreply` pattern: recipient guard (the broker's listed address or its own domain, never no-reply or free mail), claim-before-send row, one send per request and reply type.
-- Draft only; never auto-send ([AGENTS.md](../AGENTS.md) safety rules).
+- Reuse `internal/replymail` (recipient guard, claim before send, one send per request) and the shared CLI flow in `cmd/delistd/reply_letter.go`.
+- A person sends each letter; never automatically ([AGENTS.md](../AGENTS.md) safety rules).
 - The legal deadline is one month (GDPR Art. 12(3)); a shorter final-notice date is a courtesy and the letter must say so.
-- Cost is mostly translation: roughly three new letters in every language the follow-up exists in, plus golden-test updates.
+- "Wants more details" has no flag or reply type yet, so it needs detection in every language first.
+- Cost is mostly translation: each letter in every language the follow-up exists in.
 - A broken form or an expired verification link is the same ladder entered from the form side; fold it in rather than building separate commands.
 
 ## 3. Per-broker reply addresses (plus-addressing)

@@ -21,7 +21,7 @@ Steps:
    - none for `success`, `no_data_held`, `confirmation_required` (tell the user to click or run `delistd confirm` themselves);
    - `form_required`: `email: ""`, set `opt_out_url`, dated note;
    - country only: `countries: [XX]` plus dated note;
-   - ID required: `category: requires-id` plus note;
+   - ID required: suggest the user declines with `delistd pipeline refuse-id <id>` first (they send it, not you); if the broker insists, `category: requires-id` plus note;
    - bounce: `delistd bounces mark <id>` is a user action on their history; in the repo set `email: ""` plus note; never delete a real broker over a bounce;
    - not a broker / statutory exemption: remove the entry or `email: ""` with the basis in the note, per the table.
    Notes read `'<summary> (YYYY-MM-DD): <detail>'`; append to an existing note.
