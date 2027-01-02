@@ -52,7 +52,7 @@ The risks in full are in [docs/ai-assistants.md](docs/ai-assistants.md#risks).
 ## Conventions
 
 - **Commits**: Conventional Commits with a scope: `feat(brokers):`, `fix(site):`, `fix(audit):`, `chore(ci):`, `docs:`. [release-please](.release-please-manifest.json) reads them to bump the version and write `CHANGELOG.md`; an unscoped or non-conventional message just won't appear in the changelog. No `Co-Authored-By` / attribution trailers.
-- **Branches & PRs**: work on a branch, open a PR, rebase-merge (every commit lands, so each must be a Conventional Commit; the `commit-lint` job checks them). `main` stays releasable; patch-level release PRs auto-merge.
+- **Branches & PRs**: work on a branch, open a PR, rebase-merge (every commit lands, so each must be a Conventional Commit; the `commit-lint` job checks them). `main` stays releasable; the maintainer merges every release PR, and only Dependabot PRs auto-merge.
 - **Go code**: conventions and the gotchas per area (sending, the reply classifier, the history store and profile scoping, the web server, browser automation) are in [docs/code-patterns.md](docs/code-patterns.md); read the matching section before touching one. The web UI's CSS rules (no inline styles, no toolchain, class tests) are in [docs/architecture.md](docs/architecture.md#web-ui-static-assets).
 
 ## Translations
