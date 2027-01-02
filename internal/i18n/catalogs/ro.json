@@ -1110,5 +1110,6 @@
  "Please enter a valid email address": "Introduceți o adresă de e-mail validă",
  "That doesn't look like an email address": "Aceasta nu pare a fi o adresă de e-mail",
  "Use a full http(s):// address": "Folosiți o adresă http(s):// completă",
- "{} bounce(s) were ignored: no address could be read, the address isn't in the broker list, or Delistd never emailed it.": "Mesaje returnate ignorate: {}. Nu s-a putut citi nicio adresă, adresa nu este în lista de brokeri sau Delistd nu i-a trimis niciodată un e-mail."
+ "{} bounce(s) were ignored: no address could be read, the address isn't in the broker list, or Delistd never emailed it.": "Mesaje returnate ignorate: {}. Nu s-a putut citi nicio adresă, adresa nu este în lista de brokeri sau Delistd nu i-a trimis niciodată un e-mail.",
+ "Follow-up letter": "Scrisoare de revenire"
 }

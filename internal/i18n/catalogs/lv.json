@@ -1110,5 +1110,6 @@
  "Please enter a valid email address": "Lūdzu, ievadiet derīgu e-pasta adresi",
  "That doesn't look like an email address": "Tas neizskatās pēc e-pasta adreses",
  "Use a full http(s):// address": "Izmantojiet pilnu http(s):// adresi",
- "{} bounce(s) were ignored: no address could be read, the address isn't in the broker list, or Delistd never emailed it.": "Ignorēti atlēkušie e-pasti: {}. Nevarēja nolasīt adresi, adreses nav brokeru sarakstā, vai Delistd tai nekad nav sūtījis e-pastu."
+ "{} bounce(s) were ignored: no address could be read, the address isn't in the broker list, or Delistd never emailed it.": "Ignorēti atlēkušie e-pasti: {}. Nevarēja nolasīt adresi, adreses nav brokeru sarakstā, vai Delistd tai nekad nav sūtījis e-pastu.",
+ "Follow-up letter": "Atgādinājuma vēstule"
 }

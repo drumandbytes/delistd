@@ -1110,5 +1110,6 @@
  "Please enter a valid email address": "Sláðu inn gilt netfang",
  "That doesn't look like an email address": "Þetta lítur ekki út eins og netfang",
  "Use a full http(s):// address": "Notaðu fulla http(s)://-slóð",
- "{} bounce(s) were ignored: no address could be read, the address isn't in the broker list, or Delistd never emailed it.": "{} tilkynning(ar) um óskilaðan póst voru hunsaðar: ekki tókst að lesa netfang, netfangið er ekki á lista gagnamiðlara eða Delistd hefur aldrei sent póst á það."
+ "{} bounce(s) were ignored: no address could be read, the address isn't in the broker list, or Delistd never emailed it.": "{} tilkynning(ar) um óskilaðan póst voru hunsaðar: ekki tókst að lesa netfang, netfangið er ekki á lista gagnamiðlara eða Delistd hefur aldrei sent póst á það.",
+ "Follow-up letter": "Ítrekunarbréf"
 }

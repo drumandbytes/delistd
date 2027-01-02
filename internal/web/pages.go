@@ -123,6 +123,7 @@ func (s *Server) handleBrokers(w http.ResponseWriter, r *http.Request) {
 		"Reachable":      reachable(all),
 		"CountryHidden":  hidden,
 		"Country":        country,
+		"Lang":           requestLang(r),
 		"ManualMode":     cfg != nil && cfg.IsManualSend(),
 		"HasFailed":      len(s.listBrokers(profileID, brokerQuery{Status: "failed"})) > 0,
 		"OutsideRegions": outsideRegions(cfg, s.activeProfile(r).Country),

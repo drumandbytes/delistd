@@ -1110,5 +1110,6 @@
  "Please enter a valid email address": "Εισαγάγετε μια έγκυρη διεύθυνση email",
  "That doesn't look like an email address": "Αυτό δεν μοιάζει με διεύθυνση email",
  "Use a full http(s):// address": "Χρησιμοποιήστε πλήρη διεύθυνση http(s)://",
- "{} bounce(s) were ignored: no address could be read, the address isn't in the broker list, or Delistd never emailed it.": "Αγνοήθηκαν {} μηνύματα που επιστράφηκαν: δεν ήταν δυνατή η ανάγνωση διεύθυνσης, η διεύθυνση δεν υπάρχει στη λίστα μεσιτών ή το Delistd δεν της έστειλε ποτέ email."
+ "{} bounce(s) were ignored: no address could be read, the address isn't in the broker list, or Delistd never emailed it.": "Αγνοήθηκαν {} μηνύματα που επιστράφηκαν: δεν ήταν δυνατή η ανάγνωση διεύθυνσης, η διεύθυνση δεν υπάρχει στη λίστα μεσιτών ή το Delistd δεν της έστειλε ποτέ email.",
+ "Follow-up letter": "Επιστολή υπενθύμισης"
 }

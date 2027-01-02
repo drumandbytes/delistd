@@ -1110,5 +1110,6 @@
  "Please enter a valid email address": "Sila masukkan alamat e-mel yang sah",
  "That doesn't look like an email address": "Itu tidak kelihatan seperti alamat e-mel",
  "Use a full http(s):// address": "Gunakan alamat http(s):// yang penuh",
- "{} bounce(s) were ignored: no address could be read, the address isn't in the broker list, or Delistd never emailed it.": "{} e-mel melantun diabaikan: tiada alamat dapat dibaca, alamat tiada dalam senarai broker, atau Delistd tidak pernah menghantar e-mel kepadanya."
+ "{} bounce(s) were ignored: no address could be read, the address isn't in the broker list, or Delistd never emailed it.": "{} e-mel melantun diabaikan: tiada alamat dapat dibaca, alamat tiada dalam senarai broker, atau Delistd tidak pernah menghantar e-mel kepadanya.",
+ "Follow-up letter": "Surat susulan"
 }

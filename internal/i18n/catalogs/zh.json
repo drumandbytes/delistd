@@ -1110,5 +1110,6 @@
  "Please enter a valid email address": "请输入有效的邮箱地址",
  "That doesn't look like an email address": "这看起来不像邮箱地址",
  "Use a full http(s):// address": "请使用完整的 http(s):// 地址",
- "{} bounce(s) were ignored: no address could be read, the address isn't in the broker list, or Delistd never emailed it.": "已忽略 {} 封退信：无法读取地址、地址不在经纪商列表中，或 Delistd 从未向其发送过邮件。"
+ "{} bounce(s) were ignored: no address could be read, the address isn't in the broker list, or Delistd never emailed it.": "已忽略 {} 封退信：无法读取地址、地址不在经纪商列表中，或 Delistd 从未向其发送过邮件。",
+ "Follow-up letter": "跟进函"
 }

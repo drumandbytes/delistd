@@ -1110,5 +1110,6 @@
  "Please enter a valid email address": "Lütfen geçerli bir e-posta adresi girin",
  "That doesn't look like an email address": "Bu bir e-posta adresine benzemiyor",
  "Use a full http(s):// address": "Tam bir http(s):// adresi kullanın",
- "{} bounce(s) were ignored: no address could be read, the address isn't in the broker list, or Delistd never emailed it.": "{} geri dönen e-posta yok sayıldı: adres okunamadı, adres aracı listesinde yok ya da Delistd bu adrese hiç e-posta göndermedi."
+ "{} bounce(s) were ignored: no address could be read, the address isn't in the broker list, or Delistd never emailed it.": "{} geri dönen e-posta yok sayıldı: adres okunamadı, adres aracı listesinde yok ya da Delistd bu adrese hiç e-posta göndermedi.",
+ "Follow-up letter": "Takip mektubu"
 }

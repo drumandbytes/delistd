@@ -1110,5 +1110,6 @@
  "Please enter a valid email address": "Įveskite galiojantį el. pašto adresą",
  "That doesn't look like an email address": "Tai nepanašu į el. pašto adresą",
  "Use a full http(s):// address": "Naudokite visą http(s):// adresą",
- "{} bounce(s) were ignored: no address could be read, the address isn't in the broker list, or Delistd never emailed it.": "Nepaisyta grįžusių laiškų: {}. Nepavyko nuskaityti adreso, adreso nėra tarpininkų sąraše arba „Delistd“ niekada nesiuntė jam laiško."
+ "{} bounce(s) were ignored: no address could be read, the address isn't in the broker list, or Delistd never emailed it.": "Nepaisyta grįžusių laiškų: {}. Nepavyko nuskaityti adreso, adreso nėra tarpininkų sąraše arba „Delistd“ niekada nesiuntė jam laiško.",
+ "Follow-up letter": "Priminimo laiškas"
 }

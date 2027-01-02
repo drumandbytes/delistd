@@ -1110,5 +1110,6 @@
  "Please enter a valid email address": "Kérjük, érvényes e-mail-címet adjon meg",
  "That doesn't look like an email address": "Ez nem tűnik e-mail-címnek",
  "Use a full http(s):// address": "Teljes http(s):// címet adjon meg",
- "{} bounce(s) were ignored: no address could be read, the address isn't in the broker list, or Delistd never emailed it.": "{} visszapattanó levél figyelmen kívül maradt: nem sikerült címet kiolvasni, a cím nincs az adatkereskedők listáján, vagy a Delistd soha nem küldött rá e-mailt."
+ "{} bounce(s) were ignored: no address could be read, the address isn't in the broker list, or Delistd never emailed it.": "{} visszapattanó levél figyelmen kívül maradt: nem sikerült címet kiolvasni, a cím nincs az adatkereskedők listáján, vagy a Delistd soha nem küldött rá e-mailt.",
+ "Follow-up letter": "Emlékeztető levél"
 }

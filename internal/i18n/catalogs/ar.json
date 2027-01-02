@@ -1110,5 +1110,6 @@
  "Please enter a valid email address": "يرجى إدخال عنوان بريد إلكتروني صالح",
  "That doesn't look like an email address": "لا يبدو هذا عنوان بريد إلكتروني",
  "Use a full http(s):// address": "استخدم عنوانًا كاملًا يبدأ بـ http(s)://",
- "{} bounce(s) were ignored: no address could be read, the address isn't in the broker list, or Delistd never emailed it.": "تم تجاهل {} من الرسائل المرتدة: تعذّرت قراءة أي عنوان، أو العنوان غير موجود في قائمة الوسطاء، أو لم يرسل Delistd إليه أي بريد قط."
+ "{} bounce(s) were ignored: no address could be read, the address isn't in the broker list, or Delistd never emailed it.": "تم تجاهل {} من الرسائل المرتدة: تعذّرت قراءة أي عنوان، أو العنوان غير موجود في قائمة الوسطاء، أو لم يرسل Delistd إليه أي بريد قط.",
+ "Follow-up letter": "رسالة متابعة"
 }

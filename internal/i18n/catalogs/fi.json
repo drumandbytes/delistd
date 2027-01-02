@@ -1110,5 +1110,6 @@
  "Please enter a valid email address": "Antakaa kelvollinen sähköpostiosoite",
  "That doesn't look like an email address": "Tämä ei näytä sähköpostiosoitteelta",
  "Use a full http(s):// address": "Käyttäkää täydellistä http(s)://-osoitetta",
- "{} bounce(s) were ignored: no address could be read, the address isn't in the broker list, or Delistd never emailed it.": "{} palautunutta viestiä ohitettiin: osoitetta ei voitu lukea, osoite ei ole tietovälittäjälistalla tai Delistd ei ole koskaan lähettänyt siihen sähköpostia."
+ "{} bounce(s) were ignored: no address could be read, the address isn't in the broker list, or Delistd never emailed it.": "{} palautunutta viestiä ohitettiin: osoitetta ei voitu lukea, osoite ei ole tietovälittäjälistalla tai Delistd ei ole koskaan lähettänyt siihen sähköpostia.",
+ "Follow-up letter": "Muistutuskirje"
 }

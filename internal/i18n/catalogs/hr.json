@@ -1110,5 +1110,6 @@
  "Please enter a valid email address": "Unesite valjanu adresu e-pošte",
  "That doesn't look like an email address": "To ne izgleda kao adresa e-pošte",
  "Use a full http(s):// address": "Upotrijebite potpunu adresu http(s)://",
- "{} bounce(s) were ignored: no address could be read, the address isn't in the broker list, or Delistd never emailed it.": "Zanemarene vraćene poruke: {}. Adresu nije bilo moguće pročitati, adresa nije na popisu posrednika ili joj Delistd nikada nije poslao e-poštu."
+ "{} bounce(s) were ignored: no address could be read, the address isn't in the broker list, or Delistd never emailed it.": "Zanemarene vraćene poruke: {}. Adresu nije bilo moguće pročitati, adresa nije na popisu posrednika ili joj Delistd nikada nije poslao e-poštu.",
+ "Follow-up letter": "Dopis s podsjetnikom"
 }

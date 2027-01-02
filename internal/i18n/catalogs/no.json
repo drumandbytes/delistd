@@ -1110,5 +1110,6 @@
  "Please enter a valid email address": "Skriv inn en gyldig e-postadresse",
  "That doesn't look like an email address": "Det ser ikke ut som en e-postadresse",
  "Use a full http(s):// address": "Bruk en fullstendig http(s)://-adresse",
- "{} bounce(s) were ignored: no address could be read, the address isn't in the broker list, or Delistd never emailed it.": "{} returnerte e-poster ble ignorert: ingen adresse kunne leses, adressen står ikke i datameglerlisten, eller Delistd har aldri sendt e-post til den."
+ "{} bounce(s) were ignored: no address could be read, the address isn't in the broker list, or Delistd never emailed it.": "{} returnerte e-poster ble ignorert: ingen adresse kunne leses, adressen står ikke i datameglerlisten, eller Delistd har aldri sendt e-post til den.",
+ "Follow-up letter": "Oppfølgingsbrev"
 }

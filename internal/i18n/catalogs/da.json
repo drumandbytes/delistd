@@ -1110,5 +1110,6 @@
  "Please enter a valid email address": "Indtast en gyldig mailadresse",
  "That doesn't look like an email address": "Det ligner ikke en mailadresse",
  "Use a full http(s):// address": "Brug en fuld http(s)://-adresse",
- "{} bounce(s) were ignored: no address could be read, the address isn't in the broker list, or Delistd never emailed it.": "{} afviste mail(s) blev ignoreret: ingen adresse kunne læses, adressen står ikke på mæglerlisten, eller Delistd har aldrig sendt mail til den."
+ "{} bounce(s) were ignored: no address could be read, the address isn't in the broker list, or Delistd never emailed it.": "{} afviste mail(s) blev ignoreret: ingen adresse kunne læses, adressen står ikke på mæglerlisten, eller Delistd har aldrig sendt mail til den.",
+ "Follow-up letter": "Opfølgningsbrev"
 }

@@ -18,6 +18,8 @@ import (
 
 	"github.com/drumandbytes/delistd/internal/config"
 	"github.com/drumandbytes/delistd/internal/country"
+	"github.com/drumandbytes/delistd/internal/history"
+	"github.com/drumandbytes/delistd/internal/i18n"
 )
 
 //go:embed static/*
@@ -28,6 +30,10 @@ var templatesFS embed.FS
 
 var templateFuncs = template.FuncMap{
 	"pipelineLabel": pipelineLabel,
+	"countryName":   country.DisplayIn,
+	"langName":      langName,
+	"lawName":       lawName,
+	"isFollowUp":    history.IsFollowUp,
 	"formatTime":    func(t time.Time) string { return t.Local().Format("Jan 2, 2006 3:04 PM") },
 	"formatDate":    func(t time.Time) string { return t.Local().Format("Jan 2, 2006") },
 	"providerName":  config.ProviderName,
@@ -218,4 +224,27 @@ func returnPath(u *url.URL) string {
 		return u.EscapedPath()
 	}
 	return u.EscapedPath() + "?" + keep.Encode()
+}
+
+// langName is a language in its own words, and the code if it has none.
+func langName(code string) string {
+	if n := i18n.Names[code]; n != "" {
+		return n
+	}
+	return code
+}
+
+// lawName is what a recorded letter template is called on screen: "gdpr-followup.de"
+// is a GDPR letter. A template of the user's own keeps its name.
+func lawName(tmpl string) string {
+	base, _, _ := strings.Cut(tmpl, ".")
+	base = strings.TrimSuffix(base, history.FollowUpSuffix)
+	if l, ok := config.LookupLaw(base); ok {
+		return l.Name
+	}
+	switch base {
+	case "gdpr", "ccpa", "cpa":
+		return strings.ToUpper(base)
+	}
+	return tmpl
 }

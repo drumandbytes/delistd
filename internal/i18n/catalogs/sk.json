@@ -1110,5 +1110,6 @@
  "Please enter a valid email address": "Zadajte, prosím, platnú e-mailovú adresu",
  "That doesn't look like an email address": "Toto nevyzerá ako e-mailová adresa",
  "Use a full http(s):// address": "Použite úplnú adresu http(s)://",
- "{} bounce(s) were ignored: no address could be read, the address isn't in the broker list, or Delistd never emailed it.": "Ignorované nedoručené správy: {}. Nepodarilo sa prečítať adresu, adresa nie je v zozname sprostredkovateľov alebo na ňu Delistd nikdy neposlal e-mail."
+ "{} bounce(s) were ignored: no address could be read, the address isn't in the broker list, or Delistd never emailed it.": "Ignorované nedoručené správy: {}. Nepodarilo sa prečítať adresu, adresa nie je v zozname sprostredkovateľov alebo na ňu Delistd nikdy neposlal e-mail.",
+ "Follow-up letter": "Urgencia"
 }

@@ -1110,5 +1110,6 @@
  "Please enter a valid email address": "Bitte geben Sie eine gültige E-Mail-Adresse ein",
  "That doesn't look like an email address": "Das sieht nicht wie eine E-Mail-Adresse aus",
  "Use a full http(s):// address": "Verwenden Sie eine vollständige http(s)://-Adresse",
- "{} bounce(s) were ignored: no address could be read, the address isn't in the broker list, or Delistd never emailed it.": "{} Unzustellbarkeitsmeldung(en) wurden ignoriert: Es konnte keine Adresse gelesen werden, die Adresse ist nicht in der Broker-Liste, oder Delistd hat ihr nie eine E-Mail gesendet."
+ "{} bounce(s) were ignored: no address could be read, the address isn't in the broker list, or Delistd never emailed it.": "{} Unzustellbarkeitsmeldung(en) wurden ignoriert: Es konnte keine Adresse gelesen werden, die Adresse ist nicht in der Broker-Liste, oder Delistd hat ihr nie eine E-Mail gesendet.",
+ "Follow-up letter": "Nachfassschreiben"
 }

@@ -1110,5 +1110,6 @@
  "Please enter a valid email address": "Inserisca un indirizzo email valido",
  "That doesn't look like an email address": "Non sembra un indirizzo email",
  "Use a full http(s):// address": "Usi un indirizzo http(s):// completo",
- "{} bounce(s) were ignored: no address could be read, the address isn't in the broker list, or Delistd never emailed it.": "{} rimbalzo/i ignorato/i: non è stato possibile leggere un indirizzo, l'indirizzo non è nell'elenco broker o Delistd non gli ha mai inviato un'email."
+ "{} bounce(s) were ignored: no address could be read, the address isn't in the broker list, or Delistd never emailed it.": "{} rimbalzo/i ignorato/i: non è stato possibile leggere un indirizzo, l'indirizzo non è nell'elenco broker o Delistd non gli ha mai inviato un'email.",
+ "Follow-up letter": "Lettera di sollecito"
 }
