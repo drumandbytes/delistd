@@ -1081,5 +1081,18 @@
  "Requests - Delistd": "Αιτήματα - Delistd",
  "To do - Delistd": "Εκκρεμότητες - Delistd",
  "← Back to To do": "← Πίσω στις Εκκρεμότητες",
- "Filter": "Φίλτρο"
+ "Filter": "Φίλτρο",
+ "Done and Skip on tasks, forms and links only update this list. Mark Reviewed on a removal or no-data reply also updates that request. A form you have submitted does not by itself confirm that your data was removed.": "Το «Έτοιμο» και η «Παράλειψη» σε εργασίες, φόρμες και συνδέσμους ενημερώνουν μόνο αυτή τη λίστα. Η «Σήμανση ως ελεγμένο» σε απάντηση διαγραφής ή μη ύπαρξης δεδομένων ενημερώνει και το αντίστοιχο αίτημα. Μια φόρμα που έχετε υποβάλει δεν επιβεβαιώνει από μόνη της ότι τα δεδομένα σας διαγράφηκαν.",
+ "Download the letters for the companies in the list below, open each in your mail app and send it yourself. Then record them as sent, so Delistd can follow the replies. Nothing is sent from here.": "Κατεβάστε τις επιστολές για τις εταιρείες της παρακάτω λίστας, ανοίξτε καθεμία στην εφαρμογή email σας και στείλτε την εσείς. Έπειτα καταγράψτε τις ως απεσταλμένες, ώστε το Delistd να παρακολουθεί τις απαντήσεις. Από εδώ δεν στέλνεται τίποτα.",
+ "Email is not set up. Set it up first.": "Το email δεν έχει ρυθμιστεί. Ρυθμίστε το πρώτα.",
+ "From address": "Διεύθυνση αποστολέα",
+ "History has no request to this broker that this reply could answer.": "Το ιστορικό δεν έχει αίτημα προς αυτόν τον μεσίτη στο οποίο θα μπορούσε να απαντά αυτή η απάντηση.",
+ "Open Brokers and press Review and send. It shows who would get an email, which of your details each letter carries and the letter itself. Nothing goes out until you press Send there.": "Ανοίξτε τη σελίδα «Μεσίτες» και πατήστε «Έλεγχος και αποστολή». Εκεί βλέπετε ποιος θα λάμβανε email, ποια στοιχεία σας περιέχει κάθε επιστολή και την ίδια την επιστολή. Δεν φεύγει τίποτα μέχρι να πατήσετε εκεί «Αποστολή».",
+ "Sent a link you have to open": "Έστειλε σύνδεσμο που πρέπει να ανοίξετε",
+ "Some replies will need you: a link to open, a form to fill in or a request for proof of identity. They appear under To do.": "Ορισμένες απαντήσεις θα χρειαστούν ενέργεια από εσάς: έναν σύνδεσμο για άνοιγμα, μια φόρμα για συμπλήρωση ή ένα αίτημα για αποδεικτικό ταυτότητας. Εμφανίζονται στη σελίδα «Εκκρεμότητες».",
+ "There is no such letter for this kind of request yet, only for the EU and UK GDPR.": "Δεν υπάρχει ακόμη τέτοια επιστολή για αυτό το είδος αιτήματος, μόνο για τον GDPR της ΕΕ και τον UK GDPR.",
+ "This list could not be loaded. Try again.": "Δεν ήταν δυνατή η φόρτωση αυτής της λίστας. Δοκιμάστε ξανά.",
+ "Too many sends in a short time. Wait a moment before sending more.": "Πάρα πολλές αποστολές σε σύντομο διάστημα. Περιμένετε λίγο πριν στείλετε περισσότερα.",
+ "Too many sends in a short time. Wait before sending another batch.": "Πάρα πολλές αποστολές σε σύντομο διάστημα. Περιμένετε πριν στείλετε άλλη ομάδα.",
+ "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "Απομένουν {} εταιρείες. Τα email φεύγουν με την επόμενη αυτόματη εκτέλεση ({}), ή πατήστε ξανά «Έλεγχος και αποστολή» αύριο."
 }

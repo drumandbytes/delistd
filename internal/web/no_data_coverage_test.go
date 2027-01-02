@@ -5,39 +5,12 @@ package web
 
 import (
 	"net/http"
-	"net/http/httptest"
 	"strings"
 	"testing"
 	"time"
 
 	"github.com/drumandbytes/delistd/internal/history"
 )
-
-func TestResponsesAPIErrorsAndReviewFilter(t *testing.T) {
-	nilStore := nilStoreServer(t)
-	rec := httptest.NewRecorder()
-	nilStore.handleAPIResponses(rec, httptest.NewRequest(http.MethodGet, "/api/pipeline/responses", nil))
-	if rec.Code != http.StatusInternalServerError {
-		t.Fatalf("nil store: status=%d", rec.Code)
-	}
-
-	s := pipelineTestServer(t)
-	pipelineReply(t, s, history.BrokerResponse{BrokerID: "flagged", BrokerName: "Flagged", ResponseType: "no_data_held", NeedsReview: true})
-	pipelineReply(t, s, history.BrokerResponse{BrokerID: "plain", BrokerName: "Plain", ResponseType: "no_data_held"})
-	rec = httptest.NewRecorder()
-	s.handleAPIResponses(rec, httptest.NewRequest(http.MethodGet, "/api/pipeline/responses?needs_review=true", nil))
-	if rec.Code != 200 || !strings.Contains(rec.Body.String(), "Flagged") || strings.Contains(rec.Body.String(), "Plain") {
-		t.Fatalf("needs_review filter: status=%d body=%s", rec.Code, rec.Body.String())
-	}
-
-	broken := pipelineTestServer(t)
-	_ = broken.historyStore.Close()
-	rec = httptest.NewRecorder()
-	broken.handleAPIResponses(rec, httptest.NewRequest(http.MethodGet, "/api/pipeline/responses", nil))
-	if rec.Code != http.StatusInternalServerError {
-		t.Fatalf("closed store: status=%d", rec.Code)
-	}
-}
 
 func TestReclassifyCountsEveryOutcome(t *testing.T) {
 	s := withInbox(t, imapServer(t))

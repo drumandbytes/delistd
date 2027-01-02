@@ -232,7 +232,7 @@ func snapshotPaths() []string {
 		"/brokers/requests", "/brokers/requests?status=confirmed", "/brokers/requests?status=awaiting_response",
 		"/settings", "/settings/profiles/new", "/settings/profiles/default/edit", "/settings/profiles/nope/edit",
 		"/todo", "/todo/replies", "/todo/replies?type=pending", "/todo/replies?needs_review=true", "/todo/replies?q=ticket",
-		"/api/pipeline/responses", "/api/pipeline/responses?type=unknown", "/api/pipeline/responses?needs_review=true",
+
 		"/pipeline/responses/{response:unknown}", "/pipeline/responses/99999",
 		"/handoff", "/pipeline", "/pipeline?status=confirmed", "/history", "/tasks", "/forms", "/automation",
 		"/tasks/{task:1}", "/tasks/{task:1}/helper", "/tasks/{task:0}/helper", "/tasks/{task:2}", "/tasks/99999",

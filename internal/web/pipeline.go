@@ -78,7 +78,7 @@ type pipelineItem struct {
 	BrokerName, BrokerID, Kind, Label, Subject, Snippet, URL, Action string
 	At                                                               time.Time
 	ID                                                               int64
-	NeedsReview                                                      bool
+	NeedsReview, AsksIDDoc, AsksAdID                                 bool
 }
 type pipelineView struct {
 	Filter                         pipelineFilter
@@ -203,7 +203,7 @@ func (s *Server) pipelineResults(profileID string, f pipelineFilter) (pipelineVi
 			return s.pipelineResults(profileID, f)
 		}
 		for _, r := range responses {
-			v.Items = append(v.Items, pipelineItem{BrokerName: r.BrokerName, BrokerID: r.BrokerID, Kind: r.ResponseType, Label: pipelineLabel(r.ResponseType), Subject: r.EmailSubject, Snippet: responsePreview(r.EmailBody, f.Search), URL: fmt.Sprintf("/pipeline/responses/%d", r.ID), Action: "Read response", At: r.ReceivedAt, ID: r.ID, NeedsReview: r.NeedsReview})
+			v.Items = append(v.Items, pipelineItem{BrokerName: r.BrokerName, BrokerID: r.BrokerID, Kind: r.ResponseType, Label: pipelineLabel(r.ResponseType), Subject: r.EmailSubject, Snippet: responsePreview(r.EmailBody, f.Search), URL: fmt.Sprintf("/pipeline/responses/%d", r.ID), Action: "Read response", At: r.ReceivedAt, ID: r.ID, NeedsReview: r.NeedsReview, AsksIDDoc: r.AsksIDDoc, AsksAdID: r.AsksAdID})
 		}
 	} else {
 		requests, err := s.historyStore.LatestRequests(profileID)
@@ -259,7 +259,7 @@ func (s *Server) pipelinePage(view, title, lede string) http.HandlerFunc {
 		}
 		v, err := s.pipelineResults(s.activeProfile(r).ID, readPipelineFilter(r, view))
 		if err != nil {
-			v.LoadError = "Unable to load this list. Please try again."
+			v.LoadError = "This list could not be loaded. Try again."
 		}
 		w.Header().Add("Vary", "HX-Request")
 		w.Header().Add("Vary", "HX-History-Restore-Request")

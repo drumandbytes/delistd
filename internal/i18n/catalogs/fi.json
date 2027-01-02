@@ -1081,5 +1081,18 @@
  "Requests - Delistd": "Pyynnöt - Delistd",
  "To do - Delistd": "Tehtävät - Delistd",
  "← Back to To do": "← Takaisin tehtäviin",
- "Filter": "Suodatin"
+ "Filter": "Suodatin",
+ "Done and Skip on tasks, forms and links only update this list. Mark Reviewed on a removal or no-data reply also updates that request. A form you have submitted does not by itself confirm that your data was removed.": "Tehtävien, lomakkeiden ja linkkien Valmis ja Ohita päivittävät vain tätä luetteloa. Merkitse tarkistetuksi poistoa tai tietojen puuttumista koskevassa vastauksessa päivittää myös kyseisen pyynnön. Lähettämäsi lomake ei yksin vahvista, että tietosi poistettiin.",
+ "Download the letters for the companies in the list below, open each in your mail app and send it yourself. Then record them as sent, so Delistd can follow the replies. Nothing is sent from here.": "Lataa kirjeet alla olevan luettelon yrityksille, avaa kukin sähköpostisovelluksessasi ja lähetä se itse. Merkitse ne sitten lähetetyiksi, jotta Delistd voi seurata vastauksia. Täältä ei lähetetä mitään.",
+ "Email is not set up. Set it up first.": "Sähköpostia ei ole määritetty. Määritä se ensin.",
+ "From address": "Lähettäjän osoite",
+ "History has no request to this broker that this reply could answer.": "Historiassa ei ole tälle välittäjälle lähetettyä pyyntöä, johon tämä vastaus voisi liittyä.",
+ "Open Brokers and press Review and send. It shows who would get an email, which of your details each letter carries and the letter itself. Nothing goes out until you press Send there.": "Avaa ”Tietovälittäjät” ja paina ”Tarkista ja lähetä”. Näet siellä, kuka saisi viestin, mitä tietojasi kukin kirje sisältää ja itse kirjeen. Mitään ei lähde ennen kuin painat siellä ”Lähetä”.",
+ "Sent a link you have to open": "Lähetti linkin, joka sinun on avattava",
+ "Some replies will need you: a link to open, a form to fill in or a request for proof of identity. They appear under To do.": "Jotkin vastaukset vaativat sinulta toimia: avattavan linkin, täytettävän lomakkeen tai henkilöllisyyden todistamisen. Ne näkyvät sivulla ”Tehtävät”.",
+ "There is no such letter for this kind of request yet, only for the EU and UK GDPR.": "Tällaista kirjettä ei vielä ole tämäntyyppiselle pyynnölle, vain EU:n GDPR:lle ja UK GDPR:lle.",
+ "This list could not be loaded. Try again.": "Tätä luetteloa ei voitu ladata. Yritä uudelleen.",
+ "Too many sends in a short time. Wait a moment before sending more.": "Liian monta lähetystä lyhyessä ajassa. Odota hetki ennen kuin lähetät lisää.",
+ "Too many sends in a short time. Wait before sending another batch.": "Liian monta lähetystä lyhyessä ajassa. Odota ennen seuraavan erän lähettämistä.",
+ "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "{} yritystä jäljellä. Viestit lähtevät seuraavassa automaattisessa ajossa ({}), tai paina ”Tarkista ja lähetä” uudelleen huomenna."
 }

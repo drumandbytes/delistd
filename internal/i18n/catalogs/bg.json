@@ -1081,5 +1081,18 @@
  "Requests - Delistd": "Заявки - Delistd",
  "To do - Delistd": "За вършене - Delistd",
  "← Back to To do": "← Назад към „За вършене“",
- "Filter": "Филтър"
+ "Filter": "Филтър",
+ "Done and Skip on tasks, forms and links only update this list. Mark Reviewed on a removal or no-data reply also updates that request. A form you have submitted does not by itself confirm that your data was removed.": "„Готово“ и „Пропуснете“ при задачите, формулярите и връзките само обновяват този списък. „Маркирайте като прегледано“ при отговор за премахване или за липса на данни обновява и съответната заявка. Подадена форма сама по себе си не потвърждава, че данните ви са премахнати.",
+ "Download the letters for the companies in the list below, open each in your mail app and send it yourself. Then record them as sent, so Delistd can follow the replies. Nothing is sent from here.": "Изтеглете писмата за фирмите от списъка по-долу, отворете всяко в пощенското си приложение и го изпратете сами. После ги отбележете като изпратени, за да може Delistd да следи отговорите. Оттук не се изпраща нищо.",
+ "Email is not set up. Set it up first.": "Имейлът не е настроен. Първо го настройте.",
+ "From address": "Адрес на подателя",
+ "History has no request to this broker that this reply could answer.": "В историята няма заявка до този брокер, на която този отговор може да отговаря.",
+ "Open Brokers and press Review and send. It shows who would get an email, which of your details each letter carries and the letter itself. Nothing goes out until you press Send there.": "Отворете „Брокери“ и натиснете „Прегледайте и изпратете“. Там виждате кой би получил имейл, кои ваши данни съдържа всяко писмо и самото писмо. Нищо не излиза, докато не натиснете там „Изпратете“.",
+ "Sent a link you have to open": "Изпрати връзка, която трябва да отворите",
+ "Some replies will need you: a link to open, a form to fill in or a request for proof of identity. They appear under To do.": "Някои отговори ще изискват ваше действие: да отворите връзка, да попълните формуляр или да докажете самоличността си. Показват се на страницата „За вършене“.",
+ "There is no such letter for this kind of request yet, only for the EU and UK GDPR.": "Все още няма такова писмо за този вид заявка, освен по GDPR на ЕС и UK GDPR.",
+ "This list could not be loaded. Try again.": "Този списък не можа да се зареди. Опитайте отново.",
+ "Too many sends in a short time. Wait a moment before sending more.": "Твърде много изпращания за кратко време. Изчакайте малко, преди да изпратите още.",
+ "Too many sends in a short time. Wait before sending another batch.": "Твърде много изпращания за кратко време. Изчакайте, преди да изпратите следващата група.",
+ "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "Остават {} фирми. Имейлите излизат със следващото автоматично изпълнение ({}), или натиснете отново „Прегледайте и изпратете“ утре."
 }

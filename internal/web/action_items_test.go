@@ -17,9 +17,9 @@ func TestTaskTypeNamesAndChips(t *testing.T) {
 		filter string
 		chip   string
 	}{
-		{history.TaskCaptcha, "captcha", "captcha"},
-		{history.TaskManualForm, "form", "Manual Form"},
-		{history.TaskReview, "review", "Review"},
+		{history.TaskCaptcha, "captcha", "CAPTCHA"},
+		{history.TaskManualForm, "form", "Form required"},
+		{history.TaskReview, "review", "Needs review"},
 		{history.TaskConfirm, "confirmation", "Confirmation"},
 		{"other", "other", "other"},
 	}

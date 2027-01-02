@@ -1081,5 +1081,18 @@
  "Requests - Delistd": "Verzoeken - Delistd",
  "To do - Delistd": "Te doen - Delistd",
  "← Back to To do": "← Terug naar Te doen",
- "Filter": "Filter"
+ "Filter": "Filter",
+ "Done and Skip on tasks, forms and links only update this list. Mark Reviewed on a removal or no-data reply also updates that request. A form you have submitted does not by itself confirm that your data was removed.": "Klaar en Overslaan bij taken, formulieren en links werken alleen deze lijst bij. Markeren als beoordeeld bij een antwoord over verwijdering of geen gegevens werkt ook dat verzoek bij. Een formulier dat u hebt ingediend bevestigt op zichzelf niet dat uw gegevens zijn verwijderd.",
+ "Download the letters for the companies in the list below, open each in your mail app and send it yourself. Then record them as sent, so Delistd can follow the replies. Nothing is sent from here.": "Download de brieven voor de bedrijven in de lijst hieronder, open elke brief in uw mailapp en verstuur die zelf. Leg ze daarna vast als verzonden, zodat Delistd de antwoorden kan volgen. Er wordt hiervandaan niets verzonden.",
+ "Email is not set up. Set it up first.": "E-mail is niet ingesteld. Stel dit eerst in.",
+ "From address": "Afzenderadres",
+ "History has no request to this broker that this reply could answer.": "De geschiedenis bevat geen verzoek aan deze broker waarop dit antwoord kan reageren.",
+ "Open Brokers and press Review and send. It shows who would get an email, which of your details each letter carries and the letter itself. Nothing goes out until you press Send there.": "Open ‘Databrokers’ en klik op ‘Controleren en verzenden’. Daar ziet u wie een e-mail zou krijgen, welke van uw gegevens elke brief bevat en de brief zelf. Er gaat niets uit totdat u daar op ‘Verzenden’ klikt.",
+ "Sent a link you have to open": "Heeft een link gestuurd die u moet openen",
+ "Some replies will need you: a link to open, a form to fill in or a request for proof of identity. They appear under To do.": "Sommige antwoorden vragen iets van u: een link om te openen, een formulier om in te vullen of een verzoek om een identiteitsbewijs. Ze verschijnen op de pagina ‘Te doen’.",
+ "There is no such letter for this kind of request yet, only for the EU and UK GDPR.": "Voor dit soort verzoek bestaat zo'n brief nog niet, alleen voor de AVG van de EU en de UK GDPR.",
+ "This list could not be loaded. Try again.": "Deze lijst kon niet worden geladen. Probeer het opnieuw.",
+ "Too many sends in a short time. Wait a moment before sending more.": "Te veel verzendingen in korte tijd. Wacht even voordat u er meer verstuurt.",
+ "Too many sends in a short time. Wait before sending another batch.": "Te veel verzendingen in korte tijd. Wacht even voordat u de volgende groep verzendt.",
+ "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "Nog {} bedrijven. Ze gaan uit met de volgende automatische run ({}), of klik morgen opnieuw op ‘Controleren en verzenden’."
 }

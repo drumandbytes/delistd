@@ -1081,5 +1081,18 @@
  "Requests - Delistd": "Запросы - Delistd",
  "To do - Delistd": "К выполнению - Delistd",
  "← Back to To do": "← Назад к разделу «К выполнению»",
- "Filter": "Фильтр"
+ "Filter": "Фильтр",
+ "Done and Skip on tasks, forms and links only update this list. Mark Reviewed on a removal or no-data reply also updates that request. A form you have submitted does not by itself confirm that your data was removed.": "«Готово» и «Пропустить» у задач, форм и ссылок меняют только этот список. «Отметить проверенным» у ответа об удалении или об отсутствии данных обновляет и соответствующий запрос. Отправленная форма сама по себе не подтверждает, что ваши данные удалены.",
+ "Download the letters for the companies in the list below, open each in your mail app and send it yourself. Then record them as sent, so Delistd can follow the replies. Nothing is sent from here.": "Скачайте письма для компаний из списка ниже, откройте каждое в своей почтовой программе и отправьте самостоятельно. Затем отметьте их как отправленные, чтобы Delistd мог отслеживать ответы. Отсюда ничего не отправляется.",
+ "Email is not set up. Set it up first.": "Почта не настроена. Сначала настройте её.",
+ "From address": "Адрес отправителя",
+ "History has no request to this broker that this reply could answer.": "В истории нет запроса этому брокеру, на который мог бы отвечать этот ответ.",
+ "Open Brokers and press Review and send. It shows who would get an email, which of your details each letter carries and the letter itself. Nothing goes out until you press Send there.": "Откройте «Брокеры» и нажмите «Проверить и отправить». Там видно, кто получил бы письмо, какие ваши данные есть в каждом письме и само письмо. Ничего не уйдёт, пока вы не нажмёте там «Отправить».",
+ "Sent a link you have to open": "Прислали ссылку, которую нужно открыть",
+ "Some replies will need you: a link to open, a form to fill in or a request for proof of identity. They appear under To do.": "Некоторые ответы потребуют ваших действий: открыть ссылку, заполнить форму или подтвердить личность. Они появляются на странице «К выполнению».",
+ "There is no such letter for this kind of request yet, only for the EU and UK GDPR.": "Такого письма для этого вида запроса пока нет, есть только для GDPR ЕС и UK GDPR.",
+ "This list could not be loaded. Try again.": "Не удалось загрузить этот список. Повторите попытку.",
+ "Too many sends in a short time. Wait a moment before sending more.": "Слишком много отправок за короткое время. Подождите немного, прежде чем отправлять ещё.",
+ "Too many sends in a short time. Wait before sending another batch.": "Слишком много отправок за короткое время. Подождите, прежде чем отправлять следующую партию.",
+ "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "Осталось компаний: {}. Письма уйдут при следующем автоматическом запуске ({}), или завтра снова нажмите «Проверить и отправить»."
 }

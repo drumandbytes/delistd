@@ -124,11 +124,6 @@ func TestPipelineResponseSearchFiltersBeforePaging(t *testing.T) {
 	if !strings.Contains(w.Body.String(), `name="type"`) || !strings.Contains(w.Body.String(), `value="no_data_held" selected`) {
 		t.Error("response control doesn't submit or restore its selection")
 	}
-	api := httptest.NewRecorder()
-	s.handleAPIResponses(api, httptest.NewRequest("GET", "/api/pipeline/responses?type=no_data_held&q=Distinctive", nil))
-	if api.Code != 200 || !strings.Contains(api.Body.String(), "Broker 00") || strings.Contains(api.Body.String(), "Broker 61") {
-		t.Fatal("response API ignores filter/search")
-	}
 }
 
 func TestRequestsUseLatestRequestAndRestoreURLs(t *testing.T) {
@@ -169,7 +164,7 @@ func TestPipelineReadFailureIsNotAnEmptyState(t *testing.T) {
 	for _, hx := range []bool{false, true} {
 		for _, page := range []string{"/todo/replies", "/brokers/requests"} {
 			w := pipelineGET(s, page, hx)
-			if w.Code != 500 || !strings.Contains(w.Body.String(), "Unable to load this list") || strings.Contains(w.Body.String(), "No responses yet") {
+			if w.Code != 500 || !strings.Contains(w.Body.String(), "This list could not be loaded") || strings.Contains(w.Body.String(), "No responses yet") {
 				t.Fatal("read failure shown as an empty list")
 			}
 		}

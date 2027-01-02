@@ -1081,5 +1081,18 @@
  "Requests - Delistd": "Beiðnir - Delistd",
  "To do - Delistd": "Verkefni - Delistd",
  "← Back to To do": "← Til baka í Verkefni",
- "Filter": "Sía"
+ "Filter": "Sía",
+ "Done and Skip on tasks, forms and links only update this list. Mark Reviewed on a removal or no-data reply also updates that request. A form you have submitted does not by itself confirm that your data was removed.": "Lokið og Sleppa við verkefni, eyðublöð og tengla uppfæra aðeins þennan lista. Merkja sem yfirfarið við svar um eyðingu eða engin gögn uppfærir einnig viðkomandi beiðni. Innsent eyðublað staðfestir ekki eitt og sér að gögnunum þínum hafi verið eytt.",
+ "Download the letters for the companies in the list below, open each in your mail app and send it yourself. Then record them as sent, so Delistd can follow the replies. Nothing is sent from here.": "Sæktu bréfin til fyrirtækjanna á listanum hér að neðan, opnaðu hvert þeirra í póstforritinu þínu og sendu það. Skráðu þau síðan sem send, svo Delistd geti fylgst með svörunum. Ekkert er sent héðan.",
+ "Email is not set up. Set it up first.": "Tölvupóstur er ekki uppsettur. Settu hann upp fyrst.",
+ "From address": "Netfang sendanda",
+ "History has no request to this broker that this reply could answer.": "Í sögunni er engin beiðni til þessa gagnamiðlara sem þetta svar gæti verið svar við.",
+ "Open Brokers and press Review and send. It shows who would get an email, which of your details each letter carries and the letter itself. Nothing goes out until you press Send there.": "Opnaðu „Gagnamiðlarar“ og ýttu á „Yfirfara og senda“. Þar sést hverjir fengju póst, hvaða upplýsingar um þig hvert bréf inniheldur og bréfið sjálft. Ekkert fer út fyrr en þú ýtir á „Senda“ þar.",
+ "Sent a link you have to open": "Sendi tengil sem þú þarft að opna",
+ "Some replies will need you: a link to open, a form to fill in or a request for proof of identity. They appear under To do.": "Sum svör krefjast aðgerða af þinni hálfu: tengil til að opna, eyðublað til að fylla út eða beiðni um sönnun á auðkenni. Þau birtast á síðunni „Verkefni“.",
+ "There is no such letter for this kind of request yet, only for the EU and UK GDPR.": "Slíkt bréf er ekki enn til fyrir þessa tegund beiðni, aðeins fyrir GDPR í ESB og UK GDPR.",
+ "This list could not be loaded. Try again.": "Ekki tókst að hlaða þennan lista. Reyndu aftur.",
+ "Too many sends in a short time. Wait a moment before sending more.": "Of margar sendingar á stuttum tíma. Bíddu augnablik áður en þú sendir meira.",
+ "Too many sends in a short time. Wait before sending another batch.": "Of margar sendingar á stuttum tíma. Bíddu áður en þú sendir næsta hóp.",
+ "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "{} fyrirtæki eftir. Þau fá póst með næstu sjálfvirku keyrslu ({}), eða ýttu aftur á „Yfirfara og senda“ á morgun."
 }

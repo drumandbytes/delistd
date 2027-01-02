@@ -48,7 +48,7 @@
             {{if .Response.AsksIDDoc}}
             <div class="card p-6">
                 <h2 class="font-display font-semibold mb-2 text-lg text-primary">Decline to send an ID document</h2>
-                <p class="mb-4 note">This broker asks for an identity document. This letter declines and asks for a check that needs less data, such as a confirmation link. Read the broker's reply first: it may ask for more proof if it has reasonable doubts about who you are.</p>
+                {{if not .RefusalBlocked}}<p class="mb-4 note">This broker asks for an identity document. This letter declines and asks for a check that needs less data, such as a confirmation link. Read the broker's reply first: it may ask for more proof if it has reasonable doubts about who you are.</p>{{end}}
                 {{if .RefusalError}}<div class="alert alert-error mb-4"><p class="text-sm">{{.RefusalError}}</p></div>{{end}}
                 {{if .RefusalBlocked}}
                 <div class="alert alert-info"><p class="text-sm">{{.RefusalBlocked}}</p></div>
@@ -59,11 +59,12 @@
                     <div class="cluster"><dt class="text-muted w-16">From</dt><dd class="text-primary break-words">{{.RefusalFrom}}</dd></div>
                     <div class="cluster"><dt class="text-muted w-16">Subject</dt><dd class="text-primary break-words">{{.RefusalDraft.Subject}}</dd></div>
                 </dl>
-                <pre class="bg-elevated border break-words mb-4 p-4 rounded-lg text-sm whitespace-pre-wrap">{{.RefusalDraft.Body}}</pre>
+                <pre id="email-body" class="bg-elevated border break-words mb-4 p-4 rounded-lg text-sm whitespace-pre-wrap">{{.RefusalDraft.Body}}</pre>
                 {{if .RefusalDraft.Sent}}
                 <div class="alert alert-success"><p class="text-sm">Already sent to {{.RefusalDraft.To}} for this request.</p></div>
                 {{else if .RefusalManual}}
-                <p class="note">Sending is off (no sending account, or send mode is manual). Copy this into your mail app.</p>
+                <p class="mb-3 note">Sending is off (no sending account, or send mode is manual). Copy this into your mail app.</p>
+                <button type="button" class="btn btn-secondary w-full" data-copy-email data-to="{{.RefusalDraft.To}}" data-subject="{{.RefusalDraft.Subject}}">Copy email text</button>
                 {{else}}
                 <form method="POST" action="/pipeline/responses/{{.Response.ID}}/refuse-id">
                     {{.CSRFField}}

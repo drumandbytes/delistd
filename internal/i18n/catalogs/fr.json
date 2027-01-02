@@ -1081,5 +1081,18 @@
  "Requests - Delistd": "Demandes - Delistd",
  "To do - Delistd": "À faire - Delistd",
  "← Back to To do": "← Retour à « À faire »",
- "Filter": "Filtre"
+ "Filter": "Filtre",
+ "Done and Skip on tasks, forms and links only update this list. Mark Reviewed on a removal or no-data reply also updates that request. A form you have submitted does not by itself confirm that your data was removed.": "Terminé et Ignorer, pour les tâches, les formulaires et les liens, ne mettent à jour que cette liste. Marquer comme examiné, sur une réponse de suppression ou d'absence de données, met aussi à jour la demande concernée. Un formulaire soumis ne confirme pas à lui seul que vos données ont été supprimées.",
+ "Download the letters for the companies in the list below, open each in your mail app and send it yourself. Then record them as sent, so Delistd can follow the replies. Nothing is sent from here.": "Téléchargez les lettres pour les entreprises de la liste ci-dessous, ouvrez chacune dans votre application de messagerie et envoyez-la vous-même. Enregistrez-les ensuite comme envoyées, afin que Delistd puisse suivre les réponses. Rien n'est envoyé d'ici.",
+ "Email is not set up. Set it up first.": "L'e-mail n'est pas configuré. Configurez-le d'abord.",
+ "From address": "Adresse d'expéditeur",
+ "History has no request to this broker that this reply could answer.": "L'historique ne contient aucune demande à ce courtier à laquelle cette réponse pourrait répondre.",
+ "Open Brokers and press Review and send. It shows who would get an email, which of your details each letter carries and the letter itself. Nothing goes out until you press Send there.": "Ouvrez « Courtiers » et cliquez sur « Vérifier et envoyer ». Vous y voyez qui recevrait un e-mail, quelles informations contient chaque lettre et la lettre elle-même. Rien ne part tant que vous n'y cliquez pas sur « Envoyer ».",
+ "Sent a link you have to open": "A envoyé un lien que vous devez ouvrir",
+ "Some replies will need you: a link to open, a form to fill in or a request for proof of identity. They appear under To do.": "Certaines réponses demanderont votre intervention : un lien à ouvrir, un formulaire à remplir ou une preuve d'identité à fournir. Elles apparaissent sur la page « À faire ».",
+ "There is no such letter for this kind of request yet, only for the EU and UK GDPR.": "Il n'existe pas encore de lettre de ce type pour ce genre de demande, seulement pour le RGPD de l'UE et le UK GDPR.",
+ "This list could not be loaded. Try again.": "Cette liste n'a pas pu être chargée. Réessayez.",
+ "Too many sends in a short time. Wait a moment before sending more.": "Trop d'envois en peu de temps. Veuillez patienter un instant avant d'en envoyer d'autres.",
+ "Too many sends in a short time. Wait before sending another batch.": "Trop d'envois en peu de temps. Veuillez patienter avant d'envoyer un autre lot.",
+ "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "{} entreprises restantes. Elles partent avec la prochaine exécution automatique ({}), ou cliquez à nouveau sur « Vérifier et envoyer » demain."
 }

@@ -1081,5 +1081,18 @@
  "Requests - Delistd": "请求 - Delistd",
  "To do - Delistd": "待办 - Delistd",
  "← Back to To do": "← 返回待办",
- "Filter": "筛选"
+ "Filter": "筛选",
+ "Done and Skip on tasks, forms and links only update this list. Mark Reviewed on a removal or no-data reply also updates that request. A form you have submitted does not by itself confirm that your data was removed.": "任务、表单和链接上的“完成”和“跳过”只更新此列表。在删除或无数据的回复上点击“标记为已复核”，也会更新相应的请求。提交过表单本身并不能证明您的数据已被删除。",
+ "Download the letters for the companies in the list below, open each in your mail app and send it yourself. Then record them as sent, so Delistd can follow the replies. Nothing is sent from here.": "请下载发给下方列表中公司的信函，在您的邮件应用中逐一打开并自行发送。然后将其记录为已发送，以便 Delistd 跟踪回复。此处不会发送任何内容。",
+ "Email is not set up. Set it up first.": "尚未设置邮件。请先进行设置。",
+ "From address": "发件人地址",
+ "History has no request to this broker that this reply could answer.": "历史记录中没有可与此回复对应的、发给该经纪商的请求。",
+ "Open Brokers and press Review and send. It shows who would get an email, which of your details each letter carries and the letter itself. Nothing goes out until you press Send there.": "打开“经纪商”并点击“检查并发送”。您可以看到谁会收到邮件、每封信函包含您的哪些信息，以及信函本身。在您于该处点击“发送”之前，不会发出任何内容。",
+ "Sent a link you have to open": "发来了需要您打开的链接",
+ "Some replies will need you: a link to open, a form to fill in or a request for proof of identity. They appear under To do.": "部分回复需要您处理：打开链接、填写表单或提供身份证明。它们会显示在“待办”页面。",
+ "There is no such letter for this kind of request yet, only for the EU and UK GDPR.": "此类请求目前尚无这样的信函，仅有欧盟 GDPR 和 UK GDPR 版本。",
+ "This list could not be loaded. Try again.": "无法加载此列表。请重试。",
+ "Too many sends in a short time. Wait a moment before sending more.": "短时间内发送次数过多。请稍等片刻再发送更多。",
+ "Too many sends in a short time. Wait before sending another batch.": "短时间内发送次数过多。请稍候再发送下一批。",
+ "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "还剩 {} 家公司。邮件将随下一次自动运行（{}）发出，或明天再次点击“检查并发送”。"
 }

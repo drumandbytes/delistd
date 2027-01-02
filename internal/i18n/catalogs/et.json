@@ -1081,5 +1081,18 @@
  "Requests - Delistd": "Taotlused - Delistd",
  "To do - Delistd": "Ootel tegevused - Delistd",
  "← Back to To do": "← Tagasi ootel tegevuste juurde",
- "Filter": "Filter"
+ "Filter": "Filter",
+ "Done and Skip on tasks, forms and links only update this list. Mark Reviewed on a removal or no-data reply also updates that request. A form you have submitted does not by itself confirm that your data was removed.": "„Valmis“ ja „Jäta vahele“ ülesannete, vormide ja linkide juures uuendavad ainult seda nimekirja. „Märgi läbivaadatuks“ eemaldamise või andmete puudumise vastuse juures uuendab ka vastavat taotlust. Esitatud vorm ei tõenda iseenesest, et teie andmed on eemaldatud.",
+ "Download the letters for the companies in the list below, open each in your mail app and send it yourself. Then record them as sent, so Delistd can follow the replies. Nothing is sent from here.": "Laadige alla kirjad allolevas loendis olevatele ettevõtetele, avage igaüks oma e-posti rakenduses ja saatke ise. Seejärel märkige need saadetuks, et Delistd saaks vastuseid jälgida. Siit ei saadeta midagi.",
+ "Email is not set up. Set it up first.": "E-post on seadistamata. Seadistage see kõigepealt.",
+ "From address": "Saatja aadress",
+ "History has no request to this broker that this reply could answer.": "Ajaloos pole sellele vahendajale saadetud taotlust, millele see vastus saaks vastata.",
+ "Open Brokers and press Review and send. It shows who would get an email, which of your details each letter carries and the letter itself. Nothing goes out until you press Send there.": "Avage „Andmevahendajad“ ja vajutage „Vaata üle ja saada“. Seal näete, kes saaks e-kirja, milliseid teie andmeid iga kiri sisaldab, ja kirja ennast. Midagi ei lähe välja enne, kui vajutate seal „Saada“.",
+ "Sent a link you have to open": "Saatis lingi, mille peate avama",
+ "Some replies will need you: a link to open, a form to fill in or a request for proof of identity. They appear under To do.": "Mõni vastus vajab teie tegevust: avatavat linki, täidetavat vormi või isikutõendi esitamist. Need ilmuvad lehele „Ootel tegevused“.",
+ "There is no such letter for this kind of request yet, only for the EU and UK GDPR.": "Seda liiki taotluse jaoks sellist kirja veel pole, on ainult ELi GDPR-i ja UK GDPR-i jaoks.",
+ "This list could not be loaded. Try again.": "Seda loendit ei õnnestunud laadida. Proovige uuesti.",
+ "Too many sends in a short time. Wait a moment before sending more.": "Liiga palju saatmisi lühikese aja jooksul. Oodake hetk, enne kui saadate veel.",
+ "Too many sends in a short time. Wait before sending another batch.": "Liiga palju saatmisi lühikese aja jooksul. Oodake enne järgmise partii saatmist.",
+ "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "Jäänud on {} ettevõtet. E-kirjad lähevad järgmise automaatse käivitusega ({}) või vajutage homme uuesti „Vaata üle ja saada“."
 }

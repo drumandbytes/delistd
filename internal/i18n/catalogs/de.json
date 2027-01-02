@@ -1081,5 +1081,18 @@
  "Requests - Delistd": "Anfragen - Delistd",
  "To do - Delistd": "Zu erledigen - Delistd",
  "← Back to To do": "← Zurück zu „Zu erledigen“",
- "Filter": "Filter"
+ "Filter": "Filter",
+ "Done and Skip on tasks, forms and links only update this list. Mark Reviewed on a removal or no-data reply also updates that request. A form you have submitted does not by itself confirm that your data was removed.": "„Fertig“ und „Überspringen“ bei Aufgaben, Formularen und Links aktualisieren nur diese Liste. „Als geprüft markieren“ bei einer Antwort zur Löschung oder dazu, dass keine Daten vorliegen, aktualisiert auch die betreffende Anfrage. Ein abgesendetes Formular bestätigt für sich genommen nicht, dass Ihre Daten entfernt wurden.",
+ "Download the letters for the companies in the list below, open each in your mail app and send it yourself. Then record them as sent, so Delistd can follow the replies. Nothing is sent from here.": "Laden Sie die Schreiben für die Unternehmen in der Liste unten herunter, öffnen Sie jedes in Ihrer Mail-App und senden Sie es selbst. Erfassen Sie sie danach als gesendet, damit Delistd die Antworten verfolgen kann. Von hier wird nichts gesendet.",
+ "Email is not set up. Set it up first.": "E-Mail ist nicht eingerichtet. Richten Sie sie zuerst ein.",
+ "From address": "Absenderadresse",
+ "History has no request to this broker that this reply could answer.": "Der Verlauf enthält keine Anfrage an diesen Broker, auf die diese Antwort sich beziehen könnte.",
+ "Open Brokers and press Review and send. It shows who would get an email, which of your details each letter carries and the letter itself. Nothing goes out until you press Send there.": "Öffnen Sie „Broker“ und klicken Sie auf „Prüfen und senden“. Dort sehen Sie, wer eine E-Mail bekäme, welche Ihrer Angaben jedes Schreiben enthält und das Schreiben selbst. Nichts geht raus, bis Sie dort auf „Senden“ klicken.",
+ "Sent a link you have to open": "Hat einen Link geschickt, den Sie öffnen müssen",
+ "Some replies will need you: a link to open, a form to fill in or a request for proof of identity. They appear under To do.": "Manche Antworten erfordern Ihr Handeln: ein Link, den Sie öffnen, ein Formular, das Sie ausfüllen, oder eine Bitte um einen Identitätsnachweis. Sie erscheinen auf der Seite „Zu erledigen“.",
+ "There is no such letter for this kind of request yet, only for the EU and UK GDPR.": "Ein solches Schreiben gibt es für diese Art von Anfrage noch nicht, nur für die DSGVO der EU und die UK GDPR.",
+ "This list could not be loaded. Try again.": "Diese Liste konnte nicht geladen werden. Versuchen Sie es erneut.",
+ "Too many sends in a short time. Wait a moment before sending more.": "Zu viele Sendevorgänge in kurzer Zeit. Bitte warten Sie einen Moment, bevor Sie weitere senden.",
+ "Too many sends in a short time. Wait before sending another batch.": "Zu viele Sendevorgänge in kurzer Zeit. Bitte warten Sie, bevor Sie die nächste Gruppe senden.",
+ "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "Noch {} Unternehmen. Sie gehen beim nächsten automatischen Lauf ({}) raus, oder klicken Sie morgen erneut auf „Prüfen und senden“."
 }

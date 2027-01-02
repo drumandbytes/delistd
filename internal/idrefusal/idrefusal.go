@@ -19,6 +19,12 @@ import (
 	"github.com/drumandbytes/delistd/internal/template"
 )
 
+// Why Plan has no letter; the web UI words these itself.
+var (
+	ErrNoRequest = errors.New("history has no request to this broker that this reply could answer")
+	ErrNoLetter  = errors.New("there is no such letter for this request yet, only for the EU and UK GDPR")
+)
+
 // Draft is exactly what Send will mail, for the preview.
 type Draft struct {
 	To, Subject, Body string
@@ -40,11 +46,11 @@ func Plan(cfg *config.Config, store *history.Store, np config.NamedProfile, resp
 		return nil, err
 	}
 	if req == nil {
-		return nil, errors.New("history has no request to this broker that this reply could answer")
+		return nil, ErrNoRequest
 	}
 	name := template.IDRefusalName(req.Template)
 	if name == "" {
-		return nil, fmt.Errorf("there is no such letter for a %s request yet, only for the EU and UK GDPR", req.Template)
+		return nil, fmt.Errorf("%w (this request used %s)", ErrNoLetter, req.Template)
 	}
 	to, err := replymail.Recipient(b, resp.EmailFrom)
 	if err != nil {

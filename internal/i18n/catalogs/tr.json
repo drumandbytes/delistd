@@ -1081,5 +1081,18 @@
  "Requests - Delistd": "Talepler - Delistd",
  "To do - Delistd": "Yapılacaklar - Delistd",
  "← Back to To do": "← Yapılacaklar'a dönün",
- "Filter": "Filtre"
+ "Filter": "Filtre",
+ "Done and Skip on tasks, forms and links only update this list. Mark Reviewed on a removal or no-data reply also updates that request. A form you have submitted does not by itself confirm that your data was removed.": "Görevler, formlar ve bağlantılardaki “Bitti” ve “Atlayın” yalnızca bu listeyi günceller. Silme veya veri yok yanıtında “İncelendi olarak işaretleyin” ise ilgili talebi de günceller. Gönderdiğiniz bir form tek başına verilerinizin silindiğini doğrulamaz.",
+ "Download the letters for the companies in the list below, open each in your mail app and send it yourself. Then record them as sent, so Delistd can follow the replies. Nothing is sent from here.": "Aşağıdaki listede yer alan şirketler için mektupları indirin, her birini posta uygulamanızda açıp kendiniz gönderin. Ardından Delistd'nin yanıtları izleyebilmesi için bunları gönderildi olarak kaydedin. Buradan hiçbir şey gönderilmez.",
+ "Email is not set up. Set it up first.": "E-posta ayarlanmamış. Önce e-postayı ayarlayın.",
+ "From address": "Gönderen adresi",
+ "History has no request to this broker that this reply could answer.": "Geçmişte bu aracıya, bu yanıtın karşılık gelebileceği bir talep yok.",
+ "Open Brokers and press Review and send. It shows who would get an email, which of your details each letter carries and the letter itself. Nothing goes out until you press Send there.": "“Aracılar” sayfasını açıp “Gözden geçirip gönderin” düğmesine basın. Orada kimin e-posta alacağını, her mektubun hangi bilgilerinizi taşıdığını ve mektubun kendisini görürsünüz. Orada “Gönderin” düğmesine basana kadar hiçbir şey gitmez.",
+ "Sent a link you have to open": "Açmanız gereken bir bağlantı gönderdi",
+ "Some replies will need you: a link to open, a form to fill in or a request for proof of identity. They appear under To do.": "Bazı yanıtlar sizin işlem yapmanızı gerektirir: açılacak bir bağlantı, doldurulacak bir form veya kimlik kanıtı talebi. Bunlar “Yapılacaklar” sayfasında görünür.",
+ "There is no such letter for this kind of request yet, only for the EU and UK GDPR.": "Bu tür talep için henüz böyle bir mektup yok, yalnızca AB GDPR'ı ve UK GDPR için var.",
+ "This list could not be loaded. Try again.": "Bu liste yüklenemedi. Tekrar deneyin.",
+ "Too many sends in a short time. Wait a moment before sending more.": "Kısa sürede çok fazla gönderim yapıldı. Daha fazla göndermeden önce biraz bekleyin.",
+ "Too many sends in a short time. Wait before sending another batch.": "Kısa sürede çok fazla gönderim yapıldı. Yeni bir grup göndermeden önce lütfen bekleyin.",
+ "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "{} şirket kaldı. Bir sonraki otomatik çalıştırmayla ({}) gider, ya da yarın “Gözden geçirip gönderin” düğmesine yeniden basın."
 }

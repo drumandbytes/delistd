@@ -1081,5 +1081,18 @@
  "Requests - Delistd": "Prašymai - Delistd",
  "To do - Delistd": "Darbai - Delistd",
  "← Back to To do": "← Atgal į „Darbai“",
- "Filter": "Filtras"
+ "Filter": "Filtras",
+ "Done and Skip on tasks, forms and links only update this list. Mark Reviewed on a removal or no-data reply also updates that request. A form you have submitted does not by itself confirm that your data was removed.": "„Atlikta“ ir „Praleisti“ prie užduočių, formų ir nuorodų atnaujina tik šį sąrašą. „Pažymėti kaip peržiūrėtą“ prie atsakymo apie pašalinimą ar duomenų neturėjimą atnaujina ir tą prašymą. Pateikta forma pati savaime nepatvirtina, kad duomenys pašalinti.",
+ "Download the letters for the companies in the list below, open each in your mail app and send it yourself. Then record them as sent, so Delistd can follow the replies. Nothing is sent from here.": "Atsisiųskite laiškus toliau sąraše esančioms įmonėms, kiekvieną atidarykite savo pašto programoje ir išsiųskite patys. Tada pažymėkite juos kaip išsiųstus, kad Delistd galėtų sekti atsakymus. Iš čia niekas nesiunčiama.",
+ "Email is not set up. Set it up first.": "El. paštas nenustatytas. Pirmiausia jį nustatykite.",
+ "From address": "Siuntėjo adresas",
+ "History has no request to this broker that this reply could answer.": "Istorijoje nėra šiam tarpininkui siųsto prašymo, į kurį šis atsakymas galėtų atsakyti.",
+ "Open Brokers and press Review and send. It shows who would get an email, which of your details each letter carries and the letter itself. Nothing goes out until you press Send there.": "Atidarykite „Tarpininkai“ ir paspauskite „Peržiūrėti ir siųsti“. Ten matote, kas gautų laišką, kokie jūsų duomenys yra kiekviename laiške, ir patį laišką. Niekas neišsiunčiama, kol ten nepaspausite „Siųsti“.",
+ "Sent a link you have to open": "Atsiuntė nuorodą, kurią turite atidaryti",
+ "Some replies will need you: a link to open, a form to fill in or a request for proof of identity. They appear under To do.": "Kai kuriems atsakymams reikės jūsų veiksmų: atidaryti nuorodą, užpildyti formą ar įrodyti tapatybę. Jie rodomi puslapyje „Darbai“.",
+ "There is no such letter for this kind of request yet, only for the EU and UK GDPR.": "Tokio laiško šios rūšies prašymui dar nėra, yra tik pagal ES BDAR ir UK GDPR.",
+ "This list could not be loaded. Try again.": "Šio sąrašo įkelti nepavyko. Bandykite dar kartą.",
+ "Too many sends in a short time. Wait a moment before sending more.": "Per daug siuntimų per trumpą laiką. Palaukite šiek tiek, prieš siųsdami daugiau.",
+ "Too many sends in a short time. Wait before sending another batch.": "Per daug siuntimų per trumpą laiką. Palaukite prieš siųsdami kitą grupę.",
+ "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "Liko įmonių: {}. Laiškai išeis su kitu automatiniu paleidimu ({}), arba rytoj vėl paspauskite „Peržiūrėti ir siųsti“."
 }

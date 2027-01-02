@@ -74,11 +74,11 @@ func taskFilterType(t history.TaskType) string {
 func taskChip(t history.TaskType) chip {
 	switch t {
 	case history.TaskCaptcha:
-		return chip{chipWarn, "captcha"}
+		return chip{chipWarn, "CAPTCHA"}
 	case history.TaskManualForm:
-		return chip{chipInfo, "Manual Form"}
+		return chip{chipInfo, "Form required"}
 	case history.TaskReview:
-		return chip{chipWarn, "Review"}
+		return chip{chipWarn, "Needs review"}
 	case history.TaskConfirm, "confirmation":
 		return chip{chipInfo, "Confirmation"}
 	}
@@ -132,7 +132,7 @@ func taskItem(t history.PendingTask) actionItem {
 		Type: taskFilterType(t.TaskType), Status: t.Status, Title: t.BrokerName, Href: fmt.Sprintf("/tasks/%d", t.ID),
 		Chips: []chip{taskChip(t.TaskType)}, Aside: t.ActorLabel(),
 	}
-	if t.NeedsReview() {
+	if t.NeedsReview() && t.TaskType != history.TaskReview {
 		it.Chips = append(it.Chips, chip{chipWarn, "Needs review"})
 	}
 	if t.FormURL != "" {
@@ -157,9 +157,9 @@ func taskItem(t history.PendingTask) actionItem {
 }
 
 func reviewItem(r history.BrokerResponse) actionItem {
-	return actionItem{
+	it := actionItem{
 		Type: "review", Status: "pending", Title: r.BrokerName, Href: replyPath(r.ID),
-		Chips: []chip{{chipWarn, "Needs Review"}},
+		Chips: []chip{{chipWarn, "Needs review"}},
 		Lines: []itemLine{
 			{lineSubj, r.EmailSubject, ""},
 			{"text-xs text-secondary mt-1", "Response type: " + pipelineLabel(r.ResponseType), ""},
@@ -167,9 +167,16 @@ func reviewItem(r history.BrokerResponse) actionItem {
 		},
 		Actions: []itemAction{
 			{Label: "Review", Class: btnSmall + " btn-primary", Icon: "eye", Href: replyPath(r.ID)},
-			{Label: "Done", Class: btnSmall + " btn-secondary", Icon: "check", Post: fmt.Sprintf("/api/pipeline/responses/%d/reviewed", r.ID), Confirm: "Mark this as reviewed?"},
+			{Label: "Mark Reviewed", Class: btnSmall + " btn-secondary", Icon: "check", Post: fmt.Sprintf("/api/pipeline/responses/%d/reviewed", r.ID), Confirm: "Mark this as reviewed?"},
 		},
 	}
+	if r.AsksIDDoc {
+		it.Chips = append(it.Chips, chip{chipInfo, "Asks for ID document"})
+	}
+	if r.AsksAdID {
+		it.Chips = append(it.Chips, chip{chipInfo, "Asks for advertising ID"})
+	}
+	return it
 }
 
 func finishedItem(typ, title, what string) actionItem {

@@ -198,25 +198,6 @@ func (s *Server) handleAPIDeleteAllHistory(w http.ResponseWriter, r *http.Reques
 	_ = json.NewEncoder(w).Encode(map[string]interface{}{"deleted": deleted, "message": "Deleted " + strings.Join(parts, " and ")})
 }
 
-func (s *Server) handleAPIResponses(w http.ResponseWriter, r *http.Request) {
-	if s.historyStore == nil {
-		http.Error(w, "Unable to load responses", http.StatusInternalServerError)
-		return
-	}
-	f := readPipelineFilter(r, "responses")
-	responses, total, err := s.historyStore.QueryBrokerResponses(s.activeProfile(r).ID, history.ResponseQuery{
-		Type: r.URL.Query().Get("type"), NeedsReview: r.URL.Query().Get("needs_review") == "true", Search: f.Search, Limit: pipelinePageSize, Offset: (f.Page - 1) * pipelinePageSize,
-	})
-	if err != nil {
-		http.Error(w, "Unable to load responses", http.StatusInternalServerError)
-		return
-	}
-	s.renderPartial(w, "partials/response-list.html", map[string]interface{}{
-		"Responses": responses, "Search": f.Search, "Total": total,
-		"Filtered": f.Search != "" || r.URL.Query().Get("type") != "" || r.URL.Query().Get("needs_review") == "true",
-	})
-}
-
 func (s *Server) handleAPIResponseReviewed(w http.ResponseWriter, r *http.Request) {
 	var responseID int64
 	if _, err := fmt.Sscanf(chi.URLParam(r, "responseID"), "%d", &responseID); err != nil {
