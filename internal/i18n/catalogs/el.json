@@ -1094,5 +1094,21 @@
  "This list could not be loaded. Try again.": "Δεν ήταν δυνατή η φόρτωση αυτής της λίστας. Δοκιμάστε ξανά.",
  "Too many sends in a short time. Wait a moment before sending more.": "Πάρα πολλές αποστολές σε σύντομο διάστημα. Περιμένετε λίγο πριν στείλετε περισσότερα.",
  "Too many sends in a short time. Wait before sending another batch.": "Πάρα πολλές αποστολές σε σύντομο διάστημα. Περιμένετε πριν στείλετε άλλη ομάδα.",
- "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "Απομένουν {} εταιρείες. Τα email φεύγουν με την επόμενη αυτόματη εκτέλεση ({}), ή πατήστε ξανά «Έλεγχος και αποστολή» αύριο."
+ "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "Απομένουν {} εταιρείες. Τα email φεύγουν με την επόμενη αυτόματη εκτέλεση ({}), ή πατήστε ξανά «Έλεγχος και αποστολή» αύριο.",
+ "A broker with this name is already in the list": "Υπάρχει ήδη μεσίτης με αυτό το όνομα στη λίστα",
+ "Any provider with SMTP and IMAP access. Port {}/{} use TLS directly; other ports use STARTTLS.": "Οποιοσδήποτε πάροχος με πρόσβαση SMTP και IMAP. Οι θύρες {}/{} χρησιμοποιούν απευθείας TLS· οι υπόλοιπες θύρες χρησιμοποιούν STARTTLS.",
+ "Choose a country from the list": "Επιλέξτε χώρα από τη λίστα",
+ "Company name is required": "Η επωνυμία εταιρείας είναι υποχρεωτική",
+ "Done and Skip on tasks, forms and links never mark a request as confirmed or refused. Mark Reviewed on a removal or no-data reply also updates that request. A form you have submitted does not by itself confirm that your data was removed.": "Το «Έτοιμο» και η «Παράλειψη» σε εργασίες, φόρμες και συνδέσμους δεν σημειώνουν ποτέ ένα αίτημα ως επιβεβαιωμένο ή απορριφθέν. Η «Σήμανση ως ελεγμένο» σε απάντηση διαγραφής ή μη ύπαρξης δεδομένων ενημερώνει και το αντίστοιχο αίτημα. Μια φόρμα που έχετε υποβάλει δεν επιβεβαιώνει από μόνη της ότι τα δεδομένα σας διαγράφηκαν.",
+ "Email is required": "Το email είναι υποχρεωτικό",
+ "Enter the address this password belongs to": "Εισαγάγετε τη διεύθυνση στην οποία ανήκει αυτός ο κωδικός",
+ "First name is required": "Το όνομα είναι υποχρεωτικό",
+ "Give a privacy email or an opt-out form URL": "Δώστε ένα email απορρήτου ή ένα URL φόρμας εξαίρεσης",
+ "ID letter sent": "Η επιστολή για το έγγραφο ταυτότητας στάλθηκε",
+ "Last name is required": "Το επώνυμο είναι υποχρεωτικό",
+ "Pick a region": "Επιλέξτε περιοχή",
+ "Please enter a valid email address": "Εισαγάγετε μια έγκυρη διεύθυνση email",
+ "That doesn't look like an email address": "Αυτό δεν μοιάζει με διεύθυνση email",
+ "Use a full http(s):// address": "Χρησιμοποιήστε πλήρη διεύθυνση http(s)://",
+ "{} bounce(s) were ignored: no address could be read, the address isn't in the broker list, or Delistd never emailed it.": "Αγνοήθηκαν {} μηνύματα που επιστράφηκαν: δεν ήταν δυνατή η ανάγνωση διεύθυνσης, η διεύθυνση δεν υπάρχει στη λίστα μεσιτών ή το Delistd δεν της έστειλε ποτέ email."
 }

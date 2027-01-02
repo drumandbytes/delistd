@@ -1094,5 +1094,21 @@
  "This list could not be loaded. Try again.": "Ekki tókst að hlaða þennan lista. Reyndu aftur.",
  "Too many sends in a short time. Wait a moment before sending more.": "Of margar sendingar á stuttum tíma. Bíddu augnablik áður en þú sendir meira.",
  "Too many sends in a short time. Wait before sending another batch.": "Of margar sendingar á stuttum tíma. Bíddu áður en þú sendir næsta hóp.",
- "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "{} fyrirtæki eftir. Þau fá póst með næstu sjálfvirku keyrslu ({}), eða ýttu aftur á „Yfirfara og senda“ á morgun."
+ "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "{} fyrirtæki eftir. Þau fá póst með næstu sjálfvirku keyrslu ({}), eða ýttu aftur á „Yfirfara og senda“ á morgun.",
+ "A broker with this name is already in the list": "Gagnamiðlari með þessu nafni er þegar á listanum",
+ "Any provider with SMTP and IMAP access. Port {}/{} use TLS directly; other ports use STARTTLS.": "Hvaða þjónustuaðili sem er með SMTP- og IMAP-aðgang. Gáttir {}/{} nota TLS beint; aðrar gáttir nota STARTTLS.",
+ "Choose a country from the list": "Veldu land af listanum",
+ "Company name is required": "Heiti fyrirtækis er áskilið",
+ "Done and Skip on tasks, forms and links never mark a request as confirmed or refused. Mark Reviewed on a removal or no-data reply also updates that request. A form you have submitted does not by itself confirm that your data was removed.": "Lokið og Sleppa við verkefni, eyðublöð og tengla merkja aldrei beiðni sem staðfesta eða hafnaða. Merkja sem yfirfarið við svar um eyðingu eða engin gögn uppfærir einnig viðkomandi beiðni. Innsent eyðublað staðfestir ekki eitt og sér að gögnunum þínum hafi verið eytt.",
+ "Email is required": "Netfang er áskilið",
+ "Enter the address this password belongs to": "Sláðu inn netfangið sem þetta lykilorð tilheyrir",
+ "First name is required": "Fornafn er áskilið",
+ "Give a privacy email or an opt-out form URL": "Gefðu upp persónuverndarnetfang eða slóð afskráningareyðublaðs",
+ "ID letter sent": "Bréf um persónuskilríki sent",
+ "Last name is required": "Eftirnafn er áskilið",
+ "Pick a region": "Veldu svæði",
+ "Please enter a valid email address": "Sláðu inn gilt netfang",
+ "That doesn't look like an email address": "Þetta lítur ekki út eins og netfang",
+ "Use a full http(s):// address": "Notaðu fulla http(s)://-slóð",
+ "{} bounce(s) were ignored: no address could be read, the address isn't in the broker list, or Delistd never emailed it.": "{} tilkynning(ar) um óskilaðan póst voru hunsaðar: ekki tókst að lesa netfang, netfangið er ekki á lista gagnamiðlara eða Delistd hefur aldrei sent póst á það."
 }

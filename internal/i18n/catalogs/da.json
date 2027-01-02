@@ -1094,5 +1094,21 @@
  "This list could not be loaded. Try again.": "Denne liste kunne ikke indlæses. Prøv igen.",
  "Too many sends in a short time. Wait a moment before sending more.": "For mange afsendelser på kort tid. Vent et øjeblik, før du sender flere.",
  "Too many sends in a short time. Wait before sending another batch.": "For mange afsendelser på kort tid. Vent, før du sender næste portion.",
- "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "{} virksomheder tilbage. De sendes med den næste automatiske kørsel ({}), eller tryk på “Gennemse og send” igen i morgen."
+ "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "{} virksomheder tilbage. De sendes med den næste automatiske kørsel ({}), eller tryk på “Gennemse og send” igen i morgen.",
+ "A broker with this name is already in the list": "En mægler med dette navn er allerede på listen",
+ "Any provider with SMTP and IMAP access. Port {}/{} use TLS directly; other ports use STARTTLS.": "Enhver udbyder med SMTP- og IMAP-adgang. Port {}/{} bruger TLS direkte; andre porte bruger STARTTLS.",
+ "Choose a country from the list": "Vælg et land på listen",
+ "Company name is required": "Virksomhedsnavn er påkrævet",
+ "Done and Skip on tasks, forms and links never mark a request as confirmed or refused. Mark Reviewed on a removal or no-data reply also updates that request. A form you have submitted does not by itself confirm that your data was removed.": "Færdig og Spring over ved opgaver, formularer og links markerer aldrig en anmodning som bekræftet eller afvist. Markér som gennemgået ved et svar om fjernelse eller ingen data opdaterer også den pågældende anmodning. En indsendt formular bekræfter ikke i sig selv, at dine data er fjernet.",
+ "Email is required": "Mail er påkrævet",
+ "Enter the address this password belongs to": "Indtast den adresse, som denne adgangskode hører til",
+ "First name is required": "Fornavn er påkrævet",
+ "Give a privacy email or an opt-out form URL": "Angiv en privatlivsmail eller en URL til afmeldingsformular",
+ "ID letter sent": "Brev om id-dokument sendt",
+ "Last name is required": "Efternavn er påkrævet",
+ "Pick a region": "Vælg en region",
+ "Please enter a valid email address": "Indtast en gyldig mailadresse",
+ "That doesn't look like an email address": "Det ligner ikke en mailadresse",
+ "Use a full http(s):// address": "Brug en fuld http(s)://-adresse",
+ "{} bounce(s) were ignored: no address could be read, the address isn't in the broker list, or Delistd never emailed it.": "{} afviste mail(s) blev ignoreret: ingen adresse kunne læses, adressen står ikke på mæglerlisten, eller Delistd har aldrig sendt mail til den."
 }

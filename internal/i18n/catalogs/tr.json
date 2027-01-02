@@ -1094,5 +1094,21 @@
  "This list could not be loaded. Try again.": "Bu liste yüklenemedi. Tekrar deneyin.",
  "Too many sends in a short time. Wait a moment before sending more.": "Kısa sürede çok fazla gönderim yapıldı. Daha fazla göndermeden önce biraz bekleyin.",
  "Too many sends in a short time. Wait before sending another batch.": "Kısa sürede çok fazla gönderim yapıldı. Yeni bir grup göndermeden önce lütfen bekleyin.",
- "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "{} şirket kaldı. Bir sonraki otomatik çalıştırmayla ({}) gider, ya da yarın “Gözden geçirip gönderin” düğmesine yeniden basın."
+ "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "{} şirket kaldı. Bir sonraki otomatik çalıştırmayla ({}) gider, ya da yarın “Gözden geçirip gönderin” düğmesine yeniden basın.",
+ "A broker with this name is already in the list": "Bu ada sahip bir aracı zaten listede",
+ "Any provider with SMTP and IMAP access. Port {}/{} use TLS directly; other ports use STARTTLS.": "SMTP ve IMAP erişimi olan herhangi bir sağlayıcı. {}/{} bağlantı noktaları doğrudan TLS kullanır; diğer bağlantı noktaları STARTTLS kullanır.",
+ "Choose a country from the list": "Listeden bir ülke seçin",
+ "Company name is required": "Şirket adı zorunludur",
+ "Done and Skip on tasks, forms and links never mark a request as confirmed or refused. Mark Reviewed on a removal or no-data reply also updates that request. A form you have submitted does not by itself confirm that your data was removed.": "Görevler, formlar ve bağlantılardaki “Bitti” ve “Atlayın” bir talebi asla onaylanmış veya reddedilmiş olarak işaretlemez. Silme veya veri yok yanıtında “İncelendi olarak işaretleyin” ise ilgili talebi de günceller. Gönderdiğiniz bir form tek başına verilerinizin silindiğini doğrulamaz.",
+ "Email is required": "E-posta zorunludur",
+ "Enter the address this password belongs to": "Bu parolanın ait olduğu adresi girin",
+ "First name is required": "Ad zorunludur",
+ "Give a privacy email or an opt-out form URL": "Bir gizlilik e-postası veya kaldırma formu URL'si girin",
+ "ID letter sent": "Kimlik belgesi mektubu gönderildi",
+ "Last name is required": "Soyadı zorunludur",
+ "Pick a region": "Bir bölge seçin",
+ "Please enter a valid email address": "Lütfen geçerli bir e-posta adresi girin",
+ "That doesn't look like an email address": "Bu bir e-posta adresine benzemiyor",
+ "Use a full http(s):// address": "Tam bir http(s):// adresi kullanın",
+ "{} bounce(s) were ignored: no address could be read, the address isn't in the broker list, or Delistd never emailed it.": "{} geri dönen e-posta yok sayıldı: adres okunamadı, adres aracı listesinde yok ya da Delistd bu adrese hiç e-posta göndermedi."
 }

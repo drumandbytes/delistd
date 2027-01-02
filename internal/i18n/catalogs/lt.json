@@ -1094,5 +1094,21 @@
  "This list could not be loaded. Try again.": "Šio sąrašo įkelti nepavyko. Bandykite dar kartą.",
  "Too many sends in a short time. Wait a moment before sending more.": "Per daug siuntimų per trumpą laiką. Palaukite šiek tiek, prieš siųsdami daugiau.",
  "Too many sends in a short time. Wait before sending another batch.": "Per daug siuntimų per trumpą laiką. Palaukite prieš siųsdami kitą grupę.",
- "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "Liko įmonių: {}. Laiškai išeis su kitu automatiniu paleidimu ({}), arba rytoj vėl paspauskite „Peržiūrėti ir siųsti“."
+ "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "Liko įmonių: {}. Laiškai išeis su kitu automatiniu paleidimu ({}), arba rytoj vėl paspauskite „Peržiūrėti ir siųsti“.",
+ "A broker with this name is already in the list": "Tarpininkas tokiu pavadinimu jau yra sąraše",
+ "Any provider with SMTP and IMAP access. Port {}/{} use TLS directly; other ports use STARTTLS.": "Bet kuris teikėjas su SMTP ir IMAP prieiga. Prievadai {}/{} naudoja TLS tiesiogiai; kiti prievadai naudoja STARTTLS.",
+ "Choose a country from the list": "Pasirinkite šalį iš sąrašo",
+ "Company name is required": "Įmonės pavadinimas yra privalomas",
+ "Done and Skip on tasks, forms and links never mark a request as confirmed or refused. Mark Reviewed on a removal or no-data reply also updates that request. A form you have submitted does not by itself confirm that your data was removed.": "„Atlikta“ ir „Praleisti“ prie užduočių, formų ir nuorodų niekada nepažymi prašymo kaip patvirtinto ar atmesto. „Pažymėti kaip peržiūrėtą“ prie atsakymo apie pašalinimą ar duomenų neturėjimą atnaujina ir tą prašymą. Pateikta forma pati savaime nepatvirtina, kad duomenys pašalinti.",
+ "Email is required": "El. paštas yra privalomas",
+ "Enter the address this password belongs to": "Įveskite adresą, kuriam priklauso šis slaptažodis",
+ "First name is required": "Vardas yra privalomas",
+ "Give a privacy email or an opt-out form URL": "Nurodykite privatumo el. paštą arba atsisakymo formos URL",
+ "ID letter sent": "Laiškas dėl asmens dokumento išsiųstas",
+ "Last name is required": "Pavardė yra privaloma",
+ "Pick a region": "Pasirinkite regioną",
+ "Please enter a valid email address": "Įveskite galiojantį el. pašto adresą",
+ "That doesn't look like an email address": "Tai nepanašu į el. pašto adresą",
+ "Use a full http(s):// address": "Naudokite visą http(s):// adresą",
+ "{} bounce(s) were ignored: no address could be read, the address isn't in the broker list, or Delistd never emailed it.": "Nepaisyta grįžusių laiškų: {}. Nepavyko nuskaityti adreso, adreso nėra tarpininkų sąraše arba „Delistd“ niekada nesiuntė jam laiško."
 }

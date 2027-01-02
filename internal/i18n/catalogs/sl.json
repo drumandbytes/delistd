@@ -1094,5 +1094,21 @@
  "This list could not be loaded. Try again.": "Tega seznama ni bilo mogoče naložiti. Poskusite znova.",
  "Too many sends in a short time. Wait a moment before sending more.": "Preveč pošiljanj v kratkem času. Počakajte trenutek, preden pošljete več.",
  "Too many sends in a short time. Wait before sending another batch.": "Preveč pošiljanj v kratkem času. Počakajte, preden pošljete naslednjo skupino.",
- "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "Preostala podjetja: {}. E-sporočilo prejmejo ob naslednjem samodejnem zagonu ({}), ali pa jutri znova pritisnite »Preglejte in pošljite«."
+ "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "Preostala podjetja: {}. E-sporočilo prejmejo ob naslednjem samodejnem zagonu ({}), ali pa jutri znova pritisnite »Preglejte in pošljite«.",
+ "A broker with this name is already in the list": "Posrednik s tem imenom je že na seznamu",
+ "Any provider with SMTP and IMAP access. Port {}/{} use TLS directly; other ports use STARTTLS.": "Kateri koli ponudnik z dostopom SMTP in IMAP. Vrata {}/{} neposredno uporabljajo TLS; druga vrata uporabljajo STARTTLS.",
+ "Choose a country from the list": "Izberite državo s seznama",
+ "Company name is required": "Ime podjetja je obvezno",
+ "Done and Skip on tasks, forms and links never mark a request as confirmed or refused. Mark Reviewed on a removal or no-data reply also updates that request. A form you have submitted does not by itself confirm that your data was removed.": "»Končano« in »Preskočite« pri nalogah, obrazcih in povezavah nikoli ne označita zahteve kot potrjene ali zavrnjene. »Označite kot pregledano« pri odgovoru o izbrisu ali o tem, da ni podatkov, posodobi tudi to zahtevo. Poslan obrazec sam po sebi ne potrjuje, da so bili vaši podatki odstranjeni.",
+ "Email is required": "E-pošta je obvezna",
+ "Enter the address this password belongs to": "Vnesite naslov, ki mu pripada to geslo",
+ "First name is required": "Ime je obvezno",
+ "Give a privacy email or an opt-out form URL": "Navedite e-poštni naslov za zasebnost ali URL obrazca za odjavo",
+ "ID letter sent": "Pismo o osebnem dokumentu poslano",
+ "Last name is required": "Priimek je obvezen",
+ "Pick a region": "Izberite regijo",
+ "Please enter a valid email address": "Vnesite veljaven e-poštni naslov",
+ "That doesn't look like an email address": "To ni videti kot e-poštni naslov",
+ "Use a full http(s):// address": "Uporabite celoten naslov http(s)://",
+ "{} bounce(s) were ignored: no address could be read, the address isn't in the broker list, or Delistd never emailed it.": "Prezrta zavrnjena sporočila: {}. Naslova ni bilo mogoče prebrati, naslova ni na seznamu posrednikov ali pa mu Delistd nikoli ni poslal e-pošte."
 }

@@ -1094,5 +1094,21 @@
  "This list could not be loaded. Try again.": "无法加载此列表。请重试。",
  "Too many sends in a short time. Wait a moment before sending more.": "短时间内发送次数过多。请稍等片刻再发送更多。",
  "Too many sends in a short time. Wait before sending another batch.": "短时间内发送次数过多。请稍候再发送下一批。",
- "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "还剩 {} 家公司。邮件将随下一次自动运行（{}）发出，或明天再次点击“检查并发送”。"
+ "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "还剩 {} 家公司。邮件将随下一次自动运行（{}）发出，或明天再次点击“检查并发送”。",
+ "A broker with this name is already in the list": "列表中已有同名经纪商",
+ "Any provider with SMTP and IMAP access. Port {}/{} use TLS directly; other ports use STARTTLS.": "任何支持 SMTP 和 IMAP 访问的服务商均可。端口 {}/{} 直接使用 TLS；其他端口使用 STARTTLS。",
+ "Choose a country from the list": "请从列表中选择国家/地区",
+ "Company name is required": "公司名称为必填项",
+ "Done and Skip on tasks, forms and links never mark a request as confirmed or refused. Mark Reviewed on a removal or no-data reply also updates that request. A form you have submitted does not by itself confirm that your data was removed.": "任务、表单和链接上的“完成”和“跳过”绝不会将请求标记为已确认或已拒绝。在删除或无数据的回复上点击“标记为已复核”，也会更新相应的请求。提交过表单本身并不能证明您的数据已被删除。",
+ "Email is required": "邮箱为必填项",
+ "Enter the address this password belongs to": "请输入此密码所属的地址",
+ "First name is required": "名为必填项",
+ "Give a privacy email or an opt-out form URL": "请提供隐私邮箱或退出表单 URL",
+ "ID letter sent": "身份证件信函已发送",
+ "Last name is required": "姓为必填项",
+ "Pick a region": "请选择地区",
+ "Please enter a valid email address": "请输入有效的邮箱地址",
+ "That doesn't look like an email address": "这看起来不像邮箱地址",
+ "Use a full http(s):// address": "请使用完整的 http(s):// 地址",
+ "{} bounce(s) were ignored: no address could be read, the address isn't in the broker list, or Delistd never emailed it.": "已忽略 {} 封退信：无法读取地址、地址不在经纪商列表中，或 Delistd 从未向其发送过邮件。"
 }

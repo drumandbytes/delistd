@@ -1094,5 +1094,21 @@
  "This list could not be loaded. Try again.": "Tätä luetteloa ei voitu ladata. Yritä uudelleen.",
  "Too many sends in a short time. Wait a moment before sending more.": "Liian monta lähetystä lyhyessä ajassa. Odota hetki ennen kuin lähetät lisää.",
  "Too many sends in a short time. Wait before sending another batch.": "Liian monta lähetystä lyhyessä ajassa. Odota ennen seuraavan erän lähettämistä.",
- "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "{} yritystä jäljellä. Viestit lähtevät seuraavassa automaattisessa ajossa ({}), tai paina ”Tarkista ja lähetä” uudelleen huomenna."
+ "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "{} yritystä jäljellä. Viestit lähtevät seuraavassa automaattisessa ajossa ({}), tai paina ”Tarkista ja lähetä” uudelleen huomenna.",
+ "A broker with this name is already in the list": "Tämänniminen tietovälittäjä on jo listalla",
+ "Any provider with SMTP and IMAP access. Port {}/{} use TLS directly; other ports use STARTTLS.": "Mikä tahansa palveluntarjoaja, jolla on SMTP- ja IMAP-käyttö. Portit {}/{} käyttävät TLS:ää suoraan; muut portit käyttävät STARTTLS:ää.",
+ "Choose a country from the list": "Valitkaa maa luettelosta",
+ "Company name is required": "Yrityksen nimi on pakollinen",
+ "Done and Skip on tasks, forms and links never mark a request as confirmed or refused. Mark Reviewed on a removal or no-data reply also updates that request. A form you have submitted does not by itself confirm that your data was removed.": "Tehtävien, lomakkeiden ja linkkien Valmis ja Ohita eivät koskaan merkitse pyyntöä vahvistetuksi tai hylätyksi. Merkitse tarkistetuksi poistoa tai tietojen puuttumista koskevassa vastauksessa päivittää myös kyseisen pyynnön. Lähettämäsi lomake ei yksin vahvista, että tietosi poistettiin.",
+ "Email is required": "Sähköposti on pakollinen",
+ "Enter the address this password belongs to": "Antakaa osoite, johon tämä salasana kuuluu",
+ "First name is required": "Etunimi on pakollinen",
+ "Give a privacy email or an opt-out form URL": "Antakaa tietosuoja-asioiden sähköpostiosoite tai poistolomakkeen URL",
+ "ID letter sent": "Henkilöllisyysasiakirjaa koskeva kirje lähetetty",
+ "Last name is required": "Sukunimi on pakollinen",
+ "Pick a region": "Valitkaa alue",
+ "Please enter a valid email address": "Antakaa kelvollinen sähköpostiosoite",
+ "That doesn't look like an email address": "Tämä ei näytä sähköpostiosoitteelta",
+ "Use a full http(s):// address": "Käyttäkää täydellistä http(s)://-osoitetta",
+ "{} bounce(s) were ignored: no address could be read, the address isn't in the broker list, or Delistd never emailed it.": "{} palautunutta viestiä ohitettiin: osoitetta ei voitu lukea, osoite ei ole tietovälittäjälistalla tai Delistd ei ole koskaan lähettänyt siihen sähköpostia."
 }

@@ -1094,5 +1094,21 @@
  "This list could not be loaded. Try again.": "Nie udało się wczytać tej listy. Proszę spróbować ponownie.",
  "Too many sends in a short time. Wait a moment before sending more.": "Zbyt wiele wysyłek w krótkim czasie. Proszę poczekać chwilę przed wysłaniem kolejnych.",
  "Too many sends in a short time. Wait before sending another batch.": "Zbyt wiele wysyłek w krótkim czasie. Proszę poczekać przed wysłaniem kolejnej partii.",
- "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "Pozostało firm: {}. Wiadomości wyjdą przy następnym automatycznym uruchomieniu ({}), lub proszę jutro ponownie nacisnąć „Sprawdź i wyślij”."
+ "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "Pozostało firm: {}. Wiadomości wyjdą przy następnym automatycznym uruchomieniu ({}), lub proszę jutro ponownie nacisnąć „Sprawdź i wyślij”.",
+ "A broker with this name is already in the list": "Broker o tej nazwie jest już na liście",
+ "Any provider with SMTP and IMAP access. Port {}/{} use TLS directly; other ports use STARTTLS.": "Dowolny dostawca z dostępem SMTP i IMAP. Porty {}/{} używają TLS bezpośrednio; pozostałe porty używają STARTTLS.",
+ "Choose a country from the list": "Proszę wybrać kraj z listy",
+ "Company name is required": "Nazwa firmy jest wymagana",
+ "Done and Skip on tasks, forms and links never mark a request as confirmed or refused. Mark Reviewed on a removal or no-data reply also updates that request. A form you have submitted does not by itself confirm that your data was removed.": "„Gotowe” i „Pomiń” przy zadaniach, formularzach i linkach nigdy nie oznaczają wniosku jako potwierdzonego ani odrzuconego. „Oznacz jako przejrzane” przy odpowiedzi o usunięciu lub braku danych aktualizuje także odpowiedni wniosek. Wysłany formularz sam w sobie nie potwierdza usunięcia danych.",
+ "Email is required": "E-mail jest wymagany",
+ "Enter the address this password belongs to": "Proszę podać adres, do którego należy to hasło",
+ "First name is required": "Imię jest wymagane",
+ "Give a privacy email or an opt-out form URL": "Proszę podać e-mail ds. prywatności lub URL formularza rezygnacji",
+ "ID letter sent": "Wysłano pismo w sprawie dokumentu tożsamości",
+ "Last name is required": "Nazwisko jest wymagane",
+ "Pick a region": "Proszę wybrać region",
+ "Please enter a valid email address": "Proszę podać prawidłowy adres e-mail",
+ "That doesn't look like an email address": "To nie wygląda na adres e-mail",
+ "Use a full http(s):// address": "Proszę użyć pełnego adresu http(s)://",
+ "{} bounce(s) were ignored: no address could be read, the address isn't in the broker list, or Delistd never emailed it.": "Zignorowane zwroty: {}. Nie udało się odczytać adresu, adresu nie ma na liście brokerów albo Delistd nigdy nie wysłał na niego e-maila."
 }

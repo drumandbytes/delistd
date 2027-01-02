@@ -1094,5 +1094,21 @@
  "This list could not be loaded. Try again.": "Diese Liste konnte nicht geladen werden. Versuchen Sie es erneut.",
  "Too many sends in a short time. Wait a moment before sending more.": "Zu viele Sendevorgänge in kurzer Zeit. Bitte warten Sie einen Moment, bevor Sie weitere senden.",
  "Too many sends in a short time. Wait before sending another batch.": "Zu viele Sendevorgänge in kurzer Zeit. Bitte warten Sie, bevor Sie die nächste Gruppe senden.",
- "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "Noch {} Unternehmen. Sie gehen beim nächsten automatischen Lauf ({}) raus, oder klicken Sie morgen erneut auf „Prüfen und senden“."
+ "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "Noch {} Unternehmen. Sie gehen beim nächsten automatischen Lauf ({}) raus, oder klicken Sie morgen erneut auf „Prüfen und senden“.",
+ "A broker with this name is already in the list": "Ein Broker mit diesem Namen ist bereits in der Liste",
+ "Any provider with SMTP and IMAP access. Port {}/{} use TLS directly; other ports use STARTTLS.": "Jeder Anbieter mit SMTP- und IMAP-Zugang. Die Ports {}/{} verwenden direkt TLS; andere Ports verwenden STARTTLS.",
+ "Choose a country from the list": "Wählen Sie ein Land aus der Liste",
+ "Company name is required": "Firmenname ist erforderlich",
+ "Done and Skip on tasks, forms and links never mark a request as confirmed or refused. Mark Reviewed on a removal or no-data reply also updates that request. A form you have submitted does not by itself confirm that your data was removed.": "„Fertig“ und „Überspringen“ bei Aufgaben, Formularen und Links markieren eine Anfrage nie als bestätigt oder abgelehnt. „Als geprüft markieren“ bei einer Antwort zur Löschung oder dazu, dass keine Daten vorliegen, aktualisiert auch die betreffende Anfrage. Ein abgesendetes Formular bestätigt für sich genommen nicht, dass Ihre Daten entfernt wurden.",
+ "Email is required": "E-Mail ist erforderlich",
+ "Enter the address this password belongs to": "Geben Sie die Adresse ein, zu der dieses Passwort gehört",
+ "First name is required": "Vorname ist erforderlich",
+ "Give a privacy email or an opt-out form URL": "Geben Sie eine Datenschutz-E-Mail-Adresse oder eine Opt-out-Formular-URL an",
+ "ID letter sent": "Schreiben zum Ausweisdokument gesendet",
+ "Last name is required": "Nachname ist erforderlich",
+ "Pick a region": "Wählen Sie eine Region",
+ "Please enter a valid email address": "Bitte geben Sie eine gültige E-Mail-Adresse ein",
+ "That doesn't look like an email address": "Das sieht nicht wie eine E-Mail-Adresse aus",
+ "Use a full http(s):// address": "Verwenden Sie eine vollständige http(s)://-Adresse",
+ "{} bounce(s) were ignored: no address could be read, the address isn't in the broker list, or Delistd never emailed it.": "{} Unzustellbarkeitsmeldung(en) wurden ignoriert: Es konnte keine Adresse gelesen werden, die Adresse ist nicht in der Broker-Liste, oder Delistd hat ihr nie eine E-Mail gesendet."
 }

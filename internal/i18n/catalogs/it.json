@@ -1094,5 +1094,21 @@
  "This list could not be loaded. Try again.": "Impossibile caricare questo elenco. Riprovi.",
  "Too many sends in a short time. Wait a moment before sending more.": "Troppi invii in poco tempo. Attenda un momento prima di inviarne altri.",
  "Too many sends in a short time. Wait before sending another batch.": "Troppi invii in poco tempo. Attenda prima di inviare un altro gruppo.",
- "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "Restano {} aziende. Partiranno con la prossima esecuzione automatica ({}), oppure prema di nuovo «Controlla e invia» domani."
+ "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "Restano {} aziende. Partiranno con la prossima esecuzione automatica ({}), oppure prema di nuovo «Controlla e invia» domani.",
+ "A broker with this name is already in the list": "Nell'elenco c'è già un broker con questo nome",
+ "Any provider with SMTP and IMAP access. Port {}/{} use TLS directly; other ports use STARTTLS.": "Qualsiasi provider con accesso SMTP e IMAP. Le porte {}/{} usano direttamente TLS; le altre porte usano STARTTLS.",
+ "Choose a country from the list": "Scelga un paese dall'elenco",
+ "Company name is required": "Il nome dell'azienda è obbligatorio",
+ "Done and Skip on tasks, forms and links never mark a request as confirmed or refused. Mark Reviewed on a removal or no-data reply also updates that request. A form you have submitted does not by itself confirm that your data was removed.": "Fatto e Salta su attività, moduli e link non segnano mai una richiesta come confermata o respinta. Segna come rivisto su una risposta di cancellazione o di assenza di dati aggiorna anche la relativa richiesta. Un modulo inviato non conferma da solo che i suoi dati siano stati rimossi.",
+ "Email is required": "L'email è obbligatoria",
+ "Enter the address this password belongs to": "Inserisca l'indirizzo a cui appartiene questa password",
+ "First name is required": "Il nome è obbligatorio",
+ "Give a privacy email or an opt-out form URL": "Indichi un'email privacy o l'URL di un modulo di opt-out",
+ "ID letter sent": "Lettera sul documento d'identità inviata",
+ "Last name is required": "Il cognome è obbligatorio",
+ "Pick a region": "Scelga una regione",
+ "Please enter a valid email address": "Inserisca un indirizzo email valido",
+ "That doesn't look like an email address": "Non sembra un indirizzo email",
+ "Use a full http(s):// address": "Usi un indirizzo http(s):// completo",
+ "{} bounce(s) were ignored: no address could be read, the address isn't in the broker list, or Delistd never emailed it.": "{} rimbalzo/i ignorato/i: non è stato possibile leggere un indirizzo, l'indirizzo non è nell'elenco broker o Delistd non gli ha mai inviato un'email."
 }

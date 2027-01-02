@@ -1094,5 +1094,21 @@
  "This list could not be loaded. Try again.": "Ezt a listát nem sikerült betölteni. Próbálja újra.",
  "Too many sends in a short time. Wait a moment before sending more.": "Túl sok küldés rövid idő alatt. Várjon egy pillanatot, mielőtt továbbiakat küld.",
  "Too many sends in a short time. Wait before sending another batch.": "Túl sok küldés rövid idő alatt. Várjon, mielőtt újabb csomagot küldene.",
- "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "{} cég van hátra. A következő automatikus futással ({}) mennek ki, vagy holnap nyomja meg újra az „Áttekintés és küldés” gombot."
+ "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "{} cég van hátra. A következő automatikus futással ({}) mennek ki, vagy holnap nyomja meg újra az „Áttekintés és küldés” gombot.",
+ "A broker with this name is already in the list": "Ilyen nevű adatkereskedő már szerepel a listán",
+ "Any provider with SMTP and IMAP access. Port {}/{} use TLS directly; other ports use STARTTLS.": "Bármely SMTP- és IMAP-hozzáférést nyújtó szolgáltató. A {}/{} port közvetlenül TLS-t használ; a többi port STARTTLS-t.",
+ "Choose a country from the list": "Válasszon országot a listából",
+ "Company name is required": "A cégnév megadása kötelező",
+ "Done and Skip on tasks, forms and links never mark a request as confirmed or refused. Mark Reviewed on a removal or no-data reply also updates that request. A form you have submitted does not by itself confirm that your data was removed.": "A feladatoknál, űrlapoknál és hivatkozásoknál a Kész és a Kihagyás soha nem jelöl egy kérelmet megerősítettnek vagy elutasítottnak. Az „Átnézettnek jelölés” egy törlésről vagy az adatok hiányáról szóló válasznál az adott kérelmet is frissíti. Egy beküldött űrlap önmagában nem igazolja, hogy az adatait törölték.",
+ "Email is required": "Az e-mail megadása kötelező",
+ "Enter the address this password belongs to": "Adja meg azt a címet, amelyhez ez a jelszó tartozik",
+ "First name is required": "Az utónév megadása kötelező",
+ "Give a privacy email or an opt-out form URL": "Adjon meg egy adatvédelmi e-mail-címet vagy egy leiratkozási űrlap URL-jét",
+ "ID letter sent": "A személyazonosító okmányról szóló levél elküldve",
+ "Last name is required": "A vezetéknév megadása kötelező",
+ "Pick a region": "Válasszon régiót",
+ "Please enter a valid email address": "Kérjük, érvényes e-mail-címet adjon meg",
+ "That doesn't look like an email address": "Ez nem tűnik e-mail-címnek",
+ "Use a full http(s):// address": "Teljes http(s):// címet adjon meg",
+ "{} bounce(s) were ignored: no address could be read, the address isn't in the broker list, or Delistd never emailed it.": "{} visszapattanó levél figyelmen kívül maradt: nem sikerült címet kiolvasni, a cím nincs az adatkereskedők listáján, vagy a Delistd soha nem küldött rá e-mailt."
 }

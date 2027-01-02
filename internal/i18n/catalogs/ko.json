@@ -1094,5 +1094,21 @@
  "This list could not be loaded. Try again.": "이 목록을 불러올 수 없습니다. 다시 시도해 주세요.",
  "Too many sends in a short time. Wait a moment before sending more.": "짧은 시간에 너무 많이 전송했습니다. 잠시 기다린 후 더 보내세요.",
  "Too many sends in a short time. Wait before sending another batch.": "짧은 시간에 너무 많이 전송했습니다. 다음 묶음을 보내기 전에 기다려 주세요.",
- "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "회사 {}곳이 남았습니다. 다음 자동 실행({})에서 전송되며, 내일 ‘검토 후 전송’을(를) 다시 누르셔도 됩니다."
+ "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "회사 {}곳이 남았습니다. 다음 자동 실행({})에서 전송되며, 내일 ‘검토 후 전송’을(를) 다시 누르셔도 됩니다.",
+ "A broker with this name is already in the list": "이 이름의 브로커가 이미 목록에 있습니다",
+ "Any provider with SMTP and IMAP access. Port {}/{} use TLS directly; other ports use STARTTLS.": "SMTP 및 IMAP 접속을 지원하는 모든 제공업체를 사용할 수 있습니다. {}/{} 포트는 TLS를 직접 사용하며, 다른 포트는 STARTTLS를 사용합니다.",
+ "Choose a country from the list": "목록에서 국가를 선택하세요",
+ "Company name is required": "회사 이름은 필수입니다",
+ "Done and Skip on tasks, forms and links never mark a request as confirmed or refused. Mark Reviewed on a removal or no-data reply also updates that request. A form you have submitted does not by itself confirm that your data was removed.": "작업, 양식, 링크의 ‘완료’와 ‘건너뛰기’는 요청을 확인됨 또는 거부됨으로 표시하지 않습니다. 삭제 또는 데이터 없음 답장에서 ‘검토 완료로 표시’를 누르면 해당 요청도 업데이트됩니다. 양식을 제출했다고 해서 데이터가 삭제되었다는 것이 확인되지는 않습니다.",
+ "Email is required": "이메일은 필수입니다",
+ "Enter the address this password belongs to": "이 비밀번호가 속한 주소를 입력하세요",
+ "First name is required": "이름은 필수입니다",
+ "Give a privacy email or an opt-out form URL": "개인정보 보호 이메일 또는 옵트아웃 양식 URL을 입력하세요",
+ "ID letter sent": "신분증 관련 서한 전송됨",
+ "Last name is required": "성은 필수입니다",
+ "Pick a region": "지역을 선택하세요",
+ "Please enter a valid email address": "올바른 이메일 주소를 입력하세요",
+ "That doesn't look like an email address": "이메일 주소가 아닌 것 같습니다",
+ "Use a full http(s):// address": "전체 http(s):// 주소를 사용하세요",
+ "{} bounce(s) were ignored: no address could be read, the address isn't in the broker list, or Delistd never emailed it.": "반송 메일 {}건이 무시되었습니다. 주소를 읽을 수 없거나, 주소가 브로커 목록에 없거나, Delistd가 해당 주소로 이메일을 보낸 적이 없습니다."
 }

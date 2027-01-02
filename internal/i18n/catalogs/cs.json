@@ -1094,5 +1094,21 @@
  "This list could not be loaded. Try again.": "Tento seznam se nepodařilo načíst. Zkuste to znovu.",
  "Too many sends in a short time. Wait a moment before sending more.": "Příliš mnoho odeslání během krátké doby. Chvíli počkejte, než odešlete další.",
  "Too many sends in a short time. Wait before sending another batch.": "Příliš mnoho odeslání během krátké doby. Před odesláním další dávky počkejte.",
- "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "Zbývá firem: {}. Dostanou e-mail při příštím automatickém běhu ({}), nebo zítra znovu stiskněte „Zkontrolovat a odeslat“."
+ "{} companies left. They go out with the next automatic run ({}), or press Review and send again tomorrow.": "Zbývá firem: {}. Dostanou e-mail při příštím automatickém běhu ({}), nebo zítra znovu stiskněte „Zkontrolovat a odeslat“.",
+ "A broker with this name is already in the list": "Zprostředkovatel s tímto názvem už v seznamu je",
+ "Any provider with SMTP and IMAP access. Port {}/{} use TLS directly; other ports use STARTTLS.": "Jakýkoli poskytovatel s přístupem přes SMTP a IMAP. Porty {}/{} používají přímo TLS; ostatní porty používají STARTTLS.",
+ "Choose a country from the list": "Vyberte zemi ze seznamu",
+ "Company name is required": "Název společnosti je povinný",
+ "Done and Skip on tasks, forms and links never mark a request as confirmed or refused. Mark Reviewed on a removal or no-data reply also updates that request. A form you have submitted does not by itself confirm that your data was removed.": "„Hotovo“ a „Přeskočit“ u úkolů, formulářů a odkazů nikdy neoznačí žádost jako potvrzenou ani zamítnutou. „Označit jako zkontrolované“ u odpovědi o odstranění nebo o tom, že žádná data nemají, aktualizuje i danou žádost. Odeslaný formulář sám o sobě nepotvrzuje, že byly vaše údaje odstraněny.",
+ "Email is required": "E-mail je povinný",
+ "Enter the address this password belongs to": "Zadejte adresu, ke které toto heslo patří",
+ "First name is required": "Křestní jméno je povinné",
+ "Give a privacy email or an opt-out form URL": "Uveďte e-mail pro ochranu osobních údajů nebo URL formuláře pro odhlášení",
+ "ID letter sent": "Dopis k dokladu totožnosti odeslán",
+ "Last name is required": "Příjmení je povinné",
+ "Pick a region": "Vyberte region",
+ "Please enter a valid email address": "Zadejte prosím platnou e-mailovou adresu",
+ "That doesn't look like an email address": "Tohle nevypadá jako e-mailová adresa",
+ "Use a full http(s):// address": "Použijte úplnou adresu http(s)://",
+ "{} bounce(s) were ignored: no address could be read, the address isn't in the broker list, or Delistd never emailed it.": "Ignorované nedoručené zprávy: {}. Nepodařilo se přečíst adresu, adresa není v seznamu zprostředkovatelů, nebo na ni Delistd nikdy neposlal e-mail."
 }

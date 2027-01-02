@@ -161,7 +161,7 @@ func reviewItem(r history.BrokerResponse) actionItem {
 		Type: "review", Status: "pending", Title: r.BrokerName, Href: replyPath(r.ID),
 		Lines: []itemLine{
 			{lineSubj, r.EmailSubject, ""},
-			{"text-xs text-secondary mt-1", "Response type: " + pipelineLabel(r.ResponseType), ""},
+			{"text-xs text-secondary mt-1", pipelineLabel(r.ResponseType), ""},
 			{lineMuted, "Received " + r.ReceivedAt.Local().Format(timeFormat), ""},
 		},
 		Actions: []itemAction{
