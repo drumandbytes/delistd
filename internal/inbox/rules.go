@@ -40,6 +40,20 @@ var (
 		`request to exercise your [\w\s-]{0,60}? has been completed`,
 		`(we|and) have (now |also )?opted[\s-]?out (the|your|this)`,
 		`(we|and|been) (have )?opted[\s-]?out [^.]{0,60}from our (systems?|databases?|records|files|lists?)`,
+		// completion wordings in verb-object order that the lists above, which
+		// lead with "your data", miss: "we have processed your request",
+		// "we have completed our deletion", "deleted the data you provided".
+		// The negation/future guard in classify.go still drops these after a
+		// "will", "not", "once" etc., so a promise is not read as done.
+		`processed your ([\w-]+ )?request`,
+		`(have|has) (now )?completed (the |your |our )?([\w-]+ )?(deletion|removal|erasure|opt[\s-]?out)`,
+		// "the/all/any" only: "your X" would double-count with "we have
+		// removed/deleted" above and tip a reply that also asks for a form out
+		// of the review it belongs in.
+		`(deleted|removed|erased|purged) (the|all|any) ([\w-]+ )?(data|information|personal data|personal information|records?|details|profile)`,
+		`removed you from (our|the) (database|databases|systems?|records|files|lists?)`,
+		`(deletion|removal|erasure) (is |has been )?(now )?complete\b`,
+		`request (has been )?(actioned|resolved|closed|honou?red)`,
 	)
 
 	// the broker wants a web form instead of email
@@ -95,6 +109,12 @@ var (
 		`(this )?(email|inbox) (address )?(is )?not (a )?(mechanism|intended) (for|to)`,
 		`not intended for (the )?(submission|handling) of privacy`,
 		`will not be considered a valid submission`,
+		// not-a-broker / out-of-scope refusals seen in real replies
+		`(we are|we're|are|is) not (a )?data broker`,
+		`(we are|we're|are|is) (a |an )?(trade|industry) association`,
+		`not subject to (the )?(ccpa|gdpr|cpra)`,
+		`(ccpa|gdpr|cpra)[^.]{0,25}(does not|doesn't|do not) apply`,
+		`(request|this)[^.]{0,20}(is |falls )?(outside|beyond) (the |our )?(scope|jurisdiction)`,
 	)
 
 	// acknowledgement, ticket, auto-reply, or "we will follow up"

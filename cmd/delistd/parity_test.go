@@ -44,6 +44,7 @@ var commandParity = map[string]parity{
 	"delistd config secret":         {web: []string{"POST /settings/inbox", "Settings > Email"}},
 	"delistd config set":            {web: []string{"Settings"}},
 	"delistd confirm":               {web: []string{"POST /api/pipeline/responses/{responseID}/confirm", "POST /api/confirm-pending"}},
+	"delistd checkform":             {oneSided: "a read-only pre-submission form preflight for the CLI and agents (so `fill` can look before it leaps); the web UI links straight to each form to open and read by hand"},
 	"delistd draft":                 {web: []string{"GET /export/drafts.zip", "GET /brokers/{brokerID}/email"}},
 	"delistd export":                {web: []string{"GET /export", "History page: export form"}},
 	"delistd fill":                  {oneSided: "drives Chrome on this machine (CLI or MCP); the Tasks and Forms pages guide a person through the same forms by hand"},

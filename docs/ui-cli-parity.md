@@ -66,6 +66,7 @@ The language picker is in the footer on every page. There is also `/healthz` for
 | Task | Where | Why |
 |---|---|---|
 | `fill` | CLI or MCP | It drives Chrome on this machine. The web UI's Tasks and Forms pages walk a person through the same forms by hand. Confirmation links are different: `confirm` is a plain HTTPS request and the web UI does it |
+| `checkform` | CLI or MCP | A read-only preflight: it fetches an opt-out form and lists the fields it asks for (a photo ID, a later email step) without filling or sending anything, so `fill` and an agent can look before they leap. The web UI links straight to each form to open and read by hand |
 | `audit-brokers`, `validate-brokers`, `guides` | CLI only | List maintenance and website generation from a source checkout, not end-user tasks |
 | `serve`, `mcp`, `healthcheck` | CLI only | They start the other surfaces, or probe them |
 | `update --url` | CLI only | A list source the user picks is a trust risk; the web UI fetches only the official address |

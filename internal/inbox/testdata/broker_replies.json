@@ -316,5 +316,83 @@
   "subject": "Your privacy request",
   "body": "We received your request. Once verified, you will be opted out from our database.",
   "want": "pending"
+ },
+ {
+  "name": "Biscred - processed request, no further action",
+  "subject": "Re: GDPR Data Erasure Request",
+  "body": "Dear Tyler M Holland, Thank you for your request dated December 21, 2026. We have processed your request. Any personal information we hold that matches the details you provided will be deleted from our databases and excluded from sale, sharing, distribution, and any public-facing listing. No further action is needed on your part. Best regards, Biscred Privacy Team",
+  "want": "success"
+ },
+ {
+  "name": "LS Mobile - completed deletion, processors told",
+  "subject": "Re: GDPR Data Erasure Request",
+  "body": "Dear Tyler M Holland, Following your request, we confirm that we have completed our deletion process and deleted the data associated with the phone number you provided. We have also required our processors or service providers to delete your personal data from their databases.",
+  "want": "success"
+ },
+ {
+  "name": "Removed you from our database",
+  "subject": "Re: Opt-out request",
+  "body": "We have removed you from our database and you will no longer receive communications from us.",
+  "want": "success"
+ },
+ {
+  "name": "Erasure request actioned",
+  "subject": "Re: Right to Erasure",
+  "body": "Your erasure request has been actioned. Nothing further is required on your side.",
+  "want": "success"
+ },
+ {
+  "name": "Will process your request within 30 days - pending",
+  "subject": "Re: request received",
+  "body": "Thank you for contacting us. We have received your request and will process your request within 30 days.",
+  "want": "pending"
+ },
+ {
+  "name": "Delete via form, not done - form required",
+  "subject": "Re: privacy",
+  "body": "To delete your data, please complete the request form on our privacy portal.",
+  "want": "form_required"
+ },
+ {
+  "name": "Occulytics - searched, found no personal information",
+  "subject": "Re: GDPR request",
+  "body": "This completes our answer to your request. We searched our systems using the information you provided and found no personal information for you.",
+  "want": "no_data_held"
+ },
+ {
+  "name": "Search returned no matching records",
+  "subject": "Re: Personal Data Removal Request",
+  "body": "Our records search returned no matching records for the details you provided.",
+  "want": "no_data_held"
+ },
+ {
+  "name": "Not present in our database",
+  "subject": "Re: Opt-out",
+  "body": "You are not present in our database, so there is nothing to remove.",
+  "want": "no_data_held"
+ },
+ {
+  "name": "Not a data broker - refuse",
+  "subject": "Re: Data deletion",
+  "body": "We are not a data broker and do not maintain consumer profiles, so we cannot action your request.",
+  "want": "rejected"
+ },
+ {
+  "name": "Trade association - not a broker",
+  "subject": "Re: GDPR Data Erasure Request",
+  "body": "Meadley Bros. is a trade association and is not a data broker.",
+  "want": "rejected"
+ },
+ {
+  "name": "Not subject to GDPR",
+  "subject": "Re: Article 17 request",
+  "body": "As a US-based entity, we are not subject to the GDPR and will take no action.",
+  "want": "rejected"
+ },
+ {
+  "name": "Will search records - still pending",
+  "subject": "Re: request received",
+  "body": "Thank you for your email. We will search our records and respond to you within 30 days.",
+  "want": "pending"
  }
 ]

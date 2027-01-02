@@ -29,6 +29,15 @@ var noDataPatterns = []*regexp.Regexp{
 	regexp.MustCompile(`(?i)(we\s+)?(have\s+)?no\s+data\s+(linked|associated|related)\s+to\s+(your|this)`),
 	regexp.MustCompile(`(?i)has\s+never\s+existed\s+in\s+our\s+database`),
 	regexp.MustCompile(`(?i)(your\s+)?(email|name|address|information)\s+was\s+not\s+identified`),
+	// verb-object orderings the object-first patterns above miss:
+	// "we found no personal information", "holds no records"
+	regexp.MustCompile(`(?i)\b(found|returned|showed|located|holds?)\s+no\s+(matching\s+)?(personal\s+)?(data|information|records?|results?)\b`),
+	// "no records matching the information you provided"
+	regexp.MustCompile(`(?i)\bno\s+(matching\s+)?(records?|data|information|profile)\s+(for|matching|associated\s+with|relating\s+to)\s+(you|your|the\s+(details|data|information)\s+(you\s+)?provided)`),
+	// "our search returned no results"
+	regexp.MustCompile(`(?i)\b(search|query|lookup)\s+(returned|found|yielded|showed)\s+no\s+(matching\s+)?(results?|records?|data)`),
+	// "you are not in our database/records/files"
+	regexp.MustCompile(`(?i)\b(you|your\s+(name|email|data|information|details))\s+(is\s+|are\s+)?not\s+(present|listed|found)\s+in\s+our\s+(database|records|system|files)`),
 }
 
 var subjectNoDataPatterns = []*regexp.Regexp{
